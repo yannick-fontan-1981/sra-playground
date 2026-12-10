@@ -8,6 +8,7 @@ import { sicNeedId } from './need-identity.ts';
 import { observedPressureRecoveryGroup } from './public-input-exploration.ts';
 import { maximumCommittedActions } from './plan-step.ts';
 import { boardPixelLocation } from './public-command-label.ts';
+import { observedRouteChoiceRationale, type RouteChoiceFacts, type RouteObservationFacts } from './choice-observed-route-rationale.ts';
 
 export const observedRouteInterventionId = 'sic_intervene_on_observed_route';
 
@@ -205,6 +206,8 @@ const openingStillWaiting = (proposal: Proposal, scene: Scene | null, actor: num
   && scene.actor === actor && scene.carrier === proposal.scene.carrier && scene.cue === null
   && scene.walls.includes(proposal.choice.target) && !openingThreatened(scene, proposal.memory.grid, proposal.choice.target);
 
+const corridorWeights = { step: 1, wall: 3.5, offRail: 0.4, occupiedWall: 8, revisited: 0.25 } as const;
+
 function shortCorridor(grid: Grid, scene: Scene, visited: readonly number[]): number[] {
   const best = new Map([[scene.carrier, 0]]), queue = [{ at: scene.carrier, cost: 0, path: [scene.carrier] }];
   const walls = new Set(scene.walls), rails = new Set(scene.rails), past = new Set(visited);
@@ -216,8 +219,8 @@ function shortCorridor(grid: Grid, scene: Scene, visited: readonly number[]): nu
     if (current.at === scene.exit) return current.path;
     for (const { cell } of neighbors(grid, current.at)) {
       if (!inside(grid, cell)) continue;
-      const cost = current.cost + 1 + (walls.has(cell) ? 3.5 : 0) + (rails.has(cell) ? 0 : 0.4)
-        + (walls.has(cell) && occupied.has(cell) ? 8 : 0) + (past.has(cell) ? 0.25 : 0);
+      const cost = current.cost + corridorWeights.step + (walls.has(cell) ? corridorWeights.wall : 0) + (rails.has(cell) ? 0 : corridorWeights.offRail)
+        + (walls.has(cell) && occupied.has(cell) ? corridorWeights.occupiedWall : 0) + (past.has(cell) ? corridorWeights.revisited : 0);
       if (cost >= (best.get(cell) ?? Infinity)) continue;
       best.set(cell, cost);
       queue.push({ at: cell, cost, path: [...current.path, cell] });
@@ -329,7 +332,7 @@ function forecastCarrier(grid: Grid, scene: Scene): number[] {
   return path;
 }
 
-function releaseOpening(grid: Grid, scene: Scene, visited: readonly number[]): number | undefined {
+function releaseOpeningOptions(grid: Grid, scene: Scene, visited: readonly number[]) {
   const walls = new Set(scene.walls), threats = scene.rivals.flatMap(rival =>
     rival.cue === null ? [rival.cell] : [rival.cell, rival.cue]);
   const options = neighbors(grid, scene.carrier).filter(({ cell }) => inside(grid, cell) && walls.has(cell));
@@ -348,7 +351,12 @@ function releaseOpening(grid: Grid, scene: Scene, visited: readonly number[]): n
     }
     return [];
   });
-  return paths.sort((a, b) => a.length - b.length || distance(grid, scene.actor, a.opening) - distance(grid, scene.actor, b.opening))[0]?.opening;
+  return paths.sort((a, b) => a.length - b.length || distance(grid, scene.actor, a.opening) - distance(grid, scene.actor, b.opening))
+    .map(path => ({ ...path, cursorDistance: distance(grid, scene.actor, path.opening) }));
+}
+
+function releaseOpening(grid: Grid, scene: Scene, visited: readonly number[]): number | undefined {
+  return releaseOpeningOptions(grid, scene, visited)[0]?.opening;
 }
 
 function shelterChoice(scene: Scene, memory: Memory): Choice | null {
@@ -536,7 +544,46 @@ function routeMotive(scene: Scene, memory: Memory, choice: Choice) {
   }
 }
 
-function explainRouteStep(observation: NativeObservation, scene: Scene, memory: Memory, choice: Choice) {
+/** Diagnostic snapshot only; all inputs are public scene measurements or the
+ * retained role/plan values consulted by the selectors above. */
+function routeChoiceFacts(scene: Scene, memory: Memory, choice: Choice, roles: RouteInterventionWitness,
+  prefixIndex = 0, totalPrefixSteps = 1, actorBefore = scene.actor): RouteChoiceFacts {
+  const { grid } = memory, route = shortCorridor(grid, scene, memory.visited);
+  const candidateRivals = scene.rivals.filter(rival => !scene.walls.includes(rival.cell))
+    .map(rival => ({ id: rival.id, pathIndex: route.findIndex(cell => cell === rival.cell || cell === rival.cue) }))
+    .filter(candidate => candidate.pathIndex > 0 && candidate.pathIndex <= Math.max(2, Math.ceil(route.length / 2))
+      && !memory.caged.includes(candidate.id)).sort((a, b) => a.pathIndex - b.pathIndex);
+  const candidateMoves = neighbors(grid, scene.actor).filter(({ cell }) => cell !== scene.cue && cell !== scene.carrier)
+    .map(({ cell }) => ({ cell, exitDistance: distance(grid, cell, scene.exit) })).sort((a, b) => a.exitDistance - b.exitDistance);
+  const forecast = choice.kind === 'meet' ? forecastCarrier(grid, scene) : [];
+  const turn = forecast.indexOf(choice.target);
+  return { grid: { width: grid.width, height: grid.height, pitch: grid.pitch, bounds: [...grid.bounds] },
+    colors: { actor: roles.actor, carrier: roles.carrier, wall: roles.wall }, before: structuredClone(scene),
+    selected: { kind: choice.kind, target: choice.target, actor: choice.actor, carrier: choice.carrier,
+      toggle: choice.toggle, action: choice.action, rival: choice.rival ? { ...choice.rival } : null,
+      basis: choice.basis ? { ...choice.basis } : null },
+    source: { route, routeWeights: { ...corridorWeights }, retainedInterception: !!choice.rival && memory.intercept === choice.rival.id,
+      candidateRivals, targetDistance: distance(grid, actorBefore, choice.target),
+      firstWallDistance: (() => { const wall = route.find((at, index) => index > 0 && scene.walls.includes(at));
+        return wall === undefined ? null : distance(grid, actorBefore, wall); })(), interventionAction: localCommand,
+      rivalDistance: choice.rival ? distance(grid, actorBefore, choice.rival.cell) : null,
+      rivalCueDistance: choice.rival?.cue == null ? null : distance(grid, actorBefore, choice.rival.cue),
+      candidateMoves, releaseOptions: choice.kind === 'prepare' ? releaseOpeningOptions(grid, scene, memory.visited) : [],
+      forecast, meetingTurn: turn > 0 ? turn : null, shelter: memory.shelter ? { ...memory.shelter } : null,
+      retainedShield: memory.shield?.cell === choice.target, priorRouteVerified: roles.routeVerified === true,
+      prefixIndex, totalPrefixSteps, actorBefore, previousMatched: memory.lastMatched ?? null } };
+}
+
+function routeObservation(before: NativeObservation, after: NativeObservation, scene: Scene, memory: Memory,
+  choice: Choice, roles: RouteInterventionWitness, next: Scene | null, matched: boolean | null,
+  completedLevel: number | null = null, visibleArrival = false): RouteObservationFacts {
+  return { schema: 'sic.route-intervention-return.v1', beforeRef: before.observation_ref, afterRef: after.observation_ref,
+    choice: routeChoiceFacts(scene, memory, choice, roles), next: next ? structuredClone(next) : null,
+    matched, completedLevel, visibleArrival };
+}
+
+function explainRouteStep(observation: NativeObservation, scene: Scene, memory: Memory, choice: Choice,
+  roles: RouteInterventionWitness, evidence: readonly string[], index: number, total: number, actorBefore: number) {
   const why = routeMotive(scene, memory, choice);
   const { grid } = memory;
   const marked = choice.carrier === null ? 'Check where the piece headed for the outline goes.' : choice.carrier === scene.carrier
@@ -556,7 +603,8 @@ function explainRouteStep(observation: NativeObservation, scene: Scene, memory: 
       ? 'The latest marker points through the new opening.' : 'The latest board places the cursor on the contained rival’s square.' }
     : undefined;
   const collision = !choice.toggle && choice.kind === 'contain' && choice.rival ? choice.rival : undefined;
-  return { why, expected, ...(reasonChanged ? { revision: reasonChanged } : {}),
+  const sourceChoice = observedRouteChoiceRationale(routeChoiceFacts(scene, memory, choice, roles, index, total, actorBefore), evidence);
+  return { why, expected, ...(sourceChoice ? { choice: sourceChoice } : {}), ...(reasonChanged ? { revision: reasonChanged } : {}),
     ...(collision ? { retainDecisionBoard: true, boardFocus: [
       ...(scene.cue === null ? [] : [{ label: 'Next-position mark for the piece headed to the outline', box: cellBox(grid, scene.cue) }]),
       { label: 'Rival considered for interception', box: cellBox(grid, collision.cell) },
@@ -693,7 +741,8 @@ export function createSicObservedRouteIntervention(): NativeFamily<Proposal> & {
         ...(route ? { route } : {}),
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         steps: (route ?? [choice]).map((leg, index) => ({ action: actions[index]!, expected_after: { cursor: leg.actor, markedBody: leg.carrier },
-          resolutionExplanation: { ...explainRouteStep(observation, scene, memory, leg), evidence } })),
+          resolutionExplanation: { ...explainRouteStep(observation, scene, memory, leg, roles!, evidence, index, actions.length,
+            index > 0 && route ? route[index - 1]!.actor : scene.actor), evidence } })),
         sicSituationCard: { strategy, mode: choice.toggle ? 'exploration' : 'solving', need: 'Bring the autonomous body to its matching outline',
           situation: reason, evidence, agenda: [], controlledPiece: cellBox(grid, scene.actor), addressedRegion: cellBox(grid, choice.target),
           markedBody: cellBox(grid, scene.carrier), marker: scene.cue === null ? null : cellBox(grid, scene.cue),
@@ -728,6 +777,8 @@ export function createSicObservedRouteIntervention(): NativeFamily<Proposal> & {
       return { matched, seal_prefix: last || matched !== true || !retained, reason: matched === null ? 'intervention_covered_by_mobile'
         : !retained ? 'opening_preparation_premise_changed'
         : matched ? 'projected_route_effect_observed' : 'projected_route_effect_differs',
+        ...(roles && prior ? { resolutionObservation: routeObservation(before, after, step.scene, step.memory,
+          step.choice, roles, scene, matched) } : {}),
         observed: scene ? observedRouteReturn(step.scene, scene, step.choice, step.memory.grid, matched)
           + (!retained ? ' The next step needs a new check because the situation has changed.' : '')
           : 'SIC could not verify the pieces and their route on the returned board.' };
@@ -739,10 +790,12 @@ export function createSicObservedRouteIntervention(): NativeFamily<Proposal> & {
       const choice = proposal.route?.[index] ?? proposal.choice, step = { ...proposal, memory, scene, choice };
       if (roles && after.levels_completed > before.levels_completed) {
         const proof = routeCompletion(scene, memory.grid, roles, first, frames);
+        const resolutionObservation = routeObservation(before, after, scene, memory, choice, roles, null, true,
+          before.level_epoch, Boolean(proof?.resolutionCompletion));
         roles = { ...roles, epoch: after.level_epoch, score: after.levels_completed,
           refs: [...memory.refs.slice(-5), after.observation_ref], routeVerified: roles.routeVerified || memory.opening !== undefined,
           rivalCount: Math.max(memory.rivalCount ?? 0, scene.rivals.length) };
-        return { events: [], ...proof };
+        return { events: [], ...proof, resolutionObservation };
       }
       if (!roles || before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
       const overlapping = Boolean(memory.shelter);
@@ -751,9 +804,10 @@ export function createSicObservedRouteIntervention(): NativeFamily<Proposal> & {
       if (!next) {
         if (memory.shelter || choice.kind === 'meet' || choice.kind === 'hold') state = { ...memory, shelter: null };
         if (memory.approach) state = { ...memory, approach: null };
-        return { events: [] };
+        return { events: [], resolutionObservation: routeObservation(before, after, scene, memory, choice, roles, null, false) };
       }
       const verified = verifyIntervention(step, next, second, roles.wall);
+      const resolutionObservation = routeObservation(before, after, scene, memory, choice, roles, next, verified);
       const followedRival = choice.kind === 'contain' ? choice.rival : null;
       const caged = choice.toggle && followedRival && verified !== false;
       const cells = verified === false && choice.toggle ? project(second, memory.grid, roles, scene, overlapping) ?? next : next;
@@ -777,7 +831,7 @@ export function createSicObservedRouteIntervention(): NativeFamily<Proposal> & {
       if (choice.toggle && verified !== false) {
         const observed = observedRouteReturn(scene, next, choice, memory.grid, verified);
         const witness = interventionWitness(scene, next, choice, memory.grid, second, frames);
-        return { events: [], reviewEvidence: observed, ...(witness ? { resolutionAnimation: witness } : {}),
+        return { events: [], resolutionObservation, reviewEvidence: observed, ...(witness ? { resolutionAnimation: witness } : {}),
           ...(verified === null ? { resolutionFinding: { verdict: 'undecided' as const, observed } } : {}) };
       }
       if (choice.kind === 'escort' && !choice.toggle && scene.cue !== null) {
@@ -788,7 +842,7 @@ export function createSicObservedRouteIntervention(): NativeFamily<Proposal> & {
         if (next.carrier !== scene.cue && next.carrier !== scene.carrier)
           focus.push({ label: 'Marked piece’s observed arrival', box: cellBox(grid, next.carrier) });
         const witness = observedTrackedRegions(frames, second, focus);
-        return { events: [], reviewEvidence: observedRouteReturn(scene, next, choice, grid, verified),
+        return { events: [], resolutionObservation, reviewEvidence: observedRouteReturn(scene, next, choice, grid, verified),
           ...(witness ? { resolutionAnimation: witness } : {}) };
       }
       if (!choice.toggle && (choice.kind === 'contain' || choice.kind === 'open')) {
@@ -798,10 +852,10 @@ export function createSicObservedRouteIntervention(): NativeFamily<Proposal> & {
           { label: choice.kind === 'open' ? 'Wall targeted by the approach' : 'Proposed interception square', box: cellBox(grid, choice.target) },
           ...(rival && rival.cell !== choice.target ? [{ label: 'Observed rival position', box: cellBox(grid, rival.cell) }] : [])];
         const witness = observedTrackedRegions(frames, second, focus);
-        return { events: [], reviewEvidence: observedRouteReturn(scene, next, choice, grid, verified),
+        return { events: [], resolutionObservation, reviewEvidence: observedRouteReturn(scene, next, choice, grid, verified),
           ...(witness ? { resolutionAnimation: witness } : {}) };
       }
-      return { events: [] };
+      return { events: [], resolutionObservation };
     },
     state: () => ({ state, roles }),
     restore(value: NativeRecord) {

@@ -1,0 +1,2181 @@
+{
+  "schema": "sic.sampled-editorial-reading.v1",
+  "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+  "campaignRunId": "48395000648",
+  "reviewKind": "sampled before/after text and retained-fact review",
+  "scope": {
+    "games": 26,
+    "operationsRead": 76,
+    "actionsRead": 74,
+    "recoveriesRead": 2,
+    "admissionChanges": 0,
+    "fullLevelReviews": 0,
+    "rawFrameReviews": 0
+  },
+  "limitations": [
+    "This is a partial editorial reading, not a complete review of these games.",
+    "The first/last/longest-reason samples and both selected recoveries were read with all three composed fields, previous fields and retained facts.",
+    "Fidelity judgments are provisional: complete producer branches, causal variations, raw frames and whole level chains were not revalidated.",
+    "The fifth subscore is the existing mechanical decisive-moment coverage, distinct from replay coverage, field admission and editorial quality.",
+    "Missing composed fields retain their inherited orange display; this review authorizes no white field."
+  ],
+  "sourceArtifacts": {
+    "corpusGzipSha256": "b05e39f19eb7a54da72854eccf97cd2a6849ccf308488a2dc4f0858817c99d58",
+    "legacyGzipSha256": "c517ad71e971772ef433fe8a07c06423db58d338b56e8799e4b483335e14d607"
+  },
+  "games": [
+    {
+      "code": "CN04",
+      "scores": [
+        2,
+        3,
+        1.5,
+        2.5
+      ],
+      "reviewedSamples": [
+        "CN04:L1:action:1",
+        "CN04:L6:action:240",
+        "CN04:L2:action:31"
+      ],
+      "reason": "A1 names the input-order tie-break but omits the connectors that motivate identifying the responsive piece. A31 repeats 'unmeasured direction requires the measurement'. A240 compresses matching, separation and route length into one repeated-and sentence without naming the moving piece or its destination.",
+      "fidelity": "The sampled facts retain unknown commands, measured motions, five piece poses and a one-command separated route. The dynamic reasons broadly reflect those facts, but A31 omits the old uncertainty about direct control and the final result drops the eight connector pairs. No full motion reconstruction was performed.",
+      "continuity": "The references to the preceding return make A240 chronological, but all three sampled Check fields are absent. A1's pixel count and A240's completion do not explain the acquired translation, separated pieces or resulting connector fit.",
+      "evidence": "Native references and hashes locate the sampled decisions. The source facts have pose and motion data, but the dynamic prose removes the visual piece descriptions and measured connector arrangements that would make the proof useful at a glance.",
+      "why": "The sampled reasons preserve input order, geometric fit and route length while leaving piece identification and the particular connector pairs unresolved.",
+      "check": "All three sampled composed Check fields are absent; the inherited text specifies position, orientation, stopping point and unchanged pieces.",
+      "observed": "A1 is only 144 changed pixels. A31 gives a translated pattern but omits its white matching shape and uncertain control. A240 is completion without the eight pairs and separated solids.",
+      "questions": [
+        "Which piece responds to Up, and which connectors must it pair with?",
+        "Which returned piece positions and eight connector pairs confirm the final fit?"
+      ],
+      "sampleSha256": "37dae8d976c512860aee5d9f4e6951fea710cc4e3eb882352072a0c34a1bd4a3",
+      "operations": 240,
+      "decisiveCoverage": {
+        "numerator": 0,
+        "denominator": 22,
+        "score": 0,
+        "scope": "Presence of composed reason, expectation and result plus retained source facts and prior evidence at mechanically identified moments; not semantic qualification."
+      },
+      "score": 1.8,
+      "readTextSnapshots": [
+        {
+          "id": "CN04:L1:action:1",
+          "kind": "action",
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:76e9c99bc22f6b77",
+          "composed": {
+            "reason": "Up ranks first among 5 unmeasured commands so check whether the visible piece may move with Up.",
+            "expectation": null,
+            "result": "144 pixels changed."
+          },
+          "previous": {
+            "reason": "Up is next in the test order (Up, Down, Left, Right, Space). To plan a fit between the connectors, SIC first needs to see which piece responds.",
+            "expectation": "Compare each piece’s position and orientation after the command.",
+            "result": "The piece with its top-left corner at row 4, column 4 moved 1 cell up. The other tracked pieces kept their positions and orientations."
+          },
+          "factsCanonicalSha256": "1eafd63e3371a12cf6b0ad8a155a8eadfa3a6561be3509ad72a5bb82d99101cb"
+        },
+        {
+          "id": "CN04:L6:action:240",
+          "kind": "action",
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:240:frame:338efe487995dbe8",
+          "composed": {
+            "reason": "The return of action 239 supported the prediction. The projected connections match the pairs and the shortest route prevents the overlap of the pieces and the route requires 1 remaining move.",
+            "expectation": null,
+            "result": "SIC completed level 6."
+          },
+          "previous": {
+            "reason": "The projected fit pairs this piece at row 10, column 5 and row 15, column 6. The moving piece's top-left corner needs to reach row 10, column 5 on the grid. The shortest route found with the solid parts separated has 1 move left, including this one.",
+            "expectation": "Check that the top-left corner of the piece moves from row 10, column 4 to row 10, column 5 on the grid while the other pieces stay in place.",
+            "result": "The winning animation shows the predicted piece positions. The connectors measured earlier form 8 pairs in this arrangement, with the solid parts separate. The game recorded another completed level."
+          },
+          "factsCanonicalSha256": "0559de543e4a4776316489a013f8cdac32facbbfdd1a41e756cac3a25a4fe116"
+        },
+        {
+          "id": "CN04:L2:action:31",
+          "kind": "action",
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:31:frame:e742736fb51a0840",
+          "composed": {
+            "reason": "The unmeasured direction requires the measurement so check whether the selected command moves the matching piece. The selected command ranks first among 4 unmeasured directions with the order of the input.",
+            "expectation": null,
+            "result": "A pattern moved from pixel (12, 39) to pixel (12, 36)."
+          },
+          "previous": {
+            "reason": "The test order puts Up first among the untried directions. SIC tests which matching piece, if any, moves and where it comes to rest.",
+            "expectation": "Compare the matching pieces before and after the command to identify the one that moved and its stopping point.",
+            "result": "A matching white shape appears 3 pixels up from its previous position. Whether this command directly controls the shape remains open."
+          },
+          "factsCanonicalSha256": "985b4f593c76daaf918b9a6f758425cdaa05bf9c8df14d4524b71926cb4ff7e8"
+        }
+      ]
+    },
+    {
+      "code": "CONN",
+      "scores": [
+        3,
+        3.5,
+        2.5,
+        3
+      ],
+      "reviewedSamples": [
+        "CONN:L1:action:1",
+        "CONN:L6:action:66",
+        "CONN:L2:action:30"
+      ],
+      "reason": "A1/A30 identify the dark-gray target, unknown effect and size tie-break in readable English, although both repeat the same sizeable comparison. A66 says that a four-piece line needs one cell but omits the matching color and the drop into column six.",
+      "fidelity": "The click comparisons match the retained target areas, untested alternatives and observation scope. A66 corresponds to the line, cell and completion facts. This sample does not establish the intermediate learned control effects or every board state.",
+      "continuity": "The first-click hypotheses and unchanged returns connect well at A1/A30. The final A66 lacks its composed Check and reports only completion, so the line-filling step and physical winning arrangement remain available only in the older text.",
+      "evidence": "The first-click evidence gives a colored shape, size and selected point together with unchanged input/board observations. The final four-piece line is less well anchored in the dynamic prose. Only these three sampled native records were read.",
+      "why": "Two test reasons explain both the choice and tie-break; the terminal line reason needs the piece color and drop mechanism.",
+      "check": "A1/A30 ask about local versus remote change, animation and commands. A66 has no composed Check.",
+      "observed": "A1/A30 preserve the unchanged selected shape, board, frame and controls. A66 drops the matching line visible in the winning animation.",
+      "questions": [
+        "Which color and falling piece complete the line in column six?",
+        "What winning-frame observation establishes four matching pieces before the next level?"
+      ],
+      "sampleSha256": "997ea58e9851d37002151f5e79c24a0c225ef58aee27ed192f67ca64715ca6cf",
+      "operations": 66,
+      "decisiveCoverage": {
+        "numerator": 10,
+        "denominator": 20,
+        "score": 2.5,
+        "scope": "Presence of composed reason, expectation and result plus retained source facts and prior evidence at mechanically identified moments; not semantic qualification."
+      },
+      "score": 2.9,
+      "readTextSnapshots": [
+        {
+          "id": "CONN:L1:action:1",
+          "kind": "action",
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:8582db3762417036",
+          "composed": {
+            "reason": "The effect of Click at the dark gray shape at pixel (32, 62) is unknown in this arrangement. Click at pixel (32, 62) and Click at pixel (9, 16) have no recorded test in this comparison. The larger dark gray shape at pixel (32, 62) ranks before the gray shape at pixel (9, 16) because 254 pixels exceed 17 pixels. This comparison has 29 other inputs to test.",
+            "expectation": "Check whether the dark gray shape at pixel (32, 62) changes or a different region changes. Compare the animation with the settled board. Check whether the available commands change.",
+            "result": "The selected dark gray shape at pixel (32, 62) stayed unchanged in the settled board. The settled board stayed unchanged after Click at pixel (32, 62). The board stayed unchanged in 1 observed frame. Both available commands stayed unchanged. This test did not show a visible response in this arrangement. 29 other inputs have no recorded test in this arrangement."
+          },
+          "previous": {
+            "reason": "A click on the dark gray shape at row 62, column 32 tests whether that spot responds on its own or affects another part of the board. This comparison has no recorded tests of Click at row 62, column 32 or Click at row 16, column 9. The test order puts the larger visible shape first (254 versus 17 pixels). There are 29 other inputs to test on this board.",
+            "expectation": "Compare the clicked area with the rest of the board. Check for a local change, a change elsewhere, or a change in available commands.",
+            "result": "After the click at row 62, column 32 in this arrangement, the final board and available inputs matched those before the test."
+          },
+          "factsCanonicalSha256": "d989a763cf9b7834e7d48f376ea26132336923a255e83be1fcafc12367dc858b"
+        },
+        {
+          "id": "CONN:L6:action:66",
+          "kind": "action",
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:66:frame:f97525ac50dd7fa4",
+          "composed": {
+            "reason": "The line of 4 pieces needs 1 piece at row 3, column 6.",
+            "expectation": null,
+            "result": "SIC completed level 6."
+          },
+          "previous": {
+            "reason": "The drop in column 6 fills the remaining cell in a line of 4 pieces of the same color.",
+            "expectation": "Check whether the new piece fills that cell and completes the line before the game advances.",
+            "result": "The winning animation shows the new piece complete a line of at least 4 matching pieces. The game recorded another completed level."
+          },
+          "factsCanonicalSha256": "7963cdabba05dc98d1d8aad83f0656772040e4829354d4a0e00fed897d95314e"
+        },
+        {
+          "id": "CONN:L2:action:30",
+          "kind": "action",
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:30:frame:117e089131dd22fb",
+          "composed": {
+            "reason": "The effect of Click at the dark gray shape at pixel (32, 62) is unknown in this arrangement. Click at pixel (32, 62) and Click at pixel (15, 30) have no recorded test in this comparison. The larger dark gray shape at pixel (32, 62) ranks before the gray shape at pixel (15, 30) because 266 pixels exceed 41 pixels. This comparison has 29 other inputs to test.",
+            "expectation": "Check whether the dark gray shape at pixel (32, 62) changes or a different region changes. Compare the animation with the settled board. Check whether the available commands change.",
+            "result": "The selected dark gray shape at pixel (32, 62) stayed unchanged in the settled board. The settled board stayed unchanged after Click at pixel (32, 62). The board stayed unchanged in 1 observed frame. Both available commands stayed unchanged. This test did not show a visible response in this arrangement. 29 other inputs have no recorded test in this arrangement."
+          },
+          "previous": {
+            "reason": "A click on the dark gray shape at row 62, column 32 tests whether that spot responds on its own or affects another part of the board. This comparison has no recorded tests of Click at row 62, column 32 or Click at row 30, column 15. The test order puts the larger visible shape first (266 versus 41 pixels). There are 29 other inputs to test on this board.",
+            "expectation": "Compare the clicked area with the rest of the board. Check for a local change, a change elsewhere, or a change in available commands.",
+            "result": "After the click at row 62, column 32 in this arrangement, the final board and available inputs matched those before the test."
+          },
+          "factsCanonicalSha256": "3b917a1eea0e64db9ea30ba50e541a2bfc595074665293c5522a1494aaf3de82"
+        }
+      ]
+    },
+    {
+      "code": "DAME",
+      "scores": [
+        2.5,
+        3,
+        2,
+        2.5
+      ],
+      "reviewedSamples": [
+        "DAME:L1:action:1",
+        "DAME:L6:action:65"
+      ],
+      "reason": "A1 states the first-untried selection and the possible landing discovery, but the board piece remains identified only by a grid coordinate. A65 explains removal to preserve the blue survivor, while 'ranks first ... with the count of the commands' obscures the shortest-command criterion and omits the arrival square.",
+      "fidelity": "A1's five pending selections and A65's one surviving blue piece, capture victim and command-count route are present in the retained facts. The text preserves a model prediction; this two-boundary reading does not verify every capture rule.",
+      "continuity": "The discovery and finishing purpose can be recognized, but both Check fields are absent. The pixel-count first return fails to name the two revealed landings; completion fails to say that the planned landing leaves every survivor in the goal color.",
+      "evidence": "Source references locate selection and capture decisions, with victim/landing/goal facts available. The dynamic result does not identify the landing highlights or final survivor, so the reader must reconstruct those from the proof.",
+      "why": "The two reasons distinguish exploratory selection from planned color-preserving capture, with awkward route ranking and insufficient visual landmarks.",
+      "check": "Neither sampled Check is composed; highlighted landings and final arrival/color comparison exist only in the inherited fields.",
+      "observed": "A1 gives 97 changed pixels and supported prediction, dropping the two landings. A65 gives official completion without the physical surviving-piece result.",
+      "questions": [
+        "Which highlighted landing was revealed, and which selected piece should I follow?",
+        "Where did the final capture land, and which survivor proves the blue-color goal?"
+      ],
+      "sampleSha256": "f55915799a05158f0020806485386350139a3a7c8f47dfde3513906af6780a76",
+      "operations": 65,
+      "decisiveCoverage": {
+        "numerator": 0,
+        "denominator": 22,
+        "score": 0,
+        "scope": "Presence of composed reason, expectation and result plus retained source facts and prior evidence at mechanically identified moments; not semantic qualification."
+      },
+      "score": 2.0,
+      "readTextSnapshots": [
+        {
+          "id": "DAME:L1:action:1",
+          "kind": "action",
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:1f154e9b119b149c",
+          "composed": {
+            "reason": "The piece at row 1, column 3 ranks first among 5 untested pieces with the fixed scan so check whether the selection may reveal the available landings.",
+            "expectation": null,
+            "result": "97 pixels changed. The return supported the prediction after Click."
+          },
+          "previous": {
+            "reason": "The effects of selecting the piece at board position (31, 19) are still unknown in this arrangement. It is the first untested selection in the current scan order.",
+            "expectation": "Look for highlighted landings while the pieces stay in their current positions.",
+            "result": "The click exposed 2 landings. The pieces stayed in place."
+          },
+          "factsCanonicalSha256": "24cf4004d9d4e3bf9b34318d3a551346ab9f0e41c2a6f5f65a97c1fcada5f444"
+        },
+        {
+          "id": "DAME:L6:action:65",
+          "kind": "action",
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:65:frame:d075a7d9ac0446df",
+          "composed": {
+            "reason": "The model projects 1 remaining piece to match the blue required color so the modeled capture removes the piece at row 3, column 5 to preserve the blue color of the remaining pieces. The selected route ranks first among the searched routes with the count of the commands.",
+            "expectation": null,
+            "result": "SIC completed level 6."
+          },
+          "previous": {
+            "reason": "This capture should remove the piece at board position (42, 30) and keep the selected piece’s color. Every remaining piece should then match the goal.",
+            "expectation": "Check the arrival at board position (35, 37) and compare all remaining pieces with the displayed color.",
+            "result": "The winning animation shows the planned landing and every remaining piece matching the displayed goal color. The game recorded another completed level."
+          },
+          "factsCanonicalSha256": "a6dc0f37b770b4d6b5bac353c1f84134b10996cce4021c51d163c20d7ab4c26b"
+        }
+      ]
+    },
+    {
+      "code": "DNOI",
+      "scores": [
+        1.5,
+        2.5,
+        1.5,
+        2.5
+      ],
+      "reviewedSamples": [
+        "DNOI:L1:action:1",
+        "DNOI:L6:action:59",
+        "DNOI:L3:action:12"
+      ],
+      "reason": "All three reasons contain grammatical gaps ('models agree the ... color', 'color differs the ... color'). Model/support counts replace the visible selected cell and corresponding source pattern. A12 adds the important independent unchanged source but leaves the reader to locate it.",
+      "fidelity": "The retained facts support the model consensus, source-support counts, known versus unknown rewrite and independent unchanged source. The prose does not name the concrete source/target positions, and the generic results omit changes outside the pattern. Fidelity is assessed only against these sampled facts, not every candidate model.",
+      "continuity": "A12 cites action 11 and preservation of the unedited source, and A59 distinguishes earlier independent returns. All three Check fields are absent and no sampled result describes the predicted cell recoloring, preventing an easy hypothesis-to-result chain.",
+      "evidence": "The facts preserve selected points, colored corresponding cells and prior rewrite references. Those details are useful in the archive but absent from the sentences; model counts alone do not show which correspondence the reader should inspect.",
+      "why": "Consensus, tie-break and independent-source logic are present, but grammar and missing visual source/target anchors make the explanation harder than its inherited counterpart.",
+      "check": "All three sampled Check fields are absent despite explicit old expected colors and unchanged-pattern conditions.",
+      "observed": "A1/A12 use pixel counts and supported predictions; A59 reports completion. None states the returned target color, unchanged pattern or outside-pattern change.",
+      "questions": [
+        "Which source cell or pattern makes the selected yellow/blue cell wrong?",
+        "Which observed recoloring confirmed the local rewrite without contaminating the next source?"
+      ],
+      "sampleSha256": "88f18df5df4f05e7d5b1c2ca76c6197c90dd2f5b309c5c412e61d7e915658e55",
+      "operations": 59,
+      "decisiveCoverage": {
+        "numerator": 0,
+        "denominator": 19,
+        "score": 0,
+        "scope": "Presence of composed reason, expectation and result plus retained source facts and prior evidence at mechanically identified moments; not semantic qualification."
+      },
+      "score": 1.6,
+      "readTextSnapshots": [
+        {
+          "id": "DNOI:L1:action:1",
+          "kind": "action",
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:fe8185baa681f8b6",
+          "composed": {
+            "reason": "5 retained models agree the red color at the selected cell. The yellow color differs the red color. 1 corresponding cell shows the red color. 2 eligible repairs have the equal support. The column-then-row order ranks the selected repair first among 2 eligible repairs. Check whether the click restores the correspondence in place.",
+            "expectation": null,
+            "result": "28 pixels changed. The return supported the prediction after Click."
+          },
+          "previous": {
+            "reason": "The supported patterns agree that the cell at (23, 3) should be red. The corresponding cell at (35, 3) has that color. This click tests whether the cell can change in place.",
+            "expectation": "Check that the cell changes from yellow to red and the rest of the pattern stays unchanged.",
+            "result": "The selected cell at (23, 3) turned red as predicted. The rest of the pattern stayed unchanged. The area outside the pattern also changed."
+          },
+          "factsCanonicalSha256": "199e459a4d9f4547d1b8e321113bc3a48af5b1465e846eb2235262841ea5130a"
+        },
+        {
+          "id": "DNOI:L6:action:59",
+          "kind": "action",
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:59:frame:3d40b932222148b6",
+          "composed": {
+            "reason": "5 retained models agree the cyan color at the selected cell. The blue color differs the cyan color. 1 corresponding cell shows the cyan color. 4 independent returns supported the local cell rewrite.",
+            "expectation": null,
+            "result": "SIC completed level 6."
+          },
+          "previous": {
+            "reason": "The supported patterns agree that the cell at (44, 22) should be cyan. The corresponding cell at (36, 14) has that color. An earlier click showed that a cell could change in place.",
+            "expectation": "Check that the cell changes from blue to cyan and the rest of the pattern stays unchanged.",
+            "result": "The selected cell changed to the value predicted by the pattern. The other cells in the field stayed unchanged. The game recorded another completed level."
+          },
+          "factsCanonicalSha256": "745ad1ae8c506d576fa00803e9aeb3fa70972c22451a5f725862ada7b956c7d7"
+        },
+        {
+          "id": "DNOI:L3:action:12",
+          "kind": "action",
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:12:frame:9147f0cfa4a74be2",
+          "composed": {
+            "reason": "The return of action 11 supported the prediction. 4 retained models agree the orange color at the selected cell. The yellow color differs the orange color. 15 corresponding cells show the orange color. 2 eligible repairs have the equal support. The column-then-row order ranks the selected repair first among 2 eligible repairs. Check whether the click restores the correspondence in place. The next prediction uses the unchanged source without the edited cell.",
+            "expectation": null,
+            "result": "12 pixels changed. The return supported the prediction after Click."
+          },
+          "previous": {
+            "reason": "The supported patterns agree that the cell at (44, 22) should be orange. The corresponding cells include (8, 10) and (8, 22), which have that color. An earlier click showed that a cell could change in place.",
+            "expectation": "Check that the cell changes from yellow to orange and the rest of the pattern stays unchanged.",
+            "result": "The selected cell at (44, 22) turned orange as predicted. The rest of the pattern stayed unchanged. The area outside the pattern also changed."
+          },
+          "factsCanonicalSha256": "ff528b64e8afa1a71fe785535437c578fcd09649a1889143889d85f9218396a1"
+        }
+      ]
+    },
+    {
+      "code": "EVAS",
+      "scores": [
+        2.5,
+        2.5,
+        1.5,
+        2.5
+      ],
+      "reviewedSamples": [
+        "EVAS:L1:action:1",
+        "EVAS:L6:action:86",
+        "EVAS:L5:action:50"
+      ],
+      "reason": "The reasons expose route comparison, zero visible exposure and revision after a failure. They do not identify the stopping tile or striped exit. A50's 'selected tile at the exposure' is awkward, and A86's 'arrival over 160 frames' does not clearly distinguish cycle period from route timing.",
+      "fidelity": "The sampled facts retain 122 route comparisons, two excluded failed sites and a 160-sample/160-frame measured cycle. A1's wording emphasizes distance while the inherited account identifies minimum exposure among progressing routes; the ranking order and per-tile timing need clearer source-to-phrase validation.",
+      "continuity": "A50 names a revision and A86 uses a measured safe window, but the sampled Checks are all absent. Pixel counts and completion omit the stopping positions and the stripe replacement that would establish each movement and exit.",
+      "evidence": "The archive retains route cells, failed/exposed sites and timing samples. The dynamic prose gives neither the selected destination nor the observed striped-piece movement, making the detailed evidence essential for basic comprehension.",
+      "why": "Exposure and timing principles are recognizable; destination, ranking priority and the exact safe arrival window remain unclear.",
+      "check": "No sampled Check states the expected stop or striped exit while lighting changes.",
+      "observed": "A1/A50 report changed pixels and support; A86 reports completion instead of the piece's horizontal stripes replacing the vertical exit stripes.",
+      "questions": [
+        "Which stopping tile is safest, and is exposure ranked before distance?",
+        "When will each route tile be clear within the 160-frame cycle, and where did the piece actually stop?"
+      ],
+      "sampleSha256": "4e317d6e7b19c21e1a487530a6a9be5d49403b88fee43d83acc3ec92cadfd9f3",
+      "operations": 86,
+      "decisiveCoverage": {
+        "numerator": 0,
+        "denominator": 21,
+        "score": 0,
+        "scope": "Presence of composed reason, expectation and result plus retained source facts and prior evidence at mechanically identified moments; not semantic qualification."
+      },
+      "score": 1.8,
+      "readTextSnapshots": [
+        {
+          "id": "EVAS:L1:action:1",
+          "kind": "action",
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:ceac639fe38e32de",
+          "composed": {
+            "reason": "The selected destination reduces the distance of the exit and the selected route minimizes the distance among 122 compared routes and the selected route has 0 exposed pixels.",
+            "expectation": null,
+            "result": "210 pixels changed. The return supported the prediction after Click."
+          },
+          "previous": {
+            "reason": "The route to this stopping tile has the least visible exposure among the routes found that get closer to the exit. 6 tiles remain from there.",
+            "expectation": "Check whether the controlled piece reaches the stopping tile at row 23, column 35 as the lighting changes.",
+            "result": "The striped piece moved from row 43, column 11 to row 23, column 35."
+          },
+          "factsCanonicalSha256": "07dfbc90c1fcbb42b420567cdeba5e69a79c7395e6aef4b07427be3e26e0440b"
+        },
+        {
+          "id": "EVAS:L6:action:86",
+          "kind": "action",
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:86:frame:72108a6fbe61c9cd",
+          "composed": {
+            "reason": "The crossing uses the safe window because the measured cycle predicts the clear tile during the projected arrival over 160 frames.",
+            "expectation": null,
+            "result": "SIC completed level 6."
+          },
+          "previous": {
+            "reason": "The measured 160-frame pattern predicts that each tile on this route to row 7, column 55 will be clear when the piece reaches it.",
+            "expectation": "Check whether the controlled piece reaches the striped exit at row 7, column 55 as the lighting changes.",
+            "result": "The horizontal stripes of the controlled piece take the place of the vertical exit stripes in the winning animation. The game recorded another completed level."
+          },
+          "factsCanonicalSha256": "5af31d535707b6235f0a913716610e382894cb8e299f5f0112c0c2cf15018685"
+        },
+        {
+          "id": "EVAS:L5:action:50",
+          "kind": "action",
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:50:frame:bdfc0f9eb1e189a2",
+          "composed": {
+            "reason": "The selected route has 0 exposed pixels and the earlier observation does not include the selected tile at the exposure and the search excludes 2 failed sites. The search ranks the selected tile first by the distance of the failed site and the length of the route. The earlier interruption revised the selected site.",
+            "expectation": null,
+            "result": "381 pixels changed. The return supported the prediction after Click."
+          },
+          "previous": {
+            "reason": "The route to this tile is unlit in the current view and the tile has not been exposed during the earlier observations.",
+            "expectation": "Check whether the controlled piece reaches the stopping tile at row 39, column 23 as the lighting changes.",
+            "result": "The striped piece moved from row 47, column 11 to row 39, column 23."
+          },
+          "factsCanonicalSha256": "2fad914f0eef657ef835a61ee0ccb59ac0c284686042014f2bdb0ec43608d25b"
+        }
+      ]
+    },
+    {
+      "code": "FUIT",
+      "scores": [
+        2,
+        2.5,
+        1.5,
+        2.5
+      ],
+      "reviewedSamples": [
+        "FUIT:L1:action:1",
+        "FUIT:L6:action:190",
+        "FUIT:L6:action:174"
+      ],
+      "reason": "A1 names only a hypothesis and route length. A174 adds a one-cell distance improvement but omits the obstacle pickup in 14 commands. A190 describes no free retreat without locating the three blocking obstacles or the last target; 'remaining piece' and 'remaining sprite' are hard to relate to the expected disappearance.",
+      "fidelity": "The sampled facts support the 17-command route, 12-to-11 distance change, pickup milestone and blocked final retreat. Hypotheses remain conditional, but the explicit alternative target response at A1 and concrete blocker geometry disappear from the dynamic explanation.",
+      "continuity": "A1 reports a contradiction but not the target's actual rightward response or the 12 compatible direction orders. A174/A190 cite earlier supported returns without describing acquired positions. All sampled Check fields are absent, and final completion hides the target's disappearance.",
+      "evidence": "The native facts retain alternative forecasts, target/actor positions, blockers and the pickup milestone. The sentences replace those useful landmarks with generic model or pixel-count descriptions. No complete pursuit sequence was reviewed.",
+      "why": "The reasons preserve planning uncertainty and movement purpose but omit the chosen forecast, concrete obstacle preparation and final capture location.",
+      "check": "All three sampled Check fields are absent, including the alternative response test and final no-moving-target expectation.",
+      "observed": "The dynamic results preserve supported/refuted labels but not actual actor/target positions. A190 is completion without the last target gone from the occupied tile.",
+      "questions": [
+        "Which target response contradicted the initial hypothesis, and why does SIC now favor another direction order?",
+        "Which obstacle will be picked up next, and which final blockers leave the last target no retreat?"
+      ],
+      "sampleSha256": "8e9eb99eeb044a30a39f401cbc8f886984e352641da15ec4ceee39ca27a5d330",
+      "operations": 190,
+      "decisiveCoverage": {
+        "numerator": 0,
+        "denominator": 29,
+        "score": 0,
+        "scope": "Presence of composed reason, expectation and result plus retained source facts and prior evidence at mechanically identified moments; not semantic qualification."
+      },
+      "score": 1.7,
+      "readTextSnapshots": [
+        {
+          "id": "FUIT:L1:action:1",
+          "kind": "action",
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:17c5c4147e162332",
+          "composed": {
+            "reason": "The current hypothesis supports the shortest route. The modeled route may reach the contact over 17 commands.",
+            "expectation": null,
+            "result": "36 pixels changed. The return contradicted the prediction after Down."
+          },
+          "previous": {
+            "reason": "This direction puts the controlled piece at board position (8, 12), where the target’s response can be checked. If the target responds as projected, the shortest route to contact takes 17 moves and reaches it at board position (23, 7).",
+            "expectation": "The route assumes the target will move down to board position (23, 22). The other leading forecasts expect it to move right to board position (28, 17). Check where it appears.",
+            "result": "The controlled piece moved from board position (8, 7) to board position (8, 12). The target moved from board position (23, 17) to board position (28, 17). The route expected the target to move down to board position (23, 22). 12 other direction orders predicted the observed reply. This observation improves their scores. SIC plans again from the observed positions."
+          },
+          "factsCanonicalSha256": "b9e22ac8c281235d719b87f85bf2d2a35c3727497dd46ae43dd6602b01ae6238"
+        },
+        {
+          "id": "FUIT:L6:action:190",
+          "kind": "action",
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:190:frame:152c3ba7e4b76c82",
+          "composed": {
+            "reason": "The return of action 189 supported the prediction. The other sprite lacks the free retreat under the current model. Check whether the contact changes the count of the remaining piece. The modeled route may reach 1 remaining sprite over 1 command.",
+            "expectation": null,
+            "result": "SIC completed level 6."
+          },
+          "previous": {
+            "reason": "The controlled piece can reach board position (33, 7), where the model predicts the target will have no free square to retreat to. Movable obstacles block board position (33, 12) and board position (28, 7) and board position (38, 7).",
+            "expectation": "Check the controlled piece at board position (33, 7). Check the carried obstacle at board position (33, 12). The model predicts no moving targets.",
+            "result": "The winning animation shows the controlled piece on the last tracked target’s tile, with that target gone. The game recorded another completed level."
+          },
+          "factsCanonicalSha256": "d57dec8f9bba15db80a467826d0ff25e0ba05a8dbb803a5fab5fb0315b4e7f04"
+        },
+        {
+          "id": "FUIT:L6:action:174",
+          "kind": "action",
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:174:frame:6471bca06c366877",
+          "composed": {
+            "reason": "The return of action 173 supported the prediction. The measured pattern supports the shortest route. The modeled route may reach 2 remaining sprites over 17 commands. 11 projected cells are less than 12 observed cells. The selected movement prepares the next capture.",
+            "expectation": null,
+            "result": "27 pixels changed. The return supported the prediction after Right."
+          },
+          "previous": {
+            "reason": "The selected route goes through board position (18, 47) while accounting for the targets’ projected positions. The projected distance to the nearest target goes from 12 to 11 squares. In 14 more commands, the plan picks up the movable obstacle at board position (33, 22).",
+            "expectation": "Check the controlled piece at board position (18, 47). The model predicts 2 moving targets at board position (33, 7) and board position (43, 17).",
+            "result": "The controlled piece reached board position (18, 47). The board shows 2 moving targets at board position (33, 7) and board position (43, 17)."
+          },
+          "factsCanonicalSha256": "1e521890185e976e07509ebd38a101928c5d98b809d24d2b0d1fe5182c1b0fd6"
+        }
+      ]
+    },
+    {
+      "code": "GARE",
+      "scores": [
+        0.5,
+        1.5,
+        0.5,
+        2
+      ],
+      "reviewedSamples": [
+        "GARE:L1:action:1",
+        "GARE:L6:action:56"
+      ],
+      "reason": "Both sampled composed Why fields are absent. A newcomer can obtain neither the matching bands that motivate the first movement test nor the final transfer into a matching slot from the composed explanation.",
+      "fidelity": "The two available composed results assert changed pixels and official completion. They do not contradict the recorded outcomes, but omit the support's measured five-pixel shift and the expected arm/load transfer. Source facts are null in both samples, so the model's chosen facts could not be checked from this corpus.",
+      "continuity": "There is no composed chain from the first relative click through the prepared rail route to the final loaded slot. Both sampled Check fields are absent and completion gives no explanation of the last transfer.",
+      "evidence": "Native sample identifiers locate the operations. The inherited text names the parallel bands, moving support, arm and slot, whereas the composed text offers no usable visual landmark beyond a pixel count. Raw board views were not reread.",
+      "why": "Absent at A1 and A56; the useful old motives are the unique band match and filling a matching slot along the prepared route.",
+      "check": "Absent in both samples; the old checks distinguish support motion from a three-cell train move and one load transfer.",
+      "observed": "A1 says only 94 pixels changed. A56 says only level 6 completed; neither explains the observed support or slot change.",
+      "questions": [
+        "Which support moved after the click, and how does its relative click point become reusable?",
+        "Which arm transferred which load into which matching slot on the final train move?"
+      ],
+      "sampleSha256": "7ad2141e015bbc1a3b67c8415013196bb66b6b1b0184ab3f229378784c48601b",
+      "operations": 56,
+      "decisiveCoverage": {
+        "numerator": 0,
+        "denominator": 12,
+        "score": 0,
+        "scope": "Presence of composed reason, expectation and result plus retained source facts and prior evidence at mechanically identified moments; not semantic qualification."
+      },
+      "score": 0.9,
+      "readTextSnapshots": [
+        {
+          "id": "GARE:L1:action:1",
+          "kind": "action",
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:372d5629c8032c12",
+          "composed": {
+            "reason": null,
+            "expectation": null,
+            "result": "94 pixels changed."
+          },
+          "previous": {
+            "reason": "The two parallel bands have a unique match. The point between them gives SIC a specific place to test for movement.",
+            "expectation": "Compare the bands and nearby pieces before and after the click to see what moves.",
+            "result": "The support marked by the bands moved 5 pixels left. Its upper-left corner moved from row 22, column 8 to row 22, column 3. SIC kept the click’s position relative to the support for another test."
+          },
+          "factsCanonicalSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+        },
+        {
+          "id": "GARE:L6:action:56",
+          "kind": "action",
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:56:frame:d8d9bf2c21766144",
+          "composed": {
+            "reason": null,
+            "expectation": null,
+            "result": "SIC completed level 6."
+          },
+          "previous": {
+            "reason": "The arm at row 8, column 8 is expected to move the load from row 7, column 8 to row 9, column 8, filling its matching slot. This continues the prepared route.",
+            "expectation": "Check whether the train moves 3 rail cells to the left, with its rear at row 7, column 3. Look for one load transfer, including at the arm at row 8, column 8.",
+            "result": "The winning animation shows the projected train positions and one newly filled slot. The game recorded another completed level."
+          },
+          "factsCanonicalSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+        }
+      ]
+    },
+    {
+      "code": "GMAP",
+      "scores": [
+        2.5,
+        3,
+        1.5,
+        3
+      ],
+      "reviewedSamples": [
+        "GMAP:L1:action:1",
+        "GMAP:L6:action:69",
+        "GMAP:L6:action:67"
+      ],
+      "reason": "A1/A67 give the useful causal link between a marker color, an unverified connection and an empty slot. The long sentence repeats color and lacks the immediate direction/route length. A69's '1 inferred room agrees' and 'shortest route of the yellow mark' obscure a simple final connection.",
+      "fidelity": "The sampled facts support the marker colors, one possible position, routes and blocked/unconfirmed links. A67's return supports Up, but its composed result omits the acquired orange slot. A1 omits that no position mark verified the landing; A69 loses the same uncertainty in the transition animation.",
+      "continuity": "The why of visiting a prerequisite marker is present, but the actual evidence that allows onward travel is missing. All sampled Check fields are absent, and completion does not distinguish a supported destination hypothesis from an observed landing.",
+      "evidence": "Markers are located by color and pixel coordinates, and the native facts retain chart links, slots and possible rooms. The result prose does not point to the changed slot or explain the absence of a confirming position mark; the raw chart was not independently reconstructed.",
+      "why": "The missing-link-color family expresses its purpose, while A69 needs to say which marked start/destination the final Right should reach.",
+      "check": "All three composed checks are absent; the old checks ask for position confirmation and a color added to a visible slot.",
+      "observed": "A1 and A67 become large pixel counts, with a generic supported label on A67. A69 is completion without the surviving uncertainty about the landing.",
+      "questions": [
+        "Which visible slot gained orange, and what connection does that evidence unlock?",
+        "Does the returned chart confirm the room reached, or does only the level advance support the marker hypothesis?"
+      ],
+      "sampleSha256": "0e15a7d2fcb6892ec7f045679b56b81ebd04d01258d7ca8100da34e78f10bb84",
+      "operations": 69,
+      "decisiveCoverage": {
+        "numerator": 3,
+        "denominator": 18,
+        "score": 0.8,
+        "scope": "Presence of composed reason, expectation and result plus retained source facts and prior evidence at mechanically identified moments; not semantic qualification."
+      },
+      "score": 2.2,
+      "readTextSnapshots": [
+        {
+          "id": "GMAP:L1:action:1",
+          "kind": "action",
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:2bcae799f4729d87",
+          "composed": {
+            "reason": "The color of the cyan mark at pixel (30, 23) matches the unverified connection and the visible slots do not contain the cyan color so the arrival can test the access of the connection.",
+            "expectation": null,
+            "result": "1034 pixels changed."
+          },
+          "previous": {
+            "reason": "Visit the cyan marker before the destination. Its color matches a link and is absent from the visible slots. Right starts the 2-move route to the marker.",
+            "expectation": "Look for a position mark on this step. The planned arrival at the marker should add cyan to a visible slot.",
+            "result": "The change spans most of the room view in both directions. The link predicts the room at row 29, column 30 on the chart. This view has no position mark that verifies where the move ended."
+          },
+          "factsCanonicalSha256": "87431a77855d913306df45fbf4677b71922f8d02aff26149ebbf7afd887bbcef"
+        },
+        {
+          "id": "GMAP:L6:action:69",
+          "kind": "action",
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:69:frame:b3b89cc4f3fe1c2d",
+          "composed": {
+            "reason": "1 inferred room agrees on Right so Right begins the shortest route of the yellow mark at pixel (53, 21).",
+            "expectation": null,
+            "result": "SIC completed level 6."
+          },
+          "previous": {
+            "reason": "Right leads to the yellow marker matching the start on the chart from the room marked at row 21, column 48 on the returned chart.",
+            "expectation": "Check whether this last connection advances the game, and look for a position mark that confirms the landing.",
+            "result": "The chart predicted that Right would reach the marker matching the start from every plausible position. The advance supports the hypothesis that reaching this marker completes the level. The transition animation alternates two views without showing where the move ended. The game recorded another completed level."
+          },
+          "factsCanonicalSha256": "fd5c5de5414d4d4b3534c8c3a348dcaa311c60b705acaa6cc0b10dd1af2fc44a"
+        },
+        {
+          "id": "GMAP:L6:action:67",
+          "kind": "action",
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:67:frame:2d9bf7c54a09cfdf",
+          "composed": {
+            "reason": "The color of the orange mark at pixel (48, 16) matches the unverified connection and the visible slots do not contain the orange color so the arrival can test the access of the connection. Check whether the adjacent rooms may connect the unconfirmed passage.",
+            "expectation": null,
+            "result": "1101 pixels changed. The return supported the prediction after Up."
+          },
+          "previous": {
+            "reason": "Visit the orange marker before the destination. Its color matches a link and is absent from the visible slots. Up starts the one-move route to the marker.",
+            "expectation": "Check whether this direction really leads through the suggested connection.",
+            "result": "A visible slot gained orange, the color predicted from the chosen marker."
+          },
+          "factsCanonicalSha256": "a380b2f8217f9436517674fccac24ff9aa4a9a2bb3eb569461b6be92542f116f"
+        }
+      ]
+    },
+    {
+      "code": "GRIL",
+      "scores": [
+        2,
+        3,
+        2,
+        3
+      ],
+      "reviewedSamples": [
+        "GRIL:L1:action:1",
+        "GRIL:L6:action:40",
+        "GRIL:L6:action:74"
+      ],
+      "reason": "A40 explains reusing a marker rule observed in an earlier level and states the current target. It remains dominated by pixels and does not identify the piece visually. The first and final sampled Why fields are absent, hiding elimination of candidate cards and the selected fifth card.",
+      "fidelity": "A40's facts retain the previous-level witness, same indicator form and current command, and its result describes the indicated arrival. It drops the old unchanged-peer check. A1/A74 have null source facts, so the dynamic corpus cannot substantiate the eliminated cards or final selection.",
+      "continuity": "A40 gives a coherent prior observation, new test, expected arrival and measured arrival. The surrounding sampled decisions lose the evidence chain from exposed background through elimination to final card submission.",
+      "evidence": "The indicator and moved piece have precise native references and coordinates, and a past witness is retained. The prose needs a visible piece/marker description before its numeric location; A1/A74 lack useful composed landmarks. No complete level was reread.",
+      "why": "One meaningful witnessed-preview reason is present; the initial exploration and final card choice remain absent.",
+      "check": "A40 checks coverage of the indicated position but omits that matching peers should stay fixed. A1 and A74 have no composed Check.",
+      "observed": "A40 reports the predicted arrival. A1 omits that two cards were ruled out, and A74 omits the fifth card and the visible parts supporting it.",
+      "questions": [
+        "Which exposed background rules out the two other cards after Left?",
+        "Which visible parts justify card 5 at the final submission, and did the matching pieces remain fixed during A40?"
+      ],
+      "sampleSha256": "44dd3b47beaac772c44602763df508b0544f966193940bb0581f9cc50229cdac",
+      "operations": 74,
+      "decisiveCoverage": {
+        "numerator": 1,
+        "denominator": 12,
+        "score": 0.4,
+        "scope": "Presence of composed reason, expectation and result plus retained source facts and prior evidence at mechanically identified moments; not semantic qualification."
+      },
+      "score": 2.1,
+      "readTextSnapshots": [
+        {
+          "id": "GRIL:L1:action:1",
+          "kind": "action",
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:586f549f81987020",
+          "composed": {
+            "reason": null,
+            "expectation": null,
+            "result": "67 pixels changed. The return supported the prediction after Left."
+          },
+          "previous": {
+            "reason": "The background is still unconfirmed, so the 3 visible cards remain possible. This is the first available direction that SIC has yet to try on this view. Changing the view could expose empty space that rules out a card.",
+            "expectation": "Look for the same catalogue and newly exposed background. Compare which cards still fit.",
+            "result": "The visible shape and exposed background ruled out 2 cards. Only card 1 from the left still fits."
+          },
+          "factsCanonicalSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+        },
+        {
+          "id": "GRIL:L6:action:40",
+          "kind": "action",
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:40:frame:8ab49eb888b770eb",
+          "composed": {
+            "reason": "The matching indicator predicted an arrival in an earlier level. The current indicator marks pixel (22, 5). Click at pixel (22, 5) can test the observed rule at the current arrangement.",
+            "expectation": "Check whether the piece at pixel (12, 5) covers pixel (22, 5).",
+            "result": "The tracked piece at pixel (12, 5) moved to pixel (22, 5). It covered the indicated position at pixel (22, 5)."
+          },
+          "previous": {
+            "reason": "The same kind of marker predicted an arrival in an earlier level. This marker points to column 22, row 5. Click at row 5, column 22 produced the earlier arrival and can test whether the marker still works here.",
+            "expectation": "Check whether the piece at column 12, row 5 covers column 22, row 5 while the matching pieces stay in place.",
+            "result": "The predicted piece moved and covered the indicated position at column 22, row 5. The matching pieces kept their positions."
+          },
+          "factsCanonicalSha256": "7903524beced9ee3cb4dc743bceb8d9006e671abfaebfd08c2cc07a083ceaaac"
+        },
+        {
+          "id": "GRIL:L6:action:74",
+          "kind": "action",
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:74:frame:a5450d88c1fbcff0",
+          "composed": {
+            "reason": null,
+            "expectation": null,
+            "result": "SIC completed level 6."
+          },
+          "previous": {
+            "reason": "Only card 5 from the left remains for this shape after comparing the collected views.",
+            "expectation": "Look for a confirmation mark on the card or official level progress.",
+            "result": "The game advanced after the final submission. The board at submission shows card 5 from the left and the visible parts used to identify it. The game recorded another completed level."
+          },
+          "factsCanonicalSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+        }
+      ]
+    },
+    {
+      "code": "HPDL",
+      "scores": [
+        1.5,
+        2.5,
+        1.5,
+        2.5
+      ],
+      "reviewedSamples": [
+        "HPDL:L1:action:1",
+        "HPDL:L6:action:54",
+        "HPDL:L5:action:32"
+      ],
+      "reason": "Each reason repeats the entire coverage/cost calculation through several 'and' clauses. A1 omits receiver 1 and its current capacity. A32 names the eventual light-gray setting but not receiver 6 or the next red setting reached by this click, leaving the immediate action hard to follow.",
+      "fidelity": "Facts support unit/capture/paint totals, sole eligible cost and the final desired receiver settings. The wording does not distinguish the desired light-gray endpoint from the next cyan-to-red click documented by the old expectation and return. This is an omitted intermediate state, not evidence that the endpoint facts are wrong.",
+      "continuity": "The repeated full plan displaces what this particular edit prepares. All sampled composed Check fields are absent. The launch returns completion without explaining that all 18 sequence units became marked and the strip filled.",
+      "evidence": "Native references and the edit current/desired values exist, but the prose omits the receiver number, current control value and intermediate next color. No full receiver or animation reconstruction was performed.",
+      "why": "The modeled global coverage is stated, but each edit needs the particular receiver and next required change before repeating totals.",
+      "check": "All sampled composed checks are absent, including preservation of other controls and the immediate cyan-to-red step toward light gray.",
+      "observed": "A1/A32 reduce capacity/color changes to pixel counts and supported labels. A54 reports completion without the full strip and 18 marked units.",
+      "questions": [
+        "Which receiver is being edited, what value does this single click reach, and how many steps remain to the final light-gray setting?",
+        "Which returned sequence indicators and strip marks demonstrate complete coverage?"
+      ],
+      "sampleSha256": "d45107161b2f264b355f632f5b5ef02d50de8f5efdd6814302330127fcfd597e",
+      "operations": 54,
+      "decisiveCoverage": {
+        "numerator": 0,
+        "denominator": 13,
+        "score": 0,
+        "scope": "Presence of composed reason, expectation and result plus retained source facts and prior evidence at mechanically identified moments; not semantic qualification."
+      },
+      "score": 1.6,
+      "readTextSnapshots": [
+        {
+          "id": "HPDL:L1:action:1",
+          "kind": "action",
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:a736549b36c7d3a0",
+          "composed": {
+            "reason": "The model predicts 2 captures and 0 changes for all 4 pieces and the selected arrangement minimizes the cost among 1 compatible arrangement over 3 commands and the modeled arrangement requires 2 slots at the selected receiver so the command can prepare the modeled arrangement.",
+            "expectation": null,
+            "result": "11 pixels changed. The return supported the prediction after Click."
+          },
+          "previous": {
+            "reason": "The projected arrangement covers all 4 units. It needs receiver 1 to use capacity 2.",
+            "expectation": "The capacity should change from 1 to 2. The sequence and the other settings should stay in place.",
+            "result": "Receiver 1 changed its capacity to 2. The sequence and the other settings stayed in place."
+          },
+          "factsCanonicalSha256": "2c00f412393ee3617203aae67068ffb2121f2f25259f834beff5fcd2ea018c0e"
+        },
+        {
+          "id": "HPDL:L6:action:54",
+          "kind": "action",
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:54:frame:37502c5c132fbec8",
+          "composed": {
+            "reason": "The model predicts 6 captures and 2 changes for all 18 pieces and the selected arrangement minimizes the cost among 1 compatible arrangement over 1 command and the observed setting matches the modeled arrangement so check whether the selected arrangement covers all 18 pieces.",
+            "expectation": null,
+            "result": "SIC completed level 6."
+          },
+          "previous": {
+            "reason": "The model covers all 18 units with 6 captures and 2 color changes using the current settings. Launch tests that prediction.",
+            "expectation": "Watch whether the sequence is processed completely and whether the level advances.",
+            "result": "In the winning animation the strip fills as the sequence indicators change. The last frame of that measurement shows all 18 units marked and the strip full. The game recorded another completed level."
+          },
+          "factsCanonicalSha256": "f594b3d80ed7ee566edc45be766dbc1f55738e4f596fae9816cf001b3983a5ba"
+        },
+        {
+          "id": "HPDL:L5:action:32",
+          "kind": "action",
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:32:frame:5946a11834514ed7",
+          "composed": {
+            "reason": "The model predicts 4 captures and 2 changes for all 13 pieces and the selected arrangement minimizes the cost among 1 compatible arrangement over 3 commands and the modeled arrangement requires the light gray setting of the selected receiver so the command can prepare the modeled arrangement.",
+            "expectation": null,
+            "result": "118 pixels changed. The return supported the prediction after Click."
+          },
+          "previous": {
+            "reason": "The projected arrangement covers all 13 units. It needs receiver 6 to use output color light gray.",
+            "expectation": "The output color should change from cyan to red. The sequence and the other settings should stay in place.",
+            "result": "Receiver 6 changed its output color to red. The sequence and the other settings stayed in place."
+          },
+          "factsCanonicalSha256": "5acac68a965357947763512e8a803a7895b70344970628507436439998143531"
+        }
+      ]
+    },
+    {
+      "code": "KEYD",
+      "scores": [
+        2.5,
+        3,
+        2,
+        2.5
+      ],
+      "reviewedSamples": [
+        "KEYD:L1:action:1",
+        "KEYD:L6:action:153"
+      ],
+      "reason": "A1 links a matching object's shape to a closed passage and says contact is needed to test transfer. It uses awkward nominal phrasing and never identifies the object or the four-move approach. A153 explains the opened passage and sufficient budget but does not name the exit or remaining reserve.",
+      "fidelity": "The first facts mark movement and transfer as unknown, consistent with testing an unmeasured control. Final facts show a known move and reserve 5 to 4. The composed result omits a separate changed pixel after A1 and the controlled piece at the exit after A153; no route was independently rebuilt.",
+      "continuity": "The two ends distinguish an unknown control from a later measured route, but neither has a composed Check. The final return confirms completion without showing how the already opened passage and remaining reserve supported the arrival.",
+      "evidence": "Native references retain object/passage cells and reserve facts. A1's result gives a pattern's displacement but no visual identity; final prose offers no exit landmark. No intermediate inventory decisions were sampled.",
+      "why": "The role of a matching object is understandable, but the shape, location and immediate approach step need to be made concrete.",
+      "check": "Both composed checks are absent; the old text asks what the command moves and whether the piece reaches the marked exit.",
+      "observed": "A1 names a translated pattern but not its appearance. A153 is official completion without the controlled piece at the marked exit and its vacated tile.",
+      "questions": [
+        "Which object's shape matches which closed passage, and what will contact test about taking it?",
+        "Where is the final exit, and which returned piece position and reserve confirm this arrival?"
+      ],
+      "sampleSha256": "df624ad2d5b51a5162510280c1f8806128f1e8cefa7ec284cb4b94d7630e5a38",
+      "operations": 153,
+      "decisiveCoverage": {
+        "numerator": 0,
+        "denominator": 35,
+        "score": 0,
+        "scope": "Presence of composed reason, expectation and result plus retained source facts and prior evidence at mechanically identified moments; not semantic qualification."
+      },
+      "score": 2.0,
+      "readTextSnapshots": [
+        {
+          "id": "KEYD:L1:action:1",
+          "kind": "action",
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:1968dffaf6bef933",
+          "composed": {
+            "reason": "The shape of the selected object matches the mark of the closed passage and the test of the transfer needs the contact so check whether the unmeasured control moves the piece toward the selected object.",
+            "expectation": null,
+            "result": "A pattern moved from pixel (11, 8) to pixel (16, 8)."
+          },
+          "previous": {
+            "reason": "Another passage needs the shape carried by this object. Approach it to learn how to take it. The route to that test still takes 4 moves.",
+            "expectation": "Check what the command moves on the current board.",
+            "result": "A visible shape moved from (10, 7) to (15, 7) in board pixels. One pixel changed at row 63, column 37."
+          },
+          "factsCanonicalSha256": "09cb97adb602e8a675626d953bbdce1e0f44bb33dfda09231d38779e6314f2f7"
+        },
+        {
+          "id": "KEYD:L6:action:153",
+          "kind": "action",
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:153:frame:4e78de00e0e1b5fc",
+          "composed": {
+            "reason": "The earlier return opened the required passage and the measured control can reach the exit within the remaining budget.",
+            "expectation": null,
+            "result": "SIC completed level 6."
+          },
+          "previous": {
+            "reason": "The gates on the chosen route have been dealt with. The measured move reaches the marked exit within the remaining reserve.",
+            "expectation": "Check the piece at row 2, column 2. Check whether the game advances after the arrival.",
+            "result": "The winning animation shows the controlled piece at the marked exit and a change at its previous tile. The game recorded another completed level."
+          },
+          "factsCanonicalSha256": "db770ac0d5897968fd37d706312b7b517b22ac1cef8af726a1a7f69177dcee67"
+        }
+      ]
+    },
+    {
+      "code": "LIFE",
+      "scores": [
+        2,
+        3,
+        1.5,
+        2.5
+      ],
+      "reviewedSamples": [
+        "LIFE:L1:action:1",
+        "LIFE:L6:action:139",
+        "LIFE:L1:action:2"
+      ],
+      "reason": "A1 states the uppermost tie-break but omits that the click tests selection. A2's repeated 'count of the color of the border' obscures the simple edge-color match between two pieces. A139 mentions prior delivery and zero rotation without identifying the matching frame.",
+      "fidelity": "The sampled facts support four marked carriers, a selected compatible fringe, remembered delivery and zero turns. The dynamic prose drops useful old evidence: the selection mark, two source pieces becoming one combined piece, and internal marks moving into the final frame. Full material lineage was not reconstructed.",
+      "continuity": "A2 refers to the earlier selection and A139 to earlier delivery, but their returns do not explain what was learned. All sampled Check fields are absent, preventing a clear test of preserved marks, combination or final delivery.",
+      "evidence": "Native references and facts retain edge counts, mark structure and target color. The dynamic sentences lack the visual identity of either material piece or destination frame; the old final frame location is omitted.",
+      "why": "The relevant families are selection, matching edges and delivery without rotation, but the particular piece/frame and immediate purpose need plain wording.",
+      "check": "All three composed checks are absent; the old checks distinguish a selection outline, the two-to-one combination and marks transferred into a frame.",
+      "observed": "A1/A2 become pixel counts with supported labels. A139 becomes completion without the transferred internal marks and unchanged previously filled frames.",
+      "questions": [
+        "Which two pieces have matching edge colors, and which new marks prove they combined?",
+        "Which frame accepts the final piece without rotation, and where do its internal marks appear after delivery?"
+      ],
+      "sampleSha256": "6cef4ff64ba8f9ffd703300b0c1a245a8f376884f768a24bb1e6b2526c19d74f",
+      "operations": 139,
+      "decisiveCoverage": {
+        "numerator": 0,
+        "denominator": 19,
+        "score": 0,
+        "scope": "Presence of composed reason, expectation and result plus retained source facts and prior evidence at mechanically identified moments; not semantic qualification."
+      },
+      "score": 1.8,
+      "readTextSnapshots": [
+        {
+          "id": "LIFE:L1:action:1",
+          "kind": "action",
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:9cf0321c97cd4ec7",
+          "composed": {
+            "reason": "4 visible pieces have the internal mark so the uppermost order ranks the selected piece first.",
+            "expectation": null,
+            "result": "29 pixels changed. The return supported the prediction after Click."
+          },
+          "previous": {
+            "reason": "Several pieces have small marks inside. SIC starts with the uppermost one and tests whether clicking it singles it out.",
+            "expectation": "Look for a change around this piece while its marks and the other pieces stay in place.",
+            "result": "A mark appeared around the clicked piece. Its internal marks and the other pieces stayed in place."
+          },
+          "factsCanonicalSha256": "9639924f11f57020df8658b4a155ca2457ad153111b5cbc03e2b43169dd5c1ea"
+        },
+        {
+          "id": "LIFE:L6:action:139",
+          "kind": "action",
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:139:frame:be17d7555c25eeb4",
+          "composed": {
+            "reason": "The earlier delivery connected the internal mark and the matching frame and the selected assignment minimizes the rotation among the supported match over 0 turns.",
+            "expectation": null,
+            "result": "SIC completed level 6."
+          },
+          "previous": {
+            "reason": "An earlier delivery linked this arrangement of internal marks to this type of frame. The candidate frame is at row 8, column 37.",
+            "expectation": "Check whether the piece’s marks leave its original position and appear inside the selected frame.",
+            "result": "The winning animation shows the piece’s internal marks move from the original position into the targeted frame. The previously filled frames stayed the same. The game recorded another completed level."
+          },
+          "factsCanonicalSha256": "69f18e00817ec33eee7a4d3589081dc292bf5fb2fa1582ec5a848ce1d59356f6"
+        },
+        {
+          "id": "LIFE:L1:action:2",
+          "kind": "action",
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:56245e0145509046",
+          "composed": {
+            "reason": "The earlier click marked the selected piece and the count of the color of the border of the selected piece matches the count of the color of the border of the other piece between 2 pieces and check whether 2 pieces combine the internal mark.",
+            "expectation": null,
+            "result": "232 pixels changed. The return supported the prediction after Click."
+          },
+          "previous": {
+            "reason": "The previous click marked one piece. Only this other piece has the same colors in the same amounts along its edges. Test whether the two pieces combine.",
+            "expectation": "Check whether the two original pieces disappear and a new piece carries their marks.",
+            "result": "2 pieces disappeared. A new piece contained the marks from each of them."
+          },
+          "factsCanonicalSha256": "b439aef0afff4af98f0c2f8207bd4dc8e914e526d70db7b010545708c42c9566"
+        }
+      ]
+    },
+    {
+      "code": "LP85",
+      "scores": [
+        3,
+        3.5,
+        2.5,
+        3
+      ],
+      "reviewedSamples": [
+        "LP85:L1:action:1",
+        "LP85:L8:action:189",
+        "LP85:L8:action:110"
+      ],
+      "reason": "A1 includes a useful yellow target and leftmost/uppermost probe order but repeats the command and implies the effect is already measured while requesting its measurement. A110 clearly identifies an unknown blue control and its group, yet repeats test-order boilerplate. A189 gives the measured route's final yellow movement but duplicates its destination.",
+      "fidelity": "The sampled facts support the untested control order, the 2-of-12 blue group, candidate split and final 0-to-3 target matches. A110's no-change result is specific but omits that all 12 answers remain possible. No full permutation or hypothesis-elimination history was reconstructed.",
+      "continuity": "A110 provides an informative three-way check of view change versus local/global response. The actual no-change branch has no stated implication for the next decision. A1/A189 have no composed Check, and final completion hides the three matched target colors.",
+      "evidence": "Colors and pixel targets give useful anchors, with native control/group and movement facts. The prose sometimes stacks coordinates before explaining the visible mark. Results omit the 18-slot rearrangement and all-target match that would ground the route's success.",
+      "why": "The three samples cover control measurement, testing a group and a shortest final rearrangement. Their main ideas are present but need shorter wording and a clearer distinction between an unknown effect and a measured route.",
+      "check": "A110 explicitly distinguishes three observable branches. A1 and A189 lack composed checks for the color permutation and three target matches.",
+      "observed": "A110 says the board stayed unchanged but omits the retained 12 possibilities. A1 is a pixel count; A189 is completion without all three target colors in place.",
+      "questions": [
+        "What rearrangement of the 18 slots did the first control test establish?",
+        "After the blue-control no-response, why do all 12 answers remain possible, and which control is tested next?"
+      ],
+      "sampleSha256": "fd4f55ddc980e39f1db5139750f3565d6dc296a931a6900c117894c26802a952",
+      "operations": 189,
+      "decisiveCoverage": {
+        "numerator": 3,
+        "denominator": 29,
+        "score": 0.5,
+        "scope": "Presence of composed reason, expectation and result plus retained source facts and prior evidence at mechanically identified moments; not semantic qualification."
+      },
+      "score": 2.5,
+      "readTextSnapshots": [
+        {
+          "id": "LP85:L1:action:1",
+          "kind": "action",
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:10d339c4ff95d67f",
+          "composed": {
+            "reason": "The mark at pixel (13, 20) needs the yellow color and the projected route requires the measured effect of Click at pixel (5, 33) and Click at pixel (5, 33) ranks first among 2 untested controls with the leftmost order and the uppermost order.",
+            "expectation": null,
+            "result": "293 pixels changed. The return supported the prediction after Click."
+          },
+          "previous": {
+            "reason": "The mark at row 19, column 12 needs yellow. SIC tries the leftmost of the untested controls, using the uppermost to break ties. Testing it can reveal a way to move colors toward their marks.",
+            "expectation": "Compare the position of each color before and after the click.",
+            "result": "The click changed the colors at 18 slots. One of the tested rearrangements fits all the observed positions."
+          },
+          "factsCanonicalSha256": "e8eeb4b9879bf2fc6c6dd6810cf03f921b477a8c1706dfaaa674b195dd565810"
+        },
+        {
+          "id": "LP85:L8:action:189",
+          "kind": "action",
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:189:frame:650bef7d26818912",
+          "composed": {
+            "reason": "The return of action 188 supported the prediction. The shortest route can match 3 marks within 1 click and Click at pixel (32, 58) may move the yellow color from pixel (4, 13) to pixel (25, 52) to reach the mark at pixel (25, 52).",
+            "expectation": null,
+            "result": "SIC completed level 8."
+          },
+          "previous": {
+            "reason": "The shortest route using measured controls is projected to match the yellow mark at row 51, column 24 in 1 click, counting this one. This click brings yellow from row 12, column 3 to row 51, column 24.",
+            "expectation": "Check for yellow at row 51, column 24. SIC expects 3 of 3 target colors in place after this click.",
+            "result": "All 3 marked slots reached their displayed target colors after the rearrangement. The game recorded another completed level."
+          },
+          "factsCanonicalSha256": "0f1b1bedb904b8166638c3d4b74d832958cbbd0be365d3e5ab75a05f753f9260"
+        },
+        {
+          "id": "LP85:L8:action:110",
+          "kind": "action",
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:110:frame:d99131cd6f7e95e0",
+          "composed": {
+            "reason": "The current hypothesis is that 1 cell can produce a response from all 12 cells. SIC must find this cell. The selected blue control at pixel (25, 10) shares the same color with a group containing 2 of 12 possible answer cells. The effect of this control is unknown. The current test order ranks this control first because its mark has the highest number of filled pixels per column among 21 untested controls. The current test order resolves the tie.",
+            "expectation": "Check whether the click changes the visible group or the selected group responds. SIC keeps all 12 possible answer cells when the click changes the view. SIC keeps 2 possible answer cells within the selected group when the response reaches all 12 cells. SIC keeps 10 possible answer cells outside the selected group when the response stays within the selected group.",
+            "result": "The board did not change after Click at pixel (25, 10)."
+          },
+          "previous": {
+            "reason": "SIC is looking for the cell that could trigger a response across the board. The mark at row 10, column 25 is linked by color to a group containing 2 of 12 possible answers. SIC tries this mark first because it has the most filled pixels per column among the untested marks linked to groups that divide the possibilities.",
+            "expectation": "If the cells respond in an animation, this control can test a group. If it changes which cells are visible, it can change the view. Check which effect appears before ruling out any answers.",
+            "result": "The returned images have the same pixels as the board before the click. SIC keeps 12 possible answers open."
+          },
+          "factsCanonicalSha256": "5cda0066c3458e0cc7168fe49c6aed0c2315ffc1238ce62db7ec6cd3d9360418"
+        }
+      ]
+    },
+    {
+      "code": "M0R0",
+      "scores": [
+        2.5,
+        2.5,
+        1.5,
+        2.5
+      ],
+      "reviewedSamples": [
+        "M0R0:L1:action:1",
+        "M0R0:L6:action:210",
+        "M0R0:L5:action:125"
+      ],
+      "reason": "A1 states the untested-direction order and meeting objective but omits how to recognize the pair. A125 repeats the meeting and held-piece coordinates through a long chain of clauses. A210 attributes holding to a plate/passage without identifying the obstacle described in the old explanation.",
+      "fidelity": "The sampled facts support two measured motions, a planned joint pose, and releasing a plate because the route does not need its passage until reopening. At A210 the legacy return names a stationary obstacle while the new reason talks about a plate keeping a passage open; the exact holding mechanism remains unresolved in this text-only review.",
+      "continuity": "The strategic reason for safely releasing a plate is useful. Its actual closed passage becomes a generic supported label, and final completion omits the coincident piece shape and vacated starting tile. All sampled checks are absent.",
+      "evidence": "Native facts retain motion samples, route poses and the release dependency. A125 supplies coordinates but no visible passage/plate identity. A1/A210 remove the old piece and obstacle landmarks. The whole coupled route was not reconstructed.",
+      "why": "The meeting objective and safe-release condition are present, but the source of holding at the last action must be distinguished from a pressure-plate relation.",
+      "check": "All three composed checks are absent; they should identify both expected piece positions and the open/closed passage or stationary obstacle relevant to this step.",
+      "observed": "Pixel counts omit the paired upward displacement and the passage closure. Completion omits the shared meeting tile and the obstacle that stayed in place.",
+      "questions": [
+        "At A210, does an obstacle hold the stationary piece or is a plate/passage relationship actually involved?",
+        "Which passage closes at A125, and what returned positions confirm that releasing it remains compatible with the planned meeting?"
+      ],
+      "sampleSha256": "ce99fc6d82254a9f8bebb0f381412c79adf4c5a1bb1e8dff78794b9bf3ab369f",
+      "operations": 210,
+      "decisiveCoverage": {
+        "numerator": 0,
+        "denominator": 30,
+        "score": 0,
+        "scope": "Presence of composed reason, expectation and result plus retained source facts and prior evidence at mechanically identified moments; not semantic qualification."
+      },
+      "score": 1.8,
+      "readTextSnapshots": [
+        {
+          "id": "M0R0:L1:action:1",
+          "kind": "action",
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:bb1341069e852a7c",
+          "composed": {
+            "reason": "Up ranks first among 4 unmeasured commands so Up can measure the displacement of 2 pieces to predict the meeting.",
+            "expectation": null,
+            "result": "100 pixels changed."
+          },
+          "previous": {
+            "reason": "The two pieces at column 20, row 50 and column 40, row 50 have the same appearance. SIC tests the remaining directions in order (Up, Down, Left, Right) to see how each moves the pair.",
+            "expectation": "Check whether each piece moves, how far it moves and whether it follows the other in the same direction.",
+            "result": "The piece at column 20, row 50 moved to column 20, row 45. The piece at column 40, row 50 moved to column 40, row 45."
+          },
+          "factsCanonicalSha256": "d78c64af9fa141c432c5228c41468f85df72e5b4aae1a18e6004189c2abd7add"
+        },
+        {
+          "id": "M0R0:L6:action:210",
+          "kind": "action",
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:210:frame:5713826b07e905c3",
+          "composed": {
+            "reason": "The plate may hold the piece to keep the passage open while the other piece can change the spacing and the selected route projects the meeting over 1 remaining command.",
+            "expectation": null,
+            "result": "SIC completed level 6."
+          },
+          "previous": {
+            "reason": "The obstacle at column 5, row 12 holds the piece at column 5, row 11 while the other advances. The plan projects a meeting at column 5, row 11 in 1 command, including this one.",
+            "expectation": "Check for the two pieces at column 5, row 11 and column 5, row 11. Check for the obstacle at column 5, row 12.",
+            "result": "The moving piece’s starting tile at column 5, row 10 shows floor again. One piece shape is visible at the projected meeting tile at column 5, row 11. The obstacle stays at column 5, row 12. The return supports the planned meeting at that tile. The game recorded another completed level."
+          },
+          "factsCanonicalSha256": "4d4afe91b94286679a45adfb5aee8607a363ac9c0a47161d56988859de1da8b3"
+        },
+        {
+          "id": "M0R0:L5:action:125",
+          "kind": "action",
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:125:frame:e15b3a0d31c9554e",
+          "composed": {
+            "reason": "The projected meeting at row 2, column 8 requires the departure of the held piece at row 13, column 4 and the retained suffix does not use the passage before the next opening and the held piece may release the plate at row 13, column 4 to reach the projected meeting at row 2, column 8 and the selected route projects the meeting over 39 remaining commands.",
+            "expectation": null,
+            "result": "162 pixels changed. The return supported the prediction after Left."
+          },
+          "previous": {
+            "reason": "This move takes a piece off the mark at column 4, row 13. The matching passage is predicted to close. The model projects a meeting at column 8, row 2 in 39 commands, including this one.",
+            "expectation": "Check for the two pieces at column 5, row 13 and column 11, row 9. Check whether the passage at column 11, row 6 closes.",
+            "result": "The passage at column 11, row 6 closed when the last piece left its matching mark."
+          },
+          "factsCanonicalSha256": "8abd5cc3afd9fc893d623d91a47877b80b8bdaefe1dc7a4cdc786a6525ac32a4"
+        }
+      ]
+    },
+    {
+      "code": "SIGN",
+      "scores": [
+        2.5,
+        3,
+        1.5,
+        2.5
+      ],
+      "reviewedSamples": [
+        "SIGN:L1:action:1",
+        "SIGN:L6:action:271",
+        "SIGN:L3:action:105"
+      ],
+      "reason": "A1 explains nearest untested marker and decreasing distance, but not the marker's position. A105 supplies the shortest-route and row/column tie-break while omitting its destination and remaining moves. A271 links a changed preparation indicator to another press, although 'the contact remains active' is less concrete than staying on the marker.",
+      "fidelity": "The facts support 3-to-2 distance, a tied marker route, and a prepared final press with 3 of 4 slots filled. The dynamic results preserve success labels but omit the cursor positions, unchanged counter and final filled slot recorded by the legacy returns.",
+      "continuity": "The reason for a second press is intelligible and A105 references the previous return. Yet the sampled checks are absent and the results conceal whether a move approached a marker, preserved the count, or filled the last slot.",
+      "evidence": "Native facts contain cursor, marker, landing and counter values. The composed prose omits these visual anchors almost entirely; no intermediate sequence of preparations was reread.",
+      "why": "Nearest-test and prepared-contact criteria are recognizable, but each needs the selected marker and immediate step, rather than repeated abstract route terminology.",
+      "check": "All three composed checks are absent, including the distinction between cursor motion, unchanged counter and an added slot.",
+      "observed": "A1/A105 are pixel counts with supported labels. A271 is completion without the final counter slot filling while the cursor remains on the marker.",
+      "questions": [
+        "Which marker is the cursor approaching, and how many moves remain before testing it?",
+        "Which preparation indicator changed, and which returned counter slot demonstrates that the second press worked?"
+      ],
+      "sampleSha256": "49388aec87d23a1fee07760a66ee97c2c34e79690544fa2ea9bfc832827d96d6",
+      "operations": 271,
+      "decisiveCoverage": {
+        "numerator": 0,
+        "denominator": 21,
+        "score": 0,
+        "scope": "Presence of composed reason, expectation and result plus retained source facts and prior evidence at mechanically identified moments; not semantic qualification."
+      },
+      "score": 1.9,
+      "readTextSnapshots": [
+        {
+          "id": "SIGN:L1:action:1",
+          "kind": "action",
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:bbef948cb4925d82",
+          "composed": {
+            "reason": "The selected mark minimizes the distance among 4 untested marks and 2 cells are less than 3 cells and the approach enables the test of the unknown effect.",
+            "expectation": null,
+            "result": "5 pixels changed. The return supported the prediction after Down."
+          },
+          "previous": {
+            "reason": "The marker at board position (21, 16) is the closest one still awaiting a test. This move reduces the distance to it.",
+            "expectation": "Check that the cursor leaves its current cell and appears at board position (11, 16).",
+            "result": "The cursor moved to board position (11, 16)."
+          },
+          "factsCanonicalSha256": "e184ce66d641923b47e82375b4ee75fd49b94b863da38742204d7e4dd122a16a"
+        },
+        {
+          "id": "SIGN:L6:action:271",
+          "kind": "action",
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:271:frame:d143221a5547cdd0",
+          "composed": {
+            "reason": "The indicator of the preparation changed and the contact remains active so check whether the next press may fill the empty slot.",
+            "expectation": null,
+            "result": "SIC completed level 6."
+          },
+          "previous": {
+            "reason": "The previous activation changed the preparation indicator. Stay on this marker to see whether a second press fills a slot.",
+            "expectation": "Check whether an empty counter slot fills or a preparation indicator appears while the cursor stays on the marker.",
+            "result": "The winning animation shows the last counter slot fill while the cursor is on the marker. The game recorded another completed level."
+          },
+          "factsCanonicalSha256": "f81ba4a84d10ef07d3166bf58a565bbb665d92f9bbcc57f9552045015fbf0e68"
+        },
+        {
+          "id": "SIGN:L3:action:105",
+          "kind": "action",
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:105:frame:a68f3ecbfa5b244d",
+          "composed": {
+            "reason": "The return of action 104 supported the prediction. The selected mark minimizes the length of the route among the reachable tests so check whether the contact may fill the empty slot and the selected mark ranks first among the equal routes with the order of the row and the column.",
+            "expectation": null,
+            "result": "8 pixels changed. The return supported the prediction after Down."
+          },
+          "previous": {
+            "reason": "The marker at board position (31, 25) has the shortest route among reachable marker tests. The route to it takes 3 more moves. Equally short routes are ordered by row and then column of the marker. Pressing on it can show whether a slot fills.",
+            "expectation": "Check that the cursor reaches row 26, column 40 and the counter keeps its current value.",
+            "result": "The cursor reached row 26, column 40 and the counter stayed the same."
+          },
+          "factsCanonicalSha256": "396a58740ccf59c5b557436f5d29412da5235394635ffa0f2d9f21f27b26e672"
+        }
+      ]
+    },
+    {
+      "code": "SMLP",
+      "scores": [
+        3,
+        3.5,
+        2.5,
+        3
+      ],
+      "reviewedSamples": [
+        "SMLP:L1:action:1",
+        "SMLP:L6:action:59",
+        "SMLP:L2:action:13"
+      ],
+      "reason": "A1 clearly motivates a timing launch before editing routes. A13 explains an untested larger dark-gray shape with an explicit comparison, although repeated locations make it long. A59 repeats that all 8 compatible orders agree and explains the ranking without saying that arrival is predicted at motion step 24.",
+      "fidelity": "Facts support the first unknown timings, the 47-versus-16-pixel probe, all 8 compatible orders and zero edits. A13 accurately limits the no-response claim to the observed frame and commands. The timing results omit the old frame-49/frame-65 difference and the final all-five-piece approach evidence.",
+      "continuity": "The generic input probe has its own expectation and informative unchanged return. The first and final timing launches have no composed checks; therefore the observed mismatch, compatible model update and shared final arrival are not connected by the sampled prose.",
+      "evidence": "A13 identifies the shape by color, size and location and separates settled board, frame and commands. Timing launch samples lack actor/receiver landmarks and the exact animation frames that establish the timing argument. No whole route-order reconstruction was performed.",
+      "why": "The first measurement purpose and probe tie-break are clear; the launch reason needs the predicted shared-arrival time before its count of compatible orders.",
+      "check": "A13 distinguishes local/remote, animation/settled and command changes. A1/A59 lack composed checks of when each piece reaches the receiver's approach.",
+      "observed": "A13 gives a bounded no-response observation. A1 loses the two different arrival frames; A59 loses the five colors near the receiver before they clear.",
+      "questions": [
+        "Which measured arrival frames disagree initially, and how do they constrain the route orders?",
+        "At the final launch, which frame shows all five pieces approaching together at the predicted motion step 24?"
+      ],
+      "sampleSha256": "46bd87dfdd8411672ac29e6c8d1adbd9f32752a0c162d87b9842a66df95e2b8e",
+      "operations": 59,
+      "decisiveCoverage": {
+        "numerator": 4,
+        "denominator": 16,
+        "score": 1.3,
+        "scope": "Presence of composed reason, expectation and result plus retained source facts and prior evidence at mechanically identified moments; not semantic qualification."
+      },
+      "score": 2.7,
+      "readTextSnapshots": [
+        {
+          "id": "SMLP:L1:action:1",
+          "kind": "action",
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:63772d1746311d0c",
+          "composed": {
+            "reason": "Both actors share the receiver so the launch can reveal the timing of both actors.",
+            "expectation": null,
+            "result": "207 pixels changed."
+          },
+          "previous": {
+            "reason": "The pieces share a receiver. Watch one launch to measure how quickly each piece approaches it before changing the routes.",
+            "expectation": "Track when each piece reaches the receiver’s approach in the animation and whether the game advances.",
+            "result": "The pieces reached the receiver’s approach in different animation frames (49, 65)."
+          },
+          "factsCanonicalSha256": "d4c84cac82fb5a97150fcc00d052b60e99db892bf280f82c1333f78d6b2b7a9e"
+        },
+        {
+          "id": "SMLP:L6:action:59",
+          "kind": "action",
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:59:frame:62389517bd2f2676",
+          "composed": {
+            "reason": "All 8 compatible orders predict the shared arrival after 0 changes and 8 selected orders equal 8 initial orders and the search ranks the highest support before the least cost.",
+            "expectation": null,
+            "result": "SIC completed level 6."
+          },
+          "previous": {
+            "reason": "8 of 8 route orders compatible with the animation predict a shared arrival with the current controls. The projected arrival is at motion step 24 after launch, including measured stops and periodic admission.",
+            "expectation": "Track when each piece reaches the receiver’s approach in the animation and whether the game advances.",
+            "result": "The last approach frame shows the colors of all 5 moving pieces within one grid step of the receiver. The next image clears those colors around the receiver. The game recorded another completed level."
+          },
+          "factsCanonicalSha256": "0a4799a1bb2f3e44ed077fb8dd48f179bd2db19e943972135e56ce2523fc511d"
+        },
+        {
+          "id": "SMLP:L2:action:13",
+          "kind": "action",
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:13:frame:25d648e87fb8f86a",
+          "composed": {
+            "reason": "The effect of Click at the dark gray shape at pixel (44, 22) is unknown in this arrangement. Click at pixel (44, 22) and Click at pixel (52, 18) have no recorded test in this comparison. The larger dark gray shape at pixel (44, 22) ranks before the dark gray shape at pixel (52, 18) because 47 pixels exceed 16 pixels. This comparison has 22 other inputs to test.",
+            "expectation": "Check whether the dark gray shape at pixel (44, 22) changes or a different region changes. Compare the animation with the settled board. Check whether the available commands change.",
+            "result": "The selected dark gray shape at pixel (44, 22) stayed unchanged in the settled board. The settled board stayed unchanged after Click at pixel (44, 22). The board stayed unchanged in 1 observed frame. All 3 available commands stayed unchanged. This test did not show a visible response in this arrangement. 22 other inputs have no recorded test in this arrangement."
+          },
+          "previous": {
+            "reason": "A click on the dark gray shape at row 22, column 44 tests whether that spot responds on its own or affects another part of the board. This comparison has no recorded tests of Click at row 22, column 44 or Click at row 18, column 52. The test order puts the larger visible shape first (47 versus 16 pixels). There are 22 other inputs to test on this board.",
+            "expectation": "Compare the clicked area with the rest of the board. Check for a local change, a change elsewhere, or a change in available commands.",
+            "result": "After the click at row 22, column 44 in this arrangement, the final board and available inputs matched those before the test."
+          },
+          "factsCanonicalSha256": "b1a8baf2db602b7bc4a202928807dac20287311c394397910f719b18c6d9414f"
+        }
+      ]
+    },
+    {
+      "code": "SS01",
+      "scores": [
+        2,
+        2.5,
+        2,
+        2.5
+      ],
+      "reviewedSamples": [
+        "SS01:L1:action:1",
+        "SS01:L8:action:444",
+        "SS01:L2:action:39",
+        "SS01:L6:reset:279"
+      ],
+      "reason": "A1's 'distinctive mark marks the piece' does not explain clicking the other similar piece. A39 mixes route failure, a geometric prediction, approach coordinates, visits and a 16-decimal tie score; the main preparation is hard to find. The reset is much clearer: a last push exhausted push room, no route was found among 97 arrangements, undo is unavailable, and reset restores the start.",
+      "fidelity": "A39 retains the modeled access test and selection rank, but drops the concrete part movement and immediate approach. A444 says the route can reach a matching mark while the old return explicitly leaves the winning condition open after a different observed displacement. The new result hides that limit; the text-only sample does not settle the final cause. Reset facts support its stated deadlock and recovery capabilities.",
+      "continuity": "The reset has a cause, available remedy, check and confirmed restoration. The three sampled actions have no composed Check and lose the selection-mark transfer, approach position and uncertain final condition, so they do not form a reliable end-to-end explanation.",
+      "evidence": "Native facts retain previous mechanism witnesses, approach poses, a recovery frame and route-search size. The long A39 sentence uses precise numbers without identifying the visible actor/reference. The reset omits the blocked piece's visual location; no full level or raw deadlock frame was reread.",
+      "why": "Action reasons need the immediate physical experiment first. The recovery correctly says why reset is needed but still needs the blocked-piece landmark and the failed push's exact evidence link.",
+      "check": "All three action checks are absent. The reset explicitly checks restoration of the initial level-6 arrangement.",
+      "observed": "Action returns reduce selection and motion to pixel counts, then completion. The reset states restoration; it does not explain which arrangement detail proves it or how the next plan avoids the same push.",
+      "questions": [
+        "Which part is moved to open which new region at A39, and which observation tests that access model?",
+        "Why did A444 win despite the previously stated route, and what remains uncertain about the winning condition?",
+        "Which deadlocked piece and push are excluded from the plan after the level-6 reset?"
+      ],
+      "sampleSha256": "ba0d54c3edab1ca3b2915084c8b4e4e3cbf91b3f547646b78704fad535b28872",
+      "operations": 445,
+      "decisiveCoverage": {
+        "numerator": 7,
+        "denominator": 79,
+        "score": 0.4,
+        "scope": "Presence of composed reason, expectation and result plus retained source facts and prior evidence at mechanically identified moments; not semantic qualification."
+      },
+      "score": 1.9,
+      "readTextSnapshots": [
+        {
+          "id": "SS01:L1:action:1",
+          "kind": "action",
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:c62141ed0108269b",
+          "composed": {
+            "reason": "The distinctive mark marks the piece so the click can test the role of the selection.",
+            "expectation": null,
+            "result": "2 pixels changed. The return supported the prediction after Click."
+          },
+          "previous": {
+            "reason": "A distinctive mark singles out one of two similar pieces. Clicking the other piece can show whether the mark follows selection.",
+            "expectation": "Look for the mark to leave the first piece and appear on the other one.",
+            "result": "The selection mark left the first piece and appeared on the clicked piece."
+          },
+          "factsCanonicalSha256": "8fd4badc8a903114471baa94e136323ed50795244ca12ef9be3607cce6fcf620"
+        },
+        {
+          "id": "SS01:L8:action:444",
+          "kind": "action",
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:445:frame:c3036dd84b91c39e",
+          "composed": {
+            "reason": "The return of action 443 supported the prediction. SIC completed an earlier level when the actor reached the matching mark. The projected route can reach row 6, column 5.",
+            "expectation": null,
+            "result": "SIC completed level 8."
+          },
+          "previous": {
+            "reason": "The route goes through row 7, column 17 to reach the mark at row 6, column 5.",
+            "expectation": "Check the controlled piece at row 7, column 17 before continuing.",
+            "result": "On the final board, a shape kept its outline and moved 3 pixels right. 7 pixels changed outside its old and new positions. The exact winning condition remains open. The game recorded another completed level."
+          },
+          "factsCanonicalSha256": "0af72f967e491248f3cbab76b6771b0d460789425ae281782b37b34941ba37be"
+        },
+        {
+          "id": "SS01:L2:action:39",
+          "kind": "action",
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:39:frame:4355cbaaa3af4085",
+          "composed": {
+            "reason": "The return of action 38 supported the prediction. The projected route did not reach the new region. The modeled relation of the actor and the reference predicts the arrival at pixel (24.5, 31) outside the current region. The planned displacement requires the contact with the piece. The planned contact requires the actor at pixel (36.5, 16) so the measured route prepares the position to check whether the placement of the piece changes the access. The projected arrival has 0 recorded visits. 190.1926450779424 selected scores equal 190.1926450779424 competing scores. The choice follows the order of the search.",
+            "expectation": null,
+            "result": "10 pixels changed. The return supported the prediction after Right."
+          },
+          "previous": {
+            "reason": "Approach column 36.5, row 16 to test moving the part at column 33.5, row 15.5 to column 30.5, row 15.5. This is the first of 3 remaining approach moves before the test. The planned placement prepares an access test at column 24.5, row 31.",
+            "expectation": "Check whether the controlled piece reaches the cell centered at column 33.5, row 13 and the part stays in its current cell.",
+            "result": "The controlled piece moved from column 31, row 13.5 to column 33.5, row 13."
+          },
+          "factsCanonicalSha256": "42bc1844b11cf84a520460d529d376a002b06bc56385c0e7c87737dac1bd988e"
+        },
+        {
+          "id": "SS01:L6:reset:279",
+          "kind": "recovery",
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:280:frame:6627f61c15a42785",
+          "composed": {
+            "reason": "The last push left no room to push the movable piece. SIC did not find a route among 97 arrangements with the measured rules. The earlier arrangement had a predicted route. SIC resets level 6 to restore the initial arrangement because it cannot undo the last command.",
+            "expectation": "Check that the board matches the initial arrangement of level 6.",
+            "result": "The reset restored the initial arrangement of level 6."
+          },
+          "previous": {
+            "reason": "SIC reset the level to recover a movable piece that could no longer reach its destination.",
+            "expectation": null,
+            "result": null
+          },
+          "factsCanonicalSha256": "e759088d9003b7a522b2191ef4b507043ffc54fc3c3ebcef1ab8f2dd4667c7ae"
+        }
+      ]
+    },
+    {
+      "code": "SS04",
+      "scores": [
+        2.5,
+        2.5,
+        2.5,
+        3
+      ],
+      "reviewedSamples": [
+        "SS04:L1:action:1",
+        "SS04:L8:action:443",
+        "SS04:L8:action:364",
+        "SS04:L4:reset:130"
+      ],
+      "reason": "A1 gives a clear first-unmeasured input choice. A364 repeats one control location three times instead of leading with the unresolved passage. A443 talks about a held control although the recorded step reaches the exit, which obscures why this last move is chosen. The reset clearly ties official loss after Right to the lack of undo and the remaining action budget.",
+      "fidelity": "The generic probe and reset align with their facts. A364 preserves an unknown pressure-control test but omits the newly appeared foothold binding that control to a passage. At A443, facts include the exit and final actor pose while the reason selects the pressure target; this is a misplaced explanatory emphasis that needs producer review. No full exchange route was reconstructed.",
+      "continuity": "The probe and reset each have an explicit check. The mechanism-test and exit steps have none; their results erase the observed bridge/foothold relation and the actor's final arrival. Reset restoration is clear but the avoided fatal choice is not connected to the next plan.",
+      "evidence": "Native data retains command, final actor/exit coordinates, pressure targets and the official-loss cause. A1's result loses the purple appearance and uncertainty about direct control. A364's result gives no foothold landmark. The dead/fresh boards were not independently compared here.",
+      "why": "The sample includes useful unknown-input and official-loss reasoning. The final action needs its exit-reaching purpose, and the pressure probe needs the part of the mechanism being tested.",
+      "check": "A1 checks board/animation/commands and the reset checks the initial arrangement. A364/A443 lack composed checks for holding the control and reaching the exit.",
+      "observed": "A1 gives a translation but omits the matching purple shape and remaining control uncertainty. A364 loses the new foothold; A443 loses the exit arrival. The reset explicitly reports restoration.",
+      "questions": [
+        "Which foothold appeared when the unresolved control was held, and what passage relation was learned?",
+        "Why does the final action explain a pressure control rather than the controlled piece reaching the recorded exit?",
+        "Which fatal Right choice will the restarted plan avoid?"
+      ],
+      "sampleSha256": "adda168f536f3757cf56593c15c52da1cd24fd2d3f6c3e3bad1f633c41a3f641",
+      "operations": 444,
+      "decisiveCoverage": {
+        "numerator": 11,
+        "denominator": 42,
+        "score": 1.3,
+        "scope": "Presence of composed reason, expectation and result plus retained source facts and prior evidence at mechanically identified moments; not semantic qualification."
+      },
+      "score": 2.4,
+      "readTextSnapshots": [
+        {
+          "id": "SS04:L1:action:1",
+          "kind": "action",
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:93e2bd8bd7b3b193",
+          "composed": {
+            "reason": "The effect of Up is unknown in this arrangement. Up and Down have no recorded test in this comparison. The test order ranks Up first. This comparison has 3 other inputs to test.",
+            "expectation": "Check whether Up changes the board. Compare the animation with the settled board. Check whether the available commands change.",
+            "result": "A pattern moved from pixel (15, 36) to pixel (15, 33)."
+          },
+          "previous": {
+            "reason": "SIC is checking which visible shape, if any, Up can move in this arrangement. This comparison has no recorded tests of Up or Down. The test order breaks the tie by putting Up first.",
+            "expectation": "Compare the positions of visible shapes. Check whether the input moves a shape, changes its appearance, or changes the available commands.",
+            "result": "A matching purple shape appears 3 pixels up from its previous position. Whether this command directly controls the shape remains open."
+          },
+          "factsCanonicalSha256": "7dc1335003969cde5dd2f24d13b8bb575335d68bbbbec271545b6f1bba09f1e5"
+        },
+        {
+          "id": "SS04:L8:action:443",
+          "kind": "action",
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:444:frame:698a3fb7b14dcadc",
+          "composed": {
+            "reason": "The return of action 442 supported the prediction. The passage requires the held control at pixel (15, 33).",
+            "expectation": null,
+            "result": "SIC completed level 8."
+          },
+          "previous": {
+            "reason": "The route reaches the previously identified exit with this move.",
+            "expectation": "Check the controlled piece on the square at (50,47).",
+            "result": "The winning animation shows the controlled piece at the previously identified exit after the last move. The game recorded another completed level."
+          },
+          "factsCanonicalSha256": "213b6353a5e78290d6c4ee9608d778acbcd11f6df8c18e909c6b589496595ebb"
+        },
+        {
+          "id": "SS04:L8:action:364",
+          "kind": "action",
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:365:frame:47e12d1e01cb4afd",
+          "composed": {
+            "reason": "The return of action 363 supported the prediction. The earlier observations do not identify the passage for the control at pixel (9, 42). The current arrangement does not hold the control at pixel (9, 42) so the projected route of 2 commands can hold the control at pixel (9, 42) to test the effect of the control.",
+            "expectation": null,
+            "result": "48 pixels changed. The return supported the prediction after Up."
+          },
+          "previous": {
+            "reason": "The marked control at (8,41) has an unresolved effect. This move advances toward a position where SIC can hold it and inspect the return.",
+            "expectation": "Check the controlled piece on the square at (8,41).",
+            "result": "The controlled piece reached the square at (8,41). A foothold appeared on the square at (47,29). Holding the control revealed enough of the mechanism to bind it to the changed passage."
+          },
+          "factsCanonicalSha256": "8d4ebda29570ee7b0688a17942a42977733961bc53a173f09604179afa803765"
+        },
+        {
+          "id": "SS04:L4:reset:130",
+          "kind": "recovery",
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:131:frame:073080b385d4d3fd",
+          "composed": {
+            "reason": "The game ended the trial after Right. SIC has 45 remaining actions. SIC resets level 4 to restore the initial arrangement because it cannot undo the last command.",
+            "expectation": "Check that the board matches the initial arrangement of level 4.",
+            "result": "The reset restored the initial arrangement of level 4."
+          },
+          "previous": {
+            "reason": "SIC reset the level to resume from a playable state after the game reported game over.",
+            "expectation": null,
+            "result": null
+          },
+          "factsCanonicalSha256": "3cfaf0e440ae4cd0b75b8bfa953933286da583e690cc72bf8bb5d7b076f8cbf1"
+        }
+      ]
+    },
+    {
+      "code": "SS07",
+      "scores": [
+        2.5,
+        3.5,
+        2.5,
+        3.5
+      ],
+      "reviewedSamples": [
+        "SS07:L1:action:1",
+        "SS07:L8:action:549",
+        "SS07:L5:action:221"
+      ],
+      "reason": "A1 identifies the black selection mark and orange piece, but repeats selection and plan-ranking boilerplate. A221 repeats the same landing, required alignment and two-destination objective across a long paragraph; the diagonal reflection that explains the transfer is harder to see than in the old sentence. A549's goal is clear but generic.",
+      "fidelity": "The sampled facts support the orange movement, green reflected landing and simultaneous final destination forecast. A549's Check usefully adds the stationary green piece. A221's result drops the actual green move and unchanged orange piece, and its Check omits the old passage-closure question. The complete relay route was not reconstructed.",
+      "continuity": "The first observed movement is concrete, and the final check distinguishes moving orange from stationary green. However A221's supported pixel count does not establish the measured transfer for the reader, and final completion does not show both destinations occupied together.",
+      "evidence": "Color, selection mark, target cells and prior measured-transfer references are retained. A221 needs the visible diagonal piece as the geometric reference before its repeated coordinates. The final winning-frame occupancy is available in the inherited return but omitted dynamically.",
+      "why": "The shared destination objective and transfer precedent are present. The reason should foreground the single immediate reflection and defer the entire relay objective to the plan context.",
+      "check": "A1's composed check is absent. A221 gives only a destination without actor identity or passage state. A549 accurately names both expected piece positions.",
+      "observed": "A1 accurately reports orange's movement. A221 reduces the transfer to 16 pixels; A549 reports completion without simultaneous destination occupancy.",
+      "questions": [
+        "Which diagonal piece reflects the green actor at A221, and what happened to the associated passage?",
+        "Which winning frame shows both orange and green occupying the two required destinations together?"
+      ],
+      "sampleSha256": "a3fbc1b58d76c084886b26f9a307f8eb5b9491b0729f12f6a5c46e0c16294c92",
+      "operations": 549,
+      "decisiveCoverage": {
+        "numerator": 48,
+        "denominator": 74,
+        "score": 3.2,
+        "scope": "Presence of composed reason, expectation and result plus retained source facts and prior evidence at mechanically identified moments; not semantic qualification."
+      },
+      "score": 3.0,
+      "readTextSnapshots": [
+        {
+          "id": "SS07:L1:action:1",
+          "kind": "action",
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:cf6c8e96a81a6cc2",
+          "composed": {
+            "reason": "The black mark may mark the selected orange piece for the controls. Up needs the measured movement for the selected orange piece. Up ranks first among the eligible commands with the order of the inputs. The selected plan ranks first among 2 eligible options with the retained priority.",
+            "expectation": null,
+            "result": "The orange actor moved from row 8, column 4 to row 7, column 4. The return supported the prediction after Up."
+          },
+          "previous": {
+            "reason": "A black mark singles out the orange piece as the likely recipient of the controls. Up comes first in the available input order among commands whose movement is still unmeasured and which SIC can test here.",
+            "expectation": "Compare the orange piece and its selection mark. The command could move the piece, change the mark or leave both as they are.",
+            "result": "The orange piece moved from row 8, column 4 to row 7, column 4."
+          },
+          "factsCanonicalSha256": "54920ac7ba51d76fd36769a5772c544f95da748197318dd247368e7d7a58d927"
+        },
+        {
+          "id": "SS07:L8:action:549",
+          "kind": "action",
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:549:frame:12ae5a8a68741fa5",
+          "composed": {
+            "reason": "The selected model requires the simultaneous occupancy of 2 matching destinations. 1 matching destination stays empty. The model of the composed movements predicts the simultaneous occupancy of both matching destinations.",
+            "expectation": "Check whether the orange piece moves from row 16, column 19 to row 17, column 19. Check whether the green piece stays at row 17, column 20.",
+            "result": "SIC completed level 8."
+          },
+          "previous": {
+            "reason": "The movement measured earlier predicts a landing on the marked destination at row 17, column 19.",
+            "expectation": "Check the orange piece at row 17, column 19.",
+            "result": "The winning animation shows all of the marked destinations occupied together in one frame. The game recorded another completed level."
+          },
+          "factsCanonicalSha256": "325a62d0917b7029b2745dd0dffd6a91a35d17d743624060aae5d1767cc3f6bd"
+        },
+        {
+          "id": "SS07:L5:action:221",
+          "kind": "action",
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:221:frame:1bceb9b895c8762a",
+          "composed": {
+            "reason": "The return of action 220 supported the prediction. The visible outline matches the projected landing at row 7, column 14. Space produced the transfer. The projected arrangement predicts the projected landing at row 7, column 14. The selected model requires the simultaneous occupancy of 2 matching destinations. The measured transfer requires the alignment of the selected green piece at row 6, column 15. Space can project the landing at row 7, column 14 from row 6, column 15. 2 matching destinations stay empty. The model of the composed movements predicts the simultaneous occupancy of both matching destinations. The selected plan ranks first among 5 eligible options with the retained priority.",
+            "expectation": "Reach row 7, column 14.",
+            "result": "16 pixels changed. The return supported the prediction after Space."
+          },
+          "previous": {
+            "reason": "From row 6, column 15, the reflection around the diagonal piece at row 6, column 14 projects the green piece to row 7, column 14.",
+            "expectation": "Check the green piece at row 7, column 14. Check whether the passage at row 8, column 6 closes.",
+            "result": "The green piece moved from row 6, column 15 to row 7, column 14. The orange piece stayed at row 11, column 5."
+          },
+          "factsCanonicalSha256": "3dfb7f679ae4088cb71889e1c0001c7abfc2ec9574c43baf06a32d10b120a5ea"
+        }
+      ]
+    },
+    {
+      "code": "STCK",
+      "scores": [
+        3,
+        3.5,
+        2,
+        3
+      ],
+      "reviewedSamples": [
+        "STCK:L1:action:1",
+        "STCK:L6:action:52",
+        "STCK:L2:action:5"
+      ],
+      "reason": "A1 gives colors and the marked-layer-before-addition criterion but uses the abstract word 'contribution'. A5 explains a lowest-command program with 4 edits and 2 runs, yet omits the particular instruction and up/right movement. A52 states a useful worst-case reduction from 2 to 0 and the return site.",
+      "fidelity": "The sampled facts support the marked cyan layer/red control, measured program move, bounded compared sequences and zero remaining layers. The reason appropriately limits the optimization to tested sequences. Results omit the observed sequence edits and complete disappearance of the other stacks; no whole program was executed or reconstructed here.",
+      "continuity": "Preparation and run are distinguished and the program's cost is meaningful. All sampled checks are absent; pixel counts do not show the instruction display changing while the stack stays put, and completion omits the measured reduction.",
+      "evidence": "Layer colors and the final editing site are helpful landmarks. A5 needs the added instruction's location and visible movement direction. Native word, cost, movement and round facts exist, but the composed returns do not guide the reader to the relevant sequence or stack change.",
+      "why": "Removal test, economical program preparation and worst-case reduction are intelligible. Each edit needs its concrete instruction before the plan totals.",
+      "check": "All three composed checks are absent, including 4-to-3 layers, the two-layer instruction display and a stationary editing stack, and the final zero remaining stacks.",
+      "observed": "A1/A5 become pixel counts with supported labels. A52 becomes completion instead of the controlled stack returning and other layers dropping from 2 to 0.",
+      "questions": [
+        "Which instruction is added at A5, and what visible instruction-display change confirms the edit without moving the stack?",
+        "Which returned frame shows no other stack and the controlled stack back at its editing site?"
+      ],
+      "sampleSha256": "f75591f24cb97ec2cc6548b983ca8d15607aa5bb7fa295e1dcee190d3d18be8b",
+      "operations": 52,
+      "decisiveCoverage": {
+        "numerator": 0,
+        "denominator": 28,
+        "score": 0,
+        "scope": "Presence of composed reason, expectation and result plus retained source facts and prior evidence at mechanically identified moments; not semantic qualification."
+      },
+      "score": 2.3,
+      "readTextSnapshots": [
+        {
+          "id": "STCK:L1:action:1",
+          "kind": "action",
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:0aff2f0878f2054d",
+          "composed": {
+            "reason": "The cyan layer carries the mark. The red separate control carries the mark. The marked layer ranks first before the marked contribution so check whether the click removes 1 of 4 layers.",
+            "expectation": null,
+            "result": "211 pixels changed. The return supported the prediction after Click."
+          },
+          "previous": {
+            "reason": "A layer in the collection is marked, and a separate marked control offers a possible addition. Test the layer first. If the mark identifies what can be removed, the collection should lose one of its 4 layers.",
+            "expectation": "Check that the edited sequence contains 3 layers in the predicted colors.",
+            "result": "The edited sequence has 3 layers in the predicted colors."
+          },
+          "factsCanonicalSha256": "5a7658cf120ea258bb751cf452774a46679808cccbd2e84021e3ad1fca12cb2b"
+        },
+        {
+          "id": "STCK:L6:action:52",
+          "kind": "action",
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:52:frame:710db49387c99417",
+          "composed": {
+            "reason": "The selected sequence minimizes the worst-case count of the remaining layers among the tested sequences. The worst-case forecast leaves 0 of 2 remaining layers. The controlled stack may return to the site of the edits at pixel (35, 27).",
+            "expectation": null,
+            "result": "SIC completed level 6."
+          },
+          "previous": {
+            "reason": "Run the prepared sequence. The forecast uses 2 layers before editing. It predicts at most 0 remaining as the controlled stack returns to row 27, column 35.",
+            "expectation": "Check that the controlled stack returns to row 27, column 35 and at most 0 layers remain across the other stacks.",
+            "result": "The controlled stack returned to its editing site at row 27, column 35. The other stacks went from 2 layers to 0 layers in total. No other stack was visible in the measured field. The game recorded another completed level."
+          },
+          "factsCanonicalSha256": "2c35efd2abbde445f09f2b56af3a1f67ba59d1677ccee03328dd07a79f7d4a65"
+        },
+        {
+          "id": "STCK:L2:action:5",
+          "kind": "action",
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:5:frame:8c0018c2dba659bf",
+          "composed": {
+            "reason": "The measured instruction can move the controlled stack to approach the neighboring stack. The projected program can reduce 1 neighboring stack. The selected sequence needs 4 edits and 2 runs. The selected sequence ranks first among the tested sequences with the cost of the total commands. The search did not find the complete reduction for 5 other options.",
+            "expectation": null,
+            "result": "52 pixels changed. The return supported the prediction after Click."
+          },
+          "previous": {
+            "reason": "Add the instruction at row 57, column 17 to move the controlled stack up and right toward a neighbouring stack during the run. It takes 4 edits and 2 runs in the model. This costs the fewest commands among the sequences SIC checked.",
+            "expectation": "Check that the instruction display has 2 layers after the edit. The controlled stack should stay at its editing position at row 24, column 33.",
+            "result": "The instruction display now has 2 layers. The controlled stack stayed at its editing position at row 24, column 33."
+          },
+          "factsCanonicalSha256": "b4fa67673172f2751d53e77a745fdeab81a8b08f3132866a3421b6a0e3367d03"
+        }
+      ]
+    },
+    {
+      "code": "SYME",
+      "scores": [
+        1.5,
+        3,
+        1.5,
+        2.5
+      ],
+      "reviewedSamples": [
+        "SYME:L1:action:1",
+        "SYME:L6:action:78",
+        "SYME:L3:action:27"
+      ],
+      "reason": "The repeated 'models agree the blue color', 'differs the blue color' and 'equal support' phrasing is awkward. Counts and tie-breaks replace the actual target and corresponding source cells. A27 adds an important uncontaminated-source safeguard, but the reader still cannot see which correspondence is being repaired.",
+      "fidelity": "Facts support the predicted blue color, unchanged sources, retained geometric models and column/row ordering. The composed prose preserves those categories but drops source/target coordinates and observed local-only pattern change. A78 still phrases the click as a test despite prior rewrites; the complete learned-effect history was not reconstructed.",
+      "continuity": "A27 references an earlier supported return and excludes the edited cell from the next prediction. All checks are absent, and pixel-count/completion results do not say whether blue appeared or whether the rest of the pattern stayed unchanged.",
+      "evidence": "Native facts retain selected and source cells, model inputs and prior rewrite references. The composed sentences remove the exact cells and lack a plain visual correspondence. They also omit changes outside the pattern that the old return separated from the intended repair.",
+      "why": "Consensus and equal-support tie-break are stated, but the geometric relationship and identifiable selected cell are missing.",
+      "check": "All three composed checks are absent; the old checks name yellow/green-to-blue changes and preserved surrounding pattern.",
+      "observed": "A1/A27 report only changed pixels and support. A78 reports completion without the selected blue cell and unchanged other field cells.",
+      "questions": [
+        "Which blue source cells correspond to the selected wrong-color cell, and by which visible symmetry or repetition?",
+        "Did only that field cell change to blue, and which unchanged sources remain valid for the next repair?"
+      ],
+      "sampleSha256": "dcba0c9549b2a78b7f3bc51781037d81c3430b4be8560aa670f254bd57beb5d6",
+      "operations": 78,
+      "decisiveCoverage": {
+        "numerator": 0,
+        "denominator": 15,
+        "score": 0,
+        "scope": "Presence of composed reason, expectation and result plus retained source facts and prior evidence at mechanically identified moments; not semantic qualification."
+      },
+      "score": 1.7,
+      "readTextSnapshots": [
+        {
+          "id": "SYME:L1:action:1",
+          "kind": "action",
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:a8e7722fbd6f8241",
+          "composed": {
+            "reason": "1 retained model agrees the blue color at the selected cell. The yellow color differs the blue color. 1 corresponding cell shows the blue color. 9 eligible repairs have the equal support. The column-then-row order ranks the selected repair first among 9 eligible repairs. Check whether the click restores the correspondence in place.",
+            "expectation": null,
+            "result": "28 pixels changed. The return supported the prediction after Click."
+          },
+          "previous": {
+            "reason": "The supported patterns agree that the cell at (5, 33) should be blue. The corresponding cell at (53, 33) has that color. This click tests whether the cell can change in place.",
+            "expectation": "Check that the cell changes from yellow to blue and the rest of the pattern stays unchanged.",
+            "result": "The selected cell at (5, 33) turned blue as predicted. The rest of the pattern stayed unchanged. The area outside the pattern also changed."
+          },
+          "factsCanonicalSha256": "eedf7c175e8ba776ae331912f1a5d97ad061b6cb1febb2208ccd24788126c8a1"
+        },
+        {
+          "id": "SYME:L6:action:78",
+          "kind": "action",
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:78:frame:5e441cad51c2b8f2",
+          "composed": {
+            "reason": "3 retained models agree the blue color at the selected cell. The green color differs the blue color. 3 corresponding cells show the blue color. Check whether the click restores the correspondence in place.",
+            "expectation": null,
+            "result": "SIC completed level 6."
+          },
+          "previous": {
+            "reason": "The supported patterns agree that the cell at (52, 34) should be blue. The corresponding cells include (8, 22) and (52, 22), which have that color. This click tests whether the cell can change in place.",
+            "expectation": "Check that the cell changes from green to blue and the rest of the pattern stays unchanged.",
+            "result": "The selected cell changed to the value predicted by the pattern. The other cells in the field stayed unchanged. The game recorded another completed level."
+          },
+          "factsCanonicalSha256": "a0ab60c47e5f296a3622462a41921ffc3c44bb5ad9a8dd862c5336b1a3e7a906"
+        },
+        {
+          "id": "SYME:L3:action:27",
+          "kind": "action",
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:27:frame:e2ab68a790773fee",
+          "composed": {
+            "reason": "The return of action 26 supported the prediction. 1 retained model agrees the blue color at the selected cell. The yellow color differs the blue color. 1 corresponding cell shows the blue color. 10 eligible repairs have the equal support. The column-then-row order ranks the selected repair first among 10 eligible repairs. Check whether the click restores the correspondence in place. The next prediction uses the unchanged source without the edited cell.",
+            "expectation": null,
+            "result": "12 pixels changed. The return supported the prediction after Click."
+          },
+          "previous": {
+            "reason": "The supported patterns agree that the cell at (16, 30) should be blue. The corresponding cell at (44, 26) has that color. An earlier click showed that a cell could change in place.",
+            "expectation": "Check that the cell changes from yellow to blue and the rest of the pattern stays unchanged.",
+            "result": "The selected cell at (16, 30) turned blue as predicted. The rest of the pattern stayed unchanged. The area outside the pattern also changed."
+          },
+          "factsCanonicalSha256": "2b358ea2bda11bd0c31457fdaae24c247b904e6d9777a84ec44884cb15c5f88e"
+        }
+      ]
+    },
+    {
+      "code": "TICT",
+      "scores": [
+        2.5,
+        3,
+        1.5,
+        2.5
+      ],
+      "reviewedSamples": [
+        "TICT:L1:action:1",
+        "TICT:L6:action:58",
+        "TICT:L3:action:16"
+      ],
+      "reason": "A1 names identical aligned controls and leftmost order without explaining the remote-response test. A16 buries the useful need to recheck transferred mark roles under modeled replies, three lines and two ranking clauses. A58 is concise but drops the diagonal that makes the immediate win visible.",
+      "fidelity": "Facts support the initial aligned-control test, a changed layout requiring role confirmation, and an immediate three-mark line. The long A16 reason broadly follows the ranking facts but fails to distinguish our placed mark from the expected reply. Full game-tree or role reconstruction was not performed.",
+      "continuity": "All three composed checks are absent. Pixel counts omit the distant indicator change and the two distinct mark placements that justify carrying roles to the new layout. Completion does not state that the diagonal actually formed.",
+      "evidence": "Native facts retain selected cell, competing placements, expected reply, mark-role evidence and line length. The sentences omit the framed-square description, distant square and winning diagonal; only the final cell is easy to locate numerically.",
+      "why": "The verification motive and immediate winning cell exist, but the reader needs the visual distinction between controlled mark, reply and matching line before optimization details.",
+      "check": "All three composed checks are absent, including remote square response, our mark versus modeled reply, and the completed line.",
+      "observed": "A1/A16 reduce spatially meaningful effects to pixel counts. A58 reports completion without the new diagonal of three matching marks.",
+      "questions": [
+        "Which distant square changed after the first click, establishing the coupling?",
+        "Which mark is ours on the changed layout, where did the other side reply, and which diagonal wins at A58?"
+      ],
+      "sampleSha256": "083666c18a6061bae14e13199e70fff6182f342dc17151136a602789c9d993a2",
+      "operations": 58,
+      "decisiveCoverage": {
+        "numerator": 4,
+        "denominator": 24,
+        "score": 0.8,
+        "scope": "Presence of composed reason, expectation and result plus retained source facts and prior evidence at mechanically identified moments; not semantic qualification."
+      },
+      "score": 2.1,
+      "readTextSnapshots": [
+        {
+          "id": "TICT:L1:action:1",
+          "kind": "action",
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:a672cd7ff15e02d1",
+          "composed": {
+            "reason": "The visible control has the identical appearance and the remote indicator aligns with the visible control so the leftmost order ranks the selected control first.",
+            "expectation": null,
+            "result": "148 pixels changed. The return supported the prediction after Click."
+          },
+          "previous": {
+            "reason": "The framed squares look identical and align across several rows. SIC starts at the leftmost square of the topmost matching row to test whether a click also affects a square elsewhere.",
+            "expectation": "Look for a visible change in at least one square away from the click.",
+            "result": "The clicked square changed. The watched square centered at row 45, column 32 changed away from the click."
+          },
+          "factsCanonicalSha256": "68f4efd26d0335de723958f2a256ef9adaa371fbb61fcf0affec2a57c2c90cf3"
+        },
+        {
+          "id": "TICT:L6:action:58",
+          "kind": "action",
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:58:frame:d8d855b2367744e6",
+          "composed": {
+            "reason": "The line of 3 marks needs 1 mark at row 3, column 3.",
+            "expectation": null,
+            "result": "SIC completed level 6."
+          },
+          "previous": {
+            "reason": "This square joins the other 2 marks to complete a diagonal line immediately.",
+            "expectation": "Look for the clicked square completing the line and check whether the game advances.",
+            "result": "The new mark completes a diagonal line of 3 matching marks in the animation. The game recorded another completed level."
+          },
+          "factsCanonicalSha256": "64bd4f3547f5ec9777c4d73671e8bddd7f8b78175acb89606abfd248b3e57f64"
+        },
+        {
+          "id": "TICT:L3:action:16",
+          "kind": "action",
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:16:frame:26c8bb891ebeeee2",
+          "composed": {
+            "reason": "The visible layout differs from the earlier layout and check whether the marks can preserve the observed roles and the placement at row 3, column 1 ranks first among 7 compared placements with the score of the modeled replies and the selected cell has 3 lines among the compared cells and the selected cell ranks first among 3 matching cells with the column-then-row order.",
+            "expectation": null,
+            "result": "41 pixels changed. The return supported the prediction after Click."
+          },
+          "previous": {
+            "reason": "The earlier board distinguished the clicked mark from the other side’s reply. This layout looks different. One click checks that the two roles still apply before SIC relies on them.",
+            "expectation": "Check the controlled mark at row 3, column 1 and compare the actual reply with the modeled square at row 1, column 3.",
+            "result": "The controlled mark appeared at row 3, column 1. The reply appeared at row 1, column 3."
+          },
+          "factsCanonicalSha256": "72f5749873e4f5a19d203ceceabc2def9106e2c8c34233943afb9e07c0c0c8d7"
+        }
+      ]
+    },
+    {
+      "code": "TRCP",
+      "scores": [
+        2.5,
+        2.5,
+        1.5,
+        3
+      ],
+      "reviewedSamples": [
+        "TRCP:L1:action:1",
+        "TRCP:L6:action:240",
+        "TRCP:L5:action:143"
+      ],
+      "reason": "A1 identifies the cell-opening test and separated channels, but repeats a whole-layout minimum of 24 openings next to the six openings of this route without clarifying their scopes. A240 repeats a 49-opening total at the final single opening. A143 foregrounds a mixture yet does not identify its outlet or the remaining route.",
+      "fidelity": "The sampled facts support route-opening counts, preserved channel separation and bounded layout comparisons. At A143, both the current source pair and recorded recipe use values 9 and 14, with result 10; the prose names the input cyan and the result cyan. This palette/name correspondence needs source-and-frame review rather than promotion based on a supported label. No channel geometry was reconstructed.",
+      "continuity": "The text distinguishes an initial opening test from later confirmed openings, but all sampled checks are absent. It omits the actual opened cell, next cell, mixture color, unchanged other outlets and final all-outlets result that would connect the route steps.",
+      "evidence": "A1/A143 locate the clicked cell and name mixture colors. Native data retains sources, outlets, earlier recipe reference and route counts. The prose omits destination outlet locations and the next opening, and gives no visible evidence for final seven-outlet agreement.",
+      "why": "Current-route progress should lead; whole-layout cost should not be repeated as if it were the remaining work. A143 needs an explicit distinction between the measured recipe and its application to the current sources.",
+      "check": "All three composed checks are absent, including the cyan mixture with preserved other outlets and the final yellow outlet.",
+      "observed": "A1/A143 become pixel counts and supported labels. A240 is completion without all seven marked outlets in their planned colors.",
+      "questions": [
+        "Which outlet is being connected, and which specific cell remains next after this opening?",
+        "At A143, do the displayed names of source values 9 and 14 and result value 10 match the visible pigments and cited earlier recipe?",
+        "Which frame shows all seven outlet colors and preserved separation?"
+      ],
+      "sampleSha256": "0239a98c7c965aba0323f33378ea4416fb69d11d44f99d2dcac6dbe55444c667",
+      "operations": 240,
+      "decisiveCoverage": {
+        "numerator": 0,
+        "denominator": 16,
+        "score": 0,
+        "scope": "Presence of composed reason, expectation and result plus retained source facts and prior evidence at mechanically identified moments; not semantic qualification."
+      },
+      "score": 1.9,
+      "readTextSnapshots": [
+        {
+          "id": "TRCP:L1:action:1",
+          "kind": "action",
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:03590df58a79831a",
+          "composed": {
+            "reason": "The connection of 1 matching outlet requires 6 openings. Check whether the click opens the cell at pixel (22, 27). The selected route preserves the separation of 2 other channels. The selected layout minimizes the count of the openings among the compared layouts. The selected layout requires 24 openings.",
+            "expectation": null,
+            "result": "18 pixels changed. The return supported the prediction after Click."
+          },
+          "previous": {
+            "reason": "6 closed cells remain on the planned route to the outlet at column 38, row 39. Selecting this cell tests whether the planned connection can be opened.",
+            "expectation": "The selected cell at column 22, row 27 should open. The plan then has 5 closed cells left before the outlet at column 38, row 39.",
+            "result": "The selected cell at column 22, row 27 opened. The planned route has 5 closed cells left. The next one is at column 22, row 31."
+          },
+          "factsCanonicalSha256": "e818a4957408e6a1b7299fb2b5f227d1545c64181157ab4acb69a7465dbd7590"
+        },
+        {
+          "id": "TRCP:L6:action:240",
+          "kind": "action",
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:240:frame:a086ad3cdb7a3366",
+          "composed": {
+            "reason": "The connection of 1 matching outlet requires 1 opening. The earlier selections opened 4 cells. The selected route preserves the separation of 5 other channels. The selected layout minimizes the count of the openings among the compared layouts. The selected layout requires 49 openings.",
+            "expectation": null,
+            "result": "SIC completed level 6."
+          },
+          "previous": {
+            "reason": "This is the last closed cell on the planned route to the outlet at column 45, row 47. Earlier openings established the connection up to this point.",
+            "expectation": "The selected cell should open and the outlet at column 45, row 47 should turn yellow.",
+            "result": "The winning animation shows all 7 marked outlets filled with their planned colors after this cell opened. The game recorded another completed level."
+          },
+          "factsCanonicalSha256": "6d84c4c2eee16814d228dc5ad4bdbd2ea4586b100e8b4fca51983e33458c965b"
+        },
+        {
+          "id": "TRCP:L5:action:143",
+          "kind": "action",
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:143:frame:7f93301c32ac0773",
+          "composed": {
+            "reason": "The mixture of 2 sources requires the opening at pixel (30, 35). The cyan pigment and the light gray pigment produced the cyan color. The selected route preserves the separation of 4 other channels. The selected layout minimizes the count of the openings among the compared layouts. The selected layout requires 54 openings.",
+            "expectation": null,
+            "result": "73 pixels changed. The return supported the prediction after Click."
+          },
+          "previous": {
+            "reason": "The light gray and cyan source paths meet at this cell. 2 closed cells remain on the planned route to the outlet at column 30, row 20.",
+            "expectation": "Check whether the selected cell opens and the predicted cyan mixture appears. Check whether the other outlets keep their colors.",
+            "result": "The selected cell at column 30, row 35 opened. The opened cell shows cyan, the predicted mixture. The other 5 outlets kept their dominant colors. The planned route has 1 closed cell left. The next one is at column 30, row 23."
+          },
+          "factsCanonicalSha256": "6b85c34bac4b74133923b011e09bcd1645d55fa461d43ddf4478b2c2df9a6ffc"
+        }
+      ]
+    },
+    {
+      "code": "UPST",
+      "scores": [
+        2.5,
+        2.5,
+        1.5,
+        3
+      ],
+      "reviewedSamples": [
+        "UPST:L1:action:1",
+        "UPST:L6:action:72"
+      ],
+      "reason": "A1 explains the larger-first untested-shape comparison with colors and locations, but repeats them and overemphasizes a one-pixel size difference. The final composed Why is absent, so the equal piece sizes, prepared route and five-turn reserve are invisible dynamically.",
+      "fidelity": "A1's facts support the 539-versus-538-pixel comparison and bounded no-response observation. A72 has null source facts; its composed completion hides the old statement that predicted contact and the exact winning condition remain unverified. The sampled text cannot establish how the win occurred.",
+      "continuity": "The first probe has a clear check and no-response result. There is no composed preparation-to-final-contact chain: final Why and Check are absent, and completion loses the unresolved observation instead of explaining what is known.",
+      "evidence": "The initial dark-gray shape has precise native location, bounding box and comparison facts. The final composed text gives no growing-piece, passage or changed-region landmark. No growth sequence or winning animation was independently inspected.",
+      "why": "The initial probe's tie-break is understandable; the final size/reserve-dependent decision is absent.",
+      "check": "A1 covers local/remote changes, animation, settled board and commands. A72 lacks the composed check for the opening passage and contact between grown and isolated pieces.",
+      "observed": "A1 accurately limits its no-response statement to one frame and unchanged commands. A72 reports completion without acknowledging unverified contact and the separate changed regions.",
+      "questions": [
+        "How do the equal 21-pixel piece sizes and five remaining turns make the final route ready?",
+        "Does any available frame verify the predicted contact, or does the exact winning condition remain open?"
+      ],
+      "sampleSha256": "9d4fe8374b2db27fc355a685e9210e9680f3b21424a45ef6dd1674e9f5a6b01e",
+      "operations": 72,
+      "decisiveCoverage": {
+        "numerator": 2,
+        "denominator": 19,
+        "score": 0.5,
+        "scope": "Presence of composed reason, expectation and result plus retained source facts and prior evidence at mechanically identified moments; not semantic qualification."
+      },
+      "score": 2.0,
+      "readTextSnapshots": [
+        {
+          "id": "UPST:L1:action:1",
+          "kind": "action",
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:97ddaef0e9538cf5",
+          "composed": {
+            "reason": "The effect of Click at the dark gray shape at pixel (53, 18) is unknown in this arrangement. Click at pixel (53, 18) and Click at pixel (32, 18) have no recorded test in this comparison. The larger dark gray shape at pixel (53, 18) ranks before the dark gray shape at pixel (32, 18) because 539 pixels exceed 538 pixels. This comparison has 21 other inputs to test.",
+            "expectation": "Check whether the dark gray shape at pixel (53, 18) changes or a different region changes. Compare the animation with the settled board. Check whether the available commands change.",
+            "result": "The selected dark gray shape at pixel (53, 18) stayed unchanged in the settled board. The settled board stayed unchanged after Click at pixel (53, 18). The board stayed unchanged in 1 observed frame. Both available commands stayed unchanged. This test did not show a visible response in this arrangement. 21 other inputs have no recorded test in this arrangement."
+          },
+          "previous": {
+            "reason": "A click on the dark gray shape at row 18, column 53 tests whether that spot responds on its own or affects another part of the board. This comparison has no recorded tests of Click at row 18, column 53 or Click at row 18, column 32. The test order puts the larger visible shape first (539 versus 538 pixels). There are 21 other inputs to test on this board.",
+            "expectation": "Compare the clicked area with the rest of the board. Check for a local change, a change elsewhere, or a change in available commands.",
+            "result": "After the click at row 18, column 53 in this arrangement, the final board and available inputs matched those before the test."
+          },
+          "factsCanonicalSha256": "6f984dc4f2cd9196207794f88e5b98a056b7b1d1051492f2268a0dfda5cac97d"
+        },
+        {
+          "id": "UPST:L6:action:72",
+          "kind": "action",
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:72:frame:dd057af1fb77d448",
+          "composed": {
+            "reason": null,
+            "expectation": null,
+            "result": "SIC completed level 6."
+          },
+          "previous": {
+            "reason": "The pieces measure 21 and 21 pixels. Connect the prepared route when the growing sprite reaches the required size. The reserve shows 5 turns left.",
+            "expectation": "Check whether the passage at column 39, row 53 opens and whether the grown piece reaches the isolated one.",
+            "result": "The available images leave the predicted contact unverified. The final board stayed visible after the winning action. A patch of 31 connected pixels changed between row 52, column 36 and row 58, column 42. 8 other regions changed. The exact winning condition remains open. The game recorded another completed level."
+          },
+          "factsCanonicalSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+        }
+      ]
+    },
+    {
+      "code": "VOIS",
+      "scores": [
+        2.5,
+        3,
+        1.5,
+        3
+      ],
+      "reviewedSamples": [
+        "VOIS:L1:action:1",
+        "VOIS:L6:action:196",
+        "VOIS:L6:action:152"
+      ],
+      "reason": "A1 gives a piece cell and shortest-distance criterion, but does not say the click selects it; two equal distances also leave the tie unresolved. A152/A196 describe a destination and preserving access while appending prior neighbor-change counts without explaining their relevance to the colors needed now.",
+      "fidelity": "The facts support the selected distance, target slot, remaining slots and changed-neighbor counts. The composed reasons do not identify which neighbors or colors changed. Results omit the actual blue move, orange-to-blue and brown-to-green changes at A152 and all eight matching destinations at completion.",
+      "continuity": "Previous-return references exist, but all composed checks are absent. The initial selection mark, color effects of moving beside neighbors and final matching arrangement disappear into pixel counts and completion, so the reader cannot trace the placement/color plan.",
+      "evidence": "Piece and destination cells are precise, and native facts preserve placement state and counts. Color and visual identity are missing from the decision/result pair; the source facts excerpt does not itself explain why the chosen order preserves future access. No full placement sequence was reconstructed.",
+      "why": "The route and remaining slots are named, but selection versus movement and the role of neighbor recoloring need to lead.",
+      "check": "All three composed checks are absent; the old checks separate a stationary selection from movement and neighboring-color changes.",
+      "observed": "A1 is one changed pixel; A152 is 36 changed pixels with support. A196 is completion without all eight reference positions occupied in matching colors.",
+      "questions": [
+        "Which equally near piece is selected first, and why is this order needed to keep later slots reachable?",
+        "Which neighbors change color after the move, and how do those colors support the final eight-position reference?"
+      ],
+      "sampleSha256": "0472af49fe0e7424518aa6a510e9baa73cf06a1251e2efd1a4f515f574e0bcb1",
+      "operations": 196,
+      "decisiveCoverage": {
+        "numerator": 0,
+        "denominator": 21,
+        "score": 0,
+        "scope": "Presence of composed reason, expectation and result plus retained source facts and prior evidence at mechanically identified moments; not semantic qualification."
+      },
+      "score": 2.0,
+      "readTextSnapshots": [
+        {
+          "id": "VOIS:L1:action:1",
+          "kind": "action",
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:d1bacc3cc20afcc8",
+          "composed": {
+            "reason": "The piece at row 6, column 4 does not occupy the reference slot and the selected piece minimizes the distance of the empty slot among 2 unplaced pieces over 3 cells.",
+            "expectation": null,
+            "result": "1 pixel changed. The return supported the prediction after Click."
+          },
+          "previous": {
+            "reason": "This piece is outside the required positions and is closest to one of the empty destinations.",
+            "expectation": "Look for a selection mark on the piece at row 6, column 4 while the pieces stay in their current cells.",
+            "result": "A selection mark appeared on the piece at row 6, column 4. The pieces stayed in the same cells."
+          },
+          "factsCanonicalSha256": "d1902c953754671a4c6e3c582f417ffc314a954e844fec9eabf2221705f127b2"
+        },
+        {
+          "id": "VOIS:L6:action:196",
+          "kind": "action",
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:196:frame:5a9ab2143ef4c123",
+          "composed": {
+            "reason": "The return of action 195 supported the prediction. The selected order preserves the access to 1 remaining slot and the measured control can reach the empty slot at row 5, column 10 and the earlier return changed 5 neighbors.",
+            "expectation": null,
+            "result": "SIC completed level 6."
+          },
+          "previous": {
+            "reason": "The reference needs a piece at row 5, column 10. This measured step should fill that open square.",
+            "expectation": "Check for the piece at row 5, column 10 and compare the colors of its neighbors.",
+            "result": "The winning animation shows all 8 reference positions occupied by pieces of the matching colors. The game recorded another completed level."
+          },
+          "factsCanonicalSha256": "1de6cb7f7763724446fdd7099f7caad9d22f2a1ee3a69df76479b936f5a6c0ec"
+        },
+        {
+          "id": "VOIS:L6:action:152",
+          "kind": "action",
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:152:frame:f5bad416148a2404",
+          "composed": {
+            "reason": "The return of action 151 supported the prediction. The selected order preserves the access to 4 remaining slots and the measured control can reach the empty slot at row 6, column 11 and the earlier return changed 2 neighbors.",
+            "expectation": null,
+            "result": "36 pixels changed. The return supported the prediction after Right."
+          },
+          "previous": {
+            "reason": "The reference needs a piece at row 6, column 11. This measured step should fill that open square.",
+            "expectation": "Check for the piece at row 6, column 11 and compare the colors of its neighbors.",
+            "result": "The blue piece moved from row 6, column 10 to row 6, column 11. The piece at row 5, column 10 stayed there and changed from orange to blue. The piece at row 6, column 12 stayed there and changed from brown to green."
+          },
+          "factsCanonicalSha256": "925e0a8f5ebd69dcb16669c6c2afc551f274adb8404e345430796360534aa5d8"
+        }
+      ]
+    },
+    {
+      "code": "ZIPP",
+      "scores": [
+        2.5,
+        3,
+        1.5,
+        2.5
+      ],
+      "reviewedSamples": [
+        "ZIPP:L1:action:1",
+        "ZIPP:L6:action:101",
+        "ZIPP:L5:action:69"
+      ],
+      "reason": "The covering-route and endpoint-last objective is understandable. A69 repeats the identical stranded-connection sentence twice and gives no location for either alternative, making the otherwise useful exclusion criterion hard to apply visually. The selected cell is omitted in all three reasons.",
+      "fidelity": "Facts support unvisited counts, rejected visited/degree alternatives and measured local extensions. Native mechanical receipts explicitly limit the passage graph and endpoint role to hypotheses; the reason presents required connections without that qualification. This review did not reconstruct the graph or establish the actual winning law.",
+      "continuity": "Previous-return and measured-extension counts preserve chronology, but all composed checks are absent. Pixel counts do not show the retained prefix and new link, and completion omits the final endpoint link connecting all 25 cells.",
+      "evidence": "Native facts contain chosen cells, endpoint, constrained alternatives and detailed mechanical receipts. The prose removes the selected cell and stranded-cell landmarks, and repeats a generic connection constraint without tying it to a visible branch.",
+      "why": "The chosen continuation should identify its next cell and the specific alternative that would strand another cell, while keeping the conditional passage model explicit.",
+      "check": "All three composed checks are absent; each needs the new trace cell and preserved earlier links, with the endpoint last on completion.",
+      "observed": "A1/A69 report only pixel counts and support. A101 reports completion without the new endpoint link and all 25 cells connected in order.",
+      "questions": [
+        "Which alternative click would strand which cell with only one remaining connection, and where is the selected next cell?",
+        "Which final frame verifies the retained trace and the last link to the endpoint, beyond official completion?"
+      ],
+      "sampleSha256": "529761716f9deaf445c17568b7ddbcc7b02fbae366f2b57bec9b166cfdc2839c",
+      "operations": 101,
+      "decisiveCoverage": {
+        "numerator": 1,
+        "denominator": 25,
+        "score": 0.2,
+        "scope": "Presence of composed reason, expectation and result plus retained source facts and prior evidence at mechanically identified moments; not semantic qualification."
+      },
+      "score": 1.9,
+      "readTextSnapshots": [
+        {
+          "id": "ZIPP:L1:action:1",
+          "kind": "action",
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:32f5e9dc5ce9d135",
+          "composed": {
+            "reason": "The selected route covers 8 unvisited cells and the same route reaches the endpoint after the complete coverage. 1 other neighbor conflicts the required connection. Check whether the adjacent click extends the trace to preserve the earlier prefix.",
+            "expectation": null,
+            "result": "232 pixels changed. The return supported the prediction after Click."
+          },
+          "previous": {
+            "reason": "The trace covers 1 of 9 cells. The current passage model rules out the other neighboring clicks. Choosing row 1, column 2 keeps a route through all 8 unvisited cells, with the marked endpoint last.",
+            "expectation": "The trace should extend to row 1, column 2 while its earlier links stay visible.",
+            "result": "The trace extended to row 1, column 2 and the previous links stayed in place."
+          },
+          "factsCanonicalSha256": "7c38be407525fe42abb7980e8967a046d1eadba141804e5fa60dd0510b756326"
+        },
+        {
+          "id": "ZIPP:L6:action:101",
+          "kind": "action",
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:101:frame:f032c299a05ef490",
+          "composed": {
+            "reason": "The return of action 100 supported the prediction. The endpoint remains after 24 covered cells. 2 other neighbors repeat the earlier visit. 18 earlier returns supported the local extension.",
+            "expectation": null,
+            "result": "SIC completed level 6."
+          },
+          "previous": {
+            "reason": "The trace covers 24 of 25 cells. The marked endpoint is the only remaining cell.",
+            "expectation": "The trace should extend to row 5, column 5 while its earlier links stay visible.",
+            "result": "The winning animation shows the missing link reaching the marked endpoint. The measured trace now connects all 25 cells in order. The game recorded another completed level."
+          },
+          "factsCanonicalSha256": "e5edc7bd34ec8f8b6defc6a372dd0086df42fd909171a1b4c6e4669b905b2a75"
+        },
+        {
+          "id": "ZIPP:L5:action:69",
+          "kind": "action",
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:69:frame:d123565bd0ded510",
+          "composed": {
+            "reason": "The return of action 68 supported the prediction. The selected route covers 9 unvisited cells and the same route reaches the endpoint after the complete coverage. 1 other neighbor repeats the earlier visit. The other step leaves 1 remaining connection while the remaining cell needs 2 connections. The other step leaves 1 remaining connection while the remaining cell needs 2 connections. The search ranks the neighbor by the count of the remaining connection to find the complete route. 2 earlier returns supported the local extension.",
+            "expectation": null,
+            "result": "88 pixels changed. The return supported the prediction after Click."
+          },
+          "previous": {
+            "reason": "The trace covers 16 of 25 cells. The current passage model rules out the other neighboring clicks. Choosing row 3, column 3 keeps a route through all 9 unvisited cells, with the marked endpoint last.",
+            "expectation": "The trace should extend to row 3, column 3 while its earlier links stay visible.",
+            "result": "The trace extended to row 3, column 3 and the previous links stayed in place."
+          },
+          "factsCanonicalSha256": "969a51f118d8feabf0787c2691b38de2676e0739764465ec723a488700250fca"
+        }
+      ]
+    }
+  ]
+}

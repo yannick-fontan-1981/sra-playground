@@ -1,0 +1,15 @@
+{
+  "schema": "sic.choice-rationale-request.v1",
+  "phases": [
+    "after"
+  ],
+  "baselineSha": "0fd59fb43e7c613a619e1eee74c2c8197c44210c",
+  "baselineCampaignSha": "47ce366164c7403af5b11d258c1974cd810c4d8f",
+  "baselineRunId": 48222169718,
+  "retainedBaseline": {
+    "campaignSha": "22bab7af50e113e74ad49e4402d999a7665ef226",
+    "runId": 48218391927,
+    "attempt": 1
+  },
+  "purpose": "Replay every one of the 26 balanced lots from L1 in SIC mode on one frozen candidate SHA. Compare every command, returned outcome, level prefix and Full timeline reason to the complete repaired baseline. Preserve all missing or unreviewed reasons as gaps."
+}

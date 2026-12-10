@@ -1,0 +1,409 @@
+{
+  "schema": "sic.choice-archive-acquisition.v1",
+  "acquiredAt": "2026-12-09T13:32:33.621301+00:00",
+  "repo": "yannick-fontan-1981/sra-playground",
+  "sources": [
+    {
+      "runId": 48309172103,
+      "sourceSha": "97d663a4b4cf4d57d5f3b48d1db9785eeda5af57",
+      "attempt": 1
+    },
+    {
+      "runId": 48222169718,
+      "sourceSha": "47ce366164c7403af5b11d258c1974cd810c4d8f",
+      "attempt": 1
+    },
+    {
+      "runId": 48218391927,
+      "sourceSha": "22bab7af50e113e74ad49e4402d999a7665ef226",
+      "attempt": 1
+    }
+  ],
+  "archives": [
+    {
+      "runId": 48218391927,
+      "artifactId": 16243828006,
+      "name": "choice-rationale-inventory-22bab7af50e113e74ad49e4402d999a7665ef226-attempt-1",
+      "sha256": "8f4b5c3facc057842cdc1608c3c5d6f71295667e433dbbddb4c7d2641093a520",
+      "bytes": 19455
+    },
+    {
+      "runId": 48222169718,
+      "artifactId": 16244749595,
+      "name": "choice-rationale-inventory-47ce366164c7403af5b11d258c1974cd810c4d8f-attempt-1",
+      "sha256": "bda858441bf4ea85b90b1a604154519b76b43750dfb447fb5d982df805c4e0b0",
+      "bytes": 19617
+    },
+    {
+      "runId": 48309172103,
+      "artifactId": 16288530846,
+      "name": "choice-rationale-inventory-97d663a4b4cf4d57d5f3b48d1db9785eeda5af57-attempt-1",
+      "sha256": "7fad18d092c3037f5864aa74d8d56cc9367a6afd898ef476e8ddd7bc742dda35",
+      "bytes": 19881
+    },
+    {
+      "runId": 48218391927,
+      "artifactId": 16245576236,
+      "name": "choice-rationale-lot-01-22bab7af50e113e74ad49e4402d999a7665ef226-attempt-1",
+      "sha256": "165d82da4315254b6c3022e24a63db3b5ee47fae8430f783d7fdedaa74e165b4",
+      "bytes": 30966833
+    },
+    {
+      "runId": 48309172103,
+      "artifactId": 16287009241,
+      "name": "choice-rationale-lot-01-97d663a4b4cf4d57d5f3b48d1db9785eeda5af57-attempt-1",
+      "sha256": "d823a94eff29c3256c84b56264ea746b8220db01040a5faac6fcf78ce7d1f7bc",
+      "bytes": 36517943
+    },
+    {
+      "runId": 48218391927,
+      "artifactId": 16243169995,
+      "name": "choice-rationale-lot-02-22bab7af50e113e74ad49e4402d999a7665ef226-attempt-1",
+      "sha256": "25f06e1893278e0e3c641d7f411f79c2f3f2083d70aba20d21747aa314a79f44",
+      "bytes": 31402054
+    },
+    {
+      "runId": 48309172103,
+      "artifactId": 16287883073,
+      "name": "choice-rationale-lot-02-97d663a4b4cf4d57d5f3b48d1db9785eeda5af57-attempt-1",
+      "sha256": "ea16f930359d81aefb4c06dfcb3bdcbbc421a1796a36d9731ceab2a361e6db2c",
+      "bytes": 34478786
+    },
+    {
+      "runId": 48218391927,
+      "artifactId": 16244038215,
+      "name": "choice-rationale-lot-03-22bab7af50e113e74ad49e4402d999a7665ef226-attempt-1",
+      "sha256": "72e5fc0230f46ebc78af83d22bd753eebd0a2e5270f442c3869b194a1f7a7e45",
+      "bytes": 26588161
+    },
+    {
+      "runId": 48309172103,
+      "artifactId": 16288267638,
+      "name": "choice-rationale-lot-03-97d663a4b4cf4d57d5f3b48d1db9785eeda5af57-attempt-1",
+      "sha256": "a07e04cc2f5ee880239b187a6e76db45f3ffa27ad4ad7dd247411c1d53e484ad",
+      "bytes": 29461921
+    },
+    {
+      "runId": 48222169718,
+      "artifactId": 16245813703,
+      "name": "choice-rationale-lot-04-47ce366164c7403af5b11d258c1974cd810c4d8f-attempt-1",
+      "sha256": "5cd3955aea6d77185bdc7d2900358eacc5eb427d7693c52775e331a7fbad1350",
+      "bytes": 50337993
+    },
+    {
+      "runId": 48309172103,
+      "artifactId": 16290680426,
+      "name": "choice-rationale-lot-04-97d663a4b4cf4d57d5f3b48d1db9785eeda5af57-attempt-1",
+      "sha256": "aa24ee1bbe505c0694695d5d014951ad483008827a127628e5f214b6dc304bcd",
+      "bytes": 55252250
+    },
+    {
+      "runId": 48218391927,
+      "artifactId": 16243628218,
+      "name": "choice-rationale-lot-05-22bab7af50e113e74ad49e4402d999a7665ef226-attempt-1",
+      "sha256": "c36978bcb08e1824a0bcc2a52df5368549aa84d9b0a578868c3dc2f75d5dd96e",
+      "bytes": 29335067
+    },
+    {
+      "runId": 48309172103,
+      "artifactId": 16287788066,
+      "name": "choice-rationale-lot-05-97d663a4b4cf4d57d5f3b48d1db9785eeda5af57-attempt-1",
+      "sha256": "f50fe05741017d5528d01e8b6331df7e01d3f91b560cfe538574ffbafa87bda7",
+      "bytes": 34195434
+    },
+    {
+      "runId": 48222169718,
+      "artifactId": 16246521430,
+      "name": "choice-rationale-lot-06-47ce366164c7403af5b11d258c1974cd810c4d8f-attempt-1",
+      "sha256": "c35cb9b02768917c56beae4e4073be4d65c9ade96012423f3d2d4e4d4c9be94c",
+      "bytes": 44557313
+    },
+    {
+      "runId": 48309172103,
+      "artifactId": 16288661160,
+      "name": "choice-rationale-lot-06-97d663a4b4cf4d57d5f3b48d1db9785eeda5af57-attempt-1",
+      "sha256": "513f36cbb7ac1f41cff3b3bc44c9292248c6ae8f58690baaa1c31a606749779f",
+      "bytes": 51345539
+    },
+    {
+      "runId": 48218391927,
+      "artifactId": 16245445400,
+      "name": "choice-rationale-lot-07-22bab7af50e113e74ad49e4402d999a7665ef226-attempt-1",
+      "sha256": "b43273aece27e3f9dcc497b534a879730471f50708a14910805e4a71af5ec5ce",
+      "bytes": 32517417
+    },
+    {
+      "runId": 48309172103,
+      "artifactId": 16287613308,
+      "name": "choice-rationale-lot-07-97d663a4b4cf4d57d5f3b48d1db9785eeda5af57-attempt-1",
+      "sha256": "bb8410eba8f3fbd615818c61db824c7ca9821678908b39da9d254526283641d9",
+      "bytes": 36187588
+    },
+    {
+      "runId": 48218391927,
+      "artifactId": 16245495795,
+      "name": "choice-rationale-lot-08-22bab7af50e113e74ad49e4402d999a7665ef226-attempt-1",
+      "sha256": "64f2d95e0fdd50ab03ee1f31c8238e32f3619a7af5074555148fd229d2874d3b",
+      "bytes": 37831320
+    },
+    {
+      "runId": 48309172103,
+      "artifactId": 16288467815,
+      "name": "choice-rationale-lot-08-97d663a4b4cf4d57d5f3b48d1db9785eeda5af57-attempt-1",
+      "sha256": "312d03112db9e4ad9ed045f4c29316507c1d1492a3d1e33591f9f509502879ef",
+      "bytes": 43799581
+    },
+    {
+      "runId": 48218391927,
+      "artifactId": 16244977417,
+      "name": "choice-rationale-lot-09-22bab7af50e113e74ad49e4402d999a7665ef226-attempt-1",
+      "sha256": "38a875fe45a21a4c717f6a98da8c310d1a5619d7bf3919caa393a4180afda536",
+      "bytes": 42801086
+    },
+    {
+      "runId": 48309172103,
+      "artifactId": 16287839950,
+      "name": "choice-rationale-lot-09-97d663a4b4cf4d57d5f3b48d1db9785eeda5af57-attempt-1",
+      "sha256": "5734c8191ae0a53f2b2e63f82e3a53f60f4f03be1cb20612b5203da9ac5ae284",
+      "bytes": 48589593
+    },
+    {
+      "runId": 48218391927,
+      "artifactId": 16244267747,
+      "name": "choice-rationale-lot-10-22bab7af50e113e74ad49e4402d999a7665ef226-attempt-1",
+      "sha256": "8e658c1c6592cb6d29f5ab4a2ac479f475a962f7628638b045f93a8313f9eb10",
+      "bytes": 35168555
+    },
+    {
+      "runId": 48309172103,
+      "artifactId": 16287778416,
+      "name": "choice-rationale-lot-10-97d663a4b4cf4d57d5f3b48d1db9785eeda5af57-attempt-1",
+      "sha256": "6d9a310ed190e48f836bb1f579b522340ed77370ab0954621b0ce7d015794c35",
+      "bytes": 42424973
+    },
+    {
+      "runId": 48218391927,
+      "artifactId": 16244727242,
+      "name": "choice-rationale-lot-11-22bab7af50e113e74ad49e4402d999a7665ef226-attempt-1",
+      "sha256": "48780ed8e089d11d3bb944b88342b9539c208c7ab7e2a59753efc8fe906378f7",
+      "bytes": 28175901
+    },
+    {
+      "runId": 48309172103,
+      "artifactId": 16287753236,
+      "name": "choice-rationale-lot-11-97d663a4b4cf4d57d5f3b48d1db9785eeda5af57-attempt-1",
+      "sha256": "f3e9407e3004659e361b0152dbe175fa1d2554ac823c82ce23a5b9b342a02850",
+      "bytes": 33433643
+    },
+    {
+      "runId": 48222169718,
+      "artifactId": 16246039150,
+      "name": "choice-rationale-lot-12-47ce366164c7403af5b11d258c1974cd810c4d8f-attempt-1",
+      "sha256": "119129443461138d2be8495b3a917a050ff52d72670b683d569b1aeb97c191cb",
+      "bytes": 41418357
+    },
+    {
+      "runId": 48309172103,
+      "artifactId": 16288740976,
+      "name": "choice-rationale-lot-12-97d663a4b4cf4d57d5f3b48d1db9785eeda5af57-attempt-1",
+      "sha256": "529af79990a2e6a5fc987009bb711c8bad068e2b0160fcbf2bd023181f468768",
+      "bytes": 45839336
+    },
+    {
+      "runId": 48218391927,
+      "artifactId": 16243924073,
+      "name": "choice-rationale-lot-13-22bab7af50e113e74ad49e4402d999a7665ef226-attempt-1",
+      "sha256": "aadca6a94bfd27a8dc65394c2a5f60a64ca724bbfc6dc96ca55fb245709c8484",
+      "bytes": 40485618
+    },
+    {
+      "runId": 48309172103,
+      "artifactId": 16287653628,
+      "name": "choice-rationale-lot-13-97d663a4b4cf4d57d5f3b48d1db9785eeda5af57-attempt-1",
+      "sha256": "a18d207137ce3f15de33ab8187e99f4c5de70d52112002c4ab9235e6324f06c3",
+      "bytes": 49563139
+    },
+    {
+      "runId": 48218391927,
+      "artifactId": 16245280467,
+      "name": "choice-rationale-lot-14-22bab7af50e113e74ad49e4402d999a7665ef226-attempt-1",
+      "sha256": "c3f1cf2672082e023ab73c39e3eb5c39734749f34b4d1f065804a75b2f5afde6",
+      "bytes": 28719619
+    },
+    {
+      "runId": 48309172103,
+      "artifactId": 16289355208,
+      "name": "choice-rationale-lot-14-97d663a4b4cf4d57d5f3b48d1db9785eeda5af57-attempt-1",
+      "sha256": "feb4b67589859431ab81158530df7ed028c99d519d0ccce89d2e2cb8b0783ffd",
+      "bytes": 35650345
+    },
+    {
+      "runId": 48218391927,
+      "artifactId": 16245506368,
+      "name": "choice-rationale-lot-15-22bab7af50e113e74ad49e4402d999a7665ef226-attempt-1",
+      "sha256": "24a8b16ec8280d4583a4a1b92159b65f333f4618fea1ba06593cf7f43e7ca3cc",
+      "bytes": 37063554
+    },
+    {
+      "runId": 48309172103,
+      "artifactId": 16288656320,
+      "name": "choice-rationale-lot-15-97d663a4b4cf4d57d5f3b48d1db9785eeda5af57-attempt-1",
+      "sha256": "59452b93e154bc979d9c06d16e73da250bb2a1938cb575d64570081e464700ef",
+      "bytes": 40419871
+    },
+    {
+      "runId": 48218391927,
+      "artifactId": 16244322843,
+      "name": "choice-rationale-lot-16-22bab7af50e113e74ad49e4402d999a7665ef226-attempt-1",
+      "sha256": "eece8dd5f73a595b0b16856dafbb105575ae0382dd4221ba58e844662de2dc79",
+      "bytes": 43792605
+    },
+    {
+      "runId": 48309172103,
+      "artifactId": 16288238683,
+      "name": "choice-rationale-lot-16-97d663a4b4cf4d57d5f3b48d1db9785eeda5af57-attempt-1",
+      "sha256": "1dd0dbbe26f355f68413454fde499960b6605c7b8491358e586bd244486b0a59",
+      "bytes": 49431040
+    },
+    {
+      "runId": 48218391927,
+      "artifactId": 16244487584,
+      "name": "choice-rationale-lot-17-22bab7af50e113e74ad49e4402d999a7665ef226-attempt-1",
+      "sha256": "997de6e591fb7b695b6f007fa3c12ac38b06dcade267a268e6c039c39ca64ddb",
+      "bytes": 39641971
+    },
+    {
+      "runId": 48309172103,
+      "artifactId": 16288746089,
+      "name": "choice-rationale-lot-17-97d663a4b4cf4d57d5f3b48d1db9785eeda5af57-attempt-1",
+      "sha256": "4124139573ea71763c21130649693dc1774d80755b09902e6dc366e169403dd8",
+      "bytes": 53107877
+    },
+    {
+      "runId": 48218391927,
+      "artifactId": 16245141836,
+      "name": "choice-rationale-lot-18-22bab7af50e113e74ad49e4402d999a7665ef226-attempt-1",
+      "sha256": "eaf0b25dc43f448a6d0d258d3e98ff72e1a3072f38981637052d320306fdadca",
+      "bytes": 27111794
+    },
+    {
+      "runId": 48309172103,
+      "artifactId": 16288492322,
+      "name": "choice-rationale-lot-18-97d663a4b4cf4d57d5f3b48d1db9785eeda5af57-attempt-1",
+      "sha256": "9887d796016746592c061dec79f646ec672bc50a98e9456b490218829c31c3b4",
+      "bytes": 30166606
+    },
+    {
+      "runId": 48218391927,
+      "artifactId": 16244283060,
+      "name": "choice-rationale-lot-19-22bab7af50e113e74ad49e4402d999a7665ef226-attempt-1",
+      "sha256": "7ac5d02b667c4577d763690f093b3df1866e205d886c6e48d5dda78129a84255",
+      "bytes": 41597231
+    },
+    {
+      "runId": 48309172103,
+      "artifactId": 16290560786,
+      "name": "choice-rationale-lot-19-97d663a4b4cf4d57d5f3b48d1db9785eeda5af57-attempt-1",
+      "sha256": "718e84315d99ec1af56281dbc9745239e8501f8cd73438c8ecd7526591f6c432",
+      "bytes": 51216048
+    },
+    {
+      "runId": 48218391927,
+      "artifactId": 16244048895,
+      "name": "choice-rationale-lot-20-22bab7af50e113e74ad49e4402d999a7665ef226-attempt-1",
+      "sha256": "33366f222178c22f84a909400466b3b8c88bc7085d4e76d60e1ea20c0859814d",
+      "bytes": 44646625
+    },
+    {
+      "runId": 48309172103,
+      "artifactId": 16289010745,
+      "name": "choice-rationale-lot-20-97d663a4b4cf4d57d5f3b48d1db9785eeda5af57-attempt-1",
+      "sha256": "a71e48d196bcd9c46390a6c1c835062e08dea5ecde32b218771035fa4c5616be",
+      "bytes": 50753702
+    },
+    {
+      "runId": 48222169718,
+      "artifactId": 16246378133,
+      "name": "choice-rationale-lot-21-47ce366164c7403af5b11d258c1974cd810c4d8f-attempt-1",
+      "sha256": "73605aee898216cced43164fee8f8add0394976b77ff108ade38e68cb50165af",
+      "bytes": 59778640
+    },
+    {
+      "runId": 48309172103,
+      "artifactId": 16290245757,
+      "name": "choice-rationale-lot-21-97d663a4b4cf4d57d5f3b48d1db9785eeda5af57-attempt-1",
+      "sha256": "f7608e3ed3b46e21cf2610bdade7b86f376c3df0115a8fa40262c507de6a9cf9",
+      "bytes": 66800703
+    },
+    {
+      "runId": 48218391927,
+      "artifactId": 16244243513,
+      "name": "choice-rationale-lot-22-22bab7af50e113e74ad49e4402d999a7665ef226-attempt-1",
+      "sha256": "b940622f124354b14ca1aa4829f36bf8e233f8116205eb25e4a7f5075acab068",
+      "bytes": 38183014
+    },
+    {
+      "runId": 48309172103,
+      "artifactId": 16290725224,
+      "name": "choice-rationale-lot-22-97d663a4b4cf4d57d5f3b48d1db9785eeda5af57-attempt-1",
+      "sha256": "b9bb038bc7e0b11e35705d81e57dde621b58286643a7b9e2f724d0bf0ed15249",
+      "bytes": 43386151
+    },
+    {
+      "runId": 48218391927,
+      "artifactId": 16244782280,
+      "name": "choice-rationale-lot-23-22bab7af50e113e74ad49e4402d999a7665ef226-attempt-1",
+      "sha256": "e7931ab7308932d72c84841948b7a4891d98c87b1809c7b389fdab8daff0af63",
+      "bytes": 26450599
+    },
+    {
+      "runId": 48309172103,
+      "artifactId": 16288806850,
+      "name": "choice-rationale-lot-23-97d663a4b4cf4d57d5f3b48d1db9785eeda5af57-attempt-1",
+      "sha256": "2f23ccac8f1646c28b0534ffed6193ba71116a8a172d84e6f23eedaced145be8",
+      "bytes": 25698643
+    },
+    {
+      "runId": 48218391927,
+      "artifactId": 16245695120,
+      "name": "choice-rationale-lot-24-22bab7af50e113e74ad49e4402d999a7665ef226-attempt-1",
+      "sha256": "95903cb03529f48ce8b96ff1dddbbaf3c2c4723273305bf3da2ff264bb1dcb0c",
+      "bytes": 28535556
+    },
+    {
+      "runId": 48309172103,
+      "artifactId": 16291390513,
+      "name": "choice-rationale-lot-24-97d663a4b4cf4d57d5f3b48d1db9785eeda5af57-attempt-1",
+      "sha256": "750a8358c2687917d63e8be3d2266ac33b75ef75574ef21e04c8c9c4d772909c",
+      "bytes": 31379599
+    },
+    {
+      "runId": 48218391927,
+      "artifactId": 16244702668,
+      "name": "choice-rationale-lot-25-22bab7af50e113e74ad49e4402d999a7665ef226-attempt-1",
+      "sha256": "4446f3abad3e4f3239feee31da7721eab9f7b988c961ddd572c484de2b04169c",
+      "bytes": 29613190
+    },
+    {
+      "runId": 48309172103,
+      "artifactId": 16290260528,
+      "name": "choice-rationale-lot-25-97d663a4b4cf4d57d5f3b48d1db9785eeda5af57-attempt-1",
+      "sha256": "6926ab86c04c1ef234762ae381bc573b30b703e61742926755a8bbbd1b91f165",
+      "bytes": 33493437
+    },
+    {
+      "runId": 48218391927,
+      "artifactId": 16244772607,
+      "name": "choice-rationale-lot-26-22bab7af50e113e74ad49e4402d999a7665ef226-attempt-1",
+      "sha256": "d89e3254efbc7975eaed22bf2a5e927a8e5ea57319b1b7ce7dd6f8cc02079744",
+      "bytes": 41077846
+    },
+    {
+      "runId": 48309172103,
+      "artifactId": 16290590562,
+      "name": "choice-rationale-lot-26-97d663a4b4cf4d57d5f3b48d1db9785eeda5af57-attempt-1",
+      "sha256": "6253f81e5a43517ba0c617731f242261a5b002f89b428f50da9e2ba29c0508dc",
+      "bytes": 44045953
+    }
+  ]
+}

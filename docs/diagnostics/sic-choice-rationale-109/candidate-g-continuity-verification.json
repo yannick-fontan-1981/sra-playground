@@ -1,0 +1,1702 @@
+{
+  "schema": "sic.continuity-resumed-verification.v1",
+  "candidate": "G",
+  "sourceSha": "81e97572a31cb2b1592d21ab0f71e86de0d32066",
+  "verificationScope": "Local 27-game protected continuity contract including SS10 L1-L5; not a 109-game strict campaign and not editorial admission.",
+  "status": "passed",
+  "passed": true,
+  "sourceBoundFinal": true,
+  "completeRoster": true,
+  "expectedRoster": [
+    "AR25",
+    "CGWL",
+    "COLM",
+    "DC22",
+    "ESCT",
+    "ETAG",
+    "GABA",
+    "GRAV",
+    "HANO",
+    "LF52",
+    "LKEY",
+    "LS20",
+    "PORT",
+    "SIGN",
+    "SK48",
+    "SNAR",
+    "SS01",
+    "SS02",
+    "SS03",
+    "SS04",
+    "SS05",
+    "SS06",
+    "SS07",
+    "SS10",
+    "VOIS",
+    "WA30",
+    "WEAV"
+  ],
+  "expectedGames": 27,
+  "expectedLevels": 175,
+  "actualRoster": [
+    "AR25",
+    "CGWL",
+    "COLM",
+    "DC22",
+    "ESCT",
+    "ETAG",
+    "GABA",
+    "GRAV",
+    "HANO",
+    "LF52",
+    "LKEY",
+    "LS20",
+    "PORT",
+    "SIGN",
+    "SK48",
+    "SNAR",
+    "SS01",
+    "SS02",
+    "SS03",
+    "SS04",
+    "SS05",
+    "SS06",
+    "SS07",
+    "SS10",
+    "VOIS",
+    "WA30",
+    "WEAV"
+  ],
+  "missingRoster": [],
+  "games": 27,
+  "levels": 175,
+  "wonLevels": 175,
+  "executedCommands": 8551,
+  "resets": 3,
+  "budgetPolicy": {
+    "collectionActionCap": "Maximum of the original per-level ceilings for each game, as emitted by collection-plan.json.",
+    "perLevelValidation": "Original G checkRun contract keeps each protected level ceiling independently.",
+    "collectorWallTimeCapMs": null,
+    "activeTimeCapsSupplied": false,
+    "DC22": {
+      "collectionActionsPerLevel": 271,
+      "contractLevelActionCeilings": [
+        27,
+        53,
+        54,
+        92,
+        215,
+        271
+      ]
+    }
+  },
+  "collection": {
+    "singleNativeRun": false,
+    "originalSourceCheckpointPreviouslyCommitted": false,
+    "reusedGames": [
+      "WA30"
+    ],
+    "newlyCollectedGames": [
+      "SS06",
+      "GABA",
+      "LF52",
+      "WEAV",
+      "SS07",
+      "SNAR",
+      "CGWL",
+      "SS04",
+      "SS02",
+      "SS03",
+      "SS05",
+      "SIGN",
+      "GRAV",
+      "SS01",
+      "AR25",
+      "HANO",
+      "ESCT",
+      "PORT",
+      "VOIS",
+      "SS10",
+      "LKEY",
+      "DC22",
+      "COLM",
+      "SK48",
+      "ETAG",
+      "LS20"
+    ],
+    "reusedSourceProof": "original-source-before.json plus matching clean source-before.json of continuation",
+    "originalStartedUtc": "2026-12-10T01:04:48.179070+00:00",
+    "continuationStartedUtc": "2026-12-10T01:21:37.616250+00:00",
+    "lastCheckpointUtc": "2026-12-10T02:11:33.734895+00:00",
+    "continuationElapsedSeconds": 2995.8852548599243,
+    "newCollectionCumulativeIncludesIndividualChecks": true,
+    "newCollectionCumulativeSeconds": 2994.0870277881622,
+    "maxConcurrentGameWorkers": 1,
+    "pendingCohort": null,
+    "checkpointStatus": "completed",
+    "finalVerifierExitCode": 0,
+    "finalVerifierCommand": [
+      "npm",
+      "run",
+      "test:sic-continuity",
+      "--",
+      "/tmp/sic-g-continuity-verified-resume/receipts/oriented-delivery.jsonl",
+      "/tmp/sic-g-continuity-verified-resume/receipts/mirror-isles.jsonl",
+      "/tmp/sic-g-continuity-verified-resume/receipts/la-force-rouge.jsonl",
+      "/tmp/sic-g-continuity-verified-resume/receipts/la-ruse-verte.jsonl",
+      "/tmp/sic-g-continuity-verified-resume/receipts/l-axe-violet.jsonl",
+      "/tmp/sic-g-continuity-verified-resume/receipts/local-carry.jsonl",
+      "/tmp/sic-g-continuity-verified-resume/receipts/actor-composition.jsonl",
+      "/tmp/sic-g-continuity-verified-resume/receipts/destination-set.jsonl",
+      "/tmp/sic-g-continuity-verified-resume/receipts/pressure-transfer.jsonl",
+      "/tmp/sic-g-continuity-verified-resume/receipts/marked-field.jsonl",
+      "/tmp/sic-g-continuity-verified-resume/receipts/cargo-transport.jsonl",
+      "/tmp/sic-g-continuity-verified-resume/receipts/profile-preparation.jsonl",
+      "/tmp/sic-g-continuity-verified-resume/receipts/queue-receipts.jsonl",
+      "/tmp/sic-g-continuity-verified-resume/receipts/observed-openings.jsonl",
+      "/tmp/sic-g-continuity-verified-resume/receipts/population-preparation.jsonl",
+      "/tmp/sic-g-continuity-verified-resume/receipts/passage-walking.jsonl",
+      "/tmp/sic-g-continuity-verified-resume/receipts/workshop-phase.jsonl",
+      "/tmp/sic-g-continuity-verified-resume/receipts/matching-edges.jsonl",
+      "/tmp/sic-g-continuity-verified-resume/receipts/public-panel.jsonl",
+      "/tmp/sic-g-continuity-verified-resume/receipts/guarded-passengers.jsonl",
+      "/tmp/sic-g-continuity-verified-resume/receipts/crossing-rows.jsonl",
+      "/tmp/sic-g-continuity-verified-resume/receipts/carrier-preparation.jsonl",
+      "/tmp/sic-g-continuity-verified-resume/receipts/support-selection.jsonl",
+      "/tmp/sic-g-continuity-verified-resume/receipts/surface-routes.jsonl",
+      "/tmp/sic-g-continuity-verified-resume/receipts/grid-navigation.jsonl",
+      "/tmp/sic-g-continuity-verified-resume/receipts/native-sources.jsonl"
+    ]
+  },
+  "sourceProof": {
+    "beforeSha256": "37eb1856ec4b21a0d4189b4fa3dd96bd4ced377767ae53610a7f1c3dc9599dac",
+    "originalBeforeSha256": "d156292f65e34cf7d2c97552a5cf64bd8592dff8b2dbdb977496c76a61d737e3",
+    "afterSha256": "e9677a0cb573f6d65929da77fc9339cd6e2ba48bbe9678ba63e068ad348b8401",
+    "sourceFiles": 4866,
+    "sourceFingerprint": "a382c92e4bf901e3747545c7ae1dbe49d75e84de0ea07c08345fdbd6e042a107",
+    "tree": "7e5c2edee83e659f5e7c26c5361f078ed19718c2",
+    "originalFingerprintMatches": true,
+    "sourceCleanBefore": true,
+    "sourceCleanAfter": true,
+    "sameFingerprintBeforeAfter": true
+  },
+  "archive": {
+    "path": "candidate-g-continuity-verification-traces.tar.gz",
+    "sha256": "a631c96c7b57cb584009230736d8a4247e04b9924dcb187a5eba04c1d737a6d5",
+    "bytes": 1427477,
+    "members": 38
+  },
+  "records": [
+    {
+      "game": "SS06",
+      "receipt": "actor-composition.jsonl",
+      "sha256": "85c9f00ff47b3c12c54251c96b3a79e5fea2875624d02e2f00fb72b43216f375",
+      "bytes": 696352,
+      "reused": false,
+      "levels": 8,
+      "wonLevels": 8,
+      "executedCommands": 405,
+      "resets": 0,
+      "contractPassed": true,
+      "collectionCohortElapsedSeconds": 140.91515445709229,
+      "timingScope": "Receipt cohort; AR25 and HANO share native-sources.jsonl and its duration.",
+      "archiveMember": "receipts/actor-composition.jsonl",
+      "startLevel": 1,
+      "finishLevel": 8,
+      "workers": 1,
+      "cap": 125,
+      "trajectory": "e7b6540731de85c2552ca5b3a3f37f19f8106ea8dd68bf49572a11a245cf9760",
+      "levelDetails": [
+        {
+          "level": 1,
+          "won": true,
+          "actions": 36
+        },
+        {
+          "level": 2,
+          "won": true,
+          "actions": 41
+        },
+        {
+          "level": 3,
+          "won": true,
+          "actions": 89
+        },
+        {
+          "level": 4,
+          "won": true,
+          "actions": 37
+        },
+        {
+          "level": 5,
+          "won": true,
+          "actions": 45
+        },
+        {
+          "level": 6,
+          "won": true,
+          "actions": 33
+        },
+        {
+          "level": 7,
+          "won": true,
+          "actions": 63
+        },
+        {
+          "level": 8,
+          "won": true,
+          "actions": 61
+        }
+      ],
+      "error": null
+    },
+    {
+      "game": "GABA",
+      "receipt": "cargo-transport.jsonl",
+      "sha256": "b3a9eca7aa218157b7f54f7f103fe98887362d2f8b5423637a6bc7d1292b48f4",
+      "bytes": 325785,
+      "reused": false,
+      "levels": 6,
+      "wonLevels": 6,
+      "executedCommands": 447,
+      "resets": 0,
+      "contractPassed": true,
+      "collectionCohortElapsedSeconds": 107.65465235710144,
+      "timingScope": "Receipt cohort; AR25 and HANO share native-sources.jsonl and its duration.",
+      "archiveMember": "receipts/cargo-transport.jsonl",
+      "startLevel": 1,
+      "finishLevel": 6,
+      "workers": 1,
+      "cap": 128,
+      "trajectory": "6e150708fd23daf07480d4e310a4fe9855659861132d179b26a9a9822cc412cc",
+      "levelDetails": [
+        {
+          "level": 1,
+          "won": true,
+          "actions": 47
+        },
+        {
+          "level": 2,
+          "won": true,
+          "actions": 37
+        },
+        {
+          "level": 3,
+          "won": true,
+          "actions": 67
+        },
+        {
+          "level": 4,
+          "won": true,
+          "actions": 88
+        },
+        {
+          "level": 5,
+          "won": true,
+          "actions": 106
+        },
+        {
+          "level": 6,
+          "won": true,
+          "actions": 102
+        }
+      ],
+      "error": null
+    },
+    {
+      "game": "LF52",
+      "receipt": "carrier-preparation.jsonl",
+      "sha256": "98a5f53e13f7060148ac706c129949d64f75c42df64e733834008d4d16f7ba3d",
+      "bytes": 2131323,
+      "reused": false,
+      "levels": 10,
+      "wonLevels": 10,
+      "executedCommands": 713,
+      "resets": 0,
+      "contractPassed": true,
+      "collectionCohortElapsedSeconds": 623.9967732429504,
+      "timingScope": "Receipt cohort; AR25 and HANO share native-sources.jsonl and its duration.",
+      "archiveMember": "receipts/carrier-preparation.jsonl",
+      "startLevel": 1,
+      "finishLevel": 10,
+      "workers": 1,
+      "cap": 178,
+      "trajectory": "d19704a5589bbb009ece09a686749e27eecc63e027cbe3061566c6c34c779e5a",
+      "levelDetails": [
+        {
+          "level": 1,
+          "won": true,
+          "actions": 8
+        },
+        {
+          "level": 2,
+          "won": true,
+          "actions": 40
+        },
+        {
+          "level": 3,
+          "won": true,
+          "actions": 46
+        },
+        {
+          "level": 4,
+          "won": true,
+          "actions": 54
+        },
+        {
+          "level": 5,
+          "won": true,
+          "actions": 99
+        },
+        {
+          "level": 6,
+          "won": true,
+          "actions": 91
+        },
+        {
+          "level": 7,
+          "won": true,
+          "actions": 148
+        },
+        {
+          "level": 8,
+          "won": true,
+          "actions": 68
+        },
+        {
+          "level": 9,
+          "won": true,
+          "actions": 112
+        },
+        {
+          "level": 10,
+          "won": true,
+          "actions": 47
+        }
+      ],
+      "error": null
+    },
+    {
+      "game": "WEAV",
+      "receipt": "crossing-rows.jsonl",
+      "sha256": "5a5bbe05fa818e0cb3434eb69faec388ac0e2e2e4b4d2db67b97e9cf257b57b9",
+      "bytes": 1049103,
+      "reused": false,
+      "levels": 6,
+      "wonLevels": 6,
+      "executedCommands": 199,
+      "resets": 0,
+      "contractPassed": true,
+      "collectionCohortElapsedSeconds": 89.52132964134216,
+      "timingScope": "Receipt cohort; AR25 and HANO share native-sources.jsonl and its duration.",
+      "archiveMember": "receipts/crossing-rows.jsonl",
+      "startLevel": 1,
+      "finishLevel": 6,
+      "workers": 1,
+      "cap": 48,
+      "trajectory": "edfe272676670067ceab7237f32bad22a26aa779a47be0b2e6733c650682595f",
+      "levelDetails": [
+        {
+          "level": 1,
+          "won": true,
+          "actions": 27
+        },
+        {
+          "level": 2,
+          "won": true,
+          "actions": 28
+        },
+        {
+          "level": 3,
+          "won": true,
+          "actions": 24
+        },
+        {
+          "level": 4,
+          "won": true,
+          "actions": 40
+        },
+        {
+          "level": 5,
+          "won": true,
+          "actions": 40
+        },
+        {
+          "level": 6,
+          "won": true,
+          "actions": 40
+        }
+      ],
+      "error": null
+    },
+    {
+      "game": "SS07",
+      "receipt": "destination-set.jsonl",
+      "sha256": "8bacb9414bb7c3b2fe0a8501b28f4fa4af36c027fbc8f52b0277bb179c9a2189",
+      "bytes": 944090,
+      "reused": false,
+      "levels": 8,
+      "wonLevels": 8,
+      "executedCommands": 549,
+      "resets": 0,
+      "contractPassed": true,
+      "collectionCohortElapsedSeconds": 183.08286309242249,
+      "timingScope": "Receipt cohort; AR25 and HANO share native-sources.jsonl and its duration.",
+      "archiveMember": "receipts/destination-set.jsonl",
+      "startLevel": 1,
+      "finishLevel": 8,
+      "workers": 1,
+      "cap": 180,
+      "trajectory": "879a8eef9f3b634269c66d60adca7315bbda3a150ae483bea13c0cf4e2e54e69",
+      "levelDetails": [
+        {
+          "level": 1,
+          "won": true,
+          "actions": 54
+        },
+        {
+          "level": 2,
+          "won": true,
+          "actions": 59
+        },
+        {
+          "level": 3,
+          "won": true,
+          "actions": 28
+        },
+        {
+          "level": 4,
+          "won": true,
+          "actions": 73
+        },
+        {
+          "level": 5,
+          "won": true,
+          "actions": 69
+        },
+        {
+          "level": 6,
+          "won": true,
+          "actions": 45
+        },
+        {
+          "level": 7,
+          "won": true,
+          "actions": 87
+        },
+        {
+          "level": 8,
+          "won": true,
+          "actions": 134
+        }
+      ],
+      "error": null
+    },
+    {
+      "game": "SNAR",
+      "receipt": "grid-navigation.jsonl",
+      "sha256": "514ccd3c72593bc15840d8df7f8ae5d2738db5f1e5a0d57cd857859c147805ed",
+      "bytes": 235616,
+      "reused": false,
+      "levels": 6,
+      "wonLevels": 6,
+      "executedCommands": 163,
+      "resets": 0,
+      "contractPassed": true,
+      "collectionCohortElapsedSeconds": 81.6020302772522,
+      "timingScope": "Receipt cohort; AR25 and HANO share native-sources.jsonl and its duration.",
+      "archiveMember": "receipts/grid-navigation.jsonl",
+      "startLevel": 1,
+      "finishLevel": 6,
+      "workers": 1,
+      "cap": 44,
+      "trajectory": "40b06f85374db265048d2038dc306694100f2092255abc2059fea4e09f79169b",
+      "levelDetails": [
+        {
+          "level": 1,
+          "won": true,
+          "actions": 16
+        },
+        {
+          "level": 2,
+          "won": true,
+          "actions": 24
+        },
+        {
+          "level": 3,
+          "won": true,
+          "actions": 23
+        },
+        {
+          "level": 4,
+          "won": true,
+          "actions": 36
+        },
+        {
+          "level": 5,
+          "won": true,
+          "actions": 35
+        },
+        {
+          "level": 6,
+          "won": true,
+          "actions": 29
+        }
+      ],
+      "error": null
+    },
+    {
+      "game": "CGWL",
+      "receipt": "guarded-passengers.jsonl",
+      "sha256": "cd101445bdf7dbf30c85f6d055a6970b810c7cf7d7636b5be4faaf9875945950",
+      "bytes": 394822,
+      "reused": false,
+      "levels": 6,
+      "wonLevels": 6,
+      "executedCommands": 167,
+      "resets": 0,
+      "contractPassed": true,
+      "collectionCohortElapsedSeconds": 64.67216968536377,
+      "timingScope": "Receipt cohort; AR25 and HANO share native-sources.jsonl and its duration.",
+      "archiveMember": "receipts/guarded-passengers.jsonl",
+      "startLevel": 1,
+      "finishLevel": 6,
+      "workers": 1,
+      "cap": 74,
+      "trajectory": "e3419ba179db97e57c5b63bb515e7d7abca1991678dda6866b40201496c43a99",
+      "levelDetails": [
+        {
+          "level": 1,
+          "won": true,
+          "actions": 15
+        },
+        {
+          "level": 2,
+          "won": true,
+          "actions": 16
+        },
+        {
+          "level": 3,
+          "won": true,
+          "actions": 15
+        },
+        {
+          "level": 4,
+          "won": true,
+          "actions": 18
+        },
+        {
+          "level": 5,
+          "won": true,
+          "actions": 61
+        },
+        {
+          "level": 6,
+          "won": true,
+          "actions": 42
+        }
+      ],
+      "error": null
+    },
+    {
+      "game": "SS04",
+      "receipt": "l-axe-violet.jsonl",
+      "sha256": "7fa690f54c5dbf26d6e02ccb831f4534f4a89b008906c10d5bc8c7f3f7e2db31",
+      "bytes": 284621,
+      "reused": false,
+      "levels": 8,
+      "wonLevels": 8,
+      "executedCommands": 443,
+      "resets": 1,
+      "contractPassed": true,
+      "collectionCohortElapsedSeconds": 84.27241134643555,
+      "timingScope": "Receipt cohort; AR25 and HANO share native-sources.jsonl and its duration.",
+      "archiveMember": "receipts/l-axe-violet.jsonl",
+      "startLevel": 1,
+      "finishLevel": 8,
+      "workers": 1,
+      "cap": 150,
+      "trajectory": "edd2a72881e8a3ceb9ef474839491ececb9198884912422803ec2adda1e33340",
+      "levelDetails": [
+        {
+          "level": 1,
+          "won": true,
+          "actions": 51
+        },
+        {
+          "level": 2,
+          "won": true,
+          "actions": 54
+        },
+        {
+          "level": 3,
+          "won": true,
+          "actions": 14
+        },
+        {
+          "level": 4,
+          "won": true,
+          "actions": 47
+        },
+        {
+          "level": 5,
+          "won": true,
+          "actions": 79
+        },
+        {
+          "level": 6,
+          "won": true,
+          "actions": 35
+        },
+        {
+          "level": 7,
+          "won": true,
+          "actions": 82
+        },
+        {
+          "level": 8,
+          "won": true,
+          "actions": 81
+        }
+      ],
+      "error": null
+    },
+    {
+      "game": "SS02",
+      "receipt": "la-force-rouge.jsonl",
+      "sha256": "0a1fe50ad9953312529b88d6bc899ec5f0541709dca7cdc12ca722ce0bb4e976",
+      "bytes": 329245,
+      "reused": false,
+      "levels": 8,
+      "wonLevels": 8,
+      "executedCommands": 546,
+      "resets": 0,
+      "contractPassed": true,
+      "collectionCohortElapsedSeconds": 127.05439376831055,
+      "timingScope": "Receipt cohort; AR25 and HANO share native-sources.jsonl and its duration.",
+      "archiveMember": "receipts/la-force-rouge.jsonl",
+      "startLevel": 1,
+      "finishLevel": 8,
+      "workers": 1,
+      "cap": 160,
+      "trajectory": "2931b7f4370ac9ea22385ded59f95e9febb9ac3f155094aaade9aca105e58eef",
+      "levelDetails": [
+        {
+          "level": 1,
+          "won": true,
+          "actions": 40
+        },
+        {
+          "level": 2,
+          "won": true,
+          "actions": 27
+        },
+        {
+          "level": 3,
+          "won": true,
+          "actions": 39
+        },
+        {
+          "level": 4,
+          "won": true,
+          "actions": 80
+        },
+        {
+          "level": 5,
+          "won": true,
+          "actions": 126
+        },
+        {
+          "level": 6,
+          "won": true,
+          "actions": 96
+        },
+        {
+          "level": 7,
+          "won": true,
+          "actions": 54
+        },
+        {
+          "level": 8,
+          "won": true,
+          "actions": 84
+        }
+      ],
+      "error": null
+    },
+    {
+      "game": "SS03",
+      "receipt": "la-ruse-verte.jsonl",
+      "sha256": "dd2362c09cd7ae1b6ae44bb5171b91138a1cf2dc6dfd4c52336f07ccba744041",
+      "bytes": 296915,
+      "reused": false,
+      "levels": 8,
+      "wonLevels": 8,
+      "executedCommands": 491,
+      "resets": 0,
+      "contractPassed": true,
+      "collectionCohortElapsedSeconds": 92.1182713508606,
+      "timingScope": "Receipt cohort; AR25 and HANO share native-sources.jsonl and its duration.",
+      "archiveMember": "receipts/la-ruse-verte.jsonl",
+      "startLevel": 1,
+      "finishLevel": 8,
+      "workers": 1,
+      "cap": 240,
+      "trajectory": "e06f94f8470254872b27af9d412318d13f21207938841c94e5976fed8cba791f",
+      "levelDetails": [
+        {
+          "level": 1,
+          "won": true,
+          "actions": 47
+        },
+        {
+          "level": 2,
+          "won": true,
+          "actions": 27
+        },
+        {
+          "level": 3,
+          "won": true,
+          "actions": 63
+        },
+        {
+          "level": 4,
+          "won": true,
+          "actions": 40
+        },
+        {
+          "level": 5,
+          "won": true,
+          "actions": 38
+        },
+        {
+          "level": 6,
+          "won": true,
+          "actions": 56
+        },
+        {
+          "level": 7,
+          "won": true,
+          "actions": 60
+        },
+        {
+          "level": 8,
+          "won": true,
+          "actions": 160
+        }
+      ],
+      "error": null
+    },
+    {
+      "game": "SS05",
+      "receipt": "local-carry.jsonl",
+      "sha256": "3ccecc4b2086fad6ca0d225039c0aaa462357b0fa2a6b8b248b1fb72e1b90bd1",
+      "bytes": 236034,
+      "reused": false,
+      "levels": 8,
+      "wonLevels": 8,
+      "executedCommands": 393,
+      "resets": 0,
+      "contractPassed": true,
+      "collectionCohortElapsedSeconds": 53.646891593933105,
+      "timingScope": "Receipt cohort; AR25 and HANO share native-sources.jsonl and its duration.",
+      "archiveMember": "receipts/local-carry.jsonl",
+      "startLevel": 1,
+      "finishLevel": 8,
+      "workers": 1,
+      "cap": 155,
+      "trajectory": "abc0ae249bc5b543b5b608f8c4fad4c3ec85050825580fd5eae64045ca5c0aa7",
+      "levelDetails": [
+        {
+          "level": 1,
+          "won": true,
+          "actions": 36
+        },
+        {
+          "level": 2,
+          "won": true,
+          "actions": 65
+        },
+        {
+          "level": 3,
+          "won": true,
+          "actions": 51
+        },
+        {
+          "level": 4,
+          "won": true,
+          "actions": 87
+        },
+        {
+          "level": 5,
+          "won": true,
+          "actions": 31
+        },
+        {
+          "level": 6,
+          "won": true,
+          "actions": 26
+        },
+        {
+          "level": 7,
+          "won": true,
+          "actions": 59
+        },
+        {
+          "level": 8,
+          "won": true,
+          "actions": 38
+        }
+      ],
+      "error": null
+    },
+    {
+      "game": "SIGN",
+      "receipt": "marked-field.jsonl",
+      "sha256": "0b285ba1178bba6b6c559aad1575cf708fd0c5a609caa5f833b60d98eec45833",
+      "bytes": 197559,
+      "reused": false,
+      "levels": 6,
+      "wonLevels": 6,
+      "executedCommands": 271,
+      "resets": 0,
+      "contractPassed": true,
+      "collectionCohortElapsedSeconds": 78.41408967971802,
+      "timingScope": "Receipt cohort; AR25 and HANO share native-sources.jsonl and its duration.",
+      "archiveMember": "receipts/marked-field.jsonl",
+      "startLevel": 1,
+      "finishLevel": 6,
+      "workers": 1,
+      "cap": 98,
+      "trajectory": "896620cdb06459d7d13b2f3f0f53060869bbc929cf850bf22b9b2c78e99dafd7",
+      "levelDetails": [
+        {
+          "level": 1,
+          "won": true,
+          "actions": 15
+        },
+        {
+          "level": 2,
+          "won": true,
+          "actions": 44
+        },
+        {
+          "level": 3,
+          "won": true,
+          "actions": 56
+        },
+        {
+          "level": 4,
+          "won": true,
+          "actions": 22
+        },
+        {
+          "level": 5,
+          "won": true,
+          "actions": 53
+        },
+        {
+          "level": 6,
+          "won": true,
+          "actions": 81
+        }
+      ],
+      "error": null
+    },
+    {
+      "game": "GRAV",
+      "receipt": "matching-edges.jsonl",
+      "sha256": "c0a87c2ada809b13d435e31f076cef3d5d113fad098c8a7215bb8cfae6ecd758",
+      "bytes": 681087,
+      "reused": false,
+      "levels": 6,
+      "wonLevels": 6,
+      "executedCommands": 80,
+      "resets": 0,
+      "contractPassed": true,
+      "collectionCohortElapsedSeconds": 34.98932194709778,
+      "timingScope": "Receipt cohort; AR25 and HANO share native-sources.jsonl and its duration.",
+      "archiveMember": "receipts/matching-edges.jsonl",
+      "startLevel": 1,
+      "finishLevel": 6,
+      "workers": 1,
+      "cap": 57,
+      "trajectory": "7c68292ee088c2255825aed1532df38862bce5d42b83ec83c50ae4001d27226e",
+      "levelDetails": [
+        {
+          "level": 1,
+          "won": true,
+          "actions": 11
+        },
+        {
+          "level": 2,
+          "won": true,
+          "actions": 32
+        },
+        {
+          "level": 3,
+          "won": true,
+          "actions": 6
+        },
+        {
+          "level": 4,
+          "won": true,
+          "actions": 8
+        },
+        {
+          "level": 5,
+          "won": true,
+          "actions": 13
+        },
+        {
+          "level": 6,
+          "won": true,
+          "actions": 10
+        }
+      ],
+      "error": null
+    },
+    {
+      "game": "SS01",
+      "receipt": "mirror-isles.jsonl",
+      "sha256": "0b0e5e303e463c5317446d79edbc552ed630dd42702567d0caa6117d87e58171",
+      "bytes": 455693,
+      "reused": false,
+      "levels": 8,
+      "wonLevels": 8,
+      "executedCommands": 444,
+      "resets": 1,
+      "contractPassed": true,
+      "collectionCohortElapsedSeconds": 131.58171129226685,
+      "timingScope": "Receipt cohort; AR25 and HANO share native-sources.jsonl and its duration.",
+      "archiveMember": "receipts/mirror-isles.jsonl",
+      "startLevel": 1,
+      "finishLevel": 8,
+      "workers": 1,
+      "cap": 120,
+      "trajectory": "fa0a9473ed9bc3257f157ef41ff5e5bd9399cdc5d74807407fca0530c0498044",
+      "levelDetails": [
+        {
+          "level": 1,
+          "won": true,
+          "actions": 36
+        },
+        {
+          "level": 2,
+          "won": true,
+          "actions": 32
+        },
+        {
+          "level": 3,
+          "won": true,
+          "actions": 42
+        },
+        {
+          "level": 4,
+          "won": true,
+          "actions": 79
+        },
+        {
+          "level": 5,
+          "won": true,
+          "actions": 61
+        },
+        {
+          "level": 6,
+          "won": true,
+          "actions": 116
+        },
+        {
+          "level": 7,
+          "won": true,
+          "actions": 37
+        },
+        {
+          "level": 8,
+          "won": true,
+          "actions": 41
+        }
+      ],
+      "error": null
+    },
+    {
+      "game": "AR25",
+      "receipt": "native-sources.jsonl",
+      "sha256": "e2ddbea2683c3d0331b36a79292c266b5edd0efdfb934aa03f73b565e56dff10",
+      "bytes": 18303,
+      "reused": false,
+      "levels": 1,
+      "wonLevels": 1,
+      "executedCommands": 17,
+      "resets": 0,
+      "contractPassed": true,
+      "collectionCohortElapsedSeconds": 10.356073141098022,
+      "timingScope": "Receipt cohort; AR25 and HANO share native-sources.jsonl and its duration.",
+      "archiveMember": "receipts/native-sources.jsonl",
+      "startLevel": 1,
+      "finishLevel": 1,
+      "workers": 1,
+      "cap": 120,
+      "trajectory": "79a55cb7b2a69f8c21b10535cf8c671246e17841b1ff5f295bff30039653817b",
+      "levelDetails": [
+        {
+          "level": 1,
+          "won": true,
+          "actions": 17
+        }
+      ],
+      "error": null
+    },
+    {
+      "game": "HANO",
+      "receipt": "native-sources.jsonl",
+      "sha256": "e2ddbea2683c3d0331b36a79292c266b5edd0efdfb934aa03f73b565e56dff10",
+      "bytes": 18303,
+      "reused": false,
+      "levels": 1,
+      "wonLevels": 1,
+      "executedCommands": 6,
+      "resets": 0,
+      "contractPassed": true,
+      "collectionCohortElapsedSeconds": 10.356073141098022,
+      "timingScope": "Receipt cohort; AR25 and HANO share native-sources.jsonl and its duration.",
+      "archiveMember": "receipts/native-sources.jsonl",
+      "startLevel": 1,
+      "finishLevel": 1,
+      "workers": 1,
+      "cap": 120,
+      "trajectory": "408b29ae198b9fb6c4cd85cff5958c67637634e7ace5c7207b1e5c7f7aac367e",
+      "levelDetails": [
+        {
+          "level": 1,
+          "won": true,
+          "actions": 6
+        }
+      ],
+      "error": null
+    },
+    {
+      "game": "ESCT",
+      "receipt": "observed-openings.jsonl",
+      "sha256": "3cc551a59cf41dc411d64e40448c7006d905b866515469cbaf1bc878548f7826",
+      "bytes": 403636,
+      "reused": false,
+      "levels": 6,
+      "wonLevels": 6,
+      "executedCommands": 118,
+      "resets": 0,
+      "contractPassed": true,
+      "collectionCohortElapsedSeconds": 65.78653168678284,
+      "timingScope": "Receipt cohort; AR25 and HANO share native-sources.jsonl and its duration.",
+      "archiveMember": "receipts/observed-openings.jsonl",
+      "startLevel": 1,
+      "finishLevel": 6,
+      "workers": 1,
+      "cap": 30,
+      "trajectory": "59f699cae3803de03a511ccd66d05bc71ae5df61e2dcdcfb7e869ab0b8f06ef8",
+      "levelDetails": [
+        {
+          "level": 1,
+          "won": true,
+          "actions": 16
+        },
+        {
+          "level": 2,
+          "won": true,
+          "actions": 17
+        },
+        {
+          "level": 3,
+          "won": true,
+          "actions": 21
+        },
+        {
+          "level": 4,
+          "won": true,
+          "actions": 22
+        },
+        {
+          "level": 5,
+          "won": true,
+          "actions": 17
+        },
+        {
+          "level": 6,
+          "won": true,
+          "actions": 25
+        }
+      ],
+      "error": null
+    },
+    {
+      "game": "WA30",
+      "receipt": "oriented-delivery.jsonl",
+      "sha256": "103b78702a706075006e4aba1f493728ef60ff8e16db3976c051467ec96eaf7b",
+      "bytes": 574932,
+      "reused": true,
+      "levels": 9,
+      "wonLevels": 9,
+      "executedCommands": 613,
+      "resets": 0,
+      "contractPassed": true,
+      "collectionCohortElapsedSeconds": 0.16904067993164062,
+      "timingScope": "Receipt cohort; AR25 and HANO share native-sources.jsonl and its duration.",
+      "archiveMember": "receipts/oriented-delivery.jsonl",
+      "startLevel": 1,
+      "finishLevel": 9,
+      "workers": 1,
+      "cap": 166,
+      "trajectory": "b66300dd5d4096e5a33d3facc34ff9f5ff21fcd6d2238d60f5f69b93a8c9add9",
+      "levelDetails": [
+        {
+          "level": 1,
+          "won": true,
+          "actions": 26
+        },
+        {
+          "level": 2,
+          "won": true,
+          "actions": 59
+        },
+        {
+          "level": 3,
+          "won": true,
+          "actions": 76
+        },
+        {
+          "level": 4,
+          "won": true,
+          "actions": 48
+        },
+        {
+          "level": 5,
+          "won": true,
+          "actions": 113
+        },
+        {
+          "level": 6,
+          "won": true,
+          "actions": 48
+        },
+        {
+          "level": 7,
+          "won": true,
+          "actions": 42
+        },
+        {
+          "level": 8,
+          "won": true,
+          "actions": 135
+        },
+        {
+          "level": 9,
+          "won": true,
+          "actions": 66
+        }
+      ],
+      "error": null
+    },
+    {
+      "game": "PORT",
+      "receipt": "passage-walking.jsonl",
+      "sha256": "dca4032ca9fec9238a614f3cf5ed109a0148b5c4c836954356fd8d0ca8654219",
+      "bytes": 247605,
+      "reused": false,
+      "levels": 6,
+      "wonLevels": 6,
+      "executedCommands": 116,
+      "resets": 0,
+      "contractPassed": true,
+      "collectionCohortElapsedSeconds": 44.45358443260193,
+      "timingScope": "Receipt cohort; AR25 and HANO share native-sources.jsonl and its duration.",
+      "archiveMember": "receipts/passage-walking.jsonl",
+      "startLevel": 1,
+      "finishLevel": 6,
+      "workers": 1,
+      "cap": 32,
+      "trajectory": "6ac0996092896e035f77015d8a6f76a5aaba6857ca936c6af7832723877834e1",
+      "levelDetails": [
+        {
+          "level": 1,
+          "won": true,
+          "actions": 16
+        },
+        {
+          "level": 2,
+          "won": true,
+          "actions": 18
+        },
+        {
+          "level": 3,
+          "won": true,
+          "actions": 26
+        },
+        {
+          "level": 4,
+          "won": true,
+          "actions": 19
+        },
+        {
+          "level": 5,
+          "won": true,
+          "actions": 19
+        },
+        {
+          "level": 6,
+          "won": true,
+          "actions": 18
+        }
+      ],
+      "error": null
+    },
+    {
+      "game": "VOIS",
+      "receipt": "population-preparation.jsonl",
+      "sha256": "b9eb8e12e901e6d69b7e6bf5928c471c6c150f2b72b41cd0ef4e9262adfe451e",
+      "bytes": 591850,
+      "reused": false,
+      "levels": 6,
+      "wonLevels": 6,
+      "executedCommands": 196,
+      "resets": 0,
+      "contractPassed": true,
+      "collectionCohortElapsedSeconds": 50.45400810241699,
+      "timingScope": "Receipt cohort; AR25 and HANO share native-sources.jsonl and its duration.",
+      "archiveMember": "receipts/population-preparation.jsonl",
+      "startLevel": 1,
+      "finishLevel": 6,
+      "workers": 1,
+      "cap": 80,
+      "trajectory": "8324e6a9e34907ce62fe0b49a7ec8453fddd36705ad9309f756dedd3f3aff4bd",
+      "levelDetails": [
+        {
+          "level": 1,
+          "won": true,
+          "actions": 14
+        },
+        {
+          "level": 2,
+          "won": true,
+          "actions": 18
+        },
+        {
+          "level": 3,
+          "won": true,
+          "actions": 34
+        },
+        {
+          "level": 4,
+          "won": true,
+          "actions": 23
+        },
+        {
+          "level": 5,
+          "won": true,
+          "actions": 36
+        },
+        {
+          "level": 6,
+          "won": true,
+          "actions": 71
+        }
+      ],
+      "error": null
+    },
+    {
+      "game": "SS10",
+      "receipt": "pressure-transfer.jsonl",
+      "sha256": "1e1d697bbc93345ede00c44c2f5907965c3f820b4d1628d82f8b55182ce28c43",
+      "bytes": 348928,
+      "reused": false,
+      "levels": 5,
+      "wonLevels": 5,
+      "executedCommands": 307,
+      "resets": 1,
+      "contractPassed": true,
+      "collectionCohortElapsedSeconds": 78.45167446136475,
+      "timingScope": "Receipt cohort; AR25 and HANO share native-sources.jsonl and its duration.",
+      "archiveMember": "receipts/pressure-transfer.jsonl",
+      "startLevel": 1,
+      "finishLevel": 5,
+      "workers": 1,
+      "cap": 150,
+      "trajectory": "72b4dfc41500b8d5c4ce0661f21841f0df968875b89127e66d74b3e20e2e97a0",
+      "levelDetails": [
+        {
+          "level": 1,
+          "won": true,
+          "actions": 73
+        },
+        {
+          "level": 2,
+          "won": true,
+          "actions": 114
+        },
+        {
+          "level": 3,
+          "won": true,
+          "actions": 62
+        },
+        {
+          "level": 4,
+          "won": true,
+          "actions": 40
+        },
+        {
+          "level": 5,
+          "won": true,
+          "actions": 18
+        }
+      ],
+      "error": null
+    },
+    {
+      "game": "LKEY",
+      "receipt": "profile-preparation.jsonl",
+      "sha256": "a6bbe9380ea3951da4705dc86651e8ff8a37f556dc30fefc8c59f21c1f85515e",
+      "bytes": 99547,
+      "reused": false,
+      "levels": 6,
+      "wonLevels": 6,
+      "executedCommands": 119,
+      "resets": 0,
+      "contractPassed": true,
+      "collectionCohortElapsedSeconds": 47.1459379196167,
+      "timingScope": "Receipt cohort; AR25 and HANO share native-sources.jsonl and its duration.",
+      "archiveMember": "receipts/profile-preparation.jsonl",
+      "startLevel": 1,
+      "finishLevel": 6,
+      "workers": 1,
+      "cap": 36,
+      "trajectory": "3f50d25d81af73c6f4f1c523f037de1cac53f3974558751f7182e87b071c300c",
+      "levelDetails": [
+        {
+          "level": 1,
+          "won": true,
+          "actions": 8
+        },
+        {
+          "level": 2,
+          "won": true,
+          "actions": 8
+        },
+        {
+          "level": 3,
+          "won": true,
+          "actions": 20
+        },
+        {
+          "level": 4,
+          "won": true,
+          "actions": 29
+        },
+        {
+          "level": 5,
+          "won": true,
+          "actions": 24
+        },
+        {
+          "level": 6,
+          "won": true,
+          "actions": 30
+        }
+      ],
+      "error": null
+    },
+    {
+      "game": "DC22",
+      "receipt": "public-panel.jsonl",
+      "sha256": "6578478f172b2c692b4aba5a12b9b3d0e33d29aca627799749f3322d26a5d88a",
+      "bytes": 5478153,
+      "reused": false,
+      "levels": 6,
+      "wonLevels": 6,
+      "executedCommands": 630,
+      "resets": 0,
+      "contractPassed": true,
+      "collectionCohortElapsedSeconds": 449.93579173088074,
+      "timingScope": "Receipt cohort; AR25 and HANO share native-sources.jsonl and its duration.",
+      "archiveMember": "receipts/public-panel.jsonl",
+      "startLevel": 1,
+      "finishLevel": 6,
+      "workers": 1,
+      "cap": 271,
+      "trajectory": "854ad877ba896c78a9a63fb3e30bf49d1a8778c164861f1fb935abce3c706e36",
+      "levelDetails": [
+        {
+          "level": 1,
+          "won": true,
+          "actions": 22
+        },
+        {
+          "level": 2,
+          "won": true,
+          "actions": 44
+        },
+        {
+          "level": 3,
+          "won": true,
+          "actions": 45
+        },
+        {
+          "level": 4,
+          "won": true,
+          "actions": 76
+        },
+        {
+          "level": 5,
+          "won": true,
+          "actions": 185
+        },
+        {
+          "level": 6,
+          "won": true,
+          "actions": 258
+        }
+      ],
+      "error": null
+    },
+    {
+      "game": "COLM",
+      "receipt": "queue-receipts.jsonl",
+      "sha256": "6139c8122e31d492b7cd187fe61535d838ab2c3943f26ef340952ee753a82bff",
+      "bytes": 154167,
+      "reused": false,
+      "levels": 6,
+      "wonLevels": 6,
+      "executedCommands": 103,
+      "resets": 0,
+      "contractPassed": true,
+      "collectionCohortElapsedSeconds": 34.37823963165283,
+      "timingScope": "Receipt cohort; AR25 and HANO share native-sources.jsonl and its duration.",
+      "archiveMember": "receipts/queue-receipts.jsonl",
+      "startLevel": 1,
+      "finishLevel": 6,
+      "workers": 1,
+      "cap": 69,
+      "trajectory": "96fa4f9de4fa3bdd962b528ee2cd5b87cb45f32b373cc4545c3aa208986102db",
+      "levelDetails": [
+        {
+          "level": 1,
+          "won": true,
+          "actions": 17
+        },
+        {
+          "level": 2,
+          "won": true,
+          "actions": 17
+        },
+        {
+          "level": 3,
+          "won": true,
+          "actions": 20
+        },
+        {
+          "level": 4,
+          "won": true,
+          "actions": 23
+        },
+        {
+          "level": 5,
+          "won": true,
+          "actions": 10
+        },
+        {
+          "level": 6,
+          "won": true,
+          "actions": 16
+        }
+      ],
+      "error": null
+    },
+    {
+      "game": "SK48",
+      "receipt": "support-selection.jsonl",
+      "sha256": "7aea834586ce84b070af159659017bc46faeff19281bcd031ec676f821d1453f",
+      "bytes": 760117,
+      "reused": false,
+      "levels": 8,
+      "wonLevels": 8,
+      "executedCommands": 348,
+      "resets": 0,
+      "contractPassed": true,
+      "collectionCohortElapsedSeconds": 93.20773768424988,
+      "timingScope": "Receipt cohort; AR25 and HANO share native-sources.jsonl and its duration.",
+      "archiveMember": "receipts/support-selection.jsonl",
+      "startLevel": 1,
+      "finishLevel": 8,
+      "workers": 1,
+      "cap": 96,
+      "trajectory": "8a2de5509a5edd2f058a373dfd64b55a0e6434524d53d36e4c5cdcfd385ddf21",
+      "levelDetails": [
+        {
+          "level": 1,
+          "won": true,
+          "actions": 19
+        },
+        {
+          "level": 2,
+          "won": true,
+          "actions": 39
+        },
+        {
+          "level": 3,
+          "won": true,
+          "actions": 33
+        },
+        {
+          "level": 4,
+          "won": true,
+          "actions": 33
+        },
+        {
+          "level": 5,
+          "won": true,
+          "actions": 33
+        },
+        {
+          "level": 6,
+          "won": true,
+          "actions": 69
+        },
+        {
+          "level": 7,
+          "won": true,
+          "actions": 80
+        },
+        {
+          "level": 8,
+          "won": true,
+          "actions": 42
+        }
+      ],
+      "error": null
+    },
+    {
+      "game": "ETAG",
+      "receipt": "surface-routes.jsonl",
+      "sha256": "524a5b1098603a9e3a6defc61ad1809764af394c9e5aec7f3570551154836787",
+      "bytes": 6897306,
+      "reused": false,
+      "levels": 6,
+      "wonLevels": 6,
+      "executedCommands": 274,
+      "resets": 0,
+      "contractPassed": true,
+      "collectionCohortElapsedSeconds": 66.30397367477417,
+      "timingScope": "Receipt cohort; AR25 and HANO share native-sources.jsonl and its duration.",
+      "archiveMember": "receipts/surface-routes.jsonl",
+      "startLevel": 1,
+      "finishLevel": 6,
+      "workers": 1,
+      "cap": 80,
+      "trajectory": "07b73e6e24a00c5f06ad367675c145e59bac9681d2e1911becb12e7dfb537baa",
+      "levelDetails": [
+        {
+          "level": 1,
+          "won": true,
+          "actions": 7
+        },
+        {
+          "level": 2,
+          "won": true,
+          "actions": 35
+        },
+        {
+          "level": 3,
+          "won": true,
+          "actions": 40
+        },
+        {
+          "level": 4,
+          "won": true,
+          "actions": 46
+        },
+        {
+          "level": 5,
+          "won": true,
+          "actions": 66
+        },
+        {
+          "level": 6,
+          "won": true,
+          "actions": 80
+        }
+      ],
+      "error": null
+    },
+    {
+      "game": "LS20",
+      "receipt": "workshop-phase.jsonl",
+      "sha256": "0550181e26f0548e9bec7163e99495758d9a7789db01ff5124f7b34b26d893c4",
+      "bytes": 392803,
+      "reused": false,
+      "levels": 7,
+      "wonLevels": 7,
+      "executedCommands": 393,
+      "resets": 0,
+      "contractPassed": true,
+      "collectionCohortElapsedSeconds": 160.09141159057617,
+      "timingScope": "Receipt cohort; AR25 and HANO share native-sources.jsonl and its duration.",
+      "archiveMember": "receipts/workshop-phase.jsonl",
+      "startLevel": 1,
+      "finishLevel": 7,
+      "workers": 1,
+      "cap": 129,
+      "trajectory": "6541166c4d64796d06e108954750d594316b53e70ce94d0f11001fadce5d2eb7",
+      "levelDetails": [
+        {
+          "level": 1,
+          "won": true,
+          "actions": 15
+        },
+        {
+          "level": 2,
+          "won": true,
+          "actions": 45
+        },
+        {
+          "level": 3,
+          "won": true,
+          "actions": 41
+        },
+        {
+          "level": 4,
+          "won": true,
+          "actions": 43
+        },
+        {
+          "level": 5,
+          "won": true,
+          "actions": 48
+        },
+        {
+          "level": 6,
+          "won": true,
+          "actions": 94
+        },
+        {
+          "level": 7,
+          "won": true,
+          "actions": 107
+        }
+      ],
+      "error": null
+    }
+  ],
+  "previousPartialEvidence": {
+    "path": "candidate-g-retained-continuity-check.json",
+    "games": 10,
+    "sourceAttribution": null,
+    "includedInThisVerdict": false
+  },
+  "limits": [
+    "27 protected games and 175 levels is the continuity contract, not the full G 109-game / 708-level strict campaign.",
+    "WA30 is reused from an earlier source-bound launch; remaining games are a sequential continuation, so this is not a single native launch.",
+    "The 10 older post-F receipts without recorded source identity are excluded.",
+    "The original local continuity collector supplies action caps but no per-level active-time caps or global wall timeout; passing this gate does not establish strict-campaign timing budgets.",
+    "The three FT09, SPOR and ESCT editorial replay receipts and scores are unchanged by this continuity gate.",
+    "Source-before/source-after equality and exact Git SHA bind this verification only to 81e97572; later commits inherit no new gameplay result."
+  ],
+  "nextAction": "Conserver cette preuve exacte avec les reçus d’admission et de viewer ; la campagne G des 109 jeux reste à exécuter."
+}

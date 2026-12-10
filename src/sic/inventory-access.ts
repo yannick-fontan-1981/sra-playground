@@ -1,3 +1,4 @@
+import { inventoryAccessChoice } from './choice-access-rationales.ts';
 import { provisional_scenes } from '../logos-engine/v6-inventory-initial.ts';
 import { world_complements, transferred_shape, display_matches } from '../logos-engine/v6-inventory-contrast.ts';
 import { complements, current_goal_witnesses, revalidate } from '../logos-engine/v6-inventory-boundary.ts';
@@ -368,6 +369,14 @@ export function createSicVerifyInventoryTransfer(family = verifyInventoryTransfe
       binding: { observation_ref: ref, level_epoch: observation.level_epoch },
       steps: actions.map((action, index) => ({ action, expected_after: scene.map.nodes[legs[index]!.position.at]!.at,
         resolutionExplanation: { ...explainInventoryStep(scene, index ? legs[index - 1]!.position : position, legs[index]!, route!.slice(index + 1)),
+          choice: inventoryAccessChoice({ kind: legs[index]!.kind, milestone: route!.slice(index + 1).find(step => step.kind !== 'walk')?.kind ?? null,
+            known: knownInteraction || !interaction, recalled: false, reusable: reusableKeyAt(scene, legs[index]!) !== null,
+            retentionProven: !!retentionEvidence, beforeEnergy: (index ? legs[index - 1]!.position : position).energy,
+            afterEnergy: legs[index]!.position.energy, remaining: route!.length - index - 1,
+            freeSlots: slotContents((index ? legs[index - 1]!.position : position).held).filter(item => item === null).length,
+            crossing: plannedPassage(scene.map, route!.slice(index + 1), (index ? legs[index - 1]!.position : position).objects.indexOf((index ? legs[index - 1]!.position : position).at))?.position.at !== undefined
+              ? scene.map.nodes[plannedPassage(scene.map, route!.slice(index + 1), (index ? legs[index - 1]!.position : position).objects.indexOf((index ? legs[index - 1]!.position : position).at))!.position.at]!.at : null,
+            sourceState: { before: index ? legs[index - 1]!.position : position, projected: legs[index]!.position } }, evidence),
           ...(index === 0 && alternatives.length ? { alternatives } : {}) } })),
       sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
         instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true, situation: facts },
@@ -502,8 +511,15 @@ export function createSicVerifyInventoryTransfer(family = verifyInventoryTransfe
         ...(walk.length > 1 ? { walk } : {}),
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         steps: actions.map((action, index) => ({ action, expected_after: walk[index]?.destination.at ?? expected,
-          resolutionExplanation: explainInventoryTrial(local, choice, walk[index]?.destination.at ?? expected,
-            pathToTarget ? pathToTarget.length - index : undefined) })),
+          resolutionExplanation: { ...explainInventoryTrial(local, choice, walk[index]?.destination.at ?? expected,
+            pathToTarget ? pathToTarget.length - index : undefined),
+            choice: inventoryAccessChoice({ kind: purpose, milestone: null, known: routeSupported || knownInteraction,
+              interaction, knownDisplacement: routeSupported,
+              recalled: !!local.recalled, reusable: false, retentionProven: false,
+              beforeEnergy: local.meter?.length ?? null, afterEnergy: null, remaining: pathToTarget ? pathToTarget.length - index : null,
+              freeSlots: local.emptySlot ? 1 : null, crossing: purpose === 'passage' ? target.at : local.scene.link.gate,
+              sourceState: { controls: local.controls, target: target.at, here: walk[index]?.here ?? here,
+                expected: walk[index]?.destination.at ?? expected, passageObserved: local.passageObserved, transfer: local.transfer } }, evidence) } })),
         sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
           instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true,
           situation: facts },

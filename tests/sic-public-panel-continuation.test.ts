@@ -1,3 +1,5 @@
+import { captureChoiceRationale } from '../src/sic/choice-rationale.ts';
+import { resolutionSentence } from '../src/sic/resolution-language-en.ts';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { NativeV6Runtime } from '../src/logos-engine/v6-native-runtime.ts';
@@ -136,7 +138,14 @@ async function acquiredPanel(varied = false, uncertain?: Uncertain, knownMechani
   const issued: V6Ticket[] = [], outcomes: Record<string, unknown>[] = [], seals: Record<string, unknown>[] = [];
   async function advance(contradiction = false, resume = true, finishDuringWalk = false) {
     assert.ok(result.ticket, JSON.stringify({ reason: result.snapshot.reason, actions: result.snapshot.actions }));
-    const ticket = result.ticket; issued.push(ticket); room.act(ticket, contradiction);
+    const ticket = result.ticket;
+    if (result.snapshot.proposal?.kind === family.id) {
+      const source = result.snapshot.proposal.steps?.[ticket.actionIndex]?.resolutionExplanation as { choice?: unknown } | undefined;
+      const choice = captureChoiceRationale(source?.choice, { observationRef: ticket.observationRef, sequence, level: 1, stepIndex: ticket.actionIndex });
+      assert.ok(choice, 'The actual panel branch must expose its cause before the command returns');
+      assert.ok(resolutionSentence(choice.clause, [], choice));
+    }
+    issued.push(ticket); room.act(ticket, contradiction);
     const settled = room.packet();
     const cleared = finishDuringWalk ? settled.frame.map(row => row.map(() => 0)) : undefined;
     const observation: GameObservation = cleared ? { ...settled, frame: cleared, frames: [settled.frame, cleared],

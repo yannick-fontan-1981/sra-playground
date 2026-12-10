@@ -7,6 +7,9 @@ import { publicCompletionFrames } from './observed-role-completion.ts';
 import { observedPressureRecoveryGroup } from './public-input-exploration.ts';
 import { observedTrackedRegions } from './completion-evidence.ts';
 import { colorName } from './contact-discoveries.ts';
+import { outletRecallRationale } from './choice-recalled-rationales.ts';
+import { markedCompartmentChoiceRationale, type MarkedCompartmentChoiceFacts, type MarkedCompartmentOptionFacts } from './choice-marked-compartment-rationale.ts';
+import { measureCompartmentLocalPatches, type CompartmentComparison, type CompartmentReturnFacts } from './compartment-return.ts';
 
 export const markedCompartmentFlowId = 'sic_follow_observed_compartment_readiness';
 export const markedCompartmentStrategies = {
@@ -22,6 +25,7 @@ type OutletRelease = { box: NativeBox; pigments: number[]; empty: number[] };
 type Witness = { epoch: number; mark: number; normal: number; background: number; chambers: NativeBox[]; wins?: number;
   outlet: NativeBox; refs: [string, string]; concurrentDelivery?: true; control?: OutletControl };
 type Flow = { sources: NativeBox[]; used: number[]; pending?: { chamber: Chamber; waits: number } };
+type BatchOrigin = { box: NativeBox; contents: Chamber['contents']; refs: [string, string] };
 type CompartmentReview = Pick<Witness, 'mark' | 'normal' | 'background' | 'chambers'> & {
   box: NativeBox; filled: number; contents?: Chamber['contents']; wasMarked?: boolean; outlet?: OutletRelease;
   concurrent?: Pick<Chamber, 'filled' | 'contents'>;
@@ -282,12 +286,21 @@ export async function projectRecalledOutlet(witness: Witness, observation: Nativ
   const attemptFor = (chamber: Chamber) => scene.key + ':' + boxKey(chamber.box);
   const rank = (chamber: Chamber) => Number(chamber.filled > 0)
     + 4 * Number(chamber.filled > 0 && sameChamberSite(chamber.box, witness.outlet));
-  const choice = scene.marked.filter(chamber => !attempted.includes(attemptFor(chamber)))
-    .sort((a, b) => rank(b) - rank(a) || (order ? order(b) - order(a) : 0) || a.box[0] - b.box[0] || a.box[1] - b.box[1])
-    .find(chamber => outletControl(scene, witness, chamber, rows) !== null);
+  const candidates = scene.marked.filter(chamber => !attempted.includes(attemptFor(chamber)))
+    .sort((a, b) => rank(b) - rank(a) || (order ? order(b) - order(a) : 0) || a.box[0] - b.box[0] || a.box[1] - b.box[1]);
+  const examined: { box: NativeBox; admitted: boolean }[] = [];
+  const choice = candidates.find(chamber => {
+    const admitted = outletControl(scene, witness, chamber, rows) !== null;
+    examined.push({ box: chamber.box, admitted });
+    return admitted;
+  });
   const selected = choice && outletControl(scene, witness, choice, rows);
   return selected ? { ...selected, outlet: witness.outlet, evidence: witness.refs, region: localRegion(choice!.box, rows),
-    attempt: attemptFor(choice!), novelty: !attempted.length && scene.marked.length > 1 } : null;
+    attempt: attemptFor(choice!), novelty: !attempted.length && scene.marked.length > 1,
+    rationale: outletRecallRationale({ box: choice!.box, knownOutlet: witness.outlet, filled: choice!.filled,
+      outlet: sameChamberSite(choice!.box, witness.outlet), release: !!selected.release, directional: !!order, rank: rank(choice!), examined,
+      candidates: candidates.map(chamber => ({ box: chamber.box, filled: chamber.filled, outlet: sameChamberSite(chamber.box, witness.outlet),
+        rank: rank(chamber), ...(order ? { order: order(chamber) } : {}) })) }, [observation.observation_ref, ...witness.refs]) } : null;
 }
 
 export function checkRecalledOutlet({ region, release }: NonNullable<Awaited<ReturnType<typeof projectRecalledOutlet>>>, first: NativeRows, second: NativeRows) {
@@ -298,6 +311,14 @@ export function createSicMarkedCompartmentFlow(): NativeFamily<Proposal> {
   let witness: Witness | null = null;
   let attempted: string[] = [];
   let flow: Flow | null = null;
+  // Diagnostic provenance follows the same acquired transitions as the native
+  // state. It does not enter priority, applicability or return guards.
+  let deliveryHistory: [string, string][] = [];
+  let flowEvidence: string[] = [];
+  let batchOrigin: BatchOrigin | null = null;
+  // Retain the first executed explanation of this outlet in the current level.
+  // Proposed but unexecuted candidates never suppress the acquisition story.
+  let outletExplanation: { epoch: number; observation: string; outletEvidence: string } | null = null;
   return {
     id: markedCompartmentFlowId,
     async proposeInGroup(group, observation, ...args) {
@@ -313,9 +334,14 @@ export function createSicMarkedCompartmentFlow(): NativeFamily<Proposal> {
     async observePublicOutcome(before, after, command, first, second, frames = []) {
       const observed = await acquireMarkedOutlet(witness, before, after, command, first, second, frames);
       if (observed === witness) return;
+      deliveryHistory = observed && (observed.wins ?? 1) > 1
+        ? [...deliveryHistory, observed.refs] : observed ? [observed.refs] : [];
       witness = observed;
       attempted = [];
       flow = null;
+      flowEvidence = [];
+      batchOrigin = null;
+      outletExplanation = null;
     },
     async propose(observation, rows, _inputs, remaining) {
       const memory = witness;
@@ -346,7 +372,12 @@ export function createSicMarkedCompartmentFlow(): NativeFamily<Proposal> {
         .sort((a, b) => rank(b) - rank(a) || (downstream ? downstream(b) - downstream(a) : 0)
           || a.box[0] - b.box[0] || a.box[1] - b.box[1]);
       // An unavailable outlet control does not invalidate the other ready inputs.
-      const marked = ordered.find(chamber => outletControl(scene, memory, chamber, rows) !== null);
+      const examined: { box: NativeBox; admitted: boolean }[] = [];
+      const marked = ordered.find(chamber => {
+        const admitted = outletControl(scene, memory, chamber, rows) !== null;
+        examined.push({ box: chamber.box, admitted });
+        return admitted;
+      });
       // A running process may temporarily cover its own highlighted outline.
       const pending = batching?.pending, wait = !marked && pending && pending.waits < 2;
       const choice = marked ?? (wait ? pending.chamber : null);
@@ -432,6 +463,34 @@ export function createSicMarkedCompartmentFlow(): NativeFamily<Proposal> {
         satisfactionContract: 'confirm_local_transition_then_official_delivery' };
       const need = { ...goal, id: sicNeedId(goal), status: 'assigned', evidence };
       const id = `marked-compartment:${need.id}`;
+      const describe = (chamber: Chamber): MarkedCompartmentOptionFacts => ({ box: chamber.box, point: chamber.point,
+        filled: chamber.filled, contents: chamber.contents, outlet: isOutlet(chamber), alignedMixture: startsBatch(chamber),
+        sourceIndex: sourceAt(chamber), available: available(chamber), priority: rank(chamber),
+        ...(downstream ? { downstream: downstream(chamber) } : {}) });
+      const sourceFacts: MarkedCompartmentChoiceFacts = { strategy, selected: describe(choice), point: selected.choice.point, controlBox: selected.controlBox,
+        outlet: memory.outlet, mark: scene.mark, normal: scene.normal, background: scene.background,
+        priorityRules: priorities.map((rule, index) => ({ weight: rule.weight, criterion: (['confirmed_outlet', 'aligned_mixture', 'batch_source', 'available_material'] as const)[index]! })),
+        chambers: memory.chambers, wins: memory.wins ?? 1, deliveryHistory, outletRefs: memory.refs,
+        ...(memory.control ? { recalledControl: memory.control } : {}), examined, ordered: ordered.map(describe),
+        ...(alternative ? { alternative: describe(alternative) } : {}),
+        ...(direction ? { direction: { axis: direction.axis, sign: direction.sign } } : {}),
+        ...(concurrent ? { concurrent: describe(concurrent) } : {}),
+        ...(outletToCompare ? { outletToCompare: describe(outletToCompare) } : {}),
+        ...(!concurrent && !outletToCompare ? { localNeighbors: scene.frames.filter(chamber => {
+          if (sameChamberSite(chamber.box, choice.box)) return false;
+          // Nested enclosures are parts of the selected shape, not neighbors.
+          if (chamber.box[0] >= choice.box[0] && chamber.box[1] >= choice.box[1]
+            && chamber.box[2] <= choice.box[2] && chamber.box[3] <= choice.box[3]) return false;
+          const window = localRegion(choice.box, rows);
+          return chamber.box[0] <= window[2] && chamber.box[2] >= window[0]
+            && chamber.box[1] <= window[3] && chamber.box[3] >= window[1];
+        }).map(describe) } : {}),
+        ...(outletExplanation?.epoch === observation.level_epoch && outletExplanation.outletEvidence === memory.refs[1]
+          ? { outletContext: { observation: outletExplanation.observation, outletEvidence: outletExplanation.outletEvidence } } : {}),
+        ...(batching ? { batch: batching, retainedBatch: !!flow, flowEvidence, ...(batchOrigin ? { batchOrigin } : {}) } : {}), wait: !!wait };
+      const sourceEvidence = [...new Set([...evidence, ...deliveryHistory.flat(), ...flowEvidence, ...(batchOrigin?.refs ?? []),
+        ...(sourceFacts.outletContext ? [sourceFacts.outletContext.observation] : [])])];
+      const sourceChoice = markedCompartmentChoiceRationale(sourceFacts, sourceEvidence);
       return { status: 'proposed', kind: markedCompartmentFlowId, actions, changedRegion: localRegion(choice.box, rows), review,
         ...(selected.release ? { release: selected.release } : {}),
         ...(batching ? { flow: batching, source: sourceAt(choice),
@@ -441,9 +500,9 @@ export function createSicMarkedCompartmentFlow(): NativeFamily<Proposal> {
         ...(concurrent ? { concurrentRegion: concurrent.box } : {}),
         attempt: wait ? `wait:${pending.waits}:${attemptFor(choice)}` : attemptFor(choice), needId: need.id,
         steps: [{ action, ...(pointBinding ? { point_binding: pointBinding } : {}), expected_after: null,
-          resolutionExplanation: { purpose, why, expected, evidence,
+          resolutionExplanation: { purpose, why, expected, evidence, choice: sourceChoice,
             ...(outlet ? {} : { mode: 'measurement' as const }),
-            ...(earlierDelivery ? { primaryEvidence: memory.refs[1] } : {}),
+            ...(earlierDelivery ? { primaryEvidence: sourceFacts.outletContext?.observation ?? memory.refs[1] } : {}),
             ...(concurrent ? { boardFocus: [
               { label: 'Compartment whose control will be used', box: choice.box },
               { label: 'Compartment watched for a response', box: concurrent.box },
@@ -488,14 +547,36 @@ export function createSicMarkedCompartmentFlow(): NativeFamily<Proposal> {
             if (!returned || !continuationOf(returned, review)) continue;
             const released = returned.frames.filter(chamber => sameChamberSite(chamber.box, review.box));
             if (released.length !== 1 || released[0]!.filled !== 0) continue;
+            const resolutionObservation = {
+              schema: 'sic.compartment-return.v1', beforeRef: before.observation_ref, afterRef: after.observation_ref,
+              mark: review.mark, selected: { role: 'outlet',
+                before: { box: review.box, filled: review.filled, contents: review.contents ?? [] },
+                after: { box: released[0]!.box, filled: released[0]!.filled, contents: released[0]!.contents } },
+              compared: [], localChanged: true, batchUnresolved: false,
+              completion: { level: before.levels_completed + 1, animationFrame: frameIndex + 1 },
+            } satisfies CompartmentReturnFacts;
             return { events: [], reviewEvidence: 'The winning animation shows the outlet emptying while the earlier compartments remain visible.',
+              resolutionObservation,
               resolutionCompletion: { frameIndex, bounds: encloseReturnRegions(review.box, [proposal.sicSituationCard.chamber]) } };
           }
         }
       } else {
+        const explanation = proposal.steps?.[0]?.resolutionExplanation as { choice?: { facts?: MarkedCompartmentChoiceFacts } } | undefined;
+        const explained = explanation?.choice?.facts;
+        const mentionedOutlet = explained && !explained.wait && (explained.selected.outlet
+          || explained.selected.available && !explained.selected.alignedMixture && explained.selected.sourceIndex < 0);
+        if (explained && !explained.outletContext && mentionedOutlet) {
+          outletExplanation = { epoch: before.level_epoch, observation: before.observation_ref, outletEvidence: explained.outletRefs[1] };
+        }
         attempted = [...attempted, proposal.attempt];
         const confirmed = proposal.release ? releaseConfirmed(first, second, proposal.release) : changed(first, second, proposal.changedRegion);
         if (proposal.flow) {
+          if (confirmed && proposal.startBatch && review?.contents) {
+            // Keep the observed mixture that started this experiment after a
+            // delivery clears pending. This receipt is diagnostic only.
+            batchOrigin = { box: structuredClone(review.box), contents: structuredClone(review.contents),
+              refs: [before.observation_ref, after.observation_ref] };
+          }
           const used = confirmed && proposal.startBatch ? [] : confirmed && (proposal.source ?? -1) >= 0
             ? [...proposal.flow.used, proposal.source!] : proposal.flow.used;
           const previous = proposal.flow.pending;
@@ -503,8 +584,9 @@ export function createSicMarkedCompartmentFlow(): NativeFamily<Proposal> {
             ? { chamber: proposal.startProcess, waits: 0 } : proposal.wait && previous
               ? { ...previous, waits: previous.waits + 1 } : previous;
           flow = { sources: proposal.flow.sources, used, ...(pending ? { pending } : {}) };
+          flowEvidence = [...new Set([...flowEvidence, before.observation_ref, after.observation_ref])];
         }
-        if (review && (confirmed || review.outletToCompare) && before.level_epoch === after.level_epoch) {
+        if (review && before.level_epoch === after.level_epoch) {
           const downstream = proposal.concurrentRegion && changed(first, second, proposal.concurrentRegion) ? proposal.concurrentRegion : null;
           const returned = await measureContextualCompartments(second, review.mark) as Scene | null;
           const tracked = returned && continuationOf(returned, review) ? returned.frames : [];
@@ -547,18 +629,45 @@ export function createSicMarkedCompartmentFlow(): NativeFamily<Proposal> {
             ...(outletBox && returnedOutlet ? [{ label: 'Outlet compared after the same command', box: outletBox }] : []),
           ]);
           const observed = [observation, markChange, unresolvedBatch, downstreamObservation, outletObservation, unresolvedFlow].filter(Boolean).join(' ');
+          const comparison = (role: CompartmentComparison['role'], previous: { box: NativeBox; filled: number; contents?: Chamber['contents'] },
+            current: Chamber | undefined): CompartmentComparison => ({ role,
+              before: { box: previous.box, filled: previous.filled, contents: previous.contents ?? [] },
+              after: current ? { box: current.box, filled: current.filled, contents: current.contents } : null });
+          const localChanged = changed(first, second, proposal.changedRegion);
+          const sameContents = chamber && chamber.filled === review.filled && chamber.contents.length === review.contents?.length
+            && chamber.contents.every(([ink, amount]) => review.contents!.some(([other, n]) => ink === other && amount === n));
+          const resolutionObservation = {
+            schema: 'sic.compartment-return.v1', beforeRef: before.observation_ref, afterRef: after.observation_ref,
+            mark: review.mark,
+            selected: { ...comparison(proposal.delivery || proposal.release ? 'outlet' : 'selected', review, chamber),
+              ...(review.wasMarked !== undefined ? { wasMarked: review.wasMarked } : {}),
+              ...(isMarked !== undefined ? { isMarked } : {}) },
+            compared: [
+              ...(review.concurrent && proposal.concurrentRegion ? [comparison('other', { ...review.concurrent, box: proposal.concurrentRegion }, chamberAt(proposal.concurrentRegion))] : []),
+              ...(review.outletToCompare ? [comparison('outlet', review.outletToCompare, returnedOutlet)] : []),
+            ],
+            localChanged, batchUnresolved: !!unresolvedBatch,
+            ...(localChanged && sameContents && review.wasMarked === isMarked
+              ? { measurementWindow: proposal.changedRegion, localPatches: measureCompartmentLocalPatches(first, second, proposal.changedRegion) } : {}),
+          } satisfies CompartmentReturnFacts;
           return { events: [], reviewEvidence: observed,
+            resolutionObservation,
             ...(unresolvedBatch ? { resolutionFinding: { verdict: 'undecided' as const, observed } } : {}),
             ...(resolutionAnimation ? { resolutionAnimation } : {}) };
         }
       }
       return { events: [] };
     },
-    state: () => ({ witness, attempted, ...(flow ? { flow } : {}) }),
+    state: () => ({ witness, attempted, ...(flow ? { flow } : {}), deliveryHistory, flowEvidence, ...(batchOrigin ? { batchOrigin } : {}),
+      ...(outletExplanation ? { outletExplanation } : {}) }),
     restore(value: NativeRecord) {
       witness = structuredClone((value.witness as Witness | undefined) ?? null);
       flow = structuredClone((value.flow as Flow | undefined) ?? null);
       attempted = structuredClone((value.attempted as string[] | undefined) ?? []);
+      deliveryHistory = structuredClone((value.deliveryHistory as [string, string][] | undefined) ?? (witness ? [witness.refs] : []));
+      flowEvidence = structuredClone((value.flowEvidence as string[] | undefined) ?? []);
+      batchOrigin = structuredClone((value.batchOrigin as BatchOrigin | undefined) ?? null);
+      outletExplanation = structuredClone((value.outletExplanation as typeof outletExplanation | undefined) ?? null);
     },
   };
 }

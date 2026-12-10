@@ -1,3 +1,4 @@
+import { surfaceChoiceRationale } from './choice-route-rationales.ts';
 import { geometricComponents } from '../logos-engine/v6-native-observer.ts';
 import type { NativeBox, NativeCommand, NativeExecution, NativeFamily, NativeObservation, NativePoint, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { chooseLanding, landingModule } from './highlighted-route-card.ts';
@@ -315,7 +316,10 @@ export function createSicSwitchedSurface(family = switchedSurfaceId, transferObs
             return { status: 'proposed', kind: family, actions, transfer: { view, plan, walk, local, roles }, needId: need.id,
               binding: { observation_ref: ref, level_epoch: observation.level_epoch },
               steps: actions.map((action, index) => ({ action, expected_after: walk[index]!.expected,
-                resolutionExplanation: explainSurfaceStep(route, walk[index]!, index) })),
+                resolutionExplanation: { ...explainSurfaceStep(route, walk[index]!, index), choice: surfaceChoiceRationale({ kind: walk[index]!.kind,
+                  from: walk[index - 1]?.expected ?? view.address, target: walk[index]!.focus, expected: walk[index]!.expected, route,
+                  remaining: route.length - index, model: memory, goal: route.goal, probe: route.probe, preferred: route.preferred,
+                  preferredContext: route.preferredContext, probeChoice: route.probeChoice, preferenceEvidence: cases }, evidence) } })),
               sicSituationCard: { strategy, need: 'Reach the destination across the observed surfaces', situation, agenda: navigation.entries, mode,
                 triggerCard: navigation.card, evidence, actor: sprite(surfacePoint(roles, view.address.cell)),
                 focus: view.surface.goal ? sprite(surfacePoint(roles, view.surface.goal)) : null, landing: sprite(surfacePoint(roles, plan.focus.cell)) },
@@ -370,7 +374,12 @@ export function createSicSwitchedSurface(family = switchedSurfaceId, transferObs
         ...(walk.length > 1 ? { walk } : {}),
         binding: { observation_ref: ref, level_epoch: observation.level_epoch }, actions,
         steps: actions.map((action, index) => ({ action, expected_after: walk[index]?.at ?? step.at,
-          resolutionExplanation: explainInitialStep(scene, walk[index] ?? step, index) })),
+          resolutionExplanation: { ...explainInitialStep(scene, walk[index] ?? step, index), choice: surfaceChoiceRationale({ kind: 'initial',
+            targetVisible: !!scene.peer, contact: !!scene.peer && equal((walk[index] ?? step).at, scene.peer.point),
+            gate: memory.gates.some(gate => equal(gate, (walk[index] ?? step).at)),
+            nearRememberedTarget: distance((walk[index] ?? step).at, memory.peer.point) === memory.pitch, floor: (walk[index] ?? step).floor,
+            from: walk[index - 1]?.at ?? scene.actor.point, target: scene.peer?.point ?? memory.peer.point, expected: (walk[index] ?? step).at,
+            route: path, remaining: path!.length - index, model: memory }, evidence) } })),
         ...(decision ? { sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
           instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true, situation: facts } } : {}),
         sicSituationCard: { strategy, need: 'Reach the target through the available surface', situation, evidence, agenda: navigation?.entries ?? [],

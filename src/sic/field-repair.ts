@@ -13,6 +13,7 @@ import { protectedWindowBoxes } from './binary-field-effects.ts';
 import { observedCompletionFrame } from './completion-evidence.ts';
 import { publicCompletionFrames } from './observed-role-completion.ts';
 import { colorName } from './contact-discoveries.ts';
+import { fieldRepairChoice } from './choice-spatial-rationales.ts';
 
 export const fieldRepairId = 'sic_field_repair';
 const objective = 'G_official_completion';
@@ -28,7 +29,7 @@ const graph = compileStrategyGraph({
 }, ['unanimousTarget', 'effectKnown']);
 
 type Repair = { point: NativePoint; size: NativePoint; before: number; expected: number; support: number;
-  bounds: readonly [number, number, number, number]; sources: { point: NativePoint; value: number }[] };
+  bounds: readonly [number, number, number, number]; sources: { point: NativePoint; value: number }[]; fits: number };
 type Fit = { table: ConstraintTable; unchanged: number };
 type ObservedRepair = { point: NativePoint; before: number; expected: number; ref: string };
 
@@ -63,14 +64,14 @@ function repairs(fields: readonly RegularField[], policy: SymmetryPolicy) {
           const point = address.split(',').map(Number) as [number, number];
           return [{ point, value: actual }];
         });
-        const repair = { point, size: field.size, before: value.actual, expected, support: value.sources.size, bounds, sources };
+        const repair = { point, size: field.size, before: value.actual, expected, support: value.sources.size, bounds, sources, fits: 0 };
         return [[JSON.stringify([point, field.size, expected]), repair]];
       })));
     }
   }
   const [first, ...others] = alternatives;
   if (!first) return [];
-  return [...first].filter(([key]) => others.every(candidate => candidate.has(key))).map(([, value]) => value)
+  return [...first].filter(([key]) => others.every(candidate => candidate.has(key))).map(([, value]) => ({ ...value, fits: alternatives.length }))
     .sort((left, right) => right.support - left.support || left.point[0] - right.point[0] || left.point[1] - right.point[1]);
 }
 
@@ -160,7 +161,8 @@ export function createSicFieldRepair(policy: SymmetryPolicy): NativeFamily<Field
         const command = bound[0]!, { x: clickX, y: clickY } = command.data;
         return protectedRegions.some(([l, t, r, b]) => l <= clickX! && clickX! <= r && t <= clickY! && clickY! <= b) ? null : command;
       };
-      for (const repair of repairs(fields, policy)) {
+      const candidates = repairs(fields, policy);
+      for (const repair of candidates) {
         if (attempted.includes(trialKey(repair))) continue;
         const command = findCommand(repair);
         if (!command) continue;
@@ -185,8 +187,17 @@ export function createSicFieldRepair(policy: SymmetryPolicy): NativeFamily<Field
         const facts = { unanimous_target: true, local_command_bound: true };
         const locus = await ObservedInputDomain.makeLocusWitness(observation, rows, [command.data.x!, command.data.y!], { reason: label, evidence: proof });
         const palette = observation.palette ?? [];
+        const eligible = candidates.filter(option => !attempted.includes(trialKey(option)) && findCommand(option));
+        const explain = (selected: Repair, continuation: boolean, options: readonly Repair[], modeledFields = fields) => ({
+          ...explainRepair(selected, continuation || effectKnown, palette),
+          choice: fieldRepairChoice({ point: selected.point, before: selected.before, expected: selected.expected,
+            fits: selected.fits, support: selected.support, sources: selected.sources, effectKnown,
+            priorRewrites: support, candidates: options.map(option => ({ point: option.point, support: option.support })),
+            continuation, unchangedSources: true, modelInputs: { policy, fields: modeledFields.map(field => ({
+              xs: field.xs, ys: field.ys, size: field.size, values: [...field.values] })) } }, proof),
+        });
         const route = [repair], actions = [command], steps = [{ action: command, expected_after: { value: repair.expected },
-          point_binding: locus, resolutionExplanation: explainRepair(repair, effectKnown, palette) }];
+          point_binding: locus, resolutionExplanation: explain(repair, false, eligible) }];
         if (support.length && locus && fields.length === 1) {
           const field = fields[0]!, projected = { ...field, values: new Map(field.values) };
           const changed = new Set<string>();
@@ -194,7 +205,8 @@ export function createSicFieldRepair(policy: SymmetryPolicy): NativeFamily<Field
             const previous = route[index - 1]!, address = previous.point.join(',');
             changed.add(address);
             projected.values.set(address, previous.expected);
-            const next = repairs([projected], policy).find(option => !attempted.includes(trialKey(option)) && findCommand(option));
+            const nextCandidates = repairs([projected], policy);
+            const next = nextCandidates.find(option => !attempted.includes(trialKey(option)) && findCommand(option));
             if (!next || next.before !== repair.before || changed.has(next.point.join(',')) || !next.sources.length
               || next.sources.some(source => changed.has(source.point.join(',')))) break;
             const action = findCommand(next)!;
@@ -203,7 +215,8 @@ export function createSicFieldRepair(policy: SymmetryPolicy): NativeFamily<Field
             if (!binding) break;
             route.push(next);
             actions.push(action);
-            steps.push({ action, expected_after: { value: next.expected }, point_binding: binding, resolutionExplanation: explainRepair(next, true, palette) });
+            steps.push({ action, expected_after: { value: next.expected }, point_binding: binding,
+              resolutionExplanation: explain(next, true, nextCandidates.filter(option => !attempted.includes(trialKey(option)) && findCommand(option)), [projected]) });
           }
         }
         return { status: 'proposed', kind: fieldRepairId, repair, actions,

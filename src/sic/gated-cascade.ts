@@ -8,6 +8,7 @@ import { maximumCommittedActions } from './plan-step.ts';
 import { firstSceneChange, observedCompletionFrame, observedTrackedRegions } from './completion-evidence.ts';
 import { placeCascadePeers, planCascadeSetup, planParallelCascadeSetup } from './cascade-setup.ts';
 import type { CascadeMilestone, CascadePeer, CascadePreparation, CascadeTile } from './cascade-setup.ts';
+import { cascadeChoice } from './choice-spatial-rationales.ts';
 
 export const gatedCascadeId = 'sic_gated_cascade';
 export const learnCascadeId = 'sic_reuse_propagation';
@@ -519,8 +520,21 @@ export function createSicGatedCascade(family = gatedCascadeId): NativeFamily<Pro
           const at = walk?.[index]?.at ?? step.at;
           const explanation = explainCascadeStep(layout, at, launch && !selectFocus, !!selectFocus, walk?.[index - 1]?.at ?? scene.cursor,
             prepared?.milestone, path?.slice(index), prepared?.milestone?.kind === 'focus' ? prepared.milestone.at : forced ? prepared?.relay : undefined, revealed);
+          const milestone = prepared?.milestone;
+          const kind = selectFocus ? 'focus' : continuation ? 'continue' : launch ? 'launch'
+            : milestone ? milestone.kind : layout.channel?.covered ? clearsChannel ? 'expose_link' : 'contact' : 'approach';
+          const choice = cascadeChoice({ kind, routeLength: path?.slice(index).length ?? milestone?.moves ?? 0,
+            competingLength: layout.competingLength ?? null, branchLength: layout.branch.length,
+            guards: setup?.setup?.guards.length ?? (layout.competingLength === undefined ? 0 : 1),
+            forcedJunction: !!forced, targets: layout.targets?.length ?? 1,
+            priorAdvance: continuation && earlier ? { links: earlier.links, activated: earlier.activated, remaining: earlier.remaining,
+              effect: !!earlier.effect } : null, revealed: !!revealed, covered: !!(setup?.reveal ?? layout.channel?.covered),
+            focusKnown: !!local.focusRef, setup: setup ?? null,
+            scene: { ...scene, targetStates: targetStates ?? null, revealed: revealed ?? null },
+            selectedStep: { command: action, at, milestone: milestone ?? null, start: walk?.[index - 1]?.at ?? scene.cursor },
+          }, evidence);
           return { action, expected_after: interaction ? null : at, ...(focusWitness ? { point_binding: focusWitness } : {}),
-            resolutionExplanation: continuation ? { ...explanation, ...continuation } : explanation };
+            resolutionExplanation: { ...explanation, ...(continuation ?? {}), choice } };
         }),
         ...(decision ? { sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
           instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true, situation: facts } } : {}),

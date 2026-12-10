@@ -1,0 +1,43 @@
+{
+  "schema": "sic.projection-retained-output-receipts.v1",
+  "nativeSourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+  "beforeAdmissionSha": "4e97095970a1848002065bd9fc7ecae8778f8602",
+  "afterAdmissionSha": "8b039c3b44e622cc7392869ec0ef1cd26a909ee5",
+  "files": [
+    {
+      "path": "candidate-f-projection-before-proof.json.gz",
+      "sha256": "665474237b43b4371e89b2756751f43f16c3e058f5656bae440092ca4375b7e5",
+      "bytes": 96053527,
+      "gzipSha256": "2adf42f85c3698baad44c5f545c63ee93a4411b0db260329875214047036850d",
+      "gzipBytes": 7587235
+    },
+    {
+      "path": "candidate-f-projection-exact-proof.json.gz",
+      "sha256": "a57cadd956f842c1596412ce88e6fd1eed2f80ec876046d40ea94ac7a8b8a51d",
+      "bytes": 96053333,
+      "gzipSha256": "5bad012ee5e907dab930f02dcfe4e9a7f07fd91f015f913a700a2460edabcb5f",
+      "gzipBytes": 7587144
+    },
+    {
+      "path": "ft09-f-local-admission-projection.json.gz",
+      "sha256": "b9831df93c19f847b50480f35bf17168f704f69ce837254d25da31155a146d1a",
+      "bytes": 324773,
+      "gzipSha256": "4278875d927ebeb0088cfa537fcd93d6a3cbd987f41371d54af67739adbdde17",
+      "gzipBytes": 21572
+    },
+    {
+      "path": "spor-f-local-admission-projection.json.gz",
+      "sha256": "ed4326ceae5b852adb38814d1116204ee0b1943313be38d48ddb9c64336c7227",
+      "bytes": 525260,
+      "gzipSha256": "05d612bc5eea0c0a0b4fe6b741389ba8ae813a2f078c3819afed441737b9e3e5",
+      "gzipBytes": 35786
+    },
+    {
+      "path": "esct-f-local-admission-projection.json.gz",
+      "sha256": "aa05c5ff8553590e6320ff34bcdd22fcf1c300e1f0d9b3f14c421a077ced9b64",
+      "bytes": 395750,
+      "gzipSha256": "e9510e8391ad57402873b8fbb08bb44adcf6eeb6af3efb74791f084a7d717a27",
+      "gzipBytes": 31360
+    }
+  ]
+}

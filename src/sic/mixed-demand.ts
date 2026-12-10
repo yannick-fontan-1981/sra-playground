@@ -14,7 +14,7 @@ export type MixedDemand = { epoch: number; layout: Layout; glyphWasCentered?: tr
 type Intent = 'produce_square' | 'produce_glyph' | 'gather_pair' | 'redirect_contact' | 'deliver_square' | 'deliver_glyph';
 export type MixedChoice = { point: NativePoint; intent: Intent; focus: Item[]; receiver?: NativeBox; attempt: string;
   squares: number; glyphs: number; inputs: number; target: NativePoint;
-  output?: { ink: number; count: number }; joint?: {
+  output?: { ink: number; count: number }; choiceFacts?: Readonly<Record<string, unknown>>; joint?: {
     anchors: number[]; affected: boolean[]; pieces: Item[]; mobileAffected: boolean; receiverTurns?: number;
   } };
 
@@ -188,7 +188,8 @@ export function chooseMixedDemand(observation: NativeObservation, rows: NativeRo
       point = at; rank = score;
     }
     return point && { point, intent, focus, ...(receiver ? { receiver } : {}), target: goal, attempt: key + '>' + point.join(','),
-      squares: squares.length, glyphs: requested.length, inputs: mobs.filter(p => p.ink === focus[0]!.ink).length };
+      squares: squares.length, glyphs: requested.length, inputs: mobs.filter(p => p.ink === focus[0]!.ink).length,
+      choiceFacts: { criterion: 'isolated_closest_click', distance: rank, lowerRadius: lower, upperRadius: upper, protected: others, affected: focus } };
   };
   const deliver = (kind: 'deliver_square' | 'deliver_glyph', piece: Item, receiver: NativeBox, obstacles: Item[]) =>
     offer(kind, [piece], obstacles.filter(p => p !== piece), center(receiver), receiver);
@@ -203,7 +204,7 @@ export function chooseMixedDemand(observation: NativeObservation, rows: NativeRo
       const focusIndex = Math.max(0, plan.affected.indexOf(true)), focus = pieces[focusIndex]!;
       const choice: MixedChoice = { point: plan.point, intent: focus.stamp ? 'deliver_glyph' : 'deliver_square', focus: [focus],
         target: [plan.anchors[2 * focusIndex]!, plan.anchors[2 * focusIndex + 1]!],
-        attempt: key + '>' + plan.point.join(','), squares: squares.length, glyphs: requested.length, inputs: 0,
+        attempt: key + '>' + plan.point.join(','), squares: squares.length, glyphs: requested.length, inputs: 0, choiceFacts: plan.choiceFacts,
         joint: { anchors: plan.anchors, affected: plan.affected, pieces, mobileAffected: plan.affected.at(-1) ?? false,
           ...(plan.receiverTurns === undefined ? {} : { receiverTurns: plan.receiverTurns }) } };
       return { local, choice };
@@ -215,7 +216,9 @@ export function chooseMixedDemand(observation: NativeObservation, rows: NativeRo
       const [a, b] = group.map(piece => center(piece.box));
       const route = nearest(receivers, layout.requirements ? [(a![0] + b![0]) / 2, (a![1] + b![1]) / 2] : a!);
       const choice = route && offer('produce_square', group, stock.filter(p => !group.includes(p)), center(route), route);
-      if (choice) return { local, choice };
+      if (choice) return { local, choice: { ...choice, choiceFacts: { ...choice.choiceFacts,
+        recipe: known.recipes.find(recipe => recipe.input === group[0]!.ink && recipe.inputSide === width(group[0]!.box)) ?? null,
+        inferredFrom: known.recipes, supplyOrder: supply.map(pair => pair.map(piece => piece.box)) } } };
     }
   }
 
@@ -275,7 +278,9 @@ export function chooseMixedDemand(observation: NativeObservation, rows: NativeRo
     };
     const target = squareReceiver ?? available.filter(z => z !== glyphZone).sort((a, b) => cost(a) - cost(b))[0];
     const choice = target && deliver('deliver_square', active, target, all);
-    if (choice) return { local: { ...ready, squareReceiver: target }, choice };
+    if (choice) return { local: { ...ready, squareReceiver: target }, choice: { ...choice, choiceFacts: { ...choice.choiceFacts,
+      receiverSelection: { retained: !!squareReceiver, selectedCost: cost(target!),
+        compared: available.filter(zone => zone !== glyphZone).map(zone => ({ zone, cost: cost(zone) })), clearanceWeight: 4 } } } };
   }
   const choice = deliver('deliver_glyph', glyph, glyphZone, all);
   return choice ? { local: ready, choice } : null;

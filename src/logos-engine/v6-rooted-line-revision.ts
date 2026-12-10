@@ -1,4 +1,5 @@
 import { pythonEqual as equal } from './v6-operations.ts';
+import { retainedRouteDependencies } from '../sic/retained-route-dependency.ts';
 
 type R = Record<string, any>;
 type Cell = readonly [number, number];
@@ -107,8 +108,12 @@ export function planCellPush(scene: R, effects: R, limit: number, maxNodes: numb
       const route: Node[] = [];
       for (let at = entry; at.parent; at = at.parent) route.push(at);
       const first = route.at(-1)!;
+      const ordered=options.retainRoute?route.slice().reverse():[];
+      const omissions=retainedRouteDependencies(ordered.map(node=>node.parent!.state),ordered.map(node=>moves.find(move=>move.command===node.command)!),
+        (state,move)=>predict(state,move.dy,move.extent),state=>equal(state.pieces.map((cell,index)=>({cell,index})).filter(({cell})=>onRod(state,cell))
+          .sort((a,b)=>a.cell[0]-b.cell[0]).map(({index})=>index),wanted));
       return { command: first.command!, prediction: predictReturn(first.state), predictedGoalDistance: entry.depth,
-        ...(options.retainRoute ? { route: route.reverse().map(node => ({ command: node.command!, prediction: predictReturn(node.state) })) } : {}) };
+        ...(options.retainRoute ? { route: ordered.map((node,index) => ({ command: node.command!, prediction: predictReturn(node.state),omission:omissions[index] })) } : {}) };
     }
     if (entry.depth >= limit) continue;
     for (const { command, dy, extent } of moves) {

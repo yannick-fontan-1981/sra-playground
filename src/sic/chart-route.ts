@@ -11,6 +11,7 @@ import { observedTrackedRegions } from './completion-evidence.ts';
 import { publicCompletionFrames } from './observed-role-completion.ts';
 import { regionChanged } from './observed-click-regions.ts';
 import { describeMeasuredPatch, measureChangedRegions, previewChangedRegions } from '../logos-engine/v6-public-return-visuals.ts';
+import { chartChoiceRationale } from './choice-progress-rationales.ts';
 
 export const chartRouteId = 'sic_chart_route';
 export const learnChartRouteId = 'sic_follow_observed_links';
@@ -194,7 +195,7 @@ export function createSicChartRoute(family = chartRouteId): NativeFamily<Proposa
       const blocked = chart.links.filter(edge => !held.includes(edge.annotation) && !local.open.includes(chartEdgeKey(edge))
         && dependencies.some(node => node.inside === edge.annotation)).map(chartEdgeKey);
       const targets = [...dependencies.filter(node => !held.includes(node.inside!) && !visited.includes(chartPointKey(node.center))), goals[0]!];
-      const excludedTargets: { target: MeasuredChart['nodes'][number]; reason: string }[] = [];
+      const excludedTargets: { target: MeasuredChart['nodes'][number]; reason: string; criterion: string }[] = [];
       const offers = targets.flatMap(target => {
         const excluded = new Set(chart.nodes.filter(node => node.inside !== null && node !== target
           && !same(node.center, chart.origin) && !positions.some(point => same(node.center, point))
@@ -202,24 +203,24 @@ export function createSicChartRoute(family = chartRouteId): NativeFamily<Proposa
           && !visited.includes(chartPointKey(node.center))).map(node => chartPointKey(node.center)));
         const routes = positions.map(point => routeChart(chart, point, target.center, excluded, blocked));
         if (routes.some(path => !path?.length)) {
-          excludedTargets.push({ target, reason: positions.length === 1
+          excludedTargets.push({ target, criterion: 'missing_route_from_possible_position', reason: positions.length === 1
             ? 'The usable chart links leave this room without a route to the marker.'
             : 'The usable chart links leave at least one possible room without a route to the marker.' });
           return [];
         }
         const edges = routes.map(path => path![0]!);
         if (!edges.every(edge => same(edge.delta, edges[0]!.delta))) {
-          excludedTargets.push({ target, reason: 'The possible starting rooms require different first moves.' });
+          excludedTargets.push({ target, criterion: 'first_directions_disagree', reason: 'The possible starting rooms require different first moves.' });
           return [];
         }
         const match = Object.entries(directions).find(([action, delta]) => same(delta, edges[0]!.delta) && observation.available_action_refs.includes(action));
         if (!match) {
-          excludedTargets.push({ target, reason: 'The next direction on the chart has no available command.' });
+          excludedTargets.push({ target, criterion: 'directional_command_unavailable', reason: 'The next direction on the chart has no available command.' });
           return [];
         }
         const attempt = JSON.stringify([observation.frame_hash, positions, match[0], local.open, held]);
         if (local.attempts.includes(attempt)) {
-          excludedTargets.push({ target, reason: 'SIC already tried this first move from the same chart positions and inventory.' });
+          excludedTargets.push({ target, criterion: 'same_position_and_inventory_already_tried', reason: 'SIC already tried this first move from the same chart positions and inventory.' });
           return [];
         }
         return [{ target, edges, routes, action: { action_ref: match[0], data: {} } satisfies NativeCommand, attempt,
@@ -307,6 +308,14 @@ export function createSicChartRoute(family = chartRouteId): NativeFamily<Proposa
         ...(goalTarget ? { goalTarget } : {}), ...(isPrerequisite && offer.distance === 1 ? { prerequisiteInk: offer.target.inside! } : {}),
         ...(boardFocus ? { chartBoard: true as const } : {}),
         steps: [{ action: offer.action, expected_after: null, resolutionExplanation: { why, expected, projectedPaths, alternatives,
+          choice: chartChoiceRationale({ prerequisite: isPrerequisite, provisional, input: offer.action.action_ref,
+            positions, target: offer.target.center, targetInk: offer.target.inside!, held, blocked, open: local.open,
+            visited, routes: offer.routes.map(route => route!), distance: offer.distance, landingOptions,
+            offers: offers.map(candidate => ({ prerequisite: candidate.target !== goals[0], target: candidate.target.center,
+              ink: candidate.target.inside, distance: candidate.distance })),
+            excluded: excludedTargets.map(({ target, criterion }) => ({ target: target.center, criterion })),
+            unlocated: local.unlocatedView === true, chart,
+          }, [...new Set([...evidence, ...(primaryEvidence ? [primaryEvidence] : []), ...(local.chartBoardRef ? [local.chartBoardRef] : [])])]),
           ...(boardFocus ? { boardFocus, retainDecisionBoard: true } : {}),
           ...(primaryEvidence ? { primaryEvidence } : {}),
           ...(uncertainReturn && local.chartBoardRef && local.chartBoardRef !== uncertainReturn ? { evidence: [local.chartBoardRef] } : {}),

@@ -6,6 +6,8 @@ import { createSs07Backend } from '../src/games/sinking-star-ss07.ts';
 import { createObservedActorComposition } from '../src/sic/observed-actor-composition.ts';
 import { findRelayPlan, relayGateClosed, type RelayModel, type RelayState } from '../src/sic/observed-relay-plan.ts';
 import { sicObservedMotionCycle, sicObservedUnplannedMaterialLoss } from '../src/logos-engine/v6-native-types.ts';
+import { captureChoiceRationale } from '../src/sic/choice-rationale.ts';
+import { resolutionSentence } from '../src/sic/resolution-language-en.ts';
 
 type Point = readonly [number, number];
 const same = (a: Point,b: Point) => a[0]===b[0] && a[1]===b[1];
@@ -141,6 +143,12 @@ async function study(game: ReturnType<typeof habitat>, secondInk: number, limit=
       const prior=await game.observed();
       const bound=await family.before(offer,i,prior.packet,prior.observation);
       if(!bound.admitted)break;
+      const raw = offer.steps[i]!.resolutionExplanation?.choice;
+      assert.ok(raw, `Missing decision-time rationale: ${offer.offer.kind}, step ${i}`);
+      const captured = captureChoiceRationale(raw, { observationRef: prior.observation.observation_ref,
+        sequence: actions + 1, level: prior.observation.level_epoch, stepIndex: i });
+      assert.ok(captured, `Invalid rationale evidence: ${offer.offer.kind}, step ${i}`);
+      assert.ok(resolutionSentence(captured.clause, [], captured), `A traced reason must reach the renderer: ${offer.offer.kind}`);
       game.perform(command);
       actions++;
       const after=await game.observed();

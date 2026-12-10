@@ -1,3 +1,4 @@
+import { populationPlacementChoice } from './choice-visual-rationales.ts';
 import { maximumInjectiveMatching } from '../logos-engine/v5-reference-population-calculus.ts';
 import { composeVacancyMoves } from './vacancy-composition.ts';
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
@@ -589,7 +590,17 @@ export function createSicVerifyReferencePlacement(family = verifyReferencePlacem
         ...(planned.length > 1 ? { route: planned } : {}),
         steps: planned.map(step => ({ action: step.command, expected_after: (step.ordered || planned.length > 1) && step.expected
           ? cellBox(scene, step.expected) : null, ...(binding && step.command.action_ref === 'ACTION6' ? { point_binding: binding } : {}),
-          resolutionExplanation: explainReferenceStep(scene, step, local.support, route.includes(step) ? route : local.ordered) })),
+          resolutionExplanation: { ...explainReferenceStep(scene, step, local.support, route.includes(step) ? route : local.ordered),
+            choice: populationPlacementChoice({ phase: step.command.action_ref === 'ACTION6' ? 'select'
+                : step === choice && phase === 'test_selected_displacement' ? 'probe' : step.expected ? 'move' : 'probe',
+              cell: step.cell, slot: step.slot, expected: step.expected, ordered: !!step.ordered, order: step.placementOrder ?? null,
+              retainsSlot: !!step.retainsSlot, support: !!local.support?.cells.some(cell => step.slot && key(cell) === key(step.slot)),
+              inquiry: !!step.inquiry, changedNeighbors: local.changedNeighbors?.length ?? 0, controls: Object.keys(controls).length,
+              available: available.length, emptySlots: empty.length, active: local.active,
+              distances: empty.length ? unsettled.map(cell => Math.min(...empty.map(slot => distance(cell, slot)))) : [],
+              selectedDistance: empty.length ? Math.min(...empty.map(slot => distance(step.cell, slot))) : null,
+              constrained: !!step.slot && scene.floor.filter(cell => distance(cell, step.slot!) === 1)
+                .every(cell => targets.some(target => key(cell) === key(target))) }, evidence) } })),
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
           instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true,

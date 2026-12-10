@@ -16,6 +16,8 @@ import { continueRoleAfterPublicCompletion, publicCompletionFrames } from './obs
 import { observedCompletionFrame } from './completion-evidence.ts';
 import { observeMatchedReceivers, receiverBounds, receiverMatchCount, receptionCellBox as cellBox } from './receiver-completion.ts';
 import { publicActionLabels } from './public-command-label.ts';
+import { receptionChoiceRationale } from './choice-delivery-rationales.ts';
+import { retainedRouteDependencies } from './retained-route-dependency.ts';
 
 export const directionalReceptionId = 'sic_directional_reception';
 export const learnDirectionalReceptionId = 'sic_learn_reception_from_motion';
@@ -295,6 +297,20 @@ function explainVisibleReception(scene: Scene, choice: Choice, direction: Native
   };
 }
 
+function visibleReceptionChoice(scene: Scene, choice: Choice, direction: NativePoint | undefined,
+  measured: boolean, evidence: string[], considered: readonly Choice[] = [], beamEvidence?: string) {
+  const receiver=choice.effect?.receiver??scene.slots.find(slot=>same(slot.pos,choice.target?.pos??[-1,-1]));
+  const bearing=choice.target?minus(choice.target.pos,scene.actor):undefined;
+  return receptionChoiceRationale({command:choice.command.action_ref,actor:scene.actor,
+    ...(choice.target?{target:choice.target}:{}),...(receiver?{receiver}:{}),
+    kind:choice.effect?.kind??(choice.dial?'dial':measured?'route':'trial'),measured,
+    ...(choice.effect?{direction:choice.effect.direction,distance:choice.target?length(minus(choice.effect.receiver.pos,choice.target.pos)):1}:
+      direction?{direction}:{}),...(beamEvidence?{beamEvidence}:{}),
+    ...(choice.dial&&bearing?{bearing,dial:{point:choice.dial.point,vector:choice.dial.vector},score:pointScore(choice.dial.vector,bearing),
+      alternatives:considered.filter(option=>option.dial&&!same(option.dial.point,choice.dial!.point)).map(option=>({vector:option.dial!.vector,score:pointScore(option.dial!.vector,bearing)}))}:{}),
+  },evidence);
+}
+
 function describeVisibleReception(before: Scene, choice: Choice, returned: Scene | null, matched?: boolean) {
   if (!returned || returned.layout !== before.layout) return 'This return could not be compared with the earlier receiver layout.';
   const cursor = same(before.actor, returned.actor) ? 'The cursor kept its position.'
@@ -446,6 +462,8 @@ export function createSicDirectionalReception(family = directionalReceptionId, t
     const unavailable = route.findIndex(operation => !commands.has(operation));
     const routeDetails = exposureRouteDetails(board, current, unavailable < 0 ? route : route.slice(0, unavailable), rules.project);
     const comparison = memory.route.length ? undefined : compareExposureStarts(board, routeDetails, commands, rules.project);
+    const omissions=retainedRouteDependencies(routeDetails.map(step=>step.before),routeDetails.map(step=>step.operation),rules.project,
+      state=>occupiedReceivers(board,state).length===board.goals.length);
     const continuedFrom = memory.route.length ? memory.refs.at(-1) : undefined;
     for (const [index, { operation, before: prior, after: forecast }] of
       routeDetails.slice(0, fitted ? Math.min(remaining, maximumCommittedActions) : 1).entries()) {
@@ -465,8 +483,19 @@ export function createSicDirectionalReception(family = directionalReceptionId, t
       }
       actions.push(command);
       steps.push({ action: command, expected_after: forecast, ...(binding ? { point_binding: binding } : {}),
-        resolutionExplanation: explainExposureStep(board, routeDetails, index, evidence,
-          index === 0 ? comparison : undefined, index === 0 ? continuedFrom : undefined) });
+        resolutionExplanation: { ...explainExposureStep(board, routeDetails, index, evidence,
+          index === 0 ? comparison : undefined, index === 0 ? continuedFrom : undefined),
+          choice: (()=>{const summary=routeDetails[index]!.summary;
+            const next=routeDetails.findIndex((step,n)=>n>index&&step.summary.newMatches.length>0);
+            const points=(items:readonly {cell:number}[])=>items.map(item=>exposurePoint(item.cell,board.width));
+            return receptionChoiceRationale({command:command.action_ref,actor:exposurePoint(prior.actor,board.width),kind:'exposure',measured:true,
+              exposure:{filledBefore:occupiedReceivers(board,prior).length,filledAfter:summary.filled,total:board.goals.length,
+                newMatches:points(summary.newMatches),lostMatches:points(summary.lostMatches),moved:points(summary.moved),recolored:points(summary.recolored),
+                restoresAll:routeDetails.at(-1)!.summary.filled===board.goals.length,
+                ...(next<0?{}:{next:{after:next-index,matches:points(routeDetails[next]!.summary.newMatches)}}),
+                ...(index===0&&continuedFrom?{continuedFrom}:{}),beforeFacing:prior.facing,afterFacing:forecast.facing,
+                ...(omissions[index]?{omission:omissions[index]}:{}),
+                beforeActor:exposurePoint(prior.actor,board.width),afterActor:exposurePoint(forecast.actor,board.width)}},evidence); })() } });
       forecasts.push(forecast);
     }
     const parent = 'G_official_completion';
@@ -572,7 +601,9 @@ export function createSicDirectionalReception(family = directionalReceptionId, t
       const actions = [choice.command];
       const binding = choice.dial && await ObservedInputDomain.makeLocusWitness(observation, rows, choice.dial.point, { reason: label, evidence });
       const steps = [{ action: choice.command, expected_after: null as Site | null, ...(binding ? { point_binding: binding } : {}),
-        resolutionExplanation: explainVisibleReception(scene, choice, desired, choice === route, evidence, orientation === choice ? orientations : []) }];
+        resolutionExplanation: { ...explainVisibleReception(scene, choice, desired, choice === route, evidence, orientation === choice ? orientations : []),
+          choice: visibleReceptionChoice(scene,choice,desired,choice===route,evidence,orientation===choice?orientations:[],
+            choice.effect?.kind==='continue'?local.evidence.at(-1):undefined) } }];
       const pair = orientation === choice && remaining >= 2 && local.count < 31 && binding ? pairedAims(scene, choice) : null;
       const last = pair?.[1];
       const witness = last?.choice.dial && await ObservedInputDomain.makeLocusWitness(observation, rows, last.choice.dial.point,
@@ -582,7 +613,8 @@ export function createSicDirectionalReception(family = directionalReceptionId, t
         actions.push(last.choice.command);
         steps[0]!.expected_after = aims[0]!.receiver;
         steps.push({ action: last.choice.command, expected_after: last.receiver, point_binding: witness,
-          resolutionExplanation: explainVisibleReception(last.scene, last.choice, undefined, false, evidence) });
+          resolutionExplanation: { ...explainVisibleReception(last.scene, last.choice, undefined, false, evidence),
+            choice: visibleReceptionChoice(last.scene,last.choice,undefined,false,evidence) } });
       }
       return { status: 'proposed', kind: family, actions, local, scene, choice, attempt: key(choice.command), needId: need.id,
         steps, ...(aims ? { aims } : {}),

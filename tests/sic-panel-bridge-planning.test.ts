@@ -29,6 +29,9 @@ test('work backward from newly accessible floor while respecting recorded failed
   assert.deepEqual(plan?.goal.placement.support, [8, 4, 23, 7]);
   assert.deepEqual(plan?.goal.marker, marker);
   assert.equal(plan?.goal.evidence, 'matching-public-code');
+  assert.ok(plan!.goal.gain > 0);
+  assert.ok(plan!.compared.some(value=>value.gain===plan!.goal.gain&&value.cost===plan!.cost));
+  assert.ok(plan!.compared.every(value=>value.gain===plan!.goal.gain&&value.cost>=plan!.cost));
   assert.equal(planPanelBridge(walker, rows, field, held, graph, moves, [], 10), undefined);
   const hidden = rows.map(row => row.map(value => value === 0 ? 5 : value));
   assert.equal(planPanelBridge(walker, hidden, field, held, graph, moves, peers, 10), undefined);

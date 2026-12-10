@@ -1,3 +1,4 @@
+import { relayChoiceRationale } from './choice-structure-rationales.ts';
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import type { NativeCommand, NativeFamily, NativeObservation, NativePoint, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { currentRelayControl, inferRelayBindings, planRelayRoute, readRelayScene, recordRelayCalibration, relayPhase, relaySelection, retainScoredRelay, sameRelayLayout,
@@ -16,7 +17,7 @@ export const observedRelayStrategies = {
 type Strategy = keyof typeof observedRelayStrategies;
 type Local = { epoch: number; scene: RelayScene; route: RelayRoute; bindings: Record<number, string>; selected: number | null;
   directions: Record<number, number>; seen: Record<number, string[]>; facts: string[]; stopped: boolean;
-  phaseDirections?: Record<string, number | null>; pendingPhases?: Record<number, string[]> };
+  bindingRefs?: Record<number, string>; directionRefs?: Record<number, string>; phaseDirections?: Record<string, number | null>; pendingPhases?: Record<number, string[]> };
 type Decision = { strategy: Strategy; command: NativeCommand; slot: number | null; phase: string | null; direction: number | null;
   leg?: RelayLeg; turns?: { chosen: number; other: number } };
 type Proposal = NativeProposal & { decision: Decision; local: Local; needId: string };
@@ -164,10 +165,18 @@ export function projectRecalledRelay(prior: Local | null, observation: NativeObs
   }));
   const state: Local = previous ?? { epoch: observation.level_epoch, scene: view, route, bindings,
     selected: null, directions, seen: {}, facts: [], stopped: false,
+    bindingRefs: Object.fromEntries(Object.keys(bindings).map(slot => [slot, observation.observation_ref])),
+    directionRefs: Object.fromEntries(Object.keys(directions).map(slot => [slot, observation.observation_ref])),
     ...(memory.phaseDirections ? { phaseDirections: memory.phaseDirections } : {}) };
   const decision = chooseRelay(state, view, rows, memory);
   if (!decision || !observation.available_action_refs.includes(decision.command.action_ref)) return null;
-  return { state, decision, view, route };
+  return { state, decision, view, route,
+    rationale: relayChoiceRationale({ strategy: decision.strategy, command: decision.command.action_ref, slot: decision.slot,
+      linked: Boolean(decision.slot !== null && view.recoveredGoal && state.bindings[decision.slot]),
+      bound: decision.slot !== null && Boolean(state.bindings[decision.slot]), legs: route.legs.length, phase: decision.phase,
+      direction: decision.direction, targetDirection: decision.leg?.direction, chosenTurns: decision.turns?.chosen, otherTurns: decision.turns?.other,
+      bindings: state.bindings, directions: state.directions, route }, [observation.observation_ref, ...memory.evidence,
+        ...state.facts.slice(-5), ...Object.values(state.bindingRefs ?? {}), ...Object.values(state.directionRefs ?? {})]) };
 }
 
 export function observeRecalledRelay(proposal: Pick<Proposal, 'decision' | 'local'>, witness: RelayWitness,
@@ -177,8 +186,9 @@ export function observeRecalledRelay(proposal: Pick<Proposal, 'decision' | 'loca
   const next: Local = { ...state, stopped: !returned.valid, facts: [...state.facts.slice(-5), observationRef] };
   if (!returned.valid || slot === null) return { matched: returned.valid, local: next };
   next.selected = slot;
-  if (returned.body) next.bindings = { ...state.bindings, [slot]: returned.body };
-  if (returned.direction !== undefined && returned.direction !== null) next.directions = { ...state.directions, [slot]: returned.direction };
+  if (returned.body) { next.bindings = { ...state.bindings, [slot]: returned.body }; next.bindingRefs = { ...state.bindingRefs, [slot]: observationRef }; }
+  if (returned.direction !== undefined && returned.direction !== null) {
+    next.directions = { ...state.directions, [slot]: returned.direction }; next.directionRefs = { ...state.directionRefs, [slot]: observationRef }; }
   if (decision.phase) next.seen = { ...state.seen, [slot]: [...(state.seen[slot] ?? []), decision.phase] };
   Object.assign(next, rememberRelayPhases(state, decision, returned, slot, witness.count));
   return { matched: returned.valid, local: next };
@@ -221,7 +231,12 @@ export function createSicObservedRelayRoute(): NativeFamily<Proposal> {
       return { status: 'proposed', kind: observedRelayRouteId, actions, local: state, decision, needId: need.id,
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         steps: [{ action, ...(binding ? { point_binding: binding } : {}), expected_after: decision.direction,
-          resolutionExplanation: explainRelayChoice(decision, state, Boolean(traceableControl)) }],
+          resolutionExplanation: { ...explainRelayChoice(decision, state, Boolean(traceableControl)),
+            choice: relayChoiceRationale({ strategy: decision.strategy, command: action.action_ref, slot: decision.slot, linked: Boolean(traceableControl),
+              bound: decision.slot !== null && Boolean(state.bindings[decision.slot]), legs: route.legs.length, phase: decision.phase,
+              direction: decision.direction, targetDirection: decision.leg?.direction, chosenTurns: decision.turns?.chosen, otherTurns: decision.turns?.other,
+              bindings: state.bindings, directions: state.directions, route }, [...new Set([...evidence,
+                ...Object.values(state.bindingRefs ?? {}), ...Object.values(state.directionRefs ?? {})])]) } }],
         sicSituationCard: { strategy: decision.strategy, need: 'Prepare a visible path from the emitter to the receiver',
           situation: label, mode: decision.strategy === 'identify_relay_control' ? 'assimilation' : 'solving', evidence, agenda: [],
           source: route.source.bbox, control: control?.bbox ?? null, receivers: route.legs.map(leg => leg.receiver.bbox) },

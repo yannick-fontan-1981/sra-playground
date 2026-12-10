@@ -417,7 +417,7 @@ test('the board that motivated the winning command survives a direct level chang
   assert.match(step()?.result ?? '', /only returned image shows the next level/i);
   assert.equal(isCompletionProof(step()?.proof?.label), false);
   assert.deepEqual(step()?.decisionBoard, {
-    rows: [[0, 0, 0, 7, 5, 0, 0, 0]],
+    rows: [[0, 0, 0, 7, 5, 0, 0, 0]], origin: [3, 0],
     focus: [{ label: 'Piece', box: [3, 0, 3, 0] }, { label: 'Destination', box: [4, 0, 4, 0] }],
   });
   history.recordEffects(sessionId, [{ level: 1, action, effect: 'The piece reached the destination.',
@@ -452,7 +452,7 @@ test('a recorded reference board is still available when reviewing an earlier co
     return review?.decisionBoard;
   };
   assert.deepEqual(captureReference(true), {
-    rows: [[2, 1, 7, 0]], focus: [{ label: 'Matching marker on the chart', box: [2, 0, 2, 0] }],
+    rows: [[2, 1, 7, 0]], origin: [0, 0], focus: [{ label: 'Matching marker on the chart', box: [2, 0, 2, 0] }],
   });
   assert.equal(captureReference(false), undefined);
 });
@@ -816,7 +816,7 @@ test('summarize only contiguous verified steps and keep contradictions, stopping
   assert.equal(level?.stop, 'SIC reached the action limit for this level.');
   assert.equal(level?.timeline.length, 15);
   assert.equal(level?.contradictions, 2);
-  assert.equal(level?.reasons, 3);
+  assert.equal(level?.reasons, 0, 'legacy intent text is not a displayed structured reason');
   assert.equal(level?.recentObjectives?.commands, 15);
   assert.equal(level?.recentObjectives?.repeated[0]?.count, 15);
   assert.deepEqual(level?.phases.slice(0, 2).map(phase => [phase.action, phase.latest]), [[3, 4], [5, 5]]);
@@ -1197,7 +1197,7 @@ test('evidence links use the executed level and action after a transition and a 
   history.observe({ sessionId, level: 2, sequence: 3, command: 4, completed: false });
   history.capture(receipt(3, 2, 'effect_observed', true), plan);
   const next = history.within(sessionId)[1]?.timeline[1];
-  assert.deepEqual(next?.evidence, [{ level: 1, action: 1, primary: true }, { level: 2, action: 2 }, { level: 2, action: null }]);
-  assert.deepEqual(next?.revision, { level: 2, action: 2, explanation: 'The restored route reached the marker.' });
+  assert.deepEqual(next?.evidence, [{ level: 1, action: 1, primary: true, observationRef: won }, { level: 2, action: 2, observationRef: resumed }, { level: 2, action: null, observationRef: reset }]);
+  assert.deepEqual(next?.revision, { level: 2, action: 2, explanation: 'The restored route reached the marker.', observationRef: resumed });
   assert.deepEqual(next?.experiment?.transferred, [{ kind: 'weighted_access', evidence: won, source: { level: 1, action: 1 } }]);
 });

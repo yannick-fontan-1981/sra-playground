@@ -1,5 +1,6 @@
 import { measureRootedLine } from '../logos-engine/v6-rooted-line-observation.ts';
 import type { NativePoint, NativeRows } from '../logos-engine/v6-native-types.ts';
+import { retainedRouteDependencies, type RetainedRouteDependency } from './retained-route-dependency.ts';
 
 type Stock = { type: number; at: number };
 type Placement = { row: number; tip: number; stock: Stock[] };
@@ -8,7 +9,7 @@ type Layout = { left: number; top: number; stride: number; width: number; height
 type Scene = { layout: Layout; placement: Placement };
 type Effect = { action_ref: string; extent_delta: number; root_translation: NativePoint };
 type Move = { action: string; dx: number; dy: number };
-type Leg = { action: string; expected: Placement };
+type Leg = { action: string; expected: Placement; omission?: RetainedRouteDependency };
 export type StockedPiercingScene = Scene;
 export type RefusedPiercingStep = { placement: string; action: string };
 
@@ -163,7 +164,10 @@ export function planStockedPiercing(scene: Scene, moves: readonly Move[], depth:
       for (let step: Node | undefined = node; step?.prior; step = step.prior) {
         route.push({ action: step.action!, expected: step.placement });
       }
-      return route.reverse();
+      route.reverse();
+      const omissions=retainedRouteDependencies([scene.placement,...route.map(leg=>leg.expected)],route.map(leg=>moves.find(move=>move.action===leg.action)!),
+        (state,move)=>stepPiercing(layout,obstacles,state,move),state=>order.every((type,i)=>loaded(layout,state)[i]===type));
+      return route.map((leg,index)=>({...leg,...(omissions[index]?{omission:omissions[index]}:{})}));
     }
     if (node.depth >= depth) continue;
     for (const move of moves) {

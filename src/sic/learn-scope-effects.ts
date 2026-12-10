@@ -8,6 +8,7 @@ import { sicNeedId } from './need-identity.ts';
 import { chooseLanding, landingModule } from './highlighted-route-card.ts';
 import { describeUnresolvedScopeReturn, measureGroupResponse, observeVisibleScope, type VisibleScope } from './observed-group-effects.ts';
 import { exhaustedGroupTests } from './group-test-exhaustion.ts';
+import { scopeChoiceRationale, scopeOptionFacts, type ScopeChoiceBasis, type ScopeChoiceFacts } from './choice-scope-rationale.ts';
 
 export const learnScopeEffectsId = 'sic_learn_scope_effects';
 export const learnVisibleGroupEffectsId = 'sic_learn_visible_group_effects';
@@ -51,7 +52,7 @@ function explainScopeChoice(choice: Choice, possible: readonly number[]) {
   };
 }
 
-function choose(scene: Scene, local: State): Choice | null {
+function choose(scene: Scene, local: State, recordChoice?: (facts: ScopeChoiceFacts) => void): Choice | null {
   const { focus, controls, boxes, scope_members: scopeMembers } = scene;
   const remaining = local.possible.length;
   const make = (box: NativeBox, group: number[], density: number, shape?: string): Choice | null => {
@@ -68,21 +69,36 @@ function choose(scene: Scene, local: State): Choice | null {
     const candidate = make(control.bbox, scopeMembers[control.color] ?? [], control.area / control.shape[0], JSON.stringify(control.shape));
     return candidate ? [candidate] : [];
   });
-  const split = available.filter(offer => offer.mode === 'test' && offer.possibleAfter < remaining)
-    .sort((a, b) => a.possibleAfter - b.possibleAfter)[0];
-  if (split) return split;
+  const rankedSplits = available.filter(offer => offer.mode === 'test' && offer.possibleAfter < remaining)
+    .sort((a, b) => a.possibleAfter - b.possibleAfter);
+  const describe = (offer: Choice) => {
+    const mark = controls.find(control => center(control.bbox).every((value, i) => value === offer.point[i]));
+    return scopeOptionFacts({ point: offer.point, shape: offer.shape, group: offer.group, color: mark ? Number(mark.color) : undefined, worstRemaining: offer.possibleAfter,
+      mode: offer.mode ?? (offer.shape ? 'unmeasured' : 'candidate'), effectRef: offer.support,
+      ...(offer.shape && mark ? { markPixels: mark.area, markColumns: mark.shape[0], density: offer.density } : {}) }, local.possible);
+  };
+  const retain = (choice: Choice, basis: ScopeChoiceBasis, compared: readonly Choice[]) => {
+    recordChoice?.({ basis, objective: 'find_global_response_member', hypothesis: 'one_member_causes_global_response', selected: describe(choice), compared: compared.map(describe), possible: local.possible,
+      focus, totalSites: boxes.length, knownSplits: rankedSplits.length });
+    return choice;
+  };
+  const split = rankedSplits[0];
+  if (split) return retain(split, 'known_split', rankedSplits);
   const learnedTest = Object.values(local.effects).some(effect => effect.mode === 'test');
   if (!learnedTest) {
-    const probe = available.filter(offer => !offer.mode && offer.possibleAfter < remaining).sort((a, b) => b.density - a.density)[0];
-    if (probe) return { ...probe, selection: 'dense_probe' };
+    const rankedProbes = available.filter(offer => !offer.mode && offer.possibleAfter < remaining).sort((a, b) => b.density - a.density);
+    const probe = rankedProbes[0];
+    if (probe) return retain({ ...probe, selection: 'dense_probe' }, 'dense_probe', rankedProbes);
   }
   if (remaining > 2) {
     const access = available.find(offer => offer.mode !== 'test');
-    if (access) return { ...access, selection: 'available_access' };
+    if (access) return retain({ ...access, selection: 'available_access' }, access.mode === 'navigate' ? 'known_navigation' : 'unknown_access',
+      available.filter(offer => offer.mode !== 'test'));
   }
   for (const member of local.possible) {
     const individual = make(boxes[member]!, [member], 0);
-    if (individual) return individual;
+    if (individual) return retain(individual, remaining === 1 ? 'single_candidate' : 'first_candidate',
+      local.possible.flatMap(candidate => { const option = make(boxes[candidate]!, [candidate], 0); return option ? [option] : []; }));
   }
   return null;
 }
@@ -111,7 +127,8 @@ export function createSicLearnScopeEffects(family = learnScopeEffectsId): Native
         tried: [], effects: memory?.effects ?? {}, refs: [], hypothesisRefuted: false,
       };
       if (local.hypothesisRefuted) return null;
-      const choice = choose(scene, local);
+      let sourceFacts: ScopeChoiceFacts | undefined;
+      const choice = choose(scene, local, facts => { sourceFacts = facts; });
       if (!choice) {
         exhausted = exhaustedGroupTests(observation, local.tried.length, local.possible.length, local.lastAttemptRef);
         return null;
@@ -139,11 +156,14 @@ export function createSicLearnScopeEffects(family = learnScopeEffectsId): Native
         subjects: [scene.universe_ref], parentObjective: parent, satisfactionContract: 'official_progress_after_candidate_confirmation' };
       const need = { ...objective, id: sicNeedId(objective), status: 'assigned', evidence };
       const id = family + ':' + need.id, [x, y] = choice.point, action = { action_ref: 'ACTION6', data: { x, y } };
+      const sourceEvidence = [...new Set([...evidence, ...sourceFacts!.compared.flatMap(offer => offer.effectRef ? [offer.effectRef] : [])])];
+      const sourceChoice = scopeChoiceRationale(sourceFacts!, sourceEvidence);
       return {
         status: 'proposed', kind: family, local, scene, choice, needId: need.id,
         binding: { observation_ref: ref, level_epoch: observation.level_epoch }, actions: [action],
         steps: [{ action, point_binding: witness, expected_after: null, resolutionExplanation: {
           ...explainScopeChoice(choice, local.possible),
+          choice: sourceChoice,
           boardFocus: [{ label: choice.shape ? 'Control tested' : 'Candidate tested', box: choice.box }],
         } }],
         ...(decision ? { sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,

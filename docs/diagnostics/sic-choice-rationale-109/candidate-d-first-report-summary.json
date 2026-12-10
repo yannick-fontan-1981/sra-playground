@@ -1,0 +1,146 @@
+{
+  "schema": "sic.candidate-d-first-report-summary.v1",
+  "sourceSha": "65c352d3896eb186731cb1045c5e005e05712480",
+  "runId": 48361543632,
+  "attempt": 1,
+  "artifactId": 16318292370,
+  "artifactSha256": "d89033b829bab8fd66768e63b898e65a65f10a1ef2039f20bbbde71b9f206a6d",
+  "qualified": false,
+  "qualification": {
+    "qualified": false,
+    "gaps": [
+      {
+        "gate": "candidate_level_results",
+        "games": [
+          "ESCT"
+        ]
+      },
+      {
+        "gate": "candidate_timeline_incomplete",
+        "games": [
+          "ESCT"
+        ]
+      },
+      {
+        "gate": "candidate_action_qualification"
+      },
+      {
+        "gate": "candidate_recovery_qualification"
+      },
+      {
+        "gate": "channel_qualification_not_verified"
+      },
+      {
+        "gate": "trajectory_incomparable",
+        "games": [
+          "ESCT"
+        ]
+      }
+    ]
+  },
+  "totals": {
+    "baseline": {
+      "verifiedGames": 109,
+      "missingGames": 0,
+      "coverageComplete": true,
+      "observed": {
+        "actions": 19768,
+        "unavailable": 19509,
+        "missingWhy": 19509,
+        "restatedPlan": 0,
+        "missingChoice": 19768,
+        "invalidChoice": 0,
+        "untraceableEvidence": 0,
+        "futureEvidence": 0,
+        "foreignEvidence": 0,
+        "unreviewed": 19768,
+        "qualified": 0,
+        "gaps": 19768
+      },
+      "recoveryEvents": 5,
+      "recoveryGaps": 5,
+      "displayedReasons": 259,
+      "displayedRecoveryReasons": 0,
+      "qualifiedRecoveries": 0,
+      "projectionErrors": 0,
+      "fullTimelineMissingGames": [],
+      "officialCompletedLevels": 708,
+      "reachedLevels": 708,
+      "unreachedLevels": 0
+    },
+    "candidate": {
+      "verifiedGames": 109,
+      "missingGames": 0,
+      "coverageComplete": true,
+      "observed": {
+        "actions": 19767,
+        "unavailable": 880,
+        "missingWhy": 997,
+        "restatedPlan": 0,
+        "missingChoice": 981,
+        "invalidChoice": 0,
+        "untraceableEvidence": 0,
+        "futureEvidence": 0,
+        "foreignEvidence": 0,
+        "unreviewed": 18350,
+        "qualified": 1417,
+        "gaps": 18350
+      },
+      "recoveryEvents": 5,
+      "recoveryGaps": 5,
+      "displayedReasons": 18770,
+      "displayedRecoveryReasons": 5,
+      "qualifiedRecoveries": 0,
+      "projectionErrors": 0,
+      "fullTimelineMissingGames": [
+        "ESCT"
+      ],
+      "officialCompletedLevels": 707,
+      "reachedLevels": 708,
+      "unreachedLevels": 0
+    }
+  },
+  "behavior": {
+    "changedGames": [],
+    "incomparableGames": [
+      "ESCT"
+    ]
+  },
+  "timing": {
+    "peakLots": 19,
+    "peakLotsBySide": {
+      "baseline": 17,
+      "candidate": 19
+    },
+    "replaySecondsBySide": {
+      "baseline": 7626.268,
+      "candidate": 7615.985
+    },
+    "cumulativeReplaySeconds": 15242.253,
+    "manifestToFinalCheckSeconds": 3062.26
+  },
+  "continuity": "success",
+  "retry": {
+    "jobId": 148510434777,
+    "requested": true,
+    "scope": "lot26 and dependent report only",
+    "sourceSha": "65c352d3896eb186731cb1045c5e005e05712480",
+    "budgetsChanged": false
+  },
+  "targetedRetry": {
+    "attempt": 2,
+    "jobId": 148551981740,
+    "status": "failed_before_replay",
+    "cause": "Inventory artifact was requested with attempt 2 although inventory was retained from attempt 1.",
+    "newGameEvidence": false,
+    "nextStep": "Fixed inventory acquisition on E; keep D attempt 1 and local paired ESCT results distinct.",
+    "dependentReport": {
+      "artifactId": 16322315476,
+      "sha256": "82ebd9ac1d6748285aff597fa517a01fd80358d9ed029f7c6fdff6f91ee0305f",
+      "candidateCompletedLevels": 707,
+      "candidateActions": 19767,
+      "allCandidateGameReceiptsRetainedFromAttempt": 1,
+      "qualified": false
+    }
+  }
+}

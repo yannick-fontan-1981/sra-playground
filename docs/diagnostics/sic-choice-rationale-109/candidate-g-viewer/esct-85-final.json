@@ -1,0 +1,55 @@
+{
+  "admissionSha": "0c827bf5528733f7d86d3bb5b19717768cae1de3",
+  "canvases": [
+    {
+      "height": 64,
+      "label": "Board before the command",
+      "width": 64
+    },
+    {
+      "height": 8,
+      "label": "Before the tested action",
+      "width": 4
+    },
+    {
+      "height": 8,
+      "label": "Animation frame 5 from the tested action",
+      "width": 4
+    }
+  ],
+  "details": [
+    {
+      "label": "Board used to choose this move",
+      "open": true
+    },
+    {
+      "label": "Observed animation",
+      "open": true
+    },
+    {
+      "label": "Engine check",
+      "open": false
+    }
+  ],
+  "fields": [
+    {
+      "color": "rgb(232, 149, 56)",
+      "field": "reason",
+      "status": "prewritten",
+      "text": "Prewritten explanation · The next-position mark now points through the new opening. This is the cue SIC was waiting for before releasing the marked piece."
+    },
+    {
+      "color": "rgb(227, 225, 223)",
+      "field": "expectation",
+      "status": "composed_qualified",
+      "text": "Check whether the square at row 3, column 5 is open. Check whether the green marked piece at row 3, column 5 reaches row 4, column 5."
+    },
+    {
+      "color": "rgb(227, 225, 223)",
+      "field": "result",
+      "status": "composed_qualified",
+      "text": "The magenta cursor at row 3, column 5 stayed in place. The green marked piece reached the marked square at row 4, column 5. The passage at row 3, column 5 opened. The small mark of the green marked piece points to row 5, column 5."
+    }
+  ],
+  "url": "http://127.0.0.1:4173/sic-g-review.html?game=ESCT&action=85"
+}

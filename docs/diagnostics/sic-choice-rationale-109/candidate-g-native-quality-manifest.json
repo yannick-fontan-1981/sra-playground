@@ -1,0 +1,21 @@
+{
+  "candidate": "G",
+  "sourceScope": "Three complete clean local native G replays, FT09/SPOR/ESCT, independently reviewed on 81e97572. Recovery receipts are verified separately. No complete remote G campaign is claimed.",
+  "games": [
+    {
+      "code": "FT09",
+      "proof": "ft09-g-editorial-source-proof.json.gz",
+      "receipt": "candidate-g-ft09-native-quality-receipt.json"
+    },
+    {
+      "code": "SPOR",
+      "proof": "spor-g-editorial-source-proof.json.gz",
+      "receipt": "candidate-g-spor-native-quality-receipt.json"
+    },
+    {
+      "code": "ESCT",
+      "proof": "esct-g-editorial-source-proof.json.gz",
+      "receipt": "candidate-g-esct-native-quality-receipt.json"
+    }
+  ]
+}

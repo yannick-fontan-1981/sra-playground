@@ -11,6 +11,7 @@ import { chooseInteraction, interactionModule } from './observed-interaction-car
 import { compileStrategyGraph, resolveStrategyGraph } from './strategy-agenda.ts';
 import { explainLabeledRule, measureLabeledSequenceProgress } from './labeled-sequence-explanation.ts';
 import { observedCompletionFrame } from './completion-evidence.ts';
+import { labeledChoiceRationale } from './choice-family-rationales.ts';
 
 export const labeledSequenceId = 'sic_labeled_sequence';
 export const learnLabeledSequenceId = 'sic_apply_consensus_after_observed_submission';
@@ -122,6 +123,10 @@ export function createSicLabeledSequence(config: NativeRecord, now: () => number
       return { status: 'proposed', kind: family, actions, attempt, cache: result.training_cache, needId: need.id, submitted,
         ...(query ? { query } : {}),
         steps: [{ action: command, expected_after: null, point_binding: pointBinding, resolutionExplanation: {
+          choice: labeledChoiceRationale({ models, examples, label: control.label, reused: result.training_reused,
+            agreeingLabels: [...labels], domainComplete: induction.domain_complete,
+            robustAgreement: values.robust_answer_and_submission_agreement,
+          }, evidence),
           purpose: `Test whether the ${color} group fits this sequence`,
           why: `${result.training_reused ? 'The visible examples match the preceding round. ' : ''}${models === 1
             ? `One tested rule fits all ${examples} examples and places this sequence in the ${color} group.`

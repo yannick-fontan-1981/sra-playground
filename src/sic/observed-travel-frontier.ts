@@ -1,3 +1,5 @@
+import { travelChoice } from './choice-transport-rationales.ts';
+import type { ChoiceRationale } from './choice-rationale.ts';
 import type {NativeBox} from '../logos-engine/v6-native-types.ts';
 import type {WalkingStep} from './verified-walking-series.ts';
 import { geometricComponents } from '../logos-engine/v6-native-observer.ts';
@@ -16,7 +18,7 @@ export type ObservedTravel = { grid: Grid; actor: string | null; supports: strin
 export type TravelTrial = { approach?: WalkingStep[]; command: NativeCommand; target: NativePoint; evidence: string[];
   purpose: 'approach' | 'contact' | 'switch' | 'select' | 'approach_object' | 'separate_object'; experiment?: string;
   rankedContact?: true; projectedLanding?: NativePoint;
-  explanation?: { why: string; expected: string } };
+  explanation?: { why: string; expected: string; choice?: ChoiceRationale } };
 export type MarkContact = { command: NativeCommand; target: string; expected: string; evidence: string[] };
 
 const key = ([x, y]: NativePoint) => `${x},${y}`;
@@ -242,9 +244,9 @@ export function chooseSeparationTrial(travel: ObservedTravel | undefined, rows: 
         const location = travelSquare(grid, point(behind));
         return { command: first ?? move.command, target: point(behind), evidence: [...travel.refs, move.ref],
           purpose: first ? 'approach_object' : 'separate_object', ...(first ? {} : { experiment }),
-          explanation: first ? { why: `A repeated object at ${location} can be reached using measured moves. SIC approaches the position beside it where a departure can test whether it follows.`,
+          explanation: first ? { choice: travelChoice('approach_separation', { command: first.action_ref, actor, target: behind, patternCount: counts.get(pattern), departure: cell }, [...travel.refs, move.ref]), why: `A repeated object at ${location} can be reached using measured moves. SIC approaches the position beside it where a departure can test whether it follows.`,
             expected: 'Check where the controlled piece lands while the object keeps its position.' }
-            : { why: `Moving away creates a vacant square beside the object at ${location}. SIC tests whether the object follows into that square.`,
+            : { choice: travelChoice('test_separation', { command: move.command.action_ref, actor, target: behind, patternCount: counts.get(pattern), departure: cell }, [...travel.refs, move.ref]), why: `Moving away creates a vacant square beside the object at ${location}. SIC tests whether the object follows into that square.`,
               expected: 'Compare the object’s position with the square the controlled piece leaves.' } };
       }
       if (!paths.has(ahead)) paths.set(ahead, first ?? move.command);
@@ -398,7 +400,7 @@ export function chooseTravelTrial(state: ObservedTravel | undefined, rows: Nativ
   const untriedAt = (cell: string) => unmeasured.find(input => !(trialKey(cells, input.action_ref, cell, point(cell)) in tested));
   const unmapped = untriedAt(actor);
   if (unmapped) return { command: unmapped, target: start, purpose: 'contact', evidence,
-    explanation: { why: `Other directions have measured returns. This direction is still untested from ${position(start)}.`,
+    explanation: { choice: travelChoice('unmapped_direction', { command: unmapped.action_ref, actor, target: actor, knownDirections: moves.length }, evidence), why: `Other directions have measured returns. This direction is still untested from ${position(start)}.`,
       expected: 'Check which piece responds and where it lands, or whether it stays in place.' } };
   const switchCommand = inputs.find(input => state.controls.includes(input.action_ref));
   const altered = new Set(state.altered);
@@ -467,7 +469,7 @@ export function chooseTravelTrial(state: ObservedTravel | undefined, rows: Nativ
   const active = state.completed.includes(actor) ? undefined : route(actor);
   if (switchCommand && !active?.goal && canTestSwitch(actor)) {
     return { command: switchCommand, target: start, purpose: 'switch', evidence,
-      explanation: { why: `An earlier return changed the visible surface at ${position(start)}. Use the control here to test whether that square leads to another landing.`,
+      explanation: { choice: travelChoice('switch_on_changed_surface', { command: switchCommand.action_ref, actor, target: actor }, evidence), why: `An earlier return changed the visible surface at ${position(start)}. Use the control here to test whether that square leads to another landing.`,
         expected: 'Check whether the controlled piece moves to another square or the visible surface changes.' } };
   }
   const peer = pieces.filter(cell => cell !== actor && !state.completed.includes(cell)).map(cell => ({ cell, plan: route(cell) }))
@@ -477,7 +479,7 @@ export function chooseTravelTrial(state: ObservedTravel | undefined, rows: Nativ
     const command = { action_ref: 'ACTION6', data: { x: at[0] + offset, y: at[1] + offset } };
     if (!tested[trialKey(cells, observedCommandKey(command), actor, start)]) {
       return { command, target: at, purpose: 'select', evidence,
-        explanation: { why: active
+        explanation: { choice: travelChoice('select_cheaper_actor', { command: observedCommandKey(command), actor, target: peer.cell, active: active ? { cell: active.cell, score: active.score, goal: active.goal, cost: active.cost, near: active.near, switchBonus: active.switchBonus } : null, peer: { cell: peer.plan!.cell, score: peer.plan!.score, goal: peer.plan!.goal, cost: peer.plan!.cost, near: peer.plan!.near, switchBonus: peer.plan!.switchBonus } }, evidence), why: active
           ? `The piece at ${position(at)} has a lower projected route cost, accounting for travel and distance to the marks.`
           : `The projected test is reachable with the piece at ${position(at)}. Selecting it gives SIC access to that route.`,
           expected: 'Check which piece receives control before trying the projected route.' } };
@@ -510,7 +512,7 @@ export function chooseTravelTrial(state: ObservedTravel | undefined, rows: Nativ
       ...(reuse ? { projectedLanding: point(reuse) } : {}),
       ...(rankedContact ? { rankedContact: true as const } : {}),
       purpose: active.first === switchCommand ? 'switch' : active.goal ? 'approach' : 'contact', evidence,
-      explanation: { why, expected: reuse
+      explanation: { choice: travelChoice(active.first === switchCommand ? reuse ? 'reuse_switch' : 'test_switch' : active.goal ? 'reach_mark_before_contact' : 'rank_contact', { command: active.first.action_ref, actor, target: active.cell, active: { cell: active.cell, score: active.score, goal: active.goal, cost: active.cost, near: active.near, switchBonus: active.switchBonus }, runner: runner ? { cell: runner.cell, score: runner.score, goal: runner.goal, cost: runner.cost, near: runner.near, switchBonus: runner.switchBonus } : null, reuse: reuse ?? undefined }, evidence), why, expected: reuse
         ? `Check whether the controlled piece again lands at ${position(point(reuse))}. The destination at ${destination} remains a later test.`
         : active.goal ? 'Check the controlled piece’s next position and whether reaching the mark changes access.'
         : 'Check where the controlled piece lands and what changes on the board.' } };

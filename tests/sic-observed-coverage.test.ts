@@ -171,6 +171,9 @@ for (const mirrored of [false, true]) test(`pull and exit roles transfer to guar
     moves: Object.fromEntries([...actionIds].map(([alias, id]) => [alias, travel!.moves[`ACTION${id}`]!])) };
   const start = recolor(board.frame), first = planPullCircuit(roles, transfer, start, inputs, 35);
   assert.ok(first?.evidence.includes(roles.ref));
+  assert.ok(first.choicePath && first.choicePath.length > first.steps.length,
+    'The cause after the first barrier change must survive prefix truncation');
+  assert.deepEqual(first.choicePath.slice(0, first.steps.length), first.steps);
   const [gate, otherGate] = first.field.gates;
   assert.ok(gate && otherGate && !('pattern' in gate) && !('pattern' in otherGate));
   const [gx, gy] = gate.at.split(',').map(Number) as [number, number];
@@ -195,6 +198,12 @@ for (const mirrored of [false, true]) test(`pull and exit roles transfer to guar
   while (board.levelsCompleted === 1 && turns < 35) {
     const plan = planPullCircuit(roles, transfer, recolor(board.frame), inputs, 35 - turns, binding);
     assert.ok(plan?.steps.length && plan.steps.length <= 16);
+    assert.deepEqual(plan.choicePath?.slice(0, plan.steps.length), plan.steps,
+      'Choice-only route metadata must preserve the issued prefix');
+    for (const step of plan.steps) if (step.actuated) {
+      assert.ok(step.gateMotion?.shifts.length, 'An actuated choice retains the actual projected closure');
+      assert.ok(step.gateMotion.shifts.every(shift => shift.actor || shift.bodies.length));
+    }
     decisions++;
     for (const step of plan.steps) {
       const actionId = actionIds.get(step.action.action_ref);

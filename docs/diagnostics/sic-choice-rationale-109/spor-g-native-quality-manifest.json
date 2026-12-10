@@ -1,0 +1,11 @@
+{
+  "candidate": "G",
+  "sourceScope": "Complete clean local native SPOR G at81e97572 fromL1; all121 operations and363 exact fields independently reread. This is not a109-game native G campaign.",
+  "games": [
+    {
+      "code": "SPOR",
+      "proof": "spor-g-editorial-source-proof.json.gz",
+      "receipt": "candidate-g-spor-native-quality-receipt.json"
+    }
+  ]
+}

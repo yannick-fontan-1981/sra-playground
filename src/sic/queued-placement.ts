@@ -1,3 +1,4 @@
+import { queuedPlacementChoice } from './choice-visual-rationales.ts';
 import { symbolicDigest } from '../logos-engine/v6-hash.ts';
 import { acquireQueuedField, activeQueueMemberCount, portableQueueHypothesis } from '../logos-engine/v6-queued-field-models.ts';
 import { queuedFieldClosure, queuedFieldPlacement, type QueuedFieldValues } from '../logos-engine/v6-queued-field-mechanics.ts';
@@ -305,6 +306,11 @@ export function createSicQueuedPlacement(family = queuedPlacementId): NativeFami
           ? `${inputLabel} can distinguish reorderings already supported by earlier trials. This input still has an unknown effect.`
           : `No return breaks the tie between these eligible tests on the current board. ${inputLabel} comes first in the test order.`,
       })) : [];
+      const bestAlternative = comparison?.alternatives.reduce<typeof comparison.alternatives[number] | null>((best, item) => {
+        if (!best) return item;
+        const criterion = item.rank.findIndex((score, i) => score !== best.rank[i]);
+        return criterion >= 0 && item.rank[criterion]! > best.rank[criterion]! ? item : best;
+      }, null);
       return { status: 'proposed', kind: family, actions, model: local, geometry: scene.geometry, preparations,
         ...(visibleInks ? { visibleInks } : {}),
         preview: scene.preview_alternatives, needId: need.id, forecastClears: clears,
@@ -331,6 +337,14 @@ export function createSicQueuedPlacement(family = queuedPlacementId): NativeFami
               : `${inputLabel} comes first in the order for testing unmeasured controls on the group in column ${mark.column + 1}. Before planning a placement, SIC needs to know which controls move the group, change its order, or make it settle.`,
           expected: 'Compare the column, the order of the group and the settled cells after this input.' };
           return { action, expected_after: null, resolutionExplanation: { ...resolutionExplanation,
+            choice: queuedPlacementChoice({ phase: !first ? 'probe' : control?.kind === 'receive' ? 'receive' : 'prepare',
+              control: control?.kind ?? null, ambiguity: control?.kind === 'reorder' ? control.permutations.length : 0,
+              eligibleProbes: probeCandidates.filter(unmeasuredHere).length, measured: alreadyMeasured,
+              rules: directOutcomes.length, clearingRules: directOutcomes.filter(outcome => outcome.removed > 0).length,
+              rank: comparison?.selected.rank ?? direct?.rank ?? [], alternativeRank: bestAlternative?.rank ?? null,
+              horizon: horizon ? { projected: horizon.projected, groups: horizon.groups } : null,
+              currentColumn: previousColumn, nextColumn: change?.column ?? null, placementColumn,
+              beforeValues: previousValues, afterValues: change?.values ?? null }, evidence),
             ...(options.length ? { alternatives: options } : {}), ...(primaryEvidence ? { primaryEvidence } : {}) } };
         }), binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         sicSituationCard: { strategy, need: 'Place each incoming group where it contributes to the field', mode: first ? 'solving' : 'exploration',

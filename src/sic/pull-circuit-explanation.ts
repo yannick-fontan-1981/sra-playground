@@ -1,3 +1,4 @@
+import { coverageMovementChoice, pullCircuitChoice } from './choice-transport-rationales.ts';
 import type { NativeBox, NativePoint, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import { firstSceneChange, observedCompletionFrame } from './completion-evidence.ts';
@@ -62,7 +63,7 @@ export function explainCoverageMovementStep(steps: readonly CoverageMovementStep
     const [x, y] = cell.split(',').map(Number);
     return [x! + half, y! + half];
   }) : undefined;
-  return { purpose, why, expected: `The controlled piece should reach ${square(step.after.actor, grid)}. ${current} of the ${marks.length} marked controls should hold a movable piece.`,
+  return { purpose, why, choice: coverageMovementChoice(steps, motion, index, marks, evidence), expected: `The controlled piece should reach ${square(step.after.actor, grid)}. ${current} of the ${marks.length} marked controls should hold a movable piece.`,
     evidence, ...(path && future ? {
       projectedPaths: { destination: `the next ${motion} position at ${square(future.before.actor, grid)}`, paths: [path] },
       boardFocus: [{ label: `Position for the next ${motion}`, box: box(future.before.actor, grid.pitch) },
@@ -106,6 +107,7 @@ export function explainPullCircuitStep(plan: PullCircuitPlan, index: number, evi
   const before = plan.steps[index - 1]?.after ?? plan.start;
   const after = step.after, effect = changes(field, before, after);
   if (plan.revelation) return {
+    choice: pullCircuitChoice(plan, index, effect, evidence),
     purpose: 'Uncover the barrier to test its direction',
     why: `An occupant hides the barrier’s direction. This command can uncover it under all ${plan.revelation.length} projected orientations.`,
     expected: 'Read the newly visible barrier and check which orientation agrees with the returned board.',
@@ -187,7 +189,7 @@ export function explainPullCircuitStep(plan: PullCircuitPlan, index: number, evi
       : 'Check that the movable pieces stay in place.';
   const forecast = after.actor === field.goal ? 'Check that the controlled piece reaches the exit and that the game records completion.'
     : `The controlled piece should reach ${square(after.actor, grid)}. ${movement}`;
-  return { purpose, why: [why, route].filter(Boolean).join(' '),
+  return { purpose, why: [why, route].filter(Boolean).join(' '), choice: pullCircuitChoice(plan, index, effect, evidence),
     expected: [forecast, gateEffects(effect, grid, false)].filter(Boolean).join(' '), evidence };
 }
 

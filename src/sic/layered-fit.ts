@@ -9,6 +9,7 @@ import { completionAnimationOnOldBoard } from './observed-role-completion.ts';
 import { chooseSharedColorMove, measureSharedColorPanes, observeSharedColorMove, type SharedColorPanes } from './shared-color-panes.ts';
 import { colorName } from './contact-discoveries.ts';
 import { publicActionLabels } from './public-command-label.ts';
+import { layeredFitChoice } from './choice-spatial-rationales.ts';
 
 export const layeredFitId = 'sic_layered_fit';
 export const learnLayeredFitId = 'sic_learn_layered_fit';
@@ -19,8 +20,10 @@ type LayerRelation = { colors: number[]; mixed: number; learnedAt: number; evide
 type Scene = { panes: Pane[]; canvas: NativeBox; reference: NativeBox; mixed: number; empty: number; reuseRefs?: string[];
   composite?: { step: number; possibilities: Blend[][]; occlusion?: { frame: NativeBox; ink: number } } };
 type Stage = 'select' | 'measure' | 'fit';
+type FitBasis = { cost: number; models: { outline: NativePoint[]; target: string[]; occluded: NativePoint[]; route: string[]; palette: number[] }[];
+  evidence?: string[] };
 type State = { epoch: number; scene: Scene; index: number; stage: Stage; marker: NativePoint | null; remaining: string[]; refs: string[]; failed: boolean;
-  motionStep?: number; activeBox?: NativeBox; shared?: SharedColorPanes };
+  motionStep?: number; activeBox?: NativeBox; shared?: SharedColorPanes; fitBasis?: FitBasis };
 type SharedMove = NonNullable<ReturnType<typeof chooseSharedColorMove>>;
 type Proposal = NativeProposal & { local: State; pane: Pane; stage: Stage; delta: NativePoint | null; marker: NativePoint | null; needId: string;
   shared?: SharedMove };
@@ -118,7 +121,7 @@ function firstDirection(pane: Pane, scene: Scene) {
   return horizontal ? dirs[x < u ? 3 : 2]! : dirs[y < v ? 1 : 0]!;
 }
 
-function fitPane(rows: NativeRows, pane: Pane, scene: Scene, [dx, dy]: NativePoint): string[] | null {
+function fitPane(rows: NativeRows, pane: Pane, scene: Scene, [dx, dy]: NativePoint): { route: string[]; basis: FitBasis } | null {
   const area: NativeBox = [0, 0, rows[0]!.length - 1, scene.reference[1] - 2];
   const known = colorsIn(rows, area);
   const translated = [...(known.get(pane.color) ?? []), ...(known.get(scene.mixed) ?? [])];
@@ -130,7 +133,9 @@ function fitPane(rows: NativeRows, pane: Pane, scene: Scene, [dx, dy]: NativePoi
     }
   }
   const pitch = Math.abs(dx) + Math.abs(dy);
-  return fitProjection(absolute, target, scene.canvas, pitch);
+  const route = fitProjection(absolute, target, scene.canvas, pitch);
+  return route ? { route, basis: { cost: route.length, models: [{ outline: absolute, target: [...target], occluded: [], route,
+    palette: [pane.color, scene.mixed] }] } } : null;
 }
 
 function fitProjection(absolute: NativePoint[], target: ReadonlySet<string>, canvas: NativeBox, pitch: number,
@@ -287,8 +292,9 @@ function planComposite(first: NativeRows, second: NativeRows, local: State, pane
     const recovered = [...new Map([...moved, ...visible].map(p => [key(p), p])).values()];
     const box = bounds(recovered);
     const wanted = targetLayer(ref, scene, palette);
-    const route = wanted.size ? fitProjection(recovered, wanted, scene.canvas, step, unobservedLayerPoints(measured, box, scene, observedMarker)) : null;
-    return [{ blends, route, pane: { ...pane, points: recovered, box } }];
+    const occluded = wanted.size ? unobservedLayerPoints(measured, box, scene, observedMarker) : [];
+    const route = wanted.size ? fitProjection(recovered, wanted, scene.canvas, step, occluded) : null;
+    return [{ blends, route, pane: { ...pane, points: recovered, box }, basis: { outline: recovered, target: [...wanted], occluded, palette } }];
   });
   const plans = readings.filter(reading => reading.route !== null);
   const remaining = plans[0]?.route;
@@ -304,8 +310,9 @@ function planComposite(first: NativeRows, second: NativeRows, local: State, pane
   }
   const fitted = { ...scene, composite: { ...scene.composite!, possibilities: plans.map(plan => plan.blends) } };
   const activeBox = occlusion ? plans[0]!.pane.box : undefined;
+  const fitBasis: FitBasis = { cost: remaining.length, models: plans.map(plan => ({ ...plan.basis, route: plan.route! })) };
   return remaining.length
-    ? { ...local, scene: fitted, stage: 'fit', remaining, marker, ...(activeBox ? { activeBox } : {}) }
+    ? { ...local, scene: fitted, stage: 'fit', remaining, marker, fitBasis, ...(activeBox ? { activeBox } : {}) }
     : { ...local, scene: fitted, index: local.index + 1, stage: 'select', remaining, marker: occlusion ? marker : null };
 }
 
@@ -384,7 +391,7 @@ export function createSicLayeredFit(family = layeredFitId): NativeFamily<Proposa
       const sharedModel = local.shared ?? (local.stage === 'select' && local.index === scene.panes.length - 1 && scene.composite?.occlusion
         && scene.composite.possibilities.length === 1 ? measureSharedColorPanes(rows, channel.color,
           layerPalette(channel, scene.composite.possibilities[0]!), scene.canvas, scene.reference, scene.composite.step, local.marker) : null);
-      const shared = sharedModel ? chooseSharedColorMove(sharedModel, rows) : null;
+      const shared = sharedModel ? chooseSharedColorMove(sharedModel, rows, [observation.observation_ref]) : null;
       if (sharedModel && !shared) return null;
       const pane = shared ? { color: channel.color, ...shared.state.panes[shared.step.index]! } : channel;
       const stage = shared ? ({ select: 'select', reveal: 'measure', place: 'fit' } as const)[shared.step.kind] : local.stage;
@@ -395,7 +402,7 @@ export function createSicLayeredFit(family = layeredFitId): NativeFamily<Proposa
       if (!action_ref) return null;
       const action: NativeCommand = { action_ref, data: target ? { x: target[0], y: target[1] } : {} };
       const ref = observation.observation_ref;
-      const refs = [...local.refs, ...(scene.reuseRefs ?? [])];
+      const refs = [...local.refs, ...(scene.reuseRefs ?? []), ...(local.fitBasis?.evidence ?? []), ...(shared?.state.fitBasis?.evidence ?? [])];
       const evidence: [string, ...string[]] = [ref, ...new Set(refs.filter(r => r !== ref))];
       const mode = execution?.reasoningMode ?? 'exploration';
       const offer = { input: action_ref, expected: target, evidence };
@@ -445,7 +452,19 @@ export function createSicLayeredFit(family = layeredFitId): NativeFamily<Proposa
       return { status: 'proposed', kind: family, local, pane, stage, marker: local.marker, ...(shared ? { shared } : {}),
         delta: stage === 'measure' ? [direction[1], direction[2]] : null, needId: need.id,
         binding: { observation_ref: ref, level_epoch: observation.level_epoch }, actions: [action],
-        steps: [{ action, expected_after: null, ...(witness ? { point_binding: witness } : {}), resolutionExplanation: explanation }],
+        steps: [{ action, expected_after: null, ...(witness ? { point_binding: witness } : {}), resolutionExplanation: {
+          ...explanation, choice: layeredFitChoice({ stage, shared: !!shared, clipped: clipped(pane, workArea(rows, scene.reference)),
+            measuredStep: local.motionStep ?? scene.composite?.step ?? null, paneIndex: local.index, panes: scene.panes.length,
+            independent: !!shared || !!scene.reuseRefs, compatibleModels: scene.composite?.possibilities.length ?? 1,
+            routeLength: shared?.state.plan?.length ?? local.remaining.length,
+            minimumCost: shared?.state.fitBasis?.cost ?? local.fitBasis?.cost ?? null,
+            targetCount: shared?.state.wanted.length ?? local.fitBasis?.models[0]?.target.length
+              ?? targetLayer(colorsIn(rows, scene.reference), scene, [pane.color, scene.mixed]).size,
+            occluded: local.fitBasis?.models[0]?.occluded.length ?? 0, outline: pane.points,
+            fitBasis: stage === 'fit' ? shared?.state.fitBasis ?? local.fitBasis ?? null : null,
+            scene, selected: shared?.state ?? { pane, marker: local.marker, remaining: local.remaining },
+          }, evidence),
+        } }],
         sicSituationCard: { strategy: selected.id, need: 'Match the visible superposition to the reference', situation, evidence, agenda: entries, mode,
           triggerCard: card, pane: pane.box, canvas: scene.canvas, reference: scene.reference,
           ...(shared ? { sharedPanes: shared.state.panes.map(piece => piece.box) } : {}),
@@ -500,7 +519,9 @@ export function createSicLayeredFit(family = layeredFitId): NativeFamily<Proposa
       }
       if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
       const next = observeReturn(first, second, proposal);
-      memory = { ...next, refs: [...next.refs.slice(-4), after.observation_ref] };
+      memory = { ...next, refs: [...next.refs.slice(-4), after.observation_ref],
+        ...(next.fitBasis && next.fitBasis !== proposal.local.fitBasis
+          ? { fitBasis: { ...next.fitBasis, evidence: [before.observation_ref, after.observation_ref] } } : {}) };
       const layer = colorName(proposal.pane.color, before.palette ?? []);
       if (next.failed) return { events: [], reviewEvidence: 'The returned selection or shape did not confirm the predicted layer configuration.' };
       if (next.index > proposal.local.index) return { events: [], reviewEvidence: `The ${layer} layer now matches its part of the reference.` };
@@ -538,7 +559,8 @@ function observeReturn(first: NativeRows, second: NativeRows, { local, pane, sta
     const delta = markerDisplacement(first, second, marker, [dx, dy], 12);
     const fit = delta && fitPane(second, pane, local.scene, delta);
     return { ...local, stage: 'fit', marker: delta ? [marker[0] + delta[0], marker[1] + delta[1]] : null,
-      remaining: fit ?? [], failed: !fit?.length, ...(delta ? { motionStep: Math.abs(delta[0]) + Math.abs(delta[1]) } : {}) };
+      remaining: fit?.route ?? [], failed: !fit?.route.length,
+      ...(fit ? { fitBasis: fit.basis } : {}), ...(delta ? { motionStep: Math.abs(delta[0]) + Math.abs(delta[1]) } : {}) };
   }
   const remaining = local.remaining.slice(1);
   const markerColor = marker ? first[marker[1]]?.[marker[0]] : undefined;

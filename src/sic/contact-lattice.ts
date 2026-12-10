@@ -1,4 +1,5 @@
 import type { NativePoint, NativeRows } from '../logos-engine/v6-native-types.ts';
+import { retainedRouteDependencies } from './retained-route-dependency.ts';
 
 type Box = readonly [number, number, number, number];
 type Piece = { id: string; type: string; bbox: Box };
@@ -165,8 +166,12 @@ export function planOrderedLattice(scene: Scene, effects: readonly Effect[], dep
     if (node.from && (assignments.length ? guideDistance(node.state) === 0 : aligned(node.state) === parts.length)) {
       const chain: { result: Position; move: Move }[] = [];
       for (let at = node; at.from; at = at.from.node) chain.push({ result: at.state, move: at.from.move });
-      const route = chain.reverse().map(({ move, result }) => ({
+      chain.reverse();
+      const omissions=retainedRouteDependencies([start,...chain.map(step=>step.result)],chain.map(step=>step.move),predict,
+        state=>assignments.length?guideDistance(state)===0:aligned(state)===parts.length);
+      const route = chain.map(({ move, result },index) => ({
         command: move.command,
+        ...(omissions[index]?{omission:omissions[index]}:{}),
         prediction: {
           root: root.map((value, index) => index % 2 ? value + (result.row - start.row) * stride : value),
           tip: left + result.tip * stride + unit,

@@ -1,3 +1,4 @@
+import { windowCoverageChoice } from './choice-visual-rationales.ts';
 import { measure, plansCooperative } from '../logos-engine/v6-window-question-geometry.ts';
 import { geometricComponents, ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import type { NativeBox, NativeCommand, NativeFamily, NativePoint, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
@@ -207,6 +208,10 @@ export function createSicWindowCoverage(family = windowCoverageId): NativeFamily
       const palette = observation.palette ?? [];
       const captures = goal.coverage.filter((event: NativeRecord) => (event.action ?? event.operation_hypothesis) === 'CAPTURE').length;
       const paints = goal.coverage.filter((event: NativeRecord) => (event.action ?? event.operation_hypothesis) === 'PAINT').length;
+      const choice = windowCoverageChoice({ units: word.length, captures, paints, cost: goal.cost,
+        eligibleCosts: choices.filter(candidate => candidate.cost <= remaining).map(candidate => candidate.cost), linked,
+        edit: edit ? { field: edit.field, current: value(measurement.boxes[edit.box]!, edit.field), desired: edit.desired,
+          expected, reused: !!reused } : null }, evidence);
       const resolutionExplanation = edit ? {
         why: `The projected arrangement covers all ${word.length} units. It needs receiver ${edit.box + 1} to use ${fieldNames[edit.field]} ${fieldLabel(edit.field, edit.desired, palette)}.`,
         expected: `The ${fieldNames[edit.field]} should change from ${fieldLabel(edit.field, value(measurement.boxes[edit.box]!, edit.field), palette)} to ${fieldLabel(edit.field, expected, palette)}. The sequence and the other settings should stay in place.`,
@@ -215,7 +220,7 @@ export function createSicWindowCoverage(family = windowCoverageId): NativeFamily
         expected: 'Watch whether the sequence is processed completely and whether the level advances.',
       };
       return { status: 'proposed', kind: family, actions, local, measurement, edit, expected, attempt, needId: need.id,
-        steps: [{ action: command, expected_after: null, resolutionExplanation, ...(binding ? { point_binding: binding } : {}) }],
+        steps: [{ action: command, expected_after: null, resolutionExplanation: { ...resolutionExplanation, choice }, ...(binding ? { point_binding: binding } : {}) }],
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         ...(decision ? { sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
           instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true, situation: facts } } : {}),

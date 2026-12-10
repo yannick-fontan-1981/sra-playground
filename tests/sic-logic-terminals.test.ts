@@ -21,4 +21,8 @@ test('terminal gates share one assignment of switch values', () => {
   const allLamps = chooseCascade(rows, layout, readings, current, [], 5);
   assert.equal(firstLampOnly?.distance, 1);
   assert.equal(allLamps?.distance, 2);
+  assert.equal(firstLampOnly?.ranking.preparationCost, 0);
+  assert.equal(allLamps?.ranking.preparationCost, 0.12);
+  assert.equal(allLamps?.ranking.score, allLamps!.predictedActivation - 0.12);
+  assert.equal(allLamps?.ranking.nextClicks[0]?.index, allLamps?.index);
 });

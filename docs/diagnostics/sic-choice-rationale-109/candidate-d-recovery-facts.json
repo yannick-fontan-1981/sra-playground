@@ -1,0 +1,1881 @@
+{
+  "schema": "sic.recovery-frozen-source-review.v1",
+  "sourceSha": "65c352d3896eb186731cb1045c5e005e05712480",
+  "sourceDirty": true,
+  "frozenIdentity": {
+    "sourceSha": "65c352d3896eb186731cb1045c5e005e05712480",
+    "sourceTreeFingerprint": "f3b5e20e037158e295c9f1b448958584618c12f3b67b3429e45faad4b9c77016",
+    "files": 1722,
+    "paths": [
+      "src",
+      "scripts",
+      "package.json",
+      "package-lock.json"
+    ]
+  },
+  "measuredSourceMatchesFrozenTree": true,
+  "historicalSourceSha": "71ad8b32e1f0f18529e4221438ab02c45392f625",
+  "historicalRunId": 48314867800,
+  "scope": "Five native resets, four causal criteria. Source/counterexample review is separate from this factual verifier.",
+  "sourceFingerprints": [
+    {
+      "path": "src/logos-engine/v6-native-runtime.ts",
+      "sha256": "4f9a2b063fa88c8d3def2be36dcb3ef59271a1e029c39149d7eefcdddbcd5717"
+    },
+    {
+      "path": "src/runtime/v6-agent.ts",
+      "sha256": "57b4eae1add544a4478589c62c68e6750d946a793221518460b83b41b846d5a4"
+    },
+    {
+      "path": "src/sic/choice-actor-rationales.ts",
+      "sha256": "06c8dc3a3fd32cb9e9c66a82a3c68896ddc80f775e7be3079a45b9ff63cf1266"
+    },
+    {
+      "path": "src/sic/choice-rationale.ts",
+      "sha256": "b7da12e91c3a52eb9e2756ca8e5cb7eba2a85bc1485585e70e951cf2f69b1029"
+    },
+    {
+      "path": "src/sic/choice-recovery-rationale.ts",
+      "sha256": "dc88074ab44293ce5df58b77e8b5a3ecbf66d1373881623f4fc38b3e324c8a3d"
+    },
+    {
+      "path": "src/sic/compose-support-plan.ts",
+      "sha256": "75e59fec22162c15bd6c8f5c578f7300bd84fb315f381b9222396dce9cee1b1e"
+    },
+    {
+      "path": "src/sic/contact-frontier.ts",
+      "sha256": "6a20300930bff2e2ee0ce5ad9497f2dedd6fbaf18faf80d1c0009dda68992e52"
+    },
+    {
+      "path": "src/sic/observed-actor-composition.ts",
+      "sha256": "8dc54e43fa87216f8f11632d3d1b5c266dc36d090832ffae5477b2d9382231ee"
+    },
+    {
+      "path": "src/sic/observed-relay-plan.ts",
+      "sha256": "03ac4822c97484a64eeb7ca3f7a0881faef3720a30cbac90efd5785bf84d360d"
+    },
+    {
+      "path": "src/sic/test-prepared-effects.ts",
+      "sha256": "fefe8732710ccfbecb2af0461458060490b6746115cc8bde2d04a9b58b88425b"
+    },
+    {
+      "path": "src/sic/recovery-return.ts",
+      "sha256": "69da393de846c91c15d7ca3769cf1a9239a28a26311083a85e6743997a3c678b"
+    },
+    {
+      "path": "src/sic/resolution-summary.ts",
+      "sha256": "3d87ebc8eb708d2e1fd8a1122737f9676399c8825917f7e914902bdf16b067af"
+    },
+    {
+      "path": "src/sic/reasoning-english.ts",
+      "sha256": "8432f8033eccba33f09d238a476448441f34635951d1aa55ad120f48d0358cf3"
+    },
+    {
+      "path": "src/sic/resolution-language-en.ts",
+      "sha256": "576a42398bd5ef514106fb04e548c787d7f0ebc462b6b2a5063369355706faae"
+    },
+    {
+      "path": "scripts/sic-choice-rationale-audit.mjs",
+      "sha256": "4f7ff7b243644cf5538ba174284bc6df86e3c49629da6c0537f4c962793f0deb"
+    }
+  ],
+  "receipts": [
+    {
+      "lot": "05",
+      "archiveIntegrity": {
+        "sha256": "b1829f60226ee2bf3ef34ca8c710fee8685ff5b1fe11c57fc0548513dc8933dd",
+        "bytes": 34220155
+      },
+      "receiptSha256": "65b312f58e27866155529cdf7a169a6a9301c033e6317902ec602930cec9661e",
+      "games": [
+        "SS08",
+        "CASC",
+        "MOTO"
+      ]
+    },
+    {
+      "lot": "06",
+      "archiveIntegrity": {
+        "sha256": "af9cba29a4be6fafe2dca7bccf5ddb82fb0637b50a55a7405611976f864cd4d1",
+        "bytes": 51402027
+      },
+      "receiptSha256": "e6c2b74495ab28fb6b808c2cc0cc9f8d4f6792d9b779fb0d1f5de47a77781e65",
+      "games": [
+        "SS09",
+        "CAVA",
+        "GARE"
+      ]
+    },
+    {
+      "lot": "10",
+      "archiveIntegrity": {
+        "sha256": "b91333bbcc35d98eef86b4a8c5dd026416c6c4f6aa736abf148c30f56a619589",
+        "bytes": 42445732
+      },
+      "receiptSha256": "24a61b9853497d29f88ee1d95ddc8fad8e7ee2f6ba1d5c3d2c97bcfe256980f0",
+      "games": [
+        "SS01",
+        "TR87",
+        "GRAV",
+        "REWI"
+      ]
+    },
+    {
+      "lot": "21",
+      "archiveIntegrity": {
+        "sha256": "c5d2214362fa25d7e2a3a7437b098b1ab4d3243f548853edb614f8980745f320",
+        "bytes": 66828222
+      },
+      "receiptSha256": "af2ede2bc6eba88290e0a8025bd39cc9e71b57eea75a613cda80c61e646f8f67",
+      "games": [
+        "SS04",
+        "CRAF",
+        "SS05",
+        "KATA",
+        "UPST"
+      ]
+    }
+  ],
+  "nativeResults": [
+    {
+      "code": "SS08",
+      "actions": 463,
+      "levels": 8,
+      "trace": "78bba79ca683fe26b117822ad63735f36ca79a9bb037578fefec0a39dcb8b8fb",
+      "checkoutDirty": true,
+      "measuredSourceMatchesFrozenTree": true,
+      "sourceSha": "65c352d3896eb186731cb1045c5e005e05712480",
+      "sourceTreeFingerprint": "f3b5e20e037158e295c9f1b448958584618c12f3b67b3429e45faad4b9c77016",
+      "location": {
+        "artifact": "choice-rationale-lot-05-65c352d3896eb186731cb1045c5e005e05712480-attempt-1",
+        "artifactSha256": "b1829f60226ee2bf3ef34ca8c710fee8685ff5b1fe11c57fc0548513dc8933dd",
+        "member": "candidate.jsonl",
+        "offset": 0,
+        "bytes": 78794,
+        "sha256": "109072b76d5bbc363bf2432a4a38ec272f1907130252ac5181dac4ea8718a125"
+      }
+    },
+    {
+      "code": "SS09",
+      "actions": 739,
+      "levels": 8,
+      "trace": "aef28ecd11837bac3bbf7fffb606906de16e0b9f2f80908e4379f9007f178eb9",
+      "checkoutDirty": true,
+      "measuredSourceMatchesFrozenTree": true,
+      "sourceSha": "65c352d3896eb186731cb1045c5e005e05712480",
+      "sourceTreeFingerprint": "f3b5e20e037158e295c9f1b448958584618c12f3b67b3429e45faad4b9c77016",
+      "location": {
+        "artifact": "choice-rationale-lot-06-65c352d3896eb186731cb1045c5e005e05712480-attempt-1",
+        "artifactSha256": "af9cba29a4be6fafe2dca7bccf5ddb82fb0637b50a55a7405611976f864cd4d1",
+        "member": "candidate.jsonl",
+        "offset": 0,
+        "bytes": 116630,
+        "sha256": "f8a15eec2e00785910ee53a43e3c8ee23bab0c0c0ad4f9eceaef558311eadd91"
+      }
+    },
+    {
+      "code": "SS01",
+      "actions": 444,
+      "levels": 8,
+      "trace": "fa0a9473ed9bc3257f157ef41ff5e5bd9399cdc5d74807407fca0530c0498044",
+      "checkoutDirty": true,
+      "measuredSourceMatchesFrozenTree": true,
+      "sourceSha": "65c352d3896eb186731cb1045c5e005e05712480",
+      "sourceTreeFingerprint": "f3b5e20e037158e295c9f1b448958584618c12f3b67b3429e45faad4b9c77016",
+      "location": {
+        "artifact": "choice-rationale-lot-10-65c352d3896eb186731cb1045c5e005e05712480-attempt-1",
+        "artifactSha256": "b91333bbcc35d98eef86b4a8c5dd026416c6c4f6aa736abf148c30f56a619589",
+        "member": "candidate.jsonl",
+        "offset": 0,
+        "bytes": 89668,
+        "sha256": "9b991e4a69add89221f3210ad4e0a90bc5a1d9e8253aff34bedc7ffa2a7f9115"
+      }
+    },
+    {
+      "code": "SS04",
+      "actions": 443,
+      "levels": 8,
+      "trace": "edd2a72881e8a3ceb9ef474839491ececb9198884912422803ec2adda1e33340",
+      "checkoutDirty": true,
+      "measuredSourceMatchesFrozenTree": true,
+      "sourceSha": "65c352d3896eb186731cb1045c5e005e05712480",
+      "sourceTreeFingerprint": "f3b5e20e037158e295c9f1b448958584618c12f3b67b3429e45faad4b9c77016",
+      "location": {
+        "artifact": "choice-rationale-lot-21-65c352d3896eb186731cb1045c5e005e05712480-attempt-1",
+        "artifactSha256": "c5d2214362fa25d7e2a3a7437b098b1ab4d3243f548853edb614f8980745f320",
+        "member": "candidate.jsonl",
+        "offset": 0,
+        "bytes": 83368,
+        "sha256": "33352240de8937ac4f96f483f1ba4e75b2365672f330ec8314fcbb2080979064"
+      }
+    }
+  ],
+  "examples": [
+    {
+      "game": "SS08",
+      "level": 7,
+      "sequence": 379,
+      "operation": "reset",
+      "choice": {
+        "schema": "sic.choice.v1",
+        "criterion": "recovery.reset.actor_revision_restart",
+        "clause": {
+          "kind": "sentences",
+          "clauses": [
+            {
+              "kind": "action",
+              "verb": "find",
+              "subject": {
+                "kind": "noun",
+                "head": "search",
+                "article": "the"
+              },
+              "object": {
+                "kind": "noun",
+                "head": "route",
+                "article": "the"
+              },
+              "negative": true,
+              "tense": "past",
+              "destination": {
+                "preposition": "after",
+                "term": {
+                  "kind": "count",
+                  "head": "arrangement",
+                  "count": 2,
+                  "modifier": "tested"
+                }
+              }
+            },
+            {
+              "kind": "action",
+              "verb": "change",
+              "subject": {
+                "kind": "noun",
+                "head": "reflector",
+                "article": "the",
+                "plural": true
+              },
+              "object": {
+                "kind": "noun",
+                "head": "position",
+                "article": "the",
+                "plural": true
+              },
+              "tense": "past"
+            },
+            {
+              "kind": "action",
+              "verb": "preserve",
+              "subject": {
+                "kind": "noun",
+                "head": "reset",
+                "article": "the"
+              },
+              "object": {
+                "kind": "count",
+                "head": "rule",
+                "count": 2,
+                "modifier": "measured"
+              }
+            }
+          ]
+        },
+        "facts": {
+          "cause": {
+            "reason": "revision_restart",
+            "checked": 2,
+            "previousMirrors": "[[835,[1,-64]]]",
+            "currentMirrors": "[[834,[1,-64]]]",
+            "laws": 2
+          },
+          "method": "reset",
+          "reason": "sic_observed_motion_cycle",
+          "automatic": true,
+          "canUndo": false,
+          "canReset": true
+        },
+        "evidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:380:frame:12c4f03858faf780",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:377:frame:89bed605da6dc8c4",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:378:frame:daa772f99d3c2e4a"
+        ],
+        "goal": {
+          "kind": "action",
+          "verb": "reset",
+          "subject": {
+            "kind": "such",
+            "value": "SIC"
+          },
+          "object": {
+            "kind": "reference",
+            "unit": "level",
+            "index": 7
+          },
+          "purpose": {
+            "kind": "action",
+            "verb": "restore",
+            "object": {
+              "kind": "noun",
+              "head": "arrangement",
+              "article": "the",
+              "modifier": "earlier"
+            }
+          }
+        },
+        "expected": {
+          "kind": "action",
+          "verb": "match",
+          "subject": {
+            "kind": "noun",
+            "head": "board",
+            "article": "the",
+            "modifier": "expected"
+          },
+          "object": {
+            "kind": "noun",
+            "head": "arrangement",
+            "article": "the",
+            "modifier": "initial"
+          }
+        },
+        "capturedAt": {
+          "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:380:frame:12c4f03858faf780",
+          "level": 7,
+          "sequence": 379,
+          "stepIndex": 0
+        }
+      },
+      "expectedClause": {
+        "kind": "action",
+        "verb": "match",
+        "subject": {
+          "kind": "noun",
+          "head": "board",
+          "article": "the",
+          "modifier": "expected"
+        },
+        "object": {
+          "kind": "noun",
+          "head": "arrangement",
+          "article": "the",
+          "modifier": "initial"
+        }
+      },
+      "resultClause": {
+        "kind": "sentences",
+        "clauses": [
+          {
+            "kind": "action",
+            "verb": "match",
+            "subject": {
+              "kind": "noun",
+              "head": "board",
+              "article": "the",
+              "modifier": "observed"
+            },
+            "object": {
+              "kind": "noun",
+              "head": "arrangement",
+              "article": "the",
+              "modifier": "initial"
+            },
+            "tense": "past"
+          },
+          {
+            "kind": "action",
+            "verb": "show",
+            "subject": {
+              "kind": "noun",
+              "head": "return",
+              "article": "the",
+              "modifier": "observed"
+            },
+            "object": {
+              "kind": "reference",
+              "unit": "level",
+              "index": 7
+            },
+            "tense": "past"
+          }
+        ]
+      },
+      "resultFacts": {
+        "method": "reset",
+        "expectedLevel": 7,
+        "returnedLevel": 7,
+        "returnedState": "NOT_FINISHED",
+        "changedPixels": 42,
+        "targetAvailable": true,
+        "targetMatched": true,
+        "sameLevel": true
+      },
+      "targetAction": 360,
+      "palette": [
+        "#ffffff",
+        "#cccccc",
+        "#999999",
+        "#777777",
+        "#333333",
+        "#000000",
+        "#e03bca",
+        "#f5a9c8",
+        "#ef4141",
+        "#2765d3",
+        "#43d9eb",
+        "#ffe14a",
+        "#f59e29",
+        "#8b5a2b",
+        "#50b848",
+        "#9e6bdb"
+      ],
+      "phrases": {
+        "reason": "The search did not find the route after 2 tested arrangements. The reflectors changed the positions. The reset preserves 2 measured rules.",
+        "expectation": "The expected board matches the initial arrangement.",
+        "result": "The observed board matched the initial arrangement. The observed return showed level 7."
+      },
+      "clauseShapes": {
+        "reason": "36dbbf22b44b8fe7e23727806027a9f7bf26c1e747771de606007049745da1c2",
+        "expectation": "34aeca0f2725b284bcfef669f565e4ea8ea7b03a3f64a450db6bae9602841a30",
+        "result": "798cc37a81f6052eafb7a4e9165282af3bcc5480570f639c297f73b73bd801ca"
+      },
+      "verified": {
+        "identicalRecoveryPositionAndPublicReturns": true,
+        "preOperationEvidence": true,
+        "independentlyLocatedInitialBoard": true,
+        "expectationCapturedBeforeReset": true,
+        "immediateReturn": true,
+        "noVictoryInferredFromPixels": true
+      },
+      "reference": {
+        "detail": {
+          "artifact": "choice-rationale-lot-05-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+          "artifactSha256": "931410ce8e7b25a6c65f81bec9dcf7e953b6053c61dd2ec96438ec0b313e12b5",
+          "member": "candidate.jsonl.audit.jsonl",
+          "offset": 165807683,
+          "bytes": 169154,
+          "sha256": "f7858ceb1cc15738c1ea6a2c239209c62501a08d43b83b9e9d0b831b403f6ee8"
+        },
+        "recovery": {
+          "artifact": "choice-rationale-lot-05-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+          "artifactSha256": "931410ce8e7b25a6c65f81bec9dcf7e953b6053c61dd2ec96438ec0b313e12b5",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 132676668,
+          "bytes": 169154,
+          "sha256": "f7858ceb1cc15738c1ea6a2c239209c62501a08d43b83b9e9d0b831b403f6ee8"
+        },
+        "beforeSha256": "4c2cefa8716ae470ceb77f37383b15b3a744071a3c5409a4078e1c638b7b8521",
+        "afterSha256": "d31c504fdf5d17fbc51a19ef933c3de4c7439680bc991503eca2d3313aab0753"
+      },
+      "locations": {
+        "recovery": {
+          "artifact": "choice-rationale-lot-05-65c352d3896eb186731cb1045c5e005e05712480-attempt-1",
+          "artifactSha256": "b1829f60226ee2bf3ef34ca8c710fee8685ff5b1fe11c57fc0548513dc8933dd",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 132676668,
+          "bytes": 212490,
+          "sha256": "c831c74943febd93747721a14552a8b03bb81227a1368f9d3db20061d3e04508"
+        },
+        "entry": {
+          "artifact": "choice-rationale-lot-05-65c352d3896eb186731cb1045c5e005e05712480-attempt-1",
+          "artifactSha256": "b1829f60226ee2bf3ef34ca8c710fee8685ff5b1fe11c57fc0548513dc8933dd",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 125545660,
+          "bytes": 248503,
+          "sha256": "b0985efa82c928bd9718ea9435dd708d3a463947db204458c6940b68fd009cc7"
+        },
+        "detail": {
+          "artifact": "choice-rationale-lot-05-65c352d3896eb186731cb1045c5e005e05712480-attempt-1",
+          "artifactSha256": "b1829f60226ee2bf3ef34ca8c710fee8685ff5b1fe11c57fc0548513dc8933dd",
+          "member": "candidate.jsonl.audit.jsonl",
+          "offset": 165825289,
+          "bytes": 212490,
+          "sha256": "c831c74943febd93747721a14552a8b03bb81227a1368f9d3db20061d3e04508"
+        }
+      }
+    },
+    {
+      "game": "SS09",
+      "level": 6,
+      "sequence": 398,
+      "operation": "reset",
+      "choice": {
+        "schema": "sic.choice.v1",
+        "criterion": "recovery.reset.actor_support_recovery",
+        "clause": {
+          "kind": "sentences",
+          "clauses": [
+            {
+              "kind": "action",
+              "verb": "reach",
+              "subject": {
+                "kind": "noun",
+                "head": "arrangement",
+                "article": "the",
+                "modifier": "current"
+              },
+              "object": {
+                "kind": "noun",
+                "head": "destination",
+                "article": "the",
+                "modifier": "required",
+                "plural": true
+              },
+              "negative": true,
+              "tense": "can",
+              "instrument": {
+                "kind": "noun",
+                "head": "model",
+                "article": "the",
+                "modifier": "measured"
+              }
+            },
+            {
+              "kind": "action",
+              "verb": "allow",
+              "subject": {
+                "kind": "noun",
+                "head": "arrangement",
+                "article": "the",
+                "modifier": "initial"
+              },
+              "object": {
+                "kind": "noun",
+                "head": "route",
+                "article": "the",
+                "of": {
+                  "kind": "count",
+                  "head": "step",
+                  "count": 70
+                }
+              },
+              "tense": "can"
+            },
+            {
+              "kind": "action",
+              "verb": "fit",
+              "subject": {
+                "kind": "count",
+                "head": "command",
+                "count": 78
+              },
+              "object": {
+                "kind": "count",
+                "head": "command",
+                "count": 102,
+                "modifier": "remaining"
+              }
+            }
+          ]
+        },
+        "facts": {
+          "cause": {
+            "reason": "support_recovery",
+            "entry": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:357:frame:c5984c68c2fb5e8e",
+            "route": [
+              {
+                "actor": 0,
+                "action": "ACTION4"
+              },
+              {
+                "actor": 0,
+                "action": "ACTION1"
+              },
+              {
+                "actor": 1,
+                "action": "ACTION1"
+              },
+              {
+                "actor": 1,
+                "action": "ACTION1"
+              },
+              {
+                "actor": 1,
+                "action": "ACTION1"
+              },
+              {
+                "actor": 1,
+                "action": "ACTION3"
+              },
+              {
+                "actor": 1,
+                "action": "ACTION1"
+              },
+              {
+                "actor": 1,
+                "action": "ACTION1"
+              },
+              {
+                "actor": 1,
+                "action": "ACTION4"
+              },
+              {
+                "actor": 1,
+                "action": "ACTION4"
+              },
+              {
+                "actor": 1,
+                "action": "ACTION1"
+              },
+              {
+                "actor": 1,
+                "action": "ACTION3"
+              },
+              {
+                "actor": 0,
+                "action": "ACTION1"
+              },
+              {
+                "actor": 0,
+                "action": "ACTION1"
+              },
+              {
+                "actor": 0,
+                "action": "ACTION1"
+              },
+              {
+                "actor": 0,
+                "action": "ACTION1"
+              },
+              {
+                "actor": 0,
+                "action": "ACTION1"
+              },
+              {
+                "actor": 1,
+                "action": "ACTION3"
+              },
+              {
+                "actor": 0,
+                "action": "ACTION3"
+              },
+              {
+                "actor": 0,
+                "action": "ACTION4"
+              },
+              {
+                "actor": 0,
+                "action": "ACTION4"
+              },
+              {
+                "actor": 0,
+                "action": "ACTION4"
+              },
+              {
+                "actor": 0,
+                "action": "ACTION4"
+              },
+              {
+                "actor": 1,
+                "action": "ACTION3"
+              },
+              {
+                "actor": 1,
+                "action": "ACTION2"
+              },
+              {
+                "actor": 1,
+                "action": "ACTION3"
+              },
+              {
+                "actor": 1,
+                "action": "ACTION2"
+              },
+              {
+                "actor": 0,
+                "action": "ACTION4"
+              },
+              {
+                "actor": 0,
+                "action": "ACTION4"
+              },
+              {
+                "actor": 0,
+                "action": "ACTION4"
+              },
+              {
+                "actor": 0,
+                "action": "ACTION4"
+              },
+              {
+                "actor": 0,
+                "action": "ACTION4"
+              },
+              {
+                "actor": 0,
+                "action": "ACTION4"
+              },
+              {
+                "actor": 0,
+                "action": "ACTION1"
+              },
+              {
+                "actor": 0,
+                "action": "ACTION1"
+              },
+              {
+                "actor": 0,
+                "action": "ACTION1"
+              },
+              {
+                "actor": 0,
+                "action": "ACTION1"
+              },
+              {
+                "actor": 0,
+                "action": "ACTION1"
+              },
+              {
+                "actor": 0,
+                "action": "ACTION4"
+              },
+              {
+                "actor": 0,
+                "action": "ACTION4"
+              },
+              {
+                "actor": 0,
+                "action": "ACTION4"
+              },
+              {
+                "actor": 0,
+                "action": "ACTION4"
+              },
+              {
+                "actor": 0,
+                "action": "ACTION4"
+              },
+              {
+                "actor": 1,
+                "action": "ACTION1"
+              },
+              {
+                "actor": 1,
+                "action": "ACTION3"
+              },
+              {
+                "actor": 1,
+                "action": "ACTION2"
+              },
+              {
+                "actor": 1,
+                "action": "ACTION2"
+              },
+              {
+                "actor": 1,
+                "action": "ACTION2"
+              },
+              {
+                "actor": 1,
+                "action": "ACTION4"
+              },
+              {
+                "actor": 1,
+                "action": "ACTION1"
+              },
+              {
+                "actor": 1,
+                "action": "ACTION3"
+              },
+              {
+                "actor": 1,
+                "action": "ACTION1"
+              },
+              {
+                "actor": 1,
+                "action": "ACTION1"
+              },
+              {
+                "actor": 1,
+                "action": "ACTION1"
+              },
+              {
+                "actor": 1,
+                "action": "ACTION4"
+              },
+              {
+                "actor": 1,
+                "action": "ACTION4"
+              },
+              {
+                "actor": 1,
+                "action": "ACTION4"
+              },
+              {
+                "actor": 1,
+                "action": "ACTION4"
+              },
+              {
+                "actor": 1,
+                "action": "ACTION4"
+              },
+              {
+                "actor": 1,
+                "action": "ACTION4"
+              },
+              {
+                "actor": 1,
+                "action": "ACTION4"
+              },
+              {
+                "actor": 1,
+                "action": "ACTION1"
+              },
+              {
+                "actor": 1,
+                "action": "ACTION1"
+              },
+              {
+                "actor": 1,
+                "action": "ACTION1"
+              },
+              {
+                "actor": 1,
+                "action": "ACTION1"
+              },
+              {
+                "actor": 1,
+                "action": "ACTION1"
+              },
+              {
+                "actor": 1,
+                "action": "ACTION4"
+              },
+              {
+                "actor": 1,
+                "action": "ACTION4"
+              },
+              {
+                "actor": 1,
+                "action": "ACTION4"
+              },
+              {
+                "actor": 1,
+                "action": "ACTION4"
+              }
+            ],
+            "cost": 78,
+            "budget": 102,
+            "currentSearchExhausted": true
+          },
+          "method": "reset",
+          "reason": "sic_observed_recoverable_support_route",
+          "automatic": true,
+          "canUndo": false,
+          "canReset": true
+        },
+        "evidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:399:frame:7a9f726661ec9948",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:357:frame:c5984c68c2fb5e8e",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:360:frame:7013144aa992d021"
+        ],
+        "goal": {
+          "kind": "action",
+          "verb": "reset",
+          "subject": {
+            "kind": "such",
+            "value": "SIC"
+          },
+          "object": {
+            "kind": "reference",
+            "unit": "level",
+            "index": 6
+          },
+          "purpose": {
+            "kind": "action",
+            "verb": "restore",
+            "object": {
+              "kind": "noun",
+              "head": "arrangement",
+              "article": "the",
+              "modifier": "earlier"
+            }
+          }
+        },
+        "expected": {
+          "kind": "action",
+          "verb": "match",
+          "subject": {
+            "kind": "noun",
+            "head": "board",
+            "article": "the",
+            "modifier": "expected"
+          },
+          "object": {
+            "kind": "noun",
+            "head": "arrangement",
+            "article": "the",
+            "modifier": "initial"
+          }
+        },
+        "capturedAt": {
+          "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:399:frame:7a9f726661ec9948",
+          "level": 6,
+          "sequence": 398,
+          "stepIndex": 0
+        }
+      },
+      "expectedClause": {
+        "kind": "action",
+        "verb": "match",
+        "subject": {
+          "kind": "noun",
+          "head": "board",
+          "article": "the",
+          "modifier": "expected"
+        },
+        "object": {
+          "kind": "noun",
+          "head": "arrangement",
+          "article": "the",
+          "modifier": "initial"
+        }
+      },
+      "resultClause": {
+        "kind": "sentences",
+        "clauses": [
+          {
+            "kind": "action",
+            "verb": "match",
+            "subject": {
+              "kind": "noun",
+              "head": "board",
+              "article": "the",
+              "modifier": "observed"
+            },
+            "object": {
+              "kind": "noun",
+              "head": "arrangement",
+              "article": "the",
+              "modifier": "initial"
+            },
+            "tense": "past"
+          },
+          {
+            "kind": "action",
+            "verb": "show",
+            "subject": {
+              "kind": "noun",
+              "head": "return",
+              "article": "the",
+              "modifier": "observed"
+            },
+            "object": {
+              "kind": "reference",
+              "unit": "level",
+              "index": 6
+            },
+            "tense": "past"
+          }
+        ]
+      },
+      "resultFacts": {
+        "method": "reset",
+        "expectedLevel": 6,
+        "returnedLevel": 6,
+        "returnedState": "NOT_FINISHED",
+        "changedPixels": 98,
+        "targetAvailable": true,
+        "targetMatched": true,
+        "sameLevel": true
+      },
+      "targetAction": 357,
+      "palette": [
+        "#ffffff",
+        "#cccccc",
+        "#999999",
+        "#777777",
+        "#333333",
+        "#000000",
+        "#e03bca",
+        "#f5a9c8",
+        "#ef4141",
+        "#2765d3",
+        "#43d9eb",
+        "#ffe14a",
+        "#f59e29",
+        "#8b5a2b",
+        "#50b848",
+        "#9e6bdb"
+      ],
+      "phrases": {
+        "reason": "The current arrangement cannot reach the required destinations with the measured model. The initial arrangement can allow the route of 70 steps. 78 commands fit 102 remaining commands.",
+        "expectation": "The expected board matches the initial arrangement.",
+        "result": "The observed board matched the initial arrangement. The observed return showed level 6."
+      },
+      "clauseShapes": {
+        "reason": "a58e9bdaa9b2233926e80470400d9f495f2ba35fa999d3475e6a8c262f3c6dc0",
+        "expectation": "34aeca0f2725b284bcfef669f565e4ea8ea7b03a3f64a450db6bae9602841a30",
+        "result": "798cc37a81f6052eafb7a4e9165282af3bcc5480570f639c297f73b73bd801ca"
+      },
+      "verified": {
+        "identicalRecoveryPositionAndPublicReturns": true,
+        "preOperationEvidence": true,
+        "independentlyLocatedInitialBoard": true,
+        "expectationCapturedBeforeReset": true,
+        "immediateReturn": true,
+        "noVictoryInferredFromPixels": true
+      },
+      "reference": {
+        "detail": {
+          "artifact": "choice-rationale-lot-06-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+          "artifactSha256": "7459f914b77f5acd5d40ae741421ac95ce2f517a40f5148174ae49a7803ff594",
+          "member": "candidate.jsonl.audit.jsonl",
+          "offset": 261370753,
+          "bytes": 154972,
+          "sha256": "9744e9c36b8bd1e4ac5ec988ce83e1718725c53db2583b6869f4f04131aa3003"
+        },
+        "recovery": {
+          "artifact": "choice-rationale-lot-06-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+          "artifactSha256": "7459f914b77f5acd5d40ae741421ac95ce2f517a40f5148174ae49a7803ff594",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 133924589,
+          "bytes": 154972,
+          "sha256": "9744e9c36b8bd1e4ac5ec988ce83e1718725c53db2583b6869f4f04131aa3003"
+        },
+        "beforeSha256": "b450e3b4fd46b6644419cd9a289aeebaadec5952e144d5cb1aae203f269b3b63",
+        "afterSha256": "b1b113297f4c9a27e64e0f09794940633423ef313de2af174b445eb1c217f181"
+      },
+      "locations": {
+        "recovery": {
+          "artifact": "choice-rationale-lot-06-65c352d3896eb186731cb1045c5e005e05712480-attempt-1",
+          "artifactSha256": "af9cba29a4be6fafe2dca7bccf5ddb82fb0637b50a55a7405611976f864cd4d1",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 133924589,
+          "bytes": 200020,
+          "sha256": "b106ca24384c794408df69e7f1118be2c1f1f117ed0930f5cc39383b3cd6f8fc"
+        },
+        "entry": {
+          "artifact": "choice-rationale-lot-06-65c352d3896eb186731cb1045c5e005e05712480-attempt-1",
+          "artifactSha256": "af9cba29a4be6fafe2dca7bccf5ddb82fb0637b50a55a7405611976f864cd4d1",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 119846584,
+          "bytes": 242072,
+          "sha256": "0a8a023bc010c90456dc3c35c54f8cb50c8978c99b8ca00a6c956e1f4c87e067"
+        },
+        "detail": {
+          "artifact": "choice-rationale-lot-06-65c352d3896eb186731cb1045c5e005e05712480-attempt-1",
+          "artifactSha256": "af9cba29a4be6fafe2dca7bccf5ddb82fb0637b50a55a7405611976f864cd4d1",
+          "member": "candidate.jsonl.audit.jsonl",
+          "offset": 261405935,
+          "bytes": 200020,
+          "sha256": "b106ca24384c794408df69e7f1118be2c1f1f117ed0930f5cc39383b3cd6f8fc"
+        }
+      }
+    },
+    {
+      "game": "SS09",
+      "level": 8,
+      "sequence": 648,
+      "operation": "reset",
+      "choice": {
+        "schema": "sic.choice.v1",
+        "criterion": "recovery.reset.actor_revision_restart",
+        "clause": {
+          "kind": "sentences",
+          "clauses": [
+            {
+              "kind": "action",
+              "verb": "find",
+              "subject": {
+                "kind": "noun",
+                "head": "search",
+                "article": "the"
+              },
+              "object": {
+                "kind": "noun",
+                "head": "route",
+                "article": "the"
+              },
+              "negative": true,
+              "tense": "past",
+              "destination": {
+                "preposition": "after",
+                "term": {
+                  "kind": "count",
+                  "head": "arrangement",
+                  "count": 2,
+                  "modifier": "tested"
+                }
+              }
+            },
+            {
+              "kind": "action",
+              "verb": "change",
+              "subject": {
+                "kind": "noun",
+                "head": "reflector",
+                "article": "the",
+                "plural": true
+              },
+              "object": {
+                "kind": "noun",
+                "head": "position",
+                "article": "the",
+                "plural": true
+              },
+              "tense": "past"
+            },
+            {
+              "kind": "action",
+              "verb": "preserve",
+              "subject": {
+                "kind": "noun",
+                "head": "reset",
+                "article": "the"
+              },
+              "object": {
+                "kind": "count",
+                "head": "rule",
+                "count": 1,
+                "modifier": "measured"
+              }
+            }
+          ]
+        },
+        "facts": {
+          "cause": {
+            "reason": "revision_restart",
+            "checked": 2,
+            "previousMirrors": "[[265,[1,64]],[452,[1,64]]]",
+            "currentMirrors": "[[266,[1,64]],[453,[1,64]]]",
+            "laws": 1
+          },
+          "method": "reset",
+          "reason": "sic_observed_motion_cycle",
+          "automatic": true,
+          "canUndo": false,
+          "canReset": true
+        },
+        "evidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:650:frame:03001a8e5ed01551",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:606:frame:64ca9f04623544c6",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:607:frame:f0165055596e3bef"
+        ],
+        "goal": {
+          "kind": "action",
+          "verb": "reset",
+          "subject": {
+            "kind": "such",
+            "value": "SIC"
+          },
+          "object": {
+            "kind": "reference",
+            "unit": "level",
+            "index": 8
+          },
+          "purpose": {
+            "kind": "action",
+            "verb": "restore",
+            "object": {
+              "kind": "noun",
+              "head": "arrangement",
+              "article": "the",
+              "modifier": "earlier"
+            }
+          }
+        },
+        "expected": {
+          "kind": "action",
+          "verb": "match",
+          "subject": {
+            "kind": "noun",
+            "head": "board",
+            "article": "the",
+            "modifier": "expected"
+          },
+          "object": {
+            "kind": "noun",
+            "head": "arrangement",
+            "article": "the",
+            "modifier": "initial"
+          }
+        },
+        "capturedAt": {
+          "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:650:frame:03001a8e5ed01551",
+          "level": 8,
+          "sequence": 648,
+          "stepIndex": 0
+        }
+      },
+      "expectedClause": {
+        "kind": "action",
+        "verb": "match",
+        "subject": {
+          "kind": "noun",
+          "head": "board",
+          "article": "the",
+          "modifier": "expected"
+        },
+        "object": {
+          "kind": "noun",
+          "head": "arrangement",
+          "article": "the",
+          "modifier": "initial"
+        }
+      },
+      "resultClause": {
+        "kind": "sentences",
+        "clauses": [
+          {
+            "kind": "action",
+            "verb": "match",
+            "subject": {
+              "kind": "noun",
+              "head": "board",
+              "article": "the",
+              "modifier": "observed"
+            },
+            "object": {
+              "kind": "noun",
+              "head": "arrangement",
+              "article": "the",
+              "modifier": "initial"
+            },
+            "tense": "past"
+          },
+          {
+            "kind": "action",
+            "verb": "show",
+            "subject": {
+              "kind": "noun",
+              "head": "return",
+              "article": "the",
+              "modifier": "observed"
+            },
+            "object": {
+              "kind": "reference",
+              "unit": "level",
+              "index": 8
+            },
+            "tense": "past"
+          }
+        ]
+      },
+      "resultFacts": {
+        "method": "reset",
+        "expectedLevel": 8,
+        "returnedLevel": 8,
+        "returnedState": "NOT_FINISHED",
+        "changedPixels": 70,
+        "targetAvailable": true,
+        "targetMatched": true,
+        "sameLevel": true
+      },
+      "targetAction": 605,
+      "palette": [
+        "#ffffff",
+        "#cccccc",
+        "#999999",
+        "#777777",
+        "#333333",
+        "#000000",
+        "#e03bca",
+        "#f5a9c8",
+        "#ef4141",
+        "#2765d3",
+        "#43d9eb",
+        "#ffe14a",
+        "#f59e29",
+        "#8b5a2b",
+        "#50b848",
+        "#9e6bdb"
+      ],
+      "phrases": {
+        "reason": "The search did not find the route after 2 tested arrangements. The reflectors changed the positions. The reset preserves 1 measured rule.",
+        "expectation": "The expected board matches the initial arrangement.",
+        "result": "The observed board matched the initial arrangement. The observed return showed level 8."
+      },
+      "clauseShapes": {
+        "reason": "36dbbf22b44b8fe7e23727806027a9f7bf26c1e747771de606007049745da1c2",
+        "expectation": "34aeca0f2725b284bcfef669f565e4ea8ea7b03a3f64a450db6bae9602841a30",
+        "result": "798cc37a81f6052eafb7a4e9165282af3bcc5480570f639c297f73b73bd801ca"
+      },
+      "verified": {
+        "identicalRecoveryPositionAndPublicReturns": true,
+        "preOperationEvidence": true,
+        "independentlyLocatedInitialBoard": true,
+        "expectationCapturedBeforeReset": true,
+        "immediateReturn": true,
+        "noVictoryInferredFromPixels": true
+      },
+      "reference": {
+        "detail": {
+          "artifact": "choice-rationale-lot-06-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+          "artifactSha256": "7459f914b77f5acd5d40ae741421ac95ce2f517a40f5148174ae49a7803ff594",
+          "member": "candidate.jsonl.audit.jsonl",
+          "offset": 261525725,
+          "bytes": 159358,
+          "sha256": "5dd98a29402a23b8984bec87ae28f3e32036ddd34f828f34490c7931dd163025"
+        },
+        "recovery": {
+          "artifact": "choice-rationale-lot-06-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+          "artifactSha256": "7459f914b77f5acd5d40ae741421ac95ce2f517a40f5148174ae49a7803ff594",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 233848401,
+          "bytes": 159358,
+          "sha256": "5dd98a29402a23b8984bec87ae28f3e32036ddd34f828f34490c7931dd163025"
+        },
+        "beforeSha256": "6f15a7bcf7140f08c699dc3b23d21910d4a1f6d09c469dee03c1c11b3ddf1196",
+        "afterSha256": "14935a89f8af2886bbe72f71beaec2103d2bc0f17e7462234f6ecabc0c3860fa"
+      },
+      "locations": {
+        "recovery": {
+          "artifact": "choice-rationale-lot-06-65c352d3896eb186731cb1045c5e005e05712480-attempt-1",
+          "artifactSha256": "af9cba29a4be6fafe2dca7bccf5ddb82fb0637b50a55a7405611976f864cd4d1",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 233893449,
+          "bytes": 226977,
+          "sha256": "4a89c2d2967b81025d9319f453ace9b0b7d3e72ac29719447002ba66c04ad4ef"
+        },
+        "entry": {
+          "artifact": "choice-rationale-lot-06-65c352d3896eb186731cb1045c5e005e05712480-attempt-1",
+          "artifactSha256": "af9cba29a4be6fafe2dca7bccf5ddb82fb0637b50a55a7405611976f864cd4d1",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 214993061,
+          "bytes": 277179,
+          "sha256": "5e758f3be99aabcb24a0b01b8bad0a5e9a42482ace98283c6ae61978ddd98c67"
+        },
+        "detail": {
+          "artifact": "choice-rationale-lot-06-65c352d3896eb186731cb1045c5e005e05712480-attempt-1",
+          "artifactSha256": "af9cba29a4be6fafe2dca7bccf5ddb82fb0637b50a55a7405611976f864cd4d1",
+          "member": "candidate.jsonl.audit.jsonl",
+          "offset": 261605955,
+          "bytes": 226977,
+          "sha256": "4a89c2d2967b81025d9319f453ace9b0b7d3e72ac29719447002ba66c04ad4ef"
+        }
+      }
+    },
+    {
+      "game": "SS01",
+      "level": 6,
+      "sequence": 279,
+      "operation": "reset",
+      "choice": {
+        "schema": "sic.choice.v1",
+        "criterion": "recovery.reset.transport_deadlock",
+        "clause": {
+          "kind": "sentences",
+          "clauses": [
+            {
+              "kind": "action",
+              "verb": "have",
+              "subject": {
+                "kind": "noun",
+                "head": "search",
+                "article": "the",
+                "of": {
+                  "kind": "count",
+                  "head": "arrangement",
+                  "count": 97
+                }
+              },
+              "object": {
+                "kind": "count",
+                "head": "route",
+                "count": 0
+              }
+            },
+            {
+              "kind": "action",
+              "verb": "support",
+              "subject": {
+                "kind": "noun",
+                "head": "arrangement",
+                "article": "the",
+                "modifier": "earlier"
+              },
+              "object": {
+                "kind": "noun",
+                "head": "route",
+                "article": "the",
+                "modifier": "projected"
+              },
+              "tense": "past"
+            }
+          ]
+        },
+        "facts": {
+          "cause": {
+            "configurations": 97,
+            "edge": "158/ACTION1/120/136",
+            "previous": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:279:frame:f6f17b554ef78479",
+            "repair": {
+              "commands": 53,
+              "priorPushes": [
+                "ACTION1",
+                "ACTION4",
+                "ACTION2",
+                "ACTION3"
+              ],
+              "remainingPushes": []
+            }
+          },
+          "method": "reset",
+          "reason": "sic_observed_transport_deadlock",
+          "automatic": true,
+          "canUndo": false,
+          "canReset": true
+        },
+        "evidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:280:frame:6627f61c15a42785",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:279:frame:f6f17b554ef78479"
+        ],
+        "goal": {
+          "kind": "action",
+          "verb": "reset",
+          "subject": {
+            "kind": "such",
+            "value": "SIC"
+          },
+          "object": {
+            "kind": "reference",
+            "unit": "level",
+            "index": 6
+          },
+          "purpose": {
+            "kind": "action",
+            "verb": "restore",
+            "object": {
+              "kind": "noun",
+              "head": "arrangement",
+              "article": "the",
+              "modifier": "earlier"
+            }
+          }
+        },
+        "expected": {
+          "kind": "action",
+          "verb": "match",
+          "subject": {
+            "kind": "noun",
+            "head": "board",
+            "article": "the",
+            "modifier": "expected"
+          },
+          "object": {
+            "kind": "noun",
+            "head": "arrangement",
+            "article": "the",
+            "modifier": "initial"
+          }
+        },
+        "capturedAt": {
+          "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:280:frame:6627f61c15a42785",
+          "level": 6,
+          "sequence": 279,
+          "stepIndex": 0
+        }
+      },
+      "expectedClause": {
+        "kind": "action",
+        "verb": "match",
+        "subject": {
+          "kind": "noun",
+          "head": "board",
+          "article": "the",
+          "modifier": "expected"
+        },
+        "object": {
+          "kind": "noun",
+          "head": "arrangement",
+          "article": "the",
+          "modifier": "initial"
+        }
+      },
+      "resultClause": {
+        "kind": "sentences",
+        "clauses": [
+          {
+            "kind": "action",
+            "verb": "match",
+            "subject": {
+              "kind": "noun",
+              "head": "board",
+              "article": "the",
+              "modifier": "observed"
+            },
+            "object": {
+              "kind": "noun",
+              "head": "arrangement",
+              "article": "the",
+              "modifier": "initial"
+            },
+            "tense": "past"
+          },
+          {
+            "kind": "action",
+            "verb": "show",
+            "subject": {
+              "kind": "noun",
+              "head": "return",
+              "article": "the",
+              "modifier": "observed"
+            },
+            "object": {
+              "kind": "reference",
+              "unit": "level",
+              "index": 6
+            },
+            "tense": "past"
+          }
+        ]
+      },
+      "resultFacts": {
+        "method": "reset",
+        "expectedLevel": 6,
+        "returnedLevel": 6,
+        "returnedState": "NOT_FINISHED",
+        "changedPixels": 126,
+        "targetAvailable": true,
+        "targetMatched": true,
+        "sameLevel": true
+      },
+      "targetAction": 251,
+      "palette": [
+        "#ffffff",
+        "#cccccc",
+        "#999999",
+        "#777777",
+        "#333333",
+        "#000000",
+        "#e03bca",
+        "#f5a9c8",
+        "#ef4141",
+        "#2765d3",
+        "#43d9eb",
+        "#ffe14a",
+        "#f59e29",
+        "#8b5a2b",
+        "#50b848",
+        "#9e6bdb"
+      ],
+      "phrases": {
+        "reason": "The search of 97 arrangements has 0 routes. The earlier arrangement supported the projected route.",
+        "expectation": "The expected board matches the initial arrangement.",
+        "result": "The observed board matched the initial arrangement. The observed return showed level 6."
+      },
+      "clauseShapes": {
+        "reason": "39c69d858254c197fecf04b8dd1c30635aa25475fc35af6093c2ad919f925fc7",
+        "expectation": "34aeca0f2725b284bcfef669f565e4ea8ea7b03a3f64a450db6bae9602841a30",
+        "result": "798cc37a81f6052eafb7a4e9165282af3bcc5480570f639c297f73b73bd801ca"
+      },
+      "verified": {
+        "identicalRecoveryPositionAndPublicReturns": true,
+        "preOperationEvidence": true,
+        "independentlyLocatedInitialBoard": true,
+        "expectationCapturedBeforeReset": true,
+        "immediateReturn": true,
+        "noVictoryInferredFromPixels": true
+      },
+      "reference": {
+        "detail": {
+          "artifact": "choice-rationale-lot-10-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+          "artifactSha256": "557787e0311d011aa098f903da09d8fde21e71d0c6546ec2a868b3cefa385139",
+          "member": "candidate.jsonl.audit.jsonl",
+          "offset": 147212385,
+          "bytes": 156954,
+          "sha256": "a5fc12541c481963ce17d0cf18162c50d13cfe981f8ccfa9e85ef565bdc0a469"
+        },
+        "recovery": {
+          "artifact": "choice-rationale-lot-10-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+          "artifactSha256": "557787e0311d011aa098f903da09d8fde21e71d0c6546ec2a868b3cefa385139",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 101538881,
+          "bytes": 156954,
+          "sha256": "a5fc12541c481963ce17d0cf18162c50d13cfe981f8ccfa9e85ef565bdc0a469"
+        },
+        "beforeSha256": "0524c3162e595281842e79d74faca5aa6d1e23fb7edf100c8f1693688134b5d3",
+        "afterSha256": "18f484142f5a2a75ed93dac9eeb3c00a106bc80e35387293f108e25195e9cf72"
+      },
+      "locations": {
+        "recovery": {
+          "artifact": "choice-rationale-lot-10-65c352d3896eb186731cb1045c5e005e05712480-attempt-1",
+          "artifactSha256": "b91333bbcc35d98eef86b4a8c5dd026416c6c4f6aa736abf148c30f56a619589",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 101538881,
+          "bytes": 191341,
+          "sha256": "52175f350a7380d68f69be9a11f718c6d9c0753f0b2e90078dcd45495cc6338e"
+        },
+        "entry": {
+          "artifact": "choice-rationale-lot-10-65c352d3896eb186731cb1045c5e005e05712480-attempt-1",
+          "artifactSha256": "b91333bbcc35d98eef86b4a8c5dd026416c6c4f6aa736abf148c30f56a619589",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 93897866,
+          "bytes": 170918,
+          "sha256": "e1481917c42609ec5734e98ae59e6366be59193c0c30be860272f16fff469178"
+        },
+        "detail": {
+          "artifact": "choice-rationale-lot-10-65c352d3896eb186731cb1045c5e005e05712480-attempt-1",
+          "artifactSha256": "b91333bbcc35d98eef86b4a8c5dd026416c6c4f6aa736abf148c30f56a619589",
+          "member": "candidate.jsonl.audit.jsonl",
+          "offset": 147230092,
+          "bytes": 191341,
+          "sha256": "52175f350a7380d68f69be9a11f718c6d9c0753f0b2e90078dcd45495cc6338e"
+        }
+      }
+    },
+    {
+      "game": "SS04",
+      "level": 4,
+      "sequence": 130,
+      "operation": "reset",
+      "choice": {
+        "schema": "sic.choice.v1",
+        "criterion": "recovery.reset.official_loss",
+        "clause": {
+          "kind": "sentences",
+          "clauses": [
+            {
+              "kind": "action",
+              "verb": "end",
+              "subject": {
+                "kind": "noun",
+                "head": "game",
+                "article": "the"
+              },
+              "object": {
+                "kind": "noun",
+                "head": "trial",
+                "article": "the"
+              },
+              "tense": "past",
+              "destination": {
+                "preposition": "after",
+                "term": {
+                  "kind": "input",
+                  "command": 4
+                }
+              }
+            },
+            {
+              "kind": "action",
+              "verb": "have",
+              "subject": {
+                "kind": "noun",
+                "head": "budget",
+                "article": "the"
+              },
+              "object": {
+                "kind": "count",
+                "head": "action",
+                "count": 45,
+                "modifier": "remaining"
+              }
+            }
+          ]
+        },
+        "facts": {
+          "cause": {
+            "command": "ACTION4",
+            "sequence": 130,
+            "remaining": 45,
+            "remainingMs": 90324.04219400001,
+            "newFatalChoice": true,
+            "state": "GAME_OVER"
+          },
+          "method": "reset",
+          "reason": "sic_observed_game_over",
+          "automatic": true,
+          "canUndo": false,
+          "canReset": true
+        },
+        "evidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:131:frame:073080b385d4d3fd"
+        ],
+        "goal": {
+          "kind": "action",
+          "verb": "reset",
+          "subject": {
+            "kind": "such",
+            "value": "SIC"
+          },
+          "object": {
+            "kind": "reference",
+            "unit": "level",
+            "index": 4
+          },
+          "purpose": {
+            "kind": "action",
+            "verb": "restore",
+            "object": {
+              "kind": "noun",
+              "head": "arrangement",
+              "article": "the",
+              "modifier": "earlier"
+            }
+          }
+        },
+        "expected": {
+          "kind": "action",
+          "verb": "match",
+          "subject": {
+            "kind": "noun",
+            "head": "board",
+            "article": "the",
+            "modifier": "expected"
+          },
+          "object": {
+            "kind": "noun",
+            "head": "arrangement",
+            "article": "the",
+            "modifier": "initial"
+          }
+        },
+        "capturedAt": {
+          "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:131:frame:073080b385d4d3fd",
+          "level": 4,
+          "sequence": 130,
+          "stepIndex": 0
+        }
+      },
+      "expectedClause": {
+        "kind": "action",
+        "verb": "match",
+        "subject": {
+          "kind": "noun",
+          "head": "board",
+          "article": "the",
+          "modifier": "expected"
+        },
+        "object": {
+          "kind": "noun",
+          "head": "arrangement",
+          "article": "the",
+          "modifier": "initial"
+        }
+      },
+      "resultClause": {
+        "kind": "sentences",
+        "clauses": [
+          {
+            "kind": "action",
+            "verb": "match",
+            "subject": {
+              "kind": "noun",
+              "head": "board",
+              "article": "the",
+              "modifier": "observed"
+            },
+            "object": {
+              "kind": "noun",
+              "head": "arrangement",
+              "article": "the",
+              "modifier": "initial"
+            },
+            "tense": "past"
+          },
+          {
+            "kind": "action",
+            "verb": "show",
+            "subject": {
+              "kind": "noun",
+              "head": "return",
+              "article": "the",
+              "modifier": "observed"
+            },
+            "object": {
+              "kind": "reference",
+              "unit": "level",
+              "index": 4
+            },
+            "tense": "past"
+          }
+        ]
+      },
+      "resultFacts": {
+        "method": "reset",
+        "expectedLevel": 4,
+        "returnedLevel": 4,
+        "returnedState": "NOT_FINISHED",
+        "changedPixels": 23,
+        "targetAvailable": true,
+        "targetMatched": true,
+        "sameLevel": true
+      },
+      "targetAction": 120,
+      "palette": [
+        "#ffffff",
+        "#cccccc",
+        "#999999",
+        "#777777",
+        "#333333",
+        "#000000",
+        "#e03bca",
+        "#f5a9c8",
+        "#ef4141",
+        "#2765d3",
+        "#43d9eb",
+        "#ffe14a",
+        "#f59e29",
+        "#8b5a2b",
+        "#50b848",
+        "#9e6bdb"
+      ],
+      "phrases": {
+        "reason": "The game ended the trial after Right. The budget has 45 remaining actions.",
+        "expectation": "The expected board matches the initial arrangement.",
+        "result": "The observed board matched the initial arrangement. The observed return showed level 4."
+      },
+      "clauseShapes": {
+        "reason": "d5cc9009a2705274cd0137177c79e145805434c648d5f4fcdf8e958eaea0f908",
+        "expectation": "34aeca0f2725b284bcfef669f565e4ea8ea7b03a3f64a450db6bae9602841a30",
+        "result": "798cc37a81f6052eafb7a4e9165282af3bcc5480570f639c297f73b73bd801ca"
+      },
+      "verified": {
+        "identicalRecoveryPositionAndPublicReturns": true,
+        "preOperationEvidence": true,
+        "independentlyLocatedInitialBoard": true,
+        "expectationCapturedBeforeReset": true,
+        "immediateReturn": true,
+        "noVictoryInferredFromPixels": true
+      },
+      "reference": {
+        "detail": {
+          "artifact": "choice-rationale-lot-21-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+          "artifactSha256": "a45e903a21b45f1e504c9e9f9d95e9adf2cbecc8246feb597f8461da2b395052",
+          "member": "candidate.jsonl.audit.jsonl",
+          "offset": 151832908,
+          "bytes": 179300,
+          "sha256": "97885634ffc4a7fed997ee69ef87936f1997795deb2e5a21d7674c969f23fb02"
+        },
+        "recovery": {
+          "artifact": "choice-rationale-lot-21-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+          "artifactSha256": "a45e903a21b45f1e504c9e9f9d95e9adf2cbecc8246feb597f8461da2b395052",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 37427471,
+          "bytes": 179300,
+          "sha256": "97885634ffc4a7fed997ee69ef87936f1997795deb2e5a21d7674c969f23fb02"
+        },
+        "beforeSha256": "6ea70042d20ac68410309a28ee74b26db57a696284f213dc1b89a2bd79b71e62",
+        "afterSha256": "abde07c3d1a3d9945d7070213433a6996946d7d1779413e5358f0a6034bb3f1a"
+      },
+      "locations": {
+        "recovery": {
+          "artifact": "choice-rationale-lot-21-65c352d3896eb186731cb1045c5e005e05712480-attempt-1",
+          "artifactSha256": "c5d2214362fa25d7e2a3a7437b098b1ab4d3243f548853edb614f8980745f320",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 37427471,
+          "bytes": 200345,
+          "sha256": "83ae349f47b91a5e1dc228cc7954ae31126192e126086d1e4fee3e025916a3b7"
+        },
+        "entry": {
+          "artifact": "choice-rationale-lot-21-65c352d3896eb186731cb1045c5e005e05712480-attempt-1",
+          "artifactSha256": "c5d2214362fa25d7e2a3a7437b098b1ab4d3243f548853edb614f8980745f320",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 34318126,
+          "bytes": 185401,
+          "sha256": "dc2414b9121614966a44c88bb0930c501518b5d8a8ad06bef0808d4273fb4177"
+        },
+        "detail": {
+          "artifact": "choice-rationale-lot-21-65c352d3896eb186731cb1045c5e005e05712480-attempt-1",
+          "artifactSha256": "c5d2214362fa25d7e2a3a7437b098b1ab4d3243f548853edb614f8980745f320",
+          "member": "candidate.jsonl.audit.jsonl",
+          "offset": 151850752,
+          "bytes": 200345,
+          "sha256": "83ae349f47b91a5e1dc228cc7954ae31126192e126086d1e4fee3e025916a3b7"
+        }
+      }
+    }
+  ]
+}

@@ -1,3 +1,4 @@
+import { cuePreparationChoice } from './choice-motion-rationales.ts';
 import { geometricComponents, ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import type { NativeBox, NativeCommand, NativeExecution, NativeFamily, NativeObservation, NativePoint, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { navigationPrimitives, resolveNavigationPrimitives } from './navigation-primitives.ts';
@@ -123,6 +124,21 @@ function explainCueStep(local: State, step: Step, rows: NativeRows) {
     why: 'The piece is prepared, and access depends on which direction it moves after this command.',
     expected: 'Compare its new position with the matching region and record the displacement.',
   };
+}
+
+function cueChoice(local: State, step: Step, rows: NativeRows, evidence: readonly string[], from = local.receiver) {
+  const axis = local.scene.visible?.axis ?? 0, target = center(local.scene.goal)[axis];
+  return cuePreparationChoice({ variant: 'plain', kind: step.kind, work: null, visible: !!local.scene.visible,
+    remainingMarks: local.cues.filter(index => colorAt(rows, local.scene.cells[index]!.point) === local.scene.cells[index]!.initial).length,
+    requiredMarks: local.cues.length, learnedMotion: step.predicted !== undefined,
+    reaches: !!step.predicted && overlaps(step.predicted, step.target),
+    beforeDistance: from ? Math.abs(center(from)[axis] - target) : null,
+    afterDistance: step.predicted ? Math.abs(center(step.predicted)[axis] - target) : null,
+    pathLength: null, alternateLength: null, opened: 0, openingRefs: [],
+    oldSize: from ? width(from) : null, nextSize: step.predicted ? width(step.predicted) : null, size: null,
+    selectedSample: local.scene.visible?.examples ?? local.demonstrationRef, panelCell: step.cell ?? null,
+    pattern: local.cues, route: { from, target: step.target, predicted: step.predicted ?? null, measuredDisplacement: local.horizontal },
+    source: local.scene, nextUse: 'alignment' }, evidence);
 }
 
 const squaresInside = (parts: Part[], panel: Part) => parts.filter(p => p.rectangular && width(p.bbox) === height(p.bbox)
@@ -623,7 +639,19 @@ export function createSicReproduceCue(family = reproduceCueId, transferObservedC
     }[step.kind];
     return { status: 'proposed', kind: family, linked: route, linkedStep: step, needId: need.id, actions: [action],
       binding: { observation_ref: ref, level_epoch: epoch },
-      steps: [{ action, expected_after: expected?.box ?? null, ...(pointBinding ? { point_binding: pointBinding } : {}), resolutionExplanation }],
+      steps: [{ action, expected_after: expected?.box ?? null, ...(pointBinding ? { point_binding: pointBinding } : {}),
+        resolutionExplanation: { ...resolutionExplanation, choice: cuePreparationChoice({
+          variant: 'linked', kind: step.kind, work: work ?? null, visible: true,
+          remainingMarks: step.activation?.pending.length ?? route.activation?.pending.length ?? recipe?.cells.length ?? 0,
+          requiredMarks: recipe?.cells.length ?? 0, learnedMotion: !!step.expected, reaches: false,
+          beforeDistance: null, afterDistance: null, pathLength: step.path ? step.path.length - 1 : null,
+          alternateLength: step.alternative?.distance ?? null, opened: route.cleared.length,
+          openingRefs: Object.values(route.openingRefs ?? {}), oldSize: width(route.pose.box),
+          nextSize: work === 'resize' ? scene[route.size === 'large' ? 'small' : 'large'].side : expected ? width(expected.box) : null,
+          size: route.size, selectedSample: sample ?? recipe ?? null, panelCell: click ?? null,
+          pattern: recipe?.cells ?? null, route: { target, path: step.path ?? null, alternative: step.alternative ?? null },
+          source: { pose, trips: route.trips, cleared: route.cleared, recovery: route.recovery ?? null, supply: scene.supply ?? null },
+          nextUse: route.recovery ? 'refill' : route.size === 'small' || !route.trips ? 'transfer' : 'alignment' }, evidence) } }],
       sicSituationCard: { strategy: selected.id, need: 'Open the passages on the receiving platform', situation, mode, evidence,
         agenda: entries, triggerCard: card, panel: scene.panel, sampleCells: work ? scene.recipes[work].examples : [],
         actor: pose.box, target: click ?? (step.kind === 'aim' ? target.target
@@ -737,7 +765,19 @@ export function createSicReproduceCue(family = reproduceCueId, transferObservedC
     }[kind];
     return { status: 'proposed', kind: family, remote, aiming, needId: need.id, actions: [action],
       binding: { observation_ref: ref, level_epoch: epoch },
-      steps: [{ action, expected_after: expected.box, ...(pointBinding ? { point_binding: pointBinding } : {}), resolutionExplanation }],
+      steps: [{ action, expected_after: expected.box, ...(pointBinding ? { point_binding: pointBinding } : {}),
+        resolutionExplanation: { ...resolutionExplanation, choice: cuePreparationChoice({
+          variant: 'remote', kind, work: preparingSize ? 'resize' : 'launch', visible: true,
+          remainingMarks: (remote.adaptation?.active ?? remote.cells).filter(item => colorAt(rows, item.point) === item.initial).length,
+          requiredMarks: preparingSize ? remote.adaptation!.resizeRecipe.cells.length : requiredMarks,
+          learnedMotion: true, reaches: false, beforeDistance: null, afterDistance: null,
+          pathLength: alignment?.moves ?? null, alternateLength: null, opened: Number(remote.opened), openingRefs: [],
+          oldSize: width(pose.box), nextSize: width(expected.box), size: remote.adaptation?.resized ? 'small' : 'large',
+          selectedSample: sample ?? recipe ?? null, panelCell: cell ?? null,
+          pattern: preparingSize ? remote.adaptation!.resizeRecipe.cells : launchRecipe?.cells ?? remote.recipe,
+          route: { target: route.target, barrier: route.barrier, exit: route.exit, alignment: alignment ?? null },
+          source: { pose, expected, opened: remote.opened, resized: remote.adaptation?.resized ?? null,
+            replenished: remote.adaptation?.replenished ?? null }, nextUse: 'alignment' }, evidence) } }],
       sicSituationCard: { strategy: selected.id, need: 'Open the blocked passage and reach the exit', situation, mode, evidence,
         agenda: entries, triggerCard: card, panel: remote.panel,
         sampleCells: recipe?.examples ?? (remote.adaptation && !remote.adaptation.resized ? remote.adaptation.resizeRecipe.examples : remote.samples),
@@ -806,9 +846,9 @@ export function createSicReproduceCue(family = reproduceCueId, transferObservedC
         binding: { observation_ref: ref, level_epoch: observation.level_epoch }, actions,
         ...(actions.length > 1 ? { approach } : {}),
         steps: actions.length > 1 ? approach.map(leg => ({ action: leg.step.action, expected_after: leg.step.predicted,
-          resolutionExplanation: explainCueStep(local, leg.step, rows) }))
+          resolutionExplanation: { ...explainCueStep(local, leg.step, rows), choice: cueChoice(local, leg.step, rows, evidence, leg.from) } }))
           : [{ action, expected_after: step.predicted ?? null, ...(witness ? { point_binding: witness } : {}),
-            resolutionExplanation: explainCueStep(local, step, rows) }],
+            resolutionExplanation: { ...explainCueStep(local, step, rows), choice: cueChoice(local, step, rows, evidence) } }],
         sicSituationCard: { strategy: selected.id, need: 'Prepare the piece and reach its matching region', situation, evidence, agenda: entries, mode,
           triggerCard: card, panel: scene.panel, target: step.target, actor: local.receiver ?? scene.initialActor, exit: scene.goal,
           ...(scene.visible ? { sampleCells: scene.visible.examples } : { observedCues: local.cues.map(i => scene.cells[i]!.box) }),

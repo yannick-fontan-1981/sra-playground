@@ -1,0 +1,43 @@
+{
+  "schema": "sic.native-editorial-review-validation.v1",
+  "candidate": "G",
+  "sourceSha": "81e97572a31cb2b1592d21ab0f71e86de0d32066",
+  "sourceDirty": false,
+  "actions": 121,
+  "fields": 363,
+  "allRefusalsPreserved": true,
+  "counts": {
+    "reason": {
+      "composed_qualified": 89,
+      "prewritten": 32,
+      "absent": 0
+    },
+    "expectation": {
+      "composed_qualified": 102,
+      "prewritten": 19,
+      "absent": 0
+    },
+    "result": {
+      "composed_qualified": 113,
+      "prewritten": 8,
+      "absent": 0
+    }
+  },
+  "total": {
+    "composed_qualified": 304,
+    "prewritten": 59,
+    "absent": 0
+  },
+  "acceptedButNotAdmitted": [
+    "SPOR:2:23:reason",
+    "SPOR:5:70:reason",
+    "SPOR:5:83:reason"
+  ],
+  "sourceProofSha256": "523bf6ec08fde8b4212fea91f446752f13b6fd3b27b83c91799c2c7d09649cba",
+  "comparisonsSha256": "fa99bb390ae31fb8f64ea4070f7a8aa4504dfbe684f3d4fad7797c20122d5b5b",
+  "catalogueSha256": "0475255ebce6ac2e84a080687691aa19ce04c76da2ad292cb246bad7ee5d617f",
+  "registrySha256": "74f40e9307e67ff97ab5d4d017a4366f4382f979c2ea4348334e79d53acfca9c",
+  "nativeReplay": false,
+  "registryActivated": false,
+  "scope": "Existing clean native G receipt and363 exact field judgments; isolated admission projection only."
+}

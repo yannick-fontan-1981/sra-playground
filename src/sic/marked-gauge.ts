@@ -1,3 +1,4 @@
+import { gaugeChoice } from './choice-small-rationales.ts';
 import { geometricComponents, ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import type { NativeBox, NativeFamily, NativeProgramHandle, NativePoint, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
@@ -183,7 +184,7 @@ export function createSicVerifyGaugeEffect(family = verifyGaugeEffectId): Native
           const why = old
             ? `A previous press increased this gauge by ${old.delta} ${old.delta === 1 ? 'pixel' : 'pixels'}. It still needs ${gap} ${gap === 1 ? 'pixel' : 'pixels'} to reach the visible mark.`
             : `Two ${color} marks share the color of the unfinished gauge. ${order} The selected mark is at ${boardPixelLocation(...button.point)}.`;
-          return { action, point_binding: witness, expected_after: step.expected, resolutionExplanation: { why, expected,
+          return { action, point_binding: witness, expected_after: step.expected, resolutionExplanation: { why, expected, choice: gaugeChoice({ axis: gauge.axis, color: gauge.color, goal: gauge.goal, button: button.point, beforeLength: step.beforeLength, targetLength: cap(gauge), old, untested, alternatives: gauge.buttons.flatMap(candidate => { const value = previous(candidate); return value ? [value] : []; }) }, evidence),
             ...(old ? { primaryEvidence: old.evidence } : {
               boardFocus: [{ label: 'Mark being tested', box: button.box }, { label: 'Gauge of the same color', box: measured }],
               retainDecisionBoard: true,

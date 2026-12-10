@@ -1,0 +1,827 @@
+{
+  "schema": "sic.candidate-g-viewer-build-verification.v1",
+  "verifiedAtUtc": "2026-12-10T01:49:34+00:00",
+  "baseSha": "186c184b12b74e17f93778b26fa731a03ac41625",
+  "nativeSourceSha": "81e97572a31cb2b1592d21ab0f71e86de0d32066",
+  "admissionSourceSha": "6f7c4cda8648ab2e91ac9b6a4273764de80da0fc",
+  "workingTreeChangesAreIncluded": true,
+  "status": "passed: retained export exact, 79 targeted tests passed, final sequential typecheck and Vite build passed",
+  "scope": "Targeted exporter, types, admission/migration/summary tests and Vite packaging. This report does not attest browser navigation, screenshots, actual link opening or native continuity.",
+  "checks": [
+    {
+      "name": "retained-viewer-export",
+      "command": "node scripts/build-sic-g-review-viewer.mjs /tmp/sic-g-viewer-rebuild-b18420583d7f",
+      "exitCode": 0,
+      "retainedSummaryChecks": 314,
+      "exactFieldComparisons": 942,
+      "games": 3,
+      "levels": 18,
+      "exportedFilesEqualCurrentPublicFiles": {
+        "spor.json.gz": true,
+        "ft09.json.gz": true,
+        "manifest.json": true,
+        "esct.json.gz": true
+      },
+      "log": {
+        "path": "/tmp/sic-g-viewer-rebuild-b18420583d7f.log",
+        "sha256": "693382044b8f2e664e1071e2e062f42f832fa69e76ce8968d1f4a45174af0c33",
+        "bytes": 294
+      }
+    },
+    {
+      "name": "targeted-migration-admission-summary-tests",
+      "command": "node --test tests/sic-resolution-explanation-migration.test.ts tests/sic-choice-rationale-review.test.mjs tests/sic-explanation-editorial-review.test.mjs tests/sic-explanation-channels-audit.test.mjs tests/sic-resolution-summary.test.ts",
+      "exitCode": 0,
+      "tests": 79,
+      "pass": 79,
+      "fail": 0,
+      "skipped": 0,
+      "durationMs": 8081.778473,
+      "scopeLimit": "These tests exercise field admission, review compilation and summaries. They do not execute the DOM viewer. The subsequent review-link patch does not alter their imported modules.",
+      "log": {
+        "path": "/tmp/sic-g-viewer-targeted-tests-b18420583d7f.tap",
+        "sha256": "fe768f88345bed4ae4c4d2c2c0b2ffa9d4210d573c8bbc991297adac1b96fac0",
+        "bytes": 8049
+      }
+    },
+    {
+      "name": "initial-concurrent-typecheck",
+      "command": "npm run typecheck",
+      "exitCode": 137,
+      "status": "killed during concurrent tool workload; not a successful typecheck",
+      "log": {
+        "path": "/tmp/sic-g-viewer-typecheck-b18420583d7f.log",
+        "sha256": "4e328cd006613c8063b49f18577e879c3aa79404e337761b550a72f8a3569591",
+        "bytes": 207
+      }
+    },
+    {
+      "name": "sequential-typecheck",
+      "command": "npm run typecheck",
+      "exitCode": 0,
+      "status": "passed before the final immutable rating-link helper; see checked source fingerprints",
+      "sourceFiles": [
+        {
+          "path": "src/sic-g-review.ts",
+          "sha256": "5afe57eea37ecc3bb1d5ea432605141cdad345e31319d7555d17d15dea82c708",
+          "bytes": 18092
+        },
+        {
+          "path": "src/sic-g-review.css",
+          "sha256": "4e65d55039b74f79623c119a54f08b49126f0a47cabaa525ad7d552262e29a53",
+          "bytes": 5194
+        },
+        {
+          "path": "sic-g-review.html",
+          "sha256": "8831b5ce58d4ad409a171e973f39d5bd2c39d3e5dfc32794ee917f84d804e703",
+          "bytes": 709
+        },
+        {
+          "path": "scripts/build-sic-g-review-viewer.mjs",
+          "sha256": "37c9f1006116730685e1191b14ba46bc8cdf468dd2c3ecc7b6b377b9f3778c68",
+          "bytes": 11284
+        },
+        {
+          "path": "src/sic/panel.ts",
+          "sha256": "b771601bae78ef5fdb364e368ab877d7b35d10653f52565768cce00e12afb37d",
+          "bytes": 217338
+        },
+        {
+          "path": "vite.config.ts",
+          "sha256": "640ee6f4b1199cbc522ec7c396591d88b44e95e7d2ae75f4dd51ec1bd074d574",
+          "bytes": 928
+        },
+        {
+          "path": "tests/sic-choice-rationale-review.test.mjs",
+          "sha256": "c6b965bb3d56b80694c6898498470a23a5ddc8abee803f2465ca4442c1e9e5fc",
+          "bytes": 9963
+        },
+        {
+          "path": "src/sic/choice-rationale-reviewed.json",
+          "sha256": "beaba2061bcc3586578cad266d25e49c369c8dabe9071534f182099fe51b6305",
+          "bytes": 1905505
+        },
+        {
+          "path": "scripts/sic-choice-rationale-reviewed.json",
+          "sha256": "19c7084c8fa5dd62857879059e266aaa30f38bec3e5b631440c62e7b0f05dba7",
+          "bytes": 6314088
+        },
+        {
+          "path": "public/sic-g-review/manifest.json",
+          "sha256": "f12496c2dbfadceeee24e8771fa7b9e8897567d38993dbc38e1d46f0bc9a99f7",
+          "bytes": 1619
+        },
+        {
+          "path": "public/sic-g-review/ft09.json.gz",
+          "sha256": "036671c732105f862d1c7de356d556011c3000c5d41e57549428581b402c8e1f",
+          "bytes": 148940
+        },
+        {
+          "path": "public/sic-g-review/spor.json.gz",
+          "sha256": "ec167f19831b4bbdd60dd66b243340cf35b2f6ce30e1e9a243c0642d57414976",
+          "bytes": 301817
+        },
+        {
+          "path": "public/sic-g-review/esct.json.gz",
+          "sha256": "90c614bd1101e24b96061a945a02e1dacc234be396d9505b167e805f3940b313",
+          "bytes": 178424
+        }
+      ],
+      "log": {
+        "path": "/tmp/sic-g-viewer-typecheck-final-b18420583d7f.log",
+        "sha256": "fae6f2a6e6a58abce2d4697cfcc4af50796b7cc696ea816de0db1e68302d53f4",
+        "bytes": 200
+      }
+    },
+    {
+      "name": "initial-vite-build",
+      "command": "node node_modules/vite/bin/vite.js build --outDir /tmp/sic-g-viewer-dist-b18420583d7f --emptyOutDir",
+      "exitCode": 0,
+      "status": "passed; two later source patches froze review links, so the current bundle still needs rebuilding",
+      "durationSeconds": 9.98,
+      "log": {
+        "path": "/tmp/sic-g-viewer-vite-build-b18420583d7f.log",
+        "sha256": "127a1c53148f30c17595a89a33e2b9d1f400f456dafb2f4dfe74e93fab1550c9",
+        "bytes": 6536
+      }
+    },
+    {
+      "name": "heap-bounded-typecheck-1536",
+      "command": "node --max-old-space-size=1536 node_modules/typescript/bin/tsc --noEmit",
+      "exitCode": 134,
+      "status": "Node heap limit reached; no TypeScript diagnostic. Replaced by the successful 3072 MiB sequential pass.",
+      "log": {
+        "path": "/tmp/sic-g-viewer-typecheck-final-links-b18420583d7f.log",
+        "sha256": "b7f965f0aa951980edcb142e9a739dcdcc70c19626741205637a0931b75c2db8",
+        "bytes": 869
+      }
+    },
+    {
+      "name": "final-sequential-typecheck",
+      "command": "node --max-old-space-size=3072 node_modules/typescript/bin/tsc --noEmit",
+      "exitCode": 0,
+      "heapLimitMiB": 3072,
+      "status": "passed on all final source fingerprints, including immutable alignment and rating links",
+      "log": {
+        "path": "/tmp/sic-g-viewer-typecheck-final-3072-b18420583d7f.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "name": "final-sequential-vite-build",
+      "command": "node node_modules/vite/bin/vite.js build --outDir /tmp/sic-g-viewer-dist-b18420583d7f --emptyOutDir",
+      "exitCode": 0,
+      "durationSeconds": 3.19,
+      "status": "passed after final typecheck, with no simultaneous heavy check from this agent",
+      "outputDirectory": "/tmp/sic-g-viewer-dist-b18420583d7f",
+      "reviewEntryPresent": true,
+      "directReviewAssetsPresent": [
+        "/assets/sic-g-review-BLY3Xf_o.js",
+        "/assets/styles-CbOtjglu.js",
+        "/assets/panel-BrKTs_XO.js",
+        "/assets/styles-DykYxkSY.css",
+        "/assets/panel-CFp0-bfM.css",
+        "/assets/sic-g-review-CMpZHJ-q.css"
+      ],
+      "retainedArchivesEqualSourceBytes": true,
+      "log": {
+        "path": "/tmp/sic-g-viewer-vite-build-final-b18420583d7f.log",
+        "sha256": "fa541c476f3037f4b2f1900ba1b2e4cc2483d71557de0c9d0340fbddfb71dc41",
+        "bytes": 6485
+      }
+    }
+  ],
+  "currentSourceFiles": [
+    {
+      "path": "src/sic-g-review.ts",
+      "sha256": "5afe57eea37ecc3bb1d5ea432605141cdad345e31319d7555d17d15dea82c708",
+      "bytes": 18092,
+      "unchangedDuringFinalChecks": true
+    },
+    {
+      "path": "src/sic-g-review.css",
+      "sha256": "4e65d55039b74f79623c119a54f08b49126f0a47cabaa525ad7d552262e29a53",
+      "bytes": 5194,
+      "unchangedDuringFinalChecks": true
+    },
+    {
+      "path": "sic-g-review.html",
+      "sha256": "8831b5ce58d4ad409a171e973f39d5bd2c39d3e5dfc32794ee917f84d804e703",
+      "bytes": 709,
+      "unchangedDuringFinalChecks": true
+    },
+    {
+      "path": "scripts/build-sic-g-review-viewer.mjs",
+      "sha256": "37c9f1006116730685e1191b14ba46bc8cdf468dd2c3ecc7b6b377b9f3778c68",
+      "bytes": 11284,
+      "unchangedDuringFinalChecks": true
+    },
+    {
+      "path": "src/sic/panel.ts",
+      "sha256": "ecf6013587af2113dd6ae8f8693c3228dafbef479b1db3c3c685ebcd42acd874",
+      "bytes": 217670,
+      "unchangedDuringFinalChecks": true
+    },
+    {
+      "path": "vite.config.ts",
+      "sha256": "640ee6f4b1199cbc522ec7c396591d88b44e95e7d2ae75f4dd51ec1bd074d574",
+      "bytes": 928,
+      "unchangedDuringFinalChecks": true
+    },
+    {
+      "path": "tests/sic-choice-rationale-review.test.mjs",
+      "sha256": "c6b965bb3d56b80694c6898498470a23a5ddc8abee803f2465ca4442c1e9e5fc",
+      "bytes": 9963,
+      "unchangedDuringFinalChecks": true
+    },
+    {
+      "path": "src/sic/choice-rationale-reviewed.json",
+      "sha256": "beaba2061bcc3586578cad266d25e49c369c8dabe9071534f182099fe51b6305",
+      "bytes": 1905505,
+      "unchangedDuringFinalChecks": true
+    },
+    {
+      "path": "scripts/sic-choice-rationale-reviewed.json",
+      "sha256": "19c7084c8fa5dd62857879059e266aaa30f38bec3e5b631440c62e7b0f05dba7",
+      "bytes": 6314088,
+      "unchangedDuringFinalChecks": true
+    },
+    {
+      "path": "public/sic-g-review/manifest.json",
+      "sha256": "f12496c2dbfadceeee24e8771fa7b9e8897567d38993dbc38e1d46f0bc9a99f7",
+      "bytes": 1619,
+      "unchangedDuringFinalChecks": true
+    },
+    {
+      "path": "public/sic-g-review/ft09.json.gz",
+      "sha256": "036671c732105f862d1c7de356d556011c3000c5d41e57549428581b402c8e1f",
+      "bytes": 148940,
+      "unchangedDuringFinalChecks": true
+    },
+    {
+      "path": "public/sic-g-review/spor.json.gz",
+      "sha256": "ec167f19831b4bbdd60dd66b243340cf35b2f6ce30e1e9a243c0642d57414976",
+      "bytes": 301817,
+      "unchangedDuringFinalChecks": true
+    },
+    {
+      "path": "public/sic-g-review/esct.json.gz",
+      "sha256": "90c614bd1101e24b96061a945a02e1dacc234be396d9505b167e805f3940b313",
+      "bytes": 178424,
+      "unchangedDuringFinalChecks": true
+    }
+  ],
+  "filesChangedSinceSuccessfulTypecheck": [],
+  "sourceReview": {
+    "retainedSummaryPolicy": "Each action comes from the original native row.summary. The exporter checks captured choice, independent clauses and exact same-action legacy/composed texts before writing the payload. It preserves native images and evidence references.",
+    "rendererPolicy": "The retained page calls the common renderResolutionSummary with full chronological levels. It uses the common field admission and evidence-link mechanisms.",
+    "priorityExpectedFields": {
+      "actions": 12,
+      "fields": 36,
+      "composedQualified": 29,
+      "prewritten": 7,
+      "absent": 0
+    },
+    "navigationReview": "Game, global action and level mappings are retained. Level changes, native evidence jumps and focused action updates reuse the shared renderer; no new source-level navigation defect was identified. Actual UI behavior requires the parent browser verification.",
+    "reviewLinks": "Alignment and all rating-document links are pinned to the admission commit by the optional reviewRevision/reviewLink path. This final version passed typechecking and packaging.",
+    "remainingRequiredCorrections": []
+  },
+  "nextAction": "Parent can commit the source and these receipts, associate the resulting commit with these unchanged file fingerprints, and use the separate browser and native-continuity verdicts for delivery.",
+  "finalSourceSnapshot": {
+    "baseSha": "186c184b12b74e17f93778b26fa731a03ac41625",
+    "files": [
+      {
+        "path": "src/sic-g-review.ts",
+        "sha256": "5afe57eea37ecc3bb1d5ea432605141cdad345e31319d7555d17d15dea82c708",
+        "bytes": 18092
+      },
+      {
+        "path": "src/sic-g-review.css",
+        "sha256": "4e65d55039b74f79623c119a54f08b49126f0a47cabaa525ad7d552262e29a53",
+        "bytes": 5194
+      },
+      {
+        "path": "sic-g-review.html",
+        "sha256": "8831b5ce58d4ad409a171e973f39d5bd2c39d3e5dfc32794ee917f84d804e703",
+        "bytes": 709
+      },
+      {
+        "path": "scripts/build-sic-g-review-viewer.mjs",
+        "sha256": "37c9f1006116730685e1191b14ba46bc8cdf468dd2c3ecc7b6b377b9f3778c68",
+        "bytes": 11284
+      },
+      {
+        "path": "src/sic/panel.ts",
+        "sha256": "ecf6013587af2113dd6ae8f8693c3228dafbef479b1db3c3c685ebcd42acd874",
+        "bytes": 217670
+      },
+      {
+        "path": "vite.config.ts",
+        "sha256": "640ee6f4b1199cbc522ec7c396591d88b44e95e7d2ae75f4dd51ec1bd074d574",
+        "bytes": 928
+      },
+      {
+        "path": "tests/sic-choice-rationale-review.test.mjs",
+        "sha256": "c6b965bb3d56b80694c6898498470a23a5ddc8abee803f2465ca4442c1e9e5fc",
+        "bytes": 9963
+      },
+      {
+        "path": "src/sic/choice-rationale-reviewed.json",
+        "sha256": "beaba2061bcc3586578cad266d25e49c369c8dabe9071534f182099fe51b6305",
+        "bytes": 1905505
+      },
+      {
+        "path": "scripts/sic-choice-rationale-reviewed.json",
+        "sha256": "19c7084c8fa5dd62857879059e266aaa30f38bec3e5b631440c62e7b0f05dba7",
+        "bytes": 6314088
+      },
+      {
+        "path": "public/sic-g-review/manifest.json",
+        "sha256": "f12496c2dbfadceeee24e8771fa7b9e8897567d38993dbc38e1d46f0bc9a99f7",
+        "bytes": 1619
+      },
+      {
+        "path": "public/sic-g-review/ft09.json.gz",
+        "sha256": "036671c732105f862d1c7de356d556011c3000c5d41e57549428581b402c8e1f",
+        "bytes": 148940
+      },
+      {
+        "path": "public/sic-g-review/spor.json.gz",
+        "sha256": "ec167f19831b4bbdd60dd66b243340cf35b2f6ce30e1e9a243c0642d57414976",
+        "bytes": 301817
+      },
+      {
+        "path": "public/sic-g-review/esct.json.gz",
+        "sha256": "90c614bd1101e24b96061a945a02e1dacc234be396d9505b167e805f3940b313",
+        "bytes": 178424
+      }
+    ],
+    "capturedAtUtc": "2026-12-10T01:45:54+00:00"
+  },
+  "artifact": {
+    "directory": "/tmp/sic-g-viewer-dist-b18420583d7f",
+    "files": 89,
+    "bytes": 45032217,
+    "treeSha256": "b336e540925dddec5cf5041aaf315038bc97c488f476ddc44d4b5f47d8d2b81b",
+    "manifest": [
+      {
+        "path": "arc-agi-3.html",
+        "sha256": "64f11b2311819e32831102606054a7659834c4c9002ce6c3197e6724f65b6956",
+        "bytes": 15322
+      },
+      {
+        "path": "architecture/implementation.html",
+        "sha256": "10e8fef16e56281b2fa5f87f33d369d4614c4c1854d65c34baa155b4ff2e3442",
+        "bytes": 14812
+      },
+      {
+        "path": "architecture/memory.html",
+        "sha256": "966705c88c7b9479d980c5cd411a4cb0824bc7ce853050d230a7f49e81e6d9a1",
+        "bytes": 11032
+      },
+      {
+        "path": "architecture/principle-distillation.html",
+        "sha256": "5bef494983f0e77a0fcc004567e908032e2774b05bebfbe713dc8875e941640b",
+        "bytes": 20168
+      },
+      {
+        "path": "architecture/reasoning-tree.html",
+        "sha256": "0e4ece8839b0c1bff88ff5b5c38ad9474915eef41c054742f294361197ed827b",
+        "bytes": 22586
+      },
+      {
+        "path": "architecture/reasoning.html",
+        "sha256": "96329deb2c3d9f83847d7711e3c5b10994372808d81cf2e5d87211b4abf92b0c",
+        "bytes": 14404
+      },
+      {
+        "path": "architecture/representations.html",
+        "sha256": "01f052356d1bb8212f546536504a306ab92f9cb533d1145aafadc12ecdf19069",
+        "bytes": 13466
+      },
+      {
+        "path": "architecture/symbolic-choice.html",
+        "sha256": "0374bf80420ed9b7b3b49384cff6934ef486ae724b0b5e35e588b67b488c37c4",
+        "bytes": 19546
+      },
+      {
+        "path": "architecture.html",
+        "sha256": "73096183f11656be0be5e59d75a860e65fe272e5c67164e0774e50c9e6c42603",
+        "bytes": 18138
+      },
+      {
+        "path": "assets/bundle-DhSwXDTY.json",
+        "sha256": "809bb77585831cb8a43a6e91c2a2e18eec84e8c3a5a772fddb82596823b1cd3a",
+        "bytes": 422274
+      },
+      {
+        "path": "assets/common_frontier_policy.drm-Dl1WBFy2.json",
+        "sha256": "a6f6fe587dfe5e6d65b19d44b45120bd807d4bfaa80117821999d5bfd4b8d91f",
+        "bytes": 48531
+      },
+      {
+        "path": "assets/gallery-CWQ-8Wez.css",
+        "sha256": "b895b1668993f2644acac5b0a9c50f8eab5c5fe68019b48e46e5b31b5b4230a1",
+        "bytes": 6217
+      },
+      {
+        "path": "assets/gallery-Cz4A72l1.js",
+        "sha256": "a33ea5c6a28b4b5ba6a6420e47cb5e4a3f6ab5073065a3e2fedcc0cb8952f05f",
+        "bytes": 1030
+      },
+      {
+        "path": "assets/game-worker-DD2Pkk4V.js",
+        "sha256": "0ed0a2c724ae25cb9c2821a67fc48048fefce6222440f2d4808d174c72b7618c",
+        "bytes": 677594
+      },
+      {
+        "path": "assets/index-jsZb2Azm.js",
+        "sha256": "de0ece507d0a193f3cbab00c22822d0b08bddf202d029fa1cb98bfe01161c006",
+        "bytes": 761279
+      },
+      {
+        "path": "assets/lab-worker-kpp7HtEr.js",
+        "sha256": "b7a743124900cec416ddf3bce84421319763c25998180a79ab83da5cfbc40be0",
+        "bytes": 55227
+      },
+      {
+        "path": "assets/panel-BrKTs_XO.js",
+        "sha256": "592971a39e9d55cf393dcc29eba13f10feac5829df3a9771d997fbdc5d5238c5",
+        "bytes": 5110667
+      },
+      {
+        "path": "assets/panel-CFp0-bfM.css",
+        "sha256": "0f1c852b1ea757e2c3541aa1353d1f27256b47e604f0d15eb8065256df8ec403",
+        "bytes": 17454
+      },
+      {
+        "path": "assets/reading-CAav0qiP.js",
+        "sha256": "3464547fb795b301e5bfde23f37b6383ca3626a23f944c43c4b9497a30142ded",
+        "bytes": 1474
+      },
+      {
+        "path": "assets/reading-n65TbKcd.css",
+        "sha256": "5bf2cc9ce52413a59ce96a866a7c665448f902091a00bed040aedfb124e04eb8",
+        "bytes": 27282
+      },
+      {
+        "path": "assets/reasoning-lab-CsA8aTU7.css",
+        "sha256": "f0684f34208051cd0c3b826c3c8383a5c84b1c5a093e4c3f466edb1f1928dc7d",
+        "bytes": 9117
+      },
+      {
+        "path": "assets/reasoning-lab-Hx9N8Mvr.js",
+        "sha256": "9ec7b4b79957cac8ffcfc58d7bd6e399b9afd25d641b0c08c4f9b8f67fe0f123",
+        "bytes": 12725
+      },
+      {
+        "path": "assets/sic-g-review-BLY3Xf_o.js",
+        "sha256": "1e3c78ef9c7c97b24efe952f84ef1fe76f5646783364854b6dc19dfe100545bf",
+        "bytes": 11009
+      },
+      {
+        "path": "assets/sic-g-review-CMpZHJ-q.css",
+        "sha256": "4d5f160da5094d510ea62f4f00cd2d1748bcdb1e82a91c4add2b6c492f7647e9",
+        "bytes": 5095
+      },
+      {
+        "path": "assets/site-header-DxfyfrXE.js",
+        "sha256": "0e3a96c43955545a8cc3071b15b8aab942b6847df1b775c7e9c5899acdcba405",
+        "bytes": 44245
+      },
+      {
+        "path": "assets/strategy-g4UuL-Tb.drm",
+        "sha256": "6e8aee941d56511273be79222b03c88d092cdc3ca1c295c91509b9cc93b15f44",
+        "bytes": 46966
+      },
+      {
+        "path": "assets/styles-CbOtjglu.js",
+        "sha256": "785597bca2e7dd97a652a20a197c077079e635a5663433448e0e1d9fd8c98a64",
+        "bytes": 698
+      },
+      {
+        "path": "assets/styles-DykYxkSY.css",
+        "sha256": "fe7b9ebb116c9d51b2bbafdfc63e698e24e2c840de90d52355448be0a65eee77",
+        "bytes": 50508
+      },
+      {
+        "path": "assets/symbolic-reasoning-B6Ok6uOW.js",
+        "sha256": "784f407833433fef9fedeaeef1d8dc2354c65dfeb19f75244e287afaa4352c26",
+        "bytes": 4022
+      },
+      {
+        "path": "assets/symbolic-reasoning-ClXzdkf8.css",
+        "sha256": "8c2587aa54ade772063cf2ab6245e153587cd264c0fc07ca2a4918505a72eb45",
+        "bytes": 3419
+      },
+      {
+        "path": "assets/v6-agent-worker-CCWIphHM.js",
+        "sha256": "730c9a93078d088266a4ed8ee1329b9f39550f943426bd14a811a23154947080",
+        "bytes": 11774205
+      },
+      {
+        "path": "contact.html",
+        "sha256": "51c807cbd714497a858fe3412f306e56c582c71204f20924243e58df85815d00",
+        "bytes": 7021
+      },
+      {
+        "path": "essais/paire-01/atelier.mjs",
+        "sha256": "2ea8c0289ffc76cbefcb64495f4b163d1526edde3b789b5792c64064deb21c26",
+        "bytes": 2806
+      },
+      {
+        "path": "essais/paire-01/index.html",
+        "sha256": "9e80969f9e684c16a176f559713a3b55165063fde696e28a4324c7252ee5615f",
+        "bytes": 1733
+      },
+      {
+        "path": "essais/paire-01/jeu.mjs",
+        "sha256": "0ff955212320f707535d6361a9109ac5c27604d9de90ac798d39f4eae7354dfc",
+        "bytes": 7782
+      },
+      {
+        "path": "essais/paire-01/style.css",
+        "sha256": "17eafade583853f9060f13849864333420cdd9a9cf729db5d183f12b4049b59a",
+        "bytes": 6724
+      },
+      {
+        "path": "favicon.svg",
+        "sha256": "6af0232ec54b0f68a8bb4d3f76520ac6bb3bb4deb1080297e4ec97cb962a4c98",
+        "bytes": 704
+      },
+      {
+        "path": "gallery/custom.png",
+        "sha256": "55c26c2e0c1ba517d25bd71e3d7e2b10eb63fb3a305f4bcdea3aacf20ba7ce36",
+        "bytes": 40443
+      },
+      {
+        "path": "gallery/custom_2.png",
+        "sha256": "761462d1686d3080ff4814d41bf6e6f00471a2a6bcd041717d4193182d96a16e",
+        "bytes": 43309
+      },
+      {
+        "path": "gallery/custom_3.png",
+        "sha256": "33905823143e957237e4d01d43f63ad79fc4b9a141802dd85bd29869ff372682",
+        "bytes": 51441
+      },
+      {
+        "path": "gallery/custom_4.png",
+        "sha256": "8caa6eefd47db5249b69816ff95235e35ef2ed0c5b0b1f436cf0eab7403d12b1",
+        "bytes": 60982
+      },
+      {
+        "path": "gallery/official.png",
+        "sha256": "01136766dd4d43e0c500b486ec2a984db37d757d8e543de4fe321ce3ed41a294",
+        "bytes": 51788
+      },
+      {
+        "path": "gallery.html",
+        "sha256": "81d8002e27250cfbfb3e2096f90d2ea5d3c2119cbb27210e8d8ac590ce91e33c",
+        "bytes": 187931
+      },
+      {
+        "path": "game-mosaic.png",
+        "sha256": "4d7ffcee792622cb066f5e1f9f713010487614a84ead6f82d91907e4c7be86c4",
+        "bytes": 9619
+      },
+      {
+        "path": "index.html",
+        "sha256": "f260567a1cb60f3bd93a5dca5e341b7e28c912cbdd8c530cd15dd4103bddb5a2",
+        "bytes": 1124
+      },
+      {
+        "path": "licenses/pyodide-MPL-2.0.txt",
+        "sha256": "393eaf2b92b3d49bea139e39b6fd205b6e99c499999986aec5554586a830dfdd",
+        "bytes": 16726
+      },
+      {
+        "path": "motivation.html",
+        "sha256": "8dac0c65c895cc7955ea301b76a7d8fb1eae5d881efe35aa520d7c9f2dfa655d",
+        "bytes": 40984
+      },
+      {
+        "path": "provenance.json",
+        "sha256": "11c49ed27cf58c54eda091082b2c449ff83bcfb6973c6cbfe477bda740a3f422",
+        "bytes": 658
+      },
+      {
+        "path": "python/custom-games.zip",
+        "sha256": "44d108fe4feed3ce0c9587e90f071876b13730af8136cd54cbfa5c1562d87822",
+        "bytes": 899593
+      },
+      {
+        "path": "python/custom-manifest.json",
+        "sha256": "24186565f3f17f923df00465ea4a842d6058b13eab5f9109c6b6576617dd6324",
+        "bytes": 178907
+      },
+      {
+        "path": "python/custom_level_navigation.py",
+        "sha256": "8cc1716619aff08915135ebfa093fc305b211e28fabdff2c027d994d84f82c9b",
+        "bytes": 7900
+      },
+      {
+        "path": "python/game_bridge.py",
+        "sha256": "cc9df3ea6eae0057898fa01fd949322c6af0b481030f4c271b9a719f0a07983e",
+        "bytes": 13121
+      },
+      {
+        "path": "python/official-games.zip",
+        "sha256": "90b5aeaee21ec11285799287445b33d3c19f4ea4894a8a60964117f7757f59ed",
+        "bytes": 304996
+      },
+      {
+        "path": "python/official_adapter.py",
+        "sha256": "efead273b89ffe8cf595e41b9f4b25a6106e6cb6e5a7d1013ebc887cfc646837",
+        "bytes": 9574
+      },
+      {
+        "path": "reasoning-lab.html",
+        "sha256": "ab4748ac41096b812342fa8b535a3a8ba35720695247b6bdbf195cfba9decc01",
+        "bytes": 1049
+      },
+      {
+        "path": "sic-explainability-progress.json",
+        "sha256": "930355c36d3eedcda8e404c7133f4fdd983c1dfd0cac05912e43f4d3760ef72e",
+        "bytes": 2090005
+      },
+      {
+        "path": "sic-explainability-ratings-summary.json",
+        "sha256": "d769c66d3707259298d289e19da78f10132539b13f4e58f74b317987378045cd",
+        "bytes": 318508
+      },
+      {
+        "path": "sic-explainability-ratings.json",
+        "sha256": "57a388f946095595c3dc63e737ba8610981934fc95141dabb9832842f05045b0",
+        "bytes": 1540273
+      },
+      {
+        "path": "sic-g-review/esct.json.gz",
+        "sha256": "90c614bd1101e24b96061a945a02e1dacc234be396d9505b167e805f3940b313",
+        "bytes": 178424
+      },
+      {
+        "path": "sic-g-review/ft09.json.gz",
+        "sha256": "036671c732105f862d1c7de356d556011c3000c5d41e57549428581b402c8e1f",
+        "bytes": 148940
+      },
+      {
+        "path": "sic-g-review/manifest.json",
+        "sha256": "f12496c2dbfadceeee24e8771fa7b9e8897567d38993dbc38e1d46f0bc9a99f7",
+        "bytes": 1619
+      },
+      {
+        "path": "sic-g-review/spor.json.gz",
+        "sha256": "ec167f19831b4bbdd60dd66b243340cf35b2f6ce30e1e9a243c0642d57414976",
+        "bytes": 301817
+      },
+      {
+        "path": "sic-g-review.html",
+        "sha256": "95ce4f27e74c4c0df2173dfd06b5b5f2c3738baf9e86e0b602990e9db0e8206a",
+        "bytes": 1116
+      },
+      {
+        "path": "symbolic-reasoning.html",
+        "sha256": "7b756d1d1c63599d9921cb6c170844b960e4952801fb524a40466e0863a977e6",
+        "bytes": 32188
+      },
+      {
+        "path": "vendor/pyodide/annotated_types-0.7.0-py3-none-any.whl",
+        "sha256": "6541523b4b16c1953d2fc9b82fb86c540eea9f78fca329ab371ed13a8b0faa51",
+        "bytes": 11963
+      },
+      {
+        "path": "vendor/pyodide/numpy-2.4.6-cp314-cp314-pyemscripten_2026_0_wasm32.whl",
+        "sha256": "a292c1f5d7d8a2208cd5e94fc467604c131cabcd2fc14fed6eefde121e7fabdf",
+        "bytes": 2960568
+      },
+      {
+        "path": "vendor/pyodide/package.json",
+        "sha256": "40ca48e43ce4ddc68412d5b7a7ca9e2477cd4f0e672277ae468ac2245717079b",
+        "bytes": 2999
+      },
+      {
+        "path": "vendor/pyodide/pydantic-2.12.5-py3-none-any.whl",
+        "sha256": "04854875001e07a8a74d87b7c80296cba168773d8c9804e232d695f82484d7d7",
+        "bytes": 463578
+      },
+      {
+        "path": "vendor/pyodide/pydantic_core-2.41.5-cp314-cp314-pyemscripten_2026_0_wasm32.whl",
+        "sha256": "54703fa42a0d4d574283cfb8f08050ba7820c9a42b0a21bc1286407d9a9e54da",
+        "bytes": 1310164
+      },
+      {
+        "path": "vendor/pyodide/pyodide-lock.json",
+        "sha256": "5dc2fc119108bc148c7457dc86e7675b5c87e1cafd420b9c34c1eaef7b36c010",
+        "bytes": 119077
+      },
+      {
+        "path": "vendor/pyodide/pyodide.asm.mjs",
+        "sha256": "f7cdc8ece80678ceb712f8e65ebe6d3a83203a180c399865f49612a051693635",
+        "bytes": 1250344
+      },
+      {
+        "path": "vendor/pyodide/pyodide.asm.wasm",
+        "sha256": "cc36e3cab04fdfc9a63ff13eb52eae2b911bf46c025cc7b281f394bd3de1d5e6",
+        "bytes": 9598218
+      },
+      {
+        "path": "vendor/pyodide/pyodide.mjs",
+        "sha256": "6f1d60f7bf529beb300f0f47983c921d3982363640ba20af0e38efdddbc66109",
+        "bytes": 17931
+      },
+      {
+        "path": "vendor/pyodide/python_stdlib.zip",
+        "sha256": "fa1957e5777068fc4f7437f96d860ae2fbe9c19732ba06c84e004ec16dd7dd7a",
+        "bytes": 2545637
+      },
+      {
+        "path": "vendor/pyodide/typing_extensions-4.15.0-py3-none-any.whl",
+        "sha256": "4fec68770a05408e668a4fa53d6bf4f0f684b9dacf820c7c5d6e97d3ad225e29",
+        "bytes": 44613
+      },
+      {
+        "path": "vendor/pyodide/typing_inspection-0.4.2-py3-none-any.whl",
+        "sha256": "deb989630985f7a7296b90357a947a804a7612cecbb6439d6e71128e01f61051",
+        "bytes": 14610
+      },
+      {
+        "path": "videos/01-understandable-intelligence.html",
+        "sha256": "9cf949128dc70c9ebd9f35fa48dcfad0b90af2858ddeb9f555f8ce6ad30f5b3b",
+        "bytes": 13056
+      },
+      {
+        "path": "videos/02-principle-distillation.html",
+        "sha256": "3b7a92fb484a8e64bf48324a12856fc9b201a23b7cb31e588a3fd3888163eb25",
+        "bytes": 12312
+      },
+      {
+        "path": "videos/03-operational-consciousness.html",
+        "sha256": "8596222e306020f434d9dafdadacbcb85f4d9dc81d0c0cb672554c7a8bdfe674",
+        "bytes": 12948
+      },
+      {
+        "path": "videos/04-verbalizing-reasoning.html",
+        "sha256": "89bf51026a07a2697a185ba43ecfe9b1fc60b57d06b44919cbcd590752837510",
+        "bytes": 11134
+      },
+      {
+        "path": "videos/05-alignment.html",
+        "sha256": "dc72d77d22d4d2a3324b8fe507a7ec8f9560444f854f14e9eabeb49d123e71c7",
+        "bytes": 12703
+      },
+      {
+        "path": "videos/06-primitives-of-reasoning.html",
+        "sha256": "477634f45085aa75c99d5c267e4b6c9e049b0989808a76bed4df510996dade9d",
+        "bytes": 14664
+      },
+      {
+        "path": "videos/episode-01.jpg",
+        "sha256": "cfd8654db761b2043c1a4b746b50113c7ed3c81c9e42fdf531836e41f8fb2453",
+        "bytes": 91838
+      },
+      {
+        "path": "videos/episode-02.jpg",
+        "sha256": "86eb8b4727825b22bcd634433fee5f2f58d0ca98874d40f00b828097cb2724ea",
+        "bytes": 135572
+      },
+      {
+        "path": "videos/episode-03.jpg",
+        "sha256": "c93bba8a9c5706a1972fef3748d5f73c3949cf8c3a47ac921e3b82f60c19cf4d",
+        "bytes": 136431
+      },
+      {
+        "path": "videos/episode-04.jpg",
+        "sha256": "2be40bbc9cce439d7133419ac588d45a6dfb1305354d60eb2a76aa1629da20a4",
+        "bytes": 121426
+      },
+      {
+        "path": "videos/episode-05.jpg",
+        "sha256": "7e5536baa75c8c7d7d9f8faf0ef31ac9f9efa23efebf4de68c1c2ae5b5310935",
+        "bytes": 175688
+      },
+      {
+        "path": "videos/episode-06.jpg",
+        "sha256": "e59350247899c1e62d7dfdb246788a0754d9600d3ce682597ad262818b8c92c1",
+        "bytes": 145762
+      },
+      {
+        "path": "videos.html",
+        "sha256": "2c9113b87e13cfcded1058a6b23d7e6c83d80ad8a543c4cfe8e35814ab1163c0",
+        "bytes": 8664
+      }
+    ]
+  },
+  "unchangedScoreProvenance": {
+    "path": "public/sic-explainability-progress.json",
+    "sha256": "930355c36d3eedcda8e404c7133f4fdd983c1dfd0cac05912e43f4d3760ef72e",
+    "matchesAdmissionCommitBytes": true,
+    "nativeSourceSha": "81e97572a31cb2b1592d21ab0f71e86de0d32066",
+    "scores": {
+      "FT09": 4.5,
+      "SPOR": 3.9,
+      "ESCT": 3.4
+    },
+    "scope": "Complete local native readings L1-L6: 75, 121 and 118 actions respectively."
+  }
+}

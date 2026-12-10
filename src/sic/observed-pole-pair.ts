@@ -1,3 +1,4 @@
+import { polePairRationale, coupledNetworkRationale, type CoupledNetworkFacts } from './choice-structure-rationales.ts';
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import type { NativeBoardFocus, NativeBox, NativeCommand, NativeExecution, NativeFamily, NativeObservation, NativePoint, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
@@ -24,7 +25,7 @@ type Layout = { grid: Grid; poles: number[]; goal: NativePoint; goalMark: string
 type Training = { epoch: number; layout: Layout | null; turns: Record<string, number>; apart: string | null; idle: string | null };
 type Witness = { epoch: number; poles: number[]; goalMark: string; turns: Record<string, number>; refs: string[]; rotationOnly?: true };
 type Local = { epoch: number; layout: Layout; driver: NativePoint; partner: NativePoint; input: string;
-  expected: [NativePoint, NativePoint]; stage: 0 | 1 | 2; stopped: boolean };
+  expected: [NativePoint, NativePoint]; stage: 0 | 1 | 2; stopped: boolean; returnRef?: string };
 type PairProposal = NativeProposal & { local: Local; was: Piece[]; needId: string };
 type Network = { epoch: number; layout: Layout; refs: string[]; rejected: string[];
   continuation?: { arrangement: string; steps: Step[] } };
@@ -295,6 +296,7 @@ async function proposeCoupledNetwork(
   const direct = pending.length ? null : findCoupledStep(pieces, network, turns, remaining, until(160));
   let step: Step | null = pending[0] ?? direct?.step ?? null;
   let follow = pending.slice(1);
+  let routeBasis: CoupledNetworkFacts['basis'] = pending.length ? 'continuation' : direct ? 'direct' : 'measurement';
   let routeReason = pending.length ? 'Continue the projected route because the visible arrangement matches its last check.'
     : direct ? `SIC searches routes made of selections and measured turns. The first route it found to the marked cell at ${cell(layout.goal)} uses ${direct.length} ${direct.length === 1 ? 'command' : 'commands'}.`
       : 'The search has yet to find a route with the measured turns. Try a control whose turn direction is still unknown.';
@@ -312,6 +314,7 @@ async function proposeCoupledNetwork(
         return steps;
       });
       step = path?.[0] ?? null;
+      routeBasis = 'approach';
       follow = path?.slice(1) ?? [];
       routeReason = 'The search prioritizes approaches by how far pieces must move and turn to form a pair that can reach the marked cell. This command starts that preparation.';
     }
@@ -330,6 +333,8 @@ async function proposeCoupledNetwork(
     reason: `A route starting here had yet to reach the mark when SIC found the route in ${direct.length} ${direct.length === 1 ? 'command' : 'commands'}. ${coupledPositionChange(pieces, candidate.expected, layout.goal)}`,
   }));
   const explanation = {
+    choice: coupledNetworkRationale({ basis: routeBasis, selecting, probe: !!step.probe, focus, length: direct?.length,
+      alternatives: direct?.otherFirstSteps.length ?? 0, remaining, pieces, expected, turns, projections: step.probe }, evidence),
     why: `${routeReason} ${selecting ? `Select the piece at ${cell(focus)} so its marked faces can be turned.`
       : step.probe ? `Compare the possible quarter-turns of the piece at ${cell(focus)} and the position each predicts.`
         : `Turn the marked faces of the selected piece at ${cell(focus)}. Its new orientation changes which other pieces it can move with.`}`,
@@ -438,7 +443,8 @@ export function createSicObservedPolePair(): NativeFamily<Proposal> {
       return { status: 'proposed', kind: observedPolePairId, actions, local: state, was, needId: need.id,
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         steps: [{ action, ...(binding ? { point_binding: binding } : {}), expected_after: stage === 2 ? state.expected : null,
-          resolutionExplanation: pairExplanation(state, evidence) }],
+          resolutionExplanation: { ...pairExplanation(state, evidence), choice: polePairRationale({ stage, driver: state.driver, partner: state.partner,
+            goal: layout.goal, expected: state.expected, turn: memory.turns[state.input]!, priorRef: state.returnRef, pieces: was }, [...new Set([...evidence, ...(state.returnRef ? [state.returnRef] : [])])]) } }],
         sicSituationCard: { strategy, mode: 'solving', need: 'Settle one piece on the marked destination', situation: label, evidence, agenda: [],
           selected: region, partner: box(layout.grid, state.partner), destination: box(layout.grid, layout.goal) },
         question: { reason: label, hypothesis_refs: evidence }, route_refs: evidence,
@@ -510,7 +516,7 @@ export function createSicObservedPolePair(): NativeFamily<Proposal> {
           ...(trial ? { resolutionAnimation: { ...trial, comparison: 'tracked_sites' as const, focus } } : {}) };
       }
       const changed = confirmPairReturn(proposal, second, witness.turns), previous = proposal.local;
-      local = { ...previous, stage: previous.stage === 0 ? 1 : 2, stopped: !changed || previous.stage === 2 };
+      local = { ...previous, stage: previous.stage === 0 ? 1 : 2, stopped: !changed || previous.stage === 2, ...(changed ? { returnRef: after.observation_ref } : {}) };
       return { events: [], ...completion };
     },
     state: () => ({ training, witness, local, network }),

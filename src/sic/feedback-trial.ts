@@ -7,6 +7,7 @@ import { chooseFromFeedback, feedbackChoiceFacts, feedbackChoiceModule } from '.
 import { sicNeedId } from './need-identity.ts';
 import { observedMechanicsGroup } from './strategy-agenda.ts';
 import { observedPressureRecoveryGroup } from './public-input-exploration.ts';
+import { feedbackChoiceRationale } from './choice-family-rationales.ts';
 
 export const feedbackTrialId = 'sic_feedback_trial';
 export const verifyOrderedFeedbackId = 'sic_verify_ordered_feedback';
@@ -25,7 +26,7 @@ type State = { layout: FeedbackLayout; active: FeedbackSlotRow | null; repeatabl
 type EntryEvidence = { completed: number; size: FeedbackLayout['size']; pitch: number; rowOffsets: number[];
   activeOffset: number; submit: string; proof: string[] };
 type Choice = { action: NativeCommand; value: number | null; prefix: number[]; candidates: number | null; trial: number[] | null;
-  evaluatedTrials?: number; plan?: TrialPlan };
+  evaluatedTrials?: number; plan?: TrialPlan; continuedPlan?: true };
 type Proposal = NativeProposal & { local: State; choice: Choice; palette: [number, number][]; needId: string };
 const equal = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
 
@@ -105,7 +106,7 @@ export function createSicVerifyOrderedFeedback(): NativeFamily<Proposal> {
           && plan.values.length === layout.count && layout.count - prefix.length + 1 <= remaining
           && plan.values.slice(prefix.length).every(value => palette.some(([, color]) => color === value))) {
           choice = entry(plan.values[prefix.length]!, plan.candidates, plan.values);
-          if (choice) choice.plan = plan;
+          if (choice) { choice.plan = plan; choice.continuedPlan = true; }
         } else {
           const ordered = layout.alphabet.map((_, index) => index);
           const history = local.history.map(row => ({ ...row, values: row.values.map(indexOf) }));
@@ -154,9 +155,16 @@ export function createSicVerifyOrderedFeedback(): NativeFamily<Proposal> {
       const expected = submitting ? 'The game accepts the submitted sequence or returns positional marks for the next comparison.'
         : local.active ? `The tile appears in slot ${choice.prefix.length + 1}, with previously entered tiles preserved.`
           : 'Look for a tile appearing in one of the visible entry rows.';
+      const rationale = feedbackChoiceRationale({
+        command: choice.action.action_ref, value: choice.value, slots: layout.count, prefix: choice.prefix,
+        candidates: choice.candidates, active: !!local.active, knownSubmission,
+        worstResidual: choice.plan?.worstResidual, evaluatedTrials: choice.evaluatedTrials,
+        continuedPlan: choice.continuedPlan, trial: choice.trial, revealed: choice.plan?.revealed,
+        feedbackRows: local.history,
+      }, evidence);
       return { status: 'proposed', kind: verifyOrderedFeedbackId, actions, local, choice, palette, needId: need.id,
         steps: [{ action: choice.action, expected_after: null, ...(binding ? { point_binding: binding } : {}),
-          resolutionExplanation: { why, expected, evidence } }],
+          resolutionExplanation: { why, expected, evidence, ...(rationale ? { choice: rationale } : {}) } }],
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
           instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true,

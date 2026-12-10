@@ -1,0 +1,145 @@
+{
+  "schema": "sic.explainability-quality-review.v1",
+  "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+  "reviewer": "/root/ft09_clarity",
+  "reviewDate": "2026-12-09",
+  "reviewMethod": "Separate reading of all 225 exact native Why/Check/Observed fields, actual legacy wording, captured facts, chronological evidence and acquired returns; visual board checks on the discovered omissions. The source remained frozen at 4f9d2632. Native source agreement verifies provenance and does not supply the editorial judgments.",
+  "noteQualityScope": "Qualité des textes candidats F de FT09 sur un rejeu natif local propre : 75 actions, six niveaux, 225 champs relus. Cette note ne qualifie ni tous les jeux, ni les branches non exécutées, ni le nombre de phrases admises.",
+  "progressNote": "FT09 F relu intégralement sur le natif 4f9d2632 : 75 actions, 225 champs, six niveaux. Sept Why restent retenus (48, 60, 65, 67, 73, 74 et 75), tandis que Check et Observed ont chacun 75 avis favorables indépendants. La note 4,4/5, la couverture 39/39 et les compteurs d’admission après revue restent séparés du reçu natif figé avant qualification.",
+  "games": {
+    "FT09": {
+      "sampleSha256": "d4b2fd943cff1b18580d2a1414b732ccc880d6f8918966c24a5241c1a0b7957d",
+      "reviewExtent": "complete",
+      "reviewedSamples": [
+        "FT09:L1:action:1",
+        "FT09:L1:action:2",
+        "FT09:L1:action:3",
+        "FT09:L1:action:4",
+        "FT09:L2:action:5",
+        "FT09:L2:action:6",
+        "FT09:L2:action:7",
+        "FT09:L2:action:8",
+        "FT09:L2:action:9",
+        "FT09:L2:action:10",
+        "FT09:L2:action:11",
+        "FT09:L3:action:12",
+        "FT09:L3:action:13",
+        "FT09:L3:action:14",
+        "FT09:L3:action:15",
+        "FT09:L3:action:16",
+        "FT09:L3:action:17",
+        "FT09:L3:action:18",
+        "FT09:L3:action:19",
+        "FT09:L3:action:20",
+        "FT09:L3:action:21",
+        "FT09:L3:action:22",
+        "FT09:L3:action:23",
+        "FT09:L3:action:24",
+        "FT09:L3:action:25",
+        "FT09:L4:action:26",
+        "FT09:L4:action:27",
+        "FT09:L4:action:28",
+        "FT09:L4:action:29",
+        "FT09:L4:action:30",
+        "FT09:L4:action:31",
+        "FT09:L4:action:32",
+        "FT09:L4:action:33",
+        "FT09:L4:action:34",
+        "FT09:L4:action:35",
+        "FT09:L4:action:36",
+        "FT09:L4:action:37",
+        "FT09:L4:action:38",
+        "FT09:L4:action:39",
+        "FT09:L4:action:40",
+        "FT09:L4:action:41",
+        "FT09:L5:action:42",
+        "FT09:L5:action:43",
+        "FT09:L5:action:44",
+        "FT09:L5:action:45",
+        "FT09:L5:action:46",
+        "FT09:L5:action:47",
+        "FT09:L5:action:48",
+        "FT09:L5:action:49",
+        "FT09:L5:action:50",
+        "FT09:L5:action:51",
+        "FT09:L5:action:52",
+        "FT09:L5:action:53",
+        "FT09:L5:action:54",
+        "FT09:L5:action:55",
+        "FT09:L5:action:56",
+        "FT09:L5:action:57",
+        "FT09:L5:action:58",
+        "FT09:L5:action:59",
+        "FT09:L5:action:60",
+        "FT09:L5:action:61",
+        "FT09:L5:action:62",
+        "FT09:L6:action:63",
+        "FT09:L6:action:64",
+        "FT09:L6:action:65",
+        "FT09:L6:action:66",
+        "FT09:L6:action:67",
+        "FT09:L6:action:68",
+        "FT09:L6:action:69",
+        "FT09:L6:action:70",
+        "FT09:L6:action:71",
+        "FT09:L6:action:72",
+        "FT09:L6:action:73",
+        "FT09:L6:action:74",
+        "FT09:L6:action:75"
+      ],
+      "dimensions": {
+        "clarity": {
+          "score": 4,
+          "reason": "Les 225 champs ont été relus. La première explication du plan est conservée puis les continuations nomment le nouveau motif, la cible et le retour utile : 63 passe à 181 mots et 64 à 97 mots. Les priorités et contraintes distinctes de 5/12/13/26/27/28/29 sont explicites. Il reste trois raisons qui cachent une exigence derrière un nombre (48/60/67), quatre qui ne disent pas pourquoi la position vide au-dessus ne reçoit aucun effet (65/73/74/75), ainsi que de longues listes de réparations croisées 42/45. Ces sept Why ne sont pas admis."
+        },
+        "fidelity": {
+          "score": 4,
+          "reason": "Les 75 choix, attentes préalables, preuves déjà acquises, faits de comparaison et retours physiques ont été rapprochés de leurs captures natives. La priorité au nombre de motifs précède maintenant le départage gauche/haut; les exclusions et égalités utiles sont préservées dans les cas corrigés. L’effet inconnu reste inconnu avant son test. Les sept omissions ou repères trompeurs nouvellement relevés empêchent une note maximale; la fidélité AST/source ne les approuve pas."
+        },
+        "continuity": {
+          "score": 4.5,
+          "reason": "La continuation 64 cite réellement le plan et le test 63. Le contexte court possède la première phrase et un retour réellement acquis; les tests sans ce contexte rétablissent l’explication complète. Les six fins 4/11/25/41/62/75 décrivent la dernière modification physique sur Frame 1 puis la complétion officielle. Les préparations 31–34 distinguent le changement connu de l’effet suivant inconnu; le lien vers le test rouge 37 et les rappels des restaurations 69/70/73/75 peuvent encore être plus directs."
+        },
+        "evidence": {
+          "score": 4.5,
+          "reason": "Les 225 champs restent liés aux phrases exactes, aux empreintes des producteurs 4f9d2632, aux lignes préalables/exécutées/acquises et aux images publiques vérifiées. Le repère central a son essai mesuré avant action 1 : 28 relations sur 32, contre 20 pour la référence constante. Les actions 63/64 réutilisent ce reçu et 64 cite le retour réel 63. Les vérifications des zones vides ont aussi permis de retenir des phrases insuffisantes. Le parent a contrôlé les ouvertures de preuve 63/64/75 ; cette revue ne prétend pas avoir parcouru tous les accès graphiques du site."
+        }
+      },
+      "channelReview": {
+        "reason": {
+          "composed": 75,
+          "accepted": 68,
+          "held": 7,
+          "finding": "75 Why relus indépendamment ; 68 avis favorables. Retenir 48/60/67 pour les exigences locales masquées et 65/73/74/75 pour le voisin inexistant et l’effet manquant inexpliqué. Les sept anciens défauts E aux actions 5/12/13/26/27/28/29 sont corrigés dans les nouvelles phrases F, sans réévaluer E."
+        },
+        "expectation": {
+          "composed": 75,
+          "accepted": 75,
+          "held": 0,
+          "finding": "75 Check relus indépendamment. Les premiers essais gardent l’incertitude, les répétitions restent des tests, les changements connus nomment les couleurs et les voisins affectés ; le reste inchangé est testable. Un Why retenu ne bloque pas ces attentes validées."
+        },
+        "result": {
+          "composed": 75,
+          "accepted": 75,
+          "held": 0,
+          "finding": "75 Observed relus indépendamment. Chaque phrase décrit le changement physique réellement acquis ; les six fins de niveau incluent Frame 1, la cellule et la couleur modifiées, la conservation du reste et la complétion officielle. Aucun verdict générique seul ne remplace cette description."
+        }
+      },
+      "limitations": [
+        "Un parcours complet FT09 ne qualifie pas toutes les variantes futures ni les autres jeux.",
+        "Sept Why demeurent orange ; les 225 clauses présentes ne représentent pas 225 admissions.",
+        "La couverture décisive 39/39 mesure la présence de contenu et de preuve, pas sa qualification sémantique.",
+        "Les notes E et C conservent leurs SHA, périmètres et jugements historiques; ces constats F ne les remplacent pas rétroactivement.",
+        "Le reçu natif F conserve zéro raison blanche avant revue ; les 218 champs blancs et 7 orange proviennent d’une projection séparée du registre après revue."
+      ],
+      "additionalReviewEvidence": [
+        "docs/diagnostics/sic-choice-rationale-109/ft09-f-editorial-review.md",
+        "docs/diagnostics/sic-choice-rationale-109/ft09-f-qualification-review-notes.json",
+        "docs/diagnostics/sic-choice-rationale-109/ft09-f-editorial-comparisons.json",
+        "docs/diagnostics/sic-choice-rationale-109/ft09-f-editorial-source-proof.json.gz",
+        "docs/diagnostics/sic-choice-rationale-109/ft09-f-editorial-admission-projection.json",
+        "docs/diagnostics/sic-choice-rationale-109/candidate-f-ft09-native-quality-receipt.json"
+      ]
+    }
+  }
+}

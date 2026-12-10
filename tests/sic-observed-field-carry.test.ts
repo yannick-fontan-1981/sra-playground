@@ -9,8 +9,9 @@ import { projectBridge, type BridgeChart } from '../src/sic/field-bridge-route.t
 import { objectRelations } from '../src/sic/object-composition.ts';
 import { createSicPublicInputExploration, observedPressureRecoveryGroup } from '../src/sic/public-input-exploration.ts';
 import { lostResourceCoverage } from '../src/sic/resource-reserve.ts';
-import { admitFieldCarry, checkFieldCarryReturn, observeFieldCarry, planFieldCarry,
+import { admitFieldCarry, checkFieldCarryReturn, observeFieldCarry, planFieldCarry, explainFieldCarrySteps,
   type FieldCarryMemory, type FieldCarryPlan } from '../src/sic/observed-field-carry.ts';
+import { renderSentence, isReasoningClause } from '../src/sic/reasoning-english.ts';
 
 for (const mirrored of [false, true]) test(`carry and object composition transfer across eight levels${mirrored ? ' with different object shapes and mirrored geometry' : ''}`, async () => {
   const transform = (world: World, state: State) => {
@@ -188,8 +189,18 @@ for (const mirrored of [false, true]) test(`carry and object composition transfe
         assert.ok(plan.evidence.includes('return:0:1'));
       }
       marks = plan.marks;
+      const explanations = explainFieldCarrySteps(plan, visible);
       for (const [index, step] of plan.steps.entries()) {
         const before = transform(world, current);
+        const choice = explanations[index]!.choice;
+        assert.ok(choice && !choice.invalid, `Missing source choice L${level + 1} action ${actions + 1}`);
+        assert.ok(isReasoningClause(choice.clause));
+        assert.deepEqual(choice.facts.before, plan.steps[index - 1]?.after ?? plan.start);
+        assert.notEqual(renderSentence(choice.clause), renderSentence(choice.goal!));
+        if (plan.composition?.searches) {
+          assert.ok(plan.composition.searches.at(-1)!.found);
+          assert.ok(plan.composition.searches.slice(0, -1).every(search=>!search.found));
+        }
         assert.ok(admitFieldCarry(plan, index, before), `Unadmitted step at level ${level + 1}, action ${actions + 1}, ${plan.label}`);
         const detail = stepDetailed(world, current, commands.get(step.action.action_ref)!);
         if (level === 2 && detail.state.monsters.length < current.monsters.length) {

@@ -1,3 +1,4 @@
+import { seatedAccessChoice } from './choice-access-rationales.ts';
 import { geometricComponents } from '../logos-engine/v6-native-observer.ts';
 import type { NativeBox, NativeFamily, NativePoint, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
@@ -401,6 +402,13 @@ export function createSicVerifyFrameContact(family = verifyFrameContactId, trans
             : compareFrameSteps(rows, local, from, leg, remaining, distances);
           return { action: actions[index], expected_after: leg.at,
             resolutionExplanation: { ...explainFrameStep(local, leg, from, roomStep, { contact: planned!.at(-1)!.at, remaining }, probe, evidence),
+              choice: seatedAccessChoice({ seated: local.seated, entersFrame: same(leg.at, origin(local.scene.frame.bbox)),
+                probe, roomIntent: roomStep ? roomStep.intent ?? ({ release_home: 'release', survey: 'survey', release_survey: 'release',
+                  open_access: 'open', traverse: 'exit' } as const)[local.roomRoute!.phase] : null,
+                knownRooms: local.roomRoute?.rooms.length ?? 0, reserve: local.roomRoute?.resources?.reserve ?? null,
+                routeLength: roomStep?.commands ?? remaining,
+                refusals: local.blocked.filter(entry => entry.context === '' && same(entry.at, from)).map(entry => entry.input),
+                contactEvidence: local.contactRef ?? null, darkProbe: !!roomStep?.probe, target: roomStep?.target ?? goal }, evidence),
               alternatives } };
         }),
         sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,

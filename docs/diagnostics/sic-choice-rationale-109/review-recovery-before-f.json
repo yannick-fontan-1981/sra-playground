@@ -1,0 +1,414 @@
+{
+  "schema": "sic.choice-criteria-review.v1",
+  "owner": "recovery-causal-review",
+  "sourceCandidate": "97d663a4b4cf4d57d5f3b48d1db9785eeda5af57",
+  "method": "Independent source and counterexample review; only exact operation wrappers are considered. Native examples remain required.",
+  "sourceFingerprints": [
+    {
+      "path": "src/logos-engine/v6-native-runtime.ts",
+      "sha256": "4f9a2b063fa88c8d3def2be36dcb3ef59271a1e029c39149d7eefcdddbcd5717"
+    },
+    {
+      "path": "src/runtime/v6-agent.ts",
+      "sha256": "57b4eae1add544a4478589c62c68e6750d946a793221518460b83b41b846d5a4"
+    },
+    {
+      "path": "src/sic/choice-actor-rationales.ts",
+      "sha256": "06c8dc3a3fd32cb9e9c66a82a3c68896ddc80f775e7be3079a45b9ff63cf1266"
+    },
+    {
+      "path": "src/sic/choice-rationale.ts",
+      "sha256": "b7da12e91c3a52eb9e2756ca8e5cb7eba2a85bc1485585e70e951cf2f69b1029"
+    },
+    {
+      "path": "src/sic/choice-recovery-rationale.ts",
+      "sha256": "187dca1e63f5fc169bc888d44cbcba23b8970dfc536c6c8d711dd3ec25de25c1"
+    },
+    {
+      "path": "src/sic/compose-support-plan.ts",
+      "sha256": "75e59fec22162c15bd6c8f5c578f7300bd84fb315f381b9222396dce9cee1b1e"
+    },
+    {
+      "path": "src/sic/contact-frontier.ts",
+      "sha256": "6a20300930bff2e2ee0ce5ad9497f2dedd6fbaf18faf80d1c0009dda68992e52"
+    },
+    {
+      "path": "src/sic/observed-actor-composition.ts",
+      "sha256": "8dc54e43fa87216f8f11632d3d1b5c266dc36d090832ffae5477b2d9382231ee"
+    },
+    {
+      "path": "src/sic/observed-relay-plan.ts",
+      "sha256": "03ac4822c97484a64eeb7ca3f7a0881faef3720a30cbac90efd5785bf84d360d"
+    },
+    {
+      "path": "src/sic/test-prepared-effects.ts",
+      "sha256": "fefe8732710ccfbecb2af0461458060490b6746115cc8bde2d04a9b58b88425b"
+    }
+  ],
+  "entries": [
+    {
+      "criterion": "recovery.reset.transport_deadlock",
+      "source": [
+        {
+          "path": "src/sic/choice-recovery-rationale.ts",
+          "symbol": "reviewed source / recovery producer"
+        },
+        {
+          "path": "src/sic/choice-rationale.ts",
+          "symbol": "reviewed source / recovery producer"
+        },
+        {
+          "path": "src/runtime/v6-agent.ts",
+          "symbol": "reviewed source / recovery producer"
+        },
+        {
+          "path": "src/logos-engine/v6-native-runtime.ts",
+          "symbol": "reviewed source / recovery producer"
+        },
+        {
+          "path": "src/sic/test-prepared-effects.ts",
+          "symbol": "reviewed source / recovery producer"
+        },
+        {
+          "path": "src/sic/contact-frontier.ts",
+          "symbol": "reviewed source / recovery producer"
+        },
+        {
+          "path": "src/sic/compose-support-plan.ts",
+          "symbol": "reviewed source / recovery producer"
+        }
+      ],
+      "decisivePremise": "An exhaustive closure proof under the retained support model leaves no accessible route after the observed push, while the earlier arrangement supplied a route. The failed edge is retained across reset.",
+      "epistemicStatus": "The source cause is captured before Reset; the reset outcome is not its evidence. A route is reachable only under the retained model, not a promise of official completion.",
+      "reviewDocument": "docs/diagnostics/sic-choice-rationale-109/recovery-criteria-review.md",
+      "tests": [
+        {
+          "path": "tests/sic-choice-recovery-causality.test.ts",
+          "name": "the transport reset consumes a current closure proof, not a stale or absent one"
+        },
+        {
+          "path": "tests/sic-choice-recovery-causality.test.ts",
+          "name": "a reachable support transfer or an exhausted search budget cannot provide transport closure evidence"
+        }
+      ],
+      "variants": [
+        {
+          "id": "observed-reset",
+          "when": "Current closed-support proof and retained earlier arrangement; the host can reset and cannot undo.",
+          "match": {
+            "all": [
+              {
+                "path": "method",
+                "eq": "reset"
+              },
+              {
+                "path": "automatic",
+                "eq": true
+              },
+              {
+                "path": "canReset",
+                "eq": true
+              },
+              {
+                "path": "canUndo",
+                "eq": false
+              },
+              {
+                "path": "reason",
+                "eq": "sic_observed_transport_deadlock"
+              },
+              {
+                "path": "cause.configurations",
+                "gt": 0
+              },
+              {
+                "path": "cause.edge",
+                "exists": true
+              },
+              {
+                "path": "cause.previous",
+                "exists": true
+              }
+            ]
+          },
+          "reviewed": false,
+          "sourceAndCounterexampleReviewed": true,
+          "pending": "Source and counterexamples read at candidate B source. Await receipt-verified native candidate B recovery, exact phrase and all pre-reset evidence."
+        }
+      ]
+    },
+    {
+      "criterion": "recovery.reset.official_loss",
+      "source": [
+        {
+          "path": "src/sic/choice-recovery-rationale.ts",
+          "symbol": "reviewed source / recovery producer"
+        },
+        {
+          "path": "src/sic/choice-rationale.ts",
+          "symbol": "reviewed source / recovery producer"
+        },
+        {
+          "path": "src/runtime/v6-agent.ts",
+          "symbol": "reviewed source / recovery producer"
+        },
+        {
+          "path": "src/logos-engine/v6-native-runtime.ts",
+          "symbol": "reviewed source / recovery producer"
+        }
+      ],
+      "decisivePremise": "The immediately observed GAME_OVER follows the captured public command; that fatal state-command has not already been rejected, and both action and time budgets permit a new attempt.",
+      "epistemicStatus": "The source cause is captured before Reset; the reset outcome is not its evidence. A route is reachable only under the retained model, not a promise of official completion.",
+      "reviewDocument": "docs/diagnostics/sic-choice-rationale-109/recovery-criteria-review.md",
+      "tests": [
+        {
+          "path": "tests/sic-choice-recovery-causality.test.ts",
+          "name": "an official-loss reset is specific to the fatal command and an available retry budget"
+        }
+      ],
+      "variants": [
+        {
+          "id": "observed-reset",
+          "when": "A newly recorded official loss with remaining action/time budget and available Reset.",
+          "match": {
+            "all": [
+              {
+                "path": "method",
+                "eq": "reset"
+              },
+              {
+                "path": "automatic",
+                "eq": true
+              },
+              {
+                "path": "canReset",
+                "eq": true
+              },
+              {
+                "path": "canUndo",
+                "eq": false
+              },
+              {
+                "path": "reason",
+                "eq": "sic_observed_game_over"
+              },
+              {
+                "path": "cause.state",
+                "eq": "GAME_OVER"
+              },
+              {
+                "path": "cause.newFatalChoice",
+                "eq": true
+              },
+              {
+                "path": "cause.remaining",
+                "gt": 0
+              },
+              {
+                "path": "cause.remainingMs",
+                "gt": 0
+              }
+            ]
+          },
+          "reviewed": false,
+          "sourceAndCounterexampleReviewed": true,
+          "pending": "Source and counterexamples read at candidate B source. Await receipt-verified native candidate B recovery, exact phrase and all pre-reset evidence."
+        }
+      ]
+    },
+    {
+      "criterion": "recovery.reset.actor_revision_restart",
+      "source": [
+        {
+          "path": "src/sic/choice-recovery-rationale.ts",
+          "symbol": "reviewed source / recovery producer"
+        },
+        {
+          "path": "src/sic/choice-rationale.ts",
+          "symbol": "reviewed source / recovery producer"
+        },
+        {
+          "path": "src/runtime/v6-agent.ts",
+          "symbol": "reviewed source / recovery producer"
+        },
+        {
+          "path": "src/logos-engine/v6-native-runtime.ts",
+          "symbol": "reviewed source / recovery producer"
+        },
+        {
+          "path": "src/sic/choice-actor-rationales.ts",
+          "symbol": "reviewed source / recovery producer"
+        },
+        {
+          "path": "src/sic/observed-actor-composition.ts",
+          "symbol": "reviewed source / recovery producer"
+        }
+      ],
+      "decisivePremise": "At least two arrangements have been checked without a retained route, the reflector arrangement changed, and at least one independently measured gate law survives Reset for the revised search.",
+      "epistemicStatus": "The source cause is captured before Reset; the reset outcome is not its evidence. A route is reachable only under the retained model, not a promise of official completion.",
+      "reviewDocument": "docs/diagnostics/sic-choice-rationale-109/recovery-criteria-review.md",
+      "tests": [
+        {
+          "path": "tests/sic-choice-recovery-causality.test.ts",
+          "name": "a revision reset retains the measured rules and changes its reason when the recovery cause changes"
+        }
+      ],
+      "variants": [
+        {
+          "id": "observed-reset",
+          "when": "A layout-revision restart preserves measured laws; distinct from a repeated-position-cycle reset.",
+          "match": {
+            "all": [
+              {
+                "path": "method",
+                "eq": "reset"
+              },
+              {
+                "path": "automatic",
+                "eq": true
+              },
+              {
+                "path": "canReset",
+                "eq": true
+              },
+              {
+                "path": "canUndo",
+                "eq": false
+              },
+              {
+                "path": "reason",
+                "eq": "sic_observed_motion_cycle"
+              },
+              {
+                "path": "cause.reason",
+                "eq": "revision_restart"
+              },
+              {
+                "path": "cause.checked",
+                "gte": 2
+              },
+              {
+                "path": "cause.laws",
+                "gt": 0
+              },
+              {
+                "path": "cause.previousMirrors",
+                "exists": true
+              },
+              {
+                "path": "cause.currentMirrors",
+                "exists": true
+              }
+            ]
+          },
+          "reviewed": false,
+          "sourceAndCounterexampleReviewed": true,
+          "pending": "Source and counterexamples read at candidate B source. Await receipt-verified native candidate B recovery, exact phrase and all pre-reset evidence."
+        }
+      ]
+    },
+    {
+      "criterion": "recovery.reset.actor_support_recovery",
+      "source": [
+        {
+          "path": "src/sic/choice-recovery-rationale.ts",
+          "symbol": "reviewed source / recovery producer"
+        },
+        {
+          "path": "src/sic/choice-rationale.ts",
+          "symbol": "reviewed source / recovery producer"
+        },
+        {
+          "path": "src/runtime/v6-agent.ts",
+          "symbol": "reviewed source / recovery producer"
+        },
+        {
+          "path": "src/logos-engine/v6-native-runtime.ts",
+          "symbol": "reviewed source / recovery producer"
+        },
+        {
+          "path": "src/sic/choice-actor-rationales.ts",
+          "symbol": "reviewed source / recovery producer"
+        },
+        {
+          "path": "src/sic/observed-actor-composition.ts",
+          "symbol": "reviewed source / recovery producer"
+        },
+        {
+          "path": "src/sic/observed-relay-plan.ts",
+          "symbol": "reviewed source / recovery producer"
+        }
+      ],
+      "decisivePremise": "The current support search exhausts its reachable modeled states; an already computed route exists from the observed entry and its actual command cost, including changes of selected actor, fits the remaining budget.",
+      "epistemicStatus": "The source cause is captured before Reset; the reset outcome is not its evidence. A route is reachable only under the retained model, not a promise of official completion.",
+      "reviewDocument": "docs/diagnostics/sic-choice-rationale-109/recovery-criteria-review.md",
+      "tests": [
+        {
+          "path": "tests/sic-choice-recovery-causality.test.ts",
+          "name": "support recovery names the retained entry route and refuses an unrecorded cost instead of inventing zero"
+        },
+        {
+          "path": "tests/sic-choice-recovery-causality.test.ts",
+          "name": "entry recovery needs a closed current search and an available entry route; a limit alone stays undecided"
+        }
+      ],
+      "variants": [
+        {
+          "id": "observed-reset",
+          "when": "Support-route recovery after exact state-space exhaustion, with a retained entry route and budget receipt.",
+          "match": {
+            "all": [
+              {
+                "path": "method",
+                "eq": "reset"
+              },
+              {
+                "path": "automatic",
+                "eq": true
+              },
+              {
+                "path": "canReset",
+                "eq": true
+              },
+              {
+                "path": "canUndo",
+                "eq": false
+              },
+              {
+                "path": "reason",
+                "eq": "sic_observed_recoverable_support_route"
+              },
+              {
+                "path": "cause.reason",
+                "eq": "support_recovery"
+              },
+              {
+                "path": "cause.currentSearchExhausted",
+                "eq": true
+              },
+              {
+                "path": "cause.route.length",
+                "gt": 0
+              },
+              {
+                "path": "cause.cost",
+                "gt": 0
+              },
+              {
+                "path": "cause.budget",
+                "gt": 0
+              },
+              {
+                "path": "cause.entry",
+                "exists": true
+              }
+            ]
+          },
+          "reviewed": false,
+          "sourceAndCounterexampleReviewed": true,
+          "pending": "Source and counterexamples read at candidate B source. Await receipt-verified native candidate B recovery, exact phrase and all pre-reset evidence."
+        }
+      ]
+    }
+  ]
+}

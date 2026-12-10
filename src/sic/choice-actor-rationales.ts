@@ -1,0 +1,375 @@
+import { choiceRationale } from './choice-rationale.ts';
+import type { BatteryDecision } from './element-test-battery.ts';
+import { action, check, compareTerms, count, input, noun, pair, relate, sentences, site, type Clause, type Term } from './reasoning-english.ts';
+
+export type ActorCell = readonly [number, number];
+type ActorOfferSummary = { kind: string; score: number; commands: number; actor: number; target?: string };
+export interface ActorChoiceSelection {
+  method: 'ordered_admissible' | 'revise_repeated_return' | 'battery_due' | 'battery_before_contact' | 'bound_experiment' | 'measured_holder';
+  selectedRank: number; alternatives: readonly ActorOfferSummary[]; excluded: readonly { offer: ActorOfferSummary; reason: string }[];
+  cause?: readonly string[];
+}
+export interface ActorChoiceFacts {
+  kind: string; command: string; actor: number; index: number; planned: number; from: ActorCell; to?: ActorCell;
+  select?: number; target?: ActorCell; goals: readonly ActorCell[]; unoccupied: readonly ActorCell[];
+  actors: readonly { ink: number; cell: ActorCell }[]; directions: readonly { action: string; axis: readonly number[]; evidence: string }[];
+  selection?: ActorChoiceSelection; knownSelection?: string; continuesSelection?: boolean;
+  calibration?: { mark: number | null; firstEligible: boolean; reversal?: { command: string; from: ActorCell; evidence: string } };
+  role: { moved: boolean; contact: boolean; capacity: number; push?: string; pull?: string; exchange?: string; joint?: string };
+  preserved?: ActorCell; selectionTargets?: readonly ActorCell[]; next?: { from: ActorCell; to?: ActorCell; contact?: ActorCell; command: string; actor: number };
+  contact?: { at: ActorCell; stance: ActorCell; rowLength: number; unknownCommand: boolean; observedCapacity: number; withdrawal: boolean;
+    exchangeEvidence?: string; contrastEvidence?: string; repeatsPush?: boolean };
+  alignment?: { mirror: ActorCell; stance: ActorCell; destination: ActorCell; placement?: ActorCell; gain?: number; distanceToMarks?: number; clear?: readonly ActorCell[] };
+  reflection?: { landings: readonly ActorCell[]; knownCommand?: string; evidence?: string; visible: boolean; mirror?: ActorCell };
+  objectMove?: { from: readonly ActorCell[]; to: readonly ActorCell[]; support?: ActorCell; laterStance?: ActorCell };
+  control?: { at: ActorCell; passages: readonly ActorCell[]; evidence: readonly string[]; release: boolean;
+    matchingAppearance?: boolean; heldByObject?: boolean; independentlyRetained?: boolean; obstruction?: ActorCell };
+  coverage?: { controls: readonly ActorCell[]; gate: ActorCell; purpose: string; openBefore?: boolean; openAfter?: boolean;
+    changedPieces: readonly ActorCell[]; nearby?: number; approach?: number; unmeasuredDirection?: boolean };
+  coverageCalibration?: { nearby: number; approach: number; unmeasuredDirection: boolean };
+  coverageSelection?: { controls: number; blockedPassages: number; activeReturns?: number; selectedReturns?: number };
+  battery?: BatteryDecision;
+  relay?: { goals: readonly ActorCell[]; remaining: number; addedSupports: readonly ActorCell[]; movedLoads: readonly ActorCell[];
+    swap?: 'actor' | 'object'; held?: { control: ActorCell; before: boolean; after: boolean }; passage?: ActorCell;
+    future?: { kind: 'transfer' | 'contact' | 'support' | 'control' | 'destination'; at: ActorCell; target?: ActorCell; remaining: number;
+      command?: string; evidence?: string; objectFrom?: readonly ActorCell[]; objectTo?: readonly ActorCell[] };
+    finalActors: readonly ActorCell[]; supportKnown?: string; observedSupport?: boolean };
+  detached?: { target: ActorCell; required: ActorCell; payload: boolean; finish: boolean; arrives: boolean; known: boolean };
+  supportRoute?: { purpose: string; remaining: number; newSupport?: ActorCell; evidence: readonly string[] };
+  experiment?: { goal: 'separate_from_loss_risk' | 'gain_access' | 'occupy_destinations'; before?: number; expected?: number;
+    destination?: ActorCell; passage?: ActorCell; holder?: 'reflector' | 'load'; terminal: boolean; effect: string;
+    knownAccess?: string; lossEvidence?: string };
+  exchangeTrial?: { from: ActorCell; to: ActorCell; evidence: string };
+  revision?: { kind: 'changed_appearance' | 'different_approach' | 'refuted_effect' | 'nearer_preview' | 'different_preview';
+    at?: ActorCell; evidence: readonly string[]; remaining?: number };
+  deficit?: { actors: number; goals: readonly ActorCell[] };
+  unsupported?: { at: ActorCell; medium: number; command: string };
+  hydraulic?: { control:ActorCell;release:boolean;surfaces:readonly ActorCell[];supportEvidence?:string;responseEvidence?:string;
+    cost:number;alternatives:readonly {actor:number;control:ActorCell;cost:number}[] };
+  pressure?: { purpose:'independent_test'|'transport_alignment'|'persistent_weight'|'auxiliary_release';control:ActorCell;
+    outcome:'actor'|'load'|'either'|'release';reserved:readonly ActorCell[];clear:readonly ActorCell[];barriers:readonly ActorCell[];
+    alignment:readonly {stance:ActorCell;destination:ActorCell;ray:readonly ActorCell[]}[];routeCost:number;score:number;
+    alternatives:readonly {kind:string;score:number;control:ActorCell;routeCost:number}[];evidence:readonly string[] };
+}
+const at = (cell: ActorCell) => site(cell[0] + 1, cell[1] + 1);
+const piece = (facts: ActorChoiceFacts) => noun('piece', { ink: facts.select ?? facts.actor, modifier: 'selected' });
+const control = (cell: ActorCell) => noun('control', { modifier: 'marked', location: at(cell) });
+const destination = (cell?: ActorCell) => noun('destination', { modifier: 'marked', ...(cell ? { location: at(cell) } : {}) });
+const command = (ref: string) => input(Number(ref.replace('ACTION', '')));
+const projected = (facts: ActorChoiceFacts) => facts.index ? 'projected' as const : 'visible' as const;
+
+function goalReason(facts: ActorChoiceFacts): Clause[] {
+  const goals = facts.relay?.goals.length ? facts.relay.goals : facts.goals;
+  const clauses: Clause[] = [];
+  if (goals.length) clauses.push(action('require', { subject: noun('model', { modifier: 'selected' }),
+    object: noun('occupancy', { modifier: goals.length > 1 ? 'simultaneous' : 'required', of: count('destination', goals.length, undefined, 'matching') }) }));
+  const future = facts.relay?.future;
+  if (future) {
+    if(future.kind==='transfer') {
+      clauses.push(action('require',{subject:noun('transfer',{modifier:future.evidence?'measured':'projected'}),
+        object:noun('alignment',{of:piece(facts),location:at(future.at)})}));
+      if(future.command&&future.target)clauses.push(action('project',{subject:command(future.command),object:noun('landing',{location:at(future.target)}),
+        origin:at(future.at),tense:'can'}));
+    }else if(future.kind==='contact'&&future.objectFrom?.length){
+      clauses.push(action('require',{subject:noun('displacement',{of:count('object',future.objectFrom.length,undefined,'movable')}),
+        object:noun('contact',{of:piece(facts),location:at(future.at)})}));
+      if(future.objectTo?.length)clauses.push(action('prepare',{subject:noun('contact',{modifier:'projected'}),
+        object:noun('clearance',{of:noun('crossing')}),tense:'may'}));
+    }else if(future.kind==='support'){
+      clauses.push(action('lack',{subject:noun('crossing',{modifier:'required'}),object:noun('foothold',{location:at(future.at)})}));
+      clauses.push(action('supply',{subject:noun('placement',{of:noun('object',{modifier:'movable'})}),object:noun('foothold'),tense:facts.relay?.supportKnown?'can':'may'}));
+    }else if(future.kind==='control')clauses.push(action('require',{subject:noun('passage',{modifier:'open'}),object:noun('occupancy',{of:control(future.at)})}));
+  } else if (facts.unoccupied.length) clauses.push(action('stay', { subject: count('destination', facts.unoccupied.length, undefined, 'matching'), state: 'empty' }));
+  if(facts.relay?.finalActors.length&&goals.length){
+    const covered=goals.filter(goal=>facts.relay!.finalActors.some(position=>position[0]===goal[0]&&position[1]===goal[1])).length;
+    if(covered){
+      if(facts.unoccupied.length)clauses.push(action('stay',{subject:count('destination',facts.unoccupied.length,undefined,'matching'),state:'empty'}));
+      clauses.push(action('predict',{subject:noun('model',{of:noun('movement',{modifier:'composed',plural:true})}),
+        object:noun('occupancy',{modifier:'simultaneous',of:count('destination',covered,goals.length,'matching')})}));
+    }
+  }
+  if (facts.preserved) clauses.push(action('preserve', { subject: noun('route', { modifier: 'selected' }),
+    object: noun('occupancy', { of: destination(facts.preserved) }) }));
+  return clauses;
+}
+
+/** Only structured decision premises enter these clauses. An unknown mechanism
+ * deliberately leaves a gap; legacy purpose/why strings are never read. */
+export function actorChoiceRationale(facts: ActorChoiceFacts, evidence: readonly string[]) {
+  const clauses: Clause[] = [], actor = piece(facts), chosen = command(facts.command);
+  let criterion: string | undefined;
+  const battery = facts.battery;
+  if (battery) {
+    if (battery.phase === 'return') {
+      criterion = 'actors.restore_comparable_arrangement';
+      clauses.push(action('need', { subject: count('inputValue', battery.alternatives, undefined, 'untested'), object: noun('arrangement', { modifier: 'reference' }) }));
+      clauses.push(battery.recovery === 'witnessed_return_path'
+        ? action('restore', { subject: noun('route', { modifier: 'observed', of: count('command', battery.returnCommands!) }), object: noun('arrangement', { modifier: 'reference' }), tense: 'can' })
+        : check(action('reverse', { subject: chosen, object: noun('change', { modifier: 'earlier' }) })));
+    } else if (battery.comparison) {
+      criterion = 'actors.contrast_changed_condition';
+      const changed = noun(battery.comparison.condition === 'selected_actor' ? 'recipient' : 'position', { of: noun('control', { plural: true }) });
+      clauses.push(action('produce', { subject: chosen, object: noun('effect', { modifier: 'observed' }), tense: 'past', destination: { preposition: 'before', term: noun('change', { of: changed }) } }));
+      clauses.push(check(action('preserve', { subject: noun('change', { of: changed }), object: noun('effect', { modifier: 'measured' }) })));
+    } else {
+      criterion = 'actors.compare_untested_input';
+      clauses.push(action('need', { subject: chosen, object: noun('return', { modifier: 'observed' }), destination: { preposition: 'from', term: noun('arrangement', { modifier: 'reference' }) } }));
+      const selection = battery.selection;
+      if (selection?.contrast) clauses.push(action('allow', { subject: noun('selection', { modifier: 'reversible' }), object: noun('comparison', { of: noun('effect', { modifier: 'measured' }) }), tense: 'can' }));
+      if (selection?.returnCost !== undefined) clauses.push(action('rank', { subject: chosen, state: 'first',
+        destination: { preposition: 'by', term: noun('cost', { of: count('command', selection.returnCost, undefined, 'return') }) } }));
+      else if (selection) clauses.push(action('rank', { subject: chosen, state: 'first', destination: { preposition: 'by', term: noun('risk', { modifier: selection.risk === 'selection' ? 'selection' : selection.risk === 'clear_step' ? 'measured' : 'unmeasured' }) } }));
+      if (battery.recovery === 'witnessed_return_from_predicted_outcome') clauses.push(action('restore', { subject: noun('route', { modifier: 'observed' }), object: noun('arrangement', { modifier: 'reference' }), tense: 'can' }));
+      else if (battery.inverse) clauses.push(check(action('reverse', { subject: command(battery.inverse.action_ref), object: noun('effect', { of: chosen }) })));
+    }
+  } else if (facts.hydraulic) {
+    const hydraulic=facts.hydraulic;
+    criterion=hydraulic.release?'actors.test_support_after_pressure_release':'actors.prepare_pressure_support_test';
+    if(hydraulic.release){
+      clauses.push(action('occupy',{subject:actor,object:control(hydraulic.control)}));
+      if(hydraulic.responseEvidence)clauses.push(action('change',{subject:noun('occupancy',{of:control(hydraulic.control)}),object:noun('support'),tense:'past'}));
+      clauses.push(check(action('preserve',{subject:noun('release'),object:noun('support',{modifier:'temporary',plural:true})})));
+    }else{
+      clauses.push(hydraulic.surfaces.length ? action('share',{subject:pair(control(hydraulic.control),count('surface',hydraulic.surfaces.length,undefined,'marked')),object:noun('color')})
+        : action('lack',{subject:control(hydraulic.control),object:noun('response',{modifier:'measured'})}));
+      clauses.push(check(action('activate',{subject:noun('occupancy',{of:control(hydraulic.control)}),object:noun('support',{modifier:'nearby',plural:true})})));
+      clauses.push(action('require',{subject:noun('test'),object:noun('access',{of:control(hydraulic.control)})}));
+      if(hydraulic.alternatives.length>1)clauses.push(action('minimize',{subject:noun('preparation',{modifier:'selected'}),object:noun('count',{of:noun('command',{plural:true})}),
+        destination:{preposition:'among',term:count('approach',hydraulic.alternatives.length,undefined,'compared')}}));
+    }
+  } else if (facts.pressure) {
+    const pressure=facts.pressure;
+    criterion='actors.pressure_'+pressure.purpose;
+    if(pressure.purpose==='independent_test'){
+      clauses.push(action('lack',{subject:control(pressure.control),object:noun('test',{modifier:'recorded'})}));
+      clauses.push(check(action('change',{subject:noun('occupancy',{of:control(pressure.control)}),object:noun('access',{of:noun('passage')})})));
+      clauses.push(action('require',{subject:noun('test'),object:noun('occupancy',{of:control(pressure.control)})}));
+    }else if(pressure.purpose==='transport_alignment'){
+      const crossed=pressure.barriers.filter(barrier=>pressure.alignment.some(stage=>stage.ray.some(cell=>cell[0]===barrier[0]&&cell[1]===barrier[1])));
+      clauses.push(action('cross',{subject:noun('ray',{modifier:'modeled',plural:true}),object:count('passage',crossed.length,undefined,'gated')}));
+      clauses.push(action('require',{subject:noun('transfer',{modifier:'modeled'}),object:noun('alignment',{of:count('piece',pressure.alignment.length),location:at(pressure.control)})}));
+    }else if(pressure.purpose==='persistent_weight'){
+      clauses.push(action('require',{subject:noun('crossing'),object:noun('occupancy',{of:control(pressure.control)})}));
+      clauses.push(check(action('hold',{subject:noun('object',{modifier:'movable'}),object:control(pressure.control),purpose:action('free',{object:noun('piece',{modifier:'both',plural:true})})})));
+    }else{
+      clauses.push(action('block',{subject:noun('passage',{modifier:'closed'}),object:noun('ray',{modifier:'modeled'})}));
+      clauses.push(check(action('open',{subject:noun('release',{of:control(pressure.control)}),object:noun('passage')})));
+    }
+    if(pressure.reserved.length)clauses.push(action('preserve',{subject:noun('route',{modifier:'modeled'}),object:noun('occupancy',{of:count('control',pressure.reserved.length,undefined,'reserved')})}));
+    if(pressure.clear.length)clauses.push(action('require',{subject:noun('transfer'),object:noun('release',{of:count('control',pressure.clear.length,undefined,'other')})}));
+    if(pressure.alternatives.length>1){
+      const runnerUp=pressure.alternatives[1]!;
+      clauses.push(action('rank',{subject:noun('approach',{of:count('command',pressure.routeCost)}),state:'first',
+        instrument:noun('score',{of:count('point',pressure.score)}),destination:{preposition:'among',term:count('approach',pressure.alternatives.length,undefined,'compared')}}));
+      clauses.push(pressure.score===runnerUp.score?action('resolve',{subject:noun('order',{of:noun('search')}),object:noun('tie')})
+        :compareTerms(count('point',pressure.score),'exceeds',count('point',runnerUp.score)));
+    }
+  } else if (facts.experiment) {
+    const experiment = facts.experiment;
+    criterion = 'actors.' + experiment.goal;
+    if (experiment.goal === 'separate_from_loss_risk') {
+      clauses.push(action('end', { subject: noun('approach', { modifier: 'earlier' }), object: noun('trial'), tense: 'past' }));
+      clauses.push(action('avoid', { subject: noun('route', { modifier: 'selected' }), object: noun('pattern', { modifier: 'repeated' }) }));
+    } else if (experiment.goal === 'gain_access') {
+      const holder = noun(experiment.holder === 'reflector' ? 'reflector' : 'object');
+      clauses.push(action('share', { subject: pair(control(experiment.destination!), noun('passage', { ...(experiment.passage ? { location: at(experiment.passage) } : {}) })), object: noun('color') }));
+      clauses.push(relate('so', check(action('hold', { subject: holder, object: control(experiment.destination!) })),
+        action('release', { subject: noun('placement'), object: noun('piece', { modifier: 'both', plural: true }), purpose: action('cross', { object: noun('passage') }) })));
+    } else if (experiment.knownAccess) {
+      clauses.push(action('keep', { subject: noun('reflector'), object: noun('passage'), state: 'open', tense: 'past' }));
+      clauses.push(...goalReason(facts));
+    } else clauses.push(...goalReason(facts));
+  } else if (facts.exchangeTrial) {
+    criterion = 'actors.test_reverse_exchange';
+    clauses.push(action('exchange', { subject: count('pattern', 2, undefined, 'remote'), object: noun('position', { plural: true }), tense: 'past' }));
+    clauses.push(check(action('restore', { subject: chosen, object: noun('position', { modifier: 'earlier', plural: true }), destination: { preposition: 'from', term: at(facts.from) } })));
+  } else if (facts.calibration) {
+    criterion = 'actors.measure_control_direction';
+    const cue = facts.calibration;
+    clauses.push(cue.mark !== null
+      ? action('mark', { subject: noun('mark', { ink: cue.mark }), object: actor, destination: { preposition: 'for', term: noun('control', { plural: true }) }, tense: facts.knownSelection ? 'past' : 'may' })
+      : action('match', { subject: count('piece', 1), object: noun('shape', { modifier: 'controlled' }) }));
+    clauses.push(action('need', { subject: chosen, object: noun('movement', { modifier: 'measured' }), destination: { preposition: 'for', term: actor } }));
+    if (cue.firstEligible) clauses.push(action('rank', { subject: chosen, state: 'first', destination: { preposition: 'among', term: noun('command', { modifier: 'eligible', plural: true }) }, instrument: noun('order', { of: noun('inputValue', { plural: true }) }) }));
+    if (cue.reversal) clauses.push(relate('so', action('move', { subject: command(cue.reversal.command), object: actor, tense: 'past', origin: at(cue.reversal.from), destination: { preposition: 'to', term: at(facts.from) } }),
+      check(action('return', { subject: chosen, object: actor, destination: { preposition: 'to', term: at(cue.reversal.from) } }))));
+    if (facts.preserved) clauses.push(...goalReason(facts));
+  } else if (facts.detached) {
+    const detached = facts.detached;
+    criterion = detached.finish ? 'actors.use_retained_control_effect' : detached.payload ? 'actors.prepare_receiver_test' : 'actors.isolate_control_from_receiver';
+    clauses.push(action('occupy', { subject: noun('object'), object: control(detached.required) }));
+    if (detached.finish) {
+      clauses.push(action('preserve', { subject: noun('control', { modifier: 'held' }), object: noun('support', { modifier: 'observed' }), tense: 'past' }));
+      clauses.push(...goalReason(facts));
+    } else if (detached.payload) {
+      clauses.push(action('require', { subject: noun('test', { of: control(detached.target) }),
+        object: noun('object', { location: at(detached.target) }), destination: { preposition: 'before', term: noun('change', { of: noun('control', { modifier: 'measured' }) }) } }));
+    } else {
+      clauses.push(action('match', { subject: noun('surface', { location: at(detached.target) }), object: noun('surface', { modifier: 'earlier', of: noun('control') }) }));
+      clauses.push(relate('while', check(action('change', { subject: control(detached.target), object: noun('receiver') })),
+        action('stay', { subject: control(detached.required), state: 'occupied' })));
+    }
+  } else if (facts.coverageSelection) {
+    const selected = facts.coverageSelection;
+    criterion = selected.activeReturns === undefined ? 'actors.verify_cooperative_recipient' : 'actors.compare_less_observed_recipient';
+    if (selected.activeReturns !== undefined && selected.selectedReturns !== undefined) {
+      clauses.push(action('have', { subject: noun('piece', { modifier: 'other' }), object: count('return', selected.activeReturns, undefined, 'observed') }));
+      clauses.push(action('have', { subject: actor, object: count('return', selected.selectedReturns, undefined, 'observed') }));
+      clauses.push(action('require', { subject: noun('comparison', { of: noun('control', { plural: true }) }), object: noun('measurement', { of: actor }) }));
+    } else {
+      clauses.push(action('need', { subject: pair(count('control', selected.controls, undefined, 'marked'), count('passage', selected.blockedPassages, undefined, 'closed')),
+        object: noun('relation', { modifier: 'measured' }) }));
+      clauses.push(check(action('transfer', { subject: noun('click'), object: noun('control', { plural: true }), destination: { preposition: 'to', term: actor } })));
+    }
+  } else if (facts.coverageCalibration || facts.coverage) {
+    const coverage = facts.coverage, calibration = facts.coverageCalibration;
+    criterion = calibration || coverage?.purpose === 'measure_direction_for_coverage' ? 'actors.measure_joint_motion' : 'actors.preserve_control_coverage';
+    if (calibration) {
+      clauses.push(action('rank', { subject: noun('position', { modifier: 'selected', location: at(facts.contact?.stance ?? facts.from) }), state: 'first',
+        destination: { preposition: 'by', term: pair(count('piece', calibration.nearby, undefined, 'nearby'), count('command', calibration.approach, undefined, 'preparatory')) } }));
+      if (calibration.unmeasuredDirection) clauses.push(action('need', { subject: noun('direction', { of: chosen }), object: noun('effect', { modifier: 'measured' }) }));
+    }
+    if (coverage) {
+      clauses.push(action('require', { subject: noun('access', { of: noun('passage', { location: at(coverage.gate) }) }),
+        object: noun('occupancy', { modifier: 'simultaneous', of: count('control', coverage.controls.length, undefined, 'matching') }),
+        ...(coverage.purpose === 'verify_controller' || coverage.purpose === 'measure_direction_for_coverage' ? { tense: 'may' } : {}) }));
+      if (coverage.openBefore && coverage.openAfter) clauses.push(action('keep', { subject: noun('move', { modifier: 'projected' }),
+        object: noun('control', { modifier: 'all', plural: true }), state: 'occupied' }));
+      else if (coverage.openAfter) clauses.push(check(action('open', { subject: noun('occupancy', { modifier: 'simultaneous' }), object: noun('passage') })));
+      else clauses.push(action('prepare', { subject: noun('placement', { modifier: 'projected' }), object: noun('occupancy', { of: noun('control', { modifier: 'remaining', plural: true }) }) }));
+    } else clauses.push(check(action('move', { subject: chosen, object: noun('piece', { modifier: 'nearby', plural: true }) })));
+  } else if (facts.control) {
+    const gate = facts.control, held = control(gate.at);
+    const passage = noun('passage', { ...(gate.passages.length === 1 ? { location: at(gate.passages[0]!) } : { plural: true }) });
+    criterion = gate.release ? 'actors.contrast_control_release' : gate.heldByObject ? 'actors.keep_control_held_by_object' : 'actors.test_control_link';
+    if (gate.evidence.length) clauses.push(action('change', { subject: noun('occupancy', { of: held }), object: passage, tense: 'past' }));
+    else if (gate.matchingAppearance) clauses.push(action('share', { subject: pair(held, passage), object: noun('color') }));
+    else clauses.push(action('reach', { subject: actor, object: held, tense: 'can', instrument: noun('direction', { modifier: 'measured' }) }));
+    if (gate.heldByObject) {
+      clauses.push(relate('so', action('hold', { subject: noun('object', { modifier: 'movable' }), object: held, tense: gate.independentlyRetained ? 'can' : 'may' }),
+        action('release', { object: noun('piece', { modifier: 'both', plural: true }), purpose: action('use', { object: passage }) })));
+    } else clauses.push(check(action('change', { subject: noun(gate.release ? 'release' : 'occupancy', { of: held }), object: passage })));
+  } else if (facts.reflection || facts.alignment) {
+    const alignment = facts.alignment, reflection = facts.reflection;
+    criterion = reflection ? 'actors.test_supported_landing' : 'actors.prepare_transfer_alignment';
+    if (reflection?.visible) clauses.push(action('match', { subject: noun('outline', { modifier: 'visible' }), object: noun('landing', { modifier: 'projected', ...(reflection.landings[0] ? { location: at(reflection.landings[0]) } : {}) }) }));
+    if (alignment) {
+      clauses.push(action('require', { subject: noun('transfer', { of: noun('landing', { modifier: 'projected', location: at(alignment.destination) }) }),
+        object: noun('alignment', { of: pair(actor, noun('reflector', { location: at(alignment.placement ?? alignment.mirror) })), location: at(alignment.stance) }) }));
+      if (alignment.distanceToMarks !== undefined) clauses.push(action('leave', { subject: noun('landing', { modifier: 'projected' }),
+        object: count('cell', alignment.distanceToMarks), destination: { preposition: 'before', term: destination() } }));
+      else if (alignment.gain !== undefined) clauses.push(action('reduce', { subject: noun('landing', { modifier: 'projected' }), object: noun('distance', { of: destination() }),
+        destination: { preposition: 'by', term: count('cell', alignment.gain) } }));
+    }
+    if (reflection) clauses.push(reflection.knownCommand
+      ? action('produce', { subject: command(reflection.knownCommand), object: noun('transfer'), tense: 'past' })
+      : check(action('reach', { subject: actor, object: noun('landing', { modifier: 'projected' }), instrument: chosen })));
+    if (reflection && !alignment) {
+      clauses.push(action('predict', { subject: noun('arrangement', { modifier: projected(facts) }),
+        object: noun('landing', { modifier: 'projected', ...(reflection.landings[0] ? { location: at(reflection.landings[0]) } : {}) }) }));
+      clauses.push(...goalReason(facts));
+    }
+  } else if (facts.contact) {
+    const contact = facts.contact, object = noun('object', { location: at(contact.at) });
+    criterion = contact.withdrawal ? 'actors.test_withdrawal_contact' : contact.rowLength > contact.observedCapacity && contact.observedCapacity > 0
+      ? 'actors.test_capacity_above_observed_bound' : contact.rowLength > 1 ? 'actors.test_joint_contact' : 'actors.test_reachable_object_response';
+    if (contact.exchangeEvidence) clauses.push(action('exchange', { subject: chosen, object: noun('pattern', { modifier: 'remote', plural: true }), tense: 'past' }));
+    if (contact.contrastEvidence) clauses.push(action('exchange', { subject: noun('command', { modifier: 'other' }), object: noun('pattern', { modifier: 'remote', plural: true }), tense: 'past' }));
+    clauses.push(action('reach', { subject: actor, object, tense: 'can', instrument: noun('direction', { modifier: 'measured' }) }));
+    if (contact.rowLength > 1) clauses.push(action('contain', { subject: noun('row', { modifier: 'reachable' }), object: count('object', contact.rowLength) }));
+    if (contact.rowLength > contact.observedCapacity && contact.observedCapacity > 0) clauses.push(action('move', { subject: actor, object: count('object', contact.observedCapacity), tense: 'past', destination: { preposition: 'in', term: noun('test', { modifier: 'earlier' }) } }));
+    clauses.push(contact.withdrawal ? check(action('follow', { subject: object, object: noun('withdrawal', { of: actor }) }))
+      : check(action('move', { subject: chosen, object: contact.rowLength > 1 ? count('object', contact.rowLength) : object })));
+    if (facts.index + 1 < facts.planned) clauses.push(action('require', { subject: noun('contact', { modifier: 'planned' }), object: noun('position', { of: actor, location: at(contact.stance) }) }));
+  } else if (facts.relay || facts.supportRoute || facts.objectMove) {
+    const relay = facts.relay, object = facts.objectMove, route = facts.supportRoute;
+    criterion = relay?.addedSupports.length || object?.support || route?.newSupport ? 'actors.prepare_support_for_access'
+      : relay?.swap ? 'actors.exchange_for_access' : relay?.held ? 'actors.preserve_conditional_access'
+        : relay?.movedLoads.length || object ? 'actors.prepare_object_placement' : 'actors.follow_required_route';
+    if (relay?.addedSupports.length || object?.support || route?.newSupport) {
+      clauses.push(relay?.supportKnown || relay?.observedSupport
+        ? action('form', { subject: noun('object', { modifier: 'movable' }), object: noun('foothold'), tense: 'past' })
+        : check(action('form', { subject: noun('object', { modifier: 'movable' }), object: noun('foothold') })));
+      clauses.push(action('require', { subject: noun('crossing', { modifier: 'selected' }), object: noun('foothold', {
+        location: at(relay?.addedSupports[0] ?? object?.support ?? route!.newSupport!) }) }));
+    }
+    if (relay?.swap) clauses.push(action('allow', { subject: noun('exchange', { modifier: 'measured' }),
+      object: noun('access', { of: noun('region', { modifier: 'other' }) }), tense: 'can' }));
+    if (relay?.held) clauses.push(relate('while', action('keep', { subject: control(relay.held.control), object: noun('crossing'), state: 'open', tense: 'can' }),
+      action('stay', { subject: control(relay.held.control), state: 'occupied' })));
+    if (relay?.held && !relay.held.after) clauses.push(check(action('preserve', { subject: noun('release', { of: control(relay.held.control) }), object: noun('foothold', { modifier: 'loaded', plural: true }) })));
+    if (object?.from.length && object.to.length) clauses.push(action('require', { subject: noun('route', { modifier: 'selected' }),
+      object: noun('placement', { of: noun('object', { modifier: 'movable', location: at(object.from[0]!) }), location: at(object.to[0]!) }) }));
+    if (relay?.passage) clauses.push(action('stay', { subject: noun('passage', { modifier: projected(facts), location: at(relay.passage) }), state: 'open' }));
+    clauses.push(...goalReason(facts));
+    if (!clauses.length) return undefined;
+  } else if (facts.select !== undefined) {
+    criterion = 'actors.verify_recipient_for_next_effect';
+    if (facts.selectionTargets?.length) {
+      clauses.push(action('match', { subject: count('piece', facts.actors.length, undefined, 'similar'), object: count('destination', facts.selectionTargets.length) }));
+      clauses.push(action('move', { subject: noun('control', { plural: true }), object: count('piece', 1), tense: 'past' }));
+    } else if (facts.role.moved) clauses.push(action('move', { subject: actor, tense: 'past', instrument: noun('control', { modifier: 'measured', plural: true }) }));
+    if (facts.next) clauses.push(action('require', { subject: noun('effect', { modifier: 'next' }), object: noun('control', { of: actor }) }));
+    else if (facts.preserved) clauses.push(...goalReason(facts));
+    else clauses.push(check(action('transfer', { subject: noun('click'), object: noun('control', { plural: true }), destination: { preposition: 'to', term: actor } })));
+  } else if (facts.goals.length && (facts.kind === 'bring_actor_to_unoccupied_destination' || facts.kind === 'test_complete_destination_arrangement'
+    || facts.kind === 'approach_frontier_of_preserved_destination' || facts.kind === 'test_movement_after_preserving_destination')) {
+    criterion = 'actors.complete_joint_destination_assignment';
+    clauses.push(...goalReason(facts));
+    clauses.push(action('support', { subject: noun('movement', { modifier: 'measured' }), object: noun('route', { modifier: 'selected' }) }));
+  }
+  if (!criterion || !clauses.length) return undefined;
+  if (facts.select !== undefined && criterion !== 'actors.verify_recipient_for_next_effect') clauses.push(action('require', {
+    subject: noun('effect', { modifier: 'next' }), object: noun('control', { of: actor }) }));
+  if (facts.continuesSelection && facts.knownSelection) clauses.unshift(action('confirm', { subject: noun('click', { modifier: 'earlier' }), object: noun('control', { of: actor }), tense: 'past' }));
+  if (facts.revision) {
+    const revision = facts.revision;
+    const cause = revision.kind === 'changed_appearance' || revision.kind === 'different_approach'
+      ? action('change', { subject: noun('appearance', { of: noun('cell', { ...(revision.at ? { location: at(revision.at) } : {}) }) }), tense: 'past' })
+      : action('contradict', { subject: noun('return', { modifier: 'earlier' }), object: noun('landing', { modifier: 'planned' }), tense: 'past' });
+    clauses.unshift(relate('so', cause, action('require', { subject: noun('observation', { modifier: 'earlier' }), object: noun('route', { modifier: 'new' }) })));
+  }
+  if (facts.unsupported) clauses.unshift(action('lack', { subject: noun('landing', { modifier: 'projected', location: at(facts.unsupported.at) }), object: noun('foothold', { modifier: 'known' }) }));
+  if (facts.selection?.method === 'revise_repeated_return') clauses.unshift(action('repeat', { subject: count('return', 3, undefined, 'earlier'), object: noun('observation', { modifier: 'same' }), tense: 'past' }));
+  if (facts.selection?.method === 'ordered_admissible' && facts.selection.alternatives.length > 1) clauses.push(action('rank', {
+    subject: noun('plan', { modifier: 'selected' }), state: 'first',
+    destination: { preposition: 'among', term: count('option', facts.selection.alternatives.length, undefined, 'eligible') },
+    instrument: noun('priority', { modifier: 'retained' }) }));
+  return choiceRationale(criterion, sentences(...clauses), { ...facts }, evidence);
+}
+
+export type ActorStopFacts =
+  | { reason: 'material_loss'; before: number; remaining: number; unexpected: readonly string[]; expected: readonly number[]; command: string; beforeRef: string }
+  | { reason: 'motion_cycle'; cycle: readonly string[]; visits: readonly string[]; repetitions: number; recovered: number }
+  | { reason: 'revision_restart'; checked: number; previousMirrors: string; currentMirrors: string; laws: number }
+  | { reason: 'terminal_movement'; route: string }
+  | { reason: 'control_recovery'; entry: string; route: readonly { actor: number; action: string }[]; currentRouteRefuted: true }
+  | { reason: 'support_recovery'; entry: string; route: readonly { actor: number; action: string }[]; cost: number; budget: number; currentSearchExhausted: true };
+
+export function actorStopRationale(facts: ActorStopFacts, evidence: readonly string[]) {
+  const clauses: Clause[] = [];
+  if (facts.reason === 'material_loss') {
+    clauses.push(action('reduce', { subject: command(facts.command), object: noun('count', { of: noun('object', { modifier: 'movable', plural: true }) }),
+      origin: count('object',facts.before), destination: { preposition: 'to', term: count('object',facts.remaining) }, tense:'past' }));
+    clauses.push(action('appear', { subject: count('foothold',facts.unexpected.length,undefined,'unplanned'), tense:'past' }));
+    clauses.push(action('contradict', { subject: noun('return', { modifier:'observed' }), object: noun('conservation', { of:noun('material') }), tense:'past' }));
+  } else if (facts.reason === 'motion_cycle') {
+    clauses.push(action('repeat', { subject: noun('sequence', { of:count('position',facts.cycle.length) }),
+      destination: { preposition:'for',term:count('cycle',facts.repetitions) }, tense:'past' }));
+    clauses.push(action('change', { subject:noun('return',{modifier:'repeated',plural:true}), object:noun('arrangement'),negative:true,tense:'past' }));
+  } else if (facts.reason === 'revision_restart') {
+    clauses.push(action('find', { subject:noun('search'),object:noun('route'),negative:true,tense:'past',
+      destination:{preposition:'after',term:count('arrangement',facts.checked,undefined,'tested')} }));
+    clauses.push(action('change', { subject:noun('reflector',{plural:true}),object:noun('position',{plural:true}),tense:'past' }));
+    clauses.push(action('preserve', { subject:noun('reset'),object:count('rule',facts.laws,undefined,'measured') }));
+  } else if (facts.reason === 'terminal_movement') {
+    clauses.push(action('end', { subject:noun('movement',{modifier:'earlier'}),object:noun('game'),tense:'past' }));
+    clauses.push(action('exclude', { subject:noun('recovery'),object:noun('route',{modifier:'failed'}) }));
+  } else {
+    clauses.push(action('reach', { subject:noun('arrangement',{modifier:'current'}),object:noun('destination',{modifier:'required',plural:true}),
+      negative:true,tense:'can',instrument:noun('model',{modifier:'measured'}) }));
+    clauses.push(action('allow', { subject:noun('arrangement',{modifier:'initial'}),object:noun('route',{of:count('step',facts.route.length)}),tense:'can' }));
+    if(facts.reason==='support_recovery')clauses.push(action('fit',{subject:count('command',facts.cost),object:count('command',facts.budget,undefined,'remaining') }));
+  }
+  return choiceRationale('recovery.source_actor_'+facts.reason,sentences(...clauses),{...facts},evidence);
+}

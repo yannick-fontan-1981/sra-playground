@@ -1,3 +1,5 @@
+import { coveragePlanChoice } from './choice-transport-rationales.ts';
+import type { ChoiceRationale } from './choice-rationale.ts';
 import type { NativeBox, NativeCommand, NativePoint, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 export { sicObservedCoverageDeadlock as observedCoverageDeadlock } from '../logos-engine/v6-native-types.ts';
@@ -19,7 +21,7 @@ export type CoverageLearning = {
   pressureLatch?: ObservedPressureLatch;
   refs: string[]; deadlock?: { ref: string; key: string; bodies: string[] }; recovered: string[];
 };
-export type CoveragePlan = { command: NativeCommand; motion: Motion; marks: string[]; exit: string; evidence: string[];
+export type CoveragePlan = { choice?: ChoiceRationale; command: NativeCommand; motion: Motion; marks: string[]; exit: string; evidence: string[];
   covered: boolean; verifyBarrier?: true; pullRoute?: readonly PullStep[]; pushSeries?: readonly CoverageMovementStep[];
   pullSeries?: CoveragePullSeries };
 
@@ -31,6 +33,7 @@ export type CoverageMovementStep = {
   landing: string;
   substrate: string;
   changed: NativeBox[];
+  nextContact?: { before: CoveragePose; after: CoveragePose; input: string };
 };
 export type CoveragePullSeries = { steps: CoverageMovementStep[]; gates: { cell: string; pixels: string }[] };
 
@@ -464,7 +467,21 @@ function bindPushSeries(route: ReturnType<typeof pushSteps>, initial: Position, 
       landing, substrate, changed,
     });
   }
+  bindCoverageDependencies(series, route.map(step=>({input:step.input,
+    before:{actor:step.from.actor,arrangement:arrangementOf(step.from.bodies)},
+    after:{actor:step.to.actor,arrangement:arrangementOf(step.to.bodies)}})));
   return series.length > 1 ? series : undefined;
+}
+
+/** Keep the physical dependency from the already selected complete route even
+ * when the issued prefix stops before changing direction or observing a gate. */
+function bindCoverageDependencies(steps: CoverageMovementStep[], route: {before:CoveragePose;after:CoveragePose;input:string}[]) {
+  for (const [index,step] of steps.entries()) {
+    const moved=step.after.arrangement.split(';').find(at=>!step.before.arrangement.split(';').includes(at));
+    const contact=route.slice(index+1).find(leg=>leg.before.arrangement!==leg.after.arrangement
+      &&(!moved||leg.before.arrangement.split(';').includes(moved)&&!leg.after.arrangement.split(';').includes(moved)));
+    if(contact)step.nextContact={before:contact.before,after:contact.after,input:contact.input};
+  }
 }
 
 function matchesCoveragePose(local: CoverageLearning, board: ReturnType<typeof readTravelGrid>, pose: CoveragePose) {
@@ -504,6 +521,11 @@ export function bindPullSeries(route: readonly PullStep[], actor: string, bodies
     steps.push({ command: { action_ref: input, data: {} }, before, after, landing, substrate, changed });
     before = after;
   }
+  let prior={actor,arrangement:arrangementOf(bodies)};
+  bindCoverageDependencies(steps,route.map(step=>{
+    const leg={input:step.input,before:prior,after:{actor:step.actor,arrangement:step.arrangement}};
+    prior=leg.after;return leg;
+  }));
   return steps.length > 1 ? { steps, gates } : undefined;
 }
 
@@ -652,7 +674,8 @@ export function chooseCoverage(local: CoverageLearning | undefined, travel: Obse
   const pullSeries = route && pieces.length === 1 && pieces[0] === start.actor
     ? bindPullSeries(route, start.actor, bodies, cells, layout, travel.grid.pitch, remaining) : undefined;
   const verify = input || motion === 'pull' ? undefined : measureBarrier(local, layout, cells, ground, travel.actor, bodies, moves, travel.grid.floor);
-  return input || verify ? { command: { action_ref: (input ?? verify)!, data: {} }, motion, marks: layout.marks, exit: layout.exit,
+  const evidence = [...new Set([...local.refs, ...moves.map(move => travel.moves[move.input]!.ref)])];
+  return input || verify ? { choice: coveragePlanChoice({ actor: travel.actor, bodyCount: bodies.size, held: layout.marks.filter(mark => bodies.has(mark)).length, marks: layout.marks, motion, exit: layout.exit, verify: !!verify, retained: !!retained?.length, routeCommands: route?.length ?? pushed.length, command: (input ?? verify)! }, evidence), command: { action_ref: (input ?? verify)!, data: {} }, motion, marks: layout.marks, exit: layout.exit,
     evidence: [...new Set([...local.refs, ...moves.map(move => travel.moves[move.input]!.ref)])],
     covered: layout.marks.every(mark => bodies.has(mark)), ...(verify ? { verifyBarrier: true } : {}),
     ...(route?.length ? { pullRoute: route } : {}), ...(pushSeries ? { pushSeries } : {}), ...(pullSeries ? { pullSeries } : {}) } : undefined;

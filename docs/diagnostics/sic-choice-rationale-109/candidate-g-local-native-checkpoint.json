@@ -1,0 +1,252 @@
+{
+  "schema": "sic.candidate-targeted-native-checkpoint.v1",
+  "candidate": "G",
+  "sourceSha": "81e97572a31cb2b1592d21ab0f71e86de0d32066",
+  "scope": "Three clean local native replays; not a 109-game G campaign or editorial qualification.",
+  "frozenManifest": {
+    "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+    "sha256": "4848c85591e52cc3f4700febf7dfcb62fe4e199cf450b441beaa02d1d3f7152a"
+  },
+  "referenceSha256": "6e5332322bd7d46e8f25babc72eafd086059f65984931e6b3c3277303f482f56",
+  "games": [
+    {
+      "game": "FT09",
+      "sourceSha": "81e97572a31cb2b1592d21ab0f71e86de0d32066",
+      "sourceDirty": false,
+      "checkoutDirty": false,
+      "startLevel": 1,
+      "workers": 1,
+      "levels": 6,
+      "actions": 75,
+      "publicTraceSha256": "40f02e926de47cbfa120ca39d0e78c4c0a51de0ae9dfa039389564be36d8dbb9",
+      "sameActionsAndPublicReturnsAsLocalF": true,
+      "budgetsExactlyMatchFrozenManifest": true,
+      "receipt": {
+        "path": "docs/diagnostics/sic-choice-rationale-109/candidate-g-ft09-native-quality-receipt.json",
+        "sha256": "5279d44caae05026f52909606cf90a7cf4390429ad1d5f760143d7639d2c9925"
+      },
+      "traces": [
+        {
+          "path": "docs/diagnostics/sic-choice-rationale-109/candidate-g-native-traces/ft09-g.audit.jsonl.gz",
+          "sha256": "0831a179cbead1dd7e62eff6de95b57ed9ff91ace8384a6ab61dddde9135dd88",
+          "uncompressedSha256": "f5c2621ed1575ff668c4ece77cf47168cfd24c05be0c83074a1958dbebb4ab0c",
+          "bytes": 1471356
+        },
+        {
+          "path": "docs/diagnostics/sic-choice-rationale-109/candidate-g-native-traces/ft09-g.audit-events.jsonl.gz",
+          "sha256": "5cb2453861c1765a8c87dbb5aba552f8085059c940dbd13ecda4523fe31926d2",
+          "uncompressedSha256": "778e10646c42cb8d0b59e63771ee06e70bd2893b749cd2ffc349d497000f3c08",
+          "bytes": 2803304
+        }
+      ],
+      "levelsDetail": [
+        {
+          "level": 1,
+          "actions": 4,
+          "activeMs": 1793,
+          "limitMs": 9000,
+          "prefixHash": "aad75de79d835cace7021e511a80b8cfed9f1b3b1f5d32013ae43d3898be8940"
+        },
+        {
+          "level": 2,
+          "actions": 7,
+          "activeMs": 1215,
+          "limitMs": 8000,
+          "prefixHash": "57ee1b4a11114b063e0f825eed6c87de2d2d9b8ff24e485224ae840e056370cc"
+        },
+        {
+          "level": 3,
+          "actions": 14,
+          "activeMs": 2132,
+          "limitMs": 10000,
+          "prefixHash": "8b278453556dffaed53f86d4d87d27f740e37f22799c5f363cd837efeed084e5"
+        },
+        {
+          "level": 4,
+          "actions": 16,
+          "activeMs": 3719,
+          "limitMs": 13000,
+          "prefixHash": "c1fadc58cec90ca07597f75f5917858a5b51676fdef3049a082f83904961c145"
+        },
+        {
+          "level": 5,
+          "actions": 21,
+          "activeMs": 4136,
+          "limitMs": 14000,
+          "prefixHash": "11113beda5d9a15645af0bdd565fda610465c97c646bd54813e7aedbdd91da5d"
+        },
+        {
+          "level": 6,
+          "actions": 13,
+          "activeMs": 2261,
+          "limitMs": 9000,
+          "prefixHash": "40f02e926de47cbfa120ca39d0e78c4c0a51de0ae9dfa039389564be36d8dbb9"
+        }
+      ]
+    },
+    {
+      "game": "SPOR",
+      "sourceSha": "81e97572a31cb2b1592d21ab0f71e86de0d32066",
+      "sourceDirty": false,
+      "checkoutDirty": false,
+      "startLevel": 1,
+      "workers": 1,
+      "levels": 6,
+      "actions": 121,
+      "publicTraceSha256": "e9d1391feb5cbfccc0f1cd6136478a63542de64eb85fc8e6e71fdb94aa0b55ac",
+      "sameActionsAndPublicReturnsAsLocalF": true,
+      "budgetsExactlyMatchFrozenManifest": true,
+      "receipt": {
+        "path": "docs/diagnostics/sic-choice-rationale-109/candidate-g-spor-native-quality-receipt.json",
+        "sha256": "f634792c2748cf6f76f9efa112b3d97e92e9a3abd924f1333b2d129f654c0e2a"
+      },
+      "traces": [
+        {
+          "path": "docs/diagnostics/sic-choice-rationale-109/candidate-g-native-traces/spor-g.audit.jsonl.gz",
+          "sha256": "752f5c331f974727b1ba57b4ddd03a0e0fab04eb16bc0505470799fe18992f10",
+          "uncompressedSha256": "93807f59e601fd617dc71220997a74bd054fb9a820cf457cce6bc6307ce6b52f",
+          "bytes": 2993024
+        },
+        {
+          "path": "docs/diagnostics/sic-choice-rationale-109/candidate-g-native-traces/spor-g.audit-events.jsonl.gz",
+          "sha256": "6aefabc154f2f8004928777e2f473cc3eeec81870c5e14fdb0069e3f338fc37c",
+          "uncompressedSha256": "17b503c869b8f91bfec4fdcca02575538b957ff1d9de3b1fd5d229971fd238da",
+          "bytes": 5818507
+        }
+      ],
+      "levelsDetail": [
+        {
+          "level": 1,
+          "actions": 14,
+          "activeMs": 7994,
+          "limitMs": 26000,
+          "prefixHash": "e00e189c359a7ae72c9f5a38f69c53daac3ef3b6c48b73eca423d6783531e8e1"
+        },
+        {
+          "level": 2,
+          "actions": 14,
+          "activeMs": 6241,
+          "limitMs": 14000,
+          "prefixHash": "edf66eb6bdc7fb0cf05a3dce7ba2b9e6c1cca952392592c0b6833b4a6ed11658"
+        },
+        {
+          "level": 3,
+          "actions": 17,
+          "activeMs": 8773,
+          "limitMs": 17000,
+          "prefixHash": "c0b37ff9e0c7e44d6ac98272db3698f89cac5b5d28f079426483e9e68928e197"
+        },
+        {
+          "level": 4,
+          "actions": 17,
+          "activeMs": 8417,
+          "limitMs": 18000,
+          "prefixHash": "be09d0d1267283adbae9bc7b99d8aee02c8bce78cd767c2fc7a07b747512b409"
+        },
+        {
+          "level": 5,
+          "actions": 29,
+          "activeMs": 16263,
+          "limitMs": 27000,
+          "prefixHash": "3308a5691f806e2773a18d58e89cb966dce9e155219f85e13908f8d668596a6b"
+        },
+        {
+          "level": 6,
+          "actions": 30,
+          "activeMs": 17437,
+          "limitMs": 29000,
+          "prefixHash": "e9d1391feb5cbfccc0f1cd6136478a63542de64eb85fc8e6e71fdb94aa0b55ac"
+        }
+      ]
+    },
+    {
+      "game": "ESCT",
+      "sourceSha": "81e97572a31cb2b1592d21ab0f71e86de0d32066",
+      "sourceDirty": false,
+      "checkoutDirty": false,
+      "startLevel": 1,
+      "workers": 1,
+      "levels": 6,
+      "actions": 118,
+      "publicTraceSha256": "59f699cae3803de03a511ccd66d05bc71ae5df61e2dcdcfb7e869ab0b8f06ef8",
+      "sameActionsAndPublicReturnsAsLocalF": true,
+      "budgetsExactlyMatchFrozenManifest": true,
+      "receipt": {
+        "path": "docs/diagnostics/sic-choice-rationale-109/candidate-g-esct-native-quality-receipt.json",
+        "sha256": "6c26eb7d43587f77f87a57d42eb035e24707c20959f9341251ad6da2deb62391"
+      },
+      "traces": [
+        {
+          "path": "docs/diagnostics/sic-choice-rationale-109/candidate-g-native-traces/esct-g.audit.jsonl.gz",
+          "sha256": "5425595b2f185a35722c674b35b133e64193c0efa138741040b244260fcfa5ed",
+          "uncompressedSha256": "f020965e4e59a9944056bca317da294e1a15391a5ce825efc402ffc391b833cd",
+          "bytes": 2343735
+        },
+        {
+          "path": "docs/diagnostics/sic-choice-rationale-109/candidate-g-native-traces/esct-g.audit-events.jsonl.gz",
+          "sha256": "8d97477e3b683576e4534d14ccb501f58340bd36655ba42f55d9e7892b4821af",
+          "uncompressedSha256": "6d8f89c204d7dbd7ff95ea4d1f2942546fedce41d47e05e1078e2c64886e0f01",
+          "bytes": 4638263
+        }
+      ],
+      "levelsDetail": [
+        {
+          "level": 1,
+          "actions": 16,
+          "activeMs": 5613,
+          "limitMs": 14000,
+          "prefixHash": "9861fc98ec4274351a8b2e035076a5356bd18a012440ce37a5933a6800e8357e"
+        },
+        {
+          "level": 2,
+          "actions": 17,
+          "activeMs": 5453,
+          "limitMs": 12000,
+          "prefixHash": "aa17dde1be31cda1c70095f977a29e0816ac7101981a9b72f17249bda1edebd8"
+        },
+        {
+          "level": 3,
+          "actions": 21,
+          "activeMs": 8622,
+          "limitMs": 15000,
+          "prefixHash": "96583f36a5010d8e7a1ac71aa8625b263d15bd950f113c8ccaa75e1ef1c17a1b"
+        },
+        {
+          "level": 4,
+          "actions": 22,
+          "activeMs": 12890,
+          "limitMs": 16000,
+          "prefixHash": "56225454e20ebe7ba19d59de8ef77bfbe66d6039b170cec77908573a6e04681d"
+        },
+        {
+          "level": 5,
+          "actions": 17,
+          "activeMs": 9816,
+          "limitMs": 14000,
+          "prefixHash": "dbbc34afa6e7e28d81068cb69b5ddd15ca9b2441223b92d576ccf0edfc4cfaa2"
+        },
+        {
+          "level": 6,
+          "actions": 25,
+          "activeMs": 15986,
+          "limitMs": 18000,
+          "prefixHash": "59f699cae3803de03a511ccd66d05bc71ae5df61e2dcdcfb7e869ab0b8f06ef8"
+        }
+      ]
+    }
+  ],
+  "bootstrapErrors": [
+    {
+      "path": "docs/diagnostics/sic-choice-rationale-109/candidate-g-ft09-g.jsonl.bootstrap-error",
+      "sha256": "7d27bb1bb899a2412e81baac69c6d8376ddb593f0f80d5f9295094a7f4fc3564",
+      "stage": "runtime assets absent before any native action",
+      "qualifiesTrajectory": false
+    },
+    {
+      "path": "docs/diagnostics/sic-choice-rationale-109/candidate-g-ft09-g.jsonl.bootstrap-pending-error",
+      "sha256": "7d27bb1bb899a2412e81baac69c6d8376ddb593f0f80d5f9295094a7f4fc3564",
+      "stage": "runtime assets absent before any native action",
+      "qualifiesTrajectory": false
+    }
+  ]
+}

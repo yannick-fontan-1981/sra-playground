@@ -1,3 +1,4 @@
+import { prefixQuotaRationale } from './choice-structure-rationales.ts';
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import { measureRootedLengths } from '../logos-engine/v6-rooted-quota-observation.ts';
 import { currentRootedMarkSupportMatches, measureRootedQuotaWithMarkSupport } from '../logos-engine/v6-rooted-quota-mark-support.ts';
@@ -143,6 +144,8 @@ export function createSicObservedPrefixQuotas(): NativeFamily<Proposal> {
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         steps: [{ action, point_binding: binding, expected_after: expected,
           resolutionExplanation: {
+            choice: prefixQuotaRationale({ before: old, desired, chain, rowMarks: scene.row_marks, columnMarks: scene.column_marks,
+              additionObserved: model.addition_observed, cutObserved: model.cut_observed, expected }, evidence),
             why: `The row and column marks leave one set of tube lengths. The first tube still out of place has ${lengthBefore} filled cells and needs ${length}. This click ${operation} it to that length using the edit observed earlier.`,
             expected: forecast,
           } }],

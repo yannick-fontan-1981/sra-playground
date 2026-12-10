@@ -1,0 +1,163 @@
+name: SIC choice rationale 109 before and after
+on:
+  workflow_dispatch:
+  push:
+    branches: [codex/sic-choice-rationale-109]
+    paths:
+      - docs/diagnostics/sic-choice-rationale-109/campaign-request.json
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: sic-choice-rationale-109-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  inventory:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    outputs:
+      matrix: ${{ steps.inventory.outputs.matrix }}
+      baseline_run_id: ${{ steps.inventory.outputs.baseline_run_id }}
+      baseline_campaign_sha: ${{ steps.inventory.outputs.baseline_campaign_sha }}
+      retained_baseline_run_id: ${{ steps.inventory.outputs.retained_baseline_run_id }}
+      retained_baseline_campaign_sha: ${{ steps.inventory.outputs.retained_baseline_campaign_sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - id: inventory
+        name: Freeze the 109 games and original limits
+        run: |
+          git fetch --no-tags origin 0fd59fb43e7c613a619e1eee74c2c8197c44210c
+          mkdir -p qualification
+          matrix="$(node scripts/sic-choice-rationale-campaign-manifest.mjs qualification/manifest.json)"
+          echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
+          node --input-type=module <<'NODE' >> "$GITHUB_OUTPUT"
+          import { readFileSync } from 'node:fs';
+          const manifest = JSON.parse(readFileSync('qualification/manifest.json'));
+          console.log('baseline_run_id=' + (manifest.baselineRunId ?? ''));
+          console.log('baseline_campaign_sha=' + manifest.baselineCampaignSha);
+          console.log('retained_baseline_run_id=' + (manifest.retainedBaseline?.runId ?? ''));
+          console.log('retained_baseline_campaign_sha=' + (manifest.retainedBaseline?.campaignSha ?? ''));
+          NODE
+      - uses: actions/upload-artifact@v4
+        with:
+          name: choice-rationale-inventory-${{ github.sha }}-attempt-${{ github.run_attempt }}
+          path: qualification/manifest.json
+          if-no-files-found: error
+          retention-days: 30
+  replay:
+    needs: inventory
+    name: Choice rationale lot ${{ matrix.label }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        include: ${{ fromJSON(needs.inventory.outputs.matrix) }}
+    env:
+      AUDIT_LOT: ${{ matrix.label }}
+      BASELINE_SHA: 0fd59fb43e7c613a619e1eee74c2c8197c44210c
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Acquire the frozen inventory, retaining its original attempt on a partial retry
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/sic-choice-rationale-campaign-download.mjs qualification --inventory-only
+      - name: Prepare the two frozen sources
+        run: |
+          git fetch --no-tags origin "$BASELINE_SHA"
+          git worktree add --detach "$RUNNER_TEMP/sic-choice-baseline" "$BASELINE_SHA"
+          npm ci
+          node scripts/prepare-python.mjs
+          node "$RUNNER_TEMP/sic-choice-baseline/scripts/prepare-python.mjs"
+      - name: Replay from L1, one worker, games in serial order
+        run: |
+          node scripts/sic-choice-rationale-campaign-lot.mjs qualification/manifest.json "$AUDIT_LOT" "$RUNNER_TEMP/sic-choice-baseline" "qualification/$AUDIT_LOT"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: choice-rationale-lot-${{ matrix.label }}-${{ github.sha }}-attempt-${{ github.run_attempt }}
+          path: qualification/${{ matrix.label }}/
+          if-no-files-found: error
+          retention-days: 30
+  sic-continuity:
+    needs: inventory
+    name: Required SIC continuity on the frozen source
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Prepare unchanged continuity checks
+        run: |
+          npm ci
+          node scripts/prepare-python.mjs
+      - name: Execute the protected continuity contract
+        run: |
+          mkdir -p continuity
+          date -u +%Y-%m-%dT%H:%M:%SZ > continuity/started-at.txt
+          git rev-parse HEAD > continuity/source-sha.txt
+          set +e
+          npm run test:sic-continuity 2>&1 | tee continuity/full.log
+          continuity_status=${PIPESTATUS[0]}
+          date -u +%Y-%m-%dT%H:%M:%SZ > continuity/finished-at.txt
+          echo "$continuity_status" > continuity/exit-code.txt
+          exit "$continuity_status"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: choice-rationale-continuity-${{ github.sha }}-attempt-${{ github.run_attempt }}
+          path: continuity/
+          if-no-files-found: error
+          retention-days: 30
+  report:
+    needs: [inventory, replay, sic-continuity]
+    if: ${{ always() && needs.inventory.result == 'success' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      REPLAY_JOB_RESULT: ${{ needs.replay.result }}
+      CONTINUITY_JOB_RESULT: ${{ needs.sic-continuity.result }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Acquire and verify every archive in serial order
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BASELINE_RUN_ID: ${{ needs.inventory.outputs.baseline_run_id }}
+          BASELINE_CAMPAIGN_SHA: ${{ needs.inventory.outputs.baseline_campaign_sha }}
+          RETAINED_BASELINE_RUN_ID: ${{ needs.inventory.outputs.retained_baseline_run_id }}
+          RETAINED_BASELINE_CAMPAIGN_SHA: ${{ needs.inventory.outputs.retained_baseline_campaign_sha }}
+        run: node scripts/sic-choice-rationale-campaign-download.mjs parts
+      - name: Verify every receipt and report all gaps
+        run: |
+          mkdir -p qualification
+          cp parts/archive-acquisition.json qualification/archive-acquisition.json
+          node scripts/sic-choice-rationale-campaign-report.mjs parts qualification "${{ github.run_attempt }}" "${{ github.sha }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: choice-rationale-report-${{ github.sha }}-attempt-${{ github.run_attempt }}
+          path: qualification/
+          if-no-files-found: error
+          retention-days: 30

@@ -1,3 +1,4 @@
+import { gaugeChoiceRationale, type GaugeChoiceFacts } from './choice-route-rationales.ts';
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import type { NativeBoardFocus, NativeBox, NativeCommand, NativeEntity, NativeExecution, NativeFamily, NativeObservation, NativePoint, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
@@ -5,11 +6,11 @@ import { navigationPrimitives } from './navigation-primitives.ts';
 import { sicNeedId } from './need-identity.ts';
 import { chooseInteraction, interactionModule } from './observed-interaction-card.ts';
 import { observedMechanicsGroup } from './strategy-agenda.ts';
-import { chooseClearanceRoute, clearanceEdge, clearanceMoved, clearanceObserved, clearancePressAlternatives, clearanceProject, extensionButtonMask,
+import { chooseClearanceRoute, clearanceEdge, clearanceMoved, clearanceObserved, clearancePressAlternatives, clearanceProject, clearanceProjectionProblem, extensionButtonMask,
   readClearanceLayout, type ClearanceLayout, type ClearanceMove, type ClearanceProjection, type ExtensionWitness } from './extension-clearance.ts';
 import { maximumCommittedActions } from './plan-step.ts';
 import { observedCompletionFrame, observedTrackedRegions } from './completion-evidence.ts';
-import { chooseTurningRoute, initialTurningPose, moveTurningPose, projectTurningPose, readTurningLayout, turningEdge, turningObserved, turningPressAlternatives,
+import { chooseTurningRoute, initialTurningPose, moveTurningPose, projectTurningPose, readTurningLayout, turningEdge, turningObserved, turningPressAlternatives, turningProjectionProblem,
   type TurningLayout, type TurningMove, type TurningPose, type TurnSign } from './turning-extensions.ts';
 
 export const coupledGaugeRouteId = 'sic_route_by_measured_extensions';
@@ -336,10 +337,91 @@ function project(base: Layout, effects: readonly Effect[], lengths: readonly num
   return { bodies, marker: [x, y] };
 }
 
-function routeObstruction(scene: Scene, layout: Layout): 'field' | 'divider' | undefined {
+function routeObstruction(scene: Pick<Scene, 'field' | 'divider'>, layout: Layout): 'field' | 'divider' | undefined {
   const pieces = [...layout.bodies, dot(layout.marker)];
   if (pieces.some(box => !inside(box, scene.field))) return 'field';
   if (pieces.some(box => overlaps(box, scene.divider))) return 'divider';
+}
+
+/** A counter-projection of the retained suffix using the selector's measured
+ * extension model. It does not add a search, an alternative or a command. */
+export function gaugeMarkerDependency(memory: {
+  scene: Pick<Scene, 'base' | 'target' | 'field' | 'divider'>;
+  measured: readonly Effect[]; lengths: readonly number[]; route: readonly Move[];
+}): GaugeChoiceFacts['markerDependency'] {
+  const { scene, measured, route } = memory;
+  if (!route.length) return;
+  let selected = memory.lengths;
+  for (const move of route) {
+    selected = movedBy(selected, move);
+    if (selected[move.index]! < 0 || routeObstruction(scene, project(scene.base, measured, selected))) return;
+  }
+  if (!same(project(scene.base, measured, selected).marker, scene.target)) return;
+  const before = project(scene.base, measured, memory.lengths).marker;
+  const after = project(scene.base, measured, movedBy(memory.lengths, route[0]!)).marker;
+  let without = memory.lengths;
+  let omission: NonNullable<GaugeChoiceFacts['markerDependency']>['omission'] = 'misaligned';
+  let blockedAfter: number | undefined;
+  for (let later = 1; later < route.length; later++) {
+    const move = route[later]!;
+    without = movedBy(without, move);
+    const obstruction = without[move.index]! < 0 ? 'length' : routeObstruction(scene, project(scene.base, measured, without));
+    if (obstruction) { omission = obstruction; blockedAfter = later; break; }
+  }
+  const projected = project(scene.base, measured, without).marker;
+  if (omission === 'misaligned' && same(projected, scene.target)) return;
+  return { before, after, target: scene.target, without: projected,
+    requiredShift: [scene.target[0] - before[0], scene.target[1] - before[1]],
+    suppliedShift: [after[0] - before[0], after[1] - before[1]], omission, ...(blockedAfter === undefined ? {} : { blockedAfter }) };
+}
+
+function retainedMarkerDependency<State, Operation>(start: State, route: readonly Operation[],
+  targets: readonly NativePoint[], projectState: (state: State, operation: Operation) => State,
+  markers: (state: State) => readonly (NativePoint | null)[],
+  problem: (state: State) => Exclude<NonNullable<GaugeChoiceFacts['markerDependency']>['omission'], 'misaligned'> | undefined,
+  conditional: boolean): GaugeChoiceFacts['markerDependency'] {
+  if (!route.length) return;
+  let selected = start;
+  for (const operation of route) {
+    selected = projectState(selected, operation);
+    if (problem(selected)) return;
+  }
+  const selectedMarkers = markers(selected);
+  if (!targets.every((target, i) => selectedMarkers[i] && same(selectedMarkers[i]!, target))) return;
+  let omitted = start;
+  let omission: NonNullable<GaugeChoiceFacts['markerDependency']>['omission'] = 'misaligned';
+  let blockedAfter: number | undefined;
+  for (let later = 1; later < route.length; later++) {
+    omitted = projectState(omitted, route[later]!);
+    const obstruction = problem(omitted);
+    if (obstruction) { omission = obstruction; blockedAfter = later; break; }
+  }
+  const without = markers(omitted), before = markers(start), after = markers(projectState(start, route[0]!));
+  const index = targets.findIndex((target, i) => without[i] && !same(without[i]!, target));
+  if (index < 0 && omission === 'misaligned') return;
+  const focus = index >= 0 ? index : targets.findIndex((_, i) => before[i] && after[i] && !same(before[i]!, after[i]!));
+  if (focus < 0 || !before[focus] || !after[focus] || !without[focus]) return;
+  return { before: before[focus]!, after: after[focus]!, target: targets[focus]!, without: without[focus]!,
+    requiredShift: [targets[focus]![0] - before[focus]![0], targets[focus]![1] - before[focus]![1]],
+    suppliedShift: [after[focus]![0] - before[focus]![0], after[focus]![1] - before[focus]![1]],
+    omission, conditional, ...(blockedAfter === undefined ? {} : { blockedAfter }) };
+}
+
+export function clearanceChoiceDependency(layout: ClearanceLayout, lengths: readonly number[], route: readonly ClearanceMove[]) {
+  return retainedMarkerDependency(lengths, route, layout.targets.map(target => target.at), clearanceMoved,
+    state => { const projection = clearanceProject(layout, state); return layout.targets.map(({ body }) => projection.markers[body] ?? null); },
+    state => clearanceProjectionProblem(layout, clearanceProject(layout, state)), false);
+}
+
+export function turningChoiceDependency(layout: TurningLayout, pose: TurningPose, route: readonly TurningMove[],
+  hypothesis: TurnSign, directionKnown: boolean) {
+  const dependency = retainedMarkerDependency(pose, route, turningTargets(layout), (state, move) => moveTurningPose(state, move, hypothesis),
+    state => projectTurningPose(layout, state).markers,
+    state => {
+      const reason = turningProjectionProblem(layout, state);
+      return reason === 'outside_field' ? 'field' : reason === 'marker_outside_bar' ? 'marker_support' : reason;
+    }, !directionKnown && route.some(move => move.operation === 'turn'));
+  return dependency ? { ...dependency, operation: route[0]!.operation } : undefined;
 }
 
 function findRoute(memory: Memory): readonly Move[] {
@@ -476,6 +558,14 @@ export function createSicCoupledGaugeRoute(): NativeFamily<GaugeProposal> {
       actions.push(action);
       steps.push({ action, point_binding: point, expected_after: probe ? null : projectTurningPose(layout, next),
         resolutionExplanation: {
+          choice: gaugeChoiceRationale({ kind: 'turning', before: projectTurningPose(layout, pose), expected: projectTurningPose(layout, next),
+            move, operation: move.operation, directionKnown: current.direction !== null, hypothesis,
+            opposite: probe ? projectTurningPose(layout, moveTurningPose(pose, move, hypothesis === 1 ? -1 : 1)) : undefined,
+            receivers: move.receivers, route, remaining: route.length - turns.length, retained: !!current.route.length, blocked: current.blocked,
+            target: layout.target, targets: layout.alignments,
+            projectionModel: layout, projectionState: pose,
+            markerDependency: !move.receivers?.length && (current.direction !== null || move.operation !== 'turn')
+              ? turningChoiceDependency(layout, pose, route.slice(turns.length), hypothesis, current.direction !== null) : undefined }, evidence),
           ...predictTurning(layout, step, route.length - turns.length,
             probe ? moveTurningPose(pose, move, hypothesis === 1 ? -1 : 1) : undefined),
           ...(alternatives.length ? { alternatives } : {}),
@@ -594,6 +684,12 @@ export function createSicCoupledGaugeRoute(): NativeFamily<GaugeProposal> {
     return { status: 'proposed', kind: coupledGaugeRouteId, clearance: { ...current, route }, expected, move, needId: need.id, actions: [action],
       binding: { observation_ref: ref, level_epoch: epoch },
       steps: [{ action, point_binding: witness, expected_after: expected, resolutionExplanation: {
+        choice: gaugeChoiceRationale({ kind: 'clearance', before: geometry, expected, move, route, remaining: route.length,
+          retained: !!current.route.length, blocked: current.blocked, lengths: current.lengths, receivers: move.receivers,
+          reopensTarget: !!reopensTarget, restoresTarget: !!restoresTarget, target, targets: layout.targets, alternatives: otherPresses,
+          projectionModel: layout, projectionState: current.lengths,
+          markerDependency: target && !reopensTarget && !restoresTarget && !move.receivers?.length
+            ? clearanceChoiceDependency(layout, current.lengths, route) : undefined }, evidence),
         why: [why, routeReason, routeLength(route.length), comparison].filter(Boolean).join(' '),
         expected: describeBarChanges(geometry.boxes, expected.boxes, markers),
         ...(alternatives.length ? { alternatives } : {}),
@@ -687,6 +783,11 @@ export function createSicCoupledGaugeRoute(): NativeFamily<GaugeProposal> {
         status: 'proposed', kind: coupledGaugeRouteId, memory, step, needId: need.id, actions: [action],
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         steps: [{ action, point_binding: witness, expected_after: step.expected, resolutionExplanation: {
+          choice: gaugeChoiceRationale({ kind: step.kind, ineffective: memory.ineffective, pending: memory.pending, before: layout,
+            expected: step.expected, measured: memory.measured, controls: scene.controls, lengths: memory.lengths, move: step.move,
+            route: memory.route, remaining: memory.route.length, blocked: memory.blocked, target: scene.target,
+            projectionModel: { base: scene.base, target: scene.target, field: scene.field, divider: scene.divider }, projectionState: memory.lengths,
+            markerDependency: step.kind === 'route' ? gaugeMarkerDependency(memory) : undefined }, evidence),
           why, expected: change ?? 'Check whether a bar extends and whether the marker or other bars move with it.',
           ...(alternatives.length ? { alternatives } : {}),
           ...(step.kind === 'measure' && memory.ineffective !== null ? { primaryEvidence: memory.lastRef } : {}),

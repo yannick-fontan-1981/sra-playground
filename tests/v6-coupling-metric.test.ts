@@ -50,7 +50,26 @@ for(const scenario of oracle.scenarios)test(scenario.family+' retained source se
       case'reconcile':{const s=scenes[op.scene];result=family.reconcile(s.observation,s.rows);break;}
       default:throw new Error(op.kind);
     }
-    assert.deepEqual(clean(result),row.expected.result,'full returned proposal/calculation/event/guard');assert.deepEqual(clean(family.state()),row.expected.state,'entire retained state');
+    const comparable=clean(result);
+    if(result?.support_plan?.metric_composition){
+      // The immutable Python oracle predates the explanatory receipt. Check the
+      // added receipt separately, then compare every original field unchanged.
+      const basis=result.support_plan.choice_basis,expected=row.expected.result.support_plan;
+      assert.ok(basis,'the selecting search retains its actual comparison and full route');
+      assert.deepEqual(Object.keys(basis).sort(),['method','candidates','route','search_bound','remaining','action_vectors'].sort());
+      assert.equal(basis.method,'cost_then_anchor');assert.ok(basis.candidates.length>0);
+      assert.equal(basis.candidates[0].cost,expected.complete_model_cost);
+      assert.deepEqual(basis.candidates[0].anchor,expected.target.anchor);
+      assert.deepEqual(basis.candidates[0].scale,expected.target.scale);
+      assert.deepEqual(basis.candidates[0].requirements,expected.target.requirements);
+      assert.equal(basis.route.length,expected.complete_model_cost,'the receipt includes the full selected route, not only its executable prefix');
+      assert.deepEqual(basis.route.slice(0,expected.transitions.length).map(({action,...transition}:any)=>transition),expected.transitions);
+      assert.deepEqual(basis.route.slice(0,result.actions.length).map((step:any)=>step.action),row.expected.result.actions);
+      assert.equal(basis.search_bound,family.policy.search_states);assert.ok(basis.remaining>=basis.route.length);
+      assert.deepEqual(result.bundle_template.frozen_support_plan.choice_basis,basis,'the frozen bundle owns the same decision facts');
+      delete comparable.support_plan.choice_basis;delete comparable.bundle_template.frozen_support_plan.choice_basis;
+    }
+    assert.deepEqual(comparable,row.expected.result,'full returned proposal/calculation/event/guard');assert.deepEqual(clean(family.state()),row.expected.state,'entire retained state');
     const saved=family.state(),restored=create();restored.restore(saved);assert.deepEqual(restored.state(),saved,'all retained fields survive restore after each operation');
     if(saved.refs)saved.refs.push('external mutation');if(saved.evidence)saved.evidence.push('external mutation');assert.deepEqual(clean(restored.state()),row.expected.state,'restored state owns its public snapshot');family=restored;
   });

@@ -1,3 +1,4 @@
+import { coupledChoiceRationale, type CoupledChoiceFacts } from './choice-route-rationales.ts';
 import { matchCoupledPair, measureCoupledPairs, type CoupledPair, type CoupledPairBox, type CoupledPairDelta } from '../logos-engine/v6-coupled-pair-observation.ts';
 import { jointCoupledPairRoute, type CoupledPairOpening, type CoupledPairRoute } from '../logos-engine/v6-coupled-pair-route.ts';
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
@@ -40,6 +41,40 @@ const keys = ['ACTION1', 'ACTION2', 'ACTION3', 'ACTION4'];
 const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
 const pairPosition = ([top, left]: CoupledPairBox) => `column ${left + 1}, row ${top + 1}`;
 const pressurePosition = (width: number, cell: number) => `column ${cell % width + 1}, row ${Math.floor(cell / width) + 1}`;
+
+/** Copy the actual later consumer of a plate change from the selected route.
+ * The route is neither searched again nor changed by this receipt. */
+export function pressureChoiceDependency(field: PressureState['field'], positions: PressureState['positions'],
+  path: readonly PressureStep[], index: number): CoupledChoiceFacts['passageDependency'] {
+  const step = path[index], changed = step?.changes[0];
+  const relation = changed === undefined ? undefined : field.relations[changed];
+  if (!step || !relation) return;
+  const before = path[index - 1]?.positions ?? positions;
+  const point = (cell: number) => [cell % field.width, Math.floor(cell / field.width)] as [number, number];
+  const opening = pressureOpen(field, step.positions)[changed!];
+  if (opening) {
+    const holder = step.positions.find(cell => relation.plates.includes(cell));
+    for (let later = index + 1; later < path.length; later++) {
+      const consumer = path[later]!;
+      if (!pressureOpen(field, consumer.positions)[changed!]) break;
+      if (!consumer.gateCrossings.includes(changed!)) continue;
+      const member = consumer.positions.findIndex(cell => relation.gates.includes(cell));
+      if (holder !== undefined && member >= 0) return { kind: 'crossing', plate: point(holder),
+        gate: point(consumer.positions[member]!), member, commands: later - index + 1 };
+    }
+    return;
+  }
+  const member = before.findIndex((cell, actor) => relation.plates.includes(cell) && !relation.plates.includes(step.positions[actor]!));
+  const end = path.at(-1)?.positions;
+  if (member < 0 || !end || end[0] !== end[1] || relation.plates.includes(end[member]!)) return;
+  let unusedUntil: 'reopening' | 'meeting' = 'meeting';
+  for (const later of path.slice(index + 1)) {
+    if (pressureOpen(field, later.positions)[changed!]) { unusedUntil = 'reopening'; break; }
+    if (later.gateCrossings.includes(changed!)) return;
+  }
+  return { kind: 'release', plate: point(before[member]!), member, meeting: point(end[member]!),
+    unusedUntil, commands: path.length - index };
+}
 
 function inBox([t, l, b, r]: CoupledPairBox, y: number, x: number): boolean {
   return t <= y && y <= b && l <= x && x <= r;
@@ -214,7 +249,16 @@ export function projectRevalidatedPair(observation: NativeObservation, rows: Nat
     : !probe ? routeFromSamples(local, rows, available, remaining) : null;
   const input = route?.actions[0] ?? probe;
   if (!input) return null;
-  return { local, input, route, box: displayBox(pair.boxes[0]!), goal: displayBox(pair.boxes[1]!) };
+  const gap = (boxes: readonly CoupledPairBox[]) => Math.abs(boxes[0]![0] - boxes[1]![0]) + Math.abs(boxes[0]![1] - boxes[1]![1]);
+  const projected = route?.expected[0];
+  return { local, input, route, box: displayBox(pair.boxes[0]!), goal: displayBox(pair.boxes[1]!),
+    rationale: coupledChoiceRationale({ kind: route ? 'pair' : 'probe', input,
+      untested: available.filter(input => !local.samples.some(sample => sample.input === input)), samples: local.samples,
+      previous: pair.boxes, projected, route, remaining: route?.actions.length ?? 1, retained: route === local.remainingRoute,
+      gapBefore: gap(pair.boxes), gapAfter: projected ? gap(projected) : undefined,
+      approachAfter: route && projected && gap(projected) >= gap(pair.boxes)
+        ? (() => { const later = route.expected.findIndex((positions, step) => step > 0 && gap(positions) < gap(pair.boxes)); return later >= 0 ? later + 1 : undefined; })() : undefined,
+      held: projected?.findIndex((box, member) => same(box, pair.boxes[member])) }, [observation.observation_ref, ...local.evidence]) };
 }
 
 export function observeRevalidatedPair({ local, route, input }: NonNullable<ReturnType<typeof projectRevalidatedPair>>,
@@ -393,7 +437,19 @@ export function createSicVerifyCoupledRoute(): NativeFamily<Proposal> {
       ...(stop ? { pressureStop: stop } : {}),
       binding: { observation_ref: ref, level_epoch: epoch },
       steps: actions.map((action, i) => ({ action, expected_after: steps[i] ?? null,
-        ...(witness ? { locus_witness: witness } : {}), resolutionExplanation: explainPressure(i) })),
+        ...(witness ? { locus_witness: witness } : {}), resolutionExplanation: { ...explainPressure(i), choice: (() => {
+          const step = steps[i], previous = steps[i - 1]?.positions ?? positions;
+          const holder = step ? previous.find((site, member) => step.positions[member] === site && field.relations.some(relation => relation.plates.includes(site))) : undefined;
+          return coupledChoiceRationale({ kind: probe ? 'probe' : 'pressure', input: action.action_ref, untested, samples: local.controls,
+            previous, projected: step?.positions, route: stop?.remaining ?? path, remaining: stop?.remaining.length ?? path.length - i,
+            ...(stopStep?.command === 'ACTION6' ? { select: stopStep.pose.selected ? 'obstacle' as const : 'pair' as const } : {}),
+            selectedObstacle: !!stopStep?.pose.selected && stopStep.command !== 'ACTION6', knownSelection: !!stop?.focus, held: stopStep?.heldMember,
+            crossing: step?.gateCrossings[0], changed: step?.changes[0], holder,
+            intendedOpen: step?.changes[0] === undefined ? undefined : pressureOpen(field, step.positions)[step.changes[0]],
+            knownGate: step?.changes[0] === undefined ? undefined : relationEffectsKnown(step.changes[0]),
+            passageDependency: pressureChoiceDependency(field, positions, stop?.remaining ?? path, i),
+            field, alternatives: stop ? stopOpenings : pressureOpenings }, evidence);
+        })() } })),
       sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
         instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true, situation: facts },
       sicSituationCard: { strategy, need: 'Keep the passages open so the two pieces can meet',
@@ -469,7 +525,12 @@ export function createSicVerifyCoupledRoute(): NativeFamily<Proposal> {
         satisfactionContract: 'official_progress_after_the_joint_meeting_test' };
       const need = { ...objective, id: sicNeedId(objective), status: 'assigned', evidence };
       const id = 'coupled-motion:' + need.id, subjects = auxiliarySubjects(local);
-      const resolutionExplanation = explainAuxiliaryStep(local);
+      const resolutionExplanation = { ...explainAuxiliaryStep(local), choice: coupledChoiceRationale({ kind: 'auxiliary', input: action.action_ref,
+        previous: local.position, projected: step.position, route: local.steps, remaining: local.steps.length,
+        ...(step.click ? { select: step.auxiliary === undefined ? 'pair' as const : 'obstacle' as const } : {}),
+        selectedObstacle: !step.click && step.auxiliary !== undefined, knownSelection: !!local.focusPaint, parking: step.parking,
+        stoppedMember: step.stoppedMember, field: local.field, alternatives: local.startingChoices },
+        [...new Set([...evidence, ...(local.clearances?.map(clearance => clearance.evidence) ?? [])])]) };
       return { status: 'proposed', kind: verifyCoupledRouteId, auxiliary: local, actions, needId: need.id,
         binding: { observation_ref: ref, level_epoch: epoch },
         steps: [{ action, expected_after: subjects, ...(witness ? { point_binding: witness } : {}), resolutionExplanation }],
@@ -537,9 +598,21 @@ export function createSicVerifyCoupledRoute(): NativeFamily<Proposal> {
       return { status: 'proposed', kind: verifyCoupledRouteId, candidate, local, actions, needId: need.id,
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         steps: actions.map((action, index) => ({ action, expected_after: candidate.route?.expected[index] ?? null,
-          resolutionExplanation: candidate.route
+          resolutionExplanation: { ...(candidate.route
             ? explainPairedMove(candidate.route, local.pair, index, openings)
-            : explainPairProbe(local, candidate.input, available) })),
+            : explainPairProbe(local, candidate.input, available)),
+            choice: (() => {
+              const previous = candidate.route?.expected[index - 1] ?? local.pair.boxes;
+              const projected = candidate.route?.expected[index];
+              const gap = (boxes: readonly CoupledPairBox[]) => Math.abs(boxes[0]![0] - boxes[1]![0]) + Math.abs(boxes[0]![1] - boxes[1]![1]);
+              return coupledChoiceRationale({ kind: candidate.route ? 'pair' : 'probe', input: action.action_ref,
+                untested: available.filter(input => !local.samples.some(sample => sample.input === input)), samples: local.samples,
+                previous, projected, route: candidate.route, remaining: (candidate.route?.actions.length ?? 1) - index,
+                retained: route === local.remainingRoute, gapBefore: gap(previous), gapAfter: projected ? gap(projected) : undefined,
+                approachAfter: candidate.route && projected && gap(projected) >= gap(previous)
+                  ? (() => { const later = candidate.route!.expected.findIndex((positions, step) => step > index && gap(positions) < gap(previous)); return later >= 0 ? later - index + 1 : undefined; })() : undefined,
+                held: projected?.findIndex((box, member) => same(box, previous[member])), alternatives: openings }, evidence);
+            })() } })),
         sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
           instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true,
           situation: facts },

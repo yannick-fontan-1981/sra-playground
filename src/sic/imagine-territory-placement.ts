@@ -13,6 +13,8 @@ type Trial = {
   program: TerritorialStep[];
   value: number;
   refs: number[];
+  choiceBasis: { criterion: 'independent_placement_test'; facts: { stationaryControl: boolean; bareProbe: boolean;
+    exactAim: boolean; aim: XY; preparationLength: number; hypothesisScore: number } };
 };
 const dist = (a: XY, b: XY, t: Territory) =>
   Math.abs(a[0] - b[0]) / t.stride[0] + Math.abs(a[1] - b[1]) / t.stride[1];
@@ -105,18 +107,19 @@ export function imaginedPlacements(
       for (const q of available) {
         if (q.startsWith('ACTION6:') || program.some((step) => step.op === q)) continue;
         const bare = probes.get(q);
+        const value = 12 + (stop ? 2 : 0) + (bare !== undefined ? 3 : 0) + (same(ideal, aim) ? 2 : 0)
+          - Math.log2(1 + program.length);
         trials.push({
           anchor: ent.signature,
           at,
           ideal,
           landing: t.foothold,
           program: [...program, { op: q, stage: 'land', from: t.from, to: t.foothold }],
-          value:
-            12 +
-            (stop ? 2 : 0) +
-            (bare !== undefined ? 3 : 0) +
-            (same(ideal, aim) ? 2 : 0) -
-            Math.log2(1 + program.length),
+          value,
+          choiceBasis: { criterion: 'independent_placement_test', facts: {
+            stationaryControl: stop, bareProbe: bare !== undefined, exactAim: same(ideal, aim), aim,
+            preparationLength: program.length, hypothesisScore: value,
+          } },
           refs: bare !== undefined ? [...refs, bare] : refs,
         });
       }

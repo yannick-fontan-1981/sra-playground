@@ -1,3 +1,4 @@
+import { gravityChoiceRationale } from './choice-route-rationales.ts';
 import { geometricComponents, ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import type { NativeBox, NativeCommand, NativeExecution, NativeFamily, NativeObservation, NativePoint, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { navigationPrimitives, resolveNavigationPrimitives } from './navigation-primitives.ts';
@@ -19,7 +20,7 @@ type Part = ReturnType<typeof geometricComponents>[number];
 type Tile = 'air' | 'wall' | 'danger' | 'off' | 'on' | 'removable' | 'exit';
 type Layout = { pitch: number; phase: NativePoint; actor: number; air: number; toggle: number; removable: number };
 type Scene = { layout: Layout; actor: NativeBox; columns: number; tiles: Tile[]; at: number; exit: number | null };
-type Step = { input: string; at: number; landing: number; edit?: 'on' | 'off' | 'air'; frontier?: true };
+type Step = { input: string; at: number; landing: number; edit?: 'on' | 'off' | 'air'; frontier?: true; choiceBasis?: { kind: 'exit' | 'higher_outlet'; moves: number; rows: number } };
 type State = { epoch: number; layout: Layout; refs: string[]; rejected: string[]; solidVerified: boolean };
 type ProtectiveProposal = NativeProposal & { local: State; scene: Scene; step: Step; attempt: string; needId: string };
 type ReversibleState = { epoch: number; geometry: Layout; memory: GravityHistory; refs: string[]; stopped: boolean;
@@ -290,14 +291,14 @@ function choose(scene: Scene, rejected: readonly string[], remaining: number): S
   let highest = Math.floor(start / columns), best: Step | null = null;
   for (let i = 0; i < queue.length && i < 18000; i++) {
     const { at, mask, first, depth, frontier } = queue[i]!;
-    if (at === exit && first) return first;
+    if (at === exit && first) return { ...first, choiceBasis: { kind: 'exit', moves: depth, rows: Math.floor(start / columns) - Math.floor(at / columns) } };
     const row = Math.floor(at / columns);
     const hasOutlet = [-1, 1].some(offset => {
       const x = at % columns + offset;
       const side = x >= 0 && x < columns ? cell(at + offset, mask) : null;
       return side === 'air' || side === 'exit' || side === 'off' || side === 'on' || side === 'removable';
     });
-    if (first && hasOutlet && row < highest) { highest = row; best = first; }
+    if (first && hasOutlet && row < highest) { highest = row; best = { ...first, choiceBasis: { kind: 'higher_outlet', moves: depth, rows: Math.floor(start / columns) - row } }; }
     if (depth >= remaining || frontier) continue;
     const offer = (input: string, target: number, newMask: number, edit?: Step['edit']) => {
       const arrival = settle(edit ? at : target, newMask);
@@ -410,7 +411,9 @@ export function createSicProtectGravityRoute(): NativeFamily<Proposal> {
     return { status: 'proposed', kind: protectGravityRouteId, reversal: local, view, advance: step, needId: need.id, actions,
       binding: { observation_ref: ref, level_epoch: epoch },
       steps: [{ action: step.command, expected_after: gravityTileBox(view, landing), ...(witness ? { point_binding: witness } : {}),
-        resolutionExplanation: { ...explanation, why: [explanation.why, routeBasis].filter(Boolean).join(' ') } }],
+        resolutionExplanation: { ...explanation, choice: gravityChoiceRationale({ edit: step.edit ?? undefined, frontier: !!front, unknownEdit, direction: step.direction,
+          at: view.at, landing: step.landing, exit: view.exit, scene: view, memory: local.memory, denied: local.memory.denied,
+          routeBasis: step.routeBasis, spreading: local.spreadingInk !== undefined }, evidence), why: [explanation.why, routeBasis].filter(Boolean).join(' ') } }],
       sicSituationCard: { strategy: selected.id, need: 'Find a safe path to the exit by changing the direction of the fall', situation, evidence,
         agenda: entries, mode, triggerCard: card, actor: view.actor, focus: gravityTileBox(view, step.index), landing: gravityTileBox(view, landing),
         exit: view.exit === null ? null : gravityTileBox(view, view.exit), direction: local.memory.direction },
@@ -477,7 +480,9 @@ export function createSicProtectGravityRoute(): NativeFamily<Proposal> {
         status: 'proposed', kind: protectGravityRouteId, local, scene, step, attempt: signature(scene, step), needId: need.id,
         binding: { observation_ref: ref, level_epoch: observation.level_epoch }, actions: [action],
         steps: [{ action, expected_after: tileBox(scene, step.landing), ...(witness ? { point_binding: witness } : {}),
-          resolutionExplanation: { why, expected, evidence } }],
+          resolutionExplanation: { why, expected, evidence, choice: gravityChoiceRationale({ edit: step.edit, frontier: !!step.frontier,
+            unknownEdit: !!step.edit && !knownEdit, direction: -1, at: scene.at, landing: step.landing, exit: scene.exit,
+            protective, danger, solidVerified: local.solidVerified, scene, denied: local.rejected, routeBasis: step.choiceBasis }, evidence) } }],
         sicSituationCard: { strategy: selected.id, need: 'Reach the exit without rising into the visible hazards', situation, evidence,
           agenda: entries, mode, triggerCard: card, actor: scene.actor, focus: tileBox(scene, step.at),
           landing: tileBox(scene, step.landing), exit: scene.exit === null ? null : tileBox(scene, scene.exit),

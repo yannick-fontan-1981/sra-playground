@@ -1,0 +1,23 @@
+{
+  "schema": "sic.choice-rationale-request.v1",
+  "phases": [
+    "after"
+  ],
+  "baselineSha": "0fd59fb43e7c613a619e1eee74c2c8197c44210c",
+  "baselineCampaignSha": "47ce366164c7403af5b11d258c1974cd810c4d8f",
+  "baselineRunId": 48222169718,
+  "retainedBaseline": {
+    "campaignSha": "22bab7af50e113e74ad49e4402d999a7665ef226",
+    "runId": 48218391927,
+    "attempt": 1
+  },
+  "purpose": "Candidate F after verified E d634ed05, run48378843208:109 games and708 levels complete, KA59 seven levels/311 actions, ESCT six levels/118 actions, protected SIC continuity passed and SS10 L1-L5 complete. E remains editorially open. Preserve the original109-game/708-level cohort,26 balanced lots, one worker, serial games and unchanged budget files. Improve FT09 priorities, constraints, acquired plan context and physically witnessed winning frames; SPOR input/preparation expectations, physical compartment and input returns; route intervention reasons and each acquired prefix return; measured recovery details with bounded-search uncertainty. Retain each Why, Check and Observed legacy field independently until its exact new wording and facts are reviewed. A source change invalidates old admissions; historical quality notes retain their own SHA and scope. Replay the entire frozen F source and protected continuity once against the same reconstructed0fd59fb4 baseline. This launch does not transfer E wording judgments or claim that source tests qualify any explanation.",
+  "candidate": "F",
+  "previousCandidate": {
+    "sourceSha": "d634ed055be4d381f9fcf57d31f436cc0c84a3a8",
+    "runId": 48378843208,
+    "reportAttempts": [
+      1
+    ]
+  }
+}

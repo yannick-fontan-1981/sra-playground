@@ -1,0 +1,22 @@
+{
+  "candidate": "F",
+  "associatedCampaignRunId": 48395000648,
+  "sourceScope": "Three clean sequential local native replays at frozen4f9d2632, all actions retained. Editorial judgments remain separate from remote campaign verdicts and later channel admissions.",
+  "games": [
+    {
+      "code": "FT09",
+      "proof": "ft09-f-editorial-source-proof.json.gz",
+      "receipt": "candidate-f-ft09-native-quality-receipt.json"
+    },
+    {
+      "code": "SPOR",
+      "proof": "spor-f-editorial-source-proof.json.gz",
+      "receipt": "candidate-f-spor-native-quality-receipt.json"
+    },
+    {
+      "code": "ESCT",
+      "proof": "esct-f-editorial-source-proof.json.gz",
+      "receipt": "candidate-f-esct-native-quality-receipt.json"
+    }
+  ]
+}

@@ -4,11 +4,12 @@ import { measureTraceField, traceFieldCenter } from '../logos-engine/v6-trace-fi
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import type { LocusWitness } from '../logos-engine/v6-native-observer.ts';
 import type { NativeBox, NativeCommand, NativeFamily, NativePoint, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
-import { pointKey } from '../logos-engine/v6-point-set.ts';
+import { pointKey, comparePoints } from '../logos-engine/v6-point-set.ts';
 import { chooseLanding, landingModule } from './highlighted-route-card.ts';
 import { observedCompletionFrame } from './completion-evidence.ts';
 import { maximumCommittedActions } from './plan-step.ts';
 import { sicNeedId } from './need-identity.ts';
+import { traceCoverageChoice, type TraceConstraint } from './choice-spatial-rationales.ts';
 
 export const traceCoverageId = 'sic_trace_coverage';
 export const verifyTraceCoverageId = 'sic_verify_trace_coverage';
@@ -47,6 +48,7 @@ function traceChoices(scene: Scene, forbiddenEdges: readonly string[]) {
     const used = new Set(path.slice(0, index).map(pointKey)), remaining = path.slice(index);
     const unfinished = new Set(remaining.map(pointKey));
     const alternatives = [];
+    const constraints: TraceConstraint[] = [];
     for (const [dx, dy] of [[0, -1], [0, 1], [-1, 0], [1, 0]] as const) {
       const next: NativePoint = [from[0] + dx, from[1] + dy];
       if (next[0] < 0 || next[0] >= width || next[1] < 0 || next[1] >= height) continue;
@@ -54,14 +56,19 @@ function traceChoices(scene: Scene, forbiddenEdges: readonly string[]) {
       if (key === selected) continue;
       const link = edgeKey(from, next);
       let reason: string | undefined;
+      let constraint: TraceConstraint = { point: next, reason: 'first_complete' };
       if (used.has(key)) {
         reason = 'The trace already visited this cell. This route allows one visit per cell.';
+        constraint = { point: next, reason: 'visited' };
       } else if (!available.has(link)) {
         reason = 'The wider separator is treated as closed in the current model.';
+        constraint = { point: next, reason: 'closed' };
       } else if (key === endpoint && remaining.length > 1) {
         reason = `This would reach the end marker with ${remaining.length - 1} cells still uncovered.`;
+        constraint = { point: next, reason: 'endpoint', remaining: remaining.length - 1 };
       } else if (excluded.has(link)) {
         reason = 'The remaining cells force other links here. The route search ruled out this connection.';
+        constraint = { point: next, reason: 'forced' };
       } else {
         const links = (cell: string) => (adjacency.get(cell) ?? []).filter(neighbor => unfinished.has(neighbor)).length;
         const required = (cell: string) => cell === key || cell === endpoint ? 1 : 2;
@@ -69,13 +76,32 @@ function traceChoices(scene: Scene, forbiddenEdges: readonly string[]) {
         if (stranded) {
           const strandedKey = pointKey(stranded), count = links(strandedKey);
           reason = `Starting here would leave ${tracePosition(stranded)} with ${count} remaining ${count === 1 ? 'link' : 'links'}. It needs ${required(strandedKey)} to finish the trace.`;
+          constraint = { point: next, reason: 'degree', stranded, links: count, required: required(strandedKey) };
         }
       }
       alternatives.push({ id: `Click ${tracePosition(next)}`, applicability: 'applicable', result: reason ? 'no_plan' : 'lower_priority',
         reason: reason ?? 'This neighbor passes the visible local checks. The search found a complete route through the chosen neighbor first.' });
+      constraints.push(constraint);
     }
-    return alternatives;
+    const candidateOrder = (adjacency.get(pointKey(from)) ?? []).filter(point => unfinished.has(point)).map(point => {
+      const [x, y] = point.split(',').map(Number);
+      return { point: [x!, y!] as NativePoint,
+        onwardLinks: (adjacency.get(point) ?? []).filter(neighbor => unfinished.has(neighbor)).length };
+    }).sort((a, b) => a.onwardLinks - b.onwardLinks || comparePoints(a.point, b.point));
+    return { alternatives, constraints, candidateOrder };
   };
+}
+
+/** The same geometry and eliminations serve native tracing and recalled trace effects. */
+export function traceChoiceFromScene(scene: Scene, path: readonly NativePoint[], index: number,
+  forbiddenEdges: readonly string[], evidence: readonly string[], support: {
+    measuredExtensions?: number; transferredEffect?: boolean; searchReceipt?: unknown;
+  } = {}) {
+  const { constraints, candidateOrder } = traceChoices(scene, forbiddenEdges)(path, index);
+  return traceCoverageChoice({ covered: index, total: path.length, measuredExtensions: support.measuredExtensions ?? 0,
+    transferredEffect: support.transferredEffect === true, endpoint: scene.receiver_hypothesis.cell,
+    path, chosen: path[index]!, alternatives: constraints, candidateOrder, searchReceipt: support.searchReceipt ?? null,
+    allowedEdges: scene.allowed_edges_hypothesis, forbiddenEdges }, evidence);
 }
 
 function predictedExtension(proposal: Proposal, index: number, before: NativeRows, after: NativeRows) {
@@ -169,7 +195,7 @@ export function createSicVerifyTraceCoverage(): NativeFamily<Proposal> {
         ...(route.length > 1 ? { route } : {}),
         steps: route.map((leg, index) => {
           const count = scene.prefix.length + index, remainingCells = path.length - count;
-          const alternatives = alternativesAt(path, count);
+          const { alternatives } = alternativesAt(path, count);
           const onlyRoute = alternatives.every(option => option.result === 'no_plan');
           const next = tracePosition(leg.to);
           const reason = remainingCells === 1 ? 'The marked endpoint is the only remaining cell.'
@@ -177,6 +203,8 @@ export function createSicVerifyTraceCoverage(): NativeFamily<Proposal> {
               : `The first complete route found starts at ${next}, visits all ${remainingCells} unvisited cells and reaches the marked endpoint last. Other neighbors still pass the local checks.`;
           return { action: leg.action, expected_after: route.length > 1 ? leg.to : null, point_binding: leg.binding,
             resolutionExplanation: {
+              choice: traceChoiceFromScene(scene, path, count, estimate!.receipt.values.forbidden_edge_refs ?? [], evidence,
+                { measuredExtensions: local?.count ?? 0, searchReceipt: { receipt: estimate!.receipt, searchNodes: estimate!.search_nodes } }),
               why: `The trace covers ${count} of ${path.length} cells. ${reason}`,
               expected: `The trace should extend to ${next} while its earlier links stay visible.`,
               ...(alternatives.length ? { alternatives } : {}),

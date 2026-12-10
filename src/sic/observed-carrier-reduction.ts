@@ -1,3 +1,4 @@
+import { carrierChoiceRationale, type CarrierChoiceFacts } from './choice-structure-rationales.ts';
 import { boundedReductionRouteCooperative, mergeReductionScene, packReductionState, reductionLayout, reductionMoved, reductionScan,
   reductionState, reductionSuccessors, reductionVisibleCells, REDUCTION_VECTORS,
   type ReductionModel, type ReductionOperation, type ReductionPoint, type ReductionScene, type ReductionSearchResult,
@@ -36,7 +37,7 @@ type State = { epoch: number; model: ReductionModel; controls: Record<string, Mo
   selected: ReductionPoint | null; selectedSupports: Supports | null; stopped: boolean; refs: string[]; view?: CarrierView;
   followVacated?: boolean; peerJumpEvidence?: string; peerJumpRefuted?: true;
   ingress?: ReductionPoint; traffic?: CarrierBoundaryTraffic;
-  routeRevision?: { observationRef: string; explanation: string };
+  routeRevision?: { observationRef: string; explanation: string; facts?: CarrierChoiceFacts['revision'] };
   segment?: Segment; reveal?: { direction: ReductionPoint; testedLandings: string[] } };
 type Choice = { stage: 'probe' | 'move' | 'select' | 'jump'; command: NativeCommand; effect: Packed | null;
   addressed: ReductionPoint | null; source: ReductionPoint | null; landing: ReductionPoint | null; intermediate?: ReductionPoint;
@@ -723,6 +724,12 @@ export function createSicObservedCarrierReduction(): NativeFamily<Proposal> {
           return { action: item, ...(locus ? { point_binding: locus } : {}),
             expected_after: directionalSeries[i]?.effect ?? choice.effect,
             resolutionExplanation: { ...explanation,
+              choice: carrierChoiceRationale({ stage: next.stage, command: item.action_ref, source: next.source, landing: next.landing, intermediate: next.intermediate,
+                dock: !!next.dock, peerTrial: !!next.peerTrial, reframes: !!next.reframes, purpose: segment.purpose, beforePieces: before[0].length, afterPieces: next.effect?.[0].length,
+                knownVector: local.controls[item.action_ref]?.vector, wantedVector: operation[0] === 'move' ? operation[1] : undefined,
+                pendingJump: jump ? { source: jump.source, landing: jump.landing, railMoves: Math.max(0, jump.railMoves - i) } : undefined,
+                comparison: i === 0 && comparison ? search?.comparison : undefined, fullSearchStatus: result?.status, retained: !!retainedSegment || i > 0,
+                revision: i === 0 ? revision?.facts : undefined, current: before, expected: next.effect, path: segment.path }, evidence),
               why: [explanation.why, laterLanding, i === 0 ? comparison?.why : undefined].filter(Boolean).join(' '),
               ...(i === 0 && comparison?.alternatives.length ? { alternatives: comparison.alternatives } : {}),
               ...(i === 0 && revision ? { revision, primaryEvidence: revision.observationRef } : {}) } };
@@ -862,7 +869,8 @@ export function createSicObservedCarrierReduction(): NativeFamily<Proposal> {
           ...(peerTest && next?.matches === true ? { peerJumpEvidence: after.observation_ref }
             : peerTest && next?.matches === false ? { peerJumpRefuted: true } : {}),
           ...(segment && remaining.length ? { segment: { ...segment, path: remaining } } : {}),
-          ...(changedScene ? { routeRevision: { observationRef: after.observation_ref, explanation: changedScene } } : {}),
+          ...(changedScene ? { routeRevision: { observationRef: after.observation_ref, explanation: changedScene, facts: { newPieces: discoveredPieces, learnedPlot, learnedVacancy,
+            entering: next?.enteringCarriers ?? 0, leaving: next?.leavingCarriers ?? 0 } } } : {}),
           ...(learnedVacancy ? { followVacated: true } : {}),
           refs: [...local.refs.slice(-6), after.observation_ref],
           tested: choice.stage === 'probe' ? [...local.tested, scopeAttempt(action.action_ref, current)] : local.tested,

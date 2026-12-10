@@ -100,6 +100,19 @@ async function start(variant: boolean, transfer: Transfer = 'compatible') {
   async function next(contradict = false) {
     assert.ok(result.ticket, JSON.stringify({ kind: result.kind, reason: result.reason }));
     const ticket = result.ticket;
+    const proposal = result.snapshot.proposal;
+    if (proposal?.kind === verifyOrderedFeedbackId) {
+      const rationale = proposal.steps?.[0]?.resolutionExplanation?.choice;
+      assert.equal(rationale?.schema, 'sic.choice.v1', 'The native proposal retains its choice certificate before execution');
+      assert.ok(rationale.evidence.includes(proposal.binding.observation_ref));
+      assert.deepEqual(rationale.facts.prefix, proposal.choice.prefix);
+      assert.equal(rationale.facts.slots, proposal.local.layout.count);
+      assert.equal(rationale.facts.command, ticket.actionRef);
+      assert.ok(rationale.evidence.every((ref: string) => {
+        const revision = Number(/:revision:(\d+):/.exec(ref)?.[1]);
+        return revision <= Number(/:revision:(\d+):/.exec(proposal.binding.observation_ref)?.[1]);
+      }), 'A choice cannot cite a return that has not been observed');
+    }
     tickets.push(ticket); room.act(ticket, contradict);
     result = await service.handle({ type: 'advance', sessionId, sequence: ++sequence, ticketId: ticket.id,
       executionMs: 1, observation: room.packet(sequence) });

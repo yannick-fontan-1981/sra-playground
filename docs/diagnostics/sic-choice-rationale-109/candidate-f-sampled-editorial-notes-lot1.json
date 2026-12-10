@@ -1,0 +1,712 @@
+{
+  "CLRS": {
+    "scores": [
+      2,
+      2.5,
+      1.5,
+      2.5
+    ],
+    "reason": "A1 says the selection should enable independent movement but loses the red layer's identity. A60/A84 describe compatible transforms and costs with faulty 'model agrees the same transform' grammar and no immediate visual route; the legacy text names Space/Right and the red layer.",
+    "fidelity": "The retained facts support two overlapping layers, nine-command/one-command fit costs, preservation of two fitted layers and ten occluded pixels. These are sampled factual correspondences; the text leaves the physical object, actual next transform and meaning of the compatible model underspecified.",
+    "continuity": "All three Check fields are absent. A1 reports one changed pixel instead of the selection mark; both ending samples reduce matching colors and simultaneous overlap to official completion. The reader cannot connect the layer movement to the observed assembly.",
+    "evidence": "The sample includes pane boxes, markers, target pixels, fit-basis references and occlusion facts. They can locate the intended comparison, but the prose requires the proof panel to identify the layer and final physical match.",
+    "why": "Three reasons read: selection, clipped final fit and shared final fit. Numeric and model vocabulary dominates the current action.",
+    "check": "Three absent composed Check fields; their legacy checks preserve selection marks, layer transforms and overlap colors.",
+    "observed": "A1 loses the mark's position; A60/A84 lose the physically assembled colors and return only completed levels.",
+    "questions": [
+      "Which red layer moves now, and what does Space or Right change?",
+      "Which ten occluded pixels were checked, and which overlap colors did the winning frame actually show?"
+    ],
+    "reviewedSamples": [
+      "CLRS:L1:action:1",
+      "CLRS:L6:action:84",
+      "CLRS:L5:action:60"
+    ],
+    "reviewer": "/root/spor_recovery_review",
+    "reviewDate": "2026-12-09",
+    "reviewScope": "Sampled F first action, last action, longest reason, plus every recovery; no new field admission."
+  },
+  "COMB": {
+    "scores": [
+      3,
+      3,
+      2.5,
+      3
+    ],
+    "reason": "A1/A5 distinguish an unknown effect from the actual input-order/shape-size tie-break. A90 explains the shortest visit but the phrase '1 of 27 unvisited cards' obscures that 26 of the 27 total cards are already visited, and it omits which control changes.",
+    "fidelity": "The zero prior tests and 988-versus-218 pixel ranking agree with retained facts. A90's one remaining card, one click and learned three-value cycle are present, but wording risks confusing total cards with unvisited cards. This is a three-sample review, not full cycle verification.",
+    "continuity": "A5 connects its exploratory question to an unchanged board, frame and commands. A1 loses the white shape's ten-pixel displacement. A90 has no Check and ends with official completion instead of the final listed combination and 26 prior visits.",
+    "evidence": "The selected black region and alternative gray region have boxes and measured areas; the final factors retain from/to/current/target values. The explanation does not turn these final facts into a visible control/swatch cue.",
+    "why": "Three sampled reasons are present; exploratory comparisons are more intelligible than the final catalogue sentence.",
+    "check": "A1/A5 provide composed test checks; A90's control-1, swatch-3-to-1 expectation remains only in the legacy text.",
+    "observed": "A5 gives a useful bounded no-response result. A1 is a pixel count and A90 an official-completion statement.",
+    "questions": [
+      "Which control changes to visit the remaining card, and which swatches should I watch?",
+      "Did the white shape move under direct control, and what final combination was actually visible?"
+    ],
+    "reviewedSamples": [
+      "COMB:L1:action:1",
+      "COMB:L6:action:90",
+      "COMB:L1:action:5"
+    ],
+    "reviewer": "/root/spor_recovery_review",
+    "reviewDate": "2026-12-09",
+    "reviewScope": "Sampled F first action, last action, longest reason, plus every recovery; no new field admission."
+  },
+  "CWSE": {
+    "scores": [
+      2,
+      2.5,
+      1.5,
+      2.5
+    ],
+    "reason": "A4 relates a color mismatch to the nearest untried beam orientation, but repeats the same coordinates three times and omits the actual colors. A1 loses the route's next square. A195's 'mismatch of 8 required receivers without Click' is difficult to reconcile with seven already matched receivers and one new match.",
+    "fidelity": "The retained A4 target/receiver colors differ, the bearing and dial score support orientation selection, and A195 retains one new match, unchanged actor position and an incomplete omission test. The wording leaves the omission's scope unclear instead of stating the one receiver that still needs recoloring.",
+    "continuity": "All three Check fields are absent. A1 loses the cursor's measured displacement; A4/A195 replace the simultaneous receiver matches with completion-only results, breaking the proposed-color/observed-color chain.",
+    "evidence": "Actor, target, receiver, beam-facing and recolored-square facts can locate the test. The emitted reason lacks color labels, and the final physical eight-receiver frame is only described by the legacy text.",
+    "why": "Three reasons read across movement measurement, orientation trial and final exposure. The orientation trial is the clearest; final omission language remains unresolved.",
+    "check": "All three composed Check fields are absent; old checks name displacement, beam direction, staying on the square and required color.",
+    "observed": "A1 gives 88 changed pixels; A4/A195 give only the completed level, omitting 2/2 and 8/8 receivers in the same frame.",
+    "questions": [
+      "Which piece and receiver colors differ, and which way should the beam turn?",
+      "Without this click, is only one receiver still wrong, or what does 'mismatch of 8' mean?"
+    ],
+    "reviewedSamples": [
+      "CWSE:L1:action:1",
+      "CWSE:L6:action:195",
+      "CWSE:L1:action:4"
+    ],
+    "reviewer": "/root/spor_recovery_review",
+    "reviewDate": "2026-12-09",
+    "reviewScope": "Sampled F first action, last action, longest reason, plus every recovery; no new field admission."
+  },
+  "DICO": {
+    "scores": [
+      3.5,
+      3.5,
+      2,
+      3.5
+    ],
+    "reason": "A1 states the one-cell global-response hypothesis, cyan group and actual density tie-break. A29 explains why a known view-changing control can reveal a useful group without discarding candidates. A71 retains the 28-of-29 posterior and fallback test order. The explanations remain long and geometric landmarks mostly rely on coordinates.",
+    "fidelity": "The sampled group sizes, local-response posterior, unknown versus learned view effects and density measurements agree with retained facts. Hypothesis-dependent exclusions remain conditional. These correspondences do not validate all 71 actions or the causal transfer of every control shape.",
+    "continuity": "The three Why/Check pairs distinguish navigation from testing and say when candidates should be retained or excluded. Their Observed fields lose the crucial 8-to-6 and 128-to-120 view changes and the final frame-2-to-frame-8 global spread; the next inference is therefore hard to follow from the visible prose.",
+    "evidence": "Color-group membership, shape receipt, posterior observation and counts are retained with native references. They support the comparison but the emitted result lacks the actual group/animation landmarks that make those references understandable.",
+    "why": "Three complete reasons read: first unknown group probe, learned navigation and final direct candidate. They preserve uncertainty and actual order.",
+    "check": "All three sampled checks are composed and distinguish view change, local response, global response and official advance. A1 is dense because it explains all outcomes at once.",
+    "observed": "A1/A29 give pixel counts plus generic support; A71 gives completion plus generic support instead of the observed propagation and final candidate.",
+    "questions": [
+      "Which cells disappeared when the view changed, and why does the possible-answer set remain unchanged?",
+      "Which cell responded first, and on which animation frame did the response reach the whole board?"
+    ],
+    "reviewedSamples": [
+      "DICO:L1:action:1",
+      "DICO:L6:action:71",
+      "DICO:L5:action:29"
+    ],
+    "reviewer": "/root/spor_recovery_review",
+    "reviewDate": "2026-12-09",
+    "reviewScope": "Sampled F first action, last action, longest reason, plus every recovery; no new field admission."
+  },
+  "ETAG": {
+    "scores": [
+      2,
+      3,
+      1.5,
+      2.5
+    ],
+    "reason": "A1/A274 reduce the choice to a distance or route-length minimum without identifying the next opening or surface. A131 says to preserve an earlier successful context, but drops the five-move approach, the mapped cells beyond the opening and why this is the only eligible crossing.",
+    "fidelity": "The selected direction, current/target surfaces, one remaining goal move and preferred-context receipts are present in the retained facts. The reason preserves a selection criterion while omitting concrete distinctions the old explanation used. No complete route or surface map was revalidated in this sample review.",
+    "continuity": "A131 cites the preceding action but all three checks are absent. Pixel counts hide whether the controlled piece changed surface or merely moved on it; the final physical destination occupancy is replaced by completion.",
+    "evidence": "Surface identities, cells, route steps and prior crossing references are retained. Hashes and context labels do not identify a visible opening without the older coordinates or proof panel.",
+    "why": "Three reasons read: adjacent opening, preferred exploration context and shortest goal route. They omit destination and preparation details.",
+    "check": "Three composed checks absent; legacy checks distinguish entering an opening, remaining on a surface and the exact next cell.",
+    "observed": "A1 loses the destination marker leaving view, A131 loses the same-surface move and A274 loses the destination-square occupancy.",
+    "questions": [
+      "Which opening is selected, and what lies immediately beyond it?",
+      "When did the surface change, and which earlier crossing makes this approach promising?"
+    ],
+    "reviewedSamples": [
+      "ETAG:L1:action:1",
+      "ETAG:L6:action:274",
+      "ETAG:L5:action:131"
+    ],
+    "reviewer": "/root/spor_recovery_review",
+    "reviewDate": "2026-12-09",
+    "reviewScope": "Sampled F first action, last action, longest reason, plus every recovery; no new field admission."
+  },
+  "FOGW": {
+    "scores": [
+      2.5,
+      3,
+      1.5,
+      2.5
+    ],
+    "reason": "A49 names the red inactive/blue successful support and an activation test, but 'access of the enclosed mark' is awkward. A1 loses the symbol-and-corner evidence identifying the candidate piece. A173 calls the remaining badge a request and does not say which visible badge is being checked.",
+    "fidelity": "Unmeasured Up, nominal geometry, red/blue activation facts, one pending request and one preserved receipt agree with the sampled facts. A1's identity loss is consequential because its real return could not identify the piece; the dynamic result does not acknowledge that uncertainty.",
+    "continuity": "All three composed checks are absent. The initial unidentified position, the one-square approach and final badge change are replaced by pixel counts or completion, so the reason-to-observation chain cannot be followed.",
+    "evidence": "The from/target/to points and earlier failure reference help locate the tests. The emitted text omits the tracking corners, badge appearance and the final preserved badges that would make the proof useful to a newcomer.",
+    "why": "Three reasons read across unmeasured displacement, activation and final occupancy. They explain intentions but lose object identities.",
+    "check": "All three absent; old checks specify movement, losing track of the piece, maintaining occupancy and retaining earlier badge changes.",
+    "observed": "A1's 31 pixels conceal failed identification; A49's 53 pixels conceal approach; A173's completion conceals the observed badge response.",
+    "questions": [
+      "Which piece is tracked by the corner pattern, and was it still identifiable after Up?",
+      "Which badge changed while the piece stayed on the active support, and which earlier badges remained confirmed?"
+    ],
+    "reviewedSamples": [
+      "FOGW:L1:action:1",
+      "FOGW:L6:action:173",
+      "FOGW:L4:action:49"
+    ],
+    "reviewer": "/root/spor_recovery_review",
+    "reviewDate": "2026-12-09",
+    "reviewScope": "Sampled F first action, last action, longest reason, plus every recovery; no new field admission."
+  },
+  "GABA": {
+    "scores": [
+      3,
+      3.5,
+      2.5,
+      3.5
+    ],
+    "reason": "The checks make the cyan actor and three-tile group concrete. Why A1 remains a long abstract 'unaddressed group' and route-ranking sentence; A211 explains rotation compatibility but omits the turning-cell and later-pad locations given by the legacy text. A447's release rationale is concise but repetitive.",
+    "fidelity": "Modeled first attachment remains a test. Later clockwise turn and drop have retained native operation receipts from level 1, predicted group poses, held states and preservation conditions. The sampled reasons agree with these facts, but the generic results do not report that those poses were actually observed.",
+    "continuity": "The three Check fields preserve detailed attachment, clockwise rotation and release expectations, including other groups remaining still. A211/A447 refer to prior acquired returns. However the Observed fields collapse pose/color changes to counts or completion, leaving the expected-to-actual link incomplete.",
+    "evidence": "Source and next cargo poses, turning cell, receiving cells, group counts and earlier operation receipts are retained. The Check provides useful visible colors and locations; the final winning-frame physical release still survives only in legacy prose.",
+    "why": "Three reasons present: modeled attachment, measured rotation, measured release. The model-versus-acquired distinction is maintained.",
+    "check": "All three composed checks identify actor, group size, exact placement or clockwise turn and preservation of other groups.",
+    "observed": "A1 and A211 lose color/rotation details to 72/150-pixel counts; A447 loses released loads on matching pads to official completion.",
+    "questions": [
+      "Which marked turning cell is needed, and which later receiving pads does this orientation enable?",
+      "Did the held tiles actually rotate and release while every previously delivered group stayed on its pads?"
+    ],
+    "reviewedSamples": [
+      "GABA:L1:action:1",
+      "GABA:L6:action:447",
+      "GABA:L4:action:211"
+    ],
+    "reviewer": "/root/spor_recovery_review",
+    "reviewDate": "2026-12-09",
+    "reviewScope": "Sampled F first action, last action, longest reason, plus every recovery; no new field admission."
+  },
+  "GLOB": {
+    "scores": [
+      2.5,
+      3,
+      1.5,
+      3
+    ],
+    "reason": "A1 offers a central placement for measuring instructions but uses awkward distance/ranking language. A12 preserves an uncertain neighboring-mark hypothesis, while naming three marks only as a count and sixteen variants without explaining the concrete alternatives. A79's matching-prefix/suffix comparison is technical and detached from the game objective.",
+    "fidelity": "The widest-band probe, candidate placement, neighbor support and absent learned instruction rules are present. A12 uses 'may' for the unproven redirection. The final exploration score comparison is retained, but it does not establish a known winning condition; the older result explicitly kept that question open.",
+    "continuity": "All three checks are absent. A1 loses the placed piece with unchanged instructions, A12 loses the final highlighted instruction and destination, and A79 loses two observed motions and the unresolved winning condition.",
+    "evidence": "Placement nodes, target, instruction sequence, candidate neighbors and action-score facts locate the samples. The reader still needs the proof to see which instruction lights up and which nearby marks redirect the piece.",
+    "why": "Three reasons read: central measurement, neighbor-effect trial and suffix-based exploration. Their experiment purpose is unevenly expressed.",
+    "check": "All three composed checks absent despite legacy comparisons of instruction highlight, reached node and prior-command context.",
+    "observed": "A1 is a pixel count; A12/A79 are completion-only and omit instruction timing, actual path and unresolved winning cause.",
+    "questions": [
+      "Which three neighboring marks may redirect the piece at each displayed instruction?",
+      "What did the last Space command change, and is the exact winning condition actually known?"
+    ],
+    "reviewedSamples": [
+      "GLOB:L1:action:1",
+      "GLOB:L6:action:79",
+      "GLOB:L4:action:12"
+    ],
+    "reviewer": "/root/spor_recovery_review",
+    "reviewDate": "2026-12-09",
+    "reviewScope": "Sampled F first action, last action, longest reason, plus every recovery; no new field admission."
+  },
+  "GRAV": {
+    "scores": [
+      3,
+      3.5,
+      2.5,
+      3
+    ],
+    "reason": "A1/A19 explain the unknown input and actual tie-break. A80 supplies a useful seven-existing/one-new/eight-final contact rationale and omission comparison, but omits the blue piece and right-edge landmark that the legacy sentence provided.",
+    "fidelity": "The final retained facts support one moved piece, seven fixed contacts, eight final contacts and seven without the current step. The first movement is reported without the old caution that direct control remains unproven, although it does not explicitly assert control.",
+    "continuity": "A19 provides a complete bounded test with unchanged target, settled board, single frame and commands. A1 gives a displacement but no blue identity or control uncertainty. The final Check is absent and the eight matching colored edges are not described in Observed.",
+    "evidence": "The exploratory shapes have boxes, colors and areas; final after-positions, colored edges, contact counts and omitted-step comparison are retained. The decisive final physical edge contacts remain only in the old result.",
+    "why": "Three reasons read, including a concrete final contribution that preserves seven prior contacts. The current piece and edge still need a visual name.",
+    "check": "Two exploratory checks present; A80's eight-of-eight matching-edge check is absent from composed text.",
+    "observed": "A1 gives the 32-pixel upward displacement without the blue cue. A19 accurately bounds no visible response. A80 is completion-only.",
+    "questions": [
+      "Which blue piece is being sent to which colored edge?",
+      "Were all eight contacts simultaneously visible, and does the first movement establish direct control?"
+    ],
+    "reviewedSamples": [
+      "GRAV:L1:action:1",
+      "GRAV:L6:action:80",
+      "GRAV:L2:action:19"
+    ],
+    "reviewer": "/root/spor_recovery_review",
+    "reviewDate": "2026-12-09",
+    "reviewScope": "Sampled F first action, last action, longest reason, plus every recovery; no new field admission."
+  },
+  "HOLE": {
+    "scores": [
+      2.5,
+      3,
+      2,
+      2.5
+    ],
+    "reason": "The sampled Why fields preserve pocket count, example color, active swatch and selection-versus-painting purpose. A43 piles five clauses together, and none of the three names a unique visible region or example. The simpler legacy statements are easier to read.",
+    "fidelity": "Zero/five pockets, clipped border, blue/magenta/yellow target colors and swatch state correspond to the retained facts. A43 appropriately describes the border condition instead of claiming full topology; the priority statement remains abstract and the final outstanding-region count is omitted.",
+    "continuity": "Selection and painting form a recognizable intended chain, but all checks are absent and pixel counts replace swatch border and painted-region changes. Completion does not show whether other assigned colors or the legend were preserved.",
+    "evidence": "The retained shell/pocket relation, topology flag and colors support the explanation at a symbolic level. The sample lacks human-facing region or example anchors; the prose does not tell a newcomer where to look.",
+    "why": "Three reasons read: blue-swatch preparation, clipped five-pocket painting and final yellow pocket. Their object references are not unique.",
+    "check": "All three absent although legacy checks name selection border, target color and preservation of differently assigned regions.",
+    "observed": "A1/A43 reduce selection/painting to 44/340 changed pixels; A78 loses the simultaneous region-to-example match and unchanged legend.",
+    "questions": [
+      "Which outlined region and which example have the same number of pockets?",
+      "Did only regions assigned this color change, and did the legend stay unchanged?"
+    ],
+    "reviewedSamples": [
+      "HOLE:L1:action:1",
+      "HOLE:L6:action:78",
+      "HOLE:L5:action:43"
+    ],
+    "reviewer": "/root/spor_recovery_review",
+    "reviewDate": "2026-12-09",
+    "reviewScope": "Sampled F first action, last action, longest reason, plus every recovery; no new field admission."
+  },
+  "KATA": {
+    "scores": [
+      2,
+      2.5,
+      1.5,
+      2.5
+    ],
+    "reason": "A1 explains non-overlapping assignment but does not identify the five-cell piece. A106 and A144 repeat the same forty-one-command partition rationale despite being distinct local final-placement steps. The actual Up move and assigned spaces supplied by the legacy prose disappear.",
+    "fidelity": "Five assigned cells, predicted fit and candidate partition costs are retained. The forty-one-command total is not distinguished from the current zero-steps-left placement; that scope ambiguity limits fidelity of the narrative even when the cost is sourced.",
+    "continuity": "All checks are absent. A106 should close a local placement before four remaining pieces, whereas A144 closes the whole level; their reasons barely distinguish these roles and their results lose the observed shape/placement or final filling.",
+    "evidence": "Assigned and selected cell sets, partition candidates and costs provide source support. No visible piece color, frame landmark or next-cell description makes this evidence easy to use from the summary.",
+    "why": "Three sampled reasons present; repeated model/cost language hides the contribution of the current placement.",
+    "check": "All three absent; old checks describe selection color, fitting the assigned space and preserving already placed pieces.",
+    "observed": "A1 loses selection color, A106 loses one-cell Up and actual fit, A144 loses the last open frame region and stable earlier pieces.",
+    "questions": [
+      "Which five-cell outline and which empty part of the frame are involved now?",
+      "Is forty-one commands the original whole plan, or the work still remaining after this placement?"
+    ],
+    "reviewedSamples": [
+      "KATA:L1:action:1",
+      "KATA:L6:action:144",
+      "KATA:L6:action:106"
+    ],
+    "reviewer": "/root/spor_recovery_review",
+    "reviewDate": "2026-12-09",
+    "reviewScope": "Sampled F first action, last action, longest reason, plus every recovery; no new field admission."
+  },
+  "LF52": {
+    "scores": [
+      2,
+      2.5,
+      1.5,
+      2.5
+    ],
+    "reason": "A1 has no dynamic reason. A521 links an acquired Right movement to seven rail moves and a later jump, but mixes logical cell coordinates with legacy pixel locations without a visible rail landmark. A713 explains reduction from two pieces to one while omitting the source, crossed piece and landing.",
+    "fidelity": "The later samples retain the measured vector, pending jump, seven rail moves, thirty-four-command comparison and two-to-one piece count. A1 has no choice facts. The broader behavior of the 713-action game was not reconstructed by these three samples.",
+    "continuity": "All checks are absent. Selection, four-rail movement and the final jumped-over piece removal are not tracked in the dynamic results. A521 reports a single translated pattern instead of the multiple rail vacancies/new supports needed to understand the preparation.",
+    "evidence": "Later route and revision facts plus native references are present; missing A1 rationale and unconverted logical-grid references force the reader back to old prose and board evidence. The last physical removal is absent from the result.",
+    "why": "Two of three sampled reasons present; the first selection/jump preparation has none.",
+    "check": "All three absent; old text names selection outline, jointly moving rails, jumping destination and crossed-piece disappearance.",
+    "observed": "A1 is a pixel count, A521 an anonymous translated pattern, A713 completion-only instead of the one remaining piece.",
+    "questions": [
+      "Which piece is selected, which piece will it jump over, and where will it land?",
+      "How do the seven rail moves rearrange all four supports so this jump becomes possible?"
+    ],
+    "reviewedSamples": [
+      "LF52:L1:action:1",
+      "LF52:L10:action:713",
+      "LF52:L8:action:521"
+    ],
+    "reviewer": "/root/spor_recovery_review",
+    "reviewDate": "2026-12-09",
+    "reviewScope": "Sampled F first action, last action, longest reason, plus every recovery; no new field admission."
+  },
+  "LOGI": {
+    "scores": [
+      2.5,
+      3,
+      1.5,
+      3
+    ],
+    "reason": "A1 gives a nearest-indicator experiment but omits the separate row and less-common indicator value. A14/A30 retain projected scores and preparation costs, yet technical hypothesis counts and repeated 'selected setting' language obscure the actual control. 'Before the next setting with the higher score' is grammatically ambiguous about which setting has the higher score.",
+    "fidelity": "Three/ two hypotheses, 57/55 compared settings, projected activation and preparation penalties match retained ranking fields. The score remains projected rather than a promised result. The prose does not clearly separate the intermediate setting from the goal setting at A14.",
+    "continuity": "All three checks are absent. A14 states that three clicks are required but loses the actual signal changes and unchanged terminal; A30 loses the chosen setting and active final indicator. The intermediate-result-to-next-click chain is not visible.",
+    "evidence": "Candidate goal, runner score, next-click alternatives and preparation penalty are retained. These facts support numerical ranking but the current summary lacks control colors and signal/terminal locations that make the comparison reviewable without opening details.",
+    "why": "Three reasons read: initial geometric test and two ranked-setting choices. Numeric motivation is present; control identity and score wording need work.",
+    "check": "All absent; legacy checks name selected-control color, separate indicator row, intermediate signals and final terminals.",
+    "observed": "A1 loses gray-to-green control plus two changed indicators; A14 loses signal locations and unchanged terminal; A30 is completion-only.",
+    "questions": [
+      "Which control should change now, and which separate signal or terminal should I watch?",
+      "Is this the intermediate setting or the desired final setting, and which candidate has the higher adjusted score?"
+    ],
+    "reviewedSamples": [
+      "LOGI:L1:action:1",
+      "LOGI:L6:action:30",
+      "LOGI:L4:action:14"
+    ],
+    "reviewer": "/root/spor_recovery_review",
+    "reviewDate": "2026-12-09",
+    "reviewScope": "Sampled F first action, last action, longest reason, plus every recovery; no new field admission."
+  },
+  "LS20": {
+    "scores": [
+      3,
+      3,
+      2,
+      3
+    ],
+    "reason": "A1 clearly says control is unmeasured. A346 explains two orientation contacts and why twenty required moves exceed fifteen available, requiring a refill. A393 preserves the matching motif and one-versus-nine budget. The route's station, refill and remembered exit are not visually located in the composed reasons.",
+    "fidelity": "The selected vectors, remembered exit motif, orientation-contact count, reserve and route distance are retained. The orientation effect is still conditional. The old wording's projected reserve at arrival and learned-map scope are omitted rather than falsely claimed.",
+    "continuity": "All sampled checks are absent. A346's actual fourteenth remaining move, unchanged motif and current position disappear into an anonymous translated pattern; A393 omits simultaneous exit occupancy and motif match. Thus the preparation/refill/arrival sequence is only partly explained.",
+    "evidence": "The target carries an earlier observation reference, exact glyph and box; the refill and immediate next cell are retained. Those facts could provide strong landmarks, but the prose leaves the user to open them to identify the station and observe reserve changes.",
+    "why": "Three reasons read: control measurement, orientation preparation with budget constraint, and final preserved-motif route.",
+    "check": "All three absent; legacy text specifies current next cell, map and movement reserve.",
+    "observed": "Initial and midroute results show a translated pattern, omitting secondary gauge changes; the final result drops the physical exit/motif condition for completion.",
+    "questions": [
+      "Where is the rotation station and the refill that makes the twenty-move route possible?",
+      "What did the reserve and displayed motif actually become after this step, and where was the exit first observed?"
+    ],
+    "reviewedSamples": [
+      "LS20:L1:action:1",
+      "LS20:L7:action:393",
+      "LS20:L7:action:346"
+    ],
+    "reviewer": "/root/spor_recovery_review",
+    "reviewDate": "2026-12-09",
+    "reviewScope": "Sampled F first action, last action, longest reason, plus every recovery; no new field admission."
+  },
+  "MIND": {
+    "scores": [
+      3,
+      3.5,
+      2,
+      3
+    ],
+    "reason": "A1 identifies a distinctive red tile and an entry-slot experiment. A72 explains preservation of a two-tile prefix and information-efficient trial, but omits the condition that at most 155 answers remain if the trial is rejected. A93 identifies a known submission command, without showing the five submitted values.",
+    "fidelity": "Three/five slots, the two-value prefix, 7776 candidates, worst residual 155 and earlier positional-feedback receipts are retained. Unknown first entry and acquired submission remain distinct. The reason still needs to state the scope of the worst-case bound explicitly.",
+    "continuity": "All three checks are absent. The added tiles at slots1/3 are replaced by counts, and the final submitted sequence acceptance by completion; the reader cannot follow the incremental sequence or compare feedback with the chosen trial.",
+    "evidence": "Prefix, trial values and earlier feedback rows/ref are present. They support a later proof view, but the summary does not name the next tile, target slot or positional marks needed to understand the update.",
+    "why": "Three reasons read across first input, trial continuation and acquired submission. The control logic is recognizable but visual sequence details are lost.",
+    "check": "All absent despite legacy checks for entry slot, preserved prefix and acceptance-versus-positional feedback.",
+    "observed": "A1/A72 lose which slot received the tile; A93 loses the five values visible when accepted.",
+    "questions": [
+      "Which colored tile goes into slot3, and which two prior entries must stay unchanged?",
+      "If this trial is rejected, which feedback patterns reduce the 7776 possibilities to at most155?"
+    ],
+    "reviewedSamples": [
+      "MIND:L1:action:1",
+      "MIND:L6:action:93",
+      "MIND:L6:action:72"
+    ],
+    "reviewer": "/root/spor_recovery_review",
+    "reviewDate": "2026-12-09",
+    "reviewScope": "Sampled F first action, last action, longest reason, plus every recovery; no new field admission."
+  },
+  "SKBN": {
+    "scores": [
+      2,
+      3,
+      1.5,
+      2.5
+    ],
+    "reason": "A1/A11 state the need to get behind a movable piece but remove the exact piece, push direction, stance and two/four-move preparation. A109 states all four slots after the push but not which last site is filled. Repeated global route language gives less guidance than the older localized explanation.",
+    "fidelity": "The sampled stance, from/to cells, future target, learned flag and shortest-route costs are retained and match the abstract intentions. The text keeps modeled future occupancy distinct from current occupancy, but does not explain the acquired-versus-unmeasured push transition.",
+    "continuity": "All three checks are absent. The preparatory walks are reduced to counts and generic support; the final pushed-piece and actor positions, plus simultaneous occupancy of all sites, disappear. Why the walk is needed is partly present; how it prepares this specific push remains unclear.",
+    "evidence": "Stance and future-site facts would locate the physical prerequisite. Their useful coordinates and visible identities are omitted from all three emitted reasons/results, forcing the proof panel to supply the explanation.",
+    "why": "Three reasons read: initial approach, learned approach and final push. The family-level prerequisite is clear; its instance is not.",
+    "check": "All absent; old checks name actor position, other pieces staying still and final pushed-piece position.",
+    "observed": "A1/A11 report 62 pixels instead of the planned stance; A109 reports completion instead of all marked sites occupied.",
+    "questions": [
+      "Which movable piece needs pushing, and where must the controlled piece stand behind it?",
+      "Which marked site is filled by the last push, and did all other pieces remain correctly placed?"
+    ],
+    "reviewedSamples": [
+      "SKBN:L1:action:1",
+      "SKBN:L6:action:109",
+      "SKBN:L1:action:11"
+    ],
+    "reviewer": "/root/spor_recovery_review",
+    "reviewDate": "2026-12-09",
+    "reviewScope": "Sampled F first action, last action, longest reason, plus every recovery; no new field admission."
+  },
+  "SP80": {
+    "scores": [
+      2.5,
+      3,
+      1.5,
+      2.5
+    ],
+    "reason": "A1 omits the selected bar while explaining input-order measurement. A82 explains preserving access for two remaining pieces and twelve moves of preparation, but does not identify the straight bar, its placement or the two deflected branches. A110 states four modeled openings but not the actual launch command.",
+    "fidelity": "The retained facts support unmeasured controls, twelve remaining moves, zero currently served openings, two remaining pieces and four final openings. Preparation remains a model prediction rather than observed success. The spatial branches and final target arrangement are compressed away.",
+    "continuity": "All three checks are absent. A82's zero-of-four current coverage needs the missing explicit statement that preparation continues before launch. Observed loses each bar displacement and the eventual flow entering all four openings.",
+    "evidence": "Positions, placements, deflection obstacle/exits and projected served set are retained. Their encoded positions do not tell a newcomer which bar or lateral opening is meant; legacy prose provides the usable coordinates.",
+    "why": "Three sampled reasons across learning, directed placement and launch. Their roles are recognizable but spatial identities are missing.",
+    "check": "All absent although legacy checks name highlighted bar, next cell, continued preparation and four flow-entry observations.",
+    "observed": "Counts replace the Up/Down movements; final completion replaces the witnessed flow filling the openings.",
+    "questions": [
+      "Which straight bar must move twelve times, and which two branches will it redirect?",
+      "Why is zero-of-four coverage acceptable now, and when is the arrangement ready to release the flow?"
+    ],
+    "reviewedSamples": [
+      "SP80:L1:action:1",
+      "SP80:L6:action:110",
+      "SP80:L6:action:82"
+    ],
+    "reviewer": "/root/spor_recovery_review",
+    "reviewDate": "2026-12-09",
+    "reviewScope": "Sampled F first action, last action, longest reason, plus every recovery; no new field admission."
+  },
+  "SS03": {
+    "scores": [
+      3,
+      3.5,
+      2,
+      3.5
+    ],
+    "reason": "A343 adds a substantive causal explanation: release one control, open one passage, close another, and preserve the later crossing. It is long and coordinate-heavy; the current preparatory walk versus later pull could be clearer. A491 locates the exit but 'displacement of the piece' does not clearly distinguish movable load from controlled actor.",
+    "fidelity": "At A343 the retained released mark, changed passages, planned stance and later crossing agree with the reason. A491 retains the exit-reaching route and unchanged load state. This validates sampled correspondence only, not the entire 491-action circuit history.",
+    "continuity": "A1 has an exploratory Check but an unlocated two-pixel result. A343/A491 have no Check; their exact physical gate changes, load placement and continuing pressure disappear in Observed. Thus the strongest causal reason is not followed by a comparably clear confirmation.",
+    "evidence": "Current/future actor states, movable-piece cells, gate/control relationships and later crossing are retained, giving a useful inspectable causal chain. Human-friendly upper/lower passage landmarks and observed-state summaries are still missing.",
+    "why": "Three reasons read, with a substantially more detailed release-and-passage explanation at A343 than the inherited sentence.",
+    "check": "A1 composed check present; A343 and final A491 absent despite old checks naming actor, load and both opening/closing gates.",
+    "observed": "A343 reduces five concrete physical changes to 27 pixels and generic support; A491 drops the exit arrival with one still-held control.",
+    "questions": [
+      "Which passage opens and which closes when this particular control is released?",
+      "Is this command moving the actor toward a later pull, and does a load still hold the necessary control when the exit is reached?"
+    ],
+    "reviewedSamples": [
+      "SS03:L1:action:1",
+      "SS03:L8:action:491",
+      "SS03:L8:action:343"
+    ],
+    "reviewer": "/root/spor_recovery_review",
+    "reviewDate": "2026-12-09",
+    "reviewScope": "Sampled F first action, last action, longest reason, plus every recovery; no new field admission."
+  },
+  "SS06": {
+    "scores": [
+      2,
+      2.5,
+      1.5,
+      3
+    ],
+    "reason": "A1 identifies the likely orange actor and black selection mark but adds unexplained retained-priority ranking. A104 buries the immediate red-actor selection in a long relay story, including a transfer from a square to itself and another landing elsewhere. A405 repeats global occupancy and support conditions instead of the final red landing.",
+    "fidelity": "The actor-selection, acquired Space receipt, visible outline and relay fields are retained. However A104 does not explain the distinction between the same-square planned transfer field and the separate projected landing; its apparent inconsistency remains unresolved by the prose. Ranking priority is asserted without its concrete competing criterion.",
+    "continuity": "All sampled checks are absent. A1/A104 lose selection-mark changes to pixel counts, and A405 loses the final destination occupancy. The reader cannot separate selecting an actor now from the next Space effect or later support release.",
+    "evidence": "Selection and reflection receipts, actor colors, current/next positions and held-control facts are present. They provide useful detail for investigation, but the summary repeatedly requires that investigation to understand the actual action.",
+    "why": "Three reasons read: input calibration, relay actor selection and final conditional-access step. The selection reason is disproportionately long and temporally confusing.",
+    "check": "All absent; the old fields distinguish orange calibration, selecting red without movement and final red arrival.",
+    "observed": "A1/A104 report two pixels instead of which mark moved; A405 reports only completion.",
+    "questions": [
+      "Is this click only selecting the red piece, or does it already execute the Space transfer?",
+      "Why does the reason name both a landing at row8,column5 and a transfer from row6,column4 to the same square?"
+    ],
+    "reviewedSamples": [
+      "SS06:L1:action:1",
+      "SS06:L8:action:405",
+      "SS06:L3:action:104"
+    ],
+    "reviewer": "/root/spor_recovery_review",
+    "reviewDate": "2026-12-09",
+    "reviewScope": "Sampled F first action, last action, longest reason, plus every recovery; no new field admission."
+  },
+  "SS09": {
+    "scores": [
+      2.5,
+      2.5,
+      2,
+      3.5
+    ],
+    "reason": "A1 and final A739 identify the orange piece and a visible target, but selection-priority jargon and piled coordinates hinder reading. A449 obscures a simple actor-selection click with the whole relay plan. Both reset reasons add useful structure, yet L6 loses the observed foothold that enables restarting, while L8 says no plan remains without identifying the invalidating return.",
+    "fidelity": "The selected actor, acquired controls, held support and final visible-reflector alignment are retained. Reset398's 70 moves plus8 clicks fit the102 remaining budget; reset648 preserves two reflector-position sets and the gate law. The scope of 'cannot reach' is not established by the captured exhausted-search flag alone, and the retained L8 searches found83/47-move routes without recording the later invalidation.",
+    "continuity": "Initial movement is described physically. A449 hides the mark's switch from magenta to orange; final A739 loses simultaneous destination occupancy. Both resets have independent initial-arrangement checks and matching restored returns, but their reason-to-restarted-plan transition remains incomplete.",
+    "evidence": "Five exact samples include both resets. Independent F recovery proof preserves initial/before/after observations and confirms restoration. The missing L6 foothold identity and L8 invalidation cannot be supplied by a nicer label; they require additional source facts.",
+    "why": "Three action reasons plus two recovery reasons read. Neither recovery is admitted by this sample review; the previously documented field-specific decisions remain separate.",
+    "check": "A1/A449 checks absent; A739 has a terse reach instruction. Both resets independently compare the board with the initial arrangement.",
+    "observed": "A1 names the orange movement; A449 is a pixel count and A739 completion-only. Both resets correctly report restored initial arrangements with their independent evidence.",
+    "questions": [
+      "Which acquired foothold effect makes the restart route possible at L6?",
+      "Which observed return invalidated the83/47-move L8 route and left no usable plan?",
+      "At A449, why select orange now before releasing the occupied support?"
+    ],
+    "reviewedSamples": [
+      "SS09:L1:action:1",
+      "SS09:L8:action:739",
+      "SS09:L6:action:449",
+      "SS09:L6:reset:398",
+      "SS09:L8:reset:648"
+    ],
+    "reviewer": "/root/spor_recovery_review",
+    "reviewDate": "2026-12-09",
+    "reviewScope": "Sampled F first action, last action, longest reason, plus every recovery; no new field admission."
+  },
+  "SWCH": {
+    "scores": [
+      2.5,
+      3,
+      2,
+      3
+    ],
+    "reason": "The frame width and color give the opening probe a useful motive, and A198 distinguishes an earlier unproductive contact from testing entry. A160 loses the dark tile, the light it approaches, the opening that enabled the route and the available reserve; the abstract farthest-step ranking is hard to visualize.",
+    "fidelity": "The contact-versus-entry distinction is supported by retained contact evidence. Dark-floor uncertainty remains a test, but the four-command approach and 39-move reserve in the source are not communicated. The final sentence says matching frame without identifying its pattern or location.",
+    "continuity": "A1 reports an actual movement and supported prediction. A160 reports the movement but does not say that the dark tile has become usable. A198 gives the earlier failure yet its completion-only return drops the observed entry into the receiving frame.",
+    "evidence": "Three exact F samples were compared with their inherited wording and captured facts. Contact evidence exists for the final retry and target/route facts for the survey; the text provides insufficient visual labels to use those anchors effortlessly.",
+    "why": "The final contact-to-entry hypothesis is useful; survey preparation and choice among dark tiles remain abstract.",
+    "check": "All three selected Check fields are absent. The old dark-tile enter-or-stay comparison and frame-entry test remain necessary.",
+    "observed": "The two movements are named, but A160 omits the learned traversability and A198 only reports completion.",
+    "questions": [
+      "Which dark tile should I watch, and which light is the four-command approach trying to reach?",
+      "After A160, which new connection can SIC now use?",
+      "At A198, did the piece enter the matching frame, and what visible pattern confirms that?"
+    ],
+    "reviewedSamples": [
+      "SWCH:L1:action:1",
+      "SWCH:L6:action:198",
+      "SWCH:L6:action:160"
+    ],
+    "reviewer": "/root/spor_recovery_review",
+    "reviewDate": "2026-12-09",
+    "reviewScope": "Sampled F first action, last action, longest reason, plus every recovery; no new field admission."
+  },
+  "THER": {
+    "scores": [
+      3,
+      3,
+      2,
+      3
+    ],
+    "reason": "The larger-shape comparison at A10 explains why this click outranks the alternative and its Check gives a meaningful local-versus-remote test. A1 is circular about needing a measurement, while A47 buries the unique tube solution and the four-cell edit in a long chain of count statements.",
+    "fidelity": "A47 retains the unique arrangement, current zero fill, required four fill and previously observed edit. A10 preserves both shapes and their measured areas. A1 loses the inability to identify a moving piece from its return, so an unresolved initial control test is left implicit.",
+    "continuity": "The final edit has a goal and measured precedent, but no explicit Check or physical final confirmation. A10 names what to compare yet its 42-pixel result does not answer that comparison. The earlier uncertain identification is not carried into the next decision in the selected excerpts.",
+    "evidence": "The three F samples retain the quota facts, input comparison and prior change reference. This is a sample reading; the whole discovery of tube rules has not been followed.",
+    "why": "A10 has a concrete comparison; A47 needs the unique lengths first, then the particular tube and edit. A1 should explain what information the probe can establish.",
+    "check": "A10 has an actionable local/other-region and animation/settled-board check. A1 and A47 have no dynamic Check.",
+    "observed": "The initial and exploratory returns are reduced to 12 and 42 changed pixels; final A47 only reports completion instead of the tube lengths matching all row and column marks.",
+    "questions": [
+      "Which tube needs four filled cells, and where are its row and column count marks?",
+      "What did the A10 click actually change, locally or elsewhere?",
+      "After the initial control test, had SIC identified a movable piece or was that still unknown?"
+    ],
+    "reviewedSamples": [
+      "THER:L1:action:1",
+      "THER:L6:action:47",
+      "THER:L1:action:10"
+    ],
+    "reviewer": "/root/spor_recovery_review",
+    "reviewDate": "2026-12-09",
+    "reviewScope": "Sampled F first action, last action, longest reason, plus every recovery; no new field admission."
+  },
+  "TR87": {
+    "scores": [
+      2.5,
+      3,
+      2,
+      3
+    ],
+    "reason": "The untested-Up rationale is understandable as a control probe. A197 and A199 cite prior supported returns and compare route cost, but replace the concrete cursor move and symbol edit at rule 4 output with unmatched-slot, projected-rule and mismatch language.",
+    "fidelity": "The reason preserves model fit to two examples, four compatible routes and the three- then one-command remaining costs. It omits the identity of the actual slot and symbol. The sample facts retain the focused slot and derived target, but the abbreviated explanation does not expose their visible meaning.",
+    "continuity": "The final two selected actions are adjacent enough to show approach then edit in the inherited wording. The replacement loses this physical chain: 28 changed pixels and supported prediction do not say that the cursor reached rule 4 output while the symbols stayed fixed.",
+    "evidence": "Exact samples A1, A197 and A199 were read with old texts and captured slot/route facts. The referenced preceding returns supply temporal anchors, but the whole derivation through 420 dictionaries was not independently audited.",
+    "why": "The selection of a minimum-cost compatible route is stated, but the concrete purpose of the current command should precede it.",
+    "check": "All three selected dynamic Check fields are absent, including the cursor-only move and the final output-symbol change.",
+    "observed": "A1 and A197 are pixel counts; A197 adds supported prediction without the cursor identity. A199 drops the completed rule table and unchanged source/target examples for completion alone.",
+    "questions": [
+      "Which symbol at rule 4 output still differs from the selected target?",
+      "At A197, did only the cursor move, from which slot to which slot?",
+      "Which observed examples support the final table, and where can I inspect that derivation?"
+    ],
+    "reviewedSamples": [
+      "TR87:L1:action:1",
+      "TR87:L6:action:199",
+      "TR87:L6:action:197"
+    ],
+    "reviewer": "/root/spor_recovery_review",
+    "reviewDate": "2026-12-09",
+    "reviewScope": "Sampled F first action, last action, longest reason, plus every recovery; no new field admission."
+  },
+  "TU93": {
+    "scores": [
+      3,
+      3,
+      2.5,
+      3.5
+    ],
+    "reason": "A31 explains that an indicator predicted arrival in an earlier level, names the current indicated pixel and tests the earlier rule again. The opening probe remains circular about an input requiring measurement, while final A205 says only that the landing avoids the projected guard position and loses the tracked patrol/pursuer timing.",
+    "fidelity": "A31 keeps the distinction between earlier evidence and a current test, with the correct subject and arrival coordinates. Final A205 is consistent with the stored clear-landing forecast but omits the destination and separate moving threats. The missing matching-piece invariance at A31 is a loss of useful detail rather than a demonstrated false claim.",
+    "continuity": "The indicator test has an explicit expectation and matching physical observation. The route ending has neither the expected timed positions nor the physical arrival result, so the link from the learned threat forecast to the final decision is incomplete.",
+    "evidence": "Three exact F samples retain a previous-level witness for A31 and current guard state for A205. The indicator pair is well anchored; no full patrol-learning or nine-level chronology audit is claimed.",
+    "why": "A31 gives a useful temporal reason for reuse. A205 needs the selected landing and when it will be clear, not only the generic avoidance claim.",
+    "check": "A31 checks the piece against the indicated position. A1 and A205 lack a dynamic Check; the final forecast positions present in the old text are lost.",
+    "observed": "A31 names the tracked movement and covered indicator. A1 gives only one changed pixel; A205 only completion instead of confirming the arrival and vacated origin.",
+    "questions": [
+      "At A205, which landing is being chosen and where are the patrols and pursuer expected when the command runs?",
+      "At A1, did the one-pixel change establish a usable connection?",
+      "Which earlier arrival is the evidence for the indicator rule reused at A31?"
+    ],
+    "reviewedSamples": [
+      "TU93:L1:action:1",
+      "TU93:L9:action:205",
+      "TU93:L2:action:31"
+    ],
+    "reviewer": "/root/spor_recovery_review",
+    "reviewDate": "2026-12-09",
+    "reviewScope": "Sampled F first action, last action, longest reason, plus every recovery; no new field admission."
+  },
+  "VC33": {
+    "scores": [
+      2,
+      2.5,
+      1.5,
+      2.5
+    ],
+    "reason": "The initial transfer test has a simple purpose, but A16 and A192 repeat required fill values at the same anonymous selected region. The reader cannot distinguish the bands, the direction of transfer or the moving markers. Global route cost and mismatch counts displace the useful local before/after fill comparison.",
+    "fidelity": "The source still contains distinct target-band indices and amounts, but the rendered list collapses these into repeated selected-region phrases. It retains the 22-transfer and one-transfer routes and previous supported returns, while omitting the actual 2-pixel transfers and individual 12-to-10/16-to-18 changes.",
+    "continuity": "The inherited A16 wording connected the immediate transfer to the remaining 22 moves. The replacement gives only the whole route and mismatch improvement; 51 changed pixels do not confirm the measured transfer. Completion at A192 loses simultaneous marker-reference alignment.",
+    "evidence": "Three exact F samples were read. Band targets and native transfer facts permit better visual references, but the selected texts provide no usable identity for the repeated regions. No full transfer-route replay has been inspected in this sample review.",
+    "why": "Name the source band, receiving band and changed fill first; put the longer alignment plan after that.",
+    "check": "All three selected dynamic Check fields are absent. The old transfer amount/direction and marker-reference comparisons remain needed.",
+    "observed": "265/51 changed pixels and completion do not answer how much material transferred or whether every marker reached its reference height.",
+    "questions": [
+      "At A16, which band loses two pixels of fill and which band gains them?",
+      "Which of the three distinct target bands require 16, 18 and 10 pixels?",
+      "At A192, which three markers visibly align with their reference heights in the same return?"
+    ],
+    "reviewedSamples": [
+      "VC33:L1:action:1",
+      "VC33:L7:action:192",
+      "VC33:L3:action:16"
+    ],
+    "reviewer": "/root/spor_recovery_review",
+    "reviewDate": "2026-12-09",
+    "reviewScope": "Sampled F first action, last action, longest reason, plus every recovery; no new field admission."
+  },
+  "WEAV": {
+    "scores": [
+      2.5,
+      3,
+      2,
+      3
+    ],
+    "reason": "A1 names a crossing and different row/column colors, but mixes selection, preparing the first contribution and checking preservation without explaining that this click only selects a row. The final reason has the useful measured Right/Down pair and green reference, yet it does not clearly say how the current command completes column 4 at the crossing.",
+    "fidelity": "The captured facts distinguish selecting=true at A1 from selecting=false at A199, preserve the prior measured pair and its color owner, and retain current progress/length. The prose largely omits these phase distinctions. It does not invent the measured pair, but the reader cannot tell which part is already established and which is projected here.",
+    "continuity": "A1 reports no board change yet omits that the next directional test is needed to establish selection. A199 invokes acquired interaction behavior but supplies neither the local reach-and-color check nor the final simultaneous agreement of 16 centers.",
+    "evidence": "Only two distinct F actions were read because A1 is both the first action and longest reason. The final pair has a retained earlier observation witness, but no intervening crossing-learning sequence was inspected.",
+    "why": "Show the immediate purpose of selecting row 1 before explaining the crossing experiment; at A199 distinguish the acquired color-owner rule from the current projected result.",
+    "check": "Both selected dynamic Check fields are absent. The inherited next-direction verification and final crossing-color comparison are materially useful.",
+    "observed": "A1 accurately says the board did not change but does not interpret what remains untested. A199 is completion-only and drops all 16 matching square centers in the same animation frame.",
+    "questions": [
+      "After the first click, what will confirm that row 1 was selected?",
+      "Which row and column colors are being compared at the first crossing?",
+      "At A199, has column 4 reached the crossing and does that square match its green reference?"
+    ],
+    "reviewedSamples": [
+      "WEAV:L1:action:1",
+      "WEAV:L6:action:199"
+    ],
+    "reviewer": "/root/spor_recovery_review",
+    "reviewDate": "2026-12-09",
+    "reviewScope": "Sampled F first action, last action, longest reason, plus every recovery; no new field admission."
+  }
+}

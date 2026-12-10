@@ -1,3 +1,4 @@
+import { cursorReuseChoice } from './choice-small-rationales.ts';
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import type { NativeCommand, NativeEntity, NativeFamily, NativeObservation, NativePoint, NativeProposal, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { sicNeedId } from './need-identity.ts';
@@ -166,6 +167,7 @@ export function createCursorRoleMemory(): NativeFamily<RoleProposal> {
         action: command,
         expected_after: move?.to ?? null,
         resolutionExplanation: {
+          choice: cursorReuseChoice({ unique, continuation, role, effect: choice, candidates: first, move }, evidence),
           why: continuation
             ? 'The next landing has the same surface and space as the move learned in an earlier level. SIC can repeat that input if the cursor reaches the first landing.'
             : unique

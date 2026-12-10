@@ -1,3 +1,8 @@
+import { panelChoice, type PanelChoiceFacts } from './choice-panel-rationales.ts';
+import { choiceRationale, type ChoiceRationale } from './choice-rationale.ts';
+import { action as reasonAction, compareTerms, count as reasonCount, noun as reasonNoun, sentences as reasonSentences } from './reasoning-english.ts';
+import { inputChoiceRationale } from './choice-input-rationale.ts';
+import { measureInputReturn } from './input-return.ts';
 import {bindWalkingSeries,describeInterruptedWalk,reviewInterruptedWalk,walkingPremise,walkingReturn,walkingRevision,type BoundWalkingStep} from './verified-walking-series.ts';
 import { acquirePanelService, type PanelServiceAcquisition } from './observed-panel-services.ts';
 import { acquireMarkedOutlet } from './marked-compartment-flow.ts';
@@ -471,7 +476,9 @@ function selectMarkerProgram(local: State, effects: readonly PanelEffect[], rows
       }
     }
   }
-  return offers.sort((left, right) => left.distance - right.distance || left.depth - right.depth)[0];
+  const ranked = offers.sort((left, right) => left.distance - right.distance || left.depth - right.depth);
+  const selected = ranked[0];
+  return selected && { ...selected, comparison: ranked.map(({ distance, depth }) => ({ distance, depth })) };
 }
 
 function phasedMarker(local: State, effects: readonly PanelEffect[], rows: NativeRows, field: NativeBox,
@@ -512,7 +519,9 @@ function alignPanelMechanism(local: State, panel: VisibleCommandPanel, rows: Nat
     const route = projectPanelFooting(local.panelWalker!, rows, panel.area, inputs, motion.footing.contact, trial, budget - 1);
     return route ? [{ motion, mechanism, distance, trial, route }] : [];
   });
-  return offers.sort((a, b) => a.distance - b.distance || (a.route?.route.length ?? 0) - (b.route?.route.length ?? 0))[0];
+  const ranked = offers.sort((a, b) => a.distance - b.distance || (a.route?.route.length ?? 0) - (b.route?.route.length ?? 0));
+  const selected = ranked[0];
+  return selected && { ...selected, comparison: ranked.map(option => ({ distance: option.distance, depth: option.route?.route.length ?? 0 })) };
 }
 
 function transportCommand({ footing }: Pick<PanelMechanismMotion, 'footing'>) {
@@ -975,7 +984,7 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
       status: 'proposed', kind: publicInputExplorationId, actions, pushAccessPlan: { ...plan, travel, roles },
       source: explorationKey(observation, rows), candidates: inputs.map(commandKey), needId: need.id,
       steps: plan.steps.map((step, index) => ({ action: step.command, expected_after: pushAccessBox(step.after.actor, pitch),
-        resolutionExplanation: explainPushAccessStep(plan, index) })),
+        resolutionExplanation: explainPushAccessStep(plan, index, evidence) })),
       binding: { observation_ref: ref, level_epoch: observation.level_epoch },
       question: { reason: label, hypothesis_refs: evidence }, route_refs: evidence,
       compositions: [{ id, observed: false, open_question: label, relations: [`contributes_to:${completion}`] }],
@@ -1571,6 +1580,8 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
           } : {}),
         }));
       const id = `public-input:${need.id}`, actions = steps?.map(step => step.action) ?? [command];
+      const comparisonChoice = inputChoice && (selected.id === 'compare_public_input' || selected.id === 'revisit_input_frontier' || selected.id === 'test_repeated_marker' || selected.id === 'test_repeated_target')
+        ? inputChoiceRationale(inputChoice, frontier.depth, lastChange, candidates, proof) : undefined;
       const inputExplanation = inputChoice &&
         (selected.id === 'compare_public_input' || selected.id === 'revisit_input_frontier')
         ? explainInputChoice(inputChoice, frontier.depth, lastChange, candidates, observation.palette ?? []) : undefined;
@@ -1662,6 +1673,33 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
         evidence: proof,
       } : undefined;
       const controlChange = revealedControl && retestedControl ? comparePreviousControlTest(retestedControl, rows) : undefined;
+      const bindPanel = (phase: PanelChoiceFacts['phase'], fields: Omit<PanelChoiceFacts, 'phase' | 'command'>) => panelChoice({ phase, command, ...fields }, proof);
+      const panelSourceChoice = selectedOutline ? bindPanel('test_landing_outline', { target: selectedOutline.outline.landing, actor: selectedOutline.outline.actor, source: { outline: selectedOutline, support } })
+        : selectedPeer ? bindPanel('select_matching_peer', { target: selectedPeer.choice.candidate, peer: selectedPeer.choice.selected, source: { peer: selectedPeer } })
+        : contextualCommand === frontier.action ? walk ? bindPanel(uncover ? 'uncover_source' : transport?.bridge ? 'reach_bridge_control'
+          : mechanism ? 'reach_mechanism_control' : approach ? 'reach_matching_marker' : 'reach_floor_edge', {
+            target: walkTarget, peer: approach?.target.peer, linked: !!approach?.target.link, routeLength: walk.route.length,
+            ...(transport?.bridge ? { bridge: { gain: transport.bridge.goal.gain, cost: transport.bridge.cost,
+              marker: transport.bridge.goal.marker, support: transport.bridge.goal.placement.support, compared: transport.bridge.compared } } : {}),
+            source: { walk, uncover: !!uncover, mechanism, bridge: transport?.bridge, approach, contact, opening } })
+          : comparison ? bindPanel('compare_marker', { target: comparison.marker, peer: comparison.peer, linked: !!comparison.link, source: { comparison } })
+          : terrainStep ? bindPanel('reuse_terrain_change', { target: terrainStep.region, actor: terrainStep.actor, source: { terrainStep, composed } })
+          : transportMove && transport?.mechanism.held ? bindPanel('move_attached_support', { target: transport.bridge?.goal.placement.support ?? transport.mechanism.held.support,
+            predicted: !!transport.bridge, source: { transport, transportMove } })
+          : alignment?.mechanism.dock && mechanismMove ? bindPanel('align_support', { target: alignment.mechanism.dock,
+            beforeDistance: dockingDistance(alignment.mechanism.region, alignment.mechanism.dock), afterDistance: alignment.distance,
+            comparison: alignment.comparison, source: { alignment, mechanismMove } })
+          : revealedControl ? bindPanel(retestedControl ? 'retest_transient_control' : 'test_new_control', {
+            target: retestedControl ? retestedControl.region : revealedControl.box, changedPixels: controlChange?.count, source: { revealedControl, retestedControl, controlChange } })
+          : programming ? bindPanel('prepare_selector', { target: programming.program.source.marker, peer: programming.peer,
+            selectorDepth: programming.depth, comparison: programming.comparison, source: { programming } })
+          : contextProbe ? bindPanel(contextProbe.terrain ? 'test_new_terrain_context' : 'measure_direction', { target: contextProbe.terrain,
+            actor: contextProbe.actor, source: { contextProbe, terrain, unmeasured, arrival: local.panelArrival } })
+          : undefined
+        : recalledDirection ? bindPanel('recheck_prior_level_direction', { previousCommand: changedByClick?.action, source: { recalledDirection, changedByClick } })
+        : frontier === directionalProbe && changedByClick ? bindPanel('recheck_direction_after_click', { previousCommand: changedByClick.action, source: { changedByClick } })
+        : frontier === panelProbe ? bindPanel(pendingNonPoint ? 'compare_non_point_control' : 'test_panel_control', { target: box ?? undefined,
+          source: { pendingNonPoint, panelKeys, attempted: [...attempted] } }) : undefined;
       const panelExplanation = contextualCommand === frontier.action && (comparison ? {
         why: `The piece is on the matching marker at ${panelPosition(comparison.marker)}. Testing the panel control here checks whether the marker determines where the piece lands.`,
         expected: comparison.peer ? `Check whether the piece reaches the projected landing at ${panelPosition(comparison.peer)}.`
@@ -1720,6 +1758,11 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
           : probeExplanation ? { ...probeExplanation, evidence: proof }
             : travelExplanation ? { ...travelExplanation, evidence: proof, ...(revisedWalk ? { revision: revisedWalk } : {}) }
               : placementExplanation ?? comparisonExplanation ?? repeatedProbeExplanation ?? exchangeExplanation);
+      const nativeChoice = panelSourceChoice ?? selectedCoverage?.choice ?? travelExplanation?.choice ?? selectedFallback?.choice ?? comparisonChoice;
+      const explainedSteps = steps?.map(step => {
+        const choice = step.resolutionExplanation && 'choice' in step.resolutionExplanation ? step.resolutionExplanation.choice ?? nativeChoice : nativeChoice;
+        return { ...step, resolutionExplanation: { ...step.resolutionExplanation, ...(coverageExplanation ?? {}), ...(choice ? { choice } : {}) } };
+      });
       const witness = command.action_ref === 'ACTION6'
         ? await ObservedInputDomain.makeLocusWitness(observation, rows, [command.data.x!, command.data.y!], { reason: label, evidence: proof })
         : null;
@@ -1772,9 +1815,9 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
               : !local.travel.moves[command.action_ref] ? { test: 'direction' as const } : {}) } } : {}),
         ...(frontierTest && comparisonExplanation && resolutionExplanation === comparisonExplanation
           ? { replayedInput: { test: frontierTest, setupCommands: frontier.depth - 1 } } : {}),
-        steps: (coverageExplanation && steps ? steps.map(step => ({ ...step, resolutionExplanation: coverageExplanation })) : steps)
+        steps: explainedSteps
           ?? [{ action: command, expected_after: null, ...(witness ? { point_binding: witness } : {}),
-          ...(resolutionExplanation ? { resolutionExplanation } : {}) }],
+          ...(resolutionExplanation || nativeChoice ? { resolutionExplanation: { ...resolutionExplanation, ...(nativeChoice ? { choice: nativeChoice } : {}) } } : {}) }],
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         ...(decision ? { sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
           instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true,
@@ -2762,7 +2805,18 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
       const walkChange = interrupted?.ref === after.observation_ref ? interrupted : undefined;
       if (walkChange) state.lastWalkInterruption = walkChange.ref;
       const walkingImage = walkChange && observedTrackedRegions(frames ?? [], afterRows, walkChange.focus);
+      const inputChoice = (proposal.steps?.[index]?.resolutionExplanation as { choice?: ChoiceRationale } | undefined)?.choice;
+      const inputObservation = !completion && !reviewEvidence && !resolutionFinding && !checkedAnimation
+        && !accessAnimation && !visibleMovement && !walkingImage && !proposal.repeatedProbe ? measureInputReturn(inputChoice,
+        before, after, command, rows, afterRows, frames ?? []) : undefined;
+      const inputImage = inputObservation ? observedTrackedRegions(frames ?? [], afterRows, [
+        { label: 'Board compared before and after the input', box: [0, 0, rows[0]!.length - 1, rows.length - 1] },
+        ...(inputObservation.target ? [{ label: 'Clicked shape', box: inputObservation.target.box }] : []),
+        ...(inputObservation.rectangle ? [{ label: 'Rectangle whose width changed', box: inputObservation.rectangle.before }] : []),
+      ]) : undefined;
       return completion ? { ...completion, events } : { events, ...(reviewEvidence ? { reviewEvidence } : {}),
+        ...(inputObservation ? { resolutionObservation: inputObservation } : {}),
+        ...(inputImage ? { resolutionAnimation: inputImage } : {}),
         ...(resolutionFinding ? { resolutionFinding } : {}),
         ...(checkedAnimation ? { resolutionAnimation: checkedAnimation } : {}), ...accessAnimation, ...visibleMovement,
         ...(walkingImage ? { resolutionAnimation: walkingImage } : {}) };
@@ -2777,6 +2831,33 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
       const coverage = state.coverage, proof = coverage?.deadlock;
       if (!coverage || !proof || proof.ref !== observation.observation_ref) return null;
       return coverage.recovered.includes(proof.key) ? 'sic_coverage_deadlock_already_recovered' : observedCoverageDeadlock;
+    },
+    requestedStopRationale(observation, reason) {
+      const ref = observation.observation_ref;
+      const loss = state.fieldLoss;
+      if (reason === sicObservedWeightShortage && loss?.ref === ref) return choiceRationale('recovery.source_weight_shortage',
+        compareTerms(reasonCount('piece', loss.available, undefined, 'available'), 'is less than', reasonCount('piece', loss.required, undefined, 'required')),
+        { available: loss.available, required: loss.required, dependencies: loss.dependencies, marks: loss.marks }, [ref]);
+      const reserve = state.pressureReserve;
+      if (reason === sicObservedWeightShortage && reserve?.shortage === ref && reserve.gate && reserve.bridge) return choiceRationale('recovery.source_pressure_weight_lost',
+        reasonSentences(reasonAction('have', { subject: reasonNoun('board'), object: reasonCount('piece', 0, undefined, 'movable') }),
+          reasonAction('require', { subject: reasonNoun('passage', { modifier: 'closed' }), object: reasonNoun('control', { modifier: 'held' }) })),
+        { losses: reserve.losses, initialPieces: reserve.initialPieces, gate: reserve.gate, bridge: reserve.bridge, remainingPieces: 0 }, [ref, ...reserve.refs]);
+      if (reason === sicObservedGameOver && state.exchangeThreat?.evidence[1] === ref) return choiceRationale('recovery.source_exchange_threat',
+        reasonAction('end', { subject: reasonNoun('transfer', { modifier: 'observed' }), object: reasonNoun('trial'), tense: 'past' }),
+        { threat: state.exchangeThreat }, state.exchangeThreat.evidence);
+      if (state.pullCircuitDeadlock?.ref === ref && state.pullCircuit && state.pullCircuitStart) return choiceRationale('recovery.source_circuit_deadlock',
+        reasonSentences(reasonAction('have', { subject: reasonNoun('model', { modifier: 'current' }), object: reasonCount('route', 0) }),
+          reasonAction('have', { subject: reasonNoun('arrangement', { modifier: 'initial' }), object: reasonNoun('route', { modifier: 'projected' }) })),
+        { start: state.pullCircuitStart, current: state.pullCircuit.pose, gates: state.pullCircuit.field.gates,
+          currentRouteExists: false, initialRouteExists: true }, [ref, ...(state.coverageTransfer ? [state.coverageTransfer.ref] : [])]);
+      const coverage = state.coverage;
+      if (coverage?.deadlock?.ref === ref && coverage.layout) return choiceRationale('recovery.source_coverage_deadlock',
+        reasonAction('have', { subject: reasonNoun('model', { modifier: 'measured' }), object: reasonCount('assignment', 0),
+          destination: { preposition: 'between', term: reasonNoun('mark', { plural: true, modifier: 'visible' }) } }),
+        { pieces: coverage.deadlock.bodies, marks: coverage.layout.marks, rejectedSurfaces: coverage.walls, assignmentPossible: false },
+        [ref, ...coverage.refs]);
+      return undefined;
     },
     stateAfterLevelReset(observation, rows, entry, cause) {
       const { fieldLoss, fieldCarry, fieldConsumption } = state;

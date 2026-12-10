@@ -1,3 +1,4 @@
+import { portChoiceRationale } from './choice-route-rationales.ts';
 import { maximumCommittedActions } from './plan-step.ts';
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import type { NativeBox, NativeCommand, NativeCompletionWitness, NativeExecution, NativeFamily, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
@@ -340,7 +341,11 @@ export function createSicPortPairing(family = portPairingId): NativeFamily<Propo
             measuredTurn: local.rotate?.action === choice.command.action_ref ? local.rotate.turn : undefined,
           });
           return { action: step.command, expected_after: null, ...(binding ? { point_binding: binding } : {}),
-            ...(explanation ? { resolutionExplanation: { ...explanation, evidence } } : {}) };
+            resolutionExplanation: { ...explanation, evidence, choice: portChoiceRationale({ strategy, input: step.command.action_ref,
+              part: step.part, active, poses: choices[index - 1]?.expected ?? poses, expected: step.expected, goal, unknown,
+              knownBodies: model.bodies.map(body => body.known), connectionCounts: model.bodies.map(body => body.ports.size),
+              measuredTurn: local.rotate?.action === step.command.action_ref ? local.rotate.turn : undefined, motion: local.motion,
+              allowsOverlap, overlapping: !!step.overlapping, movesLeft: pathLength - index, control }, evidence) } };
         }),
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         ...(decision ? { sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,

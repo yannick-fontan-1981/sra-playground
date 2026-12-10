@@ -21,12 +21,20 @@ export interface FieldCommand { action_ref: string; data: Record<string, number>
 type Tile = { value?: number; glyph?: number[][]; shape?: Point };
 type TileMap = Map<string, Tile>;
 export interface MeasuredField { size: Point; pitch: Point; groups: TileMap[] }
-export interface Constraint { actual: number; eq: Set<number>; ne: Set<number>; sources: Set<string> }
+export interface FieldCorrespondence {
+  readonly sourceBox: Box; readonly glyph: Rows; readonly anchorCell: Point; readonly anchorBox: Box;
+  readonly referenceColor: number; readonly sampleCell: Point; readonly sampleBox: Box;
+  readonly symbolColor: number; readonly sameAsReference: boolean; readonly boardOffset: Point;
+  readonly targetBox: Box; readonly actual: number; readonly satisfied: boolean;
+}
+export interface Constraint { actual: number; eq: Set<number>; ne: Set<number>; sources: Set<string>;
+  correspondences?: FieldCorrespondence[] }
 export type ConstraintTable = Map<string, Constraint>;
 type Rule = { shape: number[]; anchor: number[]; orientation: number; roles: Record<string, boolean> };
 type SymmetryRule = { lattice: unknown[]; family: string };
 type AnyRule = Rule | SymmetryRule;
-type Vote = { source: string; point: string; symbol: number; reference: number; value: number };
+type Vote = { source: string; point: string; symbol: number; reference: number; value: number;
+  sample: Point; offset: Point; glyph: Rows };
 type Fit = { rule: Rule; field: MeasuredField; fit: Record<string, unknown> };
 export interface FieldStep {
   action: FieldCommand;
@@ -144,7 +152,8 @@ function votes(field: MeasuredField, shape: readonly number[], anchor: readonly 
     for (let j = 0; j < glyph.length; j++) for (let i = 0; i < glyph[j]!.length; i++) {
       if (i === anchor[0] && j === anchor[1]) continue;
       const [u, v] = turn(i - anchor[0]!, j - anchor[1]!, orientation), p = key(x + u * dx, y + v * dy), value = group.get(p)?.value;
-      if (value !== undefined) answer.push({ source: src, point: p, symbol: glyph[j]![i]!, reference, value });
+      if (value !== undefined) answer.push({ source: src, point: p, symbol: glyph[j]![i]!, reference, value,
+        sample: [i, j], offset: [u, v], glyph });
     }
   }
   return answer;
@@ -191,10 +200,22 @@ export function induceFields(fields: MeasuredField[]): Fit[] {
 }
 export function fieldConstraints(field: MeasuredField, rule: Rule): ConstraintTable | null {
   const rs = votes(field, rule.shape, rule.anchor, rule.orientation), answer: ConstraintTable = new Map();
-  for (const { source, point: p, symbol, reference, value } of rs) {
+  for (const { source, point: p, symbol, reference, value, sample, offset, glyph } of rs) {
     const role = rule.roles[String(symbol)]; if (role === undefined) return null;
-    const c = answer.get(p) ?? { actual: value, eq: new Set<number>(), ne: new Set<number>(), sources: new Set<string>() };
-    (role ? c.eq : c.ne).add(reference); c.sources.add(source); answer.set(p, c);
+    const c: Constraint = answer.get(p) ?? { actual: value, eq: new Set<number>(), ne: new Set<number>(), sources: new Set<string>(), correspondences: [] };
+    (role ? c.eq : c.ne).add(reference); c.sources.add(source);
+    // Retain the vote at the same point where its equality/inequality becomes a
+    // constraint. This diagnostic data never participates in fitting or ranking.
+    const [x, y] = point(source), [a, b] = point(p), [w, h] = field.size;
+    const sx = w / rule.shape[0]!, sy = h / rule.shape[1]!;
+    const sampleBox = ([i, j]: readonly number[]): Box => [x + i! * sx, y + j! * sy,
+      x + (i! + 1) * sx - 1, y + (j! + 1) * sy - 1];
+    c.correspondences!.push({ sourceBox: [x, y, x + w - 1, y + h - 1], glyph,
+      anchorCell: [rule.anchor[0]!, rule.anchor[1]!], anchorBox: sampleBox(rule.anchor), referenceColor: reference,
+      sampleCell: sample, sampleBox: sampleBox(sample), symbolColor: symbol, sameAsReference: role,
+      boardOffset: offset, targetBox: [a, b, a + w - 1, b + h - 1], actual: value,
+      satisfied: role === (value === reference) });
+    answer.set(p, c);
   }
   if (!rs.length || [...answer.values()].some(c => c.eq.size > 1 || [...c.eq].some(v => c.ne.has(v)))) return null;
   return answer;

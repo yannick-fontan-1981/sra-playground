@@ -1,3 +1,4 @@
+import { officialLossRationale } from '../sic/choice-recovery-rationale.ts';
 /**
  * Native migration runtime for explicitly registered V6 families.
  * This transfer boundary does not claim complete V6 router/V5 SRC parity.
@@ -715,6 +716,12 @@ export class NativeV6Runtime implements NativeV6Backend {
         if (proposal.release_authority === false && proposal.block_unrelated_probe === true && isRecoveryStop(proposal.reason)) {
           this.note({ kind: 'sic_recovery_refusal', observation_ref: this.observation.observation_ref, reason: proposal.reason,
             decision: proposal.sic_decision, evidence: proposal.recovery_evidence });
+          // Some recovery decisions arise during selection, after the preceding
+          // prefix has already been sealed. Retain that source cause here too;
+          // the normal post-acquisition stop path cannot see this later choice.
+          const choice = family.requestedStopRationale?.(this.observation, proposal.reason);
+          this.note({ kind: 'sic_recovery_choice', observation_ref: this.observation.observation_ref, reason: proposal.reason,
+            ...(choice ? { choice } : {}) });
           this.stop(proposal.reason);
           return;
         }
@@ -1579,6 +1586,7 @@ export class NativeV6Runtime implements NativeV6Backend {
     if (preserved && !preserved.admitted) before = { admitted: false, reason: preserved.reason };
     const point = await ObservedInputDomain.pointGuard(this.current, command, proposal.steps![index] as { point_binding?: LocusWitness });
     this.note({ kind: 'before_guard', family: family.id, index, admitted: before.admitted, reason: before.reason, point_bound: point,
+      observation_ref: this.observation.observation_ref,
       ...(before.native_binding_receipt ? { native_binding_receipt: before.native_binding_receipt } : {}) });
     this.check(execution);
     if (!before.admitted || !point || this.budgetReason()) {
@@ -1834,6 +1842,8 @@ export class NativeV6Runtime implements NativeV6Backend {
       if (selectedFamily.id === preparedEffectsId && record?.events.length) this.note(record.events[0] as R);
       if (record?.resolutionFinding) this.note({ kind: 'sic_resolution_finding', family: prefix.family.id,
         observation_ref: transition.after.observation_ref, index: transition.index, ...record.resolutionFinding });
+      if (record?.resolutionObservation) this.note({ kind: 'sic_resolution_observation', family: prefix.family.id,
+        observation_ref: transition.after.observation_ref, index: transition.index, facts: record.resolutionObservation });
       if (prefix.sicPlan?.authority === 'sicOnly') {
         if (typeof record?.reviewEvidence === 'string') {
           recordedEffects.set(transition.after.observation_ref, record.reviewEvidence);
@@ -1914,8 +1924,9 @@ export class NativeV6Runtime implements NativeV6Backend {
     // takes precedence over experimental stop requests.
     const officialStop = this.current!.levels_completed >= this.budgets!.targetLevels
       || ['WIN', 'GAME_OVER'].includes(this.current!.state);
-    const sourceStop = this.families.map(family => family.id === this.withdrawnPrimaryFamily ? null : family.requestedStopReason?.(this.observation!) ?? null)
-      .find(reason => reason !== null) ?? null;
+    const sourceStops = this.families.map(family => ({ family, reason: family.id === this.withdrawnPrimaryFamily ? null : family.requestedStopReason?.(this.observation!) ?? null }));
+    const sourceStopEntry = sourceStops.find(entry => entry.reason !== null);
+    const sourceStop = sourceStopEntry?.reason ?? null;
     const parent = this.caller?.attention.composition;
     const parentStop = parent?.owner === TYPED_MATERIAL_COMPOSITION_OWNER && parent.status === 'pending' && parent.binding?.phase === 'suspended'
       ? `composition_dependency_${parent.binding.suspension_reason}` : null;
@@ -1929,6 +1940,15 @@ export class NativeV6Runtime implements NativeV6Backend {
       && this.remainingActiveMs(this.current!.level) > 0;
     const stopReason = sourceStop===sicObservedUnplannedMaterialLoss&&this.undoCheckpoint&&!officialStop?sourceStop:recoverableLoss ? sicObservedGameOver
       : officialStop ? this.budgetReason() : sourceStop ?? incompleteStop ?? parentStop ?? this.budgetReason();
+    if (stopReason && isSicLevelRecovery(stopReason)) {
+      const choice = recoverableLoss && stopReason === sicObservedGameOver && lastWitness
+        ? officialLossRationale({ command: lastWitness.command.action_ref, sequence: this.actions,
+          remaining: this.remaining(), remainingMs: this.remainingActiveMs(this.current!.level), newFatalChoice: true,
+          state: this.current!.state }, [this.observation!.observation_ref])
+        : sourceStopEntry?.reason === stopReason ? sourceStopEntry.family.requestedStopRationale?.(this.observation!, stopReason) : undefined;
+      this.note({ kind: 'sic_recovery_choice', observation_ref: this.observation!.observation_ref, reason: stopReason,
+        ...(choice ? { choice } : {}) });
+    }
     let transfer: R | null = null;
     if (this.caller) {
       this.callerAcquisitions += prefix.witnessed.length;

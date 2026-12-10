@@ -1,3 +1,6 @@
+import { choiceRationale } from './choice-rationale.ts';
+import { action as reasonAction, count as reasonCount, noun as reasonNoun, sentences as reasonSentences } from './reasoning-english.ts';
+import { preparedChoiceRationale } from './choice-prepared-rationale.ts';
 import { addressedCommandLabel, observedCommandLabel } from './public-command-label.ts';
 import {preparedSpatialSeries,spatialStance,type SpatialStep} from './prepared-spatial-series.ts';
 import {preparedWalk,preparedStance,preparedExperimentAt} from './prepared-walking-series.ts';
@@ -1004,8 +1007,11 @@ export function createPreparedEffects(informationPreference?: InformationPrefere
       const actions=series?.map(step=>step.command)??[command];
       const revision = mechanismRevision(m.lastMechanismRefutation, experiment.mechanism, ref)
         ?? (experiment.contactProject || experiment.mechanism ? walkingRevision(m.lastWalkInterruption, ref) : undefined);
-      const explainStep = (index: number, explanation: Record<string, unknown> | null) =>
-        explanation && index === 0 && revision && !explanation.revision ? { ...explanation, revision } : explanation;
+      const explainStep = (index: number, explanation: Record<string, unknown> | null) => {
+        const choice = preparedChoiceRationale(experiment, index, evidence, m.configurations);
+        const detail: Record<string, unknown> = { ...explanation, ...(choice ? { choice } : {}) };
+        return index === 0 && revision && !detail.revision ? { ...detail, revision } : detail;
+      };
       return {
         status: 'proposed',
         kind: preparedEffectsId,
@@ -1242,6 +1248,14 @@ export function createPreparedEffects(informationPreference?: InformationPrefere
       const frontierImage = trial.frontier && a.level_epoch === b.level_epoch && a.state === b.state && n[0]?.length
         ? observedTrackedRegions(frames ?? [], n, [{ label: 'Board used to compare the tested control', box: [0, 0, n[0].length - 1, n.length - 1] }])
         : undefined;
+      const measuredPreview = outcome?.witnessedPreview;
+      const previewObservation = measuredPreview && measuredPreview.status !== 'inapplicable'
+        && measuredPreview.forecast.before === b.observation_ref && b.level_epoch === a.level_epoch
+        && b.state === a.state && b.levels_completed === a.levels_completed ? {
+          schema: 'sic.preview-return.v1', beforeRef: b.observation_ref, afterRef: a.observation_ref,
+          from: measuredPreview.forecast.from, indicated: measuredPreview.forecast.indicated,
+          actual: measuredPreview.actual, status: measuredPreview.status, peers: measuredPreview.forecast.peers.length,
+        } : undefined;
       const returnImage = unresolvedPreview?.resolutionAnimation ?? (!completion && !configurationReview && measuredFinding
         ? showPreparedControlReturn(outcome?.transport, a, n, frames)
           ?? showMechanismComparison(outcome?.mechanism, a, n, frames)
@@ -1255,6 +1269,7 @@ export function createPreparedEffects(informationPreference?: InformationPrefere
             ? { ...(previewReaction ? { resolutionCompletion: previewReaction.resolutionCompletion } : {}),
               reviewEvidence: fallbackReturn ?? previewReturn } : {})),
         ...(finding ? { resolutionFinding: finding } : {}),
+        ...(previewObservation ? { resolutionObservation: previewObservation } : {}),
         ...(returnImage ? { resolutionAnimation: returnImage } : {}),
         events: [
           ...(outcome ? [{ kind: 'sic_preparation_outcome', epoch: b.level_epoch, ...outcome }] : []),
@@ -1271,6 +1286,17 @@ export function createPreparedEffects(informationPreference?: InformationPrefere
       return m.contactFrontier?.recoveredEdges?.includes(proof.edge)
         ? 'sic_transport_deadlock_already_recovered'
         : sicObservedTransportDeadlock;
+    },
+    requestedStopRationale(o, reason) {
+      const proof = m.contactFrontier?.deadlock;
+      if (reason !== sicObservedTransportDeadlock || !proof || proof.ref !== o.observation_ref) return;
+      return choiceRationale('recovery.source_transport_deadlock', reasonSentences(
+        reasonAction('have', { subject: reasonNoun('search', { of: reasonCount('arrangement', proof.configurations) }), object: reasonCount('route', 0) }),
+        reasonAction('support', { subject: reasonNoun('arrangement', { modifier: 'earlier' }),
+          object: reasonNoun('route', { modifier: 'projected' }), tense: 'past' })),
+        { configurations: proof.configurations, edge: proof.edge, previous: proof.previous,
+          repair: proof.repair ? { commands: proof.repair.project.steps.length, priorPushes: proof.repair.priorPushes,
+            remainingPushes: proof.repair.remainingPushes } : null }, [proof.ref, proof.previous]);
     },
     stateAfterLevelReset(o, _rows, entry) {
       if (!m.contactFrontier?.deadlock || !entry) return;

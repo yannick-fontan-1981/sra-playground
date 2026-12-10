@@ -1,0 +1,674 @@
+{
+  "schema": "sic.candidate-final-campaign-audit.v1",
+  "candidate": "F",
+  "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+  "baselineSha": "0fd59fb43e7c613a619e1eee74c2c8197c44210c",
+  "runId": 48395000648,
+  "runUrl": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48395000648",
+  "attempt": 1,
+  "finalCheckedAt": "2026-12-09T21:08:56.192Z",
+  "workflowConclusion": "failure",
+  "qualification": {
+    "qualified": false,
+    "gaps": [
+      {
+        "gate": "candidate_action_qualification"
+      },
+      {
+        "gate": "candidate_recovery_qualification"
+      },
+      {
+        "gate": "channel_qualification_not_verified"
+      }
+    ]
+  },
+  "totals": {
+    "verifiedGames": 109,
+    "missingGames": 0,
+    "coverageComplete": true,
+    "observed": {
+      "actions": 19768,
+      "unavailable": 636,
+      "missingWhy": 636,
+      "restatedPlan": 0,
+      "missingChoice": 636,
+      "invalidChoice": 0,
+      "untraceableEvidence": 0,
+      "futureEvidence": 0,
+      "foreignEvidence": 0,
+      "unreviewed": 19768,
+      "qualified": 0,
+      "gaps": 19768
+    },
+    "recoveryEvents": 5,
+    "recoveryGaps": 5,
+    "displayedReasons": 19132,
+    "displayedRecoveryReasons": 5,
+    "qualifiedRecoveries": 0,
+    "projectionErrors": 0,
+    "fullTimelineMissingGames": [],
+    "officialCompletedLevels": 708,
+    "reachedLevels": 708,
+    "unreachedLevels": 0
+  },
+  "behavior": {
+    "changedGames": [],
+    "incomparableGames": []
+  },
+  "integrity": [],
+  "continuity": {
+    "jobId": 148630117580,
+    "conclusion": "success",
+    "exitCode": 0,
+    "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+    "startedAt": "2026-12-09T20:15:40Z",
+    "finishedAt": "2026-12-09T21:02:13Z",
+    "ss10": {
+      "levels": [
+        {
+          "level": 1,
+          "won": true,
+          "actions": 73
+        },
+        {
+          "level": 2,
+          "won": true,
+          "actions": 114
+        },
+        {
+          "level": 3,
+          "won": true,
+          "actions": 62
+        },
+        {
+          "level": 4,
+          "won": true,
+          "actions": 40
+        },
+        {
+          "level": 5,
+          "won": true,
+          "actions": 18
+        }
+      ],
+      "totalActions": 307
+    }
+  },
+  "timing": {
+    "peakLots": 18,
+    "peakLotsBySide": {
+      "baseline": 17,
+      "candidate": 18
+    },
+    "replaySecondsBySide": {
+      "baseline": 7626.268,
+      "candidate": 7473.395
+    },
+    "cumulativeReplaySeconds": 15099.663,
+    "manifestToFinalCheckSeconds": 3267.089
+  },
+  "selectedGames": {
+    "ESCT": {
+      "levels": 6,
+      "actions": 118,
+      "reason": "target_levels_completed",
+      "comparison": {
+        "comparable": true,
+        "commandsChanged": false,
+        "returnsChanged": false,
+        "recoveryChanged": false,
+        "officialResultChanged": false,
+        "levelResultsChanged": false,
+        "levelPrefixesChanged": false,
+        "missingReturn": false,
+        "missingRecoveryReturn": false,
+        "missingLevelPrefix": false,
+        "trajectoryUnchanged": true,
+        "firstCommandDifference": null,
+        "firstReturnDifference": null,
+        "firstActionPositionDifference": null,
+        "firstRecoveryDifference": null,
+        "firstLevelDifference": null,
+        "commonPrefixLevels": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "traceBefore": "59f699cae3803de03a511ccd66d05bc71ae5df61e2dcdcfb7e869ab0b8f06ef8",
+        "traceAfter": "59f699cae3803de03a511ccd66d05bc71ae5df61e2dcdcfb7e869ab0b8f06ef8",
+        "eventTraceBefore": "15fdbbe3e37df9c2dc77e238bb2854c404162e0a1f5db38e415bbe11bbe4788e",
+        "eventTraceAfter": "15fdbbe3e37df9c2dc77e238bb2854c404162e0a1f5db38e415bbe11bbe4788e"
+      },
+      "perLevel": [
+        {
+          "level": 1,
+          "status": "won",
+          "actions": 16,
+          "activeMs": 4087,
+          "scoredMs": 4314,
+          "budget": {
+            "actions": 21,
+            "activeTimeMs": 14000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=ESCT; level=1; won=true",
+            "timeBasis": "measured"
+          }
+        },
+        {
+          "level": 2,
+          "status": "won",
+          "actions": 17,
+          "activeMs": 4447,
+          "scoredMs": 4707,
+          "budget": {
+            "actions": 22,
+            "activeTimeMs": 12000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=ESCT; level=2; won=true",
+            "timeBasis": "measured"
+          }
+        },
+        {
+          "level": 3,
+          "status": "won",
+          "actions": 21,
+          "activeMs": 7288,
+          "scoredMs": 7594,
+          "budget": {
+            "actions": 26,
+            "activeTimeMs": 15000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=ESCT; level=3; won=true",
+            "timeBasis": "measured"
+          }
+        },
+        {
+          "level": 4,
+          "status": "won",
+          "actions": 22,
+          "activeMs": 9890,
+          "scoredMs": 10119,
+          "budget": {
+            "actions": 27,
+            "activeTimeMs": 16000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=ESCT; level=4; won=true",
+            "timeBasis": "measured"
+          }
+        },
+        {
+          "level": 5,
+          "status": "won",
+          "actions": 17,
+          "activeMs": 7667,
+          "scoredMs": 7721,
+          "budget": {
+            "actions": 22,
+            "activeTimeMs": 14000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=ESCT; level=5; won=true",
+            "timeBasis": "measured"
+          }
+        },
+        {
+          "level": 6,
+          "status": "won",
+          "actions": 25,
+          "activeMs": 13067,
+          "scoredMs": 13232,
+          "budget": {
+            "actions": 30,
+            "activeTimeMs": 18000,
+            "source": "docs/architecture/sic-v8-validation.md :: ESCT niveau 6, libérer le rail occupé avant l'interception",
+            "timeBasis": "measured"
+          }
+        }
+      ]
+    },
+    "KA59": {
+      "levels": 7,
+      "actions": 311,
+      "reason": "target_levels_completed",
+      "comparison": {
+        "comparable": true,
+        "commandsChanged": false,
+        "returnsChanged": false,
+        "recoveryChanged": false,
+        "officialResultChanged": false,
+        "levelResultsChanged": false,
+        "levelPrefixesChanged": false,
+        "missingReturn": false,
+        "missingRecoveryReturn": false,
+        "missingLevelPrefix": false,
+        "trajectoryUnchanged": true,
+        "firstCommandDifference": null,
+        "firstReturnDifference": null,
+        "firstActionPositionDifference": null,
+        "firstRecoveryDifference": null,
+        "firstLevelDifference": null,
+        "commonPrefixLevels": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "traceBefore": "bbe0c97e3aa2f1df0a8f12dea8dd970fcd84b0559b8ee275df8f53a9c58c5c70",
+        "traceAfter": "bbe0c97e3aa2f1df0a8f12dea8dd970fcd84b0559b8ee275df8f53a9c58c5c70",
+        "eventTraceBefore": "7712f5edf6a1619faea992ec5dc912d72a6b29c96f2a0e26a224ce8d4faef68c",
+        "eventTraceAfter": "7712f5edf6a1619faea992ec5dc912d72a6b29c96f2a0e26a224ce8d4faef68c"
+      },
+      "perLevel": [
+        {
+          "level": 1,
+          "status": "won",
+          "actions": 15,
+          "activeMs": 5886,
+          "scoredMs": 6150,
+          "budget": {
+            "actions": 20,
+            "activeTimeMs": 16000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=KA59; level=1; won=true",
+            "timeBasis": "measured"
+          }
+        },
+        {
+          "level": 2,
+          "status": "won",
+          "actions": 43,
+          "activeMs": 16967,
+          "scoredMs": 18037,
+          "budget": {
+            "actions": 52,
+            "activeTimeMs": 39000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=KA59; level=2; won=true",
+            "timeBasis": "measured"
+          }
+        },
+        {
+          "level": 3,
+          "status": "won",
+          "actions": 37,
+          "activeMs": 12985,
+          "scoredMs": 13790,
+          "budget": {
+            "actions": 45,
+            "activeTimeMs": 25000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=KA59; level=3; won=true",
+            "timeBasis": "measured"
+          }
+        },
+        {
+          "level": 4,
+          "status": "won",
+          "actions": 38,
+          "activeMs": 14813,
+          "scoredMs": 15713,
+          "budget": {
+            "actions": 46,
+            "activeTimeMs": 28000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=KA59; level=4; won=true",
+            "timeBasis": "measured"
+          }
+        },
+        {
+          "level": 5,
+          "status": "won",
+          "actions": 20,
+          "activeMs": 4425,
+          "scoredMs": 3983,
+          "budget": {
+            "actions": 25,
+            "activeTimeMs": 11000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=KA59; level=5; won=true",
+            "timeBasis": "measured"
+          }
+        },
+        {
+          "level": 6,
+          "status": "won",
+          "actions": 51,
+          "activeMs": 16933,
+          "scoredMs": 18011,
+          "budget": {
+            "actions": 62,
+            "activeTimeMs": 21000,
+            "source": "docs/architecture/sic-v8-validation.md :: KA59 niveau 6, réutiliser un poussoir après le placement d'une charge",
+            "timeBasis": "measured"
+          }
+        },
+        {
+          "level": 7,
+          "status": "won",
+          "actions": 107,
+          "activeMs": 33929,
+          "scoredMs": 37235,
+          "budget": {
+            "actions": 129,
+            "activeTimeMs": 41000,
+            "source": "docs/architecture/sic-v8-validation.md :: KA59 niveau 7, préparer une impulsion en passant le contrôle entre deux barres",
+            "timeBasis": "measured"
+          }
+        }
+      ]
+    }
+  },
+  "missingDynamicReasons": [
+    {
+      "game": "CATR",
+      "actions": 1
+    },
+    {
+      "game": "GARE",
+      "actions": 56
+    },
+    {
+      "game": "GLOB",
+      "actions": 2
+    },
+    {
+      "game": "GORI",
+      "actions": 32
+    },
+    {
+      "game": "GRIL",
+      "actions": 71
+    },
+    {
+      "game": "KA59",
+      "actions": 11
+    },
+    {
+      "game": "KLOT",
+      "actions": 100
+    },
+    {
+      "game": "LF52",
+      "actions": 8
+    },
+    {
+      "game": "MOTO",
+      "actions": 57
+    },
+    {
+      "game": "PIPE",
+      "actions": 1
+    },
+    {
+      "game": "PRTL",
+      "actions": 100
+    },
+    {
+      "game": "R11L",
+      "actions": 97
+    },
+    {
+      "game": "REGN",
+      "actions": 2
+    },
+    {
+      "game": "UPST",
+      "actions": 41
+    },
+    {
+      "game": "VALV",
+      "actions": 57
+    }
+  ],
+  "verifiedArtifacts": [
+    {
+      "id": 16334977489,
+      "name": "choice-rationale-report-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+      "size_in_bytes": 165389,
+      "digest": "sha256:8a0a111931ec9d9c674b7e4695661a91c2811f0e5a8e8884e71a13b581e73968",
+      "url": "https://api.github.com/repos/yannick-fontan-1981/sra-playground/actions/artifacts/16334977489",
+      "created_at": "2026-12-09T21:08:59Z",
+      "expires_at": "2027-01-08T21:08:58Z",
+      "workflow_run": {
+        "id": 48395000648,
+        "repository_id": 1431480970,
+        "head_repository_id": 1431480970,
+        "head_branch": "codex/sic-choice-rationale-109",
+        "head_sha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4"
+      }
+    },
+    {
+      "id": 16334079932,
+      "name": "choice-rationale-continuity-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+      "size_in_bytes": 13988,
+      "digest": "sha256:caccb8ff749d17c9120d49330216ceee9abf265d3ab3dc1304c2c84c9dcff52e",
+      "url": "https://api.github.com/repos/yannick-fontan-1981/sra-playground/actions/artifacts/16334079932",
+      "created_at": "2026-12-09T21:02:15Z",
+      "expires_at": "2027-01-08T21:02:14Z",
+      "workflow_run": {
+        "id": 48395000648,
+        "repository_id": 1431480970,
+        "head_repository_id": 1431480970,
+        "head_branch": "codex/sic-choice-rationale-109",
+        "head_sha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4"
+      }
+    }
+  ],
+  "preservedDocuments": [
+    {
+      "path": "candidate-f-official-report.json.gz",
+      "uncompressedSha256": "6abba65a27ffcf674d858461f811498784e6c72caa870e18225da55c9ca39ccf",
+      "uncompressedBytes": 2236768,
+      "compressedSha256": "e265f21f9012feac29221d52eb0fee08b0c0df60097be05f41219181eb54b238",
+      "compressedBytes": 122961
+    },
+    {
+      "path": "candidate-f-continuity.log.gz",
+      "uncompressedSha256": "88061442f0b8348f99c041fc86c4dde5aef222e8a6df2598e0744cf8cf5b7401",
+      "uncompressedBytes": 861123,
+      "compressedSha256": "cf2a2c5a86c91165d1e66ebe8612a7dae3e40f5d0953838b2814753a6708a8ed",
+      "compressedBytes": 13227
+    }
+  ],
+  "jobs": [
+    {
+      "id": 148628864570,
+      "name": "inventory",
+      "conclusion": "success",
+      "startedAt": "2026-12-09T20:12:48Z",
+      "completedAt": "2026-12-09T20:14:31Z"
+    },
+    {
+      "id": 148630117580,
+      "name": "Required SIC continuity on the frozen source",
+      "conclusion": "success",
+      "startedAt": "2026-12-09T20:14:34Z",
+      "completedAt": "2026-12-09T21:02:19Z"
+    },
+    {
+      "id": 148630118488,
+      "name": "Choice rationale lot 06",
+      "conclusion": "success",
+      "startedAt": "2026-12-09T20:14:35Z",
+      "completedAt": "2026-12-09T20:24:14Z"
+    },
+    {
+      "id": 148630118511,
+      "name": "Choice rationale lot 03",
+      "conclusion": "success",
+      "startedAt": "2026-12-09T20:14:34Z",
+      "completedAt": "2026-12-09T20:21:29Z"
+    },
+    {
+      "id": 148630118526,
+      "name": "Choice rationale lot 15",
+      "conclusion": "success",
+      "startedAt": "2026-12-09T20:14:34Z",
+      "completedAt": "2026-12-09T20:21:58Z"
+    },
+    {
+      "id": 148630118556,
+      "name": "Choice rationale lot 02",
+      "conclusion": "success",
+      "startedAt": "2026-12-09T20:14:35Z",
+      "completedAt": "2026-12-09T20:20:15Z"
+    },
+    {
+      "id": 148630118566,
+      "name": "Choice rationale lot 11",
+      "conclusion": "success",
+      "startedAt": "2026-12-09T20:14:35Z",
+      "completedAt": "2026-12-09T20:19:54Z"
+    },
+    {
+      "id": 148630118576,
+      "name": "Choice rationale lot 04",
+      "conclusion": "success",
+      "startedAt": "2026-12-09T20:14:35Z",
+      "completedAt": "2026-12-09T20:28:22Z"
+    },
+    {
+      "id": 148630118582,
+      "name": "Choice rationale lot 10",
+      "conclusion": "success",
+      "startedAt": "2026-12-09T20:14:35Z",
+      "completedAt": "2026-12-09T20:19:31Z"
+    },
+    {
+      "id": 148630118587,
+      "name": "Choice rationale lot 12",
+      "conclusion": "success",
+      "startedAt": "2026-12-09T20:19:35Z",
+      "completedAt": "2026-12-09T20:26:17Z"
+    },
+    {
+      "id": 148630118603,
+      "name": "Choice rationale lot 05",
+      "conclusion": "success",
+      "startedAt": "2026-12-09T20:14:35Z",
+      "completedAt": "2026-12-09T20:20:18Z"
+    },
+    {
+      "id": 148630118612,
+      "name": "Choice rationale lot 08",
+      "conclusion": "success",
+      "startedAt": "2026-12-09T20:14:37Z",
+      "completedAt": "2026-12-09T20:21:57Z"
+    },
+    {
+      "id": 148630118641,
+      "name": "Choice rationale lot 09",
+      "conclusion": "success",
+      "startedAt": "2026-12-09T20:14:35Z",
+      "completedAt": "2026-12-09T20:20:43Z"
+    },
+    {
+      "id": 148630118671,
+      "name": "Choice rationale lot 07",
+      "conclusion": "success",
+      "startedAt": "2026-12-09T20:14:35Z",
+      "completedAt": "2026-12-09T20:21:12Z"
+    },
+    {
+      "id": 148630118717,
+      "name": "Choice rationale lot 16",
+      "conclusion": "success",
+      "startedAt": "2026-12-09T20:15:06Z",
+      "completedAt": "2026-12-09T20:21:36Z"
+    },
+    {
+      "id": 148630118799,
+      "name": "Choice rationale lot 01",
+      "conclusion": "success",
+      "startedAt": "2026-12-09T20:14:35Z",
+      "completedAt": "2026-12-09T20:21:46Z"
+    },
+    {
+      "id": 148630118836,
+      "name": "Choice rationale lot 22",
+      "conclusion": "success",
+      "startedAt": "2026-12-09T20:20:22Z",
+      "completedAt": "2026-12-09T20:26:57Z"
+    },
+    {
+      "id": 148630118908,
+      "name": "Choice rationale lot 13",
+      "conclusion": "success",
+      "startedAt": "2026-12-09T20:14:36Z",
+      "completedAt": "2026-12-09T20:25:03Z"
+    },
+    {
+      "id": 148630118977,
+      "name": "Choice rationale lot 26",
+      "conclusion": "success",
+      "startedAt": "2026-12-09T20:21:02Z",
+      "completedAt": "2026-12-09T20:27:37Z"
+    },
+    {
+      "id": 148630118980,
+      "name": "Choice rationale lot 25",
+      "conclusion": "success",
+      "startedAt": "2026-12-09T20:20:59Z",
+      "completedAt": "2026-12-09T20:26:43Z"
+    },
+    {
+      "id": 148630118998,
+      "name": "Choice rationale lot 20",
+      "conclusion": "success",
+      "startedAt": "2026-12-09T20:14:35Z",
+      "completedAt": "2026-12-09T20:22:03Z"
+    },
+    {
+      "id": 148630119003,
+      "name": "Choice rationale lot 21",
+      "conclusion": "success",
+      "startedAt": "2026-12-09T20:20:18Z",
+      "completedAt": "2026-12-09T20:28:08Z"
+    },
+    {
+      "id": 148630119017,
+      "name": "Choice rationale lot 17",
+      "conclusion": "success",
+      "startedAt": "2026-12-09T20:14:36Z",
+      "completedAt": "2026-12-09T20:22:15Z"
+    },
+    {
+      "id": 148630119069,
+      "name": "Choice rationale lot 18",
+      "conclusion": "success",
+      "startedAt": "2026-12-09T20:14:35Z",
+      "completedAt": "2026-12-09T20:20:23Z"
+    },
+    {
+      "id": 148630119091,
+      "name": "Choice rationale lot 23",
+      "conclusion": "success",
+      "startedAt": "2026-12-09T20:20:27Z",
+      "completedAt": "2026-12-09T20:29:20Z"
+    },
+    {
+      "id": 148630119120,
+      "name": "Choice rationale lot 19",
+      "conclusion": "success",
+      "startedAt": "2026-12-09T20:14:35Z",
+      "completedAt": "2026-12-09T20:22:57Z"
+    },
+    {
+      "id": 148630119164,
+      "name": "Choice rationale lot 14",
+      "conclusion": "success",
+      "startedAt": "2026-12-09T20:14:36Z",
+      "completedAt": "2026-12-09T20:20:59Z"
+    },
+    {
+      "id": 148630119390,
+      "name": "Choice rationale lot 24",
+      "conclusion": "success",
+      "startedAt": "2026-12-09T20:20:46Z",
+      "completedAt": "2026-12-09T20:26:21Z"
+    },
+    {
+      "id": 148662872148,
+      "name": "report",
+      "conclusion": "failure",
+      "startedAt": "2026-12-09T21:02:22Z",
+      "completedAt": "2026-12-09T21:09:02Z"
+    }
+  ],
+  "scope": "Final official F report and continuity artifacts verified against GitHub artifact SHA-256 and byte size. Post-review display projections and local editorial ratings remain separate. No replay launched."
+}

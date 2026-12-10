@@ -163,6 +163,10 @@ export function plansForWitnessedSubjects(
           actorPeers: peers,
           indicatorOffset: diff(witness.indicated, witness.arrived),
           witnessRefs: [witness.before, witness.after],
+          decisionEvidence: [...new Set([
+            ...b.witnesses.flatMap(w => [w.before, w.after]), ...(b.displays ?? []).map(display => display.before),
+            ...[b.calibration?.lastHit, b.calibration?.lastMiss, b.calibration?.lastRival].filter((ref): ref is string => !!ref),
+          ])],
           fixed,
           start: p,
           initialC: site.at,
@@ -191,6 +195,10 @@ export function plansForWitnessedSubjects(
               otherSetups: option.possible,
               opensCells: option.opened,
               recoverable: option.recoverable,
+              rankBasis: { criterion: 'witnessed_contact_opening', factors: {
+                confidence, geometrySamples: variety, calibrationHits: b.calibration?.hit ?? 0,
+                recoverable: option.recoverable, possible: option.possible, opened: option.opened, commands: steps.length,
+              } },
             },
             rank:
               30 +
@@ -272,11 +280,17 @@ export function plansForWitnessedSubjects(
               key: attempt,
               basis: noWrite ? 'use_prepared_access' : 'move_to_change_access',
               otherSurface,
-              support: [],
+              support: sameFamily ? [retained!.revision] : [],
               home: noWrite ? current.home.size : calc.home.size,
               otherSetups: calc.configurations.length,
               opensCells: variant.gain,
               recoverable: false,
+              rankBasis: { criterion: 'witnessed_preview_access', factors: {
+                confidence, geometrySamples: variety, calibrationHits: b.calibration?.hit ?? 0,
+                otherSurface, noWrite, sameFamily: !!sameFamily,
+                samePlacement: !!sameFamily && same(site.at, retained!.at),
+                unseenArrival: !knownSites.has(key(variant.arrival)), gain: variant.gain, commands: steps.length,
+              } },
             },
             rank:
               96 +

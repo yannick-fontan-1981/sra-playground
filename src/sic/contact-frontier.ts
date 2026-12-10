@@ -8,7 +8,7 @@ import { spatialControls, surfaceFromVisits } from './calibrate-spatial-controls
 import type { XY } from './access-terrain.ts';
 import { visualLayout, type PreviewLearning, type VisualLayout } from './witnessed-preview-transfer.ts';
 import { previewLaw, transform, type ProbePattern } from './reachable-preview-configurations.ts';
-import { contactProject, edgeKey, stepCell, type Board, type Project, type Step } from './contact-frontier-search.ts';
+import { contactProject, connectingSites, edgeKey, stepCell, type Board, type Project, type Step } from './contact-frontier-search.ts';
 
 type Ground = { role: string; actor: string; origin: XY; pitch: XY; width: number; scoringObservationRef?: string };
 type RelayRun = { ground:Ground; plan:RelayPlan; pivotRole:string; cargoRole:string; transfer:string; witness:string; expected:string };
@@ -25,7 +25,37 @@ export type FrontierContact = Ground & {
   previousEntry: string | null;
   priorContact: string | null;
   passengerBinding?: string;
+  decisionPremises?: ContactDecisionPremise[];
 };
+export type ContactDecisionPremise = {
+  actor: number; object: number | null; objectDestination: number | null; oppositeStance: boolean;
+  destinationFree: boolean; destinationOnFloor: boolean; connectsRegions: boolean;
+  refusalExcluded: boolean; supportPrerequisite: NonNullable<Project['preparations']>[number] | null;
+};
+/** Preserve the geometry used by the selected public-floor plan, without re-planning. */
+export function contactDecisionPremises(board: Board, project: Project, denied: ReadonlySet<string>): ContactDecisionPremise[] {
+  const parts = [...board.parts], connections = connectingSites(board);
+  return project.steps.map(step => {
+    const pushed = !!step.role && step.placed !== undefined;
+    const object = pushed ? step.passenger?.source ?? step.to : null;
+    const motor = board.motors.find(candidate => candidate.op === step.op);
+    const premise: ContactDecisionPremise = {
+      actor: step.from, object, objectDestination: pushed ? step.placed! : null,
+      oppositeStance: pushed && !step.passenger && !!motor && stepCell(board, step.to, -motor.delta) === step.from
+        && stepCell(board, step.to, motor.delta) === step.placed,
+      destinationFree: pushed && !parts.includes(step.placed!),
+      destinationOnFloor: pushed && board.floor.has(step.placed!),
+      connectsRegions: pushed && connections.has(step.placed!),
+      refusalExcluded: !denied.has(edgeKey(step.from, step.op, parts)),
+      supportPrerequisite: project.preparations?.find(preparation => preparation.at === step.placed) ?? null,
+    };
+    if (pushed) {
+      const index = parts.indexOf(object!);
+      if (index >= 0) parts[index] = step.placed!;
+    }
+    return premise;
+  });
+}
 export type SupportLaw = {
   appearance?: string;
   floor?: number;
@@ -608,6 +638,7 @@ export function proposeFrontierContact(
     step,
     project,
     parts: board.parts,
+    decisionPremises: contactDecisionPremises(board, project, deny),
     ...(controlRole === undefined ? {} : { controlRole }),
     acquired: verifyEntry,
     transform: board.transport?.op ?? null,

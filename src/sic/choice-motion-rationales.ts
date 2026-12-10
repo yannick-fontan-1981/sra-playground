@@ -1,0 +1,306 @@
+import { choiceRationale, type ChoiceRationale } from './choice-rationale.ts';
+import { action, check, compareTerms, count, noun, pair, relate, sentences, type Clause } from './reasoning-english.ts';
+
+const n = (head: Parameters<typeof noun>[0], modifier?: NonNullable<Parameters<typeof noun>[1]>['modifier']) => noun(head, modifier ? { modifier } : {});
+const c = (head: Parameters<typeof count>[0], value: number, modifier?: Parameters<typeof count>[3]) => count(head, value, undefined, modifier);
+const list = (...clauses: (Clause | null | undefined | false)[]) => sentences(...clauses.filter((clause): clause is Clause => !!clause));
+const numericChange = (head: Parameters<typeof count>[0], before: number, after: number) => compareTerms(c(head, after, 'projected'),
+  after < before ? 'is less than' : after === before ? 'equals' : 'exceeds', c(head, before, 'observed'));
+
+export function jointSlideChoice(facts: {
+  goal: 'contact' | 'settle'; multiple: boolean; vacates: boolean; crossesSeam: boolean; seamEvidence: string | null;
+  moved: number; phaseChanges: boolean; distance: number; beforeOccupied: number; afterOccupied: number;
+  obstacleCount: number; rejectedContact: string | null; nextPlacement: unknown; before: unknown; projected: unknown; model?: unknown;
+}, evidence: readonly string[]) {
+  const terminal = facts.multiple
+    ? action('occupy', { subject: c('piece', 2), object: c('opening', 2), destination: { preposition: 'on', term: n('return', 'same') }, tense: 'may' })
+    : check(action(facts.goal === 'contact' ? 'cross' : 'stop', { subject: n('piece'),
+      destination: { preposition: facts.goal === 'contact' ? 'through' : 'in', term: n('opening', 'matching') } }));
+  const cause = facts.vacates
+    ? relate('because', action('leave', { subject: n('piece', 'placed'), object: n('opening', 'occupied'), tense: 'may' }),
+      action('need', { subject: noun('approach', { of: n('piece', 'other') }), object: n('opening', 'free') }))
+    : facts.crossesSeam ? facts.seamEvidence
+      ? action('show', { subject: n('return', 'earlier'), object: noun('crossing', { of: n('border', 'opposite') }), tense: 'past' })
+      : check(action('cross', { subject: n('slide', 'projected'), object: n('border', 'opposite') }))
+      : !facts.moved && facts.phaseChanges
+        ? relate('while', action('stay', { subject: facts.multiple ? c('piece', 2) : n('piece', 'controlled'), manner: 'in place' }),
+          action('change', { subject: n('obstacle'), object: pair(n('position'), n('orientation')), tense: 'may' }))
+        : facts.multiple ? numericChange('opening', facts.beforeOccupied, facts.afterOccupied)
+          : action('support', { subject: n('model', 'current'), object: n('route'), extent: c('command', facts.distance) });
+  const revised = facts.rejectedContact && facts.goal === 'settle' ? relate('so',
+    action('advance', { subject: n('contact', 'earlier'), object: n('level'), tense: 'past', negative: true }),
+    check(action('stop', { subject: n('piece'), destination: { preposition: 'in', term: n('opening') } }))) : null;
+  return choiceRationale('cavity-access.joint-stop-and-obstacle-phase.v1', list(cause, terminal,
+    facts.obstacleCount > 0 && action('advance', { subject: c('obstacle', facts.obstacleCount, 'modeled'),
+      destination: { preposition: 'before', term: n('slide') } }), revised), facts,
+    [...evidence, ...(facts.seamEvidence ? [facts.seamEvidence] : []), ...(facts.rejectedContact ? [facts.rejectedContact] : [])]);
+}
+
+export function cavityAccessChoice(facts: {
+  strategy: string; distance: number | null; priorTests: number; firstTests: number; unmeasured: number;
+  slots: number; revised: boolean; openingEvidence: string | null; stoppingEvidence: string | null;
+  candidates: unknown; temporal: unknown; geometry: unknown;
+}, evidence: readonly string[], frontier?: ChoiceRationale) {
+  let clause: Clause;
+  if (facts.strategy === 'follow_timed_slide') clause = list(
+    action('agree', { subject: c('hypothesis', 2, 'compatible'), destination: { preposition: 'on', term: n('landing', 'projected') } }),
+    action('support', { subject: n('timing', 'modeled'), object: n('route'), extent: c('command', facts.distance!) }));
+  else if (facts.strategy === 'follow_measured_slide') clause = relate('so',
+    action('support', { subject: pair(n('direction', 'measured'), n('surface', 'observed')), object: n('landing', 'projected') }),
+    action('reach', { subject: n('route'), object: n('opening', 'matching'), extent: c('command', facts.distance!), tense: 'may' }));
+  else if (facts.strategy === 'learn_slide_control') clause = list(facts.priorTests > 0
+    ? relate('so', action('establish', { subject: c('test', facts.priorTests, 'earlier'), object: n('slide'), tense: 'past', negative: true }),
+      check(action('move', { subject: n('command', 'selected'), object: n('piece', 'matching'), location: n('arrangement', 'changed') })))
+    : relate('so', action('require', { subject: n('direction', 'unmeasured'), object: n('measurement') }),
+      check(action('move', { subject: n('command', 'selected'), object: n('piece', 'matching') }))),
+    action('rank', { subject: n('command', 'selected'), state: 'first', instrument: noun('order', { of: n(facts.firstTests > 0 ? 'inputValue' : 'test') }),
+      destination: { preposition: 'among', term: c('direction', facts.firstTests || facts.unmeasured, 'unmeasured') } }));
+  else clause = list(facts.slots ? relate('so',
+    action('mark', { subject: n('border', 'paired'), object: c('opening', facts.slots, 'candidate') }),
+    check(action('enter', { subject: n('piece'), object: n('opening', 'candidate') })))
+    : action('change', { subject: n('obstacle'), object: n('landing', 'projected'), tense: 'may' }),
+    frontier?.clause,
+    facts.revised && action('repeat', { subject: n('return', 'earlier'), object: n('arrangement', 'known'), tense: 'past' }));
+  return choiceRationale('cavity-access.measured-stop-or-contrasting-control.v1', clause,
+    { ...facts, ...(frontier ? { frontier: frontier.facts } : {}) }, [...evidence, ...(frontier?.evidence ?? [])]);
+}
+
+export function connectedMaterialChoice(facts: {
+  mechanism: 'frontier' | 'repeat' | 'probe' | 'encounter_measure' | 'encounter_contact' | 'encounter_route' | 'contact'
+    | 'watch' | 'diversion_awake' | 'diversion_follow' | 'diversion_prepare' | 'patrol_measure' | 'patrol_route' | 'guarded' | 'route';
+  shortest: number | null; alternatives: number; obstacles: number; clearLanding: boolean; ordinary: boolean;
+  guardState: unknown; current: unknown; projected: unknown; controls: unknown; measuredEdges: unknown; removals: unknown;
+}, evidence: readonly string[]) {
+  const clear = action('avoid', { subject: n('landing', 'selected'), object: noun('position', { modifier: 'projected', of: n('guard') }) });
+  const contact = relate('so', action('reveal', { subject: n('contact', 'earlier'), object: n('tile', 'open'),
+    destination: { preposition: 'after', term: n('move', 'next') }, tense: 'past' }),
+    check(action('clear', { subject: n('contact', 'lateral'), object: n('tile', 'next') })));
+  const clause: Clause = {
+    frontier: relate('because', action('return', { subject: n('move', 'measured'), destination: { preposition: 'to', term: n('tile', 'known') } }),
+      action('have', { subject: n('tile', 'known'), object: n('inputValue', 'untested') })),
+    repeat: relate('so', action('move', { subject: n('inputValue', 'selected'), object: n('piece'), location: n('tile', 'other'), tense: 'past' }),
+      check(action('have', { subject: n('tile', 'current'), object: n('connection', 'same') }))),
+    probe: relate('so', action('require', { subject: noun('effect', { of: n('inputValue', 'selected') }), object: n('measurement'), location: n('tile', 'current') }),
+      check(action('connect', { subject: n('tile', 'current'), object: n('tile', 'adjacent') }))),
+    encounter_measure: relate('so', action('avoid', { subject: n('landing', 'selected'), object: pair(n('position', 'occupied'), n('tile', 'facing')) }),
+      check(action('reach', { subject: n('piece', 'controlled'), object: n('landing'), destination: { preposition: 'before', term: noun('movement', { of: n('patrol') }) } }))),
+    encounter_contact: list(action('avoid', { subject: n('approach', 'lateral'), object: n('tile', 'facing') }),
+      check(action('remain', { subject: n('patrol', 'selected'), state: 'visible' })), clear),
+    encounter_route: clear,
+    contact,
+    watch: relate('because', action('preserve', { subject: n('landing', 'selected'), object: n('clearance') }),
+      action('avoid', { subject: n('landing', 'selected'), object: c('position', facts.alternatives, 'projected') })),
+    diversion_awake: relate('because', action('leave', { subject: n('guard'), object: n('passage', 'required'), tense: 'may' }),
+      action('find', { subject: n('search'), object: n('route', 'complete'), purpose: action('avoid', { object: n('guard') }), tense: 'past' })),
+    diversion_follow: relate('while', action('follow', { subject: n('guard', 'modeled'), object: n('position', 'earlier') }),
+      action('remain', { subject: n('landing', 'selected'), state: 'open' })),
+    diversion_prepare: relate('because', action('prepare', { subject: n('route', 'selected'), object: n('escape') }),
+      action('occupy', { subject: n('guard'), object: n('passage', 'required') })),
+    patrol_measure: relate('so', action('avoid', { subject: n('landing', 'selected'), object: pair(n('position', 'observed'), n('position', 'adjacent')) }),
+      check(action('advance', { subject: c('patrol', facts.obstacles) }))),
+    patrol_route: list(action('predict', { subject: n('model'), object: c('position', facts.alternatives, 'compatible') }), clear),
+    guarded: relate('because', action('use', { subject: n('route'), object: n('connection', 'observed') }),
+      action('avoid', { subject: n('landing', 'selected'), object: n('tile', 'facing') })),
+    route: action('reach', { subject: n('route', 'shortest'), object: n('piece', 'distinctive'),
+      extent: c('command', facts.shortest!), destination: { preposition: 'through', term: n('connection', 'measured') }, tense: 'may' }),
+  }[facts.mechanism];
+  return choiceRationale('material-route.connected-floor-and-timed-clearance.v1', clause, facts, evidence);
+}
+
+export function branchAlignmentChoice(facts: {
+  variant: 'linear' | 'directed' | 'stacked'; phase: 'learn' | 'select' | 'move' | 'launch';
+  total: number; projected: number | null; final: number | null; remainingPieces: number; moves: number | null;
+  emitting: boolean; deflecting: boolean; measuredControls: number; untestedControls: number; carried: boolean;
+  model: unknown; positions: unknown; placements: unknown; projection: unknown; minimumCost: number | null;
+}, evidence: readonly string[]) {
+  const geometry = facts.emitting || facts.carried
+    ? action('supply', { subject: n('bar', 'marked'), object: n('source', 'second'), tense: 'may' })
+    : facts.deflecting ? action('redirect', { subject: n('piece', 'selected'), object: n('flow'), destination: { preposition: 'toward', term: n('opening', 'lateral') }, tense: 'may' })
+      : action('align', { subject: n('placement', 'planned'), object: n('branch'), destination: { preposition: 'with', term: n('opening') }, tense: 'may' });
+  const phase = facts.phase === 'launch' ? relate('so',
+    action('reach', { subject: n('flow', 'modeled'), object: count('opening', facts.final ?? facts.total, facts.total) }),
+    check(action('fill', { subject: n('flow'), object: c('opening', facts.total) })))
+    : facts.phase === 'learn' ? relate('so', action('require', { subject: n('alignment'), object: n('movement', 'measured') }),
+      action('rank', { subject: n('order', 'observed'), object: n('control', 'untested'), state: 'first',
+        destination: { preposition: 'among', term: c('control', facts.untestedControls, 'untested') } }))
+      : facts.phase === 'select' ? relate('because', action('require', { subject: n('movement', 'planned'), object: n('selection') }), geometry)
+        : geometry;
+  return choiceRationale('branch-alignment.flow-geometry-and-placement-access.v1', list(phase,
+    facts.variant === 'directed' && facts.phase !== 'launch' && facts.phase !== 'learn' && facts.remainingPieces > 0
+      && action('preserve', { subject: n('order', 'selected'), object: n('access'), destination: { preposition: 'for', term: c('piece', facts.remainingPieces, 'remaining') } }),
+    facts.phase === 'move' && facts.moves !== null && action('require', { subject: n('placement', 'planned'), object: c('move', facts.moves, 'remaining') }),
+    facts.minimumCost !== null && action('minimize', { subject: n('layout', 'selected'), object: n('cost'), extent: c('command', facts.minimumCost) }),
+    facts.projected !== null && facts.phase === 'move' && action('reach', { subject: n('flow', 'projected'), object: count('opening', facts.projected, facts.total),
+      destination: { preposition: 'after', term: n('move', 'selected') } })), facts, evidence);
+}
+
+export function cuePreparationChoice(facts: {
+  variant: 'plain' | 'remote' | 'linked'; kind: string; work: 'resize' | 'launch' | 'transfer' | null;
+  visible: boolean; remainingMarks: number; requiredMarks: number; learnedMotion: boolean; reaches: boolean;
+  beforeDistance: number | null; afterDistance: number | null; pathLength: number | null; alternateLength: number | null;
+  opened: number; openingRefs: readonly string[]; oldSize: number | null; nextSize: number | null; size: string | null;
+  selectedSample: unknown; panelCell: unknown; pattern: unknown; route: unknown; source: unknown; nextUse: 'transfer' | 'refill' | 'alignment';
+}, evidence: readonly string[]) {
+  const purpose: Clause = facts.work === 'resize'
+    ? action('require', { subject: n(facts.nextUse), object: n('footprint', facts.size === 'small' ? 'wider' : 'smaller') })
+    : facts.work === 'transfer' ? action('reach', { subject: n('transfer', 'measured'), object: n('region', 'other'), tense: 'can' })
+      : check(action('clear', { subject: n('effect', 'remote'), object: n('passage', 'closed') }));
+  let cause: Clause;
+  if (facts.kind === 'observe') cause = relate('so', action('have', { subject: n('panel'), object: c('square', 9, 'alternating') }),
+    check(action('show', { subject: n('square', 'first'), object: n('demonstration') })));
+  else if (facts.kind === 'copy' || facts.kind === 'reproduce') cause = list(
+    action('mark', { subject: n(facts.visible ? 'example' : 'demonstration', facts.visible ? 'visible' : 'earlier'),
+      object: n('position', 'matching'), tense: facts.visible ? 'present' : 'past' }),
+    action('remain', { subject: c('cell', facts.remainingMarks, 'marked'), state: 'unchanged' }),
+    action('rank', { subject: n('order', 'observed'), object: n('cell', 'first'), state: 'first' }),
+    facts.variant !== 'plain' && purpose);
+  else if (facts.kind === 'select') cause = relate('because', action('supply', { subject: n('example', 'selected'), object: n('pattern', 'required') }), purpose);
+  else if (facts.kind === 'resize' || facts.kind === 'apply' && facts.work === 'resize') cause = list(
+    action('require', { subject: n(facts.nextUse), object: n('footprint', facts.size === 'small' ? 'wider' : 'smaller') }),
+    action('have', { subject: n('pattern'), object: c('cell', facts.remainingMarks, 'remaining') }),
+    check(action('resize', { subject: n('recipe', 'measured'), object: n('piece') })));
+  else if (facts.kind === 'launch' || facts.kind === 'apply' && facts.work === 'launch') cause = list(
+    action('align', { subject: n('piece'), destination: { preposition: 'with', term: n('inset', 'matching') } }),
+    action('remain', { subject: c('cell', facts.remainingMarks), state: 'unchanged' }),
+    purpose);
+  else if (facts.kind === 'apply' && facts.work === 'transfer') cause = relate('because',
+    check(action('transfer', { subject: n('recipe', 'measured'), object: n('piece'), destination: { preposition: 'to', term: n('region', 'other') } })),
+    action('need', { subject: n('route', 'next'), object: n('region', 'other') }));
+  else if (facts.kind === 'recover') cause = relate('so', action('match', { subject: noun('appearance', { of: n('piece', 'selected') }),
+    object: noun('appearance', { of: n('budget') }) }), check(action('restore', { subject: n('contact'), object: n('budget') })));
+  else if (facts.kind === 'exit') cause = relate('so', action('confirm', { subject: n('return', 'earlier'), object: c('opening', facts.opened), tense: 'past' }),
+    action('reach', { subject: n('route'), object: n('exit'), destination: { preposition: 'through', term: n('passage', 'open') }, tense: 'can' }));
+  else if (facts.kind === 'aim') cause = list(
+    relate('because', action('require', { subject: n('effect', 'remote'), object: n('line', 'open') }),
+      action('connect', { subject: n('appearance', 'matching'), object: pair(n('inset'), n('passage', 'closed')) })),
+    facts.pathLength !== null && action('reach', { subject: n('route'), object: n('alignment', 'required'), extent: c('move', facts.pathLength), tense: 'can' }),
+    facts.alternateLength !== null && compareTerms(c('move', facts.pathLength!), facts.alternateLength === facts.pathLength ? 'equals' : 'is less than', c('move', facts.alternateLength)),
+    facts.alternateLength !== null && facts.alternateLength === facts.pathLength && action('rank', { subject: n('order', 'search'), object: n('inset', 'selected'), state: 'first' }));
+  else cause = facts.learnedMotion ? list(
+    action('support', { subject: n('return', 'earlier'), object: n('displacement', 'measured'), tense: 'past' }),
+    facts.reaches ? check(action('open', { subject: n('contact'), object: n('access') }))
+      : facts.beforeDistance !== null && facts.afterDistance !== null && numericChange('pixel', facts.beforeDistance, facts.afterDistance))
+    : relate('so', action('require', { subject: n('route'), object: n('direction', 'measured') }),
+      check(action('move', { subject: n('command', 'selected'), object: n('piece', 'prepared') })));
+  return choiceRationale('reproduce-cue.pattern-evidence-and-route-prerequisites.v1', cause, facts, [...evidence, ...facts.openingRefs]);
+}
+
+export function reactiveApproachChoice(facts: {
+  kind: 'sampled' | 'chase' | 'grip' | 'tracked'; mechanism: string; verified: boolean; contact: boolean;
+  beforePeers: number; afterPeers: number; routeLength: number | null; alternatives: number; rejected: number;
+  held: boolean; projectedHeld: boolean; blocksRetreat: boolean; freeExits: number | null; occupiedExits: number | null;
+  beforeDistance: number | null; afterDistance: number | null; previousEdge: string | null; revision: string | null;
+  routeGoal: 'contact' | 'probe' | null; visits: number | null; rank: unknown; before: unknown; projected: unknown;
+  forecast: unknown; milestone: string | null; selectionScore: number | null; alternateScore: number | null;
+}, evidence: readonly string[]) {
+  let cause: Clause;
+  if (facts.kind === 'sampled') cause = list(
+    facts.contact ? check(action('change', { subject: n('contact'), object: n('sprite', 'other') })) : facts.mechanism === 'all_measured_escape_directions'
+      ? action('allow', { subject: c('reply', facts.alternatives, 'projected'), object: n('contact', 'later') })
+      : action('support', { subject: n('response', 'measured'), object: n('model', 'fitted') }),
+    action('reach', { subject: n('route', 'modeled'), object: n('contact'), extent: c('command', facts.routeLength!), tense: 'may' }));
+  else if (facts.mechanism === 'release') cause = relate('so', action('leave', { subject: n('release'), object: n('obstacle', 'stationary') }),
+    facts.blocksRetreat ? action('prevent', { subject: n('obstacle', 'modeled'), object: n('retreat', 'next'), tense: 'may' })
+      : action('continue', { subject: n('piece', 'controlled'), destination: { preposition: 'without', term: n('obstacle', 'held') }, tense: 'can' }));
+  else if (facts.mechanism === 'pick') cause = relate('because', check(action('carry', { subject: n('piece'), object: n('obstacle', 'adjacent') })),
+    action('require', { subject: n('route', 'modeled'), object: n('obstacle', 'held') }));
+  else if (facts.contact) cause = list(
+    facts.kind === 'grip' ? action('lack', { subject: n('sprite', 'other'), object: n('retreat', 'free'), destination: { preposition: 'under', term: n('model', 'current') } })
+      : action('reach', { subject: n('piece', 'controlled'), object: n('tile', 'occupied'), tense: 'can' }),
+    check(action('change', { subject: n('contact'), object: noun('count', { of: n('piece', 'remaining') }) })));
+  else if (facts.mechanism === 'push') cause = relate('so', action('occupy', { subject: n('obstacle'), object: n('landing', 'planned') }),
+    action('free', { subject: n('push', 'modeled'), object: n('landing'), tense: 'may' }));
+  else if (facts.projectedHeld) cause = action('have', { subject: n('route', 'modeled'), object: n('capacity'),
+    destination: { preposition: 'for', term: pair(n('piece', 'controlled'), n('obstacle', 'held')) } });
+  else if (facts.previousEdge) cause = action('repeat', { subject: n('inputValue', 'selected'), object: noun('displacement', { of: c('piece', 2) }),
+    destination: { preposition: 'from', term: n('arrangement', 'same') }, tense: 'can' });
+  else if (facts.mechanism === 'first_untested') cause = relate('so',
+    action('require', { subject: n('response', 'unmeasured'), object: n('test'), location: n('arrangement', 'current') }),
+    action('rank', { subject: n('order', 'observed'), object: n('direction', 'untested'), state: 'first' }));
+  else cause = facts.routeGoal === 'probe' && facts.visits !== null ? list(
+    action('compare', { subject: n('search'), object: pair(noun('length', { of: n('route') }), n('occurrence', 'earlier')) }),
+    action('have', { subject: n('arrangement', 'projected'), object: c('occurrence', facts.visits, 'earlier') }))
+    : action('support', { subject: n(facts.verified ? 'pattern' : 'hypothesis', facts.verified ? 'measured' : 'current'), object: n('route', 'shortest') });
+  return choiceRationale('reactive-target.response-hypotheses-and-contact-prerequisites.v1', list(cause,
+    facts.kind !== 'sampled' && facts.routeLength !== null && action('reach', { subject: n('route', 'modeled'), object: facts.kind === 'grip' ? c('sprite', facts.beforePeers, 'remaining') : n(facts.routeGoal === 'probe' ? 'test' : 'contact'),
+      extent: c('command', facts.routeLength), tense: 'may' }),
+    facts.beforeDistance !== null && facts.afterDistance !== null && facts.beforeDistance !== facts.afterDistance
+      && numericChange('cell', facts.beforeDistance, facts.afterDistance),
+    !!facts.revision && relate('so', action('contradict', { subject: n('return', 'earlier'), object: n('response', 'predicted'), tense: 'past' }),
+      action('revise', { subject: n('observation', 'current'), object: n('route', 'projected') })),
+    facts.selectionScore !== null && facts.alternateScore !== null && compareTerms(c('score', facts.selectionScore, 'selected'),
+      facts.selectionScore === facts.alternateScore ? 'equals' : 'is less than', c('score', facts.alternateScore, 'other')),
+    facts.kind === 'sampled' && action('combine', { subject: n('score'), object: pair(noun('length', { of: n('route') }),
+      noun('cost', { of: pair(n('hypothesis'), n('test', 'repeated')) })) }),
+    !!facts.milestone && action('prepare', { subject: n('movement', 'selected'), object: n(facts.milestone === 'release' ? 'release' : facts.milestone === 'pickup' ? 'capture' : 'contact', 'next') }),
+    facts.rejected > 0 && action('exclude', { subject: n('search'), object: c('forecast', facts.rejected, 'failed') })), facts,
+    [...evidence, ...(facts.previousEdge ? [facts.previousEdge] : []), ...(facts.revision ? [facts.revision] : [])]);
+}
+
+export function mergeDemandChoice(facts: {
+  variant: 'single' | 'split' | 'protect' | 'contact' | 'mixed' | 'joint'; intent: string; criterion: string;
+  recipeKnown: boolean; recipeInduced: boolean; matchingDemand: boolean; compatibleInputs: boolean;
+  gap: number | null; reach: number | null; beforeClearance: number | null; projectedClearance: number | null;
+  reserved: number; excluded: number; requested: number; available: number; affected: number; totalPieces: number;
+  completeIn: number | null; selectedCost: number | null; alternateCost: number | null;
+  before: unknown; projected: unknown; selection: unknown; recipe: unknown; demand: unknown;
+}, evidence: readonly string[]) {
+  const selection = facts.selection && typeof facts.selection === 'object' ? facts.selection as Readonly<Record<string, unknown>> : {};
+  const recipe = facts.recipe && typeof facts.recipe === 'object' ? facts.recipe as Readonly<Record<string, unknown>> : {};
+  const demand = facts.demand && typeof facts.demand === 'object' ? facts.demand as Readonly<Record<string, unknown>> : {};
+  const recipeMatchesDemand = typeof recipe.output === 'number' && typeof recipe.outputSide === 'number'
+    && recipe.output === demand.color && recipe.outputSide === demand.side;
+  let cause: Clause;
+  if (facts.variant === 'protect') cause = list(
+    facts.reserved > 0 && action('require', { subject: n('request', 'remaining'), object: c('piece', facts.reserved, 'reserved') }),
+    relate('because', action('preserve', { subject: n('click', 'selected'), object: n('stock') }),
+      facts.projectedClearance === null ? action('have', { subject: n('stock'), object: n('material', 'surplus') })
+        : facts.beforeClearance === null ? action('predict', { subject: n('model'), object: c('pixel', facts.projectedClearance),
+          destination: { preposition: 'between', term: pair(n('sprite', 'autonomous'), n('material', 'reserved')) } })
+          : numericChange('pixel', facts.beforeClearance, facts.projectedClearance)));
+  else if (facts.variant === 'joint' || facts.variant === 'contact' && facts.intent === 'deliver') cause = list(
+    action('match', { subject: c('piece', facts.totalPieces), object: n('request', 'visible') }),
+    facts.affected === 0 ? action('leave', { subject: n('click'), object: n('piece', 'autonomous'),
+      destination: { preposition: 'beyond', term: n('radius', 'measured') } })
+      : action('pull', { subject: n('click', 'modeled'), object: count('piece', facts.affected, facts.totalPieces) }),
+    facts.completeIn === null ? action('minimize', { subject: n('search'), object: pair(noun('distance', { of: n('receiver') }), noun('length', { of: n('route') })) })
+      : action('occupy', { subject: c('piece', facts.totalPieces, 'modeled'), object: n('receiver', 'assigned'),
+        destination: { preposition: 'on', term: n('return', 'same') }, extent: c('click', facts.completeIn), tense: 'may' }));
+  else if (facts.intent === 'advance') cause = relate('while',
+    action('advance', { subject: n('piece', 'autonomous'), destination: { preposition: 'toward', term: n('material', 'required') }, tense: 'may' }),
+    action('avoid', { subject: n('click'), object: noun('radius', { of: c('piece', 2) }) }));
+  else if (facts.variant === 'contact' || facts.intent === 'redirect_contact') cause = relate('so',
+    action('differ', { subject: noun('rank', { of: n('square', 'available') }), destination: { preposition: 'from', term: noun('rank', { of: n('request') }) } }),
+    check(action('change', { subject: n('contact'), object: noun('rank', { of: n('square') }) })));
+  else if (facts.intent === 'merge' || facts.intent === 'produce_square' || facts.intent === 'produce_glyph') cause = list(
+    facts.intent === 'produce_glyph' ? action('lack', { subject: n('stock'), object: n('shape', 'required') })
+      : facts.compatibleInputs && action('match', { subject: c('piece', 2), object: pair(n('color'), n('size')) }),
+    facts.recipeKnown ? relate('so', action('produce', { subject: n('effect', 'earlier'), object: n('material', recipeMatchesDemand ? 'required' : 'next'), tense: 'past' }),
+      action(recipeMatchesDemand ? 'supply' : 'prepare', { subject: n('recipe', 'measured'), object: n('request', 'remaining'), tense: 'can' }))
+      : check(action('produce', { subject: n('pair', 'matching'), object: n('material', 'next') })),
+    typeof selection.selectedRank === 'number' && typeof selection.demandRank === 'number'
+      && selection.selectedRank < selection.demandRank && compareTerms(c('rank', selection.selectedRank, 'selected'), 'is less than', c('rank', selection.demandRank, 'required')),
+    facts.recipeInduced && action('repeat', { subject: n('recipe', 'measured'), object: pair(noun('change', { of: n('rank') }), noun('change', { of: n('size') })) }),
+    facts.gap !== null && facts.reach !== null && compareTerms(c('pixel', facts.gap), 'is at most', c('pixel', facts.reach)));
+  else if (facts.intent === 'approach' || facts.intent === 'gather_pair') cause = relate('because',
+    action('prepare', { subject: n('movement'), object: noun('test', { of: n('pair', 'matching') }) }),
+    facts.gap !== null && facts.reach !== null && facts.gap > facts.reach
+      ? compareTerms(c('pixel', facts.gap), 'exceeds', c('pixel', facts.reach))
+      : action('lack', { subject: c('piece', 2, 'matching'), object: n('click', 'shared') }));
+  else cause = relate('so', action('match', { subject: n('piece', 'selected'), object: facts.intent === 'deliver_glyph' ? noun('shape', { of: n('request') }) : pair(noun('color', { of: n('request') }), noun('size', { of: n('request') })) }),
+    action('prepare', { subject: n('click'), object: n('delivery') }));
+  const rank = facts.criterion === 'nearest_assignment' || facts.criterion === 'distance_order_preserve_supply' || facts.criterion === 'rank_then_gap'
+    ? action('minimize', { subject: n(facts.intent === 'deliver' ? 'assignment' : 'pair', 'selected'), object: n('distance'),
+      destination: { preposition: 'among', term: n(facts.intent === 'deliver' ? 'assignment' : 'pair', 'eligible') } })
+    : facts.criterion === 'stock_order_farthest_click' ? action('rank', { subject: n('order', 'observed'), object: n('piece', 'matching'), state: 'first' })
+      : facts.criterion === 'isolated_closest_click' ? action('minimize', { subject: n('click', 'selected'), object: n('distance'),
+        destination: { preposition: 'to', term: n('destination', 'planned') } }) : null;
+  return choiceRationale('merge-for-demand.material-compatibility-and-preservation.v1', list(cause,
+    facts.criterion === 'rank_then_gap' && action('rank', { subject: n('search'), object: n('rank', 'highest'), state: 'first',
+      destination: { preposition: 'among', term: n('inputValue', 'eligible') } }),
+    facts.criterion === 'maximum_clearance' && action('rank', { subject: n('search'), object: n('clearance', 'highest'), state: 'first' }), rank,
+    facts.variant !== 'protect' && facts.reserved > 0 && action('preserve', { subject: n('choice', 'selected'), object: c('piece', facts.reserved, 'reserved') }),
+    facts.excluded > 0 && action('exclude', { subject: n('radius', 'modeled'), object: c('piece', facts.excluded, 'other') }),
+    facts.selectedCost !== null && facts.alternateCost !== null && compareTerms(c('score', facts.selectedCost, 'selected'),
+      facts.selectedCost === facts.alternateCost ? 'equals' : 'is less than', c('score', facts.alternateCost, 'other'))), facts, evidence);
+}

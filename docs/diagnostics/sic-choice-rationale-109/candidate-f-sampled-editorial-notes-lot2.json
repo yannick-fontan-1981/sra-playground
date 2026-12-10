@@ -1,0 +1,627 @@
+{
+  "CN04": {
+    "scores": [
+      2,
+      3,
+      1.5,
+      2.5
+    ],
+    "reviewedSamples": [
+      "CN04:L1:action:1",
+      "CN04:L6:action:240",
+      "CN04:L2:action:31"
+    ],
+    "reason": "A1 names the input-order tie-break but omits the connectors that motivate identifying the responsive piece. A31 repeats 'unmeasured direction requires the measurement'. A240 compresses matching, separation and route length into one repeated-and sentence without naming the moving piece or its destination.",
+    "fidelity": "The sampled facts retain unknown commands, measured motions, five piece poses and a one-command separated route. The dynamic reasons broadly reflect those facts, but A31 omits the old uncertainty about direct control and the final result drops the eight connector pairs. No full motion reconstruction was performed.",
+    "continuity": "The references to the preceding return make A240 chronological, but all three sampled Check fields are absent. A1's pixel count and A240's completion do not explain the acquired translation, separated pieces or resulting connector fit.",
+    "evidence": "Native references and hashes locate the sampled decisions. The source facts have pose and motion data, but the dynamic prose removes the visual piece descriptions and measured connector arrangements that would make the proof useful at a glance.",
+    "why": "The sampled reasons preserve input order, geometric fit and route length while leaving piece identification and the particular connector pairs unresolved.",
+    "check": "All three sampled composed Check fields are absent; the inherited text specifies position, orientation, stopping point and unchanged pieces.",
+    "observed": "A1 is only 144 changed pixels. A31 gives a translated pattern but omits its white matching shape and uncertain control. A240 is completion without the eight pairs and separated solids.",
+    "questions": [
+      "Which piece responds to Up, and which connectors must it pair with?",
+      "Which returned piece positions and eight connector pairs confirm the final fit?"
+    ]
+  },
+  "CONN": {
+    "scores": [
+      3,
+      3.5,
+      2.5,
+      3
+    ],
+    "reviewedSamples": [
+      "CONN:L1:action:1",
+      "CONN:L6:action:66",
+      "CONN:L2:action:30"
+    ],
+    "reason": "A1/A30 identify the dark-gray target, unknown effect and size tie-break in readable English, although both repeat the same sizeable comparison. A66 says that a four-piece line needs one cell but omits the matching color and the drop into column six.",
+    "fidelity": "The click comparisons match the retained target areas, untested alternatives and observation scope. A66 corresponds to the line, cell and completion facts. This sample does not establish the intermediate learned control effects or every board state.",
+    "continuity": "The first-click hypotheses and unchanged returns connect well at A1/A30. The final A66 lacks its composed Check and reports only completion, so the line-filling step and physical winning arrangement remain available only in the older text.",
+    "evidence": "The first-click evidence gives a colored shape, size and selected point together with unchanged input/board observations. The final four-piece line is less well anchored in the dynamic prose. Only these three sampled native records were read.",
+    "why": "Two test reasons explain both the choice and tie-break; the terminal line reason needs the piece color and drop mechanism.",
+    "check": "A1/A30 ask about local versus remote change, animation and commands. A66 has no composed Check.",
+    "observed": "A1/A30 preserve the unchanged selected shape, board, frame and controls. A66 drops the matching line visible in the winning animation.",
+    "questions": [
+      "Which color and falling piece complete the line in column six?",
+      "What winning-frame observation establishes four matching pieces before the next level?"
+    ]
+  },
+  "DAME": {
+    "scores": [
+      2.5,
+      3,
+      2,
+      2.5
+    ],
+    "reviewedSamples": [
+      "DAME:L1:action:1",
+      "DAME:L6:action:65"
+    ],
+    "reason": "A1 states the first-untried selection and the possible landing discovery, but the board piece remains identified only by a grid coordinate. A65 explains removal to preserve the blue survivor, while 'ranks first ... with the count of the commands' obscures the shortest-command criterion and omits the arrival square.",
+    "fidelity": "A1's five pending selections and A65's one surviving blue piece, capture victim and command-count route are present in the retained facts. The text preserves a model prediction; this two-boundary reading does not verify every capture rule.",
+    "continuity": "The discovery and finishing purpose can be recognized, but both Check fields are absent. The pixel-count first return fails to name the two revealed landings; completion fails to say that the planned landing leaves every survivor in the goal color.",
+    "evidence": "Source references locate selection and capture decisions, with victim/landing/goal facts available. The dynamic result does not identify the landing highlights or final survivor, so the reader must reconstruct those from the proof.",
+    "why": "The two reasons distinguish exploratory selection from planned color-preserving capture, with awkward route ranking and insufficient visual landmarks.",
+    "check": "Neither sampled Check is composed; highlighted landings and final arrival/color comparison exist only in the inherited fields.",
+    "observed": "A1 gives 97 changed pixels and supported prediction, dropping the two landings. A65 gives official completion without the physical surviving-piece result.",
+    "questions": [
+      "Which highlighted landing was revealed, and which selected piece should I follow?",
+      "Where did the final capture land, and which survivor proves the blue-color goal?"
+    ]
+  },
+  "DNOI": {
+    "scores": [
+      1.5,
+      2.5,
+      1.5,
+      2.5
+    ],
+    "reviewedSamples": [
+      "DNOI:L1:action:1",
+      "DNOI:L6:action:59",
+      "DNOI:L3:action:12"
+    ],
+    "reason": "All three reasons contain grammatical gaps ('models agree the ... color', 'color differs the ... color'). Model/support counts replace the visible selected cell and corresponding source pattern. A12 adds the important independent unchanged source but leaves the reader to locate it.",
+    "fidelity": "The retained facts support the model consensus, source-support counts, known versus unknown rewrite and independent unchanged source. The prose does not name the concrete source/target positions, and the generic results omit changes outside the pattern. Fidelity is assessed only against these sampled facts, not every candidate model.",
+    "continuity": "A12 cites action 11 and preservation of the unedited source, and A59 distinguishes earlier independent returns. All three Check fields are absent and no sampled result describes the predicted cell recoloring, preventing an easy hypothesis-to-result chain.",
+    "evidence": "The facts preserve selected points, colored corresponding cells and prior rewrite references. Those details are useful in the archive but absent from the sentences; model counts alone do not show which correspondence the reader should inspect.",
+    "why": "Consensus, tie-break and independent-source logic are present, but grammar and missing visual source/target anchors make the explanation harder than its inherited counterpart.",
+    "check": "All three sampled Check fields are absent despite explicit old expected colors and unchanged-pattern conditions.",
+    "observed": "A1/A12 use pixel counts and supported predictions; A59 reports completion. None states the returned target color, unchanged pattern or outside-pattern change.",
+    "questions": [
+      "Which source cell or pattern makes the selected yellow/blue cell wrong?",
+      "Which observed recoloring confirmed the local rewrite without contaminating the next source?"
+    ]
+  },
+  "EVAS": {
+    "scores": [
+      2.5,
+      2.5,
+      1.5,
+      2.5
+    ],
+    "reviewedSamples": [
+      "EVAS:L1:action:1",
+      "EVAS:L6:action:86",
+      "EVAS:L5:action:50"
+    ],
+    "reason": "The reasons expose route comparison, zero visible exposure and revision after a failure. They do not identify the stopping tile or striped exit. A50's 'selected tile at the exposure' is awkward, and A86's 'arrival over 160 frames' does not clearly distinguish cycle period from route timing.",
+    "fidelity": "The sampled facts retain 122 route comparisons, two excluded failed sites and a 160-sample/160-frame measured cycle. A1's wording emphasizes distance while the inherited account identifies minimum exposure among progressing routes; the ranking order and per-tile timing need clearer source-to-phrase validation.",
+    "continuity": "A50 names a revision and A86 uses a measured safe window, but the sampled Checks are all absent. Pixel counts and completion omit the stopping positions and the stripe replacement that would establish each movement and exit.",
+    "evidence": "The archive retains route cells, failed/exposed sites and timing samples. The dynamic prose gives neither the selected destination nor the observed striped-piece movement, making the detailed evidence essential for basic comprehension.",
+    "why": "Exposure and timing principles are recognizable; destination, ranking priority and the exact safe arrival window remain unclear.",
+    "check": "No sampled Check states the expected stop or striped exit while lighting changes.",
+    "observed": "A1/A50 report changed pixels and support; A86 reports completion instead of the piece's horizontal stripes replacing the vertical exit stripes.",
+    "questions": [
+      "Which stopping tile is safest, and is exposure ranked before distance?",
+      "When will each route tile be clear within the 160-frame cycle, and where did the piece actually stop?"
+    ]
+  },
+  "FUIT": {
+    "scores": [
+      2,
+      2.5,
+      1.5,
+      2.5
+    ],
+    "reviewedSamples": [
+      "FUIT:L1:action:1",
+      "FUIT:L6:action:190",
+      "FUIT:L6:action:174"
+    ],
+    "reason": "A1 names only a hypothesis and route length. A174 adds a one-cell distance improvement but omits the obstacle pickup in 14 commands. A190 describes no free retreat without locating the three blocking obstacles or the last target; 'remaining piece' and 'remaining sprite' are hard to relate to the expected disappearance.",
+    "fidelity": "The sampled facts support the 17-command route, 12-to-11 distance change, pickup milestone and blocked final retreat. Hypotheses remain conditional, but the explicit alternative target response at A1 and concrete blocker geometry disappear from the dynamic explanation.",
+    "continuity": "A1 reports a contradiction but not the target's actual rightward response or the 12 compatible direction orders. A174/A190 cite earlier supported returns without describing acquired positions. All sampled Check fields are absent, and final completion hides the target's disappearance.",
+    "evidence": "The native facts retain alternative forecasts, target/actor positions, blockers and the pickup milestone. The sentences replace those useful landmarks with generic model or pixel-count descriptions. No complete pursuit sequence was reviewed.",
+    "why": "The reasons preserve planning uncertainty and movement purpose but omit the chosen forecast, concrete obstacle preparation and final capture location.",
+    "check": "All three sampled Check fields are absent, including the alternative response test and final no-moving-target expectation.",
+    "observed": "The dynamic results preserve supported/refuted labels but not actual actor/target positions. A190 is completion without the last target gone from the occupied tile.",
+    "questions": [
+      "Which target response contradicted the initial hypothesis, and why does SIC now favor another direction order?",
+      "Which obstacle will be picked up next, and which final blockers leave the last target no retreat?"
+    ]
+  },
+  "GARE": {
+    "scores": [
+      0.5,
+      1.5,
+      0.5,
+      2
+    ],
+    "reviewedSamples": [
+      "GARE:L1:action:1",
+      "GARE:L6:action:56"
+    ],
+    "reason": "Both sampled composed Why fields are absent. A newcomer can obtain neither the matching bands that motivate the first movement test nor the final transfer into a matching slot from the composed explanation.",
+    "fidelity": "The two available composed results assert changed pixels and official completion. They do not contradict the recorded outcomes, but omit the support's measured five-pixel shift and the expected arm/load transfer. Source facts are null in both samples, so the model's chosen facts could not be checked from this corpus.",
+    "continuity": "There is no composed chain from the first relative click through the prepared rail route to the final loaded slot. Both sampled Check fields are absent and completion gives no explanation of the last transfer.",
+    "evidence": "Native sample identifiers locate the operations. The inherited text names the parallel bands, moving support, arm and slot, whereas the composed text offers no usable visual landmark beyond a pixel count. Raw board views were not reread.",
+    "why": "Absent at A1 and A56; the useful old motives are the unique band match and filling a matching slot along the prepared route.",
+    "check": "Absent in both samples; the old checks distinguish support motion from a three-cell train move and one load transfer.",
+    "observed": "A1 says only 94 pixels changed. A56 says only level 6 completed; neither explains the observed support or slot change.",
+    "questions": [
+      "Which support moved after the click, and how does its relative click point become reusable?",
+      "Which arm transferred which load into which matching slot on the final train move?"
+    ]
+  },
+  "GMAP": {
+    "scores": [
+      2.5,
+      3,
+      1.5,
+      3
+    ],
+    "reviewedSamples": [
+      "GMAP:L1:action:1",
+      "GMAP:L6:action:69",
+      "GMAP:L6:action:67"
+    ],
+    "reason": "A1/A67 give the useful causal link between a marker color, an unverified connection and an empty slot. The long sentence repeats color and lacks the immediate direction/route length. A69's '1 inferred room agrees' and 'shortest route of the yellow mark' obscure a simple final connection.",
+    "fidelity": "The sampled facts support the marker colors, one possible position, routes and blocked/unconfirmed links. A67's return supports Up, but its composed result omits the acquired orange slot. A1 omits that no position mark verified the landing; A69 loses the same uncertainty in the transition animation.",
+    "continuity": "The why of visiting a prerequisite marker is present, but the actual evidence that allows onward travel is missing. All sampled Check fields are absent, and completion does not distinguish a supported destination hypothesis from an observed landing.",
+    "evidence": "Markers are located by color and pixel coordinates, and the native facts retain chart links, slots and possible rooms. The result prose does not point to the changed slot or explain the absence of a confirming position mark; the raw chart was not independently reconstructed.",
+    "why": "The missing-link-color family expresses its purpose, while A69 needs to say which marked start/destination the final Right should reach.",
+    "check": "All three composed checks are absent; the old checks ask for position confirmation and a color added to a visible slot.",
+    "observed": "A1 and A67 become large pixel counts, with a generic supported label on A67. A69 is completion without the surviving uncertainty about the landing.",
+    "questions": [
+      "Which visible slot gained orange, and what connection does that evidence unlock?",
+      "Does the returned chart confirm the room reached, or does only the level advance support the marker hypothesis?"
+    ]
+  },
+  "GRIL": {
+    "scores": [
+      2,
+      3,
+      2,
+      3
+    ],
+    "reviewedSamples": [
+      "GRIL:L1:action:1",
+      "GRIL:L6:action:40",
+      "GRIL:L6:action:74"
+    ],
+    "reason": "A40 explains reusing a marker rule observed in an earlier level and states the current target. It remains dominated by pixels and does not identify the piece visually. The first and final sampled Why fields are absent, hiding elimination of candidate cards and the selected fifth card.",
+    "fidelity": "A40's facts retain the previous-level witness, same indicator form and current command, and its result describes the indicated arrival. It drops the old unchanged-peer check. A1/A74 have null source facts, so the dynamic corpus cannot substantiate the eliminated cards or final selection.",
+    "continuity": "A40 gives a coherent prior observation, new test, expected arrival and measured arrival. The surrounding sampled decisions lose the evidence chain from exposed background through elimination to final card submission.",
+    "evidence": "The indicator and moved piece have precise native references and coordinates, and a past witness is retained. The prose needs a visible piece/marker description before its numeric location; A1/A74 lack useful composed landmarks. No complete level was reread.",
+    "why": "One meaningful witnessed-preview reason is present; the initial exploration and final card choice remain absent.",
+    "check": "A40 checks coverage of the indicated position but omits that matching peers should stay fixed. A1 and A74 have no composed Check.",
+    "observed": "A40 reports the predicted arrival. A1 omits that two cards were ruled out, and A74 omits the fifth card and the visible parts supporting it.",
+    "questions": [
+      "Which exposed background rules out the two other cards after Left?",
+      "Which visible parts justify card 5 at the final submission, and did the matching pieces remain fixed during A40?"
+    ]
+  },
+  "HPDL": {
+    "scores": [
+      1.5,
+      2.5,
+      1.5,
+      2.5
+    ],
+    "reviewedSamples": [
+      "HPDL:L1:action:1",
+      "HPDL:L6:action:54",
+      "HPDL:L5:action:32"
+    ],
+    "reason": "Each reason repeats the entire coverage/cost calculation through several 'and' clauses. A1 omits receiver 1 and its current capacity. A32 names the eventual light-gray setting but not receiver 6 or the next red setting reached by this click, leaving the immediate action hard to follow.",
+    "fidelity": "Facts support unit/capture/paint totals, sole eligible cost and the final desired receiver settings. The wording does not distinguish the desired light-gray endpoint from the next cyan-to-red click documented by the old expectation and return. This is an omitted intermediate state, not evidence that the endpoint facts are wrong.",
+    "continuity": "The repeated full plan displaces what this particular edit prepares. All sampled composed Check fields are absent. The launch returns completion without explaining that all 18 sequence units became marked and the strip filled.",
+    "evidence": "Native references and the edit current/desired values exist, but the prose omits the receiver number, current control value and intermediate next color. No full receiver or animation reconstruction was performed.",
+    "why": "The modeled global coverage is stated, but each edit needs the particular receiver and next required change before repeating totals.",
+    "check": "All sampled composed checks are absent, including preservation of other controls and the immediate cyan-to-red step toward light gray.",
+    "observed": "A1/A32 reduce capacity/color changes to pixel counts and supported labels. A54 reports completion without the full strip and 18 marked units.",
+    "questions": [
+      "Which receiver is being edited, what value does this single click reach, and how many steps remain to the final light-gray setting?",
+      "Which returned sequence indicators and strip marks demonstrate complete coverage?"
+    ]
+  },
+  "KEYD": {
+    "scores": [
+      2.5,
+      3,
+      2,
+      2.5
+    ],
+    "reviewedSamples": [
+      "KEYD:L1:action:1",
+      "KEYD:L6:action:153"
+    ],
+    "reason": "A1 links a matching object's shape to a closed passage and says contact is needed to test transfer. It uses awkward nominal phrasing and never identifies the object or the four-move approach. A153 explains the opened passage and sufficient budget but does not name the exit or remaining reserve.",
+    "fidelity": "The first facts mark movement and transfer as unknown, consistent with testing an unmeasured control. Final facts show a known move and reserve 5 to 4. The composed result omits a separate changed pixel after A1 and the controlled piece at the exit after A153; no route was independently rebuilt.",
+    "continuity": "The two ends distinguish an unknown control from a later measured route, but neither has a composed Check. The final return confirms completion without showing how the already opened passage and remaining reserve supported the arrival.",
+    "evidence": "Native references retain object/passage cells and reserve facts. A1's result gives a pattern's displacement but no visual identity; final prose offers no exit landmark. No intermediate inventory decisions were sampled.",
+    "why": "The role of a matching object is understandable, but the shape, location and immediate approach step need to be made concrete.",
+    "check": "Both composed checks are absent; the old text asks what the command moves and whether the piece reaches the marked exit.",
+    "observed": "A1 names a translated pattern but not its appearance. A153 is official completion without the controlled piece at the marked exit and its vacated tile.",
+    "questions": [
+      "Which object's shape matches which closed passage, and what will contact test about taking it?",
+      "Where is the final exit, and which returned piece position and reserve confirm this arrival?"
+    ]
+  },
+  "LIFE": {
+    "scores": [
+      2,
+      3,
+      1.5,
+      2.5
+    ],
+    "reviewedSamples": [
+      "LIFE:L1:action:1",
+      "LIFE:L6:action:139",
+      "LIFE:L1:action:2"
+    ],
+    "reason": "A1 states the uppermost tie-break but omits that the click tests selection. A2's repeated 'count of the color of the border' obscures the simple edge-color match between two pieces. A139 mentions prior delivery and zero rotation without identifying the matching frame.",
+    "fidelity": "The sampled facts support four marked carriers, a selected compatible fringe, remembered delivery and zero turns. The dynamic prose drops useful old evidence: the selection mark, two source pieces becoming one combined piece, and internal marks moving into the final frame. Full material lineage was not reconstructed.",
+    "continuity": "A2 refers to the earlier selection and A139 to earlier delivery, but their returns do not explain what was learned. All sampled Check fields are absent, preventing a clear test of preserved marks, combination or final delivery.",
+    "evidence": "Native references and facts retain edge counts, mark structure and target color. The dynamic sentences lack the visual identity of either material piece or destination frame; the old final frame location is omitted.",
+    "why": "The relevant families are selection, matching edges and delivery without rotation, but the particular piece/frame and immediate purpose need plain wording.",
+    "check": "All three composed checks are absent; the old checks distinguish a selection outline, the two-to-one combination and marks transferred into a frame.",
+    "observed": "A1/A2 become pixel counts with supported labels. A139 becomes completion without the transferred internal marks and unchanged previously filled frames.",
+    "questions": [
+      "Which two pieces have matching edge colors, and which new marks prove they combined?",
+      "Which frame accepts the final piece without rotation, and where do its internal marks appear after delivery?"
+    ]
+  },
+  "LP85": {
+    "scores": [
+      3,
+      3.5,
+      2.5,
+      3
+    ],
+    "reviewedSamples": [
+      "LP85:L1:action:1",
+      "LP85:L8:action:189",
+      "LP85:L8:action:110"
+    ],
+    "reason": "A1 includes a useful yellow target and leftmost/uppermost probe order but repeats the command and implies the effect is already measured while requesting its measurement. A110 clearly identifies an unknown blue control and its group, yet repeats test-order boilerplate. A189 gives the measured route's final yellow movement but duplicates its destination.",
+    "fidelity": "The sampled facts support the untested control order, the 2-of-12 blue group, candidate split and final 0-to-3 target matches. A110's no-change result is specific but omits that all 12 answers remain possible. No full permutation or hypothesis-elimination history was reconstructed.",
+    "continuity": "A110 provides an informative three-way check of view change versus local/global response. The actual no-change branch has no stated implication for the next decision. A1/A189 have no composed Check, and final completion hides the three matched target colors.",
+    "evidence": "Colors and pixel targets give useful anchors, with native control/group and movement facts. The prose sometimes stacks coordinates before explaining the visible mark. Results omit the 18-slot rearrangement and all-target match that would ground the route's success.",
+    "why": "The three samples cover control measurement, testing a group and a shortest final rearrangement. Their main ideas are present but need shorter wording and a clearer distinction between an unknown effect and a measured route.",
+    "check": "A110 explicitly distinguishes three observable branches. A1 and A189 lack composed checks for the color permutation and three target matches.",
+    "observed": "A110 says the board stayed unchanged but omits the retained 12 possibilities. A1 is a pixel count; A189 is completion without all three target colors in place.",
+    "questions": [
+      "What rearrangement of the 18 slots did the first control test establish?",
+      "After the blue-control no-response, why do all 12 answers remain possible, and which control is tested next?"
+    ]
+  },
+  "M0R0": {
+    "scores": [
+      2.5,
+      2.5,
+      1.5,
+      2.5
+    ],
+    "reviewedSamples": [
+      "M0R0:L1:action:1",
+      "M0R0:L6:action:210",
+      "M0R0:L5:action:125"
+    ],
+    "reason": "A1 states the untested-direction order and meeting objective but omits how to recognize the pair. A125 repeats the meeting and held-piece coordinates through a long chain of clauses. A210 attributes holding to a plate/passage without identifying the obstacle described in the old explanation.",
+    "fidelity": "The sampled facts support two measured motions, a planned joint pose, and releasing a plate because the route does not need its passage until reopening. At A210 the legacy return names a stationary obstacle while the new reason talks about a plate keeping a passage open; the exact holding mechanism remains unresolved in this text-only review.",
+    "continuity": "The strategic reason for safely releasing a plate is useful. Its actual closed passage becomes a generic supported label, and final completion omits the coincident piece shape and vacated starting tile. All sampled checks are absent.",
+    "evidence": "Native facts retain motion samples, route poses and the release dependency. A125 supplies coordinates but no visible passage/plate identity. A1/A210 remove the old piece and obstacle landmarks. The whole coupled route was not reconstructed.",
+    "why": "The meeting objective and safe-release condition are present, but the source of holding at the last action must be distinguished from a pressure-plate relation.",
+    "check": "All three composed checks are absent; they should identify both expected piece positions and the open/closed passage or stationary obstacle relevant to this step.",
+    "observed": "Pixel counts omit the paired upward displacement and the passage closure. Completion omits the shared meeting tile and the obstacle that stayed in place.",
+    "questions": [
+      "At A210, does an obstacle hold the stationary piece or is a plate/passage relationship actually involved?",
+      "Which passage closes at A125, and what returned positions confirm that releasing it remains compatible with the planned meeting?"
+    ]
+  },
+  "SIGN": {
+    "scores": [
+      2.5,
+      3,
+      1.5,
+      2.5
+    ],
+    "reviewedSamples": [
+      "SIGN:L1:action:1",
+      "SIGN:L6:action:271",
+      "SIGN:L3:action:105"
+    ],
+    "reason": "A1 explains nearest untested marker and decreasing distance, but not the marker's position. A105 supplies the shortest-route and row/column tie-break while omitting its destination and remaining moves. A271 links a changed preparation indicator to another press, although 'the contact remains active' is less concrete than staying on the marker.",
+    "fidelity": "The facts support 3-to-2 distance, a tied marker route, and a prepared final press with 3 of 4 slots filled. The dynamic results preserve success labels but omit the cursor positions, unchanged counter and final filled slot recorded by the legacy returns.",
+    "continuity": "The reason for a second press is intelligible and A105 references the previous return. Yet the sampled checks are absent and the results conceal whether a move approached a marker, preserved the count, or filled the last slot.",
+    "evidence": "Native facts contain cursor, marker, landing and counter values. The composed prose omits these visual anchors almost entirely; no intermediate sequence of preparations was reread.",
+    "why": "Nearest-test and prepared-contact criteria are recognizable, but each needs the selected marker and immediate step, rather than repeated abstract route terminology.",
+    "check": "All three composed checks are absent, including the distinction between cursor motion, unchanged counter and an added slot.",
+    "observed": "A1/A105 are pixel counts with supported labels. A271 is completion without the final counter slot filling while the cursor remains on the marker.",
+    "questions": [
+      "Which marker is the cursor approaching, and how many moves remain before testing it?",
+      "Which preparation indicator changed, and which returned counter slot demonstrates that the second press worked?"
+    ]
+  },
+  "SMLP": {
+    "scores": [
+      3,
+      3.5,
+      2.5,
+      3
+    ],
+    "reviewedSamples": [
+      "SMLP:L1:action:1",
+      "SMLP:L6:action:59",
+      "SMLP:L2:action:13"
+    ],
+    "reason": "A1 clearly motivates a timing launch before editing routes. A13 explains an untested larger dark-gray shape with an explicit comparison, although repeated locations make it long. A59 repeats that all 8 compatible orders agree and explains the ranking without saying that arrival is predicted at motion step 24.",
+    "fidelity": "Facts support the first unknown timings, the 47-versus-16-pixel probe, all 8 compatible orders and zero edits. A13 accurately limits the no-response claim to the observed frame and commands. The timing results omit the old frame-49/frame-65 difference and the final all-five-piece approach evidence.",
+    "continuity": "The generic input probe has its own expectation and informative unchanged return. The first and final timing launches have no composed checks; therefore the observed mismatch, compatible model update and shared final arrival are not connected by the sampled prose.",
+    "evidence": "A13 identifies the shape by color, size and location and separates settled board, frame and commands. Timing launch samples lack actor/receiver landmarks and the exact animation frames that establish the timing argument. No whole route-order reconstruction was performed.",
+    "why": "The first measurement purpose and probe tie-break are clear; the launch reason needs the predicted shared-arrival time before its count of compatible orders.",
+    "check": "A13 distinguishes local/remote, animation/settled and command changes. A1/A59 lack composed checks of when each piece reaches the receiver's approach.",
+    "observed": "A13 gives a bounded no-response observation. A1 loses the two different arrival frames; A59 loses the five colors near the receiver before they clear.",
+    "questions": [
+      "Which measured arrival frames disagree initially, and how do they constrain the route orders?",
+      "At the final launch, which frame shows all five pieces approaching together at the predicted motion step 24?"
+    ]
+  },
+  "SS01": {
+    "scores": [
+      2,
+      2.5,
+      2,
+      2.5
+    ],
+    "reviewedSamples": [
+      "SS01:L1:action:1",
+      "SS01:L8:action:444",
+      "SS01:L2:action:39",
+      "SS01:L6:reset:279"
+    ],
+    "reason": "A1's 'distinctive mark marks the piece' does not explain clicking the other similar piece. A39 mixes route failure, a geometric prediction, approach coordinates, visits and a 16-decimal tie score; the main preparation is hard to find. The reset is much clearer: a last push exhausted push room, no route was found among 97 arrangements, undo is unavailable, and reset restores the start.",
+    "fidelity": "A39 retains the modeled access test and selection rank, but drops the concrete part movement and immediate approach. A444 says the route can reach a matching mark while the old return explicitly leaves the winning condition open after a different observed displacement. The new result hides that limit; the text-only sample does not settle the final cause. Reset facts support its stated deadlock and recovery capabilities.",
+    "continuity": "The reset has a cause, available remedy, check and confirmed restoration. The three sampled actions have no composed Check and lose the selection-mark transfer, approach position and uncertain final condition, so they do not form a reliable end-to-end explanation.",
+    "evidence": "Native facts retain previous mechanism witnesses, approach poses, a recovery frame and route-search size. The long A39 sentence uses precise numbers without identifying the visible actor/reference. The reset omits the blocked piece's visual location; no full level or raw deadlock frame was reread.",
+    "why": "Action reasons need the immediate physical experiment first. The recovery correctly says why reset is needed but still needs the blocked-piece landmark and the failed push's exact evidence link.",
+    "check": "All three action checks are absent. The reset explicitly checks restoration of the initial level-6 arrangement.",
+    "observed": "Action returns reduce selection and motion to pixel counts, then completion. The reset states restoration; it does not explain which arrangement detail proves it or how the next plan avoids the same push.",
+    "questions": [
+      "Which part is moved to open which new region at A39, and which observation tests that access model?",
+      "Why did A444 win despite the previously stated route, and what remains uncertain about the winning condition?",
+      "Which deadlocked piece and push are excluded from the plan after the level-6 reset?"
+    ]
+  },
+  "SS04": {
+    "scores": [
+      2.5,
+      2.5,
+      2.5,
+      3
+    ],
+    "reviewedSamples": [
+      "SS04:L1:action:1",
+      "SS04:L8:action:443",
+      "SS04:L8:action:364",
+      "SS04:L4:reset:130"
+    ],
+    "reason": "A1 gives a clear first-unmeasured input choice. A364 repeats one control location three times instead of leading with the unresolved passage. A443 talks about a held control although the recorded step reaches the exit, which obscures why this last move is chosen. The reset clearly ties official loss after Right to the lack of undo and the remaining action budget.",
+    "fidelity": "The generic probe and reset align with their facts. A364 preserves an unknown pressure-control test but omits the newly appeared foothold binding that control to a passage. At A443, facts include the exit and final actor pose while the reason selects the pressure target; this is a misplaced explanatory emphasis that needs producer review. No full exchange route was reconstructed.",
+    "continuity": "The probe and reset each have an explicit check. The mechanism-test and exit steps have none; their results erase the observed bridge/foothold relation and the actor's final arrival. Reset restoration is clear but the avoided fatal choice is not connected to the next plan.",
+    "evidence": "Native data retains command, final actor/exit coordinates, pressure targets and the official-loss cause. A1's result loses the purple appearance and uncertainty about direct control. A364's result gives no foothold landmark. The dead/fresh boards were not independently compared here.",
+    "why": "The sample includes useful unknown-input and official-loss reasoning. The final action needs its exit-reaching purpose, and the pressure probe needs the part of the mechanism being tested.",
+    "check": "A1 checks board/animation/commands and the reset checks the initial arrangement. A364/A443 lack composed checks for holding the control and reaching the exit.",
+    "observed": "A1 gives a translation but omits the matching purple shape and remaining control uncertainty. A364 loses the new foothold; A443 loses the exit arrival. The reset explicitly reports restoration.",
+    "questions": [
+      "Which foothold appeared when the unresolved control was held, and what passage relation was learned?",
+      "Why does the final action explain a pressure control rather than the controlled piece reaching the recorded exit?",
+      "Which fatal Right choice will the restarted plan avoid?"
+    ]
+  },
+  "SS07": {
+    "scores": [
+      2.5,
+      3.5,
+      2.5,
+      3.5
+    ],
+    "reviewedSamples": [
+      "SS07:L1:action:1",
+      "SS07:L8:action:549",
+      "SS07:L5:action:221"
+    ],
+    "reason": "A1 identifies the black selection mark and orange piece, but repeats selection and plan-ranking boilerplate. A221 repeats the same landing, required alignment and two-destination objective across a long paragraph; the diagonal reflection that explains the transfer is harder to see than in the old sentence. A549's goal is clear but generic.",
+    "fidelity": "The sampled facts support the orange movement, green reflected landing and simultaneous final destination forecast. A549's Check usefully adds the stationary green piece. A221's result drops the actual green move and unchanged orange piece, and its Check omits the old passage-closure question. The complete relay route was not reconstructed.",
+    "continuity": "The first observed movement is concrete, and the final check distinguishes moving orange from stationary green. However A221's supported pixel count does not establish the measured transfer for the reader, and final completion does not show both destinations occupied together.",
+    "evidence": "Color, selection mark, target cells and prior measured-transfer references are retained. A221 needs the visible diagonal piece as the geometric reference before its repeated coordinates. The final winning-frame occupancy is available in the inherited return but omitted dynamically.",
+    "why": "The shared destination objective and transfer precedent are present. The reason should foreground the single immediate reflection and defer the entire relay objective to the plan context.",
+    "check": "A1's composed check is absent. A221 gives only a destination without actor identity or passage state. A549 accurately names both expected piece positions.",
+    "observed": "A1 accurately reports orange's movement. A221 reduces the transfer to 16 pixels; A549 reports completion without simultaneous destination occupancy.",
+    "questions": [
+      "Which diagonal piece reflects the green actor at A221, and what happened to the associated passage?",
+      "Which winning frame shows both orange and green occupying the two required destinations together?"
+    ]
+  },
+  "STCK": {
+    "scores": [
+      3,
+      3.5,
+      2,
+      3
+    ],
+    "reviewedSamples": [
+      "STCK:L1:action:1",
+      "STCK:L6:action:52",
+      "STCK:L2:action:5"
+    ],
+    "reason": "A1 gives colors and the marked-layer-before-addition criterion but uses the abstract word 'contribution'. A5 explains a lowest-command program with 4 edits and 2 runs, yet omits the particular instruction and up/right movement. A52 states a useful worst-case reduction from 2 to 0 and the return site.",
+    "fidelity": "The sampled facts support the marked cyan layer/red control, measured program move, bounded compared sequences and zero remaining layers. The reason appropriately limits the optimization to tested sequences. Results omit the observed sequence edits and complete disappearance of the other stacks; no whole program was executed or reconstructed here.",
+    "continuity": "Preparation and run are distinguished and the program's cost is meaningful. All sampled checks are absent; pixel counts do not show the instruction display changing while the stack stays put, and completion omits the measured reduction.",
+    "evidence": "Layer colors and the final editing site are helpful landmarks. A5 needs the added instruction's location and visible movement direction. Native word, cost, movement and round facts exist, but the composed returns do not guide the reader to the relevant sequence or stack change.",
+    "why": "Removal test, economical program preparation and worst-case reduction are intelligible. Each edit needs its concrete instruction before the plan totals.",
+    "check": "All three composed checks are absent, including 4-to-3 layers, the two-layer instruction display and a stationary editing stack, and the final zero remaining stacks.",
+    "observed": "A1/A5 become pixel counts with supported labels. A52 becomes completion instead of the controlled stack returning and other layers dropping from 2 to 0.",
+    "questions": [
+      "Which instruction is added at A5, and what visible instruction-display change confirms the edit without moving the stack?",
+      "Which returned frame shows no other stack and the controlled stack back at its editing site?"
+    ]
+  },
+  "SYME": {
+    "scores": [
+      1.5,
+      3,
+      1.5,
+      2.5
+    ],
+    "reviewedSamples": [
+      "SYME:L1:action:1",
+      "SYME:L6:action:78",
+      "SYME:L3:action:27"
+    ],
+    "reason": "The repeated 'models agree the blue color', 'differs the blue color' and 'equal support' phrasing is awkward. Counts and tie-breaks replace the actual target and corresponding source cells. A27 adds an important uncontaminated-source safeguard, but the reader still cannot see which correspondence is being repaired.",
+    "fidelity": "Facts support the predicted blue color, unchanged sources, retained geometric models and column/row ordering. The composed prose preserves those categories but drops source/target coordinates and observed local-only pattern change. A78 still phrases the click as a test despite prior rewrites; the complete learned-effect history was not reconstructed.",
+    "continuity": "A27 references an earlier supported return and excludes the edited cell from the next prediction. All checks are absent, and pixel-count/completion results do not say whether blue appeared or whether the rest of the pattern stayed unchanged.",
+    "evidence": "Native facts retain selected and source cells, model inputs and prior rewrite references. The composed sentences remove the exact cells and lack a plain visual correspondence. They also omit changes outside the pattern that the old return separated from the intended repair.",
+    "why": "Consensus and equal-support tie-break are stated, but the geometric relationship and identifiable selected cell are missing.",
+    "check": "All three composed checks are absent; the old checks name yellow/green-to-blue changes and preserved surrounding pattern.",
+    "observed": "A1/A27 report only changed pixels and support. A78 reports completion without the selected blue cell and unchanged other field cells.",
+    "questions": [
+      "Which blue source cells correspond to the selected wrong-color cell, and by which visible symmetry or repetition?",
+      "Did only that field cell change to blue, and which unchanged sources remain valid for the next repair?"
+    ]
+  },
+  "TICT": {
+    "scores": [
+      2.5,
+      3,
+      1.5,
+      2.5
+    ],
+    "reviewedSamples": [
+      "TICT:L1:action:1",
+      "TICT:L6:action:58",
+      "TICT:L3:action:16"
+    ],
+    "reason": "A1 names identical aligned controls and leftmost order without explaining the remote-response test. A16 buries the useful need to recheck transferred mark roles under modeled replies, three lines and two ranking clauses. A58 is concise but drops the diagonal that makes the immediate win visible.",
+    "fidelity": "Facts support the initial aligned-control test, a changed layout requiring role confirmation, and an immediate three-mark line. The long A16 reason broadly follows the ranking facts but fails to distinguish our placed mark from the expected reply. Full game-tree or role reconstruction was not performed.",
+    "continuity": "All three composed checks are absent. Pixel counts omit the distant indicator change and the two distinct mark placements that justify carrying roles to the new layout. Completion does not state that the diagonal actually formed.",
+    "evidence": "Native facts retain selected cell, competing placements, expected reply, mark-role evidence and line length. The sentences omit the framed-square description, distant square and winning diagonal; only the final cell is easy to locate numerically.",
+    "why": "The verification motive and immediate winning cell exist, but the reader needs the visual distinction between controlled mark, reply and matching line before optimization details.",
+    "check": "All three composed checks are absent, including remote square response, our mark versus modeled reply, and the completed line.",
+    "observed": "A1/A16 reduce spatially meaningful effects to pixel counts. A58 reports completion without the new diagonal of three matching marks.",
+    "questions": [
+      "Which distant square changed after the first click, establishing the coupling?",
+      "Which mark is ours on the changed layout, where did the other side reply, and which diagonal wins at A58?"
+    ]
+  },
+  "TRCP": {
+    "scores": [
+      2.5,
+      2.5,
+      1.5,
+      3
+    ],
+    "reviewedSamples": [
+      "TRCP:L1:action:1",
+      "TRCP:L6:action:240",
+      "TRCP:L5:action:143"
+    ],
+    "reason": "A1 identifies the cell-opening test and separated channels, but repeats a whole-layout minimum of 24 openings next to the six openings of this route without clarifying their scopes. A240 repeats a 49-opening total at the final single opening. A143 foregrounds a mixture yet does not identify its outlet or the remaining route.",
+    "fidelity": "The sampled facts support route-opening counts, preserved channel separation and bounded layout comparisons. At A143, both the current source pair and recorded recipe use values 9 and 14, with result 10; the prose names the input cyan and the result cyan. This palette/name correspondence needs source-and-frame review rather than promotion based on a supported label. No channel geometry was reconstructed.",
+    "continuity": "The text distinguishes an initial opening test from later confirmed openings, but all sampled checks are absent. It omits the actual opened cell, next cell, mixture color, unchanged other outlets and final all-outlets result that would connect the route steps.",
+    "evidence": "A1/A143 locate the clicked cell and name mixture colors. Native data retains sources, outlets, earlier recipe reference and route counts. The prose omits destination outlet locations and the next opening, and gives no visible evidence for final seven-outlet agreement.",
+    "why": "Current-route progress should lead; whole-layout cost should not be repeated as if it were the remaining work. A143 needs an explicit distinction between the measured recipe and its application to the current sources.",
+    "check": "All three composed checks are absent, including the cyan mixture with preserved other outlets and the final yellow outlet.",
+    "observed": "A1/A143 become pixel counts and supported labels. A240 is completion without all seven marked outlets in their planned colors.",
+    "questions": [
+      "Which outlet is being connected, and which specific cell remains next after this opening?",
+      "At A143, do the displayed names of source values 9 and 14 and result value 10 match the visible pigments and cited earlier recipe?",
+      "Which frame shows all seven outlet colors and preserved separation?"
+    ]
+  },
+  "UPST": {
+    "scores": [
+      2.5,
+      2.5,
+      1.5,
+      3
+    ],
+    "reviewedSamples": [
+      "UPST:L1:action:1",
+      "UPST:L6:action:72"
+    ],
+    "reason": "A1 explains the larger-first untested-shape comparison with colors and locations, but repeats them and overemphasizes a one-pixel size difference. The final composed Why is absent, so the equal piece sizes, prepared route and five-turn reserve are invisible dynamically.",
+    "fidelity": "A1's facts support the 539-versus-538-pixel comparison and bounded no-response observation. A72 has null source facts; its composed completion hides the old statement that predicted contact and the exact winning condition remain unverified. The sampled text cannot establish how the win occurred.",
+    "continuity": "The first probe has a clear check and no-response result. There is no composed preparation-to-final-contact chain: final Why and Check are absent, and completion loses the unresolved observation instead of explaining what is known.",
+    "evidence": "The initial dark-gray shape has precise native location, bounding box and comparison facts. The final composed text gives no growing-piece, passage or changed-region landmark. No growth sequence or winning animation was independently inspected.",
+    "why": "The initial probe's tie-break is understandable; the final size/reserve-dependent decision is absent.",
+    "check": "A1 covers local/remote changes, animation, settled board and commands. A72 lacks the composed check for the opening passage and contact between grown and isolated pieces.",
+    "observed": "A1 accurately limits its no-response statement to one frame and unchanged commands. A72 reports completion without acknowledging unverified contact and the separate changed regions.",
+    "questions": [
+      "How do the equal 21-pixel piece sizes and five remaining turns make the final route ready?",
+      "Does any available frame verify the predicted contact, or does the exact winning condition remain open?"
+    ]
+  },
+  "VOIS": {
+    "scores": [
+      2.5,
+      3,
+      1.5,
+      3
+    ],
+    "reviewedSamples": [
+      "VOIS:L1:action:1",
+      "VOIS:L6:action:196",
+      "VOIS:L6:action:152"
+    ],
+    "reason": "A1 gives a piece cell and shortest-distance criterion, but does not say the click selects it; two equal distances also leave the tie unresolved. A152/A196 describe a destination and preserving access while appending prior neighbor-change counts without explaining their relevance to the colors needed now.",
+    "fidelity": "The facts support the selected distance, target slot, remaining slots and changed-neighbor counts. The composed reasons do not identify which neighbors or colors changed. Results omit the actual blue move, orange-to-blue and brown-to-green changes at A152 and all eight matching destinations at completion.",
+    "continuity": "Previous-return references exist, but all composed checks are absent. The initial selection mark, color effects of moving beside neighbors and final matching arrangement disappear into pixel counts and completion, so the reader cannot trace the placement/color plan.",
+    "evidence": "Piece and destination cells are precise, and native facts preserve placement state and counts. Color and visual identity are missing from the decision/result pair; the source facts excerpt does not itself explain why the chosen order preserves future access. No full placement sequence was reconstructed.",
+    "why": "The route and remaining slots are named, but selection versus movement and the role of neighbor recoloring need to lead.",
+    "check": "All three composed checks are absent; the old checks separate a stationary selection from movement and neighboring-color changes.",
+    "observed": "A1 is one changed pixel; A152 is 36 changed pixels with support. A196 is completion without all eight reference positions occupied in matching colors.",
+    "questions": [
+      "Which equally near piece is selected first, and why is this order needed to keep later slots reachable?",
+      "Which neighbors change color after the move, and how do those colors support the final eight-position reference?"
+    ]
+  },
+  "ZIPP": {
+    "scores": [
+      2.5,
+      3,
+      1.5,
+      2.5
+    ],
+    "reviewedSamples": [
+      "ZIPP:L1:action:1",
+      "ZIPP:L6:action:101",
+      "ZIPP:L5:action:69"
+    ],
+    "reason": "The covering-route and endpoint-last objective is understandable. A69 repeats the identical stranded-connection sentence twice and gives no location for either alternative, making the otherwise useful exclusion criterion hard to apply visually. The selected cell is omitted in all three reasons.",
+    "fidelity": "Facts support unvisited counts, rejected visited/degree alternatives and measured local extensions. Native mechanical receipts explicitly limit the passage graph and endpoint role to hypotheses; the reason presents required connections without that qualification. This review did not reconstruct the graph or establish the actual winning law.",
+    "continuity": "Previous-return and measured-extension counts preserve chronology, but all composed checks are absent. Pixel counts do not show the retained prefix and new link, and completion omits the final endpoint link connecting all 25 cells.",
+    "evidence": "Native facts contain chosen cells, endpoint, constrained alternatives and detailed mechanical receipts. The prose removes the selected cell and stranded-cell landmarks, and repeats a generic connection constraint without tying it to a visible branch.",
+    "why": "The chosen continuation should identify its next cell and the specific alternative that would strand another cell, while keeping the conditional passage model explicit.",
+    "check": "All three composed checks are absent; each needs the new trace cell and preserved earlier links, with the endpoint last on completion.",
+    "observed": "A1/A69 report only pixel counts and support. A101 reports completion without the new endpoint link and all 25 cells connected in order.",
+    "questions": [
+      "Which alternative click would strand which cell with only one remaining connection, and where is the selected next cell?",
+      "Which final frame verifies the retained trace and the last link to the endpoint, beyond official completion?"
+    ]
+  }
+}

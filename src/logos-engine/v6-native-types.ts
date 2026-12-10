@@ -100,6 +100,8 @@ export interface NativeAfterResult {
   readonly reason: string;
   /** A bounded description of an actual public measurement, when the checker can report one. */
   readonly observed?: string;
+  /** Immediate public return facts; available before a retained prefix is sealed. */
+  readonly resolutionObservation?: Readonly<Record<string, unknown>>;
   /** Public verdict when the checked evidence establishes less than the whole projected effect. */
   readonly experimentVerdict?: 'supported' | 'refuted' | 'undecided';
   readonly controlHoldingClaim?: import('./v6-control-language.ts').ControlHoldingClaim;
@@ -158,6 +160,8 @@ export type NativeReturnAnimation = (NativeAnimationWitness & {
 
 export interface NativeRecordResult extends NativeRecord {
   readonly events: readonly unknown[];
+  /** Measured return facts for explanation only. They never alter the native verdict. */
+  readonly resolutionObservation?: Readonly<Record<string, unknown>>;
   readonly resolutionCompletion?: NativeCompletionWitness;
   readonly resolutionAnimation?: NativeReturnAnimation;
   readonly resolutionFinding?: {
@@ -301,6 +305,8 @@ export interface NativeFamily<P extends NativeProposal = NativeProposal> {
   // execution is native scheduling context, never an extra Python source datum.
   /** Source refusal, read only after the real prefix has been fully acquired. */
   requestedStopReason?(observation: NativeObservation): string | null;
+  /** Read-only evidence emitted by the same source that requested the stop. */
+  requestedStopRationale?(observation: NativeObservation, reason: string): unknown;
   /** Transfer measured rules and recovery exclusions to an actual reset of this level. */
   stateAfterLevelReset?(observation: NativeObservation, rows: NativeRows, entry?: NativeRecord, cause?: string): NativeRecord | undefined;
   stateAfterActionUndo?(entry:NativeRecord):NativeRecord|undefined;

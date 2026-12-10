@@ -6,6 +6,7 @@ import { motionIntoFootprint } from './observed-translation.ts';
 import { navigationPrimitives, resolveNavigationPrimitives } from './navigation-primitives.ts';
 import { sicNeedId } from './need-identity.ts';
 import { boardPixelLocation, publicActionLabels } from './public-command-label.ts';
+import { nestedPassageChoice } from './choice-spatial-rationales.ts';
 
 export const nestedPassageId = 'sic_nested_passage';
 export const learnNestedPassageId = 'sic_connect_openings_after_observed_motion';
@@ -16,7 +17,9 @@ type WallBounds = Pick<Part, 'bbox' | 'color'>;
 type Room = { width: number; height: number; parent: number; walls: NativePoint[]; color: number };
 type Position = { rooms: NativePoint[]; selected: number };
 type Layout = { origin: NativePoint; pitch: number; rooms: Room[]; source: { room: number; point: NativePoint }; exit: NativePoint; highlight: number };
-type State = { epoch: number; layout: Layout; position: Position; refs: string[]; rejected: string[]; route?: Move[]; routeFrame?: string };
+type PlacementSearchBasis = { round: number; selectedCost: number; alternatives: { cost: number; passage: number; rank: number }[] };
+type State = { epoch: number; layout: Layout; position: Position; refs: string[]; rejected: string[]; route?: Move[]; routeFrame?: string;
+  routeChoice?: PlacementSearchBasis; rejectionEvidence?: Record<string, string> };
 type Move = { position: Position; input: string; click?: NativePoint };
 type RoomRoute = { position: Position; moves: Move[] };
 type OpeningPlan = { first: Move; end: Position; commands: number };
@@ -297,7 +300,7 @@ function* roomPlacements(layout: Layout, route: RoomRoute, rejected: ReadonlySet
   }
 }
 
-async function searchPlacements(local: State, execution?: NativeExecution): Promise<Move[] | null> {
+async function searchPlacements(local: State, execution?: NativeExecution): Promise<{ moves: Move[]; basis: PlacementSearchBasis } | null> {
   const { layout, position } = local, rejected = new Set(local.rejected);
   const measure = passageDistance(layout), costs = new Map([[positionKey(position), 0]]);
   let frontier: RoomRoute[] = [{ position, moves: [] }];
@@ -305,9 +308,11 @@ async function searchPlacements(local: State, execution?: NativeExecution): Prom
   for (let round = 0; round < 6 && frontier.length; round++) {
     const next: { route: RoomRoute; rank: number; physical: string }[] = [];
     let best: Move[] | null = null;
+    const alternatives: PlacementSearchBasis['alternatives'] = [];
+    const result = () => best ? { moves: best, basis: { round, selectedCost: best.length, alternatives } } : null;
     for (const [i, from] of frontier.entries()) {
       if (execution && i > 0 && i % 8 === 0) await execution.yieldControl();
-      if (execution?.signal?.aborted || (execution?.now?.() ?? performance.now()) >= (execution?.deadlineMs ?? Infinity)) return best;
+      if (execution?.signal?.aborted || (execution?.now?.() ?? performance.now()) >= (execution?.deadlineMs ?? Infinity)) return result();
       for (const route of roomPlacements(layout, from, rejected)) {
         const id = positionKey(route.position), cost = route.moves.length;
         if (cost >= (costs.get(id) ?? Infinity)) continue;
@@ -315,9 +320,10 @@ async function searchPlacements(local: State, execution?: NativeExecution): Prom
         const physical = route.position.rooms.map(key).join(';'), passage = measure(route.position, physical);
         if (passage.open && (!best || cost < best.length)) best = route.moves;
         next.push({ route, rank: passage.cost * 2 + cost * 3, physical });
+        alternatives.push({ cost, passage: passage.cost, rank: passage.cost * 2 + cost * 3 });
       }
     }
-    if (best) return best;
+    if (best) return result();
     const poses = new Set<string>();
     frontier = next.sort((a, b) => a.rank - b.rank).filter(candidate => {
       if (poses.has(candidate.physical)) return false;
@@ -504,12 +510,15 @@ export function createSicNestedPassage(family = nestedPassageId): NativeFamily<P
       const current = prior ?? { ...initial, epoch: observation.level_epoch,
         refs: supported && receipt ? [receipt.beforeRef, receipt.afterRef] : [], rejected: [] };
       const immediate = current.route?.length ? null : choose(current);
-      const route = current.route?.length ? current.route : immediate ? null : await searchPlacements(current, execution);
+      const searched = current.route?.length || immediate ? null : await searchPlacements(current, execution);
+      const route = current.route?.length ? current.route : searched?.moves ?? null;
       const move = immediate?.first ?? route?.[0];
       if (!move) return null;
-      const local = route ? { ...current, route, routeFrame: observation.frame_hash } : current;
+      const local = route ? { ...current, route, routeFrame: observation.frame_hash,
+        ...(searched ? { routeChoice: searched.basis } : {}) } : current;
       const ref = observation.observation_ref;
-      const evidence: [string, ...string[]] = [ref, ...local.refs.filter(v => v !== ref)];
+      const evidence: [string, ...string[]] = [ref, ...new Set([...local.refs,
+        ...local.rejected.flatMap(attempt => local.rejectionEvidence?.[attempt] ?? [])].filter(v => v !== ref))];
       const mode = execution?.reasoningMode ?? 'exploration';
       const offer = { input: move.input, expected: move.position.rooms[move.position.selected]!, evidence };
       const probe = !local.refs.length || !!move.click;
@@ -602,6 +611,15 @@ export function createSicNestedPassage(family = nestedPassageId): NativeFamily<P
         ...(clearance ? { clearance } : {}),
         binding: { observation_ref: ref, level_epoch: observation.level_epoch }, actions: [action],
         steps: [{ action, expected_after: move.position.rooms, resolutionExplanation: { why: why + choice,
+          choice: nestedPassageChoice({ kind: move.click ? 'select' : move.input === 'ACTION5' ? 'test'
+            : crossing ? 'opening' : clearedRouteCell ? 'clear_wall' : movedRouteWall ? 'prepare_wall' : clearance ? 'clear_room' : 'move',
+            shortest: !!immediate, routeLength: commands, carried: carried.length,
+            onlyShift: !!direction && !!alternatives?.every(item => item.applicability === 'inapplicable'), rejected: local.rejected,
+            opening: crossing ?? null, clearance: clearance ?? null,
+            connection: { projection: projection ?? null, end: end ?? null, source: layout.source, exit: layout.exit },
+            before: { layout, position }, projected: move.position,
+            route: { steps: route ?? null, search: local.routeChoice ?? null },
+          }, evidence),
           ...(projection ? { projectedPaths: projection.projectedPaths } : {}),
           ...(alternatives ? { alternatives } : {}),
           ...(focus && move.input !== 'ACTION5' ? { boardFocus: [focus], retainDecisionBoard: true } : {}),
@@ -637,6 +655,7 @@ export function createSicNestedPassage(family = nestedPassageId): NativeFamily<P
       const { local, move } = proposal, matched = checked(second, proposal);
       state = { ...local, position: matched ? move.position : local.position, refs: matched ? [...local.refs.slice(-4), after.observation_ref] : local.refs,
         rejected: matched ? local.rejected : [...local.rejected, proposal.attempt],
+        ...(!matched ? { rejectionEvidence: { ...local.rejectionEvidence, [proposal.attempt]: after.observation_ref } } : {}),
         ...(local.route ? { route: matched ? local.route.slice(1) : [], routeFrame: after.frame_hash } : {}) };
       if (completion) return completion;
       const detail = matched ? describeRoomReturn(proposal, first, second) : undefined;

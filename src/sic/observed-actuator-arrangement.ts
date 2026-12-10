@@ -1,3 +1,4 @@
+import { actuatorChoiceRationale } from './choice-structure-rationales.ts';
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import type { NativeBox, NativeCommand, NativeFamily, NativePoint, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
@@ -15,7 +16,7 @@ type Axis = 0 | 1;
 type Gains = [number | null, number | null];
 type GainRefs = [string | null, string | null];
 type SelectedPad = RelativeArrangementPad & { selected: RelativeArrangementCell };
-type Select = { kind: 'select'; point: Point; piece: Point; goal?: Point; measuredRoute?: true };
+type Select = { kind: 'select'; point: Point; piece: Point; goal?: Point; measuredRoute?: true; routeClicks?: number; arrangementClicks?: number; arrangementTie?: true };
 type Learn = { kind: 'learn'; point: Point; axis: Axis; pad: string; marker: Point; goal?: Point };
 type Place = { kind: 'place'; point: Point; pad: string; marker: Point; expected: Point; goal: Point;
   routeClicks: number; arrangementClicks?: number; arrangementTie?: true };
@@ -172,9 +173,9 @@ function choose(layout: RelativeArrangementLayout, memory: Memory): Choice | nul
       chosen = layout.selected && equal(layout.selected.xy, moving.pair.from)
         ? { kind: 'place', ...moving.route!.first!, goal: moving.pair.to, routeClicks: moving.route!.depth, arrangementClicks: cost }
         : { kind: 'select', point: objects.get(pointKey(moving.pair.from))!.point, piece: moving.pair.from,
-          goal: moving.pair.to, measuredRoute: true };
+          goal: moving.pair.to, measuredRoute: true, routeClicks: moving.route!.depth, arrangementClicks: cost };
     }
-    return chosen?.kind === 'place' && arrangementTie ? { ...chosen, arrangementTie: true } : chosen;
+    return chosen && arrangementTie ? { ...chosen, arrangementTie: true } : chosen;
   }
   const anchored = chooseReachable(translatedRelativeArrangementTargets(layout));
   if (anchored) return anchored;
@@ -304,7 +305,14 @@ export function createSicObservedActuatorArrangement(): NativeFamily<Proposal> {
       return { status: 'proposed', kind: observedActuatorArrangementId, actions, layout, memory, choice, needId: need.id,
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         steps: [{ action, point_binding: binding, expected_after: choice.kind === 'place' ? choice.expected : null,
-          resolutionExplanation: { why, expected, evidence } }],
+          resolutionExplanation: { why, expected, evidence, choice: actuatorChoiceRationale({ kind: choice.kind,
+            ...(choice.kind === 'select' ? { piece: choice.piece, measuredRoute: choice.measuredRoute, routeClicks: choice.routeClicks,
+              arrangementClicks: choice.arrangementClicks, arrangementTie: choice.arrangementTie } : { pad: choice.pad, nextMarker: choice.marker,
+              gains: layout.selected ? gainsFor(memory, layout.selected.value, choice.pad) : undefined }),
+            ...(choice.kind === 'learn' ? { axis: choice.axis } : choice.kind === 'place' ? { expected: choice.expected, routeClicks: choice.routeClicks,
+              arrangementClicks: choice.arrangementClicks, arrangementTie: choice.arrangementTie } : {}),
+            selected: layout.selected?.xy, goal: choice.goal, marker, unknownPieces: layout.objects.filter(object => needsCalibration(memory, object)).length,
+            controls: memory.gains, destination: memory.destination }, evidence) } }],
         sicSituationCard: { strategy, mode: choice.kind === 'place' ? 'solving' : 'exploration',
           need: 'Match the relative positions shown by the example', situation: reason, evidence, agenda: [],
           focus: layoutBox(layout, focus), reference: layout.legend.box, control: [x - 1, y - 1, x + 1, y + 1],

@@ -1,3 +1,4 @@
+import { fieldCompositionChoice } from './choice-composition-rationales.ts';
 import { symbolicDigest } from '../logos-engine/v6-hash.ts';
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import type { NativeBox, NativeObservation, NativeProposal, NativeRows } from '../logos-engine/v6-native-types.ts';
@@ -56,7 +57,7 @@ export async function proposeFieldComposition(family:string, o:NativeObservation
       return {
         kind:family,status:'proposed',actions:[command],goal:null,context:identity,trigger:fieldGroup,needId:need.id,
         fieldForecast:{...plan,target,before,held,key},
-        steps:[{action:command,expected_after:{site:target,held},point_binding:witness}],
+        steps:[{action:command,expected_after:{site:target,held},point_binding:witness, resolutionExplanation:{choice:fieldCompositionChoice({...plan,target,before,held,key},evidence)}}],
         binding:{observation_ref:ref,level_epoch:o.level_epoch},
         sicSituationCard:{strategy:'test_composition',need:label,mode:'exploration',situation:label,evidence,agenda:[],trigger:fieldGroup},
         compositions:[{id:need.id,observed:false,open_question:label,relations:['contributes_to:'+parent]},

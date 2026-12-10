@@ -1,4 +1,6 @@
 import type { AgentAction } from '../runtime/contracts.ts';
+import { fieldExplanationContext, type FieldChoiceFacts } from './choice-field-rationale.ts';
+import type { FieldCorrespondence } from '../logos-engine/v6-field-constraints.ts';
 import type { NativeClickReturn } from '../logos-engine/v6-native-click-return.ts';
 import type { NativeBox, NativePoint, NativeProjectedMove, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { cropReturn } from '../logos-engine/v6-public-return-visuals.ts';
@@ -9,12 +11,16 @@ import stckTowerEffects from './stck-tower-effects.json';
 import { compareDirectionTargets, summarizeDirections, type DirectionalReturn } from './directional-return.ts';
 import { controlHoldingClause, controlHoldingSentence } from './control-language-en.ts';
 import { proposeFrameRoles } from './frame-role-hypotheses.ts';
-import { findVisibleDestinations, openContactName, openContactProfile, type DiscoveryTrial } from './contact-discoveries.ts';
+import { colorName, findVisibleDestinations, openContactName, openContactProfile, type DiscoveryTrial } from './contact-discoveries.ts';
 import { evaluateCrossingHypothesis } from './crossing-hypothesis.ts';
 import { isCompletionProof, recordedExplorationOutcome, resolutionExperiments, type ResolutionLevel, type ResolutionStep } from './resolution-summary.ts';
 import { action, count, noun, type Clause } from './reasoning-english.ts';
 import { preparationClause, repeatedReturnsClause, resolutionSentence, resultClauses, revisionClause, stoppedClause } from './resolution-language-en.ts';
 import { contactFindingClauses } from './resolution-reasoning.ts';
+import { explanationPresentation, reviewedExplanationChoice, type ExplanationField } from './resolution-explanation-migration.ts';
+import { selectExplanationQuality } from './explanation-quality.ts';
+import { recoveryBoardFocus } from './recovery-board-focus.ts';
+import explainabilityProgress from '../../public/sic-explainability-progress.json';
 import { boardPixelLocation, publicActionLabels } from './public-command-label.ts';
 import { readSpriteRoles, rememberBoardSprites } from './sprite-role-ledger.ts';
 import ls20Directions from './ls20-direction-review.json';
@@ -2607,14 +2613,60 @@ function nativeLabel(value: string): string {
   return labels[value] ?? value.replace(/_/g, ' ');
 }
 
-function renderResolutionSummary(panel: HTMLElement, levels: readonly ResolutionLevel[],
-  palette: readonly string[]): void {
+export function renderResolutionSummary(panel: HTMLElement, levels: readonly ResolutionLevel[],
+  palette: readonly string[], gameCode?: string, reviewRevision?: string): void {
+  const reviewLink = (url: string): string => reviewRevision && /^[a-f0-9]{40}$/.test(reviewRevision)
+    ? url.replace('https://github.com/yannick-fontan-1981/sra-playground/blob/codex/sic-choice-rationale-109/',
+      `https://github.com/yannick-fontan-1981/sra-playground/blob/${reviewRevision}/`) : url;
   const host = panel.querySelector<HTMLElement>('#sic-summary-pane')!;
   const summary = host.querySelector<HTMLElement>('[data-sic-summary-content]')!;
   const selected = host.dataset.reviewLevel;
+  const ratingOpen = summary.querySelector<HTMLDetailsElement>('[data-sic-explanation-rating]')?.open ?? false;
   const expanded = new Map([...host.querySelectorAll<HTMLDetailsElement>('details[data-sic-phase]')]
     .map(item => [item.dataset.sicPhase, item.open]));
   summary.replaceChildren();
+  const quality = gameCode ? selectExplanationQuality(explainabilityProgress, gameCode) : undefined;
+  const rating = quality?.rating;
+  if (rating && quality) {
+    const detail = document.createElement('details'), caption = document.createElement('summary');
+    detail.dataset.sicExplanationRating = gameCode;
+    detail.dataset.sicQualityCandidate = quality.candidate;
+    detail.dataset.sicQualitySource = rating.sourceSha;
+    detail.open = ratingOpen;
+    caption.textContent = `Dynamic explanation quality · ${rating.score.toFixed(1)}/5${rating.provisional ? ' · provisional' : ''} · candidate ${quality.candidate}`;
+    detail.append(caption, paragraph(`${quality.kind === 'historical' ? 'Historical' : quality.kind === 'earlier_native' ? 'Earlier native' : 'Native'} review of composed wording · ${rating.sourceSha.slice(0, 8)} · `
+      + `${rating.reviewCoverage.reviewedSamples} of ${rating.reviewCoverage.totalOperations} operations read. `
+      + 'Session migration is counted separately below.'));
+    if (quality.kind !== 'current_native') detail.append(paragraph(`This game has no quality review on the current candidate ${quality.currentCandidate} source yet. `
+      + `The candidate ${quality.candidate} score remains attached to ${rating.sourceSha.slice(0, 8)} and its reviewed operations.`));
+    for (const earlier of quality.earlier) {
+      const line = document.createElement('p'), link = document.createElement('a');
+      link.href = reviewLink(earlier.rating.detailUrl); link.target = '_blank'; link.rel = 'noopener noreferrer';
+      link.textContent = `Earlier candidate ${earlier.candidate} review: ${earlier.rating.score.toFixed(1)}/5 · ${earlier.rating.sourceSha.slice(0, 8)}`;
+      line.append(link, ` · ${earlier.rating.reviewCoverage.reviewedSamples} of ${earlier.rating.reviewCoverage.totalOperations} operations read. The samples may differ.`);
+      detail.append(line);
+    }
+    const table = document.createElement('table'), head = document.createElement('thead'), header = document.createElement('tr');
+    table.className = 'sic-correspondence-table';
+    for (const title of ['Dimension', 'Score / 5', 'Review']) {
+      const cell = document.createElement('th'); cell.scope = 'col'; cell.textContent = title; header.append(cell);
+    }
+    head.append(header); table.append(head);
+    const body = document.createElement('tbody');
+    for (const [key, label] of [['clarity', 'Clarity'], ['fidelity', 'Fidelity to the decision'], ['continuity', 'Reasoning across actions'],
+      ['evidence', 'Evidence'], ['decisiveCoverage', 'Decisive moments']] as const) {
+      const dimension = rating.dimensions[key], row = document.createElement('tr');
+      for (const text of [label, dimension.score.toFixed(1), dimension.reason]) {
+        const cell = document.createElement('td'); cell.textContent = text; row.append(cell);
+      }
+      body.append(row);
+    }
+    table.append(body);
+    const link = document.createElement('a'); link.href = reviewLink(rating.detailUrl);
+    link.textContent = 'Open the calculation, reviewed actions and limitations'; link.target = '_blank'; link.rel = 'noopener noreferrer';
+    detail.append(table, paragraph(rating.calculation), paragraph(rating.limitations), link);
+    summary.append(detail);
+  }
   if (!levels.length) {
     summary.append(paragraph('No recorded actions'));
     return;
@@ -2679,6 +2731,18 @@ function renderResolutionSummary(panel: HTMLElement, levels: readonly Resolution
       row.focus();
     }
   };
+  const knownExplanationEvidence = new Set<string>();
+  for (const entry of levels) for (const step of entry.timeline) {
+    if (step.decisionBoard && step.choice) knownExplanationEvidence.add(step.choice.capturedAt.observationRef);
+    if (step.reasoning?.evidenceRef) knownExplanationEvidence.add(step.reasoning.evidenceRef);
+    for (const recovery of step.recoveryEvents ?? []) if (recovery.choice && recovery.board)
+      knownExplanationEvidence.add(recovery.choice.capturedAt.observationRef);
+    for (const source of [...step.evidence ?? [], ...step.recoveryEvents?.flatMap(event => event.evidence ?? []) ?? []]) {
+      const action = source.beforeAction ?? source.action;
+      if (source.observationRef && action !== null && levels.some(level => level.level === source.level
+        && level.timeline.some(candidate => candidate.action === action))) knownExplanationEvidence.add(source.observationRef);
+    }
+  }
   const engineKey = (value: string) => value.replace(/_/g, ' ');
   const utterance = (clause: Clause | undefined) => resolutionSentence(clause, palette);
   const wording = (text: string) => {
@@ -2688,8 +2752,8 @@ function renderResolutionSummary(panel: HTMLElement, levels: readonly Resolution
     return span;
   };
   const showMetadata = (row: HTMLElement, caption: string, value: string) => appendField(row, caption, value);
-  const showField = (row: HTMLElement, caption: string, clause: Clause | undefined) => {
-    const text = utterance(clause);
+  const showField = (row: HTMLElement, caption: string, clause: Clause | undefined, choice?: ResolutionStep['choice']) => {
+    const text = resolutionSentence(clause, palette, choice);
     if (text) appendField(row, caption, wording(text));
     return text;
   };
@@ -2700,16 +2764,79 @@ function renderResolutionSummary(panel: HTMLElement, levels: readonly Resolution
     line.append(name, ' ', value);
     row.append(line);
   };
-  const showFinding = (row: HTMLElement, caption: string, step: ResolutionStep) => {
+  const explain = (field: ExplanationField, clause: Clause | undefined, legacy: string | undefined, choice?: ResolutionStep['choice']) =>
+    explanationPresentation({ field, clause, legacy, choice, palette, knownEvidence: knownExplanationEvidence });
+  const appendExplanation = (row: HTMLElement, caption: string, value: ReturnType<typeof explain>, field: ExplanationField) => {
+    const span = document.createElement('span');
+    span.dataset.sicExplanation = value.status;
+    span.dataset.sicExplanationField = field;
+    if (value.variant) span.dataset.sicReviewVariant = value.variant;
+    if (value.status === 'prewritten') {
+      span.className = 'sic-prewritten-explanation';
+      const label = document.createElement('strong');
+      label.className = 'sic-explanation-status';
+      label.textContent = 'Prewritten explanation';
+      span.append(label, ' · ', value.text);
+    } else {
+      const lead = field === 'reason' && value.status === 'composed_qualified'
+        ? /^(.*?[.!?])\s+([\s\S]+)$/.exec(value.text ?? '') : null;
+      if (lead && (value.text?.length ?? 0) > 160) {
+        const idea = document.createElement('strong');
+        idea.className = 'sic-explanation-lead';
+        idea.textContent = lead[1]!;
+        span.append(idea, ' ', lead[2]!);
+      } else span.textContent = value.text;
+      if (value.status === 'composed_qualified') span.dataset.sicComposition = 'clause';
+    }
+    appendField(row, caption, span);
+    return value.text;
+  };
+  const showExplanation = (row: HTMLElement, caption: string, field: ExplanationField, clause: Clause | undefined,
+    legacy: string | undefined, choice?: ResolutionStep['choice']) => appendExplanation(row, caption, explain(field, clause, legacy, choice), field);
+  const findingPresentation = (step: ResolutionStep) => {
     const candidates = step.controlHoldingClaim
       ? [controlHoldingClause(step.controlHoldingClaim), ...resultClauses(step)] : resultClauses(step);
-    for (const candidate of candidates) {
-      const text = showField(row, caption, candidate);
-      if (text) return text;
-    }
-    showMetadata(row, caption, 'No structured observation recorded');
-    return undefined;
+    const presentations = candidates.map(clause => explain('result', clause, step.result, step.choice));
+    return presentations.find(item => item.status === 'composed_qualified')
+      ?? presentations[0] ?? explain('result', undefined, step.result, step.choice);
   };
+  const showFinding = (row: HTMLElement, caption: string, step: ResolutionStep) =>
+    appendExplanation(row, caption, findingPresentation(step), 'result');
+  const coverage = document.createElement('details'), coverageCaption = document.createElement('summary');
+  const coverageTable = document.createElement('table'), coverageHead = document.createElement('tr');
+  const counts = Object.fromEntries(['reason', 'expectation', 'result'].map(field => [field,
+    { composed_qualified: 0, prewritten: 0, absent: 0 }])) as Record<ExplanationField, Record<ReturnType<typeof explain>['status'], number>>;
+  let actionCount = 0, recoveryCount = 0;
+  for (const level of levels) for (const step of level.timeline) {
+    actionCount++;
+    counts.reason[explain('reason', step.reasoning?.why, step.rationale, step.choice).status]++;
+    counts.expectation[explain('expectation', step.reasoning?.expected, step.expected, step.choice).status]++;
+    counts.result[findingPresentation(step).status]++;
+    for (const recovery of step.recoveryEvents ?? []) {
+      recoveryCount++;
+      counts.reason[explain('reason', recovery.choice?.clause, recovery.rationale ?? step.recovery, recovery.choice).status]++;
+      counts.expectation[explain('expectation', recovery.choice?.expected, undefined, recovery.choice).status]++;
+      counts.result[explain('result', recovery.resultClause, undefined, recovery.choice).status]++;
+    }
+  }
+  coverage.dataset.sicExplanationCoverage = 'session';
+  coverageCaption.textContent = `Session explanation coverage · ${actionCount} actions · ${recoveryCount} recoveries`;
+  coverage.append(coverageCaption);
+  coverageTable.className = 'sic-correspondence-table';
+  for (const title of ['Channel', 'Composed and qualified', 'Prewritten (orange)', 'Absent']) {
+    const cell = document.createElement('th'); cell.scope = 'col'; cell.textContent = title; coverageHead.append(cell);
+  }
+  const coverageBody = document.createElement('tbody'), coverageHeader = document.createElement('thead');
+  coverageHeader.append(coverageHead); coverageTable.append(coverageHeader, coverageBody);
+  for (const [field, label] of [['reason', 'Why'], ['expectation', 'Check'], ['result', 'Observed']] as const) {
+    const line = document.createElement('tr'); line.dataset.sicCoverageField = field;
+    for (const value of [label, counts[field].composed_qualified, counts[field].prewritten, counts[field].absent]) {
+      const cell = document.createElement('td'); cell.textContent = String(value); line.append(cell);
+    }
+    coverageBody.append(line);
+  }
+  coverage.append(coverageTable, paragraph('Orange explanations remain migration gaps. Each channel is reviewed separately.'));
+  summary.insertBefore(coverage, controls);
   const showControlClaim = (row: HTMLElement, step: ResolutionStep) => {
     const claim = step.controlHoldingClaim!;
     const detail = document.createElement('details'), label = document.createElement('summary');
@@ -2781,8 +2908,8 @@ function renderResolutionSummary(panel: HTMLElement, levels: readonly Resolution
           detail.append(summary, previous);
           trial.append(detail);
         }
-        showField(trial, 'Why it started', intent?.why);
-        showField(trial, 'Test', intent?.expected && utterance(intent.expected) !== title ? intent.expected : undefined);
+        showExplanation(trial, 'Why it started', 'reason', intent?.why, first.rationale, first.choice);
+        showExplanation(trial, 'Test', 'expectation', intent?.expected, first.expected, first.choice);
         const start = first.evidence?.find(item => item.primary && item.level === level.level && item.action !== null);
         if (start?.action != null) {
           const action = start.action, link = document.createElement('button');
@@ -2846,7 +2973,7 @@ function renderResolutionSummary(panel: HTMLElement, levels: readonly Resolution
       const last = level.timeline.find(step => step.action === action);
       if (last) showFinding(content, `Last return · action ${action}`, last);
       if (plannedTest && last) {
-        showField(content, 'Test still open', last.reasoning?.expected);
+        showExplanation(content, 'Test still open', 'expectation', last.reasoning?.expected, last.expected, last.choice);
         if (plannedTest.setupCommands > 0) showField(content, 'Pending setup', preparationClause(plannedTest.setupCommands, true));
       }
       const lastAction = document.createElement('button');
@@ -2928,14 +3055,24 @@ function renderResolutionSummary(panel: HTMLElement, levels: readonly Resolution
         line.append(start);
         row.append(line);
       }
-      const planText = showField(row, 'Plan', reasoning?.goal);
-      const why = showField(row, 'Why', reasoning?.why);
-      if (phase.rationale && !why && full) showMetadata(row, 'Why', 'Structured choice rationale unavailable');
-      const expected = utterance(reasoning?.expected);
-      const candidates = phase.controlHoldingClaim
-        ? [controlHoldingClause(phase.controlHoldingClaim), ...resultClauses(phase)] : resultClauses(phase);
-      const findingText = candidates.map(utterance).find(Boolean);
-      if (full && expected && expected !== planText && expected !== findingText) showField(row, 'Check', reasoning?.expected);
+      showField(row, 'Plan', reasoning?.goal, phase.choice);
+      const context = phase.choice && fieldExplanationContext({ ...phase.choice.facts,
+        evidence: phase.choice.evidence } as unknown as FieldChoiceFacts);
+      const origin = context && level.timeline.find(step => step.action < phase.action
+        && step.choice?.capturedAt.observationRef === context.sourceRef);
+      if (origin) {
+        const link = document.createElement('button');
+        link.type = 'button';
+        link.className = 'sic-resolution-evidence-link';
+        link.dataset.sicOriginalExplanation = String(origin.action);
+        link.textContent = `Read the original ${context?.binary ? 'repair plan' : 'alignment'} explanation · action ${origin.action}`;
+        link.addEventListener('click', () => openAction(origin.action, level.level));
+        const line = document.createElement('p');
+        line.append(link);
+        row.append(line);
+      }
+      showExplanation(row, 'Why', 'reason', reasoning?.why, phase.rationale, phase.choice);
+      if (full || phase.expected || reasoning?.expected) showExplanation(row, 'Check', 'expectation', reasoning?.expected, phase.expected, phase.choice);
       showFinding(row, reasoning?.decision === 'continue' ? 'Continue' : reasoning?.decision === 'revise' ? 'Revise'
         : reasoning?.decision === 'end' || phase.completed ? 'Outcome' : 'Observed', phase);
       if (phase.controlHoldingClaim) showControlClaim(row, phase);
@@ -2943,7 +3080,53 @@ function renderResolutionSummary(panel: HTMLElement, levels: readonly Resolution
       else if (phase.check?.experimentVerdict === 'refuted' || phase.check?.matched === false && phase.check.experimentVerdict !== 'undecided') {
         row.dataset.sicResolutionStatus = 'contradicted';
       }
-      if (phase.recovery && !showField(row, 'Recovery', phase.recoveryClause)) showMetadata(row, 'Recovery', phase.returnedToStart ? 'Restart' : 'Undo or restart');
+      if (phase.recoveryEvents?.length) {
+        for (const event of phase.recoveryEvents) {
+          showMetadata(row, 'Recovery', event.method === 'undo' ? 'Undo' : 'Reset level');
+          showField(row, 'Recovery plan', event.choice?.goal, event.choice);
+          showExplanation(row, 'Recovery why', 'reason', event.choice?.clause, event.rationale ?? phase.recovery, event.choice);
+          showExplanation(row, 'Recovery check', 'expectation', event.choice?.expected, undefined, event.choice);
+          showExplanation(row, 'Recovery observed', 'result', event.resultClause, undefined, event.choice);
+          if (full && event.board) {
+            const focus = recoveryBoardFocus(event.choice, event.board, knownExplanationEvidence);
+            if (focus.length) {
+              const locations = document.createElement('details'), heading = document.createElement('summary');
+              locations.dataset.sicRecoveryLocations = String(phase.action);
+              heading.textContent = 'Locate the retained recovery evidence';
+              locations.append(heading, renderFocusedFrames([['Board before recovery', event.board]], focus, palette));
+              row.append(locations);
+            }
+            const details = document.createElement('details'), caption = document.createElement('summary');
+            caption.textContent = 'Compare the recovery with its expected arrangement';
+            details.append(caption, renderFrames([
+              [event.method === 'reset' ? 'Initial arrangement' : 'Earlier arrangement', event.targetBoard ?? null],
+              ['Before recovery', event.board], ['After recovery', event.afterBoard ?? null]], palette));
+            if (event.targetAction !== undefined && level.timeline.some(step => step.action === event.targetAction)) {
+              const link = document.createElement('button');
+              link.type = 'button'; link.className = 'sic-resolution-evidence-link';
+              link.textContent = `See the expected arrangement before action ${event.targetAction}`;
+              link.addEventListener('click', () => openAction(event.targetAction!, level.level));
+              details.append(link);
+            }
+            row.append(details);
+          }
+          if (full && event.evidence?.length) {
+            const line = document.createElement('p');
+            line.append('Recovery evidence: ');
+            event.evidence.forEach((source, index) => {
+              if (index) line.append(' · ');
+              const action = source.beforeAction ?? source.action;
+              const label = source.beforeAction !== undefined ? 'Board before action ' + action : 'Return of action ' + action;
+              if (action !== null && levels.some(item => item.level === source.level && item.timeline.some(step => step.action === action))) {
+                const link = document.createElement('button'); link.type = 'button'; link.className = 'sic-resolution-evidence-link';
+                link.textContent = label; link.title = source.observationRef ?? '';
+                link.addEventListener('click', () => openAction(action, source.level)); line.append(link);
+              } else line.append(source.observationRef ?? 'Unresolved recovery evidence');
+            });
+            row.append(line);
+          }
+        }
+      } else if (phase.recovery) showExplanation(row, 'Recovery', 'reason', phase.recoveryClause, phase.recovery);
       if (!full && (phase.proof || phase.reasoning)) {
         const evidenceAction = phase.proof?.action ?? phase.latest;
         const link = document.createElement('button');
@@ -2968,6 +3151,105 @@ function renderResolutionSummary(panel: HTMLElement, levels: readonly Resolution
         caption.textContent = 'Board used to choose this move';
         detail.append(caption, renderFocusedFrames([['Board before the command', phase.decisionBoard.rows]], phase.decisionBoard.focus, palette));
         row.append(detail);
+      }
+      const correspondences = phase.choice?.facts.correspondences;
+      if (Array.isArray(correspondences) && correspondences.length && phase.decisionBoard) {
+        const votes = correspondences as readonly FieldCorrespondence[];
+        const detail = document.createElement('details'), caption = document.createElement('summary');
+        detail.dataset.sicPhase = `${level.level}:${phase.action}:correspondences`;
+        detail.open = expanded.get(detail.dataset.sicPhase) ?? false;
+        caption.textContent = 'Pattern, anchor and correspondences';
+        detail.append(caption);
+        const alignment = phase.choice?.facts.alignment as { recalled?: boolean; shape?: unknown; anchor?: unknown;
+          orientation?: unknown; roles?: unknown;
+          proof?: { sourceRef: string; sourceLevel: number; windowCount: number; correct: number; checks: number;
+            perfectPatterns: number; baselineCorrect: number; equivalentFits: number } } | undefined;
+        if (alignment) {
+          const proofLinks = document.createElement('div');
+          proofLinks.className = 'sic-pattern-proof-links';
+          detail.append(paragraph(alignment.recalled
+            ? 'The earlier fitted alignment is reused here. The highlighted reference supplies the color that each symbol requires or excludes.'
+            : 'The alignment is fitted from the observed patterns. The highlighted reference supplies the color that each symbol requires or excludes.'));
+          const proof = alignment.proof;
+          if (proof && knownExplanationEvidence.has(proof.sourceRef)
+            && [proof.sourceLevel, proof.windowCount, proof.correct, proof.checks, proof.perfectPatterns,
+              proof.baselineCorrect, proof.equivalentFits].every(Number.isSafeInteger)) {
+            detail.append(paragraph(`In level ${proof.sourceLevel}, SIC compared ${proof.windowCount} small patterns. Rules learned from the other patterns explained ${proof.correct} of ${proof.checks} relationships in a pattern left out of that learning step, including every tested relationship in ${proof.perfectPatterns} patterns.`));
+            detail.append(paragraph(`Always predicting the more common relation (same colour or different colour) would explain ${proof.baselineCorrect} relationships. ${proof.equivalentFits === 1 ? 'One alignment achieved the best score.' : `${proof.equivalentFits} alignments achieved the best score and predicted the same requirements.`}`));
+          }
+          const review = reviewedExplanationChoice(phase.choice, knownExplanationEvidence);
+          if (review?.reviewDocument && /^docs\/[a-zA-Z0-9_./-]+\.md$/.test(review.reviewDocument)
+            && !review.reviewDocument.includes('..')) {
+            const link = document.createElement('a');
+            const sourceRef = reviewRevision && /^[a-f0-9]{40}$/.test(reviewRevision)
+              ? reviewRevision : 'codex/sic-choice-rationale-109';
+            link.href = `https://github.com/yannick-fontan-1981/sra-playground/blob/${sourceRef}/` + review.reviewDocument;
+            link.textContent = 'Why this reference was selected · source and counterexample review';
+            link.target = '_blank'; link.rel = 'noopener noreferrer'; proofLinks.append(link);
+          }
+          if (alignment.recalled) {
+            const sameRule = (other: typeof alignment) => other && ['shape', 'anchor', 'orientation', 'roles'].every(key =>
+              JSON.stringify(other[key as keyof typeof other]) === JSON.stringify(alignment[key as keyof typeof alignment]));
+            const earlier = levels.flatMap(entry => entry.timeline.map(step => ({ level: entry.level, step })))
+              .find(({ step }) => step.action < phase.action && step.choice?.facts.alignment
+                && (proof ? step.choice.capturedAt.observationRef === proof.sourceRef
+                  : !(step.choice.facts.alignment as typeof alignment)?.recalled
+                    && sameRule(step.choice.facts.alignment as typeof alignment)));
+            if (earlier) {
+              const link = document.createElement('button'); link.type = 'button'; link.className = 'sic-resolution-evidence-link';
+              link.textContent = `Open the earlier fitted alignment · action ${earlier.step.action}`;
+              link.addEventListener('click', () => openAction(earlier.step.action, earlier.level)); proofLinks.append(link);
+            }
+          }
+          if (proofLinks.childElementCount) detail.append(proofLinks);
+        }
+        const patterns = new Map<string, FieldCorrespondence>();
+        const centre = (box: NativeBox) => `(${Math.floor((box[0] + box[2] + 1) / 2) + 1}, ${Math.floor((box[1] + box[3] + 1) / 2) + 1})`;
+        detail.append(paragraph('Board coordinates identify the centres of cells and patterns, in pixels from the upper-left corner starting at (1, 1). Symbol coordinates identify a square inside its small pattern.'));
+        for (const vote of votes) patterns.set(vote.sourceBox.join(','), vote);
+        for (const vote of patterns.values()) {
+          detail.append(renderFocusedFrames([[`Reference pattern centred at pixel ${centre(vote.sourceBox)}`, vote.glyph]],
+            [{ label: `Anchor · ${colorName(vote.referenceColor, palette)}`, box: [...vote.anchorCell, ...vote.anchorCell] }], palette));
+        }
+        const table = document.createElement('table'), header = document.createElement('tr');
+        table.className = 'sic-correspondence-table';
+        for (const title of ['Pattern centre', 'Symbol in the pattern', 'Relation to reference colour', 'Field cell centre', 'Before action']) {
+          const cell = document.createElement('th'); cell.scope = 'col'; cell.textContent = title; header.append(cell);
+        }
+        const head = document.createElement('thead'), body = document.createElement('tbody');
+        head.append(header); table.append(head, body);
+        for (const vote of votes) {
+          const row = document.createElement('tr');
+          const values = [centre(vote.sourceBox),
+            `${colorName(vote.symbolColor, palette)} · (${vote.sampleCell[0] + 1}, ${vote.sampleCell[1] + 1})`,
+            `${vote.sameAsReference ? 'Same as' : 'Different from'} ${colorName(vote.referenceColor, palette)}`,
+            centre(vote.targetBox),
+            `${colorName(vote.actual, palette)} · ${vote.satisfied ? 'matched' : 'mismatched'}`];
+          for (const value of values) { const cell = document.createElement('td'); cell.textContent = value; row.append(cell); }
+          body.append(row);
+        }
+        detail.append(table);
+        const origin = phase.decisionBoard.origin;
+        if (origin) {
+          const translate = (box: NativeBox): NativeBox => [box[0] - origin[0], box[1] - origin[1], box[2] - origin[0], box[3] - origin[1]];
+          const focused = votes.flatMap((vote, index) => [
+            { label: `Anchor ${index + 1}`, box: translate(vote.anchorBox) },
+            { label: `Symbol ${index + 1}`, box: translate(vote.sampleBox) },
+            { label: `Field cell ${index + 1}`, box: translate(vote.targetBox) },
+          ]);
+          detail.append(renderFocusedFrames([['Correspondences before the command', phase.decisionBoard.rows]], focused, palette));
+        }
+        const inspect = document.createElement('button');
+        inspect.type = 'button'; inspect.className = 'sic-resolution-evidence-link';
+        inspect.dataset.sicPatternProofAction = String(phase.action);
+        inspect.textContent = `View pattern proof · action ${phase.action}`;
+        inspect.addEventListener('click', () => {
+          detail.open = true;
+          const observation = row.querySelector<HTMLDetailsElement>(`[data-sic-phase="${level.level}:${phase.action}:observation"]`);
+          if (observation) observation.open = true;
+          detail.tabIndex = -1; detail.focus();
+        });
+        row.append(inspect, detail);
       }
       const revision = phase.revision;
       const linkedRevision = revision && revision.action !== null && levels.some(item =>
@@ -3017,16 +3299,19 @@ function renderResolutionSummary(panel: HTMLElement, levels: readonly Resolution
           caption.className = 'sic-resolution-field';
           caption.textContent = name;
           line.append(caption, ' ');
-          refs.forEach(({ action, level: sourceLevel }, index) => {
+          refs.forEach(({ action, level: sourceLevel, beforeAction, observationRef }, index) => {
             if (index) line.append(' · ');
-            const label = action === null ? 'Board observation in level ' + sourceLevel
+            const label = beforeAction !== undefined ? 'Board before action ' + beforeAction + (sourceLevel !== level.level ? ' · level ' + sourceLevel : '')
+              : action === null ? 'Board observation in level ' + sourceLevel
               : sourceLevel === level.level ? 'Action ' + action : 'Level ' + sourceLevel + ', action ' + action;
-            if (action !== null && levels.some(item => item.level === sourceLevel && item.timeline.some(step => step.action === action))) {
+            const targetAction = beforeAction ?? action;
+            if (targetAction !== null && levels.some(item => item.level === sourceLevel && item.timeline.some(step => step.action === targetAction))) {
               const link = document.createElement('button');
               link.type = 'button';
               link.className = 'sic-resolution-evidence-link';
               link.textContent = label;
-              link.addEventListener('click', () => openAction(action, sourceLevel));
+              link.addEventListener('click', () => openAction(targetAction, sourceLevel));
+              if (observationRef) link.title = observationRef;
               line.append(link);
             } else line.append(label);
           });
@@ -3138,7 +3423,7 @@ export function renderSicPanel(panel: HTMLElement, view: ShadowView | null, pale
   const groups = summarizeDirections(returns);
   renderBoardAndDirection(panel, board, palette, needsRestart, returns);
   renderDiscoveryPerspectives(panel, view, board, mode, returns, groups, palette, objectives);
-  renderResolutionSummary(panel, resolution, palette);
+  renderResolutionSummary(panel, resolution, palette, view?.gameCode);
   renderGameInformation(panel, view?.gameCode === 'STCK', ranks, view, groups, returns);
   renderContactObservations(panel, returns, board?.level, palette);
   renderMechanisms(panel, groups, returns, palette, board?.level);

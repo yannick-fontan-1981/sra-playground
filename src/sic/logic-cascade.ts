@@ -7,7 +7,10 @@ export type Cascade = { controls: NativeBox[]; initial: number; gates: Gate[]; l
   terminals?: Terminal[] };
 export type CascadeReading = { setting: number; active: boolean[]; ports: number[][]; lamp: number; lamps?: number[]; controlInks: number[] };
 export type CascadeChoice = { index: number; setting: number; distance: number; hypotheses: number; settingsCompared: number;
-  predictedActivation: number; seen: boolean };
+  predictedActivation: number; seen: boolean;
+  ranking: { goalSetting: number; score: number; preparationCost: number; skippedInaccessible: number;
+    runner: { setting: number; distance: number; score: number; predictedActivation: number } | null;
+    nextClicks: { index: number; setting: number; seen: boolean }[] } };
 
 const width = ([l, , r]: NativeBox) => r - l + 1;
 const height = ([, t, , b]: NativeBox) => b - t + 1;
@@ -157,7 +160,7 @@ export function chooseCascade(rows: NativeRows, layout: Cascade, samples: readon
     goals.push({ setting, distance, predictedActivation: probability, score: probability - 0.12 * (distance - 1) });
   }
   goals.sort((a, b) => b.score - a.score || a.distance - b.distance || a.setting - b.setting);
-  for (const goal of goals) {
+  for (const [rank, goal] of goals.entries()) {
     const candidates = layout.controls.flatMap((_, index) => {
       if (!on(goal.setting ^ current.setting, index) || blocked.includes(`${current.setting}:${index}`)) return [];
       const setting = current.setting ^ (1 << index);
@@ -166,6 +169,8 @@ export function chooseCascade(rows: NativeRows, layout: Cascade, samples: readon
     candidates.sort((a, b) => Number(a.seen) - Number(b.seen) || a.index - b.index);
     const next = candidates[0];
     if (next) return { ...next, distance: goal.distance, predictedActivation: goal.predictedActivation, settingsCompared: goals.length,
+      ranking: { goalSetting: goal.setting, score: goal.score, preparationCost: 0.12 * (goal.distance - 1),
+        skippedInaccessible: rank, runner: goals[rank + 1] ?? null, nextClicks: candidates },
       hypotheses: terminals.reduce((total, gate) => total + models[gate]!.length, 0) };
   }
   return null;

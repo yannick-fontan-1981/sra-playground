@@ -1,0 +1,12 @@
+{
+  "candidate": "F",
+  "sourceScope": "Clean local native SPOR replay from level 1 on frozen F; 121 actions and all six levels. The remote F campaign remains separate evidence.",
+  "associatedCampaignRunId": "48395000648",
+  "games": [
+    {
+      "code": "SPOR",
+      "proof": "spor-f-editorial-source-proof.json.gz",
+      "receipt": "candidate-f-spor-native-quality-receipt.json"
+    }
+  ]
+}

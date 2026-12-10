@@ -1,3 +1,4 @@
+import { fieldCarryChoice } from './choice-transport-rationales.ts';
 import type { NativeBox, NativeCommand, NativePoint, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import { firstSceneChange, observedCompletionFrame, observedTrackedRegions } from './completion-evidence.ts';
@@ -37,7 +38,8 @@ export type FieldCarryPlan = {
   memory: FieldCarryMemory; steps: Step[]; start: Pose | BridgePose; target: Cell; label: string;
   marks: Marks; evidence: string[]; observe: boolean; testControl?: true;
   localRoute?: { purpose: 'hold_control' | 'leave_range' | 'test_control' | 'reach_reflection' | 'reach_exit'; commands: number };
-  composition?: { key: string; signatures: string[]; target: readonly [Cell, Cell]; at?: number; opens?: Cell[] };
+  composition?: { key: string; signatures: string[]; target: readonly [Cell, Cell]; at?: number; opens?: Cell[];
+    searches?: { kind: 'exit' | 'access' | 'interaction'; found: boolean; commands: number | null }[] };
   reflectiveRoute?: true;
   reflectionTrial?: true;
   routeGates?: Gate[];
@@ -556,6 +558,7 @@ function planObjectComposition(scene: Scene, rows: NativeRows, memory: FieldCarr
     after.bodies.some((right, index) => left < index && index >= scene.bodies.length && adjacent(cell, right)
       && !adjacent(before.bodies[left]!, before.bodies[index]!)));
   const newAccess = (before: Pose, after: Pose) => after.bodies.some(cell => activeMarks.has(cell) && !before.bodies.includes(cell));
+  const searches: NonNullable<NonNullable<FieldCarryPlan['composition']>['searches']> = [];
   const search = (kind: 'exit' | 'access' | 'interaction') => {
     const path = findCompositionFrontier({
       start, key: pose => `${pose.actor}|${pose.bodies.join(';')}`, depth: remaining, limit: 18_000,
@@ -570,6 +573,7 @@ function planObjectComposition(scene: Scene, rows: NativeRows, memory: FieldCarr
         return kind === 'access' ? isAccess(pair) : !!pair;
       }),
     });
+    searches.push({ kind, found: !!path, commands: path?.length ?? null });
     if (!path) return;
     const steps = path.slice(0, maximumCommittedActions), last = path.at(-1)!;
     const relation = relations.find(relation => kind === 'access' ? isAccess(relation.cells(last.after.bodies))
@@ -583,6 +587,7 @@ function planObjectComposition(scene: Scene, rows: NativeRows, memory: FieldCarr
         : kind === 'access' ? 'Compose two observed objects to test access'
           : 'Test a reachable composition of two observed objects',
       marks: scene.marks, evidence, observe: false, composition: {
+        searches: [...searches],
         signatures, key: kind === 'exit' ? 'exit:' + scene.exit : relation!.id, target: pair ?? [scene.exit, scene.exit],
         ...(kind !== 'exit' && steps.length === path.length ? { at: steps.length - 1 } : {}),
         ...(opens.length ? { opens } : {}),
@@ -995,15 +1000,16 @@ export function observeFieldCarryAnimation(plan: FieldCarryPlan, index: number, 
 }
 
 function explainFieldCarryStep(plan: FieldCarryPlan, index: number, exit: Cell | undefined) {
-  const { before, step, after, placed, movedSupport, addedSupport, onSupport } = fieldStep(plan, index);
+  const { before, step, after, placed, movedSupport, addedSupport, onSupport, supportAt } = fieldStep(plan, index);
+  const choice = fieldCarryChoice(plan, index, { placed, movedSupport: !!movedSupport, addedSupport: !!addedSupport, onSupport: !!onSupport, supportAt }, exit);
   const evidence = plan.evidence, where = squareName(after.actor, plan.memory.profile);
   if (plan.observe) return {
-    purpose: 'Measure the effect of an untested input',
+    choice, purpose: 'Measure the effect of an untested input',
     why: 'This input has no measured direction for the piece with the visible outline. The outline gives SIC a reference for tracking what the command moves.',
     expected: 'Compare the position of the outlined piece and the nearby movable pieces with the position before the command.', evidence,
   };
   if (before.actor !== exit && after.actor === exit) return {
-    purpose: 'Reach the identified exit',
+    choice, purpose: 'Reach the identified exit',
     why: plan.bridge
       ? 'The measured crossing makes the exit reachable from the outlined piece’s current position.'
       : 'The projected arrangement leaves the identified exit reachable by this measured movement.',
@@ -1087,7 +1093,7 @@ function explainFieldCarryStep(plan: FieldCarryPlan, index: number, exit: Cell |
     const commands = plan.localRoute.commands;
     why += ` SIC found ${commands} ${commands === 1 ? 'command' : 'commands'} to reach this objective.`;
   }
-  return { purpose, why, expected: check, evidence };
+  return { choice, purpose, why, expected: check, evidence };
 }
 
 export function explainFieldCarrySteps(plan: FieldCarryPlan, rows: NativeRows) {

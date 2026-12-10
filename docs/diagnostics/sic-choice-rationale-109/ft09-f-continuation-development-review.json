@@ -1,0 +1,4100 @@
+{
+  "schema": "sic.ft09-continuation-development-review.v1",
+  "sourceHead": "9a3a70ba8a52fe6054fe237ecddf52a1bc942d22",
+  "sourceDirty": true,
+  "sourceFiles": {
+    "src/sic/choice-field-rationale.ts": "4d8a8f2c45109c822165c45b4995aad52a73dba7064bf78e4f8f0a4897fbb361",
+    "src/sic/window-relation.ts": "ee1b5901ff234ccaab386728241a65bc05f050676f3a886987d1bbc1ace4e51b",
+    "src/sic/reasoning-english.ts": "f0aba1ada3854f45af1842035a770dec213dc970bcf65c9e2b9efdb1bb6faa2d",
+    "src/sic/resolution-reasoning.ts": "72abc347973aef8aecf10606d8011a0f44ef1a0dce3364fd0cc2ecb1392e1e34",
+    "src/sic/choice-rationale.ts": "a7a87bb4dd1aa56443fd54f967a0f9ac11feb90a681260d7adfc2704d26e37db",
+    "src/sic/resolution-explanation-migration.ts": "ea5a77f2aa636884e49384dd815f6bc4585d29998564563d023bd185c6b6b703",
+    "scripts/sic-choice-rationale-review.mjs": "609b719ea41a00ed6efbe9ed3da786957322680f30dd89789f9b71aac99b6fec"
+  },
+  "nativeBaseline": {
+    "sourceSha": "d634ed055be4d381f9fcf57d31f436cc0c84a3a8",
+    "actions": 75,
+    "levels": 6
+  },
+  "developmentScope": "Native field selector over 75 chronological retained public before/after frames; this is not a new game-runtime campaign.",
+  "commandAndDecisionFactsIdentical": true,
+  "allReturnsAdmitOriginalPrefix": true,
+  "qualification": "withheld_pending_frozen_native_replay_and_separate_exact_reading",
+  "examples": [
+    {
+      "sequence": 2,
+      "level": 1,
+      "legacy": {
+        "reason": "The example at row 45, column 45 disagrees with the cell at row 45, column 37. The cell is blue and the examples call for red. SIC breaks the tie by checking the leftmost cell first, then the uppermost. One earlier click changed blue to red. SIC needs the same change at a second cell before reusing it.",
+        "expectation": "Measure the new cell value and check whether the other cells stay in place.",
+        "result": "The cell at row 45, column 37 changed from blue to red. The rest of the field stayed the same."
+      },
+      "e": {
+        "reason": "The earlier comparisons of the patterns gave the best fit when the center of each small pattern served as a color reference. The small pattern at pixel (48, 48) has a white square directly to the left of its red center, so the large cell directly to the left of this pattern must match red. The cell at pixel (40, 48) is blue. An earlier click changed a blue cell to red. SIC tests a second cell to check whether it changes from blue to red. Reuse of this effect requires the same change at 2 distinct cells. SIC selects the leftmost cell first among 3 eligible cells. The uppermost row resolves the remaining ties.",
+        "expectation": "Check whether the blue cell at pixel (40, 48) changes to red. Check that the rest of the field stays unchanged.",
+        "result": "The blue cell at pixel (40, 48) changed to red. The rest of the field stayed unchanged."
+      },
+      "developmentF": {
+        "reason": "SIC uses the alignment from action 1. The white square directly to the left of the red center of the small pattern at pixel (48, 48) requires the blue cell at pixel (40, 48) directly to the left of this pattern to match red. An earlier click changed a blue cell to red. SIC tests a second cell to check whether it changes from blue to red. Reuse of this effect requires the same change at 2 distinct cells. SIC selects the leftmost cell first among 3 eligible cells. The uppermost row resolves the remaining ties.",
+        "expectation": "Check whether the blue cell at pixel (40, 48) changes to red. Check that the rest of the field stays unchanged.",
+        "result": "The blue cell at pixel (40, 48) changed to red. The rest of the field stayed unchanged."
+      },
+      "sourceContext": {
+        "sourceRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:b537cde839031c14",
+        "returnRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:68e95248809efaf4",
+        "sourceClause": {
+          "kind": "sentences",
+          "clauses": [
+            {
+              "kind": "link",
+              "relation": "when",
+              "lead": {
+                "kind": "action",
+                "verb": "give",
+                "subject": {
+                  "kind": "noun",
+                  "head": "comparison",
+                  "article": "the",
+                  "modifier": "earlier",
+                  "of": {
+                    "kind": "noun",
+                    "head": "pattern",
+                    "article": "the",
+                    "plural": true
+                  },
+                  "plural": true
+                },
+                "object": {
+                  "kind": "noun",
+                  "head": "fit",
+                  "article": "the",
+                  "modifier": "best"
+                },
+                "tense": "past"
+              },
+              "follow": {
+                "kind": "action",
+                "verb": "serve",
+                "subject": {
+                  "kind": "noun",
+                  "head": "center",
+                  "article": "the",
+                  "of": {
+                    "kind": "noun",
+                    "head": "pattern",
+                    "article": "each",
+                    "modifier": "small"
+                  }
+                },
+                "object": {
+                  "kind": "noun",
+                  "head": "colorReference",
+                  "article": "a"
+                },
+                "tense": "past"
+              }
+            },
+            {
+              "kind": "action",
+              "verb": "require",
+              "subject": {
+                "kind": "noun",
+                "head": "square",
+                "article": "the",
+                "ink": 0,
+                "relativeTo": {
+                  "anchor": {
+                    "kind": "noun",
+                    "head": "center",
+                    "article": "the",
+                    "ink": 8,
+                    "of": {
+                      "kind": "noun",
+                      "head": "pattern",
+                      "article": "the",
+                      "modifier": "small",
+                      "location": {
+                        "kind": "site",
+                        "column": 48,
+                        "row": 48,
+                        "unit": "pixel"
+                      }
+                    }
+                  },
+                  "dx": -1,
+                  "dy": -1,
+                  "unit": "square"
+                }
+              },
+              "object": {
+                "kind": "noun",
+                "head": "cell",
+                "article": "the",
+                "ink": 9,
+                "location": {
+                  "kind": "site",
+                  "column": 40,
+                  "row": 40,
+                  "unit": "pixel"
+                },
+                "relativeTo": {
+                  "anchor": {
+                    "kind": "noun",
+                    "head": "pattern",
+                    "article": "this"
+                  },
+                  "dx": -1,
+                  "dy": -1,
+                  "unit": "cell"
+                }
+              },
+              "purpose": {
+                "kind": "action",
+                "verb": "match",
+                "object": {
+                  "kind": "color",
+                  "ink": 8
+                }
+              }
+            },
+            {
+              "kind": "action",
+              "verb": "be",
+              "subject": {
+                "kind": "noun",
+                "head": "effect",
+                "article": "the",
+                "of": {
+                  "kind": "noun",
+                  "head": "click",
+                  "article": "this"
+                }
+              },
+              "state": "unknown"
+            },
+            {
+              "kind": "action",
+              "verb": "test",
+              "subject": {
+                "kind": "such",
+                "value": "SIC"
+              },
+              "object": {
+                "kind": "noun",
+                "head": "click",
+                "article": "the",
+                "location": {
+                  "kind": "site",
+                  "column": 40,
+                  "row": 40,
+                  "unit": "pixel"
+                }
+              },
+              "purpose": {
+                "kind": "action",
+                "verb": "identify",
+                "object": {
+                  "kind": "noun",
+                  "head": "color",
+                  "article": "the",
+                  "modifier": "next"
+                }
+              }
+            },
+            {
+              "kind": "sentences",
+              "clauses": [
+                {
+                  "kind": "action",
+                  "verb": "select",
+                  "subject": {
+                    "kind": "such",
+                    "value": "SIC"
+                  },
+                  "object": {
+                    "kind": "noun",
+                    "head": "cell",
+                    "article": "the",
+                    "modifier": "leftmost"
+                  },
+                  "state": "first",
+                  "destination": {
+                    "preposition": "among",
+                    "term": {
+                      "kind": "count",
+                      "head": "cell",
+                      "count": 4,
+                      "modifier": "eligible"
+                    }
+                  }
+                },
+                {
+                  "kind": "action",
+                  "verb": "resolve",
+                  "subject": {
+                    "kind": "noun",
+                    "head": "row",
+                    "article": "the",
+                    "modifier": "uppermost"
+                  },
+                  "object": {
+                    "kind": "noun",
+                    "head": "tie",
+                    "article": "the",
+                    "modifier": "remaining",
+                    "plural": true
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "fieldBox": [
+          3,
+          1,
+          60,
+          58
+        ],
+        "alignment": {
+          "shape": [
+            3,
+            3
+          ],
+          "anchor": [
+            1,
+            1
+          ],
+          "orientation": 0,
+          "roles": {
+            "0": true,
+            "2": false
+          },
+          "cellSize": [
+            6,
+            6
+          ],
+          "pitch": [
+            8,
+            8
+          ]
+        }
+      },
+      "wordCounts": {
+        "eWhy": 115,
+        "developmentFWhy": 96
+      }
+    },
+    {
+      "sequence": 3,
+      "level": 1,
+      "legacy": {
+        "reason": "The example at row 45, column 45 disagrees with the cell at row 53, column 37. The cell is blue and the examples call for red. SIC breaks the tie by checking the leftmost cell first, then the uppermost. Clicks at 2 distinct cells changed blue to red. The examples allow that color here.",
+        "expectation": "The cell at row 53, column 37 should become red while the other cells stay unchanged.",
+        "result": "The cell at row 53, column 37 changed from blue to red. The rest of the field stayed the same."
+      },
+      "e": {
+        "reason": "The earlier comparisons of the patterns gave the best fit when the center of each small pattern served as a color reference. The small pattern at pixel (48, 48) has a white square below and to the left of its red center, so the large cell below and to the left of this pattern must match red. The cell at pixel (40, 56) is blue. Clicks at 2 distinct cells changed blue cells to red. SIC uses the confirmed change to satisfy 1 requirement. SIC selects the leftmost cell first among 2 eligible cells. The uppermost row resolves the remaining ties.",
+        "expectation": "Check that the blue cell at pixel (40, 56) changes to red. Check that the rest of the field stays unchanged.",
+        "result": "The blue cell at pixel (40, 56) changed to red. The rest of the field stayed unchanged."
+      },
+      "developmentF": {
+        "reason": "SIC uses the alignment from the earlier explanation. The white square below and to the left of the red center of the small pattern at pixel (48, 48) requires the blue cell at pixel (40, 56) below and to the left of this pattern to match red. Clicks at 2 distinct cells changed blue cells to red. SIC uses the confirmed change to satisfy 1 requirement. SIC selects the leftmost cell first among 2 eligible cells. The uppermost row resolves the remaining ties.",
+        "expectation": "Check that the blue cell at pixel (40, 56) changes to red. Check that the rest of the field stays unchanged.",
+        "result": "The blue cell at pixel (40, 56) changed to red. The rest of the field stayed unchanged."
+      },
+      "sourceContext": {
+        "sourceRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:b537cde839031c14",
+        "returnRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:68e95248809efaf4",
+        "sourceClause": {
+          "kind": "sentences",
+          "clauses": [
+            {
+              "kind": "link",
+              "relation": "when",
+              "lead": {
+                "kind": "action",
+                "verb": "give",
+                "subject": {
+                  "kind": "noun",
+                  "head": "comparison",
+                  "article": "the",
+                  "modifier": "earlier",
+                  "of": {
+                    "kind": "noun",
+                    "head": "pattern",
+                    "article": "the",
+                    "plural": true
+                  },
+                  "plural": true
+                },
+                "object": {
+                  "kind": "noun",
+                  "head": "fit",
+                  "article": "the",
+                  "modifier": "best"
+                },
+                "tense": "past"
+              },
+              "follow": {
+                "kind": "action",
+                "verb": "serve",
+                "subject": {
+                  "kind": "noun",
+                  "head": "center",
+                  "article": "the",
+                  "of": {
+                    "kind": "noun",
+                    "head": "pattern",
+                    "article": "each",
+                    "modifier": "small"
+                  }
+                },
+                "object": {
+                  "kind": "noun",
+                  "head": "colorReference",
+                  "article": "a"
+                },
+                "tense": "past"
+              }
+            },
+            {
+              "kind": "action",
+              "verb": "require",
+              "subject": {
+                "kind": "noun",
+                "head": "square",
+                "article": "the",
+                "ink": 0,
+                "relativeTo": {
+                  "anchor": {
+                    "kind": "noun",
+                    "head": "center",
+                    "article": "the",
+                    "ink": 8,
+                    "of": {
+                      "kind": "noun",
+                      "head": "pattern",
+                      "article": "the",
+                      "modifier": "small",
+                      "location": {
+                        "kind": "site",
+                        "column": 48,
+                        "row": 48,
+                        "unit": "pixel"
+                      }
+                    }
+                  },
+                  "dx": -1,
+                  "dy": -1,
+                  "unit": "square"
+                }
+              },
+              "object": {
+                "kind": "noun",
+                "head": "cell",
+                "article": "the",
+                "ink": 9,
+                "location": {
+                  "kind": "site",
+                  "column": 40,
+                  "row": 40,
+                  "unit": "pixel"
+                },
+                "relativeTo": {
+                  "anchor": {
+                    "kind": "noun",
+                    "head": "pattern",
+                    "article": "this"
+                  },
+                  "dx": -1,
+                  "dy": -1,
+                  "unit": "cell"
+                }
+              },
+              "purpose": {
+                "kind": "action",
+                "verb": "match",
+                "object": {
+                  "kind": "color",
+                  "ink": 8
+                }
+              }
+            },
+            {
+              "kind": "action",
+              "verb": "be",
+              "subject": {
+                "kind": "noun",
+                "head": "effect",
+                "article": "the",
+                "of": {
+                  "kind": "noun",
+                  "head": "click",
+                  "article": "this"
+                }
+              },
+              "state": "unknown"
+            },
+            {
+              "kind": "action",
+              "verb": "test",
+              "subject": {
+                "kind": "such",
+                "value": "SIC"
+              },
+              "object": {
+                "kind": "noun",
+                "head": "click",
+                "article": "the",
+                "location": {
+                  "kind": "site",
+                  "column": 40,
+                  "row": 40,
+                  "unit": "pixel"
+                }
+              },
+              "purpose": {
+                "kind": "action",
+                "verb": "identify",
+                "object": {
+                  "kind": "noun",
+                  "head": "color",
+                  "article": "the",
+                  "modifier": "next"
+                }
+              }
+            },
+            {
+              "kind": "sentences",
+              "clauses": [
+                {
+                  "kind": "action",
+                  "verb": "select",
+                  "subject": {
+                    "kind": "such",
+                    "value": "SIC"
+                  },
+                  "object": {
+                    "kind": "noun",
+                    "head": "cell",
+                    "article": "the",
+                    "modifier": "leftmost"
+                  },
+                  "state": "first",
+                  "destination": {
+                    "preposition": "among",
+                    "term": {
+                      "kind": "count",
+                      "head": "cell",
+                      "count": 4,
+                      "modifier": "eligible"
+                    }
+                  }
+                },
+                {
+                  "kind": "action",
+                  "verb": "resolve",
+                  "subject": {
+                    "kind": "noun",
+                    "head": "row",
+                    "article": "the",
+                    "modifier": "uppermost"
+                  },
+                  "object": {
+                    "kind": "noun",
+                    "head": "tie",
+                    "article": "the",
+                    "modifier": "remaining",
+                    "plural": true
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "fieldBox": [
+          3,
+          1,
+          60,
+          58
+        ],
+        "alignment": {
+          "shape": [
+            3,
+            3
+          ],
+          "anchor": [
+            1,
+            1
+          ],
+          "orientation": 0,
+          "roles": {
+            "0": true,
+            "2": false
+          },
+          "cellSize": [
+            6,
+            6
+          ],
+          "pitch": [
+            8,
+            8
+          ]
+        }
+      },
+      "wordCounts": {
+        "eWhy": 101,
+        "developmentFWhy": 83
+      }
+    },
+    {
+      "sequence": 42,
+      "level": 5,
+      "legacy": {
+        "reason": "The marking at row 13, column 23 suggests a control. SIC needs to verify which cells it changes to decide whether it can make the field match the examples.",
+        "expectation": "Check for predicted color changes at row 13, column 15 from green to purple, row 5, column 23 from green to purple, row 13, column 23 from green to purple, and 2 more cells. The rest of the field should stay as it was.",
+        "result": "The predicted color changes appeared at row 13, column 15 from green to purple, row 5, column 23 from green to purple, row 13, column 23 from green to purple, and 2 more cells. The rest of the field stayed the same."
+      },
+      "e": {
+        "reason": "The earlier comparisons of the patterns gave the best fit when the center of each small pattern served as a color reference. The small pattern at pixel (18, 8) has a gray square below and to the right of its green center, so the large cell below and to the right of this pattern must differ from green. The cell at pixel (26, 16) is green. 3 other squares supply 3 additional requirements for the affected cells. The magenta mark points toward 4 adjacent cells. The effect of this click is unknown. SIC tests the click at pixel (26, 16) before the planned repair to verify the predicted change of 5 cells. The green cell directly to the left of the selected cell, the green cell directly above the selected cell, and the green cell directly to the right of the selected cell would change temporarily to purple, although purple does not satisfy the requirements of these cells. The planned clicks at these cells would restore them to green, while the selected cell would stay purple. The predicted changes would leave 14 unmatched cells. The plan with 21 clicks can satisfy 29 requirements if tests confirm the predicted effects.",
+        "expectation": "Check whether the selected cell and 4 adjacent cells change from green to purple. Check that the rest of the field stays unchanged.",
+        "result": "The selected cell and 4 adjacent cells changed from green to purple. The rest of the field stayed unchanged."
+      },
+      "developmentF": {
+        "reason": "The earlier comparisons of the patterns gave the best fit when the center of each small pattern served as a color reference. The gray square below and to the right of the green center of the small pattern at pixel (18, 8) requires the green cell at pixel (26, 16) below and to the right of this pattern to differ from green. 3 other squares supply 3 additional requirements for the affected cells. The magenta mark points toward 4 adjacent cells. The effect of this click is unknown. SIC tests the click at pixel (26, 16) before the planned repair to verify the predicted change of 5 cells. The green cell directly to the left of the selected cell, the green cell directly above the selected cell, and the green cell directly to the right of the selected cell would change temporarily to purple, although purple does not satisfy the requirements of these cells. The planned clicks at these cells would restore them to green, while the selected cell would stay purple. The predicted changes would leave 14 unmatched cells. The plan with 21 clicks can satisfy 29 requirements if tests confirm the predicted effects. This plan uses the fewest clicks among 2 compared combinations.",
+        "expectation": "Check whether the selected cell and 4 adjacent cells change from green to purple. Check that the rest of the field stays unchanged.",
+        "result": "The selected cell and 4 adjacent cells changed from green to purple. The rest of the field stayed unchanged."
+      },
+      "sourceContext": null,
+      "wordCounts": {
+        "eWhy": 199,
+        "developmentFWhy": 205
+      }
+    },
+    {
+      "sequence": 43,
+      "level": 5,
+      "legacy": {
+        "reason": "The marking at row 13, column 15 suggests a control. SIC needs to verify which cells it changes to decide whether it can make the field match the examples.",
+        "expectation": "Check for predicted color changes at row 13, column 15 from purple to green. The rest of the field should stay as it was.",
+        "result": "The predicted color changes appeared at row 13, column 15 from purple to green. The rest of the field stayed the same."
+      },
+      "e": {
+        "reason": "The earlier comparisons of the patterns gave the best fit when the center of each small pattern served as a color reference. The small pattern at pixel (18, 8) has a white square directly below its green center, so the large cell directly below this pattern must match green. The cell at pixel (18, 16) is purple. The effect of this click is unknown. SIC tests the click at pixel (18, 16) before the planned repair to verify the predicted change of 1 cell. The predicted changes would leave 13 unmatched cells. The plan with 20 clicks can satisfy 29 requirements if tests confirm the predicted effects.",
+        "expectation": "Check whether the selected purple cell changes to green. Check that the rest of the field stays unchanged.",
+        "result": "The selected purple cell changed to green. The rest of the field stayed unchanged."
+      },
+      "developmentF": {
+        "reason": "The earlier comparisons of the patterns gave the best fit when the center of each small pattern served as a color reference. The white square directly below the green center of the small pattern at pixel (18, 8) requires the purple cell at pixel (18, 16) directly below this pattern to match green. The effect of this click is unknown. SIC tests the click at pixel (18, 16) before the planned repair to verify the predicted change of 1 cell. The predicted changes would leave 13 unmatched cells. The plan with 20 clicks can satisfy 29 requirements if tests confirm the predicted effects. This plan uses the fewest clicks among 2 compared combinations.",
+        "expectation": "Check whether the selected purple cell changes to green. Check that the rest of the field stays unchanged.",
+        "result": "The selected purple cell changed to green. The rest of the field stayed unchanged."
+      },
+      "sourceContext": {
+        "sourceRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:42:frame:77716da8d4ce63eb",
+        "returnRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:43:frame:79d3b8b72472ea40",
+        "sourceClause": {
+          "kind": "sentences",
+          "clauses": [
+            {
+              "kind": "link",
+              "relation": "when",
+              "lead": {
+                "kind": "action",
+                "verb": "give",
+                "subject": {
+                  "kind": "noun",
+                  "head": "comparison",
+                  "article": "the",
+                  "modifier": "earlier",
+                  "of": {
+                    "kind": "noun",
+                    "head": "pattern",
+                    "article": "the",
+                    "plural": true
+                  },
+                  "plural": true
+                },
+                "object": {
+                  "kind": "noun",
+                  "head": "fit",
+                  "article": "the",
+                  "modifier": "best"
+                },
+                "tense": "past"
+              },
+              "follow": {
+                "kind": "action",
+                "verb": "serve",
+                "subject": {
+                  "kind": "noun",
+                  "head": "center",
+                  "article": "the",
+                  "of": {
+                    "kind": "noun",
+                    "head": "pattern",
+                    "article": "each",
+                    "modifier": "small"
+                  }
+                },
+                "object": {
+                  "kind": "noun",
+                  "head": "colorReference",
+                  "article": "a"
+                },
+                "tense": "past"
+              }
+            },
+            {
+              "kind": "action",
+              "verb": "require",
+              "subject": {
+                "kind": "noun",
+                "head": "square",
+                "article": "the",
+                "ink": 2,
+                "relativeTo": {
+                  "anchor": {
+                    "kind": "noun",
+                    "head": "center",
+                    "article": "the",
+                    "ink": 14,
+                    "of": {
+                      "kind": "noun",
+                      "head": "pattern",
+                      "article": "the",
+                      "modifier": "small",
+                      "location": {
+                        "kind": "site",
+                        "column": 18,
+                        "row": 8,
+                        "unit": "pixel"
+                      }
+                    }
+                  },
+                  "dx": 1,
+                  "dy": 1,
+                  "unit": "square"
+                }
+              },
+              "object": {
+                "kind": "noun",
+                "head": "cell",
+                "article": "the",
+                "ink": 14,
+                "location": {
+                  "kind": "site",
+                  "column": 26,
+                  "row": 16,
+                  "unit": "pixel"
+                },
+                "relativeTo": {
+                  "anchor": {
+                    "kind": "noun",
+                    "head": "pattern",
+                    "article": "this"
+                  },
+                  "dx": 1,
+                  "dy": 1,
+                  "unit": "cell"
+                }
+              },
+              "purpose": {
+                "kind": "action",
+                "verb": "differ",
+                "destination": {
+                  "preposition": "from",
+                  "term": {
+                    "kind": "color",
+                    "ink": 14
+                  }
+                }
+              }
+            },
+            {
+              "kind": "action",
+              "verb": "supply",
+              "subject": {
+                "kind": "count",
+                "head": "square",
+                "count": 3,
+                "modifier": "other"
+              },
+              "object": {
+                "kind": "count",
+                "head": "requirement",
+                "count": 3,
+                "modifier": "additional"
+              },
+              "destination": {
+                "preposition": "for",
+                "term": {
+                  "kind": "noun",
+                  "head": "cell",
+                  "article": "the",
+                  "modifier": "affected",
+                  "plural": true
+                }
+              }
+            },
+            {
+              "kind": "action",
+              "verb": "point",
+              "subject": {
+                "kind": "noun",
+                "head": "mark",
+                "article": "the",
+                "ink": 6
+              },
+              "destination": {
+                "preposition": "toward",
+                "term": {
+                  "kind": "count",
+                  "head": "cell",
+                  "count": 4,
+                  "modifier": "adjacent"
+                }
+              }
+            },
+            {
+              "kind": "action",
+              "verb": "be",
+              "subject": {
+                "kind": "noun",
+                "head": "effect",
+                "article": "the",
+                "of": {
+                  "kind": "noun",
+                  "head": "click",
+                  "article": "this"
+                }
+              },
+              "state": "unknown"
+            },
+            {
+              "kind": "action",
+              "verb": "test",
+              "subject": {
+                "kind": "such",
+                "value": "SIC"
+              },
+              "object": {
+                "kind": "noun",
+                "head": "click",
+                "article": "the",
+                "location": {
+                  "kind": "site",
+                  "column": 26,
+                  "row": 16,
+                  "unit": "pixel"
+                }
+              },
+              "purpose": {
+                "kind": "action",
+                "verb": "verify",
+                "object": {
+                  "kind": "noun",
+                  "head": "change",
+                  "article": "the",
+                  "modifier": "predicted",
+                  "of": {
+                    "kind": "count",
+                    "head": "cell",
+                    "count": 5
+                  }
+                }
+              },
+              "destination": {
+                "preposition": "before",
+                "term": {
+                  "kind": "noun",
+                  "head": "repair",
+                  "article": "the",
+                  "modifier": "planned"
+                }
+              }
+            },
+            {
+              "kind": "link",
+              "relation": "although",
+              "lead": {
+                "kind": "action",
+                "verb": "change",
+                "subject": {
+                  "kind": "list",
+                  "items": [
+                    {
+                      "kind": "noun",
+                      "head": "cell",
+                      "article": "the",
+                      "ink": 14,
+                      "relativeTo": {
+                        "anchor": {
+                          "kind": "noun",
+                          "head": "cell",
+                          "article": "the",
+                          "modifier": "selected"
+                        },
+                        "dx": -1,
+                        "dy": 0,
+                        "unit": "cell"
+                      }
+                    },
+                    {
+                      "kind": "noun",
+                      "head": "cell",
+                      "article": "the",
+                      "ink": 14,
+                      "relativeTo": {
+                        "anchor": {
+                          "kind": "noun",
+                          "head": "cell",
+                          "article": "the",
+                          "modifier": "selected"
+                        },
+                        "dx": 0,
+                        "dy": -1,
+                        "unit": "cell"
+                      }
+                    },
+                    {
+                      "kind": "noun",
+                      "head": "cell",
+                      "article": "the",
+                      "ink": 14,
+                      "relativeTo": {
+                        "anchor": {
+                          "kind": "noun",
+                          "head": "cell",
+                          "article": "the",
+                          "modifier": "selected"
+                        },
+                        "dx": 1,
+                        "dy": 0,
+                        "unit": "cell"
+                      }
+                    }
+                  ]
+                },
+                "destination": {
+                  "preposition": "to",
+                  "term": {
+                    "kind": "color",
+                    "ink": 15
+                  }
+                },
+                "manner": "temporarily",
+                "tense": "would"
+              },
+              "follow": {
+                "kind": "action",
+                "verb": "satisfy",
+                "subject": {
+                  "kind": "color",
+                  "ink": 15
+                },
+                "object": {
+                  "kind": "noun",
+                  "head": "requirement",
+                  "article": "the",
+                  "of": {
+                    "kind": "noun",
+                    "head": "cell",
+                    "article": "these",
+                    "plural": true
+                  },
+                  "plural": true
+                },
+                "negative": true
+              },
+              "punctuation": "comma"
+            },
+            {
+              "kind": "link",
+              "relation": "while",
+              "lead": {
+                "kind": "action",
+                "verb": "restore",
+                "subject": {
+                  "kind": "noun",
+                  "head": "click",
+                  "article": "the",
+                  "modifier": "planned",
+                  "plural": true,
+                  "location": {
+                    "kind": "noun",
+                    "head": "cell",
+                    "article": "these",
+                    "plural": true
+                  }
+                },
+                "object": {
+                  "kind": "such",
+                  "value": "them"
+                },
+                "destination": {
+                  "preposition": "to",
+                  "term": {
+                    "kind": "color",
+                    "ink": 14
+                  }
+                },
+                "tense": "would"
+              },
+              "follow": {
+                "kind": "action",
+                "verb": "stay",
+                "subject": {
+                  "kind": "noun",
+                  "head": "cell",
+                  "article": "the",
+                  "modifier": "selected"
+                },
+                "object": {
+                  "kind": "color",
+                  "ink": 15
+                },
+                "tense": "would"
+              },
+              "punctuation": "comma"
+            },
+            {
+              "kind": "action",
+              "verb": "leave",
+              "subject": {
+                "kind": "noun",
+                "head": "change",
+                "article": "the",
+                "modifier": "predicted",
+                "plural": true
+              },
+              "object": {
+                "kind": "count",
+                "head": "cell",
+                "count": 14,
+                "modifier": "unmatched"
+              },
+              "tense": "would"
+            },
+            {
+              "kind": "link",
+              "relation": "if",
+              "lead": {
+                "kind": "action",
+                "verb": "satisfy",
+                "subject": {
+                  "kind": "noun",
+                  "head": "plan",
+                  "article": "the",
+                  "with": {
+                    "kind": "count",
+                    "head": "click",
+                    "count": 21
+                  }
+                },
+                "object": {
+                  "kind": "count",
+                  "head": "requirement",
+                  "count": 29
+                },
+                "tense": "can"
+              },
+              "follow": {
+                "kind": "action",
+                "verb": "confirm",
+                "subject": {
+                  "kind": "noun",
+                  "head": "test",
+                  "plural": true
+                },
+                "object": {
+                  "kind": "noun",
+                  "head": "effect",
+                  "article": "the",
+                  "modifier": "predicted",
+                  "plural": true
+                }
+              }
+            },
+            {
+              "kind": "action",
+              "verb": "use",
+              "subject": {
+                "kind": "noun",
+                "head": "plan",
+                "article": "this"
+              },
+              "object": {
+                "kind": "noun",
+                "head": "click",
+                "article": "the",
+                "modifier": "fewest",
+                "plural": true
+              },
+              "destination": {
+                "preposition": "among",
+                "term": {
+                  "kind": "count",
+                  "head": "combination",
+                  "count": 2,
+                  "modifier": "compared"
+                }
+              }
+            }
+          ]
+        },
+        "fieldBox": [
+          5,
+          3,
+          60,
+          58
+        ],
+        "alignment": {
+          "shape": [
+            3,
+            3
+          ],
+          "anchor": [
+            1,
+            1
+          ],
+          "orientation": 0,
+          "roles": {
+            "0": true,
+            "2": false
+          },
+          "cellSize": [
+            6,
+            6
+          ],
+          "pitch": [
+            8,
+            8
+          ]
+        },
+        "binary": {
+          "constraintCount": 29,
+          "selectedControls": [
+            "14,12",
+            "14,20",
+            "14,28",
+            "14,36",
+            "14,52",
+            "22,4",
+            "22,12",
+            "22,28",
+            "30,4",
+            "30,12",
+            "30,20",
+            "30,28",
+            "30,36",
+            "30,44",
+            "30,52",
+            "38,36",
+            "38,44",
+            "38,52",
+            "46,20",
+            "46,36",
+            "46,44"
+          ]
+        }
+      },
+      "wordCounts": {
+        "eWhy": 107,
+        "developmentFWhy": 113
+      }
+    },
+    {
+      "sequence": 44,
+      "level": 5,
+      "legacy": {
+        "reason": "The repair uses the measured effect of the control at row 29, column 23 to make the field match the examples.",
+        "expectation": "Check for predicted color changes at row 29, column 15 from green to purple, row 21, column 23 from purple to green, row 29, column 23 from green to purple, and 1 more cells. The rest of the field should stay as it was.",
+        "result": "The predicted color changes appeared at row 29, column 15 from green to purple, row 21, column 23 from purple to green, row 29, column 23 from green to purple, and 1 more cells. The rest of the field stayed the same."
+      },
+      "e": {
+        "reason": "The earlier comparisons of the patterns gave the best fit when the center of each small pattern served as a color reference. The small pattern at pixel (26, 40) has a gray square directly above its green center, so the large cell directly above this pattern must differ from green. The cell at pixel (26, 32) is green. 4 other squares supply 4 additional requirements for the affected cells. The magenta mark points toward 4 adjacent cells. The neighbor directly below the selected cell is a pattern, so this pattern should stay unchanged. The earlier test confirmed the effect of this type of control. The green cell directly to the left of the selected cell and the green cell directly to the right of the selected cell should change temporarily to purple, although purple does not satisfy the requirements of these cells. The planned clicks at these cells would restore them to green, while the selected cell would stay purple. This click belongs to the earlier repair plan of 19 clicks, and this plan can satisfy all 29 requirements. 3 cells would remain unmatched without this click. This plan uses the fewest clicks among 2 compared combinations.",
+        "expectation": "Check that the green cell directly to the left of the selected cell, the selected green cell, and the green cell directly to the right of the selected cell change to purple. Check that the purple cell directly above the selected cell changes to green. Check that the rest of the field stays unchanged.",
+        "result": "The green cell directly to the left of the selected cell, the selected green cell, and the green cell directly to the right of the selected cell changed to purple. The purple cell directly above the selected cell changed to green. The rest of the field stayed unchanged."
+      },
+      "developmentF": {
+        "reason": "SIC continues the repair plan from action 43. The gray square directly above the green center of the small pattern at pixel (26, 40) requires the green cell at pixel (26, 32) directly above this pattern to differ from green. 4 other squares supply 4 additional requirements for the affected cells. The magenta mark points toward 4 adjacent cells. The neighbor directly below the selected cell is a pattern, so this pattern should stay unchanged. The earlier test confirmed the effect of this type of control. The green cell directly to the left of the selected cell and the green cell directly to the right of the selected cell should change temporarily to purple, although purple does not satisfy the requirements of these cells. The planned clicks at these cells would restore them to green, while the selected cell would stay purple. 3 cells would remain unmatched without this click.",
+        "expectation": "Check that the green cell directly to the left of the selected cell, the selected green cell, and the green cell directly to the right of the selected cell change to purple. Check that the purple cell directly above the selected cell changes to green. Check that the rest of the field stays unchanged.",
+        "result": "The green cell directly to the left of the selected cell, the selected green cell, and the green cell directly to the right of the selected cell changed to purple. The purple cell directly above the selected cell changed to green. The rest of the field stayed unchanged."
+      },
+      "sourceContext": {
+        "sourceRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:43:frame:79d3b8b72472ea40",
+        "returnRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:44:frame:5179c6fd96d96312",
+        "sourceClause": {
+          "kind": "sentences",
+          "clauses": [
+            {
+              "kind": "link",
+              "relation": "when",
+              "lead": {
+                "kind": "action",
+                "verb": "give",
+                "subject": {
+                  "kind": "noun",
+                  "head": "comparison",
+                  "article": "the",
+                  "modifier": "earlier",
+                  "of": {
+                    "kind": "noun",
+                    "head": "pattern",
+                    "article": "the",
+                    "plural": true
+                  },
+                  "plural": true
+                },
+                "object": {
+                  "kind": "noun",
+                  "head": "fit",
+                  "article": "the",
+                  "modifier": "best"
+                },
+                "tense": "past"
+              },
+              "follow": {
+                "kind": "action",
+                "verb": "serve",
+                "subject": {
+                  "kind": "noun",
+                  "head": "center",
+                  "article": "the",
+                  "of": {
+                    "kind": "noun",
+                    "head": "pattern",
+                    "article": "each",
+                    "modifier": "small"
+                  }
+                },
+                "object": {
+                  "kind": "noun",
+                  "head": "colorReference",
+                  "article": "a"
+                },
+                "tense": "past"
+              }
+            },
+            {
+              "kind": "action",
+              "verb": "require",
+              "subject": {
+                "kind": "noun",
+                "head": "square",
+                "article": "the",
+                "ink": 0,
+                "relativeTo": {
+                  "anchor": {
+                    "kind": "noun",
+                    "head": "center",
+                    "article": "the",
+                    "ink": 14,
+                    "of": {
+                      "kind": "noun",
+                      "head": "pattern",
+                      "article": "the",
+                      "modifier": "small",
+                      "location": {
+                        "kind": "site",
+                        "column": 18,
+                        "row": 8,
+                        "unit": "pixel"
+                      }
+                    }
+                  },
+                  "dx": 0,
+                  "dy": 1,
+                  "unit": "square"
+                }
+              },
+              "object": {
+                "kind": "noun",
+                "head": "cell",
+                "article": "the",
+                "ink": 15,
+                "location": {
+                  "kind": "site",
+                  "column": 18,
+                  "row": 16,
+                  "unit": "pixel"
+                },
+                "relativeTo": {
+                  "anchor": {
+                    "kind": "noun",
+                    "head": "pattern",
+                    "article": "this"
+                  },
+                  "dx": 0,
+                  "dy": 1,
+                  "unit": "cell"
+                }
+              },
+              "purpose": {
+                "kind": "action",
+                "verb": "match",
+                "object": {
+                  "kind": "color",
+                  "ink": 14
+                }
+              }
+            },
+            {
+              "kind": "action",
+              "verb": "be",
+              "subject": {
+                "kind": "noun",
+                "head": "effect",
+                "article": "the",
+                "of": {
+                  "kind": "noun",
+                  "head": "click",
+                  "article": "this"
+                }
+              },
+              "state": "unknown"
+            },
+            {
+              "kind": "action",
+              "verb": "test",
+              "subject": {
+                "kind": "such",
+                "value": "SIC"
+              },
+              "object": {
+                "kind": "noun",
+                "head": "click",
+                "article": "the",
+                "location": {
+                  "kind": "site",
+                  "column": 18,
+                  "row": 16,
+                  "unit": "pixel"
+                }
+              },
+              "purpose": {
+                "kind": "action",
+                "verb": "verify",
+                "object": {
+                  "kind": "noun",
+                  "head": "change",
+                  "article": "the",
+                  "modifier": "predicted",
+                  "of": {
+                    "kind": "count",
+                    "head": "cell",
+                    "count": 1
+                  }
+                }
+              },
+              "destination": {
+                "preposition": "before",
+                "term": {
+                  "kind": "noun",
+                  "head": "repair",
+                  "article": "the",
+                  "modifier": "planned"
+                }
+              }
+            },
+            {
+              "kind": "action",
+              "verb": "leave",
+              "subject": {
+                "kind": "noun",
+                "head": "change",
+                "article": "the",
+                "modifier": "predicted",
+                "plural": true
+              },
+              "object": {
+                "kind": "count",
+                "head": "cell",
+                "count": 13,
+                "modifier": "unmatched"
+              },
+              "tense": "would"
+            },
+            {
+              "kind": "link",
+              "relation": "if",
+              "lead": {
+                "kind": "action",
+                "verb": "satisfy",
+                "subject": {
+                  "kind": "noun",
+                  "head": "plan",
+                  "article": "the",
+                  "with": {
+                    "kind": "count",
+                    "head": "click",
+                    "count": 20
+                  }
+                },
+                "object": {
+                  "kind": "count",
+                  "head": "requirement",
+                  "count": 29
+                },
+                "tense": "can"
+              },
+              "follow": {
+                "kind": "action",
+                "verb": "confirm",
+                "subject": {
+                  "kind": "noun",
+                  "head": "test",
+                  "plural": true
+                },
+                "object": {
+                  "kind": "noun",
+                  "head": "effect",
+                  "article": "the",
+                  "modifier": "predicted",
+                  "plural": true
+                }
+              }
+            },
+            {
+              "kind": "action",
+              "verb": "use",
+              "subject": {
+                "kind": "noun",
+                "head": "plan",
+                "article": "this"
+              },
+              "object": {
+                "kind": "noun",
+                "head": "click",
+                "article": "the",
+                "modifier": "fewest",
+                "plural": true
+              },
+              "destination": {
+                "preposition": "among",
+                "term": {
+                  "kind": "count",
+                  "head": "combination",
+                  "count": 2,
+                  "modifier": "compared"
+                }
+              }
+            }
+          ]
+        },
+        "fieldBox": [
+          5,
+          3,
+          60,
+          58
+        ],
+        "alignment": {
+          "shape": [
+            3,
+            3
+          ],
+          "anchor": [
+            1,
+            1
+          ],
+          "orientation": 0,
+          "roles": {
+            "0": true,
+            "2": false
+          },
+          "cellSize": [
+            6,
+            6
+          ],
+          "pitch": [
+            8,
+            8
+          ]
+        },
+        "binary": {
+          "constraintCount": 29,
+          "selectedControls": [
+            "14,12",
+            "14,20",
+            "14,28",
+            "14,36",
+            "14,52",
+            "22,4",
+            "22,28",
+            "30,4",
+            "30,12",
+            "30,20",
+            "30,28",
+            "30,36",
+            "30,44",
+            "30,52",
+            "38,36",
+            "38,44",
+            "38,52",
+            "46,20",
+            "46,36",
+            "46,44"
+          ]
+        }
+      },
+      "wordCounts": {
+        "eWhy": 197,
+        "developmentFWhy": 150
+      }
+    },
+    {
+      "sequence": 46,
+      "level": 5,
+      "legacy": {
+        "reason": "The repair uses the measured effect of the control at row 21, column 15 to make the field match the examples.",
+        "expectation": "Check for predicted color changes at row 21, column 15 from green to purple. The rest of the field should stay as it was.",
+        "result": "The predicted color changes appeared at row 21, column 15 from green to purple. The rest of the field stayed the same."
+      },
+      "e": {
+        "reason": "The earlier comparisons of the patterns gave the best fit when the center of each small pattern served as a color reference. The small pattern at pixel (10, 32) has a white square above and to the right of its purple center, so the large cell above and to the right of this pattern must match purple. The cell at pixel (18, 24) is green. The earlier test confirmed the effect of this type of control. This click should reduce the mismatches from 17 cells to 16 cells. This click belongs to the earlier repair plan of 17 clicks, and this plan can satisfy all 29 requirements. 1 cell would remain unmatched without this click. This plan uses the fewest clicks among 2 compared combinations.",
+        "expectation": "Check that the selected green cell changes to purple. Check that the rest of the field stays unchanged.",
+        "result": "The selected green cell changed to purple. The rest of the field stayed unchanged."
+      },
+      "developmentF": {
+        "reason": "SIC continues the repair plan from the earlier explanation. The white square above and to the right of the purple center of the small pattern at pixel (10, 32) requires the green cell at pixel (18, 24) above and to the right of this pattern to match purple. The earlier test confirmed the effect of this type of control. This click should reduce the mismatches from 17 cells to 16 cells. 1 cell would remain unmatched without this click.",
+        "expectation": "Check that the selected green cell changes to purple. Check that the rest of the field stays unchanged.",
+        "result": "The selected green cell changed to purple. The rest of the field stayed unchanged."
+      },
+      "sourceContext": {
+        "sourceRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:43:frame:79d3b8b72472ea40",
+        "returnRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:44:frame:5179c6fd96d96312",
+        "sourceClause": {
+          "kind": "sentences",
+          "clauses": [
+            {
+              "kind": "link",
+              "relation": "when",
+              "lead": {
+                "kind": "action",
+                "verb": "give",
+                "subject": {
+                  "kind": "noun",
+                  "head": "comparison",
+                  "article": "the",
+                  "modifier": "earlier",
+                  "of": {
+                    "kind": "noun",
+                    "head": "pattern",
+                    "article": "the",
+                    "plural": true
+                  },
+                  "plural": true
+                },
+                "object": {
+                  "kind": "noun",
+                  "head": "fit",
+                  "article": "the",
+                  "modifier": "best"
+                },
+                "tense": "past"
+              },
+              "follow": {
+                "kind": "action",
+                "verb": "serve",
+                "subject": {
+                  "kind": "noun",
+                  "head": "center",
+                  "article": "the",
+                  "of": {
+                    "kind": "noun",
+                    "head": "pattern",
+                    "article": "each",
+                    "modifier": "small"
+                  }
+                },
+                "object": {
+                  "kind": "noun",
+                  "head": "colorReference",
+                  "article": "a"
+                },
+                "tense": "past"
+              }
+            },
+            {
+              "kind": "action",
+              "verb": "require",
+              "subject": {
+                "kind": "noun",
+                "head": "square",
+                "article": "the",
+                "ink": 0,
+                "relativeTo": {
+                  "anchor": {
+                    "kind": "noun",
+                    "head": "center",
+                    "article": "the",
+                    "ink": 14,
+                    "of": {
+                      "kind": "noun",
+                      "head": "pattern",
+                      "article": "the",
+                      "modifier": "small",
+                      "location": {
+                        "kind": "site",
+                        "column": 18,
+                        "row": 8,
+                        "unit": "pixel"
+                      }
+                    }
+                  },
+                  "dx": 0,
+                  "dy": 1,
+                  "unit": "square"
+                }
+              },
+              "object": {
+                "kind": "noun",
+                "head": "cell",
+                "article": "the",
+                "ink": 15,
+                "location": {
+                  "kind": "site",
+                  "column": 18,
+                  "row": 16,
+                  "unit": "pixel"
+                },
+                "relativeTo": {
+                  "anchor": {
+                    "kind": "noun",
+                    "head": "pattern",
+                    "article": "this"
+                  },
+                  "dx": 0,
+                  "dy": 1,
+                  "unit": "cell"
+                }
+              },
+              "purpose": {
+                "kind": "action",
+                "verb": "match",
+                "object": {
+                  "kind": "color",
+                  "ink": 14
+                }
+              }
+            },
+            {
+              "kind": "action",
+              "verb": "be",
+              "subject": {
+                "kind": "noun",
+                "head": "effect",
+                "article": "the",
+                "of": {
+                  "kind": "noun",
+                  "head": "click",
+                  "article": "this"
+                }
+              },
+              "state": "unknown"
+            },
+            {
+              "kind": "action",
+              "verb": "test",
+              "subject": {
+                "kind": "such",
+                "value": "SIC"
+              },
+              "object": {
+                "kind": "noun",
+                "head": "click",
+                "article": "the",
+                "location": {
+                  "kind": "site",
+                  "column": 18,
+                  "row": 16,
+                  "unit": "pixel"
+                }
+              },
+              "purpose": {
+                "kind": "action",
+                "verb": "verify",
+                "object": {
+                  "kind": "noun",
+                  "head": "change",
+                  "article": "the",
+                  "modifier": "predicted",
+                  "of": {
+                    "kind": "count",
+                    "head": "cell",
+                    "count": 1
+                  }
+                }
+              },
+              "destination": {
+                "preposition": "before",
+                "term": {
+                  "kind": "noun",
+                  "head": "repair",
+                  "article": "the",
+                  "modifier": "planned"
+                }
+              }
+            },
+            {
+              "kind": "action",
+              "verb": "leave",
+              "subject": {
+                "kind": "noun",
+                "head": "change",
+                "article": "the",
+                "modifier": "predicted",
+                "plural": true
+              },
+              "object": {
+                "kind": "count",
+                "head": "cell",
+                "count": 13,
+                "modifier": "unmatched"
+              },
+              "tense": "would"
+            },
+            {
+              "kind": "link",
+              "relation": "if",
+              "lead": {
+                "kind": "action",
+                "verb": "satisfy",
+                "subject": {
+                  "kind": "noun",
+                  "head": "plan",
+                  "article": "the",
+                  "with": {
+                    "kind": "count",
+                    "head": "click",
+                    "count": 20
+                  }
+                },
+                "object": {
+                  "kind": "count",
+                  "head": "requirement",
+                  "count": 29
+                },
+                "tense": "can"
+              },
+              "follow": {
+                "kind": "action",
+                "verb": "confirm",
+                "subject": {
+                  "kind": "noun",
+                  "head": "test",
+                  "plural": true
+                },
+                "object": {
+                  "kind": "noun",
+                  "head": "effect",
+                  "article": "the",
+                  "modifier": "predicted",
+                  "plural": true
+                }
+              }
+            },
+            {
+              "kind": "action",
+              "verb": "use",
+              "subject": {
+                "kind": "noun",
+                "head": "plan",
+                "article": "this"
+              },
+              "object": {
+                "kind": "noun",
+                "head": "click",
+                "article": "the",
+                "modifier": "fewest",
+                "plural": true
+              },
+              "destination": {
+                "preposition": "among",
+                "term": {
+                  "kind": "count",
+                  "head": "combination",
+                  "count": 2,
+                  "modifier": "compared"
+                }
+              }
+            }
+          ]
+        },
+        "fieldBox": [
+          5,
+          3,
+          60,
+          58
+        ],
+        "alignment": {
+          "shape": [
+            3,
+            3
+          ],
+          "anchor": [
+            1,
+            1
+          ],
+          "orientation": 0,
+          "roles": {
+            "0": true,
+            "2": false
+          },
+          "cellSize": [
+            6,
+            6
+          ],
+          "pitch": [
+            8,
+            8
+          ]
+        },
+        "binary": {
+          "constraintCount": 29,
+          "selectedControls": [
+            "14,12",
+            "14,20",
+            "14,28",
+            "14,36",
+            "14,52",
+            "22,4",
+            "22,28",
+            "30,4",
+            "30,12",
+            "30,20",
+            "30,28",
+            "30,36",
+            "30,44",
+            "30,52",
+            "38,36",
+            "38,44",
+            "38,52",
+            "46,20",
+            "46,36",
+            "46,44"
+          ]
+        }
+      },
+      "wordCounts": {
+        "eWhy": 125,
+        "developmentFWhy": 79
+      }
+    },
+    {
+      "sequence": 47,
+      "level": 5,
+      "legacy": {
+        "reason": "The repair uses the measured effect of the control at row 29, column 15 to make the field match the examples.",
+        "expectation": "Check for predicted color changes at row 29, column 15 from purple to green. The rest of the field should stay as it was.",
+        "result": "The predicted color changes appeared at row 29, column 15 from purple to green. The rest of the field stayed the same."
+      },
+      "e": {
+        "reason": "The return of action 46 supported the prediction. The earlier comparisons of the patterns gave the best fit when the center of each small pattern served as a color reference. The small pattern at pixel (26, 40) has a white square above and to the left of its green center, so the large cell above and to the left of this pattern must match green. The cell at pixel (18, 32) is purple. The gray square of the pattern at pixel (10, 32) requires the selected purple cell to differ from purple. The earlier test confirmed the effect of this type of control. This click should reduce the mismatches from 16 cells to 15 cells. This click belongs to the earlier repair plan of 17 clicks, and this plan can satisfy all 29 requirements. 1 cell would remain unmatched without this click. This plan uses the fewest clicks among 2 compared combinations.",
+        "expectation": "Check that the selected purple cell changes to green. Check that the rest of the field stays unchanged.",
+        "result": "The selected purple cell changed to green. The rest of the field stayed unchanged."
+      },
+      "developmentF": {
+        "reason": "The return of action 46 supported the prediction. SIC continues the repair plan from the earlier explanation. The white square above and to the left of the green center of the small pattern at pixel (26, 40) requires the purple cell at pixel (18, 32) above and to the left of this pattern to match green. The gray square of the pattern at pixel (10, 32) requires the selected purple cell to differ from purple. The earlier test confirmed the effect of this type of control. This click should reduce the mismatches from 16 cells to 15 cells. 1 cell would remain unmatched without this click.",
+        "expectation": "Check that the selected purple cell changes to green. Check that the rest of the field stays unchanged.",
+        "result": "The selected purple cell changed to green. The rest of the field stayed unchanged."
+      },
+      "sourceContext": {
+        "sourceRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:43:frame:79d3b8b72472ea40",
+        "returnRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:44:frame:5179c6fd96d96312",
+        "sourceClause": {
+          "kind": "sentences",
+          "clauses": [
+            {
+              "kind": "link",
+              "relation": "when",
+              "lead": {
+                "kind": "action",
+                "verb": "give",
+                "subject": {
+                  "kind": "noun",
+                  "head": "comparison",
+                  "article": "the",
+                  "modifier": "earlier",
+                  "of": {
+                    "kind": "noun",
+                    "head": "pattern",
+                    "article": "the",
+                    "plural": true
+                  },
+                  "plural": true
+                },
+                "object": {
+                  "kind": "noun",
+                  "head": "fit",
+                  "article": "the",
+                  "modifier": "best"
+                },
+                "tense": "past"
+              },
+              "follow": {
+                "kind": "action",
+                "verb": "serve",
+                "subject": {
+                  "kind": "noun",
+                  "head": "center",
+                  "article": "the",
+                  "of": {
+                    "kind": "noun",
+                    "head": "pattern",
+                    "article": "each",
+                    "modifier": "small"
+                  }
+                },
+                "object": {
+                  "kind": "noun",
+                  "head": "colorReference",
+                  "article": "a"
+                },
+                "tense": "past"
+              }
+            },
+            {
+              "kind": "action",
+              "verb": "require",
+              "subject": {
+                "kind": "noun",
+                "head": "square",
+                "article": "the",
+                "ink": 0,
+                "relativeTo": {
+                  "anchor": {
+                    "kind": "noun",
+                    "head": "center",
+                    "article": "the",
+                    "ink": 14,
+                    "of": {
+                      "kind": "noun",
+                      "head": "pattern",
+                      "article": "the",
+                      "modifier": "small",
+                      "location": {
+                        "kind": "site",
+                        "column": 18,
+                        "row": 8,
+                        "unit": "pixel"
+                      }
+                    }
+                  },
+                  "dx": 0,
+                  "dy": 1,
+                  "unit": "square"
+                }
+              },
+              "object": {
+                "kind": "noun",
+                "head": "cell",
+                "article": "the",
+                "ink": 15,
+                "location": {
+                  "kind": "site",
+                  "column": 18,
+                  "row": 16,
+                  "unit": "pixel"
+                },
+                "relativeTo": {
+                  "anchor": {
+                    "kind": "noun",
+                    "head": "pattern",
+                    "article": "this"
+                  },
+                  "dx": 0,
+                  "dy": 1,
+                  "unit": "cell"
+                }
+              },
+              "purpose": {
+                "kind": "action",
+                "verb": "match",
+                "object": {
+                  "kind": "color",
+                  "ink": 14
+                }
+              }
+            },
+            {
+              "kind": "action",
+              "verb": "be",
+              "subject": {
+                "kind": "noun",
+                "head": "effect",
+                "article": "the",
+                "of": {
+                  "kind": "noun",
+                  "head": "click",
+                  "article": "this"
+                }
+              },
+              "state": "unknown"
+            },
+            {
+              "kind": "action",
+              "verb": "test",
+              "subject": {
+                "kind": "such",
+                "value": "SIC"
+              },
+              "object": {
+                "kind": "noun",
+                "head": "click",
+                "article": "the",
+                "location": {
+                  "kind": "site",
+                  "column": 18,
+                  "row": 16,
+                  "unit": "pixel"
+                }
+              },
+              "purpose": {
+                "kind": "action",
+                "verb": "verify",
+                "object": {
+                  "kind": "noun",
+                  "head": "change",
+                  "article": "the",
+                  "modifier": "predicted",
+                  "of": {
+                    "kind": "count",
+                    "head": "cell",
+                    "count": 1
+                  }
+                }
+              },
+              "destination": {
+                "preposition": "before",
+                "term": {
+                  "kind": "noun",
+                  "head": "repair",
+                  "article": "the",
+                  "modifier": "planned"
+                }
+              }
+            },
+            {
+              "kind": "action",
+              "verb": "leave",
+              "subject": {
+                "kind": "noun",
+                "head": "change",
+                "article": "the",
+                "modifier": "predicted",
+                "plural": true
+              },
+              "object": {
+                "kind": "count",
+                "head": "cell",
+                "count": 13,
+                "modifier": "unmatched"
+              },
+              "tense": "would"
+            },
+            {
+              "kind": "link",
+              "relation": "if",
+              "lead": {
+                "kind": "action",
+                "verb": "satisfy",
+                "subject": {
+                  "kind": "noun",
+                  "head": "plan",
+                  "article": "the",
+                  "with": {
+                    "kind": "count",
+                    "head": "click",
+                    "count": 20
+                  }
+                },
+                "object": {
+                  "kind": "count",
+                  "head": "requirement",
+                  "count": 29
+                },
+                "tense": "can"
+              },
+              "follow": {
+                "kind": "action",
+                "verb": "confirm",
+                "subject": {
+                  "kind": "noun",
+                  "head": "test",
+                  "plural": true
+                },
+                "object": {
+                  "kind": "noun",
+                  "head": "effect",
+                  "article": "the",
+                  "modifier": "predicted",
+                  "plural": true
+                }
+              }
+            },
+            {
+              "kind": "action",
+              "verb": "use",
+              "subject": {
+                "kind": "noun",
+                "head": "plan",
+                "article": "this"
+              },
+              "object": {
+                "kind": "noun",
+                "head": "click",
+                "article": "the",
+                "modifier": "fewest",
+                "plural": true
+              },
+              "destination": {
+                "preposition": "among",
+                "term": {
+                  "kind": "count",
+                  "head": "combination",
+                  "count": 2,
+                  "modifier": "compared"
+                }
+              }
+            }
+          ]
+        },
+        "fieldBox": [
+          5,
+          3,
+          60,
+          58
+        ],
+        "alignment": {
+          "shape": [
+            3,
+            3
+          ],
+          "anchor": [
+            1,
+            1
+          ],
+          "orientation": 0,
+          "roles": {
+            "0": true,
+            "2": false
+          },
+          "cellSize": [
+            6,
+            6
+          ],
+          "pitch": [
+            8,
+            8
+          ]
+        },
+        "binary": {
+          "constraintCount": 29,
+          "selectedControls": [
+            "14,12",
+            "14,20",
+            "14,28",
+            "14,36",
+            "14,52",
+            "22,4",
+            "22,28",
+            "30,4",
+            "30,12",
+            "30,20",
+            "30,28",
+            "30,36",
+            "30,44",
+            "30,52",
+            "38,36",
+            "38,44",
+            "38,52",
+            "46,20",
+            "46,36",
+            "46,44"
+          ]
+        }
+      },
+      "wordCounts": {
+        "eWhy": 152,
+        "developmentFWhy": 106
+      }
+    },
+    {
+      "sequence": 63,
+      "level": 6,
+      "legacy": {
+        "reason": "The marking at row 39, column 45 suggests a control. SIC needs to verify which cells it changes to decide whether it can make the field match the examples.",
+        "expectation": "Check for predicted color changes at row 31, column 45 from yellow to green and row 39, column 45 from yellow to green. The rest of the field should stay as it was.",
+        "result": "The predicted color changes appeared at row 31, column 45 from yellow to green and row 39, column 45 from yellow to green. The rest of the field stayed the same."
+      },
+      "e": {
+        "reason": "The earlier comparisons of the patterns gave the best fit when the center of each small pattern served as a color reference. The small pattern at pixel (48, 50) has a white square directly above its green center, so the large cell directly above this pattern must match green. The cell at pixel (48, 42) is yellow. The gray square of the pattern at pixel (40, 26) requires the yellow cell directly above the selected cell to differ from green. The magenta mark points toward the cell directly above the selected cell. The effect of this click is unknown. SIC tests the click at pixel (48, 42) before the planned repair to verify the predicted change of 2 cells. The yellow cell directly above the selected cell would change temporarily to green, although green does not satisfy the requirement of this cell. The planned click at pixel (48, 34) would restore this cell to yellow, while the selected cell would stay green. The predicted changes would leave 12 unmatched cells. The plan with 13 clicks can satisfy 22 requirements if tests confirm the predicted effects.",
+        "expectation": "Check whether the yellow cell directly above the selected cell and the selected yellow cell change to green. Check that the rest of the field stays unchanged.",
+        "result": "The yellow cell directly above the selected cell and the selected yellow cell changed to green. The rest of the field stayed unchanged."
+      },
+      "developmentF": {
+        "reason": "The earlier comparisons of the patterns gave the best fit when the center of each small pattern served as a color reference. The white square directly above the green center of the small pattern at pixel (48, 50) requires the yellow cell at pixel (48, 42) directly above this pattern to match green. The gray square of the pattern at pixel (40, 26) requires the yellow cell directly above the selected cell to differ from green. The magenta mark points toward the cell directly above the selected cell. The effect of this click is unknown. SIC tests the click at pixel (48, 42) before the planned repair to verify the predicted change of 2 cells. The yellow cell directly above the selected cell would change temporarily to green, although green does not satisfy the requirement of this cell. The planned click at pixel (48, 34) would restore this cell to yellow, while the selected cell would stay green. The predicted changes would leave 12 unmatched cells. The plan with 13 clicks can satisfy 22 requirements if tests confirm the predicted effects.",
+        "expectation": "Check whether the yellow cell directly above the selected cell and the selected yellow cell change to green. Check that the rest of the field stays unchanged.",
+        "result": "The yellow cell directly above the selected cell and the selected yellow cell changed to green. The rest of the field stayed unchanged."
+      },
+      "sourceContext": null,
+      "wordCounts": {
+        "eWhy": 185,
+        "developmentFWhy": 181
+      }
+    },
+    {
+      "sequence": 64,
+      "level": 6,
+      "legacy": {
+        "reason": "The repair uses the measured effect of the control at row 39, column 21 to make the field match the examples.",
+        "expectation": "Check for predicted color changes at row 39, column 21 from yellow to green. The rest of the field should stay as it was.",
+        "result": "The predicted color changes appeared at row 39, column 21 from yellow to green. The rest of the field stayed the same."
+      },
+      "e": {
+        "reason": "The earlier comparisons of the patterns gave the best fit when the center of each small pattern served as a color reference. The small pattern at pixel (24, 34) has a white square directly below its green center, so the large cell directly below this pattern must match green. The cell at pixel (24, 42) is yellow. The magenta mark points toward the cell directly above the selected cell. The neighbor directly above the selected cell is a pattern, so this pattern should stay unchanged. Action 63 confirmed the effect of this type of control. This click should reduce the mismatches from 12 cells to 11 cells. This click belongs to the earlier repair plan of 12 clicks, and this plan can satisfy all 22 requirements. 1 cell would remain unmatched without this click.",
+        "expectation": "Check that the selected yellow cell changes to green. Check that the rest of the field stays unchanged.",
+        "result": "The selected yellow cell changed to green. The rest of the field stayed unchanged."
+      },
+      "developmentF": {
+        "reason": "SIC continues the repair plan from action 63. The white square directly below the green center of the small pattern at pixel (24, 34) requires the yellow cell at pixel (24, 42) directly below this pattern to match green. The magenta mark points toward the cell directly above the selected cell. The neighbor directly above the selected cell is a pattern, so this pattern should stay unchanged. Action 63 confirmed the effect of this type of control. This click should reduce the mismatches from 12 cells to 11 cells. 1 cell would remain unmatched without this click.",
+        "expectation": "Check that the selected yellow cell changes to green. Check that the rest of the field stays unchanged.",
+        "result": "The selected yellow cell changed to green. The rest of the field stayed unchanged."
+      },
+      "sourceContext": {
+        "sourceRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:63:frame:f4ca1c017efff199",
+        "returnRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:64:frame:015f0b3aaeaddbad",
+        "sourceClause": {
+          "kind": "sentences",
+          "clauses": [
+            {
+              "kind": "link",
+              "relation": "when",
+              "lead": {
+                "kind": "action",
+                "verb": "give",
+                "subject": {
+                  "kind": "noun",
+                  "head": "comparison",
+                  "article": "the",
+                  "modifier": "earlier",
+                  "of": {
+                    "kind": "noun",
+                    "head": "pattern",
+                    "article": "the",
+                    "plural": true
+                  },
+                  "plural": true
+                },
+                "object": {
+                  "kind": "noun",
+                  "head": "fit",
+                  "article": "the",
+                  "modifier": "best"
+                },
+                "tense": "past"
+              },
+              "follow": {
+                "kind": "action",
+                "verb": "serve",
+                "subject": {
+                  "kind": "noun",
+                  "head": "center",
+                  "article": "the",
+                  "of": {
+                    "kind": "noun",
+                    "head": "pattern",
+                    "article": "each",
+                    "modifier": "small"
+                  }
+                },
+                "object": {
+                  "kind": "noun",
+                  "head": "colorReference",
+                  "article": "a"
+                },
+                "tense": "past"
+              }
+            },
+            {
+              "kind": "action",
+              "verb": "require",
+              "subject": {
+                "kind": "noun",
+                "head": "square",
+                "article": "the",
+                "ink": 0,
+                "relativeTo": {
+                  "anchor": {
+                    "kind": "noun",
+                    "head": "center",
+                    "article": "the",
+                    "ink": 14,
+                    "of": {
+                      "kind": "noun",
+                      "head": "pattern",
+                      "article": "the",
+                      "modifier": "small",
+                      "location": {
+                        "kind": "site",
+                        "column": 48,
+                        "row": 50,
+                        "unit": "pixel"
+                      }
+                    }
+                  },
+                  "dx": 0,
+                  "dy": -1,
+                  "unit": "square"
+                }
+              },
+              "object": {
+                "kind": "noun",
+                "head": "cell",
+                "article": "the",
+                "ink": 11,
+                "location": {
+                  "kind": "site",
+                  "column": 48,
+                  "row": 42,
+                  "unit": "pixel"
+                },
+                "relativeTo": {
+                  "anchor": {
+                    "kind": "noun",
+                    "head": "pattern",
+                    "article": "this"
+                  },
+                  "dx": 0,
+                  "dy": -1,
+                  "unit": "cell"
+                }
+              },
+              "purpose": {
+                "kind": "action",
+                "verb": "match",
+                "object": {
+                  "kind": "color",
+                  "ink": 14
+                }
+              }
+            },
+            {
+              "kind": "action",
+              "verb": "require",
+              "subject": {
+                "kind": "noun",
+                "head": "square",
+                "article": "the",
+                "ink": 2,
+                "of": {
+                  "kind": "noun",
+                  "head": "pattern",
+                  "article": "the",
+                  "location": {
+                    "kind": "site",
+                    "column": 40,
+                    "row": 26,
+                    "unit": "pixel"
+                  }
+                }
+              },
+              "object": {
+                "kind": "noun",
+                "head": "cell",
+                "article": "the",
+                "ink": 11,
+                "relativeTo": {
+                  "anchor": {
+                    "kind": "noun",
+                    "head": "cell",
+                    "article": "the",
+                    "modifier": "selected"
+                  },
+                  "dx": 0,
+                  "dy": -1,
+                  "unit": "cell"
+                }
+              },
+              "purpose": {
+                "kind": "action",
+                "verb": "differ",
+                "destination": {
+                  "preposition": "from",
+                  "term": {
+                    "kind": "color",
+                    "ink": 14
+                  }
+                }
+              }
+            },
+            {
+              "kind": "action",
+              "verb": "point",
+              "subject": {
+                "kind": "noun",
+                "head": "mark",
+                "article": "the",
+                "ink": 6
+              },
+              "destination": {
+                "preposition": "toward",
+                "term": {
+                  "kind": "noun",
+                  "head": "cell",
+                  "article": "the",
+                  "relativeTo": {
+                    "anchor": {
+                      "kind": "noun",
+                      "head": "cell",
+                      "article": "the",
+                      "modifier": "selected"
+                    },
+                    "dx": 0,
+                    "dy": -1,
+                    "unit": "cell"
+                  }
+                }
+              }
+            },
+            {
+              "kind": "action",
+              "verb": "be",
+              "subject": {
+                "kind": "noun",
+                "head": "effect",
+                "article": "the",
+                "of": {
+                  "kind": "noun",
+                  "head": "click",
+                  "article": "this"
+                }
+              },
+              "state": "unknown"
+            },
+            {
+              "kind": "action",
+              "verb": "test",
+              "subject": {
+                "kind": "such",
+                "value": "SIC"
+              },
+              "object": {
+                "kind": "noun",
+                "head": "click",
+                "article": "the",
+                "location": {
+                  "kind": "site",
+                  "column": 48,
+                  "row": 42,
+                  "unit": "pixel"
+                }
+              },
+              "purpose": {
+                "kind": "action",
+                "verb": "verify",
+                "object": {
+                  "kind": "noun",
+                  "head": "change",
+                  "article": "the",
+                  "modifier": "predicted",
+                  "of": {
+                    "kind": "count",
+                    "head": "cell",
+                    "count": 2
+                  }
+                }
+              },
+              "destination": {
+                "preposition": "before",
+                "term": {
+                  "kind": "noun",
+                  "head": "repair",
+                  "article": "the",
+                  "modifier": "planned"
+                }
+              }
+            },
+            {
+              "kind": "link",
+              "relation": "although",
+              "lead": {
+                "kind": "action",
+                "verb": "change",
+                "subject": {
+                  "kind": "noun",
+                  "head": "cell",
+                  "article": "the",
+                  "ink": 11,
+                  "relativeTo": {
+                    "anchor": {
+                      "kind": "noun",
+                      "head": "cell",
+                      "article": "the",
+                      "modifier": "selected"
+                    },
+                    "dx": 0,
+                    "dy": -1,
+                    "unit": "cell"
+                  }
+                },
+                "destination": {
+                  "preposition": "to",
+                  "term": {
+                    "kind": "color",
+                    "ink": 14
+                  }
+                },
+                "manner": "temporarily",
+                "tense": "would"
+              },
+              "follow": {
+                "kind": "action",
+                "verb": "satisfy",
+                "subject": {
+                  "kind": "color",
+                  "ink": 14
+                },
+                "object": {
+                  "kind": "noun",
+                  "head": "requirement",
+                  "article": "the",
+                  "of": {
+                    "kind": "noun",
+                    "head": "cell",
+                    "article": "this"
+                  }
+                },
+                "negative": true
+              },
+              "punctuation": "comma"
+            },
+            {
+              "kind": "link",
+              "relation": "while",
+              "lead": {
+                "kind": "action",
+                "verb": "restore",
+                "subject": {
+                  "kind": "noun",
+                  "head": "click",
+                  "article": "the",
+                  "modifier": "planned",
+                  "location": {
+                    "kind": "site",
+                    "column": 48,
+                    "row": 34,
+                    "unit": "pixel"
+                  }
+                },
+                "object": {
+                  "kind": "noun",
+                  "head": "cell",
+                  "article": "this"
+                },
+                "destination": {
+                  "preposition": "to",
+                  "term": {
+                    "kind": "color",
+                    "ink": 11
+                  }
+                },
+                "tense": "would"
+              },
+              "follow": {
+                "kind": "action",
+                "verb": "stay",
+                "subject": {
+                  "kind": "noun",
+                  "head": "cell",
+                  "article": "the",
+                  "modifier": "selected"
+                },
+                "object": {
+                  "kind": "color",
+                  "ink": 14
+                },
+                "tense": "would"
+              },
+              "punctuation": "comma"
+            },
+            {
+              "kind": "action",
+              "verb": "leave",
+              "subject": {
+                "kind": "noun",
+                "head": "change",
+                "article": "the",
+                "modifier": "predicted",
+                "plural": true
+              },
+              "object": {
+                "kind": "count",
+                "head": "cell",
+                "count": 12,
+                "modifier": "unmatched"
+              },
+              "tense": "would"
+            },
+            {
+              "kind": "link",
+              "relation": "if",
+              "lead": {
+                "kind": "action",
+                "verb": "satisfy",
+                "subject": {
+                  "kind": "noun",
+                  "head": "plan",
+                  "article": "the",
+                  "with": {
+                    "kind": "count",
+                    "head": "click",
+                    "count": 13
+                  }
+                },
+                "object": {
+                  "kind": "count",
+                  "head": "requirement",
+                  "count": 22
+                },
+                "tense": "can"
+              },
+              "follow": {
+                "kind": "action",
+                "verb": "confirm",
+                "subject": {
+                  "kind": "noun",
+                  "head": "test",
+                  "plural": true
+                },
+                "object": {
+                  "kind": "noun",
+                  "head": "effect",
+                  "article": "the",
+                  "modifier": "predicted",
+                  "plural": true
+                }
+              }
+            }
+          ]
+        },
+        "fieldBox": [
+          3,
+          5,
+          58,
+          52
+        ],
+        "alignment": {
+          "shape": [
+            3,
+            3
+          ],
+          "anchor": [
+            1,
+            1
+          ],
+          "orientation": 0,
+          "roles": {
+            "0": true,
+            "2": false
+          },
+          "cellSize": [
+            6,
+            6
+          ],
+          "pitch": [
+            8,
+            8
+          ]
+        },
+        "binary": {
+          "constraintCount": 22,
+          "selectedControls": [
+            "4,6",
+            "4,14",
+            "12,22",
+            "12,30",
+            "20,14",
+            "20,22",
+            "20,38",
+            "28,30",
+            "36,14",
+            "36,30",
+            "44,30",
+            "44,38",
+            "52,38"
+          ]
+        }
+      },
+      "wordCounts": {
+        "eWhy": 134,
+        "developmentFWhy": 97
+      }
+    },
+    {
+      "sequence": 65,
+      "level": 6,
+      "legacy": {
+        "reason": "The repair uses the measured effect of the control at row 39, column 53 to make the field match the examples.",
+        "expectation": "Check for predicted color changes at row 39, column 53 from yellow to green. The rest of the field should stay as it was.",
+        "result": "The predicted color changes appeared at row 39, column 53 from yellow to green. The rest of the field stayed the same."
+      },
+      "e": {
+        "reason": "The return of action 64 supported the prediction. The earlier comparisons of the patterns gave the best fit when the center of each small pattern served as a color reference. The small pattern at pixel (48, 50) has a white square above and to the right of its green center, so the large cell above and to the right of this pattern must match green. The cell at pixel (56, 42) is yellow. The magenta mark points toward the cell directly above the selected cell. The earlier test confirmed the effect of this type of control. This click should reduce the mismatches from 11 cells to 10 cells. This click belongs to the earlier repair plan of 12 clicks, and this plan can satisfy all 22 requirements. 1 cell would remain unmatched without this click.",
+        "expectation": "Check that the selected yellow cell changes to green. Check that the rest of the field stays unchanged.",
+        "result": "The selected yellow cell changed to green. The rest of the field stayed unchanged."
+      },
+      "developmentF": {
+        "reason": "The return of action 64 supported the prediction. SIC continues the repair plan from the earlier explanation. The white square above and to the right of the green center of the small pattern at pixel (48, 50) requires the yellow cell at pixel (56, 42) above and to the right of this pattern to match green. The magenta mark points toward the cell directly above the selected cell. The earlier test confirmed the effect of this type of control. This click should reduce the mismatches from 11 cells to 10 cells. 1 cell would remain unmatched without this click.",
+        "expectation": "Check that the selected yellow cell changes to green. Check that the rest of the field stays unchanged.",
+        "result": "The selected yellow cell changed to green. The rest of the field stayed unchanged."
+      },
+      "sourceContext": {
+        "sourceRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:63:frame:f4ca1c017efff199",
+        "returnRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:64:frame:015f0b3aaeaddbad",
+        "sourceClause": {
+          "kind": "sentences",
+          "clauses": [
+            {
+              "kind": "link",
+              "relation": "when",
+              "lead": {
+                "kind": "action",
+                "verb": "give",
+                "subject": {
+                  "kind": "noun",
+                  "head": "comparison",
+                  "article": "the",
+                  "modifier": "earlier",
+                  "of": {
+                    "kind": "noun",
+                    "head": "pattern",
+                    "article": "the",
+                    "plural": true
+                  },
+                  "plural": true
+                },
+                "object": {
+                  "kind": "noun",
+                  "head": "fit",
+                  "article": "the",
+                  "modifier": "best"
+                },
+                "tense": "past"
+              },
+              "follow": {
+                "kind": "action",
+                "verb": "serve",
+                "subject": {
+                  "kind": "noun",
+                  "head": "center",
+                  "article": "the",
+                  "of": {
+                    "kind": "noun",
+                    "head": "pattern",
+                    "article": "each",
+                    "modifier": "small"
+                  }
+                },
+                "object": {
+                  "kind": "noun",
+                  "head": "colorReference",
+                  "article": "a"
+                },
+                "tense": "past"
+              }
+            },
+            {
+              "kind": "action",
+              "verb": "require",
+              "subject": {
+                "kind": "noun",
+                "head": "square",
+                "article": "the",
+                "ink": 0,
+                "relativeTo": {
+                  "anchor": {
+                    "kind": "noun",
+                    "head": "center",
+                    "article": "the",
+                    "ink": 14,
+                    "of": {
+                      "kind": "noun",
+                      "head": "pattern",
+                      "article": "the",
+                      "modifier": "small",
+                      "location": {
+                        "kind": "site",
+                        "column": 48,
+                        "row": 50,
+                        "unit": "pixel"
+                      }
+                    }
+                  },
+                  "dx": 0,
+                  "dy": -1,
+                  "unit": "square"
+                }
+              },
+              "object": {
+                "kind": "noun",
+                "head": "cell",
+                "article": "the",
+                "ink": 11,
+                "location": {
+                  "kind": "site",
+                  "column": 48,
+                  "row": 42,
+                  "unit": "pixel"
+                },
+                "relativeTo": {
+                  "anchor": {
+                    "kind": "noun",
+                    "head": "pattern",
+                    "article": "this"
+                  },
+                  "dx": 0,
+                  "dy": -1,
+                  "unit": "cell"
+                }
+              },
+              "purpose": {
+                "kind": "action",
+                "verb": "match",
+                "object": {
+                  "kind": "color",
+                  "ink": 14
+                }
+              }
+            },
+            {
+              "kind": "action",
+              "verb": "require",
+              "subject": {
+                "kind": "noun",
+                "head": "square",
+                "article": "the",
+                "ink": 2,
+                "of": {
+                  "kind": "noun",
+                  "head": "pattern",
+                  "article": "the",
+                  "location": {
+                    "kind": "site",
+                    "column": 40,
+                    "row": 26,
+                    "unit": "pixel"
+                  }
+                }
+              },
+              "object": {
+                "kind": "noun",
+                "head": "cell",
+                "article": "the",
+                "ink": 11,
+                "relativeTo": {
+                  "anchor": {
+                    "kind": "noun",
+                    "head": "cell",
+                    "article": "the",
+                    "modifier": "selected"
+                  },
+                  "dx": 0,
+                  "dy": -1,
+                  "unit": "cell"
+                }
+              },
+              "purpose": {
+                "kind": "action",
+                "verb": "differ",
+                "destination": {
+                  "preposition": "from",
+                  "term": {
+                    "kind": "color",
+                    "ink": 14
+                  }
+                }
+              }
+            },
+            {
+              "kind": "action",
+              "verb": "point",
+              "subject": {
+                "kind": "noun",
+                "head": "mark",
+                "article": "the",
+                "ink": 6
+              },
+              "destination": {
+                "preposition": "toward",
+                "term": {
+                  "kind": "noun",
+                  "head": "cell",
+                  "article": "the",
+                  "relativeTo": {
+                    "anchor": {
+                      "kind": "noun",
+                      "head": "cell",
+                      "article": "the",
+                      "modifier": "selected"
+                    },
+                    "dx": 0,
+                    "dy": -1,
+                    "unit": "cell"
+                  }
+                }
+              }
+            },
+            {
+              "kind": "action",
+              "verb": "be",
+              "subject": {
+                "kind": "noun",
+                "head": "effect",
+                "article": "the",
+                "of": {
+                  "kind": "noun",
+                  "head": "click",
+                  "article": "this"
+                }
+              },
+              "state": "unknown"
+            },
+            {
+              "kind": "action",
+              "verb": "test",
+              "subject": {
+                "kind": "such",
+                "value": "SIC"
+              },
+              "object": {
+                "kind": "noun",
+                "head": "click",
+                "article": "the",
+                "location": {
+                  "kind": "site",
+                  "column": 48,
+                  "row": 42,
+                  "unit": "pixel"
+                }
+              },
+              "purpose": {
+                "kind": "action",
+                "verb": "verify",
+                "object": {
+                  "kind": "noun",
+                  "head": "change",
+                  "article": "the",
+                  "modifier": "predicted",
+                  "of": {
+                    "kind": "count",
+                    "head": "cell",
+                    "count": 2
+                  }
+                }
+              },
+              "destination": {
+                "preposition": "before",
+                "term": {
+                  "kind": "noun",
+                  "head": "repair",
+                  "article": "the",
+                  "modifier": "planned"
+                }
+              }
+            },
+            {
+              "kind": "link",
+              "relation": "although",
+              "lead": {
+                "kind": "action",
+                "verb": "change",
+                "subject": {
+                  "kind": "noun",
+                  "head": "cell",
+                  "article": "the",
+                  "ink": 11,
+                  "relativeTo": {
+                    "anchor": {
+                      "kind": "noun",
+                      "head": "cell",
+                      "article": "the",
+                      "modifier": "selected"
+                    },
+                    "dx": 0,
+                    "dy": -1,
+                    "unit": "cell"
+                  }
+                },
+                "destination": {
+                  "preposition": "to",
+                  "term": {
+                    "kind": "color",
+                    "ink": 14
+                  }
+                },
+                "manner": "temporarily",
+                "tense": "would"
+              },
+              "follow": {
+                "kind": "action",
+                "verb": "satisfy",
+                "subject": {
+                  "kind": "color",
+                  "ink": 14
+                },
+                "object": {
+                  "kind": "noun",
+                  "head": "requirement",
+                  "article": "the",
+                  "of": {
+                    "kind": "noun",
+                    "head": "cell",
+                    "article": "this"
+                  }
+                },
+                "negative": true
+              },
+              "punctuation": "comma"
+            },
+            {
+              "kind": "link",
+              "relation": "while",
+              "lead": {
+                "kind": "action",
+                "verb": "restore",
+                "subject": {
+                  "kind": "noun",
+                  "head": "click",
+                  "article": "the",
+                  "modifier": "planned",
+                  "location": {
+                    "kind": "site",
+                    "column": 48,
+                    "row": 34,
+                    "unit": "pixel"
+                  }
+                },
+                "object": {
+                  "kind": "noun",
+                  "head": "cell",
+                  "article": "this"
+                },
+                "destination": {
+                  "preposition": "to",
+                  "term": {
+                    "kind": "color",
+                    "ink": 11
+                  }
+                },
+                "tense": "would"
+              },
+              "follow": {
+                "kind": "action",
+                "verb": "stay",
+                "subject": {
+                  "kind": "noun",
+                  "head": "cell",
+                  "article": "the",
+                  "modifier": "selected"
+                },
+                "object": {
+                  "kind": "color",
+                  "ink": 14
+                },
+                "tense": "would"
+              },
+              "punctuation": "comma"
+            },
+            {
+              "kind": "action",
+              "verb": "leave",
+              "subject": {
+                "kind": "noun",
+                "head": "change",
+                "article": "the",
+                "modifier": "predicted",
+                "plural": true
+              },
+              "object": {
+                "kind": "count",
+                "head": "cell",
+                "count": 12,
+                "modifier": "unmatched"
+              },
+              "tense": "would"
+            },
+            {
+              "kind": "link",
+              "relation": "if",
+              "lead": {
+                "kind": "action",
+                "verb": "satisfy",
+                "subject": {
+                  "kind": "noun",
+                  "head": "plan",
+                  "article": "the",
+                  "with": {
+                    "kind": "count",
+                    "head": "click",
+                    "count": 13
+                  }
+                },
+                "object": {
+                  "kind": "count",
+                  "head": "requirement",
+                  "count": 22
+                },
+                "tense": "can"
+              },
+              "follow": {
+                "kind": "action",
+                "verb": "confirm",
+                "subject": {
+                  "kind": "noun",
+                  "head": "test",
+                  "plural": true
+                },
+                "object": {
+                  "kind": "noun",
+                  "head": "effect",
+                  "article": "the",
+                  "modifier": "predicted",
+                  "plural": true
+                }
+              }
+            }
+          ]
+        },
+        "fieldBox": [
+          3,
+          5,
+          58,
+          52
+        ],
+        "alignment": {
+          "shape": [
+            3,
+            3
+          ],
+          "anchor": [
+            1,
+            1
+          ],
+          "orientation": 0,
+          "roles": {
+            "0": true,
+            "2": false
+          },
+          "cellSize": [
+            6,
+            6
+          ],
+          "pitch": [
+            8,
+            8
+          ]
+        },
+        "binary": {
+          "constraintCount": 22,
+          "selectedControls": [
+            "4,6",
+            "4,14",
+            "12,22",
+            "12,30",
+            "20,14",
+            "20,22",
+            "20,38",
+            "28,30",
+            "36,14",
+            "36,30",
+            "44,30",
+            "44,38",
+            "52,38"
+          ]
+        }
+      },
+      "wordCounts": {
+        "eWhy": 135,
+        "developmentFWhy": 99
+      }
+    },
+    {
+      "sequence": 66,
+      "level": 6,
+      "legacy": {
+        "reason": "The repair uses the measured effect of the control at row 31, column 13 to make the field match the examples.",
+        "expectation": "Check for predicted color changes at row 23, column 13 from yellow to green and row 31, column 13 from yellow to green. The rest of the field should stay as it was.",
+        "result": "The predicted color changes appeared at row 23, column 13 from yellow to green and row 31, column 13 from yellow to green. The rest of the field stayed the same."
+      },
+      "e": {
+        "reason": "The return of action 65 supported the prediction. The earlier comparisons of the patterns gave the best fit when the center of each small pattern served as a color reference. The small pattern at pixel (24, 34) has a white square directly to the left of its green center, so the large cell directly to the left of this pattern must match green. The cell at pixel (16, 34) is yellow. The gray square of the pattern at pixel (24, 34) requires the yellow cell directly above the selected cell to differ from green. The magenta mark points toward the cell directly above the selected cell. The earlier test confirmed the effect of this type of control. The yellow cell directly above the selected cell should change temporarily to green, although green does not satisfy the requirement of this cell. The planned click at pixel (16, 26) would restore this cell to yellow, while the selected cell would stay green. This click belongs to the earlier repair plan of 12 clicks, and this plan can satisfy all 22 requirements. 2 cells would remain unmatched without this click.",
+        "expectation": "Check that the yellow cell directly above the selected cell and the selected yellow cell change to green. Check that the rest of the field stays unchanged.",
+        "result": "The yellow cell directly above the selected cell and the selected yellow cell changed to green. The rest of the field stayed unchanged."
+      },
+      "developmentF": {
+        "reason": "The return of action 65 supported the prediction. SIC continues the repair plan from the earlier explanation. The white square directly to the left of the green center of the small pattern at pixel (24, 34) requires the yellow cell at pixel (16, 34) directly to the left of this pattern to match green. The gray square of the pattern at pixel (24, 34) requires the yellow cell directly above the selected cell to differ from green. The magenta mark points toward the cell directly above the selected cell. The earlier test confirmed the effect of this type of control. The yellow cell directly above the selected cell should change temporarily to green, although green does not satisfy the requirement of this cell. The planned click at pixel (16, 26) would restore this cell to yellow, while the selected cell would stay green. 2 cells would remain unmatched without this click.",
+        "expectation": "Check that the yellow cell directly above the selected cell and the selected yellow cell change to green. Check that the rest of the field stays unchanged.",
+        "result": "The yellow cell directly above the selected cell and the selected yellow cell changed to green. The rest of the field stayed unchanged."
+      },
+      "sourceContext": {
+        "sourceRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:63:frame:f4ca1c017efff199",
+        "returnRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:64:frame:015f0b3aaeaddbad",
+        "sourceClause": {
+          "kind": "sentences",
+          "clauses": [
+            {
+              "kind": "link",
+              "relation": "when",
+              "lead": {
+                "kind": "action",
+                "verb": "give",
+                "subject": {
+                  "kind": "noun",
+                  "head": "comparison",
+                  "article": "the",
+                  "modifier": "earlier",
+                  "of": {
+                    "kind": "noun",
+                    "head": "pattern",
+                    "article": "the",
+                    "plural": true
+                  },
+                  "plural": true
+                },
+                "object": {
+                  "kind": "noun",
+                  "head": "fit",
+                  "article": "the",
+                  "modifier": "best"
+                },
+                "tense": "past"
+              },
+              "follow": {
+                "kind": "action",
+                "verb": "serve",
+                "subject": {
+                  "kind": "noun",
+                  "head": "center",
+                  "article": "the",
+                  "of": {
+                    "kind": "noun",
+                    "head": "pattern",
+                    "article": "each",
+                    "modifier": "small"
+                  }
+                },
+                "object": {
+                  "kind": "noun",
+                  "head": "colorReference",
+                  "article": "a"
+                },
+                "tense": "past"
+              }
+            },
+            {
+              "kind": "action",
+              "verb": "require",
+              "subject": {
+                "kind": "noun",
+                "head": "square",
+                "article": "the",
+                "ink": 0,
+                "relativeTo": {
+                  "anchor": {
+                    "kind": "noun",
+                    "head": "center",
+                    "article": "the",
+                    "ink": 14,
+                    "of": {
+                      "kind": "noun",
+                      "head": "pattern",
+                      "article": "the",
+                      "modifier": "small",
+                      "location": {
+                        "kind": "site",
+                        "column": 48,
+                        "row": 50,
+                        "unit": "pixel"
+                      }
+                    }
+                  },
+                  "dx": 0,
+                  "dy": -1,
+                  "unit": "square"
+                }
+              },
+              "object": {
+                "kind": "noun",
+                "head": "cell",
+                "article": "the",
+                "ink": 11,
+                "location": {
+                  "kind": "site",
+                  "column": 48,
+                  "row": 42,
+                  "unit": "pixel"
+                },
+                "relativeTo": {
+                  "anchor": {
+                    "kind": "noun",
+                    "head": "pattern",
+                    "article": "this"
+                  },
+                  "dx": 0,
+                  "dy": -1,
+                  "unit": "cell"
+                }
+              },
+              "purpose": {
+                "kind": "action",
+                "verb": "match",
+                "object": {
+                  "kind": "color",
+                  "ink": 14
+                }
+              }
+            },
+            {
+              "kind": "action",
+              "verb": "require",
+              "subject": {
+                "kind": "noun",
+                "head": "square",
+                "article": "the",
+                "ink": 2,
+                "of": {
+                  "kind": "noun",
+                  "head": "pattern",
+                  "article": "the",
+                  "location": {
+                    "kind": "site",
+                    "column": 40,
+                    "row": 26,
+                    "unit": "pixel"
+                  }
+                }
+              },
+              "object": {
+                "kind": "noun",
+                "head": "cell",
+                "article": "the",
+                "ink": 11,
+                "relativeTo": {
+                  "anchor": {
+                    "kind": "noun",
+                    "head": "cell",
+                    "article": "the",
+                    "modifier": "selected"
+                  },
+                  "dx": 0,
+                  "dy": -1,
+                  "unit": "cell"
+                }
+              },
+              "purpose": {
+                "kind": "action",
+                "verb": "differ",
+                "destination": {
+                  "preposition": "from",
+                  "term": {
+                    "kind": "color",
+                    "ink": 14
+                  }
+                }
+              }
+            },
+            {
+              "kind": "action",
+              "verb": "point",
+              "subject": {
+                "kind": "noun",
+                "head": "mark",
+                "article": "the",
+                "ink": 6
+              },
+              "destination": {
+                "preposition": "toward",
+                "term": {
+                  "kind": "noun",
+                  "head": "cell",
+                  "article": "the",
+                  "relativeTo": {
+                    "anchor": {
+                      "kind": "noun",
+                      "head": "cell",
+                      "article": "the",
+                      "modifier": "selected"
+                    },
+                    "dx": 0,
+                    "dy": -1,
+                    "unit": "cell"
+                  }
+                }
+              }
+            },
+            {
+              "kind": "action",
+              "verb": "be",
+              "subject": {
+                "kind": "noun",
+                "head": "effect",
+                "article": "the",
+                "of": {
+                  "kind": "noun",
+                  "head": "click",
+                  "article": "this"
+                }
+              },
+              "state": "unknown"
+            },
+            {
+              "kind": "action",
+              "verb": "test",
+              "subject": {
+                "kind": "such",
+                "value": "SIC"
+              },
+              "object": {
+                "kind": "noun",
+                "head": "click",
+                "article": "the",
+                "location": {
+                  "kind": "site",
+                  "column": 48,
+                  "row": 42,
+                  "unit": "pixel"
+                }
+              },
+              "purpose": {
+                "kind": "action",
+                "verb": "verify",
+                "object": {
+                  "kind": "noun",
+                  "head": "change",
+                  "article": "the",
+                  "modifier": "predicted",
+                  "of": {
+                    "kind": "count",
+                    "head": "cell",
+                    "count": 2
+                  }
+                }
+              },
+              "destination": {
+                "preposition": "before",
+                "term": {
+                  "kind": "noun",
+                  "head": "repair",
+                  "article": "the",
+                  "modifier": "planned"
+                }
+              }
+            },
+            {
+              "kind": "link",
+              "relation": "although",
+              "lead": {
+                "kind": "action",
+                "verb": "change",
+                "subject": {
+                  "kind": "noun",
+                  "head": "cell",
+                  "article": "the",
+                  "ink": 11,
+                  "relativeTo": {
+                    "anchor": {
+                      "kind": "noun",
+                      "head": "cell",
+                      "article": "the",
+                      "modifier": "selected"
+                    },
+                    "dx": 0,
+                    "dy": -1,
+                    "unit": "cell"
+                  }
+                },
+                "destination": {
+                  "preposition": "to",
+                  "term": {
+                    "kind": "color",
+                    "ink": 14
+                  }
+                },
+                "manner": "temporarily",
+                "tense": "would"
+              },
+              "follow": {
+                "kind": "action",
+                "verb": "satisfy",
+                "subject": {
+                  "kind": "color",
+                  "ink": 14
+                },
+                "object": {
+                  "kind": "noun",
+                  "head": "requirement",
+                  "article": "the",
+                  "of": {
+                    "kind": "noun",
+                    "head": "cell",
+                    "article": "this"
+                  }
+                },
+                "negative": true
+              },
+              "punctuation": "comma"
+            },
+            {
+              "kind": "link",
+              "relation": "while",
+              "lead": {
+                "kind": "action",
+                "verb": "restore",
+                "subject": {
+                  "kind": "noun",
+                  "head": "click",
+                  "article": "the",
+                  "modifier": "planned",
+                  "location": {
+                    "kind": "site",
+                    "column": 48,
+                    "row": 34,
+                    "unit": "pixel"
+                  }
+                },
+                "object": {
+                  "kind": "noun",
+                  "head": "cell",
+                  "article": "this"
+                },
+                "destination": {
+                  "preposition": "to",
+                  "term": {
+                    "kind": "color",
+                    "ink": 11
+                  }
+                },
+                "tense": "would"
+              },
+              "follow": {
+                "kind": "action",
+                "verb": "stay",
+                "subject": {
+                  "kind": "noun",
+                  "head": "cell",
+                  "article": "the",
+                  "modifier": "selected"
+                },
+                "object": {
+                  "kind": "color",
+                  "ink": 14
+                },
+                "tense": "would"
+              },
+              "punctuation": "comma"
+            },
+            {
+              "kind": "action",
+              "verb": "leave",
+              "subject": {
+                "kind": "noun",
+                "head": "change",
+                "article": "the",
+                "modifier": "predicted",
+                "plural": true
+              },
+              "object": {
+                "kind": "count",
+                "head": "cell",
+                "count": 12,
+                "modifier": "unmatched"
+              },
+              "tense": "would"
+            },
+            {
+              "kind": "link",
+              "relation": "if",
+              "lead": {
+                "kind": "action",
+                "verb": "satisfy",
+                "subject": {
+                  "kind": "noun",
+                  "head": "plan",
+                  "article": "the",
+                  "with": {
+                    "kind": "count",
+                    "head": "click",
+                    "count": 13
+                  }
+                },
+                "object": {
+                  "kind": "count",
+                  "head": "requirement",
+                  "count": 22
+                },
+                "tense": "can"
+              },
+              "follow": {
+                "kind": "action",
+                "verb": "confirm",
+                "subject": {
+                  "kind": "noun",
+                  "head": "test",
+                  "plural": true
+                },
+                "object": {
+                  "kind": "noun",
+                  "head": "effect",
+                  "article": "the",
+                  "modifier": "predicted",
+                  "plural": true
+                }
+              }
+            }
+          ]
+        },
+        "fieldBox": [
+          3,
+          5,
+          58,
+          52
+        ],
+        "alignment": {
+          "shape": [
+            3,
+            3
+          ],
+          "anchor": [
+            1,
+            1
+          ],
+          "orientation": 0,
+          "roles": {
+            "0": true,
+            "2": false
+          },
+          "cellSize": [
+            6,
+            6
+          ],
+          "pitch": [
+            8,
+            8
+          ]
+        },
+        "binary": {
+          "constraintCount": 22,
+          "selectedControls": [
+            "4,6",
+            "4,14",
+            "12,22",
+            "12,30",
+            "20,14",
+            "20,22",
+            "20,38",
+            "28,30",
+            "36,14",
+            "36,30",
+            "44,30",
+            "44,38",
+            "52,38"
+          ]
+        }
+      },
+      "wordCounts": {
+        "eWhy": 187,
+        "developmentFWhy": 151
+      }
+    },
+    {
+      "sequence": 75,
+      "level": 6,
+      "legacy": {
+        "reason": "The repair uses the measured effect of the control at row 7, column 5 to make the field match the examples.",
+        "expectation": "Check for predicted color changes at row 7, column 5 from green to yellow. The rest of the field should stay as it was.",
+        "result": "The winning animation shows all the predicted field edits, with the other cells preserved. The game recorded another completed level."
+      },
+      "e": {
+        "reason": "The return of action 74 supported the prediction. The earlier comparisons of the patterns gave the best fit when the center of each small pattern served as a color reference. The small pattern at pixel (16, 10) has a gray square directly to the left of its green center, so the large cell directly to the left of this pattern must differ from green. The cell at pixel (8, 10) is green. The magenta mark points toward the cell directly above the selected cell. The earlier test confirmed the effect of this type of control. This click should reduce the mismatches from 1 cell to 0 cells. This click belongs to the earlier repair plan of 12 clicks, and this plan can satisfy all 22 requirements. 1 cell would remain unmatched without this click.",
+        "expectation": "Check that the selected green cell changes to yellow. Check that the rest of the field stays unchanged.",
+        "result": "SIC completed level 6."
+      },
+      "developmentF": {
+        "reason": "The return of action 74 supported the prediction. SIC continues the repair plan from the earlier explanation. The gray square directly to the left of the green center of the small pattern at pixel (16, 10) requires the green cell at pixel (8, 10) directly to the left of this pattern to differ from green. The magenta mark points toward the cell directly above the selected cell. The earlier test confirmed the effect of this type of control. This click should reduce the mismatches from 1 cell to 0 cells. 1 cell would remain unmatched without this click.",
+        "expectation": "Check that the selected green cell changes to yellow. Check that the rest of the field stays unchanged.",
+        "result": "Frame 1 shows that the selected green cell changed to yellow. The rest of the field stayed unchanged. SIC completed level 6."
+      },
+      "sourceContext": {
+        "sourceRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:63:frame:f4ca1c017efff199",
+        "returnRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:64:frame:015f0b3aaeaddbad",
+        "sourceClause": {
+          "kind": "sentences",
+          "clauses": [
+            {
+              "kind": "link",
+              "relation": "when",
+              "lead": {
+                "kind": "action",
+                "verb": "give",
+                "subject": {
+                  "kind": "noun",
+                  "head": "comparison",
+                  "article": "the",
+                  "modifier": "earlier",
+                  "of": {
+                    "kind": "noun",
+                    "head": "pattern",
+                    "article": "the",
+                    "plural": true
+                  },
+                  "plural": true
+                },
+                "object": {
+                  "kind": "noun",
+                  "head": "fit",
+                  "article": "the",
+                  "modifier": "best"
+                },
+                "tense": "past"
+              },
+              "follow": {
+                "kind": "action",
+                "verb": "serve",
+                "subject": {
+                  "kind": "noun",
+                  "head": "center",
+                  "article": "the",
+                  "of": {
+                    "kind": "noun",
+                    "head": "pattern",
+                    "article": "each",
+                    "modifier": "small"
+                  }
+                },
+                "object": {
+                  "kind": "noun",
+                  "head": "colorReference",
+                  "article": "a"
+                },
+                "tense": "past"
+              }
+            },
+            {
+              "kind": "action",
+              "verb": "require",
+              "subject": {
+                "kind": "noun",
+                "head": "square",
+                "article": "the",
+                "ink": 0,
+                "relativeTo": {
+                  "anchor": {
+                    "kind": "noun",
+                    "head": "center",
+                    "article": "the",
+                    "ink": 14,
+                    "of": {
+                      "kind": "noun",
+                      "head": "pattern",
+                      "article": "the",
+                      "modifier": "small",
+                      "location": {
+                        "kind": "site",
+                        "column": 48,
+                        "row": 50,
+                        "unit": "pixel"
+                      }
+                    }
+                  },
+                  "dx": 0,
+                  "dy": -1,
+                  "unit": "square"
+                }
+              },
+              "object": {
+                "kind": "noun",
+                "head": "cell",
+                "article": "the",
+                "ink": 11,
+                "location": {
+                  "kind": "site",
+                  "column": 48,
+                  "row": 42,
+                  "unit": "pixel"
+                },
+                "relativeTo": {
+                  "anchor": {
+                    "kind": "noun",
+                    "head": "pattern",
+                    "article": "this"
+                  },
+                  "dx": 0,
+                  "dy": -1,
+                  "unit": "cell"
+                }
+              },
+              "purpose": {
+                "kind": "action",
+                "verb": "match",
+                "object": {
+                  "kind": "color",
+                  "ink": 14
+                }
+              }
+            },
+            {
+              "kind": "action",
+              "verb": "require",
+              "subject": {
+                "kind": "noun",
+                "head": "square",
+                "article": "the",
+                "ink": 2,
+                "of": {
+                  "kind": "noun",
+                  "head": "pattern",
+                  "article": "the",
+                  "location": {
+                    "kind": "site",
+                    "column": 40,
+                    "row": 26,
+                    "unit": "pixel"
+                  }
+                }
+              },
+              "object": {
+                "kind": "noun",
+                "head": "cell",
+                "article": "the",
+                "ink": 11,
+                "relativeTo": {
+                  "anchor": {
+                    "kind": "noun",
+                    "head": "cell",
+                    "article": "the",
+                    "modifier": "selected"
+                  },
+                  "dx": 0,
+                  "dy": -1,
+                  "unit": "cell"
+                }
+              },
+              "purpose": {
+                "kind": "action",
+                "verb": "differ",
+                "destination": {
+                  "preposition": "from",
+                  "term": {
+                    "kind": "color",
+                    "ink": 14
+                  }
+                }
+              }
+            },
+            {
+              "kind": "action",
+              "verb": "point",
+              "subject": {
+                "kind": "noun",
+                "head": "mark",
+                "article": "the",
+                "ink": 6
+              },
+              "destination": {
+                "preposition": "toward",
+                "term": {
+                  "kind": "noun",
+                  "head": "cell",
+                  "article": "the",
+                  "relativeTo": {
+                    "anchor": {
+                      "kind": "noun",
+                      "head": "cell",
+                      "article": "the",
+                      "modifier": "selected"
+                    },
+                    "dx": 0,
+                    "dy": -1,
+                    "unit": "cell"
+                  }
+                }
+              }
+            },
+            {
+              "kind": "action",
+              "verb": "be",
+              "subject": {
+                "kind": "noun",
+                "head": "effect",
+                "article": "the",
+                "of": {
+                  "kind": "noun",
+                  "head": "click",
+                  "article": "this"
+                }
+              },
+              "state": "unknown"
+            },
+            {
+              "kind": "action",
+              "verb": "test",
+              "subject": {
+                "kind": "such",
+                "value": "SIC"
+              },
+              "object": {
+                "kind": "noun",
+                "head": "click",
+                "article": "the",
+                "location": {
+                  "kind": "site",
+                  "column": 48,
+                  "row": 42,
+                  "unit": "pixel"
+                }
+              },
+              "purpose": {
+                "kind": "action",
+                "verb": "verify",
+                "object": {
+                  "kind": "noun",
+                  "head": "change",
+                  "article": "the",
+                  "modifier": "predicted",
+                  "of": {
+                    "kind": "count",
+                    "head": "cell",
+                    "count": 2
+                  }
+                }
+              },
+              "destination": {
+                "preposition": "before",
+                "term": {
+                  "kind": "noun",
+                  "head": "repair",
+                  "article": "the",
+                  "modifier": "planned"
+                }
+              }
+            },
+            {
+              "kind": "link",
+              "relation": "although",
+              "lead": {
+                "kind": "action",
+                "verb": "change",
+                "subject": {
+                  "kind": "noun",
+                  "head": "cell",
+                  "article": "the",
+                  "ink": 11,
+                  "relativeTo": {
+                    "anchor": {
+                      "kind": "noun",
+                      "head": "cell",
+                      "article": "the",
+                      "modifier": "selected"
+                    },
+                    "dx": 0,
+                    "dy": -1,
+                    "unit": "cell"
+                  }
+                },
+                "destination": {
+                  "preposition": "to",
+                  "term": {
+                    "kind": "color",
+                    "ink": 14
+                  }
+                },
+                "manner": "temporarily",
+                "tense": "would"
+              },
+              "follow": {
+                "kind": "action",
+                "verb": "satisfy",
+                "subject": {
+                  "kind": "color",
+                  "ink": 14
+                },
+                "object": {
+                  "kind": "noun",
+                  "head": "requirement",
+                  "article": "the",
+                  "of": {
+                    "kind": "noun",
+                    "head": "cell",
+                    "article": "this"
+                  }
+                },
+                "negative": true
+              },
+              "punctuation": "comma"
+            },
+            {
+              "kind": "link",
+              "relation": "while",
+              "lead": {
+                "kind": "action",
+                "verb": "restore",
+                "subject": {
+                  "kind": "noun",
+                  "head": "click",
+                  "article": "the",
+                  "modifier": "planned",
+                  "location": {
+                    "kind": "site",
+                    "column": 48,
+                    "row": 34,
+                    "unit": "pixel"
+                  }
+                },
+                "object": {
+                  "kind": "noun",
+                  "head": "cell",
+                  "article": "this"
+                },
+                "destination": {
+                  "preposition": "to",
+                  "term": {
+                    "kind": "color",
+                    "ink": 11
+                  }
+                },
+                "tense": "would"
+              },
+              "follow": {
+                "kind": "action",
+                "verb": "stay",
+                "subject": {
+                  "kind": "noun",
+                  "head": "cell",
+                  "article": "the",
+                  "modifier": "selected"
+                },
+                "object": {
+                  "kind": "color",
+                  "ink": 14
+                },
+                "tense": "would"
+              },
+              "punctuation": "comma"
+            },
+            {
+              "kind": "action",
+              "verb": "leave",
+              "subject": {
+                "kind": "noun",
+                "head": "change",
+                "article": "the",
+                "modifier": "predicted",
+                "plural": true
+              },
+              "object": {
+                "kind": "count",
+                "head": "cell",
+                "count": 12,
+                "modifier": "unmatched"
+              },
+              "tense": "would"
+            },
+            {
+              "kind": "link",
+              "relation": "if",
+              "lead": {
+                "kind": "action",
+                "verb": "satisfy",
+                "subject": {
+                  "kind": "noun",
+                  "head": "plan",
+                  "article": "the",
+                  "with": {
+                    "kind": "count",
+                    "head": "click",
+                    "count": 13
+                  }
+                },
+                "object": {
+                  "kind": "count",
+                  "head": "requirement",
+                  "count": 22
+                },
+                "tense": "can"
+              },
+              "follow": {
+                "kind": "action",
+                "verb": "confirm",
+                "subject": {
+                  "kind": "noun",
+                  "head": "test",
+                  "plural": true
+                },
+                "object": {
+                  "kind": "noun",
+                  "head": "effect",
+                  "article": "the",
+                  "modifier": "predicted",
+                  "plural": true
+                }
+              }
+            }
+          ]
+        },
+        "fieldBox": [
+          3,
+          5,
+          58,
+          52
+        ],
+        "alignment": {
+          "shape": [
+            3,
+            3
+          ],
+          "anchor": [
+            1,
+            1
+          ],
+          "orientation": 0,
+          "roles": {
+            "0": true,
+            "2": false
+          },
+          "cellSize": [
+            6,
+            6
+          ],
+          "pitch": [
+            8,
+            8
+          ]
+        },
+        "binary": {
+          "constraintCount": 22,
+          "selectedControls": [
+            "4,6",
+            "4,14",
+            "12,22",
+            "12,30",
+            "20,14",
+            "20,22",
+            "20,38",
+            "28,30",
+            "36,14",
+            "36,30",
+            "44,30",
+            "44,38",
+            "52,38"
+          ]
+        }
+      },
+      "wordCounts": {
+        "eWhy": 134,
+        "developmentFWhy": 98
+      }
+    }
+  ]
+}

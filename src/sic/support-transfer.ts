@@ -6,6 +6,7 @@ import type { NativeCommand, NativeFamily, NativeObservation, NativeProposal, Na
 import { compileStrategyGraph, resolveStrategyGraph } from './strategy-agenda.ts';
 import { publicCompletionFrames } from './observed-role-completion.ts';
 import { sicNeedId } from './need-identity.ts';
+import { supportChoiceRationale } from './choice-progress-rationales.ts';
 
 export const supportTransferId = 'sic_ordered_support_transfer';
 const objective = 'G_official_completion';
@@ -57,12 +58,14 @@ export function createSicSupportTransfer(policy: OrderedSupportPolicy): NativeFa
       const ref = observation.observation_ref;
       const key = v6Canonical([observation.level_epoch, scene.configuration, scene.target, scene.structural_supports]);
       if (refused.includes(key)) return null;
+      const traversalOrders = declaredSupportOrders(scene.configuration.length, scene.target, policy.traversal_orders);
+      const depthBound = Math.min(policy.maximum_transfer_depth, Math.floor(remaining / 2));
       const result = resolveStrategyGraph({ graph, mode: 'active',
         facts: { referenceBound: { value: true, evidence: [ref] } },
         planners: { [strategy]: () => materializeOrderedSupportTransferWitnesses({
           configuration: { support_extents: scene.configuration }, endpoint_support_index: scene.target,
-          traversal_orders: declaredSupportOrders(scene.configuration.length, scene.target, policy.traversal_orders),
-          maximum_state_expansions: policy.maximum_state_expansions, maximum_transfer_depth: Math.min(policy.maximum_transfer_depth, Math.floor(remaining / 2)),
+          traversal_orders: traversalOrders,
+          maximum_state_expansions: policy.maximum_state_expansions, maximum_transfer_depth: depthBound,
         }).witnesses[0] ?? null },
       });
       const step = result.selected?.plan.steps[0];
@@ -94,6 +97,13 @@ export function createSicSupportTransfer(policy: OrderedSupportPolicy): NativeFa
       const steps = await Promise.all(actions.map(async (action, index) => ({
         action, expected_after: index === 0 ? { selection: 'visible_member_selected' } : { configuration: expected },
         resolutionExplanation: {
+          choice: supportChoiceRationale({ selection: index === 0, source, destination, target: scene.target, extent: width,
+            receiving: receiving ?? null, nextExposed: nextTransfer?.source_support_index === source ? nextTransfer.extent : null,
+            configuration: scene.configuration, expected, route: transfers,
+            traversalOrder: result.selected!.plan.traversal_order_ordinal,
+            traversalOrders, stateBound: policy.maximum_state_expansions, depthBound,
+            known: witnessed?.epoch === observation.level_epoch,
+          }, proof),
           why: `The exposed piece is ${width} pixels wide and ${placement}.${freesNext}`,
           expected: index === 0 ? `Select the exposed member on support ${source + 1}.`
             : `Find the selected member on support ${destination + 1}, with the resulting order of all stacks matching the forecast.`,

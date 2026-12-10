@@ -8,6 +8,7 @@ import { sicNeedId } from './need-identity.ts';
 import { maximumCommittedActions } from './plan-step.ts';
 import type { RouteInterventionWitness } from './observed-route-intervention.ts';
 import { compileStrategyGraph, resolveStrategyGraph } from './strategy-agenda.ts';
+import { outlineChoiceRationale, type OutlineChoiceFacts } from './choice-view-rationales.ts';
 
 export const outlineServiceId = 'sic_outline_service';
 export const learnOutlineServiceId = 'sic_follow_observed_outline';
@@ -37,7 +38,7 @@ type Strategy = Exclude<keyof typeof outlineServiceStrategies, 'P05' | 'P07'>;
 type Pose = { box: NativeBox; color: number };
 type State = { epoch: number; actor: Pose; target: Pose; frame: Pose; locus: NativeBox; count: number;
   bound: boolean; opened: boolean; turned: boolean; lastDirection: string | null; evidence: string[]; wall?: number };
-type Move = { command: NativeCommand; landing: NativeBox | null };
+type Move = { command: NativeCommand; landing: NativeBox | null; choiceSelection?: OutlineChoiceFacts['selection'] };
 type Proposal = NativeProposal & { strategy: Strategy; local: State; route: Move[]; needId: string; turnMarker: NativeBox | null };
 const directions = [
   ['ACTION1', 0, -1], ['ACTION2', 0, 1], ['ACTION3', -1, 0], ['ACTION4', 1, 0],
@@ -175,12 +176,22 @@ function stepTowards(rows: NativeRows, inputs: readonly NativeCommand[], at: Nat
     const landing = shift(at, x * width, y * height);
     return command && inside(screen, landing) ? [{ command, landing }] : [];
   });
-  if (same(at, goal) && continuation) return moves.find(move => move.command.action_ref === continuation) ?? null;
-  return moves.filter(move => distance(move.landing, goal) < distance(at, goal))
+  if (same(at, goal) && continuation) {
+    const selected = moves.find(move => move.command.action_ref === continuation);
+    return selected ? { ...selected, choiceSelection: { basis: 'continue_past_match', beforeDistance: 0, afterDistance: distance(selected.landing, goal),
+      options: moves.map(move => ({ input: move.command.action_ref, landing: move.landing, distance: distance(move.landing, goal),
+        axisGap: Math.max(Math.abs(move.landing[0] - goal[0]), Math.abs(move.landing[1] - goal[1])), continuation: move.command.action_ref === continuation })) } } : null;
+  }
+  const options = moves.filter(move => distance(move.landing, goal) < distance(at, goal))
     .sort((a, b) => {
       const remaining = (move: typeof a) => Math.max(Math.abs(move.landing[0] - goal[0]), Math.abs(move.landing[1] - goal[1]));
       return Number(b.command.action_ref === continuation) - Number(a.command.action_ref === continuation) || remaining(a) - remaining(b);
-    })[0] ?? null;
+    });
+  const selected = options[0];
+  return selected ? { ...selected, choiceSelection: { basis: selected.command.action_ref === continuation ? 'continue_direction' : 'minimum_axis_gap',
+    beforeDistance: distance(at, goal), afterDistance: distance(selected.landing, goal),
+    options: options.map(move => ({ input: move.command.action_ref, landing: move.landing, distance: distance(move.landing, goal),
+      axisGap: Math.max(Math.abs(move.landing[0] - goal[0]), Math.abs(move.landing[1] - goal[1])), continuation: move.command.action_ref === continuation })) } } : null;
 }
 
 export function createSicOutlineService(family = outlineServiceId,
@@ -251,7 +262,12 @@ export function createSicOutlineService(family = outlineServiceId,
       return { status: 'proposed', kind: family, actions, strategy, local, route, needId: need.id,
         turnMarker,
         steps: route.map((leg, index) => ({ action: leg.command, expected_after: leg.landing,
-          resolutionExplanation: explainOutlineStep(strategy, local, route[index - 1]?.landing ?? actor, leg, turnMarker, evidence),
+          resolutionExplanation: { ...explainOutlineStep(strategy, local, route[index - 1]?.landing ?? actor, leg, turnMarker, evidence),
+            choice: outlineChoiceRationale({ strategy, input: leg.command.action_ref, origin: route[index - 1]?.landing ?? actor,
+              landing: leg.landing, target: local.target.box, locus: local.locus, bound: local.bound, opened: local.opened,
+              turned: local.turned, continuation: local.lastDirection, marker: turnMarker, body: companion?.body ?? null,
+              merged: !!companion?.merged, index, selection: leg.choiceSelection,
+              priorities: entries.map(({ id, applicability, result }) => ({ id, applicability, result })) }, evidence) },
         })),
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         ...(decision ? { sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,

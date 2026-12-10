@@ -5,7 +5,8 @@ import type { NativeRows } from '../logos-engine/v6-native-types.ts';
 type Ports = (number | null)[];
 type Direction = 0 | 1 | 2 | 3;
 type Track = [Ports, Ports, Ports, Ports];
-export type NeighborProgramPlan = { origin: number; repellers: number[]; arrivals: number[] };
+export type NeighborProgramPlan = { origin: number; repellers: number[]; arrivals: number[];
+  selection?: { support: number; alternatives: { origin: number; support: number }[] } };
 type Forecast = Omit<NeighborProgramPlan, 'origin'>;
 const opposite: Direction[] = [1, 0, 3, 2];
 const horizontal: Direction[][] = [[0, 1], [1, 0]];
@@ -86,6 +87,8 @@ export function planNeighborProgram(rows: NativeRows, nodes: number[][], count: 
       support.set(origin, { count: (previous?.count ?? 0) + 1, prediction: previous?.prediction ?? prediction });
     }
   }
-  const best = [...support].sort((a, b) => b[1].count - a[1].count || a[0] - b[0])[0];
-  return best ? { origin: best[0], ...best[1].prediction } : null;
+  const candidates = [...support].sort((a, b) => b[1].count - a[1].count || a[0] - b[0]);
+  const best = candidates[0];
+  return best ? { origin: best[0], ...best[1].prediction,
+    selection: { support: best[1].count, alternatives: candidates.map(([origin, value]) => ({ origin, support: value.count })) } } : null;
 }

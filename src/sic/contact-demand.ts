@@ -12,7 +12,7 @@ export type ContactCalibration = { palette: readonly number[]; radius: Scene['ra
   mobileEffect?: { travel: number; diversion: number; refs: readonly string[] } };
 export type ContactDemand = { epoch: number; scene: Scene; world: World; attempted: string[]; refs: string[]; contacts: number; stopped?: true };
 export type ContactChoice = { point: NativePoint; expected: World; intent: 'approach' | 'advance' | 'deliver';
-  receivers?: readonly [Receiver, Receiver]; clicksToBothReceivers?: number };
+  receivers?: readonly [Receiver, Receiver]; clicksToBothReceivers?: number; choiceFacts?: Readonly<Record<string, unknown>> };
 
 const width = ([l, , r]: NativeBox) => r - l + 1;
 const height = ([, t, , b]: NativeBox) => b - t + 1;
@@ -160,7 +160,8 @@ function forecast(scene: Scene, world: World, point: NativePoint, goals?: readon
 function approach(scene: Scene, world: World, attempted: ReadonlySet<string>): ContactChoice | null {
   const pause = quietPoint(scene, world);
   if (pause && (separation(world) < 3 || world.mobile.visible < 3) && !attempted.has(trialKey(world, pause))) {
-    return { point: pause, intent: 'advance', expected: forecast(scene, world, pause)?.world ?? world };
+    return { point: pause, intent: 'advance', expected: forecast(scene, world, pause)?.world ?? world,
+      choiceFacts: { criterion: 'isolated_wait', separation: separation(world), visible: world.mobile.visible, radius: scene.radius } };
   }
   let best: ContactChoice | null = null, cost = Infinity;
   for (const point of clicks(scene, world)) {
@@ -170,7 +171,9 @@ function approach(scene: Scene, world: World, attempted: ReadonlySet<string>): C
     const [x, y] = projected.square.at, [a, b] = projected.mobile.at;
     const score = Math.max(Math.abs(x - a), Math.abs(y - b)) + Math.hypot(x - a, y - b) * 0.125
       + distance(world.square.at, projected.square.at) * 0.025;
-    if (score < cost) { cost = score; best = { point, expected: projected, intent: 'approach' }; }
+    if (score < cost) { cost = score; best = { point, expected: projected, intent: 'approach',
+      choiceFacts: { criterion: 'weighted_contact_separation', score, maximumAxisGap: Math.max(Math.abs(x - a), Math.abs(y - b)),
+        euclideanGap: Math.hypot(x - a, y - b), gapWeight: 0.125, squareMotion: distance(world.square.at, projected.square.at), motionWeight: 0.025 } }; }
   }
   return best;
 }
@@ -190,12 +193,14 @@ function deliver(scene: Scene, world: World, attempted: ReadonlySet<string>, sho
       const projected = forecast(scene, node.world, point, goals);
       if (!projected) continue;
       const first: ContactChoice = node.first ?? { point, expected: projected.world, intent: 'deliver', receivers: goals };
-      if (projected.complete) return { ...first, clicksToBothReceivers: depth + 1 };
+      if (projected.complete) return { ...first, clicksToBothReceivers: depth + 1, choiceFacts: { criterion: 'complete_joint_return',
+        depth: depth + 1, projected: projected.world, goals, visited: seen.size, beamWidth: 65 } };
       const id = worldKey(projected.world);
       if (seen.has(id)) continue;
       seen.add(id);
       const rank = score(projected.world);
-      if (rank + depth < cost) { best = first; cost = rank + depth; }
+      if (rank + depth < cost) { best = { ...first, choiceFacts: { criterion: 'weighted_receiver_distance_and_depth',
+        rank, depth, score: rank + depth, projected: projected.world, goals, receiverWeights: [1, 0.8], centerWeights: [0.12, 0.15], beamWidth: 65 } }; cost = rank + depth; }
       next.push({ world: projected.world, first, score: rank });
     }
     wave = next.sort((a, b) => a.score - b.score).slice(0, 65);

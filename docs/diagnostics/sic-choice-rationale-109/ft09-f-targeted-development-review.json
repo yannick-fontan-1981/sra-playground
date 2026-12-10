@@ -1,0 +1,825 @@
+{
+  "schema": "sic.ft09-f-targeted-development-review.v1",
+  "sourceBase": "b51f73e1d38c7c2bbb68b8830cf3c79cd24c8ea7",
+  "sourceDirty": true,
+  "sourceFiles": {
+    "src/sic/choice-field-rationale.ts": "881b95740412e5f97367f57e2ccfd9dc3e341ebda29b0b01583c6ef10f11bb7c",
+    "src/sic/window-relation.ts": "105576638b24816e97fb986ef062911afc46b3b266f13e4fbca5f006743b59a4",
+    "src/sic/reasoning-english.ts": "d2e80de35408f66dffee88e91b7e352e88cec29bbf6a2c78df505e6c2948a60c",
+    "src/sic/resolution-reasoning.ts": "40a61ba452b13bb7f1583d2af80e310c591ce17bc549064b60d00e72f150492c",
+    "src/sic/choice-rationale.ts": "a7a87bb4dd1aa56443fd54f967a0f9ac11feb90a681260d7adfc2704d26e37db",
+    "src/sic/resolution-explanation-migration.ts": "ea5a77f2aa636884e49384dd815f6bc4585d29998564563d023bd185c6b6b703",
+    "scripts/sic-choice-rationale-review.mjs": "609b719ea41a00ed6efbe9ed3da786957322680f30dd89789f9b71aac99b6fec"
+  },
+  "nativeBaseline": "d634ed055be4d381f9fcf57d31f436cc0c84a3a8",
+  "scope": "Native field selector over 75 chronological retained public before/after frames; this is not a new game-runtime campaign.",
+  "actions": 75,
+  "levels": 6,
+  "commandsAndDecisionFactsIdentical": true,
+  "changes": {
+    "reason": [
+      5,
+      12,
+      13,
+      26,
+      27,
+      28,
+      29
+    ],
+    "result": [
+      4,
+      11,
+      25,
+      41,
+      62,
+      75
+    ]
+  },
+  "tests": {
+    "targeted": 32,
+    "passed": 32,
+    "typeScript": "passed"
+  },
+  "examples": [
+    {
+      "sequence": 4,
+      "level": 1,
+      "criterion": "field.reuse_observed_cell_rewrite",
+      "legacy": {
+        "reason": "The example at row 45, column 45 disagrees with the cell at row 45, column 53. The cell is blue and the examples call for red. Clicks at 2 distinct cells changed blue to red. The examples allow that color here.",
+        "expectation": "The cell at row 45, column 53 should become red while the other cells stay unchanged.",
+        "result": "The winning animation shows the selected cell taking the value predicted by the examples, with the other cells preserved. The game recorded another completed level."
+      },
+      "nativeE": {
+        "reason": "The return of action 3 supported the prediction. The earlier comparisons of the patterns gave the best fit when the center of each small pattern served as a color reference. The small pattern at pixel (48, 48) has a white square directly to the right of its red center, so the large cell directly to the right of this pattern must match red. The cell at pixel (56, 48) is blue. Clicks at 2 distinct cells changed blue cells to red. SIC uses the confirmed change to satisfy 1 requirement.",
+        "expectation": "Check that the blue cell at pixel (56, 48) changes to red. Check that the rest of the field stays unchanged.",
+        "result": "SIC completed level 1."
+      },
+      "development": {
+        "reason": "The return of action 3 supported the prediction. The earlier comparisons of the patterns gave the best fit when the center of each small pattern served as a color reference. The small pattern at pixel (48, 48) has a white square directly to the right of its red center, so the large cell directly to the right of this pattern must match red. The cell at pixel (56, 48) is blue. Clicks at 2 distinct cells changed blue cells to red. SIC uses the confirmed change to satisfy 1 requirement.",
+        "expectation": "Check that the blue cell at pixel (56, 48) changes to red. Check that the rest of the field stays unchanged.",
+        "result": "Frame 1 shows that the blue cell at pixel (56, 48) changed to red. The rest of the field stayed unchanged. SIC completed level 1."
+      },
+      "developmentSha256": {
+        "reason": "c270bf90baafdd7927352d40df288a991452f40fe6d6ef412d4b90106dc3b3a5",
+        "expectation": "dba919a057c0bf2657e02db3445e91ccddcef4ffbd06adb2f97df2eb991d542f",
+        "result": "aa5a1f6bfeb87ae6836750de2a982ae440318876916d72337218cab302a67d64"
+      },
+      "changedChannels": [
+        "result"
+      ],
+      "proofLocationsE": {
+        "detail": {
+          "replay": "ft09-native-d634ed055be4d381f9fcf57d31f436cc0c84a3a8",
+          "member": "result.jsonl.audit.jsonl",
+          "offset": 296340,
+          "bytes": 137851,
+          "sha256": "fc383779f185ca080a77d8c02e2acd3105386375199eda0275d08764cad80239"
+        },
+        "executed": {
+          "replay": "ft09-native-d634ed055be4d381f9fcf57d31f436cc0c84a3a8",
+          "member": "result.jsonl.audit-events.jsonl",
+          "offset": 235195,
+          "bytes": 86658,
+          "sha256": "612311db4f910143cd34009805599b2200e98160c766a98598610533e0d21259"
+        },
+        "acquired": {
+          "replay": "ft09-native-d634ed055be4d381f9fcf57d31f436cc0c84a3a8",
+          "member": "result.jsonl.audit-events.jsonl",
+          "offset": 321853,
+          "bytes": 19055,
+          "sha256": "7351463636af6ffb62822e7f3926e34b8fe72a5fc50b5157a3e4759f0f0bf708"
+        }
+      },
+      "publicationAdmission": "withheld_pending_clean_native_F_replay_and_independent_editorial_review"
+    },
+    {
+      "sequence": 5,
+      "level": 2,
+      "criterion": "field.measure_unknown_cell_effect",
+      "legacy": {
+        "reason": "The cell at row 31, column 21 disagrees with the constraints from example positions at row 39, column 29 and row 23, column 29. The cell is blue and the examples call for orange. SIC breaks the tie by checking the leftmost cell first, then the uppermost. SIC still needs to measure the effect of the click.",
+        "expectation": "Measure the new cell value and check whether the other cells stay in place.",
+        "result": "The cell at row 31, column 21 changed from blue to orange. The rest of the field stayed the same."
+      },
+      "nativeE": {
+        "reason": "The earlier comparisons of the patterns gave the best fit when the center of each small pattern served as a color reference. The small pattern at pixel (32, 42) has a white square above and to the left of its orange center, so the large cell above and to the left of this pattern must match orange. The cell at pixel (24, 34) is blue. The white square of the pattern at pixel (32, 26) requires the selected blue cell to match orange. The effect of this click is unknown. SIC tests the click at pixel (24, 34) to identify the next color. SIC selects the leftmost cell first among 7 eligible cells. The uppermost row resolves the remaining ties.",
+        "expectation": "Check whether the blue cell at pixel (24, 34) changes. Check that the rest of the field stays unchanged.",
+        "result": "The blue cell at pixel (24, 34) changed to orange. The rest of the field stayed unchanged."
+      },
+      "development": {
+        "reason": "The earlier comparisons of the patterns gave the best fit when the center of each small pattern served as a color reference. The small pattern at pixel (32, 42) has a white square above and to the left of its orange center, so the large cell above and to the left of this pattern must match orange. The cell at pixel (24, 34) is blue. The white square of the pattern at pixel (32, 26) requires the selected blue cell to match orange. The effect of this click is unknown. SIC tests the click at pixel (24, 34) to identify the next color. SIC gives priority to eligible cells with the most pattern requirements. SIC selects the leftmost cell first among 2 tied cells. The uppermost row resolves the remaining ties.",
+        "expectation": "Check whether the blue cell at pixel (24, 34) changes. Check that the rest of the field stays unchanged.",
+        "result": "The blue cell at pixel (24, 34) changed to orange. The rest of the field stayed unchanged."
+      },
+      "developmentSha256": {
+        "reason": "e68149b195688ad8a22f0d9edc0e985037b7adf2f5122b75e1e1c9fa79ae4a59",
+        "expectation": "ddcc897e8e5d430165ffaadb00847966d730d3761c79e233184f1682d617fcfe",
+        "result": "df7a5444373c1f0c4c63deedba4bf8be4710d2d6265de037a0af08766782f9c1"
+      },
+      "changedChannels": [
+        "reason"
+      ],
+      "proofLocationsE": {
+        "detail": {
+          "replay": "ft09-native-d634ed055be4d381f9fcf57d31f436cc0c84a3a8",
+          "member": "result.jsonl.audit.jsonl",
+          "offset": 434191,
+          "bytes": 128462,
+          "sha256": "8568112594bbb975c3afb1c003eaa3285e198ed2e3893306b4fda283819375bf"
+        },
+        "executed": {
+          "replay": "ft09-native-d634ed055be4d381f9fcf57d31f436cc0c84a3a8",
+          "member": "result.jsonl.audit-events.jsonl",
+          "offset": 340908,
+          "bytes": 86708,
+          "sha256": "bc71bf2ca450ef01418aeea238da4e1388f9c8c750d622b65a5d5d4865b1b82a"
+        },
+        "acquired": {
+          "replay": "ft09-native-d634ed055be4d381f9fcf57d31f436cc0c84a3a8",
+          "member": "result.jsonl.audit-events.jsonl",
+          "offset": 427616,
+          "bytes": 19834,
+          "sha256": "b6914d4982d807126fb9d8aa1fd36ae2073b16171b019e480f620f8ca655c82e"
+        }
+      },
+      "publicationAdmission": "withheld_pending_clean_native_F_replay_and_independent_editorial_review"
+    },
+    {
+      "sequence": 11,
+      "level": 2,
+      "criterion": "field.reuse_observed_cell_rewrite",
+      "legacy": {
+        "reason": "The example at row 23, column 29 disagrees with the cell at row 23, column 37. The cell is blue and the examples call for orange. Clicks at 2 distinct cells changed blue to orange. The examples allow that color here.",
+        "expectation": "The cell at row 23, column 37 should become orange while the other cells stay unchanged.",
+        "result": "The winning animation shows the selected cell taking the value predicted by the examples, with the other cells preserved. The game recorded another completed level."
+      },
+      "nativeE": {
+        "reason": "The return of action 10 supported the prediction. The earlier comparisons of the patterns gave the best fit when the center of each small pattern served as a color reference. The small pattern at pixel (32, 26) has a white square directly to the right of its orange center, so the large cell directly to the right of this pattern must match orange. The cell at pixel (40, 26) is blue. Clicks at 2 distinct cells changed blue cells to orange. SIC uses the confirmed change to satisfy 1 requirement.",
+        "expectation": "Check that the blue cell at pixel (40, 26) changes to orange. Check that the rest of the field stays unchanged.",
+        "result": "SIC completed level 2."
+      },
+      "development": {
+        "reason": "The return of action 10 supported the prediction. The earlier comparisons of the patterns gave the best fit when the center of each small pattern served as a color reference. The small pattern at pixel (32, 26) has a white square directly to the right of its orange center, so the large cell directly to the right of this pattern must match orange. The cell at pixel (40, 26) is blue. Clicks at 2 distinct cells changed blue cells to orange. SIC uses the confirmed change to satisfy 1 requirement.",
+        "expectation": "Check that the blue cell at pixel (40, 26) changes to orange. Check that the rest of the field stays unchanged.",
+        "result": "Frame 1 shows that the blue cell at pixel (40, 26) changed to orange. The rest of the field stayed unchanged. SIC completed level 2."
+      },
+      "developmentSha256": {
+        "reason": "9f7602274c180cd1c16e5608570c700b5e9bc0a3b95625ebba942b2baca68de2",
+        "expectation": "f96c50de7c67774cdce09ebc5a6c028c3e10acb4e1d9658d3ba68889c61d9703",
+        "result": "eee5976d9be3f53d3b084b6c6980e4e31ee517fd4b8ab1630f554a9021e04968"
+      },
+      "changedChannels": [
+        "result"
+      ],
+      "proofLocationsE": {
+        "detail": {
+          "replay": "ft09-native-d634ed055be4d381f9fcf57d31f436cc0c84a3a8",
+          "member": "result.jsonl.audit.jsonl",
+          "offset": 1393606,
+          "bytes": 192386,
+          "sha256": "e2d00f795735091c725dc7b1c8cd8968e14ec3cba73c6caa6f332b16059d3d19"
+        },
+        "executed": {
+          "replay": "ft09-native-d634ed055be4d381f9fcf57d31f436cc0c84a3a8",
+          "member": "result.jsonl.audit-events.jsonl",
+          "offset": 1169668,
+          "bytes": 132941,
+          "sha256": "877647267a0101637fa76207d90c785661bccd4abd039a447e6ae988a693b47c"
+        },
+        "acquired": {
+          "replay": "ft09-native-d634ed055be4d381f9fcf57d31f436cc0c84a3a8",
+          "member": "result.jsonl.audit-events.jsonl",
+          "offset": 1302609,
+          "bytes": 36412,
+          "sha256": "39f7df2c4fe952bd71a90ca9de3bbf5a9dd46488a33f48f928fca01e19f76121"
+        }
+      },
+      "publicationAdmission": "withheld_pending_clean_native_F_replay_and_independent_editorial_review"
+    },
+    {
+      "sequence": 12,
+      "level": 3,
+      "criterion": "field.measure_unknown_cell_effect",
+      "legacy": {
+        "reason": "The cell at row 21, column 29 disagrees with the constraints from example positions at row 29, column 21, row 29, column 37, and row 13, column 29. The cell is red and the examples call for orange. SIC breaks the tie by checking the leftmost cell first, then the uppermost. SIC still needs to measure the effect of the click.",
+        "expectation": "Measure the new cell value and check whether the other cells stay in place.",
+        "result": "The cell at row 21, column 29 changed from red to orange. The rest of the field stayed the same."
+      },
+      "nativeE": {
+        "reason": "The earlier comparisons of the patterns gave the best fit when the center of each small pattern served as a color reference. The small pattern at pixel (24, 32) has a gray square above and to the right of its red center, so the large cell above and to the right of this pattern must differ from red. The cell at pixel (32, 24) is red. 2 other squares supply 2 additional requirements for the selected cell. The effect of this click is unknown. SIC tests the click at pixel (32, 24) to identify the next color. SIC selects the leftmost cell first among 14 eligible cells. The uppermost row resolves the remaining ties.",
+        "expectation": "Check whether the red cell at pixel (32, 24) changes. Check that the rest of the field stays unchanged.",
+        "result": "The red cell at pixel (32, 24) changed to orange. The rest of the field stayed unchanged."
+      },
+      "development": {
+        "reason": "The earlier comparisons of the patterns gave the best fit when the center of each small pattern served as a color reference. The small pattern at pixel (24, 32) has a gray square above and to the right of its red center, so the large cell above and to the right of this pattern must differ from red. The cell at pixel (32, 24) is red. The white square of the pattern at pixel (32, 16) requires the selected red cell to match orange. The effect of this click is unknown. SIC tests the click at pixel (32, 24) to identify the next color. SIC gives priority to eligible cells with the most pattern requirements. SIC selects the leftmost cell first among 2 tied cells. The uppermost row resolves the remaining ties.",
+        "expectation": "Check whether the red cell at pixel (32, 24) changes. Check that the rest of the field stays unchanged.",
+        "result": "The red cell at pixel (32, 24) changed to orange. The rest of the field stayed unchanged."
+      },
+      "developmentSha256": {
+        "reason": "19b2e6ae09c8ddf17082260eef6563cdbaef2d0b050dab8c329aae6ff0e67d44",
+        "expectation": "0d8a9a63da0592739e136de0aced7248c1c9b4e9bcaaa04037319bc6b2e602a7",
+        "result": "fdcf68f6b64d7bc60dca44afcaad0d857fe55bd69619aae4d69801993a842796"
+      },
+      "changedChannels": [
+        "reason"
+      ],
+      "proofLocationsE": {
+        "detail": {
+          "replay": "ft09-native-d634ed055be4d381f9fcf57d31f436cc0c84a3a8",
+          "member": "result.jsonl.audit.jsonl",
+          "offset": 1585992,
+          "bytes": 168039,
+          "sha256": "2d0522a604fa7e9b76ba4370bc7fdffdf1bdf19f1be40d2e03c14572b9e2f4fe"
+        },
+        "executed": {
+          "replay": "ft09-native-d634ed055be4d381f9fcf57d31f436cc0c84a3a8",
+          "member": "result.jsonl.audit-events.jsonl",
+          "offset": 1339021,
+          "bytes": 108677,
+          "sha256": "8d0d551bbcfe679946d071cd3cf4aa93a3fb4f8b7c9e1da54695b98ce84662e6"
+        },
+        "acquired": {
+          "replay": "ft09-native-d634ed055be4d381f9fcf57d31f436cc0c84a3a8",
+          "member": "result.jsonl.audit-events.jsonl",
+          "offset": 1447698,
+          "bytes": 37477,
+          "sha256": "2077f99f7f6cd47b83bd43d4195e5d29182cd2be7926a2dc9dcecac6854f6ad2"
+        }
+      },
+      "publicationAdmission": "withheld_pending_clean_native_F_replay_and_independent_editorial_review"
+    },
+    {
+      "sequence": 13,
+      "level": 3,
+      "criterion": "field.replicate_single_cell_effect",
+      "legacy": {
+        "reason": "The cell at row 37, column 29 disagrees with the constraints from example positions at row 29, column 21, row 29, column 37, and row 45, column 29. The cell is red and the examples call for orange. SIC tries the cell with more example positions to compare first. One earlier click changed red to orange. SIC needs the same change at a second cell before reusing it.",
+        "expectation": "Measure the new cell value and check whether the other cells stay in place.",
+        "result": "The cell at row 37, column 29 changed from red to orange. The rest of the field stayed the same."
+      },
+      "nativeE": {
+        "reason": "The earlier comparisons of the patterns gave the best fit when the center of each small pattern served as a color reference. The small pattern at pixel (24, 32) has a gray square below and to the right of its red center, so the large cell below and to the right of this pattern must differ from red. The cell at pixel (32, 40) is red. 2 other squares supply 2 additional requirements for the selected cell. An earlier click changed a red cell to orange. SIC tests a second cell to check whether it changes from red to orange. Reuse of this effect requires the same change at 2 distinct cells. SIC selects the red cell at pixel (32, 40) because 3 patterns give requirements for this cell, while 1 pattern gives requirements for the next candidate.",
+        "expectation": "Check whether the red cell at pixel (32, 40) changes to orange. Check that the rest of the field stays unchanged.",
+        "result": "The red cell at pixel (32, 40) changed to orange. The rest of the field stayed unchanged."
+      },
+      "development": {
+        "reason": "The earlier comparisons of the patterns gave the best fit when the center of each small pattern served as a color reference. The small pattern at pixel (24, 32) has a gray square below and to the right of its red center, so the large cell below and to the right of this pattern must differ from red. The cell at pixel (32, 40) is red. The white square of the pattern at pixel (32, 48) requires the selected red cell to match orange. An earlier click changed a red cell to orange. SIC tests a second cell to check whether it changes from red to orange. Reuse of this effect requires the same change at 2 distinct cells. SIC selects the red cell at pixel (32, 40) because 3 patterns give requirements for this cell, while 1 pattern gives requirements for the next candidate.",
+        "expectation": "Check whether the red cell at pixel (32, 40) changes to orange. Check that the rest of the field stays unchanged.",
+        "result": "The red cell at pixel (32, 40) changed to orange. The rest of the field stayed unchanged."
+      },
+      "developmentSha256": {
+        "reason": "ea591e3bc96afcd8360d5dea16b4df14cbeaed719c0bcf4ea045d739749c5902",
+        "expectation": "2d654e8a48e1917ad12ce926935a1f8ad91a7bffaa62aa89277dc71b4079436e",
+        "result": "d5bf5a1b4464557b020a3ca09edf9a9e380368dca41d37722441bcaa76a7bf61"
+      },
+      "changedChannels": [
+        "reason"
+      ],
+      "proofLocationsE": {
+        "detail": {
+          "replay": "ft09-native-d634ed055be4d381f9fcf57d31f436cc0c84a3a8",
+          "member": "result.jsonl.audit.jsonl",
+          "offset": 1754031,
+          "bytes": 174861,
+          "sha256": "ccb0d12f1f395e1475d8c686d60b23033e8b660f70085bdb7a42e5ad5d79996a"
+        },
+        "executed": {
+          "replay": "ft09-native-d634ed055be4d381f9fcf57d31f436cc0c84a3a8",
+          "member": "result.jsonl.audit-events.jsonl",
+          "offset": 1485175,
+          "bytes": 109040,
+          "sha256": "d97cbdfc4372f211ae5523686b5c80aed0220d2cb619b409c0708f1a3616c098"
+        },
+        "acquired": {
+          "replay": "ft09-native-d634ed055be4d381f9fcf57d31f436cc0c84a3a8",
+          "member": "result.jsonl.audit-events.jsonl",
+          "offset": 1594215,
+          "bytes": 41830,
+          "sha256": "7945309a78e0f11c4fb7e5fece7aa298f83f4f2e590ce776cbab9ccbafd0f984"
+        }
+      },
+      "publicationAdmission": "withheld_pending_clean_native_F_replay_and_independent_editorial_review"
+    },
+    {
+      "sequence": 25,
+      "level": 3,
+      "criterion": "field.reuse_observed_cell_rewrite",
+      "legacy": {
+        "reason": "The example at row 29, column 37 disagrees with the cell at row 37, column 45. The examples rule out the cell\u2019s current color, red. Clicks at 2 distinct cells changed red to orange. The examples allow that color here.",
+        "expectation": "The cell at row 37, column 45 should become orange while the other cells stay unchanged.",
+        "result": "The winning animation shows the selected cell taking the value predicted by the examples, with the other cells preserved. The game recorded another completed level."
+      },
+      "nativeE": {
+        "reason": "The return of action 24 supported the prediction. The earlier comparisons of the patterns gave the best fit when the center of each small pattern served as a color reference. The small pattern at pixel (40, 32) has a gray square below and to the right of its red center, so the large cell below and to the right of this pattern must differ from red. The cell at pixel (48, 40) is red. Clicks at 2 distinct cells changed red cells to orange. SIC uses the confirmed change to satisfy 1 requirement.",
+        "expectation": "Check that the red cell at pixel (48, 40) changes to orange. Check that the rest of the field stays unchanged.",
+        "result": "SIC completed level 3."
+      },
+      "development": {
+        "reason": "The return of action 24 supported the prediction. The earlier comparisons of the patterns gave the best fit when the center of each small pattern served as a color reference. The small pattern at pixel (40, 32) has a gray square below and to the right of its red center, so the large cell below and to the right of this pattern must differ from red. The cell at pixel (48, 40) is red. Clicks at 2 distinct cells changed red cells to orange. SIC uses the confirmed change to satisfy 1 requirement.",
+        "expectation": "Check that the red cell at pixel (48, 40) changes to orange. Check that the rest of the field stays unchanged.",
+        "result": "Frame 1 shows that the red cell at pixel (48, 40) changed to orange. The rest of the field stayed unchanged. SIC completed level 3."
+      },
+      "developmentSha256": {
+        "reason": "9c488517c3d3e430565b2e5267ac936d82eedad965eec39713b9f656d70887d6",
+        "expectation": "47d599abe3b6811a16044ccc5d691cb71e0a7b9c91d02fa478ad8a03fee12288",
+        "result": "53abcbb8da5873f40f57043449273e664d5b29af19a396d5948811c4a342c553"
+      },
+      "changedChannels": [
+        "result"
+      ],
+      "proofLocationsE": {
+        "detail": {
+          "replay": "ft09-native-d634ed055be4d381f9fcf57d31f436cc0c84a3a8",
+          "member": "result.jsonl.audit.jsonl",
+          "offset": 5037360,
+          "bytes": 314139,
+          "sha256": "8fd39a314070716ff9af89b5fe234b13dcaeb58b0f36dd01a0ff84ce134dc639"
+        },
+        "executed": {
+          "replay": "ft09-native-d634ed055be4d381f9fcf57d31f436cc0c84a3a8",
+          "member": "result.jsonl.audit-events.jsonl",
+          "offset": 4514581,
+          "bytes": 223209,
+          "sha256": "4ff8209c39aa4daa4119f5268e9bfe8156d216eae256b7cb43a308e215c633b6"
+        },
+        "acquired": {
+          "replay": "ft09-native-d634ed055be4d381f9fcf57d31f436cc0c84a3a8",
+          "member": "result.jsonl.audit-events.jsonl",
+          "offset": 4737790,
+          "bytes": 62905,
+          "sha256": "05cc44522a181fd7531a5e27a3b550b30871b485fc436609d301b6776f004698"
+        }
+      },
+      "publicationAdmission": "withheld_pending_clean_native_F_replay_and_independent_editorial_review"
+    },
+    {
+      "sequence": 26,
+      "level": 4,
+      "criterion": "field.measure_unknown_cell_effect",
+      "legacy": {
+        "reason": "The cell at row 31, column 29 disagrees with the constraints from example positions at row 23, column 37, row 39, column 29, and row 23, column 21. The examples rule out the cell\u2019s current color, blue. SIC tries the cell with more example positions to compare first. SIC still needs to measure the effect of the click.",
+        "expectation": "Measure the new cell value and check whether the other cells stay in place.",
+        "result": "The cell at row 31, column 29 changed from blue to red. The rest of the field stayed the same."
+      },
+      "nativeE": {
+        "reason": "The earlier comparisons of the patterns gave the best fit when the center of each small pattern served as a color reference. The small pattern at pixel (40, 26) has a gray square below and to the left of its blue center, so the large cell below and to the left of this pattern must differ from blue. The cell at pixel (32, 34) is blue. 2 other squares supply 2 additional requirements for the selected cell. The effect of this click is unknown. SIC tests the click at pixel (32, 34) to identify the next color. SIC selects the blue cell at pixel (32, 34) because 3 patterns give requirements for this cell, while 2 patterns give requirements for the next candidate.",
+        "expectation": "Check whether the blue cell at pixel (32, 34) changes. Check that the rest of the field stays unchanged.",
+        "result": "The blue cell at pixel (32, 34) changed to red. The rest of the field stayed unchanged."
+      },
+      "development": {
+        "reason": "The earlier comparisons of the patterns gave the best fit when the center of each small pattern served as a color reference. The small pattern at pixel (40, 26) has a gray square below and to the left of its blue center, so the large cell below and to the left of this pattern must differ from blue. The cell at pixel (32, 34) is blue. The gray squares of the patterns at pixel (32, 42) and pixel (24, 26) require the selected blue cell to differ from orange. The effect of this click is unknown. SIC tests the click at pixel (32, 34) to identify the next color. SIC selects the blue cell at pixel (32, 34) because 3 patterns give requirements for this cell, while 2 patterns give requirements for the next candidate.",
+        "expectation": "Check whether the blue cell at pixel (32, 34) changes. Check that the rest of the field stays unchanged.",
+        "result": "The blue cell at pixel (32, 34) changed to red. The rest of the field stayed unchanged."
+      },
+      "developmentSha256": {
+        "reason": "901216aa73e06abf0122b0db1353db41e3192fc1775e2c3c654a0896589b123d",
+        "expectation": "8c5feee94ca160e1a949e4e52ae6e15c519a7562457ee9d97c563e3c97ac7981",
+        "result": "8a262979f9d6f57931dae18848897e1d3f78d0cb9e8c7a18a41f354abddf9093"
+      },
+      "changedChannels": [
+        "reason"
+      ],
+      "proofLocationsE": {
+        "detail": {
+          "replay": "ft09-native-d634ed055be4d381f9fcf57d31f436cc0c84a3a8",
+          "member": "result.jsonl.audit.jsonl",
+          "offset": 5351499,
+          "bytes": 222280,
+          "sha256": "68ab015007579c6ee5868c539bfa93ea5212d3a71d198d44bb8aef6273b36626"
+        },
+        "executed": {
+          "replay": "ft09-native-d634ed055be4d381f9fcf57d31f436cc0c84a3a8",
+          "member": "result.jsonl.audit-events.jsonl",
+          "offset": 4800695,
+          "bytes": 137287,
+          "sha256": "9c6a0461279d978aca10b0d6f380875476e7f04977c6ff720c75100707a8599a"
+        },
+        "acquired": {
+          "replay": "ft09-native-d634ed055be4d381f9fcf57d31f436cc0c84a3a8",
+          "member": "result.jsonl.audit-events.jsonl",
+          "offset": 4937982,
+          "bytes": 63800,
+          "sha256": "6d3665eacefe91614c53f5c9774fe1c557a77731a8f13ae9c654b7df26e2d70c"
+        }
+      },
+      "publicationAdmission": "withheld_pending_clean_native_F_replay_and_independent_editorial_review"
+    },
+    {
+      "sequence": 27,
+      "level": 4,
+      "criterion": "field.replicate_single_cell_effect",
+      "legacy": {
+        "reason": "The cell at row 31, column 21 disagrees with the constraints from example positions at row 39, column 29 and row 23, column 21. The cell is blue and the examples call for orange. SIC breaks the tie by checking the leftmost cell first, then the uppermost. One earlier click changed blue to red. SIC needs the same change at a second cell before reusing it.",
+        "expectation": "Measure the new cell value and check whether the other cells stay in place.",
+        "result": "The cell at row 31, column 21 changed from blue to red. The rest of the field stayed the same."
+      },
+      "nativeE": {
+        "reason": "The earlier comparisons of the patterns gave the best fit when the center of each small pattern served as a color reference. The small pattern at pixel (32, 42) has a white square above and to the left of its orange center, so the large cell above and to the left of this pattern must match orange. The cell at pixel (24, 34) is blue. The white square of the pattern at pixel (24, 26) requires the selected blue cell to match orange. An earlier click changed a blue cell to red. SIC tests a second cell to check whether it changes from blue to red. Reuse of this effect requires the same change at 2 distinct cells. SIC selects the leftmost cell first among 10 eligible cells. The uppermost row resolves the remaining ties.",
+        "expectation": "Check whether the blue cell at pixel (24, 34) changes to red. Check that the rest of the field stays unchanged.",
+        "result": "The blue cell at pixel (24, 34) changed to red. The rest of the field stayed unchanged."
+      },
+      "development": {
+        "reason": "The earlier comparisons of the patterns gave the best fit when the center of each small pattern served as a color reference. The small pattern at pixel (32, 42) has a white square above and to the left of its orange center, so the large cell above and to the left of this pattern must match orange. The cell at pixel (24, 34) is blue. The white square of the pattern at pixel (24, 26) requires the selected blue cell to match orange. An earlier click changed a blue cell to red. SIC tests a second cell to check whether it changes from blue to red. Reuse of this effect requires the same change at 2 distinct cells. SIC gives priority to eligible cells with the most pattern requirements. SIC selects the leftmost cell first among 4 tied cells. The uppermost row resolves the remaining ties.",
+        "expectation": "Check whether the blue cell at pixel (24, 34) changes to red. Check that the rest of the field stays unchanged.",
+        "result": "The blue cell at pixel (24, 34) changed to red. The rest of the field stayed unchanged."
+      },
+      "developmentSha256": {
+        "reason": "8bc34db7e3aa52975535c78b8f7c1a7396790560bc08b8503796079affb3b689",
+        "expectation": "93cf4c3c4dbd9db9c44ee6d6e6c1d95526fd8c1d63d186d5b1fd239e0dd5ca88",
+        "result": "54945567e5675e9927154093671caa6ee76845428c3ca6179d3547d15012ed19"
+      },
+      "changedChannels": [
+        "reason"
+      ],
+      "proofLocationsE": {
+        "detail": {
+          "replay": "ft09-native-d634ed055be4d381f9fcf57d31f436cc0c84a3a8",
+          "member": "result.jsonl.audit.jsonl",
+          "offset": 5573779,
+          "bytes": 224058,
+          "sha256": "f9ae7bb6779fc090e78fd89c04199ee62bf5fc9d176c5dae3163a4ec70efb9ff"
+        },
+        "executed": {
+          "replay": "ft09-native-d634ed055be4d381f9fcf57d31f436cc0c84a3a8",
+          "member": "result.jsonl.audit-events.jsonl",
+          "offset": 5001782,
+          "bytes": 134297,
+          "sha256": "192cf5f7991b8f0d024a6709a9c39a3466cbeee7deaf1a30990bf973935c5dbd"
+        },
+        "acquired": {
+          "replay": "ft09-native-d634ed055be4d381f9fcf57d31f436cc0c84a3a8",
+          "member": "result.jsonl.audit-events.jsonl",
+          "offset": 5136079,
+          "bytes": 67935,
+          "sha256": "a310da604df151eb97279a7bfbfb118bd93c5e88e2f3dc79454450cb2829edfd"
+        }
+      },
+      "publicationAdmission": "withheld_pending_clean_native_F_replay_and_independent_editorial_review"
+    },
+    {
+      "sequence": 28,
+      "level": 4,
+      "criterion": "field.reuse_observed_cell_rewrite",
+      "legacy": {
+        "reason": "The cell at row 15, column 29 disagrees with the constraints from example positions at row 23, column 37 and row 23, column 21. The examples rule out the cell\u2019s current color, blue. SIC breaks the tie by checking the leftmost cell first, then the uppermost. Clicks at 2 distinct cells changed blue to red. The examples allow that color here.",
+        "expectation": "The cell at row 15, column 29 should become red while the other cells stay unchanged.",
+        "result": "The cell at row 15, column 29 changed from blue to red. The rest of the field stayed the same."
+      },
+      "nativeE": {
+        "reason": "The earlier comparisons of the patterns gave the best fit when the center of each small pattern served as a color reference. The small pattern at pixel (40, 26) has a gray square above and to the left of its blue center, so the large cell above and to the left of this pattern must differ from blue. The cell at pixel (32, 18) is blue. The gray square of the pattern at pixel (24, 26) requires the selected blue cell to differ from orange. Clicks at 2 distinct cells changed blue cells to red. SIC uses the confirmed change to satisfy 2 requirements. SIC selects the leftmost cell first among 9 eligible cells. The uppermost row resolves the remaining ties.",
+        "expectation": "Check that the blue cell at pixel (32, 18) changes to red. Check that the rest of the field stays unchanged.",
+        "result": "The blue cell at pixel (32, 18) changed to red. The rest of the field stayed unchanged."
+      },
+      "development": {
+        "reason": "The earlier comparisons of the patterns gave the best fit when the center of each small pattern served as a color reference. The small pattern at pixel (40, 26) has a gray square above and to the left of its blue center, so the large cell above and to the left of this pattern must differ from blue. The cell at pixel (32, 18) is blue. The gray square of the pattern at pixel (24, 26) requires the selected blue cell to differ from orange. Clicks at 2 distinct cells changed blue cells to red. SIC uses the confirmed change to satisfy 2 requirements. SIC gives priority to eligible cells with the most pattern requirements. SIC selects the leftmost cell first among 3 tied cells. The uppermost row resolves the remaining ties.",
+        "expectation": "Check that the blue cell at pixel (32, 18) changes to red. Check that the rest of the field stays unchanged.",
+        "result": "The blue cell at pixel (32, 18) changed to red. The rest of the field stayed unchanged."
+      },
+      "developmentSha256": {
+        "reason": "7b3ccbdc975ebea2a6f6a255c32da20165abc6411f0f2d655fddc64332fabbdf",
+        "expectation": "ea557f9d5a6eff606a7247fffece38592e267a180d0abfec3b9d35895c252223",
+        "result": "6ce693c27135a1c2f1fe2893c59e4b6767a75c2e51d3fdc5dd35ed5b049c185d"
+      },
+      "changedChannels": [
+        "reason"
+      ],
+      "proofLocationsE": {
+        "detail": {
+          "replay": "ft09-native-d634ed055be4d381f9fcf57d31f436cc0c84a3a8",
+          "member": "result.jsonl.audit.jsonl",
+          "offset": 5797837,
+          "bytes": 264584,
+          "sha256": "b03242a9808346eebe5d529ea78bbd559c3eb84b5a3742df687c3a97d0d8eeb0"
+        },
+        "executed": {
+          "replay": "ft09-native-d634ed055be4d381f9fcf57d31f436cc0c84a3a8",
+          "member": "result.jsonl.audit-events.jsonl",
+          "offset": 5204014,
+          "bytes": 171009,
+          "sha256": "2cf60ef70187c8c1d5b0af69cb75adf35562c104018d22d22770fdff25feb968"
+        },
+        "acquired": {
+          "replay": "ft09-native-d634ed055be4d381f9fcf57d31f436cc0c84a3a8",
+          "member": "result.jsonl.audit-events.jsonl",
+          "offset": 5375023,
+          "bytes": 72198,
+          "sha256": "4f7d73799f013cd5e5bf26976cb9fbf3d9d008edf02a003932a08e12948fb6ff"
+        }
+      },
+      "publicationAdmission": "withheld_pending_clean_native_F_replay_and_independent_editorial_review"
+    },
+    {
+      "sequence": 29,
+      "level": 4,
+      "criterion": "field.reuse_observed_cell_rewrite",
+      "legacy": {
+        "reason": "The cell at row 23, column 29 disagrees with the constraints from example positions at row 23, column 37 and row 23, column 21. The examples rule out the cell\u2019s current color, blue. SIC breaks the tie by checking the leftmost cell first, then the uppermost. Clicks at 2 distinct cells changed blue to red. The examples allow that color here.",
+        "expectation": "The cell at row 23, column 29 should become red while the other cells stay unchanged.",
+        "result": "The cell at row 23, column 29 changed from blue to red. The rest of the field stayed the same."
+      },
+      "nativeE": {
+        "reason": "The return of action 28 supported the prediction. The earlier comparisons of the patterns gave the best fit when the center of each small pattern served as a color reference. The small pattern at pixel (40, 26) has a gray square directly to the left of its blue center, so the large cell directly to the left of this pattern must differ from blue. The cell at pixel (32, 26) is blue. The gray square of the pattern at pixel (24, 26) requires the selected blue cell to differ from orange. Clicks at 2 distinct cells changed blue cells to red. SIC uses the confirmed change to satisfy 2 requirements. SIC selects the leftmost cell first among 8 eligible cells. The uppermost row resolves the remaining ties.",
+        "expectation": "Check that the blue cell at pixel (32, 26) changes to red. Check that the rest of the field stays unchanged.",
+        "result": "The blue cell at pixel (32, 26) changed to red. The rest of the field stayed unchanged."
+      },
+      "development": {
+        "reason": "The return of action 28 supported the prediction. The earlier comparisons of the patterns gave the best fit when the center of each small pattern served as a color reference. The small pattern at pixel (40, 26) has a gray square directly to the left of its blue center, so the large cell directly to the left of this pattern must differ from blue. The cell at pixel (32, 26) is blue. The gray square of the pattern at pixel (24, 26) requires the selected blue cell to differ from orange. Clicks at 2 distinct cells changed blue cells to red. SIC uses the confirmed change to satisfy 2 requirements. SIC gives priority to eligible cells with the most pattern requirements. SIC selects the leftmost cell first among 2 tied cells. The uppermost row resolves the remaining ties.",
+        "expectation": "Check that the blue cell at pixel (32, 26) changes to red. Check that the rest of the field stays unchanged.",
+        "result": "The blue cell at pixel (32, 26) changed to red. The rest of the field stayed unchanged."
+      },
+      "developmentSha256": {
+        "reason": "9b4b6232a08174cb7ba8c101030a4926b36162cf36b956b8ec5074f4b6dabc22",
+        "expectation": "984ae72219eacdb3f2efd6b3ec956f67b9373cd1df00e9111b710936909fcc76",
+        "result": "04d816f158fcdb1d283b98dfdc3bb2b38c51dca1ff341ca93de7ae407732acb5"
+      },
+      "changedChannels": [
+        "reason"
+      ],
+      "proofLocationsE": {
+        "detail": {
+          "replay": "ft09-native-d634ed055be4d381f9fcf57d31f436cc0c84a3a8",
+          "member": "result.jsonl.audit.jsonl",
+          "offset": 6062421,
+          "bytes": 265809,
+          "sha256": "75bd11e92fca8bc437f8c13f9fb03e6ef30553d31232693a0889d020b85a7b6b"
+        },
+        "executed": {
+          "replay": "ft09-native-d634ed055be4d381f9fcf57d31f436cc0c84a3a8",
+          "member": "result.jsonl.audit-events.jsonl",
+          "offset": 5447221,
+          "bytes": 171870,
+          "sha256": "26919d0a06b231fe111d8f4e691fc749136223bfce9971142af1275636f6815d"
+        },
+        "acquired": {
+          "replay": "ft09-native-d634ed055be4d381f9fcf57d31f436cc0c84a3a8",
+          "member": "result.jsonl.audit-events.jsonl",
+          "offset": 5619091,
+          "bytes": 72778,
+          "sha256": "2238bcfa13b8e008d284a4d8c1fadcad6abbf7886c3c03cf6cb23410ac601694"
+        }
+      },
+      "publicationAdmission": "withheld_pending_clean_native_F_replay_and_independent_editorial_review"
+    },
+    {
+      "sequence": 41,
+      "level": 4,
+      "criterion": "field.reuse_observed_cell_rewrite",
+      "legacy": {
+        "reason": "The example at row 39, column 29 disagrees with the cell at row 47, column 37. The cell is red and the examples call for orange. Clicks at 2 distinct cells changed red to orange. The examples allow that color here.",
+        "expectation": "The cell at row 47, column 37 should become orange while the other cells stay unchanged.",
+        "result": "The winning animation shows the selected cell taking the value predicted by the examples, with the other cells preserved. The game recorded another completed level."
+      },
+      "nativeE": {
+        "reason": "The return of action 40 supported the prediction. The earlier comparisons of the patterns gave the best fit when the center of each small pattern served as a color reference. The small pattern at pixel (32, 42) has a white square below and to the right of its orange center, so the large cell below and to the right of this pattern must match orange. The cell at pixel (40, 50) is red. Clicks at 2 distinct cells changed red cells to orange. SIC uses the confirmed change to satisfy 1 requirement.",
+        "expectation": "Check that the red cell at pixel (40, 50) changes to orange. Check that the rest of the field stays unchanged.",
+        "result": "SIC completed level 4."
+      },
+      "development": {
+        "reason": "The return of action 40 supported the prediction. The earlier comparisons of the patterns gave the best fit when the center of each small pattern served as a color reference. The small pattern at pixel (32, 42) has a white square below and to the right of its orange center, so the large cell below and to the right of this pattern must match orange. The cell at pixel (40, 50) is red. Clicks at 2 distinct cells changed red cells to orange. SIC uses the confirmed change to satisfy 1 requirement.",
+        "expectation": "Check that the red cell at pixel (40, 50) changes to orange. Check that the rest of the field stays unchanged.",
+        "result": "Frame 1 shows that the red cell at pixel (40, 50) changed to orange. The rest of the field stayed unchanged. SIC completed level 4."
+      },
+      "developmentSha256": {
+        "reason": "d42a60b9d9aa75dbb7f739160e273487978da38679f263ca09d8f61742708fad",
+        "expectation": "8b1561d30da9be270e446fbcdaa127ccf3c46ee9943593eb61e306e3e9616f7d",
+        "result": "f3105463986afa27225874e1a36dae0c5dfa566883a7c8cfb8426ab2c9defd17"
+      },
+      "changedChannels": [
+        "result"
+      ],
+      "proofLocationsE": {
+        "detail": {
+          "replay": "ft09-native-d634ed055be4d381f9fcf57d31f436cc0c84a3a8",
+          "member": "result.jsonl.audit.jsonl",
+          "offset": 9331047,
+          "bytes": 305684,
+          "sha256": "9503eb4de143805f4b766793595482f647bf2269df73d96de521fe6d2b1664dc"
+        },
+        "executed": {
+          "replay": "ft09-native-d634ed055be4d381f9fcf57d31f436cc0c84a3a8",
+          "member": "result.jsonl.audit-events.jsonl",
+          "offset": 8468559,
+          "bytes": 188582,
+          "sha256": "0732d5a115560913fb04ed8244e38c48394051fb8ed1156f796b282b30040e29"
+        },
+        "acquired": {
+          "replay": "ft09-native-d634ed055be4d381f9fcf57d31f436cc0c84a3a8",
+          "member": "result.jsonl.audit-events.jsonl",
+          "offset": 8657141,
+          "bytes": 93506,
+          "sha256": "a9c6b246cebf4141736a43f2d9486bac4847c4c8391a620da17fa1e66513e1b8"
+        }
+      },
+      "publicationAdmission": "withheld_pending_clean_native_F_replay_and_independent_editorial_review"
+    },
+    {
+      "sequence": 62,
+      "level": 5,
+      "criterion": "field.group_repair",
+      "legacy": {
+        "reason": "The repair uses the measured effect of the control at row 45, column 47 to make the field match the examples.",
+        "expectation": "Check for predicted color changes at row 45, column 47 from purple to green. The rest of the field should stay as it was.",
+        "result": "The winning animation shows all the predicted field edits, with the other cells preserved. The game recorded another completed level."
+      },
+      "nativeE": {
+        "reason": "The earlier comparisons of the patterns gave the best fit when the center of each small pattern served as a color reference. The small pattern at pixel (50, 56) has a white square directly above its green center, so the large cell directly above this pattern must match green. The cell at pixel (50, 48) is purple. Action 61 confirmed the effect of this type of control. This click should reduce the mismatches from 1 cell to 0 cells. This click belongs to the earlier repair plan of 1 click, and this plan can satisfy all 29 requirements. 1 cell would remain unmatched without this click. This plan uses the fewest clicks among 2 compared combinations.",
+        "expectation": "Check that the selected purple cell changes to green. Check that the rest of the field stays unchanged.",
+        "result": "SIC completed level 5."
+      },
+      "development": {
+        "reason": "The earlier comparisons of the patterns gave the best fit when the center of each small pattern served as a color reference. The small pattern at pixel (50, 56) has a white square directly above its green center, so the large cell directly above this pattern must match green. The cell at pixel (50, 48) is purple. Action 61 confirmed the effect of this type of control. This click should reduce the mismatches from 1 cell to 0 cells. This click belongs to the earlier repair plan of 1 click, and this plan can satisfy all 29 requirements. 1 cell would remain unmatched without this click. This plan uses the fewest clicks among 2 compared combinations.",
+        "expectation": "Check that the selected purple cell changes to green. Check that the rest of the field stays unchanged.",
+        "result": "Frame 1 shows that the selected purple cell changed to green. The rest of the field stayed unchanged. SIC completed level 5."
+      },
+      "developmentSha256": {
+        "reason": "d446391dea0fddbdcbcc4a4cdb5edb226dd8520e2e1cec8eae771b3eb1160388",
+        "expectation": "8cde15df5f6bf6d1aa6d196ed5958a93826276343255e25b80efe33df4e0833c",
+        "result": "bf16e2462fe992a18837efbb88bc8c0f9ee8590f67f3e95d9b979b1dcc5e10ef"
+      },
+      "changedChannels": [
+        "result"
+      ],
+      "proofLocationsE": {
+        "detail": {
+          "replay": "ft09-native-d634ed055be4d381f9fcf57d31f436cc0c84a3a8",
+          "member": "result.jsonl.audit.jsonl",
+          "offset": 17791047,
+          "bytes": 302805,
+          "sha256": "c939f3df75f4bb3c9e23535342c503490813a2ace4461d462447ba3ba0c724ee"
+        },
+        "executed": {
+          "replay": "ft09-native-d634ed055be4d381f9fcf57d31f436cc0c84a3a8",
+          "member": "result.jsonl.audit-events.jsonl",
+          "offset": 16491353,
+          "bytes": 175979,
+          "sha256": "f9a5d1f477e63ca9aac11d42cec63694afbea65b6d8294ed3af1111e73b7f75f"
+        },
+        "acquired": {
+          "replay": "ft09-native-d634ed055be4d381f9fcf57d31f436cc0c84a3a8",
+          "member": "result.jsonl.audit-events.jsonl",
+          "offset": 16667332,
+          "bytes": 94718,
+          "sha256": "35bf1a10796daf5467c4edcf947f6536aab51a5e20cecc955f6e1766b886ab61"
+        }
+      },
+      "publicationAdmission": "withheld_pending_clean_native_F_replay_and_independent_editorial_review"
+    },
+    {
+      "sequence": 63,
+      "level": 6,
+      "criterion": "field.group_effect_probe",
+      "legacy": {
+        "reason": "The marking at row 39, column 45 suggests a control. SIC needs to verify which cells it changes to decide whether it can make the field match the examples.",
+        "expectation": "Check for predicted color changes at row 31, column 45 from yellow to green and row 39, column 45 from yellow to green. The rest of the field should stay as it was.",
+        "result": "The predicted color changes appeared at row 31, column 45 from yellow to green and row 39, column 45 from yellow to green. The rest of the field stayed the same."
+      },
+      "nativeE": {
+        "reason": "The earlier comparisons of the patterns gave the best fit when the center of each small pattern served as a color reference. The small pattern at pixel (48, 50) has a white square directly above its green center, so the large cell directly above this pattern must match green. The cell at pixel (48, 42) is yellow. The gray square of the pattern at pixel (40, 26) requires the yellow cell directly above the selected cell to differ from green. The magenta mark points toward the cell directly above the selected cell. The effect of this click is unknown. SIC tests the click at pixel (48, 42) before the planned repair to verify the predicted change of 2 cells. The yellow cell directly above the selected cell would change temporarily to green, although green does not satisfy the requirement of this cell. The planned click at pixel (48, 34) would restore this cell to yellow, while the selected cell would stay green. The predicted changes would leave 12 unmatched cells. The plan with 13 clicks can satisfy 22 requirements if tests confirm the predicted effects.",
+        "expectation": "Check whether the yellow cell directly above the selected cell and the selected yellow cell change to green. Check that the rest of the field stays unchanged.",
+        "result": "The yellow cell directly above the selected cell and the selected yellow cell changed to green. The rest of the field stayed unchanged."
+      },
+      "development": {
+        "reason": "The earlier comparisons of the patterns gave the best fit when the center of each small pattern served as a color reference. The small pattern at pixel (48, 50) has a white square directly above its green center, so the large cell directly above this pattern must match green. The cell at pixel (48, 42) is yellow. The gray square of the pattern at pixel (40, 26) requires the yellow cell directly above the selected cell to differ from green. The magenta mark points toward the cell directly above the selected cell. The effect of this click is unknown. SIC tests the click at pixel (48, 42) before the planned repair to verify the predicted change of 2 cells. The yellow cell directly above the selected cell would change temporarily to green, although green does not satisfy the requirement of this cell. The planned click at pixel (48, 34) would restore this cell to yellow, while the selected cell would stay green. The predicted changes would leave 12 unmatched cells. The plan with 13 clicks can satisfy 22 requirements if tests confirm the predicted effects.",
+        "expectation": "Check whether the yellow cell directly above the selected cell and the selected yellow cell change to green. Check that the rest of the field stays unchanged.",
+        "result": "The yellow cell directly above the selected cell and the selected yellow cell changed to green. The rest of the field stayed unchanged."
+      },
+      "developmentSha256": {
+        "reason": "f938702a6b76bee424dbcb496b516923fb58a4cea5f25355cb341d2bace9d500",
+        "expectation": "79a58d36455e7234a3ea12913748004862f166880ea05061f76bf0cce3eef02a",
+        "result": "da8fa09d0548542b4a2328d365c6f7945abd426f9f126aded457f44636bb76a0"
+      },
+      "changedChannels": [],
+      "proofLocationsE": {
+        "detail": {
+          "replay": "ft09-native-d634ed055be4d381f9fcf57d31f436cc0c84a3a8",
+          "member": "result.jsonl.audit.jsonl",
+          "offset": 18093852,
+          "bytes": 289775,
+          "sha256": "0ab479d5d5d1a5b618187bb128b6c8c74b0cbd1f89a66998c2e22e8952cb7105"
+        },
+        "executed": {
+          "replay": "ft09-native-d634ed055be4d381f9fcf57d31f436cc0c84a3a8",
+          "member": "result.jsonl.audit-events.jsonl",
+          "offset": 16762050,
+          "bytes": 177542,
+          "sha256": "f008560bdbdd970a11dcfe09487f43826dd1c7ba3806a9e1796bde6fe116c9f7"
+        },
+        "acquired": {
+          "replay": "ft09-native-d634ed055be4d381f9fcf57d31f436cc0c84a3a8",
+          "member": "result.jsonl.audit-events.jsonl",
+          "offset": 16939592,
+          "bytes": 90971,
+          "sha256": "a87babbbe3050e52cbefca81f297521ba3a2938587d2a775870bd27d6725a8e8"
+        }
+      },
+      "publicationAdmission": "withheld_pending_clean_native_F_replay_and_independent_editorial_review"
+    },
+    {
+      "sequence": 64,
+      "level": 6,
+      "criterion": "field.group_repair",
+      "legacy": {
+        "reason": "The repair uses the measured effect of the control at row 39, column 21 to make the field match the examples.",
+        "expectation": "Check for predicted color changes at row 39, column 21 from yellow to green. The rest of the field should stay as it was.",
+        "result": "The predicted color changes appeared at row 39, column 21 from yellow to green. The rest of the field stayed the same."
+      },
+      "nativeE": {
+        "reason": "The earlier comparisons of the patterns gave the best fit when the center of each small pattern served as a color reference. The small pattern at pixel (24, 34) has a white square directly below its green center, so the large cell directly below this pattern must match green. The cell at pixel (24, 42) is yellow. The magenta mark points toward the cell directly above the selected cell. The neighbor directly above the selected cell is a pattern, so this pattern should stay unchanged. Action 63 confirmed the effect of this type of control. This click should reduce the mismatches from 12 cells to 11 cells. This click belongs to the earlier repair plan of 12 clicks, and this plan can satisfy all 22 requirements. 1 cell would remain unmatched without this click.",
+        "expectation": "Check that the selected yellow cell changes to green. Check that the rest of the field stays unchanged.",
+        "result": "The selected yellow cell changed to green. The rest of the field stayed unchanged."
+      },
+      "development": {
+        "reason": "The earlier comparisons of the patterns gave the best fit when the center of each small pattern served as a color reference. The small pattern at pixel (24, 34) has a white square directly below its green center, so the large cell directly below this pattern must match green. The cell at pixel (24, 42) is yellow. The magenta mark points toward the cell directly above the selected cell. The neighbor directly above the selected cell is a pattern, so this pattern should stay unchanged. Action 63 confirmed the effect of this type of control. This click should reduce the mismatches from 12 cells to 11 cells. This click belongs to the earlier repair plan of 12 clicks, and this plan can satisfy all 22 requirements. 1 cell would remain unmatched without this click.",
+        "expectation": "Check that the selected yellow cell changes to green. Check that the rest of the field stays unchanged.",
+        "result": "The selected yellow cell changed to green. The rest of the field stayed unchanged."
+      },
+      "developmentSha256": {
+        "reason": "22c70a63d2627064a63d3eb6b5663c2adbb5f5a120aaaefc2958688958e9fb0c",
+        "expectation": "e276d268844c3cc3b1b35f99d0f1f9762d9a2ebc4f2bad4a160577a45e2392fc",
+        "result": "6f362d2dd50998b8022d7b02aac9e68365fdbe29fb4354d3f1b3cb41ca69e64e"
+      },
+      "changedChannels": [],
+      "proofLocationsE": {
+        "detail": {
+          "replay": "ft09-native-d634ed055be4d381f9fcf57d31f436cc0c84a3a8",
+          "member": "result.jsonl.audit.jsonl",
+          "offset": 18383627,
+          "bytes": 390320,
+          "sha256": "fd552344459f89addc163af03564a603f848940f0aeb71dacf745be72f1c54c3"
+        },
+        "executed": {
+          "replay": "ft09-native-d634ed055be4d381f9fcf57d31f436cc0c84a3a8",
+          "member": "result.jsonl.audit-events.jsonl",
+          "offset": 17030563,
+          "bytes": 281204,
+          "sha256": "65b75c8d3123ca06243f4b58f74ba693bd61c334f4a5ff89eacd2d2cc8e81081"
+        },
+        "acquired": {
+          "replay": "ft09-native-d634ed055be4d381f9fcf57d31f436cc0c84a3a8",
+          "member": "result.jsonl.audit-events.jsonl",
+          "offset": 17311767,
+          "bytes": 91695,
+          "sha256": "7de6b17a79d169639cdd69ae1eecf2fe86974ab88445c50bca497a825ae7d408"
+        }
+      },
+      "publicationAdmission": "withheld_pending_clean_native_F_replay_and_independent_editorial_review"
+    },
+    {
+      "sequence": 75,
+      "level": 6,
+      "criterion": "field.group_repair",
+      "legacy": {
+        "reason": "The repair uses the measured effect of the control at row 7, column 5 to make the field match the examples.",
+        "expectation": "Check for predicted color changes at row 7, column 5 from green to yellow. The rest of the field should stay as it was.",
+        "result": "The winning animation shows all the predicted field edits, with the other cells preserved. The game recorded another completed level."
+      },
+      "nativeE": {
+        "reason": "The return of action 74 supported the prediction. The earlier comparisons of the patterns gave the best fit when the center of each small pattern served as a color reference. The small pattern at pixel (16, 10) has a gray square directly to the left of its green center, so the large cell directly to the left of this pattern must differ from green. The cell at pixel (8, 10) is green. The magenta mark points toward the cell directly above the selected cell. The earlier test confirmed the effect of this type of control. This click should reduce the mismatches from 1 cell to 0 cells. This click belongs to the earlier repair plan of 12 clicks, and this plan can satisfy all 22 requirements. 1 cell would remain unmatched without this click.",
+        "expectation": "Check that the selected green cell changes to yellow. Check that the rest of the field stays unchanged.",
+        "result": "SIC completed level 6."
+      },
+      "development": {
+        "reason": "The return of action 74 supported the prediction. The earlier comparisons of the patterns gave the best fit when the center of each small pattern served as a color reference. The small pattern at pixel (16, 10) has a gray square directly to the left of its green center, so the large cell directly to the left of this pattern must differ from green. The cell at pixel (8, 10) is green. The magenta mark points toward the cell directly above the selected cell. The earlier test confirmed the effect of this type of control. This click should reduce the mismatches from 1 cell to 0 cells. This click belongs to the earlier repair plan of 12 clicks, and this plan can satisfy all 22 requirements. 1 cell would remain unmatched without this click.",
+        "expectation": "Check that the selected green cell changes to yellow. Check that the rest of the field stays unchanged.",
+        "result": "Frame 1 shows that the selected green cell changed to yellow. The rest of the field stayed unchanged. SIC completed level 6."
+      },
+      "developmentSha256": {
+        "reason": "9ce7d588dd0204d25a1528865a67d225eae805cda7fdc825668ce79def1855d9",
+        "expectation": "7bb968feb64ec81e414aff4d7ae6d60a0576431d5e2fa239ad0f2ec1d4d1380a",
+        "result": "78363b4e5b6a0c1c9a9b9878afacffd25b085292e496246e05a29506fe18b0cd"
+      },
+      "changedChannels": [
+        "result"
+      ],
+      "proofLocationsE": {
+        "detail": {
+          "replay": "ft09-native-d634ed055be4d381f9fcf57d31f436cc0c84a3a8",
+          "member": "result.jsonl.audit.jsonl",
+          "offset": 22597171,
+          "bytes": 382378,
+          "sha256": "24dcf1d80d9e1350a444022609e858bab04d94c8038b8051c395fe3bd920e469"
+        },
+        "executed": {
+          "replay": "ft09-native-d634ed055be4d381f9fcf57d31f436cc0c84a3a8",
+          "member": "result.jsonl.audit-events.jsonl",
+          "offset": 21036898,
+          "bytes": 270603,
+          "sha256": "873903599a87cea3dbca1bb60904435e0a91232a41477e472d0af38263247ca9"
+        },
+        "acquired": {
+          "replay": "ft09-native-d634ed055be4d381f9fcf57d31f436cc0c84a3a8",
+          "member": "result.jsonl.audit-events.jsonl",
+          "offset": 21307501,
+          "bytes": 83370,
+          "sha256": "ca72621406ebfda47c33d6e03a2699c1271acc2296cdfb688c7fa9426182f92d"
+        }
+      },
+      "publicationAdmission": "withheld_pending_clean_native_F_replay_and_independent_editorial_review"
+    }
+  ],
+  "remainingQuestions": [
+    "Repeated general alignment and repair-plan paragraphs still slow reading across a level.",
+    "A clean frozen F replay and exact independent channel review remain required; no E score or admission is transferred."
+  ]
+}

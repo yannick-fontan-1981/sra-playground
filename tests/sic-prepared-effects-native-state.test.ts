@@ -1,3 +1,5 @@
+import { captureChoiceRationale } from '../src/sic/choice-rationale.ts';
+import { resolutionSentence } from '../src/sic/resolution-language-en.ts';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { canonical } from '../src/logos-engine/canonical.ts';
@@ -141,6 +143,15 @@ for (const result of ['landing', 'lost-indication'] as const) {
       assert.ok(offers[0]?.experiment.unreadIndicator);
       assert.deepEqual(offers[1], offers[0]);
       await roundTrip();
+      for (const offer of offers) {
+        if (!offer) continue;
+        const raw = (offer.steps?.[0]?.resolutionExplanation as any)?.choice;
+        assert.ok(raw, 'the selected prepared experiment emits its reason before execution');
+        const choice = captureChoiceRationale(raw, { observationRef: current.o.observation_ref,
+          sequence: current.o.revision - 1, level: current.o.level_epoch, stepIndex: 0 });
+        assert.ok(choice, 'the source reason uses only available observations');
+        assert.ok(resolutionSentence(choice.clause, [], choice));
+      }
       const receipts = [];
       for (let index = 0; index < families.length; index++) {
         const offer = offers[index]!;

@@ -23,6 +23,9 @@ export type Project = {
   passenger?: { role: string; source: number; destination: number; pushes: string[]; witness?: string };
   landing?: { pivot: number; launch: number; arrival: number; witness: string };
   preparations?: { at: number; role: string; terrain?: number; observation?: string; enables: string[] }[];
+  selection?: { criterion: 'first_reachable_goal' | 'known_support_then_length' | 'shortest_contact';
+    commands: number; knownSupport: boolean; explored: number;
+    compared: { purpose: 'test_support' | 'test_contact'; commands: number; knownSupport: boolean; site: number }[] };
 };
 export const edgeKey = (from: number, op: string, parts: readonly number[]) => [from, op, ...parts].join('/');
 const distance = (a: number, b: number, w: number) =>
@@ -102,6 +105,10 @@ export function contactProject(
   let best: Project | null = null,
     contact: Project | null = null;
   let bestKnown = false;
+  let explored = 0;
+  const compared: NonNullable<Project['selection']>['compared'] = [];
+  const retained = (project: Project, criterion: NonNullable<Project['selection']>['criterion'], knownSupport = false): Project =>
+    ({ ...project, selection: { criterion, commands: project.steps.length, knownSupport, explored, compared: [...compared] } });
   for (let expanded = 0; queue.length && expanded < limits.maxNodes; ) {
     queue.sort((a, c) => c.priority - a.priority);
     const n = queue.pop()!;
@@ -110,10 +117,11 @@ export function contactProject(
     if ((seen.get(key) ?? Infinity) <= n.steps.length) continue;
     seen.set(key, n.steps.length);
     expanded++;
+    explored = expanded;
     for (const goal of b.goals) {
       const tail = paths.get(goal);
       if (tail && n.steps.length + tail.length > 0 && n.steps.length + tail.length <= limits.maxDepth)
-        return { purpose: 'reach_goal', site: goal, steps: [...n.steps, ...tail] };
+        return retained({ purpose: 'reach_goal', site: goal, steps: [...n.steps, ...tail] }, 'first_reachable_goal');
     }
     if (best && (!seekKnown || bestKnown) && n.steps.length >= best.steps.length - 1) continue;
     for (const [i, obj] of n.parts.entries())
@@ -143,6 +151,7 @@ export function contactProject(
         if (steps.length > limits.maxDepth) continue;
         if (gap) {
           const known = provenSupport?.(role, dest) ?? false;
+          compared.push({ purpose: 'test_support', commands: steps.length, knownSupport: known, site: dest });
           if (!best || (known && !bestKnown) || (known === bestKnown && steps.length < best.steps.length)) {
             best = { purpose: 'test_support', site: dest, role, steps };
             bestKnown = known;
@@ -152,10 +161,11 @@ export function contactProject(
         if (
           !n.steps.length &&
           localUnknown.has(role) &&
-          !approach.some((s) => s.op === b.transport?.op) &&
-          (!contact || steps.length < contact.steps.length)
-        )
-          contact = { purpose: 'test_contact', site: obj, role, steps };
+          !approach.some((s) => s.op === b.transport?.op)
+        ) {
+          compared.push({ purpose: 'test_contact', commands: steps.length, knownSupport: false, site: obj });
+          if (!contact || steps.length < contact.steps.length) contact = { purpose: 'test_contact', site: obj, role, steps };
+        }
         const parts = n.parts.slice();
         parts[i] = dest;
         const queuedKey = [obj, ...parts].join('/');
@@ -168,8 +178,8 @@ export function contactProject(
           : 0;
         queue.push({ actor: obj, parts, steps, priority: steps.length + estimate });
       }
-    if (!b.goals.length) return contact;
+    if (!b.goals.length) return contact ? retained(contact, 'shortest_contact') : null;
     if (best && (!seekKnown || bestKnown) && queue.every((v) => v.priority >= best!.steps.length)) break;
   }
-  return best ?? contact;
+  return best ? retained(best, 'known_support_then_length', bestKnown) : contact ? retained(contact, 'shortest_contact') : null;
 }

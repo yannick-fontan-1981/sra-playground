@@ -8,6 +8,7 @@ import { maximumCommittedActions } from './plan-step.ts';
 import { diagonalSlotContours, fitDisjointSlotCycles, measureBentSlotCycles, projectionWithinLimit, radialSlotPermutations } from './slot-field-transforms.ts';
 import { observedCompletionFrame, observedTrackedRegions } from './completion-evidence.ts';
 import { colorName } from './contact-discoveries.ts';
+import { slotChoiceRationale, type SlotChoiceFacts } from './choice-family-rationales.ts';
 
 export const slotPermutationId = 'sic_slot_permutation';
 export const verifySlotPermutationId = 'sic_verify_slot_permutation';
@@ -86,13 +87,16 @@ function explainMeasuredOpenings(openings: readonly OrbitOpening[], targetCount:
 
 function explainSlotMove(leg: SlotLeg, targets: ReadonlyMap<number, number>, positions: readonly NativePoint[],
   size: number, palette: readonly string[], route: readonly number[][], model?: Model, trialReason?: string,
-  choices: readonly SlotAlternative[] = []) {
+  choices: readonly SlotAlternative[] = [], rationaleEvidence: readonly string[] = [],
+  selection?: SlotChoiceFacts['selection'], projected = false, openings?: readonly OrbitOpening[]) {
   const { values, prediction } = leg;
   const at = (slot: number) => slotLocation(positions, slot);
   const color = (ink: number) => colorName(ink, palette);
   const focus = (slot: number, label: string) => ({ label, box: slotBounds(positions[slot]!, size) });
   const evidence = model ? { primaryEvidence: model.evidence } : {};
   const comparison = choices.length ? { alternatives: choices } : {};
+  const captured = { control: leg.control, alternatives: model?.permutations.length ?? 0,
+    selection, projected, compared: openings };
   if (!prediction) {
     const alternatives = model?.permutations.map(permutation => predict(permutation, values)) ?? [];
     const slot = values.findIndex((_, i) => alternatives.some(option => option[i] !== alternatives[0]?.[i]));
@@ -101,6 +105,9 @@ function explainSlotMove(leg: SlotLeg, targets: ReadonlyMap<number, number>, pos
       const colors = [...new Set(alternatives.map(option => color(option[slot]!)))];
       return {
         ...evidence,
+        choice: slotChoiceRationale({ ...captured, phase: 'distinguish', distinguishing: {
+          position: positions[slot]!, colors: [...new Set(alternatives.map(option => option[slot]!))],
+        } }, rationaleEvidence),
         why: `${alternatives.length} rearrangements fit the earlier return for this control. They predict different colors at ${at(slot)} in the current layout.`,
         expected: `Check the color at ${at(slot)}. The candidate rearrangements predict ${colors.join(' or ')} there.`,
         boardFocus: [focus(slot, 'Slot that distinguishes the effects')],
@@ -110,6 +117,7 @@ function explainSlotMove(leg: SlotLeg, targets: ReadonlyMap<number, number>, pos
     return {
       ...evidence,
       ...comparison,
+      choice: slotChoiceRationale({ ...captured, phase: 'measure', target: positions[target]!, targetInk: ink }, rationaleEvidence),
       why: `The mark at ${at(target)} needs ${color(ink)}. ${trialReason ?? 'SIC needs to measure what this control does on the current layout.'} Testing it can reveal a way to move colors toward their marks.`,
       expected: 'Compare the position of each color before and after the click.',
       boardFocus: [focus(target, 'Marked destination')],
@@ -136,6 +144,12 @@ function explainSlotMove(leg: SlotLeg, targets: ReadonlyMap<number, number>, pos
   return {
     ...evidence,
     ...comparison,
+    choice: slotChoiceRationale({ ...captured, phase: 'route', routeLength: route.length, targetCount: targets.size,
+      matchesBefore: previously, matchesAfter: matched,
+      movement: movement ? { from: positions[movement.from]!, to: positions[movement.to]!, ink: movement.ink,
+        target: positions[movement.target]!, clicks: movement.clicks } : undefined,
+      necessary: needed ? { target: positions[needed.target]!, wanted: needed.ink, without: needed.without } : undefined,
+    }, rationaleEvidence),
     why: `${progress}${finish}${intermediate}${consequence}${matched < previously
       ? ` The route temporarily reduces the number of matches from ${previously} to ${matched}.` : ''}`,
     expected: `${comparisonSlot === undefined ? '' : `Check for ${color(prediction[comparisonSlot]!)} at ${at(comparisonSlot)}. `}SIC expects ${matched} of ${targets.size} target colors in place after this click.`,
@@ -264,7 +278,12 @@ function prioritizeTrials(tracks: readonly Track[], size: number, controls: Retu
       : 'The selected control comes first in the test order from left to right, with the uppermost control first in a tie.';
     return slotAlternative(candidate.key, `Its effect is still open. ${comparison}`);
   });
-  return { control, reason, choices };
+  return { control, reason, choices, selection: { novelAlignment: !!novel, axis: axis(control.key),
+    unmeasured: unmeasured.length, order: 'left_then_top' as const, covered,
+    alternatives: unmeasured.filter(candidate => candidate !== control).map(candidate => ({
+      point: candidate.key, newAlignment: newAlignment(candidate.key),
+    })),
+  } };
 }
 
 export function createSicVerifySlotPermutation(family = verifySlotPermutationId, transferObservedPermutation = false): NativeFamily<Proposal> {
@@ -352,7 +371,8 @@ export function createSicVerifySlotPermutation(family = verifySlotPermutationId,
         : phase === 'apply_slot_permutation' ? explainMeasuredOpenings(openings, targets.size, permutations.length) : undefined;
       const steps = [{ action: command, expected_after: prediction, point_binding: pointBinding,
         resolutionExplanation: explainSlotMove(route[0]!, targets, positions, size, palette, permutations,
-          local.models[key(control.key)], phase === 'test_slot_permutation' ? unmeasured?.reason : undefined, choices) }];
+          local.models[key(control.key)], phase === 'test_slot_permutation' ? unmeasured?.reason : undefined, choices,
+          evidence, phase === 'test_slot_permutation' ? unmeasured?.selection : undefined, false, openings) }];
       if (strategy === 'P07') for (const target of path!.slice(1, maximumCommittedActions)) {
         const next = operators.get(key(target)), previous = route.at(-1)!.prediction;
         if (!next || !previous) break;
@@ -365,7 +385,7 @@ export function createSicVerifySlotPermutation(family = verifySlotPermutationId,
         actions.push(action);
         steps.push({ action, expected_after: prediction, point_binding: witness,
           resolutionExplanation: explainSlotMove(route.at(-1)!, targets, positions, size, palette,
-            permutations.slice(route.length - 1), local.models[key(target)]) });
+            permutations.slice(route.length - 1), local.models[key(target)], undefined, [], evidence, undefined, true) });
       }
       const moving = operator?.permutation.flatMap((from, to) => from === to ? [] : [to]) ?? [];
       const distributed = tracks.find(track => track.indices.length === moving.length && track.indices.every(i => moving.includes(i)));

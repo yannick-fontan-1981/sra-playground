@@ -228,6 +228,13 @@ function allowed(layout: ClearanceLayout, positions: ClearanceProjection): boole
     && footprints.every((a, i) => footprints.slice(0, i).every(b => !intersects(a, b)));
 }
 
+/** Expose the same geometric guards for a decision-time retained-suffix receipt. */
+export function clearanceProjectionProblem(layout: ClearanceLayout, positions: ClearanceProjection): 'field' | 'overlap' | undefined {
+  const footprints = positions.boxes.map((box, i) => surround(box, positions.caps[i]!));
+  if (!insideClearanceField(layout, positions, footprints)) return 'field';
+  if (footprints.some((a, i) => footprints.slice(0, i).some(b => intersects(a, b)))) return 'overlap';
+}
+
 export function clearancePressAlternatives(layout: ClearanceLayout, lengths: readonly number[], rejected: readonly string[], selected: ClearanceMove): ClearancePress[] {
   const selectedButton = layout.bodies[selected.body]!.buttons?.[selected.delta === 1 ? 0 : 1];
   const rejectedEdges = new Set(rejected);

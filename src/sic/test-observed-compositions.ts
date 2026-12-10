@@ -1,3 +1,4 @@
+import { sequenceCompositionChoice, relationalCompositionChoice, rewriteCompositionChoice, operandCompositionChoice } from './choice-composition-rationales.ts';
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import { symbolicDigest } from '../logos-engine/v6-hash.ts';
 import { measureChangedRegions } from '../logos-engine/v6-public-return-visuals.ts';
@@ -222,7 +223,7 @@ function relationTrial(state: State, observation: NativeObservation, inputs: rea
       } else if (!alternative || orderedBefore(score, alternative)) alternative = score;
     }
   }
-  return best && { ...best, priority: alternative ? best.score.findIndex((score, index) => score !== alternative![index]) : null };
+  return best && { ...best, ...(alternative ? { alternative } : {}), priority: alternative ? best.score.findIndex((score, index) => score !== alternative![index]) : null };
 }
 
 const relationReasons = [
@@ -331,6 +332,11 @@ export function createCompositionTrials(): NativeFamily<Offer> {
         expected: 'Check that the same two pieces are closer in the returned board.',
         evidence: [relational.evidence],
       } : sequenceChoice ? explainSequence(...sequenceChoice) : undefined;
+      const sourceEvidence = [...new Set([...evidence, ...history.map(step => step.evidence), ...(operand?.keptRefs.flat() ?? [])])];
+      const sourceChoice = operand ? operandCompositionChoice(operand, sourceEvidence)
+        : program ? rewriteCompositionChoice(program, sourceEvidence)
+        : relational ? relationalCompositionChoice(relational, sourceEvidence)
+        : sequenceChoice ? sequenceCompositionChoice(...sequenceChoice, sourceEvidence) : undefined;
       const parent = 'G_official_completion',
         ref = observation.observation_ref;
       const question = {
@@ -368,7 +374,7 @@ export function createCompositionTrials(): NativeFamily<Offer> {
         steps: [{ action: command, expected_after: operand?{target:operand.target,
           target_value:operand.steps[operand.index]!.at?operand.before:operand.after,...(operand.steps[operand.index]!.at?{actor_position:operand.steps[operand.index]!.at}:{}),
           preserved_sites:operand.kept,preserved_value:operand.after}:program?{observed_changes:program.steps[program.index]!.changes}:null,
-          ...(witness ? { point_binding: witness } : {}), ...(explanation ? { resolutionExplanation: explanation } : {}) }],
+          ...(witness ? { point_binding: witness } : {}), ...(explanation || sourceChoice ? { resolutionExplanation: { ...explanation, ...(sourceChoice ? { choice: sourceChoice } : {}) } } : {}) }],
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         sicSituationCard: {
           strategy: 'test_composition',

@@ -1,3 +1,4 @@
+import { reactiveApproachChoice } from './choice-motion-rationales.ts';
 import { geometricComponents } from '../logos-engine/v6-native-observer.ts';
 import {newPreviewLearning,visualLayout} from './witnessed-preview-transfer.ts';
 import {rememberMotion} from './controlled-parts.ts';
@@ -30,7 +31,7 @@ type Layout = { actor: number; peer: number; goals: NativePoint[]; cells: Record
 type Pair = { actor: NativePoint; peer: NativePoint };
 type Return = Pair & { evidence: string };
 type Hypothesis = { order: Direction[]; matches: number };
-type ReactionRevision = { observationRef: string; explanation: string };
+type ReactionRevision = { observationRef: string; explanation: string; facts?: { predicted: Pair; observed: Pair; actorMatched: boolean; competingOrders: number } };
 type Memory = { epoch: number; layout: Layout; edges: Record<string, Return>; visits: Record<string, number>;
   hypotheses: Hypothesis[]; refs: string[]; count: number; reactionRevision?: ReactionRevision | null };
 type Plan = { input: Input; target: Pair; condition: 'contact' | 'route' | 'probe' };
@@ -198,6 +199,29 @@ function explainGripStep(previous: GripState, legs: readonly GripLeg[], index: n
   };
 }
 
+function gripChoice(previous: GripState, legs: readonly GripLeg[], index: number, terrain: GripTerrain,
+  options: ReturnType<typeof grippedPursuitAlternatives>, retreatOrder: readonly Direction[], evidence: readonly string[]) {
+  const leg = legs[index]!, expected = leg.expected, contact = expected.peers.length < previous.peers.length;
+  const next = nextGripMilestone(legs, index), nextLeg = next ? legs[next.index]! : null;
+  const later = legs.slice(index + 1);
+  const nextContact = later.findIndex((step, offset) => step.expected.peers.length < legs[index + offset]!.expected.peers.length);
+  const target = later[nextContact]?.expected.actor, released = previous.held;
+  const blocksRetreat = !!released && !!target && dist(released, target) === terrain.pitch
+    && later.slice(0, nextContact + 1).every(step => step.expected.obstacles.some(point => same(point, released)));
+  const exits = inputs.map(direction => shift(expected.actor, direction, terrain.pitch)).filter(point => terrain.cells[key(point)]);
+  const blocked = exits.filter(point => expected.obstacles.some(at => same(at, point)) || !!expected.held && same(expected.held, point));
+  const occupied = exits.filter(point => previous.peers.some(at => same(at, point)));
+  const gap = (state: GripState) => state.peers.length ? Math.min(...state.peers.map(peer => dist(state.actor, peer))) / terrain.pitch : null;
+  return reactiveApproachChoice({ kind: 'grip', mechanism: leg.input === 'ACTION5' ? previous.held ? 'release' : 'pick' : 'move',
+    verified: true, contact, beforePeers: previous.peers.length, afterPeers: expected.peers.length, routeLength: legs.length - index,
+    alternatives: options.length, rejected: options.filter(option => option.contradicted).length, held: !!previous.held, projectedHeld: !!expected.held,
+    blocksRetreat, freeExits: exits.filter(point => !blocked.includes(point) && !occupied.includes(point)).length, occupiedExits: occupied.length,
+    beforeDistance: gap(previous), afterDistance: gap(expected), previousEdge: null, revision: null, routeGoal: 'contact', visits: null,
+    rank: { alternatives: options, route: legs.slice(index) }, before: previous, projected: expected,
+    forecast: { retreatOrder, terrain }, milestone: nextLeg ? nextLeg.input === 'ACTION5' ? legs[next!.index - 1]!.expected.held ? 'release' : 'pickup' : 'contact' : null,
+    selectionScore: null, alternateScore: null }, evidence);
+}
+
 function describeGripReturn(actual: GripState, step: GripLeg, previous: GripState) {
   const targetCount = countVisibleTargets(actual.peers);
   if (step.input === 'ACTION5') {
@@ -313,11 +337,13 @@ function prediction(layout: Layout, actor: NativePoint, peer: NativePoint, order
   return best;
 }
 
-function choose(at: Pair, local: Memory): { first: Plan; tail: Leg } | null {
+type TrackedSelection = { criterion: 'contact_breadth_first' | 'few_moves_and_visits'; score: number | null; depth: number; visits: number; compared: { depth: number; visits: number; score: number; target: Pair }[] };
+function choose(at: Pair, local: Memory): { first: Plan; tail: Leg; selection: TrackedSelection } | null {
   const { layout, edges, visits, hypotheses } = local;
   const queue: { at: Pair; first: Plan | null; depth: number; previous: Leg | null }[] = [{ at, first: null, depth: 0, previous: null }];
   const seen = new Set([pairKey(at)]);
-  let probe: { first: Plan; tail: Leg; score: number } | null = null;
+  let probe: { first: Plan; tail: Leg; score: number; depth: number; visits: number } | null = null;
+  const compared: TrackedSelection['compared'] = [];
   const order = hypotheses[0]!.order;
   for (const item of queue) {
     for (const d of inputs) {
@@ -329,18 +355,19 @@ function choose(at: Pair, local: Memory): { first: Plan; tail: Leg } | null {
       const target = returned ?? { actor, peer: contact ? item.at.peer : prediction(layout, actor, item.at.peer, order) };
       const plan: Plan = { input, target, condition: contact ? 'contact' : returned ? 'route' : 'probe' };
       const first = item.first ?? plan, tail: Leg = { from: item.at, plan, previous: item.previous };
-      if (contact) return { first, tail };
+      if (contact) return { first, tail, selection: { criterion: 'contact_breadth_first', score: null, depth: item.depth, visits: visits[pairKey(target)] ?? 0, compared } };
       const k = pairKey(target);
       if (!returned && item.depth <= 3) {
         const score = item.depth * 7 + Math.min(20, (visits[k] ?? 0) * 5);
-        if (!probe || score < probe.score) probe = { first, tail, score };
+        compared.push({ depth: item.depth, visits: visits[k] ?? 0, score, target });
+        if (!probe || score < probe.score) probe = { first, tail, score, depth: item.depth, visits: visits[k] ?? 0 };
       }
       if (seen.has(k)) continue;
       seen.add(k);
       queue.push({ at: target, first, depth: item.depth + 1, previous: tail });
     }
   }
-  return probe;
+  return probe ? { first: probe.first, tail: probe.tail, selection: { criterion: 'few_moves_and_visits', score: probe.score, depth: probe.depth, visits: probe.visits, compared } } : null;
 }
 
 function leadingReactions(local: Memory, actor: NativePoint, peer: NativePoint) {
@@ -469,7 +496,15 @@ export function createSicVerifyReactiveMotion(family = verifyReactiveMotionId): 
             const situation='Choose an approach from the possible replies of the moving target';
             return {status:'proposed',kind:family,sampled:trial,reactiveContactForecast:trial,needId:need.id,
               binding:{observation_ref:ref,level_epoch:observation.level_epoch},actions,
-              steps:[{action:actions[0]!,expected_after:{actor:trial.to,peer_options:trial.peerOptions}}],
+              steps:[{action:actions[0]!,expected_after:{actor:trial.to,peer_options:trial.peerOptions},
+                resolutionExplanation:{choice:reactiveApproachChoice({kind:'sampled',mechanism:trial.basis,verified:trial.basis==='calibrated_response',
+                  contact:same(trial.to,trial.target),beforePeers:1,afterPeers:trial.peerOptions.length?1:0,routeLength:trial.horizon,
+                  alternatives:trial.peerOptions.length,rejected:0,held:false,projectedHeld:false,blocksRetreat:false,
+                  freeExits:null,occupiedExits:null,beforeDistance:null,afterDistance:null,previousEdge:null,revision:null,
+                  routeGoal:'contact',visits:null,rank:trial.choiceFacts??null,before:{actor:trial.from,peer:trial.target},
+                  projected:{actor:trial.to,peerOptions:trial.peerOptions},forecast:{basis:trial.basis},milestone:null,
+                  selectionScore:trial.choiceFacts?.score??null,alternateScore:trial.choiceFacts?.compared.filter(candidate=>candidate.input!==trial.input||!same(candidate.target,trial.target))
+                    .reduce<number|null>((best,candidate)=>best===null||candidate.score<best?candidate.score:best,null)??null},evidence)}}],
               sicSrcDecision:{workflow:decision.receipt.workflow,hash:decision.receipt.src_hash,instructions:decision.receipt.instructions,
                 edited:'edited' in decision.receipt&&decision.receipt.edited===true,situation:facts},
               sicSituationCard:{strategy,need:'Reach a target after its measured reaction',situation,evidence,agenda:[],mode,triggerCard:chooseLanding},
@@ -537,6 +572,7 @@ export function createSicVerifyReactiveMotion(family = verifyReactiveMotionId): 
                 return { action, expected_after: leg.expected, resolutionExplanation: {
                   ...explainGripStep(previous, legs, index, terrain, index === 0 && !cached.length),
                   alternatives: explainGripAlternatives(previous, options, terrain),
+                  choice: gripChoice(previous, legs, index, terrain, options, retreatOrder, evidence),
                 } };
               }),
               sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash, instructions: decision.receipt.instructions,
@@ -580,7 +616,16 @@ export function createSicVerifyReactiveMotion(family = verifyReactiveMotionId): 
             return { status: 'proposed', kind: family, actions,
               crowd: { local, current: observed, move: planned, obstacle: inherited.roles.obstacle }, needId: need.id,
               binding: { observation_ref: ref, level_epoch: observation.level_epoch }, steps: [{ action, expected_after: planned.expected,
-                resolutionExplanation: explainChase(observed, planned, local, observation.available_action_refs) }],
+                resolutionExplanation: { ...explainChase(observed, planned, local, observation.available_action_refs),
+                  choice: reactiveApproachChoice({ kind: 'chase', mechanism: subject ? 'push' : 'move', verified: local.verified,
+                    contact: planned.expected.peers.length < observed.peers.length, beforePeers: observed.peers.length,
+                    afterPeers: planned.expected.peers.length, routeLength: planned.contactIn, alternatives: planned.consideredStarts.length,
+                    rejected: planned.consideredStarts.filter(start => start.status === 'previously_contradicted').length,
+                    held: false, projectedHeld: false, blocksRetreat: false, freeExits: null, occupiedExits: null,
+                    beforeDistance: null, afterDistance: null, previousEdge: null, revision: null, routeGoal: 'contact', visits: null,
+                    rank: planned.consideredStarts, before: observed, projected: planned.expected,
+                    forecast: { order: inherited.order, targetMotion: local.targetMotion ?? null }, milestone: null,
+                    selectionScore: null, alternateScore: null }, evidence) } }],
               sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash, instructions: decision.receipt.instructions,
                 edited: 'edited' in decision.receipt && decision.receipt.edited === true, situation: facts },
               sicSituationCard: { strategy, need: 'Reach the remaining moving sprites', situation, evidence, agenda: [], mode,
@@ -682,7 +727,22 @@ export function createSicVerifyReactiveMotion(family = verifyReactiveMotionId): 
           const attempted = walk?.[index]?.plan ?? plan;
           const revision = index === 0 && local.reactionRevision?.observationRef === ref ? local.reactionRevision : undefined;
           return { action, expected_after: walk?.[index]?.predicted ?? plan.target,
-            resolutionExplanation: explainTrackedStep(walk?.[index]?.from ?? at, attempted, local, legs, index, revision) };
+            resolutionExplanation: { ...explainTrackedStep(walk?.[index]?.from ?? at, attempted, local, legs, index, revision),
+              choice: reactiveApproachChoice({ kind: 'tracked', mechanism: selected?.first === plan ? 'search' : 'first_untested', verified: !!exact,
+                contact: attempted.condition === 'contact', beforePeers: 1, afterPeers: 1,
+                routeLength: legs.length ? legs.length - index : null, alternatives: forecasts.length, rejected: 0,
+                held: false, projectedHeld: false, blocksRetreat: false, freeExits: null, occupiedExits: null,
+                beforeDistance: null, afterDistance: null,
+                previousEdge: local.edges[edgeKey(walk?.[index]?.from ?? at, attempted.input)]?.evidence ?? null,
+                revision: revision?.observationRef ?? null, routeGoal: legs.at(-1)?.plan.condition === 'contact' ? 'contact' : legs.length ? 'probe' : null,
+                visits: legs.length ? local.visits[pairKey(legs.at(-1)!.plan.target)] ?? 0 : null,
+                rank: selected?.first === plan ? selected.selection : { criterion: 'first_untested', visitsHere: local.visits[pairKey(at)] ?? 0 },
+                before: walk?.[index]?.from ?? at, projected: attempted.target,
+                forecast: { hypotheses: local.hypotheses, calibratedOrders: orders, revision: revision?.facts ?? null }, milestone: null,
+                selectionScore: selected?.first === plan ? selected.selection.score : null,
+                alternateScore: selected?.first === plan ? selected.selection.compared.filter(candidate => !same(candidate.target.actor, legs.at(-1)?.plan.target.actor ?? at.actor)
+                  || !same(candidate.target.peer, legs.at(-1)?.plan.target.peer ?? at.peer))
+                  .reduce<number | null>((best, candidate) => best === null || candidate.score < best ? candidate.score : best, null) : null }, evidence) } };
         }),
         sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
           instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true,
@@ -858,7 +918,8 @@ export function createSicVerifyReactiveMotion(family = verifyReactiveMotionId): 
       memory = { ...local, count: local.count + 1, visits: { ...local.visits, [stateKey]: (local.visits[stateKey] ?? 0) + 1 },
         refs: [...local.refs.slice(-4), after.observation_ref], hypotheses,
         reactionRevision: reason ? { observationRef: after.observation_ref,
-          explanation: `${reason} SIC searched again using the observed positions.` } : null,
+          explanation: `${reason} SIC searched again using the observed positions.`,
+          facts: { predicted: plan.target, observed: actual!, actorMatched, competingOrders: alternative?.orders ?? 0 } } : null,
         edges: actual ? { ...local.edges, [k]: { ...actual, evidence: after.observation_ref } } : local.edges };
       if (!actual) return { events: [] };
       const describe = (label: string, from: NativePoint, to: NativePoint) => same(from, to)

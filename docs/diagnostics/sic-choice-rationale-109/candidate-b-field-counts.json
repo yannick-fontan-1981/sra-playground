@@ -1,0 +1,3635 @@
+{
+  "sourceSha": "97d663a4b4cf4d57d5f3b48d1db9785eeda5af57",
+  "runId": 48309172103,
+  "lots": 26,
+  "games": 109,
+  "counts": {
+    "actions": 19694,
+    "recoveries": 5,
+    "displayedReasons": 18728,
+    "campaignQualifiedReasons": 2632
+  },
+  "fields": {
+    "reason": {
+      "composed_qualified": 2632,
+      "prewritten": 17066,
+      "absent": 1,
+      "structured_qualification_pending": 16096
+    },
+    "expectation": {
+      "composed_qualified": 0,
+      "prewritten": 19693,
+      "absent": 6,
+      "structured_qualification_pending": 210
+    },
+    "result": {
+      "composed_qualified": 0,
+      "prewritten": 19694,
+      "absent": 5,
+      "structured_qualification_pending": 19693
+    }
+  },
+  "perGame": {
+    "AMZE": {
+      "lot": "24",
+      "actions": 34,
+      "recoveries": 0,
+      "displayedReasons": 34,
+      "campaignQualifiedReasons": 0,
+      "fields": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 34,
+          "absent": 0,
+          "structured_qualification_pending": 34
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 34,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 34,
+          "absent": 0,
+          "structured_qualification_pending": 34
+        }
+      },
+      "index": {
+        "path": "by-game/AMZE.jsonl.gz",
+        "rows": 34,
+        "sha256": "7e788694a315c678fca163f33af83f71c28637b9de831e2dbb5e55557b5e2293",
+        "bytes": 27422
+      }
+    },
+    "AR25": {
+      "lot": "22",
+      "actions": 255,
+      "recoveries": 0,
+      "displayedReasons": 255,
+      "campaignQualifiedReasons": 49,
+      "fields": {
+        "reason": {
+          "composed_qualified": 49,
+          "prewritten": 206,
+          "absent": 0,
+          "structured_qualification_pending": 206
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 255,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 255,
+          "absent": 0,
+          "structured_qualification_pending": 255
+        }
+      },
+      "index": {
+        "path": "by-game/AR25.jsonl.gz",
+        "rows": 255,
+        "sha256": "30b29ead833175d5ad6a2480f4905c26ccbb2753996fa9ad6eef74c8ce193346",
+        "bytes": 191677
+      }
+    },
+    "AS66": {
+      "lot": "25",
+      "actions": 161,
+      "recoveries": 0,
+      "displayedReasons": 161,
+      "campaignQualifiedReasons": 66,
+      "fields": {
+        "reason": {
+          "composed_qualified": 66,
+          "prewritten": 95,
+          "absent": 0,
+          "structured_qualification_pending": 95
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 161,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 161,
+          "absent": 0,
+          "structured_qualification_pending": 161
+        }
+      },
+      "index": {
+        "path": "by-game/AS66.jsonl.gz",
+        "rows": 161,
+        "sha256": "9e4286aba92e795d8ae51665677c52283fcf5092f16b0c5219c8f0bf8121cf2e",
+        "bytes": 151720
+      }
+    },
+    "BP35": {
+      "lot": "03",
+      "actions": 397,
+      "recoveries": 0,
+      "displayedReasons": 397,
+      "campaignQualifiedReasons": 83,
+      "fields": {
+        "reason": {
+          "composed_qualified": 83,
+          "prewritten": 314,
+          "absent": 0,
+          "structured_qualification_pending": 314
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 397,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 397,
+          "absent": 0,
+          "structured_qualification_pending": 397
+        }
+      },
+      "index": {
+        "path": "by-game/BP35.jsonl.gz",
+        "rows": 397,
+        "sha256": "ff897a75d0be7951426e8e40f234b815c52a8f36f910d0f362056d75dc66c1c6",
+        "bytes": 484525
+      }
+    },
+    "CASC": {
+      "lot": "05",
+      "actions": 95,
+      "recoveries": 0,
+      "displayedReasons": 95,
+      "campaignQualifiedReasons": 0,
+      "fields": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 95,
+          "absent": 0,
+          "structured_qualification_pending": 95
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 95,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 95,
+          "absent": 0,
+          "structured_qualification_pending": 95
+        }
+      },
+      "index": {
+        "path": "by-game/CASC.jsonl.gz",
+        "rows": 95,
+        "sha256": "a1994b3136aa95a6c3650921e23e4fcfbe27afada38890343ff3ef0648838985",
+        "bytes": 84566
+      }
+    },
+    "CATL": {
+      "lot": "22",
+      "actions": 48,
+      "recoveries": 0,
+      "displayedReasons": 48,
+      "campaignQualifiedReasons": 0,
+      "fields": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 48,
+          "absent": 0,
+          "structured_qualification_pending": 48
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 48,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 48,
+          "absent": 0,
+          "structured_qualification_pending": 48
+        }
+      },
+      "index": {
+        "path": "by-game/CATL.jsonl.gz",
+        "rows": 48,
+        "sha256": "1d75d87ed20998df01ecf128cd148cc5de26eebe7d2950ccfe9eb01ed2f461e7",
+        "bytes": 27079
+      }
+    },
+    "CATR": {
+      "lot": "24",
+      "actions": 121,
+      "recoveries": 0,
+      "displayedReasons": 120,
+      "campaignQualifiedReasons": 41,
+      "fields": {
+        "reason": {
+          "composed_qualified": 41,
+          "prewritten": 80,
+          "absent": 0,
+          "structured_qualification_pending": 79
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 121,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 121,
+          "absent": 0,
+          "structured_qualification_pending": 121
+        }
+      },
+      "index": {
+        "path": "by-game/CATR.jsonl.gz",
+        "rows": 121,
+        "sha256": "fa07517df148e55b7225c72cd903f19718a187db0e7428ea9a2b50b246a425de",
+        "bytes": 122970
+      }
+    },
+    "CAVA": {
+      "lot": "06",
+      "actions": 83,
+      "recoveries": 0,
+      "displayedReasons": 83,
+      "campaignQualifiedReasons": 0,
+      "fields": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 83,
+          "absent": 0,
+          "structured_qualification_pending": 83
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 83,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 83,
+          "absent": 0,
+          "structured_qualification_pending": 83
+        }
+      },
+      "index": {
+        "path": "by-game/CAVA.jsonl.gz",
+        "rows": 83,
+        "sha256": "a589cf94c8db6b4dac2350520b50c297afbca52171c7c2b07ef2d9104b2b7c01",
+        "bytes": 81685
+      }
+    },
+    "CD82": {
+      "lot": "23",
+      "actions": 111,
+      "recoveries": 0,
+      "displayedReasons": 111,
+      "campaignQualifiedReasons": 0,
+      "fields": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 111,
+          "absent": 0,
+          "structured_qualification_pending": 111
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 111,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 111,
+          "absent": 0,
+          "structured_qualification_pending": 111
+        }
+      },
+      "index": {
+        "path": "by-game/CD82.jsonl.gz",
+        "rows": 111,
+        "sha256": "e45bca653853ae355781415dc2d76368e961acaf2141b4073d65d3eaa8f1f4f2",
+        "bytes": 83879
+      }
+    },
+    "CGWL": {
+      "lot": "18",
+      "actions": 167,
+      "recoveries": 0,
+      "displayedReasons": 167,
+      "campaignQualifiedReasons": 0,
+      "fields": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 167,
+          "absent": 0,
+          "structured_qualification_pending": 167
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 167,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 167,
+          "absent": 0,
+          "structured_qualification_pending": 167
+        }
+      },
+      "index": {
+        "path": "by-game/CGWL.jsonl.gz",
+        "rows": 167,
+        "sha256": "8c85a90c11afa69317ab3ad58068f7379ce2dedf9cc68613bccea37114a7fb42",
+        "bytes": 136444
+      }
+    },
+    "CLRS": {
+      "lot": "25",
+      "actions": 84,
+      "recoveries": 0,
+      "displayedReasons": 84,
+      "campaignQualifiedReasons": 0,
+      "fields": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 84,
+          "absent": 0,
+          "structured_qualification_pending": 84
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 84,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 84,
+          "absent": 0,
+          "structured_qualification_pending": 84
+        }
+      },
+      "index": {
+        "path": "by-game/CLRS.jsonl.gz",
+        "rows": 84,
+        "sha256": "cbc68658936c62e0576f60679957da58becfc4ce9a8fa00deb771c538d2c3724",
+        "bytes": 199197
+      }
+    },
+    "CN04": {
+      "lot": "23",
+      "actions": 240,
+      "recoveries": 0,
+      "displayedReasons": 240,
+      "campaignQualifiedReasons": 236,
+      "fields": {
+        "reason": {
+          "composed_qualified": 236,
+          "prewritten": 4,
+          "absent": 0,
+          "structured_qualification_pending": 4
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 240,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 240,
+          "absent": 0,
+          "structured_qualification_pending": 240
+        }
+      },
+      "index": {
+        "path": "by-game/CN04.jsonl.gz",
+        "rows": 240,
+        "sha256": "5af349927da6a44abf7219ee9656b87fca12961b7f86ca35519cb3aa4cd46ae4",
+        "bytes": 162638
+      }
+    },
+    "COLM": {
+      "lot": "09",
+      "actions": 103,
+      "recoveries": 0,
+      "displayedReasons": 103,
+      "campaignQualifiedReasons": 6,
+      "fields": {
+        "reason": {
+          "composed_qualified": 6,
+          "prewritten": 97,
+          "absent": 0,
+          "structured_qualification_pending": 97
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 103,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 103,
+          "absent": 0,
+          "structured_qualification_pending": 103
+        }
+      },
+      "index": {
+        "path": "by-game/COLM.jsonl.gz",
+        "rows": 103,
+        "sha256": "a64419903225c8ff219e2e88146265bfadc7df708f73cc0a2a13c8d1695c6ce1",
+        "bytes": 88656
+      }
+    },
+    "COMB": {
+      "lot": "17",
+      "actions": 90,
+      "recoveries": 0,
+      "displayedReasons": 90,
+      "campaignQualifiedReasons": 0,
+      "fields": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 90,
+          "absent": 0,
+          "structured_qualification_pending": 90
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 90,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 90,
+          "absent": 0,
+          "structured_qualification_pending": 90
+        }
+      },
+      "index": {
+        "path": "by-game/COMB.jsonl.gz",
+        "rows": 90,
+        "sha256": "5aa9630926b68f74d91382aee01fcc8dcb1127974011738859e2c4a6444d41ff",
+        "bytes": 58321
+      }
+    },
+    "CONN": {
+      "lot": "26",
+      "actions": 66,
+      "recoveries": 0,
+      "displayedReasons": 66,
+      "campaignQualifiedReasons": 0,
+      "fields": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 66,
+          "absent": 0,
+          "structured_qualification_pending": 66
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 66,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 66,
+          "absent": 0,
+          "structured_qualification_pending": 66
+        }
+      },
+      "index": {
+        "path": "by-game/CONN.jsonl.gz",
+        "rows": 66,
+        "sha256": "d51f5d4291f51f66e9400bff36f2a1c6d0bffd65b97b19e5f7f9da379e0dcc47",
+        "bytes": 49844
+      }
+    },
+    "CRAF": {
+      "lot": "21",
+      "actions": 106,
+      "recoveries": 0,
+      "displayedReasons": 106,
+      "campaignQualifiedReasons": 0,
+      "fields": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 106,
+          "absent": 0,
+          "structured_qualification_pending": 106
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 106,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 106,
+          "absent": 0,
+          "structured_qualification_pending": 106
+        }
+      },
+      "index": {
+        "path": "by-game/CRAF.jsonl.gz",
+        "rows": 106,
+        "sha256": "d3ad02d0a2e66a45e5d909a07cee43e59f5fd9f30cae6eed65000381781a7e00",
+        "bytes": 87090
+      }
+    },
+    "CWSE": {
+      "lot": "16",
+      "actions": 195,
+      "recoveries": 0,
+      "displayedReasons": 195,
+      "campaignQualifiedReasons": 0,
+      "fields": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 195,
+          "absent": 0,
+          "structured_qualification_pending": 195
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 195,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 195,
+          "absent": 0,
+          "structured_qualification_pending": 195
+        }
+      },
+      "index": {
+        "path": "by-game/CWSE.jsonl.gz",
+        "rows": 195,
+        "sha256": "06cf78f577ca278b21a9d0534245e84828fb972433097b59ffd94d8091a63ded",
+        "bytes": 162289
+      }
+    },
+    "DAME": {
+      "lot": "03",
+      "actions": 65,
+      "recoveries": 0,
+      "displayedReasons": 65,
+      "campaignQualifiedReasons": 0,
+      "fields": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 65,
+          "absent": 0,
+          "structured_qualification_pending": 65
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 65,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 65,
+          "absent": 0,
+          "structured_qualification_pending": 65
+        }
+      },
+      "index": {
+        "path": "by-game/DAME.jsonl.gz",
+        "rows": 65,
+        "sha256": "af0200160d1deb52da976eeb22c51b9c8480f35794d7c07d12f64d8ca02d2b4e",
+        "bytes": 50803
+      }
+    },
+    "DC22": {
+      "lot": "01",
+      "actions": 630,
+      "recoveries": 0,
+      "displayedReasons": 630,
+      "campaignQualifiedReasons": 166,
+      "fields": {
+        "reason": {
+          "composed_qualified": 166,
+          "prewritten": 464,
+          "absent": 0,
+          "structured_qualification_pending": 464
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 630,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 630,
+          "absent": 0,
+          "structured_qualification_pending": 630
+        }
+      },
+      "index": {
+        "path": "by-game/DC22.jsonl.gz",
+        "rows": 630,
+        "sha256": "18ad890f066d19e2f30a2c4597c41a265e309a3afcce7903f0a2cc9d738fa0b6",
+        "bytes": 1143387
+      }
+    },
+    "DICO": {
+      "lot": "23",
+      "actions": 71,
+      "recoveries": 0,
+      "displayedReasons": 0,
+      "campaignQualifiedReasons": 0,
+      "fields": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 71,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 71,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 71,
+          "absent": 0,
+          "structured_qualification_pending": 71
+        }
+      },
+      "index": {
+        "path": "by-game/DICO.jsonl.gz",
+        "rows": 71,
+        "sha256": "bcc0137e6d6e2bd36c27fe8407f5dac1823f33e7cf298f31ce69fdaa4b2aa9a0",
+        "bytes": 29128
+      }
+    },
+    "DNOI": {
+      "lot": "18",
+      "actions": 59,
+      "recoveries": 0,
+      "displayedReasons": 59,
+      "campaignQualifiedReasons": 0,
+      "fields": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 59,
+          "absent": 0,
+          "structured_qualification_pending": 59
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 59,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 59,
+          "absent": 0,
+          "structured_qualification_pending": 59
+        }
+      },
+      "index": {
+        "path": "by-game/DNOI.jsonl.gz",
+        "rows": 59,
+        "sha256": "0c2c3b479eb920ce763aba9305fa8d3a2967dac313f8235de910cd5e5f67f761",
+        "bytes": 55548
+      }
+    },
+    "ELAS": {
+      "lot": "14",
+      "actions": 268,
+      "recoveries": 0,
+      "displayedReasons": 268,
+      "campaignQualifiedReasons": 179,
+      "fields": {
+        "reason": {
+          "composed_qualified": 179,
+          "prewritten": 89,
+          "absent": 0,
+          "structured_qualification_pending": 89
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 268,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 268,
+          "absent": 0,
+          "structured_qualification_pending": 268
+        }
+      },
+      "index": {
+        "path": "by-game/ELAS.jsonl.gz",
+        "rows": 268,
+        "sha256": "8c6da7afd4243364aee12df03e4305db97266d2444f03bcbb55da80b2e35b952",
+        "bytes": 587850
+      }
+    },
+    "ESCT": {
+      "lot": "26",
+      "actions": 118,
+      "recoveries": 0,
+      "displayedReasons": 17,
+      "campaignQualifiedReasons": 0,
+      "fields": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 118,
+          "absent": 0,
+          "structured_qualification_pending": 17
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 118,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 118,
+          "absent": 0,
+          "structured_qualification_pending": 118
+        }
+      },
+      "index": {
+        "path": "by-game/ESCT.jsonl.gz",
+        "rows": 118,
+        "sha256": "6fab76027e8fac21c8e920efed3ff0ea2cc8bdd2be72816034d1052a84b5951c",
+        "bytes": 55587
+      }
+    },
+    "ETAG": {
+      "lot": "11",
+      "actions": 274,
+      "recoveries": 0,
+      "displayedReasons": 274,
+      "campaignQualifiedReasons": 224,
+      "fields": {
+        "reason": {
+          "composed_qualified": 224,
+          "prewritten": 50,
+          "absent": 0,
+          "structured_qualification_pending": 50
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 274,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 274,
+          "absent": 0,
+          "structured_qualification_pending": 274
+        }
+      },
+      "index": {
+        "path": "by-game/ETAG.jsonl.gz",
+        "rows": 274,
+        "sha256": "35b156eee2de3bf9a25f9ea55df9aa1f20c32a8f107759786355d85b73a6f542",
+        "bytes": 635576
+      }
+    },
+    "EVAS": {
+      "lot": "13",
+      "actions": 86,
+      "recoveries": 0,
+      "displayedReasons": 86,
+      "campaignQualifiedReasons": 0,
+      "fields": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 86,
+          "absent": 0,
+          "structured_qualification_pending": 86
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 86,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 86,
+          "absent": 0,
+          "structured_qualification_pending": 86
+        }
+      },
+      "index": {
+        "path": "by-game/EVAS.jsonl.gz",
+        "rows": 86,
+        "sha256": "15e2e687a10fa2a0cc618c770927004253bb8be43760b2b48a4548e4d5a8b013",
+        "bytes": 1109422
+      }
+    },
+    "FITE": {
+      "lot": "22",
+      "actions": 64,
+      "recoveries": 0,
+      "displayedReasons": 64,
+      "campaignQualifiedReasons": 20,
+      "fields": {
+        "reason": {
+          "composed_qualified": 20,
+          "prewritten": 44,
+          "absent": 0,
+          "structured_qualification_pending": 44
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 64,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 64,
+          "absent": 0,
+          "structured_qualification_pending": 64
+        }
+      },
+      "index": {
+        "path": "by-game/FITE.jsonl.gz",
+        "rows": 64,
+        "sha256": "f1725b6370128acdea487022099b6aa6dbd843f0a8ac5b718fff00ab1fbb13a7",
+        "bytes": 57583
+      }
+    },
+    "FOGW": {
+      "lot": "13",
+      "actions": 173,
+      "recoveries": 0,
+      "displayedReasons": 173,
+      "campaignQualifiedReasons": 0,
+      "fields": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 173,
+          "absent": 0,
+          "structured_qualification_pending": 173
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 173,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 173,
+          "absent": 0,
+          "structured_qualification_pending": 173
+        }
+      },
+      "index": {
+        "path": "by-game/FOGW.jsonl.gz",
+        "rows": 173,
+        "sha256": "8e8c233176ca1a2bcced422819ff96e3347e6cd87a13d71577446884e3a4579c",
+        "bytes": 105471
+      }
+    },
+    "FT09": {
+      "lot": "23",
+      "actions": 1,
+      "recoveries": 0,
+      "displayedReasons": 0,
+      "campaignQualifiedReasons": 0,
+      "fields": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 0,
+          "absent": 1,
+          "structured_qualification_pending": 0
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 0,
+          "absent": 1,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 1,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        }
+      },
+      "index": {
+        "path": "by-game/FT09.jsonl.gz",
+        "rows": 1,
+        "sha256": "f567a70473f67b8187865e5a448ab324727902da4a1bd681a06831ad62be0f12",
+        "bytes": 1856
+      }
+    },
+    "FUIT": {
+      "lot": "24",
+      "actions": 190,
+      "recoveries": 0,
+      "displayedReasons": 190,
+      "campaignQualifiedReasons": 0,
+      "fields": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 190,
+          "absent": 0,
+          "structured_qualification_pending": 190
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 190,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 190,
+          "absent": 0,
+          "structured_qualification_pending": 190
+        }
+      },
+      "index": {
+        "path": "by-game/FUIT.jsonl.gz",
+        "rows": 190,
+        "sha256": "6cafb6f32606cb489e5172506d163bfaad8e21dee1e94c671cb45eefe253cf13",
+        "bytes": 156888
+      }
+    },
+    "G50T": {
+      "lot": "07",
+      "actions": 301,
+      "recoveries": 0,
+      "displayedReasons": 301,
+      "campaignQualifiedReasons": 37,
+      "fields": {
+        "reason": {
+          "composed_qualified": 37,
+          "prewritten": 264,
+          "absent": 0,
+          "structured_qualification_pending": 264
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 301,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 301,
+          "absent": 0,
+          "structured_qualification_pending": 301
+        }
+      },
+      "index": {
+        "path": "by-game/G50T.jsonl.gz",
+        "rows": 301,
+        "sha256": "bd6c2c7e973e2f78a13e78b3b4617423c358a1b77e7cbeeeeeadff5e867b065a",
+        "bytes": 550678
+      }
+    },
+    "GABA": {
+      "lot": "20",
+      "actions": 447,
+      "recoveries": 0,
+      "displayedReasons": 447,
+      "campaignQualifiedReasons": 13,
+      "fields": {
+        "reason": {
+          "composed_qualified": 13,
+          "prewritten": 434,
+          "absent": 0,
+          "structured_qualification_pending": 434
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 447,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 447,
+          "absent": 0,
+          "structured_qualification_pending": 447
+        }
+      },
+      "index": {
+        "path": "by-game/GABA.jsonl.gz",
+        "rows": 447,
+        "sha256": "a2e897bc6aa183e7bb2e92f9f73f292168711ef5923bb633d517361d54f4c059",
+        "bytes": 319358
+      }
+    },
+    "GARE": {
+      "lot": "06",
+      "actions": 56,
+      "recoveries": 0,
+      "displayedReasons": 0,
+      "campaignQualifiedReasons": 0,
+      "fields": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 56,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 56,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 56,
+          "absent": 0,
+          "structured_qualification_pending": 56
+        }
+      },
+      "index": {
+        "path": "by-game/GARE.jsonl.gz",
+        "rows": 56,
+        "sha256": "dc577c1ee39df65e60337940af7b61839099e7de6535918eb52932d732d05c20",
+        "bytes": 25231
+      }
+    },
+    "GIGO": {
+      "lot": "19",
+      "actions": 70,
+      "recoveries": 0,
+      "displayedReasons": 70,
+      "campaignQualifiedReasons": 0,
+      "fields": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 70,
+          "absent": 0,
+          "structured_qualification_pending": 70
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 70,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 70,
+          "absent": 0,
+          "structured_qualification_pending": 70
+        }
+      },
+      "index": {
+        "path": "by-game/GIGO.jsonl.gz",
+        "rows": 70,
+        "sha256": "747ba17f306a9cf16c385425cc64554fefb538c736cb67ca477998745476b1a6",
+        "bytes": 773027
+      }
+    },
+    "GLOB": {
+      "lot": "04",
+      "actions": 79,
+      "recoveries": 0,
+      "displayedReasons": 77,
+      "campaignQualifiedReasons": 0,
+      "fields": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 79,
+          "absent": 0,
+          "structured_qualification_pending": 77
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 79,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 79,
+          "absent": 0,
+          "structured_qualification_pending": 79
+        }
+      },
+      "index": {
+        "path": "by-game/GLOB.jsonl.gz",
+        "rows": 79,
+        "sha256": "e0eabe888a3c2d77f034753efdcae230ad50287b9bf3b2c2df34febdcef980b2",
+        "bytes": 65405
+      }
+    },
+    "GMAP": {
+      "lot": "14",
+      "actions": 69,
+      "recoveries": 0,
+      "displayedReasons": 69,
+      "campaignQualifiedReasons": 4,
+      "fields": {
+        "reason": {
+          "composed_qualified": 4,
+          "prewritten": 65,
+          "absent": 0,
+          "structured_qualification_pending": 65
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 69,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 69,
+          "absent": 0,
+          "structured_qualification_pending": 69
+        }
+      },
+      "index": {
+        "path": "by-game/GMAP.jsonl.gz",
+        "rows": 69,
+        "sha256": "e3e4b3998383136e53e17661065f2f98c04203ac27e46b46c03b45123de2687a",
+        "bytes": 72552
+      }
+    },
+    "GORI": {
+      "lot": "08",
+      "actions": 46,
+      "recoveries": 0,
+      "displayedReasons": 14,
+      "campaignQualifiedReasons": 0,
+      "fields": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 46,
+          "absent": 0,
+          "structured_qualification_pending": 14
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 46,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 46,
+          "absent": 0,
+          "structured_qualification_pending": 46
+        }
+      },
+      "index": {
+        "path": "by-game/GORI.jsonl.gz",
+        "rows": 46,
+        "sha256": "f5b1fe2fda7febcdf00066af2c140d65bdbfdcd5c0f813533a061c7a21979cdb",
+        "bytes": 26550
+      }
+    },
+    "GRAV": {
+      "lot": "10",
+      "actions": 80,
+      "recoveries": 0,
+      "displayedReasons": 80,
+      "campaignQualifiedReasons": 0,
+      "fields": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 80,
+          "absent": 0,
+          "structured_qualification_pending": 80
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 80,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 80,
+          "absent": 0,
+          "structured_qualification_pending": 80
+        }
+      },
+      "index": {
+        "path": "by-game/GRAV.jsonl.gz",
+        "rows": 80,
+        "sha256": "c38ca2f6a8c1afe58a1d0c0e0b098448ae3671fcb2d7b734031c0e1ed7ed719b",
+        "bytes": 75673
+      }
+    },
+    "GRIL": {
+      "lot": "15",
+      "actions": 74,
+      "recoveries": 0,
+      "displayedReasons": 3,
+      "campaignQualifiedReasons": 0,
+      "fields": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 74,
+          "absent": 0,
+          "structured_qualification_pending": 3
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 74,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 74,
+          "absent": 0,
+          "structured_qualification_pending": 74
+        }
+      },
+      "index": {
+        "path": "by-game/GRIL.jsonl.gz",
+        "rows": 74,
+        "sha256": "dd0316acad17c1fc9c037aa8da7339d84c0ca14593ac214d9489224a7ead716c",
+        "bytes": 30798
+      }
+    },
+    "HANO": {
+      "lot": "19",
+      "actions": 60,
+      "recoveries": 0,
+      "displayedReasons": 60,
+      "campaignQualifiedReasons": 0,
+      "fields": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 60,
+          "absent": 0,
+          "structured_qualification_pending": 60
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 60,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 60,
+          "absent": 0,
+          "structured_qualification_pending": 60
+        }
+      },
+      "index": {
+        "path": "by-game/HANO.jsonl.gz",
+        "rows": 60,
+        "sha256": "a029986fc7b8ed3bf764043828fc343148bb93002d7165bc85b09e82cc244e38",
+        "bytes": 40644
+      }
+    },
+    "HOLE": {
+      "lot": "25",
+      "actions": 78,
+      "recoveries": 0,
+      "displayedReasons": 78,
+      "campaignQualifiedReasons": 0,
+      "fields": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 78,
+          "absent": 0,
+          "structured_qualification_pending": 78
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 78,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 78,
+          "absent": 0,
+          "structured_qualification_pending": 78
+        }
+      },
+      "index": {
+        "path": "by-game/HOLE.jsonl.gz",
+        "rows": 78,
+        "sha256": "07cb21043d106f384e225362b806ab8ab35546fe1d8be07f08499190fa324c86",
+        "bytes": 50786
+      }
+    },
+    "HPDL": {
+      "lot": "07",
+      "actions": 54,
+      "recoveries": 0,
+      "displayedReasons": 54,
+      "campaignQualifiedReasons": 0,
+      "fields": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 54,
+          "absent": 0,
+          "structured_qualification_pending": 54
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 54,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 54,
+          "absent": 0,
+          "structured_qualification_pending": 54
+        }
+      },
+      "index": {
+        "path": "by-game/HPDL.jsonl.gz",
+        "rows": 54,
+        "sha256": "abacdaa3b7a45c011443332debb279836318852ed4487756380ca7c89774e75a",
+        "bytes": 35332
+      }
+    },
+    "ISOS": {
+      "lot": "18",
+      "actions": 33,
+      "recoveries": 0,
+      "displayedReasons": 33,
+      "campaignQualifiedReasons": 27,
+      "fields": {
+        "reason": {
+          "composed_qualified": 27,
+          "prewritten": 6,
+          "absent": 0,
+          "structured_qualification_pending": 6
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 33,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 33,
+          "absent": 0,
+          "structured_qualification_pending": 33
+        }
+      },
+      "index": {
+        "path": "by-game/ISOS.jsonl.gz",
+        "rows": 33,
+        "sha256": "5d837cb6e2a865097b541b2d55588494563fe3fe3ca3218ef24fe401a311ea7e",
+        "bytes": 30069
+      }
+    },
+    "KA59": {
+      "lot": "19",
+      "actions": 311,
+      "recoveries": 0,
+      "displayedReasons": 311,
+      "campaignQualifiedReasons": 16,
+      "fields": {
+        "reason": {
+          "composed_qualified": 16,
+          "prewritten": 295,
+          "absent": 0,
+          "structured_qualification_pending": 295
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 311,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 311,
+          "absent": 0,
+          "structured_qualification_pending": 311
+        }
+      },
+      "index": {
+        "path": "by-game/KA59.jsonl.gz",
+        "rows": 311,
+        "sha256": "b8df06e8cc8f38b157a9c7c00b7556d4650b98b62ee5542b02c7831228a6900e",
+        "bytes": 543925
+      }
+    },
+    "KATA": {
+      "lot": "21",
+      "actions": 144,
+      "recoveries": 0,
+      "displayedReasons": 144,
+      "campaignQualifiedReasons": 0,
+      "fields": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 144,
+          "absent": 0,
+          "structured_qualification_pending": 144
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 144,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 144,
+          "absent": 0,
+          "structured_qualification_pending": 144
+        }
+      },
+      "index": {
+        "path": "by-game/KATA.jsonl.gz",
+        "rows": 144,
+        "sha256": "69d8ec63dea106422c266e5f7b87fcc1bde85256ccfa65614d59b75d6cab4603",
+        "bytes": 92480
+      }
+    },
+    "KEYD": {
+      "lot": "23",
+      "actions": 153,
+      "recoveries": 0,
+      "displayedReasons": 153,
+      "campaignQualifiedReasons": 0,
+      "fields": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 153,
+          "absent": 0,
+          "structured_qualification_pending": 153
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 153,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 153,
+          "absent": 0,
+          "structured_qualification_pending": 153
+        }
+      },
+      "index": {
+        "path": "by-game/KEYD.jsonl.gz",
+        "rows": 153,
+        "sha256": "95982ddf010b9ebc583e514d09de4b2977ac640271e8f574c406cc117d174717",
+        "bytes": 103475
+      }
+    },
+    "KLOT": {
+      "lot": "24",
+      "actions": 100,
+      "recoveries": 0,
+      "displayedReasons": 0,
+      "campaignQualifiedReasons": 0,
+      "fields": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 100,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 100,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 100,
+          "absent": 0,
+          "structured_qualification_pending": 100
+        }
+      },
+      "index": {
+        "path": "by-game/KLOT.jsonl.gz",
+        "rows": 100,
+        "sha256": "d8f5a24f35093e3c1bc432dd4d23c1abbe295f36e474172273c8dcf2974aff5f",
+        "bytes": 39588
+      }
+    },
+    "LF52": {
+      "lot": "04",
+      "actions": 713,
+      "recoveries": 0,
+      "displayedReasons": 705,
+      "campaignQualifiedReasons": 59,
+      "fields": {
+        "reason": {
+          "composed_qualified": 59,
+          "prewritten": 654,
+          "absent": 0,
+          "structured_qualification_pending": 646
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 713,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 713,
+          "absent": 0,
+          "structured_qualification_pending": 713
+        }
+      },
+      "index": {
+        "path": "by-game/LF52.jsonl.gz",
+        "rows": 713,
+        "sha256": "433c219a7c5b8c5b9d6acdaf87de2aa9e71584fffb2e9706d5649b5f199e5191",
+        "bytes": 636034
+      }
+    },
+    "LIFE": {
+      "lot": "16",
+      "actions": 139,
+      "recoveries": 0,
+      "displayedReasons": 139,
+      "campaignQualifiedReasons": 15,
+      "fields": {
+        "reason": {
+          "composed_qualified": 15,
+          "prewritten": 124,
+          "absent": 0,
+          "structured_qualification_pending": 124
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 139,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 139,
+          "absent": 0,
+          "structured_qualification_pending": 139
+        }
+      },
+      "index": {
+        "path": "by-game/LIFE.jsonl.gz",
+        "rows": 139,
+        "sha256": "810b2bdc2cab4997d93cde29dfd3045e3a76e99a47eae4cf32f48cea64913fe9",
+        "bytes": 120210
+      }
+    },
+    "LKEY": {
+      "lot": "14",
+      "actions": 119,
+      "recoveries": 0,
+      "displayedReasons": 119,
+      "campaignQualifiedReasons": 0,
+      "fields": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 119,
+          "absent": 0,
+          "structured_qualification_pending": 119
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 119,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 119,
+          "absent": 0,
+          "structured_qualification_pending": 119
+        }
+      },
+      "index": {
+        "path": "by-game/LKEY.jsonl.gz",
+        "rows": 119,
+        "sha256": "33298802f933408b6d3aec66026d5e89582a3312ddd10a831966cbae13a11441",
+        "bytes": 105701
+      }
+    },
+    "LOGI": {
+      "lot": "12",
+      "actions": 30,
+      "recoveries": 0,
+      "displayedReasons": 30,
+      "campaignQualifiedReasons": 0,
+      "fields": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 30,
+          "absent": 0,
+          "structured_qualification_pending": 30
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 30,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 30,
+          "absent": 0,
+          "structured_qualification_pending": 30
+        }
+      },
+      "index": {
+        "path": "by-game/LOGI.jsonl.gz",
+        "rows": 30,
+        "sha256": "508988d26bb4fe9d2048bb9b0fbabe797aa5cf9c0203c1d78b3462ca7fd2d1a1",
+        "bytes": 23914
+      }
+    },
+    "LP85": {
+      "lot": "09",
+      "actions": 189,
+      "recoveries": 0,
+      "displayedReasons": 119,
+      "campaignQualifiedReasons": 0,
+      "fields": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 189,
+          "absent": 0,
+          "structured_qualification_pending": 119
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 189,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 189,
+          "absent": 0,
+          "structured_qualification_pending": 189
+        }
+      },
+      "index": {
+        "path": "by-game/LP85.jsonl.gz",
+        "rows": 189,
+        "sha256": "a475efc7544c05f18a3f35901cce5a900e2535f86d95cce1c165f0f5c57fdfb8",
+        "bytes": 106940
+      }
+    },
+    "LS19": {
+      "lot": "22",
+      "actions": 332,
+      "recoveries": 0,
+      "displayedReasons": 332,
+      "campaignQualifiedReasons": 19,
+      "fields": {
+        "reason": {
+          "composed_qualified": 19,
+          "prewritten": 313,
+          "absent": 0,
+          "structured_qualification_pending": 313
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 332,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 332,
+          "absent": 0,
+          "structured_qualification_pending": 332
+        }
+      },
+      "index": {
+        "path": "by-game/LS19.jsonl.gz",
+        "rows": 332,
+        "sha256": "f2801fd561ca36b59217abd85c929fdff0261acec2bb0bbfd81a01bdc86f486b",
+        "bytes": 340757
+      }
+    },
+    "LS20": {
+      "lot": "17",
+      "actions": 393,
+      "recoveries": 0,
+      "displayedReasons": 393,
+      "campaignQualifiedReasons": 67,
+      "fields": {
+        "reason": {
+          "composed_qualified": 67,
+          "prewritten": 326,
+          "absent": 0,
+          "structured_qualification_pending": 326
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 393,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 393,
+          "absent": 0,
+          "structured_qualification_pending": 393
+        }
+      },
+      "index": {
+        "path": "by-game/LS20.jsonl.gz",
+        "rows": 393,
+        "sha256": "38dbeafb350e54a53ba18603847982bb12e17dc3e8a9cd78438676b2c81479d0",
+        "bytes": 1633313
+      }
+    },
+    "M0R0": {
+      "lot": "17",
+      "actions": 210,
+      "recoveries": 0,
+      "displayedReasons": 210,
+      "campaignQualifiedReasons": 21,
+      "fields": {
+        "reason": {
+          "composed_qualified": 21,
+          "prewritten": 189,
+          "absent": 0,
+          "structured_qualification_pending": 189
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 210,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 210,
+          "absent": 0,
+          "structured_qualification_pending": 210
+        }
+      },
+      "index": {
+        "path": "by-game/M0R0.jsonl.gz",
+        "rows": 210,
+        "sha256": "31dced6cd7af434bcef3e2aecf4cec594effa7211060f087dc5b502be2cdd656",
+        "bytes": 263118
+      }
+    },
+    "MEMO": {
+      "lot": "07",
+      "actions": 60,
+      "recoveries": 0,
+      "displayedReasons": 60,
+      "campaignQualifiedReasons": 0,
+      "fields": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 60,
+          "absent": 0,
+          "structured_qualification_pending": 60
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 60,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 60,
+          "absent": 0,
+          "structured_qualification_pending": 60
+        }
+      },
+      "index": {
+        "path": "by-game/MEMO.jsonl.gz",
+        "rows": 60,
+        "sha256": "057c1570341250a6592ef230cff20c5eb3eef8392f8b8da5502bca206d764dff",
+        "bytes": 37452
+      }
+    },
+    "MIND": {
+      "lot": "20",
+      "actions": 93,
+      "recoveries": 0,
+      "displayedReasons": 93,
+      "campaignQualifiedReasons": 0,
+      "fields": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 93,
+          "absent": 0,
+          "structured_qualification_pending": 93
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 93,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 93,
+          "absent": 0,
+          "structured_qualification_pending": 93
+        }
+      },
+      "index": {
+        "path": "by-game/MIND.jsonl.gz",
+        "rows": 93,
+        "sha256": "d504962be94d25e43507c85e6a6844d25a28c440513a10d31484153f6b6984dc",
+        "bytes": 63426
+      }
+    },
+    "MOTO": {
+      "lot": "05",
+      "actions": 57,
+      "recoveries": 0,
+      "displayedReasons": 0,
+      "campaignQualifiedReasons": 0,
+      "fields": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 57,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 57,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 57,
+          "absent": 0,
+          "structured_qualification_pending": 57
+        }
+      },
+      "index": {
+        "path": "by-game/MOTO.jsonl.gz",
+        "rows": 57,
+        "sha256": "be7a6dbd4d3df001c2d9d4f445360fb249a95edd706e2abb8221fabdaa91c8ba",
+        "bytes": 23207
+      }
+    },
+    "ONDE": {
+      "lot": "17",
+      "actions": 44,
+      "recoveries": 0,
+      "displayedReasons": 44,
+      "campaignQualifiedReasons": 0,
+      "fields": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 44,
+          "absent": 0,
+          "structured_qualification_pending": 44
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 44,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 44,
+          "absent": 0,
+          "structured_qualification_pending": 44
+        }
+      },
+      "index": {
+        "path": "by-game/ONDE.jsonl.gz",
+        "rows": 44,
+        "sha256": "92e43c70ff55ead5b2d3c7c1899138de4a81872d005b5991bc713a41eeb98f33",
+        "bytes": 42925
+      }
+    },
+    "PIPE": {
+      "lot": "15",
+      "actions": 84,
+      "recoveries": 0,
+      "displayedReasons": 83,
+      "campaignQualifiedReasons": 0,
+      "fields": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 84,
+          "absent": 0,
+          "structured_qualification_pending": 83
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 84,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 84,
+          "absent": 0,
+          "structured_qualification_pending": 84
+        }
+      },
+      "index": {
+        "path": "by-game/PIPE.jsonl.gz",
+        "rows": 84,
+        "sha256": "74366188746c5750c49c23808c42e327e7c47ea710f491a05cfdfa870c254acd",
+        "bytes": 59541
+      }
+    },
+    "POLA": {
+      "lot": "25",
+      "actions": 40,
+      "recoveries": 0,
+      "displayedReasons": 40,
+      "campaignQualifiedReasons": 16,
+      "fields": {
+        "reason": {
+          "composed_qualified": 16,
+          "prewritten": 24,
+          "absent": 0,
+          "structured_qualification_pending": 24
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 40,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 40,
+          "absent": 0,
+          "structured_qualification_pending": 40
+        }
+      },
+      "index": {
+        "path": "by-game/POLA.jsonl.gz",
+        "rows": 40,
+        "sha256": "a7e1eaf389cc507a89cd434bb549b6384cffee6ac6a9e147ad44ecf3f83ab80b",
+        "bytes": 38800
+      }
+    },
+    "PORT": {
+      "lot": "20",
+      "actions": 116,
+      "recoveries": 0,
+      "displayedReasons": 116,
+      "campaignQualifiedReasons": 0,
+      "fields": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 116,
+          "absent": 0,
+          "structured_qualification_pending": 116
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 116,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 116,
+          "absent": 0,
+          "structured_qualification_pending": 116
+        }
+      },
+      "index": {
+        "path": "by-game/PORT.jsonl.gz",
+        "rows": 116,
+        "sha256": "d22916a42cea97652afffef5a098b7c9d2b3c58a28e419ae636d578763be8d51",
+        "bytes": 102594
+      }
+    },
+    "PRTL": {
+      "lot": "08",
+      "actions": 108,
+      "recoveries": 0,
+      "displayedReasons": 8,
+      "campaignQualifiedReasons": 0,
+      "fields": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 108,
+          "absent": 0,
+          "structured_qualification_pending": 8
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 108,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 108,
+          "absent": 0,
+          "structured_qualification_pending": 108
+        }
+      },
+      "index": {
+        "path": "by-game/PRTL.jsonl.gz",
+        "rows": 108,
+        "sha256": "2b4da42127017685491c5949880f8becf869ad4c3a211045348b8d59d0270d56",
+        "bytes": 57766
+      }
+    },
+    "R11L": {
+      "lot": "12",
+      "actions": 97,
+      "recoveries": 0,
+      "displayedReasons": 0,
+      "campaignQualifiedReasons": 0,
+      "fields": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 97,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 97,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 97,
+          "absent": 0,
+          "structured_qualification_pending": 97
+        }
+      },
+      "index": {
+        "path": "by-game/R11L.jsonl.gz",
+        "rows": 97,
+        "sha256": "05a8f34223872f0ad6275217d129a292ba56b156f217b98aed84eb0925915f1b",
+        "bytes": 37182
+      }
+    },
+    "RE86": {
+      "lot": "09",
+      "actions": 561,
+      "recoveries": 0,
+      "displayedReasons": 561,
+      "campaignQualifiedReasons": 490,
+      "fields": {
+        "reason": {
+          "composed_qualified": 490,
+          "prewritten": 71,
+          "absent": 0,
+          "structured_qualification_pending": 71
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 561,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 561,
+          "absent": 0,
+          "structured_qualification_pending": 561
+        }
+      },
+      "index": {
+        "path": "by-game/RE86.jsonl.gz",
+        "rows": 561,
+        "sha256": "b115d5b228639692535f947421c3a6674a419e16569747fa1ac59f0e7722f31a",
+        "bytes": 375878
+      }
+    },
+    "RECR": {
+      "lot": "18",
+      "actions": 134,
+      "recoveries": 0,
+      "displayedReasons": 134,
+      "campaignQualifiedReasons": 0,
+      "fields": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 134,
+          "absent": 0,
+          "structured_qualification_pending": 134
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 134,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 134,
+          "absent": 0,
+          "structured_qualification_pending": 134
+        }
+      },
+      "index": {
+        "path": "by-game/RECR.jsonl.gz",
+        "rows": 134,
+        "sha256": "ded70c9f0fcd7b846a836f583a49670cdea4e0dcb431cdfaca2c96d4e5b1f718",
+        "bytes": 158288
+      }
+    },
+    "REGN": {
+      "lot": "12",
+      "actions": 132,
+      "recoveries": 0,
+      "displayedReasons": 130,
+      "campaignQualifiedReasons": 0,
+      "fields": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 132,
+          "absent": 0,
+          "structured_qualification_pending": 130
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 132,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 132,
+          "absent": 0,
+          "structured_qualification_pending": 132
+        }
+      },
+      "index": {
+        "path": "by-game/REGN.jsonl.gz",
+        "rows": 132,
+        "sha256": "a07add16956ee7616d9007bf4f1f03be99f78ab1dce5edb9ad0239adbc11779b",
+        "bytes": 133409
+      }
+    },
+    "REWI": {
+      "lot": "10",
+      "actions": 31,
+      "recoveries": 0,
+      "displayedReasons": 31,
+      "campaignQualifiedReasons": 0,
+      "fields": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 31,
+          "absent": 0,
+          "structured_qualification_pending": 31
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 31,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 31,
+          "absent": 0,
+          "structured_qualification_pending": 31
+        }
+      },
+      "index": {
+        "path": "by-game/REWI.jsonl.gz",
+        "rows": 31,
+        "sha256": "3c40e4260ba194daa23b6f030dee9ce36e1311fa65dc637b07906d6364271727",
+        "bytes": 25767
+      }
+    },
+    "RSWP": {
+      "lot": "20",
+      "actions": 110,
+      "recoveries": 0,
+      "displayedReasons": 110,
+      "campaignQualifiedReasons": 0,
+      "fields": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 110,
+          "absent": 0,
+          "structured_qualification_pending": 110
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 110,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 110,
+          "absent": 0,
+          "structured_qualification_pending": 110
+        }
+      },
+      "index": {
+        "path": "by-game/RSWP.jsonl.gz",
+        "rows": 110,
+        "sha256": "7ef7787bbab1b6e348bdce46572785ed889a241cbaf577da829847281ea207ca",
+        "bytes": 81208
+      }
+    },
+    "S5I5": {
+      "lot": "25",
+      "actions": 252,
+      "recoveries": 0,
+      "displayedReasons": 252,
+      "campaignQualifiedReasons": 88,
+      "fields": {
+        "reason": {
+          "composed_qualified": 88,
+          "prewritten": 164,
+          "absent": 0,
+          "structured_qualification_pending": 164
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 252,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 252,
+          "absent": 0,
+          "structured_qualification_pending": 252
+        }
+      },
+      "index": {
+        "path": "by-game/S5I5.jsonl.gz",
+        "rows": 252,
+        "sha256": "969f827ebba0173204636d1869895878df03efab86c90c230418b863abb0599e",
+        "bytes": 253718
+      }
+    },
+    "SB26": {
+      "lot": "22",
+      "actions": 124,
+      "recoveries": 0,
+      "displayedReasons": 124,
+      "campaignQualifiedReasons": 124,
+      "fields": {
+        "reason": {
+          "composed_qualified": 124,
+          "prewritten": 0,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 124,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 124,
+          "absent": 0,
+          "structured_qualification_pending": 124
+        }
+      },
+      "index": {
+        "path": "by-game/SB26.jsonl.gz",
+        "rows": 124,
+        "sha256": "2147a586e2124876880a148cac4214b9c97a5290ae9ae636b8286c8cd0b85e12",
+        "bytes": 78541
+      }
+    },
+    "SC25": {
+      "lot": "26",
+      "actions": 153,
+      "recoveries": 0,
+      "displayedReasons": 153,
+      "campaignQualifiedReasons": 4,
+      "fields": {
+        "reason": {
+          "composed_qualified": 4,
+          "prewritten": 149,
+          "absent": 0,
+          "structured_qualification_pending": 149
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 153,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 153,
+          "absent": 0,
+          "structured_qualification_pending": 153
+        }
+      },
+      "index": {
+        "path": "by-game/SC25.jsonl.gz",
+        "rows": 153,
+        "sha256": "65c7bdf0b54c8c5e4ef3d22bf54b18aa1f16d43136101d63ca3651317550aefb",
+        "bytes": 131897
+      }
+    },
+    "SELE": {
+      "lot": "15",
+      "actions": 117,
+      "recoveries": 0,
+      "displayedReasons": 117,
+      "campaignQualifiedReasons": 52,
+      "fields": {
+        "reason": {
+          "composed_qualified": 52,
+          "prewritten": 65,
+          "absent": 0,
+          "structured_qualification_pending": 65
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 117,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 117,
+          "absent": 0,
+          "structured_qualification_pending": 117
+        }
+      },
+      "index": {
+        "path": "by-game/SELE.jsonl.gz",
+        "rows": 117,
+        "sha256": "c441ec4acd1cd0fcb36f55ea48c5286c51e31a079e7d503598a904151ee9581d",
+        "bytes": 127151
+      }
+    },
+    "SEQN": {
+      "lot": "03",
+      "actions": 46,
+      "recoveries": 0,
+      "displayedReasons": 46,
+      "campaignQualifiedReasons": 0,
+      "fields": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 46,
+          "absent": 0,
+          "structured_qualification_pending": 46
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 46,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 46,
+          "absent": 0,
+          "structured_qualification_pending": 46
+        }
+      },
+      "index": {
+        "path": "by-game/SEQN.jsonl.gz",
+        "rows": 46,
+        "sha256": "29b240e77c1101542c85f24df21fddb6c3ba23c69aeece1c3478bccf383929a1",
+        "bytes": 31962
+      }
+    },
+    "SERI": {
+      "lot": "08",
+      "actions": 54,
+      "recoveries": 0,
+      "displayedReasons": 54,
+      "campaignQualifiedReasons": 0,
+      "fields": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 54,
+          "absent": 0,
+          "structured_qualification_pending": 54
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 54,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 54,
+          "absent": 0,
+          "structured_qualification_pending": 54
+        }
+      },
+      "index": {
+        "path": "by-game/SERI.jsonl.gz",
+        "rows": 54,
+        "sha256": "635f4a0e1a142e3fccb0fd6cba04937ecb779e6094b3593b0d6cf83776126501",
+        "bytes": 41180
+      }
+    },
+    "SIGN": {
+      "lot": "26",
+      "actions": 271,
+      "recoveries": 0,
+      "displayedReasons": 271,
+      "campaignQualifiedReasons": 173,
+      "fields": {
+        "reason": {
+          "composed_qualified": 173,
+          "prewritten": 98,
+          "absent": 0,
+          "structured_qualification_pending": 98
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 271,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 271,
+          "absent": 0,
+          "structured_qualification_pending": 271
+        }
+      },
+      "index": {
+        "path": "by-game/SIGN.jsonl.gz",
+        "rows": 271,
+        "sha256": "891d7ba5e823b2c758de62280da27fa8b96838b2027816fd858edd34cab029b1",
+        "bytes": 181358
+      }
+    },
+    "SK48": {
+      "lot": "19",
+      "actions": 348,
+      "recoveries": 0,
+      "displayedReasons": 348,
+      "campaignQualifiedReasons": 1,
+      "fields": {
+        "reason": {
+          "composed_qualified": 1,
+          "prewritten": 347,
+          "absent": 0,
+          "structured_qualification_pending": 347
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 348,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 348,
+          "absent": 0,
+          "structured_qualification_pending": 348
+        }
+      },
+      "index": {
+        "path": "by-game/SK48.jsonl.gz",
+        "rows": 348,
+        "sha256": "ff6a9a11346dced8d62c11a16919a45026d0188c09213786b53175beb8aa0ea7",
+        "bytes": 266881
+      }
+    },
+    "SKBN": {
+      "lot": "04",
+      "actions": 109,
+      "recoveries": 0,
+      "displayedReasons": 109,
+      "campaignQualifiedReasons": 7,
+      "fields": {
+        "reason": {
+          "composed_qualified": 7,
+          "prewritten": 102,
+          "absent": 0,
+          "structured_qualification_pending": 102
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 109,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 109,
+          "absent": 0,
+          "structured_qualification_pending": 109
+        }
+      },
+      "index": {
+        "path": "by-game/SKBN.jsonl.gz",
+        "rows": 109,
+        "sha256": "919a884fc222d10f146e4d2a716135c467e4e61a21d37f41fae82a148494c80e",
+        "bytes": 74929
+      }
+    },
+    "SMLP": {
+      "lot": "11",
+      "actions": 59,
+      "recoveries": 0,
+      "displayedReasons": 59,
+      "campaignQualifiedReasons": 0,
+      "fields": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 59,
+          "absent": 0,
+          "structured_qualification_pending": 59
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 59,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 59,
+          "absent": 0,
+          "structured_qualification_pending": 59
+        }
+      },
+      "index": {
+        "path": "by-game/SMLP.jsonl.gz",
+        "rows": 59,
+        "sha256": "dac451f8b2b89213bf88add229fc56b9132efc15329fe9043d5aacd120f186bf",
+        "bytes": 45898
+      }
+    },
+    "SNAR": {
+      "lot": "20",
+      "actions": 163,
+      "recoveries": 0,
+      "displayedReasons": 163,
+      "campaignQualifiedReasons": 0,
+      "fields": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 163,
+          "absent": 0,
+          "structured_qualification_pending": 163
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 163,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 163,
+          "absent": 0,
+          "structured_qualification_pending": 163
+        }
+      },
+      "index": {
+        "path": "by-game/SNAR.jsonl.gz",
+        "rows": 163,
+        "sha256": "e0aa166f346c3d0ac2d61468894d9b293f1b416f513e43617cee3f3df642cdd8",
+        "bytes": 120338
+      }
+    },
+    "SP80": {
+      "lot": "19",
+      "actions": 110,
+      "recoveries": 0,
+      "displayedReasons": 110,
+      "campaignQualifiedReasons": 0,
+      "fields": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 110,
+          "absent": 0,
+          "structured_qualification_pending": 110
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 110,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 110,
+          "absent": 0,
+          "structured_qualification_pending": 110
+        }
+      },
+      "index": {
+        "path": "by-game/SP80.jsonl.gz",
+        "rows": 110,
+        "sha256": "5cf488d68b8269bf4596d738ee361d3444f26888288c6fc8037914416c94bf3f",
+        "bytes": 80544
+      }
+    },
+    "SPOR": {
+      "lot": "11",
+      "actions": 121,
+      "recoveries": 0,
+      "displayedReasons": 18,
+      "campaignQualifiedReasons": 0,
+      "fields": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 121,
+          "absent": 0,
+          "structured_qualification_pending": 18
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 121,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 121,
+          "absent": 0,
+          "structured_qualification_pending": 121
+        }
+      },
+      "index": {
+        "path": "by-game/SPOR.jsonl.gz",
+        "rows": 121,
+        "sha256": "415d004a9c521901181cdde0586f814d1c6fe9a5f5bf75bd86eab598f162ed0d",
+        "bytes": 67213
+      }
+    },
+    "SS01": {
+      "lot": "10",
+      "actions": 444,
+      "recoveries": 1,
+      "displayedReasons": 445,
+      "campaignQualifiedReasons": 1,
+      "fields": {
+        "reason": {
+          "composed_qualified": 1,
+          "prewritten": 444,
+          "absent": 0,
+          "structured_qualification_pending": 444
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 444,
+          "absent": 1,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 444,
+          "absent": 1,
+          "structured_qualification_pending": 444
+        }
+      },
+      "index": {
+        "path": "by-game/SS01.jsonl.gz",
+        "rows": 445,
+        "sha256": "a987500fa99377d61f457636d7f6087e4db3fabee7870049358dc7bab5514684",
+        "bytes": 419230
+      }
+    },
+    "SS02": {
+      "lot": "12",
+      "actions": 546,
+      "recoveries": 0,
+      "displayedReasons": 546,
+      "campaignQualifiedReasons": 0,
+      "fields": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 546,
+          "absent": 0,
+          "structured_qualification_pending": 546
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 546,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 546,
+          "absent": 0,
+          "structured_qualification_pending": 546
+        }
+      },
+      "index": {
+        "path": "by-game/SS02.jsonl.gz",
+        "rows": 546,
+        "sha256": "f46c397806a951ec47530a102ed8d20bffecf4745f585de3d487ba34d332478f",
+        "bytes": 401617
+      }
+    },
+    "SS03": {
+      "lot": "16",
+      "actions": 491,
+      "recoveries": 0,
+      "displayedReasons": 491,
+      "campaignQualifiedReasons": 0,
+      "fields": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 491,
+          "absent": 0,
+          "structured_qualification_pending": 491
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 491,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 491,
+          "absent": 0,
+          "structured_qualification_pending": 491
+        }
+      },
+      "index": {
+        "path": "by-game/SS03.jsonl.gz",
+        "rows": 491,
+        "sha256": "ca13fa0c4fb67be837c2b1143408f040c0546624b1cd036d0001124cb95070d5",
+        "bytes": 362323
+      }
+    },
+    "SS04": {
+      "lot": "21",
+      "actions": 443,
+      "recoveries": 1,
+      "displayedReasons": 444,
+      "campaignQualifiedReasons": 1,
+      "fields": {
+        "reason": {
+          "composed_qualified": 1,
+          "prewritten": 443,
+          "absent": 0,
+          "structured_qualification_pending": 443
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 443,
+          "absent": 1,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 443,
+          "absent": 1,
+          "structured_qualification_pending": 443
+        }
+      },
+      "index": {
+        "path": "by-game/SS04.jsonl.gz",
+        "rows": 444,
+        "sha256": "6c0e30b78d3069b00fc5e5a8685102040b7b901e383b631be9c2c66c392956f7",
+        "bytes": 298125
+      }
+    },
+    "SS05": {
+      "lot": "21",
+      "actions": 393,
+      "recoveries": 0,
+      "displayedReasons": 393,
+      "campaignQualifiedReasons": 0,
+      "fields": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 393,
+          "absent": 0,
+          "structured_qualification_pending": 393
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 393,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 393,
+          "absent": 0,
+          "structured_qualification_pending": 393
+        }
+      },
+      "index": {
+        "path": "by-game/SS05.jsonl.gz",
+        "rows": 393,
+        "sha256": "d4f3ec831705583fb4360fdabc940af6f8a5c7a8c400d6c2fd99caf9c5a4030d",
+        "bytes": 252818
+      }
+    },
+    "SS06": {
+      "lot": "13",
+      "actions": 405,
+      "recoveries": 0,
+      "displayedReasons": 405,
+      "campaignQualifiedReasons": 0,
+      "fields": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 405,
+          "absent": 0,
+          "structured_qualification_pending": 405
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 405,
+          "absent": 0,
+          "structured_qualification_pending": 37
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 405,
+          "absent": 0,
+          "structured_qualification_pending": 405
+        }
+      },
+      "index": {
+        "path": "by-game/SS06.jsonl.gz",
+        "rows": 405,
+        "sha256": "72cedef05e25de4b1d8a74eadd5ff3c2cdd90e72b595b2dee15b065e22f043ae",
+        "bytes": 352603
+      }
+    },
+    "SS07": {
+      "lot": "08",
+      "actions": 549,
+      "recoveries": 0,
+      "displayedReasons": 549,
+      "campaignQualifiedReasons": 0,
+      "fields": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 549,
+          "absent": 0,
+          "structured_qualification_pending": 549
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 549,
+          "absent": 0,
+          "structured_qualification_pending": 31
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 549,
+          "absent": 0,
+          "structured_qualification_pending": 549
+        }
+      },
+      "index": {
+        "path": "by-game/SS07.jsonl.gz",
+        "rows": 549,
+        "sha256": "41ac1ea1e6b330d86949b50bb683a1c00e86944c3ad19dc5c690e4858b5e906f",
+        "bytes": 441510
+      }
+    },
+    "SS08": {
+      "lot": "05",
+      "actions": 463,
+      "recoveries": 1,
+      "displayedReasons": 464,
+      "campaignQualifiedReasons": 0,
+      "fields": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 464,
+          "absent": 0,
+          "structured_qualification_pending": 464
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 463,
+          "absent": 1,
+          "structured_qualification_pending": 32
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 463,
+          "absent": 1,
+          "structured_qualification_pending": 463
+        }
+      },
+      "index": {
+        "path": "by-game/SS08.jsonl.gz",
+        "rows": 464,
+        "sha256": "f3f2336eaa9b40c0edefd84d7ed02e092b47aad7e373e48d536a8743041da62c",
+        "bytes": 513898
+      }
+    },
+    "SS09": {
+      "lot": "06",
+      "actions": 739,
+      "recoveries": 2,
+      "displayedReasons": 741,
+      "campaignQualifiedReasons": 0,
+      "fields": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 741,
+          "absent": 0,
+          "structured_qualification_pending": 741
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 739,
+          "absent": 2,
+          "structured_qualification_pending": 110
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 739,
+          "absent": 2,
+          "structured_qualification_pending": 739
+        }
+      },
+      "index": {
+        "path": "by-game/SS09.jsonl.gz",
+        "rows": 741,
+        "sha256": "3e53c9b7725def524e2775fe3e9d9851ef20c0dd20274d8bb95609c2aa820d09",
+        "bytes": 722025
+      }
+    },
+    "STCK": {
+      "lot": "13",
+      "actions": 52,
+      "recoveries": 0,
+      "displayedReasons": 52,
+      "campaignQualifiedReasons": 0,
+      "fields": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 52,
+          "absent": 0,
+          "structured_qualification_pending": 52
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 52,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 52,
+          "absent": 0,
+          "structured_qualification_pending": 52
+        }
+      },
+      "index": {
+        "path": "by-game/STCK.jsonl.gz",
+        "rows": 52,
+        "sha256": "c584cd6a5296bdcc1ba516c23c138a0ab0313f355fcbf1dbd9b2c3d6df5a15e7",
+        "bytes": 41913
+      }
+    },
+    "SU15": {
+      "lot": "17",
+      "actions": 122,
+      "recoveries": 0,
+      "displayedReasons": 122,
+      "campaignQualifiedReasons": 0,
+      "fields": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 122,
+          "absent": 0,
+          "structured_qualification_pending": 122
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 122,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 122,
+          "absent": 0,
+          "structured_qualification_pending": 122
+        }
+      },
+      "index": {
+        "path": "by-game/SU15.jsonl.gz",
+        "rows": 122,
+        "sha256": "24270dc0a9d69ee9ab8f67a45154462b76e78127e46d43c0f78792e60f3ecbb3",
+        "bytes": 124478
+      }
+    },
+    "SWCH": {
+      "lot": "26",
+      "actions": 198,
+      "recoveries": 0,
+      "displayedReasons": 198,
+      "campaignQualifiedReasons": 23,
+      "fields": {
+        "reason": {
+          "composed_qualified": 23,
+          "prewritten": 175,
+          "absent": 0,
+          "structured_qualification_pending": 175
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 198,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 198,
+          "absent": 0,
+          "structured_qualification_pending": 198
+        }
+      },
+      "index": {
+        "path": "by-game/SWCH.jsonl.gz",
+        "rows": 198,
+        "sha256": "b94104a575dece41e3c6d5051089cf194ceaadce35429d8b17d01f37093eace3",
+        "bytes": 130787
+      }
+    },
+    "SYME": {
+      "lot": "09",
+      "actions": 78,
+      "recoveries": 0,
+      "displayedReasons": 78,
+      "campaignQualifiedReasons": 0,
+      "fields": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 78,
+          "absent": 0,
+          "structured_qualification_pending": 78
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 78,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 78,
+          "absent": 0,
+          "structured_qualification_pending": 78
+        }
+      },
+      "index": {
+        "path": "by-game/SYME.jsonl.gz",
+        "rows": 78,
+        "sha256": "7dbe22e645cefb02adc4f9d861d8b54c5888602d4564dc92fb97b38949964e74",
+        "bytes": 69604
+      }
+    },
+    "TEQU": {
+      "lot": "13",
+      "actions": 106,
+      "recoveries": 0,
+      "displayedReasons": 106,
+      "campaignQualifiedReasons": 96,
+      "fields": {
+        "reason": {
+          "composed_qualified": 96,
+          "prewritten": 10,
+          "absent": 0,
+          "structured_qualification_pending": 10
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 106,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 106,
+          "absent": 0,
+          "structured_qualification_pending": 106
+        }
+      },
+      "index": {
+        "path": "by-game/TEQU.jsonl.gz",
+        "rows": 106,
+        "sha256": "23fc0c70b752cecdc8f6ad8d06118a3dc9d3da3899ebb70772a3549d8aef3b80",
+        "bytes": 95670
+      }
+    },
+    "THER": {
+      "lot": "14",
+      "actions": 47,
+      "recoveries": 0,
+      "displayedReasons": 47,
+      "campaignQualifiedReasons": 22,
+      "fields": {
+        "reason": {
+          "composed_qualified": 22,
+          "prewritten": 25,
+          "absent": 0,
+          "structured_qualification_pending": 25
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 47,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 47,
+          "absent": 0,
+          "structured_qualification_pending": 47
+        }
+      },
+      "index": {
+        "path": "by-game/THER.jsonl.gz",
+        "rows": 47,
+        "sha256": "b4c70fb9e24c8f2ef63ef77ca0226fdc07e7998dda925905ad94a96c3f3aac0a",
+        "bytes": 36362
+      }
+    },
+    "TICT": {
+      "lot": "16",
+      "actions": 58,
+      "recoveries": 0,
+      "displayedReasons": 58,
+      "campaignQualifiedReasons": 51,
+      "fields": {
+        "reason": {
+          "composed_qualified": 51,
+          "prewritten": 7,
+          "absent": 0,
+          "structured_qualification_pending": 7
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 58,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 58,
+          "absent": 0,
+          "structured_qualification_pending": 58
+        }
+      },
+      "index": {
+        "path": "by-game/TICT.jsonl.gz",
+        "rows": 58,
+        "sha256": "90784604e85cdc94fd58cdfb590fc06131bb50da607ca1001964c92ad383262e",
+        "bytes": 58594
+      }
+    },
+    "TN36": {
+      "lot": "14",
+      "actions": 138,
+      "recoveries": 0,
+      "displayedReasons": 138,
+      "campaignQualifiedReasons": 0,
+      "fields": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 138,
+          "absent": 0,
+          "structured_qualification_pending": 138
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 138,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 138,
+          "absent": 0,
+          "structured_qualification_pending": 138
+        }
+      },
+      "index": {
+        "path": "by-game/TN36.jsonl.gz",
+        "rows": 138,
+        "sha256": "9701e967516ebd18301f791c4a1f1bcb1d6260f073c2541c5652ce8d282cb330",
+        "bytes": 111518
+      }
+    },
+    "TR87": {
+      "lot": "10",
+      "actions": 199,
+      "recoveries": 0,
+      "displayedReasons": 199,
+      "campaignQualifiedReasons": 28,
+      "fields": {
+        "reason": {
+          "composed_qualified": 28,
+          "prewritten": 171,
+          "absent": 0,
+          "structured_qualification_pending": 171
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 199,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 199,
+          "absent": 0,
+          "structured_qualification_pending": 199
+        }
+      },
+      "index": {
+        "path": "by-game/TR87.jsonl.gz",
+        "rows": 199,
+        "sha256": "b11511bb914e4166921f5ab75fe5b8a57d258a3b8eba1b7023c31b2f1c4c9fee",
+        "bytes": 161794
+      }
+    },
+    "TRCP": {
+      "lot": "15",
+      "actions": 240,
+      "recoveries": 0,
+      "displayedReasons": 240,
+      "campaignQualifiedReasons": 0,
+      "fields": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 240,
+          "absent": 0,
+          "structured_qualification_pending": 240
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 240,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 240,
+          "absent": 0,
+          "structured_qualification_pending": 240
+        }
+      },
+      "index": {
+        "path": "by-game/TRCP.jsonl.gz",
+        "rows": 240,
+        "sha256": "e277ea98c93dfd21e78077c7280075b81a5aa1fdbf1b47382c43e40f1316aa8f",
+        "bytes": 158707
+      }
+    },
+    "TRIA": {
+      "lot": "15",
+      "actions": 119,
+      "recoveries": 0,
+      "displayedReasons": 119,
+      "campaignQualifiedReasons": 89,
+      "fields": {
+        "reason": {
+          "composed_qualified": 89,
+          "prewritten": 30,
+          "absent": 0,
+          "structured_qualification_pending": 30
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 119,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 119,
+          "absent": 0,
+          "structured_qualification_pending": 119
+        }
+      },
+      "index": {
+        "path": "by-game/TRIA.jsonl.gz",
+        "rows": 119,
+        "sha256": "276c683019ab041896c3551e5121fca4b53a28a2a135d0640ba4092c5c898c18",
+        "bytes": 111561
+      }
+    },
+    "TU93": {
+      "lot": "24",
+      "actions": 205,
+      "recoveries": 0,
+      "displayedReasons": 205,
+      "campaignQualifiedReasons": 8,
+      "fields": {
+        "reason": {
+          "composed_qualified": 8,
+          "prewritten": 197,
+          "absent": 0,
+          "structured_qualification_pending": 197
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 205,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 205,
+          "absent": 0,
+          "structured_qualification_pending": 205
+        }
+      },
+      "index": {
+        "path": "by-game/TU93.jsonl.gz",
+        "rows": 205,
+        "sha256": "108440d6dcdb75cb9bd71c218edb768a2961d6ae3ebacf1f9d6bcc76d30664fd",
+        "bytes": 191882
+      }
+    },
+    "UPST": {
+      "lot": "21",
+      "actions": 72,
+      "recoveries": 0,
+      "displayedReasons": 31,
+      "campaignQualifiedReasons": 0,
+      "fields": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 72,
+          "absent": 0,
+          "structured_qualification_pending": 31
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 72,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 72,
+          "absent": 0,
+          "structured_qualification_pending": 72
+        }
+      },
+      "index": {
+        "path": "by-game/UPST.jsonl.gz",
+        "rows": 72,
+        "sha256": "ffabbdfe89e12c02c47f66a5462a600ec1bc37d08f73358f4957dfdc71eb0ea7",
+        "bytes": 49904
+      }
+    },
+    "VALV": {
+      "lot": "16",
+      "actions": 57,
+      "recoveries": 0,
+      "displayedReasons": 0,
+      "campaignQualifiedReasons": 0,
+      "fields": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 57,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 57,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 57,
+          "absent": 0,
+          "structured_qualification_pending": 57
+        }
+      },
+      "index": {
+        "path": "by-game/VALV.jsonl.gz",
+        "rows": 57,
+        "sha256": "c8febe462c600c8721ce44775f6612dc1ac1dc9d205ad1acfb862fed2179a510",
+        "bytes": 24849
+      }
+    },
+    "VC33": {
+      "lot": "18",
+      "actions": 192,
+      "recoveries": 0,
+      "displayedReasons": 192,
+      "campaignQualifiedReasons": 0,
+      "fields": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 192,
+          "absent": 0,
+          "structured_qualification_pending": 192
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 192,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 192,
+          "absent": 0,
+          "structured_qualification_pending": 192
+        }
+      },
+      "index": {
+        "path": "by-game/VC33.jsonl.gz",
+        "rows": 192,
+        "sha256": "f4cc00e3c1a015bb77a44f27267d242a2a77f57cb020a9c742cc1a8fbb72cec0",
+        "bytes": 118198
+      }
+    },
+    "VOIS": {
+      "lot": "07",
+      "actions": 196,
+      "recoveries": 0,
+      "displayedReasons": 196,
+      "campaignQualifiedReasons": 0,
+      "fields": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 196,
+          "absent": 0,
+          "structured_qualification_pending": 196
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 196,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 196,
+          "absent": 0,
+          "structured_qualification_pending": 196
+        }
+      },
+      "index": {
+        "path": "by-game/VOIS.jsonl.gz",
+        "rows": 196,
+        "sha256": "b5c07bb4c1bcb894dba597248ba935addfc825052868c6a642bc722dce3beb1e",
+        "bytes": 138743
+      }
+    },
+    "WA30": {
+      "lot": "02",
+      "actions": 613,
+      "recoveries": 0,
+      "displayedReasons": 613,
+      "campaignQualifiedReasons": 10,
+      "fields": {
+        "reason": {
+          "composed_qualified": 10,
+          "prewritten": 603,
+          "absent": 0,
+          "structured_qualification_pending": 603
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 613,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 613,
+          "absent": 0,
+          "structured_qualification_pending": 613
+        }
+      },
+      "index": {
+        "path": "by-game/WA30.jsonl.gz",
+        "rows": 613,
+        "sha256": "9405cfb5646c42cb297f22e7de1852215b4a57614de470c788448ac25eda306e",
+        "bytes": 463565
+      }
+    },
+    "WEAV": {
+      "lot": "15",
+      "actions": 199,
+      "recoveries": 0,
+      "displayedReasons": 199,
+      "campaignQualifiedReasons": 0,
+      "fields": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 199,
+          "absent": 0,
+          "structured_qualification_pending": 199
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 199,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 199,
+          "absent": 0,
+          "structured_qualification_pending": 199
+        }
+      },
+      "index": {
+        "path": "by-game/WEAV.jsonl.gz",
+        "rows": 199,
+        "sha256": "ed8fdaeea26709f2be7abdf229cd1b910fd94c3d2c5ca4e78e1b46292567c0e2",
+        "bytes": 155829
+      }
+    },
+    "ZIPP": {
+      "lot": "11",
+      "actions": 101,
+      "recoveries": 0,
+      "displayedReasons": 101,
+      "campaignQualifiedReasons": 0,
+      "fields": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 101,
+          "absent": 0,
+          "structured_qualification_pending": 101
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 101,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 101,
+          "absent": 0,
+          "structured_qualification_pending": 101
+        }
+      },
+      "index": {
+        "path": "by-game/ZIPP.jsonl.gz",
+        "rows": 101,
+        "sha256": "c521c4ae58e937ac994ed8630959745900c0d4edfe27a727bd3bc5f3eaa5ba01",
+        "bytes": 91690
+      }
+    }
+  },
+  "variantShapes": 1571,
+  "structuredVariantShapes": 1570,
+  "missingChoiceGroups": 1,
+  "qualificationBasis": "Frozen campaign Why audit verdicts only; clause shapes group observations, never qualify them. Expectation/result have no independent semantic admission."
+}

@@ -1,0 +1,44 @@
+{
+  "sourceSha": "97d663a4b4cf4d57d5f3b48d1db9785eeda5af57",
+  "runId": 48309172103,
+  "checkedAt": "2026-12-09T13:53:51.882Z",
+  "sourceReportSha256": "363d5cb536a256ba06ea19674006f5f7804a70ea1f499b088f8d58a999ce1091",
+  "gateSourceSha256": "1c8453b16f00d40d7d5911ebf3038272279a1c8994bad215df007c42ba93fd9d",
+  "validation": {
+    "continuity": "in_progress",
+    "explanationChannels": {
+      "verified": false,
+      "problem": "independent_channel_review_missing"
+    }
+  },
+  "qualification": {
+    "qualified": false,
+    "gaps": [
+      {
+        "gate": "candidate_level_results",
+        "games": [
+          "FT09"
+        ]
+      },
+      {
+        "gate": "candidate_action_qualification"
+      },
+      {
+        "gate": "candidate_recovery_qualification"
+      },
+      {
+        "gate": "channel_qualification_not_verified"
+      },
+      {
+        "gate": "trajectory_changed",
+        "games": [
+          "FT09"
+        ]
+      },
+      {
+        "gate": "continuity_not_verified"
+      }
+    ]
+  },
+  "note": "Reassessment of the already verified report; raw B journals and the frozen B semantic audit are unchanged."
+}

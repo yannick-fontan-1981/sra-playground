@@ -1,6 +1,7 @@
 import { measurePanelService, panelServiceProjection } from '../logos-engine/v6-panel-service-observation.ts';
 import type { NativeCommand, NativeObservation, NativeRows } from '../logos-engine/v6-native-types.ts';
 import type { Panel, Pattern, Scene, Service } from './panel-service-chain.ts';
+import { serviceRecallRationale } from './choice-recalled-rationales.ts';
 
 type ServiceRecall = { epoch: number; symbols: Pattern[]; refs: string[] };
 export type PanelServiceAcquisition = { edit?: { epoch: number; before: string; after: string }; recall?: ServiceRecall };
@@ -58,17 +59,22 @@ export function projectPanelService(recall: ServiceRecall, observation: NativeOb
   if (!prepared) return null;
   const { jobs, scene, symbols } = prepared;
   const need = jobs.find(({ panel, activity }) => activity!.control!.outline !== panel.selection_color);
+  const choice = (selecting: boolean) => serviceRecallRationale({ selecting, ...(need ? { selected: jobs.indexOf(need) } : {}),
+    jobs: jobs.map(({ panel, activity }) => ({ material: panel.material, input: activity!.input, output: activity!.output,
+      kind: activity!.kind, selected: activity!.control!.outline === panel.selection_color,
+      direct: panel.operators.filter(service => service.kind === 'displayed_receiver' && service.input === panel.material).length,
+      compatible: panel.operators.filter(service => service.input === panel.material).length })) }, [observation.observation_ref, ...recall.refs]);
   if (need) {
     const control = need.activity!.control!, [x, y] = control.point;
     const command: NativeCommand = { action_ref: 'ACTION6', data: { x, y } };
     return { command, box: control.bbox, goal: need.panel.room, symbols,
-      expected: selectionReturn(scene, need.panel, control.row), outputs: [] };
+      expected: selectionReturn(scene, need.panel, control.row), outputs: [], rationale: choice(true) };
   }
   const outputs = jobs.flatMap(({ panel, activity }) => activity!.kind === 'displayed_rewrite' && activity!.output !== undefined
     ? [{ id: panel.id, material: activity!.output }] : []);
   const command: NativeCommand = { action_ref: 'ACTION5', data: {} };
   return { command, box: jobs[0]!.panel.bbox, goal: jobs[0]!.panel.room, symbols,
-    expected: null, outputs };
+    expected: null, outputs, rationale: choice(false) };
 }
 
 export function checkPanelService(projection: NonNullable<ReturnType<typeof projectPanelService>>, rows: NativeRows): boolean {

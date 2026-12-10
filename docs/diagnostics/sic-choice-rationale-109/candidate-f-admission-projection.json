@@ -1,0 +1,4456 @@
+{
+  "schema": "sic.editorial-admission-projection-comparison.v1",
+  "nativeSourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+  "runId": 48395000648,
+  "beforeAdmissionSha": "4e97095970a1848002065bd9fc7ecae8778f8602",
+  "afterAdmissionSha": "8b039c3b44e622cc7392869ec0ef1cd26a909ee5",
+  "scope": "All retained remote campaign actions and recoveries. Separate local native proofs are compared without relabelling them as campaign receipts. This is a mechanical display projection, not human review or replay.",
+  "counts": {
+    "actions": 19768,
+    "recoveries": 5,
+    "operations": 19773
+  },
+  "fields": 59319,
+  "before": {
+    "channels": {
+      "reason": {
+        "composed_qualified": 114,
+        "prewritten": 19659,
+        "absent": 0,
+        "structured_qualification_pending": 19023
+      },
+      "expectation": {
+        "composed_qualified": 279,
+        "prewritten": 19494,
+        "absent": 0,
+        "structured_qualification_pending": 2400
+      },
+      "result": {
+        "composed_qualified": 268,
+        "prewritten": 19505,
+        "absent": 0,
+        "structured_qualification_pending": 18716
+      }
+    },
+    "total": {
+      "composed_qualified": 661,
+      "prewritten": 58658,
+      "absent": 0
+    },
+    "proofIndexSha256": "665474237b43b4371e89b2756751f43f16c3e058f5656bae440092ca4375b7e5",
+    "registrySha256": "cf10260eb328b95a1a6a053e56550e51d5f5b3156e29e8d534144ad6b34abeca"
+  },
+  "after": {
+    "channels": {
+      "reason": {
+        "composed_qualified": 114,
+        "prewritten": 19659,
+        "absent": 0,
+        "structured_qualification_pending": 19023
+      },
+      "expectation": {
+        "composed_qualified": 276,
+        "prewritten": 19497,
+        "absent": 0,
+        "structured_qualification_pending": 2403
+      },
+      "result": {
+        "composed_qualified": 267,
+        "prewritten": 19506,
+        "absent": 0,
+        "structured_qualification_pending": 18717
+      }
+    },
+    "total": {
+      "composed_qualified": 657,
+      "prewritten": 58662,
+      "absent": 0
+    },
+    "proofIndexSha256": "a57cadd956f842c1596412ce88e6fd1eed2f80ec876046d40ea94ac7a8b8a51d",
+    "registrySha256": "cf10260eb328b95a1a6a053e56550e51d5f5b3156e29e8d534144ad6b34abeca",
+    "allThreeQualified": 96
+  },
+  "changedFields": [
+    {
+      "id": "CATR:1:27:action:expectation",
+      "game": "CATR",
+      "level": 1,
+      "sequence": 27,
+      "kind": "action",
+      "channel": "expectation",
+      "criterion": "prepared.shortest_untried_configuration",
+      "previous": {
+        "status": "composed_qualified",
+        "text": "Check whether the cyan site at pixel (32, 48) becomes orange while the other sites keep their colors.",
+        "variant": "spor-f-action-12"
+      },
+      "current": {
+        "status": "prewritten",
+        "text": "Look for cyan to become orange at column 32, row 48 while the other tracked sites keep their colors."
+      },
+      "locations": {
+        "detail": {
+          "artifact": "choice-rationale-lot-24-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "02b46ecf8bc20705b9cdf0a398e5ccb067109aab693a0accc00a4170df7ea4e7",
+          "member": "candidate.jsonl.audit.jsonl",
+          "offset": 102664710,
+          "bytes": 259283,
+          "sha256": "6bbf1790dde99bf0b561ceeae01bb9132607095af98fb8aa9c59b192e90a4965"
+        },
+        "executed": {
+          "artifact": "choice-rationale-lot-24-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "02b46ecf8bc20705b9cdf0a398e5ccb067109aab693a0accc00a4170df7ea4e7",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 198437031,
+          "bytes": 175407,
+          "sha256": "412f4e0a5561ffddf8f9324f6663782dc9cfe3047f66fd03928bac10cbae732c"
+        },
+        "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:27:frame:c4c330add76ce8cf",
+        "sourceChoiceSha256": "be03e216d44e54b915ac3afd43126a72cf2fb996cdc502f837e999da900dd11c",
+        "knownCitedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:27:frame:c4c330add76ce8cf",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:23:frame:addd7a326e497971",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:26:frame:c4c330add76ce8cf"
+        ],
+        "citedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:27:frame:c4c330add76ce8cf",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:23:frame:addd7a326e497971",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:26:frame:c4c330add76ce8cf"
+        ],
+        "beforeSha256": "5deb7f759ec96a9ac337e838c8ba89a7c9b5e5b3bb2bde6c11893131c5a33f18",
+        "publicCommandSha256": "86e56c50ee939396166aefd37a4cab424840b060ae1a9f38261d1bcd14356e20",
+        "acquired": {
+          "artifact": "choice-rationale-lot-24-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "02b46ecf8bc20705b9cdf0a398e5ccb067109aab693a0accc00a4170df7ea4e7",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 198612438,
+          "bytes": 71250,
+          "sha256": "0da161bb02be1fbf92e4877905821bc91cbb5ec31201b630b5726b355c34a8e3"
+        }
+      }
+    },
+    {
+      "id": "CONN:1:13:action:expectation",
+      "game": "CONN",
+      "level": 1,
+      "sequence": 13,
+      "kind": "action",
+      "channel": "expectation",
+      "criterion": "prepared.shortest_untried_configuration",
+      "previous": {
+        "status": "composed_qualified",
+        "text": "Check whether the yellow site at pixel (17, 15) becomes black while the other sites keep their colors.",
+        "variant": "spor-f-action-12"
+      },
+      "current": {
+        "status": "prewritten",
+        "text": "Look for yellow to become black at column 17, row 15 while the other tracked sites keep their colors."
+      },
+      "locations": {
+        "detail": {
+          "artifact": "choice-rationale-lot-26-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "b931d0142e8a4eb79043e6c5ff279cbf37d2debe176a3981fdb93fff9b768be8",
+          "member": "candidate.jsonl.audit.jsonl",
+          "offset": 176191434,
+          "bytes": 157473,
+          "sha256": "8b90dacbf8d0a9076a2b9ef3c90569b0f258080560a20cc302201882634cfe42"
+        },
+        "executed": {
+          "artifact": "choice-rationale-lot-26-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "b931d0142e8a4eb79043e6c5ff279cbf37d2debe176a3981fdb93fff9b768be8",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 346510754,
+          "bytes": 95439,
+          "sha256": "670158606f28966fb6128b0700bca6abeb824f2eec3e72aae292790e030ab1e1"
+        },
+        "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:13:frame:06ac2b792c949e93",
+        "sourceChoiceSha256": "83f30386045330c81ce8e5667a1e6c9c23c3d73f0063245a14cb71d37ca2d0d4",
+        "knownCitedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:13:frame:06ac2b792c949e93",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:6:frame:472c6fb7e2b88617",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:12:frame:06ac2b792c949e93"
+        ],
+        "citedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:13:frame:06ac2b792c949e93",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:6:frame:472c6fb7e2b88617",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:12:frame:06ac2b792c949e93"
+        ],
+        "beforeSha256": "8f1aefe1dcb9f8dcca7ef73ab6eaa321d3903230163ce06b1fa89ce213664b7b",
+        "publicCommandSha256": "828cae4453434cc4af037afee3b6175a9e061764ce96d611f49790f0bba86d60",
+        "acquired": {
+          "artifact": "choice-rationale-lot-26-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "b931d0142e8a4eb79043e6c5ff279cbf37d2debe176a3981fdb93fff9b768be8",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 346606193,
+          "bytes": 46631,
+          "sha256": "a03ef141d30c5e6c877984a9f5da0d94f4fe9071f98b2bcbcc976fd923cea4ac"
+        }
+      }
+    },
+    {
+      "id": "CONN:1:13:action:result",
+      "game": "CONN",
+      "level": 1,
+      "sequence": 13,
+      "kind": "action",
+      "channel": "result",
+      "criterion": "prepared.shortest_untried_configuration",
+      "previous": {
+        "status": "composed_qualified",
+        "text": "SIC expected black at pixel (17, 15). The targeted site at pixel (17, 15) stayed yellow. The other sites kept their colors. The observed colors differ from the expected combination.",
+        "variant": "spor-f-action-12"
+      },
+      "current": {
+        "status": "prewritten",
+        "text": "SIC expected black at column 17, row 15 with the other tracked colors unchanged. The returned colors differ from that projection. In the return, yellow is visible at column 17, row 15."
+      },
+      "locations": {
+        "detail": {
+          "artifact": "choice-rationale-lot-26-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "b931d0142e8a4eb79043e6c5ff279cbf37d2debe176a3981fdb93fff9b768be8",
+          "member": "candidate.jsonl.audit.jsonl",
+          "offset": 176191434,
+          "bytes": 157473,
+          "sha256": "8b90dacbf8d0a9076a2b9ef3c90569b0f258080560a20cc302201882634cfe42"
+        },
+        "executed": {
+          "artifact": "choice-rationale-lot-26-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "b931d0142e8a4eb79043e6c5ff279cbf37d2debe176a3981fdb93fff9b768be8",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 346510754,
+          "bytes": 95439,
+          "sha256": "670158606f28966fb6128b0700bca6abeb824f2eec3e72aae292790e030ab1e1"
+        },
+        "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:13:frame:06ac2b792c949e93",
+        "sourceChoiceSha256": "83f30386045330c81ce8e5667a1e6c9c23c3d73f0063245a14cb71d37ca2d0d4",
+        "knownCitedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:13:frame:06ac2b792c949e93",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:6:frame:472c6fb7e2b88617",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:12:frame:06ac2b792c949e93"
+        ],
+        "citedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:13:frame:06ac2b792c949e93",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:6:frame:472c6fb7e2b88617",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:12:frame:06ac2b792c949e93"
+        ],
+        "beforeSha256": "8f1aefe1dcb9f8dcca7ef73ab6eaa321d3903230163ce06b1fa89ce213664b7b",
+        "publicCommandSha256": "828cae4453434cc4af037afee3b6175a9e061764ce96d611f49790f0bba86d60",
+        "acquired": {
+          "artifact": "choice-rationale-lot-26-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "b931d0142e8a4eb79043e6c5ff279cbf37d2debe176a3981fdb93fff9b768be8",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 346606193,
+          "bytes": 46631,
+          "sha256": "a03ef141d30c5e6c877984a9f5da0d94f4fe9071f98b2bcbcc976fd923cea4ac"
+        }
+      }
+    },
+    {
+      "id": "CONN:1:15:action:expectation",
+      "game": "CONN",
+      "level": 1,
+      "sequence": 15,
+      "kind": "action",
+      "channel": "expectation",
+      "criterion": "prepared.shortest_untried_configuration",
+      "previous": {
+        "status": "composed_qualified",
+        "text": "Check whether the yellow site at pixel (49, 23) becomes black while the other sites keep their colors.",
+        "variant": "spor-f-action-14"
+      },
+      "current": {
+        "status": "prewritten",
+        "text": "Look for yellow to become black at column 49, row 23 while the other tracked sites keep their colors."
+      },
+      "locations": {
+        "detail": {
+          "artifact": "choice-rationale-lot-26-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "b931d0142e8a4eb79043e6c5ff279cbf37d2debe176a3981fdb93fff9b768be8",
+          "member": "candidate.jsonl.audit.jsonl",
+          "offset": 176535228,
+          "bytes": 174872,
+          "sha256": "61ce02a844e2217bb73adf643d18bd0bfc6c6c6ab26cbdac2cfa301ac7439837"
+        },
+        "executed": {
+          "artifact": "choice-rationale-lot-26-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "b931d0142e8a4eb79043e6c5ff279cbf37d2debe176a3981fdb93fff9b768be8",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 346819752,
+          "bytes": 104378,
+          "sha256": "16990c0d49a8f1b284d1c79a47ccc7c38f9d923764874965d659811d46e9ca8e"
+        },
+        "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:06ac2b792c949e93",
+        "sourceChoiceSha256": "f006935862874fd54538931467ca468684bf048f8a53bf516f622a4e9512131d",
+        "knownCitedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:06ac2b792c949e93",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:6:frame:472c6fb7e2b88617",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:12:frame:06ac2b792c949e93"
+        ],
+        "citedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:06ac2b792c949e93",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:6:frame:472c6fb7e2b88617",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:12:frame:06ac2b792c949e93"
+        ],
+        "beforeSha256": "8f1aefe1dcb9f8dcca7ef73ab6eaa321d3903230163ce06b1fa89ce213664b7b",
+        "publicCommandSha256": "10c8ff77b1d1e0929c34fed9050a0e3f3c6ac1136fd77015e565a63738fa25f0",
+        "acquired": {
+          "artifact": "choice-rationale-lot-26-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "b931d0142e8a4eb79043e6c5ff279cbf37d2debe176a3981fdb93fff9b768be8",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 346924130,
+          "bytes": 54973,
+          "sha256": "0dcd4d8d5fa2782d748dc45eecb039d90cdf914b5fc21ee0ccf74b923afbbf69"
+        }
+      }
+    }
+  ],
+  "localProofs": [
+    {
+      "game": "FT09",
+      "nativeSourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "actions": 75,
+      "counts": {
+        "reason": {
+          "composed_qualified": 68,
+          "prewritten": 7,
+          "absent": 0
+        },
+        "expectation": {
+          "composed_qualified": 75,
+          "prewritten": 0,
+          "absent": 0
+        },
+        "result": {
+          "composed_qualified": 75,
+          "prewritten": 0,
+          "absent": 0
+        }
+      },
+      "total": {
+        "composed_qualified": 218,
+        "prewritten": 7,
+        "absent": 0
+      },
+      "sourceProofSha256": "b569ae6854a1c95c7fc7a8ace2b5148c78b5444dc2e16611cec3c40750a49114",
+      "comparisonsSha256": "0e93448ed8ecc50b3d4da206866db3c14465f90f5d05e68191c81c3aabd1a2a1",
+      "projectionSha256": "b9831df93c19f847b50480f35bf17168f704f69ce837254d25da31155a146d1a",
+      "exactLocalAndRemoteDisplayAgreement": true,
+      "acceptedButNotAdmitted": [],
+      "refusedFieldCount": 7,
+      "allRefusalsPreserved": true
+    },
+    {
+      "game": "SPOR",
+      "nativeSourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "actions": 121,
+      "counts": {
+        "reason": {
+          "composed_qualified": 26,
+          "prewritten": 95,
+          "absent": 0
+        },
+        "expectation": {
+          "composed_qualified": 100,
+          "prewritten": 21,
+          "absent": 0
+        },
+        "result": {
+          "composed_qualified": 103,
+          "prewritten": 18,
+          "absent": 0
+        }
+      },
+      "total": {
+        "composed_qualified": 229,
+        "prewritten": 134,
+        "absent": 0
+      },
+      "sourceProofSha256": "8150beaab2ab3ed37282118989e2ca20c3741d7d96b82cf9944d7fabb3fcafc5",
+      "comparisonsSha256": "9e26c55d118bbc4596a5e55664fab56550dc981ed937e4bf178abeee1cf7ab13",
+      "projectionSha256": "ed4326ceae5b852adb38814d1116204ee0b1943313be38d48ddb9c64336c7227",
+      "exactLocalAndRemoteDisplayAgreement": true,
+      "acceptedButNotAdmitted": [
+        "SPOR:2:23:reason",
+        "SPOR:2:27:reason"
+      ],
+      "refusedFieldCount": 132,
+      "allRefusalsPreserved": true
+    },
+    {
+      "game": "ESCT",
+      "nativeSourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "actions": 118,
+      "counts": {
+        "reason": {
+          "composed_qualified": 19,
+          "prewritten": 99,
+          "absent": 0
+        },
+        "expectation": {
+          "composed_qualified": 96,
+          "prewritten": 22,
+          "absent": 0
+        },
+        "result": {
+          "composed_qualified": 84,
+          "prewritten": 34,
+          "absent": 0
+        }
+      },
+      "total": {
+        "composed_qualified": 199,
+        "prewritten": 155,
+        "absent": 0
+      },
+      "sourceProofSha256": "5e523c4d65568cd9ddcfa34cf258177dce295900c8eced93424ac48f467e70f8",
+      "comparisonsSha256": "62460325a599aae8250bde48cbd7ea75814c8007a72817296d5cc831560694bd",
+      "projectionSha256": "aa05c5ff8553590e6320ff34bcdd22fcf1c300e1f0d9b3f14c421a077ced9b64",
+      "exactLocalAndRemoteDisplayAgreement": true,
+      "acceptedButNotAdmitted": [],
+      "refusedFieldCount": 155,
+      "allRefusalsPreserved": true
+    }
+  ],
+  "perGame": {
+    "AMZE": {
+      "actions": 34,
+      "recoveries": 0,
+      "operations": 34,
+      "channels": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 34,
+          "absent": 0,
+          "structured_qualification_pending": 34
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 34,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 34,
+          "absent": 0,
+          "structured_qualification_pending": 34
+        }
+      },
+      "total": {
+        "composed_qualified": 0,
+        "prewritten": 102,
+        "absent": 0
+      },
+      "allThreeQualified": 0,
+      "nativeIndex": {
+        "path": "by-game/AMZE.jsonl.gz",
+        "rows": 34,
+        "sha256": "ae8ea6ac952f0052a94e14b13cac2f39dbb5472e7a19858533d841f2ee7441ea",
+        "bytes": 27444
+      }
+    },
+    "AR25": {
+      "actions": 255,
+      "recoveries": 0,
+      "operations": 255,
+      "channels": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 255,
+          "absent": 0,
+          "structured_qualification_pending": 255
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 255,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 255,
+          "absent": 0,
+          "structured_qualification_pending": 255
+        }
+      },
+      "total": {
+        "composed_qualified": 0,
+        "prewritten": 765,
+        "absent": 0
+      },
+      "allThreeQualified": 0,
+      "nativeIndex": {
+        "path": "by-game/AR25.jsonl.gz",
+        "rows": 255,
+        "sha256": "15fd2b8f5880b04df49d440d0a13c37b7da62bf56db0df6bed1844f8d1488db7",
+        "bytes": 177802
+      }
+    },
+    "AS66": {
+      "actions": 161,
+      "recoveries": 0,
+      "operations": 161,
+      "channels": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 161,
+          "absent": 0,
+          "structured_qualification_pending": 161
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 161,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 161,
+          "absent": 0,
+          "structured_qualification_pending": 161
+        }
+      },
+      "total": {
+        "composed_qualified": 0,
+        "prewritten": 483,
+        "absent": 0
+      },
+      "allThreeQualified": 0,
+      "nativeIndex": {
+        "path": "by-game/AS66.jsonl.gz",
+        "rows": 161,
+        "sha256": "9d46e65462ce73ee2d8114f37e10b955824543e8ac957aab705749ae5a831f6d",
+        "bytes": 147057
+      }
+    },
+    "BP35": {
+      "actions": 397,
+      "recoveries": 0,
+      "operations": 397,
+      "channels": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 397,
+          "absent": 0,
+          "structured_qualification_pending": 397
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 397,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 397,
+          "absent": 0,
+          "structured_qualification_pending": 397
+        }
+      },
+      "total": {
+        "composed_qualified": 0,
+        "prewritten": 1191,
+        "absent": 0
+      },
+      "allThreeQualified": 0,
+      "nativeIndex": {
+        "path": "by-game/BP35.jsonl.gz",
+        "rows": 397,
+        "sha256": "28aa7dad8a014739f9b5faac8959486f795d304c2e29ef642e973a20fea6fcc6",
+        "bytes": 464916
+      }
+    },
+    "CASC": {
+      "actions": 95,
+      "recoveries": 0,
+      "operations": 95,
+      "channels": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 95,
+          "absent": 0,
+          "structured_qualification_pending": 95
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 95,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 95,
+          "absent": 0,
+          "structured_qualification_pending": 95
+        }
+      },
+      "total": {
+        "composed_qualified": 0,
+        "prewritten": 285,
+        "absent": 0
+      },
+      "allThreeQualified": 0,
+      "nativeIndex": {
+        "path": "by-game/CASC.jsonl.gz",
+        "rows": 95,
+        "sha256": "432c3d0a8090e4634266d58dabb900a816ceb90a511aadc5efd7214151a89981",
+        "bytes": 84557
+      }
+    },
+    "CATL": {
+      "actions": 48,
+      "recoveries": 0,
+      "operations": 48,
+      "channels": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 48,
+          "absent": 0,
+          "structured_qualification_pending": 48
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 48,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 48,
+          "absent": 0,
+          "structured_qualification_pending": 48
+        }
+      },
+      "total": {
+        "composed_qualified": 0,
+        "prewritten": 144,
+        "absent": 0
+      },
+      "allThreeQualified": 0,
+      "nativeIndex": {
+        "path": "by-game/CATL.jsonl.gz",
+        "rows": 48,
+        "sha256": "e6e582a048e729e7e4b210d2d7e0371daf94794cca4921f29e86de80b5494ec7",
+        "bytes": 27060
+      }
+    },
+    "CATR": {
+      "actions": 121,
+      "recoveries": 0,
+      "operations": 121,
+      "channels": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 121,
+          "absent": 0,
+          "structured_qualification_pending": 120
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 121,
+          "absent": 0,
+          "structured_qualification_pending": 73
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 121,
+          "absent": 0,
+          "structured_qualification_pending": 120
+        }
+      },
+      "total": {
+        "composed_qualified": 0,
+        "prewritten": 363,
+        "absent": 0
+      },
+      "allThreeQualified": 0,
+      "nativeIndex": {
+        "path": "by-game/CATR.jsonl.gz",
+        "rows": 121,
+        "sha256": "b0a904120620873725ae321d13ac328e784ff4597cdba18ecf195ef74c09790b",
+        "bytes": 130276
+      }
+    },
+    "CAVA": {
+      "actions": 83,
+      "recoveries": 0,
+      "operations": 83,
+      "channels": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 83,
+          "absent": 0,
+          "structured_qualification_pending": 83
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 83,
+          "absent": 0,
+          "structured_qualification_pending": 2
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 83,
+          "absent": 0,
+          "structured_qualification_pending": 83
+        }
+      },
+      "total": {
+        "composed_qualified": 0,
+        "prewritten": 249,
+        "absent": 0
+      },
+      "allThreeQualified": 0,
+      "nativeIndex": {
+        "path": "by-game/CAVA.jsonl.gz",
+        "rows": 83,
+        "sha256": "5bf4946b49051334c5c366c27f88e86467c2ae69ff08cd57ccb4c014cf1cdd68",
+        "bytes": 82174
+      }
+    },
+    "CD82": {
+      "actions": 111,
+      "recoveries": 0,
+      "operations": 111,
+      "channels": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 111,
+          "absent": 0,
+          "structured_qualification_pending": 111
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 111,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 111,
+          "absent": 0,
+          "structured_qualification_pending": 111
+        }
+      },
+      "total": {
+        "composed_qualified": 0,
+        "prewritten": 333,
+        "absent": 0
+      },
+      "allThreeQualified": 0,
+      "nativeIndex": {
+        "path": "by-game/CD82.jsonl.gz",
+        "rows": 111,
+        "sha256": "813e8cbb79b361b707b597f0670c1939ac3b8cfe6972feb12b4df75cd595fb48",
+        "bytes": 83867
+      }
+    },
+    "CGWL": {
+      "actions": 167,
+      "recoveries": 0,
+      "operations": 167,
+      "channels": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 167,
+          "absent": 0,
+          "structured_qualification_pending": 167
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 167,
+          "absent": 0,
+          "structured_qualification_pending": 3
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 167,
+          "absent": 0,
+          "structured_qualification_pending": 167
+        }
+      },
+      "total": {
+        "composed_qualified": 0,
+        "prewritten": 501,
+        "absent": 0
+      },
+      "allThreeQualified": 0,
+      "nativeIndex": {
+        "path": "by-game/CGWL.jsonl.gz",
+        "rows": 167,
+        "sha256": "4a36fc03d7defb6e8b6a7afae7cdfb605ab6b3b7eb18e370b26c8b99c8739a2a",
+        "bytes": 136748
+      }
+    },
+    "CLRS": {
+      "actions": 84,
+      "recoveries": 0,
+      "operations": 84,
+      "channels": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 84,
+          "absent": 0,
+          "structured_qualification_pending": 84
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 84,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 84,
+          "absent": 0,
+          "structured_qualification_pending": 84
+        }
+      },
+      "total": {
+        "composed_qualified": 0,
+        "prewritten": 252,
+        "absent": 0
+      },
+      "allThreeQualified": 0,
+      "nativeIndex": {
+        "path": "by-game/CLRS.jsonl.gz",
+        "rows": 84,
+        "sha256": "280148cf94bd2067c26f41ec5aa0a7959f9e97185eae1f2a5226c672f7425c96",
+        "bytes": 199183
+      }
+    },
+    "CN04": {
+      "actions": 240,
+      "recoveries": 0,
+      "operations": 240,
+      "channels": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 240,
+          "absent": 0,
+          "structured_qualification_pending": 240
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 240,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 240,
+          "absent": 0,
+          "structured_qualification_pending": 240
+        }
+      },
+      "total": {
+        "composed_qualified": 0,
+        "prewritten": 720,
+        "absent": 0
+      },
+      "allThreeQualified": 0,
+      "nativeIndex": {
+        "path": "by-game/CN04.jsonl.gz",
+        "rows": 240,
+        "sha256": "8b5a069969088bca128e486a4e8a494f17c538d04e348e79c3fbe6d04cead25e",
+        "bytes": 158316
+      }
+    },
+    "COLM": {
+      "actions": 103,
+      "recoveries": 0,
+      "operations": 103,
+      "channels": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 103,
+          "absent": 0,
+          "structured_qualification_pending": 103
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 103,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 103,
+          "absent": 0,
+          "structured_qualification_pending": 103
+        }
+      },
+      "total": {
+        "composed_qualified": 0,
+        "prewritten": 309,
+        "absent": 0
+      },
+      "allThreeQualified": 0,
+      "nativeIndex": {
+        "path": "by-game/COLM.jsonl.gz",
+        "rows": 103,
+        "sha256": "b82467b5a62da5d3102a84cdc4803a5a2a8fec756556118cd63acf983d16d746",
+        "bytes": 87742
+      }
+    },
+    "COMB": {
+      "actions": 90,
+      "recoveries": 0,
+      "operations": 90,
+      "channels": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 90,
+          "absent": 0,
+          "structured_qualification_pending": 90
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 90,
+          "absent": 0,
+          "structured_qualification_pending": 8
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 90,
+          "absent": 0,
+          "structured_qualification_pending": 90
+        }
+      },
+      "total": {
+        "composed_qualified": 0,
+        "prewritten": 270,
+        "absent": 0
+      },
+      "allThreeQualified": 0,
+      "nativeIndex": {
+        "path": "by-game/COMB.jsonl.gz",
+        "rows": 90,
+        "sha256": "8ec33b471d74de146ffc07dfd4841c699ad34ddcaebfb23b0594023ebef4dc39",
+        "bytes": 60104
+      }
+    },
+    "CONN": {
+      "actions": 66,
+      "recoveries": 0,
+      "operations": 66,
+      "channels": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 66,
+          "absent": 0,
+          "structured_qualification_pending": 66
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 66,
+          "absent": 0,
+          "structured_qualification_pending": 34
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 66,
+          "absent": 0,
+          "structured_qualification_pending": 66
+        }
+      },
+      "total": {
+        "composed_qualified": 0,
+        "prewritten": 198,
+        "absent": 0
+      },
+      "allThreeQualified": 0,
+      "nativeIndex": {
+        "path": "by-game/CONN.jsonl.gz",
+        "rows": 66,
+        "sha256": "13eb5190638fae98e715847728c1405e71853616c12ff393517c1cfd2ab72240",
+        "bytes": 63019
+      }
+    },
+    "CRAF": {
+      "actions": 106,
+      "recoveries": 0,
+      "operations": 106,
+      "channels": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 106,
+          "absent": 0,
+          "structured_qualification_pending": 106
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 106,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 106,
+          "absent": 0,
+          "structured_qualification_pending": 106
+        }
+      },
+      "total": {
+        "composed_qualified": 0,
+        "prewritten": 318,
+        "absent": 0
+      },
+      "allThreeQualified": 0,
+      "nativeIndex": {
+        "path": "by-game/CRAF.jsonl.gz",
+        "rows": 106,
+        "sha256": "3272728e324db7fdbe0a093ef6bc1c716b36df8c21c7312873ce9e71ee2d9a86",
+        "bytes": 87125
+      }
+    },
+    "CWSE": {
+      "actions": 195,
+      "recoveries": 0,
+      "operations": 195,
+      "channels": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 195,
+          "absent": 0,
+          "structured_qualification_pending": 195
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 195,
+          "absent": 0,
+          "structured_qualification_pending": 1
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 195,
+          "absent": 0,
+          "structured_qualification_pending": 195
+        }
+      },
+      "total": {
+        "composed_qualified": 0,
+        "prewritten": 585,
+        "absent": 0
+      },
+      "allThreeQualified": 0,
+      "nativeIndex": {
+        "path": "by-game/CWSE.jsonl.gz",
+        "rows": 195,
+        "sha256": "31d352b355595e2db252aa0ab2b0cdfac8daae880eb64b23b4fe4dd99a61e6e6",
+        "bytes": 162475
+      }
+    },
+    "DAME": {
+      "actions": 65,
+      "recoveries": 0,
+      "operations": 65,
+      "channels": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 65,
+          "absent": 0,
+          "structured_qualification_pending": 65
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 65,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 65,
+          "absent": 0,
+          "structured_qualification_pending": 65
+        }
+      },
+      "total": {
+        "composed_qualified": 0,
+        "prewritten": 195,
+        "absent": 0
+      },
+      "allThreeQualified": 0,
+      "nativeIndex": {
+        "path": "by-game/DAME.jsonl.gz",
+        "rows": 65,
+        "sha256": "f968bdc2b08a23ae6ba922365e8f3fc4ead703fb745993cc5b7d7ef01d357340",
+        "bytes": 50794
+      }
+    },
+    "DC22": {
+      "actions": 630,
+      "recoveries": 0,
+      "operations": 630,
+      "channels": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 630,
+          "absent": 0,
+          "structured_qualification_pending": 630
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 630,
+          "absent": 0,
+          "structured_qualification_pending": 12
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 630,
+          "absent": 0,
+          "structured_qualification_pending": 630
+        }
+      },
+      "total": {
+        "composed_qualified": 0,
+        "prewritten": 1890,
+        "absent": 0
+      },
+      "allThreeQualified": 0,
+      "nativeIndex": {
+        "path": "by-game/DC22.jsonl.gz",
+        "rows": 630,
+        "sha256": "d346a813b594769a5677b732a7062cd65e0ef70060843500d17883515121075b",
+        "bytes": 1106564
+      }
+    },
+    "DICO": {
+      "actions": 71,
+      "recoveries": 0,
+      "operations": 71,
+      "channels": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 71,
+          "absent": 0,
+          "structured_qualification_pending": 71
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 71,
+          "absent": 0,
+          "structured_qualification_pending": 71
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 71,
+          "absent": 0,
+          "structured_qualification_pending": 71
+        }
+      },
+      "total": {
+        "composed_qualified": 0,
+        "prewritten": 213,
+        "absent": 0
+      },
+      "allThreeQualified": 0,
+      "nativeIndex": {
+        "path": "by-game/DICO.jsonl.gz",
+        "rows": 71,
+        "sha256": "e5b418da044957276730b3cc483d006326f905e48ebc0143b6f783723f8312a0",
+        "bytes": 117649
+      }
+    },
+    "DNOI": {
+      "actions": 59,
+      "recoveries": 0,
+      "operations": 59,
+      "channels": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 59,
+          "absent": 0,
+          "structured_qualification_pending": 59
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 59,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 59,
+          "absent": 0,
+          "structured_qualification_pending": 59
+        }
+      },
+      "total": {
+        "composed_qualified": 0,
+        "prewritten": 177,
+        "absent": 0
+      },
+      "allThreeQualified": 0,
+      "nativeIndex": {
+        "path": "by-game/DNOI.jsonl.gz",
+        "rows": 59,
+        "sha256": "aee9793b7fea9d2185e14226bd35dcece9ac1268e2a3eb4b3b982100ef6dd51e",
+        "bytes": 55528
+      }
+    },
+    "ELAS": {
+      "actions": 268,
+      "recoveries": 0,
+      "operations": 268,
+      "channels": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 268,
+          "absent": 0,
+          "structured_qualification_pending": 268
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 268,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 268,
+          "absent": 0,
+          "structured_qualification_pending": 268
+        }
+      },
+      "total": {
+        "composed_qualified": 0,
+        "prewritten": 804,
+        "absent": 0
+      },
+      "allThreeQualified": 0,
+      "nativeIndex": {
+        "path": "by-game/ELAS.jsonl.gz",
+        "rows": 268,
+        "sha256": "a2cf284c62a8d54392ef19420ff3a652220cff89b9636bf49420d9cdb5545e76",
+        "bytes": 573338
+      }
+    },
+    "ESCT": {
+      "actions": 118,
+      "recoveries": 0,
+      "operations": 118,
+      "channels": {
+        "reason": {
+          "composed_qualified": 19,
+          "prewritten": 99,
+          "absent": 0,
+          "structured_qualification_pending": 99
+        },
+        "expectation": {
+          "composed_qualified": 96,
+          "prewritten": 22,
+          "absent": 0,
+          "structured_qualification_pending": 5
+        },
+        "result": {
+          "composed_qualified": 84,
+          "prewritten": 34,
+          "absent": 0,
+          "structured_qualification_pending": 34
+        }
+      },
+      "total": {
+        "composed_qualified": 199,
+        "prewritten": 155,
+        "absent": 0
+      },
+      "allThreeQualified": 13,
+      "nativeIndex": {
+        "path": "by-game/ESCT.jsonl.gz",
+        "rows": 118,
+        "sha256": "9e3a9e968fbace5c8d5521351c720195f878edf3f69aa8b67267cb2b1c6bad7a",
+        "bytes": 110562
+      }
+    },
+    "ETAG": {
+      "actions": 274,
+      "recoveries": 0,
+      "operations": 274,
+      "channels": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 274,
+          "absent": 0,
+          "structured_qualification_pending": 274
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 274,
+          "absent": 0,
+          "structured_qualification_pending": 2
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 274,
+          "absent": 0,
+          "structured_qualification_pending": 274
+        }
+      },
+      "total": {
+        "composed_qualified": 0,
+        "prewritten": 822,
+        "absent": 0
+      },
+      "allThreeQualified": 0,
+      "nativeIndex": {
+        "path": "by-game/ETAG.jsonl.gz",
+        "rows": 274,
+        "sha256": "714cd2b61f8ee920b66d22f566d8ca0a1da2b159d4a4e68bde06ed6b7788ffb5",
+        "bytes": 571951
+      }
+    },
+    "EVAS": {
+      "actions": 86,
+      "recoveries": 0,
+      "operations": 86,
+      "channels": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 86,
+          "absent": 0,
+          "structured_qualification_pending": 86
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 86,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 86,
+          "absent": 0,
+          "structured_qualification_pending": 86
+        }
+      },
+      "total": {
+        "composed_qualified": 0,
+        "prewritten": 258,
+        "absent": 0
+      },
+      "allThreeQualified": 0,
+      "nativeIndex": {
+        "path": "by-game/EVAS.jsonl.gz",
+        "rows": 86,
+        "sha256": "6891978213a56be29c8a3b41ef89603f63049ca70155b791c3f37486fe479df0",
+        "bytes": 1109426
+      }
+    },
+    "FITE": {
+      "actions": 64,
+      "recoveries": 0,
+      "operations": 64,
+      "channels": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 64,
+          "absent": 0,
+          "structured_qualification_pending": 64
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 64,
+          "absent": 0,
+          "structured_qualification_pending": 8
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 64,
+          "absent": 0,
+          "structured_qualification_pending": 64
+        }
+      },
+      "total": {
+        "composed_qualified": 0,
+        "prewritten": 192,
+        "absent": 0
+      },
+      "allThreeQualified": 0,
+      "nativeIndex": {
+        "path": "by-game/FITE.jsonl.gz",
+        "rows": 64,
+        "sha256": "584b6675f2bccbab3324b8a1cdcde93707bb4b61bc07a4ee48b082760158e299",
+        "bytes": 58471
+      }
+    },
+    "FOGW": {
+      "actions": 173,
+      "recoveries": 0,
+      "operations": 173,
+      "channels": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 173,
+          "absent": 0,
+          "structured_qualification_pending": 173
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 173,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 173,
+          "absent": 0,
+          "structured_qualification_pending": 173
+        }
+      },
+      "total": {
+        "composed_qualified": 0,
+        "prewritten": 519,
+        "absent": 0
+      },
+      "allThreeQualified": 0,
+      "nativeIndex": {
+        "path": "by-game/FOGW.jsonl.gz",
+        "rows": 173,
+        "sha256": "7554c8924cee30ec1dec4881787e9f8ebfb056cd988339427265b28cc68c0e1b",
+        "bytes": 105469
+      }
+    },
+    "FT09": {
+      "actions": 75,
+      "recoveries": 0,
+      "operations": 75,
+      "channels": {
+        "reason": {
+          "composed_qualified": 68,
+          "prewritten": 7,
+          "absent": 0,
+          "structured_qualification_pending": 7
+        },
+        "expectation": {
+          "composed_qualified": 75,
+          "prewritten": 0,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 75,
+          "prewritten": 0,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        }
+      },
+      "total": {
+        "composed_qualified": 218,
+        "prewritten": 7,
+        "absent": 0
+      },
+      "allThreeQualified": 68,
+      "nativeIndex": {
+        "path": "by-game/FT09.jsonl.gz",
+        "rows": 75,
+        "sha256": "3bd99049f8e1a20383374a4049cda5dc2c24cf732998e0932f47dac23dde2d06",
+        "bytes": 164668
+      }
+    },
+    "FUIT": {
+      "actions": 190,
+      "recoveries": 0,
+      "operations": 190,
+      "channels": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 190,
+          "absent": 0,
+          "structured_qualification_pending": 190
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 190,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 190,
+          "absent": 0,
+          "structured_qualification_pending": 190
+        }
+      },
+      "total": {
+        "composed_qualified": 0,
+        "prewritten": 570,
+        "absent": 0
+      },
+      "allThreeQualified": 0,
+      "nativeIndex": {
+        "path": "by-game/FUIT.jsonl.gz",
+        "rows": 190,
+        "sha256": "bad2cc7cffc34fa11ad10c8ce958ecd23b1d2c74e8a3e176ac46d7deb83cc5f3",
+        "bytes": 156909
+      }
+    },
+    "G50T": {
+      "actions": 301,
+      "recoveries": 0,
+      "operations": 301,
+      "channels": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 301,
+          "absent": 0,
+          "structured_qualification_pending": 301
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 301,
+          "absent": 0,
+          "structured_qualification_pending": 6
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 301,
+          "absent": 0,
+          "structured_qualification_pending": 301
+        }
+      },
+      "total": {
+        "composed_qualified": 0,
+        "prewritten": 903,
+        "absent": 0
+      },
+      "allThreeQualified": 0,
+      "nativeIndex": {
+        "path": "by-game/G50T.jsonl.gz",
+        "rows": 301,
+        "sha256": "720749d714a7b21b10f50ef99093cb93ebf38f4639cbcb460795cae56cafd945",
+        "bytes": 544203
+      }
+    },
+    "GABA": {
+      "actions": 447,
+      "recoveries": 0,
+      "operations": 447,
+      "channels": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 447,
+          "absent": 0,
+          "structured_qualification_pending": 447
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 447,
+          "absent": 0,
+          "structured_qualification_pending": 447
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 447,
+          "absent": 0,
+          "structured_qualification_pending": 447
+        }
+      },
+      "total": {
+        "composed_qualified": 0,
+        "prewritten": 1341,
+        "absent": 0
+      },
+      "allThreeQualified": 0,
+      "nativeIndex": {
+        "path": "by-game/GABA.jsonl.gz",
+        "rows": 447,
+        "sha256": "798930b00c6c675233d59eb72d8fc6e36f416455dd506d92dcfdf686a5923284",
+        "bytes": 391856
+      }
+    },
+    "GARE": {
+      "actions": 56,
+      "recoveries": 0,
+      "operations": 56,
+      "channels": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 56,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 56,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 56,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        }
+      },
+      "total": {
+        "composed_qualified": 0,
+        "prewritten": 168,
+        "absent": 0
+      },
+      "allThreeQualified": 0,
+      "nativeIndex": {
+        "path": "by-game/GARE.jsonl.gz",
+        "rows": 56,
+        "sha256": "1b27b2d11d97b85eaa0ffd71440f57408e027b3c5cdd4b4aac6884da2e1208ec",
+        "bytes": 25254
+      }
+    },
+    "GIGO": {
+      "actions": 70,
+      "recoveries": 0,
+      "operations": 70,
+      "channels": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 70,
+          "absent": 0,
+          "structured_qualification_pending": 70
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 70,
+          "absent": 0,
+          "structured_qualification_pending": 2
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 70,
+          "absent": 0,
+          "structured_qualification_pending": 70
+        }
+      },
+      "total": {
+        "composed_qualified": 0,
+        "prewritten": 210,
+        "absent": 0
+      },
+      "allThreeQualified": 0,
+      "nativeIndex": {
+        "path": "by-game/GIGO.jsonl.gz",
+        "rows": 70,
+        "sha256": "00ec63afa2cd45b2b4cc6326cd76e9a9b3b050e8b62f133fc26671a39b8f169a",
+        "bytes": 773169
+      }
+    },
+    "GLOB": {
+      "actions": 79,
+      "recoveries": 0,
+      "operations": 79,
+      "channels": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 79,
+          "absent": 0,
+          "structured_qualification_pending": 77
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 79,
+          "absent": 0,
+          "structured_qualification_pending": 63
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 79,
+          "absent": 0,
+          "structured_qualification_pending": 77
+        }
+      },
+      "total": {
+        "composed_qualified": 0,
+        "prewritten": 237,
+        "absent": 0
+      },
+      "allThreeQualified": 0,
+      "nativeIndex": {
+        "path": "by-game/GLOB.jsonl.gz",
+        "rows": 79,
+        "sha256": "f33e887bff63f597c0277e25aca93bce532046f0f7c61e0b87ecfd033db59a98",
+        "bytes": 79597
+      }
+    },
+    "GMAP": {
+      "actions": 69,
+      "recoveries": 0,
+      "operations": 69,
+      "channels": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 69,
+          "absent": 0,
+          "structured_qualification_pending": 69
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 69,
+          "absent": 0,
+          "structured_qualification_pending": 5
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 69,
+          "absent": 0,
+          "structured_qualification_pending": 69
+        }
+      },
+      "total": {
+        "composed_qualified": 0,
+        "prewritten": 207,
+        "absent": 0
+      },
+      "allThreeQualified": 0,
+      "nativeIndex": {
+        "path": "by-game/GMAP.jsonl.gz",
+        "rows": 69,
+        "sha256": "71e879e91bd2296a89e315d5c966f5f4fb19ec5f00f3e62e55c6a69d96bbf0d8",
+        "bytes": 72539
+      }
+    },
+    "GORI": {
+      "actions": 46,
+      "recoveries": 0,
+      "operations": 46,
+      "channels": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 46,
+          "absent": 0,
+          "structured_qualification_pending": 14
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 46,
+          "absent": 0,
+          "structured_qualification_pending": 14
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 46,
+          "absent": 0,
+          "structured_qualification_pending": 14
+        }
+      },
+      "total": {
+        "composed_qualified": 0,
+        "prewritten": 138,
+        "absent": 0
+      },
+      "allThreeQualified": 0,
+      "nativeIndex": {
+        "path": "by-game/GORI.jsonl.gz",
+        "rows": 46,
+        "sha256": "5f14a9dc303e96c11b5fc4e7a205652021bc68c19bbfb799e4f62a1d2a23afe3",
+        "bytes": 29823
+      }
+    },
+    "GRAV": {
+      "actions": 80,
+      "recoveries": 0,
+      "operations": 80,
+      "channels": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 80,
+          "absent": 0,
+          "structured_qualification_pending": 80
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 80,
+          "absent": 0,
+          "structured_qualification_pending": 39
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 80,
+          "absent": 0,
+          "structured_qualification_pending": 80
+        }
+      },
+      "total": {
+        "composed_qualified": 0,
+        "prewritten": 240,
+        "absent": 0
+      },
+      "allThreeQualified": 0,
+      "nativeIndex": {
+        "path": "by-game/GRAV.jsonl.gz",
+        "rows": 80,
+        "sha256": "09dd457d8db248082402e7c70054a101a5546e5ed845664931dd0aaf3d3785ea",
+        "bytes": 84227
+      }
+    },
+    "GRIL": {
+      "actions": 74,
+      "recoveries": 0,
+      "operations": 74,
+      "channels": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 74,
+          "absent": 0,
+          "structured_qualification_pending": 3
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 74,
+          "absent": 0,
+          "structured_qualification_pending": 3
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 74,
+          "absent": 0,
+          "structured_qualification_pending": 3
+        }
+      },
+      "total": {
+        "composed_qualified": 0,
+        "prewritten": 222,
+        "absent": 0
+      },
+      "allThreeQualified": 0,
+      "nativeIndex": {
+        "path": "by-game/GRIL.jsonl.gz",
+        "rows": 74,
+        "sha256": "d61b0e0aae706d73d1f0ca93c250309b235936531cb8f72fc4d85afaedf57ff5",
+        "bytes": 31196
+      }
+    },
+    "HANO": {
+      "actions": 60,
+      "recoveries": 0,
+      "operations": 60,
+      "channels": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 60,
+          "absent": 0,
+          "structured_qualification_pending": 60
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 60,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 60,
+          "absent": 0,
+          "structured_qualification_pending": 60
+        }
+      },
+      "total": {
+        "composed_qualified": 0,
+        "prewritten": 180,
+        "absent": 0
+      },
+      "allThreeQualified": 0,
+      "nativeIndex": {
+        "path": "by-game/HANO.jsonl.gz",
+        "rows": 60,
+        "sha256": "f4af89191be2b0c324f361aae552c9f04282796d06e293493f6abd9543542605",
+        "bytes": 40606
+      }
+    },
+    "HOLE": {
+      "actions": 78,
+      "recoveries": 0,
+      "operations": 78,
+      "channels": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 78,
+          "absent": 0,
+          "structured_qualification_pending": 78
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 78,
+          "absent": 0,
+          "structured_qualification_pending": 1
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 78,
+          "absent": 0,
+          "structured_qualification_pending": 78
+        }
+      },
+      "total": {
+        "composed_qualified": 0,
+        "prewritten": 234,
+        "absent": 0
+      },
+      "allThreeQualified": 0,
+      "nativeIndex": {
+        "path": "by-game/HOLE.jsonl.gz",
+        "rows": 78,
+        "sha256": "264868ddeec9a9bd124d0e38948dc3792839020f39fa2a437e2d0a751f399112",
+        "bytes": 51094
+      }
+    },
+    "HPDL": {
+      "actions": 54,
+      "recoveries": 0,
+      "operations": 54,
+      "channels": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 54,
+          "absent": 0,
+          "structured_qualification_pending": 54
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 54,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 54,
+          "absent": 0,
+          "structured_qualification_pending": 54
+        }
+      },
+      "total": {
+        "composed_qualified": 0,
+        "prewritten": 162,
+        "absent": 0
+      },
+      "allThreeQualified": 0,
+      "nativeIndex": {
+        "path": "by-game/HPDL.jsonl.gz",
+        "rows": 54,
+        "sha256": "97a91f592a9b91e3624e9a88cf37652f7dca0e1d4b5bcf40fbd50f6a090af228",
+        "bytes": 35321
+      }
+    },
+    "ISOS": {
+      "actions": 33,
+      "recoveries": 0,
+      "operations": 33,
+      "channels": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 33,
+          "absent": 0,
+          "structured_qualification_pending": 33
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 33,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 33,
+          "absent": 0,
+          "structured_qualification_pending": 33
+        }
+      },
+      "total": {
+        "composed_qualified": 0,
+        "prewritten": 99,
+        "absent": 0
+      },
+      "allThreeQualified": 0,
+      "nativeIndex": {
+        "path": "by-game/ISOS.jsonl.gz",
+        "rows": 33,
+        "sha256": "1ebb010f1f8802c6945969848e10ff17f0691ea8e4d65f4156878b3548c8d6f8",
+        "bytes": 28978
+      }
+    },
+    "KA59": {
+      "actions": 311,
+      "recoveries": 0,
+      "operations": 311,
+      "channels": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 311,
+          "absent": 0,
+          "structured_qualification_pending": 300
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 311,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 311,
+          "absent": 0,
+          "structured_qualification_pending": 300
+        }
+      },
+      "total": {
+        "composed_qualified": 0,
+        "prewritten": 933,
+        "absent": 0
+      },
+      "allThreeQualified": 0,
+      "nativeIndex": {
+        "path": "by-game/KA59.jsonl.gz",
+        "rows": 311,
+        "sha256": "4fc75fcbb9305e59154d832922b336c37303fa985ede697a9c4fa447731e16c2",
+        "bytes": 559019
+      }
+    },
+    "KATA": {
+      "actions": 144,
+      "recoveries": 0,
+      "operations": 144,
+      "channels": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 144,
+          "absent": 0,
+          "structured_qualification_pending": 144
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 144,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 144,
+          "absent": 0,
+          "structured_qualification_pending": 144
+        }
+      },
+      "total": {
+        "composed_qualified": 0,
+        "prewritten": 432,
+        "absent": 0
+      },
+      "allThreeQualified": 0,
+      "nativeIndex": {
+        "path": "by-game/KATA.jsonl.gz",
+        "rows": 144,
+        "sha256": "a2f5994eadd3fb9879f8e042c0dc614d445d0f09cbbca70dbc5d120add360c89",
+        "bytes": 92467
+      }
+    },
+    "KEYD": {
+      "actions": 153,
+      "recoveries": 0,
+      "operations": 153,
+      "channels": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 153,
+          "absent": 0,
+          "structured_qualification_pending": 153
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 153,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 153,
+          "absent": 0,
+          "structured_qualification_pending": 153
+        }
+      },
+      "total": {
+        "composed_qualified": 0,
+        "prewritten": 459,
+        "absent": 0
+      },
+      "allThreeQualified": 0,
+      "nativeIndex": {
+        "path": "by-game/KEYD.jsonl.gz",
+        "rows": 153,
+        "sha256": "8eef7cc947a62541d35e4171359fa06ecf97b7593fa1c53bf1adaf91f507070c",
+        "bytes": 103460
+      }
+    },
+    "KLOT": {
+      "actions": 100,
+      "recoveries": 0,
+      "operations": 100,
+      "channels": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 100,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 100,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 100,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        }
+      },
+      "total": {
+        "composed_qualified": 0,
+        "prewritten": 300,
+        "absent": 0
+      },
+      "allThreeQualified": 0,
+      "nativeIndex": {
+        "path": "by-game/KLOT.jsonl.gz",
+        "rows": 100,
+        "sha256": "11bd53ffdf094a22df8bc1e92b5dd01df75701603953b5167e1fcb3adefa1dc0",
+        "bytes": 39551
+      }
+    },
+    "LF52": {
+      "actions": 713,
+      "recoveries": 0,
+      "operations": 713,
+      "channels": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 713,
+          "absent": 0,
+          "structured_qualification_pending": 705
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 713,
+          "absent": 0,
+          "structured_qualification_pending": 4
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 713,
+          "absent": 0,
+          "structured_qualification_pending": 705
+        }
+      },
+      "total": {
+        "composed_qualified": 0,
+        "prewritten": 2139,
+        "absent": 0
+      },
+      "allThreeQualified": 0,
+      "nativeIndex": {
+        "path": "by-game/LF52.jsonl.gz",
+        "rows": 713,
+        "sha256": "1b3293be5ce6741be26150f2eb328ae9cf43541949223c67ba89660645276401",
+        "bytes": 623066
+      }
+    },
+    "LIFE": {
+      "actions": 139,
+      "recoveries": 0,
+      "operations": 139,
+      "channels": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 139,
+          "absent": 0,
+          "structured_qualification_pending": 139
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 139,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 139,
+          "absent": 0,
+          "structured_qualification_pending": 139
+        }
+      },
+      "total": {
+        "composed_qualified": 0,
+        "prewritten": 417,
+        "absent": 0
+      },
+      "allThreeQualified": 0,
+      "nativeIndex": {
+        "path": "by-game/LIFE.jsonl.gz",
+        "rows": 139,
+        "sha256": "ef715fe0f231c2cf466869675269867ad1d2d5bfcfafbd4d7fa5d7ef50c45708",
+        "bytes": 113646
+      }
+    },
+    "LKEY": {
+      "actions": 119,
+      "recoveries": 0,
+      "operations": 119,
+      "channels": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 119,
+          "absent": 0,
+          "structured_qualification_pending": 119
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 119,
+          "absent": 0,
+          "structured_qualification_pending": 3
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 119,
+          "absent": 0,
+          "structured_qualification_pending": 119
+        }
+      },
+      "total": {
+        "composed_qualified": 0,
+        "prewritten": 357,
+        "absent": 0
+      },
+      "allThreeQualified": 0,
+      "nativeIndex": {
+        "path": "by-game/LKEY.jsonl.gz",
+        "rows": 119,
+        "sha256": "e35991afe3130ca36808ab90c6af11ad11d1948f644d7130bcfa887cb759c1e6",
+        "bytes": 106094
+      }
+    },
+    "LOGI": {
+      "actions": 30,
+      "recoveries": 0,
+      "operations": 30,
+      "channels": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 30,
+          "absent": 0,
+          "structured_qualification_pending": 30
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 30,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 30,
+          "absent": 0,
+          "structured_qualification_pending": 30
+        }
+      },
+      "total": {
+        "composed_qualified": 0,
+        "prewritten": 90,
+        "absent": 0
+      },
+      "allThreeQualified": 0,
+      "nativeIndex": {
+        "path": "by-game/LOGI.jsonl.gz",
+        "rows": 30,
+        "sha256": "d5249aab7678e8e2516b614e786202db84eff007965727fea137cfc68c1f9820",
+        "bytes": 23913
+      }
+    },
+    "LP85": {
+      "actions": 189,
+      "recoveries": 0,
+      "operations": 189,
+      "channels": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 189,
+          "absent": 0,
+          "structured_qualification_pending": 189
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 189,
+          "absent": 0,
+          "structured_qualification_pending": 70
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 189,
+          "absent": 0,
+          "structured_qualification_pending": 189
+        }
+      },
+      "total": {
+        "composed_qualified": 0,
+        "prewritten": 567,
+        "absent": 0
+      },
+      "allThreeQualified": 0,
+      "nativeIndex": {
+        "path": "by-game/LP85.jsonl.gz",
+        "rows": 189,
+        "sha256": "dfb450e6ca667b96047f6d4c4d370ebf38421bbdb33d7f5ea3e8fe2e97805788",
+        "bytes": 152752
+      }
+    },
+    "LS19": {
+      "actions": 332,
+      "recoveries": 0,
+      "operations": 332,
+      "channels": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 332,
+          "absent": 0,
+          "structured_qualification_pending": 332
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 332,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 332,
+          "absent": 0,
+          "structured_qualification_pending": 332
+        }
+      },
+      "total": {
+        "composed_qualified": 0,
+        "prewritten": 996,
+        "absent": 0
+      },
+      "allThreeQualified": 0,
+      "nativeIndex": {
+        "path": "by-game/LS19.jsonl.gz",
+        "rows": 332,
+        "sha256": "34a4c0c0dd03463a36846d6e0e30e205d9d94350121e9e5928f6d004cbde65cd",
+        "bytes": 338672
+      }
+    },
+    "LS20": {
+      "actions": 393,
+      "recoveries": 0,
+      "operations": 393,
+      "channels": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 393,
+          "absent": 0,
+          "structured_qualification_pending": 393
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 393,
+          "absent": 0,
+          "structured_qualification_pending": 1
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 393,
+          "absent": 0,
+          "structured_qualification_pending": 393
+        }
+      },
+      "total": {
+        "composed_qualified": 0,
+        "prewritten": 1179,
+        "absent": 0
+      },
+      "allThreeQualified": 0,
+      "nativeIndex": {
+        "path": "by-game/LS20.jsonl.gz",
+        "rows": 393,
+        "sha256": "cb43dab3732112eac2abfeb514ed9f2e79a7169c1ce231f059c35c7464d57166",
+        "bytes": 1619090
+      }
+    },
+    "M0R0": {
+      "actions": 210,
+      "recoveries": 0,
+      "operations": 210,
+      "channels": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 210,
+          "absent": 0,
+          "structured_qualification_pending": 210
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 210,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 210,
+          "absent": 0,
+          "structured_qualification_pending": 210
+        }
+      },
+      "total": {
+        "composed_qualified": 0,
+        "prewritten": 630,
+        "absent": 0
+      },
+      "allThreeQualified": 0,
+      "nativeIndex": {
+        "path": "by-game/M0R0.jsonl.gz",
+        "rows": 210,
+        "sha256": "627870eb2212ca4a4307b8aa5b389dd884e3f9b2895380e957596378a9ea8ad4",
+        "bytes": 261467
+      }
+    },
+    "MEMO": {
+      "actions": 60,
+      "recoveries": 0,
+      "operations": 60,
+      "channels": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 60,
+          "absent": 0,
+          "structured_qualification_pending": 60
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 60,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 60,
+          "absent": 0,
+          "structured_qualification_pending": 60
+        }
+      },
+      "total": {
+        "composed_qualified": 0,
+        "prewritten": 180,
+        "absent": 0
+      },
+      "allThreeQualified": 0,
+      "nativeIndex": {
+        "path": "by-game/MEMO.jsonl.gz",
+        "rows": 60,
+        "sha256": "4b4d856418703d81684922f280b5e70f5c628324c12f8a86c7ed5f830a55e806",
+        "bytes": 37444
+      }
+    },
+    "MIND": {
+      "actions": 93,
+      "recoveries": 0,
+      "operations": 93,
+      "channels": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 93,
+          "absent": 0,
+          "structured_qualification_pending": 93
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 93,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 93,
+          "absent": 0,
+          "structured_qualification_pending": 93
+        }
+      },
+      "total": {
+        "composed_qualified": 0,
+        "prewritten": 279,
+        "absent": 0
+      },
+      "allThreeQualified": 0,
+      "nativeIndex": {
+        "path": "by-game/MIND.jsonl.gz",
+        "rows": 93,
+        "sha256": "0e6446e846453d7f96001d9b73812a795df9b23b6050c5d67d1f4a0042014462",
+        "bytes": 63415
+      }
+    },
+    "MOTO": {
+      "actions": 57,
+      "recoveries": 0,
+      "operations": 57,
+      "channels": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 57,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 57,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 57,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        }
+      },
+      "total": {
+        "composed_qualified": 0,
+        "prewritten": 171,
+        "absent": 0
+      },
+      "allThreeQualified": 0,
+      "nativeIndex": {
+        "path": "by-game/MOTO.jsonl.gz",
+        "rows": 57,
+        "sha256": "24ca3939e08cea0098fe58bb8c6ac3e54493eede82502e65501b8933d5aacca7",
+        "bytes": 23216
+      }
+    },
+    "ONDE": {
+      "actions": 44,
+      "recoveries": 0,
+      "operations": 44,
+      "channels": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 44,
+          "absent": 0,
+          "structured_qualification_pending": 44
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 44,
+          "absent": 0,
+          "structured_qualification_pending": 23
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 44,
+          "absent": 0,
+          "structured_qualification_pending": 44
+        }
+      },
+      "total": {
+        "composed_qualified": 0,
+        "prewritten": 132,
+        "absent": 0
+      },
+      "allThreeQualified": 0,
+      "nativeIndex": {
+        "path": "by-game/ONDE.jsonl.gz",
+        "rows": 44,
+        "sha256": "c705faf8a170926c4feec07ca8e77e2c4ffe9ae5f5575e8c5298e4fad45ad8a2",
+        "bytes": 47107
+      }
+    },
+    "PIPE": {
+      "actions": 84,
+      "recoveries": 0,
+      "operations": 84,
+      "channels": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 84,
+          "absent": 0,
+          "structured_qualification_pending": 83
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 84,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 84,
+          "absent": 0,
+          "structured_qualification_pending": 83
+        }
+      },
+      "total": {
+        "composed_qualified": 0,
+        "prewritten": 252,
+        "absent": 0
+      },
+      "allThreeQualified": 0,
+      "nativeIndex": {
+        "path": "by-game/PIPE.jsonl.gz",
+        "rows": 84,
+        "sha256": "c55b074ad688df3613863eadd9307bd0037e6135a8bad03b97a98035e528b148",
+        "bytes": 59545
+      }
+    },
+    "POLA": {
+      "actions": 40,
+      "recoveries": 0,
+      "operations": 40,
+      "channels": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 40,
+          "absent": 0,
+          "structured_qualification_pending": 40
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 40,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 40,
+          "absent": 0,
+          "structured_qualification_pending": 40
+        }
+      },
+      "total": {
+        "composed_qualified": 0,
+        "prewritten": 120,
+        "absent": 0
+      },
+      "allThreeQualified": 0,
+      "nativeIndex": {
+        "path": "by-game/POLA.jsonl.gz",
+        "rows": 40,
+        "sha256": "ab998d35c64da66cdfd02bee8a11ae044116f819235bf349373358499c2d181a",
+        "bytes": 32739
+      }
+    },
+    "PORT": {
+      "actions": 116,
+      "recoveries": 0,
+      "operations": 116,
+      "channels": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 116,
+          "absent": 0,
+          "structured_qualification_pending": 116
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 116,
+          "absent": 0,
+          "structured_qualification_pending": 6
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 116,
+          "absent": 0,
+          "structured_qualification_pending": 116
+        }
+      },
+      "total": {
+        "composed_qualified": 0,
+        "prewritten": 348,
+        "absent": 0
+      },
+      "allThreeQualified": 0,
+      "nativeIndex": {
+        "path": "by-game/PORT.jsonl.gz",
+        "rows": 116,
+        "sha256": "5c2e8b63e564df85677abea89d8eca1d60343295782aefcbff4acf1096b123ad",
+        "bytes": 103072
+      }
+    },
+    "PRTL": {
+      "actions": 108,
+      "recoveries": 0,
+      "operations": 108,
+      "channels": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 108,
+          "absent": 0,
+          "structured_qualification_pending": 8
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 108,
+          "absent": 0,
+          "structured_qualification_pending": 8
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 108,
+          "absent": 0,
+          "structured_qualification_pending": 8
+        }
+      },
+      "total": {
+        "composed_qualified": 0,
+        "prewritten": 324,
+        "absent": 0
+      },
+      "allThreeQualified": 0,
+      "nativeIndex": {
+        "path": "by-game/PRTL.jsonl.gz",
+        "rows": 108,
+        "sha256": "0c711bacedd759f52be515a42f55377426ffa3cb612d53075167fb6c1def961f",
+        "bytes": 58892
+      }
+    },
+    "R11L": {
+      "actions": 97,
+      "recoveries": 0,
+      "operations": 97,
+      "channels": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 97,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 97,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 97,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        }
+      },
+      "total": {
+        "composed_qualified": 0,
+        "prewritten": 291,
+        "absent": 0
+      },
+      "allThreeQualified": 0,
+      "nativeIndex": {
+        "path": "by-game/R11L.jsonl.gz",
+        "rows": 97,
+        "sha256": "15f097ebcd18f40ad33da2d892585d599f44d5724328d661443e794c82717a3b",
+        "bytes": 37142
+      }
+    },
+    "RE86": {
+      "actions": 561,
+      "recoveries": 0,
+      "operations": 561,
+      "channels": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 561,
+          "absent": 0,
+          "structured_qualification_pending": 561
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 561,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 561,
+          "absent": 0,
+          "structured_qualification_pending": 561
+        }
+      },
+      "total": {
+        "composed_qualified": 0,
+        "prewritten": 1683,
+        "absent": 0
+      },
+      "allThreeQualified": 0,
+      "nativeIndex": {
+        "path": "by-game/RE86.jsonl.gz",
+        "rows": 561,
+        "sha256": "7db36969e7736c9d76e22c427f1a5813c1a3a8ad6c65e4982f448cf2edb4fbf1",
+        "bytes": 356651
+      }
+    },
+    "RECR": {
+      "actions": 134,
+      "recoveries": 0,
+      "operations": 134,
+      "channels": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 134,
+          "absent": 0,
+          "structured_qualification_pending": 134
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 134,
+          "absent": 0,
+          "structured_qualification_pending": 95
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 134,
+          "absent": 0,
+          "structured_qualification_pending": 134
+        }
+      },
+      "total": {
+        "composed_qualified": 0,
+        "prewritten": 402,
+        "absent": 0
+      },
+      "allThreeQualified": 0,
+      "nativeIndex": {
+        "path": "by-game/RECR.jsonl.gz",
+        "rows": 134,
+        "sha256": "798e55c1d443c9e7b2394a09e810acae041f572e1719dda434bd5a18d6d71743",
+        "bytes": 181240
+      }
+    },
+    "REGN": {
+      "actions": 132,
+      "recoveries": 0,
+      "operations": 132,
+      "channels": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 132,
+          "absent": 0,
+          "structured_qualification_pending": 130
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 132,
+          "absent": 0,
+          "structured_qualification_pending": 68
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 132,
+          "absent": 0,
+          "structured_qualification_pending": 130
+        }
+      },
+      "total": {
+        "composed_qualified": 0,
+        "prewritten": 396,
+        "absent": 0
+      },
+      "allThreeQualified": 0,
+      "nativeIndex": {
+        "path": "by-game/REGN.jsonl.gz",
+        "rows": 132,
+        "sha256": "27472fec4c1207f2eb27fcbc86128dfcc83729dcba5e30074fb5b17653147f76",
+        "bytes": 142889
+      }
+    },
+    "REWI": {
+      "actions": 31,
+      "recoveries": 0,
+      "operations": 31,
+      "channels": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 31,
+          "absent": 0,
+          "structured_qualification_pending": 31
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 31,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 31,
+          "absent": 0,
+          "structured_qualification_pending": 31
+        }
+      },
+      "total": {
+        "composed_qualified": 0,
+        "prewritten": 93,
+        "absent": 0
+      },
+      "allThreeQualified": 0,
+      "nativeIndex": {
+        "path": "by-game/REWI.jsonl.gz",
+        "rows": 31,
+        "sha256": "99f3876707ca89d4780bd9cf645856bb67dc0f0a06f7a6fc2a6237f9d1350475",
+        "bytes": 25774
+      }
+    },
+    "RSWP": {
+      "actions": 110,
+      "recoveries": 0,
+      "operations": 110,
+      "channels": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 110,
+          "absent": 0,
+          "structured_qualification_pending": 110
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 110,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 110,
+          "absent": 0,
+          "structured_qualification_pending": 110
+        }
+      },
+      "total": {
+        "composed_qualified": 0,
+        "prewritten": 330,
+        "absent": 0
+      },
+      "allThreeQualified": 0,
+      "nativeIndex": {
+        "path": "by-game/RSWP.jsonl.gz",
+        "rows": 110,
+        "sha256": "75c6c2748a34c7adb44fdd526ef6efd9c8241b15b236462a1ad57f430fdcb04e",
+        "bytes": 81147
+      }
+    },
+    "S5I5": {
+      "actions": 252,
+      "recoveries": 0,
+      "operations": 252,
+      "channels": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 252,
+          "absent": 0,
+          "structured_qualification_pending": 252
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 252,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 252,
+          "absent": 0,
+          "structured_qualification_pending": 252
+        }
+      },
+      "total": {
+        "composed_qualified": 0,
+        "prewritten": 756,
+        "absent": 0
+      },
+      "allThreeQualified": 0,
+      "nativeIndex": {
+        "path": "by-game/S5I5.jsonl.gz",
+        "rows": 252,
+        "sha256": "25ff31deb577fc3a3dd59c7b70bda002d02437476cb6081c78c04064d7eeaf99",
+        "bytes": 491635
+      }
+    },
+    "SB26": {
+      "actions": 124,
+      "recoveries": 0,
+      "operations": 124,
+      "channels": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 124,
+          "absent": 0,
+          "structured_qualification_pending": 124
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 124,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 124,
+          "absent": 0,
+          "structured_qualification_pending": 124
+        }
+      },
+      "total": {
+        "composed_qualified": 0,
+        "prewritten": 372,
+        "absent": 0
+      },
+      "allThreeQualified": 0,
+      "nativeIndex": {
+        "path": "by-game/SB26.jsonl.gz",
+        "rows": 124,
+        "sha256": "b9a1b4b1ef13e00d6855673aaa89d60f7804a67cf8851054d5c08876d4ca8ffc",
+        "bytes": 76067
+      }
+    },
+    "SC25": {
+      "actions": 153,
+      "recoveries": 0,
+      "operations": 153,
+      "channels": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 153,
+          "absent": 0,
+          "structured_qualification_pending": 153
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 153,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 153,
+          "absent": 0,
+          "structured_qualification_pending": 153
+        }
+      },
+      "total": {
+        "composed_qualified": 0,
+        "prewritten": 459,
+        "absent": 0
+      },
+      "allThreeQualified": 0,
+      "nativeIndex": {
+        "path": "by-game/SC25.jsonl.gz",
+        "rows": 153,
+        "sha256": "fd38d33d4fface7df32642dadaba0ef731a18f4fa473127b6f03fe405fe6f614",
+        "bytes": 131239
+      }
+    },
+    "SELE": {
+      "actions": 117,
+      "recoveries": 0,
+      "operations": 117,
+      "channels": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 117,
+          "absent": 0,
+          "structured_qualification_pending": 117
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 117,
+          "absent": 0,
+          "structured_qualification_pending": 22
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 117,
+          "absent": 0,
+          "structured_qualification_pending": 117
+        }
+      },
+      "total": {
+        "composed_qualified": 0,
+        "prewritten": 351,
+        "absent": 0
+      },
+      "allThreeQualified": 0,
+      "nativeIndex": {
+        "path": "by-game/SELE.jsonl.gz",
+        "rows": 117,
+        "sha256": "ec0ffdba2795376dc422ec20029021935ab954167f2a8c1c781e98575c9751f8",
+        "bytes": 125625
+      }
+    },
+    "SEQN": {
+      "actions": 46,
+      "recoveries": 0,
+      "operations": 46,
+      "channels": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 46,
+          "absent": 0,
+          "structured_qualification_pending": 46
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 46,
+          "absent": 0,
+          "structured_qualification_pending": 4
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 46,
+          "absent": 0,
+          "structured_qualification_pending": 46
+        }
+      },
+      "total": {
+        "composed_qualified": 0,
+        "prewritten": 138,
+        "absent": 0
+      },
+      "allThreeQualified": 0,
+      "nativeIndex": {
+        "path": "by-game/SEQN.jsonl.gz",
+        "rows": 46,
+        "sha256": "be6e5c97e76642eceb6b66354f1d8b8f5c26712c235915dd200f209c90dbb4b7",
+        "bytes": 32368
+      }
+    },
+    "SERI": {
+      "actions": 54,
+      "recoveries": 0,
+      "operations": 54,
+      "channels": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 54,
+          "absent": 0,
+          "structured_qualification_pending": 54
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 54,
+          "absent": 0,
+          "structured_qualification_pending": 33
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 54,
+          "absent": 0,
+          "structured_qualification_pending": 54
+        }
+      },
+      "total": {
+        "composed_qualified": 0,
+        "prewritten": 162,
+        "absent": 0
+      },
+      "allThreeQualified": 0,
+      "nativeIndex": {
+        "path": "by-game/SERI.jsonl.gz",
+        "rows": 54,
+        "sha256": "55121743ec12615c327827a41d67d11ede4c7cdcf61d8f5f79304938d46f51c1",
+        "bytes": 47435
+      }
+    },
+    "SIGN": {
+      "actions": 271,
+      "recoveries": 0,
+      "operations": 271,
+      "channels": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 271,
+          "absent": 0,
+          "structured_qualification_pending": 271
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 271,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 271,
+          "absent": 0,
+          "structured_qualification_pending": 271
+        }
+      },
+      "total": {
+        "composed_qualified": 0,
+        "prewritten": 813,
+        "absent": 0
+      },
+      "allThreeQualified": 0,
+      "nativeIndex": {
+        "path": "by-game/SIGN.jsonl.gz",
+        "rows": 271,
+        "sha256": "948a4c5bfc6d29be1ce088b92f37bb242096b31568d83b8358862a676a1434d3",
+        "bytes": 176021
+      }
+    },
+    "SK48": {
+      "actions": 348,
+      "recoveries": 0,
+      "operations": 348,
+      "channels": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 348,
+          "absent": 0,
+          "structured_qualification_pending": 348
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 348,
+          "absent": 0,
+          "structured_qualification_pending": 1
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 348,
+          "absent": 0,
+          "structured_qualification_pending": 348
+        }
+      },
+      "total": {
+        "composed_qualified": 0,
+        "prewritten": 1044,
+        "absent": 0
+      },
+      "allThreeQualified": 0,
+      "nativeIndex": {
+        "path": "by-game/SK48.jsonl.gz",
+        "rows": 348,
+        "sha256": "d1711fee693c24fb383f66c4dd6ca7f55d23507193595af0493af6fa6c81d1ab",
+        "bytes": 266279
+      }
+    },
+    "SKBN": {
+      "actions": 109,
+      "recoveries": 0,
+      "operations": 109,
+      "channels": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 109,
+          "absent": 0,
+          "structured_qualification_pending": 109
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 109,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 109,
+          "absent": 0,
+          "structured_qualification_pending": 109
+        }
+      },
+      "total": {
+        "composed_qualified": 0,
+        "prewritten": 327,
+        "absent": 0
+      },
+      "allThreeQualified": 0,
+      "nativeIndex": {
+        "path": "by-game/SKBN.jsonl.gz",
+        "rows": 109,
+        "sha256": "2039313aeb86ec11eca8c97553d9f89f5080abf1928f44fa683bb4a9293c2fad",
+        "bytes": 73655
+      }
+    },
+    "SMLP": {
+      "actions": 59,
+      "recoveries": 0,
+      "operations": 59,
+      "channels": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 59,
+          "absent": 0,
+          "structured_qualification_pending": 59
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 59,
+          "absent": 0,
+          "structured_qualification_pending": 28
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 59,
+          "absent": 0,
+          "structured_qualification_pending": 59
+        }
+      },
+      "total": {
+        "composed_qualified": 0,
+        "prewritten": 177,
+        "absent": 0
+      },
+      "allThreeQualified": 0,
+      "nativeIndex": {
+        "path": "by-game/SMLP.jsonl.gz",
+        "rows": 59,
+        "sha256": "fd41dc9055911f9796e0733bc42c30630798474d2d95cf1b3725f70e89f6ef2e",
+        "bytes": 51015
+      }
+    },
+    "SNAR": {
+      "actions": 163,
+      "recoveries": 0,
+      "operations": 163,
+      "channels": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 163,
+          "absent": 0,
+          "structured_qualification_pending": 163
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 163,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 163,
+          "absent": 0,
+          "structured_qualification_pending": 163
+        }
+      },
+      "total": {
+        "composed_qualified": 0,
+        "prewritten": 489,
+        "absent": 0
+      },
+      "allThreeQualified": 0,
+      "nativeIndex": {
+        "path": "by-game/SNAR.jsonl.gz",
+        "rows": 163,
+        "sha256": "c40e3e311fd272eaeb76ddf7eca280c8924781c524336e06d2e80d64c90b99cc",
+        "bytes": 120338
+      }
+    },
+    "SP80": {
+      "actions": 110,
+      "recoveries": 0,
+      "operations": 110,
+      "channels": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 110,
+          "absent": 0,
+          "structured_qualification_pending": 110
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 110,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 110,
+          "absent": 0,
+          "structured_qualification_pending": 110
+        }
+      },
+      "total": {
+        "composed_qualified": 0,
+        "prewritten": 330,
+        "absent": 0
+      },
+      "allThreeQualified": 0,
+      "nativeIndex": {
+        "path": "by-game/SP80.jsonl.gz",
+        "rows": 110,
+        "sha256": "46d8ea8799d780fd9ea60be048c4c2fd1aaddad361f0c3dd8c5e7eeecfa06eee",
+        "bytes": 80576
+      }
+    },
+    "SPOR": {
+      "actions": 121,
+      "recoveries": 0,
+      "operations": 121,
+      "channels": {
+        "reason": {
+          "composed_qualified": 26,
+          "prewritten": 95,
+          "absent": 0,
+          "structured_qualification_pending": 95
+        },
+        "expectation": {
+          "composed_qualified": 100,
+          "prewritten": 21,
+          "absent": 0,
+          "structured_qualification_pending": 21
+        },
+        "result": {
+          "composed_qualified": 103,
+          "prewritten": 18,
+          "absent": 0,
+          "structured_qualification_pending": 18
+        }
+      },
+      "total": {
+        "composed_qualified": 229,
+        "prewritten": 134,
+        "absent": 0
+      },
+      "allThreeQualified": 14,
+      "nativeIndex": {
+        "path": "by-game/SPOR.jsonl.gz",
+        "rows": 121,
+        "sha256": "890caca97ba7710ab45a2fd788f1919a7545e9ff79a0ec0a06d7fb8da3ce3357",
+        "bytes": 238968
+      }
+    },
+    "SS01": {
+      "actions": 444,
+      "recoveries": 1,
+      "operations": 445,
+      "channels": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 445,
+          "absent": 0,
+          "structured_qualification_pending": 445
+        },
+        "expectation": {
+          "composed_qualified": 1,
+          "prewritten": 444,
+          "absent": 0,
+          "structured_qualification_pending": 15
+        },
+        "result": {
+          "composed_qualified": 1,
+          "prewritten": 444,
+          "absent": 0,
+          "structured_qualification_pending": 444
+        }
+      },
+      "total": {
+        "composed_qualified": 2,
+        "prewritten": 1333,
+        "absent": 0
+      },
+      "allThreeQualified": 0,
+      "nativeIndex": {
+        "path": "by-game/SS01.jsonl.gz",
+        "rows": 445,
+        "sha256": "e1a26fcec09849e455e15927d4ccd2755e25a7e65ffb1d81809a8e3afd7d655b",
+        "bytes": 423157
+      }
+    },
+    "SS02": {
+      "actions": 546,
+      "recoveries": 0,
+      "operations": 546,
+      "channels": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 546,
+          "absent": 0,
+          "structured_qualification_pending": 546
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 546,
+          "absent": 0,
+          "structured_qualification_pending": 5
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 546,
+          "absent": 0,
+          "structured_qualification_pending": 546
+        }
+      },
+      "total": {
+        "composed_qualified": 0,
+        "prewritten": 1638,
+        "absent": 0
+      },
+      "allThreeQualified": 0,
+      "nativeIndex": {
+        "path": "by-game/SS02.jsonl.gz",
+        "rows": 546,
+        "sha256": "0eef8a34796f53bbb97dc5a1952a3acd3fe67fb0c60f6e952a5391f5f87fbb31",
+        "bytes": 401966
+      }
+    },
+    "SS03": {
+      "actions": 491,
+      "recoveries": 0,
+      "operations": 491,
+      "channels": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 491,
+          "absent": 0,
+          "structured_qualification_pending": 491
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 491,
+          "absent": 0,
+          "structured_qualification_pending": 5
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 491,
+          "absent": 0,
+          "structured_qualification_pending": 491
+        }
+      },
+      "total": {
+        "composed_qualified": 0,
+        "prewritten": 1473,
+        "absent": 0
+      },
+      "allThreeQualified": 0,
+      "nativeIndex": {
+        "path": "by-game/SS03.jsonl.gz",
+        "rows": 491,
+        "sha256": "1357efdb036d83729a2b337429569f149552f46d2b6af9b8e90568db7c3b5403",
+        "bytes": 362613
+      }
+    },
+    "SS04": {
+      "actions": 443,
+      "recoveries": 1,
+      "operations": 444,
+      "channels": {
+        "reason": {
+          "composed_qualified": 1,
+          "prewritten": 443,
+          "absent": 0,
+          "structured_qualification_pending": 443
+        },
+        "expectation": {
+          "composed_qualified": 1,
+          "prewritten": 443,
+          "absent": 0,
+          "structured_qualification_pending": 17
+        },
+        "result": {
+          "composed_qualified": 1,
+          "prewritten": 443,
+          "absent": 0,
+          "structured_qualification_pending": 443
+        }
+      },
+      "total": {
+        "composed_qualified": 3,
+        "prewritten": 1329,
+        "absent": 0
+      },
+      "allThreeQualified": 1,
+      "nativeIndex": {
+        "path": "by-game/SS04.jsonl.gz",
+        "rows": 444,
+        "sha256": "0d33a06c4ee66666be540e20cb5444f05359758d229c91bc385054c2059ed80f",
+        "bytes": 302130
+      }
+    },
+    "SS05": {
+      "actions": 393,
+      "recoveries": 0,
+      "operations": 393,
+      "channels": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 393,
+          "absent": 0,
+          "structured_qualification_pending": 393
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 393,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 393,
+          "absent": 0,
+          "structured_qualification_pending": 393
+        }
+      },
+      "total": {
+        "composed_qualified": 0,
+        "prewritten": 1179,
+        "absent": 0
+      },
+      "allThreeQualified": 0,
+      "nativeIndex": {
+        "path": "by-game/SS05.jsonl.gz",
+        "rows": 393,
+        "sha256": "3efdb894ce7261ea51f2f6ff4578fbd34512026d65716274d8f16b92c9564469",
+        "bytes": 252882
+      }
+    },
+    "SS06": {
+      "actions": 405,
+      "recoveries": 0,
+      "operations": 405,
+      "channels": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 405,
+          "absent": 0,
+          "structured_qualification_pending": 405
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 405,
+          "absent": 0,
+          "structured_qualification_pending": 202
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 405,
+          "absent": 0,
+          "structured_qualification_pending": 386
+        }
+      },
+      "total": {
+        "composed_qualified": 0,
+        "prewritten": 1215,
+        "absent": 0
+      },
+      "allThreeQualified": 0,
+      "nativeIndex": {
+        "path": "by-game/SS06.jsonl.gz",
+        "rows": 405,
+        "sha256": "6c2dfc95cb3ea6e1f4d4416ec63ff7ad6f15a1a8a0f62bc34e066935f0e82c6e",
+        "bytes": 490555
+      }
+    },
+    "SS07": {
+      "actions": 549,
+      "recoveries": 0,
+      "operations": 549,
+      "channels": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 549,
+          "absent": 0,
+          "structured_qualification_pending": 549
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 549,
+          "absent": 0,
+          "structured_qualification_pending": 395
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 549,
+          "absent": 0,
+          "structured_qualification_pending": 518
+        }
+      },
+      "total": {
+        "composed_qualified": 0,
+        "prewritten": 1647,
+        "absent": 0
+      },
+      "allThreeQualified": 0,
+      "nativeIndex": {
+        "path": "by-game/SS07.jsonl.gz",
+        "rows": 549,
+        "sha256": "849e4db132beeecb2c76ca0f966b35aff9c923e35716bdff166103b300b4f97b",
+        "bytes": 566556
+      }
+    },
+    "SS08": {
+      "actions": 463,
+      "recoveries": 1,
+      "operations": 464,
+      "channels": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 464,
+          "absent": 0,
+          "structured_qualification_pending": 464
+        },
+        "expectation": {
+          "composed_qualified": 1,
+          "prewritten": 463,
+          "absent": 0,
+          "structured_qualification_pending": 221
+        },
+        "result": {
+          "composed_qualified": 1,
+          "prewritten": 463,
+          "absent": 0,
+          "structured_qualification_pending": 427
+        }
+      },
+      "total": {
+        "composed_qualified": 2,
+        "prewritten": 1390,
+        "absent": 0
+      },
+      "allThreeQualified": 0,
+      "nativeIndex": {
+        "path": "by-game/SS08.jsonl.gz",
+        "rows": 464,
+        "sha256": "01ad9e00172f0427362726783a42cf83b66952c51159ea008d080c12c28c92a3",
+        "bytes": 602807
+      }
+    },
+    "SS09": {
+      "actions": 739,
+      "recoveries": 2,
+      "operations": 741,
+      "channels": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 741,
+          "absent": 0,
+          "structured_qualification_pending": 741
+        },
+        "expectation": {
+          "composed_qualified": 2,
+          "prewritten": 739,
+          "absent": 0,
+          "structured_qualification_pending": 294
+        },
+        "result": {
+          "composed_qualified": 2,
+          "prewritten": 739,
+          "absent": 0,
+          "structured_qualification_pending": 672
+        }
+      },
+      "total": {
+        "composed_qualified": 4,
+        "prewritten": 2219,
+        "absent": 0
+      },
+      "allThreeQualified": 0,
+      "nativeIndex": {
+        "path": "by-game/SS09.jsonl.gz",
+        "rows": 741,
+        "sha256": "a156cec902533653a1010ad285ce771f9df6647a28742cc1eda580f2236f44f6",
+        "bytes": 853903
+      }
+    },
+    "STCK": {
+      "actions": 52,
+      "recoveries": 0,
+      "operations": 52,
+      "channels": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 52,
+          "absent": 0,
+          "structured_qualification_pending": 52
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 52,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 52,
+          "absent": 0,
+          "structured_qualification_pending": 52
+        }
+      },
+      "total": {
+        "composed_qualified": 0,
+        "prewritten": 156,
+        "absent": 0
+      },
+      "allThreeQualified": 0,
+      "nativeIndex": {
+        "path": "by-game/STCK.jsonl.gz",
+        "rows": 52,
+        "sha256": "4821849bda2c4180105cef09f70c1706cdca298f7dd3d48caf5413a63c63e31e",
+        "bytes": 41922
+      }
+    },
+    "SU15": {
+      "actions": 122,
+      "recoveries": 0,
+      "operations": 122,
+      "channels": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 122,
+          "absent": 0,
+          "structured_qualification_pending": 122
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 122,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 122,
+          "absent": 0,
+          "structured_qualification_pending": 122
+        }
+      },
+      "total": {
+        "composed_qualified": 0,
+        "prewritten": 366,
+        "absent": 0
+      },
+      "allThreeQualified": 0,
+      "nativeIndex": {
+        "path": "by-game/SU15.jsonl.gz",
+        "rows": 122,
+        "sha256": "71ec6ec8a8bcc187ff58da7b1b62bf69dae25238278b6c4d7d99e10896167c93",
+        "bytes": 124471
+      }
+    },
+    "SWCH": {
+      "actions": 198,
+      "recoveries": 0,
+      "operations": 198,
+      "channels": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 198,
+          "absent": 0,
+          "structured_qualification_pending": 198
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 198,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 198,
+          "absent": 0,
+          "structured_qualification_pending": 198
+        }
+      },
+      "total": {
+        "composed_qualified": 0,
+        "prewritten": 594,
+        "absent": 0
+      },
+      "allThreeQualified": 0,
+      "nativeIndex": {
+        "path": "by-game/SWCH.jsonl.gz",
+        "rows": 198,
+        "sha256": "1a6ce43fe627954c8251087fe884282a00aab700017782bfa1863c7976d60348",
+        "bytes": 130107
+      }
+    },
+    "SYME": {
+      "actions": 78,
+      "recoveries": 0,
+      "operations": 78,
+      "channels": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 78,
+          "absent": 0,
+          "structured_qualification_pending": 78
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 78,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 78,
+          "absent": 0,
+          "structured_qualification_pending": 78
+        }
+      },
+      "total": {
+        "composed_qualified": 0,
+        "prewritten": 234,
+        "absent": 0
+      },
+      "allThreeQualified": 0,
+      "nativeIndex": {
+        "path": "by-game/SYME.jsonl.gz",
+        "rows": 78,
+        "sha256": "b69536d3c1fc2ccf3711b4da013d2f3179dcdbab0550ca282b82b3e047e24636",
+        "bytes": 69609
+      }
+    },
+    "TEQU": {
+      "actions": 106,
+      "recoveries": 0,
+      "operations": 106,
+      "channels": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 106,
+          "absent": 0,
+          "structured_qualification_pending": 106
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 106,
+          "absent": 0,
+          "structured_qualification_pending": 4
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 106,
+          "absent": 0,
+          "structured_qualification_pending": 106
+        }
+      },
+      "total": {
+        "composed_qualified": 0,
+        "prewritten": 318,
+        "absent": 0
+      },
+      "allThreeQualified": 0,
+      "nativeIndex": {
+        "path": "by-game/TEQU.jsonl.gz",
+        "rows": 106,
+        "sha256": "332a984ebbc83ee5917b6571c831dcac0ef1c77a395790df28d287c5c0499c67",
+        "bytes": 92805
+      }
+    },
+    "THER": {
+      "actions": 47,
+      "recoveries": 0,
+      "operations": 47,
+      "channels": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 47,
+          "absent": 0,
+          "structured_qualification_pending": 47
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 47,
+          "absent": 0,
+          "structured_qualification_pending": 21
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 47,
+          "absent": 0,
+          "structured_qualification_pending": 47
+        }
+      },
+      "total": {
+        "composed_qualified": 0,
+        "prewritten": 141,
+        "absent": 0
+      },
+      "allThreeQualified": 0,
+      "nativeIndex": {
+        "path": "by-game/THER.jsonl.gz",
+        "rows": 47,
+        "sha256": "65e8434e201c7494f056fecbf5f8706c705512e22101f84f37fb2abe25eaf869",
+        "bytes": 39231
+      }
+    },
+    "TICT": {
+      "actions": 58,
+      "recoveries": 0,
+      "operations": 58,
+      "channels": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 58,
+          "absent": 0,
+          "structured_qualification_pending": 58
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 58,
+          "absent": 0,
+          "structured_qualification_pending": 4
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 58,
+          "absent": 0,
+          "structured_qualification_pending": 58
+        }
+      },
+      "total": {
+        "composed_qualified": 0,
+        "prewritten": 174,
+        "absent": 0
+      },
+      "allThreeQualified": 0,
+      "nativeIndex": {
+        "path": "by-game/TICT.jsonl.gz",
+        "rows": 58,
+        "sha256": "5772ad151fa1ecb9f17ff0da5d298622a1abbcedfb1c2c8189bb507dedf65518",
+        "bytes": 56771
+      }
+    },
+    "TN36": {
+      "actions": 138,
+      "recoveries": 0,
+      "operations": 138,
+      "channels": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 138,
+          "absent": 0,
+          "structured_qualification_pending": 138
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 138,
+          "absent": 0,
+          "structured_qualification_pending": 4
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 138,
+          "absent": 0,
+          "structured_qualification_pending": 138
+        }
+      },
+      "total": {
+        "composed_qualified": 0,
+        "prewritten": 414,
+        "absent": 0
+      },
+      "allThreeQualified": 0,
+      "nativeIndex": {
+        "path": "by-game/TN36.jsonl.gz",
+        "rows": 138,
+        "sha256": "6e0f2fdce9a4ba06b9306287f6f05b897cb74cf97643da79ac1b8b7a7f9a8e2a",
+        "bytes": 112331
+      }
+    },
+    "TR87": {
+      "actions": 199,
+      "recoveries": 0,
+      "operations": 199,
+      "channels": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 199,
+          "absent": 0,
+          "structured_qualification_pending": 199
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 199,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 199,
+          "absent": 0,
+          "structured_qualification_pending": 199
+        }
+      },
+      "total": {
+        "composed_qualified": 0,
+        "prewritten": 597,
+        "absent": 0
+      },
+      "allThreeQualified": 0,
+      "nativeIndex": {
+        "path": "by-game/TR87.jsonl.gz",
+        "rows": 199,
+        "sha256": "80f0e6f72935552f82fc268da318eca1555c4b12a93d698f2ac2593319866747",
+        "bytes": 159370
+      }
+    },
+    "TRCP": {
+      "actions": 240,
+      "recoveries": 0,
+      "operations": 240,
+      "channels": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 240,
+          "absent": 0,
+          "structured_qualification_pending": 240
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 240,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 240,
+          "absent": 0,
+          "structured_qualification_pending": 240
+        }
+      },
+      "total": {
+        "composed_qualified": 0,
+        "prewritten": 720,
+        "absent": 0
+      },
+      "allThreeQualified": 0,
+      "nativeIndex": {
+        "path": "by-game/TRCP.jsonl.gz",
+        "rows": 240,
+        "sha256": "743fe79683f92237c40a54011833211c3136c175dfb5181bbecff6151bb853c4",
+        "bytes": 158753
+      }
+    },
+    "TRIA": {
+      "actions": 119,
+      "recoveries": 0,
+      "operations": 119,
+      "channels": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 119,
+          "absent": 0,
+          "structured_qualification_pending": 119
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 119,
+          "absent": 0,
+          "structured_qualification_pending": 4
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 119,
+          "absent": 0,
+          "structured_qualification_pending": 119
+        }
+      },
+      "total": {
+        "composed_qualified": 0,
+        "prewritten": 357,
+        "absent": 0
+      },
+      "allThreeQualified": 0,
+      "nativeIndex": {
+        "path": "by-game/TRIA.jsonl.gz",
+        "rows": 119,
+        "sha256": "4670a64d81aa167ef6d82ac0d59858800bfb2c8c31fc6ecb1cbc6196f371cd26",
+        "bytes": 101884
+      }
+    },
+    "TU93": {
+      "actions": 205,
+      "recoveries": 0,
+      "operations": 205,
+      "channels": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 205,
+          "absent": 0,
+          "structured_qualification_pending": 205
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 205,
+          "absent": 0,
+          "structured_qualification_pending": 1
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 205,
+          "absent": 0,
+          "structured_qualification_pending": 205
+        }
+      },
+      "total": {
+        "composed_qualified": 0,
+        "prewritten": 615,
+        "absent": 0
+      },
+      "allThreeQualified": 0,
+      "nativeIndex": {
+        "path": "by-game/TU93.jsonl.gz",
+        "rows": 205,
+        "sha256": "3b1e33122d6d38b7ab5c82d3a7ce41c410be85a318f355a5a7f222fa4e7049c6",
+        "bytes": 191114
+      }
+    },
+    "UPST": {
+      "actions": 72,
+      "recoveries": 0,
+      "operations": 72,
+      "channels": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 72,
+          "absent": 0,
+          "structured_qualification_pending": 31
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 72,
+          "absent": 0,
+          "structured_qualification_pending": 18
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 72,
+          "absent": 0,
+          "structured_qualification_pending": 31
+        }
+      },
+      "total": {
+        "composed_qualified": 0,
+        "prewritten": 216,
+        "absent": 0
+      },
+      "allThreeQualified": 0,
+      "nativeIndex": {
+        "path": "by-game/UPST.jsonl.gz",
+        "rows": 72,
+        "sha256": "545479cb8256576a7df0f80774d127f33c74d0b59da43ea2f23e3d224f5aa10d",
+        "bytes": 53492
+      }
+    },
+    "VALV": {
+      "actions": 57,
+      "recoveries": 0,
+      "operations": 57,
+      "channels": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 57,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 57,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 57,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        }
+      },
+      "total": {
+        "composed_qualified": 0,
+        "prewritten": 171,
+        "absent": 0
+      },
+      "allThreeQualified": 0,
+      "nativeIndex": {
+        "path": "by-game/VALV.jsonl.gz",
+        "rows": 57,
+        "sha256": "99f6abe64832a6fbd442f8f99bc6b4573636404d75167bc7b0d14b002fd3dca9",
+        "bytes": 24868
+      }
+    },
+    "VC33": {
+      "actions": 192,
+      "recoveries": 0,
+      "operations": 192,
+      "channels": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 192,
+          "absent": 0,
+          "structured_qualification_pending": 192
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 192,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 192,
+          "absent": 0,
+          "structured_qualification_pending": 192
+        }
+      },
+      "total": {
+        "composed_qualified": 0,
+        "prewritten": 576,
+        "absent": 0
+      },
+      "allThreeQualified": 0,
+      "nativeIndex": {
+        "path": "by-game/VC33.jsonl.gz",
+        "rows": 192,
+        "sha256": "85e055c0bd51a5447217659e3876fedf874e40288cc3c7d87be5d5e9c79ebc1c",
+        "bytes": 118213
+      }
+    },
+    "VOIS": {
+      "actions": 196,
+      "recoveries": 0,
+      "operations": 196,
+      "channels": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 196,
+          "absent": 0,
+          "structured_qualification_pending": 196
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 196,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 196,
+          "absent": 0,
+          "structured_qualification_pending": 196
+        }
+      },
+      "total": {
+        "composed_qualified": 0,
+        "prewritten": 588,
+        "absent": 0
+      },
+      "allThreeQualified": 0,
+      "nativeIndex": {
+        "path": "by-game/VOIS.jsonl.gz",
+        "rows": 196,
+        "sha256": "3c244c5a7fbcde60d9c9dfaa6899f779db08013ef9a62a2f19adb493aa4dfbaa",
+        "bytes": 138766
+      }
+    },
+    "WA30": {
+      "actions": 613,
+      "recoveries": 0,
+      "operations": 613,
+      "channels": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 613,
+          "absent": 0,
+          "structured_qualification_pending": 613
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 613,
+          "absent": 0,
+          "structured_qualification_pending": 6
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 613,
+          "absent": 0,
+          "structured_qualification_pending": 613
+        }
+      },
+      "total": {
+        "composed_qualified": 0,
+        "prewritten": 1839,
+        "absent": 0
+      },
+      "allThreeQualified": 0,
+      "nativeIndex": {
+        "path": "by-game/WA30.jsonl.gz",
+        "rows": 613,
+        "sha256": "bc3cfca56b37df7907bd1ab2fb625042ec103daca3f7dc5455d0620cc8dff7ad",
+        "bytes": 463332
+      }
+    },
+    "WEAV": {
+      "actions": 199,
+      "recoveries": 0,
+      "operations": 199,
+      "channels": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 199,
+          "absent": 0,
+          "structured_qualification_pending": 199
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 199,
+          "absent": 0,
+          "structured_qualification_pending": 0
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 199,
+          "absent": 0,
+          "structured_qualification_pending": 199
+        }
+      },
+      "total": {
+        "composed_qualified": 0,
+        "prewritten": 597,
+        "absent": 0
+      },
+      "allThreeQualified": 0,
+      "nativeIndex": {
+        "path": "by-game/WEAV.jsonl.gz",
+        "rows": 199,
+        "sha256": "38b2ad4291a7bafc0f479615a4b0d9fae0d5d42b3a42eac72f4523b1382db1a6",
+        "bytes": 155918
+      }
+    },
+    "ZIPP": {
+      "actions": 101,
+      "recoveries": 0,
+      "operations": 101,
+      "channels": {
+        "reason": {
+          "composed_qualified": 0,
+          "prewritten": 101,
+          "absent": 0,
+          "structured_qualification_pending": 101
+        },
+        "expectation": {
+          "composed_qualified": 0,
+          "prewritten": 101,
+          "absent": 0,
+          "structured_qualification_pending": 1
+        },
+        "result": {
+          "composed_qualified": 0,
+          "prewritten": 101,
+          "absent": 0,
+          "structured_qualification_pending": 101
+        }
+      },
+      "total": {
+        "composed_qualified": 0,
+        "prewritten": 303,
+        "absent": 0
+      },
+      "allThreeQualified": 0,
+      "nativeIndex": {
+        "path": "by-game/ZIPP.jsonl.gz",
+        "rows": 101,
+        "sha256": "a5bbd34ee71d81e2718329bd72b6d6a6dc57d84808484b6a43794c8dddcef31c",
+        "bytes": 91910
+      }
+    }
+  },
+  "nativeOperationsWithNoComposedWhy": 636,
+  "caveats": [
+    "The historical campaign used its frozen pre-review registry; its qualification failure is unchanged.",
+    "The absence of empty display fields does not imply that dynamic sentences exist or are reviewed.",
+    "White status requires the exact independently attested wording as well as the existing semantic and evidence guards.",
+    "No numerical quality rating is inferred from these counts."
+  ]
+}

@@ -40,7 +40,7 @@ export function explainConfigurationTrial(trial: ConfigurationTrial, memory: Con
 export function reviewConfigurationTrial(trial: ConfigurationTrial | undefined, memory: ConfigurationMemory | undefined,
   before: NativeObservation, after: NativeObservation, first: NativeRows, second: NativeRows,
   frames: readonly NativeRows[]): Pick<NativeRecordResult,
-    'reviewEvidence' | 'resolutionFinding' | 'resolutionCompletion' | 'resolutionAnimation'> | undefined {
+    'reviewEvidence' | 'resolutionFinding' | 'resolutionCompletion' | 'resolutionAnimation' | 'resolutionObservation'> | undefined {
   const view = trialSites(trial, memory);
   if (!view) return undefined;
   const { sites, addressed } = view;
@@ -52,10 +52,16 @@ export function reviewConfigurationTrial(trial: ConfigurationTrial | undefined, 
   const matches = (rows: NativeRows) => sites.every(site => read(rows, site.site) === site.expected);
   const xs = sites.map(({ site }) => site[0]), ys = sites.map(({ site }) => site[1]);
   const bounds: NativeBox = [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
+  const observed = (rows: NativeRows, observedIn: 'settled_board' | 'old_board_animation',
+    extra: Record<string, unknown> = {}) => ({ schema: 'sic.configuration-return.v1',
+    beforeRef: before.observation_ref, afterRef: after.observation_ref,
+    sites: sites.map(part => ({ ...part, actual: read(rows, part.site) ?? null })),
+    observedIn, combinationVerified: matches(rows), ...extra });
   if (after.levels_completed > before.levels_completed) {
     const oldBoard = completionAnimationOnOldBoard(before, after, first, second, frames);
     const witness = observedCompletionFrame(oldBoard, bounds, matches);
     if (witness) return {
+      resolutionObservation: observed(oldBoard[witness.frameIndex]!, 'old_board_animation', { completion: { level: before.levels_completed + 1, animationFrame: witness.frameIndex + 1 } }),
       resolutionCompletion: { ...witness, effectOnly: true },
       reviewEvidence: `The animation shows ${expected}. The other tracked sites keep their colors. ${reachedTarget ? 'The planned combination appears' : 'This was a step toward the planned combination'}. The winning condition remains open.`,
     };
@@ -71,6 +77,8 @@ export function reviewConfigurationTrial(trial: ConfigurationTrial | undefined, 
         const detail = describeMeasuredPatch(previewChangedRegions(first, frame, changes));
         if (!detail) continue;
         return {
+          resolutionObservation: observed(frame, 'old_board_animation', { unchangedFrames: visible.length, changedElsewhere: { ...region, others: changes.regions.length - 1 },
+            completion: { level: before.levels_completed + 1, animationFrame: index + 1 } }),
           reviewEvidence: `${unverified} The animation shows a change elsewhere on the same board. ${detail} The level advanced before the expected combination could be verified.`,
           resolutionCompletion: { frameIndex: index, bounds: encloseReturnRegions(bounds, [region.box]), effectOnly: true },
         };
@@ -78,7 +86,7 @@ export function reviewConfigurationTrial(trial: ConfigurationTrial | undefined, 
     }
     const comparison = unchanged ? visible.at(-1) : undefined;
     return { reviewEvidence: `${unverified} The level advanced before that combination could be verified.`,
-      ...(comparison ? { resolutionAnimation: { frameIndex: comparison.index, bounds, comparison: 'tracked_sites' } } : {}) };
+      ...(comparison ? { resolutionObservation: observed(comparison.frame, 'old_board_animation', { unchangedFrames: visible.length, completion: { level: before.levels_completed + 1, animationFrame: comparison.index + 1 } }), resolutionAnimation: { frameIndex: comparison.index, bounds, comparison: 'tracked_sites' } } : {}) };
   }
   if (before.level_epoch !== after.level_epoch || before.state !== after.state) return undefined;
   const witness = observedCompletionFrame(frames, bounds,
@@ -86,8 +94,8 @@ export function reviewConfigurationTrial(trial: ConfigurationTrial | undefined, 
   const visual = witness ? { resolutionAnimation: witness } : {};
   const unexpected = sites.filter(site => read(second, site.site) !== site.expected);
   if (!unexpected.length) {
-    const observed = `The return shows ${expected}. The other tracked sites keep their colors. ${reachedTarget ? 'The planned combination is now visible.' : 'The expected intermediate combination is visible.'}`;
-    return { ...visual, reviewEvidence: observed, resolutionFinding: { verdict: 'supported', observed } };
+    const text = `The return shows ${expected}. The other tracked sites keep their colors. ${reachedTarget ? 'The planned combination is now visible.' : 'The expected intermediate combination is visible.'}`;
+    return { ...visual, resolutionObservation: observed(second, 'settled_board'), reviewEvidence: text, resolutionFinding: { verdict: 'supported', observed: text } };
   }
   const actual = unexpected.slice(0, 3).map(({ site }) => {
     const value = read(second, site);
@@ -96,6 +104,6 @@ export function reviewConfigurationTrial(trial: ConfigurationTrial | undefined, 
   const more = unexpected.length > 3 ? `, with ${unexpected.length - 3} other differences` : '';
   const missing = unexpected.every(site => read(second, site.site) === undefined);
   const conclusion = missing ? 'The return leaves the expected combination unverified.' : 'The returned colors differ from that projection.';
-  const observed = `SIC expected ${expected} with the other tracked colors unchanged. ${conclusion} In the return, ${actual}${more}.`;
-  return { ...visual, reviewEvidence: observed, resolutionFinding: { verdict: missing ? 'undecided' : 'refuted', observed } };
+  const text = `SIC expected ${expected} with the other tracked colors unchanged. ${conclusion} In the return, ${actual}${more}.`;
+  return { ...visual, resolutionObservation: observed(second, 'settled_board'), reviewEvidence: text, resolutionFinding: { verdict: missing ? 'undecided' : 'refuted', observed: text } };
 }

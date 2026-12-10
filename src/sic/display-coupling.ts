@@ -1,3 +1,5 @@
+import { displayCouplingChoice, cascadeChoice } from './choice-visual-rationales.ts';
+import { displayRecallRationale } from './choice-recalled-rationales.ts';
 import { framedRows, value } from '../logos-engine/v6-coupled-displays.ts';
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
@@ -180,15 +182,21 @@ export function projectRecalledSwitch(previous: State | undefined, observation: 
   const frequency = receivers.map(color => receivers.filter(ink => ink === color).length);
   const distinct = local.receivers.filter((_, i) => frequency[i] === Math.min(...frequency));
   const distance = ([l, , r]: NativeBox) => Math.min(...distinct.map(([left, , right]) => Math.abs(l + r - left - right)));
-  const option = controls.map((_, index) => {
+  const options = controls.map((_, index) => {
     const attempt = JSON.stringify([index, controls, receivers]);
     const preferred = expectedSwitch(index, controls.length, currentModel) !== (controls[index] !== local.initial);
     return { index, attempt, preferred };
   }).filter(candidate => !local.attempts.includes(candidate.attempt))
     .sort((a, b) => Number(b.preferred) - Number(a.preferred)
-      || distance(local.controls[a.index]!) - distance(local.controls[b.index]!) || b.index - a.index)[0];
+      || distance(local.controls[a.index]!) - distance(local.controls[b.index]!) || b.index - a.index);
+  const option = options[0];
   if (!option || local.attempts.length >= 12) return null;
   return { local: nextLocal, ...option, controls, receivers, evidence: scored.evidence,
+    rationale: displayRecallRationale({ period: currentModel.period, offset: currentModel.offset, fromRight: currentModel.fromRight,
+      reversed: !!reversed, preferred: option.preferred, index: option.index, distance: distance(local.controls[option.index]!) / 2,
+      controls, receivers, wanted: expectedSwitch(option.index, controls.length, currentModel),
+      options: options.map(candidate => ({ index: candidate.index, preferred: candidate.preferred, distance: distance(local.controls[candidate.index]!) / 2 })) },
+      [observation.observation_ref, ...scored.evidence]),
     novelty: !previous && local.controls.length !== transfer.local?.controls.length };
 }
 
@@ -240,7 +248,10 @@ export function createSicDisplayCoupling(): NativeFamily<Proposal> {
     const expected = 'The selected control changes state. Compare the intermediate signals and the terminal indicators against their earlier states.';
     return { status: 'proposed', kind: displayCouplingId, actions, needId: need.id, cascade: { local, current, choice },
       steps: [{ action: command, expected_after: { setting: choice.setting }, point_binding: witness,
-        resolutionExplanation: { why, expected, evidence } }],
+        resolutionExplanation: { why, expected, evidence, choice: cascadeChoice({ distance: choice.distance,
+          predictedActivation: choice.predictedActivation, settingsCompared: choice.settingsCompared, seen: choice.seen,
+          hypotheses: choice.hypotheses, setting: choice.setting, terminals: layout.terminals?.length ?? 1,
+          ranking: choice.ranking }, evidence) } }],
       binding: { observation_ref: ref, level_epoch: observation.level_epoch },
       sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash, instructions: decision.receipt.instructions,
         edited: 'edited' in decision.receipt && decision.receipt.edited === true, situation: facts },
@@ -312,7 +323,10 @@ export function createSicDisplayCoupling(): NativeFamily<Proposal> {
       const id = `display-coupling:${need.id}`, actions = [command];
       const binding = await ObservedInputDomain.makeLocusWitness(observation, rows, option.point, { reason: label, evidence });
       return { status: 'proposed', kind: displayCouplingId, actions, local, index: option.index, controls, receivers, attempt: option.attempt, needId: need.id,
-        steps: [{ action: command, expected_after: null, point_binding: binding, resolutionExplanation: { why, expected, evidence } }],
+        steps: [{ action: command, expected_after: null, point_binding: binding, resolutionExplanation: { why, expected, evidence,
+          choice: displayCouplingChoice({ spacing: candidate && analogy ? { period: analogy.period, offset: analogy.offset,
+            fromRight: analogy.fromRight, wanted: !!wanted } : null, repeated: option.repeated, distance: option.distance / 2,
+            options: options.map(item => ({ index: item.index, repeated: item.repeated, distance: item.distance / 2 })), coupled: local.coupled }, evidence) } }],
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         sicSituationCard: { strategy, need: 'Understand how to change the indicators', mode: candidate ? 'assimilation' : 'exploration',
           situation: !candidate && local.coupled ? 'A previous click changed the switch and the remote row. The rule linking them is still uncertain.' : label,

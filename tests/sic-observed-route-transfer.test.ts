@@ -135,6 +135,11 @@ for (const varied of [false, true]) test('native route ownership continues the a
     assert.equal(run.result.ticket?.actionRef, varied ? 'ACTION2' : 'ACTION1');
     assert.ok(run.result.ticket?.nativeExecutionDigest && run.result.ticket.graphChain);
     const acquired = structuredClone(run.route.state!().roles);
+    const choice = (run.result.snapshot.proposal as any).steps[0].resolutionExplanation.choice;
+    assert.equal(choice.schema, 'sic.choice.v1');
+    assert.equal(choice.facts.colors.actor, acquired.actor);
+    assert.equal(choice.facts.colors.carrier, acquired.carrier);
+    assert.equal(choice.facts.selected.action, run.result.ticket?.actionRef);
     assert.ok(acquired.refs.some((ref: string) => ref.includes(':epoch:1:')));
     assert.ok(acquired.refs.every((ref: string) => run.result.snapshot.proposal?.route_refs.includes(ref)));
     assert.equal(acquired.routeVerified, undefined);
@@ -143,6 +148,12 @@ for (const varied of [false, true]) test('native route ownership continues the a
     const actual = returned.snapshot.trace.findLast((event: any) => event.kind === 'actual_outcome');
     assert.equal(actual?.family, run.route.id);
     assert.equal(actual?.matched, true);
+    const physical = returned.snapshot.trace.findLast((event: any) => event.kind === 'sic_resolution_observation') as any;
+    assert.equal(physical.family, run.route.id);
+    assert.equal(physical.facts.schema, 'sic.route-intervention-return.v1');
+    assert.equal(physical.facts.afterRef, actual?.observation_ref);
+    assert.equal(physical.facts.next.actor, choice.facts.selected.actor);
+    assert.equal(physical.facts.choice.colors.actor, acquired.actor);
     const seal = returned.snapshot.trace.findLast((event: any) => event.kind === 'sealed_prefix');
     assert.equal(seal?.family, run.route.id);
     assert.equal(seal?.acquired_actions, 1);

@@ -7,6 +7,7 @@ import { colorName } from './contact-discoveries.ts';
 import { chooseFromFeedback, feedbackChoiceFacts, feedbackChoiceModule } from './feedback-choice-card.ts';
 import { sicNeedId } from './need-identity.ts';
 import { visualRelation, visualRelationDescriptions } from './visual-sequence-relations.ts';
+import { patternChoiceRationale, type PatternChoiceFacts } from './choice-family-rationales.ts';
 
 export const visualPatternId = 'sic_visual_pattern';
 export const verifyPatternChoiceId = 'sic_verify_pattern_choice';
@@ -78,11 +79,13 @@ export async function uniquePatternOption(observation: NativeObservation, rows: 
   let relation: ReturnType<typeof visualRelation> = null;
   let cycles: string | null = null;
   let pattern = '';
+  let patternLaws: PatternChoiceFacts['laws'];
   for (const option of options) {
     const explanation = await explainVisual(cards, active.missing, option.raster, background, config);
     if (!explanation) continue;
     if (choice) return null;
     choice = option;
+    patternLaws = explanation as PatternChoiceFacts['laws'];
     pattern = describePattern(explanation, active.missing, observation.palette ?? []);
     if (!strict) cycles = combinedCycles(explanation);
   }
@@ -96,7 +99,7 @@ export async function uniquePatternOption(observation: NativeObservation, rows: 
     }
   }
   if (!choice) return null;
-  return { layout, choice, relation, cycles, pattern };
+  return { layout, choice, relation, cycles, pattern, patternLaws };
 }
 
 export function createSicVerifyPatternChoice(): NativeFamily<Proposal> {
@@ -114,7 +117,7 @@ export function createSicVerifyPatternChoice(): NativeFamily<Proposal> {
       if (prior?.stopped) return null;
       const measured = await uniquePatternOption(observation, rows, configuration ??= visualSequenceConfiguration());
       if (!measured) return null;
-      const { layout, choice, relation, cycles, pattern } = measured, { active, options } = layout;
+      const { layout, choice, relation, cycles, pattern, patternLaws } = measured, { active, options } = layout;
       const [l, t, r, b] = choice.box;
       const point: NativePoint = [Math.floor((l + r) / 2), Math.floor((t + b) / 2)];
       const command = { action_ref: 'ACTION6', data: { x: point[0], y: point[1] } };
@@ -139,6 +142,8 @@ export function createSicVerifyPatternChoice(): NativeFamily<Proposal> {
       return { status: 'proposed', kind: verifyPatternChoiceId, actions, target, preserve, expected: choice.raster, needId: need.id,
         steps: [{ action: command, expected_after: null, point_binding: binding,
           resolutionExplanation: {
+            choice: patternChoiceRationale({ options: options.length, missing: active.missing,
+              laws: patternLaws, relation: relation?.kind, orbit: relation?.orbit }, evidence),
             why: `${reading} Only one of the ${options.length} available cards fits at position ${active.missing + 1}.`,
             expected: 'The missing space should show the chosen card. The other cards should stay the same.',
           } }],

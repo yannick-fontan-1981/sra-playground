@@ -1,0 +1,11 @@
+{
+  "candidate": "G",
+  "sourceScope": "Complete clean local FT09 G replay at81e97572 fromL1; all75 operations independently read. This is not a remote G campaign.",
+  "games": [
+    {
+      "code": "FT09",
+      "proof": "ft09-g-editorial-source-proof.json.gz",
+      "receipt": "candidate-g-ft09-native-quality-receipt.json"
+    }
+  ]
+}

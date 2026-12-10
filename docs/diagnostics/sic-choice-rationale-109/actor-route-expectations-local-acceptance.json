@@ -1,0 +1,2389 @@
+{
+  "schema": "sic.actor-route-expectation-local-acceptance.v1",
+  "status": "candidate_E_patch_not_frozen_or_qualified",
+  "frozenSourceSha": "71ad8b32e1f0f18529e4221438ab02c45392f625",
+  "frozenRun": 48314867800,
+  "criterion": "actors.follow_required_route",
+  "frozenOperations": 903,
+  "perGame": {
+    "SS06": 165,
+    "SS07": 364,
+    "SS08": 189,
+    "SS09": 185
+  },
+  "nativeGuards": {
+    "relay": 766,
+    "selection": 93,
+    "transport_non_selection": 28,
+    "platform": 16,
+    "transport_selection_included_in_selection": 4
+  },
+  "notCovered": [
+    {
+      "game": "SS09",
+      "action": 223,
+      "level": 4,
+      "reason": "subjectTrial returns undecided and seals the prefix; it cannot inherit a definite route forecast"
+    }
+  ],
+  "nativeReplay": {
+    "SS07": {
+      "fromLevel": 1,
+      "completedLevels": 2,
+      "actions": 113
+    },
+    "SS06": {
+      "fromLevel": 1,
+      "completedLevels": 3,
+      "actions": 166
+    },
+    "actionsTotal": 279,
+    "fullyComparedCriterionActions": 154,
+    "differentCommands": 0,
+    "differentBeforeFrames": 0,
+    "differentAfterFrames": 0,
+    "remainingCommandBudget": "500-global_action_index; family diagnostic, not a campaign receipt"
+  },
+  "tests": {
+    "command": "node --test tests/sic-choice-actor-rationales.test.ts tests/sic-actor-route-expectation.test.ts",
+    "passed": 34,
+    "failed": 0,
+    "newNativeForecastTests": 10
+  },
+  "typecheck": {
+    "command": "./node_modules/.bin/tsc --noEmit --pretty false",
+    "exitCode": 0
+  },
+  "sourceFiles": [
+    {
+      "path": "src/sic/choice-actor-expectation.ts",
+      "sha256": "bf4b1ff7f2c9abd817fc4f06e4391e8716a9727b75e3b8e328c79e2967bf01a2"
+    },
+    {
+      "path": "src/sic/observed-actor-composition.ts",
+      "sha256": "31d1987dbe662da294a2c716f8b1fe5a39be308858d912acf4abc14b4856a8c4",
+      "baseSha256": "8dc54e43fa87216f8f11632d3d1b5c266dc36d090832ffae5477b2d9382231ee"
+    },
+    {
+      "path": "tests/sic-actor-route-expectation.test.ts",
+      "sha256": "0d35e404c70bc339c270ec0511bf59e748c1fb034cbb4a0837cedfe18cf8da50"
+    },
+    {
+      "path": "tests/fixtures/sic-actor-route-prefix-public.json.gz",
+      "sha256": "1d9d96f2565ec20e74fa40cd31746a2f46b62b876bf6b2400c2d32702512c92d"
+    }
+  ],
+  "replayedCases": [
+    {
+      "game": "SS07",
+      "action": 12,
+      "variant": "relay_pose",
+      "frozenReceipt": {
+        "detail": {
+          "artifact": "choice-rationale-lot-08-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+          "artifactSha256": "8f6eb210a28dbfebbdb65a97dff2e3e50b4c7fac9b166d62e5eb7a64410184dd",
+          "member": "candidate.jsonl.audit.jsonl",
+          "offset": 1440376,
+          "bytes": 204164,
+          "sha256": "b2afd58cada582ed3152b9f8b383ed43b6e2c6fbdb480f704040a8e95dbdbb6b"
+        },
+        "executed": {
+          "artifact": "choice-rationale-lot-08-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+          "artifactSha256": "8f6eb210a28dbfebbdb65a97dff2e3e50b4c7fac9b166d62e5eb7a64410184dd",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 1302790,
+          "bytes": 144304,
+          "sha256": "a72ec1642ae1089fcd5eca1245892677ecf76cbc62021bcbb117eb3940f0a936"
+        },
+        "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:12:frame:040bb86ddbc2a245",
+        "sourceChoiceSha256": "7a1b2ce4f78314b19c98aa05114c4f0342316f78fdcf06357dc2301d053c4f7c",
+        "knownCitedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:12:frame:040bb86ddbc2a245",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:163f102efd51d690",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:ae27805ea0c3df43",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:86057afed68a4a0c",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:5:frame:54feff5f9890c77b",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:11:frame:ea9ec1b513cc8f83"
+        ],
+        "citedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:12:frame:040bb86ddbc2a245",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:163f102efd51d690",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:ae27805ea0c3df43",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:86057afed68a4a0c",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:5:frame:54feff5f9890c77b",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:11:frame:ea9ec1b513cc8f83"
+        ],
+        "beforeSha256": "635d403624155feb86662c3ca18efa2af9bcf4f7660ca3dcc9b3886e68caa213",
+        "publicCommandSha256": "9e7e65453739bbc64ba155eed18a37bd5fb1196c7f29ded1da660b94414d7ad8",
+        "acquired": {
+          "artifact": "choice-rationale-lot-08-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+          "artifactSha256": "8f6eb210a28dbfebbdb65a97dff2e3e50b4c7fac9b166d62e5eb7a64410184dd",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 1447094,
+          "bytes": 44402,
+          "sha256": "2511a603fc139f038ebdc1d938fb19cb1baa367f49da9d1082636f0b6730649e"
+        }
+      }
+    },
+    {
+      "game": "SS07",
+      "action": 17,
+      "variant": "selected_actor",
+      "frozenReceipt": {
+        "detail": {
+          "artifact": "choice-rationale-lot-08-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+          "artifactSha256": "8f6eb210a28dbfebbdb65a97dff2e3e50b4c7fac9b166d62e5eb7a64410184dd",
+          "member": "candidate.jsonl.audit.jsonl",
+          "offset": 2481222,
+          "bytes": 186395,
+          "sha256": "64530c31e56ebad0c88d4c06f80435d879ad209fa576361c4021ce990906ddea"
+        },
+        "executed": {
+          "artifact": "choice-rationale-lot-08-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+          "artifactSha256": "8f6eb210a28dbfebbdb65a97dff2e3e50b4c7fac9b166d62e5eb7a64410184dd",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 2264870,
+          "bytes": 122357,
+          "sha256": "afd173e4491b6cf386e52fe04c4c73b13792c4bac17aef64a368a3d9585151d4"
+        },
+        "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:17:frame:15de08fbdb35d339",
+        "sourceChoiceSha256": "f1840082ac9d184b7b860065c76a35c5d3a2211c683bfa4a117062aaf70e4340",
+        "knownCitedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:17:frame:15de08fbdb35d339",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:163f102efd51d690",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:ae27805ea0c3df43",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:86057afed68a4a0c",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:5:frame:54feff5f9890c77b",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:11:frame:ea9ec1b513cc8f83",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:12:frame:040bb86ddbc2a245"
+        ],
+        "citedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:17:frame:15de08fbdb35d339",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:163f102efd51d690",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:ae27805ea0c3df43",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:86057afed68a4a0c",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:5:frame:54feff5f9890c77b",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:11:frame:ea9ec1b513cc8f83",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:12:frame:040bb86ddbc2a245"
+        ],
+        "beforeSha256": "b748412938ceea4bcdb8cacd83a545e5a0ff8d954972ae65d6668aae550deb96",
+        "publicCommandSha256": "ea73277c03ce464c42ee19529ead04fe842de9dbdf4ce4d538fd9bb6f50445e1",
+        "acquired": {
+          "artifact": "choice-rationale-lot-08-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+          "artifactSha256": "8f6eb210a28dbfebbdb65a97dff2e3e50b4c7fac9b166d62e5eb7a64410184dd",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 2387227,
+          "bytes": 48308,
+          "sha256": "3274412b12d62976d11ca2faf449121ac31c9e1553e5f694984f886654a01818"
+        }
+      }
+    },
+    {
+      "game": "SS07",
+      "action": 44,
+      "variant": "relay_pose_field_change",
+      "frozenReceipt": {
+        "detail": {
+          "artifact": "choice-rationale-lot-08-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+          "artifactSha256": "8f6eb210a28dbfebbdb65a97dff2e3e50b4c7fac9b166d62e5eb7a64410184dd",
+          "member": "candidate.jsonl.audit.jsonl",
+          "offset": 10390374,
+          "bytes": 326882,
+          "sha256": "d28a722ab530410cc1e7e13816ae17409275e2498fb8cdb8f20137f478173657"
+        },
+        "executed": {
+          "artifact": "choice-rationale-lot-08-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+          "artifactSha256": "8f6eb210a28dbfebbdb65a97dff2e3e50b4c7fac9b166d62e5eb7a64410184dd",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 9761346,
+          "bytes": 211557,
+          "sha256": "fec624807a16e6b00b4a6fbe0bdb2853ae6094047177f40e00be961933247cda"
+        },
+        "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:44:frame:e502ef19193e6f22",
+        "sourceChoiceSha256": "0ce629b04ff8f4e459ac8ce08c3497d500afb248889c523097919ca6b8fb0e4f",
+        "knownCitedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:44:frame:e502ef19193e6f22",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:163f102efd51d690",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:ae27805ea0c3df43",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:86057afed68a4a0c",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:5:frame:54feff5f9890c77b",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:30:frame:bfc3f15062563356",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:12:frame:040bb86ddbc2a245",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:41:frame:6cccf617ccf240da",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:29:frame:af76d94315809caf",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:26:frame:6b627e7d4e1c5268"
+        ],
+        "citedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:44:frame:e502ef19193e6f22",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:163f102efd51d690",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:ae27805ea0c3df43",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:86057afed68a4a0c",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:5:frame:54feff5f9890c77b",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:30:frame:bfc3f15062563356",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:12:frame:040bb86ddbc2a245",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:41:frame:6cccf617ccf240da",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:29:frame:af76d94315809caf",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:26:frame:6b627e7d4e1c5268"
+        ],
+        "beforeSha256": "6572fd49d7510bdd1cef85bc6d54d72ba76672f39b23a361f69d1d6aeeda3854",
+        "publicCommandSha256": "fe94ccbd074bb18b213f513152e3e3d0503e3746292df1d92bdd30aa4aaaee76",
+        "acquired": {
+          "artifact": "choice-rationale-lot-08-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+          "artifactSha256": "8f6eb210a28dbfebbdb65a97dff2e3e50b4c7fac9b166d62e5eb7a64410184dd",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 9972903,
+          "bytes": 99357,
+          "sha256": "b69dbc395f6740f1850c4f21ac9b2c974b1509f37f84fc231d4bcf7b696dbecd"
+        }
+      }
+    },
+    {
+      "game": "SS07",
+      "action": 64,
+      "variant": "relay_pose_reflector",
+      "frozenReceipt": {
+        "detail": {
+          "artifact": "choice-rationale-lot-08-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+          "artifactSha256": "8f6eb210a28dbfebbdb65a97dff2e3e50b4c7fac9b166d62e5eb7a64410184dd",
+          "member": "candidate.jsonl.audit.jsonl",
+          "offset": 16951305,
+          "bytes": 359243,
+          "sha256": "780f3632b84b091d87c184644b61c9d0888260801e05f4c59453b0989f97f4ea"
+        },
+        "executed": {
+          "artifact": "choice-rationale-lot-08-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+          "artifactSha256": "8f6eb210a28dbfebbdb65a97dff2e3e50b4c7fac9b166d62e5eb7a64410184dd",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 16048718,
+          "bytes": 240886,
+          "sha256": "51970752a1a6b71688c2576306f94f935e0359569128da2360addf69052716f9"
+        },
+        "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:64:frame:4163c498db46b88d",
+        "sourceChoiceSha256": "c0c7da7bb72cbfadb5f045d3f15382c26930688d7415a5b69f0945a16bc73e52",
+        "knownCitedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:61:frame:f384d2291ad5ffd6",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:163f102efd51d690",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:ae27805ea0c3df43",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:86057afed68a4a0c",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:5:frame:54feff5f9890c77b",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:12:frame:040bb86ddbc2a245",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:41:frame:6cccf617ccf240da",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:29:frame:af76d94315809caf",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:26:frame:6b627e7d4e1c5268",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:64:frame:4163c498db46b88d"
+        ],
+        "citedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:61:frame:f384d2291ad5ffd6",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:163f102efd51d690",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:ae27805ea0c3df43",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:86057afed68a4a0c",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:5:frame:54feff5f9890c77b",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:12:frame:040bb86ddbc2a245",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:41:frame:6cccf617ccf240da",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:29:frame:af76d94315809caf",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:26:frame:6b627e7d4e1c5268",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:64:frame:4163c498db46b88d"
+        ],
+        "beforeSha256": "1baaabc58f8d8ffc2b258a157298d6f0b4cd5d379c9d693c8684dbafb141e09e",
+        "publicCommandSha256": "037c9214eef74cc3887f3a4f085b4e17d76280dafd273b0ee160c09c4ba1cfd4",
+        "acquired": {
+          "artifact": "choice-rationale-lot-08-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+          "artifactSha256": "8f6eb210a28dbfebbdb65a97dff2e3e50b4c7fac9b166d62e5eb7a64410184dd",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 16289604,
+          "bytes": 103287,
+          "sha256": "1b97b5fb9dd7d243e48b478be80d31a6739ac56c65dfa63b81ca337e2d084dcb"
+        }
+      }
+    },
+    {
+      "game": "SS06",
+      "action": 87,
+      "variant": "relay_pose_multiple_fields",
+      "frozenReceipt": {
+        "detail": {
+          "artifact": "choice-rationale-lot-13-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+          "artifactSha256": "3672b3cb869286daacf8d4bede08d435de900420ff7c0dc01cc809fab13437d5",
+          "member": "candidate.jsonl.audit.jsonl",
+          "offset": 23652159,
+          "bytes": 418627,
+          "sha256": "62e83bbbca640121c6717c1fae8bc3c28f866dd63c63362837b41a99d426b063"
+        },
+        "executed": {
+          "artifact": "choice-rationale-lot-13-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+          "artifactSha256": "3672b3cb869286daacf8d4bede08d435de900420ff7c0dc01cc809fab13437d5",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 22494978,
+          "bytes": 295256,
+          "sha256": "3451696c96b4910eebdce3ef3e7cc77c16c418bb77e498ff255898a859a11060"
+        },
+        "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:87:frame:a616dcabc729792d",
+        "sourceChoiceSha256": "d0eaccbdc38dd7d9294423d59bee572ccb3e90083d4cbb53be78ed20ac9e333e",
+        "knownCitedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:87:frame:a616dcabc729792d",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:a3370169b68c073e",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:c6913a0085e227d7",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:d07ea35fa7b2a628",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:5:frame:981c6a277ad3abd3",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:85:frame:b7966bcd048b0d25",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:9:frame:ff81b56ff3957903",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:45:frame:45597b68eebc8bf2",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:34:frame:73d3d47c12e30765",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:20:frame:1befb84ff7524e1e",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:76:frame:781c08964efc9a82",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:86826fad784b7a20"
+        ],
+        "citedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:87:frame:a616dcabc729792d",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:a3370169b68c073e",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:c6913a0085e227d7",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:d07ea35fa7b2a628",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:5:frame:981c6a277ad3abd3",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:85:frame:b7966bcd048b0d25",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:9:frame:ff81b56ff3957903",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:45:frame:45597b68eebc8bf2",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:34:frame:73d3d47c12e30765",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:20:frame:1befb84ff7524e1e",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:76:frame:781c08964efc9a82",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:86826fad784b7a20"
+        ],
+        "beforeSha256": "fa83694181abd7aca2a3b8ae48ccd9a74667e3ea0e049857d96f74ba50476b6d",
+        "publicCommandSha256": "9e7e65453739bbc64ba155eed18a37bd5fb1196c7f29ded1da660b94414d7ad8",
+        "acquired": {
+          "artifact": "choice-rationale-lot-13-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+          "artifactSha256": "3672b3cb869286daacf8d4bede08d435de900420ff7c0dc01cc809fab13437d5",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 22790234,
+          "bytes": 111060,
+          "sha256": "467292510a2e89d13f153f517ed07bbff7ebc7988f255bafbe8fcb66a4ce84dc"
+        }
+      }
+    }
+  ],
+  "comparedOperationReceipts": [
+    {
+      "game": "SS06",
+      "action": 86,
+      "level": 3,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-13-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "3672b3cb869286daacf8d4bede08d435de900420ff7c0dc01cc809fab13437d5",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 22203999,
+        "bytes": 190415,
+        "sha256": "9b68d6c6317444f7a6b4305e6ae53896453d3e2c41d754bd4cb27cd5073d73b7"
+      }
+    },
+    {
+      "game": "SS06",
+      "action": 87,
+      "level": 3,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-13-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "3672b3cb869286daacf8d4bede08d435de900420ff7c0dc01cc809fab13437d5",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 22494978,
+        "bytes": 295256,
+        "sha256": "3451696c96b4910eebdce3ef3e7cc77c16c418bb77e498ff255898a859a11060"
+      }
+    },
+    {
+      "game": "SS06",
+      "action": 88,
+      "level": 3,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-13-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "3672b3cb869286daacf8d4bede08d435de900420ff7c0dc01cc809fab13437d5",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 22901294,
+        "bytes": 312181,
+        "sha256": "5051db3422c24dc59f0ef1b381e1a4dbcf6471cea952c4d1c846de325c1b07f1"
+      }
+    },
+    {
+      "game": "SS06",
+      "action": 89,
+      "level": 3,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-13-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "3672b3cb869286daacf8d4bede08d435de900420ff7c0dc01cc809fab13437d5",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 23321384,
+        "bytes": 300995,
+        "sha256": "0bd09350d1f7e6c12c0da47c7daeec69473dff00fb3510994c91b12950a704cf"
+      }
+    },
+    {
+      "game": "SS06",
+      "action": 90,
+      "level": 3,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-13-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "3672b3cb869286daacf8d4bede08d435de900420ff7c0dc01cc809fab13437d5",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 23729482,
+        "bytes": 300273,
+        "sha256": "ef401cd301ea221a712045bfa0b4055a67a582d17d3ec11e9e69ff7a3742c3c5"
+      }
+    },
+    {
+      "game": "SS06",
+      "action": 91,
+      "level": 3,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-13-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "3672b3cb869286daacf8d4bede08d435de900420ff7c0dc01cc809fab13437d5",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 24135092,
+        "bytes": 298620,
+        "sha256": "c1784f069b4752599a558d72ea73411b258d408093eae38cff740d05a3488c02"
+      }
+    },
+    {
+      "game": "SS06",
+      "action": 92,
+      "level": 3,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-13-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "3672b3cb869286daacf8d4bede08d435de900420ff7c0dc01cc809fab13437d5",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 24538489,
+        "bytes": 298158,
+        "sha256": "f741a47c66fb49c4a1b416ca90d1086ee2c59f083e8510632da2c33c84b89f1f"
+      }
+    },
+    {
+      "game": "SS06",
+      "action": 93,
+      "level": 3,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-13-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "3672b3cb869286daacf8d4bede08d435de900420ff7c0dc01cc809fab13437d5",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 24940245,
+        "bytes": 297128,
+        "sha256": "3c8b638cf9852042a44100f2f2241c1ade4d8f1e08ff736c81e1756c3eda260e"
+      }
+    },
+    {
+      "game": "SS06",
+      "action": 94,
+      "level": 3,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-13-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "3672b3cb869286daacf8d4bede08d435de900420ff7c0dc01cc809fab13437d5",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 25338895,
+        "bytes": 295182,
+        "sha256": "50cfc57753f07cbc757b8cb4b7ba8a85d133dde371a859ed0882dfe364fe920c"
+      }
+    },
+    {
+      "game": "SS06",
+      "action": 95,
+      "level": 3,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-13-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "3672b3cb869286daacf8d4bede08d435de900420ff7c0dc01cc809fab13437d5",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 25735521,
+        "bytes": 295269,
+        "sha256": "ca920ab79104d7aeb75e0f1519cec8af3365336b51ede142bd7344c114418ab5"
+      }
+    },
+    {
+      "game": "SS06",
+      "action": 96,
+      "level": 3,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-13-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "3672b3cb869286daacf8d4bede08d435de900420ff7c0dc01cc809fab13437d5",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 26132367,
+        "bytes": 295358,
+        "sha256": "a138bb028876521fc43d5a5afbd3c5e2cff3eb776e2fbb30c8badc7105f02799"
+      }
+    },
+    {
+      "game": "SS06",
+      "action": 97,
+      "level": 3,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-13-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "3672b3cb869286daacf8d4bede08d435de900420ff7c0dc01cc809fab13437d5",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 26529226,
+        "bytes": 295453,
+        "sha256": "aaf9f7322c5d55176e02561a5cf1b8ab18c7d3216c6f9f78144155d6bc5279e2"
+      }
+    },
+    {
+      "game": "SS06",
+      "action": 98,
+      "level": 3,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-13-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "3672b3cb869286daacf8d4bede08d435de900420ff7c0dc01cc809fab13437d5",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 26926152,
+        "bytes": 295544,
+        "sha256": "fffca87085bc3480db6002483577b5f295fe2fb7df9ba9194bd2c81661091a11"
+      }
+    },
+    {
+      "game": "SS06",
+      "action": 99,
+      "level": 3,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-13-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "3672b3cb869286daacf8d4bede08d435de900420ff7c0dc01cc809fab13437d5",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 27323220,
+        "bytes": 295635,
+        "sha256": "9fb5b39f0f6044ed4130f9ce4bfe50b31c3b18111c077d3ec8c37262bf16693d"
+      }
+    },
+    {
+      "game": "SS06",
+      "action": 100,
+      "level": 3,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-13-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "3672b3cb869286daacf8d4bede08d435de900420ff7c0dc01cc809fab13437d5",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 27720352,
+        "bytes": 295735,
+        "sha256": "b4f0cbfa463a1a8bab51a6a4803efa494338d5830aaa2970bc44766376b38e16"
+      }
+    },
+    {
+      "game": "SS06",
+      "action": 101,
+      "level": 3,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-13-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "3672b3cb869286daacf8d4bede08d435de900420ff7c0dc01cc809fab13437d5",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 28117560,
+        "bytes": 295832,
+        "sha256": "3cc4b12fedaeac2e4603e447ac32ae644462852da53adb5fcf039f5cf28a141c"
+      }
+    },
+    {
+      "game": "SS06",
+      "action": 102,
+      "level": 3,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-13-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "3672b3cb869286daacf8d4bede08d435de900420ff7c0dc01cc809fab13437d5",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 28514838,
+        "bytes": 295923,
+        "sha256": "da220401dc7d36ab2367e21fa7bd756ac8814971b3647b05f53722d10145fb7d"
+      }
+    },
+    {
+      "game": "SS06",
+      "action": 103,
+      "level": 3,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-13-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "3672b3cb869286daacf8d4bede08d435de900420ff7c0dc01cc809fab13437d5",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 28921420,
+        "bytes": 207377,
+        "sha256": "328f2e59faae2ab898a37d32658bba6de9041b3b4cbb5806c526759adb5ec9d9"
+      }
+    },
+    {
+      "game": "SS06",
+      "action": 106,
+      "level": 3,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-13-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "3672b3cb869286daacf8d4bede08d435de900420ff7c0dc01cc809fab13437d5",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 29842548,
+        "bytes": 195373,
+        "sha256": "fcb79a5376983c77b3e7cb2cc694e20d505fbc653576747ad22108a51f888add"
+      }
+    },
+    {
+      "game": "SS06",
+      "action": 107,
+      "level": 3,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-13-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "3672b3cb869286daacf8d4bede08d435de900420ff7c0dc01cc809fab13437d5",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 30143102,
+        "bytes": 192346,
+        "sha256": "b326b1a993b25882d160617bd1e9fc6cb0d3c088df787bd34b449ca4286e9375"
+      }
+    },
+    {
+      "game": "SS06",
+      "action": 112,
+      "level": 3,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-13-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "3672b3cb869286daacf8d4bede08d435de900420ff7c0dc01cc809fab13437d5",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 31749975,
+        "bytes": 222447,
+        "sha256": "a71da305c6f8fe5ef9b1fbcc17faa06188af04bc00406fd3496b64983902a91d"
+      }
+    },
+    {
+      "game": "SS06",
+      "action": 114,
+      "level": 3,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-13-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "3672b3cb869286daacf8d4bede08d435de900420ff7c0dc01cc809fab13437d5",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 32417548,
+        "bytes": 199127,
+        "sha256": "6a375f49c91221fde684044a4cc3939b4044e193cb72cc7ece36b0a08d857ac5"
+      }
+    },
+    {
+      "game": "SS06",
+      "action": 115,
+      "level": 3,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-13-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "3672b3cb869286daacf8d4bede08d435de900420ff7c0dc01cc809fab13437d5",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 32723104,
+        "bytes": 202782,
+        "sha256": "950cabfffa779c5f2fe07d02a2989e17c1151d1bd7e8eb14f7b011eff6e5217b"
+      }
+    },
+    {
+      "game": "SS06",
+      "action": 116,
+      "level": 3,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-13-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "3672b3cb869286daacf8d4bede08d435de900420ff7c0dc01cc809fab13437d5",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 33038031,
+        "bytes": 227402,
+        "sha256": "8009e5434fb40a9ddc61b4e5501ba5afb3f2a50c911595456926c918308ca776"
+      }
+    },
+    {
+      "game": "SS06",
+      "action": 117,
+      "level": 3,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-13-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "3672b3cb869286daacf8d4bede08d435de900420ff7c0dc01cc809fab13437d5",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 33376811,
+        "bytes": 211269,
+        "sha256": "2729fe356c263bef7deaf097b9be92451bd94ea2e266eaddd907b38cbb32ee3c"
+      }
+    },
+    {
+      "game": "SS06",
+      "action": 118,
+      "level": 3,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-13-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "3672b3cb869286daacf8d4bede08d435de900420ff7c0dc01cc809fab13437d5",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 33695041,
+        "bytes": 305110,
+        "sha256": "d990c268398363ddeed4f80a4d1df38db27e458e8e72b0d64489c1c40222861f"
+      }
+    },
+    {
+      "game": "SS06",
+      "action": 119,
+      "level": 3,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-13-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "3672b3cb869286daacf8d4bede08d435de900420ff7c0dc01cc809fab13437d5",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 34114043,
+        "bytes": 321634,
+        "sha256": "4a9d3b78961fcb81caaa7886e85c742cea32a4a40f901947766ad3a96b30d452"
+      }
+    },
+    {
+      "game": "SS06",
+      "action": 120,
+      "level": 3,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-13-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "3672b3cb869286daacf8d4bede08d435de900420ff7c0dc01cc809fab13437d5",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 34548681,
+        "bytes": 321276,
+        "sha256": "62f9915b1a7b9ad72419fdab5933633fcd3d2b5f62e5915c9dede5630b3b9ff5"
+      }
+    },
+    {
+      "game": "SS06",
+      "action": 121,
+      "level": 3,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-13-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "3672b3cb869286daacf8d4bede08d435de900420ff7c0dc01cc809fab13437d5",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 34981329,
+        "bytes": 319273,
+        "sha256": "294a2564b1ab369c121ddf301f12c41bb0b0694dd0dd77b1a850e9137958daf2"
+      }
+    },
+    {
+      "game": "SS06",
+      "action": 122,
+      "level": 3,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-13-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "3672b3cb869286daacf8d4bede08d435de900420ff7c0dc01cc809fab13437d5",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 35411059,
+        "bytes": 318357,
+        "sha256": "4a11af625f449f65c6f7eb8dfb3570da80e5884d0b8717c5cb81d2df29794404"
+      }
+    },
+    {
+      "game": "SS06",
+      "action": 123,
+      "level": 3,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-13-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "3672b3cb869286daacf8d4bede08d435de900420ff7c0dc01cc809fab13437d5",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 35838757,
+        "bytes": 317462,
+        "sha256": "fe317634749302639628d7e97970924126a01830d25d238350fd58eff97095f3"
+      }
+    },
+    {
+      "game": "SS06",
+      "action": 124,
+      "level": 3,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-13-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "3672b3cb869286daacf8d4bede08d435de900420ff7c0dc01cc809fab13437d5",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 36263524,
+        "bytes": 315674,
+        "sha256": "4d40b5047d61af11d39f474b1f68114a53bccf7ee463c5524fc55c8a7b4cb33b"
+      }
+    },
+    {
+      "game": "SS06",
+      "action": 125,
+      "level": 3,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-13-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "3672b3cb869286daacf8d4bede08d435de900420ff7c0dc01cc809fab13437d5",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 36685882,
+        "bytes": 315214,
+        "sha256": "2a37d35c11959e27269a237ea4dbcc66238ea305e7dd8eadf103e8481c598a5a"
+      }
+    },
+    {
+      "game": "SS06",
+      "action": 126,
+      "level": 3,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-13-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "3672b3cb869286daacf8d4bede08d435de900420ff7c0dc01cc809fab13437d5",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 37106375,
+        "bytes": 313886,
+        "sha256": "bf59f2f0bbdba1eb6628f0b893b16a440b6db1021ff27389b5d3a4417b6b571e"
+      }
+    },
+    {
+      "game": "SS06",
+      "action": 127,
+      "level": 3,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-13-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "3672b3cb869286daacf8d4bede08d435de900420ff7c0dc01cc809fab13437d5",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 37523110,
+        "bytes": 311625,
+        "sha256": "f824835f5522ad2f00d6662743568af0a2e423aa132a14452737804bcb45ee3f"
+      }
+    },
+    {
+      "game": "SS06",
+      "action": 128,
+      "level": 3,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-13-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "3672b3cb869286daacf8d4bede08d435de900420ff7c0dc01cc809fab13437d5",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 37937594,
+        "bytes": 311725,
+        "sha256": "39f9be96ff570a0005b34d04c510edad639526e3918201161ddadc734bfc94a5"
+      }
+    },
+    {
+      "game": "SS06",
+      "action": 131,
+      "level": 3,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-13-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "3672b3cb869286daacf8d4bede08d435de900420ff7c0dc01cc809fab13437d5",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 39181659,
+        "bytes": 312013,
+        "sha256": "82c146a858dff53043c7631a47434de25ea7d600ef0227ac4419cdc51a2b9bf6"
+      }
+    },
+    {
+      "game": "SS06",
+      "action": 132,
+      "level": 3,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-13-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "3672b3cb869286daacf8d4bede08d435de900420ff7c0dc01cc809fab13437d5",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 39596421,
+        "bytes": 312109,
+        "sha256": "09780ef3914ae077ed5117a0003b2d27a9d14400e197510d5a5a9870e95e79af"
+      }
+    },
+    {
+      "game": "SS06",
+      "action": 135,
+      "level": 3,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-13-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "3672b3cb869286daacf8d4bede08d435de900420ff7c0dc01cc809fab13437d5",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 40798156,
+        "bytes": 244682,
+        "sha256": "b6573369f9d049e6b6a1c4b2cbf69267a70e9e8e2725cae42394fac7c86e1b3d"
+      }
+    },
+    {
+      "game": "SS06",
+      "action": 136,
+      "level": 3,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-13-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "3672b3cb869286daacf8d4bede08d435de900420ff7c0dc01cc809fab13437d5",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 41159445,
+        "bytes": 244415,
+        "sha256": "67bf5599ecebc07119efb56d1572f8979cf6e871f0db3dc697e86377691e4103"
+      }
+    },
+    {
+      "game": "SS06",
+      "action": 138,
+      "level": 3,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-13-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "3672b3cb869286daacf8d4bede08d435de900420ff7c0dc01cc809fab13437d5",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 41886727,
+        "bytes": 214747,
+        "sha256": "cc5d0cc91c1e08f2465e0999e671e6d09304f2428a4714a4ee651602e0421a90"
+      }
+    },
+    {
+      "game": "SS06",
+      "action": 139,
+      "level": 3,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-13-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "3672b3cb869286daacf8d4bede08d435de900420ff7c0dc01cc809fab13437d5",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 42209534,
+        "bytes": 245827,
+        "sha256": "a931908b445218774005c887370c52a52785c5cfd449a2a2ded50837b4b6b726"
+      }
+    },
+    {
+      "game": "SS06",
+      "action": 140,
+      "level": 3,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-13-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "3672b3cb869286daacf8d4bede08d435de900420ff7c0dc01cc809fab13437d5",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 42569564,
+        "bytes": 262075,
+        "sha256": "61bc3e0972f7077071893a509617704c283eb78c0638992d65ddefa6240fada2"
+      }
+    },
+    {
+      "game": "SS06",
+      "action": 141,
+      "level": 3,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-13-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "3672b3cb869286daacf8d4bede08d435de900420ff7c0dc01cc809fab13437d5",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 42945037,
+        "bytes": 261269,
+        "sha256": "990482dde0c2e314e80fea02611d28ec8ed81c7f9c41f1c83eb1292fbc1786ce"
+      }
+    },
+    {
+      "game": "SS06",
+      "action": 142,
+      "level": 3,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-13-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "3672b3cb869286daacf8d4bede08d435de900420ff7c0dc01cc809fab13437d5",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 43317766,
+        "bytes": 259565,
+        "sha256": "1cd25e949dea55882b20add7794bc81d420d67448f1e38e706b7db84f568b44a"
+      }
+    },
+    {
+      "game": "SS06",
+      "action": 143,
+      "level": 3,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-13-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "3672b3cb869286daacf8d4bede08d435de900420ff7c0dc01cc809fab13437d5",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 43688199,
+        "bytes": 259102,
+        "sha256": "6658675b5dabdbbc2573e19636e6f6de1a291a5fc7abf997f00f8c9e1faf65be"
+      }
+    },
+    {
+      "game": "SS06",
+      "action": 144,
+      "level": 3,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-13-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "3672b3cb869286daacf8d4bede08d435de900420ff7c0dc01cc809fab13437d5",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 44057326,
+        "bytes": 258386,
+        "sha256": "8eaf661e73c6b73c55b9fbc9096ef994b581d6c0970403d58898db3646c19997"
+      }
+    },
+    {
+      "game": "SS06",
+      "action": 146,
+      "level": 3,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-13-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "3672b3cb869286daacf8d4bede08d435de900420ff7c0dc01cc809fab13437d5",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 44803239,
+        "bytes": 208418,
+        "sha256": "75ec65009fe60a7639300657295c8d0d573f6722aae87bd5729bfd668f31eaf3"
+      }
+    },
+    {
+      "game": "SS06",
+      "action": 147,
+      "level": 3,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-13-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "3672b3cb869286daacf8d4bede08d435de900420ff7c0dc01cc809fab13437d5",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 45117533,
+        "bytes": 256819,
+        "sha256": "f7b42c0cd313ad01ad28ddb87e739517f622d7fdc95de5ea622ae09259dedd2f"
+      }
+    },
+    {
+      "game": "SS06",
+      "action": 148,
+      "level": 3,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-13-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "3672b3cb869286daacf8d4bede08d435de900420ff7c0dc01cc809fab13437d5",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 45486703,
+        "bytes": 273435,
+        "sha256": "6f002d71298e80383cb26dc2cddafbf5be77246661bd77982d46cb75e71e387e"
+      }
+    },
+    {
+      "game": "SS06",
+      "action": 149,
+      "level": 3,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-13-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "3672b3cb869286daacf8d4bede08d435de900420ff7c0dc01cc809fab13437d5",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 45871508,
+        "bytes": 272627,
+        "sha256": "5618498e63b2f272246ff838260875ed72c1bf3c182e60a347334ceca6e6d1a0"
+      }
+    },
+    {
+      "game": "SS06",
+      "action": 150,
+      "level": 3,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-13-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "3672b3cb869286daacf8d4bede08d435de900420ff7c0dc01cc809fab13437d5",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 46253707,
+        "bytes": 270921,
+        "sha256": "704e2b2483ed8ab6ebd85fbce85f9ce609785bd73a934fb0755162907d995bff"
+      }
+    },
+    {
+      "game": "SS06",
+      "action": 151,
+      "level": 3,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-13-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "3672b3cb869286daacf8d4bede08d435de900420ff7c0dc01cc809fab13437d5",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 46633571,
+        "bytes": 270459,
+        "sha256": "ce2135c86e43b88f98c2b68d624146b62c5b24415a7a06af171391b84cac1688"
+      }
+    },
+    {
+      "game": "SS06",
+      "action": 152,
+      "level": 3,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-13-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "3672b3cb869286daacf8d4bede08d435de900420ff7c0dc01cc809fab13437d5",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 47011989,
+        "bytes": 269602,
+        "sha256": "1b5424f81e2f3e7c7feee203af9c7956032563f5402c42627c46b92ce8ed2779"
+      }
+    },
+    {
+      "game": "SS06",
+      "action": 153,
+      "level": 3,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-13-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "3672b3cb869286daacf8d4bede08d435de900420ff7c0dc01cc809fab13437d5",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 47387635,
+        "bytes": 268180,
+        "sha256": "f1e52eac4d150c73e755d72c587be0e0a3b510a4ae173e3184d7a563162d6590"
+      }
+    },
+    {
+      "game": "SS06",
+      "action": 154,
+      "level": 3,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-13-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "3672b3cb869286daacf8d4bede08d435de900420ff7c0dc01cc809fab13437d5",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 47761847,
+        "bytes": 267902,
+        "sha256": "515284defeef9cb5f8433edb0d4256f331957c6444dba9edb4c2ab7ce7d4cdc9"
+      }
+    },
+    {
+      "game": "SS06",
+      "action": 155,
+      "level": 3,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-13-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "3672b3cb869286daacf8d4bede08d435de900420ff7c0dc01cc809fab13437d5",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 48133700,
+        "bytes": 265869,
+        "sha256": "54db216ad062874e440345fb956aa112811cf29baa107380be73cea375a08577"
+      }
+    },
+    {
+      "game": "SS06",
+      "action": 156,
+      "level": 3,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-13-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "3672b3cb869286daacf8d4bede08d435de900420ff7c0dc01cc809fab13437d5",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 48502416,
+        "bytes": 264990,
+        "sha256": "71934f91dc39b364917398c5fd2456ec725c515ec1ce269a13009866304390fd"
+      }
+    },
+    {
+      "game": "SS06",
+      "action": 157,
+      "level": 3,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-13-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "3672b3cb869286daacf8d4bede08d435de900420ff7c0dc01cc809fab13437d5",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 48868319,
+        "bytes": 263307,
+        "sha256": "48c505ee969a333c44d76d40bd2fedb486f96d4706ce67dd1248df01ffb69fa9"
+      }
+    },
+    {
+      "game": "SS06",
+      "action": 158,
+      "level": 3,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-13-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "3672b3cb869286daacf8d4bede08d435de900420ff7c0dc01cc809fab13437d5",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 49238900,
+        "bytes": 196037,
+        "sha256": "f8a2260be21418aa81bcf5d2b63f04bbad75baf5c48cf39f9ce2b7f4f6f8da35"
+      }
+    },
+    {
+      "game": "SS06",
+      "action": 159,
+      "level": 3,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-13-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "3672b3cb869286daacf8d4bede08d435de900420ff7c0dc01cc809fab13437d5",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 49536436,
+        "bytes": 232438,
+        "sha256": "3de78393c80003d953c9025c6c6e251ae0cd231e9f30b4e82ac4b101711f3d7f"
+      }
+    },
+    {
+      "game": "SS06",
+      "action": 160,
+      "level": 3,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-13-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "3672b3cb869286daacf8d4bede08d435de900420ff7c0dc01cc809fab13437d5",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 49876468,
+        "bytes": 248565,
+        "sha256": "494e85157cb2a4d1a79d2fd004b8e9ed09ebb736f8d0cf3e23f4ed5d73400af4"
+      }
+    },
+    {
+      "game": "SS06",
+      "action": 161,
+      "level": 3,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-13-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "3672b3cb869286daacf8d4bede08d435de900420ff7c0dc01cc809fab13437d5",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 50230769,
+        "bytes": 247154,
+        "sha256": "8bb2c0e04ee1bc6204b26e40c6eb1b9d8dc56590f5dc122226b30493b419b71c"
+      }
+    },
+    {
+      "game": "SS06",
+      "action": 162,
+      "level": 3,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-13-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "3672b3cb869286daacf8d4bede08d435de900420ff7c0dc01cc809fab13437d5",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 50583610,
+        "bytes": 246881,
+        "sha256": "bf7a5cc44615460eaf1875532a442f644e5cea021e80c97de8ba7c81dcdbb0c1"
+      }
+    },
+    {
+      "game": "SS06",
+      "action": 163,
+      "level": 3,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-13-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "3672b3cb869286daacf8d4bede08d435de900420ff7c0dc01cc809fab13437d5",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 50935176,
+        "bytes": 245927,
+        "sha256": "f831426b37e3bb039615a9c58cb8425f37c5a0b03af8b3db4cb2e2586a579282"
+      }
+    },
+    {
+      "game": "SS06",
+      "action": 164,
+      "level": 3,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-13-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "3672b3cb869286daacf8d4bede08d435de900420ff7c0dc01cc809fab13437d5",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 51284751,
+        "bytes": 245119,
+        "sha256": "eb3c8a0c5e58b873ea6c60e438e55fb7e20347d351660e39330c99663c289b6b"
+      }
+    },
+    {
+      "game": "SS06",
+      "action": 165,
+      "level": 3,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-13-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "3672b3cb869286daacf8d4bede08d435de900420ff7c0dc01cc809fab13437d5",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 51631683,
+        "bytes": 243410,
+        "sha256": "de031cc9fe9da46914b89ef9394d063af8b520d7f95d792fb4aeb98d42b67536"
+      }
+    },
+    {
+      "game": "SS06",
+      "action": 166,
+      "level": 3,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-13-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "3672b3cb869286daacf8d4bede08d435de900420ff7c0dc01cc809fab13437d5",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 51976316,
+        "bytes": 251480,
+        "sha256": "094f6b6a70fc5521b9c5b1d0790cea005e97f23baf8d1a05dbce996b81672efe"
+      }
+    },
+    {
+      "game": "SS07",
+      "action": 12,
+      "level": 1,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-08-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "8f6eb210a28dbfebbdb65a97dff2e3e50b4c7fac9b166d62e5eb7a64410184dd",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 1302790,
+        "bytes": 144304,
+        "sha256": "a72ec1642ae1089fcd5eca1245892677ecf76cbc62021bcbb117eb3940f0a936"
+      }
+    },
+    {
+      "game": "SS07",
+      "action": 13,
+      "level": 1,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-08-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "8f6eb210a28dbfebbdb65a97dff2e3e50b4c7fac9b166d62e5eb7a64410184dd",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 1491496,
+        "bytes": 145526,
+        "sha256": "928bbb49be0eca3191fa2550913a2c00d86db6bab0b00902d1c6ac4f334a6356"
+      }
+    },
+    {
+      "game": "SS07",
+      "action": 14,
+      "level": 1,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-08-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "8f6eb210a28dbfebbdb65a97dff2e3e50b4c7fac9b166d62e5eb7a64410184dd",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 1682024,
+        "bytes": 146238,
+        "sha256": "221106d450a76dc1d8cc3a8cd3cc7a53ee553c97fa3ac1abd0fd210abd7a32d3"
+      }
+    },
+    {
+      "game": "SS07",
+      "action": 15,
+      "level": 1,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-08-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "8f6eb210a28dbfebbdb65a97dff2e3e50b4c7fac9b166d62e5eb7a64410184dd",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 1873921,
+        "bytes": 146975,
+        "sha256": "d793102c63283351d1b0b39da5b2c374e595bba8b653be29074508cc24979048"
+      }
+    },
+    {
+      "game": "SS07",
+      "action": 16,
+      "level": 1,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-08-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "8f6eb210a28dbfebbdb65a97dff2e3e50b4c7fac9b166d62e5eb7a64410184dd",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 2067167,
+        "bytes": 147712,
+        "sha256": "c2b30818a69a65e4218b16c3f04a0f04436d41afb618add74ef7b9f985d81b3e"
+      }
+    },
+    {
+      "game": "SS07",
+      "action": 17,
+      "level": 1,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-08-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "8f6eb210a28dbfebbdb65a97dff2e3e50b4c7fac9b166d62e5eb7a64410184dd",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 2264870,
+        "bytes": 122357,
+        "sha256": "afd173e4491b6cf386e52fe04c4c73b13792c4bac17aef64a368a3d9585151d4"
+      }
+    },
+    {
+      "game": "SS07",
+      "action": 18,
+      "level": 1,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-08-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "8f6eb210a28dbfebbdb65a97dff2e3e50b4c7fac9b166d62e5eb7a64410184dd",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 2435535,
+        "bytes": 174097,
+        "sha256": "56c3759aa9f19551e92d1d4b34d24551bc53127d394716b1d231801799d70727"
+      }
+    },
+    {
+      "game": "SS07",
+      "action": 19,
+      "level": 1,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-08-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "8f6eb210a28dbfebbdb65a97dff2e3e50b4c7fac9b166d62e5eb7a64410184dd",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 2668836,
+        "bytes": 191799,
+        "sha256": "52086ea1ad88942c0ec7d405fcb32a73fb9a131753f11194e931fb5595f789a2"
+      }
+    },
+    {
+      "game": "SS07",
+      "action": 20,
+      "level": 1,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-08-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "8f6eb210a28dbfebbdb65a97dff2e3e50b4c7fac9b166d62e5eb7a64410184dd",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 2920409,
+        "bytes": 192533,
+        "sha256": "e6a6cbde84b5391bbad87aabe0cb74e837496ebf28e130a673a470b8a28aa6a9"
+      }
+    },
+    {
+      "game": "SS07",
+      "action": 21,
+      "level": 1,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-08-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "8f6eb210a28dbfebbdb65a97dff2e3e50b4c7fac9b166d62e5eb7a64410184dd",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 3173330,
+        "bytes": 193270,
+        "sha256": "a2cf3e0478782908cc43ba9e136aae27d6f7215af077f6cd18a0df377d600c68"
+      }
+    },
+    {
+      "game": "SS07",
+      "action": 26,
+      "level": 1,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-08-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "8f6eb210a28dbfebbdb65a97dff2e3e50b4c7fac9b166d62e5eb7a64410184dd",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 4459348,
+        "bytes": 195707,
+        "sha256": "451b56ff2faf860e575d225ecb7067944ace8659f4d9ec671159b3dcd0143cb4"
+      }
+    },
+    {
+      "game": "SS07",
+      "action": 27,
+      "level": 1,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-08-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "8f6eb210a28dbfebbdb65a97dff2e3e50b4c7fac9b166d62e5eb7a64410184dd",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 4725354,
+        "bytes": 163326,
+        "sha256": "e5882a6d1a413f67a9e922b5966777a76cb8b5cd6a912021f427b1bfc8f2c1d7"
+      }
+    },
+    {
+      "game": "SS07",
+      "action": 29,
+      "level": 1,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-08-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "8f6eb210a28dbfebbdb65a97dff2e3e50b4c7fac9b166d62e5eb7a64410184dd",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 5230065,
+        "bytes": 176552,
+        "sha256": "a7aa7e9c1983a9538f1342b1c06aadd10b19bbaec9dc80d7e8d3d73925169d0e"
+      }
+    },
+    {
+      "game": "SS07",
+      "action": 30,
+      "level": 1,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-08-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "8f6eb210a28dbfebbdb65a97dff2e3e50b4c7fac9b166d62e5eb7a64410184dd",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 5481501,
+        "bytes": 205077,
+        "sha256": "144923b58d284f4940bcab4d9a1e8a969a429000d1eb0fab1d2c51437f87fabd"
+      }
+    },
+    {
+      "game": "SS07",
+      "action": 31,
+      "level": 1,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-08-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "8f6eb210a28dbfebbdb65a97dff2e3e50b4c7fac9b166d62e5eb7a64410184dd",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 5772739,
+        "bytes": 222765,
+        "sha256": "b38547209d6b3633b540f58079200e1f7eeebab9677822d27da7eee63f044ca1"
+      }
+    },
+    {
+      "game": "SS07",
+      "action": 32,
+      "level": 1,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-08-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "8f6eb210a28dbfebbdb65a97dff2e3e50b4c7fac9b166d62e5eb7a64410184dd",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 6082277,
+        "bytes": 223498,
+        "sha256": "416d2ed6f62fe84c63ce861a1034396fd65d4b461bfc909c40840625b2e05336"
+      }
+    },
+    {
+      "game": "SS07",
+      "action": 33,
+      "level": 1,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-08-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "8f6eb210a28dbfebbdb65a97dff2e3e50b4c7fac9b166d62e5eb7a64410184dd",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 6393161,
+        "bytes": 224254,
+        "sha256": "af934c8efe5762b570c62ab6612221725244fb8981bbb0fc988cfe5ede136b5a"
+      }
+    },
+    {
+      "game": "SS07",
+      "action": 34,
+      "level": 1,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-08-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "8f6eb210a28dbfebbdb65a97dff2e3e50b4c7fac9b166d62e5eb7a64410184dd",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 6705361,
+        "bytes": 224997,
+        "sha256": "a558ad25a77d499c60d6f583961b94002b701175a0e052287e3ae6730b7f4233"
+      }
+    },
+    {
+      "game": "SS07",
+      "action": 35,
+      "level": 1,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-08-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "8f6eb210a28dbfebbdb65a97dff2e3e50b4c7fac9b166d62e5eb7a64410184dd",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 7018916,
+        "bytes": 225733,
+        "sha256": "31ea9a42ef4570186f5494f750c5524cb3d70f603f7653380fd88ea54e8324a5"
+      }
+    },
+    {
+      "game": "SS07",
+      "action": 36,
+      "level": 1,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-08-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "8f6eb210a28dbfebbdb65a97dff2e3e50b4c7fac9b166d62e5eb7a64410184dd",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 7333872,
+        "bytes": 226469,
+        "sha256": "24a7e63e97fc0dd498392cca6ad02e8ab51ea82da19a9f6ae461caa9c3c1ee9b"
+      }
+    },
+    {
+      "game": "SS07",
+      "action": 37,
+      "level": 1,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-08-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "8f6eb210a28dbfebbdb65a97dff2e3e50b4c7fac9b166d62e5eb7a64410184dd",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 7650164,
+        "bytes": 227190,
+        "sha256": "b527c044d9ffd378a8cf40e53599bd14018d56cac79de0b56d885281b0500330"
+      }
+    },
+    {
+      "game": "SS07",
+      "action": 38,
+      "level": 1,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-08-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "8f6eb210a28dbfebbdb65a97dff2e3e50b4c7fac9b166d62e5eb7a64410184dd",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 7967266,
+        "bytes": 227373,
+        "sha256": "c99eb935bd69dda20b3ee77d2380bda6ca901cc08304fd84a16c3fbb6a6569f2"
+      }
+    },
+    {
+      "game": "SS07",
+      "action": 39,
+      "level": 1,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-08-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "8f6eb210a28dbfebbdb65a97dff2e3e50b4c7fac9b166d62e5eb7a64410184dd",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 8283745,
+        "bytes": 226702,
+        "sha256": "43e5be12ff04cf7be607e820e1bd0dc69bfcb6681de599c29cdf10184c7245b0"
+      }
+    },
+    {
+      "game": "SS07",
+      "action": 41,
+      "level": 1,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-08-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "8f6eb210a28dbfebbdb65a97dff2e3e50b4c7fac9b166d62e5eb7a64410184dd",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 8921795,
+        "bytes": 190488,
+        "sha256": "14c08ef9adfe6059cde4e5ce4c519e7c77485ce55f1fe709f4c35afe7491a7ea"
+      }
+    },
+    {
+      "game": "SS07",
+      "action": 42,
+      "level": 1,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-08-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "8f6eb210a28dbfebbdb65a97dff2e3e50b4c7fac9b166d62e5eb7a64410184dd",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 9208630,
+        "bytes": 191060,
+        "sha256": "fbcaab9cadfffeb6fb5ca0ce0babe4b737cc09053c97c84ff64fc99896465513"
+      }
+    },
+    {
+      "game": "SS07",
+      "action": 43,
+      "level": 1,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-08-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "8f6eb210a28dbfebbdb65a97dff2e3e50b4c7fac9b166d62e5eb7a64410184dd",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 9496078,
+        "bytes": 173187,
+        "sha256": "23a0a61bcfd1d95bcb1ae1bdd8c28a322aef00948776aeac5e2a1110b5be8ab6"
+      }
+    },
+    {
+      "game": "SS07",
+      "action": 44,
+      "level": 1,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-08-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "8f6eb210a28dbfebbdb65a97dff2e3e50b4c7fac9b166d62e5eb7a64410184dd",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 9761346,
+        "bytes": 211557,
+        "sha256": "fec624807a16e6b00b4a6fbe0bdb2853ae6094047177f40e00be961933247cda"
+      }
+    },
+    {
+      "game": "SS07",
+      "action": 45,
+      "level": 1,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-08-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "8f6eb210a28dbfebbdb65a97dff2e3e50b4c7fac9b166d62e5eb7a64410184dd",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 10072260,
+        "bytes": 227413,
+        "sha256": "89278353cf23b055398603ae1da48bc132f9de2cded3936bb90f54d90cd1a693"
+      }
+    },
+    {
+      "game": "SS07",
+      "action": 46,
+      "level": 1,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-08-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "8f6eb210a28dbfebbdb65a97dff2e3e50b4c7fac9b166d62e5eb7a64410184dd",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 10398883,
+        "bytes": 219140,
+        "sha256": "5417a9dfe6f02dbe4f457a21801f59fb35f6e32007925093e1b59e74e16359e9"
+      }
+    },
+    {
+      "game": "SS07",
+      "action": 47,
+      "level": 1,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-08-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "8f6eb210a28dbfebbdb65a97dff2e3e50b4c7fac9b166d62e5eb7a64410184dd",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 10717200,
+        "bytes": 219218,
+        "sha256": "5a71248409265130147e7e4ae31f15780c8510edd43443ff85394a07383259df"
+      }
+    },
+    {
+      "game": "SS07",
+      "action": 48,
+      "level": 1,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-08-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "8f6eb210a28dbfebbdb65a97dff2e3e50b4c7fac9b166d62e5eb7a64410184dd",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 11033949,
+        "bytes": 217625,
+        "sha256": "cf8c7982c8d8af330e2a66d9572549a3333d2f3f0354fb9c42ddf2349e854dd4"
+      }
+    },
+    {
+      "game": "SS07",
+      "action": 49,
+      "level": 1,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-08-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "8f6eb210a28dbfebbdb65a97dff2e3e50b4c7fac9b166d62e5eb7a64410184dd",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 11348770,
+        "bytes": 217430,
+        "sha256": "315175357cf5999a876cb863b4fe2e216c695a4539dbbf91f90ea039999e45dc"
+      }
+    },
+    {
+      "game": "SS07",
+      "action": 51,
+      "level": 1,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-08-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "8f6eb210a28dbfebbdb65a97dff2e3e50b4c7fac9b166d62e5eb7a64410184dd",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 11979800,
+        "bytes": 202929,
+        "sha256": "c226eacf5b753b5d7f955469d5fac16388505a81cf0acdc3a242cd76941ca0ad"
+      }
+    },
+    {
+      "game": "SS07",
+      "action": 52,
+      "level": 1,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-08-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "8f6eb210a28dbfebbdb65a97dff2e3e50b4c7fac9b166d62e5eb7a64410184dd",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 12283237,
+        "bytes": 202175,
+        "sha256": "eb865962c7a1c3e47f2721e93169fc254d1da3f124318c5a7915f9b0b243d873"
+      }
+    },
+    {
+      "game": "SS07",
+      "action": 53,
+      "level": 1,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-08-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "8f6eb210a28dbfebbdb65a97dff2e3e50b4c7fac9b166d62e5eb7a64410184dd",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 12585329,
+        "bytes": 201706,
+        "sha256": "e1c5799b38ea57be4bc45949eeb572b273a518fbdce4545400c2e11a322a1c00"
+      }
+    },
+    {
+      "game": "SS07",
+      "action": 54,
+      "level": 1,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-08-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "8f6eb210a28dbfebbdb65a97dff2e3e50b4c7fac9b166d62e5eb7a64410184dd",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 12886656,
+        "bytes": 210010,
+        "sha256": "0f254e38dabd93dc8201ad452178fb9d5a5836d8419b0a80dd3696d741982deb"
+      }
+    },
+    {
+      "game": "SS07",
+      "action": 56,
+      "level": 2,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-08-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "8f6eb210a28dbfebbdb65a97dff2e3e50b4c7fac9b166d62e5eb7a64410184dd",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 13520773,
+        "bytes": 213636,
+        "sha256": "c5a927abd9691391555a4b13ce5b595bb740afae18e7e380a187ce7e800ed925"
+      }
+    },
+    {
+      "game": "SS07",
+      "action": 57,
+      "level": 2,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-08-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "8f6eb210a28dbfebbdb65a97dff2e3e50b4c7fac9b166d62e5eb7a64410184dd",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 13836096,
+        "bytes": 205934,
+        "sha256": "e43de538a55a6e108e4847c910166a3c1793db6f2db45f99b1c61082b09e20d8"
+      }
+    },
+    {
+      "game": "SS07",
+      "action": 58,
+      "level": 2,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-08-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "8f6eb210a28dbfebbdb65a97dff2e3e50b4c7fac9b166d62e5eb7a64410184dd",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 14146059,
+        "bytes": 206401,
+        "sha256": "d4a157f2855a083da38467e136cd11963cce1368476280c714335e46f57a7a4a"
+      }
+    },
+    {
+      "game": "SS07",
+      "action": 59,
+      "level": 2,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-08-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "8f6eb210a28dbfebbdb65a97dff2e3e50b4c7fac9b166d62e5eb7a64410184dd",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 14453339,
+        "bytes": 203501,
+        "sha256": "8db7fe7193e16fd69e3a2cc930452e78a88c00ca45ef4c5b7434a60b4feb0e5d"
+      }
+    },
+    {
+      "game": "SS07",
+      "action": 60,
+      "level": 2,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-08-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "8f6eb210a28dbfebbdb65a97dff2e3e50b4c7fac9b166d62e5eb7a64410184dd",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 14758886,
+        "bytes": 178645,
+        "sha256": "d9785a4974867538c34abe282b3c16f3501bced84afae5133ec34bfdea942ceb"
+      }
+    },
+    {
+      "game": "SS07",
+      "action": 61,
+      "level": 2,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-08-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "8f6eb210a28dbfebbdb65a97dff2e3e50b4c7fac9b166d62e5eb7a64410184dd",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 15033554,
+        "bytes": 223681,
+        "sha256": "f59d9706fa84fba664d83903c98e644bafe1f389c7aac7d8fc607efe2a34fd5a"
+      }
+    },
+    {
+      "game": "SS07",
+      "action": 62,
+      "level": 2,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-08-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "8f6eb210a28dbfebbdb65a97dff2e3e50b4c7fac9b166d62e5eb7a64410184dd",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 15360691,
+        "bytes": 240709,
+        "sha256": "df8bc0edad8f380adcc466428ddd5f40b49c82ed7ee029d6aff092e50b4dade4"
+      }
+    },
+    {
+      "game": "SS07",
+      "action": 63,
+      "level": 2,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-08-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "8f6eb210a28dbfebbdb65a97dff2e3e50b4c7fac9b166d62e5eb7a64410184dd",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 15704698,
+        "bytes": 240798,
+        "sha256": "2b1ed0ee78bdec542eaea65c615ce66111cd9fa58ad5b1b972514efc06574ea4"
+      }
+    },
+    {
+      "game": "SS07",
+      "action": 64,
+      "level": 2,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-08-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "8f6eb210a28dbfebbdb65a97dff2e3e50b4c7fac9b166d62e5eb7a64410184dd",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 16048718,
+        "bytes": 240886,
+        "sha256": "51970752a1a6b71688c2576306f94f935e0359569128da2360addf69052716f9"
+      }
+    },
+    {
+      "game": "SS07",
+      "action": 65,
+      "level": 2,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-08-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "8f6eb210a28dbfebbdb65a97dff2e3e50b4c7fac9b166d62e5eb7a64410184dd",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 16392891,
+        "bytes": 240975,
+        "sha256": "bb7abb54c199e872447aa8829a12aaf84a0aae657564bc73a3373fa65a937fc7"
+      }
+    },
+    {
+      "game": "SS07",
+      "action": 66,
+      "level": 2,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-08-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "8f6eb210a28dbfebbdb65a97dff2e3e50b4c7fac9b166d62e5eb7a64410184dd",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 16737123,
+        "bytes": 241064,
+        "sha256": "f7685095bbb640b2ccca62c958a8a4275d3cd1fbdbf7b61b02698c6b279ecf4e"
+      }
+    },
+    {
+      "game": "SS07",
+      "action": 67,
+      "level": 2,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-08-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "8f6eb210a28dbfebbdb65a97dff2e3e50b4c7fac9b166d62e5eb7a64410184dd",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 17081351,
+        "bytes": 241158,
+        "sha256": "27c8f80f05e79865910b0a59b5eb01cabd0a979e88fd3f82a1495b8954c136bc"
+      }
+    },
+    {
+      "game": "SS07",
+      "action": 68,
+      "level": 2,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-08-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "8f6eb210a28dbfebbdb65a97dff2e3e50b4c7fac9b166d62e5eb7a64410184dd",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 17425598,
+        "bytes": 241249,
+        "sha256": "1eba4e59f9d43d73b827be6ee391239352e8e14c066cb461e9d825faa669a742"
+      }
+    },
+    {
+      "game": "SS07",
+      "action": 70,
+      "level": 2,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-08-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "8f6eb210a28dbfebbdb65a97dff2e3e50b4c7fac9b166d62e5eb7a64410184dd",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 18101723,
+        "bytes": 210207,
+        "sha256": "861b75918e185541a3764bce6f7533c6f6b6061980d24e2c482bbbd7367f7856"
+      }
+    },
+    {
+      "game": "SS07",
+      "action": 71,
+      "level": 2,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-08-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "8f6eb210a28dbfebbdb65a97dff2e3e50b4c7fac9b166d62e5eb7a64410184dd",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 18413785,
+        "bytes": 209612,
+        "sha256": "a810bd8828f1273a66b9c228c7cf0144aaa12b008f82b6b056ddf4c6cf758512"
+      }
+    },
+    {
+      "game": "SS07",
+      "action": 73,
+      "level": 2,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-08-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "8f6eb210a28dbfebbdb65a97dff2e3e50b4c7fac9b166d62e5eb7a64410184dd",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 19035992,
+        "bytes": 206873,
+        "sha256": "c7e388acd01864c57725e087734402604a19ce91d22338047d50b5f47dd0f724"
+      }
+    },
+    {
+      "game": "SS07",
+      "action": 74,
+      "level": 2,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-08-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "8f6eb210a28dbfebbdb65a97dff2e3e50b4c7fac9b166d62e5eb7a64410184dd",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 19343546,
+        "bytes": 205365,
+        "sha256": "88c1d17f6a59560a3fd472579529bf57afd7cb810e80ef76580c01905818d834"
+      }
+    },
+    {
+      "game": "SS07",
+      "action": 76,
+      "level": 2,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-08-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "8f6eb210a28dbfebbdb65a97dff2e3e50b4c7fac9b166d62e5eb7a64410184dd",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 19958406,
+        "bytes": 282457,
+        "sha256": "2a56dff04ea76315b077dbdb9553489eb3edc7a34174345871f93eb067ff18c0"
+      }
+    },
+    {
+      "game": "SS07",
+      "action": 77,
+      "level": 2,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-08-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "8f6eb210a28dbfebbdb65a97dff2e3e50b4c7fac9b166d62e5eb7a64410184dd",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 20347366,
+        "bytes": 282918,
+        "sha256": "bf5b8ddd199434db1f75ed816367cd48cddae7eca03d58c0793ddb52a37c149e"
+      }
+    },
+    {
+      "game": "SS07",
+      "action": 78,
+      "level": 2,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-08-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "8f6eb210a28dbfebbdb65a97dff2e3e50b4c7fac9b166d62e5eb7a64410184dd",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 20736697,
+        "bytes": 283007,
+        "sha256": "248b392593dd40b1a6d76693449c14f2cb77720fe253200e9aaf9bbdf7292ebd"
+      }
+    },
+    {
+      "game": "SS07",
+      "action": 79,
+      "level": 2,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-08-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "8f6eb210a28dbfebbdb65a97dff2e3e50b4c7fac9b166d62e5eb7a64410184dd",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 21125928,
+        "bytes": 283094,
+        "sha256": "2b160f9fa8ded4747fd1b45a4170a53337b79541ecf3ad466a62215a7b163bc8"
+      }
+    },
+    {
+      "game": "SS07",
+      "action": 80,
+      "level": 2,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-08-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "8f6eb210a28dbfebbdb65a97dff2e3e50b4c7fac9b166d62e5eb7a64410184dd",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 21515263,
+        "bytes": 283178,
+        "sha256": "6ce42846638ebf4f4d4b607b4688c1e7fe733f88bb20b22b891d85938ce5cd66"
+      }
+    },
+    {
+      "game": "SS07",
+      "action": 81,
+      "level": 2,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-08-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "8f6eb210a28dbfebbdb65a97dff2e3e50b4c7fac9b166d62e5eb7a64410184dd",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 21904599,
+        "bytes": 283263,
+        "sha256": "a1d94df9844d6250f28f6bf13370233938ae57533af8d5b82bae9954a682e4c9"
+      }
+    },
+    {
+      "game": "SS07",
+      "action": 82,
+      "level": 2,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-08-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "8f6eb210a28dbfebbdb65a97dff2e3e50b4c7fac9b166d62e5eb7a64410184dd",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 22294027,
+        "bytes": 283350,
+        "sha256": "3bf7a1445bbbbbf07924a4394abac14c1a9225ab60c6f6e89ee60cbc90a2a93c"
+      }
+    },
+    {
+      "game": "SS07",
+      "action": 83,
+      "level": 2,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-08-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "8f6eb210a28dbfebbdb65a97dff2e3e50b4c7fac9b166d62e5eb7a64410184dd",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 22677097,
+        "bytes": 277069,
+        "sha256": "1ad8c9c639470839722bff7b40d65f5fcfdc594404053e69aefd5eb40f1c8b6c"
+      }
+    },
+    {
+      "game": "SS07",
+      "action": 84,
+      "level": 2,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-08-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "8f6eb210a28dbfebbdb65a97dff2e3e50b4c7fac9b166d62e5eb7a64410184dd",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 23053200,
+        "bytes": 276406,
+        "sha256": "5521866469c041521b41737b95d40b2dd74868d1418a15b539eff98923e5dbae"
+      }
+    },
+    {
+      "game": "SS07",
+      "action": 85,
+      "level": 2,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-08-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "8f6eb210a28dbfebbdb65a97dff2e3e50b4c7fac9b166d62e5eb7a64410184dd",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 23426866,
+        "bytes": 274751,
+        "sha256": "fbcec9891d79028de510723db76147f3c90e775326560e7c681317dfb45c6150"
+      }
+    },
+    {
+      "game": "SS07",
+      "action": 86,
+      "level": 2,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-08-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "8f6eb210a28dbfebbdb65a97dff2e3e50b4c7fac9b166d62e5eb7a64410184dd",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 23798844,
+        "bytes": 274846,
+        "sha256": "e4a38b14daaeb0bb66ee9b0eaafbb3f8a839ba021dc474a433ad740a1ca3ffcd"
+      }
+    },
+    {
+      "game": "SS07",
+      "action": 87,
+      "level": 2,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-08-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "8f6eb210a28dbfebbdb65a97dff2e3e50b4c7fac9b166d62e5eb7a64410184dd",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 24169835,
+        "bytes": 273881,
+        "sha256": "793481e6b5ce01f8e109af5db91222c9facc8bcbe3eb3dc3339d0e114138ee6a"
+      }
+    },
+    {
+      "game": "SS07",
+      "action": 88,
+      "level": 2,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-08-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "8f6eb210a28dbfebbdb65a97dff2e3e50b4c7fac9b166d62e5eb7a64410184dd",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 24538962,
+        "bytes": 273164,
+        "sha256": "60b09170a41baae4f4adec98c0218ef39a94392edbf897cd6445181aa3619ba9"
+      }
+    },
+    {
+      "game": "SS07",
+      "action": 89,
+      "level": 2,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-08-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "8f6eb210a28dbfebbdb65a97dff2e3e50b4c7fac9b166d62e5eb7a64410184dd",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 24905519,
+        "bytes": 271475,
+        "sha256": "2fb56241ea473b7e200901bceed8aa2db519c1770ee11be1d5038d05029343a9"
+      }
+    },
+    {
+      "game": "SS07",
+      "action": 91,
+      "level": 2,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-08-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "8f6eb210a28dbfebbdb65a97dff2e3e50b4c7fac9b166d62e5eb7a64410184dd",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 25642886,
+        "bytes": 212179,
+        "sha256": "8cd0ca27af3506af015f3c21113935c2db273d195436909dcf2b6b88263f8b63"
+      }
+    },
+    {
+      "game": "SS07",
+      "action": 92,
+      "level": 2,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-08-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "8f6eb210a28dbfebbdb65a97dff2e3e50b4c7fac9b166d62e5eb7a64410184dd",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 25957105,
+        "bytes": 212634,
+        "sha256": "6efc35c035617a7bc4b6fb64db19af117bd16aa5df165ff61448c9bfcafe6319"
+      }
+    },
+    {
+      "game": "SS07",
+      "action": 94,
+      "level": 2,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-08-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "8f6eb210a28dbfebbdb65a97dff2e3e50b4c7fac9b166d62e5eb7a64410184dd",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 26589209,
+        "bytes": 215390,
+        "sha256": "26a558493185ff3f8f15190347f4d673d6ff41bef7226a7dcf43da65cfbda62c"
+      }
+    },
+    {
+      "game": "SS07",
+      "action": 95,
+      "level": 2,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-08-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "8f6eb210a28dbfebbdb65a97dff2e3e50b4c7fac9b166d62e5eb7a64410184dd",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 26907175,
+        "bytes": 211826,
+        "sha256": "fb97e99e91ada1dd1704831aca28f793333197528abd4a429e7036468a34c236"
+      }
+    },
+    {
+      "game": "SS07",
+      "action": 97,
+      "level": 2,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-08-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "8f6eb210a28dbfebbdb65a97dff2e3e50b4c7fac9b166d62e5eb7a64410184dd",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 27534097,
+        "bytes": 259981,
+        "sha256": "13507a592ab5c3eb9c39b127c24bbb00c64794fa2f1291480835a62c65b7e6f0"
+      }
+    },
+    {
+      "game": "SS07",
+      "action": 98,
+      "level": 2,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-08-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "8f6eb210a28dbfebbdb65a97dff2e3e50b4c7fac9b166d62e5eb7a64410184dd",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 27899248,
+        "bytes": 260440,
+        "sha256": "b9831c4dfa9d4ba4dc0f90ddb09162860f63a92839330936d85a97d71d63cddd"
+      }
+    },
+    {
+      "game": "SS07",
+      "action": 99,
+      "level": 2,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-08-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "8f6eb210a28dbfebbdb65a97dff2e3e50b4c7fac9b166d62e5eb7a64410184dd",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 28262754,
+        "bytes": 258514,
+        "sha256": "9b43338a8dbbfbe204a5788a27812e56ee9bd8ce0d98b7142fb49e133de7f528"
+      }
+    },
+    {
+      "game": "SS07",
+      "action": 100,
+      "level": 2,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-08-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "8f6eb210a28dbfebbdb65a97dff2e3e50b4c7fac9b166d62e5eb7a64410184dd",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 28623379,
+        "bytes": 257843,
+        "sha256": "e80d51d9a3dfeab39041c23d9df8c56152bb8a208f542f059f597a83797731aa"
+      }
+    },
+    {
+      "game": "SS07",
+      "action": 101,
+      "level": 2,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-08-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "8f6eb210a28dbfebbdb65a97dff2e3e50b4c7fac9b166d62e5eb7a64410184dd",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 28981598,
+        "bytes": 256182,
+        "sha256": "92e30158174d10e1fb6880c99b17fd9923a583ea594d74487fd8f1116e70db21"
+      }
+    },
+    {
+      "game": "SS07",
+      "action": 102,
+      "level": 2,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-08-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "8f6eb210a28dbfebbdb65a97dff2e3e50b4c7fac9b166d62e5eb7a64410184dd",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 29338076,
+        "bytes": 256276,
+        "sha256": "32b804d65835a0230701a4ce1b5e614de115ac41304945fe444b5f1c0708f6de"
+      }
+    },
+    {
+      "game": "SS07",
+      "action": 103,
+      "level": 2,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-08-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "8f6eb210a28dbfebbdb65a97dff2e3e50b4c7fac9b166d62e5eb7a64410184dd",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 29693367,
+        "bytes": 255076,
+        "sha256": "a877eb65a1d9d46d986f911ab6e348b5db40a9d588f7a77a9453bebec7e8b74c"
+      }
+    },
+    {
+      "game": "SS07",
+      "action": 104,
+      "level": 2,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-08-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "8f6eb210a28dbfebbdb65a97dff2e3e50b4c7fac9b166d62e5eb7a64410184dd",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 30046688,
+        "bytes": 254467,
+        "sha256": "52cbf5bd2759af1f13950df49478e43d570f531a43fe3a8767aa6804ae809fc3"
+      }
+    },
+    {
+      "game": "SS07",
+      "action": 105,
+      "level": 2,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-08-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "8f6eb210a28dbfebbdb65a97dff2e3e50b4c7fac9b166d62e5eb7a64410184dd",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 30397681,
+        "bytes": 252868,
+        "sha256": "5de337e96d51fb0594ba41b49e251d866b1765ae12eecb15cbe7b517ed5713f0"
+      }
+    },
+    {
+      "game": "SS07",
+      "action": 106,
+      "level": 2,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-08-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "8f6eb210a28dbfebbdb65a97dff2e3e50b4c7fac9b166d62e5eb7a64410184dd",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 30747044,
+        "bytes": 252966,
+        "sha256": "603aea5d43104d998304eecac3850e0a89ce5c06abc9f84f89760e04be9ecfdd"
+      }
+    },
+    {
+      "game": "SS07",
+      "action": 108,
+      "level": 2,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-08-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "8f6eb210a28dbfebbdb65a97dff2e3e50b4c7fac9b166d62e5eb7a64410184dd",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 31452232,
+        "bytes": 214053,
+        "sha256": "bcb93318f20f402072c119cc2da020244f45a1f459b0b36fd7f1c2ff056fa128"
+      }
+    },
+    {
+      "game": "SS07",
+      "action": 109,
+      "level": 2,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-08-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "8f6eb210a28dbfebbdb65a97dff2e3e50b4c7fac9b166d62e5eb7a64410184dd",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 31768011,
+        "bytes": 213952,
+        "sha256": "d44cdc0a9ac70de8fe810188b352f065c4bfc41b736c39f63f3bebfaa025d6a6"
+      }
+    },
+    {
+      "game": "SS07",
+      "action": 111,
+      "level": 2,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-08-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "8f6eb210a28dbfebbdb65a97dff2e3e50b4c7fac9b166d62e5eb7a64410184dd",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 32397578,
+        "bytes": 208239,
+        "sha256": "22e692f2b26c3af29b4e6ae5ccc4f29c77b32a7a6ee2599cbeeab910d3cebf72"
+      }
+    },
+    {
+      "game": "SS07",
+      "action": 112,
+      "level": 2,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-08-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "8f6eb210a28dbfebbdb65a97dff2e3e50b4c7fac9b166d62e5eb7a64410184dd",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 32709473,
+        "bytes": 208695,
+        "sha256": "05177b454bf0e846531676d56251659851b0512d933e6d937ba1329be4c7d53b"
+      }
+    },
+    {
+      "game": "SS07",
+      "action": 113,
+      "level": 2,
+      "frozenReceipt": {
+        "artifact": "choice-rationale-lot-08-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "8f6eb210a28dbfebbdb65a97dff2e3e50b4c7fac9b166d62e5eb7a64410184dd",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 33021680,
+        "bytes": 217274,
+        "sha256": "fd9ab8d567f8283d59d830fba8b8facdbb114df5abfa98913b7488ce49e984d4"
+      }
+    }
+  ],
+  "qualification": {
+    "qualifiedExpectationVariants": 0,
+    "automaticQualification": false,
+    "reasonReviewed": false,
+    "resultReviewed": false,
+    "limitations": [
+      "Only selection, relay, reflector and passage variants have native retained fixtures. Platform and transport adapters still require their own source-return review.",
+      "The diagnostic is not a frozen 109-game campaign.",
+      "Native level boundaries admit official progress separately; they do not by themselves confirm every predicted position.",
+      "Unchanged material groups are retained in the certificate but only changed groups are verbalized."
+    ]
+  },
+  "unchangedReasonProducer": {
+    "path": "src/sic/choice-actor-rationales.ts",
+    "sha256": "06c8dc3a3fd32cb9e9c66a82a3c68896ddc80f775e7be3079a45b9ff63cf1266",
+    "matchesD": true
+  },
+  "verificationLogs": {
+    "actor-native-replay.log": "aae31568bbdf1d603bd81a28bc32ca061d9ddb2891e2389a1a7fe13da9f39cb5",
+    "actor-focused-tests.log": "1f4ab03f5d08f27bd874a54f01595f752833c676ac5185715458cf9dd303d556",
+    "actor-typescript.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

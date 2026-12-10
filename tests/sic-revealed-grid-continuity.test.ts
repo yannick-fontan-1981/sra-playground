@@ -9,6 +9,8 @@ import type { GameObservation } from '../src/runtime/browser-games.ts';
 import { V6AgentService } from '../src/runtime/v6-agent-service.ts';
 import { toV6PublicObservation } from '../src/runtime/v6-agent-protocol.ts';
 import { createSicNavigateRevealedGrid } from '../src/sic/navigate-revealed-grid.ts';
+import { captureChoiceRationale } from '../src/sic/choice-rationale.ts';
+import { resolutionSentence } from '../src/sic/resolution-language-en.ts';
 import { preparedEffectsId } from '../src/sic/test-prepared-effects.ts';
 
 type Family = ReturnType<typeof createSicNavigateRevealedGrid>;
@@ -88,6 +90,18 @@ function shift(value: Packet, grid: Proposal['local']['grid'], action: string) {
 for (const variant of [false, true]) test('native known-grid prefix continues past an unrelated disclosure'
   + (variant ? ' after reflected positions, remapped colors, changed carrier shape and commands' : ''), async () => {
   const s = scenario(variant), family = createSicNavigateRevealedGrid();
+  const propose = family.propose.bind(family);
+  family.propose = async (observation, ...args) => {
+    const proposal = await propose(observation, ...args);
+    for (const [stepIndex, step] of (proposal?.steps ?? []).entries()) {
+      const captured = captureChoiceRationale((step as any).resolutionExplanation?.choice, {
+        observationRef: observation.observation_ref, level: observation.level_epoch, sequence: 0, stepIndex,
+      });
+      assert.ok(captured, 'Each proposed grid step retains a renderable decision-time reason');
+      assert.ok(resolutionSentence(captured.clause, [], captured));
+    }
+    return proposal;
+  };
   let used = false;
   const foreign: NativeFamily = {
     id: preparedEffectsId,

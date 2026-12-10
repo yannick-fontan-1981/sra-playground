@@ -1,3 +1,4 @@
+import { materialAssemblyChoice } from './choice-access-rationales.ts';
 import { measureTypedCarriers, typedReplacementCandidate, typedMaterialDescendants, typedMaterialRequests,
   typedChildPresent, typedLocalChildMark, typedMaterialDigest, typedSmallParts, novelTypedControls, rotatedTypedMarks,
   currentTypedMarks, typedControlMatches } from '../logos-engine/v6-typed-material-observation.ts';
@@ -460,7 +461,16 @@ export function createSicMaterialAssembly(family = materialAssemblyId): NativeFa
       const id = 'material-assembly:' + need.id;
       return { status: 'proposed', kind: family, local, scene, choice, strategy, actions, needId: need.id,
         binding: { observation_ref: ref, level_epoch: observation.level_epoch }, steps: [{ action, point_binding: pointBinding,
-          resolutionExplanation: explainAssemblyStep(strategy, choice, local),
+          resolutionExplanation: { ...explainAssemblyStep(strategy, choice, local),
+            choice: materialAssemblyChoice({ strategy, marked: !!local.marked, replacement: !!local.replacement,
+              fringe: local.marked ? fringeCounts(local.marked) : null, carriers: carriers.length,
+              recalled: !!choice.recalled || !!(choice.child && local.associations[choice.child.core_signature]),
+              reorient: !!choice.reorient, measuredTurn: local.rotation?.turns ?? null,
+              totalTurns: choice.assignment?.totalTurns ?? null, pieceTurns: choice.assignment?.pieceTurns ?? null,
+              source: !!source, targetColor: choice.child?.body_palette ?? null,
+              openRequests: (typedMaterialRequests(rows, observation, local.filled.map(shape)) as Request[])
+                .filter(request => !local.filled.some(box => same(box, request.bbox))).length,
+              marks: choice.child?.marks ?? null }, evidence) },
           expected_after: turn?.child && local.rotation ? rotateMarks(turn.child.marks, local.rotation.turns) : null }],
         ...(decision ? { sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
           instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true, situation: facts } } : {}),

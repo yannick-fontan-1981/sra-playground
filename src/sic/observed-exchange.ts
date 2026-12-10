@@ -1,3 +1,4 @@
+import { boundExchangeChoice, exchangeTrialChoice } from './choice-transport-rationales.ts';
 import type { NativeBox, NativeCommand, NativePoint, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import { observedCompletionFrame, observedTrackedRegions } from './completion-evidence.ts';
@@ -42,7 +43,8 @@ type BoundField = { floor: string[]; marks: Record<string, string>; doors: Recor
 export type BoundExchange = { field: BoundField; pose: Pose };
 type ExchangeStep = { action: NativeCommand; after: Pose };
 export type BoundExchangePlan = BoundExchange & { roles: ExchangeTransfer; steps: ExchangeStep[];
-  pressureTarget?: string; bridgeTarget?: string; revealControl?: string };
+  pressureTarget?: string; bridgeTarget?: string; revealControl?: string;
+  pressureProbe?: { pathLength: number; terminal: Pose; initiallyHeld: boolean; visitedPoses: number } };
 
 const point = (cell: string) => cell.split(',').map(Number) as [number, number];
 const step = (cell: string, [dx, dy]: NativePoint) => {
@@ -288,7 +290,7 @@ export function explainExchangeTrialStep(plan: ExchangePlan, grid: ObservedTrave
   const advancing = plan.route && plan.goal === 'reach_exit'
     ? ` The next move ${plan.partner ? 'exchanges places with the piece' : 'aims for the square'} at ${destination}.` : '';
   const uncertain = plan.route?.[0]?.certain === false ? ' The first move tests an uncertain interaction.' : '';
-  return { why: purpose + advancing + uncertain, expected: `Check whether the controlled piece reaches ${destination}.${movement}${transport}`, evidence,
+  return { choice: exchangeTrialChoice(plan, evidence), why: purpose + advancing + uncertain, expected: `Check whether the controlled piece reaches ${destination}.${movement}${transport}`, evidence,
     ...exchangeProjection(plan.focus, plan.route?.map(step => step.pose) ?? [], grid, exchangeDestination(plan, grid)) };
 }
 
@@ -604,6 +606,8 @@ export function explainBoundExchangeStep(plan: BoundExchangePlan, index: number,
   const support = footing && (swap || threatSwap) ? ` Check for a new foothold on ${cellName(footing)}.` : '';
   const goal = finishesAtExit ? `the exit at ${travelSquare(plan.roles.grid, point(field.exit))}` : 'the next planned interaction';
   return { why, expected: `${projectedExchange(previous, next)}${door}${support}`, evidence,
+    choice: boundExchangeChoice(plan, index, { swap: Boolean(swap), threatSwap: Boolean(threatSwap), leavesWeight: Boolean(leavesWeight),
+      preservedControl: Boolean(preservedControl), openFloor, passageOpen: Boolean(passage && doorOpen(passage, previous)), clearance }, evidence),
     ...exchangeProjection(previous.actor, plan.steps.slice(index).map(step => step.after), plan.roles.grid, goal) };
 }
 
@@ -631,7 +635,7 @@ export function explainExchangeSeriesStep(series: ExchangeSeries, index: number,
   const arrival = travelSquare(series.grid, point(next.actor));
   const why = swap ? `The measured exchange takes the controlled piece to ${arrival} on the route toward ${target}.`
     : `This walk reaches ${arrival} on the route toward ${target} while keeping the movable pieces in place.`;
-  return { why, expected: projectedExchange(before, next), evidence,
+  return { ...(plan ? { choice: exchangeTrialChoice(plan, evidence, index, before, next) } : {}), why, expected: projectedExchange(before, next), evidence,
     ...exchangeProjection(before.actor, (plan?.route ?? series.steps).slice(index).map(step => step.pose), series.grid, target) };
 }
 
@@ -731,6 +735,7 @@ export function planBoundExchange(roles: ExchangeTransfer, rows: NativeRows, inp
       for (let node: Node | undefined = state; node?.action; node = node.previous) path.push({ action: node.action, after: node.pose });
       path.reverse();
       if (reveal) return { ...scene, steps: path.slice(0, maximumCommittedActions), roles, pressureTarget: reveal,
+        pressureProbe: { pathLength: path.length, terminal: current, initiallyHeld: held(pose, reveal), visitedPoses: seen.size },
         ...(path.length <= maximumCommittedActions ? { revealControl: reveal } : {}) };
       const required = new Set(path.flatMap(({ after }) => field.doors[after.actor]?.controls ?? []));
       let pressureTarget: string | undefined, bridgeTarget: string | undefined;

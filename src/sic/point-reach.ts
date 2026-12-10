@@ -1,3 +1,4 @@
+import { pointReachChoice } from './choice-small-rationales.ts';
 import { geometricComponents, ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import type { NativeBox, NativeFamily, NativePoint, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { chooseLanding, landingModule } from './highlighted-route-card.ts';
@@ -121,7 +122,7 @@ export function createSicVerifyPointAccess(): NativeFamily<Proposal> {
       return {
         status: 'proposed', kind: verifyPointAccessId, local, actor, target, reserve, needId: need.id,
         binding: { observation_ref: ref, level_epoch: observation.level_epoch }, actions: [action],
-        steps: [{ action, expected_after: target, point_binding: witness, resolutionExplanation: { why, expected } }],
+        steps: [{ action, expected_after: target, point_binding: witness, resolutionExplanation: { why, expected, choice: pointReachChoice({ actor, to: target, reserve, radius: local.radius, cost: local.unitCost, blocked: local.blocked, layout }, evidence) } }],
         sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
           instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true,
           situation: facts },

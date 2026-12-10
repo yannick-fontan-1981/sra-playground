@@ -8,6 +8,7 @@ import { sicNeedId } from './need-identity.ts';
 import { searchCoverageRoute } from './coverage-route.ts';
 import { maximumCommittedActions, nextPlanMilestone } from './plan-step.ts';
 import { observedMechanicsGroup } from './strategy-agenda.ts';
+import { pairedPassageChoice } from './choice-spatial-rationales.ts';
 
 export const pairedPassageId = 'sic_paired_passage';
 export const learnPairedPassageId = 'sic_follow_paired_passages_after_motion';
@@ -23,12 +24,13 @@ type Scene = { actor: Part; goal: Frame; pairs: Pair[]; floor: Record<string, Na
 type OutletWitness = { ink: number; at: string; ref: string };
 type RewriteMemory = { sites: NativePoint[]; visited: string[]; tests: string[] };
 type Memory = { epoch: number; evidence: string[]; traversed: string[]; rejected: string[]; goal: Frame; outlets?: OutletWitness[];
-  rewrite?: RewriteMemory };
+  rewrite?: RewriteMemory; pairEvidence?: Record<string, string[]>; rejectionEvidence?: Record<string, string> };
 type KnownPassage = { side: number; actorPaint: number; ground: number; completed: number; ref: string;
   outlet?: { ink: number; refs: string[] }; visitedInk?: number };
 type Crossing = { pair: Pair; from: Frame; to: Frame };
 type Step = { direction: Direction; point: NativePoint; crossing?: Crossing };
-type Route = { steps: Step[]; target: Pick<Frame, 'box' | 'point'>; crossing?: Crossing; switchTest?: NativePoint };
+type Route = { steps: Step[]; target: Pick<Frame, 'box' | 'point'>; crossing?: Crossing; switchTest?: NativePoint;
+  switchDistances?: number[] };
 type Proposal = NativeProposal & { scene: Scene; memory: Memory; route: Route; known?: KnownPassage; needId: string; attempt: string };
 
 const width = ([l, , r]: NativeBox) => r - l + 1;
@@ -313,7 +315,8 @@ function planSwitchRoute(scene: Scene, memory: Memory, switches: Switches, rewri
   if (!choice) return null;
   const crossing = choice.route.find(step => step.crossing)?.crossing;
   const target = { point: choice.point, box: switchFootprint(choice.point, scene.pitch) };
-  return { steps: choice.route, target, switchTest: choice.point, ...(crossing ? { crossing } : {}) };
+  return { steps: choice.route, target, switchTest: choice.point, switchDistances: trials.map(trial => trial.route.length),
+    ...(crossing ? { crossing } : {}) };
 }
 
 /** Search positions together with the pairs already visited. A return through a
@@ -493,7 +496,9 @@ export function createSicPairedPassage(family = pairedPassageId, transferObserve
       if (!route) return null;
       const step = route.steps[0]!, action = { action_ref: step.direction[0], data: {} };
       const crossing = step.crossing;
-      const evidence: [string, ...string[]] = [ref, ...memory.evidence.filter(value => value !== ref)];
+      const evidence: [string, ...string[]] = [ref, ...new Set([...memory.evidence,
+        ...route.steps.flatMap(leg => leg.crossing ? memory.pairEvidence?.[leg.crossing.pair.key] ?? [] : []),
+        ...memory.rejected.flatMap(attempt => memory.rejectionEvidence?.[attempt] ?? [])].filter(value => value !== ref))];
       const mode = execution?.reasoningMode ?? 'exploration';
       const offer = { input: action.action_ref, expected: step.point, evidence };
       const switchContact = !!route.switchTest && same(step.point, route.switchTest);
@@ -537,8 +542,23 @@ export function createSicPairedPassage(family = pairedPassageId, transferObserve
         status: 'proposed', kind: family, scene, route, memory, ...(known ? { known } : {}),
         needId: need.id, attempt: key(origin(scene.actor.bbox)) + '/' + action.action_ref,
         binding: { observation_ref: ref, level_epoch: observation.level_epoch }, actions,
-        steps: actions.map((action, index) => ({ action, expected_after: path[index]!.point,
-          resolutionExplanation: explainPairedStep(scene, memory, route, index) })),
+        steps: actions.map((action, index) => {
+          const leg = path[index]!, pair = leg.crossing?.pair;
+          // Visiting both endpoints under older pairings does not verify this new transfer.
+          const verifiedPair = !!pair && (!!memory.pairEvidence?.[pair.key]?.length || !memory.rewrite && memory.traversed.includes(pair.key));
+          const pending = memory.rewrite ? [...scene.pairs.flatMap(pair => pair.frames), ...(scene.unpaired ?? [])]
+            .filter(frame => !memory.rewrite!.visited.includes(key(frame.point))).length
+            : scene.pairs.filter(pair => !memory.traversed.includes(pair.key)).length;
+          return { action, expected_after: leg.point, resolutionExplanation: {
+            ...explainPairedStep(scene, memory, route, index),
+            choice: pairedPassageChoice({ kind: route.switchTest ? 'switch' : leg.crossing ? 'cross' : pending ? 'approach' : 'exit',
+              confirmedPair: verifiedPair, neutral: !!scene.neutral, completeCoverage: !!scene.neutral || !!switches,
+              switching: !!route.switchTest, remainingVisits: pending, routeLength: route.steps.length - index,
+              switchDistances: route.switchDistances ?? [], rejected: memory.rejected, route: route.steps.slice(index),
+              pairs: scene.pairs, markings: { traversed: memory.traversed, rewrite: memory.rewrite ?? null,
+                flags: scene.flags.map(flag => ({ box: flag.bbox, color: flag.color, mask: flag.mask })), outlets: scene.outlets ?? null } }, evidence),
+          } };
+        }),
         ...(decision ? { sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
           instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true, situation: facts } } : {}),
         sicSituationCard: { strategy, need: route.crossing ? 'Verify a paired passage' : 'Exit after using the passages',
@@ -618,6 +638,9 @@ export function createSicPairedPassage(family = pairedPassageId, transferObserve
       const updated = rewrite ? { ...rewrite, visited: crossing ? [...new Set([...rewrite.visited, ...crossing.pair.frames.map(frame => key(frame.point))])] : rewrite.visited,
         tests: contact ? [...rewrite.tests, switchTestKey(scene, rewrite.visited, step.point)] : rewrite.tests } : null;
       local = { ...memory, evidence: moved ? [...memory.evidence.slice(-5), after.observation_ref] : memory.evidence,
+        ...(crossing ? { pairEvidence: { ...memory.pairEvidence, [crossing.pair.key]: [before.observation_ref, after.observation_ref] } } : {}),
+        rejectionEvidence: moved && altered ? {} : moved ? memory.rejectionEvidence ?? {} : { ...memory.rejectionEvidence,
+          [index === 0 ? proposal.attempt : key(route.steps[index - 1]!.point) + '/' + action.action_ref]: after.observation_ref },
         traversed: crossing && !memory.traversed.includes(crossing.pair.key) ? [...memory.traversed, crossing.pair.key] : memory.traversed,
         rejected: moved && altered ? [] : moved ? memory.rejected : [...memory.rejected,
           index === 0 ? proposal.attempt : key(route.steps[index - 1]!.point) + '/' + action.action_ref],

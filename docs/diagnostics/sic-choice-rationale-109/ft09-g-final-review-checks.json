@@ -1,0 +1,54 @@
+{
+  "sourceSha": "81e97572a31cb2b1592d21ab0f71e86de0d32066",
+  "sourceProofSha256": "70cec16b81425ed778a2a8be7a24fa0cb4c7283f5c6ae1f6cdda2e2ca3dfde2f",
+  "sourceJournals": 3,
+  "checkedLocations": 225,
+  "allLocationsMatch": true,
+  "actions": 75,
+  "fieldsRead": 225,
+  "allCapturedBeforeCommand": true,
+  "scope": "Final independent chronological reading of all retained FT09 G fields; no new native replay. Isolated admission, not a browser claim.",
+  "reviewedFieldsByChannel": {
+    "reason": 75,
+    "expectation": 75,
+    "result": 75
+  },
+  "acceptedFieldsByChannel": {
+    "reason": 75,
+    "expectation": 75,
+    "result": 75
+  },
+  "recoveredJudgmentsChanged": 0,
+  "comparisonsSha256": "867370622c43268d101bd4a38913e45ca854b699f891d85dd9ff0f6b49841c36",
+  "catalogueSha256": "6a4f29968b740c39bf77ef48c5cdb0cee3575a53368f92ef2e6ccb021469408a",
+  "recompiledComparisonsExact": true,
+  "recompiledBindingAndGuardsExact": true,
+  "compilerMetadataDifference": {
+    "field": "historicalCatalogue",
+    "compiler": "review-ft09-candidate-e.json",
+    "retained": "review-ft09-candidate-f.json",
+    "decision": "Keep the retained F historical link. This metadata field does not affect wording, field evidence or admission."
+  },
+  "counterexamplesRunNow": {
+    "pass": 34,
+    "fail": 0,
+    "command": "node --test tests/sic-field-correspondence-causality.test.ts tests/sic-field-clarity-proof.test.ts tests/sic-field-completion-clarity.test.ts tests/sic-field-prefix-rationale.test.ts tests/sic-choice-field-rationale.test.ts",
+    "logSha256": "6c742817c66d063e62d33b9403dee75cdc9e6a9d7a09bad4702f617c5c48b907"
+  },
+  "isolatedAdmission": {
+    "white": 225,
+    "orange": 0,
+    "absent": 0,
+    "file": "ft09-g-final-admission-projection.json",
+    "sha256": "e153300fa1f67ade9c9e843bc271af9ef326f105028247c9d3838e9388dd1065"
+  },
+  "score": {
+    "clarity": 4,
+    "fidelity": 4.5,
+    "continuity": 4.5,
+    "evidence": 4.5,
+    "decisiveCoverage": 5,
+    "total": 4.5,
+    "provisional": true
+  }
+}

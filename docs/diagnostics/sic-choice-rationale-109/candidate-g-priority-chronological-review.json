@@ -1,0 +1,3208 @@
+{
+  "schema": "sic.priority-chronological-review.v1",
+  "createdAtUtc": "2026-12-10T01:29:25.063159+00:00",
+  "nativeSourceSha": "81e97572a31cb2b1592d21ab0f71e86de0d32066",
+  "admissionSourceSha": "6f7c4cda8648ab2e91ac9b6a4273764de80da0fc",
+  "reviewer": "independent chronological rereading",
+  "scope": {
+    "priorityActions": 12,
+    "priorityFields": 36,
+    "chronologicalLevels": 7,
+    "chronologicalActions": 124,
+    "chronologicalFields": 372,
+    "chronologicalFieldColors": {
+      "white": 321,
+      "orange": 51
+    },
+    "viewerVerified": false,
+    "imagesInspectedInThisReview": false,
+    "note": "This review reads retained source facts, composed and inherited texts in action order. Live viewer, screenshots and clickable evidence are verified separately by coordination."
+  },
+  "counts": {
+    "white": 29,
+    "orange": 7
+  },
+  "provenanceChecks": {
+    "retainedByteRanges": 36,
+    "matchingByteRanges": 36,
+    "precommandCaptures": 12,
+    "textProjectionMatches": 36,
+    "sourceProofs": [
+      {
+        "game": "FT09",
+        "path": "ft09-g-editorial-source-proof.json.gz",
+        "sha256": "c2b1a981278f99400c7d41f0253ae3c34c80318d7907d14a635034bde2c1a2df",
+        "nativeSourceSha": "81e97572a31cb2b1592d21ab0f71e86de0d32066"
+      },
+      {
+        "game": "SPOR",
+        "path": "spor-g-editorial-source-proof.json.gz",
+        "sha256": "da6358732942cf82a122433a3cd782d590759c602b0b07a9be5939a26bfb9de6",
+        "nativeSourceSha": "81e97572a31cb2b1592d21ab0f71e86de0d32066"
+      },
+      {
+        "game": "ESCT",
+        "path": "esct-g-editorial-source-proof.json.gz",
+        "sha256": "3a23434f9eef32c1fa316aeac9cdfe8a739f5fe6896fa3e93e436d3e707b903e",
+        "nativeSourceSha": "81e97572a31cb2b1592d21ab0f71e86de0d32066"
+      }
+    ]
+  },
+  "admissionChange": false,
+  "scoresUnchanged": [
+    {
+      "game": "FT09",
+      "score": 4.5,
+      "sourceSha": "81e97572a31cb2b1592d21ab0f71e86de0d32066",
+      "reviewedActions": 75,
+      "reviewedFields": 225,
+      "levels": [
+        1,
+        6
+      ],
+      "scope": "existing complete local G reading; this supplementary priority review does not rescore it"
+    },
+    {
+      "game": "SPOR",
+      "score": 3.9,
+      "sourceSha": "81e97572a31cb2b1592d21ab0f71e86de0d32066",
+      "reviewedActions": 121,
+      "reviewedFields": 363,
+      "levels": [
+        1,
+        6
+      ],
+      "scope": "existing complete local G reading; this supplementary priority review does not rescore it"
+    },
+    {
+      "game": "ESCT",
+      "score": 3.4,
+      "sourceSha": "81e97572a31cb2b1592d21ab0f71e86de0d32066",
+      "reviewedActions": 118,
+      "reviewedFields": 354,
+      "levels": [
+        1,
+        6
+      ],
+      "scope": "existing complete local G reading; this supplementary priority review does not rescore it"
+    }
+  ],
+  "chronologicalReading": [
+    {
+      "game": "FT09",
+      "level": 6,
+      "start": 63,
+      "end": 75,
+      "flow": "63 mesure le contrôle à deux cellules ;64–68 réemploient son effet sur les configurations courantes ;69 et 70 réparent des effets secondaires de 63 et 66 ;71 et 72 créent d’autres écarts temporaires ;73 et 75 les restaurent, avec 74 corrigeant la dernière autre cellule.",
+      "gaps": [
+        "Les retours soutiennent chaque continuation, mais les restaurations 63→69,66→70,71→73,72→75 ne sont pas rappelées au moment où elles sont exécutées.",
+        "Le rappel répétitif du plan et des motifs reste plus long que nécessaire."
+      ]
+    },
+    {
+      "game": "SPOR",
+      "level": 2,
+      "start": 15,
+      "end": 28,
+      "flow": "15 reteste un symbole ;16–22 traitent les matières disponibles et observent les réponses ;23 constate le changement d’une tache de contrôle ;24 reteste la zone ;25–27 préparent une nouvelle matière à la sortie ;28 la libère et le niveau avance.",
+      "gaps": [
+        "À15 le symbole du coin supérieur gauche reste difficile à identifier seulement par les mots.",
+        "Le changement noir→blanc de 23 ne figure pas dans le Why du retest 24.",
+        "Les retours qui ne reconnaissent plus un compartiment laissent au lecteur le travail de relier sa nouvelle forme au prochain choix."
+      ]
+    },
+    {
+      "game": "SPOR",
+      "level": 3,
+      "start": 29,
+      "end": 45,
+      "flow": "29 reteste le symbole ;30 produit les deux pixels gris ;31 observe la sortie verte sans prouver l’identité de la matière ;32 libère la sortie sans terminer ;33–44 poursuivent les compartiments disponibles ;45 libère à nouveau la sortie et termine.",
+      "gaps": [
+        "L’absence de transfert confirmé à 31 n’empêche pas 32 : la présence actuelle de vert dans une sortie reconnue est suffisante, mais ce lien se lit sur deux actions.",
+        "Le lecteur doit suivre des compartiments dont l’identification change après certains clics."
+      ]
+    },
+    {
+      "game": "SPOR",
+      "level": 4,
+      "start": 46,
+      "end": 62,
+      "flow": "46 vide la sortie initiale sans terminer ;47 produit du gris ;48 fait apparaître le vert dans la sortie sans établir un transfert ;49 la vide sans terminer ;50–61 traitent la matière restante ;62 donne la libération finale.",
+      "gaps": [
+        "Le même texte 31/48 ne signifie pas la même preuve : L4 possède ses propres images et reçus.",
+        "La chaîne 47→48→49 reste lisible, mais la différence entre libération réussie et objectif du niveau achevé doit être conservée."
+      ]
+    },
+    {
+      "game": "ESCT",
+      "level": 3,
+      "start": 34,
+      "end": 54,
+      "flow": "34–39 amènent le curseur au mur puis ouvrent la voie de la pièce.40–46 traversent vers une entrée latérale menacée ;47 la ferme.48–54 déplacent le curseur en laissant libres la pièce et sa case annoncée, jusqu’au contour.",
+      "gaps": [
+        "40 ne relie pas l’avance relative de 5 tours au délai absolu d’arrivée du rival ni au geste Space de 47.",
+        "Le succès ultérieur de 47 ne justifie pas rétroactivement le choix 40."
+      ]
+    },
+    {
+      "game": "ESCT",
+      "level": 5,
+      "start": 77,
+      "end": 93,
+      "flow": "77–80 préparent le rendez-vous ;81 essaie de retenir la pièce ;82 atteint une issue voisine ;83 l’ouvre ;84 revient auprès de la pièce et observe une nouvelle marque ;85 libère la pièce ;86 ferme derrière elle ;87–93 suivent les marques vers le contour.",
+      "gaps": [
+        "Observed 81 conserve l’incertitude du maintien, mais les Why hérités 82/83 la font disparaître avec «held in place».",
+        "Les Why candidats 82/83 améliorent la fidélité mais restent répétitifs et n’annoncent pas assez directement le déplacement puis le test immédiats.",
+        "La chaîne 83→84→85→86 donne en revanche une progression vérifiable de prémisse observée en geste suivant."
+      ]
+    },
+    {
+      "game": "ESCT",
+      "level": 6,
+      "start": 94,
+      "end": 118,
+      "flow": "94–100 préparent et ouvrent la route ;101–111 suivent les marques ;112–114 rejoignent puis essaient de contenir un rival ;115 rouvre le passage et observe son absence locale ;116–117 suivent la pièce ;118 rapporte la fin officielle.",
+      "gaps": [
+        "115 ne doit pas annoncer la disparition du rival avant son retour.",
+        "Le saut 117→118 change de famille et de repère sans explication : Why hérité parle soudain de pushing position à row 11,column 10 ; la famille de 118 utilise width 16, après la grille 12×10 des interventions. Il ne faut pas interpréter ce changement comme un repère déjà expliqué au lecteur.",
+        "Check 118 reste hérité faute de composition. Le retour hérité 118 décrit l’arrivée physique, alors que le candidat G se réduit au verdict final et reste refusé."
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "game": "FT09",
+      "level": 6,
+      "sequence": 63,
+      "localSequence": 1,
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 47,
+          "y": 41
+        }
+      },
+      "context": {
+        "before": "Les motifs donnent la couleur requise de la cellule jaune (48,42), tandis que la cellule jaune au-dessus doit rester différente du vert. La marque magenta suggère un effet sur deux cellules, encore non mesuré dans cette situation.",
+        "gesture": "Cliquer la cellule (48,42) avant de dérouler le plan. Le test vérifie un effet qui rendrait momentanément incorrecte la cellule supérieure, avec restauration planifiée à (48,34).",
+        "observed": "Les deux cellules passent au vert ; le reste du champ reste inchangé. Le reçu confirme le périmètre prédit du test.",
+        "next": "Le retour acquis autorise le réemploi du type de contrôle à 64. La réparation de la cellule supérieure est exécutée plus tard à 69 ; le texte de 69 ne rappelle pas explicitement sa dette envers 63.",
+        "look": "Cellule (48,42), cellule supérieure (48,34), motif de référence (48,50), motif portant la contrainte grise (40,26). Repères en pixels, indexés comme le texte.",
+        "timing": "Le test précède le plan de réparation : la prédiction du geste n’est pas présentée comme un effet déjà acquis.",
+        "limit": "Why est long, mais la première phrase donne le but du test. Les 13 clics et 22 contraintes restent conditionnels ; le compteur seul ne démontre pas que le plan a déjà réussi."
+      },
+      "capturedAt": {
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:63:frame:f4ca1c017efff199",
+        "sequence": 62,
+        "level": 6,
+        "stepIndex": 0
+      },
+      "capturePrecedesAction": true,
+      "publicBeforeSha256": "d815ce3647df9da5e7d264272e3d2253b07e04fd62922ddfd00a0a156a6fffa1",
+      "publicAfterSha256": "1f2382cb93dfd164851c2775d7a5a8c8dea77b4c09234f28a25dd4d8dc808a2e",
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:63:frame:f4ca1c017efff199",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:42:frame:77716da8d4ce63eb",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:62:frame:e7fda5d2c54ee988",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:b537cde839031c14"
+      ],
+      "locations": {
+        "detail": {
+          "replay": "ft09-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "ft09-g.jsonl.audit.jsonl",
+          "offset": 19966390,
+          "bytes": 289072,
+          "sha256": "eceda21afd988e65909d7ec05611be24a2546eaed42715a19ef19b63fbffba96"
+        },
+        "executed": {
+          "replay": "ft09-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "ft09-g.jsonl.audit-events.jsonl",
+          "offset": 18506056,
+          "bytes": 177146,
+          "sha256": "bc49e04e812c14c5a0a177cb2d5ab62f391fb75b1b0d1cae280e2e2c96606167"
+        },
+        "acquired": {
+          "replay": "ft09-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "ft09-g.jsonl.audit-events.jsonl",
+          "offset": 18683202,
+          "bytes": 90971,
+          "sha256": "c74ef6de2fde4500647e632b0c978726efab07919b25acba88a18d544f96ba61"
+        }
+      },
+      "byteRangeChecks": [
+        {
+          "kind": "detail",
+          "replay": "ft09-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "ft09-g.jsonl.audit.jsonl",
+          "offset": 19966390,
+          "bytes": 289072,
+          "sha256": "eceda21afd988e65909d7ec05611be24a2546eaed42715a19ef19b63fbffba96",
+          "actualSha256": "eceda21afd988e65909d7ec05611be24a2546eaed42715a19ef19b63fbffba96",
+          "matches": true
+        },
+        {
+          "kind": "executed",
+          "replay": "ft09-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "ft09-g.jsonl.audit-events.jsonl",
+          "offset": 18506056,
+          "bytes": 177146,
+          "sha256": "bc49e04e812c14c5a0a177cb2d5ab62f391fb75b1b0d1cae280e2e2c96606167",
+          "actualSha256": "bc49e04e812c14c5a0a177cb2d5ab62f391fb75b1b0d1cae280e2e2c96606167",
+          "matches": true
+        },
+        {
+          "kind": "acquired",
+          "replay": "ft09-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "ft09-g.jsonl.audit-events.jsonl",
+          "offset": 18683202,
+          "bytes": 90971,
+          "sha256": "c74ef6de2fde4500647e632b0c978726efab07919b25acba88a18d544f96ba61",
+          "actualSha256": "c74ef6de2fde4500647e632b0c978726efab07919b25acba88a18d544f96ba61",
+          "matches": true
+        }
+      ],
+      "proofDocument": "ft09-g-editorial-source-proof.json.gz"
+    },
+    {
+      "game": "FT09",
+      "level": 6,
+      "sequence": 64,
+      "localSequence": 2,
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 23,
+          "y": 41
+        }
+      },
+      "context": {
+        "before": "63 a confirmé l’effet du type de contrôle. Le motif (24,34) demande du vert pour la cellule jaune située dessous à (24,42). La marque vise ici un motif, pas une seconde cellule modifiable.",
+        "gesture": "Cliquer (24,42) pour corriger cette seule cellule, en gardant le motif supérieur intact.",
+        "observed": "La cellule sélectionnée devient verte ; le reste du champ reste inchangé.",
+        "next": "65 peut poursuivre le même plan après cette confirmation. La référence explicite à 63 rend le passage du test à l’emploi de l’effet facile à suivre.",
+        "look": "Cellule jaune (24,42), petit motif directement au-dessus (24,34), sa case blanche sous le centre vert.",
+        "timing": "Le geste vient après la mesure 63 ; la différence entre un voisin cellule et un voisin motif explique pourquoi un seul changement est attendu.",
+        "limit": "La réduction de 12 à 11 cellules incorrectes est utile, mais le lecteur doit encore relier les contraintes au motif dessiné."
+      },
+      "capturedAt": {
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:64:frame:015f0b3aaeaddbad",
+        "sequence": 63,
+        "level": 6,
+        "stepIndex": 0
+      },
+      "capturePrecedesAction": true,
+      "publicBeforeSha256": "1f2382cb93dfd164851c2775d7a5a8c8dea77b4c09234f28a25dd4d8dc808a2e",
+      "publicAfterSha256": "a88e1f77b4883c2fad363e1f229a5b3e00bf6224bf3adc00e7de07a31a9801ef",
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:64:frame:015f0b3aaeaddbad",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:63:frame:f4ca1c017efff199",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:42:frame:77716da8d4ce63eb",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:62:frame:e7fda5d2c54ee988",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:b537cde839031c14"
+      ],
+      "locations": {
+        "detail": {
+          "replay": "ft09-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "ft09-g.jsonl.audit.jsonl",
+          "offset": 20255462,
+          "bytes": 459892,
+          "sha256": "db3f6543cde5892bbc5d3637c16fdeb602f079ae346dd1ac96943722a977d0de"
+        },
+        "executed": {
+          "replay": "ft09-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "ft09-g.jsonl.audit-events.jsonl",
+          "offset": 18774173,
+          "bytes": 347819,
+          "sha256": "b49e7f86faad02ad5b20574090cb4832e26190d3e278ef05dabd97b99c6eb1c6"
+        },
+        "acquired": {
+          "replay": "ft09-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "ft09-g.jsonl.audit-events.jsonl",
+          "offset": 19121992,
+          "bytes": 91695,
+          "sha256": "53e92e0579455810e92c1536921516fd6589e6eab3e7f5b17cec3716832412dd"
+        }
+      },
+      "byteRangeChecks": [
+        {
+          "kind": "detail",
+          "replay": "ft09-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "ft09-g.jsonl.audit.jsonl",
+          "offset": 20255462,
+          "bytes": 459892,
+          "sha256": "db3f6543cde5892bbc5d3637c16fdeb602f079ae346dd1ac96943722a977d0de",
+          "actualSha256": "db3f6543cde5892bbc5d3637c16fdeb602f079ae346dd1ac96943722a977d0de",
+          "matches": true
+        },
+        {
+          "kind": "executed",
+          "replay": "ft09-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "ft09-g.jsonl.audit-events.jsonl",
+          "offset": 18774173,
+          "bytes": 347819,
+          "sha256": "b49e7f86faad02ad5b20574090cb4832e26190d3e278ef05dabd97b99c6eb1c6",
+          "actualSha256": "b49e7f86faad02ad5b20574090cb4832e26190d3e278ef05dabd97b99c6eb1c6",
+          "matches": true
+        },
+        {
+          "kind": "acquired",
+          "replay": "ft09-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "ft09-g.jsonl.audit-events.jsonl",
+          "offset": 19121992,
+          "bytes": 91695,
+          "sha256": "53e92e0579455810e92c1536921516fd6589e6eab3e7f5b17cec3716832412dd",
+          "actualSha256": "53e92e0579455810e92c1536921516fd6589e6eab3e7f5b17cec3716832412dd",
+          "matches": true
+        }
+      ],
+      "proofDocument": "ft09-g-editorial-source-proof.json.gz"
+    },
+    {
+      "game": "FT09",
+      "level": 6,
+      "sequence": 75,
+      "localSequence": 13,
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 7,
+          "y": 9
+        }
+      },
+      "context": {
+        "before": "74 a donné le changement prévu. La dernière cellule incorrecte est verte à (8,10), alors que la case grise à gauche du centre du motif (16,10) exige une couleur différente du vert. La marque pointe hors du champ.",
+        "gesture": "Cliquer (8,10) pour rendre cette cellule jaune sans promettre de changement dans une seconde cellule hors champ.",
+        "observed": "L’image 1 du retour montre le vert devenu jaune et le reste préservé ; le reçu rapporte séparément la fin du niveau 6.",
+        "next": "Le niveau se termine. Ce geste réalise aussi la restauration annoncée à 72, mais cette connexion n’est pas nommée dans Why 75.",
+        "look": "Cellule (8,10), motif (16,10), bord supérieur du champ ; puis première image de l’animation gagnante.",
+        "timing": "Il reste une seule discordance après 74. La fin officielle n’est utilisée que dans Observed, après l’édition physique.",
+        "limit": "La continuation cite 74 et le plan antérieur, mais ne dit pas directement «restaurer la cellule changée à 72»."
+      },
+      "capturedAt": {
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:75:frame:28459b08fc383253",
+        "sequence": 74,
+        "level": 6,
+        "stepIndex": 11
+      },
+      "capturePrecedesAction": true,
+      "publicBeforeSha256": "d993ab8ece790161f796fbc65b7db01ffc5817164465d1cbe8c851122e6c1560",
+      "publicAfterSha256": "3724eefe0f870aace9338d9ab30abb3561bd14c6de6c59c356774b9212a2469c",
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:64:frame:015f0b3aaeaddbad",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:63:frame:f4ca1c017efff199",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:42:frame:77716da8d4ce63eb",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:62:frame:e7fda5d2c54ee988",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:b537cde839031c14"
+      ],
+      "locations": {
+        "detail": {
+          "replay": "ft09-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "ft09-g.jsonl.audit.jsonl",
+          "offset": 25244864,
+          "bytes": 454176,
+          "sha256": "7fa18c405b2d46e5ef69cc2dc671f37e2f2b7532d794e6e13e87c910ff2a7ef5"
+        },
+        "executed": {
+          "replay": "ft09-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "ft09-g.jsonl.audit-events.jsonl",
+          "offset": 23517629,
+          "bytes": 337969,
+          "sha256": "835aebbd3a2a89663a021ec7c437c6cb1802beaabb1028bb47dc8d0e99b3bc5a"
+        },
+        "acquired": {
+          "replay": "ft09-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "ft09-g.jsonl.audit-events.jsonl",
+          "offset": 23855598,
+          "bytes": 83370,
+          "sha256": "70aa5484f207b4c2d0b31925b3fbaf7e5e5245fe36321859b2b953ac161a4dfe"
+        }
+      },
+      "byteRangeChecks": [
+        {
+          "kind": "detail",
+          "replay": "ft09-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "ft09-g.jsonl.audit.jsonl",
+          "offset": 25244864,
+          "bytes": 454176,
+          "sha256": "7fa18c405b2d46e5ef69cc2dc671f37e2f2b7532d794e6e13e87c910ff2a7ef5",
+          "actualSha256": "7fa18c405b2d46e5ef69cc2dc671f37e2f2b7532d794e6e13e87c910ff2a7ef5",
+          "matches": true
+        },
+        {
+          "kind": "executed",
+          "replay": "ft09-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "ft09-g.jsonl.audit-events.jsonl",
+          "offset": 23517629,
+          "bytes": 337969,
+          "sha256": "835aebbd3a2a89663a021ec7c437c6cb1802beaabb1028bb47dc8d0e99b3bc5a",
+          "actualSha256": "835aebbd3a2a89663a021ec7c437c6cb1802beaabb1028bb47dc8d0e99b3bc5a",
+          "matches": true
+        },
+        {
+          "kind": "acquired",
+          "replay": "ft09-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "ft09-g.jsonl.audit-events.jsonl",
+          "offset": 23855598,
+          "bytes": 83370,
+          "sha256": "70aa5484f207b4c2d0b31925b3fbaf7e5e5245fe36321859b2b953ac161a4dfe",
+          "actualSha256": "70aa5484f207b4c2d0b31925b3fbaf7e5e5245fe36321859b2b953ac161a4dfe",
+          "matches": true
+        }
+      ],
+      "proofDocument": "ft09-g-editorial-source-proof.json.gz"
+    },
+    {
+      "game": "SPOR",
+      "level": 2,
+      "sequence": 23,
+      "localSequence": 9,
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 39,
+          "y": 52
+        }
+      },
+      "context": {
+        "before": "Après 22, une zone marquée reste vide. À (39,49), le compartiment retenu porte encore une marque blanche sans matière visible.",
+        "gesture": "Tester son contrôle (40,53) pour chercher un changement local ou une réponse voisine. Le Why G favorable localement reste orange parce que sa garde recouvre aussi le retest 24 refusé.",
+        "observed": "Le compartiment reste vide et sa marque blanche reste visible ; la petite tache noire au contrôle devient blanche sur 4 pixels. Aucun transfert n’est confirmé.",
+        "next": "24 répète le clic. Son Why ne dit pas que la tache a changé à 23 ni ce que le second essai doit départager : le lecteur doit encore reconstruire ce lien.",
+        "look": "Compartiment (39,49), petite tache du contrôle (40,53), puis zones voisines ; les seules coordonnées des régions vides ne rendent pas Check G meilleur que l’ancien.",
+        "timing": "Il s’agit d’un premier test de la zone maintenant vide et marquée, après le traitement 22 ; la justification du retest suivant reste manquante.",
+        "limit": "Why 23 et Check 23 restent orange. Observed 23 est blanc : il localise le changement utile sans inventer de matière transférée."
+      },
+      "capturedAt": {
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:23:frame:b5b4fc5500bdb452",
+        "sequence": 22,
+        "level": 2,
+        "stepIndex": 0
+      },
+      "capturePrecedesAction": true,
+      "publicBeforeSha256": "b5e26b9471e53b1b704eab6479d89f878051dc68a2a4cc597a148fd235110443",
+      "publicAfterSha256": "47e135ead52139adbeb2a11b8db8113d562af28568a2849b78ef9647b04c7393",
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:23:frame:b5b4fc5500bdb452",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:14:frame:9c5cf1b142ceda30",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:15:frame:145517c50e6f48b1",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:16:frame:a19e26ff84d813fe"
+      ],
+      "locations": {
+        "detail": {
+          "replay": "spor-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "spor-g.jsonl.audit.jsonl",
+          "offset": 9352177,
+          "bytes": 589928,
+          "sha256": "a95da83e94402df333fb4132cbb6d9ba49450ab46d44ce096d4cc5937a66a52b"
+        },
+        "executed": {
+          "replay": "spor-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "spor-g.jsonl.audit-events.jsonl",
+          "offset": 8917056,
+          "bytes": 481593,
+          "sha256": "df00aec5e2e59f32d966dd1d4c27faef249063a6d9c0b681551d7ea0a116e069"
+        },
+        "acquired": {
+          "replay": "spor-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "spor-g.jsonl.audit-events.jsonl",
+          "offset": 9398649,
+          "bytes": 89879,
+          "sha256": "e212cc6a10fab9398ceca5e4bdc19d1fe0a5cef39349ecb67510f8ac9af9a559"
+        }
+      },
+      "byteRangeChecks": [
+        {
+          "kind": "detail",
+          "replay": "spor-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "spor-g.jsonl.audit.jsonl",
+          "offset": 9352177,
+          "bytes": 589928,
+          "sha256": "a95da83e94402df333fb4132cbb6d9ba49450ab46d44ce096d4cc5937a66a52b",
+          "actualSha256": "a95da83e94402df333fb4132cbb6d9ba49450ab46d44ce096d4cc5937a66a52b",
+          "matches": true
+        },
+        {
+          "kind": "executed",
+          "replay": "spor-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "spor-g.jsonl.audit-events.jsonl",
+          "offset": 8917056,
+          "bytes": 481593,
+          "sha256": "df00aec5e2e59f32d966dd1d4c27faef249063a6d9c0b681551d7ea0a116e069",
+          "actualSha256": "df00aec5e2e59f32d966dd1d4c27faef249063a6d9c0b681551d7ea0a116e069",
+          "matches": true
+        },
+        {
+          "kind": "acquired",
+          "replay": "spor-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "spor-g.jsonl.audit-events.jsonl",
+          "offset": 9398649,
+          "bytes": 89879,
+          "sha256": "e212cc6a10fab9398ceca5e4bdc19d1fe0a5cef39349ecb67510f8ac9af9a559",
+          "actualSha256": "e212cc6a10fab9398ceca5e4bdc19d1fe0a5cef39349ecb67510f8ac9af9a559",
+          "matches": true
+        }
+      ],
+      "proofDocument": "spor-g-editorial-source-proof.json.gz"
+    },
+    {
+      "game": "SPOR",
+      "level": 3,
+      "sequence": 31,
+      "localSequence": 3,
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 55,
+          "y": 29
+        }
+      },
+      "context": {
+        "before": "30 a laissé deux pixels gris après le traitement du mélange. La sortie (60,21) reste vide. Le compartiment gris (55,22) et celui de (8,49) ont la même priorité.",
+        "gesture": "Tester le contrôle (56,30) du compartiment plus avancé horizontalement vers la sortie.",
+        "observed": "Deux pixels gris et la marque disparaissent du compartiment ;30 pixels verts apparaissent dans la sortie. Couleur et quantité diffèrent, donc ce retour n’établit pas l’identité de la matière transférée.",
+        "next": "32 teste la libération de la sortie désormais remplie. Ce choix repose sur la matière verte actuellement visible et sur le contrôle de sortie déjà reconnu ; il ne requiert pas d’affirmer que les deux pixels gris sont devenus les 30 verts.",
+        "look": "Compartiment gris (55,22), contrôle (56,30), sortie (60,21), alternative plus à gauche (8,49).",
+        "timing": "Le geste suit l’apparition du gris à 30. La priorité égale est départagée par la position vers la sortie, puis le nouveau contenu de la sortie justifie 32.",
+        "limit": "Le texte de 31 est plus court que l’ancien ; le lien causal complet se lit avec 30 puis 32. Le refus de conclure au transfert n’est pas un constat d’échec du geste."
+      },
+      "capturedAt": {
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:31:frame:3a932be20abc9581",
+        "sequence": 30,
+        "level": 3,
+        "stepIndex": 0
+      },
+      "capturePrecedesAction": true,
+      "publicBeforeSha256": "55c15ef5748f334373453b0225e5b810627edf10e6dcb94f6a14324a354ffa8f",
+      "publicAfterSha256": "cb2e591d1ec580aea6604017e61ae72f126316a81f3142a7205902b677255907",
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:31:frame:3a932be20abc9581",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:28:frame:19587ef702db407c",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:29:frame:371fb35877829987",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:14:frame:9c5cf1b142ceda30",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:15:frame:145517c50e6f48b1",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:30:frame:475f306d2ff2fb4f"
+      ],
+      "locations": {
+        "detail": {
+          "replay": "spor-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "spor-g.jsonl.audit.jsonl",
+          "offset": 14789309,
+          "bytes": 765074,
+          "sha256": "72d6f5f4b2475ba5ff9aeae6252b946523201c6a55a2e08c930da8574c8d842a"
+        },
+        "executed": {
+          "replay": "spor-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "spor-g.jsonl.audit-events.jsonl",
+          "offset": 14229383,
+          "bytes": 646051,
+          "sha256": "89276284980996a57018373862ac72eff95d416d75ceb473f6c5704916d1c243"
+        },
+        "acquired": {
+          "replay": "spor-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "spor-g.jsonl.audit-events.jsonl",
+          "offset": 14875434,
+          "bytes": 105664,
+          "sha256": "d1faa7d9f3f9e33c9af01498b4a8ccbc230aa86d27a8d6ee83fd2f727512dd51"
+        }
+      },
+      "byteRangeChecks": [
+        {
+          "kind": "detail",
+          "replay": "spor-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "spor-g.jsonl.audit.jsonl",
+          "offset": 14789309,
+          "bytes": 765074,
+          "sha256": "72d6f5f4b2475ba5ff9aeae6252b946523201c6a55a2e08c930da8574c8d842a",
+          "actualSha256": "72d6f5f4b2475ba5ff9aeae6252b946523201c6a55a2e08c930da8574c8d842a",
+          "matches": true
+        },
+        {
+          "kind": "executed",
+          "replay": "spor-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "spor-g.jsonl.audit-events.jsonl",
+          "offset": 14229383,
+          "bytes": 646051,
+          "sha256": "89276284980996a57018373862ac72eff95d416d75ceb473f6c5704916d1c243",
+          "actualSha256": "89276284980996a57018373862ac72eff95d416d75ceb473f6c5704916d1c243",
+          "matches": true
+        },
+        {
+          "kind": "acquired",
+          "replay": "spor-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "spor-g.jsonl.audit-events.jsonl",
+          "offset": 14875434,
+          "bytes": 105664,
+          "sha256": "d1faa7d9f3f9e33c9af01498b4a8ccbc230aa86d27a8d6ee83fd2f727512dd51",
+          "actualSha256": "d1faa7d9f3f9e33c9af01498b4a8ccbc230aa86d27a8d6ee83fd2f727512dd51",
+          "matches": true
+        }
+      ],
+      "proofDocument": "spor-g-editorial-source-proof.json.gz"
+    },
+    {
+      "game": "SPOR",
+      "level": 4,
+      "sequence": 48,
+      "localSequence": 3,
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 55,
+          "y": 29
+        }
+      },
+      "context": {
+        "before": "46 a vidé les 14 pixels verts initiaux sans terminer L4.47 a transformé le mélange en deux pixels gris. La sortie est de nouveau vide ; le compartiment (55,22) est disponible.",
+        "gesture": "Tester le même type de contrôle à (56,30), avec le départage horizontal documenté dans cette situation de L4.",
+        "observed": "Le compartiment perd ses deux pixels gris et sa marque ; la sortie gagne 30 pixels verts. La simultanéité ne suffit pas à prouver le transfert.",
+        "next": "49 essaie de libérer la sortie remplie ; elle se vide sans terminer le niveau.50 reprend le traitement de matière ailleurs. Le reçu de 48 est propre à L4 malgré des textes identiques à 31.",
+        "look": "Même région droite que 31, mais dans l’état L4 des actions 47–49 ; comparer les quantités et couleurs sur les images de cette action.",
+        "timing": "Le gris est disponible après 47 et la sortie vide ; le fait nouveau observé à 48 suffit à motiver 49.",
+        "limit": "Ne pas rattacher 48 à l’image de 31 : mêmes mots, sources et retour distincts."
+      },
+      "capturedAt": {
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:48:frame:c41f1d47935da97c",
+        "sequence": 47,
+        "level": 4,
+        "stepIndex": 0
+      },
+      "capturePrecedesAction": true,
+      "publicBeforeSha256": "49ea7b1054eac1aabff429074c234855eb984ccaac5e002ba1d04db16f3efb30",
+      "publicAfterSha256": "79695962c28d5cc6870f174a81c488a1ddcbc6bb025aa5850fb294fa81c32498",
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:48:frame:c41f1d47935da97c",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:45:frame:02d92b1747e8c9d9",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:46:frame:54beb3d7559a8d9f",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:14:frame:9c5cf1b142ceda30",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:15:frame:145517c50e6f48b1",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:28:frame:19587ef702db407c",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:29:frame:371fb35877829987"
+      ],
+      "locations": {
+        "detail": {
+          "replay": "spor-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "spor-g.jsonl.audit.jsonl",
+          "offset": 26735469,
+          "bytes": 744140,
+          "sha256": "6d98b058a11f9a54f19c4104d722baaff3063e2bee3462df648f3dde15ead223"
+        },
+        "executed": {
+          "replay": "spor-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "spor-g.jsonl.audit-events.jsonl",
+          "offset": 25871827,
+          "bytes": 638755,
+          "sha256": "12f6ea3617938afdef5ed33a3665af1f288c2606237b68ec42cc1b95a5b0c5d2"
+        },
+        "acquired": {
+          "replay": "spor-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "spor-g.jsonl.audit-events.jsonl",
+          "offset": 26510582,
+          "bytes": 93141,
+          "sha256": "77aacbd23203013c2106b792d2dc9c4c8caca4fe41b9fe888cacf18365a2c80e"
+        }
+      },
+      "byteRangeChecks": [
+        {
+          "kind": "detail",
+          "replay": "spor-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "spor-g.jsonl.audit.jsonl",
+          "offset": 26735469,
+          "bytes": 744140,
+          "sha256": "6d98b058a11f9a54f19c4104d722baaff3063e2bee3462df648f3dde15ead223",
+          "actualSha256": "6d98b058a11f9a54f19c4104d722baaff3063e2bee3462df648f3dde15ead223",
+          "matches": true
+        },
+        {
+          "kind": "executed",
+          "replay": "spor-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "spor-g.jsonl.audit-events.jsonl",
+          "offset": 25871827,
+          "bytes": 638755,
+          "sha256": "12f6ea3617938afdef5ed33a3665af1f288c2606237b68ec42cc1b95a5b0c5d2",
+          "actualSha256": "12f6ea3617938afdef5ed33a3665af1f288c2606237b68ec42cc1b95a5b0c5d2",
+          "matches": true
+        },
+        {
+          "kind": "acquired",
+          "replay": "spor-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "spor-g.jsonl.audit-events.jsonl",
+          "offset": 26510582,
+          "bytes": 93141,
+          "sha256": "77aacbd23203013c2106b792d2dc9c4c8caca4fe41b9fe888cacf18365a2c80e",
+          "actualSha256": "77aacbd23203013c2106b792d2dc9c4c8caca4fe41b9fe888cacf18365a2c80e",
+          "matches": true
+        }
+      ],
+      "proofDocument": "spor-g-editorial-source-proof.json.gz"
+    },
+    {
+      "game": "ESCT",
+      "level": 3,
+      "sequence": 40,
+      "localSequence": 7,
+      "command": {
+        "id": 2
+      },
+      "context": {
+        "before": "39 a ouvert (ligne 2,colonne 5), devant la pièce verte. Le modèle prévoit au passage (5,9) une avance de 5 tours du rival brun sur la pièce ; le curseur aurait 7 déplacements à faire.",
+        "gesture": "Descendre le curseur vers (3,5) pour commencer le trajet jusqu’au passage à fermer.",
+        "observed": "Le curseur atteint (3,5), la pièce verte entre en (2,5) et sa marque suivante pointe (3,5).",
+        "next": "41–46 poursuivent le trajet ;47 ferme effectivement le passage. Ces succès ultérieurs ne remplacent pas l’échéance qui manque au choix 40.",
+        "look": "Curseur magenta (2,5) puis (3,5), pièce verte (2,4) puis (2,5), passage lointain (5,9), rival brun et sa marque.",
+        "timing": "Le changement de plan arrive juste après l’ouverture 39, mais 5 tours d’avance relative et 7 déplacements ne donnent pas au lecteur le temps restant avant l’arrivée du rival ni le tour nécessaire pour Space.",
+        "limit": "Why reste orange ; la phrase candidate plus précise sur l’avance relative n’achève pas la justification temporelle. Check et Observed restent indépendamment blancs."
+      },
+      "capturedAt": {
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:40:frame:dc92266b77279dda",
+        "sequence": 39,
+        "level": 3,
+        "stepIndex": 0
+      },
+      "capturePrecedesAction": true,
+      "publicBeforeSha256": "373b41e548bdd7a46bcbbee536a38578ab2765f5a89e27d5f16e8c1302f4037a",
+      "publicAfterSha256": "1a4de59fe7260533753b647a43a822385ea19d0015d94626682d3e7b0cdabc5a",
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:40:frame:dc92266b77279dda",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:34:frame:3238e70436af0dfe",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:35:frame:ec0441193bf0d447",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:36:frame:220f436a3b2e79cf",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:37:frame:b2fc9a34872f0c06",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:38:frame:4b24222ad2d3c311",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:39:frame:6bf3fd284b51fa7b"
+      ],
+      "locations": {
+        "detail": {
+          "member": "esct-g.jsonl.audit.jsonl",
+          "offset": 13319550,
+          "bytes": 501493,
+          "sha256": "c046f052162c0153370997c13c953aaefd61ceb43843920f48cb9e1ecf9015cf"
+        },
+        "executed": {
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 12749528,
+          "bytes": 307300,
+          "sha256": "f9df1828385f69f18675ef599858e03a1b03d325b904657f7da5a7902923625a"
+        },
+        "acquired": {
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 13056828,
+          "bytes": 178108,
+          "sha256": "39e1e3504392d36a0c0720a6264862c3edeb6eac7de4d69aa66499bce40f9ad6"
+        }
+      },
+      "byteRangeChecks": [
+        {
+          "kind": "detail",
+          "member": "esct-g.jsonl.audit.jsonl",
+          "offset": 13319550,
+          "bytes": 501493,
+          "sha256": "c046f052162c0153370997c13c953aaefd61ceb43843920f48cb9e1ecf9015cf",
+          "actualSha256": "c046f052162c0153370997c13c953aaefd61ceb43843920f48cb9e1ecf9015cf",
+          "matches": true
+        },
+        {
+          "kind": "executed",
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 12749528,
+          "bytes": 307300,
+          "sha256": "f9df1828385f69f18675ef599858e03a1b03d325b904657f7da5a7902923625a",
+          "actualSha256": "f9df1828385f69f18675ef599858e03a1b03d325b904657f7da5a7902923625a",
+          "matches": true
+        },
+        {
+          "kind": "acquired",
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 13056828,
+          "bytes": 178108,
+          "sha256": "39e1e3504392d36a0c0720a6264862c3edeb6eac7de4d69aa66499bce40f9ad6",
+          "actualSha256": "39e1e3504392d36a0c0720a6264862c3edeb6eac7de4d69aa66499bce40f9ad6",
+          "matches": true
+        }
+      ],
+      "proofDocument": "esct-g-editorial-source-proof.json.gz"
+    },
+    {
+      "game": "ESCT",
+      "level": 5,
+      "sequence": 81,
+      "localSequence": 5,
+      "command": {
+        "id": 5
+      },
+      "context": {
+        "before": "77–80 ont amené le curseur au rendez-vous (3,5) avec la pièce verte. La marque du rival rouge pointe cette case.",
+        "gesture": "Essayer Space sur la case commune pour immobiliser la pièce pendant la préparation d’une issue.",
+        "observed": "Curseur et pièce restent en place ; aucun rival n’entre dans la case. La pièce masque le sol : son immobilité ne confirme pas le maintien par un mur. Sa marque pointe (3,6).",
+        "next": "82 prépare l’issue voisine sous condition de maintien, encore incertaine. Observed 81 donne explicitement cette limite avant la suite.",
+        "look": "Case commune (3,5), marque du rival visant cette case, marque verte (3,6), sol caché sous la pièce.",
+        "timing": "Le curseur vient de rejoindre la pièce et une menace annonce cette même case ; le test intervient avant le départ vers l’ouverture voisine.",
+        "limit": "Why G répète cinq fois la même case et reste orange. Observed blanc répare une certitude abusive présente dans les anciens textes."
+      },
+      "capturedAt": {
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:81:frame:fd63d8e0a45d5ff2",
+        "sequence": 80,
+        "level": 5,
+        "stepIndex": 0
+      },
+      "capturePrecedesAction": true,
+      "publicBeforeSha256": "659f12ec272f60e1e1ebc22fe616dcc3a748cdf5f0ac4e3f2944fb999c6abb44",
+      "publicAfterSha256": "124845a3f0fb838b346c0a8ce58231908c67112fbd4d34b1ec9bce1cff953f48",
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:81:frame:fd63d8e0a45d5ff2",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:75:frame:3f148004c3ea55a8",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:76:frame:e3436ceb3d4a1815",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:77:frame:bcce0f6d0e10c91a",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:78:frame:d1fe38c7f8c78122",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:79:frame:f8481c5996d14d03",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:80:frame:dbb6ed833c1581cc"
+      ],
+      "locations": {
+        "detail": {
+          "member": "esct-g.jsonl.audit.jsonl",
+          "offset": 34028010,
+          "bytes": 504785,
+          "sha256": "95077e6241e704fbd1908fd707fbe2e8794a9a0590165bb1d08ef7a578852422"
+        },
+        "executed": {
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 32957023,
+          "bytes": 313044,
+          "sha256": "27c9c5bc142401d7b6cb3a6772aed5ad80d5895ec05daa1c0538be691841d941"
+        },
+        "acquired": {
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 33270067,
+          "bytes": 178578,
+          "sha256": "a20e5f8998907b8fdfc388febf2b8bddf3e7549da6c07624828a9fdbecbd0005"
+        }
+      },
+      "byteRangeChecks": [
+        {
+          "kind": "detail",
+          "member": "esct-g.jsonl.audit.jsonl",
+          "offset": 34028010,
+          "bytes": 504785,
+          "sha256": "95077e6241e704fbd1908fd707fbe2e8794a9a0590165bb1d08ef7a578852422",
+          "actualSha256": "95077e6241e704fbd1908fd707fbe2e8794a9a0590165bb1d08ef7a578852422",
+          "matches": true
+        },
+        {
+          "kind": "executed",
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 32957023,
+          "bytes": 313044,
+          "sha256": "27c9c5bc142401d7b6cb3a6772aed5ad80d5895ec05daa1c0538be691841d941",
+          "actualSha256": "27c9c5bc142401d7b6cb3a6772aed5ad80d5895ec05daa1c0538be691841d941",
+          "matches": true
+        },
+        {
+          "kind": "acquired",
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 33270067,
+          "bytes": 178578,
+          "sha256": "a20e5f8998907b8fdfc388febf2b8bddf3e7549da6c07624828a9fdbecbd0005",
+          "actualSha256": "a20e5f8998907b8fdfc388febf2b8bddf3e7549da6c07624828a9fdbecbd0005",
+          "matches": true
+        }
+      ],
+      "proofDocument": "esct-g-editorial-source-proof.json.gz"
+    },
+    {
+      "game": "ESCT",
+      "level": 5,
+      "sequence": 82,
+      "localSequence": 6,
+      "command": {
+        "id": 2
+      },
+      "context": {
+        "before": "81 a montré une pièce immobile, mais pas un mur visible sous elle. Le plan retient une issue voisine à (4,5), évitant parcours déjà emprunté et menaces visibles.",
+        "gesture": "Descendre le curseur à (4,5) pour préparer l’essai d’ouverture.",
+        "observed": "Le curseur atteint (4,5). La pièce verte reste en (3,5), marque vers (3,6). Aucun constat ne rend le mur masqué visible.",
+        "next": "83 peut tester l’ouverture parce que le curseur est maintenant sur la case choisie. Le Why 83 devrait commencer par ce fait acquis.",
+        "look": "Curseur quittant (3,5) vers (4,5), pièce verte restée à (3,5), marque vers (3,6).",
+        "timing": "Le déplacement prépare le prochain Space. Le maintien de la pièce est une condition du plan, pas une propriété définitivement acquise à 81.",
+        "limit": "Why G décrit un minimum parmi une seule route sans exposer l’étape immédiate ; il reste orange. Le Why hérité affirme pourtant «held in place» : ce repli n’est pas certifié vrai. Check blanc nomme explicitement un mur inféré."
+      },
+      "capturedAt": {
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:82:frame:843a4084a3a0ce06",
+        "sequence": 81,
+        "level": 5,
+        "stepIndex": 0
+      },
+      "capturePrecedesAction": true,
+      "publicBeforeSha256": "124845a3f0fb838b346c0a8ce58231908c67112fbd4d34b1ec9bce1cff953f48",
+      "publicAfterSha256": "094ebd18d3e8af48043e737898847a552a7950979211eefa932992402d600586",
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:82:frame:843a4084a3a0ce06",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:76:frame:e3436ceb3d4a1815",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:77:frame:bcce0f6d0e10c91a",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:78:frame:d1fe38c7f8c78122",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:79:frame:f8481c5996d14d03",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:80:frame:dbb6ed833c1581cc",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:81:frame:fd63d8e0a45d5ff2"
+      ],
+      "locations": {
+        "detail": {
+          "member": "esct-g.jsonl.audit.jsonl",
+          "offset": 34532795,
+          "bytes": 504097,
+          "sha256": "cd72e3a0f9b847d14b950f4edd5687f80529d6dd54f4281c22a3f071ec7bc5cf"
+        },
+        "executed": {
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 33448645,
+          "bytes": 313149,
+          "sha256": "cc8496325d9d854dc3027f97f6a33d388dc1f4062d9fee82a9ec728ce5e6b4a6"
+        },
+        "acquired": {
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 33761794,
+          "bytes": 178090,
+          "sha256": "f4cba413384c3dede9961d2d1b25a3ee8a93f533b1db4b51f0497a9e79a57f2c"
+        }
+      },
+      "byteRangeChecks": [
+        {
+          "kind": "detail",
+          "member": "esct-g.jsonl.audit.jsonl",
+          "offset": 34532795,
+          "bytes": 504097,
+          "sha256": "cd72e3a0f9b847d14b950f4edd5687f80529d6dd54f4281c22a3f071ec7bc5cf",
+          "actualSha256": "cd72e3a0f9b847d14b950f4edd5687f80529d6dd54f4281c22a3f071ec7bc5cf",
+          "matches": true
+        },
+        {
+          "kind": "executed",
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 33448645,
+          "bytes": 313149,
+          "sha256": "cc8496325d9d854dc3027f97f6a33d388dc1f4062d9fee82a9ec728ce5e6b4a6",
+          "actualSha256": "cc8496325d9d854dc3027f97f6a33d388dc1f4062d9fee82a9ec728ce5e6b4a6",
+          "matches": true
+        },
+        {
+          "kind": "acquired",
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 33761794,
+          "bytes": 178090,
+          "sha256": "f4cba413384c3dede9961d2d1b25a3ee8a93f533b1db4b51f0497a9e79a57f2c",
+          "actualSha256": "f4cba413384c3dede9961d2d1b25a3ee8a93f533b1db4b51f0497a9e79a57f2c",
+          "matches": true
+        }
+      ],
+      "proofDocument": "esct-g-editorial-source-proof.json.gz"
+    },
+    {
+      "game": "ESCT",
+      "level": 5,
+      "sequence": 83,
+      "localSequence": 7,
+      "command": {
+        "id": 5
+      },
+      "context": {
+        "before": "82 a amené le curseur à (4,5). La pièce reste à (3,5), avec maintien supposé. La case voisine sélectionnée est celle à ouvrir.",
+        "gesture": "Essayer Space à (4,5) pour ouvrir cette issue.",
+        "observed": "Le passage (4,5) s’ouvre. Curseur et pièce restent sur leurs cases ; la marque verte pointe encore (3,6).",
+        "next": "84 peut revenir vers la pièce parce que l’ouverture voisine est maintenant observée. Cette ouverture est la prémisse décisive de la suite.",
+        "look": "Case (4,5) sous le curseur et son changement mur→passage ; pièce verte à (3,5).",
+        "timing": "Space est possible après l’arrivée 82. Why G répète le plan de route au lieu de partir de cette arrivée ; il reste orange.",
+        "limit": "Check et Observed blancs distinguent l’ouverture visible de l’hypothèse du mur caché sous la pièce. L’ancien Why conservé présente encore le maintien comme certain."
+      },
+      "capturedAt": {
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:83:frame:41be7d2ec491da1d",
+        "sequence": 82,
+        "level": 5,
+        "stepIndex": 0
+      },
+      "capturePrecedesAction": true,
+      "publicBeforeSha256": "094ebd18d3e8af48043e737898847a552a7950979211eefa932992402d600586",
+      "publicAfterSha256": "e0be95efd1d3237215284b3500b4ac1fe19cd93ec997b53bab46ef8bd864e68b",
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:83:frame:41be7d2ec491da1d",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:77:frame:bcce0f6d0e10c91a",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:78:frame:d1fe38c7f8c78122",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:79:frame:f8481c5996d14d03",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:80:frame:dbb6ed833c1581cc",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:81:frame:fd63d8e0a45d5ff2",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:82:frame:843a4084a3a0ce06"
+      ],
+      "locations": {
+        "detail": {
+          "member": "esct-g.jsonl.audit.jsonl",
+          "offset": 35036892,
+          "bytes": 502115,
+          "sha256": "b608c8c7fdeaa22719cd9c8be5aa2f48aaef666e6cd50a74d93c1701f6c22a7d"
+        },
+        "executed": {
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 33939884,
+          "bytes": 311744,
+          "sha256": "93147ebe64e812dabf44a38c1c4af202deeb5d91af8df6b2fec7092bf6647c44"
+        },
+        "acquired": {
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 34251628,
+          "bytes": 177846,
+          "sha256": "0a80806b81e0e79522c6d8b7c2fe75613994e859088c26aa95b969cda90ab43e"
+        }
+      },
+      "byteRangeChecks": [
+        {
+          "kind": "detail",
+          "member": "esct-g.jsonl.audit.jsonl",
+          "offset": 35036892,
+          "bytes": 502115,
+          "sha256": "b608c8c7fdeaa22719cd9c8be5aa2f48aaef666e6cd50a74d93c1701f6c22a7d",
+          "actualSha256": "b608c8c7fdeaa22719cd9c8be5aa2f48aaef666e6cd50a74d93c1701f6c22a7d",
+          "matches": true
+        },
+        {
+          "kind": "executed",
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 33939884,
+          "bytes": 311744,
+          "sha256": "93147ebe64e812dabf44a38c1c4af202deeb5d91af8df6b2fec7092bf6647c44",
+          "actualSha256": "93147ebe64e812dabf44a38c1c4af202deeb5d91af8df6b2fec7092bf6647c44",
+          "matches": true
+        },
+        {
+          "kind": "acquired",
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 34251628,
+          "bytes": 177846,
+          "sha256": "0a80806b81e0e79522c6d8b7c2fe75613994e859088c26aa95b969cda90ab43e",
+          "actualSha256": "0a80806b81e0e79522c6d8b7c2fe75613994e859088c26aa95b969cda90ab43e",
+          "matches": true
+        }
+      ],
+      "proofDocument": "esct-g-editorial-source-proof.json.gz"
+    },
+    {
+      "game": "ESCT",
+      "level": 5,
+      "sequence": 84,
+      "localSequence": 8,
+      "command": {
+        "id": 1
+      },
+      "context": {
+        "before": "83 a confirmé que le passage (4,5), juste à côté de la pièce verte en (3,5), est ouvert.",
+        "gesture": "Remonter le curseur à (3,5) pour préparer l’essai de libération.",
+        "observed": "Le curseur rejoint la pièce restée en (3,5). La petite marque verte pointe désormais vers l’issue ouverte à (4,5).",
+        "next": "85 peut essayer Space et vérifier le départ de la pièce dans cette issue ;86 ne referme derrière elle qu’après son départ effectif.",
+        "look": "Passage ouvert (4,5), case de la pièce (3,5), puis nouvelle marque verte visant (4,5).",
+        "timing": "L’ouverture observée à 83 précède le retour du curseur ; la marque nouvelle observée à 84 précède l’essai de libération 85.",
+        "limit": "Les trois champs sont blancs. «release» exprime le but du déplacement ; cette raison ne transforme pas rétrospectivement le maintien masqué en mesure confirmée."
+      },
+      "capturedAt": {
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:84:frame:0800ab4c52e29709",
+        "sequence": 83,
+        "level": 5,
+        "stepIndex": 0
+      },
+      "capturePrecedesAction": true,
+      "publicBeforeSha256": "e0be95efd1d3237215284b3500b4ac1fe19cd93ec997b53bab46ef8bd864e68b",
+      "publicAfterSha256": "6a98e921341f653d86c69fb7a27f8fbb13e834472809021ba19fbcab52dd45ad",
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:84:frame:0800ab4c52e29709",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:78:frame:d1fe38c7f8c78122",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:79:frame:f8481c5996d14d03",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:80:frame:dbb6ed833c1581cc",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:81:frame:fd63d8e0a45d5ff2",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:82:frame:843a4084a3a0ce06",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:83:frame:41be7d2ec491da1d"
+      ],
+      "locations": {
+        "detail": {
+          "member": "esct-g.jsonl.audit.jsonl",
+          "offset": 35539007,
+          "bytes": 496359,
+          "sha256": "977143c61eb94dc965f8185ca81add48401e0f4fbfa5adc7dde1d7182ce1f326"
+        },
+        "executed": {
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 34429474,
+          "bytes": 308941,
+          "sha256": "19060291b205e8a7e8999f58d349e5f652a7edc88bffff280f7a3281e8ca50c8"
+        },
+        "acquired": {
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 34738415,
+          "bytes": 177134,
+          "sha256": "b5aa1b6d0f2b11070490ea016491bf39753a1dc06a12af4b189d80750161111e"
+        }
+      },
+      "byteRangeChecks": [
+        {
+          "kind": "detail",
+          "member": "esct-g.jsonl.audit.jsonl",
+          "offset": 35539007,
+          "bytes": 496359,
+          "sha256": "977143c61eb94dc965f8185ca81add48401e0f4fbfa5adc7dde1d7182ce1f326",
+          "actualSha256": "977143c61eb94dc965f8185ca81add48401e0f4fbfa5adc7dde1d7182ce1f326",
+          "matches": true
+        },
+        {
+          "kind": "executed",
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 34429474,
+          "bytes": 308941,
+          "sha256": "19060291b205e8a7e8999f58d349e5f652a7edc88bffff280f7a3281e8ca50c8",
+          "actualSha256": "19060291b205e8a7e8999f58d349e5f652a7edc88bffff280f7a3281e8ca50c8",
+          "matches": true
+        },
+        {
+          "kind": "acquired",
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 34738415,
+          "bytes": 177134,
+          "sha256": "b5aa1b6d0f2b11070490ea016491bf39753a1dc06a12af4b189d80750161111e",
+          "actualSha256": "b5aa1b6d0f2b11070490ea016491bf39753a1dc06a12af4b189d80750161111e",
+          "matches": true
+        }
+      ],
+      "proofDocument": "esct-g-editorial-source-proof.json.gz"
+    },
+    {
+      "game": "ESCT",
+      "level": 6,
+      "sequence": 115,
+      "localSequence": 22,
+      "command": {
+        "id": 5
+      },
+      "context": {
+        "before": "114 a montré le rival brun immobile en (8,9), sans marque suivante, mais toujours visible et couvrant la case. Le curseur est sur cette même case ; la pièce verte et sa marque restent ailleurs.",
+        "gesture": "Essayer Space pour rouvrir le passage et vérifier l’absence locale du rival, pendant l’avance annoncée de la pièce verte vers (8,8).",
+        "observed": "Le passage (8,9) s’ouvre ; le rival brun n’y est plus visible. La pièce atteint (8,8) et sa nouvelle marque pointe (8,9).",
+        "next": "116 peut contrôler l’entrée de la pièce dans ce passage, puis 117 continue vers le contour. La disparition du rival à cet endroit est acquise après 115, jamais avant.",
+        "look": "Case du curseur et du rival (8,9), pièce verte (7,8) puis (8,8), nouvelle marque (8,9).",
+        "timing": "Le nouvel essai suit le retour 114 ambigu sur le maintien. Le Why candidat appelle à tort la case «earlier square» alors que la scène contient encore le rival.",
+        "limit": "Why reste orange. Check blanc demande une ouverture, pas le maintien ouvert ; Observed blanc limite l’absence du rival à la case contrôlée."
+      },
+      "capturedAt": {
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:115:frame:e28ca342fdea6ffb",
+        "sequence": 114,
+        "level": 6,
+        "stepIndex": 0
+      },
+      "capturePrecedesAction": true,
+      "publicBeforeSha256": "ae48445b7fd4df417828c980884e07a0079e88a6840970eb0336c3903bda0a3d",
+      "publicAfterSha256": "95b68181dce06e8b46562195ce6574f4779d99bf0e746ee87277d9edc058d6ea",
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:115:frame:e28ca342fdea6ffb",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:109:frame:961a185a7ab46357",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:110:frame:a146c59f3925da45",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:111:frame:57a4eb3bcc63848b",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:112:frame:7c4d01e77aa3abef",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:113:frame:947652a7169efdd8",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:114:frame:500938b1b1ff7270"
+      ],
+      "locations": {
+        "detail": {
+          "member": "esct-g.jsonl.audit.jsonl",
+          "offset": 52087424,
+          "bytes": 554212,
+          "sha256": "e7816d5cd738f09fad36b8d1a0e38d17973b466449d2f838ceff7c936530542b"
+        },
+        "executed": {
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 50648059,
+          "bytes": 340657,
+          "sha256": "c6620fabe420694f50db7c14d0840a237b5b3539fba3579710d4d28efdf9abea"
+        },
+        "acquired": {
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 50988716,
+          "bytes": 203990,
+          "sha256": "012b91d3ca9532df3080108f07d8ddb40b6c71d542ac09b9eeb187b19d59fd1a"
+        }
+      },
+      "byteRangeChecks": [
+        {
+          "kind": "detail",
+          "member": "esct-g.jsonl.audit.jsonl",
+          "offset": 52087424,
+          "bytes": 554212,
+          "sha256": "e7816d5cd738f09fad36b8d1a0e38d17973b466449d2f838ceff7c936530542b",
+          "actualSha256": "e7816d5cd738f09fad36b8d1a0e38d17973b466449d2f838ceff7c936530542b",
+          "matches": true
+        },
+        {
+          "kind": "executed",
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 50648059,
+          "bytes": 340657,
+          "sha256": "c6620fabe420694f50db7c14d0840a237b5b3539fba3579710d4d28efdf9abea",
+          "actualSha256": "c6620fabe420694f50db7c14d0840a237b5b3539fba3579710d4d28efdf9abea",
+          "matches": true
+        },
+        {
+          "kind": "acquired",
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 50988716,
+          "bytes": 203990,
+          "sha256": "012b91d3ca9532df3080108f07d8ddb40b6c71d542ac09b9eeb187b19d59fd1a",
+          "actualSha256": "012b91d3ca9532df3080108f07d8ddb40b6c71d542ac09b9eeb187b19d59fd1a",
+          "matches": true
+        }
+      ],
+      "proofDocument": "esct-g-editorial-source-proof.json.gz"
+    }
+  ],
+  "fields": [
+    {
+      "id": "FT09:6:63:reason",
+      "game": "FT09",
+      "level": 6,
+      "sequence": 63,
+      "localSequence": 1,
+      "channel": "reason",
+      "label": "Why",
+      "status": "composed_qualified",
+      "color": "white",
+      "editorialVerdict": "approved",
+      "currentDisplayText": "SIC tests the yellow cell at pixel (48, 42) before the planned repair to verify the predicted change of 2 cells. The earlier comparisons of the patterns gave the best fit when the center of each small pattern served as a color reference. The white square directly above the green center of the small pattern at pixel (48, 50) requires the yellow cell at pixel (48, 42) directly above this pattern to match green. The gray square of the pattern at pixel (40, 26) requires the yellow cell directly above the selected cell to differ from green. The magenta mark points toward the cell directly above the selected cell. The effect of this click is unknown. The yellow cell directly above the selected cell would change temporarily to green, although green does not satisfy the requirement of this cell. The planned click at pixel (48, 34) would restore this cell to yellow, while the selected cell would stay green. The predicted changes would leave 12 unmatched cells. The plan with 13 clicks can satisfy 22 requirements if tests confirm the predicted effects.",
+      "legacyText": "The marking at row 39, column 45 suggests a control. SIC needs to verify which cells it changes to decide whether it can make the field match the examples.",
+      "composedCandidateText": "SIC tests the yellow cell at pixel (48, 42) before the planned repair to verify the predicted change of 2 cells. The earlier comparisons of the patterns gave the best fit when the center of each small pattern served as a color reference. The white square directly above the green center of the small pattern at pixel (48, 50) requires the yellow cell at pixel (48, 42) directly above this pattern to match green. The gray square of the pattern at pixel (40, 26) requires the yellow cell directly above the selected cell to differ from green. The magenta mark points toward the cell directly above the selected cell. The effect of this click is unknown. The yellow cell directly above the selected cell would change temporarily to green, although green does not satisfy the requirement of this cell. The planned click at pixel (48, 34) would restore this cell to yellow, while the selected cell would stay green. The predicted changes would leave 12 unmatched cells. The plan with 13 clicks can satisfy 22 requirements if tests confirm the predicted effects.",
+      "currentTextSha256": "f49bbf21078625f6e7876b350e0c55d9fe9434affda18d8d08ab6a83900878d5",
+      "proofDocument": "ft09-g-editorial-source-proof.json.gz",
+      "proofExampleSequence": 63,
+      "sourceLocations": {
+        "detail": {
+          "replay": "ft09-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "ft09-g.jsonl.audit.jsonl",
+          "offset": 19966390,
+          "bytes": 289072,
+          "sha256": "eceda21afd988e65909d7ec05611be24a2546eaed42715a19ef19b63fbffba96"
+        },
+        "executed": {
+          "replay": "ft09-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "ft09-g.jsonl.audit-events.jsonl",
+          "offset": 18506056,
+          "bytes": 177146,
+          "sha256": "bc49e04e812c14c5a0a177cb2d5ab62f391fb75b1b0d1cae280e2e2c96606167"
+        },
+        "acquired": {
+          "replay": "ft09-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "ft09-g.jsonl.audit-events.jsonl",
+          "offset": 18683202,
+          "bytes": 90971,
+          "sha256": "c74ef6de2fde4500647e632b0c978726efab07919b25acba88a18d544f96ba61"
+        }
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:63:frame:f4ca1c017efff199",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:42:frame:77716da8d4ce63eb",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:62:frame:e7fda5d2c54ee988",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:b537cde839031c14"
+      ],
+      "temporalRole": "before command",
+      "independentReview": "Confirmed existing admission boundary; no promotion from a companion field."
+    },
+    {
+      "id": "FT09:6:63:expectation",
+      "game": "FT09",
+      "level": 6,
+      "sequence": 63,
+      "localSequence": 1,
+      "channel": "expectation",
+      "label": "Check",
+      "status": "composed_qualified",
+      "color": "white",
+      "editorialVerdict": "approved",
+      "currentDisplayText": "Check whether the yellow cell directly above the selected cell and the selected yellow cell change to green. Check that the rest of the field stays unchanged.",
+      "legacyText": "Check for predicted color changes at row 31, column 45 from yellow to green and row 39, column 45 from yellow to green. The rest of the field should stay as it was.",
+      "composedCandidateText": "Check whether the yellow cell directly above the selected cell and the selected yellow cell change to green. Check that the rest of the field stays unchanged.",
+      "currentTextSha256": "79a58d36455e7234a3ea12913748004862f166880ea05061f76bf0cce3eef02a",
+      "proofDocument": "ft09-g-editorial-source-proof.json.gz",
+      "proofExampleSequence": 63,
+      "sourceLocations": {
+        "detail": {
+          "replay": "ft09-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "ft09-g.jsonl.audit.jsonl",
+          "offset": 19966390,
+          "bytes": 289072,
+          "sha256": "eceda21afd988e65909d7ec05611be24a2546eaed42715a19ef19b63fbffba96"
+        },
+        "executed": {
+          "replay": "ft09-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "ft09-g.jsonl.audit-events.jsonl",
+          "offset": 18506056,
+          "bytes": 177146,
+          "sha256": "bc49e04e812c14c5a0a177cb2d5ab62f391fb75b1b0d1cae280e2e2c96606167"
+        },
+        "acquired": {
+          "replay": "ft09-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "ft09-g.jsonl.audit-events.jsonl",
+          "offset": 18683202,
+          "bytes": 90971,
+          "sha256": "c74ef6de2fde4500647e632b0c978726efab07919b25acba88a18d544f96ba61"
+        }
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:63:frame:f4ca1c017efff199",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:42:frame:77716da8d4ce63eb",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:62:frame:e7fda5d2c54ee988",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:b537cde839031c14"
+      ],
+      "temporalRole": "before command",
+      "independentReview": "Confirmed existing admission boundary; no promotion from a companion field."
+    },
+    {
+      "id": "FT09:6:63:result",
+      "game": "FT09",
+      "level": 6,
+      "sequence": 63,
+      "localSequence": 1,
+      "channel": "result",
+      "label": "Observed",
+      "status": "composed_qualified",
+      "color": "white",
+      "editorialVerdict": "approved",
+      "currentDisplayText": "The yellow cell directly above the selected cell and the selected yellow cell changed to green. The rest of the field stayed unchanged.",
+      "legacyText": "The predicted color changes appeared at row 31, column 45 from yellow to green and row 39, column 45 from yellow to green. The rest of the field stayed the same.",
+      "composedCandidateText": "The yellow cell directly above the selected cell and the selected yellow cell changed to green. The rest of the field stayed unchanged.",
+      "currentTextSha256": "da8fa09d0548542b4a2328d365c6f7945abd426f9f126aded457f44636bb76a0",
+      "proofDocument": "ft09-g-editorial-source-proof.json.gz",
+      "proofExampleSequence": 63,
+      "sourceLocations": {
+        "detail": {
+          "replay": "ft09-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "ft09-g.jsonl.audit.jsonl",
+          "offset": 19966390,
+          "bytes": 289072,
+          "sha256": "eceda21afd988e65909d7ec05611be24a2546eaed42715a19ef19b63fbffba96"
+        },
+        "executed": {
+          "replay": "ft09-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "ft09-g.jsonl.audit-events.jsonl",
+          "offset": 18506056,
+          "bytes": 177146,
+          "sha256": "bc49e04e812c14c5a0a177cb2d5ab62f391fb75b1b0d1cae280e2e2c96606167"
+        },
+        "acquired": {
+          "replay": "ft09-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "ft09-g.jsonl.audit-events.jsonl",
+          "offset": 18683202,
+          "bytes": 90971,
+          "sha256": "c74ef6de2fde4500647e632b0c978726efab07919b25acba88a18d544f96ba61"
+        }
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:63:frame:f4ca1c017efff199",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:42:frame:77716da8d4ce63eb",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:62:frame:e7fda5d2c54ee988",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:b537cde839031c14"
+      ],
+      "temporalRole": "acquired return",
+      "independentReview": "Confirmed existing admission boundary; no promotion from a companion field."
+    },
+    {
+      "id": "FT09:6:64:reason",
+      "game": "FT09",
+      "level": 6,
+      "sequence": 64,
+      "localSequence": 2,
+      "channel": "reason",
+      "label": "Why",
+      "status": "composed_qualified",
+      "color": "white",
+      "editorialVerdict": "approved",
+      "currentDisplayText": "SIC continues the repair plan from action 63. The white square directly below the green center of the small pattern at pixel (24, 34) requires the yellow cell at pixel (24, 42) directly below this pattern to match green. The magenta mark points toward the position directly above the selected cell. The neighbor directly above the selected cell is a pattern, so this pattern should stay unchanged. Action 63 confirmed the effect of this type of control. This click should reduce the mismatches from 12 cells to 11 cells. 1 cell would remain unmatched without this click.",
+      "legacyText": "The repair uses the measured effect of the control at row 39, column 21 to make the field match the examples.",
+      "composedCandidateText": "SIC continues the repair plan from action 63. The white square directly below the green center of the small pattern at pixel (24, 34) requires the yellow cell at pixel (24, 42) directly below this pattern to match green. The magenta mark points toward the position directly above the selected cell. The neighbor directly above the selected cell is a pattern, so this pattern should stay unchanged. Action 63 confirmed the effect of this type of control. This click should reduce the mismatches from 12 cells to 11 cells. 1 cell would remain unmatched without this click.",
+      "currentTextSha256": "de045ff6cbb607937a02cb83d0a2c273e48176767fc454b9fa197ed13be4d759",
+      "proofDocument": "ft09-g-editorial-source-proof.json.gz",
+      "proofExampleSequence": 64,
+      "sourceLocations": {
+        "detail": {
+          "replay": "ft09-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "ft09-g.jsonl.audit.jsonl",
+          "offset": 20255462,
+          "bytes": 459892,
+          "sha256": "db3f6543cde5892bbc5d3637c16fdeb602f079ae346dd1ac96943722a977d0de"
+        },
+        "executed": {
+          "replay": "ft09-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "ft09-g.jsonl.audit-events.jsonl",
+          "offset": 18774173,
+          "bytes": 347819,
+          "sha256": "b49e7f86faad02ad5b20574090cb4832e26190d3e278ef05dabd97b99c6eb1c6"
+        },
+        "acquired": {
+          "replay": "ft09-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "ft09-g.jsonl.audit-events.jsonl",
+          "offset": 19121992,
+          "bytes": 91695,
+          "sha256": "53e92e0579455810e92c1536921516fd6589e6eab3e7f5b17cec3716832412dd"
+        }
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:64:frame:015f0b3aaeaddbad",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:63:frame:f4ca1c017efff199",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:42:frame:77716da8d4ce63eb",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:62:frame:e7fda5d2c54ee988",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:b537cde839031c14"
+      ],
+      "temporalRole": "before command",
+      "independentReview": "Confirmed existing admission boundary; no promotion from a companion field."
+    },
+    {
+      "id": "FT09:6:64:expectation",
+      "game": "FT09",
+      "level": 6,
+      "sequence": 64,
+      "localSequence": 2,
+      "channel": "expectation",
+      "label": "Check",
+      "status": "composed_qualified",
+      "color": "white",
+      "editorialVerdict": "approved",
+      "currentDisplayText": "Check that the selected yellow cell changes to green. Check that the rest of the field stays unchanged.",
+      "legacyText": "Check for predicted color changes at row 39, column 21 from yellow to green. The rest of the field should stay as it was.",
+      "composedCandidateText": "Check that the selected yellow cell changes to green. Check that the rest of the field stays unchanged.",
+      "currentTextSha256": "e276d268844c3cc3b1b35f99d0f1f9762d9a2ebc4f2bad4a160577a45e2392fc",
+      "proofDocument": "ft09-g-editorial-source-proof.json.gz",
+      "proofExampleSequence": 64,
+      "sourceLocations": {
+        "detail": {
+          "replay": "ft09-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "ft09-g.jsonl.audit.jsonl",
+          "offset": 20255462,
+          "bytes": 459892,
+          "sha256": "db3f6543cde5892bbc5d3637c16fdeb602f079ae346dd1ac96943722a977d0de"
+        },
+        "executed": {
+          "replay": "ft09-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "ft09-g.jsonl.audit-events.jsonl",
+          "offset": 18774173,
+          "bytes": 347819,
+          "sha256": "b49e7f86faad02ad5b20574090cb4832e26190d3e278ef05dabd97b99c6eb1c6"
+        },
+        "acquired": {
+          "replay": "ft09-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "ft09-g.jsonl.audit-events.jsonl",
+          "offset": 19121992,
+          "bytes": 91695,
+          "sha256": "53e92e0579455810e92c1536921516fd6589e6eab3e7f5b17cec3716832412dd"
+        }
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:64:frame:015f0b3aaeaddbad",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:63:frame:f4ca1c017efff199",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:42:frame:77716da8d4ce63eb",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:62:frame:e7fda5d2c54ee988",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:b537cde839031c14"
+      ],
+      "temporalRole": "before command",
+      "independentReview": "Confirmed existing admission boundary; no promotion from a companion field."
+    },
+    {
+      "id": "FT09:6:64:result",
+      "game": "FT09",
+      "level": 6,
+      "sequence": 64,
+      "localSequence": 2,
+      "channel": "result",
+      "label": "Observed",
+      "status": "composed_qualified",
+      "color": "white",
+      "editorialVerdict": "approved",
+      "currentDisplayText": "The selected yellow cell changed to green. The rest of the field stayed unchanged.",
+      "legacyText": "The predicted color changes appeared at row 39, column 21 from yellow to green. The rest of the field stayed the same.",
+      "composedCandidateText": "The selected yellow cell changed to green. The rest of the field stayed unchanged.",
+      "currentTextSha256": "6f362d2dd50998b8022d7b02aac9e68365fdbe29fb4354d3f1b3cb41ca69e64e",
+      "proofDocument": "ft09-g-editorial-source-proof.json.gz",
+      "proofExampleSequence": 64,
+      "sourceLocations": {
+        "detail": {
+          "replay": "ft09-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "ft09-g.jsonl.audit.jsonl",
+          "offset": 20255462,
+          "bytes": 459892,
+          "sha256": "db3f6543cde5892bbc5d3637c16fdeb602f079ae346dd1ac96943722a977d0de"
+        },
+        "executed": {
+          "replay": "ft09-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "ft09-g.jsonl.audit-events.jsonl",
+          "offset": 18774173,
+          "bytes": 347819,
+          "sha256": "b49e7f86faad02ad5b20574090cb4832e26190d3e278ef05dabd97b99c6eb1c6"
+        },
+        "acquired": {
+          "replay": "ft09-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "ft09-g.jsonl.audit-events.jsonl",
+          "offset": 19121992,
+          "bytes": 91695,
+          "sha256": "53e92e0579455810e92c1536921516fd6589e6eab3e7f5b17cec3716832412dd"
+        }
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:64:frame:015f0b3aaeaddbad",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:63:frame:f4ca1c017efff199",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:42:frame:77716da8d4ce63eb",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:62:frame:e7fda5d2c54ee988",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:b537cde839031c14"
+      ],
+      "temporalRole": "acquired return",
+      "independentReview": "Confirmed existing admission boundary; no promotion from a companion field."
+    },
+    {
+      "id": "FT09:6:75:reason",
+      "game": "FT09",
+      "level": 6,
+      "sequence": 75,
+      "localSequence": 13,
+      "channel": "reason",
+      "label": "Why",
+      "status": "composed_qualified",
+      "color": "white",
+      "editorialVerdict": "approved",
+      "currentDisplayText": "The return of action 74 supported the prediction. SIC continues the repair plan from the earlier explanation. The gray square directly to the left of the green center of the small pattern at pixel (16, 10) requires the green cell at pixel (8, 10) directly to the left of this pattern to differ from green. The magenta mark points toward the position directly above the selected cell. The position directly above the selected cell is outside the field. The earlier test confirmed the effect of this type of control. This click should reduce the mismatches from 1 cell to 0 cells. 1 cell would remain unmatched without this click.",
+      "legacyText": "The repair uses the measured effect of the control at row 7, column 5 to make the field match the examples.",
+      "composedCandidateText": "The return of action 74 supported the prediction. SIC continues the repair plan from the earlier explanation. The gray square directly to the left of the green center of the small pattern at pixel (16, 10) requires the green cell at pixel (8, 10) directly to the left of this pattern to differ from green. The magenta mark points toward the position directly above the selected cell. The position directly above the selected cell is outside the field. The earlier test confirmed the effect of this type of control. This click should reduce the mismatches from 1 cell to 0 cells. 1 cell would remain unmatched without this click.",
+      "currentTextSha256": "c97a820a005ce564943b1cb802a9b95f974b809794ab6438acd6b10a24387521",
+      "proofDocument": "ft09-g-editorial-source-proof.json.gz",
+      "proofExampleSequence": 75,
+      "sourceLocations": {
+        "detail": {
+          "replay": "ft09-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "ft09-g.jsonl.audit.jsonl",
+          "offset": 25244864,
+          "bytes": 454176,
+          "sha256": "7fa18c405b2d46e5ef69cc2dc671f37e2f2b7532d794e6e13e87c910ff2a7ef5"
+        },
+        "executed": {
+          "replay": "ft09-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "ft09-g.jsonl.audit-events.jsonl",
+          "offset": 23517629,
+          "bytes": 337969,
+          "sha256": "835aebbd3a2a89663a021ec7c437c6cb1802beaabb1028bb47dc8d0e99b3bc5a"
+        },
+        "acquired": {
+          "replay": "ft09-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "ft09-g.jsonl.audit-events.jsonl",
+          "offset": 23855598,
+          "bytes": 83370,
+          "sha256": "70aa5484f207b4c2d0b31925b3fbaf7e5e5245fe36321859b2b953ac161a4dfe"
+        }
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:64:frame:015f0b3aaeaddbad",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:63:frame:f4ca1c017efff199",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:42:frame:77716da8d4ce63eb",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:62:frame:e7fda5d2c54ee988",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:b537cde839031c14"
+      ],
+      "temporalRole": "before command",
+      "independentReview": "Confirmed existing admission boundary; no promotion from a companion field."
+    },
+    {
+      "id": "FT09:6:75:expectation",
+      "game": "FT09",
+      "level": 6,
+      "sequence": 75,
+      "localSequence": 13,
+      "channel": "expectation",
+      "label": "Check",
+      "status": "composed_qualified",
+      "color": "white",
+      "editorialVerdict": "approved",
+      "currentDisplayText": "Check that the selected green cell changes to yellow. Check that the rest of the field stays unchanged.",
+      "legacyText": "Check for predicted color changes at row 7, column 5 from green to yellow. The rest of the field should stay as it was.",
+      "composedCandidateText": "Check that the selected green cell changes to yellow. Check that the rest of the field stays unchanged.",
+      "currentTextSha256": "7bb968feb64ec81e414aff4d7ae6d60a0576431d5e2fa239ad0f2ec1d4d1380a",
+      "proofDocument": "ft09-g-editorial-source-proof.json.gz",
+      "proofExampleSequence": 75,
+      "sourceLocations": {
+        "detail": {
+          "replay": "ft09-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "ft09-g.jsonl.audit.jsonl",
+          "offset": 25244864,
+          "bytes": 454176,
+          "sha256": "7fa18c405b2d46e5ef69cc2dc671f37e2f2b7532d794e6e13e87c910ff2a7ef5"
+        },
+        "executed": {
+          "replay": "ft09-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "ft09-g.jsonl.audit-events.jsonl",
+          "offset": 23517629,
+          "bytes": 337969,
+          "sha256": "835aebbd3a2a89663a021ec7c437c6cb1802beaabb1028bb47dc8d0e99b3bc5a"
+        },
+        "acquired": {
+          "replay": "ft09-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "ft09-g.jsonl.audit-events.jsonl",
+          "offset": 23855598,
+          "bytes": 83370,
+          "sha256": "70aa5484f207b4c2d0b31925b3fbaf7e5e5245fe36321859b2b953ac161a4dfe"
+        }
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:64:frame:015f0b3aaeaddbad",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:63:frame:f4ca1c017efff199",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:42:frame:77716da8d4ce63eb",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:62:frame:e7fda5d2c54ee988",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:b537cde839031c14"
+      ],
+      "temporalRole": "before command",
+      "independentReview": "Confirmed existing admission boundary; no promotion from a companion field."
+    },
+    {
+      "id": "FT09:6:75:result",
+      "game": "FT09",
+      "level": 6,
+      "sequence": 75,
+      "localSequence": 13,
+      "channel": "result",
+      "label": "Observed",
+      "status": "composed_qualified",
+      "color": "white",
+      "editorialVerdict": "approved",
+      "currentDisplayText": "Frame 1 shows that the selected green cell changed to yellow. The rest of the field stayed unchanged. SIC completed level 6.",
+      "legacyText": "The winning animation shows all the predicted field edits, with the other cells preserved. The game recorded another completed level.",
+      "composedCandidateText": "Frame 1 shows that the selected green cell changed to yellow. The rest of the field stayed unchanged. SIC completed level 6.",
+      "currentTextSha256": "78363b4e5b6a0c1c9a9b9878afacffd25b085292e496246e05a29506fe18b0cd",
+      "proofDocument": "ft09-g-editorial-source-proof.json.gz",
+      "proofExampleSequence": 75,
+      "sourceLocations": {
+        "detail": {
+          "replay": "ft09-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "ft09-g.jsonl.audit.jsonl",
+          "offset": 25244864,
+          "bytes": 454176,
+          "sha256": "7fa18c405b2d46e5ef69cc2dc671f37e2f2b7532d794e6e13e87c910ff2a7ef5"
+        },
+        "executed": {
+          "replay": "ft09-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "ft09-g.jsonl.audit-events.jsonl",
+          "offset": 23517629,
+          "bytes": 337969,
+          "sha256": "835aebbd3a2a89663a021ec7c437c6cb1802beaabb1028bb47dc8d0e99b3bc5a"
+        },
+        "acquired": {
+          "replay": "ft09-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "ft09-g.jsonl.audit-events.jsonl",
+          "offset": 23855598,
+          "bytes": 83370,
+          "sha256": "70aa5484f207b4c2d0b31925b3fbaf7e5e5245fe36321859b2b953ac161a4dfe"
+        }
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:64:frame:015f0b3aaeaddbad",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:63:frame:f4ca1c017efff199",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:42:frame:77716da8d4ce63eb",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:62:frame:e7fda5d2c54ee988",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:b537cde839031c14"
+      ],
+      "temporalRole": "acquired return",
+      "independentReview": "Confirmed existing admission boundary; no promotion from a companion field."
+    },
+    {
+      "id": "SPOR:2:23:reason",
+      "game": "SPOR",
+      "level": 2,
+      "sequence": 23,
+      "localSequence": 9,
+      "channel": "reason",
+      "label": "Why",
+      "status": "prewritten",
+      "color": "orange",
+      "editorialVerdict": "approved",
+      "currentDisplayText": "SIC tries the marked control in the chamber at row 49, column 39 to see whether it changes the chamber or makes material available farther along.",
+      "legacyText": "SIC tries the marked control in the chamber at row 49, column 39 to see whether it changes the chamber or makes material available farther along.",
+      "composedCandidateText": "The selected compartment at pixel (39, 49) has a white mark but the selected compartment contains no material pixels. SIC uses the control at pixel (40, 53) to check whether it changes the selected compartment or material appears in a neighboring compartment.",
+      "currentTextSha256": "e3f673dd435231e45c4542febd9458a5e63889d8d4ccaf4f87e20df7e2f5ecc8",
+      "proofDocument": "spor-g-editorial-source-proof.json.gz",
+      "proofExampleSequence": 23,
+      "sourceLocations": {
+        "detail": {
+          "replay": "spor-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "spor-g.jsonl.audit.jsonl",
+          "offset": 9352177,
+          "bytes": 589928,
+          "sha256": "a95da83e94402df333fb4132cbb6d9ba49450ab46d44ce096d4cc5937a66a52b"
+        },
+        "executed": {
+          "replay": "spor-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "spor-g.jsonl.audit-events.jsonl",
+          "offset": 8917056,
+          "bytes": 481593,
+          "sha256": "df00aec5e2e59f32d966dd1d4c27faef249063a6d9c0b681551d7ea0a116e069"
+        },
+        "acquired": {
+          "replay": "spor-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "spor-g.jsonl.audit-events.jsonl",
+          "offset": 9398649,
+          "bytes": 89879,
+          "sha256": "e212cc6a10fab9398ceca5e4bdc19d1fe0a5cef39349ecb67510f8ac9af9a559"
+        }
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:23:frame:b5b4fc5500bdb452",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:14:frame:9c5cf1b142ceda30",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:15:frame:145517c50e6f48b1",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:16:frame:a19e26ff84d813fe"
+      ],
+      "temporalRole": "before command",
+      "independentReview": "Confirmed existing admission boundary; no promotion from a companion field."
+    },
+    {
+      "id": "SPOR:2:23:expectation",
+      "game": "SPOR",
+      "level": 2,
+      "sequence": 23,
+      "localSequence": 9,
+      "channel": "expectation",
+      "label": "Check",
+      "status": "prewritten",
+      "color": "orange",
+      "editorialVerdict": "rejected",
+      "currentDisplayText": "Compare the material and marking of the chamber at row 49, column 39 before and after this command, and look for a response in the neighboring chambers.",
+      "legacyText": "Compare the material and marking of the chamber at row 49, column 39 before and after this command, and look for a response in the neighboring chambers.",
+      "composedCandidateText": "Check whether the material of the selected compartment changes or the mark of the selected compartment changes. Check whether the control at pixel (40, 53) changes. Check whether the empty region at pixel (35, 55) changes. Check whether the empty region at pixel (44, 45) changes.",
+      "currentTextSha256": "3d6712e3d60694b4dc58b86b922e1d9ba9de733005c5896aae4ed3cdcd8d4968",
+      "proofDocument": "spor-g-editorial-source-proof.json.gz",
+      "proofExampleSequence": 23,
+      "sourceLocations": {
+        "detail": {
+          "replay": "spor-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "spor-g.jsonl.audit.jsonl",
+          "offset": 9352177,
+          "bytes": 589928,
+          "sha256": "a95da83e94402df333fb4132cbb6d9ba49450ab46d44ce096d4cc5937a66a52b"
+        },
+        "executed": {
+          "replay": "spor-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "spor-g.jsonl.audit-events.jsonl",
+          "offset": 8917056,
+          "bytes": 481593,
+          "sha256": "df00aec5e2e59f32d966dd1d4c27faef249063a6d9c0b681551d7ea0a116e069"
+        },
+        "acquired": {
+          "replay": "spor-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "spor-g.jsonl.audit-events.jsonl",
+          "offset": 9398649,
+          "bytes": 89879,
+          "sha256": "e212cc6a10fab9398ceca5e4bdc19d1fe0a5cef39349ecb67510f8ac9af9a559"
+        }
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:23:frame:b5b4fc5500bdb452",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:14:frame:9c5cf1b142ceda30",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:15:frame:145517c50e6f48b1",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:16:frame:a19e26ff84d813fe"
+      ],
+      "temporalRole": "before command",
+      "independentReview": "Confirmed existing admission boundary; no promotion from a companion field."
+    },
+    {
+      "id": "SPOR:2:23:result",
+      "game": "SPOR",
+      "level": 2,
+      "sequence": 23,
+      "localSequence": 9,
+      "channel": "result",
+      "label": "Observed",
+      "status": "composed_qualified",
+      "color": "white",
+      "editorialVerdict": "approved",
+      "currentDisplayText": "The selected compartment at pixel (39, 49) stayed empty. Its white mark stayed visible. The black patch of the selected compartment at pixel (40, 53) changed to white over 4 pixels. This return did not confirm a transfer to a different compartment. The level did not advance.",
+      "legacyText": "The compartment still holds 0 visible material pixels. The measured amount of each color stayed the same. Transfer to another compartment remains unverified in this return.",
+      "composedCandidateText": "The selected compartment at pixel (39, 49) stayed empty. Its white mark stayed visible. The black patch of the selected compartment at pixel (40, 53) changed to white over 4 pixels. This return did not confirm a transfer to a different compartment. The level did not advance.",
+      "currentTextSha256": "c15a240392b3bdea06d7da2bc5ff66a03c7c5d8dbffed9043f36c22bb2bc41d5",
+      "proofDocument": "spor-g-editorial-source-proof.json.gz",
+      "proofExampleSequence": 23,
+      "sourceLocations": {
+        "detail": {
+          "replay": "spor-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "spor-g.jsonl.audit.jsonl",
+          "offset": 9352177,
+          "bytes": 589928,
+          "sha256": "a95da83e94402df333fb4132cbb6d9ba49450ab46d44ce096d4cc5937a66a52b"
+        },
+        "executed": {
+          "replay": "spor-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "spor-g.jsonl.audit-events.jsonl",
+          "offset": 8917056,
+          "bytes": 481593,
+          "sha256": "df00aec5e2e59f32d966dd1d4c27faef249063a6d9c0b681551d7ea0a116e069"
+        },
+        "acquired": {
+          "replay": "spor-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "spor-g.jsonl.audit-events.jsonl",
+          "offset": 9398649,
+          "bytes": 89879,
+          "sha256": "e212cc6a10fab9398ceca5e4bdc19d1fe0a5cef39349ecb67510f8ac9af9a559"
+        }
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:23:frame:b5b4fc5500bdb452",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:14:frame:9c5cf1b142ceda30",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:15:frame:145517c50e6f48b1",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:16:frame:a19e26ff84d813fe"
+      ],
+      "temporalRole": "acquired return",
+      "independentReview": "Confirmed existing admission boundary; no promotion from a companion field."
+    },
+    {
+      "id": "SPOR:3:31:reason",
+      "game": "SPOR",
+      "level": 3,
+      "sequence": 31,
+      "localSequence": 3,
+      "channel": "reason",
+      "label": "Why",
+      "status": "composed_qualified",
+      "color": "white",
+      "editorialVerdict": "approved",
+      "currentDisplayText": "The selected compartment at pixel (55, 22) contains gray material. SIC uses the control at pixel (56, 30) to check whether this material moves toward the confirmed outlet at pixel (60, 21). The selected compartment and the other compartment at pixel (8, 49) have the same priority. SIC uses the selected compartment first because it is farther along the horizontal axis toward the outlet at pixel (60, 21).",
+      "legacyText": "In the earlier winning animation, the outlet at row 21, column 60 emptied after a click on the separate control at row 24, column 51. SIC tests whether the control for the chamber at row 22, column 55 can send its 2 gray pixels toward the outlet at row 21, column 60. SIC also considered the chamber at row 49, column 8. Both controls have the same priority. SIC uses the one farther along the axis toward the outlet at row 21, column 60 first.",
+      "composedCandidateText": "The selected compartment at pixel (55, 22) contains gray material. SIC uses the control at pixel (56, 30) to check whether this material moves toward the confirmed outlet at pixel (60, 21). The selected compartment and the other compartment at pixel (8, 49) have the same priority. SIC uses the selected compartment first because it is farther along the horizontal axis toward the outlet at pixel (60, 21).",
+      "currentTextSha256": "9b31ba25c10c88e5a919f575fae4313ea78ca4f6316c0f89c3731994d482a616",
+      "proofDocument": "spor-g-editorial-source-proof.json.gz",
+      "proofExampleSequence": 31,
+      "sourceLocations": {
+        "detail": {
+          "replay": "spor-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "spor-g.jsonl.audit.jsonl",
+          "offset": 14789309,
+          "bytes": 765074,
+          "sha256": "72d6f5f4b2475ba5ff9aeae6252b946523201c6a55a2e08c930da8574c8d842a"
+        },
+        "executed": {
+          "replay": "spor-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "spor-g.jsonl.audit-events.jsonl",
+          "offset": 14229383,
+          "bytes": 646051,
+          "sha256": "89276284980996a57018373862ac72eff95d416d75ceb473f6c5704916d1c243"
+        },
+        "acquired": {
+          "replay": "spor-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "spor-g.jsonl.audit-events.jsonl",
+          "offset": 14875434,
+          "bytes": 105664,
+          "sha256": "d1faa7d9f3f9e33c9af01498b4a8ccbc230aa86d27a8d6ee83fd2f727512dd51"
+        }
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:31:frame:3a932be20abc9581",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:28:frame:19587ef702db407c",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:29:frame:371fb35877829987",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:14:frame:9c5cf1b142ceda30",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:15:frame:145517c50e6f48b1",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:30:frame:475f306d2ff2fb4f"
+      ],
+      "temporalRole": "before command",
+      "independentReview": "Confirmed existing admission boundary; no promotion from a companion field."
+    },
+    {
+      "id": "SPOR:3:31:expectation",
+      "game": "SPOR",
+      "level": 3,
+      "sequence": 31,
+      "localSequence": 3,
+      "channel": "expectation",
+      "label": "Check",
+      "status": "composed_qualified",
+      "color": "white",
+      "editorialVerdict": "approved",
+      "currentDisplayText": "Check whether the material of the selected compartment changes or the mark of the selected compartment changes. Check whether the material of the outlet at pixel (60, 21) changes during the same turn.",
+      "legacyText": "Compare the contents of the chamber at row 22, column 55 and the outlet at row 21, column 60 before the click and in the settled image.",
+      "composedCandidateText": "Check whether the material of the selected compartment changes or the mark of the selected compartment changes. Check whether the material of the outlet at pixel (60, 21) changes during the same turn.",
+      "currentTextSha256": "25f5d34b21562d2a76ad6b4e18c195967737e93560bd93e90608759976dea824",
+      "proofDocument": "spor-g-editorial-source-proof.json.gz",
+      "proofExampleSequence": 31,
+      "sourceLocations": {
+        "detail": {
+          "replay": "spor-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "spor-g.jsonl.audit.jsonl",
+          "offset": 14789309,
+          "bytes": 765074,
+          "sha256": "72d6f5f4b2475ba5ff9aeae6252b946523201c6a55a2e08c930da8574c8d842a"
+        },
+        "executed": {
+          "replay": "spor-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "spor-g.jsonl.audit-events.jsonl",
+          "offset": 14229383,
+          "bytes": 646051,
+          "sha256": "89276284980996a57018373862ac72eff95d416d75ceb473f6c5704916d1c243"
+        },
+        "acquired": {
+          "replay": "spor-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "spor-g.jsonl.audit-events.jsonl",
+          "offset": 14875434,
+          "bytes": 105664,
+          "sha256": "d1faa7d9f3f9e33c9af01498b4a8ccbc230aa86d27a8d6ee83fd2f727512dd51"
+        }
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:31:frame:3a932be20abc9581",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:28:frame:19587ef702db407c",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:29:frame:371fb35877829987",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:14:frame:9c5cf1b142ceda30",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:15:frame:145517c50e6f48b1",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:30:frame:475f306d2ff2fb4f"
+      ],
+      "temporalRole": "before command",
+      "independentReview": "Confirmed existing admission boundary; no promotion from a companion field."
+    },
+    {
+      "id": "SPOR:3:31:result",
+      "game": "SPOR",
+      "level": 3,
+      "sequence": 31,
+      "localSequence": 3,
+      "channel": "result",
+      "label": "Observed",
+      "status": "composed_qualified",
+      "color": "white",
+      "editorialVerdict": "approved",
+      "currentDisplayText": "The selected compartment at pixel (55, 22) became empty. It held 2 gray pixels before the command. Its white mark disappeared. The outlet at pixel (60, 21) filled with 30 green pixels. 2 gray pixels do not match 30 green pixels, so this return did not confirm a transfer to a different compartment. The level did not advance.",
+      "legacyText": "The compartment held 2 visible gray pixels before the command and 0 after it. The outlet at row 21, column 60 held 0 visible green pixels before the command and 30 after it.",
+      "composedCandidateText": "The selected compartment at pixel (55, 22) became empty. It held 2 gray pixels before the command. Its white mark disappeared. The outlet at pixel (60, 21) filled with 30 green pixels. 2 gray pixels do not match 30 green pixels, so this return did not confirm a transfer to a different compartment. The level did not advance.",
+      "currentTextSha256": "5adde0b22dbbb77fe0c7617182ef8daaac53210bbd48f5e7794ddc13b9e5233f",
+      "proofDocument": "spor-g-editorial-source-proof.json.gz",
+      "proofExampleSequence": 31,
+      "sourceLocations": {
+        "detail": {
+          "replay": "spor-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "spor-g.jsonl.audit.jsonl",
+          "offset": 14789309,
+          "bytes": 765074,
+          "sha256": "72d6f5f4b2475ba5ff9aeae6252b946523201c6a55a2e08c930da8574c8d842a"
+        },
+        "executed": {
+          "replay": "spor-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "spor-g.jsonl.audit-events.jsonl",
+          "offset": 14229383,
+          "bytes": 646051,
+          "sha256": "89276284980996a57018373862ac72eff95d416d75ceb473f6c5704916d1c243"
+        },
+        "acquired": {
+          "replay": "spor-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "spor-g.jsonl.audit-events.jsonl",
+          "offset": 14875434,
+          "bytes": 105664,
+          "sha256": "d1faa7d9f3f9e33c9af01498b4a8ccbc230aa86d27a8d6ee83fd2f727512dd51"
+        }
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:31:frame:3a932be20abc9581",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:28:frame:19587ef702db407c",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:29:frame:371fb35877829987",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:14:frame:9c5cf1b142ceda30",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:15:frame:145517c50e6f48b1",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:30:frame:475f306d2ff2fb4f"
+      ],
+      "temporalRole": "acquired return",
+      "independentReview": "Confirmed existing admission boundary; no promotion from a companion field."
+    },
+    {
+      "id": "SPOR:4:48:reason",
+      "game": "SPOR",
+      "level": 4,
+      "sequence": 48,
+      "localSequence": 3,
+      "channel": "reason",
+      "label": "Why",
+      "status": "composed_qualified",
+      "color": "white",
+      "editorialVerdict": "approved",
+      "currentDisplayText": "The selected compartment at pixel (55, 22) contains gray material. SIC uses the control at pixel (56, 30) to check whether this material moves toward the confirmed outlet at pixel (60, 21). The selected compartment and the other compartment at pixel (8, 49) have the same priority. SIC uses the selected compartment first because it is farther along the horizontal axis toward the outlet at pixel (60, 21).",
+      "legacyText": "In the earlier winning animation, the outlet at row 21, column 60 emptied after a click on the separate control at row 24, column 51. SIC tests whether the control for the chamber at row 22, column 55 can send its 2 gray pixels toward the outlet at row 21, column 60. SIC also considered the chamber at row 49, column 8. Both controls have the same priority. SIC uses the one farther along the axis toward the outlet at row 21, column 60 first.",
+      "composedCandidateText": "The selected compartment at pixel (55, 22) contains gray material. SIC uses the control at pixel (56, 30) to check whether this material moves toward the confirmed outlet at pixel (60, 21). The selected compartment and the other compartment at pixel (8, 49) have the same priority. SIC uses the selected compartment first because it is farther along the horizontal axis toward the outlet at pixel (60, 21).",
+      "currentTextSha256": "9b31ba25c10c88e5a919f575fae4313ea78ca4f6316c0f89c3731994d482a616",
+      "proofDocument": "spor-g-editorial-source-proof.json.gz",
+      "proofExampleSequence": 48,
+      "sourceLocations": {
+        "detail": {
+          "replay": "spor-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "spor-g.jsonl.audit.jsonl",
+          "offset": 26735469,
+          "bytes": 744140,
+          "sha256": "6d98b058a11f9a54f19c4104d722baaff3063e2bee3462df648f3dde15ead223"
+        },
+        "executed": {
+          "replay": "spor-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "spor-g.jsonl.audit-events.jsonl",
+          "offset": 25871827,
+          "bytes": 638755,
+          "sha256": "12f6ea3617938afdef5ed33a3665af1f288c2606237b68ec42cc1b95a5b0c5d2"
+        },
+        "acquired": {
+          "replay": "spor-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "spor-g.jsonl.audit-events.jsonl",
+          "offset": 26510582,
+          "bytes": 93141,
+          "sha256": "77aacbd23203013c2106b792d2dc9c4c8caca4fe41b9fe888cacf18365a2c80e"
+        }
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:48:frame:c41f1d47935da97c",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:45:frame:02d92b1747e8c9d9",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:46:frame:54beb3d7559a8d9f",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:14:frame:9c5cf1b142ceda30",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:15:frame:145517c50e6f48b1",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:28:frame:19587ef702db407c",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:29:frame:371fb35877829987"
+      ],
+      "temporalRole": "before command",
+      "independentReview": "Confirmed existing admission boundary; no promotion from a companion field."
+    },
+    {
+      "id": "SPOR:4:48:expectation",
+      "game": "SPOR",
+      "level": 4,
+      "sequence": 48,
+      "localSequence": 3,
+      "channel": "expectation",
+      "label": "Check",
+      "status": "composed_qualified",
+      "color": "white",
+      "editorialVerdict": "approved",
+      "currentDisplayText": "Check whether the material of the selected compartment changes or the mark of the selected compartment changes. Check whether the material of the outlet at pixel (60, 21) changes during the same turn.",
+      "legacyText": "Compare the contents of the chamber at row 22, column 55 and the outlet at row 21, column 60 before the click and in the settled image.",
+      "composedCandidateText": "Check whether the material of the selected compartment changes or the mark of the selected compartment changes. Check whether the material of the outlet at pixel (60, 21) changes during the same turn.",
+      "currentTextSha256": "25f5d34b21562d2a76ad6b4e18c195967737e93560bd93e90608759976dea824",
+      "proofDocument": "spor-g-editorial-source-proof.json.gz",
+      "proofExampleSequence": 48,
+      "sourceLocations": {
+        "detail": {
+          "replay": "spor-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "spor-g.jsonl.audit.jsonl",
+          "offset": 26735469,
+          "bytes": 744140,
+          "sha256": "6d98b058a11f9a54f19c4104d722baaff3063e2bee3462df648f3dde15ead223"
+        },
+        "executed": {
+          "replay": "spor-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "spor-g.jsonl.audit-events.jsonl",
+          "offset": 25871827,
+          "bytes": 638755,
+          "sha256": "12f6ea3617938afdef5ed33a3665af1f288c2606237b68ec42cc1b95a5b0c5d2"
+        },
+        "acquired": {
+          "replay": "spor-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "spor-g.jsonl.audit-events.jsonl",
+          "offset": 26510582,
+          "bytes": 93141,
+          "sha256": "77aacbd23203013c2106b792d2dc9c4c8caca4fe41b9fe888cacf18365a2c80e"
+        }
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:48:frame:c41f1d47935da97c",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:45:frame:02d92b1747e8c9d9",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:46:frame:54beb3d7559a8d9f",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:14:frame:9c5cf1b142ceda30",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:15:frame:145517c50e6f48b1",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:28:frame:19587ef702db407c",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:29:frame:371fb35877829987"
+      ],
+      "temporalRole": "before command",
+      "independentReview": "Confirmed existing admission boundary; no promotion from a companion field."
+    },
+    {
+      "id": "SPOR:4:48:result",
+      "game": "SPOR",
+      "level": 4,
+      "sequence": 48,
+      "localSequence": 3,
+      "channel": "result",
+      "label": "Observed",
+      "status": "composed_qualified",
+      "color": "white",
+      "editorialVerdict": "approved",
+      "currentDisplayText": "The selected compartment at pixel (55, 22) became empty. It held 2 gray pixels before the command. Its white mark disappeared. The outlet at pixel (60, 21) filled with 30 green pixels. 2 gray pixels do not match 30 green pixels, so this return did not confirm a transfer to a different compartment. The level did not advance.",
+      "legacyText": "The compartment held 2 visible gray pixels before the command and 0 after it. The outlet at row 21, column 60 held 0 visible green pixels before the command and 30 after it.",
+      "composedCandidateText": "The selected compartment at pixel (55, 22) became empty. It held 2 gray pixels before the command. Its white mark disappeared. The outlet at pixel (60, 21) filled with 30 green pixels. 2 gray pixels do not match 30 green pixels, so this return did not confirm a transfer to a different compartment. The level did not advance.",
+      "currentTextSha256": "5adde0b22dbbb77fe0c7617182ef8daaac53210bbd48f5e7794ddc13b9e5233f",
+      "proofDocument": "spor-g-editorial-source-proof.json.gz",
+      "proofExampleSequence": 48,
+      "sourceLocations": {
+        "detail": {
+          "replay": "spor-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "spor-g.jsonl.audit.jsonl",
+          "offset": 26735469,
+          "bytes": 744140,
+          "sha256": "6d98b058a11f9a54f19c4104d722baaff3063e2bee3462df648f3dde15ead223"
+        },
+        "executed": {
+          "replay": "spor-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "spor-g.jsonl.audit-events.jsonl",
+          "offset": 25871827,
+          "bytes": 638755,
+          "sha256": "12f6ea3617938afdef5ed33a3665af1f288c2606237b68ec42cc1b95a5b0c5d2"
+        },
+        "acquired": {
+          "replay": "spor-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "spor-g.jsonl.audit-events.jsonl",
+          "offset": 26510582,
+          "bytes": 93141,
+          "sha256": "77aacbd23203013c2106b792d2dc9c4c8caca4fe41b9fe888cacf18365a2c80e"
+        }
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:48:frame:c41f1d47935da97c",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:45:frame:02d92b1747e8c9d9",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:46:frame:54beb3d7559a8d9f",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:14:frame:9c5cf1b142ceda30",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:15:frame:145517c50e6f48b1",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:28:frame:19587ef702db407c",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:29:frame:371fb35877829987"
+      ],
+      "temporalRole": "acquired return",
+      "independentReview": "Confirmed existing admission boundary; no promotion from a companion field."
+    },
+    {
+      "id": "ESCT:3:40:reason",
+      "game": "ESCT",
+      "level": 3,
+      "sequence": 40,
+      "localSequence": 7,
+      "channel": "reason",
+      "label": "Why",
+      "status": "prewritten",
+      "color": "orange",
+      "editorialVerdict": "rejected",
+      "currentDisplayText": "The model lets the interfering piece enter the corridor here 5 turns before the marked piece passes. The cursor can reach the entrance in 7 moves in time to close it.",
+      "legacyText": "The model lets the interfering piece enter the corridor here 5 turns before the marked piece passes. The cursor can reach the entrance in 7 moves in time to close it.",
+      "composedCandidateText": "The model predicts that the brown rival leads the green marked piece at row 2, column 4 by 5 turns at the passage at row 5, column 9. The magenta cursor can reach the passage at row 5, column 9 within 7 moves. The magenta cursor approaches the square at row 5, column 9 to check whether Space may close the square at row 5, column 9 to block the entry of the brown rival.",
+      "currentTextSha256": "07a68778cb2716391ce02c8496c8ce6e09dd5c3c34afa67bc1b40c16477e2ef7",
+      "proofDocument": "esct-g-editorial-source-proof.json.gz",
+      "proofExampleSequence": 40,
+      "sourceLocations": {
+        "detail": {
+          "member": "esct-g.jsonl.audit.jsonl",
+          "offset": 13319550,
+          "bytes": 501493,
+          "sha256": "c046f052162c0153370997c13c953aaefd61ceb43843920f48cb9e1ecf9015cf"
+        },
+        "executed": {
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 12749528,
+          "bytes": 307300,
+          "sha256": "f9df1828385f69f18675ef599858e03a1b03d325b904657f7da5a7902923625a"
+        },
+        "acquired": {
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 13056828,
+          "bytes": 178108,
+          "sha256": "39e1e3504392d36a0c0720a6264862c3edeb6eac7de4d69aa66499bce40f9ad6"
+        }
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:40:frame:dc92266b77279dda",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:34:frame:3238e70436af0dfe",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:35:frame:ec0441193bf0d447",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:36:frame:220f436a3b2e79cf",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:37:frame:b2fc9a34872f0c06",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:38:frame:4b24222ad2d3c311",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:39:frame:6bf3fd284b51fa7b"
+      ],
+      "temporalRole": "before command",
+      "independentReview": "Confirmed existing admission boundary; no promotion from a companion field."
+    },
+    {
+      "id": "ESCT:3:40:expectation",
+      "game": "ESCT",
+      "level": 3,
+      "sequence": 40,
+      "localSequence": 7,
+      "channel": "expectation",
+      "label": "Check",
+      "status": "composed_qualified",
+      "color": "white",
+      "editorialVerdict": "approved",
+      "currentDisplayText": "Check whether the magenta cursor reaches row 3, column 5. Check whether the green marked piece at row 2, column 4 reaches row 2, column 5.",
+      "legacyText": "The cursor should reach row 3, column 5. The piece headed for the outline should advance to row 2, column 5.",
+      "composedCandidateText": "Check whether the magenta cursor reaches row 3, column 5. Check whether the green marked piece at row 2, column 4 reaches row 2, column 5.",
+      "currentTextSha256": "854816908d8f25e59d1ba84685f6cde8d591c0edcc5975fbabb1b7b6bbd900e7",
+      "proofDocument": "esct-g-editorial-source-proof.json.gz",
+      "proofExampleSequence": 40,
+      "sourceLocations": {
+        "detail": {
+          "member": "esct-g.jsonl.audit.jsonl",
+          "offset": 13319550,
+          "bytes": 501493,
+          "sha256": "c046f052162c0153370997c13c953aaefd61ceb43843920f48cb9e1ecf9015cf"
+        },
+        "executed": {
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 12749528,
+          "bytes": 307300,
+          "sha256": "f9df1828385f69f18675ef599858e03a1b03d325b904657f7da5a7902923625a"
+        },
+        "acquired": {
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 13056828,
+          "bytes": 178108,
+          "sha256": "39e1e3504392d36a0c0720a6264862c3edeb6eac7de4d69aa66499bce40f9ad6"
+        }
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:40:frame:dc92266b77279dda",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:34:frame:3238e70436af0dfe",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:35:frame:ec0441193bf0d447",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:36:frame:220f436a3b2e79cf",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:37:frame:b2fc9a34872f0c06",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:38:frame:4b24222ad2d3c311",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:39:frame:6bf3fd284b51fa7b"
+      ],
+      "temporalRole": "before command",
+      "independentReview": "Confirmed existing admission boundary; no promotion from a companion field."
+    },
+    {
+      "id": "ESCT:3:40:result",
+      "game": "ESCT",
+      "level": 3,
+      "sequence": 40,
+      "localSequence": 7,
+      "channel": "result",
+      "label": "Observed",
+      "status": "composed_qualified",
+      "color": "white",
+      "editorialVerdict": "approved",
+      "currentDisplayText": "The magenta cursor reached row 3, column 5. The green marked piece reached the marked square at row 2, column 5. The small mark of the green marked piece points to row 3, column 5.",
+      "legacyText": "The cursor reached row 3, column 5. The piece headed for the outline moved to its announced square at row 2, column 5.",
+      "composedCandidateText": "The magenta cursor reached row 3, column 5. The green marked piece reached the marked square at row 2, column 5. The small mark of the green marked piece points to row 3, column 5.",
+      "currentTextSha256": "56039f0e897c22bb866572f74f413d0cc0003c381e47560de3158d93342fe001",
+      "proofDocument": "esct-g-editorial-source-proof.json.gz",
+      "proofExampleSequence": 40,
+      "sourceLocations": {
+        "detail": {
+          "member": "esct-g.jsonl.audit.jsonl",
+          "offset": 13319550,
+          "bytes": 501493,
+          "sha256": "c046f052162c0153370997c13c953aaefd61ceb43843920f48cb9e1ecf9015cf"
+        },
+        "executed": {
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 12749528,
+          "bytes": 307300,
+          "sha256": "f9df1828385f69f18675ef599858e03a1b03d325b904657f7da5a7902923625a"
+        },
+        "acquired": {
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 13056828,
+          "bytes": 178108,
+          "sha256": "39e1e3504392d36a0c0720a6264862c3edeb6eac7de4d69aa66499bce40f9ad6"
+        }
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:40:frame:dc92266b77279dda",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:34:frame:3238e70436af0dfe",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:35:frame:ec0441193bf0d447",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:36:frame:220f436a3b2e79cf",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:37:frame:b2fc9a34872f0c06",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:38:frame:4b24222ad2d3c311",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:39:frame:6bf3fd284b51fa7b"
+      ],
+      "temporalRole": "acquired return",
+      "independentReview": "Confirmed existing admission boundary; no promotion from a companion field."
+    },
+    {
+      "id": "ESCT:5:81:reason",
+      "game": "ESCT",
+      "level": 5,
+      "sequence": 81,
+      "localSequence": 5,
+      "channel": "reason",
+      "label": "Why",
+      "status": "prewritten",
+      "color": "orange",
+      "editorialVerdict": "rejected",
+      "currentDisplayText": "The rival’s next-position mark points to the marked piece. The cursor is already on that square and can try holding the marked piece while preparing another way out.",
+      "legacyText": "The rival’s next-position mark points to the marked piece. The cursor is already on that square and can try holding the marked piece while preparing another way out.",
+      "composedCandidateText": "The small mark of the red rival at row 3, column 5 points to the green marked piece at row 3, column 5. The magenta cursor and the green marked piece at row 3, column 5 share the square at row 3, column 5, so check whether Space may close the square at row 3, column 5 to keep the green marked piece at row 3, column 5 in place during the preparation of the new route.",
+      "currentTextSha256": "fa528bde4f018d7c4328765b776cd62a704a8ac7e0a9848be8bca9a8d36dd7b4",
+      "proofDocument": "esct-g-editorial-source-proof.json.gz",
+      "proofExampleSequence": 81,
+      "sourceLocations": {
+        "detail": {
+          "member": "esct-g.jsonl.audit.jsonl",
+          "offset": 34028010,
+          "bytes": 504785,
+          "sha256": "95077e6241e704fbd1908fd707fbe2e8794a9a0590165bb1d08ef7a578852422"
+        },
+        "executed": {
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 32957023,
+          "bytes": 313044,
+          "sha256": "27c9c5bc142401d7b6cb3a6772aed5ad80d5895ec05daa1c0538be691841d941"
+        },
+        "acquired": {
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 33270067,
+          "bytes": 178578,
+          "sha256": "a20e5f8998907b8fdfc388febf2b8bddf3e7549da6c07624828a9fdbecbd0005"
+        }
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:81:frame:fd63d8e0a45d5ff2",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:75:frame:3f148004c3ea55a8",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:76:frame:e3436ceb3d4a1815",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:77:frame:bcce0f6d0e10c91a",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:78:frame:d1fe38c7f8c78122",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:79:frame:f8481c5996d14d03",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:80:frame:dbb6ed833c1581cc"
+      ],
+      "temporalRole": "before command",
+      "independentReview": "Confirmed existing admission boundary; no promotion from a companion field."
+    },
+    {
+      "id": "ESCT:5:81:expectation",
+      "game": "ESCT",
+      "level": 5,
+      "sequence": 81,
+      "localSequence": 5,
+      "channel": "expectation",
+      "label": "Check",
+      "status": "composed_qualified",
+      "color": "white",
+      "editorialVerdict": "approved",
+      "currentDisplayText": "Check whether the green marked piece at row 3, column 5 stays in place. Check whether the rivals do not enter the square at row 3, column 5.",
+      "legacyText": "Check whether the marked piece stays and the rival is kept out.",
+      "composedCandidateText": "Check whether the green marked piece at row 3, column 5 stays in place. Check whether the rivals do not enter the square at row 3, column 5.",
+      "currentTextSha256": "98d1297cf3d885fabc4ed21fa2a555eba881ff77e2b1728a2e2482e9c8cc25e2",
+      "proofDocument": "esct-g-editorial-source-proof.json.gz",
+      "proofExampleSequence": 81,
+      "sourceLocations": {
+        "detail": {
+          "member": "esct-g.jsonl.audit.jsonl",
+          "offset": 34028010,
+          "bytes": 504785,
+          "sha256": "95077e6241e704fbd1908fd707fbe2e8794a9a0590165bb1d08ef7a578852422"
+        },
+        "executed": {
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 32957023,
+          "bytes": 313044,
+          "sha256": "27c9c5bc142401d7b6cb3a6772aed5ad80d5895ec05daa1c0538be691841d941"
+        },
+        "acquired": {
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 33270067,
+          "bytes": 178578,
+          "sha256": "a20e5f8998907b8fdfc388febf2b8bddf3e7549da6c07624828a9fdbecbd0005"
+        }
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:81:frame:fd63d8e0a45d5ff2",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:75:frame:3f148004c3ea55a8",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:76:frame:e3436ceb3d4a1815",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:77:frame:bcce0f6d0e10c91a",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:78:frame:d1fe38c7f8c78122",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:79:frame:f8481c5996d14d03",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:80:frame:dbb6ed833c1581cc"
+      ],
+      "temporalRole": "before command",
+      "independentReview": "Confirmed existing admission boundary; no promotion from a companion field."
+    },
+    {
+      "id": "ESCT:5:81:result",
+      "game": "ESCT",
+      "level": 5,
+      "sequence": 81,
+      "localSequence": 5,
+      "channel": "result",
+      "label": "Observed",
+      "status": "composed_qualified",
+      "color": "white",
+      "editorialVerdict": "approved",
+      "currentDisplayText": "The magenta cursor at row 3, column 5 stayed in place. The green marked piece at row 3, column 5 stayed in place. The rivals did not enter the square at row 3, column 5. The green marked piece covers the square at row 3, column 5, so the hold of the green marked piece remains unconfirmed. The small mark of the green marked piece points to row 3, column 6.",
+      "legacyText": "The piece headed for the outline stayed in place. The rival did not enter the held square in this return.",
+      "composedCandidateText": "The magenta cursor at row 3, column 5 stayed in place. The green marked piece at row 3, column 5 stayed in place. The rivals did not enter the square at row 3, column 5. The green marked piece covers the square at row 3, column 5, so the hold of the green marked piece remains unconfirmed. The small mark of the green marked piece points to row 3, column 6.",
+      "currentTextSha256": "936da688a4a46282d28cd1d9a9f644cb06aff7a5dd83afdc580d86fc1501d713",
+      "proofDocument": "esct-g-editorial-source-proof.json.gz",
+      "proofExampleSequence": 81,
+      "sourceLocations": {
+        "detail": {
+          "member": "esct-g.jsonl.audit.jsonl",
+          "offset": 34028010,
+          "bytes": 504785,
+          "sha256": "95077e6241e704fbd1908fd707fbe2e8794a9a0590165bb1d08ef7a578852422"
+        },
+        "executed": {
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 32957023,
+          "bytes": 313044,
+          "sha256": "27c9c5bc142401d7b6cb3a6772aed5ad80d5895ec05daa1c0538be691841d941"
+        },
+        "acquired": {
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 33270067,
+          "bytes": 178578,
+          "sha256": "a20e5f8998907b8fdfc388febf2b8bddf3e7549da6c07624828a9fdbecbd0005"
+        }
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:81:frame:fd63d8e0a45d5ff2",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:75:frame:3f148004c3ea55a8",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:76:frame:e3436ceb3d4a1815",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:77:frame:bcce0f6d0e10c91a",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:78:frame:d1fe38c7f8c78122",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:79:frame:f8481c5996d14d03",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:80:frame:dbb6ed833c1581cc"
+      ],
+      "temporalRole": "acquired return",
+      "independentReview": "Confirmed existing admission boundary; no promotion from a companion field."
+    },
+    {
+      "id": "ESCT:5:82:reason",
+      "game": "ESCT",
+      "level": 5,
+      "sequence": 82,
+      "localSequence": 6,
+      "channel": "reason",
+      "label": "Why",
+      "status": "prewritten",
+      "color": "orange",
+      "editorialVerdict": "rejected",
+      "currentDisplayText": "The marked piece is held in place. Opening this neighboring square gives it the shortest route found that avoids the earlier path and the visible rival positions and markers.",
+      "legacyText": "The marked piece is held in place. Opening this neighboring square gives it the shortest route found that avoids the earlier path and the visible rival positions and markers.",
+      "composedCandidateText": "The plan keeps the green marked piece at row 3, column 5 in place during the preparation of the new route. The hold of the green marked piece at row 3, column 5 remains unconfirmed. The selected route at the passage at row 4, column 5 avoids the visited squares and the visible rivals and the marks of the rivals. The selected route minimizes the length among 1 compared route.",
+      "currentTextSha256": "6d577554e2243b0e2d7c0169f3cdd0ca3fa3da602950ec08389e6f08d8a79ecb",
+      "proofDocument": "esct-g-editorial-source-proof.json.gz",
+      "proofExampleSequence": 82,
+      "sourceLocations": {
+        "detail": {
+          "member": "esct-g.jsonl.audit.jsonl",
+          "offset": 34532795,
+          "bytes": 504097,
+          "sha256": "cd72e3a0f9b847d14b950f4edd5687f80529d6dd54f4281c22a3f071ec7bc5cf"
+        },
+        "executed": {
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 33448645,
+          "bytes": 313149,
+          "sha256": "cc8496325d9d854dc3027f97f6a33d388dc1f4062d9fee82a9ec728ce5e6b4a6"
+        },
+        "acquired": {
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 33761794,
+          "bytes": 178090,
+          "sha256": "f4cba413384c3dede9961d2d1b25a3ee8a93f533b1db4b51f0497a9e79a57f2c"
+        }
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:82:frame:843a4084a3a0ce06",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:76:frame:e3436ceb3d4a1815",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:77:frame:bcce0f6d0e10c91a",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:78:frame:d1fe38c7f8c78122",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:79:frame:f8481c5996d14d03",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:80:frame:dbb6ed833c1581cc",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:81:frame:fd63d8e0a45d5ff2"
+      ],
+      "temporalRole": "before command",
+      "independentReview": "Confirmed existing admission boundary; no promotion from a companion field."
+    },
+    {
+      "id": "ESCT:5:82:expectation",
+      "game": "ESCT",
+      "level": 5,
+      "sequence": 82,
+      "localSequence": 6,
+      "channel": "expectation",
+      "label": "Check",
+      "status": "composed_qualified",
+      "color": "white",
+      "editorialVerdict": "approved",
+      "currentDisplayText": "Check whether the magenta cursor reaches row 4, column 5. The plan requires that the gray inferred wall at row 3, column 5 remains closed. Check whether the green marked piece at row 3, column 5 stays in place.",
+      "legacyText": "The cursor should reach row 4, column 5. The piece headed for the outline should stay in place.",
+      "composedCandidateText": "Check whether the magenta cursor reaches row 4, column 5. The plan requires that the gray inferred wall at row 3, column 5 remains closed. Check whether the green marked piece at row 3, column 5 stays in place.",
+      "currentTextSha256": "2b62cf8f2a6950a899fbbdaed7e5e12d81bdf6f6be043f2c808ce439dda17fed",
+      "proofDocument": "esct-g-editorial-source-proof.json.gz",
+      "proofExampleSequence": 82,
+      "sourceLocations": {
+        "detail": {
+          "member": "esct-g.jsonl.audit.jsonl",
+          "offset": 34532795,
+          "bytes": 504097,
+          "sha256": "cd72e3a0f9b847d14b950f4edd5687f80529d6dd54f4281c22a3f071ec7bc5cf"
+        },
+        "executed": {
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 33448645,
+          "bytes": 313149,
+          "sha256": "cc8496325d9d854dc3027f97f6a33d388dc1f4062d9fee82a9ec728ce5e6b4a6"
+        },
+        "acquired": {
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 33761794,
+          "bytes": 178090,
+          "sha256": "f4cba413384c3dede9961d2d1b25a3ee8a93f533b1db4b51f0497a9e79a57f2c"
+        }
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:82:frame:843a4084a3a0ce06",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:76:frame:e3436ceb3d4a1815",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:77:frame:bcce0f6d0e10c91a",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:78:frame:d1fe38c7f8c78122",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:79:frame:f8481c5996d14d03",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:80:frame:dbb6ed833c1581cc",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:81:frame:fd63d8e0a45d5ff2"
+      ],
+      "temporalRole": "before command",
+      "independentReview": "Confirmed existing admission boundary; no promotion from a companion field."
+    },
+    {
+      "id": "ESCT:5:82:result",
+      "game": "ESCT",
+      "level": 5,
+      "sequence": 82,
+      "localSequence": 6,
+      "channel": "result",
+      "label": "Observed",
+      "status": "composed_qualified",
+      "color": "white",
+      "editorialVerdict": "approved",
+      "currentDisplayText": "The magenta cursor reached row 4, column 5. The green marked piece at row 3, column 5 stayed in place. The small mark of the green marked piece points to row 3, column 6.",
+      "legacyText": "The cursor reached row 4, column 5. The piece headed for the outline stayed in place.",
+      "composedCandidateText": "The magenta cursor reached row 4, column 5. The green marked piece at row 3, column 5 stayed in place. The small mark of the green marked piece points to row 3, column 6.",
+      "currentTextSha256": "3d32fa25b7310244f76bfc2fedd1ca777840220af261e4d55cd046b6c22b995d",
+      "proofDocument": "esct-g-editorial-source-proof.json.gz",
+      "proofExampleSequence": 82,
+      "sourceLocations": {
+        "detail": {
+          "member": "esct-g.jsonl.audit.jsonl",
+          "offset": 34532795,
+          "bytes": 504097,
+          "sha256": "cd72e3a0f9b847d14b950f4edd5687f80529d6dd54f4281c22a3f071ec7bc5cf"
+        },
+        "executed": {
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 33448645,
+          "bytes": 313149,
+          "sha256": "cc8496325d9d854dc3027f97f6a33d388dc1f4062d9fee82a9ec728ce5e6b4a6"
+        },
+        "acquired": {
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 33761794,
+          "bytes": 178090,
+          "sha256": "f4cba413384c3dede9961d2d1b25a3ee8a93f533b1db4b51f0497a9e79a57f2c"
+        }
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:82:frame:843a4084a3a0ce06",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:76:frame:e3436ceb3d4a1815",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:77:frame:bcce0f6d0e10c91a",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:78:frame:d1fe38c7f8c78122",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:79:frame:f8481c5996d14d03",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:80:frame:dbb6ed833c1581cc",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:81:frame:fd63d8e0a45d5ff2"
+      ],
+      "temporalRole": "acquired return",
+      "independentReview": "Confirmed existing admission boundary; no promotion from a companion field."
+    },
+    {
+      "id": "ESCT:5:83:reason",
+      "game": "ESCT",
+      "level": 5,
+      "sequence": 83,
+      "localSequence": 7,
+      "channel": "reason",
+      "label": "Why",
+      "status": "prewritten",
+      "color": "orange",
+      "editorialVerdict": "rejected",
+      "currentDisplayText": "The marked piece is held in place. Opening this neighboring square gives it the shortest route found that avoids the earlier path and the visible rival positions and markers.",
+      "legacyText": "The marked piece is held in place. Opening this neighboring square gives it the shortest route found that avoids the earlier path and the visible rival positions and markers.",
+      "composedCandidateText": "The plan keeps the green marked piece at row 3, column 5 in place during the preparation of the new route. The selected route at the passage at row 4, column 5 avoids the visited squares and the visible rivals and the marks of the rivals. The selected route minimizes the length among 1 compared route.",
+      "currentTextSha256": "6d577554e2243b0e2d7c0169f3cdd0ca3fa3da602950ec08389e6f08d8a79ecb",
+      "proofDocument": "esct-g-editorial-source-proof.json.gz",
+      "proofExampleSequence": 83,
+      "sourceLocations": {
+        "detail": {
+          "member": "esct-g.jsonl.audit.jsonl",
+          "offset": 35036892,
+          "bytes": 502115,
+          "sha256": "b608c8c7fdeaa22719cd9c8be5aa2f48aaef666e6cd50a74d93c1701f6c22a7d"
+        },
+        "executed": {
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 33939884,
+          "bytes": 311744,
+          "sha256": "93147ebe64e812dabf44a38c1c4af202deeb5d91af8df6b2fec7092bf6647c44"
+        },
+        "acquired": {
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 34251628,
+          "bytes": 177846,
+          "sha256": "0a80806b81e0e79522c6d8b7c2fe75613994e859088c26aa95b969cda90ab43e"
+        }
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:83:frame:41be7d2ec491da1d",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:77:frame:bcce0f6d0e10c91a",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:78:frame:d1fe38c7f8c78122",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:79:frame:f8481c5996d14d03",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:80:frame:dbb6ed833c1581cc",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:81:frame:fd63d8e0a45d5ff2",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:82:frame:843a4084a3a0ce06"
+      ],
+      "temporalRole": "before command",
+      "independentReview": "Confirmed existing admission boundary; no promotion from a companion field."
+    },
+    {
+      "id": "ESCT:5:83:expectation",
+      "game": "ESCT",
+      "level": 5,
+      "sequence": 83,
+      "localSequence": 7,
+      "channel": "expectation",
+      "label": "Check",
+      "status": "composed_qualified",
+      "color": "white",
+      "editorialVerdict": "approved",
+      "currentDisplayText": "Check whether the square at row 4, column 5 is open. The plan requires that the gray inferred wall at row 3, column 5 remains closed. Check whether the green marked piece at row 3, column 5 stays in place.",
+      "legacyText": "Check whether the selected wall opens. The piece headed for the outline should stay in place.",
+      "composedCandidateText": "Check whether the square at row 4, column 5 is open. The plan requires that the gray inferred wall at row 3, column 5 remains closed. Check whether the green marked piece at row 3, column 5 stays in place.",
+      "currentTextSha256": "d30a9afb213cf5ade5a28cec0bddfe91f7bc7cc060b72b048f3c35890450251f",
+      "proofDocument": "esct-g-editorial-source-proof.json.gz",
+      "proofExampleSequence": 83,
+      "sourceLocations": {
+        "detail": {
+          "member": "esct-g.jsonl.audit.jsonl",
+          "offset": 35036892,
+          "bytes": 502115,
+          "sha256": "b608c8c7fdeaa22719cd9c8be5aa2f48aaef666e6cd50a74d93c1701f6c22a7d"
+        },
+        "executed": {
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 33939884,
+          "bytes": 311744,
+          "sha256": "93147ebe64e812dabf44a38c1c4af202deeb5d91af8df6b2fec7092bf6647c44"
+        },
+        "acquired": {
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 34251628,
+          "bytes": 177846,
+          "sha256": "0a80806b81e0e79522c6d8b7c2fe75613994e859088c26aa95b969cda90ab43e"
+        }
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:83:frame:41be7d2ec491da1d",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:77:frame:bcce0f6d0e10c91a",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:78:frame:d1fe38c7f8c78122",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:79:frame:f8481c5996d14d03",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:80:frame:dbb6ed833c1581cc",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:81:frame:fd63d8e0a45d5ff2",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:82:frame:843a4084a3a0ce06"
+      ],
+      "temporalRole": "before command",
+      "independentReview": "Confirmed existing admission boundary; no promotion from a companion field."
+    },
+    {
+      "id": "ESCT:5:83:result",
+      "game": "ESCT",
+      "level": 5,
+      "sequence": 83,
+      "localSequence": 7,
+      "channel": "result",
+      "label": "Observed",
+      "status": "composed_qualified",
+      "color": "white",
+      "editorialVerdict": "approved",
+      "currentDisplayText": "The magenta cursor at row 4, column 5 stayed in place. The green marked piece at row 3, column 5 stayed in place. The passage at row 4, column 5 opened. The small mark of the green marked piece points to row 3, column 6.",
+      "legacyText": "The target changed from a wall to an open square. The piece headed for the outline stayed in place.",
+      "composedCandidateText": "The magenta cursor at row 4, column 5 stayed in place. The green marked piece at row 3, column 5 stayed in place. The passage at row 4, column 5 opened. The small mark of the green marked piece points to row 3, column 6.",
+      "currentTextSha256": "9c900ba2ba57950ffef2de407ef239550f14580cd4ee8d866932c40b2d60a54a",
+      "proofDocument": "esct-g-editorial-source-proof.json.gz",
+      "proofExampleSequence": 83,
+      "sourceLocations": {
+        "detail": {
+          "member": "esct-g.jsonl.audit.jsonl",
+          "offset": 35036892,
+          "bytes": 502115,
+          "sha256": "b608c8c7fdeaa22719cd9c8be5aa2f48aaef666e6cd50a74d93c1701f6c22a7d"
+        },
+        "executed": {
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 33939884,
+          "bytes": 311744,
+          "sha256": "93147ebe64e812dabf44a38c1c4af202deeb5d91af8df6b2fec7092bf6647c44"
+        },
+        "acquired": {
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 34251628,
+          "bytes": 177846,
+          "sha256": "0a80806b81e0e79522c6d8b7c2fe75613994e859088c26aa95b969cda90ab43e"
+        }
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:83:frame:41be7d2ec491da1d",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:77:frame:bcce0f6d0e10c91a",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:78:frame:d1fe38c7f8c78122",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:79:frame:f8481c5996d14d03",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:80:frame:dbb6ed833c1581cc",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:81:frame:fd63d8e0a45d5ff2",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:82:frame:843a4084a3a0ce06"
+      ],
+      "temporalRole": "acquired return",
+      "independentReview": "Confirmed existing admission boundary; no promotion from a companion field."
+    },
+    {
+      "id": "ESCT:5:84:reason",
+      "game": "ESCT",
+      "level": 5,
+      "sequence": 84,
+      "localSequence": 8,
+      "channel": "reason",
+      "label": "Why",
+      "status": "composed_qualified",
+      "color": "white",
+      "editorialVerdict": "approved",
+      "currentDisplayText": "The new passage at row 4, column 5 is open beside the green marked piece at row 3, column 5. The magenta cursor must reach the square at row 3, column 5 to release the green marked piece at row 3, column 5.",
+      "legacyText": "The new passage is open. The cursor must reach the square holding the marked piece before it can release it.",
+      "composedCandidateText": "The new passage at row 4, column 5 is open beside the green marked piece at row 3, column 5. The magenta cursor must reach the square at row 3, column 5 to release the green marked piece at row 3, column 5.",
+      "currentTextSha256": "feb65994fae0149db0da87d9c806f321f001e5ee9044021303acb8b29266f26d",
+      "proofDocument": "esct-g-editorial-source-proof.json.gz",
+      "proofExampleSequence": 84,
+      "sourceLocations": {
+        "detail": {
+          "member": "esct-g.jsonl.audit.jsonl",
+          "offset": 35539007,
+          "bytes": 496359,
+          "sha256": "977143c61eb94dc965f8185ca81add48401e0f4fbfa5adc7dde1d7182ce1f326"
+        },
+        "executed": {
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 34429474,
+          "bytes": 308941,
+          "sha256": "19060291b205e8a7e8999f58d349e5f652a7edc88bffff280f7a3281e8ca50c8"
+        },
+        "acquired": {
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 34738415,
+          "bytes": 177134,
+          "sha256": "b5aa1b6d0f2b11070490ea016491bf39753a1dc06a12af4b189d80750161111e"
+        }
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:84:frame:0800ab4c52e29709",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:78:frame:d1fe38c7f8c78122",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:79:frame:f8481c5996d14d03",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:80:frame:dbb6ed833c1581cc",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:81:frame:fd63d8e0a45d5ff2",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:82:frame:843a4084a3a0ce06",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:83:frame:41be7d2ec491da1d"
+      ],
+      "temporalRole": "before command",
+      "independentReview": "Confirmed existing admission boundary; no promotion from a companion field."
+    },
+    {
+      "id": "ESCT:5:84:expectation",
+      "game": "ESCT",
+      "level": 5,
+      "sequence": 84,
+      "localSequence": 8,
+      "channel": "expectation",
+      "label": "Check",
+      "status": "composed_qualified",
+      "color": "white",
+      "editorialVerdict": "approved",
+      "currentDisplayText": "Check whether the magenta cursor reaches row 3, column 5. Check whether the green marked piece at row 3, column 5 stays in place.",
+      "legacyText": "The cursor should reach row 3, column 5. The piece headed for the outline should stay in place.",
+      "composedCandidateText": "Check whether the magenta cursor reaches row 3, column 5. Check whether the green marked piece at row 3, column 5 stays in place.",
+      "currentTextSha256": "e4052bbc6d483126643b45510708289c697d15ade21e0d3bb57ba047b66075d3",
+      "proofDocument": "esct-g-editorial-source-proof.json.gz",
+      "proofExampleSequence": 84,
+      "sourceLocations": {
+        "detail": {
+          "member": "esct-g.jsonl.audit.jsonl",
+          "offset": 35539007,
+          "bytes": 496359,
+          "sha256": "977143c61eb94dc965f8185ca81add48401e0f4fbfa5adc7dde1d7182ce1f326"
+        },
+        "executed": {
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 34429474,
+          "bytes": 308941,
+          "sha256": "19060291b205e8a7e8999f58d349e5f652a7edc88bffff280f7a3281e8ca50c8"
+        },
+        "acquired": {
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 34738415,
+          "bytes": 177134,
+          "sha256": "b5aa1b6d0f2b11070490ea016491bf39753a1dc06a12af4b189d80750161111e"
+        }
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:84:frame:0800ab4c52e29709",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:78:frame:d1fe38c7f8c78122",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:79:frame:f8481c5996d14d03",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:80:frame:dbb6ed833c1581cc",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:81:frame:fd63d8e0a45d5ff2",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:82:frame:843a4084a3a0ce06",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:83:frame:41be7d2ec491da1d"
+      ],
+      "temporalRole": "before command",
+      "independentReview": "Confirmed existing admission boundary; no promotion from a companion field."
+    },
+    {
+      "id": "ESCT:5:84:result",
+      "game": "ESCT",
+      "level": 5,
+      "sequence": 84,
+      "localSequence": 8,
+      "channel": "result",
+      "label": "Observed",
+      "status": "composed_qualified",
+      "color": "white",
+      "editorialVerdict": "approved",
+      "currentDisplayText": "The magenta cursor reached row 3, column 5. The green marked piece at row 3, column 5 stayed in place. The small mark of the green marked piece points to row 4, column 5.",
+      "legacyText": "The cursor reached row 3, column 5. The piece headed for the outline stayed in place.",
+      "composedCandidateText": "The magenta cursor reached row 3, column 5. The green marked piece at row 3, column 5 stayed in place. The small mark of the green marked piece points to row 4, column 5.",
+      "currentTextSha256": "e30a8ab560e4ca2dd7804959e23ae71fd7ae6bdba8000beccf2aed3b23e8e397",
+      "proofDocument": "esct-g-editorial-source-proof.json.gz",
+      "proofExampleSequence": 84,
+      "sourceLocations": {
+        "detail": {
+          "member": "esct-g.jsonl.audit.jsonl",
+          "offset": 35539007,
+          "bytes": 496359,
+          "sha256": "977143c61eb94dc965f8185ca81add48401e0f4fbfa5adc7dde1d7182ce1f326"
+        },
+        "executed": {
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 34429474,
+          "bytes": 308941,
+          "sha256": "19060291b205e8a7e8999f58d349e5f652a7edc88bffff280f7a3281e8ca50c8"
+        },
+        "acquired": {
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 34738415,
+          "bytes": 177134,
+          "sha256": "b5aa1b6d0f2b11070490ea016491bf39753a1dc06a12af4b189d80750161111e"
+        }
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:84:frame:0800ab4c52e29709",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:78:frame:d1fe38c7f8c78122",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:79:frame:f8481c5996d14d03",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:80:frame:dbb6ed833c1581cc",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:81:frame:fd63d8e0a45d5ff2",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:82:frame:843a4084a3a0ce06",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:83:frame:41be7d2ec491da1d"
+      ],
+      "temporalRole": "acquired return",
+      "independentReview": "Confirmed existing admission boundary; no promotion from a companion field."
+    },
+    {
+      "id": "ESCT:6:115:reason",
+      "game": "ESCT",
+      "level": 6,
+      "sequence": 115,
+      "localSequence": 22,
+      "channel": "reason",
+      "label": "Why",
+      "status": "prewritten",
+      "color": "orange",
+      "editorialVerdict": "rejected",
+      "currentDisplayText": "The cursor is at the square where the rival was contained. Reopening it now tests whether the rail can be restored with the rival gone.",
+      "legacyText": "The cursor is at the square where the rival was contained. Reopening it now tests whether the rail can be restored with the rival gone.",
+      "composedCandidateText": "The magenta cursor occupies the earlier square of the brown rival at row 8, column 9. Check whether Space may open the gray wall at row 8, column 9 to check whether the brown rival disappears from the track of the green matching outline at row 8, column 11.",
+      "currentTextSha256": "7c2f25050488eb39bcc2a133321960c05ff9cb7f401db34a248f0edb5a7717dd",
+      "proofDocument": "esct-g-editorial-source-proof.json.gz",
+      "proofExampleSequence": 115,
+      "sourceLocations": {
+        "detail": {
+          "member": "esct-g.jsonl.audit.jsonl",
+          "offset": 52087424,
+          "bytes": 554212,
+          "sha256": "e7816d5cd738f09fad36b8d1a0e38d17973b466449d2f838ceff7c936530542b"
+        },
+        "executed": {
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 50648059,
+          "bytes": 340657,
+          "sha256": "c6620fabe420694f50db7c14d0840a237b5b3539fba3579710d4d28efdf9abea"
+        },
+        "acquired": {
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 50988716,
+          "bytes": 203990,
+          "sha256": "012b91d3ca9532df3080108f07d8ddb40b6c71d542ac09b9eeb187b19d59fd1a"
+        }
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:115:frame:e28ca342fdea6ffb",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:109:frame:961a185a7ab46357",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:110:frame:a146c59f3925da45",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:111:frame:57a4eb3bcc63848b",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:112:frame:7c4d01e77aa3abef",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:113:frame:947652a7169efdd8",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:114:frame:500938b1b1ff7270"
+      ],
+      "temporalRole": "before command",
+      "independentReview": "Confirmed existing admission boundary; no promotion from a companion field."
+    },
+    {
+      "id": "ESCT:6:115:expectation",
+      "game": "ESCT",
+      "level": 6,
+      "sequence": 115,
+      "localSequence": 22,
+      "channel": "expectation",
+      "label": "Check",
+      "status": "composed_qualified",
+      "color": "white",
+      "editorialVerdict": "approved",
+      "currentDisplayText": "Check whether the passage at row 8, column 9 opens. Check whether the brown rival is not visible. Check whether the green marked piece at row 7, column 8 reaches row 8, column 8.",
+      "legacyText": "Check whether the rail reopens and the rival is absent. The piece headed for the outline should advance to row 8, column 8.",
+      "composedCandidateText": "Check whether the passage at row 8, column 9 opens. Check whether the brown rival is not visible. Check whether the green marked piece at row 7, column 8 reaches row 8, column 8.",
+      "currentTextSha256": "abd3f52f5d4edd1ca520d4e64d7bfbf35ee5b35d866bd49d15c65c081774cc1e",
+      "proofDocument": "esct-g-editorial-source-proof.json.gz",
+      "proofExampleSequence": 115,
+      "sourceLocations": {
+        "detail": {
+          "member": "esct-g.jsonl.audit.jsonl",
+          "offset": 52087424,
+          "bytes": 554212,
+          "sha256": "e7816d5cd738f09fad36b8d1a0e38d17973b466449d2f838ceff7c936530542b"
+        },
+        "executed": {
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 50648059,
+          "bytes": 340657,
+          "sha256": "c6620fabe420694f50db7c14d0840a237b5b3539fba3579710d4d28efdf9abea"
+        },
+        "acquired": {
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 50988716,
+          "bytes": 203990,
+          "sha256": "012b91d3ca9532df3080108f07d8ddb40b6c71d542ac09b9eeb187b19d59fd1a"
+        }
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:115:frame:e28ca342fdea6ffb",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:109:frame:961a185a7ab46357",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:110:frame:a146c59f3925da45",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:111:frame:57a4eb3bcc63848b",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:112:frame:7c4d01e77aa3abef",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:113:frame:947652a7169efdd8",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:114:frame:500938b1b1ff7270"
+      ],
+      "temporalRole": "before command",
+      "independentReview": "Confirmed existing admission boundary; no promotion from a companion field."
+    },
+    {
+      "id": "ESCT:6:115:result",
+      "game": "ESCT",
+      "level": 6,
+      "sequence": 115,
+      "localSequence": 22,
+      "channel": "result",
+      "label": "Observed",
+      "status": "composed_qualified",
+      "color": "white",
+      "editorialVerdict": "approved",
+      "currentDisplayText": "The magenta cursor at row 8, column 9 stayed in place. The green marked piece reached the marked square at row 8, column 8. The passage at row 8, column 9 opened. The brown rival was not visible at the square at row 8, column 9. The small mark of the green marked piece points to row 8, column 9.",
+      "legacyText": "The rail reopened and the contained rival was no longer visible there. The piece headed for the outline moved to its announced square at row 8, column 8.",
+      "composedCandidateText": "The magenta cursor at row 8, column 9 stayed in place. The green marked piece reached the marked square at row 8, column 8. The passage at row 8, column 9 opened. The brown rival was not visible at the square at row 8, column 9. The small mark of the green marked piece points to row 8, column 9.",
+      "currentTextSha256": "668fb72ab40bb1770bd80ae759809704b71717be235e336759157066f34543a6",
+      "proofDocument": "esct-g-editorial-source-proof.json.gz",
+      "proofExampleSequence": 115,
+      "sourceLocations": {
+        "detail": {
+          "member": "esct-g.jsonl.audit.jsonl",
+          "offset": 52087424,
+          "bytes": 554212,
+          "sha256": "e7816d5cd738f09fad36b8d1a0e38d17973b466449d2f838ceff7c936530542b"
+        },
+        "executed": {
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 50648059,
+          "bytes": 340657,
+          "sha256": "c6620fabe420694f50db7c14d0840a237b5b3539fba3579710d4d28efdf9abea"
+        },
+        "acquired": {
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 50988716,
+          "bytes": 203990,
+          "sha256": "012b91d3ca9532df3080108f07d8ddb40b6c71d542ac09b9eeb187b19d59fd1a"
+        }
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:115:frame:e28ca342fdea6ffb",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:109:frame:961a185a7ab46357",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:110:frame:a146c59f3925da45",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:111:frame:57a4eb3bcc63848b",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:112:frame:7c4d01e77aa3abef",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:113:frame:947652a7169efdd8",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:114:frame:500938b1b1ff7270"
+      ],
+      "temporalRole": "acquired return",
+      "independentReview": "Confirmed existing admission boundary; no promotion from a companion field."
+    }
+  ],
+  "nextAction": "Verify the same36 fields, their images and proof links in the live viewer, keeping these native and admission SHAs distinct.",
+  "supplementaryChecks": [
+    {
+      "id": "ESCT:5:85:reason",
+      "scope": "Supplementary question about the English location attachment, outside the36 priority fields. No new replay or admission change.",
+      "checkedAtUtc": "2026-12-10T01:47:08.933716+00:00",
+      "sourceSha": "81e97572a31cb2b1592d21ab0f71e86de0d32066",
+      "admissionSourceSha": "6f7c4cda8648ab2e91ac9b6a4273764de80da0fc",
+      "level": 5,
+      "sequence": 85,
+      "localSequence": 9,
+      "statusUnchanged": "composed_qualified",
+      "text": "The small mark of the green marked piece at row 4, column 5 points through the new passage at row 4, column 5. The last mark allows the release of the green marked piece at row 3, column 5.",
+      "capturedAt": {
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:85:frame:65e76c5bea830870",
+        "sequence": 84,
+        "level": 5,
+        "stepIndex": 0
+      },
+      "before": {
+        "gridWidth": 12,
+        "gridHeight": 10,
+        "actorCell": 28,
+        "carrierCell": 28,
+        "cueCell": 40,
+        "actorSite": {
+          "row": 3,
+          "column": 5
+        },
+        "carrierSite": {
+          "row": 3,
+          "column": 5
+        },
+        "cueSite": {
+          "row": 4,
+          "column": 5
+        }
+      },
+      "astAttachment": {
+        "firstSentenceSubject": {
+          "kind": "noun",
+          "head": "mark",
+          "article": "the",
+          "modifier": "small",
+          "of": {
+            "kind": "noun",
+            "head": "piece",
+            "article": "the",
+            "modifier": "marked",
+            "ink": 14
+          },
+          "location": {
+            "kind": "site",
+            "column": 5,
+            "row": 4,
+            "unit": "cell"
+          }
+        },
+        "pieceLocationInFirstSentence": null,
+        "pieceLocationInSecondSentence": {
+          "kind": "site",
+          "column": 5,
+          "row": 3,
+          "unit": "cell"
+        },
+        "locationBelongsTo": "firstSentenceSubject mark, not its of piece"
+      },
+      "finding": "The retained AST and prestate consistently locate the small mark at row4,column5 and the green piece at row3,column5. English postmodification leaves at row4,column5 open to attachment to the nearer noun piece. This is a real clarity defect in an admitted field, not a uniquely determined factual contradiction in the source or AST.",
+      "readerRisk": "A first-time reader can read piece at row4,column5 and then encounter piece at row3,column5 in the next sentence, falsely inferring a premature move or inconsistent positions.",
+      "chronologicalInterpretation": "Observed84 supplied the new mark toward the opened passage. Before85 the green piece has not moved there.85 tests release with Space; only Observed85 may establish the move.",
+      "futureCorrection": "Make the mark location syntactically explicit and keep the current position of the green piece separate. Qualify any changed rendering on new source-bound evidence; do not rewrite retained G text.",
+      "changes": {
+        "registry": false,
+        "score": false,
+        "nativeSource": false
+      },
+      "proofDocument": "esct-g-editorial-source-proof.json.gz",
+      "sourceLocations": {
+        "detail": {
+          "member": "esct-g.jsonl.audit.jsonl",
+          "offset": 36035366,
+          "bytes": 496022,
+          "sha256": "ad81d5a0f36a62f688e341f1537a52f1e4ac9d9076204aeffbcda12f24bae3d9"
+        },
+        "executed": {
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 34915549,
+          "bytes": 308613,
+          "sha256": "cd20ccc4883ee830d0b40261c070042952e9d408833e62f0f569675894cbf931"
+        },
+        "acquired": {
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 35224162,
+          "bytes": 176612,
+          "sha256": "4e8356bef97c2aa0b95978e83a0afb932607d8b872370c59a2f2922909ad7342"
+        }
+      },
+      "byteRangeChecks": [
+        {
+          "kind": "detail",
+          "member": "esct-g.jsonl.audit.jsonl",
+          "offset": 36035366,
+          "bytes": 496022,
+          "sha256": "ad81d5a0f36a62f688e341f1537a52f1e4ac9d9076204aeffbcda12f24bae3d9",
+          "actualSha256": "ad81d5a0f36a62f688e341f1537a52f1e4ac9d9076204aeffbcda12f24bae3d9",
+          "matches": true
+        },
+        {
+          "kind": "executed",
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 34915549,
+          "bytes": 308613,
+          "sha256": "cd20ccc4883ee830d0b40261c070042952e9d408833e62f0f569675894cbf931",
+          "actualSha256": "cd20ccc4883ee830d0b40261c070042952e9d408833e62f0f569675894cbf931",
+          "matches": true
+        },
+        {
+          "kind": "acquired",
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 35224162,
+          "bytes": 176612,
+          "sha256": "4e8356bef97c2aa0b95978e83a0afb932607d8b872370c59a2f2922909ad7342",
+          "actualSha256": "4e8356bef97c2aa0b95978e83a0afb932607d8b872370c59a2f2922909ad7342",
+          "matches": true
+        }
+      ],
+      "viewerInspectionClaimedHere": false,
+      "legacyText": "The next-position mark now points through the new opening. This is the cue SIC was waiting for before releasing the marked piece.",
+      "previousEditorialJudgment": {
+        "document": "esct-g-editorial-comparisons.json",
+        "id": "ESCT:5:85:reason",
+        "verdict": "approved",
+        "improvesExplanation": true,
+        "understandableWithoutProofPanel": true,
+        "reviewNotes": "Independent G rereading against the legacy field and the current native proof. The new green marker points into the passage opened at action 83. The colored marker and the opening share the named cell, making the cue that authorizes release directly findable. The accompanying expectation states the actual opening and carrier movement to test; no successful release is asserted before it happens.",
+        "currentRead": {
+          "reviewer": "/root/f_editorial_reviews",
+          "reviewDate": "2026-12-09",
+          "scope": "All354Gfields read chronologically; individual old/new comparison. No automatic transfer of an F verdict."
+        }
+      },
+      "comparativeReview": {
+        "why": {
+          "legacy": "The next-position mark through the new opening supplies the release cue.",
+          "candidate": "Same intended release cue; no additional causal justification."
+        },
+        "when": {
+          "legacy": "now and the cue SIC was waiting for explicitly explain what changed and why release can be attempted at this moment.",
+          "candidate": "last mark allows states a permission but weakens the explicit connection to the awaited new cue."
+        },
+        "where": {
+          "legacy": "No coordinates in this field; it relies on the immediately preceding opening, cursor return and changed marker.",
+          "candidate": "Color and coordinates are added, but the first coordinate can attach to piece instead of mark and seem inconsistent with the second sentence. The local gain is therefore not reliable for a first-time reader."
+        },
+        "grammarAndFacts": {
+          "legacy": "Straightforward subject and next-position role.",
+          "candidate": "The intended AST matches the prestate; English attachment is ambiguous, so grammatical validity and source coherence do not establish effortless comprehension."
+        },
+        "relativeImprovementEstablished": false,
+        "recommendedJudgment": "reopen_and_suspend_admission",
+        "reason": "The extra location detail does not compensate for an avoidable apparent position contradiction and loss of the explicit timing cue. Under the user requirement, this exact Why should remain inherited orange until a clearer composed rendering is reviewed.",
+        "changesApplied": false,
+        "countsNote": "This supplementary field is outside the12 priority actions. The existing36-field expectations remain indexed to the frozen admission SHA. Any coordination decision to suspend this field requires its own admission SHA and regenerated totals; preserving759 white fields is not a review criterion."
+      }
+    }
+  ]
+}

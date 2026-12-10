@@ -9,6 +9,7 @@ import { colorName } from './contact-discoveries.ts';
 import { navigationPrimitives, resolveNavigationPrimitives } from './navigation-primitives.ts';
 import { sicNeedId } from './need-identity.ts';
 import { searchCoverageRoute } from './coverage-route.ts';
+import { highlightedRouteChoice } from './choice-spatial-rationales.ts';
 import { chooseSwitchingJump, observeSwitchingJump, readJumpGate, readJumpPhase, readSwitchingLayout, readSwitchingScene,
   switchingAttempt, type JumpGate, type JumpMemory, type JumpTile, type SwitchingLayout, type SwitchingScene,
   type SwitchingStep } from './switching-jump-route.ts';
@@ -26,7 +27,8 @@ type Scene = { actor: Tile; goal: Tile; tiles: Tile[]; moves: Tile[]; offsets: N
 type Collection = { goals: NativePoint[]; verified: string[]; provisional: string | null };
 type Memory = { epoch: number; ground: number; highlight: number; evidence: string[]; blocked: string[];
   collection?: Collection; switching?: SwitchingLayout; portal?: Portal; checkedTransfers?: string[]; supports?: Supports;
-  gateLayout?: CollectionGates };
+  gateLayout?: CollectionGates; transferEvidence?: Record<string, string[]>; collectionEvidence?: Record<string, string[]>;
+  rejectionEvidence?: Record<string, string> };
 type Proposal = NativeProposal & { scene: Scene; target: Tile; memory: Memory; attempt: string; needId: string;
   switching?: { previous: SwitchingScene; step: SwitchingStep }; arrival?: Tile; route?: Tile[] };
 
@@ -443,7 +445,10 @@ export function createSicHighlightedRoute(family = highlightedRouteId): NativeFa
       const transferProbe = transfer && !memory.checkedTransfers?.includes(key(target.point));
 
       const ref = observation.observation_ref;
-      const evidence: [string, ...string[]] = [ref, ...memory.evidence.filter(value => value !== ref)];
+      const evidence: [string, ...string[]] = [ref, ...new Set([...memory.evidence,
+        ...(transfer ? memory.transferEvidence?.[key(target.point)] ?? [] : []),
+        ...(memory.collection?.verified.flatMap(mark => memory.collectionEvidence?.[mark] ?? []) ?? []),
+        ...memory.blocked.flatMap(attempt => memory.rejectionEvidence?.[attempt] ?? [])].filter(value => value !== ref))];
       const mode = execution?.reasoningMode ?? 'exploration';
       const offer = { input: 'ACTION6', expected: landing.point, evidence };
       const routeSupported = memory.evidence.length > 0 && !transferProbe;
@@ -505,13 +510,32 @@ export function createSicHighlightedRoute(family = highlightedRouteId): NativeFa
         ...(route.length > 1 ? { route } : {}),
         binding: { observation_ref: ref, level_epoch: observation.level_epoch }, actions,
         steps: steps.map((ticket, index) => {
-          if (phased && step) return { ...ticket, resolutionExplanation: explainSwitchingRoute(phased, step, observation.palette ?? []) };
           const next = route[index] ?? target;
           const left = distance?.get(next);
           const atExit = same(ticket.expected_after, scene.goal.point);
           const switched = step?.switches || projectedPhase(scene.gateLayout, landing, scene.phase) !== scene.phase;
           const mark = (scene.seals ?? []).some(tile => same(tile.point, ticket.expected_after));
           const projectedJumps = step?.distance ?? collectionRoute?.length;
+          const previous = route[index - 1] ?? scene.actor;
+          const compared = distance ? (index === 0 ? options : scene.tiles.filter(tile => distance.has(tile)
+            && same(displacement(previous, tile), scene.offsets)
+            && !memory.blocked.includes([key(previous.point), key(tile.point), key(scene.offsets)].join('/'))))
+            .map(tile => distance.get(tile)!) : [];
+          const choice = highlightedRouteChoice({ kind: phased ? 'switching' : transfer ? 'transfer' : memory.collection ? 'collection' : 'plain',
+            known: transfer ? !transferProbe : !!memory.evidence.length, atExit, mark,
+            changesPhase: !!switched, phase: phased?.phase ?? scene.phase ?? null,
+            nextPhase: step?.phase ?? projectedPhase(scene.gateLayout, landing, scene.phase) ?? null,
+            requiredMarks: phased ? 1 : memory.collection?.goals.length ?? 0,
+            confirmedMarks: phased ? Number(phased.collection === 'confirmed') : memory.collection?.verified.length ?? 0,
+            provisional: phased ? phased.collection === 'under_piece' : !!memory.collection?.provisional,
+            consumedSupports: scene.supports?.consumed.length ?? 0,
+            possibleSupports: scene.supports?.sites.filter(site => !scene.supports!.persistent.includes(key(site.point))).length ?? 0,
+            routeLength: projectedJumps ?? (left === undefined ? route.length - index : left + 1),
+            candidateDistances: compared, offset: scene.offsets,
+            route: phased ? step : collectionRoute ?? route.slice(index), scene: { scene, phased: phased ?? null,
+              collection: memory.collection ?? null, rejected: memory.blocked, checkedTransfers: memory.checkedTransfers ?? [] },
+          }, evidence);
+          if (phased && step) return { ...ticket, resolutionExplanation: { ...explainSwitchingRoute(phased, step, observation.palette ?? []), choice } };
           const why = transfer ? `The marked entrance may transfer the piece to ${positionLabel(landing.point)}. That landing is the position the route needs to check.`
             : atExit ? 'The exit is a highlighted landing within the measured jump. Reaching it tests whether the frame accepts the piece in the current arrangement.'
               : left !== undefined ? `The measured jump connects to this square. It keeps a shortest projected route to the exit with ${left} ${left === 1 ? 'jump' : 'jumps'} left after landing.`
@@ -519,7 +543,7 @@ export function createSicHighlightedRoute(family = highlightedRouteId): NativeFa
                   : mark ? 'This highlighted landing reaches a still visible mark while keeping a projected route to the exit.'
                     : projectedJumps ? `The route through the remaining marks and the exit takes ${projectedJumps} ${projectedJumps === 1 ? 'jump' : 'jumps'}. This highlight keeps that route available under the measured jump rule.`
                       : 'The destination highlight gives a position to test. Compare the returned position and the next highlights to measure the jump rule.';
-          return { ...ticket, resolutionExplanation: { why,
+          return { ...ticket, resolutionExplanation: { why, choice,
             expected: `The piece should appear at ${positionLabel(ticket.expected_after)}. ${atExit ? 'Check the marked exit and whether the level advances.'
               : mark ? 'Check whether the mark disappears and stays absent after departure.'
                 : 'Check the next highlights from that position.'}` } };
@@ -609,6 +633,7 @@ export function createSicHighlightedRoute(family = highlightedRouteId): NativeFa
         const { memory, switching: { previous, step } } = proposal;
         const observed = observeSwitchingJump(second, previous, step);
         state = { ...memory, evidence: [...memory.evidence.slice(-5), after.observation_ref],
+          ...(!observed ? { rejectionEvidence: { ...memory.rejectionEvidence, [proposal.attempt]: after.observation_ref } } : {}),
           blocked: observed ? memory.blocked : [...memory.blocked, proposal.attempt] };
         return completion ?? { events: [], ...(observed ? { reviewEvidence: describeSwitchingReturn(previous, observed.scene, before.palette ?? []) } : {}) };
       }
@@ -622,11 +647,16 @@ export function createSicHighlightedRoute(family = highlightedRouteId): NativeFa
       const supports = confirmed && next ? assessSupports(proposal.scene, next, second, memory.ground) : null;
       const acquired = confirmed && (!memory.supports || !!supports) && (!memory.collection || receipt && receipt.reason !== 'seal_returned_after_departure');
       state = { ...memory, evidence: acquired ? [...memory.evidence.slice(-5), after.observation_ref] : [],
+        ...(!acquired ? { rejectionEvidence: { ...memory.rejectionEvidence,
+          [index === 0 ? proposal.attempt : [key(from), key(target.point), key(proposal.scene.offsets)].join('/')]: after.observation_ref } } : {}),
         blocked: acquired ? memory.blocked : [...memory.blocked,
           index === 0 ? proposal.attempt : [key(from), key(target.point), key(proposal.scene.offsets)].join('/')],
-        ...(receipt ? { collection: receipt.collection } : {}),
+        ...(receipt ? { collection: receipt.collection, collectionEvidence: { ...memory.collectionEvidence,
+          ...Object.fromEntries(receipt.collection.verified.filter(mark => !memory.collection?.verified.includes(mark))
+            .map(mark => [mark, [before.observation_ref, after.observation_ref]])) } } : {}),
         ...(supports ? { supports } : {}),
-        ...(acquired && proposal.arrival ? { checkedTransfers: [...new Set([...(memory.checkedTransfers ?? []), key(proposal.target.point)])] } : {}) };
+        ...(acquired && proposal.arrival ? { checkedTransfers: [...new Set([...(memory.checkedTransfers ?? []), key(proposal.target.point)])],
+          transferEvidence: { ...memory.transferEvidence, [key(proposal.target.point)]: [before.observation_ref, after.observation_ref] } } : {}) };
       const reviewEvidence = acquired && next ? proposal.arrival
         ? 'The piece emerged at the other entrance and the new highlights belong to that landing.'
         : receipt?.reason === 'seal_absent_after_landing_pending_departure'

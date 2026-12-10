@@ -1,3 +1,4 @@
+import { stagedMarkRationale, spanChoiceRationale, type StagedMarkFacts } from './choice-structure-rationales.ts';
 import { geometricComponents, ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import type { NativeBoardFocus, NativeBox, NativeCommand, NativeExecution, NativeFamily, NativeObservation, NativePoint, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
@@ -21,7 +22,7 @@ type Scene = { preview: NativeBox; layers: Layer[] };
 type State = { epoch: number; model: Model; refs: string[]; resizeRef: string | null; rejected: string[]; depositRef?: string;
   alignRef?: string; validPaint?: number; resizePixels?: number };
 type Choice = { input: string; reason: string; target: NativeBox; click?: NativePoint; prepared?: true; why?: string; expected?: string;
-  selectedMark?: NativeBox; otherMarks?: readonly NativeBox[]; alternatives?: readonly AgendaEntry[] };
+  selectedMark?: NativeBox; otherMarks?: readonly NativeBox[]; alternatives?: readonly AgendaEntry[]; choiceFacts?: StagedMarkFacts };
 type MarksProposal = NativeProposal & { local: State; scene: Scene; choice: Choice; needId: string };
 type SpanState = { epoch: number; layout: SpanLayout; plan: NonNullable<ReturnType<typeof planSpan>>; placed: number;
   refs: string[]; refused: boolean; stopped: boolean; distributed?: true; alignedAt?: { box: NativeBox; ref: string } | null };
@@ -118,10 +119,12 @@ export function chooseStagedMarkStep({ preview, layers }: Scene, local: Pick<Sta
   const { model: { reference, donors }, resizeRef, rejected } = local;
   const contributors = donors.map(d => layers.find(layer => coversX(layer.box, d.mark) && layer.box[1] > d.box[3] && layer.marks.length === 1));
   const missing = donors.filter((_d, i) => !contributors[i]);
-  const confirm = (target: NativeBox, reason: string, why: string, expected: string): Choice =>
-    ({ input: 'ACTION5', reason, target, why, expected });
+  const facts = { contributors: contributors.filter(Boolean).length, donors: donors.length, missing: missing.length,
+    coveredMissing: missing.filter(donor => coversX(preview, donor.mark)).length, previewWidth: width(preview), referenceWidth: width(reference.box), preview, layers };
+  const confirm = (target: NativeBox, reason: string, why: string, expected: string, kind: StagedMarkFacts['kind']): Choice =>
+    ({ input: 'ACTION5', reason, target, why, expected, choiceFacts: { ...facts, kind, target } });
   const align = (source: Source): Choice => ({ input: 'ACTION6', reason: 'Align the preview with the required visible mark',
-    target: source.box, selectedMark: source.mark, click: center(source.mark), why: source === reference
+    target: source.box, choiceFacts: { ...facts, kind: source === reference ? 'align_reference' : 'align_missing', target: source.box, source: source.mark }, selectedMark: source.mark, click: center(source.mark), why: source === reference
       ? 'The contributions are visible. The next test needs the outline to cover the reference horizontally.'
       : `The mark at ${markPosition(source.mark)} is still missing from the placed layers and lies outside the outline. Click its source to line up a deposit test.`,
     expected: 'The outline moves and spans the selected source horizontally.' });
@@ -131,7 +134,7 @@ export function chooseStagedMarkStep({ preview, layers }: Scene, local: Pick<Sta
     const others = missing.filter(source => source !== next);
     const choice = covered ? confirm(next.box, 'Test a deposit aligned with a missing contribution',
       `The mark at ${markPosition(next.mark)} is still missing from the placed layers. The outline already spans the mark horizontally, so this source is ready for a deposit test.`,
-      'Check whether a new layer with a visible mark appears.') : align(next);
+      'Check whether a new layer with a visible mark appears.', 'deposit') : align(next);
     if (!others.length) return { ...choice, selectedMark: next.mark };
     const alternatives = others.map((source): AgendaEntry => {
       const otherCovered = coversX(preview, source.mark);
@@ -148,17 +151,17 @@ export function chooseStagedMarkStep({ preview, layers }: Scene, local: Pick<Sta
   if (!combined) return coversX(preview, reference.box)
     ? confirm(reference.box, 'Test whether a centered deposit combines the observed marks',
       `The ${signatures.size} contributions have been observed separately. The outline covers the reference, giving a position from which to test their combination.`,
-      'Look for a new layer and check which of the observed marks it carries.') : align(reference);
+      'Look for a new layer and check which of the observed marks it carries.', 'combine') : align(reference);
   if (!coversX(preview, reference.box)) return align(reference);
   if (width(preview) > width(reference.box) + height(donors[0]!.mark) * 2 && !resizeRef) {
-    return { input: 'ACTION2', reason: 'Test whether reducing the width preserves the combined marks and clears the reference', target: reference.box,
+    return { input: 'ACTION2', reason: 'Test whether reducing the width preserves the combined marks and clears the reference', target: reference.box, choiceFacts: { ...facts, kind: 'narrow', target: reference.box },
       why: `The combined layer is visible. The outline is ${width(preview)} pixels wide, compared with ${width(reference.box)} at the reference.`,
       expected: 'The outline narrows and the combined layer retains its marks.' };
   }
   if (rejected.includes(preview.join(','))) return null;
   return { ...confirm(reference.box, 'Advance the combined marks toward the reference',
     'A single layer already carries every observed contribution and the outline spans the reference.',
-    'Check for a new layer at this position and for official progress.'), prepared: true };
+    'Check for a new layer at this position and for official progress.', 'advance'), prepared: true };
 }
 
 type MarkEffects = Pick<State, 'depositRef' | 'alignRef' | 'validPaint' | 'resizePixels'>;
@@ -254,6 +257,8 @@ async function spanProposal(
   return { status: 'proposed', kind: verifyCombinedMarksId, span, pose, step, needId: need.id, actions: [action],
     binding: { observation_ref: ref, level_epoch: observation.level_epoch },
     steps: [{ action, expected_after: target, ...(witness ? { point_binding: witness } : {}), resolutionExplanation: { why, expected, evidence,
+      choice: spanChoiceRationale({ kind: step.kind, width: pose.w, targetWidth: step.beam.w, x: pose.x, targetX: step.beam.x,
+        refused: span.refused, click: !!step.point, sharesLoad: !!sharesLoad, bearings: load?.bearings, load, target: step.beam, plan: span.plan, alignmentRef: alignment }, evidence),
       ...(alternatives.length ? { alternatives } : {}),
       ...(primaryEvidence ? { primaryEvidence } : {}), ...(focus.length ? { boardFocus: focus } : {}),
     } }],
@@ -330,6 +335,7 @@ export function createSicVerifyCombinedMarks(): NativeFamily<Proposal> {
         binding: { observation_ref: ref, level_epoch: observation.level_epoch }, actions: [action],
         steps: [{ action, expected_after: choice.target, ...(witness ? { point_binding: witness } : {}),
           resolutionExplanation: { why: choice.why, expected: choice.expected, evidence,
+            ...(choice.choiceFacts ? { choice: stagedMarkRationale(choice.choiceFacts, evidence) } : {}),
             ...(choice.alternatives ? { alternatives: choice.alternatives } : {}),
           } }],
         sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,

@@ -11,6 +11,8 @@ import { V6AgentService } from '../src/runtime/v6-agent-service.ts';
 import { defaultRecoveryPack } from '../src/sic/active-recovery.ts';
 import { createCursorRoleMemory, cursorRoleMemoryId } from '../src/sic/cursor-role-memory.ts';
 import { learnPatternAccessId } from '../src/sic/framed-contact.ts';
+import { captureChoiceRationale } from '../src/sic/choice-rationale.ts';
+import { resolutionSentence } from '../src/sic/resolution-language-en.ts';
 
 function scene(level: number, actions: number[], mask: NativePoint[], ink: number, positions: NativePoint[]): GameObservation {
   const frame = Array.from({ length: 64 }, () => Array<number>(64).fill(0));
@@ -79,6 +81,16 @@ for (const scenario of scenarios) test(`native cursor memory ${scenario.name}`, 
   const advance = async (level: number, positions: NativePoint[]) => {
     assert.equal(reply.kind, 'action');
     assert.ok(reply.ticket);
+    if (reply.snapshot.proposal?.kind === cursorRoleMemoryId) {
+      const source = reply.snapshot.proposal.steps?.[reply.ticket.actionIndex]?.resolutionExplanation as { choice?: unknown } | undefined;
+      const choice = captureChoiceRationale(source?.choice, { observationRef: reply.ticket.observationRef,
+        sequence, level: 2, stepIndex: reply.ticket.actionIndex });
+      assert.ok(choice, 'A transferred role must expose its actual measured effect before the command returns');
+      const why = resolutionSentence(choice.clause, [], choice);
+      assert.ok(why);
+      assert.match(why, resolution === 'ambiguous' ? /can distinguish/ : /projected landing/);
+      assert.ok(choice.evidence.some(ref => ref.includes(':epoch:1:')), 'The reason retains its acquisition-level proof');
+    }
     sequence++;
     reply = await service.handle({ type: 'advance', sessionId, sequence, ticketId: reply.ticket.id,
       observation: packet(level, positions), executionMs: 0 });

@@ -7,6 +7,7 @@ import { navigationPrimitives } from './navigation-primitives.ts';
 import { chooseLanding, landingModule } from './highlighted-route-card.ts';
 import { sicNeedId } from './need-identity.ts';
 import { observedMechanicsGroup } from './strategy-agenda.ts';
+import { channelChoiceRationale, type ChannelChoiceFacts } from './choice-navigation-rationales.ts';
 
 export const pairedChannelsId = 'sic_paired_channels';
 export const verifyChannelAccessId = 'sic_verify_channel_access';
@@ -19,7 +20,8 @@ type Layout = { pitch: number; tiles: Tile[]; pairs: Pair[]; closed: number; ope
 type PublicMixtures = { pitch: number; closed: number; open: number; tiles: Tile[]; terminals: Tile[];
   candidates: { from: Tile; other: Tile; result: number }[] };
 type Thread = { pair: Pair; clicks: Tile[]; mergeAt?: Tile };
-type State = { epoch: number; layout: Layout; threads: Thread[]; rejected: string[]; refs: string[]; count: number; stopped?: true };
+type State = { epoch: number; layout: Layout; threads: Thread[]; rejected: string[]; refs: string[]; count: number; stopped?: true;
+  choiceSelection?:ChannelChoiceFacts['selection'] };
 type Proposal = NativeProposal & { state: State; tile: Tile; pair: Pair; completes: boolean; needId: string; merging?: true };
 const key = (p: NativePoint) => p.join(',');
 const width = ([l, , r]: NativeBox) => r - l + 1;
@@ -315,6 +317,7 @@ async function planSeparated(layout: Layout, budget: number, execution?: NativeE
 export async function selectSeparatedLayout(rows: NativeRows, recipes: readonly Recipe[], remaining: number, execution?: NativeExecution) {
   async function search(layouts: Layout[], seedLimit: number) {
     let best: { layout: Layout; threads: Thread[] } | null = null, budget = remaining;
+    const compared:{cost:number;support:number}[]=[];
     for (const layout of layouts) {
       if (execution?.deadlineMs !== undefined && (execution.now?.() ?? performance.now()) >= execution.deadlineMs) break;
       if (best && layout.pairs.some(pair => pair.branches?.length)
@@ -323,11 +326,13 @@ export async function selectSeparatedLayout(rows: NativeRows, recipes: readonly 
         ? await planSeparated(layout, budget, execution, seedLimit) : plan(layout, []);
       if (!threads) continue;
       const cost = threads.reduce((count, thread) => count + thread.clicks.length, 0);
+      compared.push({cost,support:assignmentEvidence(layout.pairs,recipes)});
       if (best && cost > budget) continue;
       best = { layout, threads };
       budget = cost - 1;
     }
-    return best;
+    return best?{...best,choiceSelection:{cost:best.threads.reduce((count,thread)=>count+thread.clicks.length,0),
+      support:assignmentEvidence(best.layout.pairs,recipes),compared,seedLimit}}:null;
   }
 
   const layouts = layoutFor(rows, recipes);
@@ -422,17 +427,22 @@ function separatedReturn(proposal: Pick<Proposal, 'pair' | 'tile' | 'merging'> &
 
 export function planDistinctChannels(rows: NativeRows, remaining: number) {
   let selected: { layout: Layout; threads: Thread[] } | null = null;
+  const compared: { cost: number; support: number }[] = [];
   let budget = remaining;
   for (const layout of layoutFor(rows, [])) {
     if (layout.pairs.some(pair => pair.other || pair.branches?.length)) continue;
     const threads = plan(layout, []);
     if (!threads) continue;
     const size = threads.reduce((count, thread) => count + thread.clicks.length, 0);
+    if (size <= remaining) compared.push({ cost: size, support: 0 });
     if (size > budget) continue;
     selected = { layout, threads };
     budget = size - 1;
   }
-  return selected;
+  return selected ? { ...selected, choiceSelection: {
+    cost: selected.threads.reduce((count, thread) => count + thread.clicks.length, 0),
+    support: 0, compared, seedLimit: 0,
+  } } : null;
 }
 
 export function nextChannelTile(rows: NativeRows, { layout, threads }: NonNullable<ReturnType<typeof planDistinctChannels>>) {
@@ -489,6 +499,16 @@ export function explainChannelOpening(layout: Layout, threads: Thread[], step: C
       : completes ? `The selected cell should open and ${target} should turn ${mixture}.`
       : `The selected cell at ${channelCell(step.tile.point)} should open. The plan then has ${closedCells(left - 1)} left before ${target}.`,
   };
+}
+
+export function channelOpeningChoice(layout: Layout,threads:Thread[],step:ChannelOpening,rows:NativeRows,tested:boolean,
+  evidence:readonly string[],recipes:readonly Recipe[]=[],selection?:ChannelChoiceFacts['selection']){
+  const thread=threads.find(item=>item.pair===step.pair)!;
+  const recipe=step.pair.other?recipes.find(item=>item.result===step.pair.color&&samePigments(item,step.pair.from.color,step.pair.other!.color)):undefined;
+  return channelChoiceRationale({point:step.tile.point,sources:[step.pair.from,...(step.pair.other?[step.pair.other]:[])].map(tile=>({point:tile.point,color:tile.color})),
+    outlets:outlets(step.pair).map(tile=>({point:tile.point,color:tile.color})),remaining:closedChannelCells(layout,threads,step,rows)!.length,total:thread.clicks.length,
+    merging:!!step.merging,result:step.pair.color,tested,otherChannels:layout.pairs.length-1,...(recipe?{recipe}:{}),...(selection?{selection}:{})},
+  [...new Set([...evidence,...(recipe?[recipe.evidence,...(recipe.before?[recipe.before]:[])]:[])])]);
 }
 
 export function observeChannelOpening(before: NativeRows, after: NativeRows, layout: Layout, step: ChannelOpening,
@@ -589,7 +609,8 @@ export function createSicVerifyChannelAccess(): NativeFamily<Proposal> {
       if (!selected) return null;
       const { layout, threads } = selected;
       const state = prior ?? { epoch: observation.level_epoch, layout, threads, rejected: [],
-        refs: recipes.slice(-4).flatMap(recipe => [...(recipe.before ? [recipe.before] : []), recipe.evidence]), count: 0 };
+        refs: recipes.slice(-4).flatMap(recipe => [...(recipe.before ? [recipe.before] : []), recipe.evidence]), count: 0,
+        ...(selected.choiceSelection?{choiceSelection:selected.choiceSelection}:{}) };
       const nextTile = (thread: Thread) => thread.clicks.find(tile => measureTile(rows, ...tile.point, layout.pitch).color === layout.closed);
       const thread = threads.find(t => nextTile(t));
       const tile = thread && nextTile(thread);
@@ -629,7 +650,8 @@ export function createSicVerifyChannelAccess(): NativeFamily<Proposal> {
         binding: { observation_ref: ref, level_epoch: observation.level_epoch }, actions: [action],
         steps: [{ action, point_binding: witness, expected_after: null,
           resolutionExplanation: { ...explainChannelOpening(layout, threads, { pair, tile, completes, ...(merging ? { merging: true } : {}) },
-            rows, routeSupported, observation.palette), evidence } }],
+            rows, routeSupported, observation.palette), evidence,
+            choice:channelOpeningChoice(layout,threads,{pair,tile,completes,...(merging?{merging:true}:{})},rows,routeSupported,evidence,recipes,state.choiceSelection) } }],
         sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
           instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true,
           situation: facts },

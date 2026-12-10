@@ -7,6 +7,7 @@ import { describeDisplacement, measureDirectionalMotion, type ComponentTranslati
 import { observedCompletionFrame } from './completion-evidence.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import { publicActionLabels } from './public-command-label.ts';
+import { controlComparisonRationale } from './choice-family-rationales.ts';
 
 export const compareAvailableControlsId = 'sic_compare_available_controls';
 export const compareAvailableControlsStrategies = {
@@ -72,6 +73,10 @@ export function createSicCompareAvailableControls(): NativeFamily<Proposal> {
       return { status: 'proposed', kind: compareAvailableControlsId, initial, needId: need.id, actions: [command],
         ...(!initial && prior && comparison ? { comparedMove: { command: comparison.command, translation: prior } } : {}),
         steps: [{ action: command, expected_after: null, resolutionExplanation: {
+          choice: controlComparisonRationale({ command: key, available: candidates,
+            ...(prior && comparison ? { prior: { command: comparison.command, color: prior.color,
+              from: prior.from, to: prior.to, displacement: prior.displacement } } : {}),
+          }, evidence),
           why: prior && comparison ? `After ${publicActionLabels[comparison.command]}, SIC found the same ${colorName(prior.color, observation.palette ?? [])} outline ${describeDisplacement(prior.displacement)} from its earlier position. Test ${candidate} to see whether the same outline shifts again or a different shape responds.`
             : `SIC is checking which visible shape each direction can move. ${candidate} comes first in the available control order.${other ? ` Its return gives SIC an observation to compare with ${publicActionLabels[other]}.` : ''}`,
           expected: initial ? 'Compare shape positions in the returned images. Check which shape moves and by how much, or whether the shapes stay in place.'

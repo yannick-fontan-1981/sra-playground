@@ -1,0 +1,15 @@
+{
+  "projectId": "appgprj_6adbc388d79081918581b93b919d7258",
+  "url": "https://sra-playground.yannick-fontan.chatgpt.site",
+  "version": 379,
+  "versionId": "appgprj_6adbc388d79081918581b93b919d7258~appgver_617f2c9b43b48191ae5ff0871beea3fc",
+  "siteSourceSha": "81a5b9e83d4dd0334250bb7d9bb5f5a5f9eb6df5",
+  "githubReferenceSha": "0fd59fb43e7c613a619e1eee74c2c8197c44210c",
+  "sourceComparison": {
+    "method": "Compare SHA-256 of every Site-tracked src/, scripts/, public/, tests/, .openai/ file and package/build/config/AGENTS/index files with the baseline checkout",
+    "identicalFiles": 2404,
+    "differentFiles": [],
+    "missingFiles": [],
+    "meaning": "Separate Site Git history, identical application/test/build source in the checked scope. This does not claim a new deployment or a live UI replay."
+  }
+}

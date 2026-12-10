@@ -1,3 +1,5 @@
+import { cavityAccessChoice, jointSlideChoice } from './choice-motion-rationales.ts';
+import { inputChoiceRationale } from './choice-input-rationale.ts';
 import { measureOpenCavityStopGeometry, rectangularOpenComplements } from '../logos-engine/v6-cavity-measurements.ts';
 import { supportParts, supportResidualCorrespondences } from '../logos-engine/v6-support-measurements.ts';
 import type { NativeBox, NativeCommand, NativeFamily, NativeObservation, NativePoint, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
@@ -486,7 +488,15 @@ export function createSicCavityAccess(): NativeFamily<Proposal> {
         })?.claim_ref : undefined;
         return { status: 'proposed', kind: cavityAccessId, actions,
           steps: [{ action: jointAction, expected_after: jointStep.next,
-            resolutionExplanation: explainJointSlide(shared, jointStep, observedSeam, local.rejectedSlotContactRef) }], joint: { local: shared, step: jointStep },
+            resolutionExplanation: { ...explainJointSlide(shared, jointStep, observedSeam, local.rejectedSlotContactRef),
+              choice: jointSlideChoice({ goal: jointStep.goal, multiple, vacates: !!jointStep.temporarilyVacatesSeat,
+                crossesSeam: !!jointStep.crossedSeam, seamEvidence: observedSeam ?? null,
+                ...projectedSlideChange(shared, jointStep), distance: jointStep.distance,
+                beforeOccupied: occupiedSlideOpenings(shared.world, shared.board).length,
+                afterOccupied: occupiedSlideOpenings(jointStep.next, shared.board).length,
+                obstacleCount: shared.world.patrols.length, rejectedContact: local.rejectedSlotContactRef ?? null,
+                nextPlacement: jointStep.nextPlacement ?? null, before: shared.world, projected: jointStep.next,
+                model: { board: shared.board, rules: shared.rules, inputs: shared.inputs } }, proof) } }], joint: { local: shared, step: jointStep },
           key: observation.frame_hash + ':' + jointAction.action_ref, needId: need.id,
           binding: { observation_ref: ref, level_epoch: observation.level_epoch },
           sicSituationCard: { strategy, need: multiple ? 'Bring both pieces to their compatible seats on the same return' : 'Bring the piece to its matching slot',
@@ -628,7 +638,13 @@ export function createSicCavityAccess(): NativeFamily<Proposal> {
       const id = `cavity:${need.id}`;
       const actions = [command];
       return { status: 'proposed', kind: cavityAccessId, actions,
-        steps: [{ action: command, expected_after: null, resolutionExplanation: explanation }],
+        steps: [{ action: command, expected_after: null, resolutionExplanation: { ...explanation,
+          choice: cavityAccessChoice({ strategy, distance: strategy === 'follow_timed_slide' ? temporal?.distance ?? null : path.length || null,
+            priorTests: attemptsFor(command.action_ref), firstTests: firstTests.length, unmeasured: unmeasured.length,
+            slots: slots.length, revised: revisited, openingEvidence: local.slotEvidence, stoppingEvidence: local.stop?.claim_ref ?? null,
+            candidates: unmeasured.map(candidate => ({ input: candidate.action_ref, attempts: attemptsFor(candidate.action_ref) })),
+            temporal: temporal ?? null, geometry: measured ?? null }, proof,
+            contrastChoice && frontier ? inputChoiceRationale(contrastChoice, frontier.depth, null, undefined, proof) : undefined) } }],
         ...(reviewOpenings?.length ? { reviewOpenings } : {}),
         ...(local.motionEvidence.length || slots.length ? { sicSituationCard: {
           strategy, need: slots.length ? 'Find what the slot does and whether a piece can reach it' : 'Reach the opening with the controlled piece',

@@ -1,0 +1,770 @@
+{
+  "schema": "sic.candidate-g-post-chronology-admission-freeze.v1",
+  "verifiedAtUtc": "2026-12-10T01:59:33+00:00",
+  "admissionSourceSha": "0c827bf5528733f7d86d3bb5b19717768cae1de3",
+  "nativeSourceSha": "81e97572a31cb2b1592d21ab0f71e86de0d32066",
+  "scope": "Reprojection of retained native G evidence after reopening the independent Why judgment at ESCT L5 action 85. No native replay or new composed wording.",
+  "previousAdmission": {
+    "sourceSha": "6f7c4cda8648ab2e91ac9b6a4273764de80da0fc",
+    "manifestPath": "docs/diagnostics/sic-choice-rationale-109/candidate-g-admission-freeze.json",
+    "manifestSha256": "0b9ef6666e9d781919bf86bbe9a6fb94b1047e64e602b87f6f59302618c8de64",
+    "total": {
+      "composed_qualified": 759,
+      "prewritten": 183,
+      "absent": 0
+    },
+    "filesPreservedUnchanged": [
+      {
+        "path": "docs/diagnostics/sic-choice-rationale-109/candidate-g-admission-freeze.json",
+        "sha256": "0b9ef6666e9d781919bf86bbe9a6fb94b1047e64e602b87f6f59302618c8de64"
+      },
+      {
+        "path": "docs/diagnostics/sic-choice-rationale-109/candidate-g-admission-freeze.md",
+        "sha256": "25013d4bd82399769296ca50b3b11ff2338fce7725c92c71b8417d279e8a6025"
+      },
+      {
+        "path": "docs/diagnostics/sic-choice-rationale-109/ft09-g-live-admission-projection.json",
+        "sha256": "4f5466dbacc14759abefeffddf69482b55c5e9634ac7bd532f2578afbdb323a8"
+      },
+      {
+        "path": "docs/diagnostics/sic-choice-rationale-109/spor-g-live-admission-projection.json",
+        "sha256": "464fa4a3e52bf7e0d22959833d12a490feae8a6d14a1edeb8181a5e629aab503"
+      },
+      {
+        "path": "docs/diagnostics/sic-choice-rationale-109/esct-g-live-admission-projection.json",
+        "sha256": "245d684eb160ac0f33b5f07dd750de3f826f64e117476c29a1e0a46af002675b"
+      }
+    ]
+  },
+  "registries": [
+    {
+      "path": "scripts/sic-choice-rationale-reviewed.json",
+      "gitBlobSha": "fe1ee497cdc982611dd1a38a0ed3f60db78805d2",
+      "sha256": "3de492393478df767a344e7c3f2cfb4039aa29a33791ad73a8e83223c768cc49",
+      "bytes": 6316322,
+      "matchesFrozenCommit": true
+    },
+    {
+      "path": "src/sic/choice-rationale-reviewed.json",
+      "gitBlobSha": "8c92978c36e471ad7cb8d97183d55a7b8bf97b0b",
+      "sha256": "838d5d8bca2ebcea5aa12d94fdd7987cafe096933efe8c5993d1f4c6d6a26bcc",
+      "bytes": 1905136,
+      "matchesFrozenCommit": true
+    }
+  ],
+  "recompilation": {
+    "recompiledRegistryMatchesPersistedBytes": true,
+    "recompiledBrowserRegistryMatchesPersistedBytes": true,
+    "counts": {
+      "reviewedCriteria": 21,
+      "reviewedVariants": 204,
+      "channelOnlyVariants": 94,
+      "independentlyReviewedChannels": {
+        "expectation": 283,
+        "result": 282
+      },
+      "pendingCriteria": 566,
+      "pendingVariants": 1361
+    },
+    "missingCatalogues": [
+      "docs/diagnostics/sic-choice-rationale-109/review-root.json",
+      "docs/diagnostics/sic-choice-rationale-109/review-architecture-b.json"
+    ],
+    "sourceBoundRegistrySha256": "f3eb86a8dbee5bfea0c753de04663712450798fdc6578a8e075d5d18883c8991",
+    "excludedByNativeSourceBinding": []
+  },
+  "instrumentation": [
+    {
+      "path": "scripts/project-sic-native-editorial-admission.mjs",
+      "gitBlobSha": "13c99beb68d8677dadd4fc412980dbc713260d86",
+      "sha256": "50c769ebe2a95115bcd5e0278b586abb8c562606696bd95e78353c19bdf07ef0",
+      "bytes": 6478,
+      "matchesFrozenCommit": true
+    },
+    {
+      "path": "scripts/build-sic-choice-rationale-registry.mjs",
+      "gitBlobSha": "2493cafa502e8e2e474b70a27408fbbcdbed2fc2",
+      "sha256": "3c7a1e00a3e0116dad9d573e5e9eeb69d2e72eac1cd26be04a0c0525232ed49b",
+      "bytes": 15993,
+      "matchesFrozenCommit": true
+    },
+    {
+      "path": "scripts/sic-choice-rationale-review.mjs",
+      "gitBlobSha": "a76207059aa09064fbfa03b284a191431a1bf4cc",
+      "sha256": "609b719ea41a00ed6efbe9ed3da786957322680f30dd89789f9b71aac99b6fec",
+      "bytes": 6060,
+      "matchesFrozenCommit": true
+    },
+    {
+      "path": "scripts/sic-explanation-editorial-review.mjs",
+      "gitBlobSha": "051b83a3ba5879716600fb162ee831456e7afe11",
+      "sha256": "ed3af122c94b98e7153ebf62354528c81e82be18e4061cf44ca1c51f755fd8a6",
+      "bytes": 4352,
+      "matchesFrozenCommit": true
+    },
+    {
+      "path": "scripts/sic-explanation-channels-audit.mjs",
+      "gitBlobSha": "b6e4cbf269d16ea24c58c3d0cb980c4545b8b262",
+      "sha256": "0802eee27acb74174e123fbdd5f82043a5b6b89d8ec0f16cf75fc432550dd5d7",
+      "bytes": 11222,
+      "matchesFrozenCommit": true
+    },
+    {
+      "path": "src/sic/choice-rationale.ts",
+      "gitBlobSha": "60b20ae35f347924df86a4ef1ba631b1bd26f981",
+      "sha256": "a7a87bb4dd1aa56443fd54f967a0f9ac11feb90a681260d7adfc2704d26e37db",
+      "bytes": 6068,
+      "matchesFrozenCommit": true
+    },
+    {
+      "path": "src/sic/resolution-explanation-migration.ts",
+      "gitBlobSha": "f439367dcd328d62eb1a32090ba40c83223622e0",
+      "sha256": "4cc038a13592346ccd1e310aa9f7238982d3275ddbcde7d51e193be30d7550d0",
+      "bytes": 9678,
+      "matchesFrozenCommit": true
+    }
+  ],
+  "actions": 314,
+  "fields": 942,
+  "counts": {
+    "reason": {
+      "composed_qualified": 203,
+      "prewritten": 111,
+      "absent": 0
+    },
+    "expectation": {
+      "composed_qualified": 278,
+      "prewritten": 36,
+      "absent": 0
+    },
+    "result": {
+      "composed_qualified": 277,
+      "prewritten": 37,
+      "absent": 0
+    }
+  },
+  "total": {
+    "composed_qualified": 758,
+    "prewritten": 184,
+    "absent": 0
+  },
+  "refusedFields": 181,
+  "approvedButHeldFields": 3,
+  "allRefusalsPreserved": true,
+  "projections": [
+    {
+      "game": "FT09",
+      "path": "docs/diagnostics/sic-choice-rationale-109/ft09-g-post-chronology-admission-projection.json",
+      "sha256": "6f5e792e32435ff4f2acac975fdd74eac00bf73b269fccace95d763fa9c3c892",
+      "actions": 75,
+      "fields": 225,
+      "counts": {
+        "reason": {
+          "composed_qualified": 75,
+          "prewritten": 0,
+          "absent": 0
+        },
+        "expectation": {
+          "composed_qualified": 75,
+          "prewritten": 0,
+          "absent": 0
+        },
+        "result": {
+          "composed_qualified": 75,
+          "prewritten": 0,
+          "absent": 0
+        }
+      },
+      "total": {
+        "composed_qualified": 225,
+        "prewritten": 0,
+        "absent": 0
+      },
+      "previousTotal": {
+        "composed_qualified": 225,
+        "prewritten": 0,
+        "absent": 0
+      },
+      "refusedFields": 0,
+      "acceptedButNotAdmitted": [],
+      "allRefusalsPreserved": true,
+      "sourceProof": {
+        "path": "docs/diagnostics/sic-choice-rationale-109/ft09-g-editorial-source-proof.json.gz",
+        "gitBlobSha": "0fa005c3b7c4c468d91cc6e553a2a210d7ef5b8c",
+        "sha256": "c2b1a981278f99400c7d41f0253ae3c34c80318d7907d14a635034bde2c1a2df",
+        "bytes": 375953,
+        "matchesFrozenCommit": true,
+        "uncompressedSha256": "70cec16b81425ed778a2a8be7a24fa0cb4c7283f5c6ae1f6cdda2e2ca3dfde2f"
+      },
+      "comparisons": {
+        "path": "docs/diagnostics/sic-choice-rationale-109/ft09-g-editorial-comparisons.json",
+        "gitBlobSha": "173b0678e71238b826cf438c1e6920da05bc34c0",
+        "sha256": "867370622c43268d101bd4a38913e45ca854b699f891d85dd9ff0f6b49841c36",
+        "bytes": 1823277,
+        "matchesFrozenCommit": true
+      },
+      "reproductionCommand": "node scripts/project-sic-native-editorial-admission.mjs docs/diagnostics/sic-choice-rationale-109/ft09-g-editorial-source-proof.json.gz docs/diagnostics/sic-choice-rationale-109/ft09-g-editorial-comparisons.json docs/diagnostics/sic-choice-rationale-109/ft09-g-post-chronology-admission-projection.json"
+    },
+    {
+      "game": "SPOR",
+      "path": "docs/diagnostics/sic-choice-rationale-109/spor-g-post-chronology-admission-projection.json",
+      "sha256": "ac120cf850be558b847922f781f4f4b5ef3a580b3e854031ecf34b9a1a0520eb",
+      "actions": 121,
+      "fields": 363,
+      "counts": {
+        "reason": {
+          "composed_qualified": 89,
+          "prewritten": 32,
+          "absent": 0
+        },
+        "expectation": {
+          "composed_qualified": 102,
+          "prewritten": 19,
+          "absent": 0
+        },
+        "result": {
+          "composed_qualified": 113,
+          "prewritten": 8,
+          "absent": 0
+        }
+      },
+      "total": {
+        "composed_qualified": 304,
+        "prewritten": 59,
+        "absent": 0
+      },
+      "previousTotal": {
+        "composed_qualified": 304,
+        "prewritten": 59,
+        "absent": 0
+      },
+      "refusedFields": 56,
+      "acceptedButNotAdmitted": [
+        "SPOR:2:23:reason",
+        "SPOR:5:70:reason",
+        "SPOR:5:83:reason"
+      ],
+      "allRefusalsPreserved": true,
+      "sourceProof": {
+        "path": "docs/diagnostics/sic-choice-rationale-109/spor-g-editorial-source-proof.json.gz",
+        "gitBlobSha": "9a10f7c52cc5e03f88d6f03e9f70aa6398df0b2b",
+        "sha256": "da6358732942cf82a122433a3cd782d590759c602b0b07a9be5939a26bfb9de6",
+        "bytes": 713660,
+        "matchesFrozenCommit": true,
+        "uncompressedSha256": "523bf6ec08fde8b4212fea91f446752f13b6fd3b27b83c91799c2c7d09649cba"
+      },
+      "comparisons": {
+        "path": "docs/diagnostics/sic-choice-rationale-109/spor-g-editorial-comparisons.json",
+        "gitBlobSha": "e83c02befbcfc198a90f52a564a3b4fb7c6c426f",
+        "sha256": "fa99bb390ae31fb8f64ea4070f7a8aa4504dfbe684f3d4fad7797c20122d5b5b",
+        "bytes": 2753726,
+        "matchesFrozenCommit": true
+      },
+      "reproductionCommand": "node scripts/project-sic-native-editorial-admission.mjs docs/diagnostics/sic-choice-rationale-109/spor-g-editorial-source-proof.json.gz docs/diagnostics/sic-choice-rationale-109/spor-g-editorial-comparisons.json docs/diagnostics/sic-choice-rationale-109/spor-g-post-chronology-admission-projection.json"
+    },
+    {
+      "game": "ESCT",
+      "path": "docs/diagnostics/sic-choice-rationale-109/esct-g-post-chronology-admission-projection.json",
+      "sha256": "4cf30637a03f3e321891848d1b95272579f4e835bf0765e56cdfc8cbe7835112",
+      "actions": 118,
+      "fields": 354,
+      "counts": {
+        "reason": {
+          "composed_qualified": 39,
+          "prewritten": 79,
+          "absent": 0
+        },
+        "expectation": {
+          "composed_qualified": 101,
+          "prewritten": 17,
+          "absent": 0
+        },
+        "result": {
+          "composed_qualified": 89,
+          "prewritten": 29,
+          "absent": 0
+        }
+      },
+      "total": {
+        "composed_qualified": 229,
+        "prewritten": 125,
+        "absent": 0
+      },
+      "previousTotal": {
+        "composed_qualified": 230,
+        "prewritten": 124,
+        "absent": 0
+      },
+      "refusedFields": 125,
+      "acceptedButNotAdmitted": [],
+      "allRefusalsPreserved": true,
+      "sourceProof": {
+        "path": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-source-proof.json.gz",
+        "gitBlobSha": "4876607be16d5f01d4ad7ce3c82fa0bf6cbceb11",
+        "sha256": "3a23434f9eef32c1fa316aeac9cdfe8a739f5fe6896fa3e93e436d3e707b903e",
+        "bytes": 117795,
+        "matchesFrozenCommit": true,
+        "uncompressedSha256": "f0cc5991a092ae82ccb2aa228b933cd7e7b0706e114d95c258447c0cb135288a"
+      },
+      "comparisons": {
+        "path": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
+        "gitBlobSha": "7e619d80d64bf508aaf5a028ab153e2b2aa98a87",
+        "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
+        "bytes": 2206991,
+        "matchesFrozenCommit": true
+      },
+      "reproductionCommand": "node scripts/project-sic-native-editorial-admission.mjs docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-source-proof.json.gz docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json docs/diagnostics/sic-choice-rationale-109/esct-g-post-chronology-admission-projection.json"
+    }
+  ],
+  "deltaVerification": {
+    "fieldIdentifiersCompared": 942,
+    "identicalProjectionRows": 941,
+    "changedProjectionRows": 1,
+    "changedDisplayedStatuses": 1,
+    "changedDisplayedTexts": 1,
+    "changedIndependentJudgments": [
+      {
+        "id": "ESCT:5:85:reason",
+        "previous": "approved",
+        "current": "rejected"
+      }
+    ],
+    "nativeComposedAndLegacyTextsComparedUnchanged": 942,
+    "nativeProofArchivesByteIdenticalToPreviousAdmission": true,
+    "changes": [
+      {
+        "id": "ESCT:5:85:reason",
+        "game": "ESCT",
+        "level": 5,
+        "sequence": 85,
+        "channel": "reason",
+        "previous": {
+          "id": "ESCT:5:85:reason",
+          "level": 5,
+          "sequence": 85,
+          "channel": "reason",
+          "editorialVerdict": "approved",
+          "status": "composed_qualified",
+          "text": "The small mark of the green marked piece at row 4, column 5 points through the new passage at row 4, column 5. The last mark allows the release of the green marked piece at row 3, column 5.",
+          "variant": "esct-g-action-85",
+          "sourceLocations": {
+            "detail": {
+              "member": "esct-g.jsonl.audit.jsonl",
+              "offset": 36035366,
+              "bytes": 496022,
+              "sha256": "ad81d5a0f36a62f688e341f1537a52f1e4ac9d9076204aeffbcda12f24bae3d9"
+            },
+            "executed": {
+              "member": "esct-g.jsonl.audit-events.jsonl",
+              "offset": 34915549,
+              "bytes": 308613,
+              "sha256": "cd20ccc4883ee830d0b40261c070042952e9d408833e62f0f569675894cbf931"
+            },
+            "acquired": {
+              "member": "esct-g.jsonl.audit-events.jsonl",
+              "offset": 35224162,
+              "bytes": 176612,
+              "sha256": "4e8356bef97c2aa0b95978e83a0afb932607d8b872370c59a2f2922909ad7342"
+            }
+          }
+        },
+        "current": {
+          "id": "ESCT:5:85:reason",
+          "level": 5,
+          "sequence": 85,
+          "channel": "reason",
+          "editorialVerdict": "rejected",
+          "status": "prewritten",
+          "text": "The next-position mark now points through the new opening. This is the cue SIC was waiting for before releasing the marked piece.",
+          "sourceLocations": {
+            "detail": {
+              "member": "esct-g.jsonl.audit.jsonl",
+              "offset": 36035366,
+              "bytes": 496022,
+              "sha256": "ad81d5a0f36a62f688e341f1537a52f1e4ac9d9076204aeffbcda12f24bae3d9"
+            },
+            "executed": {
+              "member": "esct-g.jsonl.audit-events.jsonl",
+              "offset": 34915549,
+              "bytes": 308613,
+              "sha256": "cd20ccc4883ee830d0b40261c070042952e9d408833e62f0f569675894cbf931"
+            },
+            "acquired": {
+              "member": "esct-g.jsonl.audit-events.jsonl",
+              "offset": 35224162,
+              "bytes": 176612,
+              "sha256": "4e8356bef97c2aa0b95978e83a0afb932607d8b872370c59a2f2922909ad7342"
+            }
+          }
+        },
+        "changedProperties": [
+          "editorialVerdict",
+          "status",
+          "text",
+          "variant"
+        ]
+      }
+    ]
+  },
+  "priorityViewerExpectedCounts": {
+    "composed_qualified": 29,
+    "prewritten": 7,
+    "absent": 0
+  },
+  "priorityViewerExpectedFields": [
+    {
+      "game": "FT09",
+      "level": 6,
+      "sequence": 63,
+      "fields": [
+        {
+          "id": "FT09:6:63:reason",
+          "channel": "reason",
+          "status": "composed_qualified",
+          "editorialVerdict": "approved"
+        },
+        {
+          "id": "FT09:6:63:expectation",
+          "channel": "expectation",
+          "status": "composed_qualified",
+          "editorialVerdict": "approved"
+        },
+        {
+          "id": "FT09:6:63:result",
+          "channel": "result",
+          "status": "composed_qualified",
+          "editorialVerdict": "approved"
+        }
+      ]
+    },
+    {
+      "game": "FT09",
+      "level": 6,
+      "sequence": 64,
+      "fields": [
+        {
+          "id": "FT09:6:64:reason",
+          "channel": "reason",
+          "status": "composed_qualified",
+          "editorialVerdict": "approved"
+        },
+        {
+          "id": "FT09:6:64:expectation",
+          "channel": "expectation",
+          "status": "composed_qualified",
+          "editorialVerdict": "approved"
+        },
+        {
+          "id": "FT09:6:64:result",
+          "channel": "result",
+          "status": "composed_qualified",
+          "editorialVerdict": "approved"
+        }
+      ]
+    },
+    {
+      "game": "FT09",
+      "level": 6,
+      "sequence": 75,
+      "fields": [
+        {
+          "id": "FT09:6:75:reason",
+          "channel": "reason",
+          "status": "composed_qualified",
+          "editorialVerdict": "approved"
+        },
+        {
+          "id": "FT09:6:75:expectation",
+          "channel": "expectation",
+          "status": "composed_qualified",
+          "editorialVerdict": "approved"
+        },
+        {
+          "id": "FT09:6:75:result",
+          "channel": "result",
+          "status": "composed_qualified",
+          "editorialVerdict": "approved"
+        }
+      ]
+    },
+    {
+      "game": "SPOR",
+      "level": 2,
+      "sequence": 23,
+      "fields": [
+        {
+          "id": "SPOR:2:23:reason",
+          "channel": "reason",
+          "status": "prewritten",
+          "editorialVerdict": "approved"
+        },
+        {
+          "id": "SPOR:2:23:expectation",
+          "channel": "expectation",
+          "status": "prewritten",
+          "editorialVerdict": "rejected"
+        },
+        {
+          "id": "SPOR:2:23:result",
+          "channel": "result",
+          "status": "composed_qualified",
+          "editorialVerdict": "approved"
+        }
+      ]
+    },
+    {
+      "game": "SPOR",
+      "level": 3,
+      "sequence": 31,
+      "fields": [
+        {
+          "id": "SPOR:3:31:reason",
+          "channel": "reason",
+          "status": "composed_qualified",
+          "editorialVerdict": "approved"
+        },
+        {
+          "id": "SPOR:3:31:expectation",
+          "channel": "expectation",
+          "status": "composed_qualified",
+          "editorialVerdict": "approved"
+        },
+        {
+          "id": "SPOR:3:31:result",
+          "channel": "result",
+          "status": "composed_qualified",
+          "editorialVerdict": "approved"
+        }
+      ]
+    },
+    {
+      "game": "SPOR",
+      "level": 4,
+      "sequence": 48,
+      "fields": [
+        {
+          "id": "SPOR:4:48:reason",
+          "channel": "reason",
+          "status": "composed_qualified",
+          "editorialVerdict": "approved"
+        },
+        {
+          "id": "SPOR:4:48:expectation",
+          "channel": "expectation",
+          "status": "composed_qualified",
+          "editorialVerdict": "approved"
+        },
+        {
+          "id": "SPOR:4:48:result",
+          "channel": "result",
+          "status": "composed_qualified",
+          "editorialVerdict": "approved"
+        }
+      ]
+    },
+    {
+      "game": "ESCT",
+      "level": 3,
+      "sequence": 40,
+      "fields": [
+        {
+          "id": "ESCT:3:40:reason",
+          "channel": "reason",
+          "status": "prewritten",
+          "editorialVerdict": "rejected"
+        },
+        {
+          "id": "ESCT:3:40:expectation",
+          "channel": "expectation",
+          "status": "composed_qualified",
+          "editorialVerdict": "approved"
+        },
+        {
+          "id": "ESCT:3:40:result",
+          "channel": "result",
+          "status": "composed_qualified",
+          "editorialVerdict": "approved"
+        }
+      ]
+    },
+    {
+      "game": "ESCT",
+      "level": 5,
+      "sequence": 81,
+      "fields": [
+        {
+          "id": "ESCT:5:81:reason",
+          "channel": "reason",
+          "status": "prewritten",
+          "editorialVerdict": "rejected"
+        },
+        {
+          "id": "ESCT:5:81:expectation",
+          "channel": "expectation",
+          "status": "composed_qualified",
+          "editorialVerdict": "approved"
+        },
+        {
+          "id": "ESCT:5:81:result",
+          "channel": "result",
+          "status": "composed_qualified",
+          "editorialVerdict": "approved"
+        }
+      ]
+    },
+    {
+      "game": "ESCT",
+      "level": 5,
+      "sequence": 82,
+      "fields": [
+        {
+          "id": "ESCT:5:82:reason",
+          "channel": "reason",
+          "status": "prewritten",
+          "editorialVerdict": "rejected"
+        },
+        {
+          "id": "ESCT:5:82:expectation",
+          "channel": "expectation",
+          "status": "composed_qualified",
+          "editorialVerdict": "approved"
+        },
+        {
+          "id": "ESCT:5:82:result",
+          "channel": "result",
+          "status": "composed_qualified",
+          "editorialVerdict": "approved"
+        }
+      ]
+    },
+    {
+      "game": "ESCT",
+      "level": 5,
+      "sequence": 83,
+      "fields": [
+        {
+          "id": "ESCT:5:83:reason",
+          "channel": "reason",
+          "status": "prewritten",
+          "editorialVerdict": "rejected"
+        },
+        {
+          "id": "ESCT:5:83:expectation",
+          "channel": "expectation",
+          "status": "composed_qualified",
+          "editorialVerdict": "approved"
+        },
+        {
+          "id": "ESCT:5:83:result",
+          "channel": "result",
+          "status": "composed_qualified",
+          "editorialVerdict": "approved"
+        }
+      ]
+    },
+    {
+      "game": "ESCT",
+      "level": 5,
+      "sequence": 84,
+      "fields": [
+        {
+          "id": "ESCT:5:84:reason",
+          "channel": "reason",
+          "status": "composed_qualified",
+          "editorialVerdict": "approved"
+        },
+        {
+          "id": "ESCT:5:84:expectation",
+          "channel": "expectation",
+          "status": "composed_qualified",
+          "editorialVerdict": "approved"
+        },
+        {
+          "id": "ESCT:5:84:result",
+          "channel": "result",
+          "status": "composed_qualified",
+          "editorialVerdict": "approved"
+        }
+      ]
+    },
+    {
+      "game": "ESCT",
+      "level": 6,
+      "sequence": 115,
+      "fields": [
+        {
+          "id": "ESCT:6:115:reason",
+          "channel": "reason",
+          "status": "prewritten",
+          "editorialVerdict": "rejected"
+        },
+        {
+          "id": "ESCT:6:115:expectation",
+          "channel": "expectation",
+          "status": "composed_qualified",
+          "editorialVerdict": "approved"
+        },
+        {
+          "id": "ESCT:6:115:result",
+          "channel": "result",
+          "status": "composed_qualified",
+          "editorialVerdict": "approved"
+        }
+      ]
+    }
+  ],
+  "all36PriorityProjectionRowsUnchanged": true,
+  "missingCompositionsRetainedAsPrewritten": {
+    "game": "ESCT",
+    "channel": "expectation",
+    "fields": 17
+  },
+  "scoreProvenance": {
+    "FT09": {
+      "score": 4.5,
+      "sourceSha": "81e97572a31cb2b1592d21ab0f71e86de0d32066",
+      "reviewCoverage": {
+        "reviewedSamples": 75,
+        "totalOperations": 75,
+        "sampledVariants": 36,
+        "observedVariants": 36,
+        "completedLevels": 6,
+        "targetLevels": 6
+      }
+    },
+    "SPOR": {
+      "score": 3.9,
+      "sourceSha": "81e97572a31cb2b1592d21ab0f71e86de0d32066",
+      "reviewCoverage": {
+        "reviewedSamples": 121,
+        "totalOperations": 121,
+        "sampledVariants": 33,
+        "observedVariants": 33,
+        "completedLevels": 6,
+        "targetLevels": 6
+      }
+    },
+    "ESCT": {
+      "score": 3.4,
+      "sourceSha": "81e97572a31cb2b1592d21ab0f71e86de0d32066",
+      "reviewCoverage": {
+        "reviewedSamples": 118,
+        "totalOperations": 118,
+        "sampledVariants": 41,
+        "observedVariants": 41,
+        "completedLevels": 6,
+        "targetLevels": 6
+      }
+    }
+  },
+  "reopeningReports": [
+    "docs/diagnostics/sic-choice-rationale-109/esct-g-action-85-reopened-review.json",
+    "docs/diagnostics/sic-choice-rationale-109/esct-g-action-85-reopened-review.md"
+  ],
+  "limits": [
+    "The historical 759/183 projection at 6f7c4cda remains valid as an archived admission state; it is not overwritten by this 758/184 state.",
+    "This is an admission and text-display comparison, not a new replay or a new G campaign.",
+    "The 36 priority expectations remain unchanged, but actual browser verification and native continuity are documented separately.",
+    "The unchanged 17 missing ESCT Check compositions retain their same-action inherited wording."
+  ]
+}

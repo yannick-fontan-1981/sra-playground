@@ -1,3 +1,4 @@
+import { bandTransferChoice } from './choice-access-rationales.ts';
 import { bandEffect, bandQuantities, findBandPath, measureBandGeometry, type BandSense } from '../logos-engine/v6-band-transfer.ts';
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import type { NativeBox, NativeCommand, NativeFamily, NativeObservation, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
@@ -192,7 +193,10 @@ export function createSicVerifyBandTransfer(family = verifyBandTransferId): Nati
           : transfer ? `Check for a transfer of ${transfer} and compare the positions of the markers above the fill.`
             : 'The two affected quantities change by the measured amount and the markers follow the material levels.';
       actions.push(action);
-      steps.push({ action, point_binding: witness, expected_after: step.next, resolutionExplanation: { why, expected, evidence } });
+      steps.push({ action, point_binding: witness, expected_after: step.next, resolutionExplanation: { why, expected, evidence,
+        choice: bandTransferChoice({ kind: operation.kind === 'door' ? 'door' : 'transfer', known: !probe,
+          before: previous.quantities, projected: step.next.quantities, targets, routeLength: remainingMoves,
+          measuredLimits: limits, markerCount: layout.markers.length }, evidence) } });
     }
     if (!actions.length) return null;
     return { status: 'proposed', kind: verifyBandTransferId, actions, needId: need.id,
@@ -302,12 +306,16 @@ export function createSicVerifyBandTransfer(family = verifyBandTransferId): Nati
           const projected = strategy === 'P07' && transfer;
           const remainingMoves = path.length - index;
           const purpose = leg.expected && fillProgress(leg.current, leg.expected, targets, 'band', 'needed to match the reference height');
+          const choice = bandTransferChoice({ kind: projected ? 'transfer' : 'probe', known: !!sense, before: leg.current,
+            projected: leg.expected, targets, routeLength: remainingMoves, measuredLimits: local.blocked, markerCount: targets.length }, evidence);
           return { ...step, resolutionExplanation: projected ? {
+            choice,
             why: `${purpose || 'Earlier clicks showed how filled length transfers between bands.'} ${remainingMoves === 1
               ? 'This is the last transfer needed to line up the markers.'
               : `This transfer starts the remaining ${remainingMoves} moves that bring every moving marker into line.`}`,
             expected: `Look for a transfer of ${transfer}. Compare the moving markers with their fixed references.`,
           } : {
+            choice,
             why: 'The control is beside two bands and its effect in this arrangement is still untested. The two bands give SIC a way to tell which direction the material moves.',
             expected: 'Compare the filled length of both bands and watch whether their markers move with the transfer.',
           } };

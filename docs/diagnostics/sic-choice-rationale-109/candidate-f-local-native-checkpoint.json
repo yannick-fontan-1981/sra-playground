@@ -1,0 +1,279 @@
+{
+  "schema": "sic.native-local-replay-checkpoint.v1",
+  "checkedAt": "2026-12-09T20:20:12Z",
+  "candidate": "F",
+  "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+  "associatedCampaignRunId": 48395000648,
+  "scope": "Three sequential clean local native replays; not the remote campaign result and not an editorial admission.",
+  "manifestSha256": "96ff813dd95714ea1670e667ec5ff2c7566d63bcea31797c32d20d16b4bcaabe",
+  "additionalReferenceSha256": "6e5332322bd7d46e8f25babc72eafd086059f65984931e6b3c3277303f482f56",
+  "games": [
+    {
+      "code": "FT09",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "sourceDirty": false,
+      "receipt": "candidate-f-ft09-native-quality-receipt.json",
+      "receiptSha256": "d9c361db5e21d82833d2bb4f2e3236adf0bdc2d97d7a51e2a841020f0484fdc8",
+      "levels": 6,
+      "target": 6,
+      "actions": 75,
+      "reason": "target_levels_completed",
+      "levelBudgetsExactlyEqualManifest": true,
+      "levelStats": [
+        {
+          "level": 1,
+          "won": true,
+          "actions": 4,
+          "activeMs": 1933,
+          "budget": {
+            "actions": 9,
+            "activeTimeMs": 9000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=FT09; level=1; won=true",
+            "timeBasis": "measured"
+          }
+        },
+        {
+          "level": 2,
+          "won": true,
+          "actions": 7,
+          "activeMs": 1119,
+          "budget": {
+            "actions": 12,
+            "activeTimeMs": 8000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=FT09; level=2; won=true",
+            "timeBasis": "measured"
+          }
+        },
+        {
+          "level": 3,
+          "won": true,
+          "actions": 14,
+          "activeMs": 2289,
+          "budget": {
+            "actions": 19,
+            "activeTimeMs": 10000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=FT09; level=3; won=true",
+            "timeBasis": "measured"
+          }
+        },
+        {
+          "level": 4,
+          "won": true,
+          "actions": 16,
+          "activeMs": 3694,
+          "budget": {
+            "actions": 21,
+            "activeTimeMs": 13000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=FT09; level=4; won=true",
+            "timeBasis": "measured"
+          }
+        },
+        {
+          "level": 5,
+          "won": true,
+          "actions": 21,
+          "activeMs": 4001,
+          "budget": {
+            "actions": 26,
+            "activeTimeMs": 14000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=FT09; level=5; won=true",
+            "timeBasis": "measured"
+          }
+        },
+        {
+          "level": 6,
+          "won": true,
+          "actions": 13,
+          "activeMs": 2474,
+          "budget": {
+            "actions": 18,
+            "activeTimeMs": 9000,
+            "source": "docs/architecture/sic-v8-validation.md :: FT09 niveau 6, d\u00e9river les effets d'une marque directionnelle",
+            "timeBasis": "measured"
+          }
+        }
+      ],
+      "frozenQualifiedReasons": 0,
+      "qualityReview": "pending separate exact reading",
+      "campaignAggregation": false
+    },
+    {
+      "code": "SPOR",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "sourceDirty": false,
+      "receipt": "candidate-f-spor-native-quality-receipt.json",
+      "receiptSha256": "6d4431c5ce558285d603d8bb66d365643582c37d659f650fdb2767590e4a47f4",
+      "levels": 6,
+      "target": 6,
+      "actions": 121,
+      "reason": "target_levels_completed",
+      "levelBudgetsExactlyEqualManifest": true,
+      "levelStats": [
+        {
+          "level": 1,
+          "won": true,
+          "actions": 14,
+          "activeMs": 7099,
+          "budget": {
+            "actions": 23,
+            "activeTimeMs": 26000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=SPOR; level=1; won=true",
+            "timeBasis": "measured"
+          }
+        },
+        {
+          "level": 2,
+          "won": true,
+          "actions": 14,
+          "activeMs": 5933,
+          "budget": {
+            "actions": 18,
+            "activeTimeMs": 14000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=SPOR; level=2; won=true",
+            "timeBasis": "measured"
+          }
+        },
+        {
+          "level": 3,
+          "won": true,
+          "actions": 17,
+          "activeMs": 8379,
+          "budget": {
+            "actions": 21,
+            "activeTimeMs": 17000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=SPOR; level=3; won=true",
+            "timeBasis": "measured"
+          }
+        },
+        {
+          "level": 4,
+          "won": true,
+          "actions": 17,
+          "activeMs": 8778,
+          "budget": {
+            "actions": 22,
+            "activeTimeMs": 18000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=SPOR; level=4; won=true",
+            "timeBasis": "measured"
+          }
+        },
+        {
+          "level": 5,
+          "won": true,
+          "actions": 29,
+          "activeMs": 15968,
+          "budget": {
+            "actions": 33,
+            "activeTimeMs": 27000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=SPOR; level=5; won=true",
+            "timeBasis": "measured"
+          }
+        },
+        {
+          "level": 6,
+          "won": true,
+          "actions": 30,
+          "activeMs": 17325,
+          "budget": {
+            "actions": 35,
+            "activeTimeMs": 29000,
+            "source": "docs/architecture/sic-v8-validation.md :: SPOR niveau 6, alimenter les lots en respectant les r\u00e9serves",
+            "timeBasis": "measured"
+          }
+        }
+      ],
+      "frozenQualifiedReasons": 0,
+      "qualityReview": "pending separate exact reading",
+      "campaignAggregation": false
+    },
+    {
+      "code": "ESCT",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "sourceDirty": false,
+      "receipt": "candidate-f-esct-native-quality-receipt.json",
+      "receiptSha256": "6a2ccfd9177a7e0cc860eab12446fab3fc7c04ebde640903efa25b0427074257",
+      "levels": 6,
+      "target": 6,
+      "actions": 118,
+      "reason": "target_levels_completed",
+      "levelBudgetsExactlyEqualManifest": true,
+      "levelStats": [
+        {
+          "level": 1,
+          "won": true,
+          "actions": 16,
+          "activeMs": 4851,
+          "budget": {
+            "actions": 21,
+            "activeTimeMs": 14000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=ESCT; level=1; won=true",
+            "timeBasis": "measured"
+          }
+        },
+        {
+          "level": 2,
+          "won": true,
+          "actions": 17,
+          "activeMs": 5478,
+          "budget": {
+            "actions": 22,
+            "activeTimeMs": 12000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=ESCT; level=2; won=true",
+            "timeBasis": "measured"
+          }
+        },
+        {
+          "level": 3,
+          "won": true,
+          "actions": 21,
+          "activeMs": 8844,
+          "budget": {
+            "actions": 26,
+            "activeTimeMs": 15000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=ESCT; level=3; won=true",
+            "timeBasis": "measured"
+          }
+        },
+        {
+          "level": 4,
+          "won": true,
+          "actions": 22,
+          "activeMs": 11845,
+          "budget": {
+            "actions": 27,
+            "activeTimeMs": 16000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=ESCT; level=4; won=true",
+            "timeBasis": "measured"
+          }
+        },
+        {
+          "level": 5,
+          "won": true,
+          "actions": 17,
+          "activeMs": 9307,
+          "budget": {
+            "actions": 22,
+            "activeTimeMs": 14000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=ESCT; level=5; won=true",
+            "timeBasis": "measured"
+          }
+        },
+        {
+          "level": 6,
+          "won": true,
+          "actions": 25,
+          "activeMs": 15096,
+          "budget": {
+            "actions": 30,
+            "activeTimeMs": 18000,
+            "source": "docs/architecture/sic-v8-validation.md :: ESCT niveau 6, lib\u00e9rer le rail occup\u00e9 avant l'interception",
+            "timeBasis": "measured"
+          }
+        }
+      ],
+      "frozenQualifiedReasons": 0,
+      "qualityReview": "pending separate exact reading",
+      "campaignAggregation": false
+    }
+  ]
+}

@@ -1,0 +1,559 @@
+{
+  "schema": "sic.esct-reopened-exact-field-review.v1",
+  "reviewedAtUtc": "2026-12-10T01:54:34.264213+00:00",
+  "nativeSourceSha": "81e97572a31cb2b1592d21ab0f71e86de0d32066",
+  "previousAdmissionSourceSha": "6f7c4cda8648ab2e91ac9b6a4273764de80da0fc",
+  "correctiveAdmissionSourceSha": null,
+  "correctiveAdmissionStatus": "Verified working-tree correction awaiting coordination commit and admission freeze; do not label it with the unchanged native G SHA or previous admission SHA.",
+  "id": "ESCT:5:85:reason",
+  "scope": "One exact Why reopened after chronological old/new comparison. Native replay, producers, other judgments and scores are unchanged.",
+  "priorJudgment": {
+    "recommendedVerdict": "accept",
+    "reviewNotes": "Independent G rereading against the legacy field and the current native proof. The new green marker points into the passage opened at action 83. The colored marker and the opening share the named cell, making the cue that authorizes release directly findable. The accompanying expectation states the actual opening and carrier movement to test; no successful release is asserted before it happens.",
+    "grammaticalEnglish": true,
+    "understandableWithoutProofPanel": true,
+    "improvesExplanation": true,
+    "faithfulToDecision": true,
+    "questions": {
+      "why": {
+        "applicable": true,
+        "answered": true,
+        "explanation": "The new green marker points into the passage opened at action 83. The colored marker and the opening share the named cell, making the cue that authorizes release directly findable. The accompanying expectation states the actual opening and carrier movement to test; no successful release is asserted before it happens."
+      },
+      "how": {
+        "applicable": true,
+        "answered": true,
+        "explanation": "The new green marker points into the passage opened at action 83. The colored marker and the opening share the named cell, making the cue that authorizes release directly findable. The accompanying expectation states the actual opening and carrier movement to test; no successful release is asserted before it happens."
+      },
+      "where": {
+        "applicable": true,
+        "answered": true,
+        "explanation": "The exact retained sentence identifies colored pieces or the colored wall first and uses the named row/column cells to distinguish the cursor, marked piece and target. Those cells are bound to the source scene in the proof."
+      },
+      "when": {
+        "applicable": true,
+        "answered": true,
+        "explanation": "The choice was captured before command 85 at sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:85:frame:65e76c5bea830870. The retained prior result or marker is distinguished from the next test."
+      }
+    },
+    "currentRead": {
+      "reviewer": "/root/f_editorial_reviews",
+      "reviewDate": "2026-12-09",
+      "scope": "All354Gfields read chronologically; individual old/new comparison. No automatic transfer of an F verdict."
+    }
+  },
+  "newJudgment": {
+    "recommendedVerdict": "hold",
+    "reviewNotes": "Chronological reopening of this exact Why after comparing the inherited sentence and the retained pre-command facts. The AST places row 4, column 5 on the small mark, while before.carrier=28 and before.cue=40 in a width-12 grid keep the green piece at row 3, column 5. The intended facts are faithful, but the rendered ending of the green marked piece at row 4, column 5 can attach that location to the piece and appear to contradict the second sentence. The inherited next-position mark now and cue SIC was waiting for also explain the timing more directly than last mark allows. The extra coordinates do not establish an overall clarity improvement. Hold this Why independently; its separately accepted Check and Observed remain unchanged.",
+    "grammaticalEnglish": true,
+    "understandableWithoutProofPanel": false,
+    "improvesExplanation": false,
+    "faithfulToDecision": true,
+    "questions": {
+      "why": {
+        "applicable": true,
+        "answered": true,
+        "explanation": "The intended next-position mark through the newly opened passage supplies the release prerequisite, matching the prestate and the preceding return84."
+      },
+      "how": {
+        "applicable": true,
+        "answered": true,
+        "explanation": "The reason prepares release; the independently reviewed Check85 specifies the Space intervention and expected piece movement. No successful release is asserted in the intended Why."
+      },
+      "where": {
+        "applicable": true,
+        "answered": false,
+        "explanation": "The AST locates the mark at row4,column5, but the English at-phrase can attach to piece. The next sentence locates that piece at row3,column5. A first-time reader must resolve this apparent position contradiction."
+      },
+      "when": {
+        "applicable": true,
+        "answered": false,
+        "explanation": "The retained facts show that return84 supplied the new mark, but the composed last mark allows weakens the inherited now and cue SIC was waiting for. The changed prerequisite is less explicit for a reader."
+      }
+    },
+    "currentRead": {
+      "reviewer": "/root/chronological_review",
+      "reviewDate": "2026-12-09",
+      "reviewedAtUtc": "2026-12-10T01:51:18.609614+00:00",
+      "scope": "Exact Why85 old/new rereading after complete chronological reading of ESCT L5; retained G prestate, AST and indexed command/return byte ranges. No native replay or phrase rewrite."
+    },
+    "reopenedReview": {
+      "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-action-85-reopened-review.md",
+      "jsonDocument": "docs/diagnostics/sic-choice-rationale-109/esct-g-action-85-reopened-review.json",
+      "previousAdmissionSourceSha": "6f7c4cda8648ab2e91ac9b6a4273764de80da0fc",
+      "nativeSourceSha": "81e97572a31cb2b1592d21ab0f71e86de0d32066",
+      "reason": "Ambiguous location attachment and less explicit timing; source and AST facts remain coherent. Comparative clarity, not target white-count preservation, determines this hold.",
+      "factPaths": [
+        "choice.facts.grid.width",
+        "choice.facts.before.carrier",
+        "choice.facts.before.cue",
+        "choice.capturedAt",
+        "choice.clause.clauses[0].subject.location",
+        "choice.clause.clauses[0].subject.of",
+        "choice.clause.clauses[1].object.of.location"
+      ],
+      "locations": {
+        "detail": {
+          "member": "esct-g.jsonl.audit.jsonl",
+          "offset": 36035366,
+          "bytes": 496022,
+          "sha256": "ad81d5a0f36a62f688e341f1537a52f1e4ac9d9076204aeffbcda12f24bae3d9"
+        },
+        "executed": {
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 34915549,
+          "bytes": 308613,
+          "sha256": "cd20ccc4883ee830d0b40261c070042952e9d408833e62f0f569675894cbf931"
+        },
+        "acquired": {
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 35224162,
+          "bytes": 176612,
+          "sha256": "4e8356bef97c2aa0b95978e83a0afb932607d8b872370c59a2f2922909ad7342"
+        }
+      }
+    }
+  },
+  "legacyText": "The next-position mark now points through the new opening. This is the cue SIC was waiting for before releasing the marked piece.",
+  "composedCandidateText": "The small mark of the green marked piece at row 4, column 5 points through the new passage at row 4, column 5. The last mark allows the release of the green marked piece at row 3, column 5.",
+  "composedTextSha256": "31e178164d9e63017bf718ef31ee46987824d5522ff6e79146bdf1b12046af2d",
+  "whyPreservedLegacy": "The inherited next-position mark now and cue SIC was waiting for name the changed prerequisite and the moment of release directly. The candidate adds coordinates but allows the first location to attach to piece rather than mark, creating an apparent position contradiction; its timing clause is also less explicit.",
+  "retainedFactCheck": {
+    "proofDocument": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-source-proof.json.gz",
+    "proofCompressedSha256": "3a23434f9eef32c1fa316aeac9cdfe8a739f5fe6896fa3e93e436d3e707b903e",
+    "sourceProofByteUnchanged": true,
+    "before": {
+      "gridWidth": 12,
+      "gridHeight": 10,
+      "actorCell": 28,
+      "carrierCell": 28,
+      "cueCell": 40,
+      "actorSite": {
+        "row": 3,
+        "column": 5
+      },
+      "carrierSite": {
+        "row": 3,
+        "column": 5
+      },
+      "cueSite": {
+        "row": 4,
+        "column": 5
+      }
+    },
+    "astAttachment": {
+      "firstSentenceSubject": {
+        "kind": "noun",
+        "head": "mark",
+        "article": "the",
+        "modifier": "small",
+        "of": {
+          "kind": "noun",
+          "head": "piece",
+          "article": "the",
+          "modifier": "marked",
+          "ink": 14
+        },
+        "location": {
+          "kind": "site",
+          "column": 5,
+          "row": 4,
+          "unit": "cell"
+        }
+      },
+      "pieceLocationInFirstSentence": null,
+      "pieceLocationInSecondSentence": {
+        "kind": "site",
+        "column": 5,
+        "row": 3,
+        "unit": "cell"
+      },
+      "locationBelongsTo": "firstSentenceSubject mark, not its of piece"
+    },
+    "capturedAt": {
+      "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:85:frame:65e76c5bea830870",
+      "sequence": 84,
+      "level": 5,
+      "stepIndex": 0
+    },
+    "sourceLocations": {
+      "detail": {
+        "member": "esct-g.jsonl.audit.jsonl",
+        "offset": 36035366,
+        "bytes": 496022,
+        "sha256": "ad81d5a0f36a62f688e341f1537a52f1e4ac9d9076204aeffbcda12f24bae3d9"
+      },
+      "executed": {
+        "member": "esct-g.jsonl.audit-events.jsonl",
+        "offset": 34915549,
+        "bytes": 308613,
+        "sha256": "cd20ccc4883ee830d0b40261c070042952e9d408833e62f0f569675894cbf931"
+      },
+      "acquired": {
+        "member": "esct-g.jsonl.audit-events.jsonl",
+        "offset": 35224162,
+        "bytes": 176612,
+        "sha256": "4e8356bef97c2aa0b95978e83a0afb932607d8b872370c59a2f2922909ad7342"
+      }
+    },
+    "byteRangeChecks": [
+      {
+        "kind": "detail",
+        "member": "esct-g.jsonl.audit.jsonl",
+        "offset": 36035366,
+        "bytes": 496022,
+        "sha256": "ad81d5a0f36a62f688e341f1537a52f1e4ac9d9076204aeffbcda12f24bae3d9",
+        "actualSha256": "ad81d5a0f36a62f688e341f1537a52f1e4ac9d9076204aeffbcda12f24bae3d9",
+        "matches": true
+      },
+      {
+        "kind": "executed",
+        "member": "esct-g.jsonl.audit-events.jsonl",
+        "offset": 34915549,
+        "bytes": 308613,
+        "sha256": "cd20ccc4883ee830d0b40261c070042952e9d408833e62f0f569675894cbf931",
+        "actualSha256": "cd20ccc4883ee830d0b40261c070042952e9d408833e62f0f569675894cbf931",
+        "matches": true
+      },
+      {
+        "kind": "acquired",
+        "member": "esct-g.jsonl.audit-events.jsonl",
+        "offset": 35224162,
+        "bytes": 176612,
+        "sha256": "4e8356bef97c2aa0b95978e83a0afb932607d8b872370c59a2f2922909ad7342",
+        "actualSha256": "4e8356bef97c2aa0b95978e83a0afb932607d8b872370c59a2f2922909ad7342",
+        "matches": true
+      }
+    ],
+    "finding": "Prestate and AST are coherent. The admission is suspended for comparative human clarity, without inventing a factual contradiction in the source."
+  },
+  "projectionDelta": {
+    "schema": "sic.one-field-admission-delta.v1",
+    "nativeSourceSha": "81e97572a31cb2b1592d21ab0f71e86de0d32066",
+    "previousAdmissionSourceSha": "6f7c4cda8648ab2e91ac9b6a4273764de80da0fc",
+    "newAdmissionSourceSha": null,
+    "scope": "Uncommitted corrective-registry check; coordination freezes its admission SHA separately. No native replay.",
+    "fields": 942,
+    "changes": [
+      {
+        "id": "ESCT:5:85:reason",
+        "before": {
+          "status": "composed_qualified",
+          "text": "The small mark of the green marked piece at row 4, column 5 points through the new passage at row 4, column 5. The last mark allows the release of the green marked piece at row 3, column 5."
+        },
+        "after": {
+          "status": "prewritten",
+          "text": "The next-position mark now points through the new opening. This is the cue SIC was waiting for before releasing the marked piece."
+        }
+      }
+    ],
+    "changedNotes": [
+      "ESCT:5:85:reason"
+    ],
+    "games": [
+      {
+        "game": "FT09",
+        "fields": 225,
+        "counts": {
+          "reason": {
+            "composed_qualified": 75,
+            "prewritten": 0,
+            "absent": 0
+          },
+          "expectation": {
+            "composed_qualified": 75,
+            "prewritten": 0,
+            "absent": 0
+          },
+          "result": {
+            "composed_qualified": 75,
+            "prewritten": 0,
+            "absent": 0
+          }
+        },
+        "total": {
+          "composed_qualified": 225,
+          "prewritten": 0,
+          "absent": 0
+        },
+        "allRefusalsPreserved": true,
+        "acceptedButNotAdmitted": []
+      },
+      {
+        "game": "SPOR",
+        "fields": 363,
+        "counts": {
+          "reason": {
+            "composed_qualified": 89,
+            "prewritten": 32,
+            "absent": 0
+          },
+          "expectation": {
+            "composed_qualified": 102,
+            "prewritten": 19,
+            "absent": 0
+          },
+          "result": {
+            "composed_qualified": 113,
+            "prewritten": 8,
+            "absent": 0
+          }
+        },
+        "total": {
+          "composed_qualified": 304,
+          "prewritten": 59,
+          "absent": 0
+        },
+        "allRefusalsPreserved": true,
+        "acceptedButNotAdmitted": [
+          "SPOR:2:23:reason",
+          "SPOR:5:70:reason",
+          "SPOR:5:83:reason"
+        ]
+      },
+      {
+        "game": "ESCT",
+        "fields": 354,
+        "counts": {
+          "reason": {
+            "composed_qualified": 39,
+            "prewritten": 79,
+            "absent": 0
+          },
+          "expectation": {
+            "composed_qualified": 101,
+            "prewritten": 17,
+            "absent": 0
+          },
+          "result": {
+            "composed_qualified": 89,
+            "prewritten": 29,
+            "absent": 0
+          }
+        },
+        "total": {
+          "composed_qualified": 229,
+          "prewritten": 125,
+          "absent": 0
+        },
+        "allRefusalsPreserved": true,
+        "acceptedButNotAdmitted": []
+      }
+    ],
+    "total": {
+      "composed_qualified": 758,
+      "prewritten": 184,
+      "absent": 0
+    },
+    "registryCounts": {
+      "reviewedCriteria": 21,
+      "reviewedVariants": 204,
+      "channelOnlyVariants": 94,
+      "independentlyReviewedChannels": {
+        "expectation": 283,
+        "result": 282
+      },
+      "pendingCriteria": 566,
+      "pendingVariants": 1361
+    },
+    "unchangedProducerFingerprints": [
+      {
+        "path": "src/sic/window-relation.ts",
+        "sha256": "e6f1b2c1c7ce89c59f878df49228edaf3f9e042799e703d0cc3a06d16ed08548"
+      },
+      {
+        "path": "src/sic/choice-field-rationale.ts",
+        "sha256": "64bf227a283a4ceba3b6fd3794da3e1d14e64506de7a1c28e7301ffcd1dbe843"
+      },
+      {
+        "path": "src/sic/binary-field-effects.ts",
+        "sha256": "e2e4a715f4ce9f5acd1b38046d4fb5db15244e3a169b5ea3ad5f2eaaae015799"
+      },
+      {
+        "path": "src/sic/choice-rationale.ts",
+        "sha256": "a7a87bb4dd1aa56443fd54f967a0f9ac11feb90a681260d7adfc2704d26e37db"
+      },
+      {
+        "path": "src/sic/reasoning-english.ts",
+        "sha256": "d1ae779ed704c324268a309e13a117192d8f587323f2a1ced5c785c56c26f2e7"
+      },
+      {
+        "path": "src/sic/resolution-reasoning.ts",
+        "sha256": "759ee451145058fb23f7caedbce43ecedd0cdcc6fcfa6d80b41b1c8fb86f1b6f"
+      },
+      {
+        "path": "src/sic/resolution-language-en.ts",
+        "sha256": "7c3f11fc6340b4729700b28627c19864ca4b33e2e85fcf3ad84d79b69bb5e715"
+      },
+      {
+        "path": "src/sic/resolution-summary.ts",
+        "sha256": "0572bb558ede291f260e01960cc9d97d2208a609c426eb0c49e9a5b0b8b8abda"
+      },
+      {
+        "path": "src/sic/completion-evidence.ts",
+        "sha256": "864d749fecc086762c832e9170806cbf259096a0c36f493e61fe77a53ccc6558"
+      },
+      {
+        "path": "src/sic/native-resolution.ts",
+        "sha256": "51f04e7d93d6de2bb216f6f57380dd6057c254a2fd4e785f4727bcb914afb2a1"
+      },
+      {
+        "path": "src/logos-engine/v6-native-runtime.ts",
+        "sha256": "03a00ed54325a35d6d1fe652c64120bbaed4bf129778a9eb00e467d24f9a18e6"
+      },
+      {
+        "path": "src/logos-engine/v6-field-constraints.ts",
+        "sha256": "979bdf17a934e8267d1a2ec83e72c8a734790c5eb9e2dfffd60f528de78dc73d"
+      },
+      {
+        "path": "src/sic/marked-compartment-flow.ts",
+        "sha256": "98c8f7ab34006e75bb3e4e69c43264c6e03d255b7849bf08175c71b5d65b39c0"
+      },
+      {
+        "path": "src/sic/choice-marked-compartment-rationale.ts",
+        "sha256": "8659d09a82b58f3d543f880c352871300620112b0c61725ec19acb1e63307f6d"
+      },
+      {
+        "path": "src/sic/compartment-return.ts",
+        "sha256": "8453a85c059f098ba5046c4c4641d074cee20fb10308044d663dbb16abd8ae94"
+      },
+      {
+        "path": "src/sic/prepared-return.ts",
+        "sha256": "f5b53901b070ab9a1b0afeccd0647e4beafb5ab44b207b2365621e4bc260dda1"
+      },
+      {
+        "path": "src/sic/choice-input-rationale.ts",
+        "sha256": "fd5c2d28e30a02ee2086c064a9d4b02cc4eac3d54b7054b4c51076e8082fe4ca"
+      },
+      {
+        "path": "src/sic/choice-prepared-rationale.ts",
+        "sha256": "c8260c8c86a1ac81aa9be94d51a45bbcf48f93bdfa46a5a05a9847dd0c4a6890"
+      },
+      {
+        "path": "src/sic/configuration-trial-explanation.ts",
+        "sha256": "af6bc4d4d07599786adbf9c419500268ca2e7512dd9cef0ec05dd9f9322fdac6"
+      },
+      {
+        "path": "src/sic/test-prepared-effects.ts",
+        "sha256": "47916289047d55f711db61230981d331c2746f053b2e38a6164a1e8024f15e4d"
+      },
+      {
+        "path": "src/sic/public-input-exploration.ts",
+        "sha256": "768357ef18c9fbb0822242d87cebca1eaddaffda3211ff6f3b196cf0763c48e6"
+      },
+      {
+        "path": "src/sic/input-return.ts",
+        "sha256": "1068c2a6b93d5a49ae782ebef78d62dc005ab2ccdba3d0543779d35a500442aa"
+      },
+      {
+        "path": "src/sic/observed-route-intervention.ts",
+        "sha256": "844d8781188dd38c4c63a4a2f64f53ba432016495baf5c88737c55c1c3f854ba"
+      },
+      {
+        "path": "src/sic/choice-observed-route-rationale.ts",
+        "sha256": "9937f433752562b8013b39d7976b6da35d80e3128171565c3a69f49b7e2486b7"
+      },
+      {
+        "path": "src/logos-engine/v6-native-types.ts",
+        "sha256": "d148eb149a1f5321611d01a851c542e60cb7e7ec2d8924a673e6c9bd40b5de7e"
+      }
+    ]
+  },
+  "scores": {
+    "FT09": 4.5,
+    "SPOR": 3.9,
+    "ESCT": 3.4,
+    "sourceSha": "81e97572a31cb2b1592d21ab0f71e86de0d32066",
+    "scope": "Existing complete local G readings, L1-L6 in each game. This exact-field admission correction does not rescore them.",
+    "unchangedFiles": [
+      {
+        "path": "docs/diagnostics/sic-choice-rationale-109/candidate-g-native-quality-review.json",
+        "sha256": "a79d2506e4d08bd4746e593b84d81057b72cc22f3f4d4ecb0248da78f73ce293",
+        "matchesPreviousAdmissionCommit": true
+      },
+      {
+        "path": "docs/diagnostics/sic-choice-rationale-109/ft09-g-native-quality-review.json",
+        "sha256": "8ba8011bcbca0527c8c71ca19a47d64fc9bc4563845c70b53de237d1fbc9a689",
+        "matchesPreviousAdmissionCommit": true
+      },
+      {
+        "path": "docs/diagnostics/sic-choice-rationale-109/spor-g-native-quality-review.json",
+        "sha256": "b87044bf9212ccf577af83d35c2a3bdb94a4f2b5856076a076704f51e77beaaa",
+        "matchesPreviousAdmissionCommit": true
+      },
+      {
+        "path": "docs/diagnostics/sic-choice-rationale-109/candidate-g-explainability.md",
+        "sha256": "1aadccd683f8f013a2210c1443aaf16504cd279410d7362fdb2f7a69a97225ee",
+        "matchesPreviousAdmissionCommit": true
+      }
+    ]
+  },
+  "verification": {
+    "catalogueCompilerExitCode": 0,
+    "registryCompilerExitCode": 0,
+    "onlyChangedNoteId": "ESCT:5:85:reason",
+    "onlyChangedComparisonId": "ESCT:5:85:reason",
+    "unaffectedProjectedFields": 941,
+    "companionFieldsRemainQualified": [
+      "ESCT:5:85:expectation",
+      "ESCT:5:85:result"
+    ],
+    "targetedTests": {
+      "command": "node --test tests/sic-esct-g-escort-admission.test.mjs tests/sic-esct-candidate-provenance.test.mjs",
+      "exitCode": 0,
+      "passed": 2,
+      "failed": 0,
+      "logSha256": "413d11bc9d3ab4fb6780415c82a8b3b611cae1b8034e8f9e564bdf2ebdf7e493",
+      "output": "✔ ESCT preserves the immutable F source and requires new native judgments for later candidates (190.550187ms)\n✔ each reviewed G escort identifies its actual mark and a changed or missing mark does not inherit admission (330.361289ms)\nℹ tests 2\nℹ suites 0\nℹ pass 2\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 1494.925803\n"
+    },
+    "noNewNativeReplay": true,
+    "noProducerChanges": true,
+    "noBuilderChanges": true
+  },
+  "modifiedFiles": [
+    {
+      "path": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-review-notes.json",
+      "beforeSha256": "8f597fe7e78600ad2ae2942bf008aafa978a87451a6f6a3486ca9c353991b1fc",
+      "afterSha256": "a483d5eed2ebd8fb7adce3ef39ff1ef74b50c0e5903e37201fb7c204c830033b"
+    },
+    {
+      "path": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
+      "beforeSha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+      "afterSha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4"
+    },
+    {
+      "path": "docs/diagnostics/sic-choice-rationale-109/review-esct-candidate-g.json",
+      "beforeSha256": "da4764f5f08cd0d8269b923503cd96a0856c13ac37f801ede4df19850e4a22c3",
+      "afterSha256": "68dbc9f9c7e90632ab10f1b4bd9f0751c06f2ce54acd88fd5588eef604566a90"
+    },
+    {
+      "path": "docs/diagnostics/sic-choice-rationale-109/review-esct.json",
+      "beforeSha256": "da4764f5f08cd0d8269b923503cd96a0856c13ac37f801ede4df19850e4a22c3",
+      "afterSha256": "68dbc9f9c7e90632ab10f1b4bd9f0751c06f2ce54acd88fd5588eef604566a90"
+    },
+    {
+      "path": "scripts/sic-choice-rationale-reviewed.json",
+      "beforeSha256": "19c7084c8fa5dd62857879059e266aaa30f38bec3e5b631440c62e7b0f05dba7",
+      "afterSha256": "3de492393478df767a344e7c3f2cfb4039aa29a33791ad73a8e83223c768cc49"
+    },
+    {
+      "path": "src/sic/choice-rationale-reviewed.json",
+      "beforeSha256": "beaba2061bcc3586578cad266d25e49c369c8dabe9071534f182099fe51b6305",
+      "afterSha256": "838d5d8bca2ebcea5aa12d94fdd7987cafe096933efe8c5993d1f4c6d6a26bcc"
+    },
+    {
+      "path": "tests/sic-esct-g-escort-admission.test.mjs",
+      "beforeSha256": "91e16d28542555bb82f17938d770e0856a15c4614687b7f63a9158276138d882",
+      "afterSha256": "5afc9da204035cb1ec30b3615bd15ce68f3106eca3ca42c4f59a3b9605485b1b"
+    }
+  ],
+  "compilation": {
+    "sourceRootSha": "81e97572a31cb2b1592d21ab0f71e86de0d32066",
+    "commands": [
+      "node scripts/build-sic-esct-editorial-catalogue.mjs FROZEN_G_ROOT docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-source-proof.json.gz docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-review-notes.json TEMP_OUTPUT --candidate g",
+      "Copy only generated esct-g-editorial-comparisons.json and review-esct-candidate-g.json to the diagnosis directory; activate the latter as review-esct.json. Do not replace the retained proof gzip.",
+      "node scripts/build-sic-choice-rationale-registry.mjs"
+    ],
+    "nextAction": "Coordination freezes the corrective admission commit, regenerates the three projections with that SHA, and verifies Why85 orange with its independent Check and Observed white in the viewer."
+  }
+}

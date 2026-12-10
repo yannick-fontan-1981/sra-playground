@@ -10,6 +10,7 @@ import { chooseInteraction, interactionModule } from './observed-interaction-car
 import { compileStrategyGraph, resolveStrategyGraph } from './strategy-agenda.ts';
 import { observedCompletionFrame } from './completion-evidence.ts';
 import { boardPixelLocation } from './public-command-label.ts';
+import { radialChoiceRationale } from './choice-family-rationales.ts';
 
 export const radialConnectionId = 'sic_radial_connection';
 export const learnRadialConnectionId = 'sic_verify_tile_rotation';
@@ -34,13 +35,20 @@ type Proposal = NativeProposal & { local: State; rotations: Rotation[]; connecte
 const equal = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
 const openingDirections = ['up', 'right', 'down', 'left'];
 
-function explainTurn({ before, cell }: Rotation, turn: number | null, connected: readonly number[][]) {
+function explainTurn({ before, cell }: Rotation, turn: number | null, connected: readonly number[][],
+  evidence: readonly string[], projected = false) {
   const tile = before.cells[cell]!, directions = (ports: readonly number[]) => ports.map(port => openingDirections[port]).join(', ');
   const target = directions(connected[cell]!);
   const position = boardPixelLocation(...tile.point), opens = directions(tile.ports);
+  const predicted = turn === null ? undefined : rotateRadialPorts(tile.ports, turn);
+  const choice = radialChoiceRationale({ point: tile.point, before: tile.ports, target: connected[cell]!, turn, predicted,
+    completesLayout: !!predicted && before.cells.every((value, index) => equal(index === cell ? predicted : value.ports, connected[index])),
+    projected, tileCount: before.cells.length,
+  }, evidence);
   if (turn === null) {
     const clockwise = directions(rotateRadialPorts(tile.ports, 1)), counterclockwise = directions(rotateRadialPorts(tile.ports, 3));
     return {
+      choice,
       why: `The tile at ${position} opens ${opens}. The connected layout needs openings facing ${target} here. This is the first tile in the scan that needs to turn. The click tests which quarter-turn the control applies.`,
       expected: clockwise === counterclockwise
         ? `Both quarter-turns would give openings facing ${clockwise} on this tile, leaving the turn direction open. Check the openings after the click.`
@@ -54,6 +62,7 @@ function explainTurn({ before, cell }: Rotation, turn: number | null, connected:
   const progress = matches ? 'This click should put the tile in its planned orientation.'
     : `The measured ${direction} turn brings it through openings facing ${directions(expected)} on the way to that orientation.`;
   return {
+    choice,
     why: last ? `The tile at ${position} still opens ${opens}. One measured ${direction} turn should bring its openings to ${target} and connect every tile.`
       : `The tile at ${position} opens ${opens}. It is the first tile in the scan that still needs to turn for the planned layout, which needs openings facing ${target} here. ${progress}`,
     expected: `Check for openings facing ${directions(expected)} on the tile that turns.`,
@@ -115,7 +124,7 @@ export function createSicRadialConnection(family = radialConnectionId): NativeFa
       const rotations: Rotation[] = [{ before: scene, cell }];
       const connected = target.map(([rotation], index) => rotateRadialPorts(scene.cells[index]!.ports, rotation));
       const steps: NativeRecord[] = [{ action: command, expected_after: null, point_binding: binding,
-        resolutionExplanation: explainTurn(rotations[0]!, local.turn, connected) }];
+        resolutionExplanation: explainTurn(rotations[0]!, local.turn, connected, evidence) }];
       if (local.turn !== null) {
         let projected = scene;
         for (const [index, [rotation]] of target.entries()) {
@@ -127,7 +136,8 @@ export function createSicRadialConnection(family = radialConnectionId): NativeFa
             const witness = await ObservedInputDomain.makeLocusWitness(observation, rows, [x, y], { reason: label, evidence });
             actions.push(next);
             const step = { before: projected, cell: index };
-            steps.push({ action: next, expected_after: null, point_binding: witness, resolutionExplanation: explainTurn(step, local.turn, connected) });
+            steps.push({ action: next, expected_after: null, point_binding: witness,
+              resolutionExplanation: explainTurn(step, local.turn, connected, evidence, true) });
             rotations.push(step);
           }
           if (rotation !== local.turn) break;

@@ -1,0 +1,2623 @@
+{
+  "sourceSha": "0fd59fb43e7c613a619e1eee74c2c8197c44210c",
+  "totalExistingWhy": 259,
+  "totals": {
+    "input_order_without_source_certificate": 19,
+    "preview_position_only": 103,
+    "plan_restatement": 137
+  },
+  "byGame": {
+    "SS06": {
+      "input_order_without_source_certificate": 4,
+      "preview_position_only": 16,
+      "plan_restatement": 22
+    },
+    "SS07": {
+      "input_order_without_source_certificate": 4,
+      "preview_position_only": 31
+    },
+    "SS08": {
+      "input_order_without_source_certificate": 4,
+      "preview_position_only": 20,
+      "plan_restatement": 17
+    },
+    "SS09": {
+      "input_order_without_source_certificate": 7,
+      "preview_position_only": 36,
+      "plan_restatement": 98
+    }
+  },
+  "reviewMethod": "Read every nonempty baseline Why with its displayed plan; group exact source constructions. Plan route statements merely restate the destination or stance. Preview statements supply a coordinate but no cause. Input ordering is causal content but lacks the new source certificate and remains unqualified.",
+  "decisions": [
+    {
+      "code": "SS08",
+      "level": 1,
+      "sequence": 1,
+      "family": "sic_observed_actor_composition",
+      "strategy": "calibrate_actor_action",
+      "plan": "Test the command with Up.",
+      "why": "Up ranked first among the unmeasured commands.",
+      "classification": "input_order_without_source_certificate"
+    },
+    {
+      "code": "SS08",
+      "level": 1,
+      "sequence": 4,
+      "family": "sic_observed_actor_composition",
+      "strategy": "calibrate_actor_action",
+      "plan": "Test the command with Down.",
+      "why": "Down ranked first among the unmeasured commands.",
+      "classification": "input_order_without_source_certificate"
+    },
+    {
+      "code": "SS08",
+      "level": 1,
+      "sequence": 5,
+      "family": "sic_observed_actor_composition",
+      "strategy": "calibrate_actor_action",
+      "plan": "Test the command with Left.",
+      "why": "Left ranked first among the unmeasured commands.",
+      "classification": "input_order_without_source_certificate"
+    },
+    {
+      "code": "SS08",
+      "level": 1,
+      "sequence": 6,
+      "family": "sic_observed_actor_composition",
+      "strategy": "calibrate_actor_action",
+      "plan": "Test the command with Right.",
+      "why": "Right ranked first among the unmeasured commands.",
+      "classification": "input_order_without_source_certificate"
+    },
+    {
+      "code": "SS08",
+      "level": 1,
+      "sequence": 12,
+      "family": "sic_observed_actor_composition",
+      "strategy": "verify_visible_transport_destination",
+      "plan": "Check whether the landing matches the visible preview with Space.",
+      "why": "The visible preview marks row 13, column 14.",
+      "classification": "preview_position_only"
+    },
+    {
+      "code": "SS08",
+      "level": 1,
+      "sequence": 33,
+      "family": "sic_observed_actor_composition",
+      "strategy": "verify_visible_transport_destination",
+      "plan": "Check whether the landing matches the visible preview with Space.",
+      "why": "The visible preview marks row 13, column 15.",
+      "classification": "preview_position_only"
+    },
+    {
+      "code": "SS08",
+      "level": 1,
+      "sequence": 34,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_complete_destination_arrangement",
+      "plan": "Reach the marked destination with Up.",
+      "why": "The planned route leads to row 12, column 15 to approach the marked destination.",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS08",
+      "level": 1,
+      "sequence": 35,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_complete_destination_arrangement",
+      "plan": "Reach the marked destination with Up.",
+      "why": "The planned route leads to row 11, column 15 to approach the marked destination.",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS08",
+      "level": 1,
+      "sequence": 36,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_complete_destination_arrangement",
+      "plan": "Reach the marked destination with Up.",
+      "why": "The planned route leads to row 10, column 15 to approach the marked destination.",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS08",
+      "level": 1,
+      "sequence": 37,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_complete_destination_arrangement",
+      "plan": "Reach the marked destination with Right.",
+      "why": "The planned route leads to row 10, column 16 to approach the marked destination.",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS08",
+      "level": 1,
+      "sequence": 38,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_complete_destination_arrangement",
+      "plan": "Select the orange actor with Click at pixel (46, 31).",
+      "why": "The planned route requires the orange actor at pixel (46, 31).",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS08",
+      "level": 1,
+      "sequence": 39,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_complete_destination_arrangement",
+      "plan": "Reach the marked destination with Right.",
+      "why": "The planned route leads to row 10, column 16 to approach the marked destination.",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS08",
+      "level": 1,
+      "sequence": 40,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_complete_destination_arrangement",
+      "plan": "Reach the marked destination with Right.",
+      "why": "The planned route leads to row 10, column 17 to approach the marked destination.",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS08",
+      "level": 1,
+      "sequence": 41,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_complete_destination_arrangement",
+      "plan": "Reach the marked destination with Up.",
+      "why": "The planned route leads to row 9, column 17 to approach the marked destination.",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS08",
+      "level": 1,
+      "sequence": 42,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_complete_destination_arrangement",
+      "plan": "Reach the marked destination with Up.",
+      "why": "The planned route leads to row 8, column 17 to approach the marked destination.",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS08",
+      "level": 2,
+      "sequence": 43,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_observed_object_interaction",
+      "plan": "Select the purple actor with Click at pixel (19, 40).",
+      "why": "The planned route requires the purple actor at pixel (19, 40).",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS08",
+      "level": 2,
+      "sequence": 45,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_observed_object_interaction",
+      "plan": "Check whether the purple actor can move the movable object with Left.",
+      "why": "The planned route leads to row 13, column 5 to approach the marked destination.",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS08",
+      "level": 2,
+      "sequence": 48,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_observed_object_interaction",
+      "plan": "Check whether the purple actor can move the movable object with Up.",
+      "why": "The planned route leads to row 13, column 5 to approach the marked destination.",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS08",
+      "level": 2,
+      "sequence": 50,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_observed_object_interaction",
+      "plan": "Check whether the purple actor can move the movable object with Right.",
+      "why": "The planned route leads to row 13, column 7 to approach the marked destination.",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS08",
+      "level": 2,
+      "sequence": 53,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_observed_object_interaction",
+      "plan": "Select the orange actor with Click at pixel (19, 43).",
+      "why": "The planned route requires the orange actor at pixel (19, 43).",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS08",
+      "level": 2,
+      "sequence": 54,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_observed_object_interaction",
+      "plan": "Check whether the orange actor can move the movable object with Left.",
+      "why": "The planned route leads to row 14, column 5 to approach the marked destination.",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS08",
+      "level": 2,
+      "sequence": 56,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_observed_object_interaction",
+      "plan": "Select the purple actor with Click at pixel (19, 40).",
+      "why": "The planned route requires the purple actor at pixel (19, 40).",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS08",
+      "level": 3,
+      "sequence": 98,
+      "family": "sic_observed_actor_composition",
+      "strategy": "compose_reflection_and_support_access",
+      "plan": "Check whether the landing matches the visible preview with Space.",
+      "why": "The visible preview marks row 16, column 14.",
+      "classification": "preview_position_only"
+    },
+    {
+      "code": "SS08",
+      "level": 3,
+      "sequence": 108,
+      "family": "sic_observed_actor_composition",
+      "strategy": "compose_reflection_and_support_access",
+      "plan": "Check whether the landing matches the visible preview with Space.",
+      "why": "The visible preview marks row 15, column 14.",
+      "classification": "preview_position_only"
+    },
+    {
+      "code": "SS08",
+      "level": 3,
+      "sequence": 121,
+      "family": "sic_observed_actor_composition",
+      "strategy": "compose_reflection_and_support_access",
+      "plan": "Check whether the landing matches the visible preview with Space.",
+      "why": "The visible preview marks row 11, column 14.",
+      "classification": "preview_position_only"
+    },
+    {
+      "code": "SS08",
+      "level": 3,
+      "sequence": 124,
+      "family": "sic_observed_actor_composition",
+      "strategy": "compose_reflection_and_support_access",
+      "plan": "Check whether the landing matches the visible preview with Space.",
+      "why": "The visible preview marks row 15, column 13.",
+      "classification": "preview_position_only"
+    },
+    {
+      "code": "SS08",
+      "level": 3,
+      "sequence": 131,
+      "family": "sic_observed_actor_composition",
+      "strategy": "compose_reflection_and_support_access",
+      "plan": "Check whether the landing matches the visible preview with Space.",
+      "why": "The visible preview marks row 15, column 13.",
+      "classification": "preview_position_only"
+    },
+    {
+      "code": "SS08",
+      "level": 3,
+      "sequence": 147,
+      "family": "sic_observed_actor_composition",
+      "strategy": "compose_reflection_and_support_access",
+      "plan": "Check whether the landing matches the visible preview with Space.",
+      "why": "The visible preview marks row 11, column 14.",
+      "classification": "preview_position_only"
+    },
+    {
+      "code": "SS08",
+      "level": 3,
+      "sequence": 150,
+      "family": "sic_observed_actor_composition",
+      "strategy": "compose_reflection_and_support_access",
+      "plan": "Check whether the landing matches the visible preview with Space.",
+      "why": "The visible preview marks row 14, column 15.",
+      "classification": "preview_position_only"
+    },
+    {
+      "code": "SS08",
+      "level": 4,
+      "sequence": 201,
+      "family": "sic_observed_actor_composition",
+      "strategy": "cross_while_the_observed_platforms_are_held",
+      "plan": "Check whether the landing matches the visible preview with Space.",
+      "why": "The visible preview marks row 13, column 9.",
+      "classification": "preview_position_only"
+    },
+    {
+      "code": "SS08",
+      "level": 4,
+      "sequence": 209,
+      "family": "sic_observed_actor_composition",
+      "strategy": "cross_while_the_observed_platforms_are_held",
+      "plan": "Check whether the landing matches the visible preview with Space.",
+      "why": "The visible preview marks row 14, column 15.",
+      "classification": "preview_position_only"
+    },
+    {
+      "code": "SS08",
+      "level": 5,
+      "sequence": 280,
+      "family": "sic_observed_actor_composition",
+      "strategy": "cross_while_the_observed_platforms_are_held",
+      "plan": "Check whether the landing matches the visible preview with Space.",
+      "why": "The visible preview marks row 14, column 18.",
+      "classification": "preview_position_only"
+    },
+    {
+      "code": "SS08",
+      "level": 5,
+      "sequence": 311,
+      "family": "sic_observed_actor_composition",
+      "strategy": "compose_group_destination_after_access",
+      "plan": "Check whether the landing matches the visible preview with Space.",
+      "why": "The visible preview marks row 14, column 18.",
+      "classification": "preview_position_only"
+    },
+    {
+      "code": "SS08",
+      "level": 6,
+      "sequence": 316,
+      "family": "sic_observed_actor_composition",
+      "strategy": "verify_visible_transport_destination",
+      "plan": "Check whether the landing matches the visible preview with Space.",
+      "why": "The visible preview marks row 14, column 14.",
+      "classification": "preview_position_only"
+    },
+    {
+      "code": "SS08",
+      "level": 6,
+      "sequence": 358,
+      "family": "sic_observed_actor_composition",
+      "strategy": "compose_group_destination_after_access",
+      "plan": "Check whether the landing matches the visible preview with Space.",
+      "why": "The visible preview marks row 14, column 15.",
+      "classification": "preview_position_only"
+    },
+    {
+      "code": "SS08",
+      "level": 7,
+      "sequence": 362,
+      "family": "sic_observed_actor_composition",
+      "strategy": "verify_visible_transport_destination",
+      "plan": "Check whether the landing matches the visible preview with Space.",
+      "why": "The visible preview marks row 14, column 5.",
+      "classification": "preview_position_only"
+    },
+    {
+      "code": "SS08",
+      "level": 7,
+      "sequence": 368,
+      "family": "sic_observed_actor_composition",
+      "strategy": "verify_visible_transport_destination",
+      "plan": "Check whether the landing matches the visible preview with Space.",
+      "why": "The visible preview marks row 14, column 4.",
+      "classification": "preview_position_only"
+    },
+    {
+      "code": "SS08",
+      "level": 7,
+      "sequence": 375,
+      "family": "sic_observed_actor_composition",
+      "strategy": "verify_visible_transport_destination",
+      "plan": "Check whether the landing matches the visible preview with Space.",
+      "why": "The visible preview marks row 14, column 4.",
+      "classification": "preview_position_only"
+    },
+    {
+      "code": "SS08",
+      "level": 7,
+      "sequence": 379,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_observed_object_interaction",
+      "plan": "Select the orange actor with Click at pixel (13, 43).",
+      "why": "The planned route requires the orange actor at pixel (13, 43).",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS08",
+      "level": 7,
+      "sequence": 406,
+      "family": "sic_observed_actor_composition",
+      "strategy": "compose_group_destination_after_access",
+      "plan": "Check whether the landing matches the visible preview with Space.",
+      "why": "The visible preview marks row 14, column 9.",
+      "classification": "preview_position_only"
+    },
+    {
+      "code": "SS08",
+      "level": 8,
+      "sequence": 456,
+      "family": "sic_observed_actor_composition",
+      "strategy": "cross_while_the_observed_platforms_are_held",
+      "plan": "Check whether the landing matches the visible preview with Space.",
+      "why": "The visible preview marks row 5, column 8.",
+      "classification": "preview_position_only"
+    },
+    {
+      "code": "SS07",
+      "level": 1,
+      "sequence": 1,
+      "family": "sic_observed_actor_composition",
+      "strategy": "calibrate_actor_action",
+      "plan": "Test the command with Up.",
+      "why": "Up ranked first among the unmeasured commands.",
+      "classification": "input_order_without_source_certificate"
+    },
+    {
+      "code": "SS07",
+      "level": 1,
+      "sequence": 2,
+      "family": "sic_observed_actor_composition",
+      "strategy": "calibrate_actor_action",
+      "plan": "Test the command with Down.",
+      "why": "Down ranked first among the unmeasured commands.",
+      "classification": "input_order_without_source_certificate"
+    },
+    {
+      "code": "SS07",
+      "level": 1,
+      "sequence": 3,
+      "family": "sic_observed_actor_composition",
+      "strategy": "calibrate_actor_action",
+      "plan": "Test the command with Left.",
+      "why": "Left ranked first among the unmeasured commands.",
+      "classification": "input_order_without_source_certificate"
+    },
+    {
+      "code": "SS07",
+      "level": 1,
+      "sequence": 4,
+      "family": "sic_observed_actor_composition",
+      "strategy": "calibrate_actor_action",
+      "plan": "Test the command with Right.",
+      "why": "Right ranked first among the unmeasured commands.",
+      "classification": "input_order_without_source_certificate"
+    },
+    {
+      "code": "SS07",
+      "level": 1,
+      "sequence": 40,
+      "family": "sic_observed_actor_composition",
+      "strategy": "compose_group_destination_after_access",
+      "plan": "Check whether the landing matches the visible preview with Space.",
+      "why": "The visible preview marks row 14, column 17.",
+      "classification": "preview_position_only"
+    },
+    {
+      "code": "SS07",
+      "level": 1,
+      "sequence": 50,
+      "family": "sic_observed_actor_composition",
+      "strategy": "compose_group_destination_after_access",
+      "plan": "Check whether the landing matches the visible preview with Space.",
+      "why": "The visible preview marks row 14, column 17.",
+      "classification": "preview_position_only"
+    },
+    {
+      "code": "SS07",
+      "level": 2,
+      "sequence": 69,
+      "family": "sic_observed_actor_composition",
+      "strategy": "compose_group_destination_after_access",
+      "plan": "Check whether the landing matches the visible preview with Space.",
+      "why": "The visible preview marks row 11, column 15.",
+      "classification": "preview_position_only"
+    },
+    {
+      "code": "SS07",
+      "level": 2,
+      "sequence": 72,
+      "family": "sic_observed_actor_composition",
+      "strategy": "compose_group_destination_after_access",
+      "plan": "Check whether the landing matches the visible preview with Space.",
+      "why": "The visible preview marks row 10, column 14.",
+      "classification": "preview_position_only"
+    },
+    {
+      "code": "SS07",
+      "level": 2,
+      "sequence": 75,
+      "family": "sic_observed_actor_composition",
+      "strategy": "compose_group_destination_after_access",
+      "plan": "Check whether the landing matches the visible preview with Space.",
+      "why": "The visible preview marks row 11, column 13.",
+      "classification": "preview_position_only"
+    },
+    {
+      "code": "SS07",
+      "level": 2,
+      "sequence": 90,
+      "family": "sic_observed_actor_composition",
+      "strategy": "compose_group_destination_after_access",
+      "plan": "Check whether the landing matches the visible preview with Space.",
+      "why": "The visible preview marks row 9, column 13.",
+      "classification": "preview_position_only"
+    },
+    {
+      "code": "SS07",
+      "level": 2,
+      "sequence": 93,
+      "family": "sic_observed_actor_composition",
+      "strategy": "compose_group_destination_after_access",
+      "plan": "Check whether the landing matches the visible preview with Space.",
+      "why": "The visible preview marks row 8, column 12.",
+      "classification": "preview_position_only"
+    },
+    {
+      "code": "SS07",
+      "level": 2,
+      "sequence": 96,
+      "family": "sic_observed_actor_composition",
+      "strategy": "compose_group_destination_after_access",
+      "plan": "Check whether the landing matches the visible preview with Space.",
+      "why": "The visible preview marks row 9, column 11.",
+      "classification": "preview_position_only"
+    },
+    {
+      "code": "SS07",
+      "level": 2,
+      "sequence": 107,
+      "family": "sic_observed_actor_composition",
+      "strategy": "compose_group_destination_after_access",
+      "plan": "Check whether the landing matches the visible preview with Space.",
+      "why": "The visible preview marks row 11, column 11.",
+      "classification": "preview_position_only"
+    },
+    {
+      "code": "SS07",
+      "level": 2,
+      "sequence": 110,
+      "family": "sic_observed_actor_composition",
+      "strategy": "compose_group_destination_after_access",
+      "plan": "Check whether the landing matches the visible preview with Space.",
+      "why": "The visible preview marks row 9, column 7.",
+      "classification": "preview_position_only"
+    },
+    {
+      "code": "SS07",
+      "level": 3,
+      "sequence": 115,
+      "family": "sic_observed_actor_composition",
+      "strategy": "compose_group_destination_after_access",
+      "plan": "Check whether the landing matches the visible preview with Space.",
+      "why": "The visible preview marks row 6, column 6.",
+      "classification": "preview_position_only"
+    },
+    {
+      "code": "SS07",
+      "level": 3,
+      "sequence": 122,
+      "family": "sic_observed_actor_composition",
+      "strategy": "compose_group_destination_after_access",
+      "plan": "Check whether the landing matches the visible preview with Space.",
+      "why": "The visible preview marks row 12, column 9.",
+      "classification": "preview_position_only"
+    },
+    {
+      "code": "SS07",
+      "level": 3,
+      "sequence": 126,
+      "family": "sic_observed_actor_composition",
+      "strategy": "compose_group_destination_after_access",
+      "plan": "Check whether the landing matches the visible preview with Space.",
+      "why": "The visible preview marks row 6, column 12.",
+      "classification": "preview_position_only"
+    },
+    {
+      "code": "SS07",
+      "level": 3,
+      "sequence": 138,
+      "family": "sic_observed_actor_composition",
+      "strategy": "compose_group_destination_after_access",
+      "plan": "Check whether the landing matches the visible preview with Space.",
+      "why": "The visible preview marks row 6, column 12.",
+      "classification": "preview_position_only"
+    },
+    {
+      "code": "SS07",
+      "level": 4,
+      "sequence": 146,
+      "family": "sic_observed_actor_composition",
+      "strategy": "compose_group_destination_after_access",
+      "plan": "Check whether the landing matches the visible preview with Space.",
+      "why": "The visible preview marks row 10, column 9.",
+      "classification": "preview_position_only"
+    },
+    {
+      "code": "SS07",
+      "level": 4,
+      "sequence": 157,
+      "family": "sic_observed_actor_composition",
+      "strategy": "compose_group_destination_after_access",
+      "plan": "Check whether the landing matches the visible preview with Space.",
+      "why": "The visible preview marks row 11, column 11.",
+      "classification": "preview_position_only"
+    },
+    {
+      "code": "SS07",
+      "level": 4,
+      "sequence": 162,
+      "family": "sic_observed_actor_composition",
+      "strategy": "compose_group_destination_after_access",
+      "plan": "Check whether the landing matches the visible preview with Space.",
+      "why": "The visible preview marks row 12, column 14.",
+      "classification": "preview_position_only"
+    },
+    {
+      "code": "SS07",
+      "level": 4,
+      "sequence": 172,
+      "family": "sic_observed_actor_composition",
+      "strategy": "compose_group_destination_after_access",
+      "plan": "Check whether the landing matches the visible preview with Space.",
+      "why": "The visible preview marks row 11, column 12.",
+      "classification": "preview_position_only"
+    },
+    {
+      "code": "SS07",
+      "level": 4,
+      "sequence": 174,
+      "family": "sic_observed_actor_composition",
+      "strategy": "compose_group_destination_after_access",
+      "plan": "Check whether the landing matches the visible preview with Space.",
+      "why": "The visible preview marks row 11, column 13.",
+      "classification": "preview_position_only"
+    },
+    {
+      "code": "SS07",
+      "level": 5,
+      "sequence": 221,
+      "family": "sic_observed_actor_composition",
+      "strategy": "compose_group_destination_after_access",
+      "plan": "Check whether the landing matches the visible preview with Space.",
+      "why": "The visible preview marks row 7, column 14.",
+      "classification": "preview_position_only"
+    },
+    {
+      "code": "SS07",
+      "level": 5,
+      "sequence": 232,
+      "family": "sic_observed_actor_composition",
+      "strategy": "compose_group_destination_after_access",
+      "plan": "Check whether the landing matches the visible preview with Space.",
+      "why": "The visible preview marks row 15, column 14.",
+      "classification": "preview_position_only"
+    },
+    {
+      "code": "SS07",
+      "level": 5,
+      "sequence": 283,
+      "family": "sic_observed_actor_composition",
+      "strategy": "compose_group_destination_after_access",
+      "plan": "Check whether the landing matches the visible preview with Space.",
+      "why": "The visible preview marks row 14, column 14.",
+      "classification": "preview_position_only"
+    },
+    {
+      "code": "SS07",
+      "level": 6,
+      "sequence": 287,
+      "family": "sic_observed_actor_composition",
+      "strategy": "compose_subject_with_linked_control",
+      "plan": "Check whether the landing matches the visible preview with Space.",
+      "why": "The visible preview marks row 12, column 5.",
+      "classification": "preview_position_only"
+    },
+    {
+      "code": "SS07",
+      "level": 6,
+      "sequence": 290,
+      "family": "sic_observed_actor_composition",
+      "strategy": "compose_subject_with_linked_control",
+      "plan": "Check whether the landing matches the visible preview with Space.",
+      "why": "The visible preview marks row 12, column 7.",
+      "classification": "preview_position_only"
+    },
+    {
+      "code": "SS07",
+      "level": 6,
+      "sequence": 293,
+      "family": "sic_observed_actor_composition",
+      "strategy": "compose_subject_with_linked_control",
+      "plan": "Check whether the landing matches the visible preview with Space.",
+      "why": "The visible preview marks row 11, column 8.",
+      "classification": "preview_position_only"
+    },
+    {
+      "code": "SS07",
+      "level": 6,
+      "sequence": 306,
+      "family": "sic_observed_actor_composition",
+      "strategy": "compose_group_destination_after_access",
+      "plan": "Check whether the landing matches the visible preview with Space.",
+      "why": "The visible preview marks row 12, column 8.",
+      "classification": "preview_position_only"
+    },
+    {
+      "code": "SS07",
+      "level": 7,
+      "sequence": 347,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_linked_control_effect",
+      "plan": "Check whether the landing matches the visible preview with Space.",
+      "why": "The visible preview marks row 5, column 16.",
+      "classification": "preview_position_only"
+    },
+    {
+      "code": "SS07",
+      "level": 7,
+      "sequence": 371,
+      "family": "sic_observed_actor_composition",
+      "strategy": "compose_group_destination_after_access",
+      "plan": "Check whether the landing matches the visible preview with Space.",
+      "why": "The visible preview marks row 3, column 13.",
+      "classification": "preview_position_only"
+    },
+    {
+      "code": "SS07",
+      "level": 7,
+      "sequence": 392,
+      "family": "sic_observed_actor_composition",
+      "strategy": "compose_group_destination_after_access",
+      "plan": "Check whether the landing matches the visible preview with Space.",
+      "why": "The visible preview marks row 17, column 19.",
+      "classification": "preview_position_only"
+    },
+    {
+      "code": "SS07",
+      "level": 8,
+      "sequence": 542,
+      "family": "sic_observed_actor_composition",
+      "strategy": "complete_destinations_after_permanent_crossing",
+      "plan": "Check whether the landing matches the visible preview with Space.",
+      "why": "The visible preview marks row 16, column 20.",
+      "classification": "preview_position_only"
+    },
+    {
+      "code": "SS07",
+      "level": 8,
+      "sequence": 548,
+      "family": "sic_observed_actor_composition",
+      "strategy": "complete_destinations_after_permanent_crossing",
+      "plan": "Check whether the landing matches the visible preview with Space.",
+      "why": "The visible preview marks row 16, column 19.",
+      "classification": "preview_position_only"
+    },
+    {
+      "code": "SS06",
+      "level": 1,
+      "sequence": 1,
+      "family": "sic_observed_actor_composition",
+      "strategy": "calibrate_actor_action",
+      "plan": "Test the command with Up.",
+      "why": "Up ranked first among the unmeasured commands.",
+      "classification": "input_order_without_source_certificate"
+    },
+    {
+      "code": "SS06",
+      "level": 1,
+      "sequence": 2,
+      "family": "sic_observed_actor_composition",
+      "strategy": "calibrate_actor_action",
+      "plan": "Test the command with Down.",
+      "why": "Down ranked first among the unmeasured commands.",
+      "classification": "input_order_without_source_certificate"
+    },
+    {
+      "code": "SS06",
+      "level": 1,
+      "sequence": 3,
+      "family": "sic_observed_actor_composition",
+      "strategy": "calibrate_actor_action",
+      "plan": "Test the command with Left.",
+      "why": "Left ranked first among the unmeasured commands.",
+      "classification": "input_order_without_source_certificate"
+    },
+    {
+      "code": "SS06",
+      "level": 1,
+      "sequence": 4,
+      "family": "sic_observed_actor_composition",
+      "strategy": "calibrate_actor_action",
+      "plan": "Test the command with Right.",
+      "why": "Right ranked first among the unmeasured commands.",
+      "classification": "input_order_without_source_certificate"
+    },
+    {
+      "code": "SS06",
+      "level": 1,
+      "sequence": 19,
+      "family": "sic_observed_actor_composition",
+      "strategy": "verify_visible_transport_destination",
+      "plan": "Check whether the landing matches the visible preview with Space.",
+      "why": "The visible preview marks row 13, column 16.",
+      "classification": "preview_position_only"
+    },
+    {
+      "code": "SS06",
+      "level": 1,
+      "sequence": 33,
+      "family": "sic_observed_actor_composition",
+      "strategy": "verify_visible_transport_destination",
+      "plan": "Check whether the landing matches the visible preview with Space.",
+      "why": "The visible preview marks row 13, column 17.",
+      "classification": "preview_position_only"
+    },
+    {
+      "code": "SS06",
+      "level": 1,
+      "sequence": 34,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_complete_destination_arrangement",
+      "plan": "Reach the marked destination with Down.",
+      "why": "The planned route leads to row 14, column 17 to approach the marked destination.",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS06",
+      "level": 1,
+      "sequence": 35,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_complete_destination_arrangement",
+      "plan": "Reach the marked destination with Down.",
+      "why": "The planned route leads to row 15, column 17 to approach the marked destination.",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS06",
+      "level": 1,
+      "sequence": 36,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_complete_destination_arrangement",
+      "plan": "Reach the marked destination with Right.",
+      "why": "The planned route leads to row 15, column 18 to approach the marked destination.",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS06",
+      "level": 3,
+      "sequence": 105,
+      "family": "sic_observed_actor_composition",
+      "strategy": "compose_reflection_and_linked_gate_access",
+      "plan": "Check whether the landing matches the visible preview with Space.",
+      "why": "The visible preview marks row 6, column 4.",
+      "classification": "preview_position_only"
+    },
+    {
+      "code": "SS06",
+      "level": 3,
+      "sequence": 113,
+      "family": "sic_observed_actor_composition",
+      "strategy": "compose_reflection_and_linked_gate_access",
+      "plan": "Check whether the landing matches the visible preview with Space.",
+      "why": "The visible preview marks row 6, column 6.",
+      "classification": "preview_position_only"
+    },
+    {
+      "code": "SS06",
+      "level": 3,
+      "sequence": 137,
+      "family": "sic_observed_actor_composition",
+      "strategy": "compose_reflection_and_linked_gate_access",
+      "plan": "Check whether the landing matches the visible preview with Space.",
+      "why": "The visible preview marks row 9, column 8.",
+      "classification": "preview_position_only"
+    },
+    {
+      "code": "SS06",
+      "level": 3,
+      "sequence": 145,
+      "family": "sic_observed_actor_composition",
+      "strategy": "compose_reflection_and_linked_gate_access",
+      "plan": "Check whether the landing matches the visible preview with Space.",
+      "why": "The visible preview marks row 9, column 11.",
+      "classification": "preview_position_only"
+    },
+    {
+      "code": "SS06",
+      "level": 4,
+      "sequence": 171,
+      "family": "sic_observed_actor_composition",
+      "strategy": "compose_reflection_and_support_access",
+      "plan": "Check whether the landing matches the visible preview with Space.",
+      "why": "The visible preview marks row 11, column 5.",
+      "classification": "preview_position_only"
+    },
+    {
+      "code": "SS06",
+      "level": 4,
+      "sequence": 177,
+      "family": "sic_observed_actor_composition",
+      "strategy": "compose_reflection_and_support_access",
+      "plan": "Check whether the landing matches the visible preview with Space.",
+      "why": "The visible preview marks row 11, column 6.",
+      "classification": "preview_position_only"
+    },
+    {
+      "code": "SS06",
+      "level": 4,
+      "sequence": 181,
+      "family": "sic_observed_actor_composition",
+      "strategy": "compose_reflection_and_support_access",
+      "plan": "Check whether the landing matches the visible preview with Space.",
+      "why": "The visible preview marks row 11, column 10.",
+      "classification": "preview_position_only"
+    },
+    {
+      "code": "SS06",
+      "level": 4,
+      "sequence": 183,
+      "family": "sic_observed_actor_composition",
+      "strategy": "compose_reflection_and_support_access",
+      "plan": "Check whether the landing matches the visible preview with Space.",
+      "why": "The visible preview marks row 11, column 11.",
+      "classification": "preview_position_only"
+    },
+    {
+      "code": "SS06",
+      "level": 4,
+      "sequence": 196,
+      "family": "sic_observed_actor_composition",
+      "strategy": "compose_reflection_and_support_access",
+      "plan": "Check whether the landing matches the visible preview with Space.",
+      "why": "The visible preview marks row 11, column 9.",
+      "classification": "preview_position_only"
+    },
+    {
+      "code": "SS06",
+      "level": 4,
+      "sequence": 197,
+      "family": "sic_observed_actor_composition",
+      "strategy": "compose_reflection_and_support_access",
+      "plan": "Check whether the landing matches the visible preview with Space.",
+      "why": "The visible preview marks row 11, column 9.",
+      "classification": "preview_position_only"
+    },
+    {
+      "code": "SS06",
+      "level": 5,
+      "sequence": 230,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_complete_destination_arrangement",
+      "plan": "Reach the marked destination with Left.",
+      "why": "The planned route leads to row 14, column 14 to approach the marked destination.",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS06",
+      "level": 5,
+      "sequence": 231,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_complete_destination_arrangement",
+      "plan": "Reach the marked destination with Left.",
+      "why": "The planned route leads to row 14, column 13 to approach the marked destination.",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS06",
+      "level": 5,
+      "sequence": 232,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_complete_destination_arrangement",
+      "plan": "Reach the marked destination with Left.",
+      "why": "The planned route leads to row 14, column 12 to approach the marked destination.",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS06",
+      "level": 5,
+      "sequence": 233,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_complete_destination_arrangement",
+      "plan": "Reach the marked destination with Left.",
+      "why": "The planned route leads to row 14, column 11 to approach the marked destination.",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS06",
+      "level": 5,
+      "sequence": 234,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_complete_destination_arrangement",
+      "plan": "Reach the marked destination with Down.",
+      "why": "The planned route leads to row 15, column 11 to approach the marked destination.",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS06",
+      "level": 5,
+      "sequence": 235,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_complete_destination_arrangement",
+      "plan": "Reach the marked destination with Down.",
+      "why": "The planned route leads to row 16, column 11 to approach the marked destination.",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS06",
+      "level": 5,
+      "sequence": 236,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_complete_destination_arrangement",
+      "plan": "Reach the marked destination with Down.",
+      "why": "The planned route leads to row 17, column 11 to approach the marked destination.",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS06",
+      "level": 5,
+      "sequence": 237,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_complete_destination_arrangement",
+      "plan": "Reach the marked destination with Down.",
+      "why": "The planned route leads to row 18, column 11 to approach the marked destination.",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS06",
+      "level": 5,
+      "sequence": 238,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_complete_destination_arrangement",
+      "plan": "Reach the marked destination with Left.",
+      "why": "The planned route leads to row 18, column 10 to approach the marked destination.",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS06",
+      "level": 5,
+      "sequence": 239,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_complete_destination_arrangement",
+      "plan": "Select the orange actor with Click at pixel (22, 43).",
+      "why": "The planned route requires the orange actor at pixel (22, 43).",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS06",
+      "level": 5,
+      "sequence": 240,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_complete_destination_arrangement",
+      "plan": "Reach the marked destination with Right.",
+      "why": "The planned route leads to row 14, column 8 to approach the marked destination.",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS06",
+      "level": 5,
+      "sequence": 241,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_complete_destination_arrangement",
+      "plan": "Reach the marked destination with Right.",
+      "why": "The planned route leads to row 14, column 9 to approach the marked destination.",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS06",
+      "level": 5,
+      "sequence": 242,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_complete_destination_arrangement",
+      "plan": "Reach the marked destination with Right.",
+      "why": "The planned route leads to row 14, column 10 to approach the marked destination.",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS06",
+      "level": 5,
+      "sequence": 243,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_complete_destination_arrangement",
+      "plan": "Reach the marked destination with Right.",
+      "why": "The planned route leads to row 14, column 11 to approach the marked destination.",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS06",
+      "level": 5,
+      "sequence": 244,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_complete_destination_arrangement",
+      "plan": "Reach the marked destination with Down.",
+      "why": "The planned route leads to row 15, column 11 to approach the marked destination.",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS06",
+      "level": 5,
+      "sequence": 245,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_complete_destination_arrangement",
+      "plan": "Reach the marked destination with Down.",
+      "why": "The planned route leads to row 16, column 11 to approach the marked destination.",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS06",
+      "level": 5,
+      "sequence": 246,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_complete_destination_arrangement",
+      "plan": "Reach the marked destination with Down.",
+      "why": "The planned route leads to row 17, column 11 to approach the marked destination.",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS06",
+      "level": 5,
+      "sequence": 247,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_complete_destination_arrangement",
+      "plan": "Reach the marked destination with Down.",
+      "why": "The planned route leads to row 18, column 11 to approach the marked destination.",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS06",
+      "level": 5,
+      "sequence": 248,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_complete_destination_arrangement",
+      "plan": "Reach the marked destination with Right.",
+      "why": "The planned route leads to row 18, column 12 to approach the marked destination.",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS06",
+      "level": 6,
+      "sequence": 262,
+      "family": "sic_observed_actor_composition",
+      "strategy": "compose_reflection_and_support_access",
+      "plan": "Check whether the landing matches the visible preview with Space.",
+      "why": "The visible preview marks row 9, column 8.",
+      "classification": "preview_position_only"
+    },
+    {
+      "code": "SS06",
+      "level": 6,
+      "sequence": 275,
+      "family": "sic_observed_actor_composition",
+      "strategy": "compose_reflection_and_support_access",
+      "plan": "Check whether the landing matches the visible preview with Space.",
+      "why": "The visible preview marks row 9, column 8.",
+      "classification": "preview_position_only"
+    },
+    {
+      "code": "SS06",
+      "level": 7,
+      "sequence": 326,
+      "family": "sic_observed_actor_composition",
+      "strategy": "compose_reflection_and_support_access",
+      "plan": "Check whether the landing matches the visible preview with Space.",
+      "why": "The visible preview marks row 12, column 16.",
+      "classification": "preview_position_only"
+    },
+    {
+      "code": "SS06",
+      "level": 7,
+      "sequence": 338,
+      "family": "sic_observed_actor_composition",
+      "strategy": "compose_reflection_and_support_access",
+      "plan": "Check whether the landing matches the visible preview with Space.",
+      "why": "The visible preview marks row 12, column 16.",
+      "classification": "preview_position_only"
+    },
+    {
+      "code": "SS09",
+      "level": 1,
+      "sequence": 1,
+      "family": "sic_observed_actor_composition",
+      "strategy": "calibrate_actor_action",
+      "plan": "Test the command with Up.",
+      "why": "Up ranked first among the unmeasured commands.",
+      "classification": "input_order_without_source_certificate"
+    },
+    {
+      "code": "SS09",
+      "level": 1,
+      "sequence": 2,
+      "family": "sic_observed_actor_composition",
+      "strategy": "calibrate_actor_action",
+      "plan": "Test the command with Down.",
+      "why": "Down ranked first among the unmeasured commands.",
+      "classification": "input_order_without_source_certificate"
+    },
+    {
+      "code": "SS09",
+      "level": 1,
+      "sequence": 3,
+      "family": "sic_observed_actor_composition",
+      "strategy": "calibrate_actor_action",
+      "plan": "Test the command with Left.",
+      "why": "Left ranked first among the unmeasured commands.",
+      "classification": "input_order_without_source_certificate"
+    },
+    {
+      "code": "SS09",
+      "level": 1,
+      "sequence": 4,
+      "family": "sic_observed_actor_composition",
+      "strategy": "calibrate_actor_action",
+      "plan": "Test the command with Right.",
+      "why": "Right ranked first among the unmeasured commands.",
+      "classification": "input_order_without_source_certificate"
+    },
+    {
+      "code": "SS09",
+      "level": 1,
+      "sequence": 11,
+      "family": "sic_observed_actor_composition",
+      "strategy": "verify_visible_transport_destination",
+      "plan": "Check whether the landing matches the visible preview with Space.",
+      "why": "The visible preview marks row 7, column 9.",
+      "classification": "preview_position_only"
+    },
+    {
+      "code": "SS09",
+      "level": 1,
+      "sequence": 13,
+      "family": "sic_observed_actor_composition",
+      "strategy": "verify_visible_transport_destination",
+      "plan": "Check whether the landing matches the visible preview with Space.",
+      "why": "The visible preview marks row 7, column 9.",
+      "classification": "preview_position_only"
+    },
+    {
+      "code": "SS09",
+      "level": 1,
+      "sequence": 22,
+      "family": "sic_observed_actor_composition",
+      "strategy": "verify_visible_transport_destination",
+      "plan": "Check whether the landing matches the visible preview with Space.",
+      "why": "The visible preview marks row 7, column 10.",
+      "classification": "preview_position_only"
+    },
+    {
+      "code": "SS09",
+      "level": 1,
+      "sequence": 33,
+      "family": "sic_observed_actor_composition",
+      "strategy": "verify_visible_transport_destination",
+      "plan": "Check whether the landing matches the visible preview with Space.",
+      "why": "The visible preview marks row 7, column 9.",
+      "classification": "preview_position_only"
+    },
+    {
+      "code": "SS09",
+      "level": 1,
+      "sequence": 35,
+      "family": "sic_observed_actor_composition",
+      "strategy": "verify_visible_transport_destination",
+      "plan": "Check whether the landing matches the visible preview with Space.",
+      "why": "The visible preview marks row 7, column 9.",
+      "classification": "preview_position_only"
+    },
+    {
+      "code": "SS09",
+      "level": 1,
+      "sequence": 41,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_observed_object_interaction",
+      "plan": "Select the magenta actor with Click at pixel (31, 22).",
+      "why": "The planned route requires the magenta actor at pixel (31, 22).",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS09",
+      "level": 1,
+      "sequence": 44,
+      "family": "sic_observed_actor_composition",
+      "strategy": "verify_visible_transport_destination",
+      "plan": "Check whether the landing matches the visible preview with Space.",
+      "why": "The visible preview marks row 7, column 9.",
+      "classification": "preview_position_only"
+    },
+    {
+      "code": "SS09",
+      "level": 1,
+      "sequence": 45,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_observed_object_interaction",
+      "plan": "Check whether the magenta actor can move the movable object with Right.",
+      "why": "The planned route leads to row 7, column 10 to approach the marked destination.",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS09",
+      "level": 1,
+      "sequence": 49,
+      "family": "sic_observed_actor_composition",
+      "strategy": "verify_visible_transport_destination",
+      "plan": "Check whether the landing matches the visible preview with Space.",
+      "why": "The visible preview marks row 7, column 9.",
+      "classification": "preview_position_only"
+    },
+    {
+      "code": "SS09",
+      "level": 1,
+      "sequence": 54,
+      "family": "sic_observed_actor_composition",
+      "strategy": "verify_visible_transport_destination",
+      "plan": "Check whether the landing matches the visible preview with Space.",
+      "why": "The visible preview marks row 7, column 9.",
+      "classification": "preview_position_only"
+    },
+    {
+      "code": "SS09",
+      "level": 1,
+      "sequence": 58,
+      "family": "sic_observed_actor_composition",
+      "strategy": "verify_visible_transport_destination",
+      "plan": "Check whether the landing matches the visible preview with Space.",
+      "why": "The visible preview marks row 7, column 8.",
+      "classification": "preview_position_only"
+    },
+    {
+      "code": "SS09",
+      "level": 1,
+      "sequence": 59,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_observed_object_interaction",
+      "plan": "Check whether the orange actor can move the movable object with Down.",
+      "why": "The planned route leads to row 8, column 8 to approach the marked destination.",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS09",
+      "level": 1,
+      "sequence": 62,
+      "family": "sic_observed_actor_composition",
+      "strategy": "verify_visible_transport_destination",
+      "plan": "Check whether the landing matches the visible preview with Space.",
+      "why": "The visible preview marks row 7, column 9.",
+      "classification": "preview_position_only"
+    },
+    {
+      "code": "SS09",
+      "level": 1,
+      "sequence": 66,
+      "family": "sic_observed_actor_composition",
+      "strategy": "verify_visible_transport_destination",
+      "plan": "Check whether the landing matches the visible preview with Space.",
+      "why": "The visible preview marks row 7, column 8.",
+      "classification": "preview_position_only"
+    },
+    {
+      "code": "SS09",
+      "level": 1,
+      "sequence": 70,
+      "family": "sic_observed_actor_composition",
+      "strategy": "verify_visible_transport_destination",
+      "plan": "Check whether the landing matches the visible preview with Space.",
+      "why": "The visible preview marks row 7, column 10.",
+      "classification": "preview_position_only"
+    },
+    {
+      "code": "SS09",
+      "level": 1,
+      "sequence": 71,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_observed_object_interaction",
+      "plan": "Select the orange actor with Click at pixel (25, 25).",
+      "why": "The planned route requires the orange actor at pixel (25, 25).",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS09",
+      "level": 1,
+      "sequence": 72,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_observed_object_interaction",
+      "plan": "Check whether the orange actor can move the movable object with Down.",
+      "why": "The planned route leads to row 9, column 8 to approach the marked destination.",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS09",
+      "level": 1,
+      "sequence": 75,
+      "family": "sic_observed_actor_composition",
+      "strategy": "verify_visible_transport_destination",
+      "plan": "Check whether the landing matches the visible preview with Space.",
+      "why": "The visible preview marks row 7, column 10.",
+      "classification": "preview_position_only"
+    },
+    {
+      "code": "SS09",
+      "level": 1,
+      "sequence": 80,
+      "family": "sic_observed_actor_composition",
+      "strategy": "verify_visible_transport_destination",
+      "plan": "Check whether the landing matches the visible preview with Space.",
+      "why": "The visible preview marks row 7, column 8.",
+      "classification": "preview_position_only"
+    },
+    {
+      "code": "SS09",
+      "level": 1,
+      "sequence": 83,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_observed_object_interaction",
+      "plan": "Select the magenta actor with Click at pixel (25, 22).",
+      "why": "The planned route requires the magenta actor at pixel (25, 22).",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS09",
+      "level": 1,
+      "sequence": 88,
+      "family": "sic_observed_actor_composition",
+      "strategy": "verify_visible_transport_destination",
+      "plan": "Check whether the landing matches the visible preview with Space.",
+      "why": "The visible preview marks row 7, column 8.",
+      "classification": "preview_position_only"
+    },
+    {
+      "code": "SS09",
+      "level": 1,
+      "sequence": 91,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_observed_object_interaction",
+      "plan": "Select the magenta actor with Click at pixel (25, 22).",
+      "why": "The planned route requires the magenta actor at pixel (25, 22).",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS09",
+      "level": 1,
+      "sequence": 96,
+      "family": "sic_observed_actor_composition",
+      "strategy": "verify_visible_transport_destination",
+      "plan": "Check whether the landing matches the visible preview with Space.",
+      "why": "The visible preview marks row 7, column 8.",
+      "classification": "preview_position_only"
+    },
+    {
+      "code": "SS09",
+      "level": 1,
+      "sequence": 99,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_observed_object_interaction",
+      "plan": "Select the magenta actor with Click at pixel (25, 22).",
+      "why": "The planned route requires the magenta actor at pixel (25, 22).",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS09",
+      "level": 1,
+      "sequence": 104,
+      "family": "sic_observed_actor_composition",
+      "strategy": "verify_visible_transport_destination",
+      "plan": "Check whether the landing matches the visible preview with Space.",
+      "why": "The visible preview marks row 7, column 8.",
+      "classification": "preview_position_only"
+    },
+    {
+      "code": "SS09",
+      "level": 1,
+      "sequence": 106,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_observed_object_interaction",
+      "plan": "Select the magenta actor with Click at pixel (25, 22).",
+      "why": "The planned route requires the magenta actor at pixel (25, 22).",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS09",
+      "level": 1,
+      "sequence": 111,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_observed_object_interaction",
+      "plan": "Check whether the magenta actor can move the movable object with Left.",
+      "why": "The planned route leads to row 9, column 6 to approach the marked destination.",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS09",
+      "level": 1,
+      "sequence": 118,
+      "family": "sic_observed_actor_composition",
+      "strategy": "verify_visible_transport_destination",
+      "plan": "Check whether the landing matches the visible preview with Space.",
+      "why": "The visible preview marks row 7, column 14.",
+      "classification": "preview_position_only"
+    },
+    {
+      "code": "SS09",
+      "level": 1,
+      "sequence": 128,
+      "family": "sic_observed_actor_composition",
+      "strategy": "verify_visible_transport_destination",
+      "plan": "Check whether the landing matches the visible preview with Space.",
+      "why": "The visible preview marks row 7, column 14.",
+      "classification": "preview_position_only"
+    },
+    {
+      "code": "SS09",
+      "level": 1,
+      "sequence": 129,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_complete_destination_arrangement",
+      "plan": "Reach the marked destination with Up.",
+      "why": "The planned route leads to row 6, column 14 to approach the marked destination.",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS09",
+      "level": 1,
+      "sequence": 130,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_complete_destination_arrangement",
+      "plan": "Reach the marked destination with Right.",
+      "why": "The planned route leads to row 6, column 15 to approach the marked destination.",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS09",
+      "level": 1,
+      "sequence": 131,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_complete_destination_arrangement",
+      "plan": "Reach the marked destination with Right.",
+      "why": "The planned route leads to row 6, column 16 to approach the marked destination.",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS09",
+      "level": 1,
+      "sequence": 132,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_complete_destination_arrangement",
+      "plan": "Reach the marked destination with Right.",
+      "why": "The planned route leads to row 6, column 17 to approach the marked destination.",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS09",
+      "level": 1,
+      "sequence": 133,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_complete_destination_arrangement",
+      "plan": "Reach the marked destination with Right.",
+      "why": "The planned route leads to row 6, column 18 to approach the marked destination.",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS09",
+      "level": 3,
+      "sequence": 213,
+      "family": "sic_observed_actor_composition",
+      "strategy": "compose_group_destination_after_access",
+      "plan": "Check whether the landing matches the visible preview with Space.",
+      "why": "The visible preview marks row 8, column 12.",
+      "classification": "preview_position_only"
+    },
+    {
+      "code": "SS09",
+      "level": 3,
+      "sequence": 215,
+      "family": "sic_observed_actor_composition",
+      "strategy": "compose_group_destination_after_access",
+      "plan": "Check whether the landing matches the visible preview with Space.",
+      "why": "The visible preview marks row 11, column 16.",
+      "classification": "preview_position_only"
+    },
+    {
+      "code": "SS09",
+      "level": 3,
+      "sequence": 217,
+      "family": "sic_observed_actor_composition",
+      "strategy": "compose_group_destination_after_access",
+      "plan": "Check whether the landing matches the visible preview with Space.",
+      "why": "The visible preview marks row 12, column 16.",
+      "classification": "preview_position_only"
+    },
+    {
+      "code": "SS09",
+      "level": 4,
+      "sequence": 219,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_response_when_movable_subjects_meet",
+      "plan": "Check whether the landing matches the visible preview with Space.",
+      "why": "The visible preview marks row 18, column 4.",
+      "classification": "preview_position_only"
+    },
+    {
+      "code": "SS09",
+      "level": 4,
+      "sequence": 251,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_observed_object_interaction",
+      "plan": "Select the orange actor with Click at pixel (37, 28).",
+      "why": "The planned route requires the orange actor at pixel (37, 28).",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS09",
+      "level": 4,
+      "sequence": 253,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_observed_object_interaction",
+      "plan": "Select the orange actor with Click at pixel (37, 28).",
+      "why": "The planned route requires the orange actor at pixel (37, 28).",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS09",
+      "level": 4,
+      "sequence": 255,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_observed_object_interaction",
+      "plan": "Select the orange actor with Click at pixel (37, 28).",
+      "why": "The planned route requires the orange actor at pixel (37, 28).",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS09",
+      "level": 4,
+      "sequence": 257,
+      "family": "sic_observed_actor_composition",
+      "strategy": "calibrate_actor_action",
+      "plan": "Test the command with Space.",
+      "why": "Space ranked first among the unmeasured commands.",
+      "classification": "input_order_without_source_certificate"
+    },
+    {
+      "code": "SS09",
+      "level": 4,
+      "sequence": 258,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_observed_object_interaction",
+      "plan": "Select the orange actor with Click at pixel (37, 28).",
+      "why": "The planned route requires the orange actor at pixel (37, 28).",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS09",
+      "level": 4,
+      "sequence": 306,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_observed_object_interaction",
+      "plan": "Select the orange actor with Click at pixel (31, 25).",
+      "why": "The planned route requires the orange actor at pixel (31, 25).",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS09",
+      "level": 4,
+      "sequence": 308,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_observed_object_interaction",
+      "plan": "Select the orange actor with Click at pixel (31, 25).",
+      "why": "The planned route requires the orange actor at pixel (31, 25).",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS09",
+      "level": 4,
+      "sequence": 310,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_observed_object_interaction",
+      "plan": "Select the orange actor with Click at pixel (31, 25).",
+      "why": "The planned route requires the orange actor at pixel (31, 25).",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS09",
+      "level": 4,
+      "sequence": 322,
+      "family": "sic_observed_actor_composition",
+      "strategy": "compose_group_destination_after_access",
+      "plan": "Check whether the landing matches the visible preview with Space.",
+      "why": "The visible preview marks row 7, column 4.",
+      "classification": "preview_position_only"
+    },
+    {
+      "code": "SS09",
+      "level": 4,
+      "sequence": 326,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_observed_object_interaction",
+      "plan": "Check whether the magenta actor can move the movable object with Up.",
+      "why": "The planned route leads to row 8, column 10 to approach the marked destination.",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS09",
+      "level": 4,
+      "sequence": 334,
+      "family": "sic_observed_actor_composition",
+      "strategy": "compose_group_destination_after_access",
+      "plan": "Check whether the landing matches the visible preview with Space.",
+      "why": "The visible preview marks row 7, column 4.",
+      "classification": "preview_position_only"
+    },
+    {
+      "code": "SS09",
+      "level": 5,
+      "sequence": 345,
+      "family": "sic_observed_actor_composition",
+      "strategy": "compose_group_destination_after_access",
+      "plan": "Check whether the landing matches the visible preview with Space.",
+      "why": "The visible preview marks row 7, column 13.",
+      "classification": "preview_position_only"
+    },
+    {
+      "code": "SS09",
+      "level": 5,
+      "sequence": 352,
+      "family": "sic_observed_actor_composition",
+      "strategy": "compose_group_destination_after_access",
+      "plan": "Check whether the landing matches the visible preview with Space.",
+      "why": "The visible preview marks row 15, column 17.",
+      "classification": "preview_position_only"
+    },
+    {
+      "code": "SS09",
+      "level": 5,
+      "sequence": 354,
+      "family": "sic_observed_actor_composition",
+      "strategy": "compose_group_destination_after_access",
+      "plan": "Check whether the landing matches the visible preview with Space.",
+      "why": "The visible preview marks row 15, column 16.",
+      "classification": "preview_position_only"
+    },
+    {
+      "code": "SS09",
+      "level": 6,
+      "sequence": 371,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_observed_object_interaction",
+      "plan": "Check whether the orange actor can move the movable object with Right.",
+      "why": "The planned route leads to row 10, column 12 to approach the marked destination.",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS09",
+      "level": 6,
+      "sequence": 373,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_observed_object_interaction",
+      "plan": "Check whether the orange actor can move the movable object with Left.",
+      "why": "The planned route leads to row 10, column 11 to approach the marked destination.",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS09",
+      "level": 6,
+      "sequence": 374,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_observed_object_interaction",
+      "plan": "Check whether the orange actor can move the movable object with Left.",
+      "why": "The planned route leads to row 10, column 10 to approach the marked destination.",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS09",
+      "level": 6,
+      "sequence": 375,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_observed_object_interaction",
+      "plan": "Check whether the orange actor can move the movable object with Left.",
+      "why": "The planned route leads to row 10, column 9 to approach the marked destination.",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS09",
+      "level": 6,
+      "sequence": 376,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_observed_object_interaction",
+      "plan": "Check whether the orange actor can move the movable object with Left.",
+      "why": "The planned route leads to row 10, column 8 to approach the marked destination.",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS09",
+      "level": 6,
+      "sequence": 377,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_observed_object_interaction",
+      "plan": "Check whether the orange actor can move the movable object with Down.",
+      "why": "The planned route leads to row 11, column 8 to approach the marked destination.",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS09",
+      "level": 6,
+      "sequence": 378,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_observed_object_interaction",
+      "plan": "Check whether the orange actor can move the movable object with Left.",
+      "why": "The planned route leads to row 11, column 7 to approach the marked destination.",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS09",
+      "level": 6,
+      "sequence": 380,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_observed_object_interaction",
+      "plan": "Check whether the orange actor can move the movable object with Down.",
+      "why": "The planned route leads to row 11, column 7 to approach the marked destination.",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS09",
+      "level": 6,
+      "sequence": 386,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_observed_object_interaction",
+      "plan": "Check whether the orange actor can move the movable object with Down.",
+      "why": "The planned route leads to row 13, column 7 to approach the marked destination.",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS09",
+      "level": 6,
+      "sequence": 387,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_observed_object_interaction",
+      "plan": "Check whether the orange actor can move the movable object with Down.",
+      "why": "The planned route leads to row 14, column 7 to approach the marked destination.",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS09",
+      "level": 6,
+      "sequence": 388,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_observed_object_interaction",
+      "plan": "Check whether the orange actor can move the movable object with Right.",
+      "why": "The planned route leads to row 14, column 8 to approach the marked destination.",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS09",
+      "level": 6,
+      "sequence": 390,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_observed_object_interaction",
+      "plan": "Check whether the orange actor can move the movable object with Up.",
+      "why": "The planned route leads to row 14, column 8 to approach the marked destination.",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS09",
+      "level": 6,
+      "sequence": 392,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_observed_object_interaction",
+      "plan": "Check whether the orange actor can move the movable object with Left.",
+      "why": "The planned route leads to row 14, column 7 to approach the marked destination.",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS09",
+      "level": 6,
+      "sequence": 393,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_observed_object_interaction",
+      "plan": "Check whether the orange actor can move the movable object with Up.",
+      "why": "The planned route leads to row 13, column 7 to approach the marked destination.",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS09",
+      "level": 6,
+      "sequence": 395,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_observed_object_interaction",
+      "plan": "Check whether the orange actor can move the movable object with Right.",
+      "why": "The planned route leads to row 13, column 7 to approach the marked destination.",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS09",
+      "level": 6,
+      "sequence": 398,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_observed_object_interaction",
+      "plan": "Check whether the magenta actor can move the movable object with Up.",
+      "why": "The planned route leads to row 15, column 3 to approach the marked destination.",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS09",
+      "level": 7,
+      "sequence": 478,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_observed_object_interaction",
+      "plan": "Check whether the orange actor can move the movable object with Right.",
+      "why": "The planned route leads to row 11, column 7 to approach the marked destination.",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS09",
+      "level": 7,
+      "sequence": 481,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_observed_object_interaction",
+      "plan": "Check whether the orange actor can move the movable object with Left.",
+      "why": "The planned route leads to row 11, column 7 to approach the marked destination.",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS09",
+      "level": 7,
+      "sequence": 482,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_observed_object_interaction",
+      "plan": "Check whether the orange actor can move the movable object with Down.",
+      "why": "The planned route leads to row 12, column 7 to approach the marked destination.",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS09",
+      "level": 7,
+      "sequence": 483,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_observed_object_interaction",
+      "plan": "Check whether the orange actor can move the movable object with Down.",
+      "why": "The planned route leads to row 13, column 7 to approach the marked destination.",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS09",
+      "level": 7,
+      "sequence": 484,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_observed_object_interaction",
+      "plan": "Check whether the orange actor can move the movable object with Left.",
+      "why": "The planned route leads to row 13, column 6 to approach the marked destination.",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS09",
+      "level": 7,
+      "sequence": 486,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_observed_object_interaction",
+      "plan": "Check whether the orange actor can move the movable object with Down.",
+      "why": "The planned route leads to row 13, column 6 to approach the marked destination.",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS09",
+      "level": 7,
+      "sequence": 489,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_observed_object_interaction",
+      "plan": "Select the magenta actor with Click at pixel (19, 46).",
+      "why": "The planned route requires the magenta actor at pixel (19, 46).",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS09",
+      "level": 7,
+      "sequence": 490,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_observed_object_interaction",
+      "plan": "Select the orange actor with Click at pixel (19, 43).",
+      "why": "The planned route requires the orange actor at pixel (19, 43).",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS09",
+      "level": 7,
+      "sequence": 491,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_observed_object_interaction",
+      "plan": "Select the magenta actor with Click at pixel (19, 46).",
+      "why": "The planned route requires the magenta actor at pixel (19, 46).",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS09",
+      "level": 7,
+      "sequence": 492,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_observed_object_interaction",
+      "plan": "Select the orange actor with Click at pixel (19, 43).",
+      "why": "The planned route requires the orange actor at pixel (19, 43).",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS09",
+      "level": 7,
+      "sequence": 493,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_observed_object_interaction",
+      "plan": "Select the magenta actor with Click at pixel (19, 46).",
+      "why": "The planned route requires the magenta actor at pixel (19, 46).",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS09",
+      "level": 7,
+      "sequence": 494,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_observed_object_interaction",
+      "plan": "Select the orange actor with Click at pixel (19, 43).",
+      "why": "The planned route requires the orange actor at pixel (19, 43).",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS09",
+      "level": 7,
+      "sequence": 502,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_observed_object_interaction",
+      "plan": "Check whether the orange actor can move the movable object with Left.",
+      "why": "The planned route leads to row 11, column 9 to approach the marked destination.",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS09",
+      "level": 7,
+      "sequence": 503,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_observed_object_interaction",
+      "plan": "Check whether the orange actor can move the movable object with Left.",
+      "why": "The planned route leads to row 11, column 8 to approach the marked destination.",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS09",
+      "level": 7,
+      "sequence": 504,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_observed_object_interaction",
+      "plan": "Check whether the orange actor can move the movable object with Left.",
+      "why": "The planned route leads to row 11, column 7 to approach the marked destination.",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS09",
+      "level": 7,
+      "sequence": 505,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_observed_object_interaction",
+      "plan": "Check whether the orange actor can move the movable object with Down.",
+      "why": "The planned route leads to row 12, column 7 to approach the marked destination.",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS09",
+      "level": 7,
+      "sequence": 506,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_observed_object_interaction",
+      "plan": "Check whether the orange actor can move the movable object with Down.",
+      "why": "The planned route leads to row 13, column 7 to approach the marked destination.",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS09",
+      "level": 7,
+      "sequence": 507,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_observed_object_interaction",
+      "plan": "Check whether the orange actor can move the movable object with Down.",
+      "why": "The planned route leads to row 14, column 7 to approach the marked destination.",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS09",
+      "level": 7,
+      "sequence": 508,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_observed_object_interaction",
+      "plan": "Check whether the orange actor can move the movable object with Down.",
+      "why": "The planned route leads to row 15, column 7 to approach the marked destination.",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS09",
+      "level": 7,
+      "sequence": 510,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_observed_object_interaction",
+      "plan": "Check whether the orange actor can move the movable object with Up.",
+      "why": "The planned route leads to row 14, column 6 to approach the marked destination.",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS09",
+      "level": 7,
+      "sequence": 511,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_observed_object_interaction",
+      "plan": "Check whether the orange actor can move the movable object with Up.",
+      "why": "The planned route leads to row 13, column 6 to approach the marked destination.",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS09",
+      "level": 7,
+      "sequence": 512,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_observed_object_interaction",
+      "plan": "Check whether the orange actor can move the movable object with Up.",
+      "why": "The planned route leads to row 12, column 6 to approach the marked destination.",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS09",
+      "level": 7,
+      "sequence": 513,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_observed_object_interaction",
+      "plan": "Check whether the orange actor can move the movable object with Up.",
+      "why": "The planned route leads to row 11, column 6 to approach the marked destination.",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS09",
+      "level": 7,
+      "sequence": 514,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_observed_object_interaction",
+      "plan": "Check whether the orange actor can move the movable object with Right.",
+      "why": "The planned route leads to row 11, column 7 to approach the marked destination.",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS09",
+      "level": 7,
+      "sequence": 515,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_observed_object_interaction",
+      "plan": "Check whether the orange actor can move the movable object with Right.",
+      "why": "The planned route leads to row 11, column 8 to approach the marked destination.",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS09",
+      "level": 7,
+      "sequence": 516,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_observed_object_interaction",
+      "plan": "Check whether the orange actor can move the movable object with Right.",
+      "why": "The planned route leads to row 11, column 9 to approach the marked destination.",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS09",
+      "level": 7,
+      "sequence": 518,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_observed_object_interaction",
+      "plan": "Check whether the orange actor can move the movable object with Right.",
+      "why": "The planned route leads to row 11, column 9 to approach the marked destination.",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS09",
+      "level": 7,
+      "sequence": 520,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_observed_object_interaction",
+      "plan": "Check whether the orange actor can move the movable object with Left.",
+      "why": "The planned route leads to row 11, column 8 to approach the marked destination.",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS09",
+      "level": 7,
+      "sequence": 521,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_observed_object_interaction",
+      "plan": "Check whether the orange actor can move the movable object with Left.",
+      "why": "The planned route leads to row 11, column 7 to approach the marked destination.",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS09",
+      "level": 7,
+      "sequence": 522,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_observed_object_interaction",
+      "plan": "Check whether the orange actor can move the movable object with Down.",
+      "why": "The planned route leads to row 12, column 7 to approach the marked destination.",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS09",
+      "level": 7,
+      "sequence": 523,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_observed_object_interaction",
+      "plan": "Check whether the orange actor can move the movable object with Down.",
+      "why": "The planned route leads to row 13, column 7 to approach the marked destination.",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS09",
+      "level": 7,
+      "sequence": 524,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_observed_object_interaction",
+      "plan": "Check whether the orange actor can move the movable object with Down.",
+      "why": "The planned route leads to row 14, column 7 to approach the marked destination.",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS09",
+      "level": 7,
+      "sequence": 525,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_observed_object_interaction",
+      "plan": "Check whether the orange actor can move the movable object with Down.",
+      "why": "The planned route leads to row 15, column 7 to approach the marked destination.",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS09",
+      "level": 7,
+      "sequence": 526,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_observed_object_interaction",
+      "plan": "Check whether the orange actor can move the movable object with Left.",
+      "why": "The planned route leads to row 15, column 6 to approach the marked destination.",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS09",
+      "level": 7,
+      "sequence": 528,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_observed_object_interaction",
+      "plan": "Select the magenta actor with Click at pixel (16, 46).",
+      "why": "The planned route requires the magenta actor at pixel (16, 46).",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS09",
+      "level": 7,
+      "sequence": 529,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_observed_object_interaction",
+      "plan": "Check whether the magenta actor can move the movable object with Up.",
+      "why": "The planned route leads to row 14, column 5 to approach the marked destination.",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS09",
+      "level": 7,
+      "sequence": 530,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_observed_object_interaction",
+      "plan": "Check whether the magenta actor can move the movable object with Up.",
+      "why": "The planned route leads to row 13, column 5 to approach the marked destination.",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS09",
+      "level": 7,
+      "sequence": 531,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_observed_object_interaction",
+      "plan": "Check whether the magenta actor can move the movable object with Up.",
+      "why": "The planned route leads to row 12, column 5 to approach the marked destination.",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS09",
+      "level": 7,
+      "sequence": 532,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_observed_object_interaction",
+      "plan": "Check whether the magenta actor can move the movable object with Up.",
+      "why": "The planned route leads to row 11, column 5 to approach the marked destination.",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS09",
+      "level": 7,
+      "sequence": 533,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_observed_object_interaction",
+      "plan": "Check whether the magenta actor can move the movable object with Left.",
+      "why": "The planned route leads to row 11, column 4 to approach the marked destination.",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS09",
+      "level": 7,
+      "sequence": 534,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_observed_object_interaction",
+      "plan": "Check whether the magenta actor can move the movable object with Left.",
+      "why": "The planned route leads to row 11, column 3 to approach the marked destination.",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS09",
+      "level": 7,
+      "sequence": 535,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_observed_object_interaction",
+      "plan": "Check whether the magenta actor can move the movable object with Right.",
+      "why": "The planned route leads to row 11, column 4 to approach the marked destination.",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS09",
+      "level": 7,
+      "sequence": 536,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_observed_object_interaction",
+      "plan": "Check whether the magenta actor can move the movable object with Left.",
+      "why": "The planned route leads to row 11, column 3 to approach the marked destination.",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS09",
+      "level": 7,
+      "sequence": 537,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_observed_object_interaction",
+      "plan": "Check whether the magenta actor can move the movable object with Right.",
+      "why": "The planned route leads to row 11, column 4 to approach the marked destination.",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS09",
+      "level": 7,
+      "sequence": 538,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_observed_object_interaction",
+      "plan": "Check whether the magenta actor can move the movable object with Left.",
+      "why": "The planned route leads to row 11, column 3 to approach the marked destination.",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS09",
+      "level": 7,
+      "sequence": 539,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_observed_object_interaction",
+      "plan": "Check whether the magenta actor can move the movable object with Right.",
+      "why": "The planned route leads to row 11, column 4 to approach the marked destination.",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS09",
+      "level": 7,
+      "sequence": 540,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_observed_object_interaction",
+      "plan": "Check whether the magenta actor can move the movable object with Left.",
+      "why": "The planned route leads to row 11, column 3 to approach the marked destination.",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS09",
+      "level": 7,
+      "sequence": 541,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_observed_object_interaction",
+      "plan": "Select the orange actor with Click at pixel (16, 34).",
+      "why": "The planned route requires the orange actor at pixel (16, 34).",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS09",
+      "level": 7,
+      "sequence": 543,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_observed_object_interaction",
+      "plan": "Select the orange actor with Click at pixel (16, 34).",
+      "why": "The planned route requires the orange actor at pixel (16, 34).",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS09",
+      "level": 7,
+      "sequence": 545,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_observed_object_interaction",
+      "plan": "Select the orange actor with Click at pixel (16, 34).",
+      "why": "The planned route requires the orange actor at pixel (16, 34).",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS09",
+      "level": 7,
+      "sequence": 547,
+      "family": "sic_observed_actor_composition",
+      "strategy": "calibrate_actor_action",
+      "plan": "Test the command with Space.",
+      "why": "Space ranked first among the unmeasured commands.",
+      "classification": "input_order_without_source_certificate"
+    },
+    {
+      "code": "SS09",
+      "level": 7,
+      "sequence": 553,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_observed_object_interaction",
+      "plan": "Select the orange actor with Click at pixel (31, 34).",
+      "why": "The planned route requires the orange actor at pixel (31, 34).",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS09",
+      "level": 7,
+      "sequence": 554,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_observed_object_interaction",
+      "plan": "Check whether the orange actor can move the movable object with Left.",
+      "why": "The planned route leads to row 11, column 9 to approach the marked destination.",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS09",
+      "level": 8,
+      "sequence": 621,
+      "family": "sic_observed_actor_composition",
+      "strategy": "compose_group_destination_after_access",
+      "plan": "Check whether the landing matches the visible preview with Space.",
+      "why": "The visible preview marks row 8, column 5.",
+      "classification": "preview_position_only"
+    },
+    {
+      "code": "SS09",
+      "level": 8,
+      "sequence": 636,
+      "family": "sic_observed_actor_composition",
+      "strategy": "compose_group_destination_after_access",
+      "plan": "Check whether the landing matches the visible preview with Space.",
+      "why": "The visible preview marks row 8, column 12.",
+      "classification": "preview_position_only"
+    },
+    {
+      "code": "SS09",
+      "level": 8,
+      "sequence": 644,
+      "family": "sic_observed_actor_composition",
+      "strategy": "compose_group_destination_after_access",
+      "plan": "Check whether the landing matches the visible preview with Space.",
+      "why": "The visible preview marks row 5, column 10.",
+      "classification": "preview_position_only"
+    },
+    {
+      "code": "SS09",
+      "level": 8,
+      "sequence": 665,
+      "family": "sic_observed_actor_composition",
+      "strategy": "compose_group_destination_after_access",
+      "plan": "Check whether the landing matches the visible preview with Space.",
+      "why": "The visible preview marks row 8, column 5.",
+      "classification": "preview_position_only"
+    },
+    {
+      "code": "SS09",
+      "level": 8,
+      "sequence": 680,
+      "family": "sic_observed_actor_composition",
+      "strategy": "compose_group_destination_after_access",
+      "plan": "Check whether the landing matches the visible preview with Space.",
+      "why": "The visible preview marks row 8, column 12.",
+      "classification": "preview_position_only"
+    },
+    {
+      "code": "SS09",
+      "level": 8,
+      "sequence": 688,
+      "family": "sic_observed_actor_composition",
+      "strategy": "compose_group_destination_after_access",
+      "plan": "Check whether the landing matches the visible preview with Space.",
+      "why": "The visible preview marks row 5, column 10.",
+      "classification": "preview_position_only"
+    },
+    {
+      "code": "SS09",
+      "level": 8,
+      "sequence": 707,
+      "family": "sic_observed_actor_composition",
+      "strategy": "compose_group_destination_after_access",
+      "plan": "Check whether the landing matches the visible preview with Space.",
+      "why": "The visible preview marks row 5, column 18.",
+      "classification": "preview_position_only"
+    },
+    {
+      "code": "SS09",
+      "level": 8,
+      "sequence": 723,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_observed_object_interaction",
+      "plan": "Check whether the magenta actor can move the movable object with Left.",
+      "why": "The planned route leads to row 11, column 11 to approach the marked destination.",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS09",
+      "level": 8,
+      "sequence": 725,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_observed_object_interaction",
+      "plan": "Check whether the magenta actor can move the movable object with Left.",
+      "why": "The planned route leads to row 11, column 11 to approach the marked destination.",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS09",
+      "level": 8,
+      "sequence": 727,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_observed_object_interaction",
+      "plan": "Check whether the magenta actor can move the movable object with Left.",
+      "why": "The planned route leads to row 11, column 11 to approach the marked destination.",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS09",
+      "level": 8,
+      "sequence": 729,
+      "family": "sic_observed_actor_composition",
+      "strategy": "calibrate_actor_action",
+      "plan": "Test the command with Space.",
+      "why": "Space ranked first among the unmeasured commands.",
+      "classification": "input_order_without_source_certificate"
+    },
+    {
+      "code": "SS09",
+      "level": 8,
+      "sequence": 730,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_observed_object_interaction",
+      "plan": "Check whether the magenta actor can move the movable object with Right.",
+      "why": "The planned route leads to row 5, column 19 to approach the marked destination.",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS09",
+      "level": 8,
+      "sequence": 732,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_observed_object_interaction",
+      "plan": "Check whether the magenta actor can move the movable object with Right.",
+      "why": "The planned route leads to row 5, column 19 to approach the marked destination.",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS09",
+      "level": 8,
+      "sequence": 734,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_observed_object_interaction",
+      "plan": "Check whether the magenta actor can move the movable object with Right.",
+      "why": "The planned route leads to row 5, column 19 to approach the marked destination.",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS09",
+      "level": 8,
+      "sequence": 736,
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_observed_object_interaction",
+      "plan": "Check whether the magenta actor can move the movable object with Right.",
+      "why": "The planned route leads to row 5, column 19 to approach the marked destination.",
+      "classification": "plan_restatement"
+    },
+    {
+      "code": "SS09",
+      "level": 8,
+      "sequence": 739,
+      "family": "sic_observed_actor_composition",
+      "strategy": "verify_visible_transport_destination",
+      "plan": "Check whether the landing matches the visible preview with Space.",
+      "why": "The visible preview marks row 5, column 18.",
+      "classification": "preview_position_only"
+    }
+  ]
+}

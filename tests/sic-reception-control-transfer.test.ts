@@ -10,6 +10,8 @@ import { standalonePlanningGroups } from '../src/sic/standalone-families.ts';
 import { NativeV6Runtime } from '../src/logos-engine/v6-native-runtime.ts';
 import { measureReceptionService, receptionServiceCarriers } from '../src/logos-engine/v6-reception-service-observation.ts';
 import { createSicReceptionAccess } from '../src/sic/reception-access.ts';
+import { captureChoiceRationale } from '../src/sic/choice-rationale.ts';
+import { resolutionSentence } from '../src/sic/resolution-language-en.ts';
 import { V6AgentService } from '../src/runtime/v6-agent-service.ts';
 import { toV6PublicObservation, type V6Ticket } from '../src/runtime/v6-agent-protocol.ts';
 import type { GameObservation } from '../src/runtime/browser-games.ts';
@@ -81,6 +83,13 @@ async function acquiredReception(variant = false, uncertain?: 'ambiguous' | 'mis
   const proposeInGroup = family.proposeInGroup!.bind(family);
   family.proposeInGroup = async (group, observation, ...rest) => {
     const proposal = await proposeInGroup(group, observation, ...rest);
+    for (const [stepIndex, step] of (proposal?.steps ?? []).entries()) {
+      const captured = captureChoiceRationale((step as any).resolutionExplanation?.choice, {
+        observationRef: observation.observation_ref, level: observation.level_epoch, sequence: 0, stepIndex,
+      });
+      assert.ok(captured, 'Every actual reception offer preserves its reason before the return');
+      assert.ok(resolutionSentence(captured.clause, [], captured));
+    }
     calls.push({ group, completed: observation.levels_completed, proposed: proposal !== null });
     return proposal;
   };
