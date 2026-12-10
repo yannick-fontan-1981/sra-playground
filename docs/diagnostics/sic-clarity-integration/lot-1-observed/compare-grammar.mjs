@@ -7,40 +7,45 @@ import { createHash } from 'node:crypto';
 import { registerHooks } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { action, noun, site } from '../../../../src/sic/reasoning-english.ts';
-import { resolutionSentence } from '../../../../src/sic/resolution-language-en.ts';
 
 const root = fileURLToPath(new URL('../../../../',import.meta.url));
 const git = (...args)=>execFileSync('git',args,{cwd:root,encoding:'utf8'}).trimEnd();
-const base='8ba33093ab9a5df17b87dfc1e78ff1cf37d76a65';
+const read=path=>readFileSync(new URL('../../sic-clarity-lot-1/'+path,import.meta.url));
+const {grammarSource:original,grammarBase:base}=JSON.parse(read('retained-evidence.json'));
+for (const ref of [original,base]) assert.match(ref,/^[a-f0-9]{40}$/);
 const grammar='src/sic/reasoning-english.ts';
-const source=git('rev-parse','HEAD:'+grammar), destination=git('rev-parse',base+':'+grammar);
+const source=git('rev-parse',original+':'+grammar), destination=git('rev-parse',base+':'+grammar);
 assert.equal(source,'7a1e737e05ef60f88c4d56e7d05a99256c8df53e');
 assert.equal(destination,'af90d476cff6666b8bff6f1338cbbafe87acfa25');
-for (const path of [grammar,'src/sic/contact-discoveries.ts','src/sic/public-command-label.ts']) {
-  assert.equal(git('hash-object',path),git('rev-parse','HEAD:'+path));
-  if (path!==grammar) assert.equal(git('hash-object',path),git('rev-parse',base+':'+path));
+// Only the renderer may differ. Keep the shared dependencies and the probe builders pinned.
+assert.equal(git('hash-object',grammar),destination);
+for (const path of ['src/sic/contact-discoveries.ts','src/sic/public-command-label.ts',
+                    'src/sic/resolution-language-en.ts','src/sic/choice-rationale.ts']) {
+  const shared=git('hash-object',path);
+  for (const ref of [original,base]) assert.equal(shared,git('rev-parse',ref+':'+path));
 }
-const url=new URL('../../../../'+grammar+'?reference='+base,import.meta.url).href;
-const moduleText=git('show',base+':'+grammar);
-const language=new URL('../../../../src/sic/resolution-language-en.ts?reference='+base,import.meta.url).href;
-for(const path of ['src/sic/resolution-language-en.ts','src/sic/choice-rationale.ts']) {
-  assert.equal(git('hash-object',path),git('rev-parse',base+':'+path));
+
+async function renderer(ref) {
+  const url=new URL('../../../../'+grammar+'?reference='+ref,import.meta.url).href;
+  const moduleText=git('show',ref+':'+grammar);
+  const language=new URL('../../../../src/sic/resolution-language-en.ts?reference='+ref,import.meta.url).href;
+  const hook=registerHooks({resolve(specifier,context,next) {
+    if(context.parentURL===language && specifier==='./reasoning-english.ts') return {url,shortCircuit:true};
+    return next(specifier,context);
+  },load(href,context,next) {
+    if (href!==url) return next(href,context);
+    return {format:'module-typescript',shortCircuit:true,source:moduleText};
+  }});
+  try { return (await import(language)).resolutionSentence; }
+  finally { hook.deregister(); }
 }
-const hook=registerHooks({resolve(specifier,context,next) {
-  if(context.parentURL===language && specifier==='./reasoning-english.ts') return {url,shortCircuit:true};
-  return next(specifier,context);
-},load(href,context,next) {
-  if (href!==url) return next(href,context);
-  return {format:'module-typescript',shortCircuit:true,source:moduleText};
-}});
-const {resolutionSentence:integrated}=await import(language);
+const resolutionSentence=await renderer(original);
+const integrated=await renderer(base);
 assert.notEqual(integrated,resolutionSentence);
-hook.deregister();
 // Control outside the catalogues. This word triggers the known article difference.
 const probe=action('show',{subject:noun('mark',{location:site(1,1)}),object:noun('arrangement',{article:'a',modifier:'unique'})});
 assert.match(resolutionSentence(probe),/an unique arrangement/);
 assert.match(integrated(probe),/a unique arrangement/);
-const read=path=>readFileSync(new URL('../../sic-clarity-lot-1/'+path,import.meta.url));
 const sha=data=>createHash('sha256').update(data).digest('hex');
 const games=[];
 const ledger=JSON.parse(read('bilan-21.json'));

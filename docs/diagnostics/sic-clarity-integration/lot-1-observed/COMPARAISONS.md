@@ -45,7 +45,7 @@ Le Check déjà admis porte les positions prévues. L’image 12 qui les montre 
 
 ## Rendu de la grammaire commune
 
-Le [test comparatif](compare-grammar.mjs) charge la grammaire de `8ba33093` sans modifier le checkout. Le [relevé par jeu](grammar-8ba33093.json) porte sur les clauses archivées de 07 et 08. Le test reproduit la suppression des phrases répétées dans les retours lors de la capture et vérifie chaque fois le rendu original avant de comparer le rendu commun. Son témoin indépendant vérifie la différence d’article devant « unique ». Il exige que le commit de référence soit disponible dans Git.
+Le [test comparatif](compare-grammar.mjs) charge séparément les grammaires du lot avant synchronisation (`7ee8e127`) et de la branche commune (`8ba33093`). Le [relevé par jeu](grammar-8ba33093.json) porte sur les clauses archivées de 07 et 08. Le test reproduit la suppression des phrases répétées dans les retours lors de la capture et vérifie chaque fois le rendu original avant de comparer le rendu commun. Son témoin indépendant vérifie la différence d’article devant « unique ». Les deux commits du [reçu](../../sic-clarity-lot-1/retained-evidence.json) doivent être disponibles dans Git. Le contrôle vérifie que leurs dépendances communes sont identiques à celles du répertoire de travail.
 
 ```sh
 P=docs/diagnostics/sic-clarity-integration/lot-1-observed
