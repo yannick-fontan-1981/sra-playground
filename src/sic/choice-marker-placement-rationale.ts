@@ -14,6 +14,8 @@ const locatedPiece = (at: NativePoint, ink?: number) => noun('piece', { modifier
 export interface MarkerPlacementDisplay {
   readonly highlightInk: number;
   readonly pieceInk: number | null;
+  /** Other tracked bodies on this leg, not a promise about the rest of the route. */
+  readonly otherProjections?: readonly { readonly before: NativePoint; readonly projected: NativePoint }[];
   readonly unobservedSupportPixels?: number;
   readonly acquisitionOffsets?: readonly NativePoint[];
   readonly backgroundInk?: number;
@@ -85,6 +87,7 @@ export function markerPlacementChoice(f: MarkerChoiceFacts, d: MarkerPlacementDi
         // This is the geometry of the chosen route, never a claim that BFS
         // ranked the moves by distance. Detours need not reduce the gap.
         const pose = f.placement.pose;
+        const others = d.otherProjections;
         const gap = (at: NativePoint) => Math.abs(at[0] - pose[0]) + Math.abs(at[1] - pose[1]);
         const beforeGap = gap(f.from), afterGap = gap(f.next);
         if (afterGap === 0 && beforeGap > 0) why.push(action('reach', {
@@ -92,6 +95,11 @@ export function markerPlacementChoice(f: MarkerChoiceFacts, d: MarkerPlacementDi
         else if (afterGap < beforeGap) why.push(action('reduce', { subject: button,
           object: noun('distance', { of: piece }), destination: { preposition: 'to', term: target } }));
         else why.push(action('prepare', { subject: noun('move', { modifier: 'projected' }), object: target }));
+        if (others?.length && others.every(({ before, projected }) =>
+          before[0] === projected[0] && before[1] === projected[1])) {
+          why.push(action('stay', { subject: noun('piece', { modifier: 'other', plural: true }),
+            manner: 'in place', tense: 'can' }));
+        }
       } else why.push(action('prepare', { subject: noun('move', { modifier: 'projected' }), object: target }));
     }
     if (f.contact) why.push(action('change', { subject: noun('contact', { modifier: 'projected', location: pixel(center(f.contact.box)) }),

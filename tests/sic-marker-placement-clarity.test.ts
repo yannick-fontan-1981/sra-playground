@@ -304,6 +304,14 @@ test('material routes describe actual progress, arrival and a detour without inv
     markerPlacementChoice({ ...f, from, next }, { highlightInk: 0, pieceInk: 12 }, sample.evidence).clause, palette);
   const closer = describe([33, 21], [33, 24]);
   assert.match(closer, /Down reduces the distance/);
+  const companion = (x: number) => renderSentence(markerPlacementChoice(
+    { ...f, from: [33, 21], next: [33, 24] },
+    { highlightInk: 0, pieceInk: 12, otherProjections: [
+      { before: [8, 9], projected: [8, 9] }, { before: [22, 12], projected: [x, 12] },
+    ] }, sample.evidence).clause, palette);
+  assert.match(companion(22), /The other pieces can stay in place\./);
+  assert.doesNotMatch(companion(25), /other pieces can stay/);
+  assert.doesNotMatch(closer, /other pieces can stay/);
   assert.match(closer, /shortest route within the model/);
   assert.doesNotMatch(closer, /ranks first|order of measurement/);
   assert.match(describe([15, 27], [15, 30]), /should reach the assigned placement/);

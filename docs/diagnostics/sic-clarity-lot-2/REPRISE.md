@@ -20,9 +20,15 @@ Les 22 jeux ont un reçu depuis L1 et une revue sur source identifiée : 143 niv
 
 [Run 48503388745](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48503388745), job 149003055093, [rapport](series12-65c45cd3-report.json), ZIP 16381079353, empreinte vérifiée `sha256:7747445886a365b42ceee4d80f22dde23ed165dadfd387706745c446afee9371`. Typage et **292 tests réussis**. SK48 8/348, SNAR 6/163 et RE86 8/561 : 22 niveaux, 1 072 actions, tous les préfixes et traces F identiques, aucune raison absente ni preuve future, étrangère ou introuvable. A33 de RE86 cite désormais la cible occupée de Left au pixel (37, 28). Le delta RE86 porte sur 42 Why, 3 ajouts de faits, aucune modification des autres textes ou des plateaux. Les notes précédentes restent attachées à leurs sources.
 
+## Série 13 — préserver le détail utile dans Why
+
+Parent `51dd4453a617359fafe53a20e13a4261f1583838`. La comparaison des 42 Why de RE86 sur 65c45cd3 montre 3 exclusions motivées, 34 rapprochements et 5 arrivées. À A155, « prepares » devient « Down reduces the distance… » ; faits [33,21]→[33,24] pour [15,30], écart 27→24. Mais seul Check conserve que les autres pièces restent fixes. Les 39 Why de déplacement restent donc en réserve sur cette source. A33, A79 et A82 citent maintenant le point effectivement écarté et son occupation. La présence mécanique est de 72/72 ; aucune nouvelle note à cette étape.
+
+Le correctif propre enregistre pour chaque autre pièce ses positions avant et projetée sur ce geste. La phrase « The other pieces can stay in place. » requiert au moins une paire et l’égalité sur les deux axes pour toutes. Le test négatif déplace une seule des deux autres pièces et vérifie aussi l’absence de données. Le plan, Check et Observed ne changent pas.
+
 ## Prochaine action exacte
 
-Terminer le contrôle champ par champ du ZIP de 65c45cd3 contre les trois dossiers précédents. Commencer par SK48 A12→13 et A261→262, SNAR A8/A10/A123/A140, RE86 A33/A155/A163/A201. Actualiser les lignes correspondantes dans review-index.json, les liens du guide et les scores du seul périmètre relu. Aucun autre rejeu prévu.
+Relever le run de la série 13 sur le dernier SHA de replay-request.json. Vérifier **RE86 uniquement**, depuis L1, les 8 préfixes F et les 561 actions. Comparer les 39 Why avec la source 65c45cd3 et l’hérité ; garder les détours de dimensions en orange s’ils n’ont pas de sous-but prouvé. Terminer en parallèle les revues SK48 et SNAR sur 65c45cd3. Puis actualiser guide, index et bilan.
 
 ## Contrôles et remise commune
 

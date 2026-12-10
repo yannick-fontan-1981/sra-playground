@@ -465,6 +465,12 @@ export function createSicVerifyMarkerPlacement(): NativeFamily<Proposal> {
       const focusColor = colorName(model.focus_color, observation.palette ?? []);
       return { status: 'proposed', kind: verifyMarkerPlacementId, actions,
         steps: steps.map((leg, index) => {
+          const before = leg.poses, projected = leg.expected_after;
+          const otherProjections = active !== null && leg.mode === 'move' && placement && !colorSource
+            && !leg.materialContact && choiceComparisons[index]?.routeCommands !== undefined
+            && before && projected && before.length === projected.length && before.length === measured.bodies.length
+            ? before.flatMap((point, i) => i === active ? [] : [{ before: point, projected: projected[i]! }])
+            : undefined;
           const explanation = { ...explainMarkerStep(leg, active, placement, colorSource, measured.selector === leg.action.action_ref, focusColor, evidence),
             boardFocus: markerBoardFocus(rows),
             choice: markerPlacementChoice({ mode: leg.mode, command: leg.action.action_ref, active, cursor: leg.cursor,
@@ -477,6 +483,7 @@ export function createSicVerifyMarkerPlacement(): NativeFamily<Proposal> {
               ...choiceComparisons[index] }, { highlightInk: model.focus_color,
               pieceInk: active === null ? null : measured.bodies[active]!.color,
               ...(leg.unobserved_support_pixels === undefined ? {} : { unobservedSupportPixels: leg.unobserved_support_pixels }),
+              ...(otherProjections?.length ? { otherProjections } : {}),
               ...(leg.excludedProbes?.length ? { excludedProbes: leg.excludedProbes } : {}),
               ...(leg.acquisition_focus_projection ? { backgroundInk: model.background,
                 acquisitionOffsets: measured.samples.map(sample => constellationMinus(sample.focus, measured.samples[0]!.focus)) } : {}) }, evidence) };

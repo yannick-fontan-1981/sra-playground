@@ -1,11 +1,9 @@
 {
   "schema": "sic.clarity-lot-2-request.v1",
-  "series": "series-12-contact-motion-and-placement-evidence",
+  "series": "series-13-retain-each-other-piece-projection",
   "baseSha": "966661d1a2537918c5bb9be20f980efafdabd2ef",
   "baselineSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
   "games": [
-    "SK48",
-    "SNAR",
     "RE86"
   ],
   "requestedFromLevel": 1,
@@ -13,20 +11,10 @@
   "revision": 1,
   "previousRuns": [
     {
-      "game": "SK48",
-      "sourceSha": "a7382ae96a4e05159326c5b18dd4a37d1b59ea7c",
-      "runId": 48487009279
-    },
-    {
-      "game": "SNAR",
-      "sourceSha": "613e24d6e7282022f69b0029a8352297a895907f",
-      "runId": 48497681757
-    },
-    {
       "game": "RE86",
-      "sourceSha": "3c2eb27fe0d14d11e3a36ac82033c3293d8f9257",
-      "runId": 48493618837
+      "sourceSha": "65c45cd3bc8b6a6478d74b39f79c4425c78a0988",
+      "runId": 48503388745
     }
   ],
-  "notes": "Check recorded support, guide and contact facts, witnessed patrol movement versus unselected crossing, and marker probe exclusion and route progress. Compare with the three reviewed sources and all F prefixes; preserve native budgets. No shared producer, admission registry or viewer changes."
+  "notes": "Why must keep the useful inherited statement about the other pieces independently of Check. Capture the actual paired pre-command projections for each other piece and require all positions to agree before saying they can stay. One targeted L1 replay of eight levels; same F budgets, all prefixes. No shared renderer or registry change."
 }
