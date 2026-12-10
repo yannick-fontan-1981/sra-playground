@@ -2,8 +2,8 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
-import { choiceReasonClause } from '../../../../../src/sic/choice-rationale.ts';
-import { continuityReason } from '../../../../../src/sic/clarity-continuity.ts';
+import { choiceReasonClause } from '../../../../src/sic/choice-rationale.ts';
+import { continuityReason } from '../../../../src/sic/clarity-continuity.ts';
 
 test('Retain reviewed input comparisons, but do not freeze their whole family', () => {
   const viewer = JSON.parse(gunzipSync(readFileSync('public/sic-g-review/spor.json.gz')));
