@@ -1888,6 +1888,133 @@
       ],
       "verification": "glob-cadbd207-comparison.json",
       "startEvidence": "glob-cadbd207-starts.json"
+    },
+    {
+      "sourceSha": "ba07891a201a5c5b8c0a4275b2506f11b30594fc",
+      "runId": 48601933829,
+      "jobId": 149350654691,
+      "artifactId": 16430843260,
+      "archiveSha256": "64928cb7591f3e40de1a381abeaa569016e47c2bf57bd79ef4ff6e4c21dafedf",
+      "tests": {
+        "tests": 39,
+        "pass": 39,
+        "fail": 0
+      },
+      "typecheck": true,
+      "comparisons": [
+        {
+          "code": "GLOB",
+          "sourceSha": "ba07891a201a5c5b8c0a4275b2506f11b30594fc",
+          "referenceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+          "checks": {
+            "source": true,
+            "cleanSource": true,
+            "fromL1": true,
+            "completed": true,
+            "actions": true,
+            "publicEffects": true,
+            "levelPrefixes": true,
+            "budgets": true,
+            "auditComplete": true
+          },
+          "levels": 6,
+          "actions": 79,
+          "levelActions": [
+            4,
+            2,
+            4,
+            2,
+            19,
+            48
+          ],
+          "missingWhy": 0,
+          "invalidChoice": 0,
+          "futureEvidence": 0,
+          "foreignEvidence": 0,
+          "untraceableEvidence": 0,
+          "sourceTreeFingerprint": "26d45d452cf5adfbe809b77bc30a7870de112b0bc37847bc883bd409b36792a4",
+          "trace": "6fb3f6be470fc772e2ab9adb751ef63530045c3a49b67df2889a7b82ef2ae382",
+          "verified": true
+        }
+      ],
+      "verification": "glob-ba07891a-comparison.json",
+      "startEvidence": "glob-ba07891a-starts.json",
+      "controlEvidence": "glob-ba07891a-controls.json",
+      "localSupplement": "111 targeted checks. REGN completed locally. CATR and DC22 interrupted at L5, then completed in CI on 05dd2061."
+    },
+    {
+      "sourceSha": "05dd20616edcbfe01aa7544df89a5c10cb199839",
+      "runId": 48604384614,
+      "artifactId": 16433289562,
+      "archiveSha256": "f869ea1f5499f3cad0cbf54053103416f11ac099ab275fecf4e95e6873a46d13",
+      "jobId": 149359102979,
+      "tests": {
+        "tests": 117,
+        "pass": 117,
+        "fail": 0
+      },
+      "typecheck": true,
+      "comparisons": [
+        {
+          "code": "GLOB",
+          "sourceSha": "05dd20616edcbfe01aa7544df89a5c10cb199839",
+          "referenceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+          "checks": {
+            "source": true,
+            "cleanSource": true,
+            "fromL1": true,
+            "completed": true,
+            "actions": true,
+            "publicEffects": true,
+            "levelPrefixes": true,
+            "budgets": true,
+            "auditComplete": true
+          },
+          "levels": 6,
+          "actions": 79,
+          "levelActions": [
+            4,
+            2,
+            4,
+            2,
+            19,
+            48
+          ],
+          "missingWhy": 0,
+          "invalidChoice": 0,
+          "futureEvidence": 0,
+          "foreignEvidence": 0,
+          "untraceableEvidence": 0,
+          "sourceTreeFingerprint": "fb73d94af9c3c9c97706878d99086a032f3ac22905459bc56978b797a7293276",
+          "trace": "6fb3f6be470fc772e2ab9adb751ef63530045c3a49b67df2889a7b82ef2ae382",
+          "verified": true,
+          "referenceMissingWhy": 2,
+          "effectsAndLevelDigest": "d206f73189cf9d6f0570085de1cc47ff3f87ffbb9a0798000a94f9e971b81973",
+          "scoredMs": [
+            2497,
+            698,
+            1642,
+            656,
+            7065,
+            19809
+          ]
+        }
+      ],
+      "verification": "glob-05dd2061-comparison.json",
+      "startEvidence": "glob-05dd2061-starts.json",
+      "controlEvidence": "glob-05dd2061-controls.json",
+      "sharedConsumers": {
+        "artifactId": 16432474641,
+        "archiveSha256": "3cf6e5d684e889cc67edc56fe905829429e8bafb1c729ee0fa1ef8c3486c71ca",
+        "results": "shared-05dd2061.json"
+      },
+      "archiveProof": {
+        "runId": 48607527373,
+        "jobId": 149370501353,
+        "artifactId": 16435591091,
+        "sourceSha": "f7a7d3853a6dec7d80dedf8994b46987584aa5c4",
+        "replay": false
+      }
     }
   ],
   "typeFailuresBeforeReplay": [

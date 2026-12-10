@@ -2,7 +2,9 @@
 
 ## Compléments postérieurs au gel commun
 
-Le [delta ba07891a](glob-ba07891a-review.md) s’applique à la revue intégrale cadbd207 ci-dessous. 68 Why, 70 Check et 55 Observed actifs admissibles, 12 retours propres proposés, 3,7/5. Les deux raisons manquantes des jeux prioritaires sont disponibles. Le [supplément RSWP et REWI](rswp-rewi-f-witnesses.md) qualifie les preuves de 18 gestes F. Les scores restent ceux des échantillons. Ces vérifications ne modifient aucune admission de la PR 319.
+La [revue 05dd2061](glob-05dd2061-review.md) remplace le palier ba07891a pour GLOB. Sur 237 champs, 207 sont admissibles et 30 gardent l’héritage. Les 12 propositions propres ne comptent pas dans la note. [Trois parcours témoins](shared-05dd2061.json) accompagnent le rejeu de GLOB, sans renotation. Les 14 jeux propres totalisent 1 587 Why, 1 595 Check et 92 Observed actifs admissibles. Aucun nouveau champ activé.
+
+Le [delta ba07891a](glob-ba07891a-review.md) s’appliquait à la revue intégrale cadbd207. 68 Why, 70 Check et 55 Observed actifs admissibles, 12 retours propres proposés, 3,7/5. Les deux raisons manquantes des jeux prioritaires sont disponibles. Le [supplément RSWP et REWI](rswp-rewi-f-witnesses.md) qualifie les preuves de 18 gestes F. Les scores restent ceux des échantillons. Ces vérifications ne modifient aucune admission de la PR 319.
 
 ## Portée
 
@@ -16,7 +18,7 @@ Les notes ci-dessous portent sur les textes actuellement composés, à la source
 |---|---|---:|---:|---|
 | [MOTO](moto-b60b274e-field-review.json) | `b60b274e` | 6 / 57 | **3,9** | Parcours intégral relu ; deltas finaux et preuves rattachés à cette source. |
 | [VALV](valv-a59347e0-field-review.json) | `a59347e0` | 6 / 57 | **4,1** | Parcours relu dans l’ordre et comparé aux deux points intermédiaires. |
-| [GLOB](glob-cadbd207-field-review.json) | `cadbd207` | 6 / 79 | **3,4** | A1–10 relues sur le nouveau reçu. Identité vérifiée pour A11–79. |
+| [GLOB](glob-05dd2061-field-review.json) | `05dd2061` | 6 / 79 | **3,9** | 16 décisions relues sur deux séries, 37 champs modifiés et 200 textes conservés. |
 | [CASC](casc-2d56-review.json) | `2d56bdb4` | 6 / 95 | **3,7** | Parcours intégral relu ; deltas finaux et preuves rattachés à cette source. |
 | [DICO](dico-review.md) | `4f9d2632` | 6 / 71 | **3,5** | 3 échantillons F (3 actions) ; note conservée. |
 | [GMAP](gmap-db100123-field-review.json) | `db100123` | 6 / 69 | **2,9** | Parcours intégral relu ; deltas finaux et preuves rattachés à cette source. |
@@ -44,7 +46,7 @@ Les chiffres de candidature éditoriale ne modifient pas le registre partagé d'
 |---|---:|---:|---:|---:|
 | MOTO | 57 / 57 | 57 / 57 | 0 / 57 | 57 / 57 |
 | VALV | 57 / 57 | 57 / 57 | 0 / 57 | 57 / 57 |
-| GLOB | 63 / 79 | 68 / 79 | 53 / 79 | 12 / 12 |
+| GLOB | 74 / 79 | 74 / 79 | 59 / 79 | 12 / 12 |
 | CASC | 93 / 95 | 93 / 95 | 0 / 95 | 93 / 93 |
 | GMAP | 60 / 69 | 60 / 69 | 0 / 69 | 60 / 60 |
 | GRAV | 58 / 80 | 58 / 80 | 21 / 80 | 32 / 32 |
@@ -67,9 +69,9 @@ Le dénominateur des retours proposés est le nombre d'actions de la famille pro
 
 ## Sources et vérification
 
-Le [rejeu 48553580133](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48553580133) de VALV et VOIS sur `a59347e0cfd97cff345e0896a72583728bb5d618` couvre 12 niveaux et 253 gestes. Les deux jeux ont passé les neuf contrôles face à F. Le typage et les 48 tests ciblés ont réussi. Le [rejeu de GLOB](glob-cadbd207-review.md) actualise ensuite ce seul jeu. Voir le [registre des runs](validation-runs.json) et les [preuves contrôlées](proof-recovery-concise-a59347e0.json).
+Le [rejeu 48553580133](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48553580133) de VALV et VOIS sur `a59347e0cfd97cff345e0896a72583728bb5d618` couvre 12 niveaux et 253 gestes. Les deux jeux ont passé les neuf contrôles face à F. Le typage et les 48 tests ciblés ont réussi. Le [rejeu de GLOB](glob-05dd2061-review.md) actualise ensuite ce seul jeu. Voir le [registre des runs](validation-runs.json) et les [preuves contrôlées](proof-recovery-concise-a59347e0.json).
 
-[own-return-module-provenance-cadbd207.json](own-return-module-provenance-cadbd207.json) vérifie l'identité des 28 fichiers propres livrés avec leur dernier natif respectif. Les SHA du registre JSON sont complets.
+[own-return-module-provenance-05dd2061.json](own-return-module-provenance-05dd2061.json) vérifie l'identité des 28 fichiers propres livrés avec leur dernier natif respectif. Les SHA du registre JSON sont complets.
 
 Le [guide Playground](PLAYGROUND-OPEN.md) fournit 237 repères exacts. La prochaine étape commune est décrite dans [REPRISE.md](REPRISE.md) et [common-integration-final.md](common-integration-final.md).
 

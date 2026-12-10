@@ -1,5 +1,15 @@
 # SIC — lot 5 — reprise du 10 décembre 2026
 
+## Dernier palier · GLOB sur 05dd2061
+
+**Branche** `codex/sic-clarity-lot-5` · **source native** `05dd20616edcbfe01aa7544df89a5c10cb199839` · [run 48604384614 réussi](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48604384614) · [vérification sans rejeu sur f7a7d385](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48607527373).
+
+Les [quatre reçus](shared-05dd2061.json) retrouvent les 962 gestes, effets publics, budgets et préfixes des 24 niveaux de F. GLOB a aussi 759 images concordantes, 202 références disponibles au moment du choix et 77 cadrages. Typage complet et 117 tests réussis. CATR et DC22 terminent ici après les interruptions locales. Un Why manque toujours sur CATR, aucun sur les trois priorités du lot. ZIP GLOB `16433289562`, témoins `16432474641`, contrôles d’archives `16435591091`.
+
+**Lecture.** A13 passe de « The distinctive mark marks the piece » à « A green line at pixel (3, 62) distinguishes the lower piece from the matching piece at pixel (3, 45). » Le Check situe la position attendue en (3,50). Le résultat reste indécis. La [revue des deux séries](glob-05dd2061-review.md) porte GLOB à **3,9/5** avec 74 Why, 74 Check et 59 Observed actifs admissibles, plus 12 propositions propres distinctes. Les 16 décisions modifiées sont liées à la proposition avant exécution. Sur les 37 champs modifiés, 23 sont admissibles. Aucune activation nouvelle. Les cadrages A14 et A32 manquent. Main vérifié sur `8ba33093`, aucune fusion ou publication du lot.
+
+**Prochaine action exacte.** Ouvrir GLOB L6 A32 puis A59–61 et A69–70 dans le [registre des champs](glob-05dd2061-field-review.json). Dans `public-input-exploration.ts`, distinguer le retour sur une configuration connue de la dernière commande sans effet. Vérifier la référence d’A32 avant de la citer et retirer cette référence en contre-épreuve. Le Why d’A70 doit distinguer le Space sans effet d’A32 de celui d’A69 qui vient de modifier le plateau. Préparer avec l’intégration commune la distinction de même taille et de même couleur en A19, A37, A39 et A61, puis la question locale ou distante en A72–73. Reprendre ensuite les [deux plus faibles notes](rswp-rewi-f-witnesses.md) au raccord commun. Vérifier RSWP A110 à l’image 18 et transmettre à REWI A31 le geste réel et la référence à A27. Pour la série suivante, reprendre LS20 A345–347 et SS06 sur les preuves existantes.
+
 ## Palier ba07891a · GLOB A74–79
 
 Source `ba07891a201a5c5b8c0a4275b2506f11b30594fc`, [run 48601933829 réussi](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48601933829), artefact `16430843260`. Typage complet et 39 tests dans Actions. 111 tests ciblés en local. [Six niveaux et 79 gestes](glob-ba07891a-comparison.json), 759 images et 202 références. Zéro Why manquant sur les trois priorités. L’ordre de départage et les comptes ont été [contrôlés avant exécution](glob-ba07891a-controls.json). A75 conserve Space avec une arête depuis l’état précédent. Les deux clics sont à zéro. A74 et A76 inversent les mêmes 312 pixels.
