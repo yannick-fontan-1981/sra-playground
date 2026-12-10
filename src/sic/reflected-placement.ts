@@ -1,4 +1,5 @@
-import { reflectionChoiceRationale } from './choice-route-rationales.ts';
+import { reflectedPlacementChoice, type ReflectedSubject, type ReflectionDisplayFacts } from './choice-reflected-placement-rationale.ts';
+import { reflectionChoiceRationale, type ReflectionChoiceFacts } from './choice-route-rationales.ts';
 import { compareUnicode } from '../logos-engine/canonical.ts';
 import {
   decodeReflectedWorld, encodeReflectedWorld, initializeReflectedWorld, matchesReflectedWorld,
@@ -270,6 +271,82 @@ function countProjectedCoverage(world: World) {
   return [...world.targets].filter(cell => body.has(cell) || reflection.has(cell)).length;
 }
 
+
+function reflectionFamilyChoice(family: string, facts: ReflectionChoiceFacts, display: () => ReflectionDisplayFacts, evidence: readonly string[]) {
+  return family === reflectedPlacementId ? reflectedPlacementChoice(facts, display(), evidence)
+    : reflectionChoiceRationale(facts, evidence);
+}
+
+function singleReflectedSubject(world: World, owner: Owner): ReflectedSubject | null {
+  if (owner === null) return null;
+  if (owner === 'axis') return { kind: world.dim === 0 ? 'vertical_axis' : 'horizontal_axis',
+    color: world.axis_color, point: at(world, world.dim === 0 ? [world.axis, 0] : [0, world.axis]) };
+  const first = sortedPoints(world.bodies[owner] ?? new Set())[0];
+  return first ? { kind: 'piece', color: world.direct, point: at(world, point(first)) } : null;
+}
+
+function coveredSingleCells(world: World): Set<string> {
+  const bodies = new Set(world.bodies.flatMap(body => [...body]));
+  const reflected = reflectCoverPoints(bodies, world.axis, world.dim);
+  return new Set([...world.targets].filter(cell => bodies.has(cell) || reflected.has(cell)));
+}
+
+function reflectedDisplay(before: World, expected: World | null, original: World, plan: Plan): ReflectionDisplayFacts {
+  const desired = plan.choice?.desired ?? before.focus;
+  const required = !plan.choice ? null : desired === 'axis'
+    ? { ...original, axis: plan.choice.axis }
+    : typeof desired === 'number' ? moveWorld(original, desired, plan.choice.deltas[desired]!) : null;
+  const prior = coveredSingleCells(before), after = expected ? coveredSingleCells(expected) : new Set<string>();
+  const added = [...after].filter(cell => !prior.has(cell)), kept = [...after].filter(cell => prior.has(cell));
+  return { selected: singleReflectedSubject(before, before.focus), requested: singleReflectedSubject(before, desired),
+    projected: expected ? singleReflectedSubject(expected, before.focus) : null,
+    required: required ? singleReflectedSubject(required, desired) : null,
+    newlyCoveredTarget: added[0] ? at(before, point(supportPoint(added[0]))) : null,
+    retainedTarget: kept[0] ? at(before, point(supportPoint(kept[0]))) : null,
+    newTargetCount: added.length, lostTargetCount: expected ? [...prior].filter(cell => !after.has(cell)).length : 0 };
+}
+
+function orthogonalSubject(world: OrthogonalWorld, owner: OrthogonalFocusKey): ReflectedSubject | null {
+  const pixel = ([x, y]: NativePoint): NativePoint => [
+    world.phase[0] + x * world.pitch + Math.floor(world.pitch / 2),
+    world.phase[1] + y * world.pitch + Math.floor(world.pitch / 2),
+  ];
+  if (typeof owner === 'number') return { kind: owner === 0 ? 'vertical_axis' : 'horizontal_axis',
+    color: world.axisInk, point: pixel(owner === 0 ? [world.axes[0], 0] : [0, world.axes[1]]) };
+  const index = owner === 'piece' ? world.pieces?.active : Number(owner.slice(6));
+  const cells = index !== null && index !== undefined ? world.pieces?.masks[index] : world.body;
+  const first = cells?.length ? sortedPoints(new Set(cells))[0] : undefined;
+  return first ? { kind: 'piece', color: world.direct, point: pixel(point(first)) } : null;
+}
+
+function coveredOrthogonalCells(world: OrthogonalWorld): Set<string> {
+  const body = new Set(world.body);
+  const vertical = reflectCoverPoints(body, world.axes[0], 0);
+  const horizontal = reflectCoverPoints(body, world.axes[1], 1);
+  const diagonal = reflectCoverPoints(vertical, world.axes[1], 1);
+  return new Set(world.targets.filter(cell => body.has(cell) || vertical.has(cell) || horizontal.has(cell) || diagonal.has(cell)));
+}
+
+function orthogonalDisplay(before: OrthogonalWorld, expected: OrthogonalWorld | undefined, original: OrthogonalWorld,
+  desired: OrthogonalFocusKey, layout: { axes: NativePoint; translation: NativePoint; piece?: number }): ReflectionDisplayFacts {
+  const selected = orthogonalSubject(before, orthogonalFocusKey(before));
+  const requested = orthogonalSubject(before, desired);
+  let required = orthogonalSubject({ ...original, axes: layout.axes }, desired);
+  if (required && typeof desired !== 'number') required = { ...required,
+    point: [required.point[0] + layout.translation[0] * original.pitch,
+      required.point[1] + layout.translation[1] * original.pitch] };
+  const prior = coveredOrthogonalCells(before), after = expected ? coveredOrthogonalCells(expected) : new Set<string>();
+  const added = [...after].filter(cell => !prior.has(cell)), kept = [...after].filter(cell => prior.has(cell));
+  const pixel = (cell: string): NativePoint => {
+    const [x, y] = supportPoint(cell);
+    return [before.phase[0] + x! * before.pitch + Math.floor(before.pitch / 2),
+      before.phase[1] + y! * before.pitch + Math.floor(before.pitch / 2)];
+  };
+  return { selected, requested, projected: expected ? orthogonalSubject(expected, orthogonalFocusKey(before)) : null,
+    required, newlyCoveredTarget: added[0] ? pixel(added[0]) : null, retainedTarget: kept[0] ? pixel(kept[0]) : null,
+    newTargetCount: added.length, lostTargetCount: expected ? [...prior].filter(cell => !after.has(cell)).length : 0 };
+}
+
 function explainSingleReflection(before: World, expected: World | null, strategy: Strategy) {
   if (strategy === 'select_reflected_contributor') return {
     why: 'The cover plan needs another piece or the line of reflection to move. This command tests which one becomes selected.',
@@ -350,10 +427,11 @@ function orthogonalProposal(family: string, local: OrthogonalState, ref: string,
     const covered = prediction ? countProjectedOrthogonalCoverage(prediction) : null;
     return { action: item, expected_after: prediction ?? null,
       resolutionExplanation: {
-        choice: reflectionChoiceRationale({ strategy, input: command, orthogonal: true, focus: contributor, desired: desiredContributor,
+        choice: reflectionFamilyChoice(family, { strategy, input: command, orthogonal: true, focus: contributor, desired: desiredContributor,
           before: predictions[i - 1] ?? world, expected: prediction, solution: layout, controls: local.controls,
           coveredBefore: countProjectedOrthogonalCoverage(predictions[i - 1] ?? world), coveredAfter: covered, total: target, unknown: [],
-          confirmed: local.confirmed.includes(JSON.stringify([contributor, command])) }, evidence),
+          confirmed: local.confirmed.includes(JSON.stringify([contributor, command])) },
+          () => orthogonalDisplay(predictions[i - 1] ?? world, prediction, world, desiredContributor as OrthogonalFocusKey, layout), evidence),
         why: `The arrangement that covers all ${target} marked cells needs SIC to ${desiredPosition}.`,
         expected: covered === null ? 'Check which piece or line receives the selection marker and whether the arrangement stays in place.'
           : `Compare the new positions of the reflected copies. The model projects coverage of ${covered} of ${target} marked cells at this step.`,
@@ -503,12 +581,13 @@ export function createSicReflectedPlacement(family = reflectedPlacementId): Nati
       const steps = projected.map((expected_after, index) => ({
         action: plan.action, expected_after, ...(!plan.route && binding ? { point_binding: binding } : {}),
         resolutionExplanation: { ...explainSingleReflection(worlds[index - 1] ?? world, worlds[index] ?? null, strategy),
-          choice: reflectionChoiceRationale({ strategy, input: plan.action.action_ref, orthogonal: false, focus: world.focus, desired: plan.choice?.desired,
+          choice: reflectionFamilyChoice(family, { strategy, input: plan.action.action_ref, orthogonal: false, focus: world.focus, desired: plan.choice?.desired,
             before: index ? projected[index - 1] : local.world, expected: expected_after, solution: plan.choice, controls: local.controls,
             eligibleControls: plan.choice?.eligibleControls, coveredBefore: countProjectedCoverage(worlds[index - 1] ?? world),
             coveredAfter: worlds[index] ? countProjectedCoverage(worlds[index]!) : null, total: world.targets.size,
             unknown: keys.filter(key => !local.tested.includes(attempt(key)) && !local.controls.some(control => control.role === role(world.focus) && control.action === key)),
-            confirmed: !!worlds[index] && local.controls.some(control => control.role === role(world.focus) && control.action === plan.action.action_ref) }, evidence) },
+            confirmed: !!worlds[index] && local.controls.some(control => control.role === role(world.focus) && control.action === plan.action.action_ref) },
+            () => reflectedDisplay(worlds[index - 1] ?? world, worlds[index] ?? null, world, plan), evidence) },
       }));
       return { status: 'proposed', kind: family, actions, local, plan, needId: need.id,
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },

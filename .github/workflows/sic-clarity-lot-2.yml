@@ -36,7 +36,7 @@ jobs:
       - name: Check types and the lot's causal counterexamples
         run: |
           npm run typecheck > "$SIC_LOT2_OUTPUT/typecheck.log" 2>&1 || { cat "$SIC_LOT2_OUTPUT/typecheck.log"; exit 1; }
-          node --test tests/sic-linked-clarity.test.ts tests/sic-compartment-growth-clarity.test.ts tests/sic-shared-relation-clarity.test.ts tests/sic-repeated-linear-clarity.test.ts > "$SIC_LOT2_OUTPUT/tests.log" 2>&1 || { cat "$SIC_LOT2_OUTPUT/tests.log"; exit 1; }
+          node --test tests/sic-linked-clarity.test.ts tests/sic-compartment-growth-clarity.test.ts tests/sic-shared-relation-clarity.test.ts tests/sic-repeated-linear-clarity.test.ts tests/sic-reflection-clarity.test.ts tests/sic-gravity-clarity.test.ts tests/sic-labeled-rule-clarity.test.ts tests/sic-choice-route-rationales.test.ts > "$SIC_LOT2_OUTPUT/tests.log" 2>&1 || { cat "$SIC_LOT2_OUTPUT/tests.log"; exit 1; }
       - name: Replay only the requested games, serially from L1
         run: node scripts/sic-clarity-lot-2-run.mjs
       - name: Retain all receipts, journals, text and visual comparisons

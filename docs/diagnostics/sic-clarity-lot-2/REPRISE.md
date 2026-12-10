@@ -68,3 +68,13 @@ Prochaine action immédiate : lire le résultat Actions de ce gel, corriger tout
 - Artefact `16364047274`, `sic-clarity-lot-2-5c4e65977e91c78c68fa8b3ecca7304e4fb63659-attempt-1`, digest `sha256:bccdcab0df0479c7a7d3e8d701985442755847b2329450471e954359a8be864f`. Il contient reçus, journaux compressés, textes comparés, images avant/après dans `review.html`, manifestes et tests ; conservation annoncée jusqu'au 9 janvier 2027.
 - Limites déjà constatées : R11L conserve la dépendance grammaticale milieu/moyenne ; Observed composé générique perd des retours physiques utiles et se répète. Ces champs restent orange. Les augmentations du nombre de cadres de CATR demandent une liaison narrative explicite.
 - Prochaine action exacte : terminer les 97 / 72 / 121 lignes dans l'ordre, rendre un verdict séparé par champ lié au reçu et mettre à jour seulement ces périmètres. Les producteurs AR25 et CATL sont prêts en blobs ; attendre BP35, assembler les trois puis demander uniquement leur rejeu L1 sur un nouveau SHA.
+
+
+## Série suivante préparée — AR25 / BP35 / CATL
+
+Les reçus F et notes existantes ont été relus avant ces changements. Attendus F : AR25, 8 niveaux / 255 actions ; BP35, 9 / 397 ; CATL, 6 / 48. Les anciennes notes (1,8 ; 1,7 ; 1,4) restent liées à leur périmètre échantillonné sur F.
+
+- AR25 : nommer pièce ou ligne de réflexion, position projetée et position requise ; Check du sujet mobile, des éléments fixes et de la couverture. L'autre famille utilisant ce fichier garde son ancien composeur.
+- BP35 : distinguer l'ouverture haute de la sortie encore inconnue ; nommer le support et l'arrêt attendus, comparer les profondeurs seulement quand la relation numérique est vraie. Ne pas prétendre disposer d'un ancien témoin de propagation non conservé.
+- CATL : conserver le prédicat, ses sous-conditions, leurs valeurs et la correspondance vrai/faux vers la couleur du label. Comparer le compteur avant/après dans Check ; rester dans la grammaire publiée.
+- Prochaine action exacte : lire le run ciblé déclenché par ce changement de `replay-request.json`, source du commit de cette série. En cas d'échec, exploiter son reçu avant de relancer. Après succès, relire les 700 actions dans l'ordre et lier chaque champ à sa preuve ; aucun blanc ou score n'est déduit du rejeu.
