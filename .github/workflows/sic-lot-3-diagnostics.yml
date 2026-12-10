@@ -1,4 +1,4 @@
-name: Inspect lot 3 PR validation logs
+name: Inspect lot 3 PR retained projections
 on:
   push:
     branches: [codex/sic-lot-3-review-17-diagnostics]
@@ -9,12 +9,32 @@ jobs:
   validation:
     runs-on: ubuntu-24.04
     steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 3351f04f0f321b3afd2d9eb37d79e6c26c3609ee
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
       - uses: actions/download-artifact@v4
         with:
-          artifact-ids: '16449544167'
+          artifact-ids: '16452227975'
           github-token: ${{ github.token }}
-          run-id: 48635441092
-          path: results
-      - name: Read test and validation failures
+          run-id: 48636663300
+          path: ${{ runner.temp }}/dl
+          merge-multiple: true
+      - name: Compare source references and check the projections
+        env:
+          PLAYWRIGHT_MODULE: ${{ runner.temp }}/sic-browser/node_modules/playwright/index.mjs
         run: |
-          find results -name '*.log' -type f -print -exec tail -n 100 '{}' \;
+          set -euo pipefail
+          dir=$(dirname "$(find "$RUNNER_TEMP/dl" -name report.json -print -quit)")
+          echo "$dir"
+          npm ci > "$RUNNER_TEMP/setup.log"
+          node scripts/build-sic-choice-rationale-registry.mjs > "$RUNNER_TEMP/registry.log"
+          sha256sum scripts/sic-choice-rationale-reviewed.json src/sic/choice-rationale-reviewed.json
+          git diff -U0 -- scripts/sic-choice-rationale-reviewed.json | grep '^[-+]' | sort | uniq -c | head -100 | cut -c1-180 || true
+          node scripts/verify-sic-integration-retained.mjs
+          node docs/diagnostics/sic-clarity-lot-3/verify-17-integration.mjs "$dir"
+          npm install --prefix "$RUNNER_TEMP/sic-browser" --no-save --package-lock=false playwright@1.56.1
+          "$RUNNER_TEMP/sic-browser/node_modules/.bin/playwright" install chromium
+          node scripts/verify-sic-joint-viewer.mjs "$dir/projection" "$dir/viewer" --physical
