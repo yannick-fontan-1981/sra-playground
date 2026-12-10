@@ -3,6 +3,7 @@ import type { NativeBox, NativeCommand, NativeFamily, NativePoint, NativeProposa
 import { sicNeedId } from './need-identity.ts';
 import { maximumCommittedActions } from './plan-step.ts';
 import { observeFinalReduction } from './reduction-completion.ts';
+import { visibleReductionChoiceRationale } from './choice-visible-reduction.ts';
 
 export const visibleReductionId = 'sic_compose_visible_reductions';
 export const learnVisibleReductionId = 'sic_learn_observed_reduction';
@@ -162,7 +163,17 @@ export function createSicVisibleReduction(family = visibleReductionId): NativeFa
           : `The jumping piece should reach ${landing} and the piece at ${middle} should disappear.`;
         actions.push(action);
         steps.push({ action, point_binding, expected_after: { pieces: step.after.occupied.length, selected: step.after.selected },
-          resolutionExplanation: { why, expected } });
+          resolutionExplanation: { why, expected,
+            choice: visibleReductionChoiceRationale({ stage: selecting ? 'select' : 'jump', pieceInk: layout.piece,
+              occupiedBefore: step.before.occupied.map(index => layout.tiles[index]!.point),
+              selectedBefore: step.before.selected === null ? null : layout.tiles[step.before.selected]!.point,
+              expectedOccupied: step.after.occupied.map(index => layout.tiles[index]!.point),
+              expectedSelected: step.after.selected === null ? null : layout.tiles[step.after.selected]!.point,
+              route: jumps.slice(jumps.indexOf(step.jump!)).map(jump => ({ source: layout.tiles[jump.from]!.point,
+                crossed: layout.tiles[jump.over]!.point, landing: layout.tiles[jump.to]!.point })) }, evidence),
+            boardFocus: [{ label: 'Piece to select or move', box: layout.tiles[from]!.box },
+              { label: 'Piece crossed by the modeled jump', box: layout.tiles[over]!.box },
+              { label: 'Open landing', box: layout.tiles[to]!.box }] } });
       }
       return { status: 'proposed', kind: family, layout, route, entry, needId: need.id, actions, steps,
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },

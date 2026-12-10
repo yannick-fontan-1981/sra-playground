@@ -5,35 +5,7 @@ const and = (...clauses: Clause[]) => clauses.reduce((left, right) => relate('an
 const n = (head: Parameters<typeof noun>[0], modifier?: NonNullable<Parameters<typeof noun>[1]>['modifier']) => noun(head, modifier ? { modifier } : {});
 const c = (head: Parameters<typeof count>[0], value: number, modifier?: Parameters<typeof count>[3]) => count(head, value, undefined, modifier);
 
-export function seatedAccessChoice(facts: {
-  seated: boolean; entersFrame: boolean; probe: boolean; roomIntent: string | null;
-  knownRooms: number; reserve: number | null; routeLength: number; refusals: readonly string[];
-  contactEvidence: string | null; darkProbe: boolean; target: readonly number[];
-}, evidence: readonly string[]) {
-  let cause: Clause;
-  if (facts.seated) cause = relate('so', action('advance', { subject: n('contact', 'earlier'), object: n('level'), tense: 'past', negative: true }),
-    check(action(facts.entersFrame ? 'enter' : 'leave', { subject: n('piece'), object: n('frame', 'matching') })));
-  else if (facts.darkProbe) cause = relate('because', check(action('enter', { subject: n('piece'), object: n('cell', 'unmeasured') })),
-    action('require', { subject: n('route', 'projected'), object: n('floor', 'unmeasured'),
-      purpose: action('reach', { object: n(facts.roomIntent === 'refill' ? 'refill' : facts.roomIntent === 'exit' ? 'exit' : 'control', 'selected') }) }));
-  else if (facts.roomIntent === 'release') cause = relate('so', action('record', { subject: n('observation', 'earlier'), object: c('region', facts.knownRooms), tense: 'past' }),
-    action('free', { subject: n('release'), object: n('capacity'), tense: 'may', purpose: action('reveal', { object: n('region', 'next') }) }));
-  else if (facts.roomIntent === 'survey') cause = relate('so', action('need', { subject: n('route'), object: noun('layout', { of: n('region', 'unmeasured') }) }),
-    action('reveal', { subject: n('control', 'selected'), object: n('region', 'remote'), tense: 'may' }));
-  else if (facts.roomIntent === 'refill') cause = relate('because', action('restore', { subject: n('object', 'selected'), object: n('budget'), tense: 'may' }),
-    action('require', { subject: n('route', 'remaining'), object: n('budget'), extent: c('command', facts.routeLength) }));
-  else if (facts.roomIntent === 'open') cause = relate('so', action('require', { subject: n('route'), object: n('connection', 'closed') }),
-    action('open', { subject: n('control', 'selected'), object: n('passage'), tense: 'may', purpose: action('preserve', { object: n('capacity') }) }));
-  else if (facts.probe) cause = relate('so', action('match', { subject: pair(noun('width', { of: n('piece') }), noun('color', { of: n('piece') })),
-    object: pair(noun('width', { of: n('frame') }), noun('color', { of: n('frame') })) }),
-    check(action('move', { subject: n('control', 'selected'), object: n('piece'), extent: c('cell', 1) })));
-  else cause = action('reach', { subject: n('route', 'shortest'), object: n('contact', 'planned'),
-    destination: { preposition: 'through', term: n('floor', 'observed') }, extent: c('command', facts.routeLength) });
-  return choiceRationale('seated-contact.contact-return-and-access-prerequisites.v1',
-    and(cause, ...(facts.refusals.length ? [action('exclude', { subject: n('route', 'selected'), object: c('connection', facts.refusals.length),
-      instrument: n('return', 'earlier') })] : []), ...(facts.darkProbe ? [action('rank', { subject: n('search'), object: n('step', 'farthest'),
-      state: 'first', destination: { preposition: 'among', term: n('route', 'same') } })] : [])), facts, evidence);
-}
+export { seatedAccessChoice } from './choice-seated-contact-rationale.ts';
 
 export function bandTransferChoice(facts: {
   kind: 'probe' | 'transfer' | 'door'; known: boolean; before: readonly number[]; projected: readonly number[] | null;
@@ -54,47 +26,7 @@ export function bandTransferChoice(facts: {
   return choiceRationale('band-alignment.measured-transfer-and-passage-thresholds.v1', cause, facts, evidence);
 }
 
-export function inventoryAccessChoice(facts: {
-  kind: string; milestone: string | null; known: boolean; recalled: boolean; reusable: boolean; retentionProven: boolean;
-  beforeEnergy: number | null; afterEnergy: number | null; remaining: number | null; freeSlots: number | null;
-  crossing: readonly number[] | null; sourceState: unknown;
-  interaction?: boolean; knownDisplacement?: boolean;
-}, evidence: readonly string[]) {
-  let clause: Clause;
-  if (facts.kind === 'source' && facts.interaction === false) clause = and(
-    action('match', { subject: noun('shape', { of: n('object', 'selected') }), object: noun('mark', { of: n('passage', 'closed') }) }),
-    relate('so', action('need', { subject: noun('test', { of: n('transfer') }), object: n('contact') }),
-      facts.knownDisplacement
-        ? action('approach', { subject: n('control', 'measured'), object: n('object', 'selected'), tense: 'can',
-          ...(facts.remaining === null ? {} : { extent: c('command', facts.remaining) }) })
-        : check(action('move', { subject: n('control', 'unmeasured'), object: n('piece'), destination: { preposition: 'toward', term: n('object', 'selected') } }))));
-  else if (facts.kind === 'pick' || facts.kind === 'source') clause = and(
-    facts.crossing ? action('match', { subject: noun('shape', { of: n('object', 'selected') }), object: noun('mark', { of: n('passage', 'closed') }) })
-      : action('use', { subject: n('route', 'modeled'), object: n('object', 'selected') }),
-    ...(facts.freeSlots === null ? [] : [action('have', { subject: n('inventory'), object: c('slot', facts.freeSlots, 'free') })]),
-    facts.known ? action('prepare', { subject: n('transfer', 'measured'), object: n('access', 'required'), tense: 'can' })
-      : check(action('hold', { subject: n('slot', 'empty'), object: n('object', 'selected') })));
-  else if (facts.kind === 'deposit') clause = relate('so', action('need', { subject: n('passage', 'next'), object: n('object', 'different') }),
-    action('free', { subject: n('release'), object: n('slot'), purpose: action('preserve', { object: n('object', 'held'), location: n('floor', 'reachable') }) }));
-  else if (facts.kind === 'unlock' || facts.kind === 'passage') clause = and(
-    action('match', { subject: n('object', facts.recalled ? 'remembered' : 'held'), object: noun('mark', { of: n('passage', 'closed') }) }),
-    facts.reusable ? facts.retentionProven ? action('support', { subject: n('return', 'earlier'), object: n('object', 'retained'), tense: 'past' })
-      : check(action('stay', { subject: n('object'), location: n('slot') }))
-      : action('open', { subject: n('object', 'held'), object: n('route', 'remaining'), tense: 'may' }));
-  else if (facts.kind === 'charge' || facts.kind === 'reserve') clause = and(
-    action('need', { subject: n('route', 'remaining'), object: n('budget'), ...(facts.remaining === null ? {} : { extent: c('command', facts.remaining) }) }),
-    facts.afterEnergy === null ? check(action('restore', { subject: n('object', 'selected'), object: n('budget') }))
-      : action('predict', { subject: n('model'), object: c('command', facts.afterEnergy), destination: { preposition: 'after', term: n('refill') } }));
-  else if (facts.kind === 'reuse') clause = relate('so', action('transfer', { subject: n('command', 'selected'), object: n('object'), destination: { preposition: 'onto', term: n('slot') }, tense: 'past' }),
-    check(action('transfer', { subject: n('command', 'same'), object: n('object', 'different') })));
-  else if (facts.kind === 'finish' || facts.kind === 'goal') clause = and(
-    action('open', { subject: n('return', 'earlier'), object: n('passage', 'required'), tense: 'past' }),
-    action('reach', { subject: n('control', 'measured'), object: n('exit'), tense: 'can', destination: { preposition: 'within', term: n('budget', 'remaining') } }));
-  else clause = relate('because', action('use', { subject: n('route', 'selected'), object: n('floor', 'open') }),
-    action('need', { subject: n('plan'), object: n(facts.milestone === 'pick' ? 'object' : facts.milestone === 'charge' ? 'refill'
-      : facts.milestone === 'deposit' ? 'slot' : facts.milestone === 'unlock' ? 'passage' : 'exit', 'next') }));
-  return choiceRationale('inventory-access.object-match-slot-and-reserve.v1', clause, facts, evidence);
-}
+export { inventoryAccessChoice, type InventoryAccessFacts } from './choice-inventory-access-rationale.ts';
 
 export function glyphEditingChoice(facts: {
   mode: 'word' | 'rule'; before: readonly string[]; focus: number; expected: readonly string[] | null; nextFocus: number | null;

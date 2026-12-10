@@ -1,4 +1,4 @@
-import { sharedArrivalChoice } from './choice-visual-rationales.ts';
+import { sharedArrivalStepChoice } from './choice-shared-arrival-step.ts';
 import { configuredCrosses, configuredRoute, configuredScene, type ConfiguredScene } from '../logos-engine/v6-configured-arrivals.ts';
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import type { NativeBox, NativeCommand, NativeFamily, NativePoint, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
@@ -244,12 +244,14 @@ export function createSicVerifySharedArrival(): NativeFamily<Proposal> {
         receiver: scene.target, edit, needId: need.id, timed: !!timed,
         ...(local.transfer ? { grouped: true, expectedGates: toggles } : {}),
         steps: [{ action: command, expected_after: null, resolutionExplanation: { why, expected, alternatives,
-          choice: sharedArrivalChoice({ timed: !!timed, edited: !!edit, ready, lengths, eligibleEdits: candidates.length,
+          choice: sharedArrivalStepChoice({ timed: !!timed, edited: !!edit, ready, lengths, eligibleEdits: candidates.length,
             projectedLength: edit && !timed ? routeLengths(scene, edit)[0] ?? null : null,
             matchingOrders: timedPlan?.matchingOrders ?? null, orders: local.timing?.orders.length ?? null,
             edits: timedPlan?.edits.length ?? (edit ? 1 : 0), baselineMatching: comparisons?.current?.matchingOrders ?? null,
             launchTie: !!launchTie, ticks: timedPlan?.ticks ?? [],
-            observed: local.timing?.observed ?? local.arrivals.map(arrival => arrival.interval) }, evidence) },
+            observed: local.timing?.observed ?? local.arrivals.map(arrival => arrival.interval) }, evidence, {
+              actors: scene.actors, receiver: scene.target, edit, launchRef: local.launchRef, editRef: local.editRef,
+              delays: Object.values(local.timing?.delays ?? {}), clocks }) },
           ...(binding ? { point_binding: binding } : {}) }],
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,

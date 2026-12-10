@@ -1,3 +1,4 @@
+import { queuedGroupChoice, type QueuedGroupFacts, type QueuedGroupDisplay } from './choice-queued-group-rationale.ts';
 import { queuedPlacementChoice } from './choice-visual-rationales.ts';
 import { symbolicDigest } from '../logos-engine/v6-hash.ts';
 import { acquireQueuedField, activeQueueMemberCount, portableQueueHypothesis } from '../logos-engine/v6-queued-field-models.ts';
@@ -37,6 +38,19 @@ type Control = { kind: 'translate'; delta: number } | { kind: 'reorder'; permuta
 type Proposal = NativeProposal & { model: Model; geometry: NativeRecord; preparations: (Preparation | null)[];
   preview: unknown; needId: string; visibleInks?: number[]; forecastClears: readonly number[] };
 const equal = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
+
+function queueChoice(family: string, facts: QueuedGroupFacts, display: () => QueuedGroupDisplay, evidence: readonly string[]) {
+  return family === queuedPlacementId ? queuedGroupChoice(facts, display(), evidence) : queuedPlacementChoice(facts, evidence);
+}
+
+function queuedLanding(scene: NonNullable<ReturnType<typeof measureQueuedField>>, model: Model,
+  values: readonly number[], column: number) {
+  if (!model || !Number.isInteger(model.empty) || ![-1, 1].includes(model.gravity)) return [];
+  const board = queuedFieldBoard(scene, model.empty), placed = queuedFieldPlacement(board, values, column, model.gravity);
+  return placed ? placed.flatMap((line, row) => board[row]?.[column] === null && line[column] !== null && line[column] !== undefined
+    ? [{ cell: [column, row] as const, color: line[column]! }] : []) : [];
+}
+
 
 function explainObservedControl(control: Control, previous: Control | undefined): string {
   if (control.kind === 'receive') return 'An animation frame shows the incoming group settle in its column.';
@@ -337,14 +351,24 @@ export function createSicQueuedPlacement(family = queuedPlacementId): NativeFami
               : `${inputLabel} comes first in the order for testing unmeasured controls on the group in column ${mark.column + 1}. Before planning a placement, SIC needs to know which controls move the group, change its order, or make it settle.`,
           expected: 'Compare the column, the order of the group and the settled cells after this input.' };
           return { action, expected_after: null, resolutionExplanation: { ...resolutionExplanation,
-            choice: queuedPlacementChoice({ phase: !first ? 'probe' : control?.kind === 'receive' ? 'receive' : 'prepare',
+            choice: queueChoice(family, { phase: !first ? 'probe' : control?.kind === 'receive' ? 'receive' : 'prepare',
               control: control?.kind ?? null, ambiguity: control?.kind === 'reorder' ? control.permutations.length : 0,
               eligibleProbes: probeCandidates.filter(unmeasuredHere).length, measured: alreadyMeasured,
               rules: directOutcomes.length, clearingRules: directOutcomes.filter(outcome => outcome.removed > 0).length,
               rank: comparison?.selected.rank ?? direct?.rank ?? [], alternativeRank: bestAlternative?.rank ?? null,
               horizon: horizon ? { projected: horizon.projected, groups: horizon.groups } : null,
               currentColumn: previousColumn, nextColumn: change?.column ?? null, placementColumn,
-              beforeValues: previousValues, afterValues: change?.values ?? null }, evidence),
+              beforeValues: previousValues, afterValues: change?.values ?? null }, () => ({
+                input: action.action_ref, rows: mark.rows, continued: index > 0,
+                selectedStart: comparison?.selected.firstInput ?? first ?? null,
+                selectedCommands: comparison?.selected.commands ?? plan?.actions.length ?? null,
+                alternativeStart: bestAlternative?.firstInput ?? null, alternativeCommands: bestAlternative?.commands ?? null,
+                lookedAheadGroups: direct?.depth_bound ?? horizon?.groups ?? 1, immediateClears: clears,
+                landing: control?.kind === 'receive' ? queuedLanding(scene, local, previousValues, previousColumn) : [],
+                ...(measuredRules?.length === 1 && typeof measuredRules[0]?.minimum_line === 'number' && Array.isArray(measuredRules[0]?.directions)
+                  ? { clearingRule: { minimum: measuredRules[0].minimum_line,
+                    directions: measuredRules[0].directions as readonly (readonly number[])[] } } : {}),
+              }), evidence),
             ...(options.length ? { alternatives: options } : {}), ...(primaryEvidence ? { primaryEvidence } : {}) } };
         }), binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         sicSituationCard: { strategy, need: 'Place each incoming group where it contributes to the field', mode: first ? 'solving' : 'exploration',

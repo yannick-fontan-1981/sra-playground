@@ -1,8 +1,10 @@
-import { sharedRelationRationale } from './choice-structure-rationales.ts';
+import { sharedRelationChoiceRationale } from './choice-shared-relation-rationale.ts';
 import { geometricComponents, ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import type { NativeBox, NativeCommand, NativeEntity, NativeFamily, NativeObservation, NativePoint, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
-import { observedCompletionFrame } from './completion-evidence.ts';
+import { observedCompletionFrame, observedSettledRegions, observedTrackedRegions } from './completion-evidence.ts';
+import { sharedRelationBoardFocus, sharedRelationClarityContext, rememberSharedRelationClarity,
+  type SharedRelationClarityContext, type SharedRelationClarityMemory } from './shared-relation-clarity.ts';
 import { sicNeedId } from './need-identity.ts';
 import { colorName } from './contact-discoveries.ts';
 import { boardPixelLocation } from './public-command-label.ts';
@@ -23,8 +25,9 @@ type Relation = Neighbor & { setting: number };
 type Scene = { grid: Grid; rooms: Room[]; settings: PanelSetting[]; relations: Relation[]; actorSize: number };
 type Training = { epoch: number; scene: Scene; refs: string[] };
 type Witness = { epoch: number; score: number; refs: string[] };
-type Local = { epoch: number; scene: Scene; refs: string[]; blocked: boolean };
-type Proposal = NativeProposal & { scene: Scene; selected: number; expected: NativePoint[]; refs: string[]; needId: string };
+type Local = { epoch: number; scene: Scene; refs: string[]; blocked: boolean; clarity?: SharedRelationClarityMemory };
+type Proposal = NativeProposal & { scene: Scene; selected: number; expected: NativePoint[]; refs: string[]; needId: string;
+  clarity: SharedRelationClarityContext };
 
 const size = ([l, t, r, b]: NativeBox): NativePoint => [r - l + 1, b - t + 1];
 const center = ([l, t, r, b]: NativeBox): NativePoint => [(l + r) / 2, (t + b) / 2];
@@ -234,7 +237,7 @@ function countRoomPositions(scene: Scene, positions: readonly NativePoint[]) {
 const movedRoomCount = (moved: number) => moved === 1 ? 'One piece' : moved ? `${moved} pieces` : 'No pieces';
 
 function sharedRelationExplanation(scene: Scene, selected: number, expected: NativePoint[], flips: number, evidence: string[],
-  palette: readonly string[], mask: number) {
+  palette: readonly string[], mask: number, learnedEvidence: readonly string[], context: SharedRelationClarityContext) {
   const pairs = scene.relations.filter(relation => relation.setting === selected).length;
   const { moved, seated, targets } = countRoomPositions(scene, expected);
   const control = scene.settings[selected]!, { point: [x, y], sign } = control;
@@ -242,13 +245,12 @@ function sharedRelationExplanation(scene: Scene, selected: number, expected: Nat
   const colors = control.relation.split(',').map(ink => colorName(Number(ink), palette)).join(' and ');
   const order = flips > 1 ? ' SIC starts with the first control in panel order within that combination.' : '';
   return {
-    choice: sharedRelationRationale({ selected, mask, flips, sign, pairs, moved, seated, targets, settings: scene.settings,
-      positions: scene.rooms.map(room => room.position), expected }, evidence),
+    choice: sharedRelationChoiceRationale({ selected, mask, flips, sign, pairs, moved, seated, targets, settings: scene.settings,
+      positions: scene.rooms.map(room => room.position), expected, learnedEvidence, context }, evidence),
     why: `The small panel shows the ${colors} samples on either side of the control at ${boardPixelLocation(x, y)}. Changing it is predicted to make ${pairs === 1 ? 'one neighbouring pair' : `${pairs} neighbouring pairs`} of those colors tend to move ${direction}. The plan fills all ${targets} frames in ${flips === 1 ? 'one control change' : `${flips} control changes`}, the fewest found.${order}`,
     expected: `${movedRoomCount(moved)} should move after the control changes. ${seated} of the ${targets} framed positions should then be occupied.`,
     evidence,
-    boardFocus: [{ label: 'Control between the sample pieces', box: control.switchBox },
-      ...control.samples.map(box => ({ label: 'Sample piece in the small panel', box }))],
+    boardFocus: sharedRelationBoardFocus(scene, selected, expected),
     retainDecisionBoard: true,
   };
 }
@@ -349,17 +351,22 @@ export function projectRecalledRelation(transfer: RelationsAcquisition, previous
   const expected = project(scene.rooms, scene.relations, scene.settings, scene.grid.pitch, 1 << selected);
   const target = scene.rooms.find((room, i) => room.destination && !same(room.position, expected[i]!));
   const evidence = [...new Set([...witness.refs, ...previous?.refs ?? []])];
+  const clarity = sharedRelationClarityContext(scene, observation.observation_ref, previous?.clarity);
   return { scene, selected, expected, flips, control, target: target?.box ?? control.switchBox,
-    evidence, explanation: sharedRelationExplanation(scene, selected, expected, flips, [...new Set([observation.observation_ref, ...evidence])], observation.palette ?? [], plan.mask),
+    clarity, clarityBeforeRef: observation.observation_ref, clarityEpoch: observation.level_epoch, clarityScore: observation.levels_completed,
+    evidence, explanation: sharedRelationExplanation(scene, selected, expected, flips, [...new Set([observation.observation_ref, ...evidence])], observation.palette ?? [], plan.mask, witness.refs, clarity),
     novelty: !previous && transfer.training?.scene.rooms.length !== scene.rooms.length };
 }
 
 export function observeRecalledRelation(projection: NonNullable<ReturnType<typeof projectRecalledRelation>>, after: NativeObservation, rows: NativeRows) {
   const result = readScene(after.entities, rows, projection.scene);
   const matched = confirms(projection.scene, result, projection.selected, projection.expected);
+  const clarity = after.level_epoch === projection.clarityEpoch && after.levels_completed === projection.clarityScore
+    ? rememberSharedRelationClarity(projection.scene, result, projection.clarityBeforeRef, after.observation_ref, matched, projection.clarity)
+    : undefined;
   return { matched, observed: observedRelationOutcome(projection.scene, result, matched),
     local: { epoch: after.level_epoch, scene: result ?? projection.scene, blocked: !matched,
-    refs: [...projection.evidence.slice(-4), after.observation_ref] } };
+    refs: [...projection.evidence.slice(-4), after.observation_ref], ...(clarity ? { clarity } : {}) } };
 }
 
 export function createSicObservedSharedRelations(): NativeFamily<Proposal> {
@@ -387,6 +394,7 @@ export function createSicObservedSharedRelations(): NativeFamily<Proposal> {
       const affected = scene.rooms.filter((room, i) => !same(room.position, expected[i]!));
       const ref = observation.observation_ref, evidence: [string, ...string[]] = [ref,
         ...new Set([...witness.refs, ...(prior?.refs ?? [])].filter(value => value !== ref))];
+      const clarity = sharedRelationClarityContext(scene, ref, prior?.clarity);
       const strategy = 'adjust_shared_relation', label = observedSharedRelationsStrategies[strategy], parent = 'G_official_completion';
       const binding = await ObservedInputDomain.makeLocusWitness(observation, rows, control.point, { reason: label, evidence });
       if (!binding) return null;
@@ -396,10 +404,10 @@ export function createSicObservedSharedRelations(): NativeFamily<Proposal> {
         satisfactionContract: 'verify_projected_settled_positions_and_official_progress' };
       const need = { ...objective, id: sicNeedId(objective), status: 'assigned', evidence };
       const id = `shared-relations:${need.id}`;
-      return { status: 'proposed', kind: observedSharedRelationsId, actions, scene, selected, expected, refs: evidence, needId: need.id,
+      return { status: 'proposed', kind: observedSharedRelationsId, actions, scene, selected, expected, refs: evidence, needId: need.id, clarity,
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         steps: [{ action, point_binding: binding, expected_after: expected,
-          resolutionExplanation: sharedRelationExplanation(scene, selected, expected, flips, evidence, observation.palette ?? [], plan.mask) }],
+          resolutionExplanation: sharedRelationExplanation(scene, selected, expected, flips, evidence, observation.palette ?? [], plan.mask, witness.refs, clarity) }],
         sicSituationCard: { strategy, mode: 'solving', need: 'Settle the pieces in the visible frames', situation: label, agenda: [], evidence,
           control: control.switchBox, actors: affected.map(room => region(room.position, scene.actorSize)),
           destinations: affected.flatMap(room => room.destination ? [region(room.destination, scene.grid.pitch / 2 - 1)] : []) },
@@ -421,7 +429,7 @@ export function createSicObservedSharedRelations(): NativeFamily<Proposal> {
       return { matched, seal_prefix: true, reason: matched ? 'shared_relation_effect_confirmed' : 'shared_relation_effect_contradicted',
         observed: observedRelationOutcome(proposal.scene, result, matched) };
     },
-    record(before, after, _action, _first, second, proposal, _index, frames) {
+    record(before, after, _action, first, second, proposal, _index, frames) {
       if (after.levels_completed > before.levels_completed) {
         const proof = sharedRelationCompletion(proposal, frames);
         if (proof || frames.some(rows => relationFrameMatches(proposal.scene, proposal.selected, proposal.expected, rows))) witness = {
@@ -431,8 +439,30 @@ export function createSicObservedSharedRelations(): NativeFamily<Proposal> {
       }
       const result = after.level_epoch === before.level_epoch ? readScene(after.entities, second, proposal.scene) : null;
       const matched = confirms(proposal.scene, result, proposal.selected, proposal.expected);
-      local = { epoch: before.level_epoch, scene: result ?? proposal.scene, blocked: !matched, refs: [...proposal.refs.slice(-4), after.observation_ref] };
-      return { events: [] };
+      local = { epoch: before.level_epoch, scene: result ?? proposal.scene, blocked: !matched, refs: [...proposal.refs.slice(-4), after.observation_ref],
+        clarity: rememberSharedRelationClarity(proposal.scene, result, before.observation_ref, after.observation_ref, matched, proposal.clarity) };
+      const focus = sharedRelationBoardFocus(proposal.scene, proposal.selected, proposal.expected, result);
+      const animation = after.level_epoch === before.level_epoch && after.state === before.state
+        ? observedTrackedRegions(frames ?? [], second, focus) ?? observedSettledRegions(first, second, focus) : undefined;
+      // Compare the same switch in the two measured panels. A sign reversal
+      // does not mean that two colours have swapped places.
+      const prior = proposal.scene.settings[proposal.selected]!;
+      const returned = result?.settings.find(item => item.relation === prior.relation && same(item.point, prior.point));
+      const samples = (setting: PanelSetting, rows: NativeRows) =>
+        setting.samples.map(box => ({ box, ink: rows[box[1]]![box[0]]! }));
+      const resolutionObservation = matched && result && returned ? {
+        schema: 'sic.shared-relation-return.v1', kind: 'measured_panel_change',
+        beforeObservationRef: before.observation_ref, afterObservationRef: after.observation_ref,
+        control: prior.point, previousSign: prior.sign, currentSign: returned.sign,
+        samplesBefore: samples(prior, first), samplesAfter: samples(returned, second),
+        // A move can reveal another frame. Score the returned positions against
+        // the same targets that the choice and its check could already name.
+        positions: result.rooms.map((room, i) => ({ ink: room.pigment,
+          from: proposal.scene.rooms[i]!.position, to: room.position, targetBefore: proposal.scene.rooms[i]!.destination })),
+        ...countRoomPositions(proposal.scene, result.rooms.map(room => room.position)),
+      } : undefined;
+      return { events: [], ...(resolutionObservation ? { resolutionObservation } : {}),
+        ...(animation ? { resolutionAnimation: animation } : {}) };
     },
     state: () => ({ training, witness, local }),
     restore(value: NativeRecord) {
@@ -447,3 +477,4 @@ function region([x, y]: NativePoint, size: number): NativeBox {
   const half = (size - 1) / 2;
   return [x - half, y - half, x + half, y + half];
 }
+

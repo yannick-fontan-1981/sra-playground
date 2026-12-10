@@ -1,0 +1,29 @@
+{
+  "schema": "sic.clarity-lot-1-viewer-manifest.v1",
+  "games": [
+    {
+      "code": "CD82",
+      "sourceSha": "42e7cd34789dd5807f255b8952930dd635c1bd3d",
+      "routeVerified": true,
+      "levels": 6,
+      "actions": 111,
+      "fields": 333
+    },
+    {
+      "code": "DC22",
+      "sourceSha": "42e7cd34789dd5807f255b8952930dd635c1bd3d",
+      "routeVerified": true,
+      "levels": 6,
+      "actions": 630,
+      "fields": 1890
+    },
+    {
+      "code": "ETAG",
+      "sourceSha": "42e7cd34789dd5807f255b8952930dd635c1bd3d",
+      "routeVerified": true,
+      "levels": 6,
+      "actions": 274,
+      "fields": 822
+    }
+  ]
+}

@@ -145,7 +145,9 @@ export function createSicObservedPrefixQuotas(): NativeFamily<Proposal> {
         steps: [{ action, point_binding: binding, expected_after: expected,
           resolutionExplanation: {
             choice: prefixQuotaRationale({ before: old, desired, chain, rowMarks: scene.row_marks, columnMarks: scene.column_marks,
-              additionObserved: model.addition_observed, cutObserved: model.cut_observed, expected }, evidence),
+              additionObserved: model.addition_observed, cutObserved: model.cut_observed, expected,
+              anchorCell: scene.chains[chain].cells[0] as NativePoint, clickCell: [column, row], completesCounts,
+              rowAfter: Number(counts[`row:${row}`] ?? 0), columnAfter: Number(counts[`column:${column}`] ?? 0) }, evidence),
             why: `The row and column marks leave one set of tube lengths. The first tube still out of place has ${lengthBefore} filled cells and needs ${length}. This click ${operation} it to that length using the edit observed earlier.`,
             expected: forecast,
           } }],

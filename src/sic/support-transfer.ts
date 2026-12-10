@@ -6,7 +6,7 @@ import type { NativeCommand, NativeFamily, NativeObservation, NativeProposal, Na
 import { compileStrategyGraph, resolveStrategyGraph } from './strategy-agenda.ts';
 import { publicCompletionFrames } from './observed-role-completion.ts';
 import { sicNeedId } from './need-identity.ts';
-import { supportChoiceRationale } from './choice-progress-rationales.ts';
+import { supportChoiceRationale } from './choice-ordered-support-rationale.ts';
 
 export const supportTransferId = 'sic_ordered_support_transfer';
 const objective = 'G_official_completion';
@@ -98,6 +98,8 @@ export function createSicSupportTransfer(policy: OrderedSupportPolicy): NativeFa
         action, expected_after: index === 0 ? { selection: 'visible_member_selected' } : { configuration: expected },
         resolutionExplanation: {
           choice: supportChoiceRationale({ selection: index === 0, source, destination, target: scene.target, extent: width,
+            memberInk: member.value,
+            supportPoints: scene.geometry.supports.map(support => [support.point[1], support.point[0]] as const),
             receiving: receiving ?? null, nextExposed: nextTransfer?.source_support_index === source ? nextTransfer.extent : null,
             configuration: scene.configuration, expected, route: transfers,
             traversalOrder: result.selected!.plan.traversal_order_ordinal,

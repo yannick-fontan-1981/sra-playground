@@ -1,0 +1,169 @@
+{
+  "baseSha": "cb6c65ca8f88bec80da1af0dec2e308d607628fa",
+  "codeFreeze": "df61125cbbc05a50ab896a0842747e6c99190f7e",
+  "reviewCommit": "84e37299d7872f45e08f1eba6cb337608c4f51b0",
+  "scope": "Producer files changed between the previous review checkpoint and the last code change. Compared directly with GitHub contents at every game's reviewed commit. No claim about an integrated run.",
+  "files": [
+    {
+      "game": "GABA",
+      "path": "src/sic/choice-cargo-expectation.ts",
+      "sourceSha": "6568ecba126890753873a2e692d428cbcb946483",
+      "blob": "d8e7844cd0cace02d47c8eca486895d96094a1de",
+      "identicalAtFreeze": true
+    },
+    {
+      "game": "SC25",
+      "path": "src/sic/choice-cue-rationale.ts",
+      "sourceSha": "0cbd3acde3adbd5c27c9aea7407f348d7f6c3b32",
+      "blob": "522132dd6506cac00df56e80ce0209608d2d4491",
+      "identicalAtFreeze": true
+    },
+    {
+      "game": "MIND",
+      "path": "src/sic/choice-feedback-trial-rationale.ts",
+      "sourceSha": "a60842f246499e4317f9eb2f0bb7b9fe8f66c748",
+      "blob": "6500afc5286c98e4e5ad3a81e7037cc895156bc8",
+      "identicalAtFreeze": true
+    },
+    {
+      "game": "S5I5",
+      "path": "src/sic/choice-gauge-rationale.ts",
+      "sourceSha": "e09ef02afc05fd5d1d4b2817136d5da0c77a8ef0",
+      "blob": "877d450a590d0ac5421d77080daadb72c5802c25",
+      "identicalAtFreeze": true
+    },
+    {
+      "game": "HANO",
+      "path": "src/sic/choice-ordered-support-rationale.ts",
+      "sourceSha": "a60842f246499e4317f9eb2f0bb7b9fe8f66c748",
+      "blob": "b19e813bb5bf8e3cecc597e17d2af082127a955a",
+      "identicalAtFreeze": true
+    },
+    {
+      "game": "WA30",
+      "path": "src/sic/choice-oriented-delivery-rationale.ts",
+      "sourceSha": "df61125cbbc05a50ab896a0842747e6c99190f7e",
+      "blob": "d1f73cfe0ba19f49960cf2bea4d1b631d91ee981",
+      "identicalAtFreeze": true
+    },
+    {
+      "game": "PORT",
+      "path": "src/sic/choice-paired-passage-rationale.ts",
+      "sourceSha": "0cbd3acde3adbd5c27c9aea7407f348d7f6c3b32",
+      "blob": "ec1fc1d5e5503c681923a78b2e74bf51b05b1769",
+      "identicalAtFreeze": true
+    },
+    {
+      "game": "GABA",
+      "path": "src/sic/choice-pivot-cargo-rationale.ts",
+      "sourceSha": "6568ecba126890753873a2e692d428cbcb946483",
+      "blob": "b963df92aa303c9301b64aed39ccdb3c17a3f3a1",
+      "identicalAtFreeze": true
+    },
+    {
+      "game": "CN04",
+      "path": "src/sic/choice-port-pairing.ts",
+      "sourceSha": "ff6c10c2c608c22e34ee54207ff3cfa46998e1a8",
+      "blob": "411c9bd8ef0b8d2e31b224c2502c520f80bc9441",
+      "identicalAtFreeze": true
+    },
+    {
+      "game": "FOGW",
+      "path": "src/sic/choice-reception-access-rationale.ts",
+      "sourceSha": "e09ef02afc05fd5d1d4b2817136d5da0c77a8ef0",
+      "blob": "a71dd20d18f9fa2b24a0ac5462248d317ae67bc5",
+      "identicalAtFreeze": true
+    },
+    {
+      "game": "CRAF",
+      "path": "src/sic/choice-symbol-contribution.ts",
+      "sourceSha": "6568ecba126890753873a2e692d428cbcb946483",
+      "blob": "0b570697c9ec45820f8b0f9444afcc8e85ea5981",
+      "identicalAtFreeze": true
+    },
+    {
+      "game": "ZIPP",
+      "path": "src/sic/choice-trace-coverage-rationale.ts",
+      "sourceSha": "6568ecba126890753873a2e692d428cbcb946483",
+      "blob": "22c054e52bd868c05cc9f4f7b0f692fae08f2335",
+      "identicalAtFreeze": true
+    },
+    {
+      "game": "HPDL",
+      "path": "src/sic/choice-window-coverage-rationale.ts",
+      "sourceSha": "10fd60d6b8b65ddd8c83035bea7b7991acaba6b0",
+      "blob": "6c1d460227d2b9d90c48ebf16173beabcef413b2",
+      "identicalAtFreeze": true
+    },
+    {
+      "game": "MIND",
+      "path": "src/sic/feedback-trial.ts",
+      "sourceSha": "a60842f246499e4317f9eb2f0bb7b9fe8f66c748",
+      "blob": "91a3079b026cb002ffd6666f2e1580bc4f9eba9f",
+      "identicalAtFreeze": true
+    },
+    {
+      "game": "CRAF",
+      "path": "src/sic/observed-symbol-transactions.ts",
+      "sourceSha": "6568ecba126890753873a2e692d428cbcb946483",
+      "blob": "7d07bdc1d02ac8cf7567ec18311943b6e1c523c0",
+      "identicalAtFreeze": true
+    },
+    {
+      "game": "WA30",
+      "path": "src/sic/oriented-delivery.ts",
+      "sourceSha": "df61125cbbc05a50ab896a0842747e6c99190f7e",
+      "blob": "7ba2a4081129af130efb6813b40331f46b4a4a7c",
+      "identicalAtFreeze": true
+    },
+    {
+      "game": "PORT",
+      "path": "src/sic/paired-passage.ts",
+      "sourceSha": "0cbd3acde3adbd5c27c9aea7407f348d7f6c3b32",
+      "blob": "92436afb9709696e6c8e31fc67b446c9a369f316",
+      "identicalAtFreeze": true
+    },
+    {
+      "game": "GABA",
+      "path": "src/sic/pivot-cargo.ts",
+      "sourceSha": "6568ecba126890753873a2e692d428cbcb946483",
+      "blob": "cddcc2e9d8dc5a310140c2289c89ea19b78b2a3d",
+      "identicalAtFreeze": true
+    },
+    {
+      "game": "FOGW",
+      "path": "src/sic/reception-access.ts",
+      "sourceSha": "e09ef02afc05fd5d1d4b2817136d5da0c77a8ef0",
+      "blob": "d483e15ab8c13757319e685315ee334fac404432",
+      "identicalAtFreeze": true
+    },
+    {
+      "game": "FOGW",
+      "path": "src/sic/reception-sequence.ts",
+      "sourceSha": "e09ef02afc05fd5d1d4b2817136d5da0c77a8ef0",
+      "blob": "72abf99fc536eae635856d44d4342bc30a4ddfe0",
+      "identicalAtFreeze": true
+    },
+    {
+      "game": "SC25",
+      "path": "src/sic/reproduce-cue.ts",
+      "sourceSha": "0cbd3acde3adbd5c27c9aea7407f348d7f6c3b32",
+      "blob": "17bacdfc8d24578ba671e1640ea866bdf909d9d4",
+      "identicalAtFreeze": true
+    },
+    {
+      "game": "HANO",
+      "path": "src/sic/support-transfer.ts",
+      "sourceSha": "a60842f246499e4317f9eb2f0bb7b9fe8f66c748",
+      "blob": "d4bf5cedb98dbc4b73feb6a7bd96664eb2aa0e91",
+      "identicalAtFreeze": true
+    },
+    {
+      "game": "CRAF",
+      "path": "src/sic/symbol-contribution.ts",
+      "sourceSha": "6568ecba126890753873a2e692d428cbcb946483",
+      "blob": "b7443c6f043690ee33aef50c4b0eb684a0d6ac13",
+      "identicalAtFreeze": true
+    }
+  ]
+}

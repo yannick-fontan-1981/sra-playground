@@ -1,5 +1,5 @@
 import { choiceRationale } from './choice-rationale.ts';
-import { action, check, compareTerms, count, noun, pair, relate, sentences, type Clause } from './reasoning-english.ts';
+import { action, check, color, compareTerms, count, noun, pair, relate, sentences, site, type Clause } from './reasoning-english.ts';
 
 const n = (head: Parameters<typeof noun>[0], modifier?: NonNullable<Parameters<typeof noun>[1]>['modifier']) => noun(head, modifier ? { modifier } : {});
 const c = (head: Parameters<typeof count>[0], value: number, modifier?: Parameters<typeof count>[3]) => count(head, value, undefined, modifier);
@@ -12,24 +12,55 @@ export type FieldRepairFacts = {
   candidates: readonly { point: readonly number[]; support: number }[]; continuation: boolean;
   unchangedSources: boolean; modelInputs: unknown;
 };
-export function fieldRepairChoice(facts: FieldRepairFacts, evidence: readonly string[]) {
-  const matching = facts.sources.filter(source => source.value === facts.expected).length;
-  const target = noun('color', { ink: facts.expected });
-  const clauses: Clause[] = [action('agree', { subject: c('model', facts.fits, 'retained'), object: target,
-    location: n('cell', 'selected') }), action('differ', { subject: noun('color', { ink: facts.before }), object: target })];
-  if (matching) clauses.push(action('show', { subject: c('cell', matching, 'corresponding'), object: target }));
-  if (facts.candidates.length > 1) {
-    const tied = facts.candidates.filter(candidate => candidate.support === facts.support).length;
-    if (tied > 1) clauses.push(action('have', { subject: c('repair', tied, 'eligible'), object: n('support', 'equal') }));
-    clauses.push(action('rank', { subject: n(tied > 1 ? 'boardOrder' : 'support'), object: n('repair', 'selected'), state: 'first',
-      destination: { preposition: 'among', term: c('repair', tied > 1 ? tied : facts.candidates.length, 'eligible') } }));
+/** Consume the already selected repair; never rediscover, rank or change it.
+ * priorRewrites are filtered by the producer to the current initial color,
+ * then to distinct addresses AND observation refs. A known effect needs two
+ * such returns, including at least one with the current predicted color. */
+export function fieldRepairChoice(f: FieldRepairFacts, evidence: readonly string[]) {
+  const pixel = (point: readonly number[]) => site(point[0]! + 1, point[1]! + 1, 'pixel');
+  const selected = noun('cell', { location: pixel(f.point) });
+  const matching = f.sources.filter(source => source.value === f.expected);
+  const clauses: Clause[] = [action('be', { subject: selected, object: color(f.before) }),
+    action(f.fits > 1 ? 'agree' : 'predict', { subject: count('model', f.fits, undefined, 'retained'), object: color(f.expected), location: pixel(f.point) })];
+  for (const source of matching.slice(0, 2)) clauses.push(action('be', {
+    subject: noun('cell', { modifier: 'corresponding', location: pixel(source.point) }), object: color(source.value),
+  }));
+  if (matching.length > 2) clauses.push(action('show', {
+    subject: count('cell', matching.length, undefined, 'corresponding'), object: color(f.expected),
+  }));
+  if (f.candidates.length > 1) {
+    const tied = f.candidates.filter(option => option.support === f.support).length;
+    clauses.push(action('have', { subject: noun('repair', { modifier: 'selected' }),
+      object: count('source', f.support, undefined, 'corresponding') }));
+    if (tied > 1) clauses.push(action('have', { subject: count('repair', tied, undefined, 'eligible'),
+      object: noun('support', { modifier: 'equal', article: undefined }) }));
+    const competitor = f.candidates.find(option => option.point[0] !== f.point[0] || option.point[1] !== f.point[1]);
+    if (competitor && tied <= 1) clauses.push(action('have', { subject: noun('repair', { location: pixel(competitor.point) }),
+      object: count('source', competitor.support, undefined, 'corresponding') }));
+    clauses.push(action('rank', { subject: noun(tied > 1 ? 'boardOrder' : 'support'), object: noun('repair', { modifier: 'selected' }),
+      state: 'first', destination: { preposition: 'among', term: count('repair', tied > 1 ? tied : f.candidates.length, undefined, tied > 1 ? 'tied' : 'eligible') } }));
   }
-  clauses.push(facts.effectKnown
-    ? action('support', { subject: c('return', facts.priorRewrites.length, 'independent'), object: n('rewrite', 'local'), tense: 'past' })
-    : check(action('restore', { subject: n('click'), object: n('correspondence'), manner: 'in place' })));
-  if (facts.continuation) clauses.push(action('use', { subject: n('prediction', 'next'), object: n('source', 'unchanged'),
-    destination: { preposition: 'without', term: n('cell', 'edited') } }));
-  return choiceRationale('field-repair.model-consensus-and-independent-rewrite.v1', sentences(...clauses), facts, evidence);
+  const sameTarget = f.priorRewrites.filter(item => item.expected === f.expected).length;
+  if (f.priorRewrites.length) {
+    clauses.push(action('support', { subject: count('return', f.priorRewrites.length, undefined, 'independent'),
+      object: noun('rewrite', { modifier: 'local' }), origin: color(f.before), tense: 'past' }));
+    if (f.effectKnown && sameTarget > 0) clauses.push(action('show', { subject: count('return', sameTarget, f.priorRewrites.length, 'independent'),
+      object: color(f.expected), tense: 'past' }));
+  }
+  clauses.push(f.effectKnown && sameTarget > 0
+    ? action('use', { object: noun('rewrite', { modifier: 'observed' }), purpose: action('restore', { object: noun('correspondence'), location: selected }) })
+    : check(action('restore', { subject: noun('click'), object: noun('correspondence'), location: selected, manner: 'in place' })));
+  if (f.continuation) clauses.push(action('use', { subject: noun('prediction', { modifier: 'next' }),
+    object: f.sources.length === 1 ? noun('source', { modifier: 'unchanged' })
+      : noun('cell', { modifier: 'unchanged', plural: true, of: noun('source') }),
+    destination: { preposition: 'without', term: noun('cell', { modifier: 'edited', plural: true }) } }));
+  const expected = check(relate('and', action('change', { subject: selected, origin: color(f.before),
+    destination: { preposition: 'to', term: color(f.expected) }, manner: 'in place' }),
+  action('stay', { subject: noun('rest', { of: noun('pattern') }), state: 'unchanged' })));
+  return choiceRationale('field-repair.model-consensus-and-independent-rewrite.v1', sentences(...clauses),
+  { ...f, effectSupportScope: { initialColor: f.before, independentReturns: f.priorRewrites.length,
+    matchingTargetReturns: sameTarget, requiredIndependentReturns: 2 } }, evidence,
+  { goal: action('restore', { object: noun('correspondence'), location: selected }), expected });
 }
 
 export type TraceConstraint = { point: readonly number[]; reason: 'visited' | 'closed' | 'endpoint' | 'forced' | 'degree' | 'first_complete';
@@ -77,8 +108,15 @@ export type LightRouteFacts = {
   compared: readonly { lit: number; toward: number; length: number; nearFailure?: boolean }[];
   failedSites: readonly (readonly number[])[]; exposedSites: readonly string[]; interrupted: boolean;
   scene: unknown; timing: unknown; route: readonly (readonly number[])[];
+  origin?: readonly number[]; target?: readonly number[]; goal?: readonly number[];
+  transitFrames?: number; pauseFrames?: number;
 };
 export function lightRouteChoice(facts: LightRouteFacts, evidence: readonly string[]) {
+  const at = (point: readonly number[]) => site(point[0]! + 1, point[1]! + 1, 'pixel');
+  const destination = facts.target ? noun(facts.goal && facts.target.every((v, i) => v === facts.goal![i]) ? 'exit' : 'tile',
+    { modifier: 'selected', location: at(facts.target) }) : n('tile', 'selected');
+  const moving = noun('piece', { modifier: 'controlled', ...(facts.origin ? { location: at(facts.origin) } : {}) });
+  const waiting = facts.kind === 'sample' || facts.kind === 'timed_wait';
   let clause: Clause;
   if (facts.kind === 'sample') clause = facts.samples
     ? relate('so', action('reveal', { subject: c('observation', facts.samples, 'consecutive'), object: n('period', 'verified'), negative: true, tense: 'past' }),
@@ -86,10 +124,19 @@ export function lightRouteChoice(facts: LightRouteFacts, evidence: readonly stri
     : relate('so', facts.interrupted ? action('have', { subject: n('tile', 'current'), object: c('pixel', 0, 'exposed') })
       : action('avoid', { subject: n('tile', 'current'), object: pair(n('light', 'visible'), n('patrol', 'visible')) }),
       check(action('repeat', { subject: n('exposure'), purpose: action('identify', { object: n('window', 'safe') }) })));
-  else if (facts.kind === 'timed_wait' || facts.kind === 'timed_route') clause = relate('because',
-    action(facts.kind === 'timed_wait' ? 'prepare' : 'use', { subject: n(facts.kind === 'timed_wait' ? 'pause' : 'crossing'), object: n('window', 'safe') }),
-    action('predict', { subject: n('cycle', 'measured'), object: n('tile', 'clear'), extent: c('frame', facts.period!),
-      destination: { preposition: 'during', term: n(facts.kind === 'timed_wait' ? 'pause' : 'arrival', 'projected') } }));
+  else if (facts.kind === 'timed_wait' || facts.kind === 'timed_route') clause = sentences(
+    action('repeat', { subject: n('exposure', 'measured'), destination: { preposition: 'every', term: c('frame', facts.period!) } }),
+    relate('because',
+      action(waiting ? 'prepare' : 'use', { subject: n(waiting ? 'pause' : 'crossing'), object: n('window', 'safe') }),
+      action('predict', { subject: n('cycle', 'measured'), content: action('avoid', {
+        subject: moving, object: pair(n('light'), n('patrol')),
+        ...(waiting ? { location: facts.origin ? at(facts.origin) : n('tile', 'current') }
+          : { along: n('route', 'selected') }),
+        ...((waiting ? facts.pauseFrames : facts.transitFrames) !== undefined
+          ? { extent: c('frame', (waiting ? facts.pauseFrames : facts.transitFrames)!) } : {}),
+      }) })),
+    ...(!waiting && facts.target ? [action('reach', { subject: n('crossing', 'planned'), object: destination, tense: 'may',
+      ...(facts.transitFrames !== undefined ? { destination: { preposition: 'after' as const, term: c('frame', facts.transitFrames) } } : {}) })] : []));
   else if (facts.kind === 'refuge') clause = and(action('have', { subject: n('route', 'selected'), object: c('pixel', 0, 'exposed') }),
     action('include', { subject: n('observation', 'earlier'), object: n('tile', 'selected'), location: n('exposure'), negative: true }),
     action('exclude', { subject: n('search'), object: c('site', facts.failedSites.length, 'failed') }));
@@ -100,15 +147,25 @@ export function lightRouteChoice(facts: LightRouteFacts, evidence: readonly stri
   else {
     const runnerUp = facts.compared[1];
     const criterion = !runnerUp || runnerUp.lit !== facts.lit ? 'exposure' : runnerUp.toward !== facts.toward ? 'distance' : 'length';
-    clause = and(action('reduce', { subject: n('destination', 'selected'), object: noun('distance', { of: n('exit') }) }),
-      action('minimize', { subject: n('route', 'selected'), object: n(criterion),
-        destination: { preposition: 'among', term: c('route', facts.compared.length, 'compared') } }),
-      action('have', { subject: n('route', 'selected'), object: c('pixel', facts.lit, 'exposed') }));
+    clause = sentences(action('have', { subject: n('route', 'selected'), object: c('pixel', facts.lit, 'exposed') }),
+      action('compare', { subject: n('search'), object: n('exposure', 'visible'),
+        destination: { preposition: 'before', term: n('distance', 'remaining') } }),
+      action('minimize', { subject: n('search'), object: n(criterion, criterion === 'distance' ? 'remaining' : undefined),
+        destination: { preposition: 'among', term: criterion === 'exposure' ? c('route', facts.compared.length, 'compared')
+          : noun('route', { modifier: 'compared', plural: true,
+            with: criterion === 'distance' ? n('exposure', 'same') : pair(n('exposure', 'same'), n('distance', 'same')) }) } }),
+      action('remain', { subject: c('tile', facts.toward), destination: { preposition: 'between', term: pair(destination,
+        facts.goal ? noun('exit', { location: at(facts.goal) }) : n('exit')) } }));
   }
+  const expected = waiting ? sentences(check(action('stay', { subject: moving, manner: 'in place' })),
+    action('follow', { object: pair(noun('light', { modifier: 'moving' }), noun('patrol', { modifier: 'moving' })) }))
+    : check(relate('while', action('reach', { subject: moving, object: destination }),
+      action('change', { subject: n('light') })));
   return choiceRationale('lit-route.exposure-ranking-and-measured-phase.v1', sentences(clause,
     ...(facts.kind === 'refuge' && facts.compared.length > 1 ? [action('rank', { subject: n('search'), object: n('tile', 'selected'), state: 'first',
       destination: { preposition: 'by', term: pair(noun('distance', { of: n('site', 'failed') }), noun('length', { of: n('route') })) } })] : []),
-    ...(facts.interrupted && (facts.kind === 'refuge' || facts.kind === 'sample') ? [action('revise', { subject: n('interruption', 'earlier'), object: n('site', 'selected'), tense: 'past' })] : [])), facts, evidence);
+    ...(facts.interrupted && (facts.kind === 'refuge' || facts.kind === 'sample') ? [action('revise', { subject: n('interruption', 'earlier'), object: n('site', 'selected'), tense: 'past' })] : [])), facts, evidence,
+    { expected });
 }
 
 export function pairedPassageChoice(facts: {

@@ -1,0 +1,2130 @@
+{
+  "schema": "sic.clarity-lot4.inventory.v1",
+  "preparedFromMain": "966661d1a2537918c5bb9be20f980efafdabd2ef",
+  "nativeSourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+  "runId": 48395000648,
+  "sourceRatings": "docs/diagnostics/sic-choice-rationale-109/candidate-f-sampled-quality-ratings.json",
+  "sourceCorpus": "docs/diagnostics/sic-choice-rationale-109/candidate-f-sampled-quality-corpus.json.gz",
+  "sourceLegacy": "docs/diagnostics/sic-choice-rationale-109/candidate-f-sampled-quality-legacy.json.gz",
+  "sourceReview": "docs/diagnostics/sic-choice-rationale-109/candidate-f-sampled-quality-review.md",
+  "scope": "Preparation from retained F ratings and samples. No new native replay, score update, full-level review or channel admission is claimed.",
+  "totals": {
+    "games": 18,
+    "operations": 3668,
+    "previouslyReviewedOperations": 53,
+    "composedMissing": {
+      "reason": 0,
+      "expectation": 3166,
+      "result": 0
+    }
+  },
+  "priorityBatch": {
+    "series": 1,
+    "games": [
+      "GRIL",
+      "GARE",
+      "PIPE"
+    ],
+    "status": "handled separately by priority agents"
+  },
+  "batches": [
+    {
+      "series": 2,
+      "games": [
+        "AS66",
+        "CN04",
+        "CRAF"
+      ]
+    },
+    {
+      "series": 3,
+      "games": [
+        "FOGW",
+        "GABA",
+        "HANO"
+      ]
+    },
+    {
+      "series": 4,
+      "games": [
+        "HPDL",
+        "LS19",
+        "MIND"
+      ]
+    },
+    {
+      "series": 5,
+      "games": [
+        "PORT",
+        "S5I5",
+        "SC25"
+      ]
+    },
+    {
+      "series": 6,
+      "games": [
+        "SERI",
+        "SKBN",
+        "SS02"
+      ]
+    },
+    {
+      "series": 7,
+      "games": [
+        "TICT",
+        "WA30",
+        "ZIPP"
+      ]
+    }
+  ],
+  "perGame": {
+    "AS66": {
+      "previousScore": 1.7,
+      "provisional": true,
+      "reviewedOperations": 5,
+      "totalOperations": 161,
+      "completedLevels": 9,
+      "reviewedSamples": [
+        "AS66:L1:action:1",
+        "AS66:L9:action:147",
+        "AS66:L9:action:161",
+        "AS66:L3:action:14",
+        "AS66:L4:action:34"
+      ],
+      "composedMissing": {
+        "reason": 0,
+        "expectation": 161,
+        "result": 0
+      },
+      "UIAbsent": {
+        "reason": 0,
+        "expectation": 0,
+        "result": 0
+      },
+      "priorChannelFindings": {
+        "reason": {
+          "reviewed": 5,
+          "composed": 5,
+          "absent": 0,
+          "finding": "5/5 Why présents ; la comparaison Left/Right à 34 est utile, mais le lieu manque et 147 confond préparation et occupation finale."
+        },
+        "expectation": {
+          "reviewed": 5,
+          "composed": 0,
+          "absent": 5,
+          "finding": "0/5 Check composés, malgré des anciennes attentes précises sur les pièces, leur arrêt et le centre/direction de l’obstacle."
+        },
+        "result": {
+          "reviewed": 5,
+          "composed": 5,
+          "absent": 0,
+          "finding": "5/5 Observed présents ; quatre comptes de pixels ou soutien générique, puis une fin de niveau. Les retours indécis et les pièces restées sur place ne sont plus expliqués."
+        }
+      },
+      "firstDefect": "L9 A147 : distinguer ce premier geste, où les deux pièces restent en place (afterOccupied=0), du but à quinze commandes. Nommer les deux pièces et l'obstacle avant de décrire sa phase.",
+      "proposedTest": "Comparer A147 et A161 : le texte ne doit annoncer l'occupation simultanée immédiate que si la projection du geste la porte. À A147, conserver les positions inchangées et l'avance de l'obstacle.",
+      "producerFunctions": {
+        "src/sic/choice-motion-rationales.ts": [
+          "jointSlideChoice",
+          "cavityAccessChoice"
+        ],
+        "src/sic/choice-route-rationales.ts": [
+          "coupledChoiceRationale"
+        ]
+      },
+      "producerScope": "Family-specific functions live in shared source files. Limit edits to the named family or create an isolated module; grammar, renderer, generic input/prepared producers and admission registry need common integration.",
+      "retainedProofs": [
+        {
+          "id": "AS66:L1:action:1",
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:39bddf2920c3e13f",
+          "sourceChoiceSha256": "312acf41e45d5a6251c06f9d1b70808f22d00fdfd05ce7a5cc35434ef1ee7b54",
+          "detail": {
+            "artifact": "choice-rationale-lot-25-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+            "artifactSha256": "6ccfed6397a3f15209876933c62c02f1f85581c2dc33a8099c26502556df52cf",
+            "member": "candidate.jsonl.audit.jsonl",
+            "offset": 91628679,
+            "bytes": 103146,
+            "sha256": "2b76be687e695e2bae9cdde4d6a8c8cc4c07f01a71ee55794ee3a2fb1061d78b"
+          },
+          "acquired": {
+            "artifact": "choice-rationale-lot-25-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+            "artifactSha256": "6ccfed6397a3f15209876933c62c02f1f85581c2dc33a8099c26502556df52cf",
+            "member": "candidate.jsonl.audit-events.jsonl",
+            "offset": 180360322,
+            "bytes": 12467,
+            "sha256": "7e5bdc75e95ff1b4ba3c35e7de2718466e4390e62091bd9fe30fa63d87abebab"
+          }
+        },
+        {
+          "id": "AS66:L9:action:147",
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:9:revision:147:frame:64ace0ce988769bb",
+          "sourceChoiceSha256": "0e7a6d9b290159cc56f4d3043c3b8c464249335446f4424d4ecca9c2eb653aeb",
+          "detail": {
+            "artifact": "choice-rationale-lot-25-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+            "artifactSha256": "6ccfed6397a3f15209876933c62c02f1f85581c2dc33a8099c26502556df52cf",
+            "member": "candidate.jsonl.audit.jsonl",
+            "offset": 146710798,
+            "bytes": 420687,
+            "sha256": "b6ae84581b67315e10bcd76010f9a7301cb649f7c41d3ee6a9f661f0d90ea461"
+          },
+          "acquired": {
+            "artifact": "choice-rationale-lot-25-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+            "artifactSha256": "6ccfed6397a3f15209876933c62c02f1f85581c2dc33a8099c26502556df52cf",
+            "member": "candidate.jsonl.audit-events.jsonl",
+            "offset": 233933363,
+            "bytes": 89619,
+            "sha256": "53e744a686571b504da895e37d95b91a7abd3e0468bdc9568a686d72abd020d3"
+          }
+        },
+        {
+          "id": "AS66:L9:action:161",
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:9:revision:161:frame:4cafbb23577a1cdd",
+          "sourceChoiceSha256": "1ef315eaf03ddc66d0fa03e5d7615a86261ece8db8c07e282eff8e5aec27714e",
+          "detail": {
+            "artifact": "choice-rationale-lot-25-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+            "artifactSha256": "6ccfed6397a3f15209876933c62c02f1f85581c2dc33a8099c26502556df52cf",
+            "member": "candidate.jsonl.audit.jsonl",
+            "offset": 152170090,
+            "bytes": 482692,
+            "sha256": "c4b4f92875571162998a6f75e166e3030dcdb1798dc7cf3de5c2ce577545612e"
+          },
+          "acquired": {
+            "artifact": "choice-rationale-lot-25-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+            "artifactSha256": "6ccfed6397a3f15209876933c62c02f1f85581c2dc33a8099c26502556df52cf",
+            "member": "candidate.jsonl.audit-events.jsonl",
+            "offset": 239498312,
+            "bytes": 87722,
+            "sha256": "fef30e8de306d1aca0d86a1fb86b3623f9d3c77bc9e4953ff6f54976abb9c429"
+          }
+        },
+        {
+          "id": "AS66:L3:action:14",
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:14:frame:00058e512787aca8",
+          "sourceChoiceSha256": "1dab8e20905cbcd7ae82ed36939e5386169d89ddac0b569e8dd86dfb0894f6c0",
+          "detail": {
+            "artifact": "choice-rationale-lot-25-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+            "artifactSha256": "6ccfed6397a3f15209876933c62c02f1f85581c2dc33a8099c26502556df52cf",
+            "member": "candidate.jsonl.audit.jsonl",
+            "offset": 94956557,
+            "bytes": 262812,
+            "sha256": "aaf2840fa76dba44c33613b385273b259f264b1f287dcf1454f695b15957f426"
+          },
+          "acquired": {
+            "artifact": "choice-rationale-lot-25-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+            "artifactSha256": "6ccfed6397a3f15209876933c62c02f1f85581c2dc33a8099c26502556df52cf",
+            "member": "candidate.jsonl.audit-events.jsonl",
+            "offset": 183639815,
+            "bytes": 59985,
+            "sha256": "2139d7374539d352c3aeba41740567d43bc78c824407899d61878e5e159573cc"
+          }
+        },
+        {
+          "id": "AS66:L4:action:34",
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:34:frame:58f64a2e84022ac4",
+          "sourceChoiceSha256": "e1ce527ccb959b13e6e1c3dd9fb64738dc2673359022c7de6cb135c7f994385f",
+          "detail": {
+            "artifact": "choice-rationale-lot-25-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+            "artifactSha256": "6ccfed6397a3f15209876933c62c02f1f85581c2dc33a8099c26502556df52cf",
+            "member": "candidate.jsonl.audit.jsonl",
+            "offset": 102972470,
+            "bytes": 282362,
+            "sha256": "8db459cd5a3958ce40fcba51fc4843d9ff2e2fd1e86d9a32b9d47ca25bd5d9d8"
+          },
+          "acquired": {
+            "artifact": "choice-rationale-lot-25-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+            "artifactSha256": "6ccfed6397a3f15209876933c62c02f1f85581c2dc33a8099c26502556df52cf",
+            "member": "candidate.jsonl.audit-events.jsonl",
+            "offset": 191363628,
+            "bytes": 84351,
+            "sha256": "3a488fd49721b2a0a7aa81136c79782b56515e19c112afba28d824f1f4de5979"
+          }
+        }
+      ],
+      "nextAction": "Reopen the listed retained F samples and legacy comparisons, then read the containing level chronologically before changing the producer or replaying."
+    },
+    "CN04": {
+      "previousScore": 1.8,
+      "provisional": true,
+      "reviewedOperations": 3,
+      "totalOperations": 240,
+      "completedLevels": 6,
+      "reviewedSamples": [
+        "CN04:L1:action:1",
+        "CN04:L6:action:240",
+        "CN04:L2:action:31"
+      ],
+      "composedMissing": {
+        "reason": 0,
+        "expectation": 240,
+        "result": 0
+      },
+      "UIAbsent": {
+        "reason": 0,
+        "expectation": 0,
+        "result": 0
+      },
+      "priorChannelFindings": {
+        "reason": {
+          "reviewed": 3,
+          "composedInReviewedSamples": 3,
+          "finding": "The sampled reasons preserve input order, geometric fit and route length while leaving piece identification and the particular connector pairs unresolved."
+        },
+        "expectation": {
+          "reviewed": 3,
+          "composedInReviewedSamples": 0,
+          "finding": "All three sampled composed Check fields are absent; the inherited text specifies position, orientation, stopping point and unchanged pieces."
+        },
+        "result": {
+          "reviewed": 3,
+          "composedInReviewedSamples": 3,
+          "finding": "A1 is only 144 changed pixels. A31 gives a translated pattern but omits its white matching shape and uncertain control. A240 is completion without the eight pairs and separated solids."
+        }
+      },
+      "firstDefect": "L1 A1 puis L2 A31 : nommer la pièce qui répond, sa forme blanche et les connecteurs à apparier; conserver l'incertitude sur le contrôle direct.",
+      "proposedTest": "Le Check doit nommer position/orientation/arrêt et autres pièces immobiles; au dernier geste, Observed ne doit pas déduire huit paires du seul verdict officiel.",
+      "producerFunctions": {
+        "src/sic/choice-motion-rationales.ts": [
+          "cavityAccessChoice"
+        ],
+        "src/sic/choice-route-rationales.ts": [
+          "portChoiceRationale"
+        ]
+      },
+      "producerScope": "Family-specific functions live in shared source files. Limit edits to the named family or create an isolated module; grammar, renderer, generic input/prepared producers and admission registry need common integration.",
+      "retainedProofs": [
+        {
+          "id": "CN04:L1:action:1",
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:76e9c99bc22f6b77",
+          "sourceChoiceSha256": "c86d6cd121973dcb3585c0caed1878219f45c68d14c8d5ced9e4f777a752e276",
+          "detail": {
+            "artifact": "choice-rationale-lot-23-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+            "artifactSha256": "18f5379eb4b5fcb4d817bafeac69d37c50e9e4b3f18fa2d2c237b99df192758c",
+            "member": "candidate.jsonl.audit.jsonl",
+            "offset": 0,
+            "bytes": 91952,
+            "sha256": "571a308f88f4ce9d4594c74bd1065aeac98b5cf0e2c78fdc53a8c2a709656118"
+          },
+          "acquired": {
+            "artifact": "choice-rationale-lot-23-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+            "artifactSha256": "18f5379eb4b5fcb4d817bafeac69d37c50e9e4b3f18fa2d2c237b99df192758c",
+            "member": "candidate.jsonl.audit-events.jsonl",
+            "offset": 65458,
+            "bytes": 8889,
+            "sha256": "47bcd8484e9fdca3309b48db4dda51f800e9303b10c9ffb1a0275163f1eac952"
+          }
+        },
+        {
+          "id": "CN04:L6:action:240",
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:240:frame:338efe487995dbe8",
+          "sourceChoiceSha256": "b17feebc574df45976c54c23f79e43a606c289f3757fb126096d8da276283acc",
+          "detail": {
+            "artifact": "choice-rationale-lot-23-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+            "artifactSha256": "18f5379eb4b5fcb4d817bafeac69d37c50e9e4b3f18fa2d2c237b99df192758c",
+            "member": "candidate.jsonl.audit.jsonl",
+            "offset": 54809725,
+            "bytes": 250051,
+            "sha256": "9d638a23f287b23e86c6e10cefd480c31c934a26fb9158841aadb6c4f095109b"
+          },
+          "acquired": {
+            "artifact": "choice-rationale-lot-23-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+            "artifactSha256": "18f5379eb4b5fcb4d817bafeac69d37c50e9e4b3f18fa2d2c237b99df192758c",
+            "member": "candidate.jsonl.audit-events.jsonl",
+            "offset": 53435635,
+            "bytes": 78069,
+            "sha256": "095251fd3242ba4eb33a52a6eda32655b23d687aecedac00e3ea8df7bc5d5cb3"
+          }
+        },
+        {
+          "id": "CN04:L2:action:31",
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:31:frame:e742736fb51a0840",
+          "sourceChoiceSha256": "e2d09db2436521daafc55582411922aec82649cc0aede6e0510d82ec815b435a",
+          "detail": {
+            "artifact": "choice-rationale-lot-23-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+            "artifactSha256": "18f5379eb4b5fcb4d817bafeac69d37c50e9e4b3f18fa2d2c237b99df192758c",
+            "member": "candidate.jsonl.audit.jsonl",
+            "offset": 5273865,
+            "bytes": 201764,
+            "sha256": "fa91b71070e37893067b5f2c8c666556c498c98ac837d2933d109c274a6b25a0"
+          },
+          "acquired": {
+            "artifact": "choice-rationale-lot-23-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+            "artifactSha256": "18f5379eb4b5fcb4d817bafeac69d37c50e9e4b3f18fa2d2c237b99df192758c",
+            "member": "candidate.jsonl.audit-events.jsonl",
+            "offset": 4869967,
+            "bytes": 62188,
+            "sha256": "7d2a39d9898ddb1f33d23094f6331ef1a1aca66e85340dff101f93ef4e5a687d"
+          }
+        }
+      ],
+      "nextAction": "Reopen the listed retained F samples and legacy comparisons, then read the containing level chronologically before changing the producer or replaying."
+    },
+    "CRAF": {
+      "previousScore": 2,
+      "provisional": true,
+      "reviewedOperations": 3,
+      "totalOperations": 106,
+      "completedLevels": 6,
+      "reviewedSamples": [
+        "CRAF:L1:action:1",
+        "CRAF:L6:action:106",
+        "CRAF:L1:action:7"
+      ],
+      "composedMissing": {
+        "reason": 0,
+        "expectation": 106,
+        "result": 0
+      },
+      "UIAbsent": {
+        "reason": 0,
+        "expectation": 0,
+        "result": 0
+      },
+      "priorChannelFindings": {
+        "reason": {
+          "reviewed": 3,
+          "composedInReviewedSamples": 3,
+          "finding": "The reasons use useful colors and direct matches, but should distinguish the guide's hollow request from the selected solid symbol."
+        },
+        "expectation": {
+          "reviewed": 3,
+          "composedInReviewedSamples": 0,
+          "finding": "All three expectations are absent from the composed channel."
+        },
+        "result": {
+          "reviewed": 3,
+          "composedInReviewedSamples": 3,
+          "finding": "65/66 changed pixels replace visible selection or fulfillment; the last operation only reports completion."
+        }
+      },
+      "firstDefect": "L1 A1→A7 : distinguer la demande creuse du guide et le symbole plein choisi dans le stock, puis le signe visible de livraison acceptée.",
+      "proposedTest": "Sélection et livraison doivent avoir des Check distincts : contour de sélection, demande remplie et stock inchangé ou modifié selon le reçu.",
+      "producerFunctions": {
+        "src/sic/choice-family-rationales.ts": [
+          "symbolChoiceRationale"
+        ]
+      },
+      "producerScope": "Family-specific functions live in shared source files. Limit edits to the named family or create an isolated module; grammar, renderer, generic input/prepared producers and admission registry need common integration.",
+      "retainedProofs": [
+        {
+          "id": "CRAF:L1:action:1",
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:2731a599e06fc2a4",
+          "sourceChoiceSha256": "ed28bdde04a05795fe2fd43275244fa30d2c3537c428417a2f7104eb5a706ee8",
+          "detail": {
+            "artifact": "choice-rationale-lot-21-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+            "artifactSha256": "744e991e40ce0437cd5795a86b8b05b7e6d5575e3f71bc21e74949da4002a666",
+            "member": "candidate.jsonl.audit.jsonl",
+            "offset": 152237772,
+            "bytes": 84406,
+            "sha256": "2d8d2cdf24a8e6fcf6cf3ef87f7ff1a883d324718d15d0c7b274ec3971eb7cbb"
+          },
+          "acquired": {
+            "artifact": "choice-rationale-lot-21-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+            "artifactSha256": "744e991e40ce0437cd5795a86b8b05b7e6d5575e3f71bc21e74949da4002a666",
+            "member": "candidate.jsonl.audit-events.jsonl",
+            "offset": 305208704,
+            "bytes": 11216,
+            "sha256": "c7f356bb5ba082fdf520beb92034d0cbe7a0ea7055753e4609a739c9e3a2a80b"
+          }
+        },
+        {
+          "id": "CRAF:L6:action:106",
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:106:frame:dc99bc1fc3986b78",
+          "sourceChoiceSha256": "b31d17fde3987a78c4416d10b922c644d3aa736df6c78ce38686b4793885240c",
+          "detail": {
+            "artifact": "choice-rationale-lot-21-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+            "artifactSha256": "744e991e40ce0437cd5795a86b8b05b7e6d5575e3f71bc21e74949da4002a666",
+            "member": "candidate.jsonl.audit.jsonl",
+            "offset": 188822245,
+            "bytes": 406087,
+            "sha256": "1434e994fee96db7ad2742a396c35e2854b94fc712c1f1e3474c572ce5391dc8"
+          },
+          "acquired": {
+            "artifact": "choice-rationale-lot-21-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+            "artifactSha256": "744e991e40ce0437cd5795a86b8b05b7e6d5575e3f71bc21e74949da4002a666",
+            "member": "candidate.jsonl.audit-events.jsonl",
+            "offset": 340890689,
+            "bytes": 127139,
+            "sha256": "df48aa3ecf5f01f695139cad02dc408e08068ffc1edf560f6b3593c071ccc73c"
+          }
+        },
+        {
+          "id": "CRAF:L1:action:7",
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:7:frame:4b15f9297b7b220a",
+          "sourceChoiceSha256": "96a81f67649342b50ad27157e5df7941812043cc6198ef41e04b78dba0f8753d",
+          "detail": {
+            "artifact": "choice-rationale-lot-21-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+            "artifactSha256": "744e991e40ce0437cd5795a86b8b05b7e6d5575e3f71bc21e74949da4002a666",
+            "member": "candidate.jsonl.audit.jsonl",
+            "offset": 153128728,
+            "bytes": 185271,
+            "sha256": "c6afadf887937f2dce2b4ca52bcffd6db18d647534dd851743b7eebb3d9ac406"
+          },
+          "acquired": {
+            "artifact": "choice-rationale-lot-21-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+            "artifactSha256": "744e991e40ce0437cd5795a86b8b05b7e6d5575e3f71bc21e74949da4002a666",
+            "member": "candidate.jsonl.audit-events.jsonl",
+            "offset": 306093913,
+            "bytes": 36795,
+            "sha256": "c107e11285271bd77867574b0b195d9f8832bf55f4e29d62eed6963d9a55c172"
+          }
+        }
+      ],
+      "nextAction": "Reopen the listed retained F samples and legacy comparisons, then read the containing level chronologically before changing the producer or replaying."
+    },
+    "FOGW": {
+      "previousScore": 1.9,
+      "provisional": true,
+      "reviewedOperations": 3,
+      "totalOperations": 173,
+      "completedLevels": 6,
+      "reviewedSamples": [
+        "FOGW:L1:action:1",
+        "FOGW:L6:action:173",
+        "FOGW:L4:action:49"
+      ],
+      "composedMissing": {
+        "reason": 0,
+        "expectation": 173,
+        "result": 0
+      },
+      "UIAbsent": {
+        "reason": 0,
+        "expectation": 0,
+        "result": 0
+      },
+      "priorChannelFindings": {
+        "reason": {
+          "reviewed": 3,
+          "composedInReviewedSamples": 3,
+          "finding": "Three reasons read across unmeasured displacement, activation and final occupancy. They explain intentions but lose object identities."
+        },
+        "expectation": {
+          "reviewed": 3,
+          "composedInReviewedSamples": 0,
+          "finding": "All three absent; old checks specify movement, losing track of the piece, maintaining occupancy and retaining earlier badge changes."
+        },
+        "result": {
+          "reviewed": 3,
+          "composedInReviewedSamples": 3,
+          "finding": "A1's 31 pixels conceal failed identification; A49's 53 pixels conceal approach; A173's completion conceals the observed badge response."
+        }
+      },
+      "firstDefect": "L1 A1 : le retour perd l'identification de la pièce; conserver explicitement cette incertitude avant de reprendre le suivi par coins.",
+      "proposedTest": "Sur A49 et A173, séparer approche, occupation et réaction du badge; un compte de pixels ne confirme pas l'activation ni les badges antérieurs.",
+      "producerFunctions": {
+        "src/sic/choice-navigation-rationales.ts": [
+          "supportChoiceRationale"
+        ]
+      },
+      "producerScope": "Family-specific functions live in shared source files. Limit edits to the named family or create an isolated module; grammar, renderer, generic input/prepared producers and admission registry need common integration.",
+      "retainedProofs": [
+        {
+          "id": "FOGW:L1:action:1",
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:68605777340ade0d",
+          "sourceChoiceSha256": "44c8f6e7d47e456d46a7d15d001be9d0d4b380512bb59c4aa3c9d43c72e85fcd",
+          "detail": {
+            "artifact": "choice-rationale-lot-13-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+            "artifactSha256": "c1f59bc758387c0475aecda57cde9d2449b9045ebfb30cd1a7a026aa617c195c",
+            "member": "candidate.jsonl.audit.jsonl",
+            "offset": 267949918,
+            "bytes": 115918,
+            "sha256": "ec373f006e1a9176e983f7afca0b70a6e314dbaad19174067f98c5c08c53249d"
+          },
+          "acquired": {
+            "artifact": "choice-rationale-lot-13-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+            "artifactSha256": "c1f59bc758387c0475aecda57cde9d2449b9045ebfb30cd1a7a026aa617c195c",
+            "member": "candidate.jsonl.audit-events.jsonl",
+            "offset": 527343801,
+            "bytes": 13209,
+            "sha256": "075d04630a4e20035bc6739bdb8d72ccaa65b2d6d34c1708afb21250a7952cb4"
+          }
+        },
+        {
+          "id": "FOGW:L6:action:173",
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:173:frame:e0364f181f80c7d7",
+          "sourceChoiceSha256": "5ee58cab08fc1ba4c3b79253254ea1987652aa2598551d9f6e9e60a466dc844c",
+          "detail": {
+            "artifact": "choice-rationale-lot-13-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+            "artifactSha256": "c1f59bc758387c0475aecda57cde9d2449b9045ebfb30cd1a7a026aa617c195c",
+            "member": "candidate.jsonl.audit.jsonl",
+            "offset": 313265111,
+            "bytes": 327511,
+            "sha256": "2e84852c467c67a33b520be504b10aa1d55276643efec9940655ab49acad9b1d"
+          },
+          "acquired": {
+            "artifact": "choice-rationale-lot-13-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+            "artifactSha256": "c1f59bc758387c0475aecda57cde9d2449b9045ebfb30cd1a7a026aa617c195c",
+            "member": "candidate.jsonl.audit-events.jsonl",
+            "offset": 571816102,
+            "bytes": 85007,
+            "sha256": "72091ab1906fb3348318cdab10c4a1fecb79de48cd3d0d9bf856fb73a5e5b506"
+          }
+        },
+        {
+          "id": "FOGW:L4:action:49",
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:49:frame:823777616c9b12f7",
+          "sourceChoiceSha256": "8226c7ab50323e85708ddcf06d292cd5c04e6b6d00e406660cdd2f309a0e21fd",
+          "detail": {
+            "artifact": "choice-rationale-lot-13-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+            "artifactSha256": "c1f59bc758387c0475aecda57cde9d2449b9045ebfb30cd1a7a026aa617c195c",
+            "member": "candidate.jsonl.audit.jsonl",
+            "offset": 278412675,
+            "bytes": 337715,
+            "sha256": "d022d6999f26a5199081ed82d641b4c5cc4f39bdc94789d6256daf7f7919779f"
+          },
+          "acquired": {
+            "artifact": "choice-rationale-lot-13-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+            "artifactSha256": "c1f59bc758387c0475aecda57cde9d2449b9045ebfb30cd1a7a026aa617c195c",
+            "member": "candidate.jsonl.audit-events.jsonl",
+            "offset": 537397373,
+            "bytes": 79793,
+            "sha256": "9addcb9805c91d65da989a38bee7734b5831cfd7d47003a04b840e1def681394"
+          }
+        }
+      ],
+      "nextAction": "Reopen the listed retained F samples and legacy comparisons, then read the containing level chronologically before changing the producer or replaying."
+    },
+    "GABA": {
+      "previousScore": 3.5,
+      "provisional": true,
+      "reviewedOperations": 3,
+      "totalOperations": 447,
+      "completedLevels": 6,
+      "reviewedSamples": [
+        "GABA:L1:action:1",
+        "GABA:L6:action:447",
+        "GABA:L4:action:211"
+      ],
+      "composedMissing": {
+        "reason": 0,
+        "expectation": 0,
+        "result": 0
+      },
+      "UIAbsent": {
+        "reason": 0,
+        "expectation": 0,
+        "result": 0
+      },
+      "priorChannelFindings": {
+        "reason": {
+          "reviewed": 3,
+          "composedInReviewedSamples": 3,
+          "finding": "Three reasons present: modeled attachment, measured rotation, measured release. The model-versus-acquired distinction is maintained."
+        },
+        "expectation": {
+          "reviewed": 3,
+          "composedInReviewedSamples": 3,
+          "finding": "All three composed checks identify actor, group size, exact placement or clockwise turn and preservation of other groups."
+        },
+        "result": {
+          "reviewed": 3,
+          "composedInReviewedSamples": 3,
+          "finding": "A1 and A211 lose color/rotation details to 72/150-pixel counts; A447 loses released loads on matching pads to official completion."
+        }
+      },
+      "firstDefect": "L4 A211 : nommer la case de rotation et les récepteurs que cette orientation permettra; relier le Check précis à la pose réellement observée.",
+      "proposedTest": "Relire A1/A211/A447 : attache testée, rotation mesurée puis libération. Conserver couleur, groupe de trois tuiles et immobilité des groupes déjà livrés. Check présent ≠ admis.",
+      "producerFunctions": {
+        "src/sic/choice-route-rationales.ts": [
+          "cargoChoiceRationale"
+        ],
+        "src/sic/choice-cargo-expectation.ts": [
+          "producer to inspect with cargoChoiceRationale"
+        ]
+      },
+      "producerScope": "Family-specific functions live in shared source files. Limit edits to the named family or create an isolated module; grammar, renderer, generic input/prepared producers and admission registry need common integration.",
+      "retainedProofs": [
+        {
+          "id": "GABA:L1:action:1",
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:dad2631650c92187",
+          "sourceChoiceSha256": "cfa05e87da004a754206dac2e27d7253d2b5d7eaad467e529cd92794e7e4357a",
+          "detail": {
+            "artifact": "choice-rationale-lot-20-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+            "artifactSha256": "79b431e5cad0f14b55787c17899d6030db0aed75e49bd887fb1ca59db8879a76",
+            "member": "candidate.jsonl.audit.jsonl",
+            "offset": 0,
+            "bytes": 89346,
+            "sha256": "7c7036f0c29852ea547c4ffb5186ec981e809f7f1dc159f59d3434479250c8b4"
+          },
+          "acquired": {
+            "artifact": "choice-rationale-lot-20-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+            "artifactSha256": "79b431e5cad0f14b55787c17899d6030db0aed75e49bd887fb1ca59db8879a76",
+            "member": "candidate.jsonl.audit-events.jsonl",
+            "offset": 64294,
+            "bytes": 7710,
+            "sha256": "a3abb6a3afa86f78d987c9d21c80f63e2d424ccc889a26d155a857c42c7ce7d2"
+          }
+        },
+        {
+          "id": "GABA:L6:action:447",
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:447:frame:d6f0826d3cc19aa3",
+          "sourceChoiceSha256": "80d0a69eb4f34eca1aa8f473a5724173377a9ecf913f21935916b6cc24b52f1f",
+          "detail": {
+            "artifact": "choice-rationale-lot-20-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+            "artifactSha256": "79b431e5cad0f14b55787c17899d6030db0aed75e49bd887fb1ca59db8879a76",
+            "member": "candidate.jsonl.audit.jsonl",
+            "offset": 133026233,
+            "bytes": 313120,
+            "sha256": "5d9ab70ccb0b0e3f88e0c9622d7831e40fe11790e99895879b7052d94d6fe148"
+          },
+          "acquired": {
+            "artifact": "choice-rationale-lot-20-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+            "artifactSha256": "79b431e5cad0f14b55787c17899d6030db0aed75e49bd887fb1ca59db8879a76",
+            "member": "candidate.jsonl.audit-events.jsonl",
+            "offset": 134311059,
+            "bytes": 68900,
+            "sha256": "21dc717b98493e50f4496dbefac9702d2d64d722057c777a02ace932f9673247"
+          }
+        },
+        {
+          "id": "GABA:L4:action:211",
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:211:frame:f76b8f1c628c664b",
+          "sourceChoiceSha256": "4e78ce4e9f9c55220e37ea84c10fd1b49ad3690db0308bd5edaf08a7a9ddd222",
+          "detail": {
+            "artifact": "choice-rationale-lot-20-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+            "artifactSha256": "79b431e5cad0f14b55787c17899d6030db0aed75e49bd887fb1ca59db8879a76",
+            "member": "candidate.jsonl.audit.jsonl",
+            "offset": 59273548,
+            "bytes": 309285,
+            "sha256": "404153638e5c9527ad0cde9c0a8a049badf5c19a40df4cda4490fc3cc9741ecb"
+          },
+          "acquired": {
+            "artifact": "choice-rationale-lot-20-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+            "artifactSha256": "79b431e5cad0f14b55787c17899d6030db0aed75e49bd887fb1ca59db8879a76",
+            "member": "candidate.jsonl.audit-events.jsonl",
+            "offset": 57822731,
+            "bytes": 64127,
+            "sha256": "d5a3c584abb6a4688f37ec3b76738809c914abf2693ee06b749779a152a1027c"
+          }
+        }
+      ],
+      "nextAction": "Reopen the listed retained F samples and legacy comparisons, then read the containing level chronologically before changing the producer or replaying."
+    },
+    "HANO": {
+      "previousScore": 2,
+      "provisional": true,
+      "reviewedOperations": 3,
+      "totalOperations": 60,
+      "completedLevels": 4,
+      "reviewedSamples": [
+        "HANO:L1:action:1",
+        "HANO:L4:action:60",
+        "HANO:L4:action:40"
+      ],
+      "composedMissing": {
+        "reason": 0,
+        "expectation": 60,
+        "result": 0
+      },
+      "UIAbsent": {
+        "reason": 0,
+        "expectation": 0,
+        "result": 0
+      },
+      "priorChannelFindings": {
+        "reason": {
+          "reviewed": 3,
+          "composedInReviewedSamples": 3,
+          "finding": "The dependency is useful; name source and receiving supports and call the measurements piece widths."
+        },
+        "expectation": {
+          "reviewed": 3,
+          "composedInReviewedSamples": 0,
+          "finding": "All three composed Check fields are absent."
+        },
+        "result": {
+          "reviewed": 3,
+          "composedInReviewedSamples": 3,
+          "finding": "Selection and stack changes become counts plus supported-prediction claims. The final stack is not described."
+        }
+      },
+      "firstDefect": "L4 A40 : remplacer « exposed pixels » par largeur de la pièce et nommer supports source/récepteur; dire quelle pièce plus large devient accessible.",
+      "proposedTest": "Séparer clic de sélection et transfert; le dernier Observed doit décrire l'empilement des quatre pièces sur le support marqué si le retour l'établit.",
+      "producerFunctions": {
+        "src/sic/choice-progress-rationales.ts": [
+          "supportChoiceRationale"
+        ]
+      },
+      "producerScope": "Family-specific functions live in shared source files. Limit edits to the named family or create an isolated module; grammar, renderer, generic input/prepared producers and admission registry need common integration.",
+      "retainedProofs": [
+        {
+          "id": "HANO:L1:action:1",
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:b98de996d71bd158",
+          "sourceChoiceSha256": "5aec8add427244080164a243cb383266aa22cbb23b2c0af487e80529f291739c",
+          "detail": {
+            "artifact": "choice-rationale-lot-19-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+            "artifactSha256": "6232269d0d9b08436a46c0169096fa9ec99453e96f00cd2ea2e08adb4cf346d8",
+            "member": "candidate.jsonl.audit.jsonl",
+            "offset": 299782053,
+            "bytes": 82409,
+            "sha256": "a0d45746179114537f256bd668da46dd812f198591b5c24f778201af2d3e0ac8"
+          },
+          "acquired": {
+            "artifact": "choice-rationale-lot-19-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+            "artifactSha256": "6232269d0d9b08436a46c0169096fa9ec99453e96f00cd2ea2e08adb4cf346d8",
+            "member": "candidate.jsonl.audit-events.jsonl",
+            "offset": 590616560,
+            "bytes": 5562,
+            "sha256": "7f50e100b8bdb7f9e7756f0ddc1100607c93691d64fff1014d3742ac53c91a38"
+          }
+        },
+        {
+          "id": "HANO:L4:action:60",
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:60:frame:737218370e10585c",
+          "sourceChoiceSha256": "a9b7dd8abbb42b25ed03ef98e6647fc23ecee0ec00697106760375462b803b52",
+          "detail": {
+            "artifact": "choice-rationale-lot-19-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+            "artifactSha256": "6232269d0d9b08436a46c0169096fa9ec99453e96f00cd2ea2e08adb4cf346d8",
+            "member": "candidate.jsonl.audit.jsonl",
+            "offset": 309935593,
+            "bytes": 252013,
+            "sha256": "5fb91189ec30a516019df73440e30a172fcb9678064b295cee4a8f1444d969e3"
+          },
+          "acquired": {
+            "artifact": "choice-rationale-lot-19-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+            "artifactSha256": "6232269d0d9b08436a46c0169096fa9ec99453e96f00cd2ea2e08adb4cf346d8",
+            "member": "candidate.jsonl.audit-events.jsonl",
+            "offset": 600189338,
+            "bytes": 66000,
+            "sha256": "cc8567659f501039f2a5ff76c80ceda0c4d4879ab6c3ec23080b6588a982278f"
+          }
+        },
+        {
+          "id": "HANO:L4:action:40",
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:40:frame:f08abc803574973a",
+          "sourceChoiceSha256": "88df9b58aaa88d5c94a370d28175dc78bce945803595f7ce48fba9c299197663",
+          "detail": {
+            "artifact": "choice-rationale-lot-19-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+            "artifactSha256": "6232269d0d9b08436a46c0169096fa9ec99453e96f00cd2ea2e08adb4cf346d8",
+            "member": "candidate.jsonl.audit.jsonl",
+            "offset": 306018442,
+            "bytes": 201914,
+            "sha256": "f15d77dc4e74b1e4d631c60ff44e1dd0daba193d6a65fca4292399a51acd7451"
+          },
+          "acquired": {
+            "artifact": "choice-rationale-lot-19-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+            "artifactSha256": "6232269d0d9b08436a46c0169096fa9ec99453e96f00cd2ea2e08adb4cf346d8",
+            "member": "candidate.jsonl.audit-events.jsonl",
+            "offset": 596426648,
+            "bytes": 60265,
+            "sha256": "60caf17728f9185fb9551e2ca86c1799bbc7e13e24e88fd2b29de91c8cf7a5c3"
+          }
+        }
+      ],
+      "nextAction": "Reopen the listed retained F samples and legacy comparisons, then read the containing level chronologically before changing the producer or replaying."
+    },
+    "HPDL": {
+      "previousScore": 1.6,
+      "provisional": true,
+      "reviewedOperations": 3,
+      "totalOperations": 54,
+      "completedLevels": 6,
+      "reviewedSamples": [
+        "HPDL:L1:action:1",
+        "HPDL:L6:action:54",
+        "HPDL:L5:action:32"
+      ],
+      "composedMissing": {
+        "reason": 0,
+        "expectation": 54,
+        "result": 0
+      },
+      "UIAbsent": {
+        "reason": 0,
+        "expectation": 0,
+        "result": 0
+      },
+      "priorChannelFindings": {
+        "reason": {
+          "reviewed": 3,
+          "composedInReviewedSamples": 3,
+          "finding": "The modeled global coverage is stated, but each edit needs the particular receiver and next required change before repeating totals."
+        },
+        "expectation": {
+          "reviewed": 3,
+          "composedInReviewedSamples": 0,
+          "finding": "All sampled composed checks are absent, including preservation of other controls and the immediate cyan-to-red step toward light gray."
+        },
+        "result": {
+          "reviewed": 3,
+          "composedInReviewedSamples": 3,
+          "finding": "A1/A32 reduce capacity/color changes to pixel counts and supported labels. A54 reports completion without the full strip and 18 marked units."
+        }
+      },
+      "firstDefect": "L5 A32 : nommer le récepteur édité, le pas cyan→rouge immédiat et les pas qui restent avant le réglage gris clair.",
+      "proposedTest": "Le Check du geste doit conserver les autres réglages et distinguer la valeur intermédiaire du but; le dernier résultat doit ancrer les dix-huit unités marquées.",
+      "producerFunctions": {
+        "src/sic/choice-visual-rationales.ts": [
+          "windowCoverageChoice"
+        ]
+      },
+      "producerScope": "Family-specific functions live in shared source files. Limit edits to the named family or create an isolated module; grammar, renderer, generic input/prepared producers and admission registry need common integration.",
+      "retainedProofs": [
+        {
+          "id": "HPDL:L1:action:1",
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:a736549b36c7d3a0",
+          "sourceChoiceSha256": "50517eb00c4906e497fcfaad07d25cc9c1e6dc39d1d0ea2e0cd29f3de6fb07a5",
+          "detail": {
+            "artifact": "choice-rationale-lot-07-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+            "artifactSha256": "0052d42992b9fac1e974da4931636c75b16a5a662b50adee401baaede6801281",
+            "member": "candidate.jsonl.audit.jsonl",
+            "offset": 150431347,
+            "bytes": 72003,
+            "sha256": "f5d81bbda6ef72a98abae1315d82ec991729f27230c2c333973fa439e28a6270"
+          },
+          "acquired": {
+            "artifact": "choice-rationale-lot-07-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+            "artifactSha256": "0052d42992b9fac1e974da4931636c75b16a5a662b50adee401baaede6801281",
+            "member": "candidate.jsonl.audit-events.jsonl",
+            "offset": 297772047,
+            "bytes": 7336,
+            "sha256": "83a5aef11b7d21a40ccea585f37eee0cfd0e220ac287954b184940d9077781ee"
+          }
+        },
+        {
+          "id": "HPDL:L6:action:54",
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:54:frame:37502c5c132fbec8",
+          "sourceChoiceSha256": "3a3588c1c599d6faef0f9b768ab90938508ac11a1f57644ded2d0a1ab7cc8b7c",
+          "detail": {
+            "artifact": "choice-rationale-lot-07-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+            "artifactSha256": "0052d42992b9fac1e974da4931636c75b16a5a662b50adee401baaede6801281",
+            "member": "candidate.jsonl.audit.jsonl",
+            "offset": 173277939,
+            "bytes": 2552645,
+            "sha256": "9b6f32f51f513d75e64c0eb3ce47d20ac97e6bf52294e21e927846178c3b5acc"
+          },
+          "acquired": {
+            "artifact": "choice-rationale-lot-07-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+            "artifactSha256": "0052d42992b9fac1e974da4931636c75b16a5a662b50adee401baaede6801281",
+            "member": "candidate.jsonl.audit-events.jsonl",
+            "offset": 322325816,
+            "bytes": 87629,
+            "sha256": "fbd91ca4627646818b0befdba3e6bd4f116fcca6c1b58d7ed3cac0bf6c49d670"
+          }
+        },
+        {
+          "id": "HPDL:L5:action:32",
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:32:frame:5946a11834514ed7",
+          "sourceChoiceSha256": "e067683b32dbed3fb5ec802fad5066870fb3c61910528147649a4c2d7e8cd76b",
+          "detail": {
+            "artifact": "choice-rationale-lot-07-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+            "artifactSha256": "0052d42992b9fac1e974da4931636c75b16a5a662b50adee401baaede6801281",
+            "member": "candidate.jsonl.audit.jsonl",
+            "offset": 164856041,
+            "bytes": 228549,
+            "sha256": "fc98a185f4f354ba95812b3eb354ae1fe6f5fe7f0b90a7dbbfe7f824adb24c13"
+          },
+          "acquired": {
+            "artifact": "choice-rationale-lot-07-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+            "artifactSha256": "0052d42992b9fac1e974da4931636c75b16a5a662b50adee401baaede6801281",
+            "member": "candidate.jsonl.audit-events.jsonl",
+            "offset": 311847286,
+            "bytes": 80456,
+            "sha256": "b75ff9fec9781b137803c4da89f356b20a1af52644c7fec87cde220bdd77ebba"
+          }
+        }
+      ],
+      "nextAction": "Reopen the listed retained F samples and legacy comparisons, then read the containing level chronologically before changing the producer or replaying."
+    },
+    "LS19": {
+      "previousScore": 2.1,
+      "provisional": true,
+      "reviewedOperations": 3,
+      "totalOperations": 332,
+      "completedLevels": 8,
+      "reviewedSamples": [
+        "LS19:L1:action:1",
+        "LS19:L8:action:332",
+        "LS19:L8:action:315"
+      ],
+      "composedMissing": {
+        "reason": 0,
+        "expectation": 332,
+        "result": 0
+      },
+      "UIAbsent": {
+        "reason": 0,
+        "expectation": 0,
+        "result": 0
+      },
+      "priorChannelFindings": {
+        "reason": {
+          "reviewed": 3,
+          "composedInReviewedSamples": 3,
+          "finding": "Budget and preservation constraints are useful; present the next step before the later station/refill requirements."
+        },
+        "expectation": {
+          "reviewed": 3,
+          "composedInReviewedSamples": 0,
+          "finding": "None of the three sampled Check fields is composed."
+        },
+        "result": {
+          "reviewed": 3,
+          "composedInReviewedSamples": 3,
+          "finding": "Movement is more concrete than a pixel count, but the gauge/motif invariants and final exit relation are missing."
+        }
+      },
+      "firstDefect": "L8 A315 : distinguer la réserve prévue de la réserve effectivement acquise et situer le remplissage par rapport aux contacts de rotation.",
+      "proposedTest": "Tracer station visée, motif et réserve avant/après. Un résultat de complétion ne remplace pas l'observation de ces trois éléments.",
+      "producerFunctions": {
+        "src/sic/choice-route-rationales.ts": [
+          "framedChoiceRationale"
+        ]
+      },
+      "producerScope": "Family-specific functions live in shared source files. Limit edits to the named family or create an isolated module; grammar, renderer, generic input/prepared producers and admission registry need common integration.",
+      "retainedProofs": [
+        {
+          "id": "LS19:L1:action:1",
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:19e99dde912cee08",
+          "sourceChoiceSha256": "5a3a0f700d50eb21c3323128a98983b031aa518043c96b14dae56a29b593068e",
+          "detail": {
+            "artifact": "choice-rationale-lot-22-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+            "artifactSha256": "f9e1d32edd164a0e6e314f33e9761c2d41e67677b185a5087a1cb3d843fee12b",
+            "member": "candidate.jsonl.audit.jsonl",
+            "offset": 0,
+            "bytes": 67201,
+            "sha256": "be41f16475a1e15ce70380f8bc1c2e34254a52317f8e0f170d72a653e1e47250"
+          },
+          "acquired": {
+            "artifact": "choice-rationale-lot-22-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+            "artifactSha256": "f9e1d32edd164a0e6e314f33e9761c2d41e67677b185a5087a1cb3d843fee12b",
+            "member": "candidate.jsonl.audit-events.jsonl",
+            "offset": 48321,
+            "bytes": 6023,
+            "sha256": "b2362e3f20d93553da7b79a23c11444abb2072ef333ea6c79a7cb04d47c6e959"
+          }
+        },
+        {
+          "id": "LS19:L8:action:332",
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:332:frame:3522728a6455803b",
+          "sourceChoiceSha256": "cf5ff0f27579c3314c53de70c45b8a0360ce7ffb579f53c62d251ac66e5d03f1",
+          "detail": {
+            "artifact": "choice-rationale-lot-22-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+            "artifactSha256": "f9e1d32edd164a0e6e314f33e9761c2d41e67677b185a5087a1cb3d843fee12b",
+            "member": "candidate.jsonl.audit.jsonl",
+            "offset": 91546610,
+            "bytes": 319375,
+            "sha256": "07300d5e4dffcb5706ab6ad4a85aedf01ac4f9022c5fdd3333e3b5eb73dc01c4"
+          },
+          "acquired": {
+            "artifact": "choice-rationale-lot-22-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+            "artifactSha256": "f9e1d32edd164a0e6e314f33e9761c2d41e67677b185a5087a1cb3d843fee12b",
+            "member": "candidate.jsonl.audit-events.jsonl",
+            "offset": 88049335,
+            "bytes": 97971,
+            "sha256": "2880403897176c567c2d304df9ea7cf7950fc1a1c1620824343c1d93b944ccb2"
+          }
+        },
+        {
+          "id": "LS19:L8:action:315",
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:315:frame:fdd16e51e95f97e3",
+          "sourceChoiceSha256": "5ad30946adaa60bd351ac380ac719d7155697fa4b79c535f9764ccfe3795df3b",
+          "detail": {
+            "artifact": "choice-rationale-lot-22-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+            "artifactSha256": "f9e1d32edd164a0e6e314f33e9761c2d41e67677b185a5087a1cb3d843fee12b",
+            "member": "candidate.jsonl.audit.jsonl",
+            "offset": 86056156,
+            "bytes": 323163,
+            "sha256": "daa726abdef5c1a7a276dd15a8be4c4a3f06d997bf822bb55817265e8a70eb7d"
+          },
+          "acquired": {
+            "artifact": "choice-rationale-lot-22-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+            "artifactSha256": "f9e1d32edd164a0e6e314f33e9761c2d41e67677b185a5087a1cb3d843fee12b",
+            "member": "candidate.jsonl.audit-events.jsonl",
+            "offset": 82664915,
+            "bytes": 100018,
+            "sha256": "c77e56fabbc44ff25d95f444140609875c00bb127e80b48132c02f0c7e1790dc"
+          }
+        }
+      ],
+      "nextAction": "Reopen the listed retained F samples and legacy comparisons, then read the containing level chronologically before changing the producer or replaying."
+    },
+    "MIND": {
+      "previousScore": 2.3,
+      "provisional": true,
+      "reviewedOperations": 3,
+      "totalOperations": 93,
+      "completedLevels": 6,
+      "reviewedSamples": [
+        "MIND:L1:action:1",
+        "MIND:L6:action:93",
+        "MIND:L6:action:72"
+      ],
+      "composedMissing": {
+        "reason": 0,
+        "expectation": 93,
+        "result": 0
+      },
+      "UIAbsent": {
+        "reason": 0,
+        "expectation": 0,
+        "result": 0
+      },
+      "priorChannelFindings": {
+        "reason": {
+          "reviewed": 3,
+          "composedInReviewedSamples": 3,
+          "finding": "Three reasons read across first input, trial continuation and acquired submission. The control logic is recognizable but visual sequence details are lost."
+        },
+        "expectation": {
+          "reviewed": 3,
+          "composedInReviewedSamples": 0,
+          "finding": "All absent despite legacy checks for entry slot, preserved prefix and acceptance-versus-positional feedback."
+        },
+        "result": {
+          "reviewed": 3,
+          "composedInReviewedSamples": 3,
+          "finding": "A1/A72 lose which slot received the tile; A93 loses the five values visible when accepted."
+        }
+      },
+      "firstDefect": "L6 A72 : nommer la couleur à saisir dans le troisième emplacement et les deux entrées à préserver avant d'expliquer le critère de réduction.",
+      "proposedTest": "Une saisie ne doit pas être décrite comme soumission; distinguer le retour présent de la réduction maximale à 155 réponses conditionnelle à un rejet.",
+      "producerFunctions": {
+        "src/sic/choice-family-rationales.ts": [
+          "feedbackChoiceRationale"
+        ]
+      },
+      "producerScope": "Family-specific functions live in shared source files. Limit edits to the named family or create an isolated module; grammar, renderer, generic input/prepared producers and admission registry need common integration.",
+      "retainedProofs": [
+        {
+          "id": "MIND:L1:action:1",
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:38a98b347eb0eff5",
+          "sourceChoiceSha256": "a7af892a08c1663a9ea2f7516decddec3f61e9202e04b630a233b29f1acd5ea2",
+          "detail": {
+            "artifact": "choice-rationale-lot-20-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+            "artifactSha256": "79b431e5cad0f14b55787c17899d6030db0aed75e49bd887fb1ca59db8879a76",
+            "member": "candidate.jsonl.audit.jsonl",
+            "offset": 287198758,
+            "bytes": 67348,
+            "sha256": "7644df704bf9c5071fa9ec0c756d70d5fc7c63674cc767e98c1c8911dd24b9a7"
+          },
+          "acquired": {
+            "artifact": "choice-rationale-lot-20-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+            "artifactSha256": "79b431e5cad0f14b55787c17899d6030db0aed75e49bd887fb1ca59db8879a76",
+            "member": "candidate.jsonl.audit-events.jsonl",
+            "offset": 571799196,
+            "bytes": 7520,
+            "sha256": "c753f106a746624f82d3bbdf624b1508d481186f30785946d415fa804a8f7da8"
+          }
+        },
+        {
+          "id": "MIND:L6:action:93",
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:93:frame:ee1f1005651f1cf7",
+          "sourceChoiceSha256": "1564a7223da6a35d84a41af6710c27a754b00e2c45b33a7bffaab8971a2d8245",
+          "detail": {
+            "artifact": "choice-rationale-lot-20-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+            "artifactSha256": "79b431e5cad0f14b55787c17899d6030db0aed75e49bd887fb1ca59db8879a76",
+            "member": "candidate.jsonl.audit.jsonl",
+            "offset": 311705844,
+            "bytes": 620380,
+            "sha256": "80ffb7341af839056e34f0a380b555b5c6fa0c08034382f07905d6f4984859d3"
+          },
+          "acquired": {
+            "artifact": "choice-rationale-lot-20-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+            "artifactSha256": "79b431e5cad0f14b55787c17899d6030db0aed75e49bd887fb1ca59db8879a76",
+            "member": "candidate.jsonl.audit-events.jsonl",
+            "offset": 595871395,
+            "bytes": 97479,
+            "sha256": "b5b0deeb28ec31552b1ea9b79dd335248c8bc9943a5b8c6397289891f429f7fb"
+          }
+        },
+        {
+          "id": "MIND:L6:action:72",
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:72:frame:76906f57ebe67199",
+          "sourceChoiceSha256": "350b1d06a9720e59d817b263890e199e4558a72e1badbb7a6bb958078d8fd7ef",
+          "detail": {
+            "artifact": "choice-rationale-lot-20-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+            "artifactSha256": "79b431e5cad0f14b55787c17899d6030db0aed75e49bd887fb1ca59db8879a76",
+            "member": "candidate.jsonl.audit.jsonl",
+            "offset": 306320571,
+            "bytes": 250222,
+            "sha256": "ff39a01cce087d3ee2ccc97c86b403717327acabace859cc36af0461a8202d12"
+          },
+          "acquired": {
+            "artifact": "choice-rationale-lot-20-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+            "artifactSha256": "79b431e5cad0f14b55787c17899d6030db0aed75e49bd887fb1ca59db8879a76",
+            "member": "candidate.jsonl.audit-events.jsonl",
+            "offset": 590268948,
+            "bytes": 91747,
+            "sha256": "558c29fea308a8fe34034968415354afcd430cd6061afe48c466491a0b1b3460"
+          }
+        }
+      ],
+      "nextAction": "Reopen the listed retained F samples and legacy comparisons, then read the containing level chronologically before changing the producer or replaying."
+    },
+    "PORT": {
+      "previousScore": 2.1,
+      "provisional": true,
+      "reviewedOperations": 3,
+      "totalOperations": 116,
+      "completedLevels": 6,
+      "reviewedSamples": [
+        "PORT:L1:action:1",
+        "PORT:L6:action:99",
+        "PORT:L6:action:116"
+      ],
+      "composedMissing": {
+        "reason": 0,
+        "expectation": 110,
+        "result": 0
+      },
+      "UIAbsent": {
+        "reason": 0,
+        "expectation": 0,
+        "result": 0
+      },
+      "priorChannelFindings": {
+        "reason": {
+          "reviewed": 3,
+          "composedInReviewedSamples": 3,
+          "finding": "Passage approach lacks visual pairing detail; final coverage wording incorrectly suggests a remaining visit."
+        },
+        "expectation": {
+          "reviewed": 3,
+          "composedInReviewedSamples": 1,
+          "finding": "Only the reviewed preview trial has a composed expectation; A1/A116 are missing."
+        },
+        "result": {
+          "reviewed": 3,
+          "composedInReviewedSamples": 3,
+          "finding": "A99 gives a meaningful stationary-piece counterexample; A1 gives partial motion and A116 only completion."
+        }
+      },
+      "firstDefect": "L6 A99→A116 : identifier les deux ouvertures appariées par bord/marque, puis ne plus annoncer une visite restante lorsque la couverture est confirmée.",
+      "proposedTest": "Séparer nouvelle couverture, passage apparié et dernière arrivée. Le Check doit porter sur le fait encore à établir à cette action.",
+      "producerFunctions": {
+        "src/sic/choice-spatial-rationales.ts": [
+          "pairedPassageChoice"
+        ]
+      },
+      "producerScope": "Family-specific functions live in shared source files. Limit edits to the named family or create an isolated module; grammar, renderer, generic input/prepared producers and admission registry need common integration.",
+      "retainedProofs": [
+        {
+          "id": "PORT:L1:action:1",
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:3e7e40321ad15433",
+          "sourceChoiceSha256": "890cf5945d07e59034dab6f388ef153418afea4b87df6da035cb4f41f81b3b37",
+          "detail": {
+            "artifact": "choice-rationale-lot-20-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+            "artifactSha256": "79b431e5cad0f14b55787c17899d6030db0aed75e49bd887fb1ca59db8879a76",
+            "member": "candidate.jsonl.audit.jsonl",
+            "offset": 133403162,
+            "bytes": 82955,
+            "sha256": "df9dfa7d151896a05fcfaeac2116cb2d4329dd35343fb8c6b4977b26dde1dec2"
+          },
+          "acquired": {
+            "artifact": "choice-rationale-lot-20-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+            "artifactSha256": "79b431e5cad0f14b55787c17899d6030db0aed75e49bd887fb1ca59db8879a76",
+            "member": "candidate.jsonl.audit-events.jsonl",
+            "offset": 267848899,
+            "bytes": 10559,
+            "sha256": "34720a3a98ac0abe9b8f5d8198eefb63277b28ae7d7a21077c65dfe39f4fa51d"
+          }
+        },
+        {
+          "id": "PORT:L6:action:99",
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:99:frame:1696c0824e484789",
+          "sourceChoiceSha256": "8de5f87aad8bbdf7eb3a44e0b5a542f27eccaa4295029a53ee08c7779d024c3b",
+          "detail": {
+            "artifact": "choice-rationale-lot-20-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+            "artifactSha256": "79b431e5cad0f14b55787c17899d6030db0aed75e49bd887fb1ca59db8879a76",
+            "member": "candidate.jsonl.audit.jsonl",
+            "offset": 159493943,
+            "bytes": 352363,
+            "sha256": "4b71841534ca54955e60d845612463e19d87c0e49f434c94ffeaab58297e2605"
+          },
+          "acquired": {
+            "artifact": "choice-rationale-lot-20-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+            "artifactSha256": "79b431e5cad0f14b55787c17899d6030db0aed75e49bd887fb1ca59db8879a76",
+            "member": "candidate.jsonl.audit-events.jsonl",
+            "offset": 293022966,
+            "bytes": 95227,
+            "sha256": "92bf5dec13b168e1696c4ff18682cd17a3f52afb89aba1bbe859f7602799e822"
+          }
+        },
+        {
+          "id": "PORT:L6:action:116",
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:116:frame:92a11557ef496bbd",
+          "sourceChoiceSha256": "4d309a73b97ad6e7d7d214fccafd6692501a3553e20cf9357de7dfa8e3444cf0",
+          "detail": {
+            "artifact": "choice-rationale-lot-20-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+            "artifactSha256": "79b431e5cad0f14b55787c17899d6030db0aed75e49bd887fb1ca59db8879a76",
+            "member": "candidate.jsonl.audit.jsonl",
+            "offset": 164895447,
+            "bytes": 360798,
+            "sha256": "8d09c91b337b08a40a59a5db294aef2c6a80a711bed03bcac1551bbb25cb5b08"
+          },
+          "acquired": {
+            "artifact": "choice-rationale-lot-20-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+            "artifactSha256": "79b431e5cad0f14b55787c17899d6030db0aed75e49bd887fb1ca59db8879a76",
+            "member": "candidate.jsonl.audit-events.jsonl",
+            "offset": 298320431,
+            "bytes": 95517,
+            "sha256": "b0d0e6466bdad70d52eb4fa5eb15f2d3dd013df2b7e04f0e9c436b82509f5100"
+          }
+        }
+      ],
+      "nextAction": "Reopen the listed retained F samples and legacy comparisons, then read the containing level chronologically before changing the producer or replaying."
+    },
+    "S5I5": {
+      "previousScore": 1.9,
+      "provisional": true,
+      "reviewedOperations": 2,
+      "totalOperations": 252,
+      "completedLevels": 8,
+      "reviewedSamples": [
+        "S5I5:L7:action:181",
+        "S5I5:L8:action:252"
+      ],
+      "composedMissing": {
+        "reason": 0,
+        "expectation": 252,
+        "result": 0
+      },
+      "UIAbsent": {
+        "reason": 0,
+        "expectation": 0,
+        "result": 0
+      },
+      "priorChannelFindings": {
+        "reason": {
+          "reviewed": 2,
+          "composedInReviewedSamples": 2,
+          "finding": "The causal cost of omitting a press is represented, but bars, target marker and directions remain obscure."
+        },
+        "expectation": {
+          "reviewed": 2,
+          "composedInReviewedSamples": 0,
+          "finding": "Both reviewed expectations are absent."
+        },
+        "result": {
+          "reviewed": 2,
+          "composedInReviewedSamples": 2,
+          "finding": "A181 counts pixels; A252 omits the shared bar extension and marker alignment."
+        }
+      },
+      "firstDefect": "L7 A181 : nommer barre, marqueur et obstacle qui imposent la préparation; conserver les longueurs mesurées et leur destination.",
+      "proposedTest": "Sur A181/A252, vérifier couleur/longueur/position retournées et obstacle évité; une route future ne doit pas devenir résultat du geste.",
+      "producerFunctions": {
+        "src/sic/choice-small-rationales.ts": [
+          "gaugeChoice"
+        ],
+        "src/sic/choice-route-rationales.ts": [
+          "gaugeChoiceRationale"
+        ]
+      },
+      "producerScope": "Family-specific functions live in shared source files. Limit edits to the named family or create an isolated module; grammar, renderer, generic input/prepared producers and admission registry need common integration.",
+      "retainedProofs": [
+        {
+          "id": "S5I5:L8:action:252",
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:252:frame:b87dc79f38fece6e",
+          "sourceChoiceSha256": "0f6da3162fca011f5dc0294adb725b7cce378bbd36b157951910a7f27dc40b2d",
+          "detail": {
+            "artifact": "choice-rationale-lot-25-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+            "artifactSha256": "6ccfed6397a3f15209876933c62c02f1f85581c2dc33a8099c26502556df52cf",
+            "member": "candidate.jsonl.audit.jsonl",
+            "offset": 91249045,
+            "bytes": 300784,
+            "sha256": "caecc4f0880a4ef6c88c3023500f977a0e9ee924d08593058bc993f5e60a3b25"
+          },
+          "acquired": {
+            "artifact": "choice-rationale-lot-25-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+            "artifactSha256": "6ccfed6397a3f15209876933c62c02f1f85581c2dc33a8099c26502556df52cf",
+            "member": "candidate.jsonl.audit-events.jsonl",
+            "offset": 88579736,
+            "bytes": 76223,
+            "sha256": "d2124858322c1758c10ee181a0ee89384a27d56b6934f1d8da553e28539a7346"
+          }
+        },
+        {
+          "id": "S5I5:L7:action:181",
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:181:frame:47ffd1d35645041d",
+          "sourceChoiceSha256": "d22cab868d170aa230f62d69f5f3402ee396c5f98898e6fa8fec515f8e01b339",
+          "detail": {
+            "artifact": "choice-rationale-lot-25-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+            "artifactSha256": "6ccfed6397a3f15209876933c62c02f1f85581c2dc33a8099c26502556df52cf",
+            "member": "candidate.jsonl.audit.jsonl",
+            "offset": 56392746,
+            "bytes": 488863,
+            "sha256": "9a6c012ceed5ee19eb24136cb27b07f6ce532115ba2984acc1707c3d44f8f757"
+          },
+          "acquired": {
+            "artifact": "choice-rationale-lot-25-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+            "artifactSha256": "6ccfed6397a3f15209876933c62c02f1f85581c2dc33a8099c26502556df52cf",
+            "member": "candidate.jsonl.audit-events.jsonl",
+            "offset": 54385309,
+            "bytes": 89638,
+            "sha256": "cfab7e4d59fbfb4cd28a23537069814c776af82af0b5f5d0177a2309b01ad107"
+          }
+        }
+      ],
+      "nextAction": "Reopen the listed retained F samples and legacy comparisons, then read the containing level chronologically before changing the producer or replaying."
+    },
+    "SC25": {
+      "previousScore": 1.6,
+      "provisional": true,
+      "reviewedOperations": 2,
+      "totalOperations": 153,
+      "completedLevels": 6,
+      "reviewedSamples": [
+        "SC25:L1:action:1",
+        "SC25:L6:action:153"
+      ],
+      "composedMissing": {
+        "reason": 0,
+        "expectation": 153,
+        "result": 0
+      },
+      "UIAbsent": {
+        "reason": 0,
+        "expectation": 0,
+        "result": 0
+      },
+      "priorChannelFindings": {
+        "reason": {
+          "reviewed": 2,
+          "composedInReviewedSamples": 2,
+          "finding": "The panel hypothesis and remembered terminal relation are present but lack local visual detail."
+        },
+        "expectation": {
+          "reviewed": 2,
+          "composedInReviewedSamples": 0,
+          "finding": "Both reviewed expectations are absent."
+        },
+        "result": {
+          "reviewed": 2,
+          "composedInReviewedSamples": 2,
+          "finding": "A1 names only a transient nine-pixel change; A153 gives no physical contact qualification."
+        }
+      },
+      "firstDefect": "L1 A1 : localiser le carré au centre du bord et les quatre cases de démonstration; au dernier contact conserver la limite « contact non vérifié ».",
+      "proposedTest": "Comparer démonstration transitoire et état final. Ne pas transformer la complétion officielle à A153 en contact visuellement établi.",
+      "producerFunctions": {
+        "src/sic/choice-motion-rationales.ts": [
+          "cuePreparationChoice"
+        ],
+        "src/sic/choice-prepared-rationale.ts": [
+          "shared prepared choice producer; exact symbol to inspect"
+        ]
+      },
+      "producerScope": "Family-specific functions live in shared source files. Limit edits to the named family or create an isolated module; grammar, renderer, generic input/prepared producers and admission registry need common integration.",
+      "retainedProofs": [
+        {
+          "id": "SC25:L1:action:1",
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:518653148c1631c7",
+          "sourceChoiceSha256": "a6d6725a8d6a2c0573e7d61cf070982da1c41dbe869952918125c8b04e95c5af",
+          "detail": {
+            "artifact": "choice-rationale-lot-26-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+            "artifactSha256": "b931d0142e8a4eb79043e6c5ff279cbf37d2debe176a3981fdb93fff9b768be8",
+            "member": "candidate.jsonl.audit.jsonl",
+            "offset": 122142286,
+            "bytes": 253916,
+            "sha256": "056923ad4f5f8370d3cfea77f208ee355ffbc99a4af118a5df76d8eb508a0dda"
+          },
+          "acquired": {
+            "artifact": "choice-rationale-lot-26-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+            "artifactSha256": "b931d0142e8a4eb79043e6c5ff279cbf37d2debe176a3981fdb93fff9b768be8",
+            "member": "candidate.jsonl.audit-events.jsonl",
+            "offset": 244397156,
+            "bytes": 14721,
+            "sha256": "0f146987715b3bdebed26b91f2a526282b4606c5ea9ce510f2afb2cab8ca2cbc"
+          }
+        },
+        {
+          "id": "SC25:L6:action:153",
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:153:frame:74235d1837bbf97f",
+          "sourceChoiceSha256": "df313777d0b575738c73f39a7d536e61dde35aa62429f1de91e26a186a11e930",
+          "detail": {
+            "artifact": "choice-rationale-lot-26-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+            "artifactSha256": "b931d0142e8a4eb79043e6c5ff279cbf37d2debe176a3981fdb93fff9b768be8",
+            "member": "candidate.jsonl.audit.jsonl",
+            "offset": 171658697,
+            "bytes": 296578,
+            "sha256": "61fcf54ea549721b44799407e99174a8a75a3343b4c2c123f2aec73e705366e8"
+          },
+          "acquired": {
+            "artifact": "choice-rationale-lot-26-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+            "artifactSha256": "b931d0142e8a4eb79043e6c5ff279cbf37d2debe176a3981fdb93fff9b768be8",
+            "member": "candidate.jsonl.audit-events.jsonl",
+            "offset": 292589515,
+            "bytes": 109448,
+            "sha256": "38ec1632db564d72d07bcb8e4e362483a5a4b9289de84c95c56f0725a2adecc8"
+          }
+        }
+      ],
+      "nextAction": "Reopen the listed retained F samples and legacy comparisons, then read the containing level chronologically before changing the producer or replaying."
+    },
+    "SERI": {
+      "previousScore": 2.2,
+      "provisional": true,
+      "reviewedOperations": 2,
+      "totalOperations": 54,
+      "completedLevels": 6,
+      "reviewedSamples": [
+        "SERI:L1:action:1",
+        "SERI:L6:action:54"
+      ],
+      "composedMissing": {
+        "reason": 0,
+        "expectation": 21,
+        "result": 0
+      },
+      "UIAbsent": {
+        "reason": 0,
+        "expectation": 0,
+        "result": 0
+      },
+      "priorChannelFindings": {
+        "reason": {
+          "reviewed": 2,
+          "composedInReviewedSamples": 2,
+          "finding": "The option criterion is incomplete because the decisive color cycle is omitted; the sampled exploration reason is concrete."
+        },
+        "expectation": {
+          "reviewed": 2,
+          "composedInReviewedSamples": 1,
+          "finding": "A1 is absent; A54 checks local/remote changes and commands."
+        },
+        "result": {
+          "reviewed": 2,
+          "composedInReviewedSamples": 2,
+          "finding": "Pixel count and completion replace card placement and final physical-change detail."
+        }
+      },
+      "firstDefect": "L1 A1 : remettre le cycle de couleur de période deux, fait décisif pour choisir la carte manquante; la forme constante ne suffit pas.",
+      "proposedTest": "Une loi de couleur présente dans facts.laws doit être verbalisée. Au dernier clic A54, distinguer changement observé et loi gagnante encore inconnue.",
+      "producerFunctions": {
+        "src/sic/choice-family-rationales.ts": [
+          "patternChoiceRationale"
+        ],
+        "src/sic/choice-input-rationale.ts": [
+          "shared input-choice producer; exact symbol to inspect"
+        ]
+      },
+      "producerScope": "Family-specific functions live in shared source files. Limit edits to the named family or create an isolated module; grammar, renderer, generic input/prepared producers and admission registry need common integration.",
+      "retainedProofs": [
+        {
+          "id": "SERI:L1:action:1",
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:a3d9e5b6d56eb9f7",
+          "sourceChoiceSha256": "06b0d52dff745db63181839984c90b7dab039e4528a6bbdaace1b2fb3eca9305",
+          "detail": {
+            "artifact": "choice-rationale-lot-08-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+            "artifactSha256": "1b52e81625b2f55cec432639209f74e47b052963dacac0dfeb6e56dd0ff90717",
+            "member": "candidate.jsonl.audit.jsonl",
+            "offset": 236287958,
+            "bytes": 89462,
+            "sha256": "e4c7d0ba9d9515467776f68d187409a2c1ddc17d4d2263e7a0371c89063f6346"
+          },
+          "acquired": {
+            "artifact": "choice-rationale-lot-08-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+            "artifactSha256": "1b52e81625b2f55cec432639209f74e47b052963dacac0dfeb6e56dd0ff90717",
+            "member": "candidate.jsonl.audit-events.jsonl",
+            "offset": 474378931,
+            "bytes": 13889,
+            "sha256": "db99200215f7a05024a9f4bca5bdb5f1baf27278daf2ae73a4cdcbf2bee8905f"
+          }
+        },
+        {
+          "id": "SERI:L6:action:54",
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:54:frame:f538ae57b54c0108",
+          "sourceChoiceSha256": "03136564f5a289151581cee71922da238348ef88cef64fabb5a83562511da6ee",
+          "detail": {
+            "artifact": "choice-rationale-lot-08-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+            "artifactSha256": "1b52e81625b2f55cec432639209f74e47b052963dacac0dfeb6e56dd0ff90717",
+            "member": "candidate.jsonl.audit.jsonl",
+            "offset": 248452412,
+            "bytes": 328801,
+            "sha256": "547f6afb2dedc29b1e46b959411f595ca26932f2262ca53e3f362410dfb4cc9f"
+          },
+          "acquired": {
+            "artifact": "choice-rationale-lot-08-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+            "artifactSha256": "1b52e81625b2f55cec432639209f74e47b052963dacac0dfeb6e56dd0ff90717",
+            "member": "candidate.jsonl.audit-events.jsonl",
+            "offset": 485846992,
+            "bytes": 74259,
+            "sha256": "b9fbfacdd9622bb2a93c7633e0685334ebbd64dda40436df0d5b25df2b9ea823"
+          }
+        }
+      ],
+      "nextAction": "Reopen the listed retained F samples and legacy comparisons, then read the containing level chronologically before changing the producer or replaying."
+    },
+    "SKBN": {
+      "previousScore": 1.8,
+      "provisional": true,
+      "reviewedOperations": 3,
+      "totalOperations": 109,
+      "completedLevels": 6,
+      "reviewedSamples": [
+        "SKBN:L1:action:1",
+        "SKBN:L6:action:109",
+        "SKBN:L1:action:11"
+      ],
+      "composedMissing": {
+        "reason": 0,
+        "expectation": 109,
+        "result": 0
+      },
+      "UIAbsent": {
+        "reason": 0,
+        "expectation": 0,
+        "result": 0
+      },
+      "priorChannelFindings": {
+        "reason": {
+          "reviewed": 3,
+          "composedInReviewedSamples": 3,
+          "finding": "Three reasons read: initial approach, learned approach and final push. The family-level prerequisite is clear; its instance is not."
+        },
+        "expectation": {
+          "reviewed": 3,
+          "composedInReviewedSamples": 0,
+          "finding": "All absent; old checks name actor position, other pieces staying still and final pushed-piece position."
+        },
+        "result": {
+          "reviewed": 3,
+          "composedInReviewedSamples": 3,
+          "finding": "A1/A11 report 62 pixels instead of the planned stance; A109 reports completion instead of all marked sites occupied."
+        }
+      },
+      "firstDefect": "L1 A1→A11 : nommer la caisse, le sens de poussée et la position où l'acteur doit d'abord se placer; préciser les deux/quatre gestes de préparation.",
+      "proposedTest": "Approche et poussée ont des Check distincts. Au dernier geste A109, situer le dernier emplacement rempli et la préservation des autres caisses.",
+      "producerFunctions": {
+        "src/sic/choice-access-rationales.ts": [
+          "transportContactChoice"
+        ]
+      },
+      "producerScope": "Family-specific functions live in shared source files. Limit edits to the named family or create an isolated module; grammar, renderer, generic input/prepared producers and admission registry need common integration.",
+      "retainedProofs": [
+        {
+          "id": "SKBN:L1:action:1",
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:397457b492afea44",
+          "sourceChoiceSha256": "40e4a803626df69b926705db0936c648a9ac4e4445a7c160abbdedde4f213564",
+          "detail": {
+            "artifact": "choice-rationale-lot-04-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+            "artifactSha256": "9e12e308c2f9d53567b91f4c26524c335fb6cbaf694f0e0469429b6b40d4377c",
+            "member": "candidate.jsonl.audit.jsonl",
+            "offset": 346476458,
+            "bytes": 66560,
+            "sha256": "89608887c68be608cf471e334ceb31d1c99a39a04c753d692be6b839f05fcfe1"
+          },
+          "acquired": {
+            "artifact": "choice-rationale-lot-04-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+            "artifactSha256": "9e12e308c2f9d53567b91f4c26524c335fb6cbaf694f0e0469429b6b40d4377c",
+            "member": "candidate.jsonl.audit-events.jsonl",
+            "offset": 699570348,
+            "bytes": 6617,
+            "sha256": "ca980a23f8c73630235d7ca61b32dc9f43aa0eb78147e7115c811ee71125ef74"
+          }
+        },
+        {
+          "id": "SKBN:L6:action:109",
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:109:frame:0c7d9688409c29b2",
+          "sourceChoiceSha256": "16930c53a8faf2f7bf074b89b740029fc3fb2a572d3858a4e226ea657e915bd8",
+          "detail": {
+            "artifact": "choice-rationale-lot-04-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+            "artifactSha256": "9e12e308c2f9d53567b91f4c26524c335fb6cbaf694f0e0469429b6b40d4377c",
+            "member": "candidate.jsonl.audit.jsonl",
+            "offset": 369172078,
+            "bytes": 253631,
+            "sha256": "b1c624ec549406fdb73208cedf70142a03b30c5dc8b1f86b164d1f57295b1e56"
+          },
+          "acquired": {
+            "artifact": "choice-rationale-lot-04-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+            "artifactSha256": "9e12e308c2f9d53567b91f4c26524c335fb6cbaf694f0e0469429b6b40d4377c",
+            "member": "candidate.jsonl.audit-events.jsonl",
+            "offset": 721716410,
+            "bytes": 84689,
+            "sha256": "27379806f654a8ae159cbb0063f171f159aa769b26117c008f5ce19bb529a4ac"
+          }
+        },
+        {
+          "id": "SKBN:L1:action:11",
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:11:frame:4e788872a67ec96a",
+          "sourceChoiceSha256": "1fad98aa257115c170ec4759653dff13e64d8871dadf04fcf88801a064696ce3",
+          "detail": {
+            "artifact": "choice-rationale-lot-04-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+            "artifactSha256": "9e12e308c2f9d53567b91f4c26524c335fb6cbaf694f0e0469429b6b40d4377c",
+            "member": "candidate.jsonl.audit.jsonl",
+            "offset": 347558451,
+            "bytes": 142075,
+            "sha256": "61c2ca67f35809180da139d943fcda9082cab7512b06fa4c58201157d7491657"
+          },
+          "acquired": {
+            "artifact": "choice-rationale-lot-04-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+            "artifactSha256": "9e12e308c2f9d53567b91f4c26524c335fb6cbaf694f0e0469429b6b40d4377c",
+            "member": "candidate.jsonl.audit-events.jsonl",
+            "offset": 700592860,
+            "bytes": 23498,
+            "sha256": "6ead2264b415af106cfcd75b0d7bcb04c23f6f1d7344bba5dc40dd539e01ae78"
+          }
+        }
+      ],
+      "nextAction": "Reopen the listed retained F samples and legacy comparisons, then read the containing level chronologically before changing the producer or replaying."
+    },
+    "SS02": {
+      "previousScore": 2.1,
+      "provisional": true,
+      "reviewedOperations": 3,
+      "totalOperations": 546,
+      "completedLevels": 8,
+      "reviewedSamples": [
+        "SS02:L1:action:1",
+        "SS02:L8:action:546",
+        "SS02:L1:action:16"
+      ],
+      "composedMissing": {
+        "reason": 0,
+        "expectation": 541,
+        "result": 0
+      },
+      "UIAbsent": {
+        "reason": 0,
+        "expectation": 0,
+        "result": 0
+      },
+      "priorChannelFindings": {
+        "reason": {
+          "reviewed": 3,
+          "composedInReviewedSamples": 3,
+          "finding": "The preparatory push relation is useful; the final reason must distinguish walking the actor from moving a cargo piece."
+        },
+        "expectation": {
+          "reviewed": 3,
+          "composedInReviewedSamples": 1,
+          "finding": "A1 has a general board/animation/commands test; A16 and A546 have no composed expectation."
+        },
+        "result": {
+          "reviewed": 3,
+          "composedInReviewedSamples": 3,
+          "finding": "A1/A16 give10 pixels; final completion drops the actor's matching-destination arrival and stationary pieces."
+        }
+      },
+      "firstDefect": "L1 A16 : distinguer acteur, objet poussable et position d'appui; L8 A546 : « pas de poussée » ne signifie pas « aucune pièce ne bouge ».",
+      "proposedTest": "Préserver les coordonnées avec leur unité, les autres objets immobiles et le nombre d'appuis maintenus; ne pas attribuer à l'objet le déplacement de l'acteur.",
+      "producerFunctions": {
+        "src/sic/choice-transport-rationales.ts": [
+          "pushAccessChoice",
+          "coverageMovementChoice"
+        ],
+        "src/sic/choice-input-rationale.ts": [
+          "shared input-choice producer; exact symbol to inspect"
+        ]
+      },
+      "producerScope": "Family-specific functions live in shared source files. Limit edits to the named family or create an isolated module; grammar, renderer, generic input/prepared producers and admission registry need common integration.",
+      "retainedProofs": [
+        {
+          "id": "SS02:L1:action:1",
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:a5a8ccd4cef68201",
+          "sourceChoiceSha256": "f8bca44bfe7fa972725883e27fa8adc66b82fca0cdae5965c953f0e2291e9a1f",
+          "detail": {
+            "artifact": "choice-rationale-lot-12-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+            "artifactSha256": "b2104c2f104e25e0bc1984abe93a0c90ed76f30561c2df92ec86d07b00f541f5",
+            "member": "candidate.jsonl.audit.jsonl",
+            "offset": 0,
+            "bytes": 88393,
+            "sha256": "dff8b9efa07d40f68f21e56363931e68d45201d4681cc456ffc995d62e43c8bd"
+          },
+          "acquired": {
+            "artifact": "choice-rationale-lot-12-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+            "artifactSha256": "b2104c2f104e25e0bc1984abe93a0c90ed76f30561c2df92ec86d07b00f541f5",
+            "member": "candidate.jsonl.audit-events.jsonl",
+            "offset": 61398,
+            "bytes": 9531,
+            "sha256": "10c4aff85aa752ba742f06d06407ebb7164a60a1110687c3742c3052c3a8a16e"
+          }
+        },
+        {
+          "id": "SS02:L8:action:546",
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:546:frame:239cb7112ada0373",
+          "sourceChoiceSha256": "ab33d6f6ea9b9da3b4c815f4a1949c1923092d851970ac82faf3f1aac2b4e7e3",
+          "detail": {
+            "artifact": "choice-rationale-lot-12-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+            "artifactSha256": "b2104c2f104e25e0bc1984abe93a0c90ed76f30561c2df92ec86d07b00f541f5",
+            "member": "candidate.jsonl.audit.jsonl",
+            "offset": 151266548,
+            "bytes": 257739,
+            "sha256": "a58be06b15802dd4f723dd5fe574bffa9ab1efb14481d774af7a244281f774b7"
+          },
+          "acquired": {
+            "artifact": "choice-rationale-lot-12-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+            "artifactSha256": "b2104c2f104e25e0bc1984abe93a0c90ed76f30561c2df92ec86d07b00f541f5",
+            "member": "candidate.jsonl.audit-events.jsonl",
+            "offset": 156369811,
+            "bytes": 84467,
+            "sha256": "63b01d25c4dd252c2343156c543e6c53bb50b8979177ffbadc5eb54c5089b3cb"
+          }
+        },
+        {
+          "id": "SS02:L1:action:16",
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:16:frame:a059d409f709e5cd",
+          "sourceChoiceSha256": "65a7097f01eccd5e06bfe8887259dce63bf0365288f592814a59b6d64be1ed7b",
+          "detail": {
+            "artifact": "choice-rationale-lot-12-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+            "artifactSha256": "b2104c2f104e25e0bc1984abe93a0c90ed76f30561c2df92ec86d07b00f541f5",
+            "member": "candidate.jsonl.audit.jsonl",
+            "offset": 2629533,
+            "bytes": 247865,
+            "sha256": "d911ebe00196d66ab8d337c17c75d628b811fedf689d8e025bcd1d7a3c805c3a"
+          },
+          "acquired": {
+            "artifact": "choice-rationale-lot-12-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+            "artifactSha256": "b2104c2f104e25e0bc1984abe93a0c90ed76f30561c2df92ec86d07b00f541f5",
+            "member": "candidate.jsonl.audit-events.jsonl",
+            "offset": 2548298,
+            "bytes": 73895,
+            "sha256": "20b53e97cb444c3bd2287a5e35389416127845f445033cc7d9a0dbe97f5bcd93"
+          }
+        }
+      ],
+      "nextAction": "Reopen the listed retained F samples and legacy comparisons, then read the containing level chronologically before changing the producer or replaying."
+    },
+    "TICT": {
+      "previousScore": 2.1,
+      "provisional": true,
+      "reviewedOperations": 3,
+      "totalOperations": 58,
+      "completedLevels": 6,
+      "reviewedSamples": [
+        "TICT:L1:action:1",
+        "TICT:L6:action:58",
+        "TICT:L3:action:16"
+      ],
+      "composedMissing": {
+        "reason": 0,
+        "expectation": 54,
+        "result": 0
+      },
+      "UIAbsent": {
+        "reason": 0,
+        "expectation": 0,
+        "result": 0
+      },
+      "priorChannelFindings": {
+        "reason": {
+          "reviewed": 3,
+          "composedInReviewedSamples": 3,
+          "finding": "The verification motive and immediate winning cell exist, but the reader needs the visual distinction between controlled mark, reply and matching line before optimization details."
+        },
+        "expectation": {
+          "reviewed": 3,
+          "composedInReviewedSamples": 0,
+          "finding": "All three composed checks are absent, including remote square response, our mark versus modeled reply, and the completed line."
+        },
+        "result": {
+          "reviewed": 3,
+          "composedInReviewedSamples": 3,
+          "finding": "A1/A16 reduce spatially meaningful effects to pixel counts. A58 reports completion without the new diagonal of three matching marks."
+        }
+      },
+      "firstDefect": "L3 A16 : annoncer la nécessité de revérifier les rôles de marques sur le nouveau plateau avant le classement des réponses modélisées.",
+      "proposedTest": "Distinguer notre marque de la réponse attendue, le carré distant couplé à A1 et la diagonale de trois marques gagnante à A58.",
+      "producerFunctions": {
+        "src/sic/choice-structure-rationales.ts": [
+          "linePlacementRationale"
+        ],
+        "src/sic/choice-visual-rationales.ts": [
+          "contrastControlsChoice"
+        ]
+      },
+      "producerScope": "Family-specific functions live in shared source files. Limit edits to the named family or create an isolated module; grammar, renderer, generic input/prepared producers and admission registry need common integration.",
+      "retainedProofs": [
+        {
+          "id": "TICT:L1:action:1",
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:a672cd7ff15e02d1",
+          "sourceChoiceSha256": "ee18cf835cfa241edfa23c71370195ec7bf77269b00547f01144605f692f0115",
+          "detail": {
+            "artifact": "choice-rationale-lot-16-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+            "artifactSha256": "3cbbd243be5fd043b7d88ab62a713cfa9b28afaaacd1258bd3e2ce02cce0925c",
+            "member": "candidate.jsonl.audit.jsonl",
+            "offset": 277625706,
+            "bytes": 121536,
+            "sha256": "7c6f78a2a6286d0557c6f4300727d9371f0369ab2eb69022267d29b9637ecdb1"
+          },
+          "acquired": {
+            "artifact": "choice-rationale-lot-16-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+            "artifactSha256": "3cbbd243be5fd043b7d88ab62a713cfa9b28afaaacd1258bd3e2ce02cce0925c",
+            "member": "candidate.jsonl.audit-events.jsonl",
+            "offset": 554820078,
+            "bytes": 20932,
+            "sha256": "30b1ed2099bacbd61f259df8dc344f73e3d2fd279a4fc99a9ed1ccf13cdb1dca"
+          }
+        },
+        {
+          "id": "TICT:L6:action:58",
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:58:frame:d8d855b2367744e6",
+          "sourceChoiceSha256": "ecb033698e813cf0f0c91f6bed2954d9ac9e797a171a7ce738fbb02b4000f7bd",
+          "detail": {
+            "artifact": "choice-rationale-lot-16-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+            "artifactSha256": "3cbbd243be5fd043b7d88ab62a713cfa9b28afaaacd1258bd3e2ce02cce0925c",
+            "member": "candidate.jsonl.audit.jsonl",
+            "offset": 296896683,
+            "bytes": 534331,
+            "sha256": "c0c39972f6c8f455dba6f68919de072625a5bf598d941be81a7bb1c795cf57f2"
+          },
+          "acquired": {
+            "artifact": "choice-rationale-lot-16-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+            "artifactSha256": "3cbbd243be5fd043b7d88ab62a713cfa9b28afaaacd1258bd3e2ce02cce0925c",
+            "member": "candidate.jsonl.audit-events.jsonl",
+            "offset": 573858519,
+            "bytes": 95693,
+            "sha256": "cdaa136bc27916537510b6e49895e64b56086442c023b84c138981288f65caac"
+          }
+        },
+        {
+          "id": "TICT:L3:action:16",
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:16:frame:26c8bb891ebeeee2",
+          "sourceChoiceSha256": "01861c803bd90207986343ff86e5df1c42cda86214716ae86c1d213a9009c97e",
+          "detail": {
+            "artifact": "choice-rationale-lot-16-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+            "artifactSha256": "3cbbd243be5fd043b7d88ab62a713cfa9b28afaaacd1258bd3e2ce02cce0925c",
+            "member": "candidate.jsonl.audit.jsonl",
+            "offset": 281698961,
+            "bytes": 483455,
+            "sha256": "1504bf72e984fd9db2602af701af82be0dee79c54f0cc12b34c6088a757e0872"
+          },
+          "acquired": {
+            "artifact": "choice-rationale-lot-16-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+            "artifactSha256": "3cbbd243be5fd043b7d88ab62a713cfa9b28afaaacd1258bd3e2ce02cce0925c",
+            "member": "candidate.jsonl.audit-events.jsonl",
+            "offset": 558982398,
+            "bytes": 73259,
+            "sha256": "89d3599ae167abc9d5b886590565785001245f44a2687ca68e1a527d97a44b1b"
+          }
+        }
+      ],
+      "nextAction": "Reopen the listed retained F samples and legacy comparisons, then read the containing level chronologically before changing the producer or replaying."
+    },
+    "WA30": {
+      "previousScore": 1.8,
+      "provisional": true,
+      "reviewedOperations": 3,
+      "totalOperations": 613,
+      "completedLevels": 9,
+      "reviewedSamples": [
+        "WA30:L1:action:1",
+        "WA30:L9:action:613",
+        "WA30:L6:action:361"
+      ],
+      "composedMissing": {
+        "reason": 0,
+        "expectation": 607,
+        "result": 0
+      },
+      "UIAbsent": {
+        "reason": 0,
+        "expectation": 0,
+        "result": 0
+      },
+      "priorChannelFindings": {
+        "reason": {
+          "reviewed": 3,
+          "composedInReviewedSamples": 3,
+          "finding": "Route ranking and clearance matter, but name the carried part, separate approach from part position, and label total versus remaining route length."
+        },
+        "expectation": {
+          "reviewed": 3,
+          "composedInReviewedSamples": 0,
+          "finding": "All three dynamic expectations are absent."
+        },
+        "result": {
+          "reviewed": 3,
+          "composedInReviewedSamples": 3,
+          "finding": "An unnamed pattern/45 pixels replace carrier and cargo motion; completion omits partial receiver evidence and explicitly open winning arrangement."
+        }
+      },
+      "firstDefect": "L6 A361 : distinguer onze commandes totales et dix restantes; L9 A613 : expliquer le dégagement permettant la livraison de l'autre porteur.",
+      "proposedTest": "Suivre acteur, charge, orientation et décalage. Préserver la limite finale : neuf récepteurs visibles occupés sur treize mesurés ne prouvent pas toute la configuration gagnante.",
+      "producerFunctions": {
+        "src/sic/choice-delivery-rationales.ts": [
+          "deliveryChoiceRationale"
+        ],
+        "src/sic/choice-prepared-rationale.ts": [
+          "shared prepared choice producer; exact symbol to inspect"
+        ]
+      },
+      "producerScope": "Family-specific functions live in shared source files. Limit edits to the named family or create an isolated module; grammar, renderer, generic input/prepared producers and admission registry need common integration.",
+      "retainedProofs": [
+        {
+          "id": "WA30:L1:action:1",
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:22f3ccd4739a85ce",
+          "sourceChoiceSha256": "78926ce314c0129aa26c426a53d6c13baf787b8cb6892e6606fb2b1815dd1c06",
+          "detail": {
+            "artifact": "choice-rationale-lot-02-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+            "artifactSha256": "0da9b48b5475b9a84fce5d90c136f7109aed1d510b571343aa18faa6a865a49a",
+            "member": "candidate.jsonl.audit.jsonl",
+            "offset": 0,
+            "bytes": 71278,
+            "sha256": "48663899002120ddda05f953f71b281dfbc296d1594269c0e58e0d062b2eaee3"
+          },
+          "acquired": {
+            "artifact": "choice-rationale-lot-02-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+            "artifactSha256": "0da9b48b5475b9a84fce5d90c136f7109aed1d510b571343aa18faa6a865a49a",
+            "member": "candidate.jsonl.audit-events.jsonl",
+            "offset": 51520,
+            "bytes": 5310,
+            "sha256": "478e88a8a683fd8cd8b404994b678c37b6dce225982b32a6b755c17707be5ea1"
+          }
+        },
+        {
+          "id": "WA30:L9:action:613",
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:9:revision:613:frame:61fd3d1407423c49",
+          "sourceChoiceSha256": "3aa5a36566084d1bb3c0d7ee8292ee45c60bca7654c12ac9aeb1edbb4b31d671",
+          "detail": {
+            "artifact": "choice-rationale-lot-02-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+            "artifactSha256": "0da9b48b5475b9a84fce5d90c136f7109aed1d510b571343aa18faa6a865a49a",
+            "member": "candidate.jsonl.audit.jsonl",
+            "offset": 184237684,
+            "bytes": 322642,
+            "sha256": "f18532cf7c34f5396220d6cf5ddae9e545278cbd62dabb85c9fa4c3d7f4d6efd"
+          },
+          "acquired": {
+            "artifact": "choice-rationale-lot-02-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+            "artifactSha256": "0da9b48b5475b9a84fce5d90c136f7109aed1d510b571343aa18faa6a865a49a",
+            "member": "candidate.jsonl.audit-events.jsonl",
+            "offset": 191701500,
+            "bytes": 109201,
+            "sha256": "5855655458f250241361635eebd77c1bcf7f020073939252152619358534593c"
+          }
+        },
+        {
+          "id": "WA30:L6:action:361",
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:361:frame:bb3e11b30944152e",
+          "sourceChoiceSha256": "bf7dac74920f392033718c3c8814a845e10f596238e9be93b421439dbb092e6e",
+          "detail": {
+            "artifact": "choice-rationale-lot-02-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+            "artifactSha256": "0da9b48b5475b9a84fce5d90c136f7109aed1d510b571343aa18faa6a865a49a",
+            "member": "candidate.jsonl.audit.jsonl",
+            "offset": 101519417,
+            "bytes": 345413,
+            "sha256": "bd8c0c2dbb028e5deac3cd74a10998de29dc14be8be4474f006c1b34d584c476"
+          },
+          "acquired": {
+            "artifact": "choice-rationale-lot-02-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+            "artifactSha256": "0da9b48b5475b9a84fce5d90c136f7109aed1d510b571343aa18faa6a865a49a",
+            "member": "candidate.jsonl.audit-events.jsonl",
+            "offset": 102016827,
+            "bytes": 104083,
+            "sha256": "3eddbd83235bd996a064d76dc30638228771e584491d3a2f27d88bd32daae733"
+          }
+        }
+      ],
+      "nextAction": "Reopen the listed retained F samples and legacy comparisons, then read the containing level chronologically before changing the producer or replaying."
+    },
+    "ZIPP": {
+      "previousScore": 1.9,
+      "provisional": true,
+      "reviewedOperations": 3,
+      "totalOperations": 101,
+      "completedLevels": 6,
+      "reviewedSamples": [
+        "ZIPP:L1:action:1",
+        "ZIPP:L6:action:101",
+        "ZIPP:L5:action:69"
+      ],
+      "composedMissing": {
+        "reason": 0,
+        "expectation": 100,
+        "result": 0
+      },
+      "UIAbsent": {
+        "reason": 0,
+        "expectation": 0,
+        "result": 0
+      },
+      "priorChannelFindings": {
+        "reason": {
+          "reviewed": 3,
+          "composedInReviewedSamples": 3,
+          "finding": "The chosen continuation should identify its next cell and the specific alternative that would strand another cell, while keeping the conditional passage model explicit."
+        },
+        "expectation": {
+          "reviewed": 3,
+          "composedInReviewedSamples": 0,
+          "finding": "All three composed checks are absent; each needs the new trace cell and preserved earlier links, with the endpoint last on completion."
+        },
+        "result": {
+          "reviewed": 3,
+          "composedInReviewedSamples": 3,
+          "finding": "A1/A69 report only pixel counts and support. A101 reports completion without the new endpoint link and all 25 cells connected in order."
+        }
+      },
+      "firstDefect": "L5 A69 : nommer la prochaine case et l'alternative qui isolerait une case précise; supprimer la contrainte répétée en conservant le graphe comme hypothèse.",
+      "proposedTest": "Le Check et Observed doivent suivre le nouveau lien et le préfixe préservé; à A101, vérifier le dernier lien vers l'extrémité et les vingt-cinq cases, sans le déduire du score.",
+      "producerFunctions": {
+        "src/sic/choice-spatial-rationales.ts": [
+          "traceCoverageChoice"
+        ],
+        "src/sic/choice-prepared-rationale.ts": [
+          "shared prepared choice producer; exact symbol to inspect"
+        ]
+      },
+      "producerScope": "Family-specific functions live in shared source files. Limit edits to the named family or create an isolated module; grammar, renderer, generic input/prepared producers and admission registry need common integration.",
+      "retainedProofs": [
+        {
+          "id": "ZIPP:L1:action:1",
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:32f5e9dc5ce9d135",
+          "sourceChoiceSha256": "4db5303e34293decf09b8b5016d6770ac588b36b685d9888bcb3e0bb0b7350fe",
+          "detail": {
+            "artifact": "choice-rationale-lot-11-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+            "artifactSha256": "887b6f44d58aa7a865951c80cde50454d5e08b0640f75b99e718be00034b572d",
+            "member": "candidate.jsonl.audit.jsonl",
+            "offset": 127376047,
+            "bytes": 88378,
+            "sha256": "8c1be27e4267d9f4f0426ebfc02ffe53f9e4bfa95aae9e5ab72b7fcfad7ee537"
+          },
+          "acquired": {
+            "artifact": "choice-rationale-lot-11-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+            "artifactSha256": "887b6f44d58aa7a865951c80cde50454d5e08b0640f75b99e718be00034b572d",
+            "member": "candidate.jsonl.audit-events.jsonl",
+            "offset": 249720573,
+            "bytes": 9130,
+            "sha256": "9ba0b34280a71039a27256874916d48475692117f1dcdee9860972efea702118"
+          }
+        },
+        {
+          "id": "ZIPP:L6:action:101",
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:101:frame:f032c299a05ef490",
+          "sourceChoiceSha256": "47c435383c7203b5fd15c1adcee004ea9af4fe0705c9bafd75c98d939c9e090a",
+          "detail": {
+            "artifact": "choice-rationale-lot-11-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+            "artifactSha256": "887b6f44d58aa7a865951c80cde50454d5e08b0640f75b99e718be00034b572d",
+            "member": "candidate.jsonl.audit.jsonl",
+            "offset": 156796128,
+            "bytes": 307937,
+            "sha256": "3e374f21cf1b5c2cb42538612aa7bf0a4b3011379d227e1346a96f8362cd8e51"
+          },
+          "acquired": {
+            "artifact": "choice-rationale-lot-11-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+            "artifactSha256": "887b6f44d58aa7a865951c80cde50454d5e08b0640f75b99e718be00034b572d",
+            "member": "candidate.jsonl.audit-events.jsonl",
+            "offset": 277744902,
+            "bytes": 78125,
+            "sha256": "f4f99f93ae61bd740addedd5fd38bfe7124f84098be091e7905bda7e441c4fd0"
+          }
+        },
+        {
+          "id": "ZIPP:L5:action:69",
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:69:frame:d123565bd0ded510",
+          "sourceChoiceSha256": "6fb4cdd16ea3d98db0dac85b336646db90d1bdfefe6a1019bfc1a70fef5da1d9",
+          "detail": {
+            "artifact": "choice-rationale-lot-11-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+            "artifactSha256": "887b6f44d58aa7a865951c80cde50454d5e08b0640f75b99e718be00034b572d",
+            "member": "candidate.jsonl.audit.jsonl",
+            "offset": 146321440,
+            "bytes": 361817,
+            "sha256": "c8df011ad0345c2b3869446f7436883523f2f452e266650882291d0cb4704148"
+          },
+          "acquired": {
+            "artifact": "choice-rationale-lot-11-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+            "artifactSha256": "887b6f44d58aa7a865951c80cde50454d5e08b0640f75b99e718be00034b572d",
+            "member": "candidate.jsonl.audit-events.jsonl",
+            "offset": 267740473,
+            "bytes": 68222,
+            "sha256": "90f181397b489bed16d1703611d7a16a96ff79d695d2708456f07f5c45045744"
+          }
+        }
+      ],
+      "nextAction": "Reopen the listed retained F samples and legacy comparisons, then read the containing level chronologically before changing the producer or replaying."
+    }
+  },
+  "environmentLimitation": "Local environment became offline before files could be written. Inventory content is supplied as GitHub blobs for the parent to commit without inventing local replay results."
+}

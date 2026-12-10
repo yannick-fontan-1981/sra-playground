@@ -1,0 +1,16 @@
+{
+  "sourceSha": "73aa8ed06f3bfdcf2d64e071d6ae750c8faf2817",
+  "games": [
+    "ISOS",
+    "KEYD",
+    "SB26"
+  ],
+  "startedAt": "2026-12-10T12:53:40.296Z",
+  "finishedAt": "2026-12-10T12:56:38.626Z",
+  "exitCode": 0,
+  "signal": null,
+  "error": null,
+  "startLevel": 1,
+  "workers": 1,
+  "serial": true
+}

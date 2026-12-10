@@ -11,13 +11,20 @@
     "runId": 48218391927,
     "attempt": 1
   },
-  "purpose": "Candidate F after verified E d634ed05, run48378843208:109 games and708 levels complete, KA59 seven levels/311 actions, ESCT six levels/118 actions, protected SIC continuity passed and SS10 L1-L5 complete. E remains editorially open. Preserve the original109-game/708-level cohort,26 balanced lots, one worker, serial games and unchanged budget files. Improve FT09 priorities, constraints, acquired plan context and physically witnessed winning frames; SPOR input/preparation expectations, physical compartment and input returns; route intervention reasons and each acquired prefix return; measured recovery details with bounded-search uncertainty. Retain each Why, Check and Observed legacy field independently until its exact new wording and facts are reviewed. A source change invalidates old admissions; historical quality notes retain their own SHA and scope. Replay the entire frozen F source and protected continuity once against the same reconstructed0fd59fb4 baseline. This launch does not transfer E wording judgments or claim that source tests qualify any explanation.",
-  "candidate": "F",
+  "purpose": "Freeze the merged five-lot English and evidence readers and check all 109 games from L1 under the unchanged catalogue and limits. Compare every chronological receipt with the baseline used for candidate F. Retain missing editorial qualifications and exact prewritten fallback as separate from the mechanical result.",
+  "candidate": "Five-lot integration",
   "previousCandidate": {
-    "sourceSha": "d634ed055be4d381f9fcf57d31f436cc0c84a3a8",
-    "runId": 48378843208,
+    "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+    "runId": 48395000648,
     "reportAttempts": [
       1
     ]
-  }
+  },
+  "integratedParents": [
+    "d81f95b78713a319b0a7c66c5e824867dd405361",
+    "e0069cdb01bdfbedd999ff8f7d8d0f9e23201cb7",
+    "c15e93ea3915c0fa5de68956bdf2ff49d611ba7f",
+    "380188801e0527709e74cc6c558049deff42d0ec",
+    "c1c976eda146b3fc4b3c3f4b1f26e56594c28038"
+  ]
 }

@@ -1,0 +1,47 @@
+{
+  "sourceSha": "17ead5ea26d49f15c37a1e45d2ae9bf143feacda",
+  "baselineSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+  "checks": [
+    {
+      "code": "EVAS",
+      "levels": 6,
+      "actions": 86,
+      "verifiedNativeLocations": 258,
+      "baselineReceiptSha256": "e65724616d4062da3d64e9d274c6d60bc01cd7afb42f584916c9f51a61273520",
+      "trace": "46369580aed408e434b5d9e617dc67ae556fc5bbe4775f56d7c03630f5657dfc",
+      "eventTrace": "024bc3cadcce31f914b890ad334de8f8834777e29d2b539ac5ddab5721c9f8b0",
+      "prefixesAndBudgetsMatchF": true,
+      "resets": 0,
+      "undos": 0,
+      "pendingFields": 258
+    },
+    {
+      "code": "FITE",
+      "levels": 6,
+      "actions": 64,
+      "verifiedNativeLocations": 192,
+      "baselineReceiptSha256": "928c8c27e3930c805d5d1bf3e041b15fe07edcfa3d2477cc2d848db684b9b3ff",
+      "trace": "623e7c0db78064539acc56ef34b4c86e39fb3b2ee4ed8ce246d8baba76c1e0f6",
+      "eventTrace": "d0a68fe5b7e05f9c5299fffb447a10bedab6e157e39ad8fa744c393c2b4793f0",
+      "prefixesAndBudgetsMatchF": true,
+      "resets": 0,
+      "undos": 0,
+      "pendingFields": 192
+    },
+    {
+      "code": "FUIT",
+      "levels": 6,
+      "actions": 190,
+      "verifiedNativeLocations": 570,
+      "baselineReceiptSha256": "997479173e684fe629437ced33cbeb9f9297bfe80ca6bdcd54bef16d868024eb",
+      "trace": "09f84326619a118550f6deca315697fdae7aa11ed64998dfb9d162c4cd9c99ab",
+      "eventTrace": "1d6bc48293a400c49331f87d3d0bd99beddf72a0902b6cfbe02cae81e4759f99",
+      "prefixesAndBudgetsMatchF": true,
+      "resets": 0,
+      "undos": 0,
+      "pendingFields": 570
+    }
+  ],
+  "verified": true,
+  "editorialApproval": false
+}

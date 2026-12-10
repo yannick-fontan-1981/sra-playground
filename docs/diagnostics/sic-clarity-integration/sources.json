@@ -1,0 +1,24 @@
+{
+  "base": "966661d1a2537918c5bb9be20f980efafdabd2ef",
+  "branch": "codex/sic-clarity-integration-109",
+  "sources": [
+    "d81f95b78713a319b0a7c66c5e824867dd405361",
+    "e0069cdb01bdfbedd999ff8f7d8d0f9e23201cb7",
+    "c15e93ea3915c0fa5de68956bdf2ff49d611ba7f",
+    "380188801e0527709e74cc6c558049deff42d0ec",
+    "c1c976eda146b3fc4b3c3f4b1f26e56594c28038"
+  ],
+  "combined": [
+    "src/sic/choice-progress-rationales.ts",
+    "src/sic/choice-route-rationales.ts",
+    "src/sic/choice-visual-rationales.ts",
+    "tests/sic-choice-progress-rationales.test.ts",
+    "tests/sic-choice-route-rationales.test.ts",
+    "tests/sic-choice-visual-rationales.test.ts"
+  ],
+  "excluded": [
+    "public/sic-lot-1-review",
+    "sic-lot-1-review.html"
+  ],
+  "reason": "The standalone lot 1 editorial preview belongs to its review branch. Serve only the production Playground."
+}

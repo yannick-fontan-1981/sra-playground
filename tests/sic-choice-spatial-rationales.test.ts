@@ -96,7 +96,7 @@ test('light: changing the competing exposure changes the separating criterion to
   const exposed = text(lightRouteChoice(light, refs));
   const tied = text(lightRouteChoice({ ...light, compared: [{ lit: 2, toward: 4, length: 3 }, { lit: 2, toward: 6, length: 2 }] }, refs));
   assert.match(exposed, /minimizes the exposure/);
-  assert.match(tied, /minimizes the distance/);
+  assert.match(tied, /minimizes the remaining distance among the compared routes with the same exposure/);
   assert.notEqual(exposed, tied);
 });
 test('light: an unconfirmed cycle requests samples, a measured cycle supports a timed crossing', () => {

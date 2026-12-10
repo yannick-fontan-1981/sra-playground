@@ -50,8 +50,9 @@ test('the whole observed prefix survives native persistence, including the farth
   const text = sentence(choice.facts as unknown as ContactDetourChoiceFacts);
   assert.match(text, /separator at pixel \(31, 28\) blocks the direct approach/);
   assert.match(text, /increases.*21 pixels to 24 pixels/);
-  assert.match(text, /9 commands can reach.*pixel \(49, 28\)/);
-  assert.match(text, /without the current move/);
+  assert.match(text, /remaining route can reach.*pixel \(49, 28\) after 9 commands/);
+  assert.match(text, /8 remaining commands would leave the controlled piece at pixel \(28, 31\) if SIC removes this move/);
+  assert.match(text, /detour moves the controlled piece from pixel \(28, 28\) to pixel \(28, 25\)\./);
   assert.doesNotMatch(text, /reduces/);
   const broken = structuredClone(proposal);
   broken.steps![3]!.resolutionExplanation!.choice = undefined;
@@ -124,4 +125,20 @@ test('an unmeasured rhythm and an inconsistent retained suffix cannot manufactur
   const inconsistent = structuredClone(fixture.path);
   inconsistent[4].pose.actor++;
   assert.equal(periodicDetourDependency(route, inconsistent, 3), undefined);
+});
+
+test('the detour counterfactual distinguishes a refused command from a different final landing', async () => {
+  const { proposal } = await prefix();
+  const raw = proposal.steps![3]!.resolutionExplanation!.choice!;
+  const facts = structuredClone(raw.facts) as unknown as ContactDetourChoiceFacts;
+  const unchanged = JSON.stringify(facts);
+  const offTarget = sentence(facts);
+  assert.match(offTarget, /8 remaining commands would leave the controlled piece at pixel \(28, 31\) if SIC removes this move/);
+  assert.doesNotMatch(offTarget, /predicts the obstruction/);
+  assert.equal(JSON.stringify(facts), unchanged);
+  // Only the wording branch is varied here; this is not a new native receipt.
+  const refused = sentence({ ...facts, detour: { ...facts.detour!, refusedAfter: 2 } });
+  assert.match(refused, /model predicts the obstruction after 2 commands if SIC removes this move/);
+  assert.doesNotMatch(refused, /remaining commands would leave/);
+  assert.match(refused, /from pixel \(28, 28\) to pixel \(28, 25\)/);
 });

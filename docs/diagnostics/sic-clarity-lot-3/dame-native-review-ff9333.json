@@ -1,0 +1,928 @@
+{
+  "schema": "sic.clarity-native-review.v1",
+  "lot": 3,
+  "game": "DAME",
+  "series": "series-03",
+  "nativeSourceSha": "ff933315143588f9bc1b4aeaa82186ba5986479e",
+  "runId": "48476898139",
+  "scope": {
+    "actions": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      64,
+      65
+    ],
+    "fields": 27,
+    "context": "L1 complet. Fin de L6, avec les retours A52–63 comme contexte. Images avant et après des neuf actions, avec étapes de l’animation pour A7 et A65. Aucun contrôle du viewer publié.",
+    "wholeGame": false,
+    "coordinateConvention": "Les pixels composés sont numérotés à partir de 1. Le clic et les coordonnées héritées partent de 0. Vérifier le centre avec origin + pitch × cellule + floor(pitch / 2) puis ajouter 1 pour le lecteur.",
+    "whiteAdmissionsAdded": 0
+  },
+  "chronology": [
+    "A1 n’a aucune offre. A2 utilise les deux offres révélées et ne connaît pas encore la pièce franchie. Le premier saut observé autorise une hypothèse pour A3, dans une diagonale différente.",
+    "A4 et A5 continuent le plan capturé à A3. Le contrôle entre les gestes est attesté par continuation et par le retour précédent. Utiliser le plateau courant pour l’offre de A5. La réduction à deux pièces permet de calculer A6–7.",
+    "La coloration de A53 est attestée par son retour. A63 laisse une orange face à la bleue. A64 expose la destination, A65 conserve le bleu en retirant la dernière orange."
+  ],
+  "actions": [
+    {
+      "level": 1,
+      "action": 1,
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 31,
+          "y": 19
+        }
+      },
+      "criterion": "invited-capture.bound-reveal_first_untried_source.v1",
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:1f154e9b119b149c",
+      "capturedAt": {
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:1f154e9b119b149c",
+        "sequence": 0,
+        "level": 1,
+        "stepIndex": 0
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:1f154e9b119b149c"
+      ],
+      "continuation": null,
+      "proof": {
+        "file": "DAME/native.jsonl.audit.jsonl",
+        "byteOffset": 0,
+        "bytes": 64889,
+        "summarySha256": "622492fc995bb26d448e8fd3071879b40bbb200068c4e87f90ab5287472b8614",
+        "beforeSha256": "611da8e78513e39c7157aab4a89d32371a2aca8ec55dfbcad3cd1483c927b9e3",
+        "afterSha256": "1e11ba911bf4ad2f3b1f89d21b07654ff9df849853727be2df67f9c30a0fc6a0",
+        "sourceSha": "ff933315143588f9bc1b4aeaa82186ba5986479e"
+      },
+      "localAction": 1,
+      "packet": "evidence-ff9333/DAME/action-1.json.gz",
+      "fields": {
+        "Why": {
+          "legacy": "The effects of selecting the piece at board position (31, 19) are still unknown in this arrangement. It is the first untested selection in the current scan order.",
+          "candidate": "The effect of the selection of the white piece at pixel (32, 20) is unknown in the current arrangement. The white piece at pixel (32, 20) ranks first among 5 untested pieces with the fixed scan. Select the white piece at pixel (32, 20) to reveal the highlighted landings.",
+          "textSha256": "5713d9032e03d85eb81d455ca33ab9482d3a27b622747a130a1ba2c3bee67f8b",
+          "verdict": "hold_legacy",
+          "reason": "L’effet est inconnu et la première des cinq pièces est bien identifiée. Répéter trois fois sa couleur et sa position rend le premier essai difficile à lire.",
+          "proofBinding": [
+            "facts.known",
+            "facts.pending",
+            "facts.population",
+            "facts.board.click",
+            "facts.exposed",
+            "choice.evidence",
+            "before.frame"
+          ]
+        },
+        "Check": {
+          "legacy": "Look for highlighted landings while the pieces stay in their current positions.",
+          "candidate": "Check whether the highlighted landings appear while all 5 pieces stay in place.",
+          "textSha256": "5545d7da3af1e664667fb748d10fe9d520d45961366e94f3bb5842195ee5f20d",
+          "verdict": "propose",
+          "reason": "Le lecteur sait chercher les surbrillances et recompter les cinq pièces sans anticiper les offres.",
+          "proofBinding": [
+            "facts.known",
+            "facts.pending",
+            "facts.population",
+            "facts.board.click",
+            "facts.exposed",
+            "choice.evidence",
+            "before.frame",
+            "choice.expected"
+          ]
+        },
+        "Observed": {
+          "legacy": "The click exposed 2 landings. The pieces stayed in place.",
+          "candidate": "97 pixels changed. The return supported the prediction after Click.",
+          "textSha256": "9ecd6d57b0cee3a6af62c43508ee70c5b8656c7fd6d0eef508a6807789d75db8",
+          "verdict": "hold_legacy",
+          "reason": "Deux cases cyan apparaissent aux pixels (18,34) et (46,34). Les cinq pièces restent en place. Le compte de pixels perd les deux offres nécessaires à A2.",
+          "proofBinding": [
+            "before.frame",
+            "receipt.nativeCheck",
+            "after.frame",
+            "after.levelsCompleted"
+          ]
+        }
+      }
+    },
+    {
+      "level": 1,
+      "action": 2,
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 17,
+          "y": 33
+        }
+      },
+      "criterion": "invited-capture.bound-test_offered_landing.v1",
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:d35d14cb649e4032",
+      "capturedAt": {
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:d35d14cb649e4032",
+        "sequence": 1,
+        "level": 1,
+        "stepIndex": 0
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:d35d14cb649e4032"
+      ],
+      "continuation": null,
+      "proof": {
+        "file": "DAME/native.jsonl.audit.jsonl",
+        "byteOffset": 64889,
+        "bytes": 140223,
+        "summarySha256": "b25e972c394fcf8722ad45671054f84bd70a4038e66e65ac30d4c422965753c7",
+        "beforeSha256": "1e11ba911bf4ad2f3b1f89d21b07654ff9df849853727be2df67f9c30a0fc6a0",
+        "afterSha256": "496c5f563caf2c25fc5f704f0f91d3b01409f73cfc2d0fc408da9ab9db8c4023",
+        "sourceSha": "ff933315143588f9bc1b4aeaa82186ba5986479e"
+      },
+      "localAction": 2,
+      "packet": "evidence-ff9333/DAME/action-2.json.gz",
+      "fields": {
+        "Why": {
+          "legacy": "The selected piece revealed board position (17, 33) as an available landing. Test it to learn which pieces the jump affects.",
+          "candidate": "The earlier selection of the selected white piece at pixel (32, 20) revealed 2 highlighted landings at pixel (18, 34) and pixel (46, 34). The highlighted landing at pixel (18, 34) ranks first among 2 untested landings with the fixed scan. Click at pixel (18, 34) tests the unknown capture to identify the affected pieces.",
+          "textSha256": "6a5ed2b8a9df5e65eaf81b8fcad28600ef523c0799ccc0e51b9b589aaa7a5b91",
+          "verdict": "hold_legacy",
+          "reason": "Les deux offres de A1 et le départ sont bien liés au premier essai. « The earlier selection of the selected » et « tests the unknown capture » obscurcissent la question simple de ce qui va changer. La pièce franchie est encore inconnue.",
+          "proofBinding": [
+            "facts.focus",
+            "facts.exposed",
+            "facts.board.untriedLandings",
+            "facts.population",
+            "facts.victim",
+            "facts.known",
+            "choice.evidence",
+            "before.frame"
+          ]
+        },
+        "Check": {
+          "legacy": "Compare the selected piece’s start, the highlighted landing and the piece count after the click.",
+          "candidate": "Check whether the selected white piece at pixel (32, 20) reaches the highlighted landing at pixel (18, 34). Compare the count of the remaining pieces with the initial count of 5 pieces.",
+          "textSha256": "bcdbd2fda381bea1179d85ad1d258603dfdfc32bb42f9c1fe163f8bb1457666d",
+          "verdict": "propose",
+          "reason": "Le départ, la cible gauche et le compte initial de cinq sont vérifiables avant de connaître la pièce retirée.",
+          "proofBinding": [
+            "facts.focus",
+            "facts.exposed",
+            "facts.board.untriedLandings",
+            "facts.population",
+            "facts.victim",
+            "facts.known",
+            "choice.evidence",
+            "before.frame",
+            "choice.expected"
+          ]
+        },
+        "Observed": {
+          "legacy": "The selected piece reached board position (17, 33). The crossed piece at board position (24, 26) disappeared.",
+          "candidate": "192 pixels changed. The return supported the prediction after Click.",
+          "textSha256": "a96fa2819abad3bf93755bdd5e9ed5dcb5f8727627a9a6d5b6a97bdbff90b39d",
+          "verdict": "hold_legacy",
+          "reason": "La pièce atteint (18,34), celle en (25,27) disparaît et quatre restent. Cette première capture permet la projection de A3. Le résultat composé ne donne aucun de ces faits.",
+          "proofBinding": [
+            "before.frame",
+            "receipt.nativeCheck",
+            "after.frame",
+            "after.levelsCompleted"
+          ]
+        }
+      }
+    },
+    {
+      "level": 1,
+      "action": 3,
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 31,
+          "y": 47
+        }
+      },
+      "criterion": "invited-capture.bound-preserve_complete_reduction.v1",
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:ae48374ae7f44c99",
+      "capturedAt": {
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:ae48374ae7f44c99",
+        "sequence": 2,
+        "level": 1,
+        "stepIndex": 0
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:ae48374ae7f44c99",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:d35d14cb649e4032"
+      ],
+      "continuation": null,
+      "proof": {
+        "file": "DAME/native.jsonl.audit.jsonl",
+        "byteOffset": 205112,
+        "bytes": 218377,
+        "summarySha256": "db7afde5dd29bd8dd45c9aa0d4954087fd3ee96b46d92c9b7f222ad02cb1d7d5",
+        "beforeSha256": "496c5f563caf2c25fc5f704f0f91d3b01409f73cfc2d0fc408da9ab9db8c4023",
+        "afterSha256": "fa0981e42286d09a590cbe14f2b5d182ba062887cca88f85f9b621296ed2c87e",
+        "sourceSha": "ff933315143588f9bc1b4aeaa82186ba5986479e"
+      },
+      "localAction": 3,
+      "packet": "evidence-ff9333/DAME/action-3.json.gz",
+      "fields": {
+        "Why": {
+          "legacy": "The offered landing at board position (31, 47) captures the piece at board position (24, 40) and preserves a route to one remaining piece.",
+          "candidate": "The modeled capture may move the selected white piece at pixel (18, 34) to the highlighted landing at pixel (32, 48) over the piece at pixel (25, 41). The modeled capture may remove the piece at pixel (25, 41). The search minimizes the count of the captures among the searched routes. The selected route uses 3 modeled captures to leave 1 piece.",
+          "textSha256": "ed3dac6ce37b13dc1254dacbcf3c9225ac69bc0cb3bd5be9c4bc4c3759d72709",
+          "verdict": "propose",
+          "reason": "Après le premier retrait, la seule arrivée offerte est en bas. La phrase localise départ, arrivée et obstacle et rattache cette capture encore prédite aux trois captures pour ne laisser qu’une pièce. Les cinq commandes incluent deux sélections.",
+          "proofBinding": [
+            "facts.focus",
+            "facts.target",
+            "facts.victim",
+            "facts.exposed",
+            "facts.jumps",
+            "facts.route",
+            "facts.routeMethod",
+            "facts.population",
+            "choice.evidence",
+            "before.frame"
+          ]
+        },
+        "Check": {
+          "legacy": "The selected piece should reach board position (31, 47). The piece it crosses should disappear.",
+          "candidate": "Check whether the selected white piece at pixel (18, 34) reaches the highlighted landing at pixel (32, 48). Check whether the piece at pixel (25, 41) disappears.",
+          "textSha256": "c22b88148b9541fcfa5070a8ef435677e05becf9d67e65c0044c565874949fee",
+          "verdict": "propose",
+          "reason": "Les deux changements attendus ont chacun un repère visible.",
+          "proofBinding": [
+            "facts.focus",
+            "facts.target",
+            "facts.victim",
+            "facts.exposed",
+            "facts.jumps",
+            "facts.route",
+            "facts.routeMethod",
+            "facts.population",
+            "choice.evidence",
+            "before.frame",
+            "choice.expected"
+          ]
+        },
+        "Observed": {
+          "legacy": "The selected piece reached board position (31, 47). The crossed piece at board position (24, 40) disappeared.",
+          "candidate": "120 pixels changed. The return supported the prediction after Click.",
+          "textSha256": "44ddd8afc39606f1c7b8ad3547461a236ad0812402ed46b9ad69bab90ec27059",
+          "verdict": "hold_legacy",
+          "reason": "La pièce blanche arrive en (32,48), celle en (25,41) disparaît. Trois pièces restent et il faut changer de pièce active. Le compteur masque ce changement.",
+          "proofBinding": [
+            "before.frame",
+            "receipt.nativeCheck",
+            "after.frame",
+            "after.levelsCompleted"
+          ]
+        }
+      }
+    },
+    {
+      "level": 1,
+      "action": 4,
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 38,
+          "y": 26
+        }
+      },
+      "criterion": "invited-capture.bound-select_required_source.v1",
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:ce54a25a7cf19f69",
+      "capturedAt": {
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:ce54a25a7cf19f69",
+        "sequence": 3,
+        "level": 1,
+        "stepIndex": 1
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:ae48374ae7f44c99",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:d35d14cb649e4032"
+      ],
+      "continuation": {
+        "action": 3,
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:ce54a25a7cf19f69",
+        "matched": true,
+        "reason": "invitation_or_capture_observed",
+        "guard": "capture_board_and_invitation_confirmed"
+      },
+      "proof": {
+        "file": "DAME/native.jsonl.audit.jsonl",
+        "byteOffset": 423489,
+        "bytes": 152686,
+        "summarySha256": "0f199036602e5b630970bc549aa871bd90d15345765ee29428498c8c12f2014c",
+        "beforeSha256": "fa0981e42286d09a590cbe14f2b5d182ba062887cca88f85f9b621296ed2c87e",
+        "afterSha256": "4b400b3c96f816633e2e991fc8e99652bb93dc0e5d395117eb1d1dedbb1f0b1c",
+        "sourceSha": "ff933315143588f9bc1b4aeaa82186ba5986479e"
+      },
+      "localAction": 4,
+      "packet": "evidence-ff9333/DAME/action-4.json.gz",
+      "fields": {
+        "Why": {
+          "legacy": "The next capture on the measured route starts with the piece at board position (38, 26). Selecting it can reveal the required landing.",
+          "candidate": "The return of action 3 supported the prediction. The modeled capture may move the white piece at pixel (39, 27) to the required landing at pixel (25, 41) over the piece at pixel (32, 34). Select the white piece at pixel (39, 27) to reveal the required landing at pixel (25, 41).",
+          "textSha256": "8850af97ddc42ad5ad9c422bd45753002ffc404a52e3c65742eef4c2ed712a54",
+          "verdict": "hold_legacy",
+          "reason": "La sélection en (39,27) prépare bien le saut au-dessus de (32,34). Le début générique sur A3 ne dit pas que la pièce du bas ne peut plus enchaîner ici et que le trajet calculé passe par une autre pièce.",
+          "proofBinding": [
+            "facts.index",
+            "facts.route",
+            "facts.focus",
+            "facts.population",
+            "choice.evidence",
+            "before.frame",
+            "continuation",
+            "A3.receipt.nativeCheck"
+          ]
+        },
+        "Check": {
+          "legacy": "Look for highlighted landings while the pieces stay in their current positions.",
+          "candidate": "Check whether the highlight at pixel (25, 41) appears while all 3 pieces stay in place.",
+          "textSha256": "04272ebe5a41dc0a7302cdb4ce6e31e66121592e9c20108c3e5b6bf66db78932",
+          "verdict": "propose",
+          "reason": "Le seul surlignage attendu en (25,41) et les trois pièces immobiles rendent testable ce clic de sélection.",
+          "proofBinding": [
+            "facts.index",
+            "facts.route",
+            "facts.focus",
+            "facts.population",
+            "choice.evidence",
+            "before.frame",
+            "continuation",
+            "A3.receipt.nativeCheck",
+            "choice.expected"
+          ]
+        },
+        "Observed": {
+          "legacy": "The click exposed one landing. The pieces stayed in place.",
+          "candidate": "85 pixels changed. The return supported the prediction after Click.",
+          "textSha256": "edb4ed7859aa281c61d4bbbaed60ffece2022a75bde1d8cacbfd10da88f733fe",
+          "verdict": "hold_legacy",
+          "reason": "Une seule arrivée apparaît en (25,41), sans déplacement des trois pièces. C’est la vérification nécessaire pour continuer en A5.",
+          "proofBinding": [
+            "before.frame",
+            "receipt.nativeCheck",
+            "after.frame",
+            "after.levelsCompleted"
+          ]
+        }
+      }
+    },
+    {
+      "level": 1,
+      "action": 5,
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 24,
+          "y": 40
+        }
+      },
+      "criterion": "invited-capture.bound-preserve_complete_reduction.v1",
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:5:frame:a7b3ae6cf3368bb6",
+      "capturedAt": {
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:5:frame:a7b3ae6cf3368bb6",
+        "sequence": 4,
+        "level": 1,
+        "stepIndex": 2
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:ae48374ae7f44c99",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:d35d14cb649e4032"
+      ],
+      "continuation": {
+        "action": 4,
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:5:frame:a7b3ae6cf3368bb6",
+        "matched": true,
+        "reason": "invitation_or_capture_observed",
+        "guard": "capture_board_and_invitation_confirmed"
+      },
+      "proof": {
+        "file": "DAME/native.jsonl.audit.jsonl",
+        "byteOffset": 576175,
+        "bytes": 161196,
+        "summarySha256": "6e256669bc2548d624fe98026287c180102b7e8dbd85a8c7fb360fca53cacd34",
+        "beforeSha256": "4b400b3c96f816633e2e991fc8e99652bb93dc0e5d395117eb1d1dedbb1f0b1c",
+        "afterSha256": "0cc5c396522f931099197b7846aabc3d692ca36454eb380adb291ae12fb59859",
+        "sourceSha": "ff933315143588f9bc1b4aeaa82186ba5986479e"
+      },
+      "localAction": 5,
+      "packet": "evidence-ff9333/DAME/action-5.json.gz",
+      "fields": {
+        "Why": {
+          "legacy": "The offered landing at board position (24, 40) captures the piece at board position (31, 33) and preserves a route to one remaining piece.",
+          "candidate": "The return of action 4 supported the prediction. The modeled capture may move the selected white piece at pixel (39, 27) to the modeled landing at pixel (25, 41) over the piece at pixel (32, 34). The modeled capture may remove the piece at pixel (32, 34).",
+          "textSha256": "9ea736558f2f01773e854f54f1d400a97a479427c49b424db132e7cd7155eb7d",
+          "verdict": "hold_legacy",
+          "reason": "La vérification de A4 permet d’utiliser l’offre. La formule « modeled landing » et le rappel abstrait de la prédiction ne disent ni que la case vient de s’allumer ni comment le saut prépare le dernier franchissement. Les offres du début du plan ne sont pas les offres courantes.",
+          "proofBinding": [
+            "facts.index",
+            "facts.route",
+            "facts.focus",
+            "facts.target",
+            "facts.victim",
+            "facts.population",
+            "choice.evidence",
+            "before.frame",
+            "continuation",
+            "A4.receipt.nativeCheck"
+          ]
+        },
+        "Check": {
+          "legacy": "The selected piece should reach board position (24, 40). The piece it crosses should disappear.",
+          "candidate": "Check whether the selected white piece at pixel (39, 27) reaches the modeled landing at pixel (25, 41). Check whether the piece at pixel (32, 34) disappears.",
+          "textSha256": "105ba4feebdcb29e20164594a513dcbb36d2c0e68de495d88f1563a929710aca",
+          "verdict": "propose",
+          "reason": "La pièce en (39,27), la destination (25,41) et la disparition en (32,34) forment un test plus précis que le pronom hérité.",
+          "proofBinding": [
+            "facts.index",
+            "facts.route",
+            "facts.focus",
+            "facts.target",
+            "facts.victim",
+            "facts.population",
+            "choice.evidence",
+            "before.frame",
+            "continuation",
+            "A4.receipt.nativeCheck",
+            "choice.expected"
+          ]
+        },
+        "Observed": {
+          "legacy": "The selected piece reached board position (24, 40). The crossed piece at board position (31, 33) disappeared.",
+          "candidate": "122 pixels changed. The return supported the prediction after Click.",
+          "textSha256": "0e50692687583b01217375d7a133b23fe8eb09dd9d642f0f564e086e319ca6ff",
+          "verdict": "hold_legacy",
+          "reason": "Il reste deux pièces. Celle arrivée en (25,41) devient précisément la pièce franchie par le dernier saut. Le compteur ne localise pas le retrait.",
+          "proofBinding": [
+            "before.frame",
+            "receipt.nativeCheck",
+            "after.frame",
+            "after.levelsCompleted"
+          ]
+        }
+      }
+    },
+    {
+      "level": 1,
+      "action": 6,
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 31,
+          "y": 47
+        }
+      },
+      "criterion": "invited-capture.bound-select_required_source.v1",
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:6:frame:ebf2ac897fd45ea8",
+      "capturedAt": {
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:6:frame:ebf2ac897fd45ea8",
+        "sequence": 5,
+        "level": 1,
+        "stepIndex": 0
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:6:frame:ebf2ac897fd45ea8",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:d35d14cb649e4032",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:ae48374ae7f44c99",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:ce54a25a7cf19f69",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:5:frame:a7b3ae6cf3368bb6"
+      ],
+      "continuation": null,
+      "proof": {
+        "file": "DAME/native.jsonl.audit.jsonl",
+        "byteOffset": 737371,
+        "bytes": 156465,
+        "summarySha256": "d83f54c65c95c1913c60cf3f76cab31fbec79f017a6829a24110723b141b6209",
+        "beforeSha256": "0cc5c396522f931099197b7846aabc3d692ca36454eb380adb291ae12fb59859",
+        "afterSha256": "fcea1697fc6954596869f497637a411fe0845089efa6ef2acb4a0b60ee2ec4bc",
+        "sourceSha": "ff933315143588f9bc1b4aeaa82186ba5986479e"
+      },
+      "localAction": 6,
+      "packet": "evidence-ff9333/DAME/action-6.json.gz",
+      "fields": {
+        "Why": {
+          "legacy": "The next capture on the measured route starts with the piece at board position (31, 47). Selecting it can reveal the required landing.",
+          "candidate": "The modeled capture may move the white piece at pixel (32, 48) to the required landing at pixel (18, 34) over the piece at pixel (25, 41). Select the white piece at pixel (32, 48) to reveal the required landing at pixel (18, 34). The search minimizes the count of the captures among the searched routes. The selected route uses 1 modeled capture to leave 1 piece.",
+          "textSha256": "3188d60ec1a187abaa80cfec7bd41739c63e948c102dcf4b60f0cd4444605fda",
+          "verdict": "propose",
+          "reason": "Les deux pièces restantes déterminent la diagonale. La sélection du bas prépare la dernière capture vers la gauche. Le texte distingue le clic de sélection et le saut à venir.",
+          "proofBinding": [
+            "facts.population",
+            "facts.route",
+            "facts.routeMethod",
+            "facts.focus",
+            "facts.target",
+            "choice.evidence",
+            "before.frame"
+          ]
+        },
+        "Check": {
+          "legacy": "Look for highlighted landings while the pieces stay in their current positions.",
+          "candidate": "Check whether the highlight at pixel (18, 34) appears while both pieces stay in place.",
+          "textSha256": "7afa0b934e5a06ba1bb5434b05bea0d68075b9b7a603776c650f75d4fa0b9a21",
+          "verdict": "propose",
+          "reason": "La surbrillance en (18,34) doit apparaître avant le saut, les deux pièces restent immobiles.",
+          "proofBinding": [
+            "facts.population",
+            "facts.route",
+            "facts.routeMethod",
+            "facts.focus",
+            "facts.target",
+            "choice.evidence",
+            "before.frame",
+            "choice.expected"
+          ]
+        },
+        "Observed": {
+          "legacy": "The click exposed one landing. The pieces stayed in place.",
+          "candidate": "85 pixels changed. The return supported the prediction after Click.",
+          "textSha256": "edb4ed7859aa281c61d4bbbaed60ffece2022a75bde1d8cacbfd10da88f733fe",
+          "verdict": "hold_legacy",
+          "reason": "L’offre unique est visible à gauche sans aucun saut. Le nombre de pixels ne confirme pas son emplacement.",
+          "proofBinding": [
+            "before.frame",
+            "receipt.nativeCheck",
+            "after.frame",
+            "after.levelsCompleted"
+          ]
+        }
+      }
+    },
+    {
+      "level": 1,
+      "action": 7,
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 17,
+          "y": 33
+        }
+      },
+      "criterion": "invited-capture.bound-preserve_complete_reduction.v1",
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:7:frame:367616d3d3e6fc1c",
+      "capturedAt": {
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:7:frame:367616d3d3e6fc1c",
+        "sequence": 6,
+        "level": 1,
+        "stepIndex": 0
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:7:frame:367616d3d3e6fc1c",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:ae48374ae7f44c99",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:ce54a25a7cf19f69",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:5:frame:a7b3ae6cf3368bb6",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:6:frame:ebf2ac897fd45ea8"
+      ],
+      "continuation": null,
+      "proof": {
+        "file": "DAME/native.jsonl.audit.jsonl",
+        "byteOffset": 893836,
+        "bytes": 223684,
+        "summarySha256": "b419e6329d3e3dbf5ce29eb6e9493468b7ee78faf4a726e5105b1ae5be4df42d",
+        "beforeSha256": "fcea1697fc6954596869f497637a411fe0845089efa6ef2acb4a0b60ee2ec4bc",
+        "afterSha256": "eec819a780df30a8a81a5e404b8043746ac931d89409bea9effbfde4fa8e117f",
+        "sourceSha": "ff933315143588f9bc1b4aeaa82186ba5986479e"
+      },
+      "localAction": 7,
+      "packet": "evidence-ff9333/DAME/action-7.json.gz",
+      "fields": {
+        "Why": {
+          "legacy": "The offered landing at board position (17, 33) captures the piece at board position (24, 40) and preserves a route to one remaining piece.",
+          "candidate": "The modeled capture may move the selected white piece at pixel (32, 48) to the highlighted landing at pixel (18, 34) over the piece at pixel (25, 41). The modeled capture may remove the piece at pixel (25, 41). The search minimizes the count of the captures among the searched routes. The selected route uses 1 modeled capture to leave 1 piece.",
+          "textSha256": "178e73102795e123054a2787ac5eff72754db8b8342b0e55e51a9a869bbcab43",
+          "verdict": "hold_legacy",
+          "reason": "L’offre est réelle et la dernière capture est correctement située. La double modalisation suivie du critère de recherche répète le calcul au lieu de faire ressortir que cette capture suffit.",
+          "proofBinding": [
+            "facts.population",
+            "facts.route",
+            "facts.exposed",
+            "facts.focus",
+            "facts.target",
+            "facts.victim",
+            "choice.evidence",
+            "before.frame"
+          ]
+        },
+        "Check": {
+          "legacy": "The selected piece should reach board position (17, 33). The piece it crosses should disappear.",
+          "candidate": "Check whether the selected white piece at pixel (32, 48) reaches the highlighted landing at pixel (18, 34). Check whether the piece at pixel (25, 41) disappears.",
+          "textSha256": "22aee1e77ccc72321a2ef0f02b5723aef22f36910cb4d5cf9307074a4871271b",
+          "verdict": "propose",
+          "reason": "Les deux repères identifient le déplacement de la pièce du bas et le retrait de la pièce intermédiaire.",
+          "proofBinding": [
+            "facts.population",
+            "facts.route",
+            "facts.exposed",
+            "facts.focus",
+            "facts.target",
+            "facts.victim",
+            "choice.evidence",
+            "before.frame",
+            "choice.expected"
+          ]
+        },
+        "Observed": {
+          "legacy": "The winning animation shows the jumping piece on the predicted square. The piece it crossed is gone, leaving one piece in the group. The game recorded another completed level.",
+          "candidate": "SIC completed level 1.",
+          "textSha256": "fb26638db30cb79c5da199b1b8e3b10379fa465f1b6d4369c39ad77dd0397c82",
+          "verdict": "hold_legacy",
+          "reason": "La septième image de l’animation montre une seule pièce en (18,34), sans la pièce en (25,41). Le dernier plateau est déjà celui de L2. La seule validation du niveau perd cette preuve.",
+          "proofBinding": [
+            "before.frame",
+            "receipt.nativeCheck",
+            "after.frames[6]",
+            "after.levelsCompleted"
+          ]
+        }
+      }
+    },
+    {
+      "level": 6,
+      "action": 64,
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 49,
+          "y": 23
+        }
+      },
+      "criterion": "invited-capture.bound-select_required_source.v1",
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:64:frame:d1a1120621aab70c",
+      "capturedAt": {
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:64:frame:d1a1120621aab70c",
+        "sequence": 63,
+        "level": 6,
+        "stepIndex": 0
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:64:frame:d1a1120621aab70c",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:60:frame:f08c30ff3308c8df",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:61:frame:f49d8b9ee9d7f1f8",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:62:frame:854d027b2ecfde53",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:63:frame:fc210c8ee4ef614b"
+      ],
+      "continuation": null,
+      "proof": {
+        "file": "DAME/native.jsonl.audit.jsonl",
+        "byteOffset": 17638282,
+        "bytes": 294966,
+        "summarySha256": "c4fc20acfae16c0035b011f4fe384901a077d235399e0e9750411bffa2fa6d98",
+        "beforeSha256": "a937a8949db45c9fe536501b97a7eaf13d5cd7aa1acb75df238069fa038c7562",
+        "afterSha256": "d31354014c1fb3ff4b58c41ef49af930939a6b4fa0b75f2ed08d02f47fe99ffd",
+        "sourceSha": "ff933315143588f9bc1b4aeaa82186ba5986479e"
+      },
+      "localAction": 13,
+      "packet": "evidence-ff9333/DAME/action-64.json.gz",
+      "fields": {
+        "Why": {
+          "legacy": "The next capture on the measured route starts with the piece at board position (49, 23). Selecting it can reveal the required landing.",
+          "candidate": "The modeled capture may move the blue piece at pixel (50, 24) to the required landing at pixel (36, 38) over the piece at pixel (43, 31). Select the blue piece at pixel (50, 24) to reveal the required landing at pixel (36, 38). The search minimizes the count of the commands among the searched routes. The selected route uses 2 modeled commands to leave the remaining pieces with the blue displayed color.",
+          "textSha256": "4839cdcf790c47da7f1cf955747298b67805a9b66b84987708730a0847463c69",
+          "verdict": "propose",
+          "reason": "La bleue acquise en A53 et la dernière orange sont en diagonale après A63. La sélection vise la bleue pour que la couleur demandée survive. Les deux commandes prévues distinguent la sélection du saut.",
+          "proofBinding": [
+            "facts.board.bodies",
+            "facts.goal",
+            "facts.sourceInk",
+            "facts.focus",
+            "facts.route",
+            "facts.routeMethod",
+            "facts.population",
+            "choice.evidence",
+            "before.frame"
+          ]
+        },
+        "Check": {
+          "legacy": "Look for highlighted landings while the pieces stay in their current positions.",
+          "candidate": "Check whether the highlight at pixel (36, 38) appears while both pieces stay in place.",
+          "textSha256": "96c8592b3bd2465ba5c7f2691220dec925a1f9191c59c2f8a1e6a05f5cde00e4",
+          "verdict": "propose",
+          "reason": "Le lecteur peut vérifier la seule arrivée en (36,38) et les deux pièces immobiles.",
+          "proofBinding": [
+            "facts.board.bodies",
+            "facts.goal",
+            "facts.sourceInk",
+            "facts.focus",
+            "facts.route",
+            "facts.routeMethod",
+            "facts.population",
+            "choice.evidence",
+            "before.frame",
+            "choice.expected"
+          ]
+        },
+        "Observed": {
+          "legacy": "The click exposed one landing. The pieces stayed in place.",
+          "candidate": "85 pixels changed. The return supported the prediction after Click.",
+          "textSha256": "edb4ed7859aa281c61d4bbbaed60ffece2022a75bde1d8cacbfd10da88f733fe",
+          "verdict": "hold_legacy",
+          "reason": "La bleue est sélectionnée, la case cyan apparaît et l’orange en (43,31) reste à franchir. Le compteur ne dit pas que cette case est maintenant offerte.",
+          "proofBinding": [
+            "before.frame",
+            "receipt.nativeCheck",
+            "after.frame",
+            "after.levelsCompleted"
+          ]
+        }
+      }
+    },
+    {
+      "level": 6,
+      "action": 65,
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 35,
+          "y": 37
+        }
+      },
+      "criterion": "invited-capture.bound-preserve_matching_survivors.v1",
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:65:frame:d075a7d9ac0446df",
+      "capturedAt": {
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:65:frame:d075a7d9ac0446df",
+        "sequence": 64,
+        "level": 6,
+        "stepIndex": 0
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:65:frame:d075a7d9ac0446df",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:61:frame:f49d8b9ee9d7f1f8",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:62:frame:854d027b2ecfde53",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:63:frame:fc210c8ee4ef614b",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:64:frame:d1a1120621aab70c"
+      ],
+      "continuation": null,
+      "proof": {
+        "file": "DAME/native.jsonl.audit.jsonl",
+        "byteOffset": 17933248,
+        "bytes": 357746,
+        "summarySha256": "fcab7d001d682183424615da5826dfec7470098def07a978bcd81af01f468eac",
+        "beforeSha256": "d31354014c1fb3ff4b58c41ef49af930939a6b4fa0b75f2ed08d02f47fe99ffd",
+        "afterSha256": "a5710a8e472123b1aacd4e0a5cccce0cb4ec5f2e845b41e3f631c1240902a024",
+        "sourceSha": "ff933315143588f9bc1b4aeaa82186ba5986479e"
+      },
+      "localAction": 14,
+      "packet": "evidence-ff9333/DAME/action-65.json.gz",
+      "fields": {
+        "Why": {
+          "legacy": "This capture should remove the piece at board position (42, 30) and keep the selected piece’s color. Every remaining piece should then match the goal.",
+          "candidate": "The modeled capture may move the selected blue piece at pixel (50, 24) to the highlighted landing at pixel (36, 38) over the piece at pixel (43, 31). The modeled capture may remove the piece at pixel (43, 31). The modeled capture may preserve the blue color. The model projects 1 remaining piece to match the blue displayed color. The search minimizes the count of the commands among the searched routes. The selected route uses 1 modeled command to leave the remaining pieces with the blue displayed color.",
+          "textSha256": "6e3f2b870289a9678bd6f970fb8721a07ba475248131257e9ecab1d8bbdf7b7a",
+          "verdict": "hold_legacy",
+          "reason": "Le calcul comporte bien une seule capture de l’orange et prévoit la conservation du bleu. Les six phrases, dont les trois « may » et la répétition du coût, diluent le lien entre cette dernière capture et la couleur requise, déjà concis dans l’hérité.",
+          "proofBinding": [
+            "facts.goal",
+            "facts.goalMatch",
+            "facts.board.bodies",
+            "facts.population",
+            "facts.focus",
+            "facts.target",
+            "facts.exposed",
+            "facts.victim",
+            "facts.sourceInk",
+            "facts.route",
+            "choice.evidence",
+            "before.frame"
+          ]
+        },
+        "Check": {
+          "legacy": "Check the arrival at board position (35, 37) and compare all remaining pieces with the displayed color.",
+          "candidate": "Check whether the selected blue piece at pixel (50, 24) reaches the highlighted landing at pixel (36, 38). Check whether the piece at pixel (43, 31) disappears. Compare the remaining piece with the blue displayed color.",
+          "textSha256": "020ff22c04f2471c934f2b4d1770a989322ab05f792eb4b320659b01676097ae",
+          "verdict": "propose",
+          "reason": "Le départ bleu, l’arrivée offerte, le retrait intermédiaire et la comparaison de la survivante au bleu affiché sont explicitement vérifiables.",
+          "proofBinding": [
+            "facts.goal",
+            "facts.goalMatch",
+            "facts.board.bodies",
+            "facts.population",
+            "facts.focus",
+            "facts.target",
+            "facts.exposed",
+            "facts.victim",
+            "facts.sourceInk",
+            "facts.route",
+            "choice.evidence",
+            "before.frame",
+            "choice.expected"
+          ]
+        },
+        "Observed": {
+          "legacy": "The winning animation shows the planned landing and every remaining piece matching the displayed goal color. The game recorded another completed level.",
+          "candidate": "SIC completed level 6.",
+          "textSha256": "162168713c795be2bb3cd6ce0cffb38b64d5741527d4523b2186a9683db03956",
+          "verdict": "hold_legacy",
+          "reason": "La septième image montre une seule pièce bleue en (36,38) et la disparition de l’orange en (43,31). Le résultat officiel seul ne démontre pas cette correspondance.",
+          "proofBinding": [
+            "before.frame",
+            "receipt.nativeCheck",
+            "after.frames[6]",
+            "after.levelsCompleted"
+          ]
+        }
+      }
+    }
+  ],
+  "verdictTotals": {
+    "Why": 3,
+    "Check": 9,
+    "Observed": 0,
+    "holdLegacy": 15,
+    "newWhiteFields": 0
+  },
+  "admissionCandidates": [
+    {
+      "action": 1,
+      "channel": "Check",
+      "textSha256": "5545d7da3af1e664667fb748d10fe9d520d45961366e94f3bb5842195ee5f20d",
+      "sourceSha": "ff933315143588f9bc1b4aeaa82186ba5986479e"
+    },
+    {
+      "action": 2,
+      "channel": "Check",
+      "textSha256": "bcdbd2fda381bea1179d85ad1d258603dfdfc32bb42f9c1fe163f8bb1457666d",
+      "sourceSha": "ff933315143588f9bc1b4aeaa82186ba5986479e"
+    },
+    {
+      "action": 3,
+      "channel": "Why",
+      "textSha256": "ed3dac6ce37b13dc1254dacbcf3c9225ac69bc0cb3bd5be9c4bc4c3759d72709",
+      "sourceSha": "ff933315143588f9bc1b4aeaa82186ba5986479e"
+    },
+    {
+      "action": 3,
+      "channel": "Check",
+      "textSha256": "c22b88148b9541fcfa5070a8ef435677e05becf9d67e65c0044c565874949fee",
+      "sourceSha": "ff933315143588f9bc1b4aeaa82186ba5986479e"
+    },
+    {
+      "action": 4,
+      "channel": "Check",
+      "textSha256": "04272ebe5a41dc0a7302cdb4ce6e31e66121592e9c20108c3e5b6bf66db78932",
+      "sourceSha": "ff933315143588f9bc1b4aeaa82186ba5986479e"
+    },
+    {
+      "action": 5,
+      "channel": "Check",
+      "textSha256": "105ba4feebdcb29e20164594a513dcbb36d2c0e68de495d88f1563a929710aca",
+      "sourceSha": "ff933315143588f9bc1b4aeaa82186ba5986479e"
+    },
+    {
+      "action": 6,
+      "channel": "Why",
+      "textSha256": "3188d60ec1a187abaa80cfec7bd41739c63e948c102dcf4b60f0cd4444605fda",
+      "sourceSha": "ff933315143588f9bc1b4aeaa82186ba5986479e"
+    },
+    {
+      "action": 6,
+      "channel": "Check",
+      "textSha256": "7afa0b934e5a06ba1bb5434b05bea0d68075b9b7a603776c650f75d4fa0b9a21",
+      "sourceSha": "ff933315143588f9bc1b4aeaa82186ba5986479e"
+    },
+    {
+      "action": 7,
+      "channel": "Check",
+      "textSha256": "22aee1e77ccc72321a2ef0f02b5723aef22f36910cb4d5cf9307074a4871271b",
+      "sourceSha": "ff933315143588f9bc1b4aeaa82186ba5986479e"
+    },
+    {
+      "action": 64,
+      "channel": "Why",
+      "textSha256": "4839cdcf790c47da7f1cf955747298b67805a9b66b84987708730a0847463c69",
+      "sourceSha": "ff933315143588f9bc1b4aeaa82186ba5986479e"
+    },
+    {
+      "action": 64,
+      "channel": "Check",
+      "textSha256": "96c8592b3bd2465ba5c7f2691220dec925a1f9191c59c2f8a1e6a05f5cde00e4",
+      "sourceSha": "ff933315143588f9bc1b4aeaa82186ba5986479e"
+    },
+    {
+      "action": 65,
+      "channel": "Check",
+      "textSha256": "020ff22c04f2471c934f2b4d1770a989322ab05f792eb4b320659b01676097ae",
+      "sourceSha": "ff933315143588f9bc1b4aeaa82186ba5986479e"
+    }
+  ],
+  "qualityRating": {
+    "scope": "Neuf actions relues uniquement, note provisoire des textes dynamiques.",
+    "clarity": 3,
+    "fidelity": 4,
+    "continuity": 2.5,
+    "evidence": 3.5,
+    "decisiveCoverage": 5,
+    "completeMoments": 9,
+    "denominator": 9,
+    "outOf5": 3.6,
+    "reason": "Localisation et modalité utiles, répétitions et transitions abstraites. Les neuf triplets ont une preuve antérieure. Les retours composés taisent le changement physique."
+  },
+  "nextAction": "Raccourcir les projections de capture, relier A4 et A5 au changement réel observé et soumettre les retours physiques au chantier commun. Maintenir l’hérité orange en attendant un nouveau reçu et une comparaison exacte."
+}

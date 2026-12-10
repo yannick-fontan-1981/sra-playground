@@ -1,0 +1,699 @@
+{
+  "schema": "sic.clarity-lot-prereview.v1",
+  "lot": 3,
+  "branch": "codex/sic-clarity-lot-3",
+  "reviewer": "/root/review_lf52",
+  "date": "2026-12-10",
+  "status": "isolated_source_and_historical_sample_prereview",
+  "priority": "PRTL/KA59/LF52 native work remains first",
+  "scope": {
+    "games": [
+      "DAME",
+      "ELAS",
+      "LIFE"
+    ],
+    "sampledOperations": 8,
+    "sampledFields": 24,
+    "nativeSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+    "currentMainReadSha": "966661d1a2537918c5bb9be20f980efafdabd2ef",
+    "readableChronologicalAdjacency": [
+      [
+        "LIFE:L1:action:1",
+        "LIFE:L1:action:2"
+      ]
+    ],
+    "allOtherIntervalsUnreviewed": true,
+    "fullGameReview": false,
+    "newReplays": 0,
+    "imagesReviewed": 0,
+    "whiteAdmissionsAdded": 0,
+    "ratingsUpdated": 0,
+    "codeChanges": 0
+  },
+  "files": [
+    {
+      "path": "docs/diagnostics/sic-choice-rationale-109/candidate-f-sampled-quality-review.md",
+      "sourceSha": "966661d1a2537918c5bb9be20f980efafdabd2ef"
+    },
+    {
+      "path": "docs/diagnostics/sic-choice-rationale-109/candidate-f-sampled-quality-review.json",
+      "sourceSha": "966661d1a2537918c5bb9be20f980efafdabd2ef"
+    },
+    {
+      "path": "docs/diagnostics/sic-choice-rationale-109/candidate-f-sampled-editorial-notes-lot2.json",
+      "sourceSha": "966661d1a2537918c5bb9be20f980efafdabd2ef",
+      "games": [
+        "DAME",
+        "LIFE"
+      ]
+    },
+    {
+      "path": "docs/diagnostics/sic-choice-rationale-109/candidate-f-sampled-editorial-notes-lot3.json",
+      "sourceSha": "966661d1a2537918c5bb9be20f980efafdabd2ef",
+      "games": [
+        "ELAS"
+      ]
+    }
+  ],
+  "games": [
+    {
+      "game": "DAME",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "baseline": {
+        "actions": 65,
+        "levels": 6,
+        "actionsByLevel": [
+          7,
+          11,
+          12,
+          10,
+          11,
+          14
+        ],
+        "missingWhy": 0,
+        "missingChoice": 0,
+        "recoveries": {
+          "reset": 0,
+          "undo": 0
+        }
+      },
+      "rating": {
+        "value": 2,
+        "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+        "provisional": true,
+        "scope": [
+          "DAME:L1:action:1",
+          "DAME:L6:action:65"
+        ],
+        "changed": false,
+        "decisiveCoverage": 0,
+        "moments": 22
+      },
+      "exactSampleSha256": "f55915799a05158f0020806485386350139a3a7c8f47dfde3513906af6780a76",
+      "reviewScope": "Existing F sampled text and receipt reread, not a new replay or full chronological/visual review",
+      "sourceFiles": [
+        {
+          "path": "src/sic/invited-capture.ts",
+          "functions": [
+            "createSicVerifyCaptureRoute.propose",
+            "captureExplanation",
+            "observeCaptureFinish"
+          ],
+          "sourceSha": "966661d1a2537918c5bb9be20f980efafdabd2ef"
+        },
+        {
+          "path": "src/sic/choice-progress-rationales.ts",
+          "functions": [
+            "captureChoiceRationale"
+          ],
+          "sourceSha": "966661d1a2537918c5bb9be20f980efafdabd2ef"
+        }
+      ],
+      "firstNarrativeGap": {
+        "afterAction": "DAME:L1:action:1",
+        "problem": "The 97-pixel return does not identify the two offered landing cells. The reader cannot tell which options the selection revealed before the next capture decision."
+      },
+      "samples": [
+        {
+          "id": "DAME:L1:action:1",
+          "level": 1,
+          "sequence": 1,
+          "command": {
+            "action_ref": "ACTION6",
+            "data": {
+              "x": 31,
+              "y": 19
+            }
+          },
+          "family": "sic_verify_capture_route",
+          "evidence": [
+            {
+              "path": "docs/diagnostics/sic-choice-rationale-109/candidate-f-native-receipts/DAME.json",
+              "containerSha": "966661d1a2537918c5bb9be20f980efafdabd2ef",
+              "nativeSourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "jsonPointer": "/effects/0"
+            },
+            {
+              "path": "docs/diagnostics/sic-choice-rationale-109/candidate-f-sampled-quality-review.md",
+              "containerSha": "966661d1a2537918c5bb9be20f980efafdabd2ef",
+              "heading": "DAME:L1:action:1"
+            }
+          ],
+          "why": {
+            "legacy": "The effects of selecting the piece at board position (31, 19) are still unknown in this arrangement. It is the first untested selection in the current scan order.",
+            "composedF": "The piece at row 1, column 3 ranks first among 5 untested pieces with the fixed scan so check whether the selection may reveal the available landings."
+          },
+          "check": {
+            "legacy": "Look for highlighted landings while the pieces stay in their current positions.",
+            "composedF": null
+          },
+          "observed": {
+            "legacy": "The click exposed 2 landings. The pieces stayed in place.",
+            "composedF": "97 pixels changed. The return supported the prediction after Click."
+          },
+          "admission": "Unchanged; no new white approval",
+          "imageReview": false,
+          "analysis": {
+            "why": "The exploration purpose exists, but the selected piece is only named by logical row1/column3; inherited point(31,19) and the command must be mapped consistently to the visible board.",
+            "check": "Missing dynamic Check; must expect landing highlights and unchanged piece positions without claiming a known capture law.",
+            "observed": "Preserve the observed count of two exposed landings and identify their public positions; changed pixels are not the discovery.",
+            "retainedFacts": [
+              "focus/target",
+              "pending five untried pieces",
+              "exposed",
+              "scene geometry/reductionPoint",
+              "current bodies"
+            ],
+            "sourceGap": "captureChoiceRationale receives logical focus/target and exposed cells, while reductionPoint uses scene geometry for the public click. Do not relabel internal grid coordinates as public pixels.",
+            "proposedTest": "Two visually distinct selections reveal different offered landing cells while piece occupancy is unchanged. Each result must report its own actual offered cells, and must not predict their identities before observation."
+          }
+        },
+        {
+          "id": "DAME:L6:action:65",
+          "level": 6,
+          "sequence": 65,
+          "command": {
+            "action_ref": "ACTION6",
+            "data": {
+              "x": 35,
+              "y": 37
+            }
+          },
+          "family": "sic_verify_capture_route",
+          "evidence": [
+            {
+              "path": "docs/diagnostics/sic-choice-rationale-109/candidate-f-native-receipts/DAME.json",
+              "containerSha": "966661d1a2537918c5bb9be20f980efafdabd2ef",
+              "nativeSourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "jsonPointer": "/effects/64"
+            },
+            {
+              "path": "docs/diagnostics/sic-choice-rationale-109/candidate-f-sampled-quality-review.md",
+              "containerSha": "966661d1a2537918c5bb9be20f980efafdabd2ef",
+              "heading": "DAME:L6:action:65"
+            }
+          ],
+          "why": {
+            "legacy": "This capture should remove the piece at board position (42, 30) and keep the selected piece’s color. Every remaining piece should then match the goal.",
+            "composedF": "The model projects 1 remaining piece to match the blue required color so the modeled capture removes the piece at row 3, column 5 to preserve the blue color of the remaining pieces. The selected route ranks first among the searched routes with the count of the commands."
+          },
+          "check": {
+            "legacy": "Check the arrival at board position (35, 37) and compare all remaining pieces with the displayed color.",
+            "composedF": null
+          },
+          "observed": {
+            "legacy": "The winning animation shows the planned landing and every remaining piece matching the displayed goal color. The game recorded another completed level.",
+            "composedF": "SIC completed level 6."
+          },
+          "admission": "Unchanged; no new white approval",
+          "imageReview": false,
+          "analysis": {
+            "why": "The captured victim and blue survivor explain goal relevance, but the landing square and ordinary shortest-command wording are lost.",
+            "check": "Retain arrival at raw board position(35,37) and comparison of every survivor to the displayed goal color.",
+            "observed": "Official L6 completion must not replace the verified animation of landing and matching survivors.",
+            "retainedFacts": [
+              "move.focus",
+              "move.victim",
+              "move.target",
+              "colorGoal.color/cell/confirmed",
+              "captureHasGoalColor",
+              "routeMethod command_count",
+              "route"
+            ],
+            "sourceGap": "The route criterion is rendered as 'ranks first ... with the count of the commands'; dedicated phrase can state shortest among searched routes only when that is the actual ordering, preserving tie/unknown cases.",
+            "proposedTest": "Use two capture routes with different command counts and then equal counts. Explain lower cost in the first case and search order in the tie. For a final-score-only return, do not assert the physical survivor color; require observeCaptureFinish evidence."
+          }
+        }
+      ],
+      "nextExactAction": "After priorities, replay DAME from L1, open A1 and the next offered-landing action consecutively, then L6 A65 and its preceding selection; compare Why/Check/Observed independently.",
+      "admissionDecision": {
+        "why": "No new white approval; fix and reread named missing links",
+        "check": "All sampled composed Check fields absent",
+        "observed": "Keep inherited physical observations visible in orange; generic pixel/score text is insufficient"
+      },
+      "commonIntegration": "Any change to shared choice helpers, grammar or result/render layer must be coordinated. No shared code edited in this prereview."
+    },
+    {
+      "game": "ELAS",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "baseline": {
+        "actions": 268,
+        "levels": 6,
+        "actionsByLevel": [
+          2,
+          9,
+          22,
+          46,
+          82,
+          107
+        ],
+        "missingWhy": 0,
+        "missingChoice": 0,
+        "recoveries": {
+          "reset": 0,
+          "undo": 0
+        }
+      },
+      "rating": {
+        "value": 2.1,
+        "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+        "provisional": true,
+        "scope": [
+          "ELAS:L1:action:1",
+          "ELAS:L6:action:268",
+          "ELAS:L5:action:92"
+        ],
+        "changed": false,
+        "decisiveCoverage": 0,
+        "moments": 29
+      },
+      "exactSampleSha256": "d4aa637baf50e7dd162b116ca89e64eb91658535f3311991edf3e24719ada6e1",
+      "reviewScope": "Existing F sampled text and receipt reread, not a new replay or full chronological/visual review",
+      "sourceFiles": [
+        {
+          "path": "src/sic/observed-pattern-layout.ts",
+          "functions": [
+            "previewStepExplanation",
+            "structuredPatternChoice",
+            "comparePreviewOptions"
+          ],
+          "sourceSha": "966661d1a2537918c5bb9be20f980efafdabd2ef"
+        },
+        {
+          "path": "src/sic/choice-structure-rationales.ts",
+          "functions": [
+            "patternLayoutRationale"
+          ],
+          "sourceSha": "966661d1a2537918c5bb9be20f980efafdabd2ef"
+        }
+      ],
+      "firstNarrativeGap": {
+        "afterAction": "ELAS:L1:action:1",
+        "problem": "The click's 22-pixel result never tells the reader that the border confirmed selection while positions stayed unchanged, so the next movement starts without a readable selection confirmation."
+      },
+      "samples": [
+        {
+          "id": "ELAS:L1:action:1",
+          "level": 1,
+          "sequence": 1,
+          "command": {
+            "action_ref": "ACTION6",
+            "data": {
+              "x": 28,
+              "y": 25
+            }
+          },
+          "family": "sic_compose_measured_supports",
+          "evidence": [
+            {
+              "path": "docs/diagnostics/sic-choice-rationale-109/candidate-f-native-receipts/ELAS.json",
+              "containerSha": "966661d1a2537918c5bb9be20f980efafdabd2ef",
+              "nativeSourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "jsonPointer": "/effects/0"
+            },
+            {
+              "path": "docs/diagnostics/sic-choice-rationale-109/candidate-f-sampled-quality-review.md",
+              "containerSha": "966661d1a2537918c5bb9be20f980efafdabd2ef",
+              "heading": "ELAS:L1:action:1"
+            }
+          ],
+          "why": {
+            "legacy": "At 2×, the small reference fits this area of the larger grid. The current model gives a route of 2 commands. Select the top piece at row 4, column 4 so it can move to row 3, column 4.",
+            "composedF": "The yellow piece occupies the top layer of the stack at pixel (27, 23) so the selection enables the next transfer to pixel (27, 19). The reference requires the yellow color at pixel (27, 19). The scaled reference fits the measured grid. The search finds 1 complete route over 2 commands."
+          },
+          "check": {
+            "legacy": "A selection border should appear at row 4, column 4 while the pieces stay in place.",
+            "composedF": null
+          },
+          "observed": {
+            "legacy": "The border confirmed the selection and the pieces stayed in place.",
+            "composedF": "22 pixels changed. The return supported the prediction after Click."
+          },
+          "admission": "Unchanged; no new white approval",
+          "imageReview": false,
+          "analysis": {
+            "why": "The 2x fitting/reference rationale is mostly retained, but the composed pixel anchor must be reconciled with the actual click box and the visible grid; a pixel and a cell are different coordinate spaces.",
+            "check": "No dynamic Check for selection border at row4/column4 with no moved piece.",
+            "observed": "The inherited border confirmation becomes only 22 changed pixels.",
+            "retainedFacts": [
+              "selected top layer",
+              "piece color",
+              "source and destination",
+              "reference scale",
+              "measured supports"
+            ],
+            "sourceGap": "This action uses sic_compose_measured_supports, not the later observed-pattern-layout producer. Locate its actual branch before changing any helper.",
+            "proposedTest": "A top-layer selection must not be reported as movement. Vary reference scale and board origin, keeping the same selected logical cell, and ensure the label/focus still identifies the actual click target."
+          }
+        },
+        {
+          "id": "ELAS:L5:action:92",
+          "level": 5,
+          "sequence": 92,
+          "command": {
+            "action_ref": "ACTION1",
+            "data": {}
+          },
+          "family": "sic_match_observed_pattern_layout",
+          "evidence": [
+            {
+              "path": "docs/diagnostics/sic-choice-rationale-109/candidate-f-native-receipts/ELAS.json",
+              "containerSha": "966661d1a2537918c5bb9be20f980efafdabd2ef",
+              "nativeSourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "jsonPointer": "/effects/91"
+            },
+            {
+              "path": "docs/diagnostics/sic-choice-rationale-109/candidate-f-sampled-quality-review.md",
+              "containerSha": "966661d1a2537918c5bb9be20f980efafdabd2ef",
+              "heading": "ELAS:L5:action:92"
+            }
+          ],
+          "why": {
+            "legacy": "The piece is surplus to the example. The measured route lets SIC put it at row 2, column 5 so a matching piece can later cover it. The measured response to Up predicts a move from row 3, column 7 to row 2, column 7. Both options take 3 moves. SIC keeps the first option it considered.",
+            "composedF": "The board has the orange surplus piece so the required piece can cover the orange piece at row 3, column 7 at row 2, column 5 and the selected route ranks first among the matching routes with the order of the search and the measured control can move the orange piece at row 3, column 7 to row 2, column 7."
+          },
+          "check": {
+            "legacy": "The selected piece should reach row 2, column 7 while the unrelated pieces keep their positions.",
+            "composedF": null
+          },
+          "observed": {
+            "legacy": "The selected piece reached row 2, column 7.",
+            "composedF": "72 pixels changed. The return supported the prediction after Up."
+          },
+          "admission": "Unchanged; no new white approval",
+          "imageReview": false,
+          "analysis": {
+            "why": "The composed text attaches current row3/column7 and eventual parking row2/column5 to the same object phrase. The reader must guess that this Up command actually goes to row2/column7 first.",
+            "check": "No dynamic Check even though next=(row2,col7) and preservation of unrelated pieces are known.",
+            "observed": "The observed arrival at row2/column7 is replaced by 72 changed pixels.",
+            "retainedFacts": [
+              "intent park",
+              "color orange",
+              "from row3/column7",
+              "next row2/column7",
+              "goal row2/column5",
+              "routeLength3",
+              "alternative.routeLength3",
+              "controlRef for Up"
+            ],
+            "sourceGap": "patternLayoutRationale gives the piece its current location, then adds the parking goal as the cover action's location, creating consecutive 'at ... at ...'. These are two temporal stages and must be separate clauses. Equal route lengths should be explicit, not a supposed causal superiority.",
+            "editorialTarget": "This Up moves the orange piece from row3/column7 to row2/column7. The measured three-move route then parks it at row2/column5 so a required piece can cover it. Both options take three moves; the search kept the first. This is a writing target, not generated or admitted text.",
+            "proposedTest": "Use from != next != goal and equal three-move alternatives. The immediate Check must mention next only, while Why names the later parking goal and tie. A return at goal instead of next must contradict this particular step."
+          }
+        },
+        {
+          "id": "ELAS:L6:action:268",
+          "level": 6,
+          "sequence": 268,
+          "command": {
+            "action_ref": "ACTION2",
+            "data": {}
+          },
+          "family": "sic_match_observed_pattern_layout",
+          "evidence": [
+            {
+              "path": "docs/diagnostics/sic-choice-rationale-109/candidate-f-native-receipts/ELAS.json",
+              "containerSha": "966661d1a2537918c5bb9be20f980efafdabd2ef",
+              "nativeSourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "jsonPointer": "/effects/267"
+            },
+            {
+              "path": "docs/diagnostics/sic-choice-rationale-109/candidate-f-sampled-quality-review.md",
+              "containerSha": "966661d1a2537918c5bb9be20f980efafdabd2ef",
+              "heading": "ELAS:L6:action:268"
+            }
+          ],
+          "why": {
+            "legacy": "The piece matches the example's color at row 3, column 4. The measured controls give it a route of 1 step there. The measured response to Down predicts a move from row 2, column 4 to row 3, column 4.",
+            "composedF": "The example needs the yellow piece at row 3, column 4 and the measured control can move the yellow piece at row 2, column 4 to row 3, column 4."
+          },
+          "check": {
+            "legacy": "The selected piece should reach row 3, column 4 while the unrelated pieces keep their positions.",
+            "composedF": null
+          },
+          "observed": {
+            "legacy": "Animation frame 1 shows all 16 visible pieces in the colors and cells shown by the example. The game recorded another completed level.",
+            "composedF": "SIC completed level 6."
+          },
+          "admission": "Unchanged; no new white approval",
+          "imageReview": false,
+          "analysis": {
+            "why": "The composed cause is locally clear: the example needs the yellow piece at row3/column4 and the measured control moves it there from row2/column4. Preserve that scope; it does not prove all pieces match yet.",
+            "check": "No dynamic Check for that one arrival with all unrelated pieces fixed.",
+            "observed": "The inherited animation frame1 confirms all16 visible pieces in their example colors/cells; the composed output drops this physical proof and reports only completion.",
+            "retainedFacts": [
+              "example goals",
+              "selected piece from/next",
+              "measured Down evidence",
+              "all16 final visible pieces",
+              "completion animation frame1"
+            ],
+            "sourceGap": "The full correspondence is a result/animation proof issue, not something to infer from the reason's single planned move.",
+            "proposedTest": "Final completion with a retained animation containing all16 correct cells can state the correspondence. If the animation is absent, occluded or one piece differs, do not claim all16 match from the score alone."
+          }
+        }
+      ],
+      "nextExactAction": "Replay ELAS from L1; read L1 A1-A2, then the L5 parking sequence around global A92 through arrival at its eventual goal, then L6 A268 with completion animation frame1.",
+      "admissionDecision": {
+        "why": "No new white approval; fix and reread named missing links",
+        "check": "All sampled composed Check fields absent",
+        "observed": "Keep inherited physical observations visible in orange; generic pixel/score text is insufficient"
+      },
+      "commonIntegration": "Any change to shared choice helpers, grammar or result/render layer must be coordinated. No shared code edited in this prereview."
+    },
+    {
+      "game": "LIFE",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "baseline": {
+        "actions": 139,
+        "levels": 6,
+        "actionsByLevel": [
+          14,
+          14,
+          18,
+          27,
+          33,
+          33
+        ],
+        "missingWhy": 0,
+        "missingChoice": 0,
+        "recoveries": {
+          "reset": 0,
+          "undo": 0
+        }
+      },
+      "rating": {
+        "value": 1.8,
+        "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+        "provisional": true,
+        "scope": [
+          "LIFE:L1:action:1",
+          "LIFE:L6:action:139",
+          "LIFE:L1:action:2"
+        ],
+        "changed": false,
+        "decisiveCoverage": 0,
+        "moments": 19
+      },
+      "exactSampleSha256": "6cef4ff64ba8f9ffd703300b0c1a245a8f376884f768a24bb1e6b2526c19d74f",
+      "reviewScope": "Existing F sampled text and receipt reread, not a new replay or full chronological/visual review",
+      "sourceFiles": [
+        {
+          "path": "src/sic/material-assembly.ts",
+          "functions": [
+            "explainAssemblyStep",
+            "fringeCounts",
+            "externalMark",
+            "selectionFocus",
+            "createSicMaterialAssembly.propose"
+          ],
+          "sourceSha": "966661d1a2537918c5bb9be20f980efafdabd2ef"
+        },
+        {
+          "path": "src/sic/choice-access-rationales.ts",
+          "functions": [
+            "materialAssemblyChoice"
+          ],
+          "sourceSha": "966661d1a2537918c5bb9be20f980efafdabd2ef"
+        }
+      ],
+      "firstNarrativeGap": {
+        "afterAction": "LIFE:L1:action:1",
+        "problem": "The composed Why gives the uppermost tie-break but omits the selection experiment; the generic result never says the click marked that piece. A2 then cites an earlier mark the narration has not described."
+      },
+      "samples": [
+        {
+          "id": "LIFE:L1:action:1",
+          "level": 1,
+          "sequence": 1,
+          "command": {
+            "action_ref": "ACTION6",
+            "data": {
+              "x": 6,
+              "y": 48
+            }
+          },
+          "family": "sic_material_assembly",
+          "evidence": [
+            {
+              "path": "docs/diagnostics/sic-choice-rationale-109/candidate-f-native-receipts/LIFE.json",
+              "containerSha": "966661d1a2537918c5bb9be20f980efafdabd2ef",
+              "nativeSourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "jsonPointer": "/effects/0"
+            },
+            {
+              "path": "docs/diagnostics/sic-choice-rationale-109/candidate-f-sampled-quality-review.md",
+              "containerSha": "966661d1a2537918c5bb9be20f980efafdabd2ef",
+              "heading": "LIFE:L1:action:1"
+            }
+          ],
+          "why": {
+            "legacy": "Several pieces have small marks inside. SIC starts with the uppermost one and tests whether clicking it singles it out.",
+            "composedF": "4 visible pieces have the internal mark so the uppermost order ranks the selected piece first."
+          },
+          "check": {
+            "legacy": "Look for a change around this piece while its marks and the other pieces stay in place.",
+            "composedF": null
+          },
+          "observed": {
+            "legacy": "A mark appeared around the clicked piece. Its internal marks and the other pieces stayed in place.",
+            "composedF": "29 pixels changed. The return supported the prediction after Click."
+          },
+          "admission": "Unchanged; no new white approval",
+          "imageReview": false,
+          "analysis": {
+            "why": "'4 visible pieces have the internal mark' and an ordering do not explain why clicking is useful. The selected thing is only a candidate until a response singles it out.",
+            "check": "No dynamic expectation for an exterior mark with internal marks and other pieces preserved.",
+            "observed": "29 changed pixels do not identify the exterior selection mark or the protected internal marks.",
+            "retainedFacts": [
+              "carriers4",
+              "uppermost/leftmost byPosition ordering",
+              "chosen piece point/bbox",
+              "original internal marks",
+              "other carriers"
+            ],
+            "sourceGap": "materialAssemblyChoice receives the count but omits the selected source's box/point, even though choice.piece and the situation card contain it. Capture the real pre-action identity rather than write coordinates from a later result.",
+            "proposedTest": "Two first unmeasured inputs with equal piece counts but different chosen boxes must name their respective pieces. A change inside the core or another piece must not count as a preserved selection mark."
+          }
+        },
+        {
+          "id": "LIFE:L1:action:2",
+          "level": 1,
+          "sequence": 2,
+          "command": {
+            "action_ref": "ACTION6",
+            "data": {
+              "x": 41,
+              "y": 48
+            }
+          },
+          "family": "sic_material_assembly",
+          "evidence": [
+            {
+              "path": "docs/diagnostics/sic-choice-rationale-109/candidate-f-native-receipts/LIFE.json",
+              "containerSha": "966661d1a2537918c5bb9be20f980efafdabd2ef",
+              "nativeSourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "jsonPointer": "/effects/1"
+            },
+            {
+              "path": "docs/diagnostics/sic-choice-rationale-109/candidate-f-sampled-quality-review.md",
+              "containerSha": "966661d1a2537918c5bb9be20f980efafdabd2ef",
+              "heading": "LIFE:L1:action:2"
+            }
+          ],
+          "why": {
+            "legacy": "The previous click marked one piece. Only this other piece has the same colors in the same amounts along its edges. Test whether the two pieces combine.",
+            "composedF": "The earlier click marked the selected piece and the count of the color of the border of the selected piece matches the count of the color of the border of the other piece between 2 pieces and check whether 2 pieces combine the internal mark."
+          },
+          "check": {
+            "legacy": "Check whether the two original pieces disappear and a new piece carries their marks.",
+            "composedF": null
+          },
+          "observed": {
+            "legacy": "2 pieces disappeared. A new piece contained the marks from each of them.",
+            "composedF": "232 pixels changed. The return supported the prediction after Click."
+          },
+          "admission": "Unchanged; no new white approval",
+          "imageReview": false,
+          "analysis": {
+            "why": "The nested 'count of the color of the border...' obscures the actual rule: only one other piece has equal counts for each edge color. Matching counts do not establish identical spatial border arrangement.",
+            "check": "No dynamic Check for two old pieces disappearing and a replacement carrying both sets of marks.",
+            "observed": "232 changed pixels hide the central discovery and fail to connect A1 selection to A2 combination.",
+            "retainedFacts": [
+              "local.marked",
+              "fringeCounts for marked piece",
+              "unique compatible partner",
+              "replacement.removed",
+              "new marks retaining ancestry"
+            ],
+            "sourceGap": "The certificate includes only the marked piece's fringe count and a count of carriers, not both identified candidate pieces/boxes. Retain both measured multisets and actual unique-match selection basis.",
+            "editorialTarget": "The last click marked the first piece. This is the only other piece with the same amount of each edge color. Clicking it tests whether the pair combines. This is a writing target, not generated or admitted text.",
+            "proposedTest": "Compare equal color-count borders with different spatial arrangements; explain only count equality. Add a second matching partner to remove the uniqueness claim. For Observed, replacing two sources by a new piece must retain the sources' internal marks; arbitrary new pixels are insufficient."
+          }
+        },
+        {
+          "id": "LIFE:L6:action:139",
+          "level": 6,
+          "sequence": 139,
+          "command": {
+            "action_ref": "ACTION6",
+            "data": {
+              "x": 36,
+              "y": 7
+            }
+          },
+          "family": "sic_material_assembly",
+          "evidence": [
+            {
+              "path": "docs/diagnostics/sic-choice-rationale-109/candidate-f-native-receipts/LIFE.json",
+              "containerSha": "966661d1a2537918c5bb9be20f980efafdabd2ef",
+              "nativeSourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "jsonPointer": "/effects/138"
+            },
+            {
+              "path": "docs/diagnostics/sic-choice-rationale-109/candidate-f-sampled-quality-review.md",
+              "containerSha": "966661d1a2537918c5bb9be20f980efafdabd2ef",
+              "heading": "LIFE:L6:action:139"
+            }
+          ],
+          "why": {
+            "legacy": "An earlier delivery linked this arrangement of internal marks to this type of frame. The candidate frame is at row 8, column 37.",
+            "composedF": "The earlier delivery connected the internal mark and the matching frame and the selected assignment minimizes the rotation among the supported match over 0 turns."
+          },
+          "check": {
+            "legacy": "Check whether the piece’s marks leave its original position and appear inside the selected frame.",
+            "composedF": null
+          },
+          "observed": {
+            "legacy": "The winning animation shows the piece’s internal marks move from the original position into the targeted frame. The previously filled frames stayed the same. The game recorded another completed level.",
+            "composedF": "SIC completed level 6."
+          },
+          "admission": "Unchanged; no new white approval",
+          "imageReview": false,
+          "analysis": {
+            "why": "The earlier delivery and zero-turn assignment are real facts, but the matching destination frame at row8/column37 disappears. The reader cannot locate the endpoint or understand why no turn is needed.",
+            "check": "No dynamic Check for the piece's internal marks leaving the source and appearing in the selected frame.",
+            "observed": "Completion-only loses the physical transfer and preservation of previously filled frames.",
+            "retainedFacts": [
+              "choice.child marks/box",
+              "choice.request point/box/descriptor",
+              "recalled delivery core/destination/evidence",
+              "assignment totalTurns0",
+              "filled frame boxes"
+            ],
+            "sourceGap": "materialAssemblyChoice omits the current child and request positions although the source explanation and situation card possess them. Recalled type compatibility must be linked to the current visible instance.",
+            "proposedTest": "Move the frame while preserving its learned descriptor, and require the explanation to use the new frame position with prior delivery proof. Zero turns must mean present orientation already matches, not a performed rotation. Final-score-only return cannot assert transferred marks or preserved filled frames."
+          }
+        }
+      ],
+      "nextExactAction": "Replay LIFE from L1; inspect A1 then A2 as a single discovery chain (selection -> same edge-color counts -> combination -> retained marks). Then open the L6 sequence leading to A139 and its winning animation.",
+      "admissionDecision": {
+        "why": "No new white approval; fix and reread named missing links",
+        "check": "All sampled composed Check fields absent",
+        "observed": "Keep inherited physical observations visible in orange; generic pixel/score text is insufficient"
+      },
+      "commonIntegration": "Any change to shared choice helpers, grammar or result/render layer must be coordinated. No shared code edited in this prereview."
+    }
+  ],
+  "nextAction": "Finish LF52 native and independent channel review first. Then use this three-game series, beginning with the existing source/receipt comparisons above; replay changed cases serially from level1 and save new exact-SHA receipts before extending scope or ratings."
+}

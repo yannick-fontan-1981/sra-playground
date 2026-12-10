@@ -1,0 +1,270 @@
+{
+  "schema": "sic.clarity-lot-1-manifest.v1",
+  "sourceSha": "17ead5ea26d49f15c37a1e45d2ae9bf143feacda",
+  "sourcePolicy": "Exact pushed commit measured before and after; one worker and serial games from L1",
+  "sourceDirty": false,
+  "checkoutDirty": false,
+  "request": {
+    "schema": "sic.clarity-lot-1-request.v1",
+    "requestId": "series-04-evas-fite-fuit-physical-preparation",
+    "branch": "codex/sic-clarity-lot-1",
+    "baseSha": "966661d1a2537918c5bb9be20f980efafdabd2ef",
+    "baselineSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+    "games": [
+      "EVAS",
+      "FITE",
+      "FUIT"
+    ],
+    "references": {
+      "path": "docs/architecture/sic-replay-reference-levels-20261126.json",
+      "sha256": "6e5332322bd7d46e8f25babc72eafd086059f65984931e6b3c3277303f482f56"
+    },
+    "unitTests": [
+      "tests/sic-choice-spatial-rationales.test.ts",
+      "tests/sic-choice-progress-rationales.test.ts",
+      "tests/sic-choice-lot1-spatial-progress.test.ts",
+      "tests/sic-choice-motion-rationales.test.ts",
+      "tests/v6-selected-rigid-native.test.ts"
+    ],
+    "scope": "EVAS and FITE lot-owned producer corrections; unchanged FUIT receives its complete chronological capture to assess its shared producer without modifying that producer. Existing F receipts and sampled reviews read before this replay. Unchanged F budgets, one worker, serial L1-to-completion. No automatic admission/rating or publication.",
+    "nextAction": "Compare every F level prefix and full trace, then read EVAS A1-A86, FITE A1-A64, FUIT A1-A190 chronologically. Recheck Why/Check/Observed independently; identify prepared light timing, static rival separation and deferred pickup purpose with their actual facts.",
+    "printChronologicalReading": true,
+    "previousRun": {
+      "id": 48395000648,
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "nativeStarted": true,
+      "result": "Existing F receipts: EVAS 6/6, 86 actions; FITE 6/6, 64 actions; FUIT 6/6, 190 actions. No prior native replay of the lot-owned EVAS/FITE corrections; FUIT shared producer is unchanged."
+    }
+  },
+  "requestSha256": "8fb75105b28f66c86f87363dfbeac9ee03fd9f60ba919ed463a97a218027a20d",
+  "frozenSource": {
+    "sourceSha": "17ead5ea26d49f15c37a1e45d2ae9bf143feacda",
+    "sourceTreeFingerprint": "6aca3adf86c04f37f9778813061879329121813725e34b21577e2def1e93fad5",
+    "files": 1771,
+    "paths": [
+      "src",
+      "scripts",
+      "package.json",
+      "package-lock.json"
+    ]
+  },
+  "baselines": [
+    {
+      "code": "EVAS",
+      "path": "docs/diagnostics/sic-choice-rationale-109/candidate-f-native-receipts/EVAS.json",
+      "sha256": "e65724616d4062da3d64e9d274c6d60bc01cd7afb42f584916c9f51a61273520",
+      "levels": 6,
+      "actions": 86,
+      "trace": "46369580aed408e434b5d9e617dc67ae556fc5bbe4775f56d7c03630f5657dfc",
+      "levelStats": [
+        {
+          "level": 1,
+          "actions": 3,
+          "prefixHash": "af6c7c4e88a7628f637a7aa7e2159823b27d8659c74864042c2ad51c92cda947",
+          "budget": {
+            "actions": 80,
+            "activeTimeMs": 90000,
+            "source": "no_level_reference"
+          }
+        },
+        {
+          "level": 2,
+          "actions": 4,
+          "prefixHash": "04de4bc721bf29414d0c742303b61a9c3315d0c5ccf58875a7b6ac25b640a3c0",
+          "budget": {
+            "actions": 80,
+            "activeTimeMs": 90000,
+            "source": "no_level_reference"
+          }
+        },
+        {
+          "level": 3,
+          "actions": 13,
+          "prefixHash": "e4cf3bcec20f0fcd35df61e6ca75a850139e63cfb8509a8a7b47eef9355600e5",
+          "budget": {
+            "actions": 80,
+            "activeTimeMs": 90000,
+            "source": "no_level_reference"
+          }
+        },
+        {
+          "level": 4,
+          "actions": 16,
+          "prefixHash": "944600091e305fdf490f94ff67bb4dc4cc70447859cb7b08c1e2e23037e7f1d3",
+          "budget": {
+            "actions": 80,
+            "activeTimeMs": 90000,
+            "source": "no_level_reference"
+          }
+        },
+        {
+          "level": 5,
+          "actions": 27,
+          "prefixHash": "b878a0c414a09a7bb60738655196dd842269fd03f465f87a84c644e8e7b01bf7",
+          "budget": {
+            "actions": 80,
+            "activeTimeMs": 90000,
+            "source": "no_level_reference"
+          }
+        },
+        {
+          "level": 6,
+          "actions": 23,
+          "prefixHash": "46369580aed408e434b5d9e617dc67ae556fc5bbe4775f56d7c03630f5657dfc",
+          "budget": {
+            "actions": 80,
+            "activeTimeMs": 90000,
+            "source": "no_level_reference"
+          }
+        }
+      ]
+    },
+    {
+      "code": "FITE",
+      "path": "docs/diagnostics/sic-choice-rationale-109/candidate-f-native-receipts/FITE.json",
+      "sha256": "928c8c27e3930c805d5d1bf3e041b15fe07edcfa3d2477cc2d848db684b9b3ff",
+      "levels": 6,
+      "actions": 64,
+      "trace": "623e7c0db78064539acc56ef34b4c86e39fb3b2ee4ed8ce246d8baba76c1e0f6",
+      "levelStats": [
+        {
+          "level": 1,
+          "actions": 12,
+          "prefixHash": "4639ce723ae50e827c1f8adc49b7afcdfcde0b303aa56184e03553a978bf447b",
+          "budget": {
+            "actions": 80,
+            "activeTimeMs": 90000,
+            "source": "no_level_reference"
+          }
+        },
+        {
+          "level": 2,
+          "actions": 20,
+          "prefixHash": "a872a44e1f7869866398af0a68799752cade51eab3667eacbb8a827d7c9fe0a6",
+          "budget": {
+            "actions": 80,
+            "activeTimeMs": 90000,
+            "source": "no_level_reference"
+          }
+        },
+        {
+          "level": 3,
+          "actions": 6,
+          "prefixHash": "3bc58743d8e949e2f6eeba217777749d7b941f7e8d9c01ce6739ba094b320c79",
+          "budget": {
+            "actions": 80,
+            "activeTimeMs": 90000,
+            "source": "no_level_reference"
+          }
+        },
+        {
+          "level": 4,
+          "actions": 9,
+          "prefixHash": "40aa977922b10d84343a3c43f7cd3cf7f162605a7fc0f3fc0783a45caa76c7e7",
+          "budget": {
+            "actions": 80,
+            "activeTimeMs": 90000,
+            "source": "no_level_reference"
+          }
+        },
+        {
+          "level": 5,
+          "actions": 10,
+          "prefixHash": "625fec36a8ad7590b01e86df75d9cda8ebc5e0781b8342d7062629fec18fb864",
+          "budget": {
+            "actions": 80,
+            "activeTimeMs": 90000,
+            "source": "no_level_reference"
+          }
+        },
+        {
+          "level": 6,
+          "actions": 7,
+          "prefixHash": "623e7c0db78064539acc56ef34b4c86e39fb3b2ee4ed8ce246d8baba76c1e0f6",
+          "budget": {
+            "actions": 80,
+            "activeTimeMs": 90000,
+            "source": "no_level_reference"
+          }
+        }
+      ]
+    },
+    {
+      "code": "FUIT",
+      "path": "docs/diagnostics/sic-choice-rationale-109/candidate-f-native-receipts/FUIT.json",
+      "sha256": "997479173e684fe629437ced33cbeb9f9297bfe80ca6bdcd54bef16d868024eb",
+      "levels": 6,
+      "actions": 190,
+      "trace": "09f84326619a118550f6deca315697fdae7aa11ed64998dfb9d162c4cd9c99ab",
+      "levelStats": [
+        {
+          "level": 1,
+          "actions": 48,
+          "prefixHash": "024f524e1ff75538451186ea6f347e475892376b4eea9c821e68219d2173623f",
+          "budget": {
+            "actions": 58,
+            "activeTimeMs": 18000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=FUIT; level=1; won=true",
+            "timeBasis": "measured"
+          }
+        },
+        {
+          "level": 2,
+          "actions": 18,
+          "prefixHash": "e1f5f5d9b098f8b573199ee98a1bf1a4c69905613a7ef3d4ada250104b9b0388",
+          "budget": {
+            "actions": 23,
+            "activeTimeMs": 12000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=FUIT; level=2; won=true",
+            "timeBasis": "measured"
+          }
+        },
+        {
+          "level": 3,
+          "actions": 25,
+          "prefixHash": "8268f6ff92ec913fed58bc010b483c63c2871fcaeaf10f5274135a4829326c55",
+          "budget": {
+            "actions": 30,
+            "activeTimeMs": 16000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=FUIT; level=3; won=true",
+            "timeBasis": "measured"
+          }
+        },
+        {
+          "level": 4,
+          "actions": 47,
+          "prefixHash": "a97dde4d9f39b9537add52b6de8199300ad6e63bb3e2b5677baa7edaec5b5655",
+          "budget": {
+            "actions": 57,
+            "activeTimeMs": 28000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=FUIT; level=4; won=true",
+            "timeBasis": "measured"
+          }
+        },
+        {
+          "level": 5,
+          "actions": 26,
+          "prefixHash": "b33079dcb9794d9bfd268aba9c5aeecf2bad25bff74690c001fbe6356168436e",
+          "budget": {
+            "actions": 32,
+            "activeTimeMs": 18000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=FUIT; level=5; won=true",
+            "timeBasis": "measured"
+          }
+        },
+        {
+          "level": 6,
+          "actions": 26,
+          "prefixHash": "09f84326619a118550f6deca315697fdae7aa11ed64998dfb9d162c4cd9c99ab",
+          "budget": {
+            "actions": 32,
+            "activeTimeMs": 9000,
+            "source": "docs/architecture/sic-v8-validation.md :: FUIT niveau 6, compter l'autre sprite parmi les obstacles à la retraite",
+            "timeBasis": "measured"
+          }
+        }
+      ]
+    }
+  ],
+  "preparedAt": "2026-12-10T04:38:48.781Z"
+}

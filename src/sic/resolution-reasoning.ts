@@ -1,3 +1,4 @@
+import { measuredFinding } from './measured-finding.ts';
 import type { DirectionalReturn } from './directional-return.ts';
 import type { ContactFinding } from './contact-discoveries.ts';
 import { measureContactMotion, type ContactMotion } from './contact-motion.ts';
@@ -344,13 +345,14 @@ export function projectResolutionReasoning(receipt: DirectionalReturn, plan: Nat
     choice.capturedAt.observationRef, receipt.nativeCheck?.observationRef ?? '');
   const inputFinding = inputReturn ? composeInputReturn(inputReturn) : undefined;
   const fieldFinding = observedFieldReturn(plan, receipt, won, boards);
+  const measured = measuredFinding(receipt, plan, won, boards);
   const finding = compartment ? composeCompartmentReturn(compartment) : prepared ? composePreparedReturn(prepared)
-    : inputFinding ?? routeFinding ?? fieldFinding ?? legacy?.finding ?? observedBoardClause(receipt, won);
+    : inputFinding ?? routeFinding ?? fieldFinding ?? measured ?? legacy?.finding ?? observedBoardClause(receipt, won);
   return {
     goal: choice.goal ?? legacy?.goal ?? choiceCommandGoal(receipt.command, receipt.clickPosition),
     why: choiceReasonClause(choice), expected: choice.expected ?? legacy?.expected,
     finding, evidenceRef: receipt.nativeCheck?.observationRef ?? choice.capturedAt.observationRef,
-    ...(compartment || prepared || inputFinding || routeFinding || fieldFinding ? { findingCoversObservation: true as const } : {}),
+    ...(compartment || prepared || inputFinding || routeFinding || fieldFinding || measured ? { findingCoversObservation: true as const } : {}),
     ...(legacy?.decision ? { decision: legacy.decision } : {}),
   };
 }

@@ -1,0 +1,203 @@
+{
+  "schema": "sic.clarity-lot-1-manifest.v1",
+  "sourceSha": "0ebd49b4aefc387a5780fe588c8c496f89b006fc",
+  "sourcePolicy": "Exact pushed commit measured before and after; one worker and serial games from L1",
+  "sourceDirty": false,
+  "checkoutDirty": false,
+  "request": {
+    "schema": "sic.clarity-lot-1-request.v1",
+    "requestId": "priority-series-02-goal-and-gauge-check",
+    "branch": "codex/sic-clarity-lot-1",
+    "baseSha": "966661d1a2537918c5bb9be20f980efafdabd2ef",
+    "baselineSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+    "games": [
+      "KLOT",
+      "GORI"
+    ],
+    "references": {
+      "path": "docs/architecture/sic-replay-reference-levels-20261126.json",
+      "sha256": "6e5332322bd7d46e8f25babc72eafd086059f65984931e6b3c3277303f482f56"
+    },
+    "unitTests": [
+      "tests/sic-choice-masked-pieces-rationale.test.ts",
+      "tests/sic-choice-animation-contact-rationale.test.ts",
+      "tests/v6-selected-rigid-native.test.ts"
+    ],
+    "scope": "Modified KLOT/GORI only. REGN is unchanged and retains its verified 475de557 receipt. Exact pushed source, one worker, serial L1-to-completion. No full campaign or publication; no automatic admission.",
+    "nextAction": "Read the complete retained actions in order and review Why, Check and Observed separately against the inherited phrase; keep every pending or weaker channel orange.",
+    "printChronologicalReading": true,
+    "previousRun": {
+      "id": 48466663429,
+      "sourceSha": "475de557a0086129a9bf0c3bd9283dd24c66c830",
+      "nativeStarted": true,
+      "result": "18/18 levels, 278 actions, all F public trajectory prefixes identical. Replay only KLOT/GORI after human review found producer defects."
+    }
+  },
+  "requestSha256": "f7533930a8e0cd216561ebabd9830d8f6993f65d90b4aaaf3cdd6ebdf2f794b2",
+  "frozenSource": {
+    "sourceSha": "0ebd49b4aefc387a5780fe588c8c496f89b006fc",
+    "sourceTreeFingerprint": "83f9f71e223f727f12edf65315792e38776991f64a18ec61a1ebad2f84d8fe83",
+    "files": 1768,
+    "paths": [
+      "src",
+      "scripts",
+      "package.json",
+      "package-lock.json"
+    ]
+  },
+  "baselines": [
+    {
+      "code": "KLOT",
+      "path": "docs/diagnostics/sic-choice-rationale-109/candidate-f-native-receipts/KLOT.json",
+      "sha256": "03ed5e566298485cddab3005c7d5a466cbf2a6f39a73cd40e5da27f42ef85ec2",
+      "levels": 6,
+      "actions": 100,
+      "trace": "807f9bf3b61077499cc88a3bece0298d9b5cdd920dfbbc04f08848dbc556639c",
+      "levelStats": [
+        {
+          "level": 1,
+          "actions": 14,
+          "prefixHash": "dc4a9799c3c3d1f25446955162c206dbfde15290e5f5e694e8d969fcb61174f3",
+          "budget": {
+            "actions": 19,
+            "activeTimeMs": 15000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=KLOT; level=1; won=true",
+            "timeBasis": "measured"
+          }
+        },
+        {
+          "level": 2,
+          "actions": 16,
+          "prefixHash": "9416bf3003337f9e38eb99b6892b76b45d7134a8f87d9314abeaae061256c57e",
+          "budget": {
+            "actions": 21,
+            "activeTimeMs": 14000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=KLOT; level=2; won=true",
+            "timeBasis": "measured"
+          }
+        },
+        {
+          "level": 3,
+          "actions": 17,
+          "prefixHash": "c4c20c4ced12b62261e77cd66661f00f3746586967f7fca08a55ba81d575c6ca",
+          "budget": {
+            "actions": 22,
+            "activeTimeMs": 15000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=KLOT; level=3; won=true",
+            "timeBasis": "measured"
+          }
+        },
+        {
+          "level": 4,
+          "actions": 16,
+          "prefixHash": "47159ed8850e996d250f4ef4ffcb2061223b8e9fdc7d69352e72c6053d9f50f7",
+          "budget": {
+            "actions": 21,
+            "activeTimeMs": 14000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=KLOT; level=4; won=true",
+            "timeBasis": "measured"
+          }
+        },
+        {
+          "level": 5,
+          "actions": 18,
+          "prefixHash": "f2a2d4d687b76bf14af8d27c1c24e190087bc5e647bb57aa4d3cd7a572a5014f",
+          "budget": {
+            "actions": 23,
+            "activeTimeMs": 16000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=KLOT; level=5; won=true",
+            "timeBasis": "measured"
+          }
+        },
+        {
+          "level": 6,
+          "actions": 19,
+          "prefixHash": "807f9bf3b61077499cc88a3bece0298d9b5cdd920dfbbc04f08848dbc556639c",
+          "budget": {
+            "actions": 24,
+            "activeTimeMs": 14000,
+            "source": "docs/architecture/sic-v8-validation.md :: KLOT niveau 6, préserver la marge de la réserve",
+            "timeBasis": "measured"
+          }
+        }
+      ]
+    },
+    {
+      "code": "GORI",
+      "path": "docs/diagnostics/sic-choice-rationale-109/candidate-f-native-receipts/GORI.json",
+      "sha256": "6c5e2ffb9c02a2417e221dd3a3709854a3bc44c088e1d538e14a7c29bb218b16",
+      "levels": 6,
+      "actions": 46,
+      "trace": "42300732e791649c4f0644baa828503be1239d5129dd795174dd6f85f6617639",
+      "levelStats": [
+        {
+          "level": 1,
+          "actions": 2,
+          "prefixHash": "b03757ae1681ccd7ccf6514e46069834c1296cd2563203fe8cd4b4b484909385",
+          "budget": {
+            "actions": 7,
+            "activeTimeMs": 10000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=GORI; level=1; won=true",
+            "timeBasis": "measured"
+          }
+        },
+        {
+          "level": 2,
+          "actions": 6,
+          "prefixHash": "0d105d26cdd8843641bcd2ef342f0122f26c345587d82f479ccd592c13c071c0",
+          "budget": {
+            "actions": 11,
+            "activeTimeMs": 10000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=GORI; level=2; won=true",
+            "timeBasis": "measured"
+          }
+        },
+        {
+          "level": 3,
+          "actions": 7,
+          "prefixHash": "c6e2fdd28d6c0a19a92f06b1ddde965ae551d37aed0457ed433b08553ba014ea",
+          "budget": {
+            "actions": 12,
+            "activeTimeMs": 11000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=GORI; level=3; won=true",
+            "timeBasis": "measured"
+          }
+        },
+        {
+          "level": 4,
+          "actions": 3,
+          "prefixHash": "4920933441beefa62b275abbe91700a07514cf3d710fea4d94958c9abfd6414f",
+          "budget": {
+            "actions": 8,
+            "activeTimeMs": 7000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=GORI; level=4; won=true",
+            "timeBasis": "measured"
+          }
+        },
+        {
+          "level": 5,
+          "actions": 25,
+          "prefixHash": "829a8dcec883a4e5a4b4ae94565fc20498171b9429cc1ac1d82a452b1dc73a89",
+          "budget": {
+            "actions": 30,
+            "activeTimeMs": 29000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=GORI; level=5; won=true",
+            "timeBasis": "measured"
+          }
+        },
+        {
+          "level": 6,
+          "actions": 3,
+          "prefixHash": "42300732e791649c4f0644baa828503be1239d5129dd795174dd6f85f6617639",
+          "budget": {
+            "actions": 8,
+            "activeTimeMs": 7000,
+            "source": "docs/architecture/sic-v8-validation.md :: GORI niveau 6, retrouver un arc hors des portails",
+            "timeBasis": "measured"
+          }
+        }
+      ]
+    }
+  ],
+  "preparedAt": "2026-12-10T04:01:52.495Z"
+}

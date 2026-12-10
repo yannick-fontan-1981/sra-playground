@@ -60,42 +60,7 @@ export function controlComparisonRationale(facts: ControlComparisonFacts, eviden
   return choiceRationale(prior ? 'controls.compare_observed_motion' : 'controls.first_unmeasured', clause, { ...facts }, evidence, { goal });
 }
 
-export interface FeedbackChoiceFacts {
-  command: string; value: number | null; slots: number; prefix: readonly number[]; candidates: number | null;
-  active: boolean; knownSubmission: boolean; worstResidual?: number; evaluatedTrials?: number; continuedPlan?: boolean;
-  trial?: readonly number[] | null; revealed?: readonly (number | null)[]; feedbackRows?: unknown;
-}
-export function feedbackChoiceRationale(facts: FeedbackChoiceFacts, evidence: readonly string[]) {
-  // A solver entry must retain its actual candidate count. A missing count is
-  // a coverage gap, never evidence for an empty candidate set.
-  if (facts.active && facts.value !== null && facts.candidates === null) return undefined;
-  const command = input(commandId(facts.command));
-  const filled = action('occupy', { subject: count('tile', facts.prefix.length), object: count('slot', facts.slots) });
-  let clause: Clause, criterion: string;
-  if (facts.value === null) {
-    criterion = facts.knownSubmission ? 'feedback.reuse_submission' : 'feedback.test_only_submission_control';
-    clause = relate('and', filled, facts.knownSubmission
-      ? action('produce', { subject: command, object: noun('feedback', { modifier: 'positional' }), tense: 'past', destination: { preposition: 'for', term: noun('trial', { modifier: 'earlier' }) } })
-      : relate('so', action('rank', { subject: command, state: 'first', destination: { preposition: 'among', term: count('command', 1, undefined, 'unaddressed') } }),
-        action('test', { subject: command, object: noun('submission'), tense: 'can' })));
-  } else if (!facts.active) {
-    criterion = 'feedback.distinctive_outline';
-    clause = relate('so', action('differ', { subject: noun('outline', { of: noun('tile', { ink: facts.value }) }),
-      destination: { preposition: 'from', term: noun('outline', { modifier: 'other', plural: true }) } }),
-      action('reveal', { subject: command, object: noun('slot', { modifier: 'active' }), tense: 'can' }));
-  } else {
-    criterion = facts.candidates === 1 ? 'feedback.unique_answer' : facts.continuedPlan ? 'feedback.preserve_trial' : 'feedback.minimax_trial';
-    const compatible = action('fit', { subject: count('answer', facts.candidates!), object: noun('feedback', { modifier: 'observed' }) });
-    const preserving = action('match', { subject: noun('prefix', { of: count('tile', facts.prefix.length) }), object: noun('trial', { modifier: 'selected' }) });
-    const minimax = facts.worstResidual === undefined ? undefined : action('minimize', { subject: noun('trial', { modifier: 'selected' }),
-      object: noun('count', { modifier: 'worst-case', of: count('answer', facts.worstResidual) }),
-      ...(facts.evaluatedTrials === undefined ? {} : { destination: { preposition: 'among' as const, term: count('trial', facts.evaluatedTrials, undefined, 'tested') } }) });
-    clause = all([compatible, ...(facts.continuedPlan || facts.prefix.length ? [preserving] : []), ...(minimax ? [minimax] : [])]);
-  }
-  return choiceRationale(criterion, clause, { ...facts }, evidence, { goal: facts.value === null
-    ? action('test', { object: noun('submission'), instrument: command })
-    : action('fill', { object: noun('slot', { modifier: 'next' }), instrument: command }) });
-}
+export { feedbackChoiceRationale, type FeedbackChoiceFacts } from './choice-feedback-trial-rationale.ts';
 
 export interface LabeledChoiceFacts {
   models: number; examples: number; label: number; reused: boolean; agreeingLabels?: readonly string[];

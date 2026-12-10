@@ -1,0 +1,3158 @@
+{
+  "schema": "sic.lot1.klot-review-evidence-checks.v1",
+  "sourceSha": "0ebd49b4aefc387a5780fe588c8c496f89b006fc",
+  "runId": 48468687513,
+  "proofDocument": "../native-0ebd49b4/KLOT-source-proof.json.gz",
+  "proofGzipSha256": "e85e8318e6c676c6fd5056835374bcfe6a4876d90c319ae0e6cb8a58abc1e711",
+  "priorReadSourceSha": "475de557a0086129a9bf0c3bd9283dd24c66c830",
+  "counts": {
+    "dependencies": 74,
+    "rawRecords": 300,
+    "actions": 100,
+    "reasonChanged": 88,
+    "probes": 12,
+    "continuations": 20
+  },
+  "failures": [],
+  "visualProofScope": "All 100 before/after pixel arrays, palettes and all returned animation frames match those visually inspected during the immediately preceding 475 review. Fresh wording was read again on every action; no verdict is copied from a criterion or hash match.",
+  "actions": [
+    {
+      "sequence": 1,
+      "level": 1,
+      "checks": {
+        "beforeFromPreviousPose": true,
+        "fromMatchesBefore": true,
+        "toMatchesRoute": true,
+        "vacatedFullMask": true,
+        "remainingPlanCount": true,
+        "targetTerminalFullMask": true,
+        "capturedBefore": true,
+        "sourceRecomposes": true,
+        "sameBeforePixelsAsReviewed475": true,
+        "sameAfterPixelsAsReviewed475": true,
+        "sameAllReturnedFramesAsReviewed475": true,
+        "samePaletteAsReviewed475": true,
+        "vacancyWitness": true,
+        "detailHash": true,
+        "executedHash": true,
+        "acquiredHash": true
+      },
+      "changedChannelsFrom475": [
+        "reason"
+      ],
+      "oldLegacyIdentical": true,
+      "checkReason": "selection_pending_directional_evidence",
+      "acquiredReturns": []
+    },
+    {
+      "sequence": 2,
+      "level": 1,
+      "checks": {
+        "beforeFromPreviousPose": true,
+        "fromMatchesBefore": true,
+        "toMatchesRoute": true,
+        "vacatedFullMask": true,
+        "remainingPlanCount": true,
+        "targetTerminalFullMask": true,
+        "capturedBefore": true,
+        "sourceRecomposes": true,
+        "sameBeforePixelsAsReviewed475": true,
+        "sameAfterPixelsAsReviewed475": true,
+        "sameAllReturnedFramesAsReviewed475": true,
+        "samePaletteAsReviewed475": true,
+        "vacancyWitness": true,
+        "modelVariantCount": true,
+        "detailHash": true,
+        "executedHash": true,
+        "acquiredHash": true
+      },
+      "changedChannelsFrom475": [],
+      "oldLegacyIdentical": true,
+      "checkReason": "compatible_full_mask_return",
+      "acquiredReturns": [
+        {
+          "action": 2,
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:679e180e985ca52d",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:94645da4d0a2ae73",
+          "effect": "The return narrowed the compatible control maps from 24 to 18."
+        }
+      ]
+    },
+    {
+      "sequence": 3,
+      "level": 1,
+      "checks": {
+        "beforeFromPreviousPose": true,
+        "fromMatchesBefore": true,
+        "toMatchesRoute": true,
+        "vacatedFullMask": true,
+        "remainingPlanCount": true,
+        "targetTerminalFullMask": true,
+        "capturedBefore": true,
+        "sourceRecomposes": true,
+        "sameBeforePixelsAsReviewed475": true,
+        "sameAfterPixelsAsReviewed475": true,
+        "sameAllReturnedFramesAsReviewed475": true,
+        "samePaletteAsReviewed475": true,
+        "vacancyWitness": true,
+        "modelVariantCount": true,
+        "detailHash": true,
+        "executedHash": true,
+        "acquiredHash": true
+      },
+      "changedChannelsFrom475": [],
+      "oldLegacyIdentical": true,
+      "checkReason": "compatible_full_mask_return",
+      "acquiredReturns": [
+        {
+          "action": 3,
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:94645da4d0a2ae73",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:1f78918b0cb4d0c6",
+          "effect": "The return narrowed the compatible control maps from 18 to 12."
+        }
+      ]
+    },
+    {
+      "sequence": 4,
+      "level": 1,
+      "checks": {
+        "beforeFromPreviousPose": true,
+        "fromMatchesBefore": true,
+        "toMatchesRoute": true,
+        "vacatedFullMask": true,
+        "remainingPlanCount": true,
+        "targetTerminalFullMask": true,
+        "capturedBefore": true,
+        "sourceRecomposes": true,
+        "sameBeforePixelsAsReviewed475": true,
+        "sameAfterPixelsAsReviewed475": true,
+        "sameAllReturnedFramesAsReviewed475": true,
+        "samePaletteAsReviewed475": true,
+        "vacancyWitness": true,
+        "modelVariantCount": true,
+        "detailHash": true,
+        "executedHash": true,
+        "acquiredHash": true
+      },
+      "changedChannelsFrom475": [],
+      "oldLegacyIdentical": true,
+      "checkReason": "compatible_full_mask_return",
+      "acquiredReturns": [
+        {
+          "action": 4,
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:1f78918b0cb4d0c6",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:5:frame:53a5aceca0d7827b",
+          "effect": "The return narrowed the compatible control maps from 12 to 6."
+        }
+      ]
+    },
+    {
+      "sequence": 5,
+      "level": 1,
+      "checks": {
+        "beforeFromPreviousPose": true,
+        "fromMatchesBefore": true,
+        "toMatchesRoute": true,
+        "vacatedFullMask": true,
+        "remainingPlanCount": true,
+        "targetTerminalFullMask": true,
+        "capturedBefore": true,
+        "sourceRecomposes": true,
+        "sameBeforePixelsAsReviewed475": true,
+        "sameAfterPixelsAsReviewed475": true,
+        "sameAllReturnedFramesAsReviewed475": true,
+        "samePaletteAsReviewed475": true,
+        "vacancyWitness": true,
+        "detailHash": true,
+        "executedHash": true,
+        "acquiredHash": true
+      },
+      "changedChannelsFrom475": [
+        "reason"
+      ],
+      "oldLegacyIdentical": true,
+      "checkReason": "compatible_full_mask_return",
+      "acquiredReturns": [
+        {
+          "action": 5,
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:5:frame:53a5aceca0d7827b",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:6:frame:3e75d587154c266a",
+          "effect": "The full piece outline reached the projected position."
+        }
+      ]
+    },
+    {
+      "sequence": 6,
+      "level": 1,
+      "checks": {
+        "beforeFromPreviousPose": true,
+        "fromMatchesBefore": true,
+        "toMatchesRoute": true,
+        "vacatedFullMask": true,
+        "remainingPlanCount": true,
+        "targetTerminalFullMask": true,
+        "capturedBefore": true,
+        "sourceRecomposes": true,
+        "sameBeforePixelsAsReviewed475": true,
+        "sameAfterPixelsAsReviewed475": true,
+        "sameAllReturnedFramesAsReviewed475": true,
+        "samePaletteAsReviewed475": true,
+        "modelVariantCount": true,
+        "detailHash": true,
+        "executedHash": true,
+        "acquiredHash": true
+      },
+      "changedChannelsFrom475": [],
+      "oldLegacyIdentical": true,
+      "checkReason": "compatible_full_mask_return",
+      "acquiredReturns": [
+        {
+          "action": 6,
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:6:frame:3e75d587154c266a",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:7:frame:5c25ee0465a22e37",
+          "effect": "The return narrowed the compatible control maps from 6 to 2."
+        }
+      ]
+    },
+    {
+      "sequence": 7,
+      "level": 1,
+      "checks": {
+        "beforeFromPreviousPose": true,
+        "fromMatchesBefore": true,
+        "toMatchesRoute": true,
+        "vacatedFullMask": true,
+        "remainingPlanCount": true,
+        "targetTerminalFullMask": true,
+        "capturedBefore": true,
+        "sourceRecomposes": true,
+        "sameBeforePixelsAsReviewed475": true,
+        "sameAfterPixelsAsReviewed475": true,
+        "sameAllReturnedFramesAsReviewed475": true,
+        "samePaletteAsReviewed475": true,
+        "modelVariantCount": true,
+        "detailHash": true,
+        "executedHash": true,
+        "acquiredHash": true
+      },
+      "changedChannelsFrom475": [],
+      "oldLegacyIdentical": true,
+      "checkReason": "compatible_full_mask_return",
+      "acquiredReturns": [
+        {
+          "action": 7,
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:7:frame:5c25ee0465a22e37",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:8:frame:f58111b5d12fa17a",
+          "effect": "The return narrowed the compatible control maps from 2 to 1."
+        }
+      ]
+    },
+    {
+      "sequence": 8,
+      "level": 1,
+      "checks": {
+        "beforeFromPreviousPose": true,
+        "fromMatchesBefore": true,
+        "toMatchesRoute": true,
+        "vacatedFullMask": true,
+        "remainingPlanCount": true,
+        "targetTerminalFullMask": true,
+        "capturedBefore": true,
+        "sourceRecomposes": true,
+        "sameBeforePixelsAsReviewed475": true,
+        "sameAfterPixelsAsReviewed475": true,
+        "sameAllReturnedFramesAsReviewed475": true,
+        "samePaletteAsReviewed475": true,
+        "vacancyWitness": true,
+        "detailHash": true,
+        "executedHash": true,
+        "acquiredHash": true
+      },
+      "changedChannelsFrom475": [
+        "reason"
+      ],
+      "oldLegacyIdentical": true,
+      "checkReason": "selection_pending_directional_evidence",
+      "acquiredReturns": []
+    },
+    {
+      "sequence": 9,
+      "level": 1,
+      "checks": {
+        "beforeFromPreviousPose": true,
+        "fromMatchesBefore": true,
+        "toMatchesRoute": true,
+        "vacatedFullMask": true,
+        "remainingPlanCount": true,
+        "targetTerminalFullMask": true,
+        "capturedBefore": true,
+        "sourceRecomposes": true,
+        "sameBeforePixelsAsReviewed475": true,
+        "sameAfterPixelsAsReviewed475": true,
+        "sameAllReturnedFramesAsReviewed475": true,
+        "samePaletteAsReviewed475": true,
+        "vacancyWitness": true,
+        "detailHash": true,
+        "executedHash": true,
+        "acquiredHash": true
+      },
+      "changedChannelsFrom475": [
+        "reason"
+      ],
+      "oldLegacyIdentical": true,
+      "checkReason": "compatible_full_mask_return",
+      "acquiredReturns": [
+        {
+          "action": 9,
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:9:frame:28bdac0d440f58f1",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:10:frame:70046d122b477a26",
+          "effect": "The full piece outline reached the projected position."
+        }
+      ]
+    },
+    {
+      "sequence": 10,
+      "level": 1,
+      "checks": {
+        "beforeFromPreviousPose": true,
+        "fromMatchesBefore": true,
+        "toMatchesRoute": true,
+        "vacatedFullMask": true,
+        "remainingPlanCount": true,
+        "targetTerminalFullMask": true,
+        "capturedBefore": true,
+        "sourceRecomposes": true,
+        "sameBeforePixelsAsReviewed475": true,
+        "sameAfterPixelsAsReviewed475": true,
+        "sameAllReturnedFramesAsReviewed475": true,
+        "samePaletteAsReviewed475": true,
+        "vacancyWitness": true,
+        "detailHash": true,
+        "executedHash": true,
+        "acquiredHash": true
+      },
+      "changedChannelsFrom475": [
+        "reason"
+      ],
+      "oldLegacyIdentical": true,
+      "checkReason": "selection_pending_directional_evidence",
+      "acquiredReturns": []
+    },
+    {
+      "sequence": 11,
+      "level": 1,
+      "checks": {
+        "beforeFromPreviousPose": true,
+        "fromMatchesBefore": true,
+        "toMatchesRoute": true,
+        "vacatedFullMask": true,
+        "remainingPlanCount": true,
+        "targetTerminalFullMask": true,
+        "capturedBefore": true,
+        "sourceRecomposes": true,
+        "sameBeforePixelsAsReviewed475": true,
+        "sameAfterPixelsAsReviewed475": true,
+        "sameAllReturnedFramesAsReviewed475": true,
+        "samePaletteAsReviewed475": true,
+        "vacancyWitness": true,
+        "detailHash": true,
+        "executedHash": true,
+        "acquiredHash": true
+      },
+      "changedChannelsFrom475": [
+        "reason"
+      ],
+      "oldLegacyIdentical": true,
+      "checkReason": "compatible_full_mask_return",
+      "acquiredReturns": [
+        {
+          "action": 11,
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:11:frame:f1d337535fad39a1",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:12:frame:b085e34814913cdb",
+          "effect": "The full piece outline reached the projected position."
+        }
+      ]
+    },
+    {
+      "sequence": 12,
+      "level": 1,
+      "checks": {
+        "beforeFromPreviousPose": true,
+        "fromMatchesBefore": true,
+        "toMatchesRoute": true,
+        "vacatedFullMask": true,
+        "remainingPlanCount": true,
+        "targetTerminalFullMask": true,
+        "capturedBefore": true,
+        "sourceRecomposes": true,
+        "sameBeforePixelsAsReviewed475": true,
+        "sameAfterPixelsAsReviewed475": true,
+        "sameAllReturnedFramesAsReviewed475": true,
+        "samePaletteAsReviewed475": true,
+        "detailHash": true,
+        "executedHash": true,
+        "acquiredHash": true
+      },
+      "changedChannelsFrom475": [
+        "reason"
+      ],
+      "oldLegacyIdentical": true,
+      "checkReason": "selection_pending_directional_evidence",
+      "acquiredReturns": []
+    },
+    {
+      "sequence": 13,
+      "level": 1,
+      "checks": {
+        "beforeFromPreviousPose": true,
+        "fromMatchesBefore": true,
+        "toMatchesRoute": true,
+        "vacatedFullMask": true,
+        "remainingPlanCount": true,
+        "targetTerminalFullMask": true,
+        "capturedBefore": true,
+        "sourceRecomposes": true,
+        "sameBeforePixelsAsReviewed475": true,
+        "sameAfterPixelsAsReviewed475": true,
+        "sameAllReturnedFramesAsReviewed475": true,
+        "samePaletteAsReviewed475": true,
+        "detailHash": true,
+        "executedHash": true,
+        "acquiredHash": true
+      },
+      "changedChannelsFrom475": [
+        "reason"
+      ],
+      "oldLegacyIdentical": true,
+      "checkReason": "compatible_full_mask_return",
+      "acquiredReturns": []
+    },
+    {
+      "sequence": 14,
+      "level": 1,
+      "checks": {
+        "beforeFromPreviousPose": true,
+        "fromMatchesBefore": true,
+        "toMatchesRoute": true,
+        "vacatedFullMask": true,
+        "remainingPlanCount": true,
+        "targetTerminalFullMask": true,
+        "capturedBefore": true,
+        "sourceRecomposes": true,
+        "sameBeforePixelsAsReviewed475": true,
+        "sameAfterPixelsAsReviewed475": true,
+        "sameAllReturnedFramesAsReviewed475": true,
+        "samePaletteAsReviewed475": true,
+        "detailHash": true,
+        "executedHash": true,
+        "acquiredHash": true
+      },
+      "changedChannelsFrom475": [
+        "reason"
+      ],
+      "oldLegacyIdentical": true,
+      "checkReason": "official_boundary",
+      "acquiredReturns": [
+        {
+          "action": 14,
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:14:frame:a1bf5a75d51fcea0",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:15:frame:c172048351be6d36",
+          "effect": "The moving piece’s full outline appears in the marked opening. The other pieces are visible at their previous positions.",
+          "completion": {
+            "frameIndex": 3,
+            "bounds": [
+              16,
+              3,
+              47,
+              50
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "sequence": 15,
+      "level": 2,
+      "checks": {
+        "beforeFromPreviousPose": true,
+        "fromMatchesBefore": true,
+        "toMatchesRoute": true,
+        "vacatedFullMask": true,
+        "remainingPlanCount": true,
+        "targetTerminalFullMask": true,
+        "capturedBefore": true,
+        "sourceRecomposes": true,
+        "sameBeforePixelsAsReviewed475": true,
+        "sameAfterPixelsAsReviewed475": true,
+        "sameAllReturnedFramesAsReviewed475": true,
+        "samePaletteAsReviewed475": true,
+        "vacancyWitness": true,
+        "detailHash": true,
+        "executedHash": true,
+        "acquiredHash": true
+      },
+      "changedChannelsFrom475": [
+        "reason"
+      ],
+      "oldLegacyIdentical": true,
+      "checkReason": "selection_pending_directional_evidence",
+      "acquiredReturns": []
+    },
+    {
+      "sequence": 16,
+      "level": 2,
+      "checks": {
+        "beforeFromPreviousPose": true,
+        "fromMatchesBefore": true,
+        "toMatchesRoute": true,
+        "vacatedFullMask": true,
+        "remainingPlanCount": true,
+        "targetTerminalFullMask": true,
+        "capturedBefore": true,
+        "sourceRecomposes": true,
+        "sameBeforePixelsAsReviewed475": true,
+        "sameAfterPixelsAsReviewed475": true,
+        "sameAllReturnedFramesAsReviewed475": true,
+        "samePaletteAsReviewed475": true,
+        "vacancyWitness": true,
+        "modelVariantCount": true,
+        "detailHash": true,
+        "executedHash": true,
+        "acquiredHash": true
+      },
+      "changedChannelsFrom475": [],
+      "oldLegacyIdentical": true,
+      "checkReason": "compatible_full_mask_return",
+      "acquiredReturns": [
+        {
+          "action": 16,
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:16:frame:72e299df5f6f24a2",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:17:frame:bc25b14ef51ea79b",
+          "effect": "The return narrowed the compatible control maps from 24 to 6."
+        }
+      ]
+    },
+    {
+      "sequence": 17,
+      "level": 2,
+      "checks": {
+        "beforeFromPreviousPose": true,
+        "fromMatchesBefore": true,
+        "toMatchesRoute": true,
+        "vacatedFullMask": true,
+        "remainingPlanCount": true,
+        "targetTerminalFullMask": true,
+        "capturedBefore": true,
+        "sourceRecomposes": true,
+        "sameBeforePixelsAsReviewed475": true,
+        "sameAfterPixelsAsReviewed475": true,
+        "sameAllReturnedFramesAsReviewed475": true,
+        "samePaletteAsReviewed475": true,
+        "vacancyWitness": true,
+        "detailHash": true,
+        "executedHash": true,
+        "acquiredHash": true
+      },
+      "changedChannelsFrom475": [
+        "reason"
+      ],
+      "oldLegacyIdentical": true,
+      "checkReason": "selection_pending_directional_evidence",
+      "acquiredReturns": []
+    },
+    {
+      "sequence": 18,
+      "level": 2,
+      "checks": {
+        "beforeFromPreviousPose": true,
+        "fromMatchesBefore": true,
+        "toMatchesRoute": true,
+        "vacatedFullMask": true,
+        "remainingPlanCount": true,
+        "targetTerminalFullMask": true,
+        "capturedBefore": true,
+        "sourceRecomposes": true,
+        "sameBeforePixelsAsReviewed475": true,
+        "sameAfterPixelsAsReviewed475": true,
+        "sameAllReturnedFramesAsReviewed475": true,
+        "samePaletteAsReviewed475": true,
+        "vacancyWitness": true,
+        "detailHash": true,
+        "executedHash": true,
+        "acquiredHash": true
+      },
+      "changedChannelsFrom475": [
+        "reason"
+      ],
+      "oldLegacyIdentical": true,
+      "checkReason": "compatible_full_mask_return",
+      "acquiredReturns": [
+        {
+          "action": 18,
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:18:frame:0f34c0f332b379c0",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:19:frame:5ffe44a829522ce3",
+          "effect": "The full piece outline reached the projected position."
+        }
+      ]
+    },
+    {
+      "sequence": 19,
+      "level": 2,
+      "checks": {
+        "beforeFromPreviousPose": true,
+        "fromMatchesBefore": true,
+        "toMatchesRoute": true,
+        "vacatedFullMask": true,
+        "remainingPlanCount": true,
+        "targetTerminalFullMask": true,
+        "capturedBefore": true,
+        "sourceRecomposes": true,
+        "sameBeforePixelsAsReviewed475": true,
+        "sameAfterPixelsAsReviewed475": true,
+        "sameAllReturnedFramesAsReviewed475": true,
+        "samePaletteAsReviewed475": true,
+        "vacancyWitness": true,
+        "detailHash": true,
+        "executedHash": true,
+        "acquiredHash": true
+      },
+      "changedChannelsFrom475": [
+        "reason"
+      ],
+      "oldLegacyIdentical": true,
+      "checkReason": "selection_pending_directional_evidence",
+      "acquiredReturns": []
+    },
+    {
+      "sequence": 20,
+      "level": 2,
+      "checks": {
+        "beforeFromPreviousPose": true,
+        "fromMatchesBefore": true,
+        "toMatchesRoute": true,
+        "vacatedFullMask": true,
+        "remainingPlanCount": true,
+        "targetTerminalFullMask": true,
+        "capturedBefore": true,
+        "sourceRecomposes": true,
+        "sameBeforePixelsAsReviewed475": true,
+        "sameAfterPixelsAsReviewed475": true,
+        "sameAllReturnedFramesAsReviewed475": true,
+        "samePaletteAsReviewed475": true,
+        "vacancyWitness": true,
+        "detailHash": true,
+        "executedHash": true,
+        "acquiredHash": true
+      },
+      "changedChannelsFrom475": [
+        "reason"
+      ],
+      "oldLegacyIdentical": true,
+      "checkReason": "compatible_full_mask_return",
+      "acquiredReturns": [
+        {
+          "action": 20,
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:20:frame:c2ff0dd512028eb9",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:21:frame:36b1c907c7084491",
+          "effect": "The full piece outline reached the projected position."
+        }
+      ]
+    },
+    {
+      "sequence": 21,
+      "level": 2,
+      "checks": {
+        "beforeFromPreviousPose": true,
+        "fromMatchesBefore": true,
+        "toMatchesRoute": true,
+        "vacatedFullMask": true,
+        "remainingPlanCount": true,
+        "targetTerminalFullMask": true,
+        "capturedBefore": true,
+        "sourceRecomposes": true,
+        "sameBeforePixelsAsReviewed475": true,
+        "sameAfterPixelsAsReviewed475": true,
+        "sameAllReturnedFramesAsReviewed475": true,
+        "samePaletteAsReviewed475": true,
+        "vacancyWitness": true,
+        "modelVariantCount": true,
+        "detailHash": true,
+        "executedHash": true,
+        "acquiredHash": true
+      },
+      "changedChannelsFrom475": [],
+      "oldLegacyIdentical": true,
+      "checkReason": "compatible_full_mask_return",
+      "acquiredReturns": [
+        {
+          "action": 21,
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:21:frame:36b1c907c7084491",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:22:frame:3e53700707699721",
+          "effect": "The return narrowed the compatible control maps from 6 to 2."
+        }
+      ]
+    },
+    {
+      "sequence": 22,
+      "level": 2,
+      "checks": {
+        "beforeFromPreviousPose": true,
+        "fromMatchesBefore": true,
+        "toMatchesRoute": true,
+        "vacatedFullMask": true,
+        "remainingPlanCount": true,
+        "targetTerminalFullMask": true,
+        "capturedBefore": true,
+        "sourceRecomposes": true,
+        "sameBeforePixelsAsReviewed475": true,
+        "sameAfterPixelsAsReviewed475": true,
+        "sameAllReturnedFramesAsReviewed475": true,
+        "samePaletteAsReviewed475": true,
+        "vacancyWitness": true,
+        "detailHash": true,
+        "executedHash": true,
+        "acquiredHash": true
+      },
+      "changedChannelsFrom475": [
+        "reason"
+      ],
+      "oldLegacyIdentical": true,
+      "checkReason": "compatible_full_mask_return",
+      "acquiredReturns": [
+        {
+          "action": 22,
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:22:frame:3e53700707699721",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:23:frame:6d11dc2bc733bf7e",
+          "effect": "The full piece outline reached the projected position."
+        }
+      ]
+    },
+    {
+      "sequence": 23,
+      "level": 2,
+      "checks": {
+        "beforeFromPreviousPose": true,
+        "fromMatchesBefore": true,
+        "toMatchesRoute": true,
+        "vacatedFullMask": true,
+        "remainingPlanCount": true,
+        "targetTerminalFullMask": true,
+        "capturedBefore": true,
+        "sourceRecomposes": true,
+        "sameBeforePixelsAsReviewed475": true,
+        "sameAfterPixelsAsReviewed475": true,
+        "sameAllReturnedFramesAsReviewed475": true,
+        "samePaletteAsReviewed475": true,
+        "vacancyWitness": true,
+        "modelVariantCount": true,
+        "detailHash": true,
+        "executedHash": true,
+        "acquiredHash": true
+      },
+      "changedChannelsFrom475": [],
+      "oldLegacyIdentical": true,
+      "checkReason": "compatible_full_mask_return",
+      "acquiredReturns": [
+        {
+          "action": 23,
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:23:frame:6d11dc2bc733bf7e",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:24:frame:0e8e17514c066576",
+          "effect": "The return narrowed the compatible control maps from 2 to 1."
+        }
+      ]
+    },
+    {
+      "sequence": 24,
+      "level": 2,
+      "checks": {
+        "beforeFromPreviousPose": true,
+        "fromMatchesBefore": true,
+        "toMatchesRoute": true,
+        "vacatedFullMask": true,
+        "remainingPlanCount": true,
+        "targetTerminalFullMask": true,
+        "capturedBefore": true,
+        "sourceRecomposes": true,
+        "sameBeforePixelsAsReviewed475": true,
+        "sameAfterPixelsAsReviewed475": true,
+        "sameAllReturnedFramesAsReviewed475": true,
+        "samePaletteAsReviewed475": true,
+        "vacancyWitness": true,
+        "detailHash": true,
+        "executedHash": true,
+        "acquiredHash": true
+      },
+      "changedChannelsFrom475": [
+        "reason"
+      ],
+      "oldLegacyIdentical": true,
+      "checkReason": "compatible_full_mask_return",
+      "acquiredReturns": []
+    },
+    {
+      "sequence": 25,
+      "level": 2,
+      "checks": {
+        "beforeFromPreviousPose": true,
+        "fromMatchesBefore": true,
+        "toMatchesRoute": true,
+        "vacatedFullMask": true,
+        "remainingPlanCount": true,
+        "targetTerminalFullMask": true,
+        "capturedBefore": true,
+        "sourceRecomposes": true,
+        "sameBeforePixelsAsReviewed475": true,
+        "sameAfterPixelsAsReviewed475": true,
+        "sameAllReturnedFramesAsReviewed475": true,
+        "samePaletteAsReviewed475": true,
+        "vacancyWitness": true,
+        "detailHash": true,
+        "executedHash": true,
+        "acquiredHash": true
+      },
+      "changedChannelsFrom475": [
+        "reason"
+      ],
+      "oldLegacyIdentical": true,
+      "checkReason": "compatible_full_mask_return",
+      "acquiredReturns": [
+        {
+          "action": 25,
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:25:frame:25504e228a4fbef4",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:26:frame:464e3ad5a756bb02",
+          "effect": "The full piece outline reached the projected position."
+        }
+      ]
+    },
+    {
+      "sequence": 26,
+      "level": 2,
+      "checks": {
+        "beforeFromPreviousPose": true,
+        "fromMatchesBefore": true,
+        "toMatchesRoute": true,
+        "vacatedFullMask": true,
+        "remainingPlanCount": true,
+        "targetTerminalFullMask": true,
+        "capturedBefore": true,
+        "sourceRecomposes": true,
+        "sameBeforePixelsAsReviewed475": true,
+        "sameAfterPixelsAsReviewed475": true,
+        "sameAllReturnedFramesAsReviewed475": true,
+        "samePaletteAsReviewed475": true,
+        "detailHash": true,
+        "executedHash": true,
+        "acquiredHash": true
+      },
+      "changedChannelsFrom475": [
+        "reason"
+      ],
+      "oldLegacyIdentical": true,
+      "checkReason": "selection_pending_directional_evidence",
+      "acquiredReturns": []
+    },
+    {
+      "sequence": 27,
+      "level": 2,
+      "checks": {
+        "beforeFromPreviousPose": true,
+        "fromMatchesBefore": true,
+        "toMatchesRoute": true,
+        "vacatedFullMask": true,
+        "remainingPlanCount": true,
+        "targetTerminalFullMask": true,
+        "capturedBefore": true,
+        "sourceRecomposes": true,
+        "sameBeforePixelsAsReviewed475": true,
+        "sameAfterPixelsAsReviewed475": true,
+        "sameAllReturnedFramesAsReviewed475": true,
+        "samePaletteAsReviewed475": true,
+        "detailHash": true,
+        "executedHash": true,
+        "acquiredHash": true
+      },
+      "changedChannelsFrom475": [
+        "reason"
+      ],
+      "oldLegacyIdentical": true,
+      "checkReason": "compatible_full_mask_return",
+      "acquiredReturns": []
+    },
+    {
+      "sequence": 28,
+      "level": 2,
+      "checks": {
+        "beforeFromPreviousPose": true,
+        "fromMatchesBefore": true,
+        "toMatchesRoute": true,
+        "vacatedFullMask": true,
+        "remainingPlanCount": true,
+        "targetTerminalFullMask": true,
+        "capturedBefore": true,
+        "sourceRecomposes": true,
+        "sameBeforePixelsAsReviewed475": true,
+        "sameAfterPixelsAsReviewed475": true,
+        "sameAllReturnedFramesAsReviewed475": true,
+        "samePaletteAsReviewed475": true,
+        "detailHash": true,
+        "executedHash": true,
+        "acquiredHash": true
+      },
+      "changedChannelsFrom475": [
+        "reason"
+      ],
+      "oldLegacyIdentical": true,
+      "checkReason": "compatible_full_mask_return",
+      "acquiredReturns": []
+    },
+    {
+      "sequence": 29,
+      "level": 2,
+      "checks": {
+        "beforeFromPreviousPose": true,
+        "fromMatchesBefore": true,
+        "toMatchesRoute": true,
+        "vacatedFullMask": true,
+        "remainingPlanCount": true,
+        "targetTerminalFullMask": true,
+        "capturedBefore": true,
+        "sourceRecomposes": true,
+        "sameBeforePixelsAsReviewed475": true,
+        "sameAfterPixelsAsReviewed475": true,
+        "sameAllReturnedFramesAsReviewed475": true,
+        "samePaletteAsReviewed475": true,
+        "detailHash": true,
+        "executedHash": true,
+        "acquiredHash": true
+      },
+      "changedChannelsFrom475": [
+        "reason"
+      ],
+      "oldLegacyIdentical": true,
+      "checkReason": "compatible_full_mask_return",
+      "acquiredReturns": []
+    },
+    {
+      "sequence": 30,
+      "level": 2,
+      "checks": {
+        "beforeFromPreviousPose": true,
+        "fromMatchesBefore": true,
+        "toMatchesRoute": true,
+        "vacatedFullMask": true,
+        "remainingPlanCount": true,
+        "targetTerminalFullMask": true,
+        "capturedBefore": true,
+        "sourceRecomposes": true,
+        "sameBeforePixelsAsReviewed475": true,
+        "sameAfterPixelsAsReviewed475": true,
+        "sameAllReturnedFramesAsReviewed475": true,
+        "samePaletteAsReviewed475": true,
+        "detailHash": true,
+        "executedHash": true,
+        "acquiredHash": true
+      },
+      "changedChannelsFrom475": [
+        "reason"
+      ],
+      "oldLegacyIdentical": true,
+      "checkReason": "official_boundary",
+      "acquiredReturns": [
+        {
+          "action": 30,
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:30:frame:bfc6ace99ee719ca",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:31:frame:33328230c60bc8e6",
+          "effect": "The moving piece’s full outline appears in the marked opening. The other pieces are visible at their previous positions.",
+          "completion": {
+            "frameIndex": 3,
+            "bounds": [
+              16,
+              3,
+              47,
+              50
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "sequence": 31,
+      "level": 3,
+      "checks": {
+        "beforeFromPreviousPose": true,
+        "fromMatchesBefore": true,
+        "toMatchesRoute": true,
+        "vacatedFullMask": true,
+        "remainingPlanCount": true,
+        "targetTerminalFullMask": true,
+        "capturedBefore": true,
+        "sourceRecomposes": true,
+        "sameBeforePixelsAsReviewed475": true,
+        "sameAfterPixelsAsReviewed475": true,
+        "sameAllReturnedFramesAsReviewed475": true,
+        "samePaletteAsReviewed475": true,
+        "vacancyWitness": true,
+        "detailHash": true,
+        "executedHash": true,
+        "acquiredHash": true
+      },
+      "changedChannelsFrom475": [
+        "reason"
+      ],
+      "oldLegacyIdentical": true,
+      "checkReason": "selection_pending_directional_evidence",
+      "acquiredReturns": []
+    },
+    {
+      "sequence": 32,
+      "level": 3,
+      "checks": {
+        "beforeFromPreviousPose": true,
+        "fromMatchesBefore": true,
+        "toMatchesRoute": true,
+        "vacatedFullMask": true,
+        "remainingPlanCount": true,
+        "targetTerminalFullMask": true,
+        "capturedBefore": true,
+        "sourceRecomposes": true,
+        "sameBeforePixelsAsReviewed475": true,
+        "sameAfterPixelsAsReviewed475": true,
+        "sameAllReturnedFramesAsReviewed475": true,
+        "samePaletteAsReviewed475": true,
+        "vacancyWitness": true,
+        "modelVariantCount": true,
+        "detailHash": true,
+        "executedHash": true,
+        "acquiredHash": true
+      },
+      "changedChannelsFrom475": [],
+      "oldLegacyIdentical": true,
+      "checkReason": "compatible_full_mask_return",
+      "acquiredReturns": [
+        {
+          "action": 32,
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:32:frame:9a3217614e696574",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:33:frame:925326fe3aad7f46",
+          "effect": "The return narrowed the compatible control maps from 24 to 12."
+        }
+      ]
+    },
+    {
+      "sequence": 33,
+      "level": 3,
+      "checks": {
+        "beforeFromPreviousPose": true,
+        "fromMatchesBefore": true,
+        "toMatchesRoute": true,
+        "vacatedFullMask": true,
+        "remainingPlanCount": true,
+        "targetTerminalFullMask": true,
+        "capturedBefore": true,
+        "sourceRecomposes": true,
+        "sameBeforePixelsAsReviewed475": true,
+        "sameAfterPixelsAsReviewed475": true,
+        "sameAllReturnedFramesAsReviewed475": true,
+        "samePaletteAsReviewed475": true,
+        "vacancyWitness": true,
+        "modelVariantCount": true,
+        "detailHash": true,
+        "executedHash": true,
+        "acquiredHash": true
+      },
+      "changedChannelsFrom475": [],
+      "oldLegacyIdentical": true,
+      "checkReason": "compatible_full_mask_return",
+      "acquiredReturns": [
+        {
+          "action": 33,
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:33:frame:925326fe3aad7f46",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:34:frame:b70801a18b3377e9",
+          "effect": "The return narrowed the compatible control maps from 12 to 4."
+        }
+      ]
+    },
+    {
+      "sequence": 34,
+      "level": 3,
+      "checks": {
+        "beforeFromPreviousPose": true,
+        "fromMatchesBefore": true,
+        "toMatchesRoute": true,
+        "vacatedFullMask": true,
+        "remainingPlanCount": true,
+        "targetTerminalFullMask": true,
+        "capturedBefore": true,
+        "sourceRecomposes": true,
+        "sameBeforePixelsAsReviewed475": true,
+        "sameAfterPixelsAsReviewed475": true,
+        "sameAllReturnedFramesAsReviewed475": true,
+        "samePaletteAsReviewed475": true,
+        "vacancyWitness": true,
+        "modelVariantCount": true,
+        "detailHash": true,
+        "executedHash": true,
+        "acquiredHash": true
+      },
+      "changedChannelsFrom475": [],
+      "oldLegacyIdentical": true,
+      "checkReason": "compatible_full_mask_return",
+      "acquiredReturns": [
+        {
+          "action": 34,
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:34:frame:b70801a18b3377e9",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:35:frame:49ddc576e3d793ae",
+          "effect": "The return narrowed the compatible control maps from 4 to 2."
+        }
+      ]
+    },
+    {
+      "sequence": 35,
+      "level": 3,
+      "checks": {
+        "beforeFromPreviousPose": true,
+        "fromMatchesBefore": true,
+        "toMatchesRoute": true,
+        "vacatedFullMask": true,
+        "remainingPlanCount": true,
+        "targetTerminalFullMask": true,
+        "capturedBefore": true,
+        "sourceRecomposes": true,
+        "sameBeforePixelsAsReviewed475": true,
+        "sameAfterPixelsAsReviewed475": true,
+        "sameAllReturnedFramesAsReviewed475": true,
+        "samePaletteAsReviewed475": true,
+        "vacancyWitness": true,
+        "detailHash": true,
+        "executedHash": true,
+        "acquiredHash": true
+      },
+      "changedChannelsFrom475": [
+        "reason"
+      ],
+      "oldLegacyIdentical": true,
+      "checkReason": "selection_pending_directional_evidence",
+      "acquiredReturns": []
+    },
+    {
+      "sequence": 36,
+      "level": 3,
+      "checks": {
+        "beforeFromPreviousPose": true,
+        "fromMatchesBefore": true,
+        "toMatchesRoute": true,
+        "vacatedFullMask": true,
+        "remainingPlanCount": true,
+        "targetTerminalFullMask": true,
+        "capturedBefore": true,
+        "sourceRecomposes": true,
+        "sameBeforePixelsAsReviewed475": true,
+        "sameAfterPixelsAsReviewed475": true,
+        "sameAllReturnedFramesAsReviewed475": true,
+        "samePaletteAsReviewed475": true,
+        "vacancyWitness": true,
+        "modelVariantCount": true,
+        "detailHash": true,
+        "executedHash": true,
+        "acquiredHash": true
+      },
+      "changedChannelsFrom475": [],
+      "oldLegacyIdentical": true,
+      "checkReason": "compatible_full_mask_return",
+      "acquiredReturns": [
+        {
+          "action": 36,
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:36:frame:99849b2ee9c5e630",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:37:frame:9877dbee45e251d7",
+          "effect": "The return narrowed the compatible control maps from 2 to 1."
+        }
+      ]
+    },
+    {
+      "sequence": 37,
+      "level": 3,
+      "checks": {
+        "beforeFromPreviousPose": true,
+        "fromMatchesBefore": true,
+        "toMatchesRoute": true,
+        "vacatedFullMask": true,
+        "remainingPlanCount": true,
+        "targetTerminalFullMask": true,
+        "capturedBefore": true,
+        "sourceRecomposes": true,
+        "sameBeforePixelsAsReviewed475": true,
+        "sameAfterPixelsAsReviewed475": true,
+        "sameAllReturnedFramesAsReviewed475": true,
+        "samePaletteAsReviewed475": true,
+        "vacancyWitness": true,
+        "detailHash": true,
+        "executedHash": true,
+        "acquiredHash": true
+      },
+      "changedChannelsFrom475": [
+        "reason"
+      ],
+      "oldLegacyIdentical": true,
+      "checkReason": "compatible_full_mask_return",
+      "acquiredReturns": [
+        {
+          "action": 37,
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:37:frame:9877dbee45e251d7",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:38:frame:28a190dfa7704598",
+          "effect": "The full piece outline reached the projected position."
+        }
+      ]
+    },
+    {
+      "sequence": 38,
+      "level": 3,
+      "checks": {
+        "beforeFromPreviousPose": true,
+        "fromMatchesBefore": true,
+        "toMatchesRoute": true,
+        "vacatedFullMask": true,
+        "remainingPlanCount": true,
+        "targetTerminalFullMask": true,
+        "capturedBefore": true,
+        "sourceRecomposes": true,
+        "sameBeforePixelsAsReviewed475": true,
+        "sameAfterPixelsAsReviewed475": true,
+        "sameAllReturnedFramesAsReviewed475": true,
+        "samePaletteAsReviewed475": true,
+        "vacancyWitness": true,
+        "detailHash": true,
+        "executedHash": true,
+        "acquiredHash": true
+      },
+      "changedChannelsFrom475": [
+        "reason"
+      ],
+      "oldLegacyIdentical": true,
+      "checkReason": "selection_pending_directional_evidence",
+      "acquiredReturns": []
+    },
+    {
+      "sequence": 39,
+      "level": 3,
+      "checks": {
+        "beforeFromPreviousPose": true,
+        "fromMatchesBefore": true,
+        "toMatchesRoute": true,
+        "vacatedFullMask": true,
+        "remainingPlanCount": true,
+        "targetTerminalFullMask": true,
+        "capturedBefore": true,
+        "sourceRecomposes": true,
+        "sameBeforePixelsAsReviewed475": true,
+        "sameAfterPixelsAsReviewed475": true,
+        "sameAllReturnedFramesAsReviewed475": true,
+        "samePaletteAsReviewed475": true,
+        "vacancyWitness": true,
+        "detailHash": true,
+        "executedHash": true,
+        "acquiredHash": true
+      },
+      "changedChannelsFrom475": [
+        "reason"
+      ],
+      "oldLegacyIdentical": true,
+      "checkReason": "compatible_full_mask_return",
+      "acquiredReturns": [
+        {
+          "action": 39,
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:39:frame:f3347371c7d70016",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:40:frame:65e2c3e2176d7207",
+          "effect": "The full piece outline reached the projected position."
+        }
+      ]
+    },
+    {
+      "sequence": 40,
+      "level": 3,
+      "checks": {
+        "beforeFromPreviousPose": true,
+        "fromMatchesBefore": true,
+        "toMatchesRoute": true,
+        "vacatedFullMask": true,
+        "remainingPlanCount": true,
+        "targetTerminalFullMask": true,
+        "capturedBefore": true,
+        "sourceRecomposes": true,
+        "sameBeforePixelsAsReviewed475": true,
+        "sameAfterPixelsAsReviewed475": true,
+        "sameAllReturnedFramesAsReviewed475": true,
+        "samePaletteAsReviewed475": true,
+        "vacancyWitness": true,
+        "detailHash": true,
+        "executedHash": true,
+        "acquiredHash": true
+      },
+      "changedChannelsFrom475": [
+        "reason"
+      ],
+      "oldLegacyIdentical": true,
+      "checkReason": "selection_pending_directional_evidence",
+      "acquiredReturns": []
+    },
+    {
+      "sequence": 41,
+      "level": 3,
+      "checks": {
+        "beforeFromPreviousPose": true,
+        "fromMatchesBefore": true,
+        "toMatchesRoute": true,
+        "vacatedFullMask": true,
+        "remainingPlanCount": true,
+        "targetTerminalFullMask": true,
+        "capturedBefore": true,
+        "sourceRecomposes": true,
+        "sameBeforePixelsAsReviewed475": true,
+        "sameAfterPixelsAsReviewed475": true,
+        "sameAllReturnedFramesAsReviewed475": true,
+        "samePaletteAsReviewed475": true,
+        "vacancyWitness": true,
+        "detailHash": true,
+        "executedHash": true,
+        "acquiredHash": true
+      },
+      "changedChannelsFrom475": [
+        "reason"
+      ],
+      "oldLegacyIdentical": true,
+      "checkReason": "compatible_full_mask_return",
+      "acquiredReturns": []
+    },
+    {
+      "sequence": 42,
+      "level": 3,
+      "checks": {
+        "beforeFromPreviousPose": true,
+        "fromMatchesBefore": true,
+        "toMatchesRoute": true,
+        "vacatedFullMask": true,
+        "remainingPlanCount": true,
+        "targetTerminalFullMask": true,
+        "capturedBefore": true,
+        "sourceRecomposes": true,
+        "sameBeforePixelsAsReviewed475": true,
+        "sameAfterPixelsAsReviewed475": true,
+        "sameAllReturnedFramesAsReviewed475": true,
+        "samePaletteAsReviewed475": true,
+        "vacancyWitness": true,
+        "detailHash": true,
+        "executedHash": true,
+        "acquiredHash": true
+      },
+      "changedChannelsFrom475": [
+        "reason"
+      ],
+      "oldLegacyIdentical": true,
+      "checkReason": "compatible_full_mask_return",
+      "acquiredReturns": [
+        {
+          "action": 42,
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:42:frame:1841188dd778b4af",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:43:frame:4e3f8da1b1ded1af",
+          "effect": "The full piece outline reached the projected position."
+        }
+      ]
+    },
+    {
+      "sequence": 43,
+      "level": 3,
+      "checks": {
+        "beforeFromPreviousPose": true,
+        "fromMatchesBefore": true,
+        "toMatchesRoute": true,
+        "vacatedFullMask": true,
+        "remainingPlanCount": true,
+        "targetTerminalFullMask": true,
+        "capturedBefore": true,
+        "sourceRecomposes": true,
+        "sameBeforePixelsAsReviewed475": true,
+        "sameAfterPixelsAsReviewed475": true,
+        "sameAllReturnedFramesAsReviewed475": true,
+        "samePaletteAsReviewed475": true,
+        "vacancyWitness": true,
+        "detailHash": true,
+        "executedHash": true,
+        "acquiredHash": true
+      },
+      "changedChannelsFrom475": [
+        "reason"
+      ],
+      "oldLegacyIdentical": true,
+      "checkReason": "selection_pending_directional_evidence",
+      "acquiredReturns": []
+    },
+    {
+      "sequence": 44,
+      "level": 3,
+      "checks": {
+        "beforeFromPreviousPose": true,
+        "fromMatchesBefore": true,
+        "toMatchesRoute": true,
+        "vacatedFullMask": true,
+        "remainingPlanCount": true,
+        "targetTerminalFullMask": true,
+        "capturedBefore": true,
+        "sourceRecomposes": true,
+        "sameBeforePixelsAsReviewed475": true,
+        "sameAfterPixelsAsReviewed475": true,
+        "sameAllReturnedFramesAsReviewed475": true,
+        "samePaletteAsReviewed475": true,
+        "vacancyWitness": true,
+        "detailHash": true,
+        "executedHash": true,
+        "acquiredHash": true
+      },
+      "changedChannelsFrom475": [
+        "reason"
+      ],
+      "oldLegacyIdentical": true,
+      "checkReason": "compatible_full_mask_return",
+      "acquiredReturns": [
+        {
+          "action": 44,
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:44:frame:caca1c494e7086a8",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:45:frame:b6f1cdca33b0479d",
+          "effect": "The full piece outline reached the projected position."
+        }
+      ]
+    },
+    {
+      "sequence": 45,
+      "level": 3,
+      "checks": {
+        "beforeFromPreviousPose": true,
+        "fromMatchesBefore": true,
+        "toMatchesRoute": true,
+        "vacatedFullMask": true,
+        "remainingPlanCount": true,
+        "targetTerminalFullMask": true,
+        "capturedBefore": true,
+        "sourceRecomposes": true,
+        "sameBeforePixelsAsReviewed475": true,
+        "sameAfterPixelsAsReviewed475": true,
+        "sameAllReturnedFramesAsReviewed475": true,
+        "samePaletteAsReviewed475": true,
+        "detailHash": true,
+        "executedHash": true,
+        "acquiredHash": true
+      },
+      "changedChannelsFrom475": [
+        "reason"
+      ],
+      "oldLegacyIdentical": true,
+      "checkReason": "selection_pending_directional_evidence",
+      "acquiredReturns": []
+    },
+    {
+      "sequence": 46,
+      "level": 3,
+      "checks": {
+        "beforeFromPreviousPose": true,
+        "fromMatchesBefore": true,
+        "toMatchesRoute": true,
+        "vacatedFullMask": true,
+        "remainingPlanCount": true,
+        "targetTerminalFullMask": true,
+        "capturedBefore": true,
+        "sourceRecomposes": true,
+        "sameBeforePixelsAsReviewed475": true,
+        "sameAfterPixelsAsReviewed475": true,
+        "sameAllReturnedFramesAsReviewed475": true,
+        "samePaletteAsReviewed475": true,
+        "detailHash": true,
+        "executedHash": true,
+        "acquiredHash": true
+      },
+      "changedChannelsFrom475": [
+        "reason"
+      ],
+      "oldLegacyIdentical": true,
+      "checkReason": "compatible_full_mask_return",
+      "acquiredReturns": []
+    },
+    {
+      "sequence": 47,
+      "level": 3,
+      "checks": {
+        "beforeFromPreviousPose": true,
+        "fromMatchesBefore": true,
+        "toMatchesRoute": true,
+        "vacatedFullMask": true,
+        "remainingPlanCount": true,
+        "targetTerminalFullMask": true,
+        "capturedBefore": true,
+        "sourceRecomposes": true,
+        "sameBeforePixelsAsReviewed475": true,
+        "sameAfterPixelsAsReviewed475": true,
+        "sameAllReturnedFramesAsReviewed475": true,
+        "samePaletteAsReviewed475": true,
+        "detailHash": true,
+        "executedHash": true,
+        "acquiredHash": true
+      },
+      "changedChannelsFrom475": [
+        "reason"
+      ],
+      "oldLegacyIdentical": true,
+      "checkReason": "official_boundary",
+      "acquiredReturns": [
+        {
+          "action": 47,
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:47:frame:3b661072c686d339",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:48:frame:26a67c2cdd0ca3d6",
+          "effect": "The moving piece’s full outline appears in the marked opening. The other pieces are visible at their previous positions.",
+          "completion": {
+            "frameIndex": 3,
+            "bounds": [
+              16,
+              3,
+              47,
+              50
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "sequence": 48,
+      "level": 4,
+      "checks": {
+        "beforeFromPreviousPose": true,
+        "fromMatchesBefore": true,
+        "toMatchesRoute": true,
+        "vacatedFullMask": true,
+        "remainingPlanCount": true,
+        "targetTerminalFullMask": true,
+        "capturedBefore": true,
+        "sourceRecomposes": true,
+        "sameBeforePixelsAsReviewed475": true,
+        "sameAfterPixelsAsReviewed475": true,
+        "sameAllReturnedFramesAsReviewed475": true,
+        "samePaletteAsReviewed475": true,
+        "vacancyWitness": true,
+        "detailHash": true,
+        "executedHash": true,
+        "acquiredHash": true
+      },
+      "changedChannelsFrom475": [
+        "reason"
+      ],
+      "oldLegacyIdentical": true,
+      "checkReason": "selection_pending_directional_evidence",
+      "acquiredReturns": []
+    },
+    {
+      "sequence": 49,
+      "level": 4,
+      "checks": {
+        "beforeFromPreviousPose": true,
+        "fromMatchesBefore": true,
+        "toMatchesRoute": true,
+        "vacatedFullMask": true,
+        "remainingPlanCount": true,
+        "targetTerminalFullMask": true,
+        "capturedBefore": true,
+        "sourceRecomposes": true,
+        "sameBeforePixelsAsReviewed475": true,
+        "sameAfterPixelsAsReviewed475": true,
+        "sameAllReturnedFramesAsReviewed475": true,
+        "samePaletteAsReviewed475": true,
+        "vacancyWitness": true,
+        "detailHash": true,
+        "executedHash": true,
+        "acquiredHash": true
+      },
+      "changedChannelsFrom475": [
+        "reason"
+      ],
+      "oldLegacyIdentical": true,
+      "checkReason": "compatible_full_mask_return",
+      "acquiredReturns": []
+    },
+    {
+      "sequence": 50,
+      "level": 4,
+      "checks": {
+        "beforeFromPreviousPose": true,
+        "fromMatchesBefore": true,
+        "toMatchesRoute": true,
+        "vacatedFullMask": true,
+        "remainingPlanCount": true,
+        "targetTerminalFullMask": true,
+        "capturedBefore": true,
+        "sourceRecomposes": true,
+        "sameBeforePixelsAsReviewed475": true,
+        "sameAfterPixelsAsReviewed475": true,
+        "sameAllReturnedFramesAsReviewed475": true,
+        "samePaletteAsReviewed475": true,
+        "vacancyWitness": true,
+        "detailHash": true,
+        "executedHash": true,
+        "acquiredHash": true
+      },
+      "changedChannelsFrom475": [
+        "reason"
+      ],
+      "oldLegacyIdentical": true,
+      "checkReason": "compatible_full_mask_return",
+      "acquiredReturns": [
+        {
+          "action": 50,
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:50:frame:ee9d7fe77d83a1b0",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:51:frame:f85d4b9b74fd32f8",
+          "effect": "The full piece outline reached the projected position."
+        }
+      ]
+    },
+    {
+      "sequence": 51,
+      "level": 4,
+      "checks": {
+        "beforeFromPreviousPose": true,
+        "fromMatchesBefore": true,
+        "toMatchesRoute": true,
+        "vacatedFullMask": true,
+        "remainingPlanCount": true,
+        "targetTerminalFullMask": true,
+        "capturedBefore": true,
+        "sourceRecomposes": true,
+        "sameBeforePixelsAsReviewed475": true,
+        "sameAfterPixelsAsReviewed475": true,
+        "sameAllReturnedFramesAsReviewed475": true,
+        "samePaletteAsReviewed475": true,
+        "vacancyWitness": true,
+        "detailHash": true,
+        "executedHash": true,
+        "acquiredHash": true
+      },
+      "changedChannelsFrom475": [
+        "reason"
+      ],
+      "oldLegacyIdentical": true,
+      "checkReason": "selection_pending_directional_evidence",
+      "acquiredReturns": []
+    },
+    {
+      "sequence": 52,
+      "level": 4,
+      "checks": {
+        "beforeFromPreviousPose": true,
+        "fromMatchesBefore": true,
+        "toMatchesRoute": true,
+        "vacatedFullMask": true,
+        "remainingPlanCount": true,
+        "targetTerminalFullMask": true,
+        "capturedBefore": true,
+        "sourceRecomposes": true,
+        "sameBeforePixelsAsReviewed475": true,
+        "sameAfterPixelsAsReviewed475": true,
+        "sameAllReturnedFramesAsReviewed475": true,
+        "samePaletteAsReviewed475": true,
+        "vacancyWitness": true,
+        "detailHash": true,
+        "executedHash": true,
+        "acquiredHash": true
+      },
+      "changedChannelsFrom475": [
+        "reason"
+      ],
+      "oldLegacyIdentical": true,
+      "checkReason": "compatible_full_mask_return",
+      "acquiredReturns": [
+        {
+          "action": 52,
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:52:frame:8bbdda8d0be73950",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:53:frame:e9131b62896ff098",
+          "effect": "The full piece outline reached the projected position."
+        }
+      ]
+    },
+    {
+      "sequence": 53,
+      "level": 4,
+      "checks": {
+        "beforeFromPreviousPose": true,
+        "fromMatchesBefore": true,
+        "toMatchesRoute": true,
+        "vacatedFullMask": true,
+        "remainingPlanCount": true,
+        "targetTerminalFullMask": true,
+        "capturedBefore": true,
+        "sourceRecomposes": true,
+        "sameBeforePixelsAsReviewed475": true,
+        "sameAfterPixelsAsReviewed475": true,
+        "sameAllReturnedFramesAsReviewed475": true,
+        "samePaletteAsReviewed475": true,
+        "vacancyWitness": true,
+        "detailHash": true,
+        "executedHash": true,
+        "acquiredHash": true
+      },
+      "changedChannelsFrom475": [
+        "reason"
+      ],
+      "oldLegacyIdentical": true,
+      "checkReason": "selection_pending_directional_evidence",
+      "acquiredReturns": []
+    },
+    {
+      "sequence": 54,
+      "level": 4,
+      "checks": {
+        "beforeFromPreviousPose": true,
+        "fromMatchesBefore": true,
+        "toMatchesRoute": true,
+        "vacatedFullMask": true,
+        "remainingPlanCount": true,
+        "targetTerminalFullMask": true,
+        "capturedBefore": true,
+        "sourceRecomposes": true,
+        "sameBeforePixelsAsReviewed475": true,
+        "sameAfterPixelsAsReviewed475": true,
+        "sameAllReturnedFramesAsReviewed475": true,
+        "samePaletteAsReviewed475": true,
+        "vacancyWitness": true,
+        "detailHash": true,
+        "executedHash": true,
+        "acquiredHash": true
+      },
+      "changedChannelsFrom475": [
+        "reason"
+      ],
+      "oldLegacyIdentical": true,
+      "checkReason": "compatible_full_mask_return",
+      "acquiredReturns": [
+        {
+          "action": 54,
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:54:frame:88cd3a4472106a37",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:55:frame:ec6a1f77ef1900ed",
+          "effect": "The full piece outline reached the projected position."
+        }
+      ]
+    },
+    {
+      "sequence": 55,
+      "level": 4,
+      "checks": {
+        "beforeFromPreviousPose": true,
+        "fromMatchesBefore": true,
+        "toMatchesRoute": true,
+        "vacatedFullMask": true,
+        "remainingPlanCount": true,
+        "targetTerminalFullMask": true,
+        "capturedBefore": true,
+        "sourceRecomposes": true,
+        "sameBeforePixelsAsReviewed475": true,
+        "sameAfterPixelsAsReviewed475": true,
+        "sameAllReturnedFramesAsReviewed475": true,
+        "samePaletteAsReviewed475": true,
+        "vacancyWitness": true,
+        "detailHash": true,
+        "executedHash": true,
+        "acquiredHash": true
+      },
+      "changedChannelsFrom475": [
+        "reason"
+      ],
+      "oldLegacyIdentical": true,
+      "checkReason": "selection_pending_directional_evidence",
+      "acquiredReturns": []
+    },
+    {
+      "sequence": 56,
+      "level": 4,
+      "checks": {
+        "beforeFromPreviousPose": true,
+        "fromMatchesBefore": true,
+        "toMatchesRoute": true,
+        "vacatedFullMask": true,
+        "remainingPlanCount": true,
+        "targetTerminalFullMask": true,
+        "capturedBefore": true,
+        "sourceRecomposes": true,
+        "sameBeforePixelsAsReviewed475": true,
+        "sameAfterPixelsAsReviewed475": true,
+        "sameAllReturnedFramesAsReviewed475": true,
+        "samePaletteAsReviewed475": true,
+        "vacancyWitness": true,
+        "detailHash": true,
+        "executedHash": true,
+        "acquiredHash": true
+      },
+      "changedChannelsFrom475": [
+        "reason"
+      ],
+      "oldLegacyIdentical": true,
+      "checkReason": "compatible_full_mask_return",
+      "acquiredReturns": []
+    },
+    {
+      "sequence": 57,
+      "level": 4,
+      "checks": {
+        "beforeFromPreviousPose": true,
+        "fromMatchesBefore": true,
+        "toMatchesRoute": true,
+        "vacatedFullMask": true,
+        "remainingPlanCount": true,
+        "targetTerminalFullMask": true,
+        "capturedBefore": true,
+        "sourceRecomposes": true,
+        "sameBeforePixelsAsReviewed475": true,
+        "sameAfterPixelsAsReviewed475": true,
+        "sameAllReturnedFramesAsReviewed475": true,
+        "samePaletteAsReviewed475": true,
+        "vacancyWitness": true,
+        "detailHash": true,
+        "executedHash": true,
+        "acquiredHash": true
+      },
+      "changedChannelsFrom475": [
+        "reason"
+      ],
+      "oldLegacyIdentical": true,
+      "checkReason": "compatible_full_mask_return",
+      "acquiredReturns": [
+        {
+          "action": 57,
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:57:frame:58a952b6c97d9f92",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:58:frame:8bea607a5673a5e3",
+          "effect": "The full piece outline reached the projected position."
+        }
+      ]
+    },
+    {
+      "sequence": 58,
+      "level": 4,
+      "checks": {
+        "beforeFromPreviousPose": true,
+        "fromMatchesBefore": true,
+        "toMatchesRoute": true,
+        "vacatedFullMask": true,
+        "remainingPlanCount": true,
+        "targetTerminalFullMask": true,
+        "capturedBefore": true,
+        "sourceRecomposes": true,
+        "sameBeforePixelsAsReviewed475": true,
+        "sameAfterPixelsAsReviewed475": true,
+        "sameAllReturnedFramesAsReviewed475": true,
+        "samePaletteAsReviewed475": true,
+        "vacancyWitness": true,
+        "detailHash": true,
+        "executedHash": true,
+        "acquiredHash": true
+      },
+      "changedChannelsFrom475": [
+        "reason"
+      ],
+      "oldLegacyIdentical": true,
+      "checkReason": "selection_pending_directional_evidence",
+      "acquiredReturns": []
+    },
+    {
+      "sequence": 59,
+      "level": 4,
+      "checks": {
+        "beforeFromPreviousPose": true,
+        "fromMatchesBefore": true,
+        "toMatchesRoute": true,
+        "vacatedFullMask": true,
+        "remainingPlanCount": true,
+        "targetTerminalFullMask": true,
+        "capturedBefore": true,
+        "sourceRecomposes": true,
+        "sameBeforePixelsAsReviewed475": true,
+        "sameAfterPixelsAsReviewed475": true,
+        "sameAllReturnedFramesAsReviewed475": true,
+        "samePaletteAsReviewed475": true,
+        "vacancyWitness": true,
+        "detailHash": true,
+        "executedHash": true,
+        "acquiredHash": true
+      },
+      "changedChannelsFrom475": [
+        "reason"
+      ],
+      "oldLegacyIdentical": true,
+      "checkReason": "compatible_full_mask_return",
+      "acquiredReturns": [
+        {
+          "action": 59,
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:59:frame:51dde00f927757cd",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:60:frame:c8001608d8792dc8",
+          "effect": "The full piece outline reached the projected position."
+        }
+      ]
+    },
+    {
+      "sequence": 60,
+      "level": 4,
+      "checks": {
+        "beforeFromPreviousPose": true,
+        "fromMatchesBefore": true,
+        "toMatchesRoute": true,
+        "vacatedFullMask": true,
+        "remainingPlanCount": true,
+        "targetTerminalFullMask": true,
+        "capturedBefore": true,
+        "sourceRecomposes": true,
+        "sameBeforePixelsAsReviewed475": true,
+        "sameAfterPixelsAsReviewed475": true,
+        "sameAllReturnedFramesAsReviewed475": true,
+        "samePaletteAsReviewed475": true,
+        "detailHash": true,
+        "executedHash": true,
+        "acquiredHash": true
+      },
+      "changedChannelsFrom475": [
+        "reason"
+      ],
+      "oldLegacyIdentical": true,
+      "checkReason": "selection_pending_directional_evidence",
+      "acquiredReturns": []
+    },
+    {
+      "sequence": 61,
+      "level": 4,
+      "checks": {
+        "beforeFromPreviousPose": true,
+        "fromMatchesBefore": true,
+        "toMatchesRoute": true,
+        "vacatedFullMask": true,
+        "remainingPlanCount": true,
+        "targetTerminalFullMask": true,
+        "capturedBefore": true,
+        "sourceRecomposes": true,
+        "sameBeforePixelsAsReviewed475": true,
+        "sameAfterPixelsAsReviewed475": true,
+        "sameAllReturnedFramesAsReviewed475": true,
+        "samePaletteAsReviewed475": true,
+        "detailHash": true,
+        "executedHash": true,
+        "acquiredHash": true
+      },
+      "changedChannelsFrom475": [
+        "reason"
+      ],
+      "oldLegacyIdentical": true,
+      "checkReason": "compatible_full_mask_return",
+      "acquiredReturns": []
+    },
+    {
+      "sequence": 62,
+      "level": 4,
+      "checks": {
+        "beforeFromPreviousPose": true,
+        "fromMatchesBefore": true,
+        "toMatchesRoute": true,
+        "vacatedFullMask": true,
+        "remainingPlanCount": true,
+        "targetTerminalFullMask": true,
+        "capturedBefore": true,
+        "sourceRecomposes": true,
+        "sameBeforePixelsAsReviewed475": true,
+        "sameAfterPixelsAsReviewed475": true,
+        "sameAllReturnedFramesAsReviewed475": true,
+        "samePaletteAsReviewed475": true,
+        "detailHash": true,
+        "executedHash": true,
+        "acquiredHash": true
+      },
+      "changedChannelsFrom475": [
+        "reason"
+      ],
+      "oldLegacyIdentical": true,
+      "checkReason": "observed_partial_insertion",
+      "acquiredReturns": []
+    },
+    {
+      "sequence": 63,
+      "level": 4,
+      "checks": {
+        "beforeFromPreviousPose": true,
+        "fromMatchesBefore": true,
+        "toMatchesRoute": true,
+        "vacatedFullMask": true,
+        "remainingPlanCount": true,
+        "targetTerminalFullMask": true,
+        "capturedBefore": true,
+        "sourceRecomposes": true,
+        "sameBeforePixelsAsReviewed475": true,
+        "sameAfterPixelsAsReviewed475": true,
+        "sameAllReturnedFramesAsReviewed475": true,
+        "samePaletteAsReviewed475": true,
+        "detailHash": true,
+        "executedHash": true,
+        "acquiredHash": true
+      },
+      "changedChannelsFrom475": [
+        "reason"
+      ],
+      "oldLegacyIdentical": true,
+      "checkReason": "official_boundary",
+      "acquiredReturns": [
+        {
+          "action": 63,
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:63:frame:b373553e696ee636",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:64:frame:1161fc7b309d83fd",
+          "effect": "The winning animation shows the whole piece at the matching opening, with the other pieces in their predicted positions.",
+          "completion": {
+            "frameIndex": 3,
+            "bounds": [
+              24,
+              35,
+              39,
+              58
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "sequence": 64,
+      "level": 5,
+      "checks": {
+        "beforeFromPreviousPose": true,
+        "fromMatchesBefore": true,
+        "toMatchesRoute": true,
+        "vacatedFullMask": true,
+        "remainingPlanCount": true,
+        "targetTerminalFullMask": true,
+        "capturedBefore": true,
+        "sourceRecomposes": true,
+        "sameBeforePixelsAsReviewed475": true,
+        "sameAfterPixelsAsReviewed475": true,
+        "sameAllReturnedFramesAsReviewed475": true,
+        "samePaletteAsReviewed475": true,
+        "vacancyWitness": true,
+        "detailHash": true,
+        "executedHash": true,
+        "acquiredHash": true
+      },
+      "changedChannelsFrom475": [
+        "reason"
+      ],
+      "oldLegacyIdentical": true,
+      "checkReason": "selection_pending_directional_evidence",
+      "acquiredReturns": []
+    },
+    {
+      "sequence": 65,
+      "level": 5,
+      "checks": {
+        "beforeFromPreviousPose": true,
+        "fromMatchesBefore": true,
+        "toMatchesRoute": true,
+        "vacatedFullMask": true,
+        "remainingPlanCount": true,
+        "targetTerminalFullMask": true,
+        "capturedBefore": true,
+        "sourceRecomposes": true,
+        "sameBeforePixelsAsReviewed475": true,
+        "sameAfterPixelsAsReviewed475": true,
+        "sameAllReturnedFramesAsReviewed475": true,
+        "samePaletteAsReviewed475": true,
+        "vacancyWitness": true,
+        "detailHash": true,
+        "executedHash": true,
+        "acquiredHash": true
+      },
+      "changedChannelsFrom475": [
+        "reason"
+      ],
+      "oldLegacyIdentical": true,
+      "checkReason": "compatible_full_mask_return",
+      "acquiredReturns": [
+        {
+          "action": 65,
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:65:frame:67172639bc2aedf8",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:66:frame:414638fc097cb1df",
+          "effect": "The full piece outline reached the projected position."
+        }
+      ]
+    },
+    {
+      "sequence": 66,
+      "level": 5,
+      "checks": {
+        "beforeFromPreviousPose": true,
+        "fromMatchesBefore": true,
+        "toMatchesRoute": true,
+        "vacatedFullMask": true,
+        "remainingPlanCount": true,
+        "targetTerminalFullMask": true,
+        "capturedBefore": true,
+        "sourceRecomposes": true,
+        "sameBeforePixelsAsReviewed475": true,
+        "sameAfterPixelsAsReviewed475": true,
+        "sameAllReturnedFramesAsReviewed475": true,
+        "samePaletteAsReviewed475": true,
+        "vacancyWitness": true,
+        "detailHash": true,
+        "executedHash": true,
+        "acquiredHash": true
+      },
+      "changedChannelsFrom475": [
+        "reason"
+      ],
+      "oldLegacyIdentical": true,
+      "checkReason": "selection_pending_directional_evidence",
+      "acquiredReturns": []
+    },
+    {
+      "sequence": 67,
+      "level": 5,
+      "checks": {
+        "beforeFromPreviousPose": true,
+        "fromMatchesBefore": true,
+        "toMatchesRoute": true,
+        "vacatedFullMask": true,
+        "remainingPlanCount": true,
+        "targetTerminalFullMask": true,
+        "capturedBefore": true,
+        "sourceRecomposes": true,
+        "sameBeforePixelsAsReviewed475": true,
+        "sameAfterPixelsAsReviewed475": true,
+        "sameAllReturnedFramesAsReviewed475": true,
+        "samePaletteAsReviewed475": true,
+        "vacancyWitness": true,
+        "detailHash": true,
+        "executedHash": true,
+        "acquiredHash": true
+      },
+      "changedChannelsFrom475": [
+        "reason"
+      ],
+      "oldLegacyIdentical": true,
+      "checkReason": "compatible_full_mask_return",
+      "acquiredReturns": [
+        {
+          "action": 67,
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:67:frame:2c68e038e0fdea84",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:68:frame:15fe33411fcc90a0",
+          "effect": "The full piece outline reached the projected position."
+        }
+      ]
+    },
+    {
+      "sequence": 68,
+      "level": 5,
+      "checks": {
+        "beforeFromPreviousPose": true,
+        "fromMatchesBefore": true,
+        "toMatchesRoute": true,
+        "vacatedFullMask": true,
+        "remainingPlanCount": true,
+        "targetTerminalFullMask": true,
+        "capturedBefore": true,
+        "sourceRecomposes": true,
+        "sameBeforePixelsAsReviewed475": true,
+        "sameAfterPixelsAsReviewed475": true,
+        "sameAllReturnedFramesAsReviewed475": true,
+        "samePaletteAsReviewed475": true,
+        "vacancyWitness": true,
+        "detailHash": true,
+        "executedHash": true,
+        "acquiredHash": true
+      },
+      "changedChannelsFrom475": [
+        "reason"
+      ],
+      "oldLegacyIdentical": true,
+      "checkReason": "selection_pending_directional_evidence",
+      "acquiredReturns": []
+    },
+    {
+      "sequence": 69,
+      "level": 5,
+      "checks": {
+        "beforeFromPreviousPose": true,
+        "fromMatchesBefore": true,
+        "toMatchesRoute": true,
+        "vacatedFullMask": true,
+        "remainingPlanCount": true,
+        "targetTerminalFullMask": true,
+        "capturedBefore": true,
+        "sourceRecomposes": true,
+        "sameBeforePixelsAsReviewed475": true,
+        "sameAfterPixelsAsReviewed475": true,
+        "sameAllReturnedFramesAsReviewed475": true,
+        "samePaletteAsReviewed475": true,
+        "vacancyWitness": true,
+        "detailHash": true,
+        "executedHash": true,
+        "acquiredHash": true
+      },
+      "changedChannelsFrom475": [
+        "reason"
+      ],
+      "oldLegacyIdentical": true,
+      "checkReason": "compatible_full_mask_return",
+      "acquiredReturns": [
+        {
+          "action": 69,
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:69:frame:315cba20f4b28801",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:70:frame:e4544b92cefbcd1b",
+          "effect": "The full piece outline reached the projected position."
+        }
+      ]
+    },
+    {
+      "sequence": 70,
+      "level": 5,
+      "checks": {
+        "beforeFromPreviousPose": true,
+        "fromMatchesBefore": true,
+        "toMatchesRoute": true,
+        "vacatedFullMask": true,
+        "remainingPlanCount": true,
+        "targetTerminalFullMask": true,
+        "capturedBefore": true,
+        "sourceRecomposes": true,
+        "sameBeforePixelsAsReviewed475": true,
+        "sameAfterPixelsAsReviewed475": true,
+        "sameAllReturnedFramesAsReviewed475": true,
+        "samePaletteAsReviewed475": true,
+        "vacancyWitness": true,
+        "detailHash": true,
+        "executedHash": true,
+        "acquiredHash": true
+      },
+      "changedChannelsFrom475": [
+        "reason"
+      ],
+      "oldLegacyIdentical": true,
+      "checkReason": "selection_pending_directional_evidence",
+      "acquiredReturns": []
+    },
+    {
+      "sequence": 71,
+      "level": 5,
+      "checks": {
+        "beforeFromPreviousPose": true,
+        "fromMatchesBefore": true,
+        "toMatchesRoute": true,
+        "vacatedFullMask": true,
+        "remainingPlanCount": true,
+        "targetTerminalFullMask": true,
+        "capturedBefore": true,
+        "sourceRecomposes": true,
+        "sameBeforePixelsAsReviewed475": true,
+        "sameAfterPixelsAsReviewed475": true,
+        "sameAllReturnedFramesAsReviewed475": true,
+        "samePaletteAsReviewed475": true,
+        "vacancyWitness": true,
+        "detailHash": true,
+        "executedHash": true,
+        "acquiredHash": true
+      },
+      "changedChannelsFrom475": [
+        "reason"
+      ],
+      "oldLegacyIdentical": true,
+      "checkReason": "compatible_full_mask_return",
+      "acquiredReturns": [
+        {
+          "action": 71,
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:71:frame:6e0b56b3f16a29c7",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:72:frame:05e4a12ea6fc7d9d",
+          "effect": "The full piece outline reached the projected position."
+        }
+      ]
+    },
+    {
+      "sequence": 72,
+      "level": 5,
+      "checks": {
+        "beforeFromPreviousPose": true,
+        "fromMatchesBefore": true,
+        "toMatchesRoute": true,
+        "vacatedFullMask": true,
+        "remainingPlanCount": true,
+        "targetTerminalFullMask": true,
+        "capturedBefore": true,
+        "sourceRecomposes": true,
+        "sameBeforePixelsAsReviewed475": true,
+        "sameAfterPixelsAsReviewed475": true,
+        "sameAllReturnedFramesAsReviewed475": true,
+        "samePaletteAsReviewed475": true,
+        "vacancyWitness": true,
+        "detailHash": true,
+        "executedHash": true,
+        "acquiredHash": true
+      },
+      "changedChannelsFrom475": [
+        "reason"
+      ],
+      "oldLegacyIdentical": true,
+      "checkReason": "selection_pending_directional_evidence",
+      "acquiredReturns": []
+    },
+    {
+      "sequence": 73,
+      "level": 5,
+      "checks": {
+        "beforeFromPreviousPose": true,
+        "fromMatchesBefore": true,
+        "toMatchesRoute": true,
+        "vacatedFullMask": true,
+        "remainingPlanCount": true,
+        "targetTerminalFullMask": true,
+        "capturedBefore": true,
+        "sourceRecomposes": true,
+        "sameBeforePixelsAsReviewed475": true,
+        "sameAfterPixelsAsReviewed475": true,
+        "sameAllReturnedFramesAsReviewed475": true,
+        "samePaletteAsReviewed475": true,
+        "vacancyWitness": true,
+        "detailHash": true,
+        "executedHash": true,
+        "acquiredHash": true
+      },
+      "changedChannelsFrom475": [
+        "reason"
+      ],
+      "oldLegacyIdentical": true,
+      "checkReason": "compatible_full_mask_return",
+      "acquiredReturns": [
+        {
+          "action": 73,
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:73:frame:50ea8a8f40b7806f",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:74:frame:3f65bbbe18c83dc3",
+          "effect": "The full piece outline reached the projected position."
+        }
+      ]
+    },
+    {
+      "sequence": 74,
+      "level": 5,
+      "checks": {
+        "beforeFromPreviousPose": true,
+        "fromMatchesBefore": true,
+        "toMatchesRoute": true,
+        "vacatedFullMask": true,
+        "remainingPlanCount": true,
+        "targetTerminalFullMask": true,
+        "capturedBefore": true,
+        "sourceRecomposes": true,
+        "sameBeforePixelsAsReviewed475": true,
+        "sameAfterPixelsAsReviewed475": true,
+        "sameAllReturnedFramesAsReviewed475": true,
+        "samePaletteAsReviewed475": true,
+        "vacancyWitness": true,
+        "detailHash": true,
+        "executedHash": true,
+        "acquiredHash": true
+      },
+      "changedChannelsFrom475": [
+        "reason"
+      ],
+      "oldLegacyIdentical": true,
+      "checkReason": "selection_pending_directional_evidence",
+      "acquiredReturns": []
+    },
+    {
+      "sequence": 75,
+      "level": 5,
+      "checks": {
+        "beforeFromPreviousPose": true,
+        "fromMatchesBefore": true,
+        "toMatchesRoute": true,
+        "vacatedFullMask": true,
+        "remainingPlanCount": true,
+        "targetTerminalFullMask": true,
+        "capturedBefore": true,
+        "sourceRecomposes": true,
+        "sameBeforePixelsAsReviewed475": true,
+        "sameAfterPixelsAsReviewed475": true,
+        "sameAllReturnedFramesAsReviewed475": true,
+        "samePaletteAsReviewed475": true,
+        "vacancyWitness": true,
+        "detailHash": true,
+        "executedHash": true,
+        "acquiredHash": true
+      },
+      "changedChannelsFrom475": [
+        "reason"
+      ],
+      "oldLegacyIdentical": true,
+      "checkReason": "compatible_full_mask_return",
+      "acquiredReturns": []
+    },
+    {
+      "sequence": 76,
+      "level": 5,
+      "checks": {
+        "beforeFromPreviousPose": true,
+        "fromMatchesBefore": true,
+        "toMatchesRoute": true,
+        "vacatedFullMask": true,
+        "remainingPlanCount": true,
+        "targetTerminalFullMask": true,
+        "capturedBefore": true,
+        "sourceRecomposes": true,
+        "sameBeforePixelsAsReviewed475": true,
+        "sameAfterPixelsAsReviewed475": true,
+        "sameAllReturnedFramesAsReviewed475": true,
+        "samePaletteAsReviewed475": true,
+        "vacancyWitness": true,
+        "detailHash": true,
+        "executedHash": true,
+        "acquiredHash": true
+      },
+      "changedChannelsFrom475": [
+        "reason"
+      ],
+      "oldLegacyIdentical": true,
+      "checkReason": "compatible_full_mask_return",
+      "acquiredReturns": [
+        {
+          "action": 76,
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:76:frame:78986510b5142646",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:77:frame:ebc23abf28530da0",
+          "effect": "The full piece outline reached the projected position."
+        }
+      ]
+    },
+    {
+      "sequence": 77,
+      "level": 5,
+      "checks": {
+        "beforeFromPreviousPose": true,
+        "fromMatchesBefore": true,
+        "toMatchesRoute": true,
+        "vacatedFullMask": true,
+        "remainingPlanCount": true,
+        "targetTerminalFullMask": true,
+        "capturedBefore": true,
+        "sourceRecomposes": true,
+        "sameBeforePixelsAsReviewed475": true,
+        "sameAfterPixelsAsReviewed475": true,
+        "sameAllReturnedFramesAsReviewed475": true,
+        "samePaletteAsReviewed475": true,
+        "detailHash": true,
+        "executedHash": true,
+        "acquiredHash": true
+      },
+      "changedChannelsFrom475": [
+        "reason"
+      ],
+      "oldLegacyIdentical": true,
+      "checkReason": "selection_pending_directional_evidence",
+      "acquiredReturns": []
+    },
+    {
+      "sequence": 78,
+      "level": 5,
+      "checks": {
+        "beforeFromPreviousPose": true,
+        "fromMatchesBefore": true,
+        "toMatchesRoute": true,
+        "vacatedFullMask": true,
+        "remainingPlanCount": true,
+        "targetTerminalFullMask": true,
+        "capturedBefore": true,
+        "sourceRecomposes": true,
+        "sameBeforePixelsAsReviewed475": true,
+        "sameAfterPixelsAsReviewed475": true,
+        "sameAllReturnedFramesAsReviewed475": true,
+        "samePaletteAsReviewed475": true,
+        "detailHash": true,
+        "executedHash": true,
+        "acquiredHash": true
+      },
+      "changedChannelsFrom475": [
+        "reason"
+      ],
+      "oldLegacyIdentical": true,
+      "checkReason": "compatible_full_mask_return",
+      "acquiredReturns": []
+    },
+    {
+      "sequence": 79,
+      "level": 5,
+      "checks": {
+        "beforeFromPreviousPose": true,
+        "fromMatchesBefore": true,
+        "toMatchesRoute": true,
+        "vacatedFullMask": true,
+        "remainingPlanCount": true,
+        "targetTerminalFullMask": true,
+        "capturedBefore": true,
+        "sourceRecomposes": true,
+        "sameBeforePixelsAsReviewed475": true,
+        "sameAfterPixelsAsReviewed475": true,
+        "sameAllReturnedFramesAsReviewed475": true,
+        "samePaletteAsReviewed475": true,
+        "detailHash": true,
+        "executedHash": true,
+        "acquiredHash": true
+      },
+      "changedChannelsFrom475": [
+        "reason"
+      ],
+      "oldLegacyIdentical": true,
+      "checkReason": "compatible_full_mask_return",
+      "acquiredReturns": []
+    },
+    {
+      "sequence": 80,
+      "level": 5,
+      "checks": {
+        "beforeFromPreviousPose": true,
+        "fromMatchesBefore": true,
+        "toMatchesRoute": true,
+        "vacatedFullMask": true,
+        "remainingPlanCount": true,
+        "targetTerminalFullMask": true,
+        "capturedBefore": true,
+        "sourceRecomposes": true,
+        "sameBeforePixelsAsReviewed475": true,
+        "sameAfterPixelsAsReviewed475": true,
+        "sameAllReturnedFramesAsReviewed475": true,
+        "samePaletteAsReviewed475": true,
+        "detailHash": true,
+        "executedHash": true,
+        "acquiredHash": true
+      },
+      "changedChannelsFrom475": [
+        "reason"
+      ],
+      "oldLegacyIdentical": true,
+      "checkReason": "observed_partial_insertion",
+      "acquiredReturns": []
+    },
+    {
+      "sequence": 81,
+      "level": 5,
+      "checks": {
+        "beforeFromPreviousPose": true,
+        "fromMatchesBefore": true,
+        "toMatchesRoute": true,
+        "vacatedFullMask": true,
+        "remainingPlanCount": true,
+        "targetTerminalFullMask": true,
+        "capturedBefore": true,
+        "sourceRecomposes": true,
+        "sameBeforePixelsAsReviewed475": true,
+        "sameAfterPixelsAsReviewed475": true,
+        "sameAllReturnedFramesAsReviewed475": true,
+        "samePaletteAsReviewed475": true,
+        "detailHash": true,
+        "executedHash": true,
+        "acquiredHash": true
+      },
+      "changedChannelsFrom475": [
+        "reason"
+      ],
+      "oldLegacyIdentical": true,
+      "checkReason": "official_boundary",
+      "acquiredReturns": [
+        {
+          "action": 81,
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:81:frame:a0c41a9077f34a13",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:82:frame:400ffdf41789f7ad",
+          "effect": "The winning animation shows the whole piece at the matching opening, with the other pieces in their predicted positions.",
+          "completion": {
+            "frameIndex": 3,
+            "bounds": [
+              24,
+              35,
+              39,
+              58
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "sequence": 82,
+      "level": 6,
+      "checks": {
+        "beforeFromPreviousPose": true,
+        "fromMatchesBefore": true,
+        "toMatchesRoute": true,
+        "vacatedFullMask": true,
+        "remainingPlanCount": true,
+        "targetTerminalFullMask": true,
+        "capturedBefore": true,
+        "sourceRecomposes": true,
+        "sameBeforePixelsAsReviewed475": true,
+        "sameAfterPixelsAsReviewed475": true,
+        "sameAllReturnedFramesAsReviewed475": true,
+        "samePaletteAsReviewed475": true,
+        "vacancyWitness": true,
+        "detailHash": true,
+        "executedHash": true,
+        "acquiredHash": true
+      },
+      "changedChannelsFrom475": [
+        "reason"
+      ],
+      "oldLegacyIdentical": true,
+      "checkReason": "selection_pending_directional_evidence",
+      "acquiredReturns": []
+    },
+    {
+      "sequence": 83,
+      "level": 6,
+      "checks": {
+        "beforeFromPreviousPose": true,
+        "fromMatchesBefore": true,
+        "toMatchesRoute": true,
+        "vacatedFullMask": true,
+        "remainingPlanCount": true,
+        "targetTerminalFullMask": true,
+        "capturedBefore": true,
+        "sourceRecomposes": true,
+        "sameBeforePixelsAsReviewed475": true,
+        "sameAfterPixelsAsReviewed475": true,
+        "sameAllReturnedFramesAsReviewed475": true,
+        "samePaletteAsReviewed475": true,
+        "vacancyWitness": true,
+        "detailHash": true,
+        "executedHash": true,
+        "acquiredHash": true
+      },
+      "changedChannelsFrom475": [
+        "reason"
+      ],
+      "oldLegacyIdentical": true,
+      "checkReason": "compatible_full_mask_return",
+      "acquiredReturns": [
+        {
+          "action": 83,
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:83:frame:cdc5379e14ecdcc4",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:84:frame:a02f8948e4aeb0f1",
+          "effect": "The full piece outline reached the projected position."
+        }
+      ]
+    },
+    {
+      "sequence": 84,
+      "level": 6,
+      "checks": {
+        "beforeFromPreviousPose": true,
+        "fromMatchesBefore": true,
+        "toMatchesRoute": true,
+        "vacatedFullMask": true,
+        "remainingPlanCount": true,
+        "targetTerminalFullMask": true,
+        "capturedBefore": true,
+        "sourceRecomposes": true,
+        "sameBeforePixelsAsReviewed475": true,
+        "sameAfterPixelsAsReviewed475": true,
+        "sameAllReturnedFramesAsReviewed475": true,
+        "samePaletteAsReviewed475": true,
+        "vacancyWitness": true,
+        "detailHash": true,
+        "executedHash": true,
+        "acquiredHash": true
+      },
+      "changedChannelsFrom475": [
+        "reason"
+      ],
+      "oldLegacyIdentical": true,
+      "checkReason": "selection_pending_directional_evidence",
+      "acquiredReturns": []
+    },
+    {
+      "sequence": 85,
+      "level": 6,
+      "checks": {
+        "beforeFromPreviousPose": true,
+        "fromMatchesBefore": true,
+        "toMatchesRoute": true,
+        "vacatedFullMask": true,
+        "remainingPlanCount": true,
+        "targetTerminalFullMask": true,
+        "capturedBefore": true,
+        "sourceRecomposes": true,
+        "sameBeforePixelsAsReviewed475": true,
+        "sameAfterPixelsAsReviewed475": true,
+        "sameAllReturnedFramesAsReviewed475": true,
+        "samePaletteAsReviewed475": true,
+        "vacancyWitness": true,
+        "detailHash": true,
+        "executedHash": true,
+        "acquiredHash": true
+      },
+      "changedChannelsFrom475": [
+        "reason"
+      ],
+      "oldLegacyIdentical": true,
+      "checkReason": "compatible_full_mask_return",
+      "acquiredReturns": [
+        {
+          "action": 85,
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:85:frame:6a9e51c9cfbe4519",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:86:frame:040a1942278e3f3a",
+          "effect": "The full piece outline reached the projected position."
+        }
+      ]
+    },
+    {
+      "sequence": 86,
+      "level": 6,
+      "checks": {
+        "beforeFromPreviousPose": true,
+        "fromMatchesBefore": true,
+        "toMatchesRoute": true,
+        "vacatedFullMask": true,
+        "remainingPlanCount": true,
+        "targetTerminalFullMask": true,
+        "capturedBefore": true,
+        "sourceRecomposes": true,
+        "sameBeforePixelsAsReviewed475": true,
+        "sameAfterPixelsAsReviewed475": true,
+        "sameAllReturnedFramesAsReviewed475": true,
+        "samePaletteAsReviewed475": true,
+        "vacancyWitness": true,
+        "detailHash": true,
+        "executedHash": true,
+        "acquiredHash": true
+      },
+      "changedChannelsFrom475": [
+        "reason"
+      ],
+      "oldLegacyIdentical": true,
+      "checkReason": "selection_pending_directional_evidence",
+      "acquiredReturns": []
+    },
+    {
+      "sequence": 87,
+      "level": 6,
+      "checks": {
+        "beforeFromPreviousPose": true,
+        "fromMatchesBefore": true,
+        "toMatchesRoute": true,
+        "vacatedFullMask": true,
+        "remainingPlanCount": true,
+        "targetTerminalFullMask": true,
+        "capturedBefore": true,
+        "sourceRecomposes": true,
+        "sameBeforePixelsAsReviewed475": true,
+        "sameAfterPixelsAsReviewed475": true,
+        "sameAllReturnedFramesAsReviewed475": true,
+        "samePaletteAsReviewed475": true,
+        "vacancyWitness": true,
+        "detailHash": true,
+        "executedHash": true,
+        "acquiredHash": true
+      },
+      "changedChannelsFrom475": [
+        "reason"
+      ],
+      "oldLegacyIdentical": true,
+      "checkReason": "compatible_full_mask_return",
+      "acquiredReturns": [
+        {
+          "action": 87,
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:87:frame:461010904a3b5954",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:88:frame:130497472d3ff5fe",
+          "effect": "The full piece outline reached the projected position."
+        }
+      ]
+    },
+    {
+      "sequence": 88,
+      "level": 6,
+      "checks": {
+        "beforeFromPreviousPose": true,
+        "fromMatchesBefore": true,
+        "toMatchesRoute": true,
+        "vacatedFullMask": true,
+        "remainingPlanCount": true,
+        "targetTerminalFullMask": true,
+        "capturedBefore": true,
+        "sourceRecomposes": true,
+        "sameBeforePixelsAsReviewed475": true,
+        "sameAfterPixelsAsReviewed475": true,
+        "sameAllReturnedFramesAsReviewed475": true,
+        "samePaletteAsReviewed475": true,
+        "vacancyWitness": true,
+        "detailHash": true,
+        "executedHash": true,
+        "acquiredHash": true
+      },
+      "changedChannelsFrom475": [
+        "reason"
+      ],
+      "oldLegacyIdentical": true,
+      "checkReason": "selection_pending_directional_evidence",
+      "acquiredReturns": []
+    },
+    {
+      "sequence": 89,
+      "level": 6,
+      "checks": {
+        "beforeFromPreviousPose": true,
+        "fromMatchesBefore": true,
+        "toMatchesRoute": true,
+        "vacatedFullMask": true,
+        "remainingPlanCount": true,
+        "targetTerminalFullMask": true,
+        "capturedBefore": true,
+        "sourceRecomposes": true,
+        "sameBeforePixelsAsReviewed475": true,
+        "sameAfterPixelsAsReviewed475": true,
+        "sameAllReturnedFramesAsReviewed475": true,
+        "samePaletteAsReviewed475": true,
+        "vacancyWitness": true,
+        "detailHash": true,
+        "executedHash": true,
+        "acquiredHash": true
+      },
+      "changedChannelsFrom475": [
+        "reason"
+      ],
+      "oldLegacyIdentical": true,
+      "checkReason": "compatible_full_mask_return",
+      "acquiredReturns": []
+    },
+    {
+      "sequence": 90,
+      "level": 6,
+      "checks": {
+        "beforeFromPreviousPose": true,
+        "fromMatchesBefore": true,
+        "toMatchesRoute": true,
+        "vacatedFullMask": true,
+        "remainingPlanCount": true,
+        "targetTerminalFullMask": true,
+        "capturedBefore": true,
+        "sourceRecomposes": true,
+        "sameBeforePixelsAsReviewed475": true,
+        "sameAfterPixelsAsReviewed475": true,
+        "sameAllReturnedFramesAsReviewed475": true,
+        "samePaletteAsReviewed475": true,
+        "vacancyWitness": true,
+        "detailHash": true,
+        "executedHash": true,
+        "acquiredHash": true
+      },
+      "changedChannelsFrom475": [
+        "reason"
+      ],
+      "oldLegacyIdentical": true,
+      "checkReason": "compatible_full_mask_return",
+      "acquiredReturns": []
+    },
+    {
+      "sequence": 91,
+      "level": 6,
+      "checks": {
+        "beforeFromPreviousPose": true,
+        "fromMatchesBefore": true,
+        "toMatchesRoute": true,
+        "vacatedFullMask": true,
+        "remainingPlanCount": true,
+        "targetTerminalFullMask": true,
+        "capturedBefore": true,
+        "sourceRecomposes": true,
+        "sameBeforePixelsAsReviewed475": true,
+        "sameAfterPixelsAsReviewed475": true,
+        "sameAllReturnedFramesAsReviewed475": true,
+        "samePaletteAsReviewed475": true,
+        "vacancyWitness": true,
+        "detailHash": true,
+        "executedHash": true,
+        "acquiredHash": true
+      },
+      "changedChannelsFrom475": [
+        "reason"
+      ],
+      "oldLegacyIdentical": true,
+      "checkReason": "compatible_full_mask_return",
+      "acquiredReturns": [
+        {
+          "action": 91,
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:91:frame:5802a33b039d6f2b",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:92:frame:12a3ae83b77916a2",
+          "effect": "The full piece outline reached the projected position."
+        }
+      ]
+    },
+    {
+      "sequence": 92,
+      "level": 6,
+      "checks": {
+        "beforeFromPreviousPose": true,
+        "fromMatchesBefore": true,
+        "toMatchesRoute": true,
+        "vacatedFullMask": true,
+        "remainingPlanCount": true,
+        "targetTerminalFullMask": true,
+        "capturedBefore": true,
+        "sourceRecomposes": true,
+        "sameBeforePixelsAsReviewed475": true,
+        "sameAfterPixelsAsReviewed475": true,
+        "sameAllReturnedFramesAsReviewed475": true,
+        "samePaletteAsReviewed475": true,
+        "vacancyWitness": true,
+        "detailHash": true,
+        "executedHash": true,
+        "acquiredHash": true
+      },
+      "changedChannelsFrom475": [
+        "reason"
+      ],
+      "oldLegacyIdentical": true,
+      "checkReason": "selection_pending_directional_evidence",
+      "acquiredReturns": []
+    },
+    {
+      "sequence": 93,
+      "level": 6,
+      "checks": {
+        "beforeFromPreviousPose": true,
+        "fromMatchesBefore": true,
+        "toMatchesRoute": true,
+        "vacatedFullMask": true,
+        "remainingPlanCount": true,
+        "targetTerminalFullMask": true,
+        "capturedBefore": true,
+        "sourceRecomposes": true,
+        "sameBeforePixelsAsReviewed475": true,
+        "sameAfterPixelsAsReviewed475": true,
+        "sameAllReturnedFramesAsReviewed475": true,
+        "samePaletteAsReviewed475": true,
+        "vacancyWitness": true,
+        "detailHash": true,
+        "executedHash": true,
+        "acquiredHash": true
+      },
+      "changedChannelsFrom475": [
+        "reason"
+      ],
+      "oldLegacyIdentical": true,
+      "checkReason": "compatible_full_mask_return",
+      "acquiredReturns": []
+    },
+    {
+      "sequence": 94,
+      "level": 6,
+      "checks": {
+        "beforeFromPreviousPose": true,
+        "fromMatchesBefore": true,
+        "toMatchesRoute": true,
+        "vacatedFullMask": true,
+        "remainingPlanCount": true,
+        "targetTerminalFullMask": true,
+        "capturedBefore": true,
+        "sourceRecomposes": true,
+        "sameBeforePixelsAsReviewed475": true,
+        "sameAfterPixelsAsReviewed475": true,
+        "sameAllReturnedFramesAsReviewed475": true,
+        "samePaletteAsReviewed475": true,
+        "vacancyWitness": true,
+        "detailHash": true,
+        "executedHash": true,
+        "acquiredHash": true
+      },
+      "changedChannelsFrom475": [
+        "reason"
+      ],
+      "oldLegacyIdentical": true,
+      "checkReason": "compatible_full_mask_return",
+      "acquiredReturns": [
+        {
+          "action": 94,
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:94:frame:604899e88c8525e0",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:95:frame:5f43c26d25f64b02",
+          "effect": "The full piece outline reached the projected position."
+        }
+      ]
+    },
+    {
+      "sequence": 95,
+      "level": 6,
+      "checks": {
+        "beforeFromPreviousPose": true,
+        "fromMatchesBefore": true,
+        "toMatchesRoute": true,
+        "vacatedFullMask": true,
+        "remainingPlanCount": true,
+        "targetTerminalFullMask": true,
+        "capturedBefore": true,
+        "sourceRecomposes": true,
+        "sameBeforePixelsAsReviewed475": true,
+        "sameAfterPixelsAsReviewed475": true,
+        "sameAllReturnedFramesAsReviewed475": true,
+        "samePaletteAsReviewed475": true,
+        "vacancyWitness": true,
+        "detailHash": true,
+        "executedHash": true,
+        "acquiredHash": true
+      },
+      "changedChannelsFrom475": [
+        "reason"
+      ],
+      "oldLegacyIdentical": true,
+      "checkReason": "selection_pending_directional_evidence",
+      "acquiredReturns": []
+    },
+    {
+      "sequence": 96,
+      "level": 6,
+      "checks": {
+        "beforeFromPreviousPose": true,
+        "fromMatchesBefore": true,
+        "toMatchesRoute": true,
+        "vacatedFullMask": true,
+        "remainingPlanCount": true,
+        "targetTerminalFullMask": true,
+        "capturedBefore": true,
+        "sourceRecomposes": true,
+        "sameBeforePixelsAsReviewed475": true,
+        "sameAfterPixelsAsReviewed475": true,
+        "sameAllReturnedFramesAsReviewed475": true,
+        "samePaletteAsReviewed475": true,
+        "vacancyWitness": true,
+        "detailHash": true,
+        "executedHash": true,
+        "acquiredHash": true
+      },
+      "changedChannelsFrom475": [
+        "reason"
+      ],
+      "oldLegacyIdentical": true,
+      "checkReason": "compatible_full_mask_return",
+      "acquiredReturns": [
+        {
+          "action": 96,
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:96:frame:1909b5fa31774aa5",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:97:frame:2f501270c08d231e",
+          "effect": "The full piece outline reached the projected position."
+        }
+      ]
+    },
+    {
+      "sequence": 97,
+      "level": 6,
+      "checks": {
+        "beforeFromPreviousPose": true,
+        "fromMatchesBefore": true,
+        "toMatchesRoute": true,
+        "vacatedFullMask": true,
+        "remainingPlanCount": true,
+        "targetTerminalFullMask": true,
+        "capturedBefore": true,
+        "sourceRecomposes": true,
+        "sameBeforePixelsAsReviewed475": true,
+        "sameAfterPixelsAsReviewed475": true,
+        "sameAllReturnedFramesAsReviewed475": true,
+        "samePaletteAsReviewed475": true,
+        "detailHash": true,
+        "executedHash": true,
+        "acquiredHash": true
+      },
+      "changedChannelsFrom475": [
+        "reason"
+      ],
+      "oldLegacyIdentical": true,
+      "checkReason": "selection_pending_directional_evidence",
+      "acquiredReturns": []
+    },
+    {
+      "sequence": 98,
+      "level": 6,
+      "checks": {
+        "beforeFromPreviousPose": true,
+        "fromMatchesBefore": true,
+        "toMatchesRoute": true,
+        "vacatedFullMask": true,
+        "remainingPlanCount": true,
+        "targetTerminalFullMask": true,
+        "capturedBefore": true,
+        "sourceRecomposes": true,
+        "sameBeforePixelsAsReviewed475": true,
+        "sameAfterPixelsAsReviewed475": true,
+        "sameAllReturnedFramesAsReviewed475": true,
+        "samePaletteAsReviewed475": true,
+        "detailHash": true,
+        "executedHash": true,
+        "acquiredHash": true
+      },
+      "changedChannelsFrom475": [
+        "reason"
+      ],
+      "oldLegacyIdentical": true,
+      "checkReason": "compatible_full_mask_return",
+      "acquiredReturns": []
+    },
+    {
+      "sequence": 99,
+      "level": 6,
+      "checks": {
+        "beforeFromPreviousPose": true,
+        "fromMatchesBefore": true,
+        "toMatchesRoute": true,
+        "vacatedFullMask": true,
+        "remainingPlanCount": true,
+        "targetTerminalFullMask": true,
+        "capturedBefore": true,
+        "sourceRecomposes": true,
+        "sameBeforePixelsAsReviewed475": true,
+        "sameAfterPixelsAsReviewed475": true,
+        "sameAllReturnedFramesAsReviewed475": true,
+        "samePaletteAsReviewed475": true,
+        "detailHash": true,
+        "executedHash": true,
+        "acquiredHash": true
+      },
+      "changedChannelsFrom475": [
+        "reason"
+      ],
+      "oldLegacyIdentical": true,
+      "checkReason": "observed_partial_insertion",
+      "acquiredReturns": []
+    },
+    {
+      "sequence": 100,
+      "level": 6,
+      "checks": {
+        "beforeFromPreviousPose": true,
+        "fromMatchesBefore": true,
+        "toMatchesRoute": true,
+        "vacatedFullMask": true,
+        "remainingPlanCount": true,
+        "targetTerminalFullMask": true,
+        "capturedBefore": true,
+        "sourceRecomposes": true,
+        "sameBeforePixelsAsReviewed475": true,
+        "sameAfterPixelsAsReviewed475": true,
+        "sameAllReturnedFramesAsReviewed475": true,
+        "samePaletteAsReviewed475": true,
+        "detailHash": true,
+        "executedHash": true,
+        "acquiredHash": true
+      },
+      "changedChannelsFrom475": [
+        "reason"
+      ],
+      "oldLegacyIdentical": true,
+      "checkReason": "official_boundary",
+      "acquiredReturns": [
+        {
+          "action": 100,
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:100:frame:946fb5493a8d4b49",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:101:frame:ef1de1e776cafe10",
+          "effect": "The winning animation shows the whole piece at the matching opening, with the other pieces in their predicted positions.",
+          "completion": {
+            "frameIndex": 3,
+            "bounds": [
+              24,
+              35,
+              39,
+              58
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

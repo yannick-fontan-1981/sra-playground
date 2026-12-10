@@ -1,0 +1,17 @@
+{
+  "sourceSha": "0ebd49b4aefc387a5780fe588c8c496f89b006fc",
+  "results": [
+    {
+      "name": "targeted-tests",
+      "exitCode": 0,
+      "signal": null,
+      "error": null
+    },
+    {
+      "name": "typecheck",
+      "exitCode": 0,
+      "signal": null,
+      "error": null
+    }
+  ]
+}

@@ -1,0 +1,4755 @@
+{
+  "schema": "sic.clarity-native-review.v1",
+  "lot": 3,
+  "game": "LF52",
+  "reviewDate": "2026-12-10",
+  "reviewer": "/root/review_lf52",
+  "branch": "codex/sic-clarity-lot-3",
+  "nativeSourceSha": "51b3e647199084b91c6d11f389c343887aaac0ab",
+  "runId": 48466033980,
+  "artifact": {
+    "artifactId": 16363054202,
+    "artifactName": "sic-clarity-lot-3-51b3e647199084b91c6d11f389c343887aaac0ab-attempt-1",
+    "artifactSha256": "615a91ffb1e0695cdda9ecb83c8ac8fb966e62b3e34784cc22b3f252e81b5211"
+  },
+  "scope": {
+    "completeChronologicalLevels": [
+      1
+    ],
+    "actionsReadInOrder": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "primaryFieldsReviewed": 24,
+    "additionalSampleActions": [
+      520,
+      521,
+      712,
+      713
+    ],
+    "additionalPrimaryFieldReviews": [
+      521,
+      713
+    ],
+    "wholeGameNarrativeReviewed": false,
+    "publicImagesRead": true,
+    "publicImagesScope": "All eight level-1 before/after boards; selection and landing crops; exact winning animation frame 10 for A8 and A713; A521 before/after and its three public sampled frames. A520 and A712 text are context only.",
+    "rawAnimationAvailable": true,
+    "nativeSourceMayPatchIncluded": false,
+    "newRegistryAdmissions": 0
+  },
+  "verifiedReplay": {
+    "code": "LF52",
+    "sourceSha": "51b3e647199084b91c6d11f389c343887aaac0ab",
+    "startedAt": "2026-12-10T03:44:14.152Z",
+    "finishedAt": "2026-12-10T03:54:20.582Z",
+    "processExit": 0,
+    "errors": [],
+    "verified": true,
+    "levels": 10,
+    "actions": 713,
+    "counts": [
+      8,
+      40,
+      46,
+      54,
+      99,
+      91,
+      148,
+      68,
+      112,
+      47
+    ],
+    "audit": {
+      "actions": 713,
+      "unavailable": 0,
+      "missingWhy": 0,
+      "restatedPlan": 0,
+      "missingChoice": 0,
+      "invalidChoice": 0,
+      "untraceableEvidence": 0,
+      "futureEvidence": 0,
+      "foreignEvidence": 0,
+      "unreviewed": 713,
+      "qualified": 0,
+      "gaps": 713,
+      "operations": 713,
+      "recoveryEvents": 0,
+      "recoveryGaps": 0,
+      "timelineActions": 713,
+      "coverageComplete": true,
+      "levelCoverage": [
+        {
+          "level": 1,
+          "actions": 8,
+          "timeline": 8,
+          "completedAt": 8
+        },
+        {
+          "level": 2,
+          "actions": 40,
+          "timeline": 40,
+          "completedAt": 48
+        },
+        {
+          "level": 3,
+          "actions": 46,
+          "timeline": 46,
+          "completedAt": 94
+        },
+        {
+          "level": 4,
+          "actions": 54,
+          "timeline": 54,
+          "completedAt": 148
+        },
+        {
+          "level": 5,
+          "actions": 99,
+          "timeline": 99,
+          "completedAt": 247
+        },
+        {
+          "level": 6,
+          "actions": 91,
+          "timeline": 91,
+          "completedAt": 338
+        },
+        {
+          "level": 7,
+          "actions": 148,
+          "timeline": 148,
+          "completedAt": 486
+        },
+        {
+          "level": 8,
+          "actions": 68,
+          "timeline": 68,
+          "completedAt": 554
+        },
+        {
+          "level": 9,
+          "actions": 112,
+          "timeline": 112,
+          "completedAt": 666
+        },
+        {
+          "level": 10,
+          "actions": 47,
+          "timeline": 47,
+          "completedAt": 713
+        }
+      ]
+    },
+    "comparison": {
+      "referenceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "referenceTrace": "d19704a5589bbb009ece09a686749e27eecc63e027cbe3061566c6c34c779e5a",
+      "actualTrace": "d19704a5589bbb009ece09a686749e27eecc63e027cbe3061566c6c34c779e5a",
+      "checks": {
+        "completed": true,
+        "actions": true,
+        "counts": true,
+        "trajectory": true,
+        "recoveries": true,
+        "budgets": true,
+        "withinBudgets": true,
+        "source": true,
+        "timeline": true
+      }
+    },
+    "receipt": "LF52/native.jsonl",
+    "reading": "LF52/chronological-reading.jsonl",
+    "candidateFields": {
+      "Why": 713,
+      "Check": 12,
+      "Observed": 713
+    },
+    "missingWhyActions": []
+  },
+  "receipts": {
+    "native": "docs/diagnostics/sic-clarity-lot-3/evidence-51b3/LF52/native.jsonl",
+    "chronology": "docs/diagnostics/sic-clarity-lot-3/evidence-51b3/LF52/chronological-reading.jsonl.gz",
+    "manifest": "docs/diagnostics/sic-clarity-lot-3/evidence-51b3/manifest.json",
+    "report": "docs/diagnostics/sic-clarity-lot-3/evidence-51b3/report.json",
+    "note": "Receipt confirms 10 levels, 713 actions and no recovery. Trace, per-level counts and budgets match F. That validates trajectory, not prose quality outside the stated review scope."
+  },
+  "images": [
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-3/lf52-review-images/level-1-actions-1-8-before-after.png",
+      "sha256": "bd3614a59c148898970d39cd489cb8f5bc4ccfdcd2e62b124c91902347696545",
+      "source": "Native public palette and pixels retained in the cited action packets. Nearest-neighbor enlargement only; labels are outside the boards.",
+      "visualInspectionPerformed": true
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-3/lf52-review-images/action-8-winning-frame-10.png",
+      "sha256": "5a6a512daad15efc8ffec38fbe5ed4eb1af7f51ddf5923e47ca919dcb5166e88",
+      "source": "Native public palette and pixels retained in the cited action packets. Nearest-neighbor enlargement only; labels are outside the boards.",
+      "visualInspectionPerformed": true
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-3/lf52-review-images/action-521-public-frames.png",
+      "sha256": "d159bac68e22cd85050a0cb648c1003c2719a759ee54899eb31eeb5920b91fdc",
+      "source": "Native public palette and pixels retained in the cited action packets. Nearest-neighbor enlargement only; labels are outside the boards.",
+      "visualInspectionPerformed": true
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-3/lf52-review-images/action-713-winning-frame-10.png",
+      "sha256": "f86a6657c1349ce710bac7fe7a482ae14eaecb4f94d3cd4a0b8dbda7254374da",
+      "source": "Native public palette and pixels retained in the cited action packets. Nearest-neighbor enlargement only; labels are outside the boards.",
+      "visualInspectionPerformed": true
+    }
+  ],
+  "coordinateConvention": {
+    "raw": "Public frame/command positions and source facts are zero-based x,y.",
+    "new": "The shared pixel renderer is one-based; at([x,y]) emits pixel(x+1,y+1).",
+    "sameLocationExample": {
+      "action": 1,
+      "nativeCommand": [
+        19,
+        20
+      ],
+      "legacyBoardPosition": [
+        19,
+        20
+      ],
+      "composedPixel": [
+        20,
+        21
+      ]
+    },
+    "warning": "Do not reuse this pixel conversion for carrier logical cells. A521 requires the carrier grid and viewport transform."
+  },
+  "sourceOnlyNextCandidate": {
+    "module": "src/sic/choice-visible-reduction.ts",
+    "moduleSha256": "7e4976cd125ad7630f6a768a0bc11fa700ece06b6a1a67c4d06ae2615df1e391",
+    "baseNativeGitBlob": "e74de0ed3e3d4323da907367a70082b943341ce2",
+    "revisedImmutableGitBlob": "9eb05ee33c2c09a33a0cfe5a3c7857dcbbcbfb53",
+    "change": "modeled jump can move -> modeled jump may move; modeled jump removes -> modeled jump may remove.",
+    "reason": "Before the first jump, observed geometry and the selected symbolic route do not establish the physical removal law. A1/A2 must present the rule as a model being checked. Later same-family actions retain that conservative modality.",
+    "nativeRunForThisSourceYet": false,
+    "previewMethod": "Re-rendered the revised helper from each exact retained 51b3 pre-command facts/evidence/capture/continuation, with its public palette. This is source-only replay of language, not a new game run.",
+    "rendering": [
+      {
+        "action": 1,
+        "kind": "source-only rendering against retained 51b3 pre-command facts, not a new native replay",
+        "Why": "The modeled jump may move the green piece at pixel (20, 21) to the open landing at pixel (32, 21) over the green piece at pixel (26, 21). Select the green piece at pixel (20, 21) to prepare the next jump. The shortest route uses 4 modeled jumps to leave 1 piece.",
+        "Check": "Check whether the selection outline appears around the green piece at pixel (20, 21) while all 5 pieces stay in place.",
+        "clauseShapeSha256": "a731be05d2d31ee1ff17d07c5efc0ef6dd1ae9e44ea714c05425f749c406a4f1"
+      },
+      {
+        "action": 2,
+        "kind": "source-only rendering against retained 51b3 pre-command facts, not a new native replay",
+        "Why": "The return of action 1 supported the prediction. The modeled jump may move the selected green piece at pixel (20, 21) to the open landing at pixel (32, 21) over the green piece at pixel (26, 21). The modeled jump may remove the green piece at pixel (26, 21) to reduce 5 pieces to 4 pieces. The shortest route uses 4 modeled jumps to leave 1 piece.",
+        "Check": "Check whether the selected green piece at pixel (20, 21) moves to pixel (32, 21). Check whether the green piece at pixel (26, 21) disappears.",
+        "clauseShapeSha256": "73d4d532fb8c88a506590d515d644068baa503685aed835ab4c2d39ad3e2a72f"
+      },
+      {
+        "action": 3,
+        "kind": "source-only rendering against retained 51b3 pre-command facts, not a new native replay",
+        "Why": "The return of action 2 supported the prediction. The modeled jump may move the green piece at pixel (32, 21) to the open landing at pixel (44, 21) over the green piece at pixel (38, 21). Select the green piece at pixel (32, 21) to prepare the next jump. The shortest route uses 3 modeled jumps to leave 1 piece.",
+        "Check": "Check whether the selection outline appears around the green piece at pixel (32, 21) while all 4 pieces stay in place.",
+        "clauseShapeSha256": "a731be05d2d31ee1ff17d07c5efc0ef6dd1ae9e44ea714c05425f749c406a4f1"
+      },
+      {
+        "action": 4,
+        "kind": "source-only rendering against retained 51b3 pre-command facts, not a new native replay",
+        "Why": "The return of action 3 supported the prediction. The modeled jump may move the selected green piece at pixel (32, 21) to the open landing at pixel (44, 21) over the green piece at pixel (38, 21). The modeled jump may remove the green piece at pixel (38, 21) to reduce 4 pieces to 3 pieces. The shortest route uses 3 modeled jumps to leave 1 piece.",
+        "Check": "Check whether the selected green piece at pixel (32, 21) moves to pixel (44, 21). Check whether the green piece at pixel (38, 21) disappears.",
+        "clauseShapeSha256": "73d4d532fb8c88a506590d515d644068baa503685aed835ab4c2d39ad3e2a72f"
+      },
+      {
+        "action": 5,
+        "kind": "source-only rendering against retained 51b3 pre-command facts, not a new native replay",
+        "Why": "The return of action 4 supported the prediction. The modeled jump may move the green piece at pixel (44, 21) to the open landing at pixel (44, 33) over the green piece at pixel (44, 27). Select the green piece at pixel (44, 21) to prepare the next jump. The shortest route uses 2 modeled jumps to leave 1 piece.",
+        "Check": "Check whether the selection outline appears around the green piece at pixel (44, 21) while all 3 pieces stay in place.",
+        "clauseShapeSha256": "a731be05d2d31ee1ff17d07c5efc0ef6dd1ae9e44ea714c05425f749c406a4f1"
+      },
+      {
+        "action": 6,
+        "kind": "source-only rendering against retained 51b3 pre-command facts, not a new native replay",
+        "Why": "The return of action 5 supported the prediction. The modeled jump may move the selected green piece at pixel (44, 21) to the open landing at pixel (44, 33) over the green piece at pixel (44, 27). The modeled jump may remove the green piece at pixel (44, 27) to reduce 3 pieces to 2 pieces. The shortest route uses 2 modeled jumps to leave 1 piece.",
+        "Check": "Check whether the selected green piece at pixel (44, 21) moves to pixel (44, 33). Check whether the green piece at pixel (44, 27) disappears.",
+        "clauseShapeSha256": "73d4d532fb8c88a506590d515d644068baa503685aed835ab4c2d39ad3e2a72f"
+      },
+      {
+        "action": 7,
+        "kind": "source-only rendering against retained 51b3 pre-command facts, not a new native replay",
+        "Why": "The return of action 6 supported the prediction. The modeled jump may move the green piece at pixel (44, 33) to the open landing at pixel (44, 45) over the green piece at pixel (44, 39). Select the green piece at pixel (44, 33) to prepare the next jump. The shortest route uses 1 modeled jump to leave 1 piece.",
+        "Check": "Check whether the selection outline appears around the green piece at pixel (44, 33) while both pieces stay in place.",
+        "clauseShapeSha256": "a731be05d2d31ee1ff17d07c5efc0ef6dd1ae9e44ea714c05425f749c406a4f1"
+      },
+      {
+        "action": 8,
+        "kind": "source-only rendering against retained 51b3 pre-command facts, not a new native replay",
+        "Why": "The return of action 7 supported the prediction. The modeled jump may move the selected green piece at pixel (44, 33) to the open landing at pixel (44, 45) over the green piece at pixel (44, 39). The modeled jump may remove the green piece at pixel (44, 39) to reduce 2 pieces to 1 piece. The shortest route uses 1 modeled jump to leave 1 piece.",
+        "Check": "Check whether the selected green piece at pixel (44, 33) moves to pixel (44, 45). Check whether the green piece at pixel (44, 39) disappears.",
+        "clauseShapeSha256": "73d4d532fb8c88a506590d515d644068baa503685aed835ab4c2d39ad3e2a72f"
+      }
+    ],
+    "test": {
+      "path": "tests/sic-visible-reduction-clarity.test.ts",
+      "sha256": "c2d48421c34aad076e48747a47c6f82b84029c3b6b5dc4f5e2041d39bdb40192",
+      "command": "node --test tests/sic-visible-reduction-clarity.test.ts",
+      "exitCode": 0,
+      "testsPassed": 5,
+      "log": "docs/diagnostics/sic-clarity-lot-3/lf52-modal-tests.tap",
+      "logSha256": "04ae77075f3ea0fb48cf2077e8e3967c1fb458adef40fe65094890118e5210e5",
+      "newAssertions": [
+        "select and jump Why contain modeled jump may move",
+        "jump Why contains modeled jump may remove"
+      ]
+    },
+    "nativeWordingReproduction": {
+      "retainedWhyAndCheckRenderedExactly": true,
+      "actions": 8
+    }
+  },
+  "publicPixelChecks": {
+    "method": "Independent connected components of public green pixels, plus selection outline pixels; no game program or private state read. These checks supplement visual inspection.",
+    "observations": [
+      {
+        "action": 1,
+        "stage": "select",
+        "beforeComponents": [
+          {
+            "box": [
+              17,
+              18,
+              20,
+              21
+            ],
+            "pixels": 12,
+            "nativeAnchor": [
+              19,
+              20
+            ]
+          },
+          {
+            "box": [
+              23,
+              18,
+              26,
+              21
+            ],
+            "pixels": 12,
+            "nativeAnchor": [
+              25,
+              20
+            ]
+          },
+          {
+            "box": [
+              35,
+              18,
+              38,
+              21
+            ],
+            "pixels": 12,
+            "nativeAnchor": [
+              37,
+              20
+            ]
+          },
+          {
+            "box": [
+              41,
+              24,
+              44,
+              27
+            ],
+            "pixels": 12,
+            "nativeAnchor": [
+              43,
+              26
+            ]
+          },
+          {
+            "box": [
+              41,
+              36,
+              44,
+              39
+            ],
+            "pixels": 12,
+            "nativeAnchor": [
+              43,
+              38
+            ]
+          }
+        ],
+        "observedComponents": [
+          {
+            "box": [
+              17,
+              18,
+              20,
+              21
+            ],
+            "pixels": 12,
+            "nativeAnchor": [
+              19,
+              20
+            ]
+          },
+          {
+            "box": [
+              23,
+              18,
+              26,
+              21
+            ],
+            "pixels": 12,
+            "nativeAnchor": [
+              25,
+              20
+            ]
+          },
+          {
+            "box": [
+              35,
+              18,
+              38,
+              21
+            ],
+            "pixels": 12,
+            "nativeAnchor": [
+              37,
+              20
+            ]
+          },
+          {
+            "box": [
+              41,
+              24,
+              44,
+              27
+            ],
+            "pixels": 12,
+            "nativeAnchor": [
+              43,
+              26
+            ]
+          },
+          {
+            "box": [
+              41,
+              36,
+              44,
+              39
+            ],
+            "pixels": 12,
+            "nativeAnchor": [
+              43,
+              38
+            ]
+          }
+        ],
+        "observedFrame": "after.frame",
+        "matchesPredictedOccupancy": true,
+        "selectionBox": [
+          16,
+          17,
+          21,
+          22
+        ],
+        "selectionGrayBefore": 0,
+        "selectionGrayAfter": 20,
+        "returnedLevelsCompleted": [
+          0,
+          0
+        ],
+        "greenPixelsStationary": true
+      },
+      {
+        "action": 2,
+        "stage": "jump",
+        "beforeComponents": [
+          {
+            "box": [
+              17,
+              18,
+              20,
+              21
+            ],
+            "pixels": 12,
+            "nativeAnchor": [
+              19,
+              20
+            ]
+          },
+          {
+            "box": [
+              23,
+              18,
+              26,
+              21
+            ],
+            "pixels": 12,
+            "nativeAnchor": [
+              25,
+              20
+            ]
+          },
+          {
+            "box": [
+              35,
+              18,
+              38,
+              21
+            ],
+            "pixels": 12,
+            "nativeAnchor": [
+              37,
+              20
+            ]
+          },
+          {
+            "box": [
+              41,
+              24,
+              44,
+              27
+            ],
+            "pixels": 12,
+            "nativeAnchor": [
+              43,
+              26
+            ]
+          },
+          {
+            "box": [
+              41,
+              36,
+              44,
+              39
+            ],
+            "pixels": 12,
+            "nativeAnchor": [
+              43,
+              38
+            ]
+          }
+        ],
+        "observedComponents": [
+          {
+            "box": [
+              29,
+              18,
+              32,
+              21
+            ],
+            "pixels": 12,
+            "nativeAnchor": [
+              31,
+              20
+            ]
+          },
+          {
+            "box": [
+              35,
+              18,
+              38,
+              21
+            ],
+            "pixels": 12,
+            "nativeAnchor": [
+              37,
+              20
+            ]
+          },
+          {
+            "box": [
+              41,
+              24,
+              44,
+              27
+            ],
+            "pixels": 12,
+            "nativeAnchor": [
+              43,
+              26
+            ]
+          },
+          {
+            "box": [
+              41,
+              36,
+              44,
+              39
+            ],
+            "pixels": 12,
+            "nativeAnchor": [
+              43,
+              38
+            ]
+          }
+        ],
+        "observedFrame": "after.frame",
+        "matchesPredictedOccupancy": true,
+        "selectionBox": [
+          16,
+          17,
+          21,
+          22
+        ],
+        "selectionGrayBefore": 20,
+        "selectionGrayAfter": 0,
+        "returnedLevelsCompleted": [
+          0,
+          0
+        ]
+      },
+      {
+        "action": 3,
+        "stage": "select",
+        "beforeComponents": [
+          {
+            "box": [
+              29,
+              18,
+              32,
+              21
+            ],
+            "pixels": 12,
+            "nativeAnchor": [
+              31,
+              20
+            ]
+          },
+          {
+            "box": [
+              35,
+              18,
+              38,
+              21
+            ],
+            "pixels": 12,
+            "nativeAnchor": [
+              37,
+              20
+            ]
+          },
+          {
+            "box": [
+              41,
+              24,
+              44,
+              27
+            ],
+            "pixels": 12,
+            "nativeAnchor": [
+              43,
+              26
+            ]
+          },
+          {
+            "box": [
+              41,
+              36,
+              44,
+              39
+            ],
+            "pixels": 12,
+            "nativeAnchor": [
+              43,
+              38
+            ]
+          }
+        ],
+        "observedComponents": [
+          {
+            "box": [
+              29,
+              18,
+              32,
+              21
+            ],
+            "pixels": 12,
+            "nativeAnchor": [
+              31,
+              20
+            ]
+          },
+          {
+            "box": [
+              35,
+              18,
+              38,
+              21
+            ],
+            "pixels": 12,
+            "nativeAnchor": [
+              37,
+              20
+            ]
+          },
+          {
+            "box": [
+              41,
+              24,
+              44,
+              27
+            ],
+            "pixels": 12,
+            "nativeAnchor": [
+              43,
+              26
+            ]
+          },
+          {
+            "box": [
+              41,
+              36,
+              44,
+              39
+            ],
+            "pixels": 12,
+            "nativeAnchor": [
+              43,
+              38
+            ]
+          }
+        ],
+        "observedFrame": "after.frame",
+        "matchesPredictedOccupancy": true,
+        "selectionBox": [
+          28,
+          17,
+          33,
+          22
+        ],
+        "selectionGrayBefore": 0,
+        "selectionGrayAfter": 20,
+        "returnedLevelsCompleted": [
+          0,
+          0
+        ],
+        "greenPixelsStationary": true
+      },
+      {
+        "action": 4,
+        "stage": "jump",
+        "beforeComponents": [
+          {
+            "box": [
+              29,
+              18,
+              32,
+              21
+            ],
+            "pixels": 12,
+            "nativeAnchor": [
+              31,
+              20
+            ]
+          },
+          {
+            "box": [
+              35,
+              18,
+              38,
+              21
+            ],
+            "pixels": 12,
+            "nativeAnchor": [
+              37,
+              20
+            ]
+          },
+          {
+            "box": [
+              41,
+              24,
+              44,
+              27
+            ],
+            "pixels": 12,
+            "nativeAnchor": [
+              43,
+              26
+            ]
+          },
+          {
+            "box": [
+              41,
+              36,
+              44,
+              39
+            ],
+            "pixels": 12,
+            "nativeAnchor": [
+              43,
+              38
+            ]
+          }
+        ],
+        "observedComponents": [
+          {
+            "box": [
+              41,
+              18,
+              44,
+              21
+            ],
+            "pixels": 12,
+            "nativeAnchor": [
+              43,
+              20
+            ]
+          },
+          {
+            "box": [
+              41,
+              24,
+              44,
+              27
+            ],
+            "pixels": 12,
+            "nativeAnchor": [
+              43,
+              26
+            ]
+          },
+          {
+            "box": [
+              41,
+              36,
+              44,
+              39
+            ],
+            "pixels": 12,
+            "nativeAnchor": [
+              43,
+              38
+            ]
+          }
+        ],
+        "observedFrame": "after.frame",
+        "matchesPredictedOccupancy": true,
+        "selectionBox": [
+          28,
+          17,
+          33,
+          22
+        ],
+        "selectionGrayBefore": 20,
+        "selectionGrayAfter": 0,
+        "returnedLevelsCompleted": [
+          0,
+          0
+        ]
+      },
+      {
+        "action": 5,
+        "stage": "select",
+        "beforeComponents": [
+          {
+            "box": [
+              41,
+              18,
+              44,
+              21
+            ],
+            "pixels": 12,
+            "nativeAnchor": [
+              43,
+              20
+            ]
+          },
+          {
+            "box": [
+              41,
+              24,
+              44,
+              27
+            ],
+            "pixels": 12,
+            "nativeAnchor": [
+              43,
+              26
+            ]
+          },
+          {
+            "box": [
+              41,
+              36,
+              44,
+              39
+            ],
+            "pixels": 12,
+            "nativeAnchor": [
+              43,
+              38
+            ]
+          }
+        ],
+        "observedComponents": [
+          {
+            "box": [
+              41,
+              18,
+              44,
+              21
+            ],
+            "pixels": 12,
+            "nativeAnchor": [
+              43,
+              20
+            ]
+          },
+          {
+            "box": [
+              41,
+              24,
+              44,
+              27
+            ],
+            "pixels": 12,
+            "nativeAnchor": [
+              43,
+              26
+            ]
+          },
+          {
+            "box": [
+              41,
+              36,
+              44,
+              39
+            ],
+            "pixels": 12,
+            "nativeAnchor": [
+              43,
+              38
+            ]
+          }
+        ],
+        "observedFrame": "after.frame",
+        "matchesPredictedOccupancy": true,
+        "selectionBox": [
+          40,
+          17,
+          45,
+          22
+        ],
+        "selectionGrayBefore": 0,
+        "selectionGrayAfter": 20,
+        "returnedLevelsCompleted": [
+          0,
+          0
+        ],
+        "greenPixelsStationary": true
+      },
+      {
+        "action": 6,
+        "stage": "jump",
+        "beforeComponents": [
+          {
+            "box": [
+              41,
+              18,
+              44,
+              21
+            ],
+            "pixels": 12,
+            "nativeAnchor": [
+              43,
+              20
+            ]
+          },
+          {
+            "box": [
+              41,
+              24,
+              44,
+              27
+            ],
+            "pixels": 12,
+            "nativeAnchor": [
+              43,
+              26
+            ]
+          },
+          {
+            "box": [
+              41,
+              36,
+              44,
+              39
+            ],
+            "pixels": 12,
+            "nativeAnchor": [
+              43,
+              38
+            ]
+          }
+        ],
+        "observedComponents": [
+          {
+            "box": [
+              41,
+              30,
+              44,
+              33
+            ],
+            "pixels": 12,
+            "nativeAnchor": [
+              43,
+              32
+            ]
+          },
+          {
+            "box": [
+              41,
+              36,
+              44,
+              39
+            ],
+            "pixels": 12,
+            "nativeAnchor": [
+              43,
+              38
+            ]
+          }
+        ],
+        "observedFrame": "after.frame",
+        "matchesPredictedOccupancy": true,
+        "selectionBox": [
+          40,
+          17,
+          45,
+          22
+        ],
+        "selectionGrayBefore": 20,
+        "selectionGrayAfter": 0,
+        "returnedLevelsCompleted": [
+          0,
+          0
+        ]
+      },
+      {
+        "action": 7,
+        "stage": "select",
+        "beforeComponents": [
+          {
+            "box": [
+              41,
+              30,
+              44,
+              33
+            ],
+            "pixels": 12,
+            "nativeAnchor": [
+              43,
+              32
+            ]
+          },
+          {
+            "box": [
+              41,
+              36,
+              44,
+              39
+            ],
+            "pixels": 12,
+            "nativeAnchor": [
+              43,
+              38
+            ]
+          }
+        ],
+        "observedComponents": [
+          {
+            "box": [
+              41,
+              30,
+              44,
+              33
+            ],
+            "pixels": 12,
+            "nativeAnchor": [
+              43,
+              32
+            ]
+          },
+          {
+            "box": [
+              41,
+              36,
+              44,
+              39
+            ],
+            "pixels": 12,
+            "nativeAnchor": [
+              43,
+              38
+            ]
+          }
+        ],
+        "observedFrame": "after.frame",
+        "matchesPredictedOccupancy": true,
+        "selectionBox": [
+          40,
+          29,
+          45,
+          34
+        ],
+        "selectionGrayBefore": 0,
+        "selectionGrayAfter": 20,
+        "returnedLevelsCompleted": [
+          0,
+          0
+        ],
+        "greenPixelsStationary": true
+      },
+      {
+        "action": 8,
+        "stage": "jump",
+        "beforeComponents": [
+          {
+            "box": [
+              41,
+              30,
+              44,
+              33
+            ],
+            "pixels": 12,
+            "nativeAnchor": [
+              43,
+              32
+            ]
+          },
+          {
+            "box": [
+              41,
+              36,
+              44,
+              39
+            ],
+            "pixels": 12,
+            "nativeAnchor": [
+              43,
+              38
+            ]
+          }
+        ],
+        "observedComponents": [
+          {
+            "box": [
+              41,
+              42,
+              44,
+              45
+            ],
+            "pixels": 12,
+            "nativeAnchor": [
+              43,
+              44
+            ]
+          }
+        ],
+        "observedFrame": "after.frames[9] (animation frame 10)",
+        "matchesPredictedOccupancy": true,
+        "selectionBox": [
+          40,
+          29,
+          45,
+          34
+        ],
+        "selectionGrayBefore": 20,
+        "selectionGrayAfter": 0,
+        "returnedLevelsCompleted": [
+          0,
+          1
+        ]
+      }
+    ],
+    "adjacentFramesMatch": true
+  },
+  "level1Review": [
+    {
+      "game": "LF52",
+      "level": 1,
+      "action": 1,
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 19,
+          "y": 20
+        }
+      },
+      "family": "sic_compose_visible_reductions",
+      "criterion": "visible_reduction.select_route_source",
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:8c3509a81bc0b33c",
+      "capturedAt": {
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:8c3509a81bc0b33c",
+        "sequence": 0,
+        "level": 1,
+        "stepIndex": 0
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:8c3509a81bc0b33c"
+      ],
+      "facts": {
+        "stage": "select",
+        "pieceInk": 14,
+        "occupiedBefore": [
+          [
+            19,
+            20
+          ],
+          [
+            25,
+            20
+          ],
+          [
+            37,
+            20
+          ],
+          [
+            43,
+            26
+          ],
+          [
+            43,
+            38
+          ]
+        ],
+        "selectedBefore": null,
+        "expectedOccupied": [
+          [
+            19,
+            20
+          ],
+          [
+            25,
+            20
+          ],
+          [
+            37,
+            20
+          ],
+          [
+            43,
+            26
+          ],
+          [
+            43,
+            38
+          ]
+        ],
+        "expectedSelected": [
+          19,
+          20
+        ],
+        "route": [
+          {
+            "source": [
+              19,
+              20
+            ],
+            "crossed": [
+              25,
+              20
+            ],
+            "landing": [
+              31,
+              20
+            ]
+          },
+          {
+            "source": [
+              31,
+              20
+            ],
+            "crossed": [
+              37,
+              20
+            ],
+            "landing": [
+              43,
+              20
+            ]
+          },
+          {
+            "source": [
+              43,
+              20
+            ],
+            "crossed": [
+              43,
+              26
+            ],
+            "landing": [
+              43,
+              32
+            ]
+          },
+          {
+            "source": [
+              43,
+              32
+            ],
+            "crossed": [
+              43,
+              38
+            ],
+            "landing": [
+              43,
+              44
+            ]
+          }
+        ]
+      },
+      "proof": {
+        "file": "LF52/native.jsonl.audit.jsonl",
+        "byteOffset": 0,
+        "bytes": 121669,
+        "summarySha256": "168300c86be0ccfe256345e831c840d29ed208fd762773bea32c92bc5fc83d1d",
+        "beforeSha256": "79656d74e8a486a2ce142645b033f083f1e67d2787f2cd3382da0985fe69c391",
+        "afterSha256": "113a6cffb6f25b50113d0e05608475cc0111959b2cb48e949945a4c81a9fb707",
+        "sourceSha": "51b3e647199084b91c6d11f389c343887aaac0ab"
+      },
+      "packet": {
+        "path": "docs/diagnostics/sic-clarity-lot-3/evidence-51b3/LF52/action-1.json.gz",
+        "sha256": "072b24f9cb989f85a7e86f9090ada272c6d8eb66c8a38693708e4c37c82cfaa6",
+        "decodedSha256": "15600bedfa02d2f40b4ce267791252ee20d74d4a651e51da876385b87b9a5864",
+        "bytes": 11194
+      },
+      "chronologicalPremise": null,
+      "observedEvidence": {
+        "action": 1,
+        "stage": "select",
+        "beforeComponents": [
+          {
+            "box": [
+              17,
+              18,
+              20,
+              21
+            ],
+            "pixels": 12,
+            "nativeAnchor": [
+              19,
+              20
+            ]
+          },
+          {
+            "box": [
+              23,
+              18,
+              26,
+              21
+            ],
+            "pixels": 12,
+            "nativeAnchor": [
+              25,
+              20
+            ]
+          },
+          {
+            "box": [
+              35,
+              18,
+              38,
+              21
+            ],
+            "pixels": 12,
+            "nativeAnchor": [
+              37,
+              20
+            ]
+          },
+          {
+            "box": [
+              41,
+              24,
+              44,
+              27
+            ],
+            "pixels": 12,
+            "nativeAnchor": [
+              43,
+              26
+            ]
+          },
+          {
+            "box": [
+              41,
+              36,
+              44,
+              39
+            ],
+            "pixels": 12,
+            "nativeAnchor": [
+              43,
+              38
+            ]
+          }
+        ],
+        "observedComponents": [
+          {
+            "box": [
+              17,
+              18,
+              20,
+              21
+            ],
+            "pixels": 12,
+            "nativeAnchor": [
+              19,
+              20
+            ]
+          },
+          {
+            "box": [
+              23,
+              18,
+              26,
+              21
+            ],
+            "pixels": 12,
+            "nativeAnchor": [
+              25,
+              20
+            ]
+          },
+          {
+            "box": [
+              35,
+              18,
+              38,
+              21
+            ],
+            "pixels": 12,
+            "nativeAnchor": [
+              37,
+              20
+            ]
+          },
+          {
+            "box": [
+              41,
+              24,
+              44,
+              27
+            ],
+            "pixels": 12,
+            "nativeAnchor": [
+              43,
+              26
+            ]
+          },
+          {
+            "box": [
+              41,
+              36,
+              44,
+              39
+            ],
+            "pixels": 12,
+            "nativeAnchor": [
+              43,
+              38
+            ]
+          }
+        ],
+        "observedFrame": "after.frame",
+        "matchesPredictedOccupancy": true,
+        "selectionBox": [
+          16,
+          17,
+          21,
+          22
+        ],
+        "selectionGrayBefore": 0,
+        "selectionGrayAfter": 20,
+        "returnedLevelsCompleted": [
+          0,
+          0
+        ],
+        "greenPixelsStationary": true
+      },
+      "nativeCheck": {
+        "family": "sic_compose_visible_reductions",
+        "matched": true,
+        "reason": "predicted_selection_or_reduction_observed",
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:5fae5dcb33009dc8",
+        "observed": "The selection appeared at board position (19, 20) and the pieces stayed in place.",
+        "boardFingerprint": "5fae5dcb33009dc8"
+      },
+      "fields": {
+        "Why": {
+          "legacy": "The piece at board position (19, 20) can jump over the piece at board position (25, 20) to the open square at board position (31, 20). Select it to prepare that jump.",
+          "native51b3": "The modeled jump can move the green piece at pixel (20, 21) to the open landing at pixel (32, 21) over the green piece at pixel (26, 21). Select the green piece at pixel (20, 21) to prepare the next jump. The shortest route uses 4 modeled jumps to leave 1 piece.",
+          "nativeTextSha256": "2e821cca1d674be862697290558f312eed5102dcaa102906eaf19bc1b7bcab24",
+          "editorialVerdict": "hold_native_until_modal_correction_replayed",
+          "reason": "The selected piece, crossed piece and open landing are now named and colored; selection is explicitly preparatory and the remaining modeled jump count explains the plan. The retained native wording still uses can move. The may amendment is required to preserve the initial model uncertainty and has not been natively replayed.",
+          "proofBinding": [
+            "facts.route[0].source",
+            "facts.route[0].crossed",
+            "facts.route[0].landing",
+            "facts.occupiedBefore",
+            "facts.expectedOccupied",
+            "facts.route.length",
+            "choice.evidence",
+            "choice.continuation"
+          ],
+          "registryChanged": false,
+          "sourceOnlyModalPreview": "The modeled jump may move the green piece at pixel (20, 21) to the open landing at pixel (32, 21) over the green piece at pixel (26, 21). Select the green piece at pixel (20, 21) to prepare the next jump. The shortest route uses 4 modeled jumps to leave 1 piece.",
+          "sourceOnlyPreviewDisposition": "Improves hypothesis fidelity and retains endpoints/counts in the exact source rendering; pending native replay, not admitted."
+        },
+        "Check": {
+          "legacy": "Check for the selection outline around this piece while the pieces stay in place.",
+          "native51b3": "Check whether the selection outline appears around the green piece at pixel (20, 21) while all 5 pieces stay in place.",
+          "nativeTextSha256": "6ecfb204b8966bd8b67d3f4b75c7cc4ee45d5d8110234fa415a284ccc904ddf4",
+          "editorialVerdict": "approve_exact_native_candidate_no_registry_change",
+          "reason": "The exact candidate is clearer than this piece: the green source location, selection outline and unchanged population count are all bound to the pre-command facts. The actual return confirms selection with no green-pixel displacement.",
+          "proofBinding": [
+            "choice.expected",
+            "facts.selectedBefore",
+            "facts.expectedSelected",
+            "facts.expectedOccupied",
+            "before.frame",
+            "after.frame"
+          ],
+          "registryChanged": false
+        },
+        "Observed": {
+          "legacy": "The selection appeared at board position (19, 20) and the pieces stayed in place.",
+          "native51b3": "29 pixels changed. The return supported the prediction after Click.",
+          "nativeTextSha256": "d587c2d750a38a1d20cabac117b0dc24fa6ec57d1e3a6b6d701abc1973db6941",
+          "editorialVerdict": "hold_legacy",
+          "reason": "The candidate reports 29 changed pixels and generic support but loses the selection outline appearing at the intended piece and the unchanged arrangement.",
+          "proofBinding": [
+            "receipt.nativeCheck",
+            "summary.proof",
+            "before.frame",
+            "after.frame"
+          ],
+          "registryChanged": false,
+          "proposedMeaningForCommonIntegration": "The selection outline appeared around the green piece at pixel (20, 21). All 5 green pieces stayed in place.",
+          "proposalStatus": "Meaning proposal only; no producer edit, no native rendering, no admission."
+        }
+      },
+      "noviceLink": "Click the source now so the next click can test the modeled jump; selecting itself should move no piece.",
+      "playgroundOpen": {
+        "game": "LF52",
+        "mode": "SIC",
+        "startLevel": 1,
+        "action": 1,
+        "level": 1,
+        "inspect": [
+          "Why",
+          "Check",
+          "Observed",
+          "decision board",
+          "before board",
+          "animation",
+          "returned board"
+        ],
+        "specialFrame": null
+      }
+    },
+    {
+      "game": "LF52",
+      "level": 1,
+      "action": 2,
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 31,
+          "y": 20
+        }
+      },
+      "family": "sic_compose_visible_reductions",
+      "criterion": "visible_reduction.execute_route_jump",
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:5fae5dcb33009dc8",
+      "capturedAt": {
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:5fae5dcb33009dc8",
+        "sequence": 1,
+        "level": 1,
+        "stepIndex": 1
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:8c3509a81bc0b33c"
+      ],
+      "facts": {
+        "stage": "jump",
+        "pieceInk": 14,
+        "occupiedBefore": [
+          [
+            19,
+            20
+          ],
+          [
+            25,
+            20
+          ],
+          [
+            37,
+            20
+          ],
+          [
+            43,
+            26
+          ],
+          [
+            43,
+            38
+          ]
+        ],
+        "selectedBefore": [
+          19,
+          20
+        ],
+        "expectedOccupied": [
+          [
+            31,
+            20
+          ],
+          [
+            37,
+            20
+          ],
+          [
+            43,
+            26
+          ],
+          [
+            43,
+            38
+          ]
+        ],
+        "expectedSelected": null,
+        "route": [
+          {
+            "source": [
+              19,
+              20
+            ],
+            "crossed": [
+              25,
+              20
+            ],
+            "landing": [
+              31,
+              20
+            ]
+          },
+          {
+            "source": [
+              31,
+              20
+            ],
+            "crossed": [
+              37,
+              20
+            ],
+            "landing": [
+              43,
+              20
+            ]
+          },
+          {
+            "source": [
+              43,
+              20
+            ],
+            "crossed": [
+              43,
+              26
+            ],
+            "landing": [
+              43,
+              32
+            ]
+          },
+          {
+            "source": [
+              43,
+              32
+            ],
+            "crossed": [
+              43,
+              38
+            ],
+            "landing": [
+              43,
+              44
+            ]
+          }
+        ]
+      },
+      "proof": {
+        "file": "LF52/native.jsonl.audit.jsonl",
+        "byteOffset": 121669,
+        "bytes": 227306,
+        "summarySha256": "80a202c8aeac3535c4f8ce855db98e903c6347b501bf7c7d1a2cefd188de07b6",
+        "beforeSha256": "113a6cffb6f25b50113d0e05608475cc0111959b2cb48e949945a4c81a9fb707",
+        "afterSha256": "3e671a064c41902cc0d1b0bb8eaae8a0f94c239f1581a71e39ae73139309fa2b",
+        "sourceSha": "51b3e647199084b91c6d11f389c343887aaac0ab"
+      },
+      "packet": {
+        "path": "docs/diagnostics/sic-clarity-lot-3/evidence-51b3/LF52/action-2.json.gz",
+        "sha256": "346267898fa44feb0b313a36874f0d6dccf4c6675c609c8527f8cd957b1446bf",
+        "decodedSha256": "936d6c746f90cfa0518229f9dc9e2d1530af6cdcf078aaf85073415415070a86",
+        "bytes": 15172
+      },
+      "chronologicalPremise": {
+        "action": 1,
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:5fae5dcb33009dc8",
+        "matched": true,
+        "reason": "predicted_selection_or_reduction_observed",
+        "guard": "selected_piece_and_landing_bound"
+      },
+      "observedEvidence": {
+        "action": 2,
+        "stage": "jump",
+        "beforeComponents": [
+          {
+            "box": [
+              17,
+              18,
+              20,
+              21
+            ],
+            "pixels": 12,
+            "nativeAnchor": [
+              19,
+              20
+            ]
+          },
+          {
+            "box": [
+              23,
+              18,
+              26,
+              21
+            ],
+            "pixels": 12,
+            "nativeAnchor": [
+              25,
+              20
+            ]
+          },
+          {
+            "box": [
+              35,
+              18,
+              38,
+              21
+            ],
+            "pixels": 12,
+            "nativeAnchor": [
+              37,
+              20
+            ]
+          },
+          {
+            "box": [
+              41,
+              24,
+              44,
+              27
+            ],
+            "pixels": 12,
+            "nativeAnchor": [
+              43,
+              26
+            ]
+          },
+          {
+            "box": [
+              41,
+              36,
+              44,
+              39
+            ],
+            "pixels": 12,
+            "nativeAnchor": [
+              43,
+              38
+            ]
+          }
+        ],
+        "observedComponents": [
+          {
+            "box": [
+              29,
+              18,
+              32,
+              21
+            ],
+            "pixels": 12,
+            "nativeAnchor": [
+              31,
+              20
+            ]
+          },
+          {
+            "box": [
+              35,
+              18,
+              38,
+              21
+            ],
+            "pixels": 12,
+            "nativeAnchor": [
+              37,
+              20
+            ]
+          },
+          {
+            "box": [
+              41,
+              24,
+              44,
+              27
+            ],
+            "pixels": 12,
+            "nativeAnchor": [
+              43,
+              26
+            ]
+          },
+          {
+            "box": [
+              41,
+              36,
+              44,
+              39
+            ],
+            "pixels": 12,
+            "nativeAnchor": [
+              43,
+              38
+            ]
+          }
+        ],
+        "observedFrame": "after.frame",
+        "matchesPredictedOccupancy": true,
+        "selectionBox": [
+          16,
+          17,
+          21,
+          22
+        ],
+        "selectionGrayBefore": 20,
+        "selectionGrayAfter": 0,
+        "returnedLevelsCompleted": [
+          0,
+          0
+        ]
+      },
+      "nativeCheck": {
+        "family": "sic_compose_visible_reductions",
+        "matched": true,
+        "reason": "predicted_selection_or_reduction_observed",
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:b4ccdb6a21abe7db",
+        "observed": "The jumping piece reached board position (31, 20). The piece it crossed is gone, leaving 4 in the group.",
+        "boardFingerprint": "b4ccdb6a21abe7db"
+      },
+      "fields": {
+        "Why": {
+          "legacy": "The landing at board position (31, 20) is open and this jump is on a shortest measured route to one remaining piece.",
+          "native51b3": "The return of action 1 supported the prediction. The modeled jump can move the selected green piece at pixel (20, 21) to the open landing at pixel (32, 21) over the green piece at pixel (26, 21). The modeled jump removes the green piece at pixel (26, 21) to reduce 5 pieces to 4 pieces. The shortest route uses 4 modeled jumps to leave 1 piece.",
+          "nativeTextSha256": "c0a8323f2e6765e7c6cb4e9c6ee9ff035a9abde4c89c2967beae43de607777d7",
+          "editorialVerdict": "hold_native_until_modal_correction_replayed",
+          "reason": "The source, crossed piece and destination are now named; the population decrease and remaining route connect this jump to the one-piece goal. The retained native wording still uses can move and asserts removal with removes. The may amendment is required to preserve the initial model uncertainty and has not been natively replayed.",
+          "proofBinding": [
+            "facts.route[0].source",
+            "facts.route[0].crossed",
+            "facts.route[0].landing",
+            "facts.occupiedBefore",
+            "facts.expectedOccupied",
+            "facts.route.length",
+            "choice.evidence",
+            "choice.continuation"
+          ],
+          "registryChanged": false,
+          "sourceOnlyModalPreview": "The return of action 1 supported the prediction. The modeled jump may move the selected green piece at pixel (20, 21) to the open landing at pixel (32, 21) over the green piece at pixel (26, 21). The modeled jump may remove the green piece at pixel (26, 21) to reduce 5 pieces to 4 pieces. The shortest route uses 4 modeled jumps to leave 1 piece.",
+          "sourceOnlyPreviewDisposition": "Improves hypothesis fidelity and retains endpoints/counts in the exact source rendering; pending native replay, not admitted."
+        },
+        "Check": {
+          "legacy": "The jumping piece should reach board position (31, 20) and the piece at board position (25, 20) should disappear.",
+          "native51b3": "Check whether the selected green piece at pixel (20, 21) moves to pixel (32, 21). Check whether the green piece at pixel (26, 21) disappears.",
+          "nativeTextSha256": "7554c8dadfa7c678cadb6442aa2764e5ba54cc17e298882b12a4a0b31d9ecaeb",
+          "editorialVerdict": "approve_exact_native_candidate_no_registry_change",
+          "reason": "The exact candidate names the selected source, target landing and crossed piece in two separate observable checks. It retains the useful inherited physical prediction without turning it into an observed fact.",
+          "proofBinding": [
+            "choice.expected",
+            "facts.selectedBefore",
+            "facts.expectedSelected",
+            "facts.expectedOccupied",
+            "before.frame",
+            "after.frame"
+          ],
+          "registryChanged": false
+        },
+        "Observed": {
+          "legacy": "The jumping piece reached board position (31, 20). The piece it crossed is gone, leaving 4 in the group.",
+          "native51b3": "57 pixels changed. The return supported the prediction after Click.",
+          "nativeTextSha256": "7a652d613328fb55766e62dd5c816e79cf061f8aa9bcfca50a9a5ec80174f3a6",
+          "editorialVerdict": "hold_legacy",
+          "reason": "The candidate reports 57 changed pixels and generic support but loses the actual landing, removal of the crossed piece and remaining population.",
+          "proofBinding": [
+            "receipt.nativeCheck",
+            "summary.proof",
+            "before.frame",
+            "after.frame"
+          ],
+          "registryChanged": false,
+          "proposedMeaningForCommonIntegration": "The green piece moved from pixel (20, 21) to pixel (32, 21). The piece at pixel (26, 21) disappeared, leaving 4 pieces.",
+          "proposalStatus": "Meaning proposal only; no producer edit, no native rendering, no admission."
+        }
+      },
+      "noviceLink": "The immediately preceding action selected this source. Click the named empty destination now to test the jump and removal, then use the returned remaining population to prepare the next jump.",
+      "playgroundOpen": {
+        "game": "LF52",
+        "mode": "SIC",
+        "startLevel": 1,
+        "action": 2,
+        "level": 1,
+        "inspect": [
+          "Why",
+          "Check",
+          "Observed",
+          "decision board",
+          "before board",
+          "animation",
+          "returned board"
+        ],
+        "specialFrame": null
+      }
+    },
+    {
+      "game": "LF52",
+      "level": 1,
+      "action": 3,
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 31,
+          "y": 20
+        }
+      },
+      "family": "sic_compose_visible_reductions",
+      "criterion": "visible_reduction.select_route_source",
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:b4ccdb6a21abe7db",
+      "capturedAt": {
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:b4ccdb6a21abe7db",
+        "sequence": 2,
+        "level": 1,
+        "stepIndex": 2
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:8c3509a81bc0b33c"
+      ],
+      "facts": {
+        "stage": "select",
+        "pieceInk": 14,
+        "occupiedBefore": [
+          [
+            31,
+            20
+          ],
+          [
+            37,
+            20
+          ],
+          [
+            43,
+            26
+          ],
+          [
+            43,
+            38
+          ]
+        ],
+        "selectedBefore": null,
+        "expectedOccupied": [
+          [
+            31,
+            20
+          ],
+          [
+            37,
+            20
+          ],
+          [
+            43,
+            26
+          ],
+          [
+            43,
+            38
+          ]
+        ],
+        "expectedSelected": [
+          31,
+          20
+        ],
+        "route": [
+          {
+            "source": [
+              31,
+              20
+            ],
+            "crossed": [
+              37,
+              20
+            ],
+            "landing": [
+              43,
+              20
+            ]
+          },
+          {
+            "source": [
+              43,
+              20
+            ],
+            "crossed": [
+              43,
+              26
+            ],
+            "landing": [
+              43,
+              32
+            ]
+          },
+          {
+            "source": [
+              43,
+              32
+            ],
+            "crossed": [
+              43,
+              38
+            ],
+            "landing": [
+              43,
+              44
+            ]
+          }
+        ]
+      },
+      "proof": {
+        "file": "LF52/native.jsonl.audit.jsonl",
+        "byteOffset": 348975,
+        "bytes": 224781,
+        "summarySha256": "57641cf37cc45a67ec04cca494487f654f743dd82838430fbd82acfc56229360",
+        "beforeSha256": "3e671a064c41902cc0d1b0bb8eaae8a0f94c239f1581a71e39ae73139309fa2b",
+        "afterSha256": "52ac6a46225030b36cc45a500bb6b667c6b34c2d8ec23efd487bb022d9ac78ce",
+        "sourceSha": "51b3e647199084b91c6d11f389c343887aaac0ab"
+      },
+      "packet": {
+        "path": "docs/diagnostics/sic-clarity-lot-3/evidence-51b3/LF52/action-3.json.gz",
+        "sha256": "8119c6924ce5d26c054a8216cca2b6182a797ab4dd60d2bf00a02b0017e3983b",
+        "decodedSha256": "694d37d50fad2b02984638270a1a66dd2775c3bf6bcb988a1911f04a6425ebd1",
+        "bytes": 14908
+      },
+      "chronologicalPremise": {
+        "action": 2,
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:b4ccdb6a21abe7db",
+        "matched": true,
+        "reason": "predicted_selection_or_reduction_observed",
+        "guard": "selected_piece_and_landing_bound"
+      },
+      "observedEvidence": {
+        "action": 3,
+        "stage": "select",
+        "beforeComponents": [
+          {
+            "box": [
+              29,
+              18,
+              32,
+              21
+            ],
+            "pixels": 12,
+            "nativeAnchor": [
+              31,
+              20
+            ]
+          },
+          {
+            "box": [
+              35,
+              18,
+              38,
+              21
+            ],
+            "pixels": 12,
+            "nativeAnchor": [
+              37,
+              20
+            ]
+          },
+          {
+            "box": [
+              41,
+              24,
+              44,
+              27
+            ],
+            "pixels": 12,
+            "nativeAnchor": [
+              43,
+              26
+            ]
+          },
+          {
+            "box": [
+              41,
+              36,
+              44,
+              39
+            ],
+            "pixels": 12,
+            "nativeAnchor": [
+              43,
+              38
+            ]
+          }
+        ],
+        "observedComponents": [
+          {
+            "box": [
+              29,
+              18,
+              32,
+              21
+            ],
+            "pixels": 12,
+            "nativeAnchor": [
+              31,
+              20
+            ]
+          },
+          {
+            "box": [
+              35,
+              18,
+              38,
+              21
+            ],
+            "pixels": 12,
+            "nativeAnchor": [
+              37,
+              20
+            ]
+          },
+          {
+            "box": [
+              41,
+              24,
+              44,
+              27
+            ],
+            "pixels": 12,
+            "nativeAnchor": [
+              43,
+              26
+            ]
+          },
+          {
+            "box": [
+              41,
+              36,
+              44,
+              39
+            ],
+            "pixels": 12,
+            "nativeAnchor": [
+              43,
+              38
+            ]
+          }
+        ],
+        "observedFrame": "after.frame",
+        "matchesPredictedOccupancy": true,
+        "selectionBox": [
+          28,
+          17,
+          33,
+          22
+        ],
+        "selectionGrayBefore": 0,
+        "selectionGrayAfter": 20,
+        "returnedLevelsCompleted": [
+          0,
+          0
+        ],
+        "greenPixelsStationary": true
+      },
+      "nativeCheck": {
+        "family": "sic_compose_visible_reductions",
+        "matched": true,
+        "reason": "predicted_selection_or_reduction_observed",
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:454aca84081c2e97",
+        "observed": "The selection appeared at board position (31, 20) and the pieces stayed in place.",
+        "boardFingerprint": "454aca84081c2e97"
+      },
+      "fields": {
+        "Why": {
+          "legacy": "The piece at board position (31, 20) can jump over the piece at board position (37, 20) to the open square at board position (43, 20). Select it to prepare that jump.",
+          "native51b3": "The return of action 2 supported the prediction. The modeled jump can move the green piece at pixel (32, 21) to the open landing at pixel (44, 21) over the green piece at pixel (38, 21). Select the green piece at pixel (32, 21) to prepare the next jump. The shortest route uses 3 modeled jumps to leave 1 piece.",
+          "nativeTextSha256": "29cd2f7a9aa5bc378ae768134fc4fc0a349a7f81991d2d24928d007d9e8ef5ee",
+          "editorialVerdict": "hold_native_until_modal_correction_replayed",
+          "reason": "The selected piece, crossed piece and open landing are now named and colored; selection is explicitly preparatory and the remaining modeled jump count explains the plan. The retained native wording still uses can move. The may amendment is required to preserve the initial model uncertainty and has not been natively replayed.",
+          "proofBinding": [
+            "facts.route[0].source",
+            "facts.route[0].crossed",
+            "facts.route[0].landing",
+            "facts.occupiedBefore",
+            "facts.expectedOccupied",
+            "facts.route.length",
+            "choice.evidence",
+            "choice.continuation"
+          ],
+          "registryChanged": false,
+          "sourceOnlyModalPreview": "The return of action 2 supported the prediction. The modeled jump may move the green piece at pixel (32, 21) to the open landing at pixel (44, 21) over the green piece at pixel (38, 21). Select the green piece at pixel (32, 21) to prepare the next jump. The shortest route uses 3 modeled jumps to leave 1 piece.",
+          "sourceOnlyPreviewDisposition": "Improves hypothesis fidelity and retains endpoints/counts in the exact source rendering; pending native replay, not admitted."
+        },
+        "Check": {
+          "legacy": "Check for the selection outline around this piece while the pieces stay in place.",
+          "native51b3": "Check whether the selection outline appears around the green piece at pixel (32, 21) while all 4 pieces stay in place.",
+          "nativeTextSha256": "29f372136425ad93a9218ed29fabe06a3eddc462be7099f1203b2b67aedbcb79",
+          "editorialVerdict": "approve_exact_native_candidate_no_registry_change",
+          "reason": "The exact candidate is clearer than this piece: the green source location, selection outline and unchanged population count are all bound to the pre-command facts. The actual return confirms selection with no green-pixel displacement.",
+          "proofBinding": [
+            "choice.expected",
+            "facts.selectedBefore",
+            "facts.expectedSelected",
+            "facts.expectedOccupied",
+            "before.frame",
+            "after.frame"
+          ],
+          "registryChanged": false
+        },
+        "Observed": {
+          "legacy": "The selection appeared at board position (31, 20) and the pieces stayed in place.",
+          "native51b3": "29 pixels changed. The return supported the prediction after Click.",
+          "nativeTextSha256": "d587c2d750a38a1d20cabac117b0dc24fa6ec57d1e3a6b6d701abc1973db6941",
+          "editorialVerdict": "hold_legacy",
+          "reason": "The candidate reports 29 changed pixels and generic support but loses the selection outline appearing at the intended piece and the unchanged arrangement.",
+          "proofBinding": [
+            "receipt.nativeCheck",
+            "summary.proof",
+            "before.frame",
+            "after.frame"
+          ],
+          "registryChanged": false,
+          "proposedMeaningForCommonIntegration": "The selection outline appeared around the green piece at pixel (32, 21). All 4 green pieces stayed in place.",
+          "proposalStatus": "Meaning proposal only; no producer edit, no native rendering, no admission."
+        }
+      },
+      "noviceLink": "Click the source now so the next click can test the modeled jump; selecting itself should move no piece.",
+      "playgroundOpen": {
+        "game": "LF52",
+        "mode": "SIC",
+        "startLevel": 1,
+        "action": 3,
+        "level": 1,
+        "inspect": [
+          "Why",
+          "Check",
+          "Observed",
+          "decision board",
+          "before board",
+          "animation",
+          "returned board"
+        ],
+        "specialFrame": null
+      }
+    },
+    {
+      "game": "LF52",
+      "level": 1,
+      "action": 4,
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 43,
+          "y": 20
+        }
+      },
+      "family": "sic_compose_visible_reductions",
+      "criterion": "visible_reduction.execute_route_jump",
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:454aca84081c2e97",
+      "capturedAt": {
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:454aca84081c2e97",
+        "sequence": 3,
+        "level": 1,
+        "stepIndex": 3
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:8c3509a81bc0b33c"
+      ],
+      "facts": {
+        "stage": "jump",
+        "pieceInk": 14,
+        "occupiedBefore": [
+          [
+            31,
+            20
+          ],
+          [
+            37,
+            20
+          ],
+          [
+            43,
+            26
+          ],
+          [
+            43,
+            38
+          ]
+        ],
+        "selectedBefore": [
+          31,
+          20
+        ],
+        "expectedOccupied": [
+          [
+            43,
+            20
+          ],
+          [
+            43,
+            26
+          ],
+          [
+            43,
+            38
+          ]
+        ],
+        "expectedSelected": null,
+        "route": [
+          {
+            "source": [
+              31,
+              20
+            ],
+            "crossed": [
+              37,
+              20
+            ],
+            "landing": [
+              43,
+              20
+            ]
+          },
+          {
+            "source": [
+              43,
+              20
+            ],
+            "crossed": [
+              43,
+              26
+            ],
+            "landing": [
+              43,
+              32
+            ]
+          },
+          {
+            "source": [
+              43,
+              32
+            ],
+            "crossed": [
+              43,
+              38
+            ],
+            "landing": [
+              43,
+              44
+            ]
+          }
+        ]
+      },
+      "proof": {
+        "file": "LF52/native.jsonl.audit.jsonl",
+        "byteOffset": 573756,
+        "bytes": 230068,
+        "summarySha256": "41234501c6e904e8813e6fe0220597d4b13b942c84841aa3feb8a3efc9f37f79",
+        "beforeSha256": "52ac6a46225030b36cc45a500bb6b667c6b34c2d8ec23efd487bb022d9ac78ce",
+        "afterSha256": "a89c8fbaac895a9a8ef183f0e87b2b9cdf7f3b2ea7f048458008077fb5cd1a99",
+        "sourceSha": "51b3e647199084b91c6d11f389c343887aaac0ab"
+      },
+      "packet": {
+        "path": "docs/diagnostics/sic-clarity-lot-3/evidence-51b3/LF52/action-4.json.gz",
+        "sha256": "fdfbb1e95cfc91e9efd29f37095d0964272789ae4b219bac9459bf0b4dfc4d40",
+        "decodedSha256": "90ac1a5aed7db12d520baa734b55cffd009a0ccde099ea4ece81c430a4c809f0",
+        "bytes": 15000
+      },
+      "chronologicalPremise": {
+        "action": 3,
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:454aca84081c2e97",
+        "matched": true,
+        "reason": "predicted_selection_or_reduction_observed",
+        "guard": "selected_piece_and_landing_bound"
+      },
+      "observedEvidence": {
+        "action": 4,
+        "stage": "jump",
+        "beforeComponents": [
+          {
+            "box": [
+              29,
+              18,
+              32,
+              21
+            ],
+            "pixels": 12,
+            "nativeAnchor": [
+              31,
+              20
+            ]
+          },
+          {
+            "box": [
+              35,
+              18,
+              38,
+              21
+            ],
+            "pixels": 12,
+            "nativeAnchor": [
+              37,
+              20
+            ]
+          },
+          {
+            "box": [
+              41,
+              24,
+              44,
+              27
+            ],
+            "pixels": 12,
+            "nativeAnchor": [
+              43,
+              26
+            ]
+          },
+          {
+            "box": [
+              41,
+              36,
+              44,
+              39
+            ],
+            "pixels": 12,
+            "nativeAnchor": [
+              43,
+              38
+            ]
+          }
+        ],
+        "observedComponents": [
+          {
+            "box": [
+              41,
+              18,
+              44,
+              21
+            ],
+            "pixels": 12,
+            "nativeAnchor": [
+              43,
+              20
+            ]
+          },
+          {
+            "box": [
+              41,
+              24,
+              44,
+              27
+            ],
+            "pixels": 12,
+            "nativeAnchor": [
+              43,
+              26
+            ]
+          },
+          {
+            "box": [
+              41,
+              36,
+              44,
+              39
+            ],
+            "pixels": 12,
+            "nativeAnchor": [
+              43,
+              38
+            ]
+          }
+        ],
+        "observedFrame": "after.frame",
+        "matchesPredictedOccupancy": true,
+        "selectionBox": [
+          28,
+          17,
+          33,
+          22
+        ],
+        "selectionGrayBefore": 20,
+        "selectionGrayAfter": 0,
+        "returnedLevelsCompleted": [
+          0,
+          0
+        ]
+      },
+      "nativeCheck": {
+        "family": "sic_compose_visible_reductions",
+        "matched": true,
+        "reason": "predicted_selection_or_reduction_observed",
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:5:frame:f15764e3ebda535b",
+        "observed": "The jumping piece reached board position (43, 20). The piece it crossed is gone, leaving 3 in the group.",
+        "boardFingerprint": "f15764e3ebda535b"
+      },
+      "fields": {
+        "Why": {
+          "legacy": "The landing at board position (43, 20) is open and this jump is on a shortest measured route to one remaining piece.",
+          "native51b3": "The return of action 3 supported the prediction. The modeled jump can move the selected green piece at pixel (32, 21) to the open landing at pixel (44, 21) over the green piece at pixel (38, 21). The modeled jump removes the green piece at pixel (38, 21) to reduce 4 pieces to 3 pieces. The shortest route uses 3 modeled jumps to leave 1 piece.",
+          "nativeTextSha256": "14d03baaff14bb8f0c92fb8b9f790b932237f5b2c2e77a3a16f99f80ec1985ff",
+          "editorialVerdict": "hold_native_until_modal_correction_replayed",
+          "reason": "The source, crossed piece and destination are now named; the population decrease and remaining route connect this jump to the one-piece goal. The retained native wording still uses can move and asserts removal with removes. The may amendment is required to preserve the initial model uncertainty and has not been natively replayed.",
+          "proofBinding": [
+            "facts.route[0].source",
+            "facts.route[0].crossed",
+            "facts.route[0].landing",
+            "facts.occupiedBefore",
+            "facts.expectedOccupied",
+            "facts.route.length",
+            "choice.evidence",
+            "choice.continuation"
+          ],
+          "registryChanged": false,
+          "sourceOnlyModalPreview": "The return of action 3 supported the prediction. The modeled jump may move the selected green piece at pixel (32, 21) to the open landing at pixel (44, 21) over the green piece at pixel (38, 21). The modeled jump may remove the green piece at pixel (38, 21) to reduce 4 pieces to 3 pieces. The shortest route uses 3 modeled jumps to leave 1 piece.",
+          "sourceOnlyPreviewDisposition": "Improves hypothesis fidelity and retains endpoints/counts in the exact source rendering; pending native replay, not admitted."
+        },
+        "Check": {
+          "legacy": "The jumping piece should reach board position (43, 20) and the piece at board position (37, 20) should disappear.",
+          "native51b3": "Check whether the selected green piece at pixel (32, 21) moves to pixel (44, 21). Check whether the green piece at pixel (38, 21) disappears.",
+          "nativeTextSha256": "02d283adac99e695e7af5043f9c301a355d3e690ab803a01cb3d9bba2ce06789",
+          "editorialVerdict": "approve_exact_native_candidate_no_registry_change",
+          "reason": "The exact candidate names the selected source, target landing and crossed piece in two separate observable checks. It retains the useful inherited physical prediction without turning it into an observed fact.",
+          "proofBinding": [
+            "choice.expected",
+            "facts.selectedBefore",
+            "facts.expectedSelected",
+            "facts.expectedOccupied",
+            "before.frame",
+            "after.frame"
+          ],
+          "registryChanged": false
+        },
+        "Observed": {
+          "legacy": "The jumping piece reached board position (43, 20). The piece it crossed is gone, leaving 3 in the group.",
+          "native51b3": "57 pixels changed. The return supported the prediction after Click.",
+          "nativeTextSha256": "7a652d613328fb55766e62dd5c816e79cf061f8aa9bcfca50a9a5ec80174f3a6",
+          "editorialVerdict": "hold_legacy",
+          "reason": "The candidate reports 57 changed pixels and generic support but loses the actual landing, removal of the crossed piece and remaining population.",
+          "proofBinding": [
+            "receipt.nativeCheck",
+            "summary.proof",
+            "before.frame",
+            "after.frame"
+          ],
+          "registryChanged": false,
+          "proposedMeaningForCommonIntegration": "The green piece moved from pixel (32, 21) to pixel (44, 21). The piece at pixel (38, 21) disappeared, leaving 3 pieces.",
+          "proposalStatus": "Meaning proposal only; no producer edit, no native rendering, no admission."
+        }
+      },
+      "noviceLink": "The immediately preceding action selected this source. Click the named empty destination now to test the jump and removal, then use the returned remaining population to prepare the next jump.",
+      "playgroundOpen": {
+        "game": "LF52",
+        "mode": "SIC",
+        "startLevel": 1,
+        "action": 4,
+        "level": 1,
+        "inspect": [
+          "Why",
+          "Check",
+          "Observed",
+          "decision board",
+          "before board",
+          "animation",
+          "returned board"
+        ],
+        "specialFrame": null
+      }
+    },
+    {
+      "game": "LF52",
+      "level": 1,
+      "action": 5,
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 43,
+          "y": 20
+        }
+      },
+      "family": "sic_compose_visible_reductions",
+      "criterion": "visible_reduction.select_route_source",
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:5:frame:f15764e3ebda535b",
+      "capturedAt": {
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:5:frame:f15764e3ebda535b",
+        "sequence": 4,
+        "level": 1,
+        "stepIndex": 4
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:8c3509a81bc0b33c"
+      ],
+      "facts": {
+        "stage": "select",
+        "pieceInk": 14,
+        "occupiedBefore": [
+          [
+            43,
+            20
+          ],
+          [
+            43,
+            26
+          ],
+          [
+            43,
+            38
+          ]
+        ],
+        "selectedBefore": null,
+        "expectedOccupied": [
+          [
+            43,
+            20
+          ],
+          [
+            43,
+            26
+          ],
+          [
+            43,
+            38
+          ]
+        ],
+        "expectedSelected": [
+          43,
+          20
+        ],
+        "route": [
+          {
+            "source": [
+              43,
+              20
+            ],
+            "crossed": [
+              43,
+              26
+            ],
+            "landing": [
+              43,
+              32
+            ]
+          },
+          {
+            "source": [
+              43,
+              32
+            ],
+            "crossed": [
+              43,
+              38
+            ],
+            "landing": [
+              43,
+              44
+            ]
+          }
+        ]
+      },
+      "proof": {
+        "file": "LF52/native.jsonl.audit.jsonl",
+        "byteOffset": 803824,
+        "bytes": 227570,
+        "summarySha256": "ba63c9d0789981b276d32508b45e51c5889ba5e8d0d2302ffe38a45486c3e20e",
+        "beforeSha256": "a89c8fbaac895a9a8ef183f0e87b2b9cdf7f3b2ea7f048458008077fb5cd1a99",
+        "afterSha256": "4c10d3f1b86142a73f597e679f467d51504cab7169760e353e7914401c0d343d",
+        "sourceSha": "51b3e647199084b91c6d11f389c343887aaac0ab"
+      },
+      "packet": {
+        "path": "docs/diagnostics/sic-clarity-lot-3/evidence-51b3/LF52/action-5.json.gz",
+        "sha256": "ecea9f8511017d3436e701ab2faf71855b49cf71e87615b5a7e99e900df1ac2f",
+        "decodedSha256": "b1dcb5bac3bd6fcac1230e51a64e30446599bb7cffe687a9f356af1f72b3285c",
+        "bytes": 14741
+      },
+      "chronologicalPremise": {
+        "action": 4,
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:5:frame:f15764e3ebda535b",
+        "matched": true,
+        "reason": "predicted_selection_or_reduction_observed",
+        "guard": "selected_piece_and_landing_bound"
+      },
+      "observedEvidence": {
+        "action": 5,
+        "stage": "select",
+        "beforeComponents": [
+          {
+            "box": [
+              41,
+              18,
+              44,
+              21
+            ],
+            "pixels": 12,
+            "nativeAnchor": [
+              43,
+              20
+            ]
+          },
+          {
+            "box": [
+              41,
+              24,
+              44,
+              27
+            ],
+            "pixels": 12,
+            "nativeAnchor": [
+              43,
+              26
+            ]
+          },
+          {
+            "box": [
+              41,
+              36,
+              44,
+              39
+            ],
+            "pixels": 12,
+            "nativeAnchor": [
+              43,
+              38
+            ]
+          }
+        ],
+        "observedComponents": [
+          {
+            "box": [
+              41,
+              18,
+              44,
+              21
+            ],
+            "pixels": 12,
+            "nativeAnchor": [
+              43,
+              20
+            ]
+          },
+          {
+            "box": [
+              41,
+              24,
+              44,
+              27
+            ],
+            "pixels": 12,
+            "nativeAnchor": [
+              43,
+              26
+            ]
+          },
+          {
+            "box": [
+              41,
+              36,
+              44,
+              39
+            ],
+            "pixels": 12,
+            "nativeAnchor": [
+              43,
+              38
+            ]
+          }
+        ],
+        "observedFrame": "after.frame",
+        "matchesPredictedOccupancy": true,
+        "selectionBox": [
+          40,
+          17,
+          45,
+          22
+        ],
+        "selectionGrayBefore": 0,
+        "selectionGrayAfter": 20,
+        "returnedLevelsCompleted": [
+          0,
+          0
+        ],
+        "greenPixelsStationary": true
+      },
+      "nativeCheck": {
+        "family": "sic_compose_visible_reductions",
+        "matched": true,
+        "reason": "predicted_selection_or_reduction_observed",
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:6:frame:0d9061735e25beb4",
+        "observed": "The selection appeared at board position (43, 20) and the pieces stayed in place.",
+        "boardFingerprint": "0d9061735e25beb4"
+      },
+      "fields": {
+        "Why": {
+          "legacy": "The piece at board position (43, 20) can jump over the piece at board position (43, 26) to the open square at board position (43, 32). Select it to prepare that jump.",
+          "native51b3": "The return of action 4 supported the prediction. The modeled jump can move the green piece at pixel (44, 21) to the open landing at pixel (44, 33) over the green piece at pixel (44, 27). Select the green piece at pixel (44, 21) to prepare the next jump. The shortest route uses 2 modeled jumps to leave 1 piece.",
+          "nativeTextSha256": "72d10a01824ede758fd8c9aa50790b4146693abaa46966d519338fcbe5199728",
+          "editorialVerdict": "hold_native_until_modal_correction_replayed",
+          "reason": "The selected piece, crossed piece and open landing are now named and colored; selection is explicitly preparatory and the remaining modeled jump count explains the plan. The retained native wording still uses can move. The may amendment is required to preserve the initial model uncertainty and has not been natively replayed.",
+          "proofBinding": [
+            "facts.route[0].source",
+            "facts.route[0].crossed",
+            "facts.route[0].landing",
+            "facts.occupiedBefore",
+            "facts.expectedOccupied",
+            "facts.route.length",
+            "choice.evidence",
+            "choice.continuation"
+          ],
+          "registryChanged": false,
+          "sourceOnlyModalPreview": "The return of action 4 supported the prediction. The modeled jump may move the green piece at pixel (44, 21) to the open landing at pixel (44, 33) over the green piece at pixel (44, 27). Select the green piece at pixel (44, 21) to prepare the next jump. The shortest route uses 2 modeled jumps to leave 1 piece.",
+          "sourceOnlyPreviewDisposition": "Improves hypothesis fidelity and retains endpoints/counts in the exact source rendering; pending native replay, not admitted."
+        },
+        "Check": {
+          "legacy": "Check for the selection outline around this piece while the pieces stay in place.",
+          "native51b3": "Check whether the selection outline appears around the green piece at pixel (44, 21) while all 3 pieces stay in place.",
+          "nativeTextSha256": "456566eba1397f83e55fe07910238f30aa091edb367bc8e08eac22a4ee744179",
+          "editorialVerdict": "approve_exact_native_candidate_no_registry_change",
+          "reason": "The exact candidate is clearer than this piece: the green source location, selection outline and unchanged population count are all bound to the pre-command facts. The actual return confirms selection with no green-pixel displacement.",
+          "proofBinding": [
+            "choice.expected",
+            "facts.selectedBefore",
+            "facts.expectedSelected",
+            "facts.expectedOccupied",
+            "before.frame",
+            "after.frame"
+          ],
+          "registryChanged": false
+        },
+        "Observed": {
+          "legacy": "The selection appeared at board position (43, 20) and the pieces stayed in place.",
+          "native51b3": "29 pixels changed. The return supported the prediction after Click.",
+          "nativeTextSha256": "d587c2d750a38a1d20cabac117b0dc24fa6ec57d1e3a6b6d701abc1973db6941",
+          "editorialVerdict": "hold_legacy",
+          "reason": "The candidate reports 29 changed pixels and generic support but loses the selection outline appearing at the intended piece and the unchanged arrangement.",
+          "proofBinding": [
+            "receipt.nativeCheck",
+            "summary.proof",
+            "before.frame",
+            "after.frame"
+          ],
+          "registryChanged": false,
+          "proposedMeaningForCommonIntegration": "The selection outline appeared around the green piece at pixel (44, 21). All 3 green pieces stayed in place.",
+          "proposalStatus": "Meaning proposal only; no producer edit, no native rendering, no admission."
+        }
+      },
+      "noviceLink": "Click the source now so the next click can test the modeled jump; selecting itself should move no piece.",
+      "playgroundOpen": {
+        "game": "LF52",
+        "mode": "SIC",
+        "startLevel": 1,
+        "action": 5,
+        "level": 1,
+        "inspect": [
+          "Why",
+          "Check",
+          "Observed",
+          "decision board",
+          "before board",
+          "animation",
+          "returned board"
+        ],
+        "specialFrame": null
+      }
+    },
+    {
+      "game": "LF52",
+      "level": 1,
+      "action": 6,
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 43,
+          "y": 32
+        }
+      },
+      "family": "sic_compose_visible_reductions",
+      "criterion": "visible_reduction.execute_route_jump",
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:6:frame:0d9061735e25beb4",
+      "capturedAt": {
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:6:frame:0d9061735e25beb4",
+        "sequence": 5,
+        "level": 1,
+        "stepIndex": 5
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:8c3509a81bc0b33c"
+      ],
+      "facts": {
+        "stage": "jump",
+        "pieceInk": 14,
+        "occupiedBefore": [
+          [
+            43,
+            20
+          ],
+          [
+            43,
+            26
+          ],
+          [
+            43,
+            38
+          ]
+        ],
+        "selectedBefore": [
+          43,
+          20
+        ],
+        "expectedOccupied": [
+          [
+            43,
+            32
+          ],
+          [
+            43,
+            38
+          ]
+        ],
+        "expectedSelected": null,
+        "route": [
+          {
+            "source": [
+              43,
+              20
+            ],
+            "crossed": [
+              43,
+              26
+            ],
+            "landing": [
+              43,
+              32
+            ]
+          },
+          {
+            "source": [
+              43,
+              32
+            ],
+            "crossed": [
+              43,
+              38
+            ],
+            "landing": [
+              43,
+              44
+            ]
+          }
+        ]
+      },
+      "proof": {
+        "file": "LF52/native.jsonl.audit.jsonl",
+        "byteOffset": 1031394,
+        "bytes": 232893,
+        "summarySha256": "05243ddc9a25347b41a09b3a89cbb96feec291668d857f38a4e4126ba57f66ab",
+        "beforeSha256": "4c10d3f1b86142a73f597e679f467d51504cab7169760e353e7914401c0d343d",
+        "afterSha256": "2b4ed23b9bf975946ab197b06a9676813b2430ae7ad6be98f08113eafc7bf410",
+        "sourceSha": "51b3e647199084b91c6d11f389c343887aaac0ab"
+      },
+      "packet": {
+        "path": "docs/diagnostics/sic-clarity-lot-3/evidence-51b3/LF52/action-6.json.gz",
+        "sha256": "845f2cdf539f01f2323b69937ebadd1391c211937545f8c6a469fee145ac88a5",
+        "decodedSha256": "6f332f8adc31696cdc28e674391a877a2d512da2874664d4e3b66e58e2cb1850",
+        "bytes": 14895
+      },
+      "chronologicalPremise": {
+        "action": 5,
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:6:frame:0d9061735e25beb4",
+        "matched": true,
+        "reason": "predicted_selection_or_reduction_observed",
+        "guard": "selected_piece_and_landing_bound"
+      },
+      "observedEvidence": {
+        "action": 6,
+        "stage": "jump",
+        "beforeComponents": [
+          {
+            "box": [
+              41,
+              18,
+              44,
+              21
+            ],
+            "pixels": 12,
+            "nativeAnchor": [
+              43,
+              20
+            ]
+          },
+          {
+            "box": [
+              41,
+              24,
+              44,
+              27
+            ],
+            "pixels": 12,
+            "nativeAnchor": [
+              43,
+              26
+            ]
+          },
+          {
+            "box": [
+              41,
+              36,
+              44,
+              39
+            ],
+            "pixels": 12,
+            "nativeAnchor": [
+              43,
+              38
+            ]
+          }
+        ],
+        "observedComponents": [
+          {
+            "box": [
+              41,
+              30,
+              44,
+              33
+            ],
+            "pixels": 12,
+            "nativeAnchor": [
+              43,
+              32
+            ]
+          },
+          {
+            "box": [
+              41,
+              36,
+              44,
+              39
+            ],
+            "pixels": 12,
+            "nativeAnchor": [
+              43,
+              38
+            ]
+          }
+        ],
+        "observedFrame": "after.frame",
+        "matchesPredictedOccupancy": true,
+        "selectionBox": [
+          40,
+          17,
+          45,
+          22
+        ],
+        "selectionGrayBefore": 20,
+        "selectionGrayAfter": 0,
+        "returnedLevelsCompleted": [
+          0,
+          0
+        ]
+      },
+      "nativeCheck": {
+        "family": "sic_compose_visible_reductions",
+        "matched": true,
+        "reason": "predicted_selection_or_reduction_observed",
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:7:frame:6e8b7d2aeef2d27b",
+        "observed": "The jumping piece reached board position (43, 32). The piece it crossed is gone, leaving 2 in the group.",
+        "boardFingerprint": "6e8b7d2aeef2d27b"
+      },
+      "fields": {
+        "Why": {
+          "legacy": "The landing at board position (43, 32) is open and this jump is on a shortest measured route to one remaining piece.",
+          "native51b3": "The return of action 5 supported the prediction. The modeled jump can move the selected green piece at pixel (44, 21) to the open landing at pixel (44, 33) over the green piece at pixel (44, 27). The modeled jump removes the green piece at pixel (44, 27) to reduce 3 pieces to 2 pieces. The shortest route uses 2 modeled jumps to leave 1 piece.",
+          "nativeTextSha256": "3e75d6596e4b7bed2c07e32932c05a3101f18477ee5ff5d3b92527e89808457d",
+          "editorialVerdict": "hold_native_until_modal_correction_replayed",
+          "reason": "The source, crossed piece and destination are now named; the population decrease and remaining route connect this jump to the one-piece goal. The retained native wording still uses can move and asserts removal with removes. The may amendment is required to preserve the initial model uncertainty and has not been natively replayed.",
+          "proofBinding": [
+            "facts.route[0].source",
+            "facts.route[0].crossed",
+            "facts.route[0].landing",
+            "facts.occupiedBefore",
+            "facts.expectedOccupied",
+            "facts.route.length",
+            "choice.evidence",
+            "choice.continuation"
+          ],
+          "registryChanged": false,
+          "sourceOnlyModalPreview": "The return of action 5 supported the prediction. The modeled jump may move the selected green piece at pixel (44, 21) to the open landing at pixel (44, 33) over the green piece at pixel (44, 27). The modeled jump may remove the green piece at pixel (44, 27) to reduce 3 pieces to 2 pieces. The shortest route uses 2 modeled jumps to leave 1 piece.",
+          "sourceOnlyPreviewDisposition": "Improves hypothesis fidelity and retains endpoints/counts in the exact source rendering; pending native replay, not admitted."
+        },
+        "Check": {
+          "legacy": "The jumping piece should reach board position (43, 32) and the piece at board position (43, 26) should disappear.",
+          "native51b3": "Check whether the selected green piece at pixel (44, 21) moves to pixel (44, 33). Check whether the green piece at pixel (44, 27) disappears.",
+          "nativeTextSha256": "d6ef68d22c77786f73f52f1a93ac8c58b0795e0c903f90c4fbac42e1b56ee529",
+          "editorialVerdict": "approve_exact_native_candidate_no_registry_change",
+          "reason": "The exact candidate names the selected source, target landing and crossed piece in two separate observable checks. It retains the useful inherited physical prediction without turning it into an observed fact.",
+          "proofBinding": [
+            "choice.expected",
+            "facts.selectedBefore",
+            "facts.expectedSelected",
+            "facts.expectedOccupied",
+            "before.frame",
+            "after.frame"
+          ],
+          "registryChanged": false
+        },
+        "Observed": {
+          "legacy": "The jumping piece reached board position (43, 32). The piece it crossed is gone, leaving 2 in the group.",
+          "native51b3": "57 pixels changed. The return supported the prediction after Click.",
+          "nativeTextSha256": "7a652d613328fb55766e62dd5c816e79cf061f8aa9bcfca50a9a5ec80174f3a6",
+          "editorialVerdict": "hold_legacy",
+          "reason": "The candidate reports 57 changed pixels and generic support but loses the actual landing, removal of the crossed piece and remaining population.",
+          "proofBinding": [
+            "receipt.nativeCheck",
+            "summary.proof",
+            "before.frame",
+            "after.frame"
+          ],
+          "registryChanged": false,
+          "proposedMeaningForCommonIntegration": "The green piece moved from pixel (44, 21) to pixel (44, 33). The piece at pixel (44, 27) disappeared, leaving 2 pieces.",
+          "proposalStatus": "Meaning proposal only; no producer edit, no native rendering, no admission."
+        }
+      },
+      "noviceLink": "The immediately preceding action selected this source. Click the named empty destination now to test the jump and removal, then use the returned remaining population to prepare the next jump.",
+      "playgroundOpen": {
+        "game": "LF52",
+        "mode": "SIC",
+        "startLevel": 1,
+        "action": 6,
+        "level": 1,
+        "inspect": [
+          "Why",
+          "Check",
+          "Observed",
+          "decision board",
+          "before board",
+          "animation",
+          "returned board"
+        ],
+        "specialFrame": null
+      }
+    },
+    {
+      "game": "LF52",
+      "level": 1,
+      "action": 7,
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 43,
+          "y": 32
+        }
+      },
+      "family": "sic_compose_visible_reductions",
+      "criterion": "visible_reduction.select_route_source",
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:7:frame:6e8b7d2aeef2d27b",
+      "capturedAt": {
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:7:frame:6e8b7d2aeef2d27b",
+        "sequence": 6,
+        "level": 1,
+        "stepIndex": 6
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:8c3509a81bc0b33c"
+      ],
+      "facts": {
+        "stage": "select",
+        "pieceInk": 14,
+        "occupiedBefore": [
+          [
+            43,
+            32
+          ],
+          [
+            43,
+            38
+          ]
+        ],
+        "selectedBefore": null,
+        "expectedOccupied": [
+          [
+            43,
+            32
+          ],
+          [
+            43,
+            38
+          ]
+        ],
+        "expectedSelected": [
+          43,
+          32
+        ],
+        "route": [
+          {
+            "source": [
+              43,
+              32
+            ],
+            "crossed": [
+              43,
+              38
+            ],
+            "landing": [
+              43,
+              44
+            ]
+          }
+        ]
+      },
+      "proof": {
+        "file": "LF52/native.jsonl.audit.jsonl",
+        "byteOffset": 1264287,
+        "bytes": 230368,
+        "summarySha256": "26341b263a8013db7706e80fe15901ad944fc9285567f68b26a1c7852ca67750",
+        "beforeSha256": "2b4ed23b9bf975946ab197b06a9676813b2430ae7ad6be98f08113eafc7bf410",
+        "afterSha256": "5e6f78a70be1dc63ae0fa3c12354694e149052ec486b52e1f5b9cd78d4441516",
+        "sourceSha": "51b3e647199084b91c6d11f389c343887aaac0ab"
+      },
+      "packet": {
+        "path": "docs/diagnostics/sic-clarity-lot-3/evidence-51b3/LF52/action-7.json.gz",
+        "sha256": "252039026833813fe3fe9b7138815b2c44ebbfc8cca0130a13855245c0651180",
+        "decodedSha256": "bfeb010ee7c31965292c2806e9a5d6bd2df3a7b23ae1017ba572043f4b43406a",
+        "bytes": 14635
+      },
+      "chronologicalPremise": {
+        "action": 6,
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:7:frame:6e8b7d2aeef2d27b",
+        "matched": true,
+        "reason": "predicted_selection_or_reduction_observed",
+        "guard": "selected_piece_and_landing_bound"
+      },
+      "observedEvidence": {
+        "action": 7,
+        "stage": "select",
+        "beforeComponents": [
+          {
+            "box": [
+              41,
+              30,
+              44,
+              33
+            ],
+            "pixels": 12,
+            "nativeAnchor": [
+              43,
+              32
+            ]
+          },
+          {
+            "box": [
+              41,
+              36,
+              44,
+              39
+            ],
+            "pixels": 12,
+            "nativeAnchor": [
+              43,
+              38
+            ]
+          }
+        ],
+        "observedComponents": [
+          {
+            "box": [
+              41,
+              30,
+              44,
+              33
+            ],
+            "pixels": 12,
+            "nativeAnchor": [
+              43,
+              32
+            ]
+          },
+          {
+            "box": [
+              41,
+              36,
+              44,
+              39
+            ],
+            "pixels": 12,
+            "nativeAnchor": [
+              43,
+              38
+            ]
+          }
+        ],
+        "observedFrame": "after.frame",
+        "matchesPredictedOccupancy": true,
+        "selectionBox": [
+          40,
+          29,
+          45,
+          34
+        ],
+        "selectionGrayBefore": 0,
+        "selectionGrayAfter": 20,
+        "returnedLevelsCompleted": [
+          0,
+          0
+        ],
+        "greenPixelsStationary": true
+      },
+      "nativeCheck": {
+        "family": "sic_compose_visible_reductions",
+        "matched": true,
+        "reason": "predicted_selection_or_reduction_observed",
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:8:frame:3a19dade21a4a52c",
+        "observed": "The selection appeared at board position (43, 32) and the pieces stayed in place.",
+        "boardFingerprint": "3a19dade21a4a52c"
+      },
+      "fields": {
+        "Why": {
+          "legacy": "The piece at board position (43, 32) can jump over the piece at board position (43, 38) to the open square at board position (43, 44). Select it to prepare that jump.",
+          "native51b3": "The return of action 6 supported the prediction. The modeled jump can move the green piece at pixel (44, 33) to the open landing at pixel (44, 45) over the green piece at pixel (44, 39). Select the green piece at pixel (44, 33) to prepare the next jump. The shortest route uses 1 modeled jump to leave 1 piece.",
+          "nativeTextSha256": "186e672d53cd2555b2460516247453c6f302ed8f26e663812e151dea32c08d8d",
+          "editorialVerdict": "hold_native_until_modal_correction_replayed",
+          "reason": "The selected piece, crossed piece and open landing are now named and colored; selection is explicitly preparatory and the remaining modeled jump count explains the plan. The retained native wording still uses can move. The may amendment is required to preserve the initial model uncertainty and has not been natively replayed.",
+          "proofBinding": [
+            "facts.route[0].source",
+            "facts.route[0].crossed",
+            "facts.route[0].landing",
+            "facts.occupiedBefore",
+            "facts.expectedOccupied",
+            "facts.route.length",
+            "choice.evidence",
+            "choice.continuation"
+          ],
+          "registryChanged": false,
+          "sourceOnlyModalPreview": "The return of action 6 supported the prediction. The modeled jump may move the green piece at pixel (44, 33) to the open landing at pixel (44, 45) over the green piece at pixel (44, 39). Select the green piece at pixel (44, 33) to prepare the next jump. The shortest route uses 1 modeled jump to leave 1 piece.",
+          "sourceOnlyPreviewDisposition": "Improves hypothesis fidelity and retains endpoints/counts in the exact source rendering; pending native replay, not admitted."
+        },
+        "Check": {
+          "legacy": "Check for the selection outline around this piece while the pieces stay in place.",
+          "native51b3": "Check whether the selection outline appears around the green piece at pixel (44, 33) while both pieces stay in place.",
+          "nativeTextSha256": "4c818a15fd54559acb925f4dde7016db693906f2cb371184947d29db422b77e9",
+          "editorialVerdict": "approve_exact_native_candidate_no_registry_change",
+          "reason": "The exact candidate is clearer than this piece: the green source location, selection outline and unchanged population count are all bound to the pre-command facts. The actual return confirms selection with no green-pixel displacement.",
+          "proofBinding": [
+            "choice.expected",
+            "facts.selectedBefore",
+            "facts.expectedSelected",
+            "facts.expectedOccupied",
+            "before.frame",
+            "after.frame"
+          ],
+          "registryChanged": false
+        },
+        "Observed": {
+          "legacy": "The selection appeared at board position (43, 32) and the pieces stayed in place.",
+          "native51b3": "29 pixels changed. The return supported the prediction after Click.",
+          "nativeTextSha256": "d587c2d750a38a1d20cabac117b0dc24fa6ec57d1e3a6b6d701abc1973db6941",
+          "editorialVerdict": "hold_legacy",
+          "reason": "The candidate reports 29 changed pixels and generic support but loses the selection outline appearing at the intended piece and the unchanged arrangement.",
+          "proofBinding": [
+            "receipt.nativeCheck",
+            "summary.proof",
+            "before.frame",
+            "after.frame"
+          ],
+          "registryChanged": false,
+          "proposedMeaningForCommonIntegration": "The selection outline appeared around the green piece at pixel (44, 33). All 2 green pieces stayed in place.",
+          "proposalStatus": "Meaning proposal only; no producer edit, no native rendering, no admission."
+        }
+      },
+      "noviceLink": "Click the source now so the next click can test the modeled jump; selecting itself should move no piece.",
+      "playgroundOpen": {
+        "game": "LF52",
+        "mode": "SIC",
+        "startLevel": 1,
+        "action": 7,
+        "level": 1,
+        "inspect": [
+          "Why",
+          "Check",
+          "Observed",
+          "decision board",
+          "before board",
+          "animation",
+          "returned board"
+        ],
+        "specialFrame": null
+      }
+    },
+    {
+      "game": "LF52",
+      "level": 1,
+      "action": 8,
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 43,
+          "y": 44
+        }
+      },
+      "family": "sic_compose_visible_reductions",
+      "criterion": "visible_reduction.execute_route_jump",
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:8:frame:3a19dade21a4a52c",
+      "capturedAt": {
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:8:frame:3a19dade21a4a52c",
+        "sequence": 7,
+        "level": 1,
+        "stepIndex": 7
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:8c3509a81bc0b33c"
+      ],
+      "facts": {
+        "stage": "jump",
+        "pieceInk": 14,
+        "occupiedBefore": [
+          [
+            43,
+            32
+          ],
+          [
+            43,
+            38
+          ]
+        ],
+        "selectedBefore": [
+          43,
+          32
+        ],
+        "expectedOccupied": [
+          [
+            43,
+            44
+          ]
+        ],
+        "expectedSelected": null,
+        "route": [
+          {
+            "source": [
+              43,
+              32
+            ],
+            "crossed": [
+              43,
+              38
+            ],
+            "landing": [
+              43,
+              44
+            ]
+          }
+        ]
+      },
+      "proof": {
+        "file": "LF52/native.jsonl.audit.jsonl",
+        "byteOffset": 1494655,
+        "bytes": 421665,
+        "summarySha256": "b1f9f1db99e1d0d5d355179a8cd20ded24913228b5b521f5539eb6ece2211316",
+        "beforeSha256": "5e6f78a70be1dc63ae0fa3c12354694e149052ec486b52e1f5b9cd78d4441516",
+        "afterSha256": "631e4ffa2e3ced251111a9d0506db6cd00802fcde5ba55b4d9917f6b7aeda5d6",
+        "sourceSha": "51b3e647199084b91c6d11f389c343887aaac0ab"
+      },
+      "packet": {
+        "path": "docs/diagnostics/sic-clarity-lot-3/evidence-51b3/LF52/action-8.json.gz",
+        "sha256": "ec8b5b491e68890a52264861eed87c1df98384a062849a1042bbf30ed4ab484f",
+        "decodedSha256": "7fe6f3cc3b377e7e28eafe96ef557ba29381654d9dfcdeb3b9db5fef6038235c",
+        "bytes": 20286
+      },
+      "chronologicalPremise": {
+        "action": 7,
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:8:frame:3a19dade21a4a52c",
+        "matched": true,
+        "reason": "predicted_selection_or_reduction_observed",
+        "guard": "selected_piece_and_landing_bound"
+      },
+      "observedEvidence": {
+        "action": 8,
+        "stage": "jump",
+        "beforeComponents": [
+          {
+            "box": [
+              41,
+              30,
+              44,
+              33
+            ],
+            "pixels": 12,
+            "nativeAnchor": [
+              43,
+              32
+            ]
+          },
+          {
+            "box": [
+              41,
+              36,
+              44,
+              39
+            ],
+            "pixels": 12,
+            "nativeAnchor": [
+              43,
+              38
+            ]
+          }
+        ],
+        "observedComponents": [
+          {
+            "box": [
+              41,
+              42,
+              44,
+              45
+            ],
+            "pixels": 12,
+            "nativeAnchor": [
+              43,
+              44
+            ]
+          }
+        ],
+        "observedFrame": "after.frames[9] (animation frame 10)",
+        "matchesPredictedOccupancy": true,
+        "selectionBox": [
+          40,
+          29,
+          45,
+          34
+        ],
+        "selectionGrayBefore": 20,
+        "selectionGrayAfter": 0,
+        "returnedLevelsCompleted": [
+          0,
+          1
+        ]
+      },
+      "nativeCheck": {
+        "family": "sic_compose_visible_reductions",
+        "matched": true,
+        "reason": "official_boundary",
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:9:frame:940ff33fd4d60dad",
+        "boardFingerprint": "940ff33fd4d60dad",
+        "recoveryNeed": {
+          "id": "sic-need:7b769a742bb112287f964c3ae052849564482a4d563fba73db867bf60a5371f1",
+          "status": "satisfied"
+        }
+      },
+      "fields": {
+        "Why": {
+          "legacy": "The landing at board position (43, 44) is open and this jump is on a shortest measured route to one remaining piece.",
+          "native51b3": "The return of action 7 supported the prediction. The modeled jump can move the selected green piece at pixel (44, 33) to the open landing at pixel (44, 45) over the green piece at pixel (44, 39). The modeled jump removes the green piece at pixel (44, 39) to reduce 2 pieces to 1 piece. The shortest route uses 1 modeled jump to leave 1 piece.",
+          "nativeTextSha256": "a18304e26a4dce670e07f839cc535f14594ad915c3fb258c92bbb67c1aeaa88a",
+          "editorialVerdict": "hold_native_until_modal_correction_replayed",
+          "reason": "The source, crossed piece and destination are now named; the population decrease and remaining route connect this jump to the one-piece goal. The retained native wording still uses can move and asserts removal with removes. The may amendment is required to preserve the initial model uncertainty and has not been natively replayed.",
+          "proofBinding": [
+            "facts.route[0].source",
+            "facts.route[0].crossed",
+            "facts.route[0].landing",
+            "facts.occupiedBefore",
+            "facts.expectedOccupied",
+            "facts.route.length",
+            "choice.evidence",
+            "choice.continuation"
+          ],
+          "registryChanged": false,
+          "sourceOnlyModalPreview": "The return of action 7 supported the prediction. The modeled jump may move the selected green piece at pixel (44, 33) to the open landing at pixel (44, 45) over the green piece at pixel (44, 39). The modeled jump may remove the green piece at pixel (44, 39) to reduce 2 pieces to 1 piece. The shortest route uses 1 modeled jump to leave 1 piece.",
+          "sourceOnlyPreviewDisposition": "Improves hypothesis fidelity and retains endpoints/counts in the exact source rendering; pending native replay, not admitted."
+        },
+        "Check": {
+          "legacy": "The jumping piece should reach board position (43, 44) and the piece at board position (43, 38) should disappear.",
+          "native51b3": "Check whether the selected green piece at pixel (44, 33) moves to pixel (44, 45). Check whether the green piece at pixel (44, 39) disappears.",
+          "nativeTextSha256": "62c38fe1a16f533db8136da1143b4c85487cb089d52ec83cd0f690e8520d4a3e",
+          "editorialVerdict": "approve_exact_native_candidate_no_registry_change",
+          "reason": "The exact candidate names the selected source, target landing and crossed piece in two separate observable checks. It retains the useful inherited physical prediction without turning it into an observed fact.",
+          "proofBinding": [
+            "choice.expected",
+            "facts.selectedBefore",
+            "facts.expectedSelected",
+            "facts.expectedOccupied",
+            "before.frame",
+            "after.frames[9] (animation frame 10)"
+          ],
+          "registryChanged": false
+        },
+        "Observed": {
+          "legacy": "The winning animation shows the jumping piece on the predicted square. The piece it crossed is gone, leaving one piece in the group. The game recorded another completed level.",
+          "native51b3": "SIC completed level 1.",
+          "nativeTextSha256": "fb26638db30cb79c5da199b1b8e3b10379fa465f1b6d4369c39ad77dd0397c82",
+          "editorialVerdict": "hold_legacy",
+          "reason": "Official level completion is true but omits the decisive physical return: exact animation frame 10 has one green piece on the predicted landing and both prior positions empty. The final settled board is already level 2, so it cannot substitute for that animation proof.",
+          "proofBinding": [
+            "receipt.nativeCheck",
+            "summary.proof",
+            "before.frame",
+            "after.frames[9] (animation frame 10)"
+          ],
+          "registryChanged": false,
+          "proposedMeaningForCommonIntegration": "Animation frame 10 shows the green piece at pixel (44, 45). The source at pixel (44, 33) and the crossed piece position at pixel (44, 39) are empty, leaving one piece. The game recorded level 1 as completed.",
+          "proposalStatus": "Meaning proposal only; no producer edit, no native rendering, no admission."
+        }
+      },
+      "noviceLink": "The immediately preceding action selected this source. Click the named empty destination now to test the jump and removal, then use the returned remaining population to prepare the next jump.",
+      "playgroundOpen": {
+        "game": "LF52",
+        "mode": "SIC",
+        "startLevel": 1,
+        "action": 8,
+        "level": 1,
+        "inspect": [
+          "Why",
+          "Check",
+          "Observed",
+          "decision board",
+          "before board",
+          "animation",
+          "returned board"
+        ],
+        "specialFrame": 10
+      }
+    }
+  ],
+  "commonIntegrationCases": [
+    {
+      "action": 521,
+      "level": 8,
+      "criterion": "carriers.move_solve",
+      "legacy": {
+        "Why": "An earlier return confirmed that this command moves the outline right along the rail. The measured route leads to a jump from row 51, column 57 to row 51, column 45. 7 rail moves remain before the jump. The lowest-cost route the model found uses 34 modeled commands to leave one piece in the tracked group. SIC considered 6 ways to start the route.",
+        "Check": "4 rail outlines should move together. Compare the pieces or supports expected to move with them.",
+        "Observed": "2 previously occupied rail positions are visibly empty. 2 new visible positions show rail outlines, including row 39, column 15."
+      },
+      "native51b3": {
+        "Why": "The earlier return changed the group of the visible supports and the earlier return confirmed the rightward displacement of Right and 7 moves can prepare the jump at row 13, column 10 to the landing at row 13, column 8 and the selected route minimizes the cost of 34 commands among the compared routes.",
+        "Check": null,
+        "Observed": "A pattern moved from pixel (25, 54) to pixel (31, 54). The return supported the prediction after Right."
+      },
+      "facts": {
+        "stage": "move",
+        "command": "ACTION4",
+        "source": null,
+        "landing": null,
+        "dock": false,
+        "peerTrial": false,
+        "reframes": false,
+        "purpose": "solve",
+        "beforePieces": 2,
+        "afterPieces": 2,
+        "knownVector": [
+          1,
+          0
+        ],
+        "wantedVector": [
+          1,
+          0
+        ],
+        "pendingJump": {
+          "source": [
+            9,
+            12
+          ],
+          "landing": [
+            7,
+            12
+          ],
+          "railMoves": 7
+        },
+        "comparison": {
+          "firstOperations": [
+            [
+              "jump",
+              [
+                5,
+                5
+              ],
+              [
+                5,
+                7
+              ]
+            ],
+            [
+              "jump",
+              [
+                5,
+                6
+              ],
+              [
+                5,
+                4
+              ]
+            ],
+            [
+              "jump",
+              [
+                9,
+                12
+              ],
+              [
+                7,
+                12
+              ]
+            ],
+            [
+              "move",
+              [
+                1,
+                0
+              ]
+            ]
+          ],
+          "firstOperationCount": 6,
+          "commandCost": 34,
+          "ordering": "command_cost"
+        },
+        "fullSearchStatus": "found",
+        "retained": false,
+        "revision": {
+          "entering": 2,
+          "learnedPlot": false,
+          "learnedVacancy": false,
+          "leaving": 0,
+          "newPieces": 0
+        },
+        "current": [
+          [
+            [
+              1,
+              10
+            ],
+            [
+              9,
+              8
+            ]
+          ],
+          [
+            [
+              1,
+              10
+            ],
+            [
+              3,
+              13
+            ],
+            [
+              4,
+              13
+            ],
+            [
+              5,
+              13
+            ],
+            [
+              8,
+              11
+            ]
+          ],
+          [
+            [
+              3,
+              13
+            ],
+            [
+              5,
+              13
+            ]
+          ],
+          [
+            [
+              5,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              8,
+              12
+            ],
+            [
+              9,
+              12
+            ]
+          ]
+        ],
+        "expected": [
+          [
+            [
+              2,
+              10
+            ],
+            [
+              9,
+              8
+            ]
+          ],
+          [
+            [
+              2,
+              10
+            ],
+            [
+              4,
+              13
+            ],
+            [
+              5,
+              13
+            ],
+            [
+              6,
+              13
+            ],
+            [
+              8,
+              11
+            ]
+          ],
+          [
+            [
+              4,
+              13
+            ],
+            [
+              6,
+              13
+            ]
+          ],
+          [
+            [
+              5,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              8,
+              12
+            ],
+            [
+              9,
+              12
+            ]
+          ]
+        ],
+        "path": [
+          [
+            "move",
+            [
+              1,
+              0
+            ]
+          ],
+          [
+            "move",
+            [
+              1,
+              0
+            ]
+          ],
+          [
+            "move",
+            [
+              1,
+              0
+            ]
+          ],
+          [
+            "move",
+            [
+              0,
+              1
+            ]
+          ],
+          [
+            "move",
+            [
+              -1,
+              0
+            ]
+          ],
+          [
+            "move",
+            [
+              -1,
+              0
+            ]
+          ],
+          [
+            "move",
+            [
+              -1,
+              0
+            ]
+          ],
+          [
+            "jump",
+            [
+              9,
+              12
+            ],
+            [
+              7,
+              12
+            ]
+          ],
+          [
+            "jump",
+            [
+              8,
+              12
+            ],
+            [
+              6,
+              12
+            ]
+          ],
+          [
+            "jump",
+            [
+              7,
+              12
+            ],
+            [
+              5,
+              12
+            ]
+          ],
+          [
+            "jump",
+            [
+              6,
+              12
+            ],
+            [
+              4,
+              12
+            ]
+          ],
+          [
+            "jump",
+            [
+              4,
+              11
+            ],
+            [
+              4,
+              13
+            ]
+          ],
+          [
+            "move",
+            [
+              1,
+              0
+            ]
+          ],
+          [
+            "move",
+            [
+              1,
+              0
+            ]
+          ],
+          [
+            "move",
+            [
+              1,
+              0
+            ]
+          ],
+          [
+            "move",
+            [
+              1,
+              0
+            ]
+          ],
+          [
+            "jump",
+            [
+              4,
+              12
+            ],
+            [
+              6,
+              12
+            ]
+          ],
+          [
+            "jump",
+            [
+              5,
+              12
+            ],
+            [
+              7,
+              12
+            ]
+          ],
+          [
+            "jump",
+            [
+              6,
+              12
+            ],
+            [
+              8,
+              12
+            ]
+          ],
+          [
+            "jump",
+            [
+              8,
+              13
+            ],
+            [
+              8,
+              11
+            ]
+          ],
+          [
+            "move",
+            [
+              0,
+              -1
+            ]
+          ],
+          [
+            "move",
+            [
+              1,
+              0
+            ]
+          ],
+          [
+            "move",
+            [
+              0,
+              -1
+            ]
+          ],
+          [
+            "jump",
+            [
+              9,
+              9
+            ],
+            [
+              9,
+              7
+            ]
+          ]
+        ]
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:521:frame:bb3c47da9288b5db",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:483:frame:2036d158514fec00",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:484:frame:662003dbccd4b1ed",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:485:frame:2f0589daba1f96d2",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:486:frame:f8e09b98f8620c64",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:487:frame:bc7c7e62f8827787",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:515:frame:5a59cc9850cae230",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:516:frame:6edf57fa1bdfa37b",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:517:frame:15454db850a090e9",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:518:frame:28c4035f78c5b89c",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:519:frame:da8fd21fff95a1ab",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:520:frame:4d9310bcdb03bdef",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:498:frame:3d6b5b8057b98cfe",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:20:frame:48dfa5457ddc9439",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:31:frame:84f69a4179e8edce",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:12:frame:e2924626b737d0af",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:15:frame:4135946cd4b28344"
+      ],
+      "proof": {
+        "file": "LF52/native.jsonl.audit.jsonl",
+        "byteOffset": 227747254,
+        "bytes": 479569,
+        "summarySha256": "fd6839aa1956e8a1736fe0a89504503ff4a1917dfa294316c03f5c6280f9d613",
+        "beforeSha256": "1759d067d2b551f9c84fa8895ecd4e4de8254df10c98b81ee00c0a02ad73687d",
+        "afterSha256": "41c8a0d35b1f5719e7f1edbd34fe6e213daaf731b83f7895e68f506c08c66ab9",
+        "sourceSha": "51b3e647199084b91c6d11f389c343887aaac0ab"
+      },
+      "packet": "docs/diagnostics/sic-clarity-lot-3/evidence-51b3/LF52/action-521.json.gz",
+      "nativeCheck": {
+        "family": "sic_transport_and_reduce_visible_population",
+        "matched": true,
+        "reason": "carrier_and_population_projection_confirmed",
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:522:frame:2ef397aeeae17aef",
+        "observed": "2 previously occupied rail positions are visibly empty. 2 new visible positions show rail outlines, including row 39, column 15.",
+        "boardFingerprint": "2ef397aeeae17aef"
+      },
+      "disposition": "Hold legacy separately for Why, Check and Observed; common producer/render work recorded only. No source changes here.",
+      "precedingContextAction": 520,
+      "readerGap": "After Down reveals two rail outlines, why does Right now set up the jump, where should the reader look, and what exactly must move together? The selected route exists, but the new coordinates point to the wrong visible squares.",
+      "whyDefect": "pendingJump source [9,12] and landing [7,12] are model cells. carrierChoiceRationale passes them to cell() and renders row 13,column 10 -> row 13,column 8, while observed-carrier-reduction boardPlace applies the grid/viewport and correctly renders row 51,column 57 -> row 51,column 45. Keep the seven rail moves, 34 modeled commands and six compared starts.",
+      "checkDefect": "No composed Check; inherited requires four rail outlines to move together, with pieces/supports compared.",
+      "observedDefect": "A single 4x5 pattern translation is real but loses two vacated and two newly occupied rail positions, including row 39,column 15, which nativeCheck retains.",
+      "sourceCases": [
+        {
+          "path": "src/sic/choice-structure-rationales.ts",
+          "symbol": "carrierChoiceRationale / pendingJump via cell"
+        },
+        {
+          "path": "src/sic/observed-carrier-reduction.ts",
+          "symbol": "visibleBoardPosition, boardPlace and emitted carrier choice facts"
+        },
+        {
+          "path": "src/sic/resolution-language-en.ts",
+          "symbol": "resultClauses fallback"
+        }
+      ],
+      "proposedTests": [
+        "Under two viewport offsets, the same logical pending jump must produce the correct corresponding visible board locations; never show model coordinates as screen cells.",
+        "If an endpoint is outside the view or the grid binding is absent, do not invent a public visible coordinate.",
+        "Track all expected moved rail outlines: one translated pattern cannot certify all four; a mismatched carried piece must remain explicit.",
+        "Distinguish two vacated and two new outlines from an aggregate pixel difference and from a single translation."
+      ]
+    },
+    {
+      "action": 713,
+      "level": 10,
+      "criterion": "carriers.remove_crossed_piece",
+      "legacy": {
+        "Why": "The jump from row 61, column 45 to row 49, column 45 crosses the piece at row 55, column 45. The model predicts its removal, leaving 1 pieces in the tracked group.",
+        "Check": "Look for the jumping piece at row 49, column 45 and check whether the crossed piece at row 55, column 45 disappears.",
+        "Observed": "The winning animation shows the jumping piece on the predicted square. The piece it crossed is gone, leaving one piece in the group. The game recorded another completed level."
+      },
+      "native51b3": {
+        "Why": "The observed arrangement supports the next step and the jump crosses the intermediate piece so the modeled jump can reduce 2 pieces to 1 piece.",
+        "Check": null,
+        "Observed": "SIC completed level 10."
+      },
+      "facts": {
+        "stage": "jump",
+        "command": "ACTION6",
+        "source": [
+          7,
+          9
+        ],
+        "landing": [
+          7,
+          7
+        ],
+        "dock": false,
+        "peerTrial": false,
+        "reframes": false,
+        "purpose": "solve",
+        "beforePieces": 2,
+        "afterPieces": 1,
+        "retained": true,
+        "current": [
+          [
+            [
+              7,
+              8
+            ],
+            [
+              7,
+              9
+            ]
+          ],
+          [
+            [
+              3,
+              6
+            ],
+            [
+              4,
+              1
+            ],
+            [
+              5,
+              3
+            ],
+            [
+              6,
+              1
+            ],
+            [
+              9,
+              7
+            ],
+            [
+              9,
+              8
+            ],
+            [
+              9,
+              9
+            ]
+          ],
+          [],
+          [
+            [
+              3,
+              8
+            ],
+            [
+              4,
+              1
+            ],
+            [
+              5,
+              7
+            ],
+            [
+              6,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ],
+            [
+              9,
+              7
+            ],
+            [
+              9,
+              8
+            ],
+            [
+              9,
+              9
+            ]
+          ]
+        ],
+        "expected": [
+          [
+            [
+              7,
+              7
+            ]
+          ],
+          [
+            [
+              3,
+              6
+            ],
+            [
+              4,
+              1
+            ],
+            [
+              5,
+              3
+            ],
+            [
+              6,
+              1
+            ],
+            [
+              9,
+              7
+            ],
+            [
+              9,
+              8
+            ],
+            [
+              9,
+              9
+            ]
+          ],
+          [],
+          [
+            [
+              3,
+              8
+            ],
+            [
+              4,
+              1
+            ],
+            [
+              5,
+              7
+            ],
+            [
+              6,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ],
+            [
+              9,
+              7
+            ],
+            [
+              9,
+              8
+            ],
+            [
+              9,
+              9
+            ]
+          ]
+        ],
+        "path": [
+          [
+            "jump",
+            [
+              7,
+              9
+            ],
+            [
+              7,
+              7
+            ]
+          ]
+        ]
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:10:revision:713:frame:ab28ea18632b8af3",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:9:revision:663:frame:7efaa239b2c438f2",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:9:revision:664:frame:27e6d06d50a0dcf2",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:9:revision:665:frame:1629f4cac9be7b47",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:9:revision:666:frame:ab14e8455421fd77",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:10:revision:667:frame:5bd5eb965735fb55",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:10:revision:707:frame:becd44dbc037cb1e",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:10:revision:708:frame:93667292ab3030fc",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:10:revision:709:frame:040be343490f9bde",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:10:revision:710:frame:a86b71cfe5527386",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:10:revision:711:frame:2387fbdb05dace8d",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:10:revision:712:frame:5d4f04c6427e0bd2",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:498:frame:3d6b5b8057b98cfe",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:20:frame:48dfa5457ddc9439",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:31:frame:84f69a4179e8edce",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:12:frame:e2924626b737d0af",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:15:frame:4135946cd4b28344"
+      ],
+      "proof": {
+        "file": "LF52/native.jsonl.audit.jsonl",
+        "byteOffset": 318009583,
+        "bytes": 637266,
+        "summarySha256": "7c4058be71f24aab77cf73f7f8d2e3869f39968c20df9f57f4a6ecfd5add2ece",
+        "beforeSha256": "c9504fcc19e00696c7efc586fbabad48b7b3b12159fd28df4598b8cd877931f2",
+        "afterSha256": "53b001b2324b89880c5969eeb954cd9fcd492e15f8753e23d0ac46f797dcab69",
+        "sourceSha": "51b3e647199084b91c6d11f389c343887aaac0ab"
+      },
+      "packet": "docs/diagnostics/sic-clarity-lot-3/evidence-51b3/LF52/action-713.json.gz",
+      "nativeCheck": {
+        "family": "sic_transport_and_reduce_visible_population",
+        "matched": true,
+        "reason": "official_boundary",
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:10:revision:714:frame:00d173ac0c4377f3",
+        "boardFingerprint": "00d173ac0c4377f3",
+        "recoveryNeed": {
+          "id": "sic-need:aaf58838eb24b163f5032917fcf73ec6203912a1f9e1e79c0b6dc67840c62949",
+          "status": "satisfied"
+        }
+      },
+      "disposition": "Hold legacy separately for Why, Check and Observed; common producer/render work recorded only. No source changes here.",
+      "precedingContextAction": 712,
+      "readerGap": "A712 selected the source, and A713 clicks its landing. The candidate describes neither source nor crossed square nor destination; score alone cannot show that the modeled last reduction happened.",
+      "whyDefect": "The inherited row 61,column 45 -> row 49,column 45 over row 55,column 45 is missing, though source [7,9] and landing [7,7] remain in facts and the public command is raw [44,48]. The same carrier viewport binding must supply the three public anchors.",
+      "checkDefect": "No composed Check; retain both the jumping piece at row 49,column 45 and disappearance at row 55,column 45.",
+      "observedDefect": "Exact winning frame 10 independently shows one remaining green piece at the predicted target and empty old source/crossed positions. Level completion alone loses that explanation.",
+      "completionProof": {
+        "action": 713,
+        "label": "Completion animation",
+        "beforeLabel": "Before the winning action",
+        "afterLabel": "Animation frame 10 from the winning action",
+        "before": [
+          [
+            1,
+            2,
+            2,
+            1
+          ],
+          [
+            2,
+            1,
+            1,
+            2
+          ],
+          [
+            2,
+            1,
+            1,
+            2
+          ],
+          [
+            1,
+            2,
+            2,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            14,
+            14,
+            1
+          ],
+          [
+            14,
+            14,
+            14,
+            14
+          ],
+          [
+            14,
+            14,
+            14,
+            14
+          ],
+          [
+            1,
+            14,
+            14,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            3,
+            3,
+            3,
+            3
+          ],
+          [
+            3,
+            14,
+            14,
+            3
+          ],
+          [
+            14,
+            14,
+            14,
+            14
+          ],
+          [
+            14,
+            14,
+            14,
+            14
+          ],
+          [
+            3,
+            14,
+            14,
+            3
+          ]
+        ],
+        "after": [
+          [
+            1,
+            14,
+            14,
+            1
+          ],
+          [
+            14,
+            14,
+            14,
+            14
+          ],
+          [
+            14,
+            14,
+            14,
+            14
+          ],
+          [
+            1,
+            14,
+            14,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ]
+        ]
+      },
+      "sourceCases": [
+        {
+          "path": "src/sic/choice-structure-rationales.ts",
+          "symbol": "carrierChoiceRationale / remove_crossed_piece"
+        },
+        {
+          "path": "src/sic/observed-carrier-reduction.ts",
+          "symbol": "source/landing/intermediate binding and completion observation"
+        },
+        {
+          "path": "src/sic/resolution-language-en.ts",
+          "symbol": "resultClauses official completion fallback"
+        }
+      ],
+      "proposedTests": [
+        "A score without an animation frame showing the landing cannot become witnessed arrival or removal.",
+        "A winning frame that preserves the crossed piece must refute removal even if the official level increments.",
+        "Inspect the current action frame, not the next level board, and preserve source/landing/over coordinate transformations."
+      ]
+    },
+    {
+      "actions": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "scope": "Observed for visible reductions",
+      "defect": "Generic pixel count plus supported prediction replaces available native physical explanation; final score replaces the winning-frame proof.",
+      "producer": "src/sic/resolution-language-en.ts resultClauses and source-grounded physical-return producer",
+      "proposedTests": [
+        "Two frames with equal changed-pixel totals but different piece/selection outcomes must render different physical observations.",
+        "A source/crossed/destination mismatch must not be hidden by matched=true or a score change.",
+        "Selection leaves every piece fixed; jump removes exactly the crossed piece and puts the source piece at the landing.",
+        "For a winning jump use its retained physical animation frame before any next-level board."
+      ],
+      "sourceChanges": false
+    }
+  ],
+  "qualityRating": {
+    "scope": "Only complete chronological level 1, actions 1-8, native 51b3 wording. No score credit for the unreplayed may amendment or proposed Observed wording.",
+    "rubric": "docs/diagnostics/sic-choice-rationale-109/explainability-rubric.md",
+    "legacyExcluded": true,
+    "scores": {
+      "clarity": {
+        "score": 3.5,
+        "reason": "Why and Check name the green pieces and all three jump sites and distinguish selection from a jump. Remaining modeled jump counts make the goal intelligible. Repeated generic support and nonphysical Observed leave the reader to inspect proof for actual progress."
+      },
+      "fidelity": {
+        "score": 3,
+        "reason": "Facts, counts and positions faithfully match the selected route. Native can/removes overstate initial certainty before the first physical jump; local may is not credited yet. The Observed omissions also lose useful inherited details."
+      },
+      "continuity": {
+        "score": 2.5,
+        "reason": "All eight commands form a coherent selection/jump sequence and checks name their immediate expected effects, but Observed does not report those effects; the next supported prediction therefore leaves the central physical link unstated."
+      },
+      "evidence": {
+        "score": 3.5,
+        "reason": "Coordinates, piece color, complete source facts, past observations, decision board and exact physical frames trace the plan and returns. Generic pixel totals and score still fail to expose the most useful evidence in the composed result."
+      },
+      "decisiveCoverage": {
+        "score": 5,
+        "numerator": 3,
+        "denominator": 3,
+        "moments": [
+          {
+            "id": "LF52:L1:action:1",
+            "level": 1,
+            "sequence": 1,
+            "kind": "action",
+            "reasons": [
+              "first_observed_decision_variant",
+              "level_entry"
+            ],
+            "hasDynamicTriplet": true,
+            "sourceChoiceRetained": true,
+            "priorEvidenceLinked": true,
+            "allChannelsQualified": false
+          },
+          {
+            "id": "LF52:L1:action:2",
+            "level": 1,
+            "sequence": 2,
+            "kind": "action",
+            "reasons": [
+              "first_observed_decision_variant"
+            ],
+            "hasDynamicTriplet": true,
+            "sourceChoiceRetained": true,
+            "priorEvidenceLinked": true,
+            "allChannelsQualified": false
+          },
+          {
+            "id": "LF52:L1:action:8",
+            "level": 1,
+            "sequence": 8,
+            "kind": "action",
+            "reasons": [
+              "level_completion"
+            ],
+            "hasDynamicTriplet": true,
+            "sourceChoiceRetained": true,
+            "priorEvidenceLinked": true,
+            "allChannelsQualified": false
+          }
+        ],
+        "method": "Imported selectDecisiveMoments from scripts/sic-explainability-rating.mjs on the eight native retained choices; first select=A1, first jump=A2, completion=A8. Each has all three composed candidate fields, source facts and linked prior evidence. This is structural candidate coverage only."
+      }
+    },
+    "outOf5": 3.5,
+    "formula": "(3.5 + 3 + 2.5 + 3.5 + 5) / 5 = 3.5",
+    "historicalWholeGameRating": {
+      "outOf5": 1.7,
+      "unchanged": true,
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "scope": "Historical sampled F review A1, A521 and A713; not replaced by the new level-1-only rating."
+    }
+  },
+  "verdictTotals": {
+    "primaryFields": 24,
+    "Why": {
+      "heldNativePendingModalReplay": 8
+    },
+    "Check": {
+      "exactNativeEditorialPass": 8,
+      "registryAdmissions": 0
+    },
+    "Observed": {
+      "holdLegacy": 8
+    },
+    "newWhiteFields": 0,
+    "wholeGameMissingDynamicWhy": {
+      "F": 8,
+      "native51b3": 0
+    },
+    "noQualityInferenceFromCompletion": true
+  },
+  "nextAction": "Commit the local may correction plus its two modal assertions through the parent branch workflow, replay LF52 from level 1 at that new SHA and reread its exact first eight Why/Check/Observed. Keep Observed inherited and the shared carrier coordinate/result cases pending common integration. No full-game quality update, main integration or site publication.",
+  "validation": {
+    "allEightNativeWhyCheckReproducedExactly": true,
+    "allEightSourceOnlyModalPreviewsCaptured": true,
+    "24DistinctPrimaryFields": true,
+    "publicBeforeReturnOccupanciesVerified": 8,
+    "selectionOutlinesVerified": 4,
+    "consecutivePublicFrameJoinsVerified": 7,
+    "exactWinningFrame": {
+      "action8": 10,
+      "action713": 10
+    },
+    "nativePacketsMatchPersistedArtifacts": true,
+    "testExitCode": 0,
+    "testsPassed": 5
+  }
+}

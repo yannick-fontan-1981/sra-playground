@@ -1,0 +1,29 @@
+{
+  "schema": "sic.clarity-lot-1-viewer-manifest.v1",
+  "games": [
+    {
+      "code": "EVAS",
+      "sourceSha": "17ead5ea26d49f15c37a1e45d2ae9bf143feacda",
+      "routeVerified": true,
+      "levels": 6,
+      "actions": 86,
+      "fields": 258
+    },
+    {
+      "code": "FITE",
+      "sourceSha": "17ead5ea26d49f15c37a1e45d2ae9bf143feacda",
+      "routeVerified": true,
+      "levels": 6,
+      "actions": 64,
+      "fields": 192
+    },
+    {
+      "code": "FUIT",
+      "sourceSha": "17ead5ea26d49f15c37a1e45d2ae9bf143feacda",
+      "routeVerified": true,
+      "levels": 6,
+      "actions": 190,
+      "fields": 570
+    }
+  ]
+}

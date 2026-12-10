@@ -1,0 +1,299 @@
+{
+  "schema": "sic.clarity-lot-source-review.v1",
+  "lot": 3,
+  "series": "05",
+  "game": "SIGN",
+  "basis": {
+    "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+    "runId": 48395000648,
+    "artifact": "choice-rationale-lot-26-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+    "sha256": "b931d0142e8a4eb79043e6c5ff279cbf37d2debe176a3981fdb93fff9b768be8",
+    "member": "candidate.jsonl.audit.jsonl",
+    "sourceReview": "series-05-prereview.json",
+    "sourceReviewSha256": "6229dc0577456b2e9584b5753dda2242acd25f6f976e987714fd8853218869bd",
+    "corpus": {
+      "path": "docs/diagnostics/sic-choice-rationale-109/candidate-f-sampled-quality-corpus.json.gz",
+      "gitBlob": "98acacd611cfeb62a1a5b2a6f0c03cfecc2ac824",
+      "sha256": "9c4f8fcab5295608d511f1acb2233a584293095ef639f0c5f943b49c279468d2"
+    },
+    "legacy": {
+      "path": "docs/diagnostics/sic-choice-rationale-109/candidate-f-sampled-quality-legacy.json.gz",
+      "gitBlob": "021958fb3e4ef952ab91a9e452056dc295999ede",
+      "sha256": "066278e058e138fc6d30edb50d847480a5a423c63ebbf888e7e6c91133513b91"
+    },
+    "existingReceipt": "docs/diagnostics/sic-choice-rationale-109/candidate-f-native-receipts/SIGN.json",
+    "existingTrace": "896620cdb06459d7d13b2f3f0f53060869bbc929cf850bf22b9b2c78e99dafd7",
+    "readActions": 3,
+    "levels": 6,
+    "baseBeforeEdits": "c9ab3ba6f2f300d064a95804bbc2853acc4e00d2"
+  },
+  "scope": "Lecture des trois échantillons F, de leur texte hérité et du reçu. Les aperçus de source montrent les clauses avant ajout éventuel d’un lien de continuation. Aucune admission ni aucun rejeu à cette étape. Les trois champs restent en orange.",
+  "sources": [
+    {
+      "path": "src/sic/marked-lattice.ts",
+      "sha256": "c31e0308a5093417a903da2c778771795ed6fb4a0ff83214cd8fd0754e459e5b"
+    },
+    {
+      "path": "src/sic/choice-marker-step-rationale.ts",
+      "sha256": "3dfde318256acd20cc2df96fe95fc903f344414a549adb3d8815a67b3ba34f8f"
+    },
+    {
+      "path": "tests/sic-choice-marker-step-rationale.test.ts",
+      "sha256": "e5673628275e289e4eb32bfc7c62162e6ae6ffe3d053e5bcad4be71b69536fb3"
+    }
+  ],
+  "changes": [
+    "Le producteur lie la commande de chaque pas à son départ, son arrivée et sa cible. Les positions publiques sont exprimées en ligne puis colonne à partir de 1.",
+    "La longueur du trajet vient du parcours retenu. Un marqueur conservé ne réclame pas une nouvelle victoire au classement. Le contrôle du curseur et du compteur reste séparé du test de contact.",
+    "La répétition requiert la cible conservée, les indicateurs relus et le témoin du changement de préparation. Les autres contrôles, les rendez-vous, les décisions de jeu et le rendu commun de retour sont inchangés."
+  ],
+  "validation": {
+    "offline": "Vérification des faits, références, locateurs et formulations F dans les deux corpus. Tests sur scènes synthétiques décalées, changement du seul compteur, préparation absente, curseur déplacé et progression officielle sans image probante.",
+    "previewLimits": "Les aperçus utilisent les faits F et le pas géométrique déduit des coordonnées. A271 illustre la liaison à A270 avec la référence de décision, un pas de 4 et un indicateur changé sur 4 à titre synthétique. Le corpus F ne donne pas ces mesures de préparation. Les confirmer dans le nouveau reçu et ses images avant toute décision.",
+    "typescriptTargeted": true,
+    "tests": "node --test tests/sic-choice-marker-step-rationale.test.ts tests/sic-marker-rendezvous.test.ts",
+    "passed": 8,
+    "failed": 0,
+    "added": 3,
+    "newAdmissions": 0
+  },
+  "examples": [
+    {
+      "action": 1,
+      "level": 1,
+      "criterionF": "lattice.nearest_untested_marker",
+      "expectedCriterion": "lattice.nearest_untested_marker",
+      "packet": {
+        "artifact": "choice-rationale-lot-26-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+        "artifactSha256": "b931d0142e8a4eb79043e6c5ff279cbf37d2debe176a3981fdb93fff9b768be8",
+        "member": "candidate.jsonl.audit.jsonl",
+        "offset": 0,
+        "bytes": 64109,
+        "sha256": "dd5d55942cbf8654a495afa4587f0542ab3da501954d2b3c84b6b6219aa7ce47"
+      },
+      "acquired": {
+        "artifact": "choice-rationale-lot-26-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+        "artifactSha256": "b931d0142e8a4eb79043e6c5ff279cbf37d2debe176a3981fdb93fff9b768be8",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 46891,
+        "bytes": 5085,
+        "sha256": "845531929c1091a78ba3b66557255fb93bdf5ebb51a0145d9c40a0a0856f0906"
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:bbef948cb4925d82"
+      ],
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:bbef948cb4925d82",
+      "additionalSourceProofs": [
+        "command.id",
+        "local.pitch",
+        "marked-lattice.ts observed"
+      ],
+      "fields": {
+        "Why": {
+          "legacy": "The marker at board position (21, 16) is the closest one still awaiting a test. This move reduces the distance to it.",
+          "composedF": "The selected mark minimizes the distance among 4 untested marks and 2 cells are less than 3 cells and the approach enables the test of the unknown effect.",
+          "proof": [
+            "facts.target",
+            "facts.landing",
+            "facts.candidates",
+            "facts.distanceBefore",
+            "facts.distanceAfter"
+          ],
+          "review": "Le marqueur le plus proche des quatre essais ouverts se trouve ligne 17, colonne 22. Le déplacement vise d’abord la ligne 17, colonne 12. La distance passe de trois cases à deux si le déplacement réussit. Une pression ultérieure testera l’effet du marqueur.",
+          "disposition": "candidate_pending_native_review",
+          "newAdmission": false,
+          "sourcePreview": "The mark at row 17, column 22 is the nearest target among 4 untested marks. Down would move the cursor to row 17, column 12 and reduce the distance from 3 cells to 2 cells. A press can reveal the effect of the mark when the cursor reaches it."
+        },
+        "Check": {
+          "legacy": "Check that the cursor leaves its current cell and appears at board position (11, 16).",
+          "composedF": null,
+          "proof": [
+            "facts.at",
+            "facts.landing",
+            "legacy.expectation"
+          ],
+          "review": "Contrôler le départ ligne 12, colonne 12 et l’arrivée ligne 17, colonne 12. Aucune activation prévue pendant ce pas.",
+          "disposition": "candidate_pending_native_review",
+          "newAdmission": false,
+          "sourcePreview": "Check that the cursor moves from row 12, column 12 to row 17, column 12."
+        },
+        "Observed": {
+          "legacy": "The cursor moved to board position (11, 16).",
+          "composedF": "5 pixels changed. The return supported the prediction after Down.",
+          "proof": [
+            "legacy.result",
+            "locations.acquired"
+          ],
+          "review": "Le retour doit montrer le curseur sur la case visée et sa disparition de la case quittée. Cinq pixels modifiés ailleurs échouent au test. Le composé F perd le point d’arrivée.",
+          "disposition": "hold_legacy",
+          "newAdmission": false
+        }
+      }
+    },
+    {
+      "action": 105,
+      "level": 3,
+      "criterionF": "lattice.shortest_marker_test",
+      "expectedCriterion": "lattice.shortest_marker_test",
+      "packet": {
+        "artifact": "choice-rationale-lot-26-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+        "artifactSha256": "b931d0142e8a4eb79043e6c5ff279cbf37d2debe176a3981fdb93fff9b768be8",
+        "member": "candidate.jsonl.audit.jsonl",
+        "offset": 23603290,
+        "bytes": 224203,
+        "sha256": "1bbf6e5e7f2097027f9e471d6811d93fd0e131a3aaf28ae06bf671dc4583a7c4"
+      },
+      "acquired": {
+        "artifact": "choice-rationale-lot-26-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+        "artifactSha256": "b931d0142e8a4eb79043e6c5ff279cbf37d2debe176a3981fdb93fff9b768be8",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 22823666,
+        "bytes": 74332,
+        "sha256": "ea5a5ba1b5a2a71d1c3322f17401b733c5b58666f551580613baef05c8d3de70"
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:104:frame:c253a040b2082357",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:99:frame:353607818b34cdd2",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:100:frame:36ad49de18d6c0c3",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:101:frame:1cf97c6d6bbd3e0e",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:102:frame:fb9ec18c38cfb975",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:103:frame:44178a0533460acf",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:105:frame:a68f3ecbfa5b244d"
+      ],
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:105:frame:a68f3ecbfa5b244d",
+      "additionalSourceProofs": [
+        "command.id",
+        "field.scene.pitch",
+        "step.walk.legs",
+        "observed-marker-field.ts assessMarkerStep"
+      ],
+      "fields": {
+        "Why": {
+          "legacy": "The marker at board position (31, 25) has the shortest route among reachable marker tests. The route to it takes 3 more moves. Equally short routes are ordered by row and then column of the marker. Pressing on it can show whether a slot fills.",
+          "composedF": "The return of action 104 supported the prediction. The selected mark minimizes the length of the route among the reachable tests so check whether the contact may fill the empty slot and the selected mark ranks first among the equal routes with the order of the row and the column.",
+          "proof": [
+            "facts.target",
+            "facts.landing",
+            "facts.markerChoice.moves",
+            "facts.movesCompleted",
+            "facts.markerChoice.tie",
+            "knownCitedEvidence"
+          ],
+          "review": "La comparaison au départ a retenu le marqueur ligne 26, colonne 32. En cas d’égalité, la recherche compare la ligne puis la colonne. Ce classement ne prédit aucun gain. Un mouvement sur quatre a été exécuté. Il en reste trois avant Down, dont le pas vers la ligne 26, colonne 40. La pression viendra au contact.",
+          "disposition": "candidate_pending_native_review",
+          "newAdmission": false,
+          "sourcePreview": "The mark at row 26, column 32 had the shortest route among the reachable candidates. The search compared the rows of the tied marks before the columns. 3 moves remain. Down would move the cursor to row 26, column 40. A press may fill an empty slot when the cursor reaches the mark."
+        },
+        "Check": {
+          "legacy": "Check that the cursor reaches row 26, column 40 and the counter keeps its current value.",
+          "composedF": null,
+          "proof": [
+            "facts.landing",
+            "facts.filled",
+            "facts.slots",
+            "legacy.expectation"
+          ],
+          "review": "Vérifier le curseur ligne 26, colonne 40 et les mêmes cases remplies du compteur, deux sur quatre.",
+          "disposition": "candidate_pending_native_review",
+          "newAdmission": false,
+          "sourcePreview": "Check that the cursor reaches row 26, column 40 while the counter stays unchanged. Check that 2 of 4 slots remain filled."
+        },
+        "Observed": {
+          "legacy": "The cursor reached row 26, column 40 and the counter stayed the same.",
+          "composedF": "8 pixels changed. The return supported the prediction after Down.",
+          "proof": [
+            "legacy.result",
+            "locations.acquired"
+          ],
+          "review": "Le déplacement exige le bon curseur à l’arrivée, son absence au départ et la conservation de chaque bloc du compteur. Huit pixels modifiés ne prouvent aucun de ces faits.",
+          "disposition": "hold_legacy",
+          "newAdmission": false
+        }
+      }
+    },
+    {
+      "action": 271,
+      "level": 6,
+      "criterionF": "lattice.complete_prepared_contact",
+      "expectedCriterion": "lattice.complete_prepared_contact",
+      "packet": {
+        "artifact": "choice-rationale-lot-26-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+        "artifactSha256": "b931d0142e8a4eb79043e6c5ff279cbf37d2debe176a3981fdb93fff9b768be8",
+        "member": "candidate.jsonl.audit.jsonl",
+        "offset": 65410388,
+        "bytes": 354301,
+        "sha256": "89933746a1198d3d9adef180b66337f88af2c8f5bd7866eca2b66d62ebe2be74"
+      },
+      "acquired": {
+        "artifact": "choice-rationale-lot-26-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+        "artifactSha256": "b931d0142e8a4eb79043e6c5ff279cbf37d2debe176a3981fdb93fff9b768be8",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 65512340,
+        "bytes": 94340,
+        "sha256": "0cefc40124d0954aee21f255d37a7aeb3bde11a56d32eb8023dba16aae9d5d64"
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:271:frame:d143221a5547cdd0",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:266:frame:01312415ef0988ac",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:267:frame:8cfdc5c5bc13de8f",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:268:frame:ac5d2dd08eb292ae",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:269:frame:f37f23e5e1e695de",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:270:frame:1494d40e453a40cf",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:198:frame:3971b025784a9ee8"
+      ],
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:271:frame:d143221a5547cdd0",
+      "additionalSourceProofs": [
+        "field.prepared.evidence",
+        "field.prepared.point",
+        "field.initialPreparation",
+        "field.prepared.values",
+        "observed-marker-field.ts assessMarkerStep, retainMarkerStep et nextMarkerStep",
+        "marked-lattice.ts assessContactCompletion"
+      ],
+      "fields": {
+        "Why": {
+          "legacy": "The previous activation changed the preparation indicator. Stay on this marker to see whether a second press fills a slot.",
+          "composedF": "The indicator of the preparation changed and the contact remains active so check whether the next press may fill the empty slot.",
+          "proof": [
+            "facts.prepared",
+            "facts.at",
+            "facts.target",
+            "facts.filled",
+            "facts.slots",
+            "knownCitedEvidence"
+          ],
+          "review": "Le curseur reste sur le marqueur ligne 22, colonne 28. La pression antérieure a changé un indicateur sans faire progresser le compteur. Trois emplacements sur quatre sont remplis. Répéter Space éprouve l’hypothèse du dernier remplissage. Relire A270 pour valider le lien de préparation.",
+          "disposition": "candidate_pending_native_review",
+          "newAdmission": false,
+          "sourcePreview": "Action 270 changed a preparatory indicator while the counter stayed unchanged. 3 of 4 slots are filled. Keep the cursor on the mark at row 22, column 28 and repeat Space to check whether the last slot fills."
+        },
+        "Check": {
+          "legacy": "Check whether an empty counter slot fills or a preparation indicator appears while the cursor stays on the marker.",
+          "composedF": null,
+          "proof": [
+            "legacy.expectation",
+            "facts.at",
+            "facts.target",
+            "facts.prepared"
+          ],
+          "review": "Vérifier à la fois le maintien du curseur et le résultat de la pression. Examiner le dernier emplacement et toute nouvelle modification des indicateurs.",
+          "disposition": "candidate_pending_native_review",
+          "newAdmission": false,
+          "sourcePreview": "Check that the cursor stays on the mark at row 22, column 28. Check whether the last slot fills or a preparatory indicator changes."
+        },
+        "Observed": {
+          "legacy": "The winning animation shows the last counter slot fill while the cursor is on the marker. The game recorded another completed level.",
+          "composedF": "SIC completed level 6.",
+          "proof": [
+            "legacy.result",
+            "locations.acquired"
+          ],
+          "review": "La progression officielle ne prouve pas le remplissage. Exiger dans une image de l’animation le maintien sur le marqueur et un seul gain qui achève le compteur sans perte. Le composé F se limite au niveau terminé.",
+          "disposition": "hold_legacy",
+          "newAdmission": false
+        }
+      }
+    }
+  ],
+  "nextAction": "Rejouer SIGN depuis L1. Vérifier les six niveaux, les 271 commandes et la trace F. Relire A1–6, A14–15, A58–59, A103–109, A114–115, A136–137, A189–190 et A266–271. Confronter chaque champ à ses preuves avant toute admission. Conserver Observed hérité si le composé réduit encore le retour aux pixels ou au score."
+}

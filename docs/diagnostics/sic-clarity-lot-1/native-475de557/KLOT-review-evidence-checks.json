@@ -1,0 +1,5563 @@
+{
+  "schema": "sic.lot1.klot-review-evidence-checks.v1",
+  "sourceSha": "475de557a0086129a9bf0c3bd9283dd24c66c830",
+  "runId": 48466663429,
+  "proofDocument": "KLOT-source-proof.json.gz",
+  "proofGzipSha256": "6ccb4d87b098cc182fc4c66c3a39537b7990f439fb0f11de7cc1def3eedd0845",
+  "counts": {
+    "dependencyCases": 74,
+    "byteRecords": 300,
+    "actionCases": 100,
+    "probeCases": 12,
+    "continuationCases": 20
+  },
+  "failures": [],
+  "scope": "Supporting identity, route, pre-action and byte checks. Editorial judgments remain independent.",
+  "actions": [
+    {
+      "sequence": 1,
+      "level": 1,
+      "checks": {
+        "beforeUsesPreviousRoutePose": true,
+        "fromUsesCurrentPose": true,
+        "toUsesChosenStepPose": true,
+        "directionMatchesStep": true,
+        "vacatedMatchesFullMask": true,
+        "plannedGoalMatchesOpening": true,
+        "capturedBeforeCurrentAction": true,
+        "remainingMovesCountsRoute": true,
+        "priorEvidenceKnown": true,
+        "dependencyUsesVacatedCell": true,
+        "dependencyRemainsVacantUntilUse": true,
+        "detailByteHashVerified": true,
+        "executedByteHashVerified": true,
+        "acquiredByteHashVerified": true
+      },
+      "checkReason": "selection_pending_directional_evidence",
+      "recordedReturns": [],
+      "positionsBefore": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "movingColor": 11,
+      "dependencyColor": 12
+    },
+    {
+      "sequence": 2,
+      "level": 1,
+      "checks": {
+        "beforeUsesPreviousRoutePose": true,
+        "fromUsesCurrentPose": true,
+        "toUsesChosenStepPose": true,
+        "directionMatchesStep": true,
+        "vacatedMatchesFullMask": true,
+        "plannedGoalMatchesOpening": true,
+        "capturedBeforeCurrentAction": true,
+        "remainingMovesCountsRoute": true,
+        "priorEvidenceKnown": true,
+        "dependencyUsesVacatedCell": true,
+        "dependencyRemainsVacantUntilUse": true,
+        "hypothesisCountMatchesVariants": true,
+        "detailByteHashVerified": true,
+        "executedByteHashVerified": true,
+        "acquiredByteHashVerified": true
+      },
+      "checkReason": "compatible_full_mask_return",
+      "recordedReturns": [
+        {
+          "action": 2,
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:679e180e985ca52d",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:94645da4d0a2ae73",
+          "effect": "The return narrowed the compatible control maps from 24 to 18."
+        }
+      ],
+      "positionsBefore": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "movingColor": 11,
+      "dependencyColor": 12
+    },
+    {
+      "sequence": 3,
+      "level": 1,
+      "checks": {
+        "beforeUsesPreviousRoutePose": true,
+        "fromUsesCurrentPose": true,
+        "toUsesChosenStepPose": true,
+        "directionMatchesStep": true,
+        "vacatedMatchesFullMask": true,
+        "plannedGoalMatchesOpening": true,
+        "capturedBeforeCurrentAction": true,
+        "remainingMovesCountsRoute": true,
+        "priorEvidenceKnown": true,
+        "dependencyUsesVacatedCell": true,
+        "dependencyRemainsVacantUntilUse": true,
+        "hypothesisCountMatchesVariants": true,
+        "detailByteHashVerified": true,
+        "executedByteHashVerified": true,
+        "acquiredByteHashVerified": true
+      },
+      "checkReason": "compatible_full_mask_return",
+      "recordedReturns": [
+        {
+          "action": 3,
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:94645da4d0a2ae73",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:1f78918b0cb4d0c6",
+          "effect": "The return narrowed the compatible control maps from 18 to 12."
+        }
+      ],
+      "positionsBefore": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "movingColor": 11,
+      "dependencyColor": 12
+    },
+    {
+      "sequence": 4,
+      "level": 1,
+      "checks": {
+        "beforeUsesPreviousRoutePose": true,
+        "fromUsesCurrentPose": true,
+        "toUsesChosenStepPose": true,
+        "directionMatchesStep": true,
+        "vacatedMatchesFullMask": true,
+        "plannedGoalMatchesOpening": true,
+        "capturedBeforeCurrentAction": true,
+        "remainingMovesCountsRoute": true,
+        "priorEvidenceKnown": true,
+        "dependencyUsesVacatedCell": true,
+        "dependencyRemainsVacantUntilUse": true,
+        "hypothesisCountMatchesVariants": true,
+        "detailByteHashVerified": true,
+        "executedByteHashVerified": true,
+        "acquiredByteHashVerified": true
+      },
+      "checkReason": "compatible_full_mask_return",
+      "recordedReturns": [
+        {
+          "action": 4,
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:1f78918b0cb4d0c6",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:5:frame:53a5aceca0d7827b",
+          "effect": "The return narrowed the compatible control maps from 12 to 6."
+        }
+      ],
+      "positionsBefore": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "movingColor": 11,
+      "dependencyColor": 12
+    },
+    {
+      "sequence": 5,
+      "level": 1,
+      "checks": {
+        "beforeUsesPreviousRoutePose": true,
+        "fromUsesCurrentPose": true,
+        "toUsesChosenStepPose": true,
+        "directionMatchesStep": true,
+        "vacatedMatchesFullMask": true,
+        "plannedGoalMatchesOpening": true,
+        "capturedBeforeCurrentAction": true,
+        "remainingMovesCountsRoute": true,
+        "priorEvidenceKnown": true,
+        "dependencyUsesVacatedCell": true,
+        "dependencyRemainsVacantUntilUse": true,
+        "detailByteHashVerified": true,
+        "executedByteHashVerified": true,
+        "acquiredByteHashVerified": true
+      },
+      "checkReason": "compatible_full_mask_return",
+      "recordedReturns": [
+        {
+          "action": 5,
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:5:frame:53a5aceca0d7827b",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:6:frame:3e75d587154c266a",
+          "effect": "The full piece outline reached the projected position."
+        }
+      ],
+      "positionsBefore": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "movingColor": 11,
+      "dependencyColor": 12
+    },
+    {
+      "sequence": 6,
+      "level": 1,
+      "checks": {
+        "beforeUsesPreviousRoutePose": true,
+        "fromUsesCurrentPose": true,
+        "toUsesChosenStepPose": true,
+        "directionMatchesStep": true,
+        "vacatedMatchesFullMask": true,
+        "plannedGoalMatchesOpening": true,
+        "capturedBeforeCurrentAction": true,
+        "remainingMovesCountsRoute": true,
+        "priorEvidenceKnown": true,
+        "hypothesisCountMatchesVariants": true,
+        "detailByteHashVerified": true,
+        "executedByteHashVerified": true,
+        "acquiredByteHashVerified": true
+      },
+      "checkReason": "compatible_full_mask_return",
+      "recordedReturns": [
+        {
+          "action": 6,
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:6:frame:3e75d587154c266a",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:7:frame:5c25ee0465a22e37",
+          "effect": "The return narrowed the compatible control maps from 6 to 2."
+        }
+      ],
+      "positionsBefore": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "movingColor": 11,
+      "dependencyColor": null
+    },
+    {
+      "sequence": 7,
+      "level": 1,
+      "checks": {
+        "beforeUsesPreviousRoutePose": true,
+        "fromUsesCurrentPose": true,
+        "toUsesChosenStepPose": true,
+        "directionMatchesStep": true,
+        "vacatedMatchesFullMask": true,
+        "plannedGoalMatchesOpening": true,
+        "capturedBeforeCurrentAction": true,
+        "remainingMovesCountsRoute": true,
+        "priorEvidenceKnown": true,
+        "hypothesisCountMatchesVariants": true,
+        "detailByteHashVerified": true,
+        "executedByteHashVerified": true,
+        "acquiredByteHashVerified": true
+      },
+      "checkReason": "compatible_full_mask_return",
+      "recordedReturns": [
+        {
+          "action": 7,
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:7:frame:5c25ee0465a22e37",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:8:frame:f58111b5d12fa17a",
+          "effect": "The return narrowed the compatible control maps from 2 to 1."
+        }
+      ],
+      "positionsBefore": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "movingColor": 11,
+      "dependencyColor": null
+    },
+    {
+      "sequence": 8,
+      "level": 1,
+      "checks": {
+        "beforeUsesPreviousRoutePose": true,
+        "fromUsesCurrentPose": true,
+        "toUsesChosenStepPose": true,
+        "directionMatchesStep": true,
+        "vacatedMatchesFullMask": true,
+        "plannedGoalMatchesOpening": true,
+        "capturedBeforeCurrentAction": true,
+        "remainingMovesCountsRoute": true,
+        "priorEvidenceKnown": true,
+        "dependencyUsesVacatedCell": true,
+        "dependencyRemainsVacantUntilUse": true,
+        "detailByteHashVerified": true,
+        "executedByteHashVerified": true,
+        "acquiredByteHashVerified": true
+      },
+      "checkReason": "selection_pending_directional_evidence",
+      "recordedReturns": [],
+      "positionsBefore": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "movingColor": 6,
+      "dependencyColor": 12
+    },
+    {
+      "sequence": 9,
+      "level": 1,
+      "checks": {
+        "beforeUsesPreviousRoutePose": true,
+        "fromUsesCurrentPose": true,
+        "toUsesChosenStepPose": true,
+        "directionMatchesStep": true,
+        "vacatedMatchesFullMask": true,
+        "plannedGoalMatchesOpening": true,
+        "capturedBeforeCurrentAction": true,
+        "remainingMovesCountsRoute": true,
+        "priorEvidenceKnown": true,
+        "dependencyUsesVacatedCell": true,
+        "dependencyRemainsVacantUntilUse": true,
+        "detailByteHashVerified": true,
+        "executedByteHashVerified": true,
+        "acquiredByteHashVerified": true
+      },
+      "checkReason": "compatible_full_mask_return",
+      "recordedReturns": [
+        {
+          "action": 9,
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:9:frame:28bdac0d440f58f1",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:10:frame:70046d122b477a26",
+          "effect": "The full piece outline reached the projected position."
+        }
+      ],
+      "positionsBefore": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "movingColor": 6,
+      "dependencyColor": 12
+    },
+    {
+      "sequence": 10,
+      "level": 1,
+      "checks": {
+        "beforeUsesPreviousRoutePose": true,
+        "fromUsesCurrentPose": true,
+        "toUsesChosenStepPose": true,
+        "directionMatchesStep": true,
+        "vacatedMatchesFullMask": true,
+        "plannedGoalMatchesOpening": true,
+        "capturedBeforeCurrentAction": true,
+        "remainingMovesCountsRoute": true,
+        "priorEvidenceKnown": true,
+        "dependencyUsesVacatedCell": true,
+        "dependencyRemainsVacantUntilUse": true,
+        "detailByteHashVerified": true,
+        "executedByteHashVerified": true,
+        "acquiredByteHashVerified": true
+      },
+      "checkReason": "selection_pending_directional_evidence",
+      "recordedReturns": [],
+      "positionsBefore": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "movingColor": 12,
+      "dependencyColor": 11
+    },
+    {
+      "sequence": 11,
+      "level": 1,
+      "checks": {
+        "beforeUsesPreviousRoutePose": true,
+        "fromUsesCurrentPose": true,
+        "toUsesChosenStepPose": true,
+        "directionMatchesStep": true,
+        "vacatedMatchesFullMask": true,
+        "plannedGoalMatchesOpening": true,
+        "capturedBeforeCurrentAction": true,
+        "remainingMovesCountsRoute": true,
+        "priorEvidenceKnown": true,
+        "dependencyUsesVacatedCell": true,
+        "dependencyRemainsVacantUntilUse": true,
+        "detailByteHashVerified": true,
+        "executedByteHashVerified": true,
+        "acquiredByteHashVerified": true
+      },
+      "checkReason": "compatible_full_mask_return",
+      "recordedReturns": [
+        {
+          "action": 11,
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:11:frame:f1d337535fad39a1",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:12:frame:b085e34814913cdb",
+          "effect": "The full piece outline reached the projected position."
+        }
+      ],
+      "positionsBefore": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "movingColor": 12,
+      "dependencyColor": 11
+    },
+    {
+      "sequence": 12,
+      "level": 1,
+      "checks": {
+        "beforeUsesPreviousRoutePose": true,
+        "fromUsesCurrentPose": true,
+        "toUsesChosenStepPose": true,
+        "directionMatchesStep": true,
+        "vacatedMatchesFullMask": true,
+        "plannedGoalMatchesOpening": true,
+        "capturedBeforeCurrentAction": true,
+        "remainingMovesCountsRoute": true,
+        "priorEvidenceKnown": true,
+        "detailByteHashVerified": true,
+        "executedByteHashVerified": true,
+        "acquiredByteHashVerified": true
+      },
+      "checkReason": "selection_pending_directional_evidence",
+      "recordedReturns": [],
+      "positionsBefore": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "movingColor": 11,
+      "dependencyColor": null
+    },
+    {
+      "sequence": 13,
+      "level": 1,
+      "checks": {
+        "beforeUsesPreviousRoutePose": true,
+        "fromUsesCurrentPose": true,
+        "toUsesChosenStepPose": true,
+        "directionMatchesStep": true,
+        "vacatedMatchesFullMask": true,
+        "plannedGoalMatchesOpening": true,
+        "capturedBeforeCurrentAction": true,
+        "remainingMovesCountsRoute": true,
+        "priorEvidenceKnown": true,
+        "detailByteHashVerified": true,
+        "executedByteHashVerified": true,
+        "acquiredByteHashVerified": true
+      },
+      "checkReason": "compatible_full_mask_return",
+      "recordedReturns": [],
+      "positionsBefore": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "movingColor": 11,
+      "dependencyColor": null
+    },
+    {
+      "sequence": 14,
+      "level": 1,
+      "checks": {
+        "beforeUsesPreviousRoutePose": true,
+        "fromUsesCurrentPose": true,
+        "toUsesChosenStepPose": true,
+        "directionMatchesStep": true,
+        "vacatedMatchesFullMask": true,
+        "plannedGoalMatchesOpening": true,
+        "capturedBeforeCurrentAction": true,
+        "remainingMovesCountsRoute": true,
+        "priorEvidenceKnown": true,
+        "detailByteHashVerified": true,
+        "executedByteHashVerified": true,
+        "acquiredByteHashVerified": true
+      },
+      "checkReason": "official_boundary",
+      "recordedReturns": [
+        {
+          "action": 14,
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:14:frame:a1bf5a75d51fcea0",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:15:frame:c172048351be6d36",
+          "effect": "The moving piece’s full outline appears in the marked opening. The other pieces are visible at their previous positions.",
+          "completion": {
+            "frameIndex": 3,
+            "bounds": [
+              16,
+              3,
+              47,
+              50
+            ]
+          }
+        }
+      ],
+      "positionsBefore": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "movingColor": 11,
+      "dependencyColor": null
+    },
+    {
+      "sequence": 15,
+      "level": 2,
+      "checks": {
+        "beforeUsesPreviousRoutePose": true,
+        "fromUsesCurrentPose": true,
+        "toUsesChosenStepPose": true,
+        "directionMatchesStep": true,
+        "vacatedMatchesFullMask": true,
+        "plannedGoalMatchesOpening": true,
+        "capturedBeforeCurrentAction": true,
+        "remainingMovesCountsRoute": true,
+        "priorEvidenceKnown": true,
+        "dependencyUsesVacatedCell": true,
+        "dependencyRemainsVacantUntilUse": true,
+        "detailByteHashVerified": true,
+        "executedByteHashVerified": true,
+        "acquiredByteHashVerified": true
+      },
+      "checkReason": "selection_pending_directional_evidence",
+      "recordedReturns": [],
+      "positionsBefore": [
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "movingColor": 10,
+      "dependencyColor": 11
+    },
+    {
+      "sequence": 16,
+      "level": 2,
+      "checks": {
+        "beforeUsesPreviousRoutePose": true,
+        "fromUsesCurrentPose": true,
+        "toUsesChosenStepPose": true,
+        "directionMatchesStep": true,
+        "vacatedMatchesFullMask": true,
+        "plannedGoalMatchesOpening": true,
+        "capturedBeforeCurrentAction": true,
+        "remainingMovesCountsRoute": true,
+        "priorEvidenceKnown": true,
+        "dependencyUsesVacatedCell": true,
+        "dependencyRemainsVacantUntilUse": true,
+        "hypothesisCountMatchesVariants": true,
+        "detailByteHashVerified": true,
+        "executedByteHashVerified": true,
+        "acquiredByteHashVerified": true
+      },
+      "checkReason": "compatible_full_mask_return",
+      "recordedReturns": [
+        {
+          "action": 16,
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:16:frame:72e299df5f6f24a2",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:17:frame:bc25b14ef51ea79b",
+          "effect": "The return narrowed the compatible control maps from 24 to 6."
+        }
+      ],
+      "positionsBefore": [
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "movingColor": 10,
+      "dependencyColor": 11
+    },
+    {
+      "sequence": 17,
+      "level": 2,
+      "checks": {
+        "beforeUsesPreviousRoutePose": true,
+        "fromUsesCurrentPose": true,
+        "toUsesChosenStepPose": true,
+        "directionMatchesStep": true,
+        "vacatedMatchesFullMask": true,
+        "plannedGoalMatchesOpening": true,
+        "capturedBeforeCurrentAction": true,
+        "remainingMovesCountsRoute": true,
+        "priorEvidenceKnown": true,
+        "dependencyUsesVacatedCell": true,
+        "dependencyRemainsVacantUntilUse": true,
+        "detailByteHashVerified": true,
+        "executedByteHashVerified": true,
+        "acquiredByteHashVerified": true
+      },
+      "checkReason": "selection_pending_directional_evidence",
+      "recordedReturns": [],
+      "positionsBefore": [
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "movingColor": 11,
+      "dependencyColor": 12
+    },
+    {
+      "sequence": 18,
+      "level": 2,
+      "checks": {
+        "beforeUsesPreviousRoutePose": true,
+        "fromUsesCurrentPose": true,
+        "toUsesChosenStepPose": true,
+        "directionMatchesStep": true,
+        "vacatedMatchesFullMask": true,
+        "plannedGoalMatchesOpening": true,
+        "capturedBeforeCurrentAction": true,
+        "remainingMovesCountsRoute": true,
+        "priorEvidenceKnown": true,
+        "dependencyUsesVacatedCell": true,
+        "dependencyRemainsVacantUntilUse": true,
+        "detailByteHashVerified": true,
+        "executedByteHashVerified": true,
+        "acquiredByteHashVerified": true
+      },
+      "checkReason": "compatible_full_mask_return",
+      "recordedReturns": [
+        {
+          "action": 18,
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:18:frame:0f34c0f332b379c0",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:19:frame:5ffe44a829522ce3",
+          "effect": "The full piece outline reached the projected position."
+        }
+      ],
+      "positionsBefore": [
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "movingColor": 11,
+      "dependencyColor": 12
+    },
+    {
+      "sequence": 19,
+      "level": 2,
+      "checks": {
+        "beforeUsesPreviousRoutePose": true,
+        "fromUsesCurrentPose": true,
+        "toUsesChosenStepPose": true,
+        "directionMatchesStep": true,
+        "vacatedMatchesFullMask": true,
+        "plannedGoalMatchesOpening": true,
+        "capturedBeforeCurrentAction": true,
+        "remainingMovesCountsRoute": true,
+        "priorEvidenceKnown": true,
+        "dependencyUsesVacatedCell": true,
+        "dependencyRemainsVacantUntilUse": true,
+        "detailByteHashVerified": true,
+        "executedByteHashVerified": true,
+        "acquiredByteHashVerified": true
+      },
+      "checkReason": "selection_pending_directional_evidence",
+      "recordedReturns": [],
+      "positionsBefore": [
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "movingColor": 12,
+      "dependencyColor": 11
+    },
+    {
+      "sequence": 20,
+      "level": 2,
+      "checks": {
+        "beforeUsesPreviousRoutePose": true,
+        "fromUsesCurrentPose": true,
+        "toUsesChosenStepPose": true,
+        "directionMatchesStep": true,
+        "vacatedMatchesFullMask": true,
+        "plannedGoalMatchesOpening": true,
+        "capturedBeforeCurrentAction": true,
+        "remainingMovesCountsRoute": true,
+        "priorEvidenceKnown": true,
+        "dependencyUsesVacatedCell": true,
+        "dependencyRemainsVacantUntilUse": true,
+        "detailByteHashVerified": true,
+        "executedByteHashVerified": true,
+        "acquiredByteHashVerified": true
+      },
+      "checkReason": "compatible_full_mask_return",
+      "recordedReturns": [
+        {
+          "action": 20,
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:20:frame:c2ff0dd512028eb9",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:21:frame:36b1c907c7084491",
+          "effect": "The full piece outline reached the projected position."
+        }
+      ],
+      "positionsBefore": [
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "movingColor": 12,
+      "dependencyColor": 11
+    },
+    {
+      "sequence": 21,
+      "level": 2,
+      "checks": {
+        "beforeUsesPreviousRoutePose": true,
+        "fromUsesCurrentPose": true,
+        "toUsesChosenStepPose": true,
+        "directionMatchesStep": true,
+        "vacatedMatchesFullMask": true,
+        "plannedGoalMatchesOpening": true,
+        "capturedBeforeCurrentAction": true,
+        "remainingMovesCountsRoute": true,
+        "priorEvidenceKnown": true,
+        "dependencyUsesVacatedCell": true,
+        "dependencyRemainsVacantUntilUse": true,
+        "hypothesisCountMatchesVariants": true,
+        "detailByteHashVerified": true,
+        "executedByteHashVerified": true,
+        "acquiredByteHashVerified": true
+      },
+      "checkReason": "compatible_full_mask_return",
+      "recordedReturns": [
+        {
+          "action": 21,
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:21:frame:36b1c907c7084491",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:22:frame:3e53700707699721",
+          "effect": "The return narrowed the compatible control maps from 6 to 2."
+        }
+      ],
+      "positionsBefore": [
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "movingColor": 12,
+      "dependencyColor": 11
+    },
+    {
+      "sequence": 22,
+      "level": 2,
+      "checks": {
+        "beforeUsesPreviousRoutePose": true,
+        "fromUsesCurrentPose": true,
+        "toUsesChosenStepPose": true,
+        "directionMatchesStep": true,
+        "vacatedMatchesFullMask": true,
+        "plannedGoalMatchesOpening": true,
+        "capturedBeforeCurrentAction": true,
+        "remainingMovesCountsRoute": true,
+        "priorEvidenceKnown": true,
+        "dependencyUsesVacatedCell": true,
+        "dependencyRemainsVacantUntilUse": true,
+        "detailByteHashVerified": true,
+        "executedByteHashVerified": true,
+        "acquiredByteHashVerified": true
+      },
+      "checkReason": "compatible_full_mask_return",
+      "recordedReturns": [
+        {
+          "action": 22,
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:22:frame:3e53700707699721",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:23:frame:6d11dc2bc733bf7e",
+          "effect": "The full piece outline reached the projected position."
+        }
+      ],
+      "positionsBefore": [
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "movingColor": 12,
+      "dependencyColor": 11
+    },
+    {
+      "sequence": 23,
+      "level": 2,
+      "checks": {
+        "beforeUsesPreviousRoutePose": true,
+        "fromUsesCurrentPose": true,
+        "toUsesChosenStepPose": true,
+        "directionMatchesStep": true,
+        "vacatedMatchesFullMask": true,
+        "plannedGoalMatchesOpening": true,
+        "capturedBeforeCurrentAction": true,
+        "remainingMovesCountsRoute": true,
+        "priorEvidenceKnown": true,
+        "dependencyUsesVacatedCell": true,
+        "dependencyRemainsVacantUntilUse": true,
+        "hypothesisCountMatchesVariants": true,
+        "detailByteHashVerified": true,
+        "executedByteHashVerified": true,
+        "acquiredByteHashVerified": true
+      },
+      "checkReason": "compatible_full_mask_return",
+      "recordedReturns": [
+        {
+          "action": 23,
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:23:frame:6d11dc2bc733bf7e",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:24:frame:0e8e17514c066576",
+          "effect": "The return narrowed the compatible control maps from 2 to 1."
+        }
+      ],
+      "positionsBefore": [
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "movingColor": 12,
+      "dependencyColor": 11
+    },
+    {
+      "sequence": 24,
+      "level": 2,
+      "checks": {
+        "beforeUsesPreviousRoutePose": true,
+        "fromUsesCurrentPose": true,
+        "toUsesChosenStepPose": true,
+        "directionMatchesStep": true,
+        "vacatedMatchesFullMask": true,
+        "plannedGoalMatchesOpening": true,
+        "capturedBeforeCurrentAction": true,
+        "remainingMovesCountsRoute": true,
+        "priorEvidenceKnown": true,
+        "dependencyUsesVacatedCell": true,
+        "dependencyRemainsVacantUntilUse": true,
+        "detailByteHashVerified": true,
+        "executedByteHashVerified": true,
+        "acquiredByteHashVerified": true
+      },
+      "checkReason": "compatible_full_mask_return",
+      "recordedReturns": [],
+      "positionsBefore": [
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "movingColor": 12,
+      "dependencyColor": 11
+    },
+    {
+      "sequence": 25,
+      "level": 2,
+      "checks": {
+        "beforeUsesPreviousRoutePose": true,
+        "fromUsesCurrentPose": true,
+        "toUsesChosenStepPose": true,
+        "directionMatchesStep": true,
+        "vacatedMatchesFullMask": true,
+        "plannedGoalMatchesOpening": true,
+        "capturedBeforeCurrentAction": true,
+        "remainingMovesCountsRoute": true,
+        "priorEvidenceKnown": true,
+        "dependencyUsesVacatedCell": true,
+        "dependencyRemainsVacantUntilUse": true,
+        "detailByteHashVerified": true,
+        "executedByteHashVerified": true,
+        "acquiredByteHashVerified": true
+      },
+      "checkReason": "compatible_full_mask_return",
+      "recordedReturns": [
+        {
+          "action": 25,
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:25:frame:25504e228a4fbef4",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:26:frame:464e3ad5a756bb02",
+          "effect": "The full piece outline reached the projected position."
+        }
+      ],
+      "positionsBefore": [
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "movingColor": 12,
+      "dependencyColor": 11
+    },
+    {
+      "sequence": 26,
+      "level": 2,
+      "checks": {
+        "beforeUsesPreviousRoutePose": true,
+        "fromUsesCurrentPose": true,
+        "toUsesChosenStepPose": true,
+        "directionMatchesStep": true,
+        "vacatedMatchesFullMask": true,
+        "plannedGoalMatchesOpening": true,
+        "capturedBeforeCurrentAction": true,
+        "remainingMovesCountsRoute": true,
+        "priorEvidenceKnown": true,
+        "detailByteHashVerified": true,
+        "executedByteHashVerified": true,
+        "acquiredByteHashVerified": true
+      },
+      "checkReason": "selection_pending_directional_evidence",
+      "recordedReturns": [],
+      "positionsBefore": [
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "movingColor": 11,
+      "dependencyColor": null
+    },
+    {
+      "sequence": 27,
+      "level": 2,
+      "checks": {
+        "beforeUsesPreviousRoutePose": true,
+        "fromUsesCurrentPose": true,
+        "toUsesChosenStepPose": true,
+        "directionMatchesStep": true,
+        "vacatedMatchesFullMask": true,
+        "plannedGoalMatchesOpening": true,
+        "capturedBeforeCurrentAction": true,
+        "remainingMovesCountsRoute": true,
+        "priorEvidenceKnown": true,
+        "detailByteHashVerified": true,
+        "executedByteHashVerified": true,
+        "acquiredByteHashVerified": true
+      },
+      "checkReason": "compatible_full_mask_return",
+      "recordedReturns": [],
+      "positionsBefore": [
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "movingColor": 11,
+      "dependencyColor": null
+    },
+    {
+      "sequence": 28,
+      "level": 2,
+      "checks": {
+        "beforeUsesPreviousRoutePose": true,
+        "fromUsesCurrentPose": true,
+        "toUsesChosenStepPose": true,
+        "directionMatchesStep": true,
+        "vacatedMatchesFullMask": true,
+        "plannedGoalMatchesOpening": true,
+        "capturedBeforeCurrentAction": true,
+        "remainingMovesCountsRoute": true,
+        "priorEvidenceKnown": true,
+        "detailByteHashVerified": true,
+        "executedByteHashVerified": true,
+        "acquiredByteHashVerified": true
+      },
+      "checkReason": "compatible_full_mask_return",
+      "recordedReturns": [],
+      "positionsBefore": [
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "movingColor": 11,
+      "dependencyColor": null
+    },
+    {
+      "sequence": 29,
+      "level": 2,
+      "checks": {
+        "beforeUsesPreviousRoutePose": true,
+        "fromUsesCurrentPose": true,
+        "toUsesChosenStepPose": true,
+        "directionMatchesStep": true,
+        "vacatedMatchesFullMask": true,
+        "plannedGoalMatchesOpening": true,
+        "capturedBeforeCurrentAction": true,
+        "remainingMovesCountsRoute": true,
+        "priorEvidenceKnown": true,
+        "detailByteHashVerified": true,
+        "executedByteHashVerified": true,
+        "acquiredByteHashVerified": true
+      },
+      "checkReason": "compatible_full_mask_return",
+      "recordedReturns": [],
+      "positionsBefore": [
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "movingColor": 11,
+      "dependencyColor": null
+    },
+    {
+      "sequence": 30,
+      "level": 2,
+      "checks": {
+        "beforeUsesPreviousRoutePose": true,
+        "fromUsesCurrentPose": true,
+        "toUsesChosenStepPose": true,
+        "directionMatchesStep": true,
+        "vacatedMatchesFullMask": true,
+        "plannedGoalMatchesOpening": true,
+        "capturedBeforeCurrentAction": true,
+        "remainingMovesCountsRoute": true,
+        "priorEvidenceKnown": true,
+        "detailByteHashVerified": true,
+        "executedByteHashVerified": true,
+        "acquiredByteHashVerified": true
+      },
+      "checkReason": "official_boundary",
+      "recordedReturns": [
+        {
+          "action": 30,
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:30:frame:bfc6ace99ee719ca",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:31:frame:33328230c60bc8e6",
+          "effect": "The moving piece’s full outline appears in the marked opening. The other pieces are visible at their previous positions.",
+          "completion": {
+            "frameIndex": 3,
+            "bounds": [
+              16,
+              3,
+              47,
+              50
+            ]
+          }
+        }
+      ],
+      "positionsBefore": [
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "movingColor": 11,
+      "dependencyColor": null
+    },
+    {
+      "sequence": 31,
+      "level": 3,
+      "checks": {
+        "beforeUsesPreviousRoutePose": true,
+        "fromUsesCurrentPose": true,
+        "toUsesChosenStepPose": true,
+        "directionMatchesStep": true,
+        "vacatedMatchesFullMask": true,
+        "plannedGoalMatchesOpening": true,
+        "capturedBeforeCurrentAction": true,
+        "remainingMovesCountsRoute": true,
+        "priorEvidenceKnown": true,
+        "dependencyUsesVacatedCell": true,
+        "dependencyRemainsVacantUntilUse": true,
+        "detailByteHashVerified": true,
+        "executedByteHashVerified": true,
+        "acquiredByteHashVerified": true
+      },
+      "checkReason": "selection_pending_directional_evidence",
+      "recordedReturns": [],
+      "positionsBefore": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "movingColor": 12,
+      "dependencyColor": 11
+    },
+    {
+      "sequence": 32,
+      "level": 3,
+      "checks": {
+        "beforeUsesPreviousRoutePose": true,
+        "fromUsesCurrentPose": true,
+        "toUsesChosenStepPose": true,
+        "directionMatchesStep": true,
+        "vacatedMatchesFullMask": true,
+        "plannedGoalMatchesOpening": true,
+        "capturedBeforeCurrentAction": true,
+        "remainingMovesCountsRoute": true,
+        "priorEvidenceKnown": true,
+        "dependencyUsesVacatedCell": true,
+        "dependencyRemainsVacantUntilUse": true,
+        "hypothesisCountMatchesVariants": true,
+        "detailByteHashVerified": true,
+        "executedByteHashVerified": true,
+        "acquiredByteHashVerified": true
+      },
+      "checkReason": "compatible_full_mask_return",
+      "recordedReturns": [
+        {
+          "action": 32,
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:32:frame:9a3217614e696574",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:33:frame:925326fe3aad7f46",
+          "effect": "The return narrowed the compatible control maps from 24 to 12."
+        }
+      ],
+      "positionsBefore": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "movingColor": 12,
+      "dependencyColor": 11
+    },
+    {
+      "sequence": 33,
+      "level": 3,
+      "checks": {
+        "beforeUsesPreviousRoutePose": true,
+        "fromUsesCurrentPose": true,
+        "toUsesChosenStepPose": true,
+        "directionMatchesStep": true,
+        "vacatedMatchesFullMask": true,
+        "plannedGoalMatchesOpening": true,
+        "capturedBeforeCurrentAction": true,
+        "remainingMovesCountsRoute": true,
+        "priorEvidenceKnown": true,
+        "dependencyUsesVacatedCell": true,
+        "dependencyRemainsVacantUntilUse": true,
+        "hypothesisCountMatchesVariants": true,
+        "detailByteHashVerified": true,
+        "executedByteHashVerified": true,
+        "acquiredByteHashVerified": true
+      },
+      "checkReason": "compatible_full_mask_return",
+      "recordedReturns": [
+        {
+          "action": 33,
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:33:frame:925326fe3aad7f46",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:34:frame:b70801a18b3377e9",
+          "effect": "The return narrowed the compatible control maps from 12 to 4."
+        }
+      ],
+      "positionsBefore": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "movingColor": 12,
+      "dependencyColor": 11
+    },
+    {
+      "sequence": 34,
+      "level": 3,
+      "checks": {
+        "beforeUsesPreviousRoutePose": true,
+        "fromUsesCurrentPose": true,
+        "toUsesChosenStepPose": true,
+        "directionMatchesStep": true,
+        "vacatedMatchesFullMask": true,
+        "plannedGoalMatchesOpening": true,
+        "capturedBeforeCurrentAction": true,
+        "remainingMovesCountsRoute": true,
+        "priorEvidenceKnown": true,
+        "dependencyUsesVacatedCell": true,
+        "dependencyRemainsVacantUntilUse": true,
+        "hypothesisCountMatchesVariants": true,
+        "detailByteHashVerified": true,
+        "executedByteHashVerified": true,
+        "acquiredByteHashVerified": true
+      },
+      "checkReason": "compatible_full_mask_return",
+      "recordedReturns": [
+        {
+          "action": 34,
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:34:frame:b70801a18b3377e9",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:35:frame:49ddc576e3d793ae",
+          "effect": "The return narrowed the compatible control maps from 4 to 2."
+        }
+      ],
+      "positionsBefore": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "movingColor": 12,
+      "dependencyColor": 11
+    },
+    {
+      "sequence": 35,
+      "level": 3,
+      "checks": {
+        "beforeUsesPreviousRoutePose": true,
+        "fromUsesCurrentPose": true,
+        "toUsesChosenStepPose": true,
+        "directionMatchesStep": true,
+        "vacatedMatchesFullMask": true,
+        "plannedGoalMatchesOpening": true,
+        "capturedBeforeCurrentAction": true,
+        "remainingMovesCountsRoute": true,
+        "priorEvidenceKnown": true,
+        "dependencyUsesVacatedCell": true,
+        "dependencyRemainsVacantUntilUse": true,
+        "detailByteHashVerified": true,
+        "executedByteHashVerified": true,
+        "acquiredByteHashVerified": true
+      },
+      "checkReason": "selection_pending_directional_evidence",
+      "recordedReturns": [],
+      "positionsBefore": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "movingColor": 11,
+      "dependencyColor": 10
+    },
+    {
+      "sequence": 36,
+      "level": 3,
+      "checks": {
+        "beforeUsesPreviousRoutePose": true,
+        "fromUsesCurrentPose": true,
+        "toUsesChosenStepPose": true,
+        "directionMatchesStep": true,
+        "vacatedMatchesFullMask": true,
+        "plannedGoalMatchesOpening": true,
+        "capturedBeforeCurrentAction": true,
+        "remainingMovesCountsRoute": true,
+        "priorEvidenceKnown": true,
+        "dependencyUsesVacatedCell": true,
+        "dependencyRemainsVacantUntilUse": true,
+        "hypothesisCountMatchesVariants": true,
+        "detailByteHashVerified": true,
+        "executedByteHashVerified": true,
+        "acquiredByteHashVerified": true
+      },
+      "checkReason": "compatible_full_mask_return",
+      "recordedReturns": [
+        {
+          "action": 36,
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:36:frame:99849b2ee9c5e630",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:37:frame:9877dbee45e251d7",
+          "effect": "The return narrowed the compatible control maps from 2 to 1."
+        }
+      ],
+      "positionsBefore": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "movingColor": 11,
+      "dependencyColor": 10
+    },
+    {
+      "sequence": 37,
+      "level": 3,
+      "checks": {
+        "beforeUsesPreviousRoutePose": true,
+        "fromUsesCurrentPose": true,
+        "toUsesChosenStepPose": true,
+        "directionMatchesStep": true,
+        "vacatedMatchesFullMask": true,
+        "plannedGoalMatchesOpening": true,
+        "capturedBeforeCurrentAction": true,
+        "remainingMovesCountsRoute": true,
+        "priorEvidenceKnown": true,
+        "dependencyUsesVacatedCell": true,
+        "dependencyRemainsVacantUntilUse": true,
+        "detailByteHashVerified": true,
+        "executedByteHashVerified": true,
+        "acquiredByteHashVerified": true
+      },
+      "checkReason": "compatible_full_mask_return",
+      "recordedReturns": [
+        {
+          "action": 37,
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:37:frame:9877dbee45e251d7",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:38:frame:28a190dfa7704598",
+          "effect": "The full piece outline reached the projected position."
+        }
+      ],
+      "positionsBefore": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "movingColor": 11,
+      "dependencyColor": 10
+    },
+    {
+      "sequence": 38,
+      "level": 3,
+      "checks": {
+        "beforeUsesPreviousRoutePose": true,
+        "fromUsesCurrentPose": true,
+        "toUsesChosenStepPose": true,
+        "directionMatchesStep": true,
+        "vacatedMatchesFullMask": true,
+        "plannedGoalMatchesOpening": true,
+        "capturedBeforeCurrentAction": true,
+        "remainingMovesCountsRoute": true,
+        "priorEvidenceKnown": true,
+        "dependencyUsesVacatedCell": true,
+        "dependencyRemainsVacantUntilUse": true,
+        "detailByteHashVerified": true,
+        "executedByteHashVerified": true,
+        "acquiredByteHashVerified": true
+      },
+      "checkReason": "selection_pending_directional_evidence",
+      "recordedReturns": [],
+      "positionsBefore": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "movingColor": 15,
+      "dependencyColor": 10
+    },
+    {
+      "sequence": 39,
+      "level": 3,
+      "checks": {
+        "beforeUsesPreviousRoutePose": true,
+        "fromUsesCurrentPose": true,
+        "toUsesChosenStepPose": true,
+        "directionMatchesStep": true,
+        "vacatedMatchesFullMask": true,
+        "plannedGoalMatchesOpening": true,
+        "capturedBeforeCurrentAction": true,
+        "remainingMovesCountsRoute": true,
+        "priorEvidenceKnown": true,
+        "dependencyUsesVacatedCell": true,
+        "dependencyRemainsVacantUntilUse": true,
+        "detailByteHashVerified": true,
+        "executedByteHashVerified": true,
+        "acquiredByteHashVerified": true
+      },
+      "checkReason": "compatible_full_mask_return",
+      "recordedReturns": [
+        {
+          "action": 39,
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:39:frame:f3347371c7d70016",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:40:frame:65e2c3e2176d7207",
+          "effect": "The full piece outline reached the projected position."
+        }
+      ],
+      "positionsBefore": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "movingColor": 15,
+      "dependencyColor": 10
+    },
+    {
+      "sequence": 40,
+      "level": 3,
+      "checks": {
+        "beforeUsesPreviousRoutePose": true,
+        "fromUsesCurrentPose": true,
+        "toUsesChosenStepPose": true,
+        "directionMatchesStep": true,
+        "vacatedMatchesFullMask": true,
+        "plannedGoalMatchesOpening": true,
+        "capturedBeforeCurrentAction": true,
+        "remainingMovesCountsRoute": true,
+        "priorEvidenceKnown": true,
+        "dependencyUsesVacatedCell": true,
+        "dependencyRemainsVacantUntilUse": true,
+        "detailByteHashVerified": true,
+        "executedByteHashVerified": true,
+        "acquiredByteHashVerified": true
+      },
+      "checkReason": "selection_pending_directional_evidence",
+      "recordedReturns": [],
+      "positionsBefore": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "movingColor": 10,
+      "dependencyColor": 12
+    },
+    {
+      "sequence": 41,
+      "level": 3,
+      "checks": {
+        "beforeUsesPreviousRoutePose": true,
+        "fromUsesCurrentPose": true,
+        "toUsesChosenStepPose": true,
+        "directionMatchesStep": true,
+        "vacatedMatchesFullMask": true,
+        "plannedGoalMatchesOpening": true,
+        "capturedBeforeCurrentAction": true,
+        "remainingMovesCountsRoute": true,
+        "priorEvidenceKnown": true,
+        "dependencyUsesVacatedCell": true,
+        "dependencyRemainsVacantUntilUse": true,
+        "detailByteHashVerified": true,
+        "executedByteHashVerified": true,
+        "acquiredByteHashVerified": true
+      },
+      "checkReason": "compatible_full_mask_return",
+      "recordedReturns": [],
+      "positionsBefore": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "movingColor": 10,
+      "dependencyColor": 12
+    },
+    {
+      "sequence": 42,
+      "level": 3,
+      "checks": {
+        "beforeUsesPreviousRoutePose": true,
+        "fromUsesCurrentPose": true,
+        "toUsesChosenStepPose": true,
+        "directionMatchesStep": true,
+        "vacatedMatchesFullMask": true,
+        "plannedGoalMatchesOpening": true,
+        "capturedBeforeCurrentAction": true,
+        "remainingMovesCountsRoute": true,
+        "priorEvidenceKnown": true,
+        "dependencyUsesVacatedCell": true,
+        "dependencyRemainsVacantUntilUse": true,
+        "detailByteHashVerified": true,
+        "executedByteHashVerified": true,
+        "acquiredByteHashVerified": true
+      },
+      "checkReason": "compatible_full_mask_return",
+      "recordedReturns": [
+        {
+          "action": 42,
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:42:frame:1841188dd778b4af",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:43:frame:4e3f8da1b1ded1af",
+          "effect": "The full piece outline reached the projected position."
+        }
+      ],
+      "positionsBefore": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "movingColor": 10,
+      "dependencyColor": 12
+    },
+    {
+      "sequence": 43,
+      "level": 3,
+      "checks": {
+        "beforeUsesPreviousRoutePose": true,
+        "fromUsesCurrentPose": true,
+        "toUsesChosenStepPose": true,
+        "directionMatchesStep": true,
+        "vacatedMatchesFullMask": true,
+        "plannedGoalMatchesOpening": true,
+        "capturedBeforeCurrentAction": true,
+        "remainingMovesCountsRoute": true,
+        "priorEvidenceKnown": true,
+        "dependencyUsesVacatedCell": true,
+        "dependencyRemainsVacantUntilUse": true,
+        "detailByteHashVerified": true,
+        "executedByteHashVerified": true,
+        "acquiredByteHashVerified": true
+      },
+      "checkReason": "selection_pending_directional_evidence",
+      "recordedReturns": [],
+      "positionsBefore": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "movingColor": 12,
+      "dependencyColor": 11
+    },
+    {
+      "sequence": 44,
+      "level": 3,
+      "checks": {
+        "beforeUsesPreviousRoutePose": true,
+        "fromUsesCurrentPose": true,
+        "toUsesChosenStepPose": true,
+        "directionMatchesStep": true,
+        "vacatedMatchesFullMask": true,
+        "plannedGoalMatchesOpening": true,
+        "capturedBeforeCurrentAction": true,
+        "remainingMovesCountsRoute": true,
+        "priorEvidenceKnown": true,
+        "dependencyUsesVacatedCell": true,
+        "dependencyRemainsVacantUntilUse": true,
+        "detailByteHashVerified": true,
+        "executedByteHashVerified": true,
+        "acquiredByteHashVerified": true
+      },
+      "checkReason": "compatible_full_mask_return",
+      "recordedReturns": [
+        {
+          "action": 44,
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:44:frame:caca1c494e7086a8",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:45:frame:b6f1cdca33b0479d",
+          "effect": "The full piece outline reached the projected position."
+        }
+      ],
+      "positionsBefore": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "movingColor": 12,
+      "dependencyColor": 11
+    },
+    {
+      "sequence": 45,
+      "level": 3,
+      "checks": {
+        "beforeUsesPreviousRoutePose": true,
+        "fromUsesCurrentPose": true,
+        "toUsesChosenStepPose": true,
+        "directionMatchesStep": true,
+        "vacatedMatchesFullMask": true,
+        "plannedGoalMatchesOpening": true,
+        "capturedBeforeCurrentAction": true,
+        "remainingMovesCountsRoute": true,
+        "priorEvidenceKnown": true,
+        "detailByteHashVerified": true,
+        "executedByteHashVerified": true,
+        "acquiredByteHashVerified": true
+      },
+      "checkReason": "selection_pending_directional_evidence",
+      "recordedReturns": [],
+      "positionsBefore": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "movingColor": 11,
+      "dependencyColor": null
+    },
+    {
+      "sequence": 46,
+      "level": 3,
+      "checks": {
+        "beforeUsesPreviousRoutePose": true,
+        "fromUsesCurrentPose": true,
+        "toUsesChosenStepPose": true,
+        "directionMatchesStep": true,
+        "vacatedMatchesFullMask": true,
+        "plannedGoalMatchesOpening": true,
+        "capturedBeforeCurrentAction": true,
+        "remainingMovesCountsRoute": true,
+        "priorEvidenceKnown": true,
+        "detailByteHashVerified": true,
+        "executedByteHashVerified": true,
+        "acquiredByteHashVerified": true
+      },
+      "checkReason": "compatible_full_mask_return",
+      "recordedReturns": [],
+      "positionsBefore": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "movingColor": 11,
+      "dependencyColor": null
+    },
+    {
+      "sequence": 47,
+      "level": 3,
+      "checks": {
+        "beforeUsesPreviousRoutePose": true,
+        "fromUsesCurrentPose": true,
+        "toUsesChosenStepPose": true,
+        "directionMatchesStep": true,
+        "vacatedMatchesFullMask": true,
+        "plannedGoalMatchesOpening": true,
+        "capturedBeforeCurrentAction": true,
+        "remainingMovesCountsRoute": true,
+        "priorEvidenceKnown": true,
+        "detailByteHashVerified": true,
+        "executedByteHashVerified": true,
+        "acquiredByteHashVerified": true
+      },
+      "checkReason": "official_boundary",
+      "recordedReturns": [
+        {
+          "action": 47,
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:47:frame:3b661072c686d339",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:48:frame:26a67c2cdd0ca3d6",
+          "effect": "The moving piece’s full outline appears in the marked opening. The other pieces are visible at their previous positions.",
+          "completion": {
+            "frameIndex": 3,
+            "bounds": [
+              16,
+              3,
+              47,
+              50
+            ]
+          }
+        }
+      ],
+      "positionsBefore": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "movingColor": 11,
+      "dependencyColor": null
+    },
+    {
+      "sequence": 48,
+      "level": 4,
+      "checks": {
+        "beforeUsesPreviousRoutePose": true,
+        "fromUsesCurrentPose": true,
+        "toUsesChosenStepPose": true,
+        "directionMatchesStep": true,
+        "vacatedMatchesFullMask": true,
+        "plannedGoalMatchesOpening": true,
+        "capturedBeforeCurrentAction": true,
+        "remainingMovesCountsRoute": true,
+        "priorEvidenceKnown": true,
+        "dependencyUsesVacatedCell": true,
+        "dependencyRemainsVacantUntilUse": true,
+        "detailByteHashVerified": true,
+        "executedByteHashVerified": true,
+        "acquiredByteHashVerified": true
+      },
+      "checkReason": "selection_pending_directional_evidence",
+      "recordedReturns": [],
+      "positionsBefore": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "movingColor": 12,
+      "dependencyColor": 11
+    },
+    {
+      "sequence": 49,
+      "level": 4,
+      "checks": {
+        "beforeUsesPreviousRoutePose": true,
+        "fromUsesCurrentPose": true,
+        "toUsesChosenStepPose": true,
+        "directionMatchesStep": true,
+        "vacatedMatchesFullMask": true,
+        "plannedGoalMatchesOpening": true,
+        "capturedBeforeCurrentAction": true,
+        "remainingMovesCountsRoute": true,
+        "priorEvidenceKnown": true,
+        "dependencyUsesVacatedCell": true,
+        "dependencyRemainsVacantUntilUse": true,
+        "detailByteHashVerified": true,
+        "executedByteHashVerified": true,
+        "acquiredByteHashVerified": true
+      },
+      "checkReason": "compatible_full_mask_return",
+      "recordedReturns": [],
+      "positionsBefore": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "movingColor": 12,
+      "dependencyColor": 11
+    },
+    {
+      "sequence": 50,
+      "level": 4,
+      "checks": {
+        "beforeUsesPreviousRoutePose": true,
+        "fromUsesCurrentPose": true,
+        "toUsesChosenStepPose": true,
+        "directionMatchesStep": true,
+        "vacatedMatchesFullMask": true,
+        "plannedGoalMatchesOpening": true,
+        "capturedBeforeCurrentAction": true,
+        "remainingMovesCountsRoute": true,
+        "priorEvidenceKnown": true,
+        "dependencyUsesVacatedCell": true,
+        "dependencyRemainsVacantUntilUse": true,
+        "detailByteHashVerified": true,
+        "executedByteHashVerified": true,
+        "acquiredByteHashVerified": true
+      },
+      "checkReason": "compatible_full_mask_return",
+      "recordedReturns": [
+        {
+          "action": 50,
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:50:frame:ee9d7fe77d83a1b0",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:51:frame:f85d4b9b74fd32f8",
+          "effect": "The full piece outline reached the projected position."
+        }
+      ],
+      "positionsBefore": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "movingColor": 12,
+      "dependencyColor": 11
+    },
+    {
+      "sequence": 51,
+      "level": 4,
+      "checks": {
+        "beforeUsesPreviousRoutePose": true,
+        "fromUsesCurrentPose": true,
+        "toUsesChosenStepPose": true,
+        "directionMatchesStep": true,
+        "vacatedMatchesFullMask": true,
+        "plannedGoalMatchesOpening": true,
+        "capturedBeforeCurrentAction": true,
+        "remainingMovesCountsRoute": true,
+        "priorEvidenceKnown": true,
+        "dependencyUsesVacatedCell": true,
+        "dependencyRemainsVacantUntilUse": true,
+        "detailByteHashVerified": true,
+        "executedByteHashVerified": true,
+        "acquiredByteHashVerified": true
+      },
+      "checkReason": "selection_pending_directional_evidence",
+      "recordedReturns": [],
+      "positionsBefore": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "movingColor": 11,
+      "dependencyColor": 6
+    },
+    {
+      "sequence": 52,
+      "level": 4,
+      "checks": {
+        "beforeUsesPreviousRoutePose": true,
+        "fromUsesCurrentPose": true,
+        "toUsesChosenStepPose": true,
+        "directionMatchesStep": true,
+        "vacatedMatchesFullMask": true,
+        "plannedGoalMatchesOpening": true,
+        "capturedBeforeCurrentAction": true,
+        "remainingMovesCountsRoute": true,
+        "priorEvidenceKnown": true,
+        "dependencyUsesVacatedCell": true,
+        "dependencyRemainsVacantUntilUse": true,
+        "detailByteHashVerified": true,
+        "executedByteHashVerified": true,
+        "acquiredByteHashVerified": true
+      },
+      "checkReason": "compatible_full_mask_return",
+      "recordedReturns": [
+        {
+          "action": 52,
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:52:frame:8bbdda8d0be73950",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:53:frame:e9131b62896ff098",
+          "effect": "The full piece outline reached the projected position."
+        }
+      ],
+      "positionsBefore": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "movingColor": 11,
+      "dependencyColor": 6
+    },
+    {
+      "sequence": 53,
+      "level": 4,
+      "checks": {
+        "beforeUsesPreviousRoutePose": true,
+        "fromUsesCurrentPose": true,
+        "toUsesChosenStepPose": true,
+        "directionMatchesStep": true,
+        "vacatedMatchesFullMask": true,
+        "plannedGoalMatchesOpening": true,
+        "capturedBeforeCurrentAction": true,
+        "remainingMovesCountsRoute": true,
+        "priorEvidenceKnown": true,
+        "dependencyUsesVacatedCell": true,
+        "dependencyRemainsVacantUntilUse": true,
+        "detailByteHashVerified": true,
+        "executedByteHashVerified": true,
+        "acquiredByteHashVerified": true
+      },
+      "checkReason": "selection_pending_directional_evidence",
+      "recordedReturns": [],
+      "positionsBefore": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "movingColor": 6,
+      "dependencyColor": 9
+    },
+    {
+      "sequence": 54,
+      "level": 4,
+      "checks": {
+        "beforeUsesPreviousRoutePose": true,
+        "fromUsesCurrentPose": true,
+        "toUsesChosenStepPose": true,
+        "directionMatchesStep": true,
+        "vacatedMatchesFullMask": true,
+        "plannedGoalMatchesOpening": true,
+        "capturedBeforeCurrentAction": true,
+        "remainingMovesCountsRoute": true,
+        "priorEvidenceKnown": true,
+        "dependencyUsesVacatedCell": true,
+        "dependencyRemainsVacantUntilUse": true,
+        "detailByteHashVerified": true,
+        "executedByteHashVerified": true,
+        "acquiredByteHashVerified": true
+      },
+      "checkReason": "compatible_full_mask_return",
+      "recordedReturns": [
+        {
+          "action": 54,
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:54:frame:88cd3a4472106a37",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:55:frame:ec6a1f77ef1900ed",
+          "effect": "The full piece outline reached the projected position."
+        }
+      ],
+      "positionsBefore": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "movingColor": 6,
+      "dependencyColor": 9
+    },
+    {
+      "sequence": 55,
+      "level": 4,
+      "checks": {
+        "beforeUsesPreviousRoutePose": true,
+        "fromUsesCurrentPose": true,
+        "toUsesChosenStepPose": true,
+        "directionMatchesStep": true,
+        "vacatedMatchesFullMask": true,
+        "plannedGoalMatchesOpening": true,
+        "capturedBeforeCurrentAction": true,
+        "remainingMovesCountsRoute": true,
+        "priorEvidenceKnown": true,
+        "dependencyUsesVacatedCell": true,
+        "dependencyRemainsVacantUntilUse": true,
+        "detailByteHashVerified": true,
+        "executedByteHashVerified": true,
+        "acquiredByteHashVerified": true
+      },
+      "checkReason": "selection_pending_directional_evidence",
+      "recordedReturns": [],
+      "positionsBefore": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "movingColor": 9,
+      "dependencyColor": 12
+    },
+    {
+      "sequence": 56,
+      "level": 4,
+      "checks": {
+        "beforeUsesPreviousRoutePose": true,
+        "fromUsesCurrentPose": true,
+        "toUsesChosenStepPose": true,
+        "directionMatchesStep": true,
+        "vacatedMatchesFullMask": true,
+        "plannedGoalMatchesOpening": true,
+        "capturedBeforeCurrentAction": true,
+        "remainingMovesCountsRoute": true,
+        "priorEvidenceKnown": true,
+        "dependencyUsesVacatedCell": true,
+        "dependencyRemainsVacantUntilUse": true,
+        "detailByteHashVerified": true,
+        "executedByteHashVerified": true,
+        "acquiredByteHashVerified": true
+      },
+      "checkReason": "compatible_full_mask_return",
+      "recordedReturns": [],
+      "positionsBefore": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "movingColor": 9,
+      "dependencyColor": 12
+    },
+    {
+      "sequence": 57,
+      "level": 4,
+      "checks": {
+        "beforeUsesPreviousRoutePose": true,
+        "fromUsesCurrentPose": true,
+        "toUsesChosenStepPose": true,
+        "directionMatchesStep": true,
+        "vacatedMatchesFullMask": true,
+        "plannedGoalMatchesOpening": true,
+        "capturedBeforeCurrentAction": true,
+        "remainingMovesCountsRoute": true,
+        "priorEvidenceKnown": true,
+        "dependencyUsesVacatedCell": true,
+        "dependencyRemainsVacantUntilUse": true,
+        "detailByteHashVerified": true,
+        "executedByteHashVerified": true,
+        "acquiredByteHashVerified": true
+      },
+      "checkReason": "compatible_full_mask_return",
+      "recordedReturns": [
+        {
+          "action": 57,
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:57:frame:58a952b6c97d9f92",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:58:frame:8bea607a5673a5e3",
+          "effect": "The full piece outline reached the projected position."
+        }
+      ],
+      "positionsBefore": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "movingColor": 9,
+      "dependencyColor": 12
+    },
+    {
+      "sequence": 58,
+      "level": 4,
+      "checks": {
+        "beforeUsesPreviousRoutePose": true,
+        "fromUsesCurrentPose": true,
+        "toUsesChosenStepPose": true,
+        "directionMatchesStep": true,
+        "vacatedMatchesFullMask": true,
+        "plannedGoalMatchesOpening": true,
+        "capturedBeforeCurrentAction": true,
+        "remainingMovesCountsRoute": true,
+        "priorEvidenceKnown": true,
+        "dependencyUsesVacatedCell": true,
+        "dependencyRemainsVacantUntilUse": true,
+        "detailByteHashVerified": true,
+        "executedByteHashVerified": true,
+        "acquiredByteHashVerified": true
+      },
+      "checkReason": "selection_pending_directional_evidence",
+      "recordedReturns": [],
+      "positionsBefore": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "movingColor": 12,
+      "dependencyColor": 11
+    },
+    {
+      "sequence": 59,
+      "level": 4,
+      "checks": {
+        "beforeUsesPreviousRoutePose": true,
+        "fromUsesCurrentPose": true,
+        "toUsesChosenStepPose": true,
+        "directionMatchesStep": true,
+        "vacatedMatchesFullMask": true,
+        "plannedGoalMatchesOpening": true,
+        "capturedBeforeCurrentAction": true,
+        "remainingMovesCountsRoute": true,
+        "priorEvidenceKnown": true,
+        "dependencyUsesVacatedCell": true,
+        "dependencyRemainsVacantUntilUse": true,
+        "detailByteHashVerified": true,
+        "executedByteHashVerified": true,
+        "acquiredByteHashVerified": true
+      },
+      "checkReason": "compatible_full_mask_return",
+      "recordedReturns": [
+        {
+          "action": 59,
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:59:frame:51dde00f927757cd",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:60:frame:c8001608d8792dc8",
+          "effect": "The full piece outline reached the projected position."
+        }
+      ],
+      "positionsBefore": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "movingColor": 12,
+      "dependencyColor": 11
+    },
+    {
+      "sequence": 60,
+      "level": 4,
+      "checks": {
+        "beforeUsesPreviousRoutePose": true,
+        "fromUsesCurrentPose": true,
+        "toUsesChosenStepPose": true,
+        "directionMatchesStep": true,
+        "vacatedMatchesFullMask": true,
+        "plannedGoalMatchesOpening": true,
+        "capturedBeforeCurrentAction": true,
+        "remainingMovesCountsRoute": true,
+        "priorEvidenceKnown": true,
+        "detailByteHashVerified": true,
+        "executedByteHashVerified": true,
+        "acquiredByteHashVerified": true
+      },
+      "checkReason": "selection_pending_directional_evidence",
+      "recordedReturns": [],
+      "positionsBefore": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "movingColor": 11,
+      "dependencyColor": null
+    },
+    {
+      "sequence": 61,
+      "level": 4,
+      "checks": {
+        "beforeUsesPreviousRoutePose": true,
+        "fromUsesCurrentPose": true,
+        "toUsesChosenStepPose": true,
+        "directionMatchesStep": true,
+        "vacatedMatchesFullMask": true,
+        "plannedGoalMatchesOpening": true,
+        "capturedBeforeCurrentAction": true,
+        "remainingMovesCountsRoute": true,
+        "priorEvidenceKnown": true,
+        "detailByteHashVerified": true,
+        "executedByteHashVerified": true,
+        "acquiredByteHashVerified": true
+      },
+      "checkReason": "compatible_full_mask_return",
+      "recordedReturns": [],
+      "positionsBefore": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "movingColor": 11,
+      "dependencyColor": null
+    },
+    {
+      "sequence": 62,
+      "level": 4,
+      "checks": {
+        "beforeUsesPreviousRoutePose": true,
+        "fromUsesCurrentPose": true,
+        "toUsesChosenStepPose": true,
+        "directionMatchesStep": true,
+        "vacatedMatchesFullMask": true,
+        "plannedGoalMatchesOpening": true,
+        "capturedBeforeCurrentAction": true,
+        "remainingMovesCountsRoute": true,
+        "priorEvidenceKnown": true,
+        "detailByteHashVerified": true,
+        "executedByteHashVerified": true,
+        "acquiredByteHashVerified": true
+      },
+      "checkReason": "observed_partial_insertion",
+      "recordedReturns": [],
+      "positionsBefore": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "movingColor": 11,
+      "dependencyColor": null
+    },
+    {
+      "sequence": 63,
+      "level": 4,
+      "checks": {
+        "beforeUsesPreviousRoutePose": true,
+        "fromUsesCurrentPose": true,
+        "toUsesChosenStepPose": true,
+        "directionMatchesStep": true,
+        "vacatedMatchesFullMask": true,
+        "plannedGoalMatchesOpening": true,
+        "capturedBeforeCurrentAction": true,
+        "remainingMovesCountsRoute": true,
+        "priorEvidenceKnown": true,
+        "detailByteHashVerified": true,
+        "executedByteHashVerified": true,
+        "acquiredByteHashVerified": true
+      },
+      "checkReason": "official_boundary",
+      "recordedReturns": [
+        {
+          "action": 63,
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:63:frame:b373553e696ee636",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:64:frame:1161fc7b309d83fd",
+          "effect": "The winning animation shows the whole piece at the matching opening, with the other pieces in their predicted positions.",
+          "completion": {
+            "frameIndex": 3,
+            "bounds": [
+              24,
+              35,
+              39,
+              58
+            ]
+          }
+        }
+      ],
+      "positionsBefore": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "movingColor": 11,
+      "dependencyColor": null
+    },
+    {
+      "sequence": 64,
+      "level": 5,
+      "checks": {
+        "beforeUsesPreviousRoutePose": true,
+        "fromUsesCurrentPose": true,
+        "toUsesChosenStepPose": true,
+        "directionMatchesStep": true,
+        "vacatedMatchesFullMask": true,
+        "plannedGoalMatchesOpening": true,
+        "capturedBeforeCurrentAction": true,
+        "remainingMovesCountsRoute": true,
+        "priorEvidenceKnown": true,
+        "dependencyUsesVacatedCell": true,
+        "dependencyRemainsVacantUntilUse": true,
+        "detailByteHashVerified": true,
+        "executedByteHashVerified": true,
+        "acquiredByteHashVerified": true
+      },
+      "checkReason": "selection_pending_directional_evidence",
+      "recordedReturns": [],
+      "positionsBefore": [
+        [
+          3,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "movingColor": 10,
+      "dependencyColor": 11
+    },
+    {
+      "sequence": 65,
+      "level": 5,
+      "checks": {
+        "beforeUsesPreviousRoutePose": true,
+        "fromUsesCurrentPose": true,
+        "toUsesChosenStepPose": true,
+        "directionMatchesStep": true,
+        "vacatedMatchesFullMask": true,
+        "plannedGoalMatchesOpening": true,
+        "capturedBeforeCurrentAction": true,
+        "remainingMovesCountsRoute": true,
+        "priorEvidenceKnown": true,
+        "dependencyUsesVacatedCell": true,
+        "dependencyRemainsVacantUntilUse": true,
+        "detailByteHashVerified": true,
+        "executedByteHashVerified": true,
+        "acquiredByteHashVerified": true
+      },
+      "checkReason": "compatible_full_mask_return",
+      "recordedReturns": [
+        {
+          "action": 65,
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:65:frame:67172639bc2aedf8",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:66:frame:414638fc097cb1df",
+          "effect": "The full piece outline reached the projected position."
+        }
+      ],
+      "positionsBefore": [
+        [
+          3,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "movingColor": 10,
+      "dependencyColor": 11
+    },
+    {
+      "sequence": 66,
+      "level": 5,
+      "checks": {
+        "beforeUsesPreviousRoutePose": true,
+        "fromUsesCurrentPose": true,
+        "toUsesChosenStepPose": true,
+        "directionMatchesStep": true,
+        "vacatedMatchesFullMask": true,
+        "plannedGoalMatchesOpening": true,
+        "capturedBeforeCurrentAction": true,
+        "remainingMovesCountsRoute": true,
+        "priorEvidenceKnown": true,
+        "dependencyUsesVacatedCell": true,
+        "dependencyRemainsVacantUntilUse": true,
+        "detailByteHashVerified": true,
+        "executedByteHashVerified": true,
+        "acquiredByteHashVerified": true
+      },
+      "checkReason": "selection_pending_directional_evidence",
+      "recordedReturns": [],
+      "positionsBefore": [
+        [
+          3,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "movingColor": 11,
+      "dependencyColor": 9
+    },
+    {
+      "sequence": 67,
+      "level": 5,
+      "checks": {
+        "beforeUsesPreviousRoutePose": true,
+        "fromUsesCurrentPose": true,
+        "toUsesChosenStepPose": true,
+        "directionMatchesStep": true,
+        "vacatedMatchesFullMask": true,
+        "plannedGoalMatchesOpening": true,
+        "capturedBeforeCurrentAction": true,
+        "remainingMovesCountsRoute": true,
+        "priorEvidenceKnown": true,
+        "dependencyUsesVacatedCell": true,
+        "dependencyRemainsVacantUntilUse": true,
+        "detailByteHashVerified": true,
+        "executedByteHashVerified": true,
+        "acquiredByteHashVerified": true
+      },
+      "checkReason": "compatible_full_mask_return",
+      "recordedReturns": [
+        {
+          "action": 67,
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:67:frame:2c68e038e0fdea84",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:68:frame:15fe33411fcc90a0",
+          "effect": "The full piece outline reached the projected position."
+        }
+      ],
+      "positionsBefore": [
+        [
+          3,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "movingColor": 11,
+      "dependencyColor": 9
+    },
+    {
+      "sequence": 68,
+      "level": 5,
+      "checks": {
+        "beforeUsesPreviousRoutePose": true,
+        "fromUsesCurrentPose": true,
+        "toUsesChosenStepPose": true,
+        "directionMatchesStep": true,
+        "vacatedMatchesFullMask": true,
+        "plannedGoalMatchesOpening": true,
+        "capturedBeforeCurrentAction": true,
+        "remainingMovesCountsRoute": true,
+        "priorEvidenceKnown": true,
+        "dependencyUsesVacatedCell": true,
+        "dependencyRemainsVacantUntilUse": true,
+        "detailByteHashVerified": true,
+        "executedByteHashVerified": true,
+        "acquiredByteHashVerified": true
+      },
+      "checkReason": "selection_pending_directional_evidence",
+      "recordedReturns": [],
+      "positionsBefore": [
+        [
+          3,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "movingColor": 9,
+      "dependencyColor": 15
+    },
+    {
+      "sequence": 69,
+      "level": 5,
+      "checks": {
+        "beforeUsesPreviousRoutePose": true,
+        "fromUsesCurrentPose": true,
+        "toUsesChosenStepPose": true,
+        "directionMatchesStep": true,
+        "vacatedMatchesFullMask": true,
+        "plannedGoalMatchesOpening": true,
+        "capturedBeforeCurrentAction": true,
+        "remainingMovesCountsRoute": true,
+        "priorEvidenceKnown": true,
+        "dependencyUsesVacatedCell": true,
+        "dependencyRemainsVacantUntilUse": true,
+        "detailByteHashVerified": true,
+        "executedByteHashVerified": true,
+        "acquiredByteHashVerified": true
+      },
+      "checkReason": "compatible_full_mask_return",
+      "recordedReturns": [
+        {
+          "action": 69,
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:69:frame:315cba20f4b28801",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:70:frame:e4544b92cefbcd1b",
+          "effect": "The full piece outline reached the projected position."
+        }
+      ],
+      "positionsBefore": [
+        [
+          3,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "movingColor": 9,
+      "dependencyColor": 15
+    },
+    {
+      "sequence": 70,
+      "level": 5,
+      "checks": {
+        "beforeUsesPreviousRoutePose": true,
+        "fromUsesCurrentPose": true,
+        "toUsesChosenStepPose": true,
+        "directionMatchesStep": true,
+        "vacatedMatchesFullMask": true,
+        "plannedGoalMatchesOpening": true,
+        "capturedBeforeCurrentAction": true,
+        "remainingMovesCountsRoute": true,
+        "priorEvidenceKnown": true,
+        "dependencyUsesVacatedCell": true,
+        "dependencyRemainsVacantUntilUse": true,
+        "detailByteHashVerified": true,
+        "executedByteHashVerified": true,
+        "acquiredByteHashVerified": true
+      },
+      "checkReason": "selection_pending_directional_evidence",
+      "recordedReturns": [],
+      "positionsBefore": [
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "movingColor": 15,
+      "dependencyColor": 12
+    },
+    {
+      "sequence": 71,
+      "level": 5,
+      "checks": {
+        "beforeUsesPreviousRoutePose": true,
+        "fromUsesCurrentPose": true,
+        "toUsesChosenStepPose": true,
+        "directionMatchesStep": true,
+        "vacatedMatchesFullMask": true,
+        "plannedGoalMatchesOpening": true,
+        "capturedBeforeCurrentAction": true,
+        "remainingMovesCountsRoute": true,
+        "priorEvidenceKnown": true,
+        "dependencyUsesVacatedCell": true,
+        "dependencyRemainsVacantUntilUse": true,
+        "detailByteHashVerified": true,
+        "executedByteHashVerified": true,
+        "acquiredByteHashVerified": true
+      },
+      "checkReason": "compatible_full_mask_return",
+      "recordedReturns": [
+        {
+          "action": 71,
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:71:frame:6e0b56b3f16a29c7",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:72:frame:05e4a12ea6fc7d9d",
+          "effect": "The full piece outline reached the projected position."
+        }
+      ],
+      "positionsBefore": [
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "movingColor": 15,
+      "dependencyColor": 12
+    },
+    {
+      "sequence": 72,
+      "level": 5,
+      "checks": {
+        "beforeUsesPreviousRoutePose": true,
+        "fromUsesCurrentPose": true,
+        "toUsesChosenStepPose": true,
+        "directionMatchesStep": true,
+        "vacatedMatchesFullMask": true,
+        "plannedGoalMatchesOpening": true,
+        "capturedBeforeCurrentAction": true,
+        "remainingMovesCountsRoute": true,
+        "priorEvidenceKnown": true,
+        "dependencyUsesVacatedCell": true,
+        "dependencyRemainsVacantUntilUse": true,
+        "detailByteHashVerified": true,
+        "executedByteHashVerified": true,
+        "acquiredByteHashVerified": true
+      },
+      "checkReason": "selection_pending_directional_evidence",
+      "recordedReturns": [],
+      "positionsBefore": [
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "movingColor": 12,
+      "dependencyColor": 10
+    },
+    {
+      "sequence": 73,
+      "level": 5,
+      "checks": {
+        "beforeUsesPreviousRoutePose": true,
+        "fromUsesCurrentPose": true,
+        "toUsesChosenStepPose": true,
+        "directionMatchesStep": true,
+        "vacatedMatchesFullMask": true,
+        "plannedGoalMatchesOpening": true,
+        "capturedBeforeCurrentAction": true,
+        "remainingMovesCountsRoute": true,
+        "priorEvidenceKnown": true,
+        "dependencyUsesVacatedCell": true,
+        "dependencyRemainsVacantUntilUse": true,
+        "detailByteHashVerified": true,
+        "executedByteHashVerified": true,
+        "acquiredByteHashVerified": true
+      },
+      "checkReason": "compatible_full_mask_return",
+      "recordedReturns": [
+        {
+          "action": 73,
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:73:frame:50ea8a8f40b7806f",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:74:frame:3f65bbbe18c83dc3",
+          "effect": "The full piece outline reached the projected position."
+        }
+      ],
+      "positionsBefore": [
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "movingColor": 12,
+      "dependencyColor": 10
+    },
+    {
+      "sequence": 74,
+      "level": 5,
+      "checks": {
+        "beforeUsesPreviousRoutePose": true,
+        "fromUsesCurrentPose": true,
+        "toUsesChosenStepPose": true,
+        "directionMatchesStep": true,
+        "vacatedMatchesFullMask": true,
+        "plannedGoalMatchesOpening": true,
+        "capturedBeforeCurrentAction": true,
+        "remainingMovesCountsRoute": true,
+        "priorEvidenceKnown": true,
+        "dependencyUsesVacatedCell": true,
+        "dependencyRemainsVacantUntilUse": true,
+        "detailByteHashVerified": true,
+        "executedByteHashVerified": true,
+        "acquiredByteHashVerified": true
+      },
+      "checkReason": "selection_pending_directional_evidence",
+      "recordedReturns": [],
+      "positionsBefore": [
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "movingColor": 10,
+      "dependencyColor": 11
+    },
+    {
+      "sequence": 75,
+      "level": 5,
+      "checks": {
+        "beforeUsesPreviousRoutePose": true,
+        "fromUsesCurrentPose": true,
+        "toUsesChosenStepPose": true,
+        "directionMatchesStep": true,
+        "vacatedMatchesFullMask": true,
+        "plannedGoalMatchesOpening": true,
+        "capturedBeforeCurrentAction": true,
+        "remainingMovesCountsRoute": true,
+        "priorEvidenceKnown": true,
+        "dependencyUsesVacatedCell": true,
+        "dependencyRemainsVacantUntilUse": true,
+        "detailByteHashVerified": true,
+        "executedByteHashVerified": true,
+        "acquiredByteHashVerified": true
+      },
+      "checkReason": "compatible_full_mask_return",
+      "recordedReturns": [],
+      "positionsBefore": [
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "movingColor": 10,
+      "dependencyColor": 11
+    },
+    {
+      "sequence": 76,
+      "level": 5,
+      "checks": {
+        "beforeUsesPreviousRoutePose": true,
+        "fromUsesCurrentPose": true,
+        "toUsesChosenStepPose": true,
+        "directionMatchesStep": true,
+        "vacatedMatchesFullMask": true,
+        "plannedGoalMatchesOpening": true,
+        "capturedBeforeCurrentAction": true,
+        "remainingMovesCountsRoute": true,
+        "priorEvidenceKnown": true,
+        "dependencyUsesVacatedCell": true,
+        "dependencyRemainsVacantUntilUse": true,
+        "detailByteHashVerified": true,
+        "executedByteHashVerified": true,
+        "acquiredByteHashVerified": true
+      },
+      "checkReason": "compatible_full_mask_return",
+      "recordedReturns": [
+        {
+          "action": 76,
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:76:frame:78986510b5142646",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:77:frame:ebc23abf28530da0",
+          "effect": "The full piece outline reached the projected position."
+        }
+      ],
+      "positionsBefore": [
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "movingColor": 10,
+      "dependencyColor": 11
+    },
+    {
+      "sequence": 77,
+      "level": 5,
+      "checks": {
+        "beforeUsesPreviousRoutePose": true,
+        "fromUsesCurrentPose": true,
+        "toUsesChosenStepPose": true,
+        "directionMatchesStep": true,
+        "vacatedMatchesFullMask": true,
+        "plannedGoalMatchesOpening": true,
+        "capturedBeforeCurrentAction": true,
+        "remainingMovesCountsRoute": true,
+        "priorEvidenceKnown": true,
+        "detailByteHashVerified": true,
+        "executedByteHashVerified": true,
+        "acquiredByteHashVerified": true
+      },
+      "checkReason": "selection_pending_directional_evidence",
+      "recordedReturns": [],
+      "positionsBefore": [
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "movingColor": 11,
+      "dependencyColor": null
+    },
+    {
+      "sequence": 78,
+      "level": 5,
+      "checks": {
+        "beforeUsesPreviousRoutePose": true,
+        "fromUsesCurrentPose": true,
+        "toUsesChosenStepPose": true,
+        "directionMatchesStep": true,
+        "vacatedMatchesFullMask": true,
+        "plannedGoalMatchesOpening": true,
+        "capturedBeforeCurrentAction": true,
+        "remainingMovesCountsRoute": true,
+        "priorEvidenceKnown": true,
+        "detailByteHashVerified": true,
+        "executedByteHashVerified": true,
+        "acquiredByteHashVerified": true
+      },
+      "checkReason": "compatible_full_mask_return",
+      "recordedReturns": [],
+      "positionsBefore": [
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "movingColor": 11,
+      "dependencyColor": null
+    },
+    {
+      "sequence": 79,
+      "level": 5,
+      "checks": {
+        "beforeUsesPreviousRoutePose": true,
+        "fromUsesCurrentPose": true,
+        "toUsesChosenStepPose": true,
+        "directionMatchesStep": true,
+        "vacatedMatchesFullMask": true,
+        "plannedGoalMatchesOpening": true,
+        "capturedBeforeCurrentAction": true,
+        "remainingMovesCountsRoute": true,
+        "priorEvidenceKnown": true,
+        "detailByteHashVerified": true,
+        "executedByteHashVerified": true,
+        "acquiredByteHashVerified": true
+      },
+      "checkReason": "compatible_full_mask_return",
+      "recordedReturns": [],
+      "positionsBefore": [
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "movingColor": 11,
+      "dependencyColor": null
+    },
+    {
+      "sequence": 80,
+      "level": 5,
+      "checks": {
+        "beforeUsesPreviousRoutePose": true,
+        "fromUsesCurrentPose": true,
+        "toUsesChosenStepPose": true,
+        "directionMatchesStep": true,
+        "vacatedMatchesFullMask": true,
+        "plannedGoalMatchesOpening": true,
+        "capturedBeforeCurrentAction": true,
+        "remainingMovesCountsRoute": true,
+        "priorEvidenceKnown": true,
+        "detailByteHashVerified": true,
+        "executedByteHashVerified": true,
+        "acquiredByteHashVerified": true
+      },
+      "checkReason": "observed_partial_insertion",
+      "recordedReturns": [],
+      "positionsBefore": [
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "movingColor": 11,
+      "dependencyColor": null
+    },
+    {
+      "sequence": 81,
+      "level": 5,
+      "checks": {
+        "beforeUsesPreviousRoutePose": true,
+        "fromUsesCurrentPose": true,
+        "toUsesChosenStepPose": true,
+        "directionMatchesStep": true,
+        "vacatedMatchesFullMask": true,
+        "plannedGoalMatchesOpening": true,
+        "capturedBeforeCurrentAction": true,
+        "remainingMovesCountsRoute": true,
+        "priorEvidenceKnown": true,
+        "detailByteHashVerified": true,
+        "executedByteHashVerified": true,
+        "acquiredByteHashVerified": true
+      },
+      "checkReason": "official_boundary",
+      "recordedReturns": [
+        {
+          "action": 81,
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:81:frame:a0c41a9077f34a13",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:82:frame:400ffdf41789f7ad",
+          "effect": "The winning animation shows the whole piece at the matching opening, with the other pieces in their predicted positions.",
+          "completion": {
+            "frameIndex": 3,
+            "bounds": [
+              24,
+              35,
+              39,
+              58
+            ]
+          }
+        }
+      ],
+      "positionsBefore": [
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "movingColor": 11,
+      "dependencyColor": null
+    },
+    {
+      "sequence": 82,
+      "level": 6,
+      "checks": {
+        "beforeUsesPreviousRoutePose": true,
+        "fromUsesCurrentPose": true,
+        "toUsesChosenStepPose": true,
+        "directionMatchesStep": true,
+        "vacatedMatchesFullMask": true,
+        "plannedGoalMatchesOpening": true,
+        "capturedBeforeCurrentAction": true,
+        "remainingMovesCountsRoute": true,
+        "priorEvidenceKnown": true,
+        "dependencyUsesVacatedCell": true,
+        "dependencyRemainsVacantUntilUse": true,
+        "detailByteHashVerified": true,
+        "executedByteHashVerified": true,
+        "acquiredByteHashVerified": true
+      },
+      "checkReason": "selection_pending_directional_evidence",
+      "recordedReturns": [],
+      "positionsBefore": [
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "movingColor": 6,
+      "dependencyColor": 15
+    },
+    {
+      "sequence": 83,
+      "level": 6,
+      "checks": {
+        "beforeUsesPreviousRoutePose": true,
+        "fromUsesCurrentPose": true,
+        "toUsesChosenStepPose": true,
+        "directionMatchesStep": true,
+        "vacatedMatchesFullMask": true,
+        "plannedGoalMatchesOpening": true,
+        "capturedBeforeCurrentAction": true,
+        "remainingMovesCountsRoute": true,
+        "priorEvidenceKnown": true,
+        "dependencyUsesVacatedCell": true,
+        "dependencyRemainsVacantUntilUse": true,
+        "detailByteHashVerified": true,
+        "executedByteHashVerified": true,
+        "acquiredByteHashVerified": true
+      },
+      "checkReason": "compatible_full_mask_return",
+      "recordedReturns": [
+        {
+          "action": 83,
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:83:frame:cdc5379e14ecdcc4",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:84:frame:a02f8948e4aeb0f1",
+          "effect": "The full piece outline reached the projected position."
+        }
+      ],
+      "positionsBefore": [
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "movingColor": 6,
+      "dependencyColor": 15
+    },
+    {
+      "sequence": 84,
+      "level": 6,
+      "checks": {
+        "beforeUsesPreviousRoutePose": true,
+        "fromUsesCurrentPose": true,
+        "toUsesChosenStepPose": true,
+        "directionMatchesStep": true,
+        "vacatedMatchesFullMask": true,
+        "plannedGoalMatchesOpening": true,
+        "capturedBeforeCurrentAction": true,
+        "remainingMovesCountsRoute": true,
+        "priorEvidenceKnown": true,
+        "dependencyUsesVacatedCell": true,
+        "dependencyRemainsVacantUntilUse": true,
+        "detailByteHashVerified": true,
+        "executedByteHashVerified": true,
+        "acquiredByteHashVerified": true
+      },
+      "checkReason": "selection_pending_directional_evidence",
+      "recordedReturns": [],
+      "positionsBefore": [
+        [
+          3,
+          2
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "movingColor": 12,
+      "dependencyColor": 11
+    },
+    {
+      "sequence": 85,
+      "level": 6,
+      "checks": {
+        "beforeUsesPreviousRoutePose": true,
+        "fromUsesCurrentPose": true,
+        "toUsesChosenStepPose": true,
+        "directionMatchesStep": true,
+        "vacatedMatchesFullMask": true,
+        "plannedGoalMatchesOpening": true,
+        "capturedBeforeCurrentAction": true,
+        "remainingMovesCountsRoute": true,
+        "priorEvidenceKnown": true,
+        "dependencyUsesVacatedCell": true,
+        "dependencyRemainsVacantUntilUse": true,
+        "detailByteHashVerified": true,
+        "executedByteHashVerified": true,
+        "acquiredByteHashVerified": true
+      },
+      "checkReason": "compatible_full_mask_return",
+      "recordedReturns": [
+        {
+          "action": 85,
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:85:frame:6a9e51c9cfbe4519",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:86:frame:040a1942278e3f3a",
+          "effect": "The full piece outline reached the projected position."
+        }
+      ],
+      "positionsBefore": [
+        [
+          3,
+          2
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "movingColor": 12,
+      "dependencyColor": 11
+    },
+    {
+      "sequence": 86,
+      "level": 6,
+      "checks": {
+        "beforeUsesPreviousRoutePose": true,
+        "fromUsesCurrentPose": true,
+        "toUsesChosenStepPose": true,
+        "directionMatchesStep": true,
+        "vacatedMatchesFullMask": true,
+        "plannedGoalMatchesOpening": true,
+        "capturedBeforeCurrentAction": true,
+        "remainingMovesCountsRoute": true,
+        "priorEvidenceKnown": true,
+        "dependencyUsesVacatedCell": true,
+        "dependencyRemainsVacantUntilUse": true,
+        "detailByteHashVerified": true,
+        "executedByteHashVerified": true,
+        "acquiredByteHashVerified": true
+      },
+      "checkReason": "selection_pending_directional_evidence",
+      "recordedReturns": [],
+      "positionsBefore": [
+        [
+          3,
+          2
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "movingColor": 15,
+      "dependencyColor": 11
+    },
+    {
+      "sequence": 87,
+      "level": 6,
+      "checks": {
+        "beforeUsesPreviousRoutePose": true,
+        "fromUsesCurrentPose": true,
+        "toUsesChosenStepPose": true,
+        "directionMatchesStep": true,
+        "vacatedMatchesFullMask": true,
+        "plannedGoalMatchesOpening": true,
+        "capturedBeforeCurrentAction": true,
+        "remainingMovesCountsRoute": true,
+        "priorEvidenceKnown": true,
+        "dependencyUsesVacatedCell": true,
+        "dependencyRemainsVacantUntilUse": true,
+        "detailByteHashVerified": true,
+        "executedByteHashVerified": true,
+        "acquiredByteHashVerified": true
+      },
+      "checkReason": "compatible_full_mask_return",
+      "recordedReturns": [
+        {
+          "action": 87,
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:87:frame:461010904a3b5954",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:88:frame:130497472d3ff5fe",
+          "effect": "The full piece outline reached the projected position."
+        }
+      ],
+      "positionsBefore": [
+        [
+          3,
+          2
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "movingColor": 15,
+      "dependencyColor": 11
+    },
+    {
+      "sequence": 88,
+      "level": 6,
+      "checks": {
+        "beforeUsesPreviousRoutePose": true,
+        "fromUsesCurrentPose": true,
+        "toUsesChosenStepPose": true,
+        "directionMatchesStep": true,
+        "vacatedMatchesFullMask": true,
+        "plannedGoalMatchesOpening": true,
+        "capturedBeforeCurrentAction": true,
+        "remainingMovesCountsRoute": true,
+        "priorEvidenceKnown": true,
+        "dependencyUsesVacatedCell": true,
+        "dependencyRemainsVacantUntilUse": true,
+        "detailByteHashVerified": true,
+        "executedByteHashVerified": true,
+        "acquiredByteHashVerified": true
+      },
+      "checkReason": "selection_pending_directional_evidence",
+      "recordedReturns": [],
+      "positionsBefore": [
+        [
+          3,
+          2
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "movingColor": 11,
+      "dependencyColor": 15
+    },
+    {
+      "sequence": 89,
+      "level": 6,
+      "checks": {
+        "beforeUsesPreviousRoutePose": true,
+        "fromUsesCurrentPose": true,
+        "toUsesChosenStepPose": true,
+        "directionMatchesStep": true,
+        "vacatedMatchesFullMask": true,
+        "plannedGoalMatchesOpening": true,
+        "capturedBeforeCurrentAction": true,
+        "remainingMovesCountsRoute": true,
+        "priorEvidenceKnown": true,
+        "dependencyUsesVacatedCell": true,
+        "dependencyRemainsVacantUntilUse": true,
+        "detailByteHashVerified": true,
+        "executedByteHashVerified": true,
+        "acquiredByteHashVerified": true
+      },
+      "checkReason": "compatible_full_mask_return",
+      "recordedReturns": [],
+      "positionsBefore": [
+        [
+          3,
+          2
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "movingColor": 11,
+      "dependencyColor": 15
+    },
+    {
+      "sequence": 90,
+      "level": 6,
+      "checks": {
+        "beforeUsesPreviousRoutePose": true,
+        "fromUsesCurrentPose": true,
+        "toUsesChosenStepPose": true,
+        "directionMatchesStep": true,
+        "vacatedMatchesFullMask": true,
+        "plannedGoalMatchesOpening": true,
+        "capturedBeforeCurrentAction": true,
+        "remainingMovesCountsRoute": true,
+        "priorEvidenceKnown": true,
+        "dependencyUsesVacatedCell": true,
+        "dependencyRemainsVacantUntilUse": true,
+        "detailByteHashVerified": true,
+        "executedByteHashVerified": true,
+        "acquiredByteHashVerified": true
+      },
+      "checkReason": "compatible_full_mask_return",
+      "recordedReturns": [],
+      "positionsBefore": [
+        [
+          3,
+          2
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "movingColor": 11,
+      "dependencyColor": 15
+    },
+    {
+      "sequence": 91,
+      "level": 6,
+      "checks": {
+        "beforeUsesPreviousRoutePose": true,
+        "fromUsesCurrentPose": true,
+        "toUsesChosenStepPose": true,
+        "directionMatchesStep": true,
+        "vacatedMatchesFullMask": true,
+        "plannedGoalMatchesOpening": true,
+        "capturedBeforeCurrentAction": true,
+        "remainingMovesCountsRoute": true,
+        "priorEvidenceKnown": true,
+        "dependencyUsesVacatedCell": true,
+        "dependencyRemainsVacantUntilUse": true,
+        "detailByteHashVerified": true,
+        "executedByteHashVerified": true,
+        "acquiredByteHashVerified": true
+      },
+      "checkReason": "compatible_full_mask_return",
+      "recordedReturns": [
+        {
+          "action": 91,
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:91:frame:5802a33b039d6f2b",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:92:frame:12a3ae83b77916a2",
+          "effect": "The full piece outline reached the projected position."
+        }
+      ],
+      "positionsBefore": [
+        [
+          3,
+          2
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "movingColor": 11,
+      "dependencyColor": 15
+    },
+    {
+      "sequence": 92,
+      "level": 6,
+      "checks": {
+        "beforeUsesPreviousRoutePose": true,
+        "fromUsesCurrentPose": true,
+        "toUsesChosenStepPose": true,
+        "directionMatchesStep": true,
+        "vacatedMatchesFullMask": true,
+        "plannedGoalMatchesOpening": true,
+        "capturedBeforeCurrentAction": true,
+        "remainingMovesCountsRoute": true,
+        "priorEvidenceKnown": true,
+        "dependencyUsesVacatedCell": true,
+        "dependencyRemainsVacantUntilUse": true,
+        "detailByteHashVerified": true,
+        "executedByteHashVerified": true,
+        "acquiredByteHashVerified": true
+      },
+      "checkReason": "selection_pending_directional_evidence",
+      "recordedReturns": [],
+      "positionsBefore": [
+        [
+          3,
+          2
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "movingColor": 15,
+      "dependencyColor": 12
+    },
+    {
+      "sequence": 93,
+      "level": 6,
+      "checks": {
+        "beforeUsesPreviousRoutePose": true,
+        "fromUsesCurrentPose": true,
+        "toUsesChosenStepPose": true,
+        "directionMatchesStep": true,
+        "vacatedMatchesFullMask": true,
+        "plannedGoalMatchesOpening": true,
+        "capturedBeforeCurrentAction": true,
+        "remainingMovesCountsRoute": true,
+        "priorEvidenceKnown": true,
+        "dependencyUsesVacatedCell": true,
+        "dependencyRemainsVacantUntilUse": true,
+        "detailByteHashVerified": true,
+        "executedByteHashVerified": true,
+        "acquiredByteHashVerified": true
+      },
+      "checkReason": "compatible_full_mask_return",
+      "recordedReturns": [],
+      "positionsBefore": [
+        [
+          3,
+          2
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "movingColor": 15,
+      "dependencyColor": 12
+    },
+    {
+      "sequence": 94,
+      "level": 6,
+      "checks": {
+        "beforeUsesPreviousRoutePose": true,
+        "fromUsesCurrentPose": true,
+        "toUsesChosenStepPose": true,
+        "directionMatchesStep": true,
+        "vacatedMatchesFullMask": true,
+        "plannedGoalMatchesOpening": true,
+        "capturedBeforeCurrentAction": true,
+        "remainingMovesCountsRoute": true,
+        "priorEvidenceKnown": true,
+        "dependencyUsesVacatedCell": true,
+        "dependencyRemainsVacantUntilUse": true,
+        "detailByteHashVerified": true,
+        "executedByteHashVerified": true,
+        "acquiredByteHashVerified": true
+      },
+      "checkReason": "compatible_full_mask_return",
+      "recordedReturns": [
+        {
+          "action": 94,
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:94:frame:604899e88c8525e0",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:95:frame:5f43c26d25f64b02",
+          "effect": "The full piece outline reached the projected position."
+        }
+      ],
+      "positionsBefore": [
+        [
+          3,
+          2
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "movingColor": 15,
+      "dependencyColor": 12
+    },
+    {
+      "sequence": 95,
+      "level": 6,
+      "checks": {
+        "beforeUsesPreviousRoutePose": true,
+        "fromUsesCurrentPose": true,
+        "toUsesChosenStepPose": true,
+        "directionMatchesStep": true,
+        "vacatedMatchesFullMask": true,
+        "plannedGoalMatchesOpening": true,
+        "capturedBeforeCurrentAction": true,
+        "remainingMovesCountsRoute": true,
+        "priorEvidenceKnown": true,
+        "dependencyUsesVacatedCell": true,
+        "dependencyRemainsVacantUntilUse": true,
+        "detailByteHashVerified": true,
+        "executedByteHashVerified": true,
+        "acquiredByteHashVerified": true
+      },
+      "checkReason": "selection_pending_directional_evidence",
+      "recordedReturns": [],
+      "positionsBefore": [
+        [
+          3,
+          2
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "movingColor": 12,
+      "dependencyColor": 11
+    },
+    {
+      "sequence": 96,
+      "level": 6,
+      "checks": {
+        "beforeUsesPreviousRoutePose": true,
+        "fromUsesCurrentPose": true,
+        "toUsesChosenStepPose": true,
+        "directionMatchesStep": true,
+        "vacatedMatchesFullMask": true,
+        "plannedGoalMatchesOpening": true,
+        "capturedBeforeCurrentAction": true,
+        "remainingMovesCountsRoute": true,
+        "priorEvidenceKnown": true,
+        "dependencyUsesVacatedCell": true,
+        "dependencyRemainsVacantUntilUse": true,
+        "detailByteHashVerified": true,
+        "executedByteHashVerified": true,
+        "acquiredByteHashVerified": true
+      },
+      "checkReason": "compatible_full_mask_return",
+      "recordedReturns": [
+        {
+          "action": 96,
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:96:frame:1909b5fa31774aa5",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:97:frame:2f501270c08d231e",
+          "effect": "The full piece outline reached the projected position."
+        }
+      ],
+      "positionsBefore": [
+        [
+          3,
+          2
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "movingColor": 12,
+      "dependencyColor": 11
+    },
+    {
+      "sequence": 97,
+      "level": 6,
+      "checks": {
+        "beforeUsesPreviousRoutePose": true,
+        "fromUsesCurrentPose": true,
+        "toUsesChosenStepPose": true,
+        "directionMatchesStep": true,
+        "vacatedMatchesFullMask": true,
+        "plannedGoalMatchesOpening": true,
+        "capturedBeforeCurrentAction": true,
+        "remainingMovesCountsRoute": true,
+        "priorEvidenceKnown": true,
+        "detailByteHashVerified": true,
+        "executedByteHashVerified": true,
+        "acquiredByteHashVerified": true
+      },
+      "checkReason": "selection_pending_directional_evidence",
+      "recordedReturns": [],
+      "positionsBefore": [
+        [
+          3,
+          2
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "movingColor": 11,
+      "dependencyColor": null
+    },
+    {
+      "sequence": 98,
+      "level": 6,
+      "checks": {
+        "beforeUsesPreviousRoutePose": true,
+        "fromUsesCurrentPose": true,
+        "toUsesChosenStepPose": true,
+        "directionMatchesStep": true,
+        "vacatedMatchesFullMask": true,
+        "plannedGoalMatchesOpening": true,
+        "capturedBeforeCurrentAction": true,
+        "remainingMovesCountsRoute": true,
+        "priorEvidenceKnown": true,
+        "detailByteHashVerified": true,
+        "executedByteHashVerified": true,
+        "acquiredByteHashVerified": true
+      },
+      "checkReason": "compatible_full_mask_return",
+      "recordedReturns": [],
+      "positionsBefore": [
+        [
+          3,
+          2
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "movingColor": 11,
+      "dependencyColor": null
+    },
+    {
+      "sequence": 99,
+      "level": 6,
+      "checks": {
+        "beforeUsesPreviousRoutePose": true,
+        "fromUsesCurrentPose": true,
+        "toUsesChosenStepPose": true,
+        "directionMatchesStep": true,
+        "vacatedMatchesFullMask": true,
+        "plannedGoalMatchesOpening": true,
+        "capturedBeforeCurrentAction": true,
+        "remainingMovesCountsRoute": true,
+        "priorEvidenceKnown": true,
+        "detailByteHashVerified": true,
+        "executedByteHashVerified": true,
+        "acquiredByteHashVerified": true
+      },
+      "checkReason": "observed_partial_insertion",
+      "recordedReturns": [],
+      "positionsBefore": [
+        [
+          3,
+          2
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "movingColor": 11,
+      "dependencyColor": null
+    },
+    {
+      "sequence": 100,
+      "level": 6,
+      "checks": {
+        "beforeUsesPreviousRoutePose": true,
+        "fromUsesCurrentPose": true,
+        "toUsesChosenStepPose": true,
+        "directionMatchesStep": true,
+        "vacatedMatchesFullMask": true,
+        "plannedGoalMatchesOpening": true,
+        "capturedBeforeCurrentAction": true,
+        "remainingMovesCountsRoute": true,
+        "priorEvidenceKnown": true,
+        "detailByteHashVerified": true,
+        "executedByteHashVerified": true,
+        "acquiredByteHashVerified": true
+      },
+      "checkReason": "official_boundary",
+      "recordedReturns": [
+        {
+          "action": 100,
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:100:frame:946fb5493a8d4b49",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:101:frame:ef1de1e776cafe10",
+          "effect": "The winning animation shows the whole piece at the matching opening, with the other pieces in their predicted positions.",
+          "completion": {
+            "frameIndex": 3,
+            "bounds": [
+              24,
+              35,
+              39,
+              58
+            ]
+          }
+        }
+      ],
+      "positionsBefore": [
+        [
+          3,
+          2
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "movingColor": 11,
+      "dependencyColor": null
+    }
+  ],
+  "historicalFSamples": {
+    "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+    "runId": 48395000648,
+    "file": "../../sic-choice-rationale-109/candidate-f-sampled-quality-legacy.json.gz",
+    "fileSha256": "066278e058e138fc6d30edb50d847480a5a423c63ebbf888e7e6c91133513b91",
+    "comparisons": [
+      {
+        "sequence": 1,
+        "legacyFieldsMatch": {
+          "reason": true,
+          "expectation": true,
+          "result": true
+        },
+        "FLocations": {
+          "detail": {
+            "artifact": "choice-rationale-lot-24-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+            "artifactSha256": "02b46ecf8bc20705b9cdf0a398e5ccb067109aab693a0accc00a4170df7ea4e7",
+            "member": "candidate.jsonl.audit.jsonl",
+            "offset": 181019631,
+            "bytes": 59021,
+            "sha256": "5cde44e1343edc474fbd61ccd877b4d40a782c50ec6114bf572dd59c1781a4de"
+          },
+          "executed": {
+            "artifact": "choice-rationale-lot-24-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+            "artifactSha256": "02b46ecf8bc20705b9cdf0a398e5ccb067109aab693a0accc00a4170df7ea4e7",
+            "member": "candidate.jsonl.audit-events.jsonl",
+            "offset": 357036697,
+            "bytes": 48423,
+            "sha256": "f53e1e737cafdfa2634e9d28e70f8332c56a0a0b8ee98329a971863acc758681"
+          },
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:b70f41cc40f08e72",
+          "sourceChoiceSha256": null,
+          "knownCitedEvidence": [],
+          "citedEvidence": [],
+          "beforeSha256": "ec1d9676fa91cb436995e29d8d2ae85f99ac09198f26038ba9bd34bec13d79e2",
+          "publicCommandSha256": "1af8c8cc0e328ae3b7275a7cdcc1ca2b0654d3a946accc993fcb25bfa94e52da",
+          "acquired": {
+            "artifact": "choice-rationale-lot-24-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+            "artifactSha256": "02b46ecf8bc20705b9cdf0a398e5ccb067109aab693a0accc00a4170df7ea4e7",
+            "member": "candidate.jsonl.audit-events.jsonl",
+            "offset": 357085120,
+            "bytes": 8472,
+            "sha256": "c02caa152f5cf836981b005596190422e29272a955285f97466ecdb6b2b35bfc"
+          }
+        }
+      },
+      {
+        "sequence": 100,
+        "legacyFieldsMatch": {
+          "reason": true,
+          "expectation": true,
+          "result": true
+        },
+        "FLocations": {
+          "detail": {
+            "artifact": "choice-rationale-lot-24-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+            "artifactSha256": "02b46ecf8bc20705b9cdf0a398e5ccb067109aab693a0accc00a4170df7ea4e7",
+            "member": "candidate.jsonl.audit.jsonl",
+            "offset": 204490410,
+            "bytes": 299867,
+            "sha256": "304c870b81174764e00205fb545d67c01943ff510f93ab49cb794f63fd664726"
+          },
+          "executed": {
+            "artifact": "choice-rationale-lot-24-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+            "artifactSha256": "02b46ecf8bc20705b9cdf0a398e5ccb067109aab693a0accc00a4170df7ea4e7",
+            "member": "candidate.jsonl.audit-events.jsonl",
+            "offset": 380635633,
+            "bytes": 221301,
+            "sha256": "2e4c7d86ff1034e15dff4e6cc2e3322bc4ac7ee256e416876e55c5a2608bfb62"
+          },
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:100:frame:946fb5493a8d4b49",
+          "sourceChoiceSha256": null,
+          "knownCitedEvidence": [],
+          "citedEvidence": [],
+          "beforeSha256": "4e9c72f0e34b6ea75fa8f3fb97527c25057ad58bfe9ee118862b8a1b98e39bc2",
+          "publicCommandSha256": "9e7e65453739bbc64ba155eed18a37bd5fb1196c7f29ded1da660b94414d7ad8",
+          "acquired": {
+            "artifact": "choice-rationale-lot-24-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+            "artifactSha256": "02b46ecf8bc20705b9cdf0a398e5ccb067109aab693a0accc00a4170df7ea4e7",
+            "member": "candidate.jsonl.audit-events.jsonl",
+            "offset": 380856934,
+            "bytes": 83310,
+            "sha256": "1ae036db5681f18ff5ad037385adb4ddab97f4611aedc53e343ddd067936bfc5"
+          }
+        }
+      }
+    ],
+    "scope": "The two retained F sampled legacy triplets match exactly. All 100 new-source field pairs are compared to the inherited formulation captured on that same action; full F route equality is separately verified by native receipt hashes."
+  }
+}

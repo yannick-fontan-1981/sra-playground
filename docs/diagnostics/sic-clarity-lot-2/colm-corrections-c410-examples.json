@@ -1,0 +1,735 @@
+{
+  "schema": "sic.clarity.correction-examples.v1",
+  "game": "COLM",
+  "reviewedSource": "c410d7e48445083be6e8b3c3903ab8e19637667c",
+  "admission": "unchanged",
+  "examples": [
+    {
+      "sequence": 1,
+      "level": 1,
+      "sourceSha": "c410d7e48445083be6e8b3c3903ab8e19637667c",
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:9d4a426749776752",
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:9d4a426749776752"
+      ],
+      "factsSha256": "ecf4b77bce13e4e2146ddfae9a0c6d3069694865103aa86d8160db1b38d2d6b4",
+      "before": {
+        "why": "Up ranks first among 5 unmeasured controls. Measure the effect of Up on the group of 3 cells at row 1, column 4 to prepare the placement.",
+        "check": "Compare the column at row 1, column 4, the order of the group of 3 cells at row 1, column 4, and the settled cells after Up.",
+        "observed": [
+          "18 pixels changed.",
+          "18 pixels changed."
+        ]
+      },
+      "inherited": {
+        "why": "Up comes first in the order for testing unmeasured controls on the group in column 4. Before planning a placement, SIC needs to know which controls move the group, change its order, or make it settle.",
+        "check": "Compare the column, the order of the group and the settled cells after this input.",
+        "observed": "The group changed order within its column. The settled cells stayed in place. 2 reorderings still fit the observed groups."
+      },
+      "proposed": {
+        "why": "Up ranks first among 5 unmeasured controls. Measure the effect of Up on the group of 3 cells at row 1, column 4 to prepare the placement. Identify the controls to move the group of 3 cells at row 1, column 4 or change the order of the group of 3 cells at row 1, column 4 or complete the placement of the group of 3 cells at row 1, column 4.",
+        "check": "Compare the column at row 1, column 4, the order of the group of 3 cells at row 1, column 4, and the settled cells after Up.",
+        "observed": "unchanged; common producer"
+      },
+      "previewNote": "Non-native grammar preview without a palette: color N preserves the bound ink. The corrected branch must be replayed from level 1 before admission.",
+      "facts": {
+        "phase": "probe",
+        "control": null,
+        "ambiguity": 0,
+        "eligibleProbes": 5,
+        "measured": false,
+        "rules": 0,
+        "clearingRules": 0,
+        "rank": [],
+        "alternativeRank": null,
+        "horizon": null,
+        "currentColumn": 3,
+        "nextColumn": null,
+        "placementColumn": 3,
+        "beforeValues": [
+          8,
+          11,
+          8
+        ],
+        "afterValues": null,
+        "display": {
+          "input": "ACTION1",
+          "rows": [
+            0,
+            1,
+            2
+          ],
+          "continued": false,
+          "selectedStart": null,
+          "selectedCommands": null,
+          "alternativeStart": null,
+          "alternativeCommands": null,
+          "lookedAheadGroups": 1,
+          "immediateClears": [],
+          "landing": []
+        },
+        "grammarDependency": []
+      }
+    },
+    {
+      "sequence": 8,
+      "level": 1,
+      "sourceSha": "c410d7e48445083be6e8b3c3903ab8e19637667c",
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:8:frame:6de747f8464d42d7",
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:8:frame:6de747f8464d42d7",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:b66b7cf1c0d4dd39",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:f9ef56a0ac0c267c",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:5:frame:d895fc71512e2170",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:6:frame:f9ef56a0ac0c267c",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:7:frame:d895fc71512e2170"
+      ],
+      "factsSha256": "5851c37770dfe178ef52dd66b7bea071df69aab774ddddb4250a01ef8b0f0553",
+      "before": {
+        "why": "Up changes the order of the group of 3 cells at row 1, column 4 to prepare the selected placement in the column at row 1, column 4. The lowest forecast of the selected placement predicts the removal of 9 cells over 3 visible groups. The lowest forecast of the competing plan with Left predicts the removal of 8 cells. The selected placement ranks first with the lowest forecast.",
+        "check": "Check whether the cell at row 1, column 4 is yellow and the cell at row 2, column 4 is yellow and the cell at row 3, column 4 is green. Check whether the settled cells stay in place.",
+        "observed": [
+          "18 pixels changed.",
+          "18 pixels changed.",
+          "The return supported the prediction after Up."
+        ]
+      },
+      "inherited": {
+        "why": "Change the group from yellow, green, yellow to yellow, yellow, green for the planned placement in column 4. Across the tested clearing rules and readings of the next groups, the lowest forecast clears 9 cells for the current group and up to 2 later groups. SIC chose this start because the best plan starting with Left has a lower minimum of 8 cleared cells.",
+        "check": "The group should reorder within column 4 while the settled cells stay in place.",
+        "observed": "The group changed order within its column. The settled cells stayed in place. One reordering fits the observed groups."
+      },
+      "proposed": {
+        "why": "Up changes the order of the group of 3 cells at row 1, column 4 from color 11, color 14, and color 11 to color 11, color 11, and color 14 to prepare the selected placement in the column at row 1, column 4. The current placement should clear 0 occupied cells. The selected placement prepares the field for 2 later groups. The lowest forecast of the selected placement predicts the removal of 9 cells over 3 visible groups. The lowest forecast of the competing plan with Left predicts the removal of 8 cells. The selected placement ranks first with the lowest forecast.",
+        "check": "Check whether the cell at row 1, column 4 is color 11 and the cell at row 2, column 4 is color 11 and the cell at row 3, column 4 is color 14. Check whether the settled cells stay in place.",
+        "observed": "unchanged; common producer"
+      },
+      "previewNote": "Non-native grammar preview without a palette: color N preserves the bound ink. The corrected branch must be replayed from level 1 before admission.",
+      "facts": {
+        "phase": "prepare",
+        "control": "reorder",
+        "ambiguity": 1,
+        "eligibleProbes": 0,
+        "measured": true,
+        "rules": 2,
+        "clearingRules": 0,
+        "rank": [
+          9,
+          10.5,
+          -2
+        ],
+        "alternativeRank": [
+          8,
+          10,
+          -2
+        ],
+        "horizon": null,
+        "currentColumn": 3,
+        "nextColumn": 3,
+        "placementColumn": 3,
+        "beforeValues": [
+          11,
+          14,
+          11
+        ],
+        "afterValues": [
+          11,
+          11,
+          14
+        ],
+        "display": {
+          "input": "ACTION1",
+          "rows": [
+            0,
+            1,
+            2
+          ],
+          "continued": false,
+          "selectedStart": "ACTION1",
+          "selectedCommands": 2,
+          "alternativeStart": "ACTION3",
+          "alternativeCommands": 2,
+          "lookedAheadGroups": 3,
+          "immediateClears": [
+            0
+          ],
+          "landing": []
+        },
+        "grammarDependency": []
+      }
+    },
+    {
+      "sequence": 9,
+      "level": 1,
+      "sourceSha": "c410d7e48445083be6e8b3c3903ab8e19637667c",
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:9:frame:1be3436c2fa20bdc",
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:8:frame:6de747f8464d42d7",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:b66b7cf1c0d4dd39",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:f9ef56a0ac0c267c",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:5:frame:d895fc71512e2170",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:6:frame:f9ef56a0ac0c267c",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:7:frame:d895fc71512e2170"
+      ],
+      "factsSha256": "0da64a3cf445d62ab5cd951d78688344359a798e10829f468646df74f25b6d9c",
+      "before": {
+        "why": "The return of action 8 supported the prediction. Down continues the selected placement. The group of 3 cells at row 1, column 4 matches the selected placement. Use Down to move the group of 3 cells at row 1, column 4 to the landing of the column at row 1, column 4. The lowest forecast of the selected placement predicts the removal of 9 cells over 3 visible groups.",
+        "check": "Check whether the group of 3 cells at row 1, column 4 reaches the landing at row 5, column 4 during the animation. Check whether the cell at row 5, column 4 is yellow before the clear and the cell at row 6, column 4 is yellow before the clear and the cell at row 7, column 4 is green before the clear. 0 occupied cells should clear.",
+        "observed": [
+          "138 pixels changed.",
+          "138 pixels changed.",
+          "The return supported the prediction after Down."
+        ]
+      },
+      "inherited": {
+        "why": "Place the prepared group in column 4. This continues the placement chosen before preparing the group. Across the tested clearing rules and readings of the next groups, the lowest forecast clears 9 cells for the current group and up to 2 later groups.",
+        "check": "The group should settle in column 4. The surviving rule projections agree that 0 cells clear immediately.",
+        "observed": "An animation frame shows the incoming group settle in its column. The settled field has the same number of occupied cells."
+      },
+      "proposed": {
+        "why": "Down continues the selected placement. The column and the order of the group of 3 cells at row 1, column 4 match the requirements of the selected placement. Use Down to complete the selected placement at the landing at row 5, column 4. The current placement should clear 0 occupied cells. The selected placement prepares the field for 2 later groups. The lowest forecast of the selected placement predicts the removal of 9 cells over 3 visible groups.",
+        "check": "Check whether the group of 3 cells at row 1, column 4 occupies the landing at row 5, column 4 during the animation. Check whether the cell at row 5, column 4 is color 11 during the animation and the cell at row 6, column 4 is color 11 during the animation and the cell at row 7, column 4 is color 14 during the animation. 0 occupied cells should clear.",
+        "observed": "unchanged; common producer"
+      },
+      "previewNote": "Non-native grammar preview without a palette: color N preserves the bound ink. The corrected branch must be replayed from level 1 before admission.",
+      "facts": {
+        "phase": "receive",
+        "control": "receive",
+        "ambiguity": 0,
+        "eligibleProbes": 0,
+        "measured": true,
+        "rules": 2,
+        "clearingRules": 0,
+        "rank": [
+          9,
+          10.5,
+          -2
+        ],
+        "alternativeRank": [
+          8,
+          10,
+          -2
+        ],
+        "horizon": null,
+        "currentColumn": 3,
+        "nextColumn": null,
+        "placementColumn": 3,
+        "beforeValues": [
+          11,
+          11,
+          14
+        ],
+        "afterValues": null,
+        "display": {
+          "input": "ACTION2",
+          "rows": [
+            0,
+            1,
+            2
+          ],
+          "continued": true,
+          "selectedStart": "ACTION1",
+          "selectedCommands": 2,
+          "alternativeStart": "ACTION3",
+          "alternativeCommands": 2,
+          "lookedAheadGroups": 3,
+          "immediateClears": [
+            0
+          ],
+          "landing": [
+            {
+              "cell": [
+                3,
+                4
+              ],
+              "color": 11
+            },
+            {
+              "cell": [
+                3,
+                5
+              ],
+              "color": 11
+            },
+            {
+              "cell": [
+                3,
+                6
+              ],
+              "color": 14
+            }
+          ]
+        },
+        "grammarDependency": []
+      }
+    },
+    {
+      "sequence": 20,
+      "level": 2,
+      "sourceSha": "c410d7e48445083be6e8b3c3903ab8e19637667c",
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:20:frame:6a7a97fe357a6926",
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:18:frame:9d0a05fb3ccfd371",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:11:frame:51402f75c5fd620e",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:12:frame:a9656cea36426075",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:13:frame:4a62460e98ad21c4",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:14:frame:87cbcb7d5a8bae1b",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:8d5de7256182110e"
+      ],
+      "factsSha256": "73d7e2eae15f72739dcd831d2878ba6ec9c77abc9f121184d0141b7bef901f71",
+      "before": {
+        "why": "The return of action 19 supported the prediction. Down continues the selected placement. The group of 3 cells at row 1, column 3 matches the selected placement. Use Down to move the group of 3 cells at row 1, column 3 to the landing of the column at row 1, column 3. The lowest forecast of the selected placement predicts the removal of 12 cells over 3 visible groups.",
+        "check": "Check whether the group of 3 cells at row 1, column 3 reaches the landing at row 3, column 3 during the animation. Check whether the cell at row 3, column 3 is green before the clear and the cell at row 4, column 3 is yellow before the clear and the cell at row 5, column 3 is red before the clear. The retained forecasts differ. The predicted count of the clear is between 3 cells and 5 cells. Check whether the occupied cells clear.",
+        "observed": [
+          "399 pixels changed.",
+          "399 pixels changed.",
+          "The return supported the prediction after Down."
+        ]
+      },
+      "inherited": {
+        "why": "Place the prepared group in column 3. This continues the placement chosen before preparing the group. Across the tested clearing rules and readings of the next groups, the lowest forecast clears 12 cells for the current group and up to 2 later groups.",
+        "check": "The group should settle in column 3. The remaining rules predict different immediate clears, from 3 to 5 cells.",
+        "observed": "An animation frame shows the incoming group settle in its column. After it settles, the field has 5 fewer occupied cells."
+      },
+      "proposed": {
+        "why": "Down continues the selected placement. The column and the order of the group of 3 cells at row 1, column 3 match the requirements of the selected placement. Use Down to complete the selected placement at the landing at row 3, column 3. The lowest forecast of the selected placement predicts the removal of 12 cells over 3 visible groups.",
+        "check": "Check whether the group of 3 cells at row 1, column 3 occupies the landing at row 3, column 3 during the animation. Check whether the cell at row 3, column 3 is color 14 before the clear and the cell at row 4, column 3 is color 11 before the clear and the cell at row 5, column 3 is color 8 before the clear. The retained forecasts differ. The predicted count of the clear is between 3 cells and 5 cells. Check whether the occupied cells clear.",
+        "observed": "unchanged; common producer"
+      },
+      "previewNote": "Non-native grammar preview without a palette: color N preserves the bound ink. The corrected branch must be replayed from level 1 before admission.",
+      "facts": {
+        "phase": "receive",
+        "control": "receive",
+        "ambiguity": 0,
+        "eligibleProbes": 0,
+        "measured": true,
+        "rules": 2,
+        "clearingRules": 2,
+        "rank": [
+          12,
+          13,
+          -3
+        ],
+        "alternativeRank": [
+          12,
+          12.5,
+          -3
+        ],
+        "horizon": null,
+        "currentColumn": 2,
+        "nextColumn": null,
+        "placementColumn": 2,
+        "beforeValues": [
+          14,
+          11,
+          8
+        ],
+        "afterValues": null,
+        "display": {
+          "input": "ACTION2",
+          "rows": [
+            0,
+            1,
+            2
+          ],
+          "continued": true,
+          "selectedStart": "ACTION1",
+          "selectedCommands": 3,
+          "alternativeStart": "ACTION3",
+          "alternativeCommands": 3,
+          "lookedAheadGroups": 3,
+          "immediateClears": [
+            3,
+            5
+          ],
+          "landing": [
+            {
+              "cell": [
+                2,
+                2
+              ],
+              "color": 14
+            },
+            {
+              "cell": [
+                2,
+                3
+              ],
+              "color": 11
+            },
+            {
+              "cell": [
+                2,
+                4
+              ],
+              "color": 8
+            }
+          ]
+        },
+        "grammarDependency": []
+      }
+    },
+    {
+      "sequence": 59,
+      "level": 4,
+      "sourceSha": "c410d7e48445083be6e8b3c3903ab8e19637667c",
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:59:frame:fb11e48abd05574b",
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:59:frame:fb11e48abd05574b",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:50:frame:f4e2d58abba16ebd",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:51:frame:815e9341e63ad3c3",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:52:frame:d8ed51c6f895aed9",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:53:frame:9765756fe94338b2",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:54:frame:542485391da63c16"
+      ],
+      "factsSha256": "a770b6ce28ea66e3015014163251e21902a98c37364bebe708cd57bd1365cb01",
+      "before": {
+        "why": "Left moves the group of 3 cells at row 1, column 4 to the column at row 1, column 3 to prepare the selected placement in the column at row 1, column 3. The lowest forecast of the selected placement predicts the removal of 15 cells over 3 visible groups. The forecasts tie. The selected placement ranks first with the order of the search.",
+        "check": "Check whether the group of 3 cells at row 1, column 4 reaches the column at row 1, column 3 and the order of the group of 3 cells at row 1, column 4 stays unchanged and the settled cells stay in place.",
+        "observed": [
+          "A pattern moved from pixel (18, 3) to pixel (13, 3).",
+          "A pattern moved from pixel (18, 3) to pixel (13, 3).",
+          "The return supported the prediction after Left."
+        ]
+      },
+      "inherited": {
+        "why": "Shift the group from column 4 to 3 to reach the planned placement in column 3. Across the tested clearing rules and readings of the next groups, the lowest forecast clears 15 cells for the current group and up to 2 later groups. Starting with Right ties on the evaluated scores. SIC keeps the placement it encountered first. The measured rule clears runs of 3 or more matching cells in a row, column, diagonal down and right, or diagonal down and left.",
+        "check": "The group should shift to column 3 and keep the same order.",
+        "observed": "The group moved 1 column left without changing order. The settled cells stayed in place."
+      },
+      "proposed": {
+        "why": "Left moves the group of 3 cells at row 1, column 4 to the column at row 1, column 3 to prepare the selected placement in the column at row 1, column 3. The current placement should clear 0 occupied cells. The selected placement prepares the field for 2 later groups. The lowest forecast of the selected placement predicts the removal of 15 cells over 3 visible groups. The forecasts of the selected placement and the forecasts of the competing plan with Right tie. The selected placement ranks first with the order of the search.",
+        "check": "Check whether the group of 3 cells at row 1, column 4 reaches the column at row 1, column 3 and the order of the group of 3 cells at row 1, column 4 stays unchanged and the settled cells stay in place.",
+        "observed": "unchanged; common producer"
+      },
+      "previewNote": "Non-native grammar preview without a palette: color N preserves the bound ink. The corrected branch must be replayed from level 1 before admission.",
+      "facts": {
+        "phase": "prepare",
+        "control": "translate",
+        "ambiguity": 0,
+        "eligibleProbes": 0,
+        "measured": true,
+        "rules": 1,
+        "clearingRules": 0,
+        "rank": [
+          15,
+          15,
+          -2
+        ],
+        "alternativeRank": [
+          15,
+          15,
+          -2
+        ],
+        "horizon": null,
+        "currentColumn": 3,
+        "nextColumn": 2,
+        "placementColumn": 2,
+        "beforeValues": [
+          8,
+          10,
+          11
+        ],
+        "afterValues": [
+          8,
+          10,
+          11
+        ],
+        "display": {
+          "input": "ACTION3",
+          "rows": [
+            0,
+            1,
+            2
+          ],
+          "continued": false,
+          "selectedStart": "ACTION3",
+          "selectedCommands": 2,
+          "alternativeStart": "ACTION4",
+          "alternativeCommands": 2,
+          "lookedAheadGroups": 3,
+          "immediateClears": [
+            0
+          ],
+          "landing": [],
+          "clearingRule": {
+            "minimum": 3,
+            "directions": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                1,
+                -1
+              ]
+            ]
+          }
+        },
+        "grammarDependency": [
+          "matching_line_rule_directions"
+        ]
+      }
+    },
+    {
+      "sequence": 73,
+      "level": 4,
+      "sourceSha": "c410d7e48445083be6e8b3c3903ab8e19637667c",
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:73:frame:717fab6c4f82a1f3",
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:71:frame:0e41b3fa3d9ec1e7",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:66:frame:e6f36b08ca68569b",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:67:frame:7def0b55a51157f6",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:68:frame:9390908b2e4f1dd0",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:69:frame:c441c4764e478393",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:70:frame:63e02abef1f04ef8"
+      ],
+      "factsSha256": "6544677d2bebcd3820fb9b4a54cb0b95f0b49ed8d3b68c37786a37ffb13bddc7",
+      "before": {
+        "why": "The return of action 72 supported the prediction. Down continues the selected placement. The group of 3 cells at row 1, column 2 matches the selected placement. Use Down to move the group of 3 cells at row 1, column 2 to the landing of the column at row 1, column 2. The lowest forecast of the selected placement predicts the removal of 13 cells over 2 visible groups.",
+        "check": "Check whether the group of 3 cells at row 1, column 2 reaches the landing at row 1, column 2 during the animation. Check whether the cell at row 1, column 2 is yellow before the clear and the cell at row 2, column 2 is cyan before the clear and the cell at row 3, column 2 is green before the clear. 0 occupied cells should clear.",
+        "observed": [
+          "135 pixels changed.",
+          "135 pixels changed.",
+          "The return supported the prediction after Down."
+        ]
+      },
+      "inherited": {
+        "why": "Place the prepared group in column 2. This continues the placement chosen before preparing the group. Across the tested clearing rules and readings of the next groups, the lowest forecast clears 13 cells for the current group and up to 1 later group.",
+        "check": "The group should settle in column 2. The surviving rule projections agree that 0 cells clear immediately.",
+        "observed": "An animation frame shows the incoming group settle in its column. The settled field has the same number of occupied cells."
+      },
+      "proposed": {
+        "why": "Down continues the selected placement. The column and the order of the group of 3 cells at row 1, column 2 match the requirements of the selected placement. Use Down to complete the selected placement at the landing at row 1, column 2. The current placement should clear 0 occupied cells. The selected placement prepares the field for 1 later group. The lowest forecast of the selected placement predicts the removal of 13 cells over 2 visible groups.",
+        "check": "Check whether the group of 3 cells at row 1, column 2 occupies the landing at row 1, column 2 during the animation. Check whether the cell at row 1, column 2 is color 11 during the animation and the cell at row 2, column 2 is color 10 during the animation and the cell at row 3, column 2 is color 14 during the animation. 0 occupied cells should clear.",
+        "observed": "unchanged; common producer"
+      },
+      "previewNote": "Non-native grammar preview without a palette: color N preserves the bound ink. The corrected branch must be replayed from level 1 before admission.",
+      "facts": {
+        "phase": "receive",
+        "control": "receive",
+        "ambiguity": 0,
+        "eligibleProbes": 0,
+        "measured": true,
+        "rules": 1,
+        "clearingRules": 0,
+        "rank": [
+          13,
+          13,
+          -3
+        ],
+        "alternativeRank": [
+          11,
+          11,
+          -2
+        ],
+        "horizon": null,
+        "currentColumn": 1,
+        "nextColumn": null,
+        "placementColumn": 1,
+        "beforeValues": [
+          11,
+          10,
+          14
+        ],
+        "afterValues": null,
+        "display": {
+          "input": "ACTION2",
+          "rows": [
+            0,
+            1,
+            2
+          ],
+          "continued": true,
+          "selectedStart": "ACTION3",
+          "selectedCommands": 3,
+          "alternativeStart": "ACTION4",
+          "alternativeCommands": 2,
+          "lookedAheadGroups": 2,
+          "immediateClears": [
+            0
+          ],
+          "landing": [
+            {
+              "cell": [
+                1,
+                0
+              ],
+              "color": 11
+            },
+            {
+              "cell": [
+                1,
+                1
+              ],
+              "color": 10
+            },
+            {
+              "cell": [
+                1,
+                2
+              ],
+              "color": 14
+            }
+          ],
+          "clearingRule": {
+            "minimum": 3,
+            "directions": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                1,
+                -1
+              ]
+            ]
+          }
+        },
+        "grammarDependency": []
+      }
+    },
+    {
+      "sequence": 90,
+      "level": 6,
+      "sourceSha": "c410d7e48445083be6e8b3c3903ab8e19637667c",
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:90:frame:da24b4de2acd42f0",
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:88:frame:60fab9d2c775f905",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:83:frame:091f59631d78634a",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:84:frame:b10a7f2a37477146",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:85:frame:2f50844094e28462",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:86:frame:de8f872584a6452d",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:87:frame:42711fd12980969e"
+      ],
+      "factsSha256": "05cfc9cbed05b4cb1f3cb42239093b2489195d8fe433bdfe2b01fa76dede6827",
+      "before": {
+        "why": "The return of action 89 supported the prediction. Down continues the selected placement. The group of 3 cells at row 1, column 6 matches the selected placement. Use Down to move the group of 3 cells at row 1, column 6 to the landing of the column at row 1, column 6. The lowest forecast of the selected placement predicts the removal of 20 cells over 6 visible groups.",
+        "check": "Check whether the group of 3 cells at row 1, column 6 reaches the landing at row 2, column 6 during the animation. Check whether the cell at row 2, column 6 is red before the clear and the cell at row 3, column 6 is purple before the clear and the cell at row 4, column 6 is green before the clear. Check whether the occupied cells clear.",
+        "observed": [
+          "235 pixels changed.",
+          "235 pixels changed."
+        ]
+      },
+      "inherited": {
+        "why": "Place the prepared group in column 6. This continues the placement chosen before preparing the group. The plan forecasts 20 clears across 6 visible groups.",
+        "check": "The group should settle in column 6. Watch which occupied cells clear.",
+        "observed": "An animation frame shows the incoming group settle in its column. The settled field has the same number of occupied cells."
+      },
+      "proposed": {
+        "why": "Down continues the selected placement. The column and the order of the group of 3 cells at row 1, column 6 match the requirements of the selected placement. Use Down to complete the selected placement at the landing at row 2, column 6. The lowest forecast of the selected placement predicts the removal of 20 cells over 6 visible groups.",
+        "check": "Check whether the group of 3 cells at row 1, column 6 occupies the landing at row 2, column 6 during the animation. Check whether the cell at row 2, column 6 is color 8 during the animation and the cell at row 3, column 6 is color 15 during the animation and the cell at row 4, column 6 is color 14 during the animation. Check whether the occupied cells clear.",
+        "observed": "unchanged; common producer"
+      },
+      "previewNote": "Non-native grammar preview without a palette: color N preserves the bound ink. The corrected branch must be replayed from level 1 before admission.",
+      "facts": {
+        "phase": "receive",
+        "control": "receive",
+        "ambiguity": 0,
+        "eligibleProbes": 0,
+        "measured": true,
+        "rules": 0,
+        "clearingRules": 0,
+        "rank": [
+          20,
+          20,
+          -3
+        ],
+        "alternativeRank": [
+          18,
+          18,
+          -6
+        ],
+        "horizon": {
+          "projected": 20,
+          "groups": 6
+        },
+        "currentColumn": 5,
+        "nextColumn": null,
+        "placementColumn": 5,
+        "beforeValues": [
+          8,
+          15,
+          14
+        ],
+        "afterValues": null,
+        "display": {
+          "input": "ACTION2",
+          "rows": [
+            0,
+            1,
+            2
+          ],
+          "continued": true,
+          "selectedStart": "ACTION4",
+          "selectedCommands": 3,
+          "alternativeStart": "ACTION1",
+          "alternativeCommands": 6,
+          "lookedAheadGroups": 6,
+          "immediateClears": [],
+          "landing": [
+            {
+              "cell": [
+                5,
+                1
+              ],
+              "color": 8
+            },
+            {
+              "cell": [
+                5,
+                2
+              ],
+              "color": 15
+            },
+            {
+              "cell": [
+                5,
+                3
+              ],
+              "color": 14
+            }
+          ],
+          "clearingRule": {
+            "minimum": 3,
+            "directions": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                1,
+                -1
+              ]
+            ]
+          }
+        },
+        "grammarDependency": []
+      }
+    }
+  ]
+}

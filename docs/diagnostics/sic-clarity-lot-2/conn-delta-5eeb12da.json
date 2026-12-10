@@ -1,0 +1,170 @@
+{
+  "game": "CONN",
+  "sourceSha": "5eeb12dabd49817bff985fd83e68c9c0cc46605a",
+  "previousSourceSha": "c410d7e48445083be6e8b3c3903ab8e19637667c",
+  "scope": {
+    "fullReviewReused": "conn-field-review-c410d7e4.json",
+    "actionsCompared": 66,
+    "changedFields": 1,
+    "imagesInspected": [
+      42,
+      44
+    ],
+    "browserChecked": false
+  },
+  "unchanged": {
+    "commands": 66,
+    "publicBeforeAfterPairs": 66,
+    "factsAfterSessionNormalization": 66,
+    "inheritedTriplets": 66,
+    "checkTexts": 66,
+    "observedCandidateArrays": 66,
+    "whyTexts": 65
+  },
+  "proofDelta": {
+    "sequence": 42,
+    "before": [
+      6,
+      13
+    ],
+    "after": [
+      27,
+      27
+    ],
+    "finding": "Both new landings and all three red pieces of the threatened diagonal are visible in the correct return."
+  },
+  "changedFieldVerdict": {
+    "sequence": 44,
+    "field": "why",
+    "proposal": "favorable",
+    "reason": "It names both alternative winning drops and explains the center-first ordering, retaining the actual line and immediate empty cell."
+  },
+  "rating": {
+    "axes": {
+      "clarity": 2.5,
+      "fidelity": 3.5,
+      "continuity": 2,
+      "proofs": 3.5,
+      "coverage": 5
+    },
+    "total": 3.3,
+    "sourceScope": "The complete c410 textual review is reused only for identical fields and facts; this delta reviews A44 Why and A42 proof."
+  },
+  "totals": {
+    "why": 7,
+    "check": 66,
+    "observed": 12
+  },
+  "nativeResult": {
+    "code": "CONN",
+    "sourceSha": "5eeb12dabd49817bff985fd83e68c9c0cc46605a",
+    "status": "verified",
+    "problems": [],
+    "levels": 6,
+    "actions": 66,
+    "commandsByLevel": [
+      29,
+      5,
+      10,
+      4,
+      9,
+      9
+    ],
+    "trace": "8e8cf2b2c5d6f9dc7036537baaadefd931ba012d7f41d0fd069bf3ac2f17252e",
+    "baselineTrace": "8e8cf2b2c5d6f9dc7036537baaadefd931ba012d7f41d0fd069bf3ac2f17252e",
+    "sameFTrace": true,
+    "audit": {
+      "actions": 66,
+      "unavailable": 0,
+      "missingWhy": 0,
+      "restatedPlan": 0,
+      "missingChoice": 0,
+      "invalidChoice": 0,
+      "untraceableEvidence": 0,
+      "futureEvidence": 0,
+      "foreignEvidence": 0,
+      "unreviewed": 66,
+      "qualified": 0,
+      "gaps": 66,
+      "operations": 66,
+      "recoveryEvents": 0,
+      "recoveryGaps": 0,
+      "timelineActions": 66,
+      "coverageComplete": true,
+      "levelCoverage": [
+        {
+          "level": 1,
+          "actions": 29,
+          "timeline": 29,
+          "completedAt": 29
+        },
+        {
+          "level": 2,
+          "actions": 5,
+          "timeline": 5,
+          "completedAt": 34
+        },
+        {
+          "level": 3,
+          "actions": 10,
+          "timeline": 10,
+          "completedAt": 44
+        },
+        {
+          "level": 4,
+          "actions": 4,
+          "timeline": 4,
+          "completedAt": 48
+        },
+        {
+          "level": 5,
+          "actions": 9,
+          "timeline": 9,
+          "completedAt": 57
+        },
+        {
+          "level": 6,
+          "actions": 9,
+          "timeline": 9,
+          "completedAt": 66
+        }
+      ]
+    },
+    "wallMs": 27113,
+    "series": [],
+    "baselineSeries": []
+  },
+  "admission": "Proposals only; registry unchanged.",
+  "deltas": [
+    {
+      "sequence": 44,
+      "level": 3,
+      "fields": [
+        "why"
+      ],
+      "before": {
+        "why": "The line of 4 pieces needs 1 piece at row 3, column 3 and the drop at row 3, column 3 ranks first among 3 drops with the central order. The yellow pieces occupy row 4, column 4, row 5, column 5, and row 6, column 6. The drop at row 3, column 3 can complete the line of 4 yellow pieces.",
+        "check": "Check whether the yellow piece occupies row 3, column 3. Check whether 4 yellow pieces form the line at row 3, column 3, row 4, column 4, row 5, column 5, and row 6, column 6. Check whether the official counter advances.",
+        "observed": [
+          "SIC completed level 3.",
+          "SIC completed level 3."
+        ]
+      },
+      "after": {
+        "why": "The line of 4 pieces needs 1 piece at row 3, column 3. The yellow pieces occupy row 4, column 4, row 5, column 5, and row 6, column 6. The drop at row 3, column 3 can complete the line of 4 yellow pieces. The drop at row 3, column 2 and the drop at row 4, column 6 can complete the line of 4 yellow pieces. The search compares the columns from the center of the board toward the border of the board. The drop at row 3, column 3 precedes the drop at row 3, column 2 and the drop at row 4, column 6 in the order of the search.",
+        "check": "Check whether the yellow piece occupies row 3, column 3. Check whether 4 yellow pieces form the line at row 3, column 3, row 4, column 4, row 5, column 5, and row 6, column 6. Check whether the official counter advances.",
+        "observed": [
+          "SIC completed level 3.",
+          "SIC completed level 3."
+        ]
+      },
+      "receipt": {
+        "member": "CONN/native.jsonl.audit.jsonl.gz",
+        "uncompressedLine": 44,
+        "uncompressedOffset": 19968858,
+        "bytes": 616410,
+        "sha256": "ec98fa53658d973cf7793705ac21e8207dc0b6a2f40d625554f652f69ede19bf"
+      }
+    }
+  ]
+}

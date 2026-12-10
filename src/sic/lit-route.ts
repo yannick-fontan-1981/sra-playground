@@ -300,6 +300,8 @@ export function createSicLitRoute(family = litRouteId): NativeFamily<Proposal> {
         samples: clock?.samples.length ?? 0, period: clock?.period || null, compared: plan.comparison ?? [],
         failedSites: local.recovery?.failedSites ?? [], exposedSites: local.recovery?.exposedSites ?? [],
         interrupted: !!local.recovery, scene, timing: clock, route: index ? finish! : plan.route,
+        origin: index ? plan.target : scene.actor, target: index ? scene.goal : plan.target, goal: scene.goal,
+        transitFrames: (index ? finish!.length : plan.route.length) * pitch, pauseFrames: clock?.waitTicks,
       }, [...new Set([...evidence, ...(timingEvidence ? [timingEvidence] : [])])]);
       return {
         status: 'proposed', kind: family, local, scene, plan, attempt: key(scene.actor) + '/' + key(plan.target), needId: need.id,

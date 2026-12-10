@@ -10,6 +10,7 @@ import { navigationPrimitives, resolveNavigationPrimitives } from './navigation-
 import { sicNeedId } from './need-identity.ts';
 import { searchCoverageRoute } from './coverage-route.ts';
 import { highlightedRouteChoice } from './choice-spatial-rationales.ts';
+import { highlightedTransferChoiceRationale } from './choice-highlighted-transfer.ts';
 import { chooseSwitchingJump, observeSwitchingJump, readJumpGate, readJumpPhase, readSwitchingLayout, readSwitchingScene,
   switchingAttempt, type JumpGate, type JumpMemory, type JumpTile, type SwitchingLayout, type SwitchingScene,
   type SwitchingStep } from './switching-jump-route.ts';
@@ -521,7 +522,7 @@ export function createSicHighlightedRoute(family = highlightedRouteId): NativeFa
             && same(displacement(previous, tile), scene.offsets)
             && !memory.blocked.includes([key(previous.point), key(tile.point), key(scene.offsets)].join('/'))))
             .map(tile => distance.get(tile)!) : [];
-          const choice = highlightedRouteChoice({ kind: phased ? 'switching' : transfer ? 'transfer' : memory.collection ? 'collection' : 'plain',
+          const choiceFacts: Parameters<typeof highlightedRouteChoice>[0] = { kind: phased ? 'switching' : transfer ? 'transfer' : memory.collection ? 'collection' : 'plain',
             known: transfer ? !transferProbe : !!memory.evidence.length, atExit, mark,
             changesPhase: !!switched, phase: phased?.phase ?? scene.phase ?? null,
             nextPhase: step?.phase ?? projectedPhase(scene.gateLayout, landing, scene.phase) ?? null,
@@ -533,8 +534,12 @@ export function createSicHighlightedRoute(family = highlightedRouteId): NativeFa
             routeLength: projectedJumps ?? (left === undefined ? route.length - index : left + 1),
             candidateDistances: compared, offset: scene.offsets,
             route: phased ? step : collectionRoute ?? route.slice(index), scene: { scene, phased: phased ?? null,
-              collection: memory.collection ?? null, rejected: memory.blocked, checkedTransfers: memory.checkedTransfers ?? [] },
-          }, evidence);
+              collection: memory.collection ?? null, rejected: memory.blocked, checkedTransfers: memory.checkedTransfers ?? [],
+              ...(transfer ? { transferEvidence: memory.transferEvidence ?? {} } : {}) },
+          };
+          const choice = highlightedTransferChoiceRationale(choiceFacts, evidence,
+            { click: [Number(ticket.action.data.x), Number(ticket.action.data.y)], arrival: ticket.expected_after })
+            ?? highlightedRouteChoice(choiceFacts, evidence);
           if (phased && step) return { ...ticket, resolutionExplanation: { ...explainSwitchingRoute(phased, step, observation.palette ?? []), choice } };
           const why = transfer ? `The marked entrance may transfer the piece to ${positionLabel(landing.point)}. That landing is the position the route needs to check.`
             : atExit ? 'The exit is a highlighted landing within the measured jump. Reaching it tests whether the frame accepts the piece in the current arrangement.'
@@ -544,6 +549,12 @@ export function createSicHighlightedRoute(family = highlightedRouteId): NativeFa
                     : projectedJumps ? `The route through the remaining marks and the exit takes ${projectedJumps} ${projectedJumps === 1 ? 'jump' : 'jumps'}. This highlight keeps that route available under the measured jump rule.`
                       : 'The destination highlight gives a position to test. Compare the returned position and the next highlights to measure the jump rule.';
           return { ...ticket, resolutionExplanation: { why, choice,
+            ...(choice.criterion === 'highlighted-route.bound-portal-transfer.v1' ? { retainDecisionBoard: true, boardFocus: [
+              { label: 'Piece before transfer', box: scene.actor.box },
+              { label: 'Highlighted portal to click', box: next.box },
+              { label: 'Projected arrival portal', box: landing.box },
+              { label: 'Route exit', box: scene.goal.box },
+            ] } : {}),
             expected: `The piece should appear at ${positionLabel(ticket.expected_after)}. ${atExit ? 'Check the marked exit and whether the level advances.'
               : mark ? 'Check whether the mark disappears and stays absent after departure.'
                 : 'Check the next highlights from that position.'}` } };

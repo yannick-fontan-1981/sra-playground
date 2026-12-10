@@ -1,0 +1,147 @@
+{
+  "schema": "sic.clarity.lot4.series5.corrective-checkpoint.v1",
+  "branch": "codex/sic-clarity-lot-4",
+  "baseSourceSha": "822f7bb72ed008baf0704e9d6761283b1546147c",
+  "nativeHistoricalSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+  "files": [
+    {
+      "path": "src/sic/choice-paired-passage-rationale.ts",
+      "sha": "f9ee9fbc84a3ce0a6ce644865543c3ef9d3e7e5e",
+      "bytes": 10153
+    },
+    {
+      "path": "src/sic/choice-gauge-rationale.ts",
+      "sha": "b34eaa6c2fb592e62c41ad93a0e855e19752277a",
+      "bytes": 15133
+    },
+    {
+      "path": "src/sic/choice-cue-rationale.ts",
+      "sha": "885218489df5481a5bfd13b3aeadd31c5c4db348",
+      "bytes": 14704
+    },
+    {
+      "path": "src/sic/paired-passage.ts",
+      "sha": "65027254a23468e76a37fde9da1ca8405cd4b25a",
+      "bytes": 48846
+    },
+    {
+      "path": "src/sic/marked-gauge.ts",
+      "sha": "1d11d5c740b1a77929c79bd3c362d026f21e8508",
+      "bytes": 16901
+    },
+    {
+      "path": "src/sic/coupled-gauge-route.ts",
+      "sha": "75ff2b064cadcb0f4dc2a4807c6ca949888f51fb",
+      "bytes": 69017
+    },
+    {
+      "path": "src/sic/reproduce-cue.ts",
+      "sha": "2260fcf4336aac8505ba8c1f0fd06239b0ee84da",
+      "bytes": 84056
+    },
+    {
+      "path": "tests/sic-choice-lot4-series5.test.ts",
+      "sha": "46d049d8fa90dcf000332983c135d7a8b716aaaa",
+      "bytes": 12354
+    }
+  ],
+  "ownProducers": {
+    "PORT": {
+      "functions": [
+        "pairedPassageChoice"
+      ],
+      "nativeFUses": 110,
+      "sharedPreparedActions": [
+        61,
+        62,
+        80,
+        81,
+        99,
+        100
+      ]
+    },
+    "S5I5": {
+      "functions": [
+        "gaugeChoice",
+        "gaugeChoiceRationale"
+      ],
+      "nativeFUses": 252
+    },
+    "SC25": {
+      "functions": [
+        "cuePreparationChoice"
+      ],
+      "nativeFUses": 151,
+      "sharedPreparedActions": [
+        152,
+        153
+      ]
+    }
+  },
+  "verification": {
+    "targetedTypecheck": "passed",
+    "causalTests": {
+      "passed": 12,
+      "failed": 0
+    },
+    "nativeReplay": "pending central L1 run for PORT/S5I5/SC25",
+    "editorialAdmission": "none",
+    "ratings": "historical F scope retained; no score transferred to these blobs"
+  },
+  "sourceScope": {
+    "commands": "unchanged",
+    "selection": "unchanged",
+    "learningState": "unchanged",
+    "grammar": "unchanged",
+    "renderer": "unchanged",
+    "commonRegistry": "unchanged"
+  },
+  "requestedReplay": {
+    "games": [
+      "PORT",
+      "S5I5",
+      "SC25"
+    ],
+    "fromLevel": 1,
+    "expectedHistoricalLevels": 20,
+    "expectedHistoricalActions": 521
+  },
+  "nextExactAction": "Freeze these 8 blobs on the dedicated branch, run the targeted test then replay PORT/S5I5/SC25 from level 1. Compare native public commands, frames, prefixes and budgets to F, then judge new Why/Check/Observed separately in sequence. In parallel inspect LS19 ownership before editing.",
+  "trueSharedIntegration": [
+    {
+      "id": "SERIES5-RETURN",
+      "paths": [
+        "src/sic/resolution-reasoning.ts"
+      ],
+      "description": "No generic typed return opt-in exists for these own producer schemas. PORT now captures sic.paired-passage-return.v1 and exports its own tested clause composer; the common integration must validate the refs and select it. S5I5/SC25 retain their detailed native observed legacy and exact before/after measurements; common composed Observed still needs an appropriate fact adapter."
+    },
+    {
+      "id": "SERIES5-PREPARED",
+      "actions": {
+        "PORT": [
+          61,
+          62,
+          80,
+          81,
+          99,
+          100
+        ],
+        "SC25": [
+          152,
+          153
+        ]
+      },
+      "paths": [
+        "src/sic/choice-prepared-rationale.ts"
+      ],
+      "description": "These actions are selected by the genuinely shared prepared producer. Do not retrofit a passage or cue rationale onto them."
+    },
+    {
+      "id": "SERIES5-PALETTE",
+      "paths": [
+        "src/sic/contact-discoveries.ts"
+      ],
+      "description": "The common colour naming can collapse palette slots 9 and 10 to cyan. Coordinates help identify objects but do not make an inaccurate colour admissible."
+    }
+  ]
+}

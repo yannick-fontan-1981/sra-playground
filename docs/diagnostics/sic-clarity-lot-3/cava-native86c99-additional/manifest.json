@@ -1,0 +1,195 @@
+{
+  "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+  "runId": "48471243479",
+  "files": [
+    {
+      "action": 38,
+      "path": "docs/diagnostics/sic-clarity-lot-3/cava-native86c99-additional/action-38.json.gz",
+      "sha256": "103b3f959c0a14f8df2bd2451a926a7b63964209169b155c9c63ff65fac59977",
+      "decodedSha256": "89f1c8249e112162f19f56ae5b1dc159988a90d3222061276eff37a1176e5a51",
+      "proof": {
+        "file": "CAVA/native.jsonl.audit.jsonl",
+        "byteOffset": 12229528,
+        "bytes": 372582,
+        "summarySha256": "a93b78bd32357a7fe03d2f269bec0a75e6a3e377358b794c885aab4496d328fe",
+        "beforeSha256": "9dc8f261802d2db430815a7ef44f00e10ae6b1247a1e3536677fe01d0b980a3d",
+        "afterSha256": "99fa18cf47b22ba56abdb10e479f7c1b1531e9a3f65273cd5dbfb74f9b23b96a",
+        "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f"
+      },
+      "extraction": {
+        "source": "CAVA/native.jsonl.audit.jsonl",
+        "offset": 12229528,
+        "bytes": 372582,
+        "rawLineSha256": "23126614d807da906c2c42511a6533531f3e38b1fbb1d31ef531da1a21c37399"
+      }
+    },
+    {
+      "action": 39,
+      "path": "docs/diagnostics/sic-clarity-lot-3/cava-native86c99-additional/action-39.json.gz",
+      "sha256": "33bff25749a02323d00161a2ae54e302fbff96f3e88f6fcf592bd25428649169",
+      "decodedSha256": "d53f94c6fde79d5db90bb65b3ed7fa7f4c7ffb5903d89faf00a71fe9d5ac8f83",
+      "proof": {
+        "file": "CAVA/native.jsonl.audit.jsonl",
+        "byteOffset": 12602110,
+        "bytes": 392976,
+        "summarySha256": "4e200e94b9146abd5e85254452d461b1da36a5487df0e1db43705bfbc929d922",
+        "beforeSha256": "99fa18cf47b22ba56abdb10e479f7c1b1531e9a3f65273cd5dbfb74f9b23b96a",
+        "afterSha256": "e6f3c9f018610e9ea031fa5e43ab6ad163cd56d7640bfa2420ac6c9a036d516c",
+        "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f"
+      },
+      "extraction": {
+        "source": "CAVA/native.jsonl.audit.jsonl",
+        "offset": 12602110,
+        "bytes": 392976,
+        "rawLineSha256": "3583e49aba61e15b28f3007e91d9bf2a8cd994496f2c6f04286f0e158f6a4769"
+      }
+    },
+    {
+      "action": 40,
+      "path": "docs/diagnostics/sic-clarity-lot-3/cava-native86c99-additional/action-40.json.gz",
+      "sha256": "b33049027c932ca8a2f644ba21954193cb1aaf08bd3ec092cf0a8d093adb2480",
+      "decodedSha256": "df96d6e6f0c936ef5a2dfecc3f27f72405d6efa45e574f67b8ca948faad77fb0",
+      "proof": {
+        "file": "CAVA/native.jsonl.audit.jsonl",
+        "byteOffset": 12995086,
+        "bytes": 389474,
+        "summarySha256": "382fc69bdbe05af3b57496a6684a341128c762955367200c3a54f5fbed8466fd",
+        "beforeSha256": "e6f3c9f018610e9ea031fa5e43ab6ad163cd56d7640bfa2420ac6c9a036d516c",
+        "afterSha256": "c063c2025cba14b0dd340577df06eada98a25f079e8718879af4ea7a2bc86feb",
+        "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f"
+      },
+      "extraction": {
+        "source": "CAVA/native.jsonl.audit.jsonl",
+        "offset": 12995086,
+        "bytes": 389474,
+        "rawLineSha256": "f9319f018cd27a2902d48295a0f5f8f278205310f95709efddfce160111715c5"
+      }
+    },
+    {
+      "action": 41,
+      "path": "docs/diagnostics/sic-clarity-lot-3/cava-native86c99-additional/action-41.json.gz",
+      "sha256": "3925f0f3faf2a840047d695c82d4888a352335139d2b6e5f9920bdcb0d83053f",
+      "decodedSha256": "b3ddb394f631e4b89f09929cb715ced5805e23a4f5290d50c5ac10b6da914b11",
+      "proof": {
+        "file": "CAVA/native.jsonl.audit.jsonl",
+        "byteOffset": 13384560,
+        "bytes": 391735,
+        "summarySha256": "dfee1f147103c436923495c3af60df7df012537ce49c851e16e6ba604e72549a",
+        "beforeSha256": "c063c2025cba14b0dd340577df06eada98a25f079e8718879af4ea7a2bc86feb",
+        "afterSha256": "c60a9ce0dd28a8bb5d1a4a92e3724de78330801406840e3e4b364692882464e9",
+        "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f"
+      },
+      "extraction": {
+        "source": "CAVA/native.jsonl.audit.jsonl",
+        "offset": 13384560,
+        "bytes": 391735,
+        "rawLineSha256": "f404969770a406c0d2721db92943298b5cae74a58ee2f591a296ef1d46dbb68e"
+      }
+    },
+    {
+      "action": 42,
+      "path": "docs/diagnostics/sic-clarity-lot-3/cava-native86c99-additional/action-42.json.gz",
+      "sha256": "32673538a7e8ca61c904326ebe920dd816770e2dd93792786d2abb8dfe409b02",
+      "decodedSha256": "27040572529aabea2b2600a82f7fe28e02362bbe31e497183c4da76a0ac24219",
+      "proof": {
+        "file": "CAVA/native.jsonl.audit.jsonl",
+        "byteOffset": 13776295,
+        "bytes": 387081,
+        "summarySha256": "67bd215e40df7f88ac51d4f3cf97dbce1ca44b43a7cdfe04388ff54f2e005fcb",
+        "beforeSha256": "c60a9ce0dd28a8bb5d1a4a92e3724de78330801406840e3e4b364692882464e9",
+        "afterSha256": "9f05324a96b7b2b8ef6793b0027d6d65307168fedf099e7ff2f404d5e281936a",
+        "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f"
+      },
+      "extraction": {
+        "source": "CAVA/native.jsonl.audit.jsonl",
+        "offset": 13776295,
+        "bytes": 387081,
+        "rawLineSha256": "b798eb9fd9aa3a7920cebcbb0fdb227f7885c50c242a8f13b8af07795bdba186"
+      }
+    },
+    {
+      "action": 71,
+      "path": "docs/diagnostics/sic-clarity-lot-3/cava-native86c99-additional/action-71.json.gz",
+      "sha256": "b33b6240ffc1080fbade69962bc855d62424bce891d3899da92af18786949dbc",
+      "decodedSha256": "0a6041e7b8e43271ba3d5f29b13169abce333ae015987905614b3aafac8afc04",
+      "proof": {
+        "file": "CAVA/native.jsonl.audit.jsonl",
+        "byteOffset": 24971816,
+        "bytes": 389377,
+        "summarySha256": "41d8719f8751ad1988af85874c686d8b1c50ddf75900f9a34930aa3221b1b6ca",
+        "beforeSha256": "f30eb0910438d0e01cfaa852dbd3aad1aaef33d3e606237b1b7cf22c6e7cb81a",
+        "afterSha256": "a802690af6021f6cfd665d09e7178fc0b9e05d5a84a2e4887d8ba1b4ebac9536",
+        "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f"
+      },
+      "extraction": {
+        "source": "CAVA/native.jsonl.audit.jsonl",
+        "offset": 24971816,
+        "bytes": 389377,
+        "rawLineSha256": "6d9b3f5e4d3ffc4f936121822b6847f7ef9156b8a21e09b21976aae7c9429d9d"
+      }
+    },
+    {
+      "action": 72,
+      "path": "docs/diagnostics/sic-clarity-lot-3/cava-native86c99-additional/action-72.json.gz",
+      "sha256": "9232f3d28aca6efc1ebb689ab05d1cf516bcb1de151180671594b465cef29cde",
+      "decodedSha256": "b792e6b8714b894d65e364c780804853469143ec58246f53f48bb4b2bdd89e27",
+      "proof": {
+        "file": "CAVA/native.jsonl.audit.jsonl",
+        "byteOffset": 25361193,
+        "bytes": 414523,
+        "summarySha256": "4bb163d993bfb6ffb5be0a14c31e89e2106c1154cc83a6a88bf53a71dc7d3db1",
+        "beforeSha256": "a802690af6021f6cfd665d09e7178fc0b9e05d5a84a2e4887d8ba1b4ebac9536",
+        "afterSha256": "a84f9eea3ce527e9426f46be45da4530a4e9a8917ee0c8988b3de77d04b0c9c7",
+        "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f"
+      },
+      "extraction": {
+        "source": "CAVA/native.jsonl.audit.jsonl",
+        "offset": 25361193,
+        "bytes": 414523,
+        "rawLineSha256": "f6137397a10a8e65d15f03b86608015cbb995c3d03422964b255755eff8d3aae"
+      }
+    },
+    {
+      "action": 76,
+      "path": "docs/diagnostics/sic-clarity-lot-3/cava-native86c99-additional/action-76.json.gz",
+      "sha256": "ecda630e911d4fbea53453ce5489ff897fa36d47537b33dbda7cf6d93f226799",
+      "decodedSha256": "bd0fab265334dad54f43e6893163479ff337a5f3f249f23dd3b5fcaabe57b798",
+      "proof": {
+        "file": "CAVA/native.jsonl.audit.jsonl",
+        "byteOffset": 27020308,
+        "bytes": 424271,
+        "summarySha256": "7fa0263f840f64135e0b47954509b28f4c69a0186bd98760a6654bca7fe91a7c",
+        "beforeSha256": "9bf9e66cd5c80a88d747a4fa98f25ec7a20de9f45564a3ba89334789e4feac4f",
+        "afterSha256": "2cc47a7c0aa61ac9d9ddf91fd08269da486d0d23319ec9ba99a20e2284b1f8aa",
+        "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f"
+      },
+      "extraction": {
+        "source": "CAVA/native.jsonl.audit.jsonl",
+        "offset": 27020308,
+        "bytes": 424271,
+        "rawLineSha256": "6388ec51fa03148b7cc0b46938f8c3323b268b0ca51516b503398c03bfcc4ddb"
+      }
+    },
+    {
+      "action": 77,
+      "path": "docs/diagnostics/sic-clarity-lot-3/cava-native86c99-additional/action-77.json.gz",
+      "sha256": "a9f4f82ef8f570a4f6698ac124cef9ab433baec977ec80beab590fa139cf7eac",
+      "decodedSha256": "452616da0e5cb803a9f1d6ff47bb7ac540ff553abcb1e31dddfbb07c8cb80984",
+      "proof": {
+        "file": "CAVA/native.jsonl.audit.jsonl",
+        "byteOffset": 27444579,
+        "bytes": 413440,
+        "summarySha256": "00ca0b1a87f2bb7cb9bd4967545bd275e7d84121fa7767184883a0eac9d4058e",
+        "beforeSha256": "2cc47a7c0aa61ac9d9ddf91fd08269da486d0d23319ec9ba99a20e2284b1f8aa",
+        "afterSha256": "6db2f2427d57e8270d09a14bd3c23154b1eb6921da87872f0a194eaa108d1236",
+        "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f"
+      },
+      "extraction": {
+        "source": "CAVA/native.jsonl.audit.jsonl",
+        "offset": 27444579,
+        "bytes": 413440,
+        "rawLineSha256": "a41cf845fc19f16f20c697e7b86cca7463780b76c1589141311158b8f32df682"
+      }
+    }
+  ]
+}

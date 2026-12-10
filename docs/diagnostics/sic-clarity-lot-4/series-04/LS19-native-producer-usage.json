@@ -1,0 +1,50 @@
+{
+  "filesScanned": 109,
+  "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+  "prefix": "frames.",
+  "uses": {
+    "WA30": 3,
+    "LS19": 331,
+    "LS20": 392,
+    "TR87": 8
+  },
+  "criteria": {
+    "WA30": {
+      "frames.identify_unmeasured_rigid_control": 3
+    },
+    "LS19": {
+      "frames.identify_unmeasured_rigid_control": 1,
+      "frames.test_inset_fit": 4,
+      "frames.test_shape_change": 27,
+      "frames.reuse_shape_change": 67,
+      "frames.refill_before_required_contacts": 61,
+      "frames.preserve_matching_motif_until_arrival": 70,
+      "frames.test_color_change": 10,
+      "frames.reuse_color_change": 27,
+      "frames.test_rotation_change": 18,
+      "frames.reuse_rotation_change": 26,
+      "frames.discover_station": 20
+    },
+    "LS20": {
+      "frames.identify_unmeasured_rigid_control": 3,
+      "frames.test_contrasting_surface": 17,
+      "frames.test_matching_contact": 6,
+      "frames.reuse_rotation_change": 44,
+      "frames.refill_before_required_contacts": 48,
+      "frames.preserve_matching_motif_until_arrival": 77,
+      "frames.test_color_change": 25,
+      "frames.measure_unknown_transfer_landing": 19,
+      "frames.reuse_color_change": 24,
+      "frames.test_shape_change": 52,
+      "frames.reuse_shape_change": 10,
+      "frames.track_rotation_station": 3,
+      "frames.track_color_station": 13,
+      "frames.discover_exit": 8,
+      "frames.discover_station": 20,
+      "frames.test_rotation_change": 23
+    },
+    "TR87": {
+      "frames.identify_unmeasured_rigid_control": 8
+    }
+  }
+}

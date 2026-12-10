@@ -1,0 +1,96 @@
+[
+  {
+    "game": "TICT",
+    "sequence": 6,
+    "level": 2,
+    "legacy": {
+      "reason": "The squares at row 3, column 1 and row 3, column 3 tie on the forecast and trial count. The fixed board order puts this square first.",
+      "expectation": "Check the controlled mark at row 3, column 1 and compare the actual reply with the modeled square at row 2, column 3.",
+      "result": "The controlled mark appeared at row 3, column 1. The reply appeared at row 3, column 3."
+    },
+    "composed_d6af": {
+      "reason": "The placement at row 3, column 1, the placement at row 3, column 3, the placement at row 2, column 1, and the placement at row 2, column 3 tie under the modeled replies. The cell at row 3, column 1 belongs to 3 possible lines. The cell at row 2, column 1 belongs to 2 possible lines. The comparison uses the modeled reply at row 2, column 3. The completion of the line remains open under the modeled replies. Click at pixel (16, 45) selects the cell at row 3, column 1 in the active grid at pixel (10, 7).",
+      "expectation": "Check whether the yellow controlled mark at row 3, column 1 appears in the active grid at pixel (10, 7). Compare the returned reply with the modeled reply at row 2, column 3.",
+      "result": "148 pixels changed. The return supported the prediction after Click."
+    },
+    "v2": {
+      "reason": "4 possible placements tie under the modeled replies. The cell at row 3, column 1 belongs to 3 possible lines. The cell at row 2, column 1 belongs to 2 possible lines. The placement at row 3, column 1 ranks first among the placement at row 3, column 1 and the placement at row 3, column 3 with the column-then-row order. The comparison uses the modeled reply at row 2, column 3. The completion of the line remains open under the modeled replies. Click at pixel (16, 45) selects the cell at row 3, column 1 in the active grid at pixel (10, 7).",
+      "expectation": "Check whether the yellow controlled mark at row 3, column 1 appears in the active grid at pixel (10, 7). Compare the returned reply with the modeled reply at row 2, column 3."
+    },
+    "evidence": [
+      "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:6:frame:951e00b42ee3af19",
+      "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:4:frame:87963bc77b9fe6df",
+      "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:7d6da7c4cf953f44",
+      "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:dc38c36086af08d1",
+      "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:5:frame:62abedacc274aec7"
+    ],
+    "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:6:frame:951e00b42ee3af19",
+    "location": {
+      "file": "candidate.jsonl.audit.jsonl",
+      "offset": 1269759,
+      "bytes": 212123,
+      "sha256": "b265dcf1aeff2c85211e737d77b75b969f68f62ff6175498d916123481b7ebf9"
+    }
+  },
+  {
+    "game": "ZIPP",
+    "sequence": 69,
+    "level": 5,
+    "legacy": {
+      "reason": "The trace covers 16 of 25 cells. The current passage model rules out the other neighboring clicks. Choosing row 3, column 3 keeps a route through all 9 unvisited cells, with the marked endpoint last.",
+      "expectation": "The trace should extend to row 3, column 3 while its earlier links stay visible.",
+      "result": "The trace extended to row 3, column 3 and the previous links stayed in place."
+    },
+    "composed_d6af": {
+      "reason": "The return of action 68 supported the prediction. Extend the trace to the selected cell at row 3, column 3 to preserve the complete route. The selected route should cover 8 unvisited cells before the arrival at row 5, column 1. The step of the other neighbors at row 2, column 2 and row 3, column 1 would leave the remaining cell at row 3, column 3 with 1 remaining connection while the remaining cell at row 3, column 3 needs 2 connections. The step of the other neighbor at row 4, column 2 would repeat the earlier visit. The search ranks the neighbors by the count of the remaining connections. The planned test requires 1 visit at each cell. The planned test requires the last visit at row 5, column 1. 2 earlier returns supported the local extension.",
+      "expectation": "Check whether the trace reaches the cell at row 3, column 3. Check whether the trace preserves the earlier prefix.",
+      "result": "88 pixels changed. The return supported the prediction after Click."
+    },
+    "v2": {
+      "reason": "The trace covers 16 of 25 cells. Extend the trace from the cell at row 3, column 2 to the selected cell at row 3, column 3 to preserve the complete route. The selected route should cover 8 unvisited cells before the arrival at row 5, column 1. The step of the other neighbors at row 2, column 2 and row 3, column 1 would leave the remaining cell at row 3, column 3 with 1 remaining connection while the remaining cell at row 3, column 3 needs 2 connections. The visit of the cell at row 3, column 3 requires an entry and an exit. The step of the other neighbor at row 4, column 2 would repeat the earlier visit. The search ranks the neighbors by the count of the remaining connections. The planned test requires 1 visit at each cell. The planned test requires the last visit at row 5, column 1. 2 earlier returns supported the local extension.",
+      "expectation": "Check whether the new connection appears between the cell at row 3, column 2 and the cell at row 3, column 3. Check whether the earlier connections stay visible."
+    },
+    "evidence": [
+      "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:56:frame:4d46411e521ad9ee",
+      "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:55:frame:c38e763e6ac2b1cb"
+    ],
+    "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:69:frame:d123565bd0ded510",
+    "location": {
+      "file": "candidate.jsonl.audit.jsonl",
+      "offset": 234129814,
+      "bytes": 391928,
+      "sha256": "6968a72fbadc4a2a76c484561be49857e380313f253d20472d31895985477904"
+    }
+  },
+  {
+    "game": "ZIPP",
+    "sequence": 83,
+    "level": 6,
+    "legacy": {
+      "reason": "The trace covers 6 of 25 cells. The current passage model rules out the other neighboring clicks. Choosing row 3, column 5 keeps a route through all 19 unvisited cells, with the marked endpoint last.",
+      "expectation": "The trace should extend to row 3, column 5 while its earlier links stay visible.",
+      "result": "The trace extended to row 3, column 5 and the previous links stayed in place."
+    },
+    "composed_d6af": {
+      "reason": "The return of action 82 supported the prediction. Extend the trace to the selected cell at row 3, column 5 to preserve the complete route. The selected route should cover 18 unvisited cells before the arrival at row 5, column 5. The step of the other neighbor at row 5, column 5 would reach the modeled endpoint at row 5, column 5 with 18 unvisited cells. The step of the other neighbor at row 4, column 4 would repeat the earlier visit. The planned test requires 1 visit at each cell. The planned test requires the last visit at row 5, column 5. 2 earlier returns supported the local extension.",
+      "expectation": "Check whether the trace reaches the cell at row 3, column 5. Check whether the trace preserves the earlier prefix.",
+      "result": "88 pixels changed. The return supported the prediction after Click."
+    },
+    "v2": {
+      "reason": "The trace covers 6 of 25 cells. Extend the trace from the cell at row 4, column 5 to the selected cell at row 3, column 5 to preserve the complete route. The selected route should cover 18 unvisited cells before the arrival at row 5, column 5. The step of the other neighbor at row 5, column 5 would reach the modeled endpoint at row 5, column 5 with 18 unvisited cells. The step of the other neighbor at row 4, column 4 would repeat the earlier visit. The planned test requires 1 visit at each cell. The planned test requires the last visit at row 5, column 5. 2 earlier returns supported the local extension.",
+      "expectation": "Check whether the new connection appears between the cell at row 4, column 5 and the cell at row 3, column 5. Check whether the earlier connections stay visible."
+    },
+    "evidence": [
+      "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:80:frame:ba19325a8f14efcc",
+      "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:79:frame:1e94843b575a1a2f"
+    ],
+    "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:83:frame:fab34949698b41ce",
+    "location": {
+      "file": "candidate.jsonl.audit.jsonl",
+      "offset": 238794283,
+      "bytes": 401278,
+      "sha256": "7de16b39817fc52a4dd190dc53a40720fb590594764b654bc237f7a1125b7759"
+    }
+  }
+]
+

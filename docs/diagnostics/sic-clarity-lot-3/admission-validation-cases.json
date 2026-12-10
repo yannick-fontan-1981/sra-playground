@@ -1,0 +1,371 @@
+{
+  "schema": "sic.lot-admission-validation-cases.v1",
+  "records": [
+    {
+      "packet": "docs/diagnostics/sic-clarity-lot-3/evidence-150118/LF52/action-1.json.gz",
+      "criterion": "visible_reduction.select_route_source",
+      "variant": "lf52-150118-1",
+      "fields": [
+        "Why",
+        "Check"
+      ]
+    },
+    {
+      "packet": "docs/diagnostics/sic-clarity-lot-3/evidence-150118/LF52/action-2.json.gz",
+      "criterion": "visible_reduction.execute_route_jump",
+      "variant": "lf52-150118-2",
+      "fields": [
+        "Why",
+        "Check"
+      ]
+    },
+    {
+      "packet": "docs/diagnostics/sic-clarity-lot-3/evidence-150118/LF52/action-3.json.gz",
+      "criterion": "visible_reduction.select_route_source",
+      "variant": "lf52-150118-3",
+      "fields": [
+        "Why",
+        "Check"
+      ]
+    },
+    {
+      "packet": "docs/diagnostics/sic-clarity-lot-3/evidence-150118/LF52/action-4.json.gz",
+      "criterion": "visible_reduction.execute_route_jump",
+      "variant": "lf52-150118-4",
+      "fields": [
+        "Why",
+        "Check"
+      ]
+    },
+    {
+      "packet": "docs/diagnostics/sic-clarity-lot-3/evidence-150118/LF52/action-5.json.gz",
+      "criterion": "visible_reduction.select_route_source",
+      "variant": "lf52-150118-5",
+      "fields": [
+        "Why",
+        "Check"
+      ]
+    },
+    {
+      "packet": "docs/diagnostics/sic-clarity-lot-3/evidence-150118/LF52/action-6.json.gz",
+      "criterion": "visible_reduction.execute_route_jump",
+      "variant": "lf52-150118-6",
+      "fields": [
+        "Why",
+        "Check"
+      ]
+    },
+    {
+      "packet": "docs/diagnostics/sic-clarity-lot-3/evidence-150118/LF52/action-7.json.gz",
+      "criterion": "visible_reduction.select_route_source",
+      "variant": "lf52-150118-7",
+      "fields": [
+        "Why",
+        "Check"
+      ]
+    },
+    {
+      "packet": "docs/diagnostics/sic-clarity-lot-3/evidence-150118/LF52/action-8.json.gz",
+      "criterion": "visible_reduction.execute_route_jump",
+      "variant": "lf52-150118-8",
+      "fields": [
+        "Why",
+        "Check"
+      ]
+    },
+    {
+      "packet": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-1.json.gz",
+      "criterion": "indicated-jump.arrow-chain-and-observation.v1",
+      "variant": "amze-86c99-1",
+      "fields": [
+        "Why"
+      ]
+    },
+    {
+      "packet": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-2.json.gz",
+      "criterion": "indicated-jump.arrow-chain-and-observation.v1",
+      "variant": "amze-86c99-2",
+      "fields": [
+        "Why"
+      ]
+    },
+    {
+      "packet": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-3.json.gz",
+      "criterion": "indicated-jump.arrow-chain-and-observation.v1",
+      "variant": "amze-86c99-3",
+      "fields": [
+        "Why",
+        "Check"
+      ]
+    },
+    {
+      "packet": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-4.json.gz",
+      "criterion": "indicated-jump.arrow-chain-and-observation.v1",
+      "variant": "amze-86c99-4",
+      "fields": [
+        "Why"
+      ]
+    },
+    {
+      "packet": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-5.json.gz",
+      "criterion": "indicated-jump.arrow-chain-and-observation.v1",
+      "variant": "amze-86c99-5",
+      "fields": [
+        "Why"
+      ]
+    },
+    {
+      "packet": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-6.json.gz",
+      "criterion": "indicated-jump.arrow-chain-and-observation.v1",
+      "variant": "amze-86c99-6",
+      "fields": [
+        "Why"
+      ]
+    },
+    {
+      "packet": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-7.json.gz",
+      "criterion": "indicated-jump.arrow-chain-and-observation.v1",
+      "variant": "amze-86c99-7",
+      "fields": [
+        "Why",
+        "Check"
+      ]
+    },
+    {
+      "packet": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-8.json.gz",
+      "criterion": "indicated-jump.arrow-chain-and-observation.v1",
+      "variant": "amze-86c99-8",
+      "fields": [
+        "Why"
+      ]
+    },
+    {
+      "packet": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-9.json.gz",
+      "criterion": "indicated-jump.arrow-chain-and-observation.v1",
+      "variant": "amze-86c99-9",
+      "fields": [
+        "Why"
+      ]
+    },
+    {
+      "packet": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-10.json.gz",
+      "criterion": "indicated-jump.arrow-chain-and-observation.v1",
+      "variant": "amze-86c99-10",
+      "fields": [
+        "Why"
+      ]
+    },
+    {
+      "packet": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-11.json.gz",
+      "criterion": "indicated-jump.arrow-chain-and-observation.v1",
+      "variant": "amze-86c99-11",
+      "fields": [
+        "Why"
+      ]
+    },
+    {
+      "packet": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-12.json.gz",
+      "criterion": "indicated-jump.arrow-chain-and-observation.v1",
+      "variant": "amze-86c99-12",
+      "fields": [
+        "Why",
+        "Check"
+      ]
+    },
+    {
+      "packet": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-13.json.gz",
+      "criterion": "indicated-jump.arrow-chain-and-observation.v1",
+      "variant": "amze-86c99-13",
+      "fields": [
+        "Why"
+      ]
+    },
+    {
+      "packet": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-14.json.gz",
+      "criterion": "indicated-jump.arrow-chain-and-observation.v1",
+      "variant": "amze-86c99-14",
+      "fields": [
+        "Why"
+      ]
+    },
+    {
+      "packet": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-15.json.gz",
+      "criterion": "indicated-jump.arrow-chain-and-observation.v1",
+      "variant": "amze-86c99-15",
+      "fields": [
+        "Why"
+      ]
+    },
+    {
+      "packet": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-16.json.gz",
+      "criterion": "indicated-jump.arrow-chain-and-observation.v1",
+      "variant": "amze-86c99-16",
+      "fields": [
+        "Why"
+      ]
+    },
+    {
+      "packet": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-17.json.gz",
+      "criterion": "indicated-jump.arrow-chain-and-observation.v1",
+      "variant": "amze-86c99-17",
+      "fields": [
+        "Why"
+      ]
+    },
+    {
+      "packet": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-18.json.gz",
+      "criterion": "indicated-jump.arrow-chain-and-observation.v1",
+      "variant": "amze-86c99-18",
+      "fields": [
+        "Why",
+        "Check"
+      ]
+    },
+    {
+      "packet": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-19.json.gz",
+      "criterion": "indicated-jump.arrow-chain-and-observation.v1",
+      "variant": "amze-86c99-19",
+      "fields": [
+        "Why"
+      ]
+    },
+    {
+      "packet": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-20.json.gz",
+      "criterion": "indicated-jump.arrow-chain-and-observation.v1",
+      "variant": "amze-86c99-20",
+      "fields": [
+        "Why"
+      ]
+    },
+    {
+      "packet": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-21.json.gz",
+      "criterion": "indicated-jump.arrow-chain-and-observation.v1",
+      "variant": "amze-86c99-21",
+      "fields": [
+        "Why"
+      ]
+    },
+    {
+      "packet": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-22.json.gz",
+      "criterion": "indicated-jump.arrow-chain-and-observation.v1",
+      "variant": "amze-86c99-22",
+      "fields": [
+        "Why"
+      ]
+    },
+    {
+      "packet": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-23.json.gz",
+      "criterion": "indicated-jump.arrow-chain-and-observation.v1",
+      "variant": "amze-86c99-23",
+      "fields": [
+        "Why"
+      ]
+    },
+    {
+      "packet": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-24.json.gz",
+      "criterion": "indicated-jump.arrow-chain-and-observation.v1",
+      "variant": "amze-86c99-24",
+      "fields": [
+        "Why"
+      ]
+    },
+    {
+      "packet": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-25.json.gz",
+      "criterion": "indicated-jump.arrow-chain-and-observation.v1",
+      "variant": "amze-86c99-25",
+      "fields": [
+        "Why",
+        "Check"
+      ]
+    },
+    {
+      "packet": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-26.json.gz",
+      "criterion": "indicated-jump.arrow-chain-and-observation.v1",
+      "variant": "amze-86c99-26",
+      "fields": [
+        "Why"
+      ]
+    },
+    {
+      "packet": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-27.json.gz",
+      "criterion": "indicated-jump.arrow-chain-and-observation.v1",
+      "variant": "amze-86c99-27",
+      "fields": [
+        "Why"
+      ]
+    },
+    {
+      "packet": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-28.json.gz",
+      "criterion": "indicated-jump.arrow-chain-and-observation.v1",
+      "variant": "amze-86c99-28",
+      "fields": [
+        "Why"
+      ]
+    },
+    {
+      "packet": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-29.json.gz",
+      "criterion": "indicated-jump.arrow-chain-and-observation.v1",
+      "variant": "amze-86c99-29",
+      "fields": [
+        "Why"
+      ]
+    },
+    {
+      "packet": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-30.json.gz",
+      "criterion": "indicated-jump.arrow-chain-and-observation.v1",
+      "variant": "amze-86c99-30",
+      "fields": [
+        "Why"
+      ]
+    },
+    {
+      "packet": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-31.json.gz",
+      "criterion": "indicated-jump.arrow-chain-and-observation.v1",
+      "variant": "amze-86c99-31",
+      "fields": [
+        "Why"
+      ]
+    },
+    {
+      "packet": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-32.json.gz",
+      "criterion": "indicated-jump.arrow-chain-and-observation.v1",
+      "variant": "amze-86c99-32",
+      "fields": [
+        "Why"
+      ]
+    },
+    {
+      "packet": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-33.json.gz",
+      "criterion": "indicated-jump.arrow-chain-and-observation.v1",
+      "variant": "amze-86c99-33",
+      "fields": [
+        "Why"
+      ]
+    },
+    {
+      "packet": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-34.json.gz",
+      "criterion": "indicated-jump.arrow-chain-and-observation.v1",
+      "variant": "amze-86c99-34",
+      "fields": [
+        "Why",
+        "Check"
+      ]
+    },
+    {
+      "packet": "docs/diagnostics/sic-clarity-lot-3/evidence-150118/KA59/action-288.json.gz",
+      "criterion": "contacts.detour_to_carrier_opening",
+      "variant": "ka59-150118-288",
+      "fields": [
+        "Why"
+      ]
+    },
+    {
+      "packet": "docs/diagnostics/sic-clarity-lot-3/evidence-150118/KA59/action-289.json.gz",
+      "criterion": "contacts.detour_to_carrier_opening",
+      "variant": "ka59-150118-289",
+      "fields": [
+        "Why"
+      ]
+    }
+  ]
+}

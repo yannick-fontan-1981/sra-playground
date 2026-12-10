@@ -1,0 +1,185 @@
+{
+  "sourceSha": "73aa8ed06f3bfdcf2d64e071d6ae750c8faf2817",
+  "results": [
+    {
+      "game": "ISOS",
+      "actions": 33,
+      "publicHashes": 66,
+      "joins": 32,
+      "references": 1124,
+      "observations": {
+        "rise": 6,
+        "emptyCorners": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33
+        ],
+        "priorFaces": [
+          [
+            6,
+            7
+          ],
+          [
+            9,
+            11
+          ],
+          [
+            10,
+            12
+          ],
+          [
+            14,
+            16
+          ],
+          [
+            15,
+            17
+          ],
+          [
+            19,
+            20
+          ],
+          [
+            21,
+            22
+          ],
+          [
+            20,
+            23
+          ],
+          [
+            27,
+            28
+          ],
+          [
+            28,
+            30
+          ],
+          [
+            29,
+            31
+          ],
+          [
+            31,
+            32
+          ],
+          [
+            30,
+            33
+          ]
+        ]
+      }
+    },
+    {
+      "game": "KEYD",
+      "actions": 153,
+      "publicHashes": 306,
+      "joins": 152,
+      "references": 9112,
+      "observations": {
+        "differences": [
+          {
+            "action": 81,
+            "projected": 21,
+            "measured": 19
+          },
+          {
+            "action": 107,
+            "projected": 22,
+            "measured": 18
+          },
+          {
+            "action": 141,
+            "projected": 20,
+            "measured": 16
+          }
+        ],
+        "disagreements": [
+          {
+            "action": 126,
+            "slotChanged": false
+          },
+          {
+            "action": 131,
+            "slotChanged": false
+          },
+          {
+            "action": 132,
+            "slotChanged": true
+          },
+          {
+            "action": 134,
+            "slotChanged": false
+          },
+          {
+            "action": 137,
+            "slotChanged": false
+          },
+          {
+            "action": 147,
+            "slotChanged": false
+          },
+          {
+            "action": 149,
+            "slotChanged": false
+          },
+          {
+            "action": 151,
+            "slotChanged": false
+          }
+        ]
+      }
+    },
+    {
+      "game": "SB26",
+      "actions": 124,
+      "publicHashes": 248,
+      "joins": 123,
+      "references": 5608,
+      "observations": {
+        "selections": 58,
+        "squares": 48,
+        "rings": [
+          45,
+          58,
+          66,
+          73,
+          79,
+          85,
+          94,
+          98,
+          115,
+          123
+        ],
+        "submissions": 8
+      }
+    }
+  ]
+}

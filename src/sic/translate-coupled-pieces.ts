@@ -1,5 +1,6 @@
 import { contactChoiceRationale, type ContactChoiceFacts } from './choice-route-rationales.ts';
-import { contactDetourChoiceRationale, type ContactDetour, type ContactDetourChoiceFacts } from './choice-contact-detour-rationale.ts';
+import { contactDetourChoiceRationale, type ContactDetour } from './choice-contact-detour-rationale.ts';
+import { periodicRelayChoiceRationale, periodicRelayDependency, type PeriodicRelayChoiceFacts } from './periodic-relay-dependency.ts';
 import { geometricComponents, ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import type { NativeBox, NativeCommand, NativeExecution, NativeFamily, NativeObservation, NativePoint, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { navigationPrimitives, resolveNavigationPrimitives } from './navigation-primitives.ts';
@@ -24,8 +25,9 @@ const directions = [['ACTION1', 0, -1], ['ACTION2', 0, 1], ['ACTION3', -1, 0], [
 
 // A missing causal certificate is an explanation gap. It must not become an
 // explicit undefined field in the lossless native prefix ledger.
-function contactChoiceMetadata(facts: ContactDetourChoiceFacts, evidence: readonly string[]) {
-  const choice = contactDetourChoiceRationale(facts, evidence) ?? contactChoiceRationale(facts, evidence);
+function contactChoiceMetadata(facts: PeriodicRelayChoiceFacts, evidence: readonly string[]) {
+  const choice = periodicRelayChoiceRationale(facts, evidence)
+    ?? contactDetourChoiceRationale(facts, evidence) ?? contactChoiceRationale(facts, evidence);
   return choice ? { choice } : {};
 }
 
@@ -621,6 +623,7 @@ async function proposePeriodicRoute(id: string, observation: NativeObservation, 
           remaining: path.length - i, model: { rhythms: route.rhythms, sources: route.sources, field: route.field, calibration: route.calibration,
             origin: route.origin, size: route.size, step: route.step, goal: route.goal, carriers: route.carriers, payloads: route.payloads },
           dependency, detour: timed && !dependency ? periodicDetourDependency(route, path, i) : undefined,
+          relayDependency: timed && !dependency ? periodicRelayDependency(route, path, i) : undefined,
           extensionWindow: timed ? periodicChoiceWindow(route, path, i) : undefined }, evidence);
       })() },
       ...(witness ? { point_binding: witness } : {}) })),

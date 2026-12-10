@@ -1,0 +1,99 @@
+import type { NativeRows } from '../logos-engine/v6-native-types.ts';
+import type { NativeResolution } from './native-resolution.ts';
+import type { DirectionalReturn } from './directional-return.ts';
+import { isReasoningClause, type Clause } from './reasoning-english.ts';
+import { catalogueFinding, radialFinding } from './catalogue-and-rotation-return.ts';
+import { locatedReturn } from './located-return.ts';
+import { readTurnPostReturn, composeTurnPostReturn } from './arrange-turn-posts-rationale.ts';
+import { readFieldIsolationReturn, composeFieldIsolationReturn } from './field-isolation-clarity.ts';
+import { readProgramOriginReturn, composeProgramOriginReturn } from './program-origin-explanation.ts';
+import { readCascadeReturn, composeCascadeReturn } from './gated-cascade-clarity.ts';
+import { readChartRouteReturn, composeChartRouteReturn } from './chart-route-explanation.ts';
+import { readMatchingEdgesReturn, composeMatchingEdgesReturn } from './settle-matching-edges-clarity.ts';
+import { readPreviewPlacementReturn, composePreviewPlacementReturn } from './preview-placement-clarity.ts';
+import { readPeriodicProfileReturn, composePeriodicProfileReturn } from './periodic-profile-explanation.ts';
+import { readStagedMarksReturn, composeStagedMarksReturn } from './staged-marks-clarity.ts';
+import { readGlyphReturn, composeGlyphReturn } from './glyph-editing-clarity.ts';
+import { readPairedChannelsReturn, composePairedChannelsReturn } from './paired-channels-explanation.ts';
+import { readObservedActuatorReturn, composeObservedActuatorReturn } from './observed-actuator-explanation.ts';
+import { readBandAlignmentReturn, composeBandAlignmentReturn } from './band-alignment-clarity.ts';
+import { readPopulationPlacementReturn, composePopulationPlacementReturn } from './population-placement-clarity.ts';
+
+type Boards = { readonly before: NativeRows; readonly after: NativeRows; readonly frames?: readonly NativeRows[] };
+type RecordValue = Readonly<Record<string, unknown>>;
+type Reader<T> = (value: unknown, before: string, after: string) => T | undefined;
+type Report = (facts: RecordValue, before: string, after: string) => Clause | undefined;
+
+// Readers and composers are paired at compile time. A schema on its own
+// cannot select a reader for a receipt from another family.
+function adapter<T>(schema: string, read: Reader<T>, compose: (facts: T) => Clause): Report {
+  return (facts, before, after) => {
+    if (facts.schema !== schema || facts.beforeRef !== before || facts.afterRef !== after) return;
+    const result = read(facts, before, after);
+    return result && compose(result);
+  };
+}
+const reports = new Map<string, Report>([
+  ['sic_arrange_turn_posts', adapter('sic.turn-post-return.v1', readTurnPostReturn, composeTurnPostReturn)],
+  ['sic_field_isolation', adapter('sic.field-isolation-return.v1', readFieldIsolationReturn, composeFieldIsolationReturn)],
+  ['sic_program_origin', adapter('sic.program-origin-return.v1', readProgramOriginReturn, composeProgramOriginReturn)],
+  ['sic_gated_cascade', adapter('sic.cascade-return.v1', readCascadeReturn, composeCascadeReturn)],
+  ['sic_chart_route', adapter('sic.chart-route-return.v1', readChartRouteReturn, composeChartRouteReturn)],
+  ['sic_settle_pieces_at_matching_edges', adapter('sic.matching-edges-return.v1', readMatchingEdgesReturn, composeMatchingEdgesReturn)],
+  ['sic_verify_preview_placement', adapter('sic.preview-placement-return.v1', readPreviewPlacementReturn, composePreviewPlacementReturn)],
+  ['sic_verify_periodic_profile_alignment', adapter('sic.periodic-profile-return.v1', readPeriodicProfileReturn, composePeriodicProfileReturn)],
+  ['sic_verify_combined_marks', adapter('sic.staged-marks-return.v1', readStagedMarksReturn, composeStagedMarksReturn)],
+  ['sic_verify_sequence_edits', adapter('sic.glyph-return.v1', readGlyphReturn, composeGlyphReturn)],
+  ['sic_verify_channel_access', adapter('sic.paired-channels-return.v1', readPairedChannelsReturn, composePairedChannelsReturn)],
+  ['sic_compose_observed_actuator_effects', adapter('sic.observed-actuator-return.v1', readObservedActuatorReturn, composeObservedActuatorReturn)],
+  ['sic_verify_band_transfer', adapter('sic.band-alignment.return.v1', readBandAlignmentReturn, composeBandAlignmentReturn)],
+  ['sic_verify_reference_placement', adapter('sic.population-placement.return.v1', readPopulationPlacementReturn, composePopulationPlacementReturn)],
+  ['sic_learn_reference_placement', adapter('sic.population-placement.return.v1', readPopulationPlacementReturn, composePopulationPlacementReturn)],
+]);
+
+function inRange(data: RecordValue, receipt: DirectionalReturn, won: boolean, boards?: Boards): boolean {
+  const completion = data.completion as RecordValue | undefined;
+  const level = data.completedLevel ?? completion?.level;
+  if (won ? level !== receipt.fromLevel : level != null) return false;
+  // Indices attached to a physical claim must refer to retained animation
+  // frames. The first board of the following level is not a substitute.
+  // frameIndex is zero-based. animationFrame is the one-based public number.
+  for (const [i, base] of [[data.frameIndex, 0], [completion?.frameIndex, 0],
+      [completion?.animationFrame, 1], [completion?.beforeAnimationFrame, 1]] as const) {
+    if (i != null && (typeof i !== 'number' || !Number.isSafeInteger(i) || i < base || !boards?.frames?.[i - base])) return false;
+  }
+  return true;
+}
+
+/** Use only the synchronous measurement published in this command's receipt.
+ * In particular, never search later trace entries when a plan closes. */
+export function measuredFinding(receipt: DirectionalReturn, plan: NativeResolution | null, won: boolean, boards?: Boards): Clause | undefined {
+  const check = receipt.nativeCheck, facts = check?.observationFacts;
+  const choice = plan?.resolutionEvidence?.choice;
+  if (!plan || !choice || !check || !facts || !receipt.sessionId || receipt.restart || receipt.gameOver
+    || plan.family !== check.family || (receipt.decision && receipt.decision.family !== check.family)
+    || (facts.family !== undefined && facts.family !== check.family)) return;
+  const { capturedAt } = choice;
+  const before = capturedAt?.observationRef, after = check.observationRef;
+  if (!before || !after || capturedAt.sequence !== receipt.sequence - 1 || capturedAt.level !== receipt.fromLevel
+    || !before.startsWith(receipt.sessionId + ':epoch:' + receipt.fromLevel + ':revision:')
+    || !after.startsWith(receipt.sessionId + ':epoch:' + receipt.toLevel + ':revision:')
+    || (!won && receipt.fromLevel !== receipt.toLevel)) return;
+  const previous = /:revision:(\d+):frame:[\da-f]+$/.exec(before);
+  const next = /:revision:(\d+):frame:([\da-f]+)$/.exec(after);
+  if (!previous || !next || Number(previous[1]) + 1 !== Number(next[1])
+    || (check.boardFingerprint && check.boardFingerprint !== next[2])) return;
+  try {
+    const report = reports.get(check.family);
+    const finding = report ? inRange(facts, receipt, won, boards) && report(facts, before, after)
+      : check.family === 'sic_catalogue_comparison' ? !won && catalogueFinding(receipt, choice)
+      : check.family === 'sic_radial_connection' ? boards && radialFinding(receipt, choice, won, boards)
+      : !won && boards && locatedReturn(receipt, choice, boards.before, boards.after);
+    return finding && isReasoningClause(finding) ? finding : undefined;
+  } catch (error) {
+    // Malformed optional metadata must not interrupt a solve or synthesize a
+    // confirmation. The pre-existing alternatives remain independently gated.
+    if (!(error instanceof TypeError || error instanceof RangeError)) throw error;
+    return;
+  }
+}

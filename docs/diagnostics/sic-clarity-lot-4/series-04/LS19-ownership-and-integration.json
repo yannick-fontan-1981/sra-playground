@@ -1,0 +1,1858 @@
+{
+  "schema": "sic.clarity.shared-producer-handoff.v1",
+  "game": "LS19",
+  "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+  "function": "framedChoiceRationale",
+  "caller": "src/sic/framed-contact.ts",
+  "sharedUsage": {
+    "LS19": 331,
+    "LS20": 392,
+    "WA30": 3,
+    "TR87": 8
+  },
+  "sourceIdentity": {
+    "src/sic/framed-contact.ts": {
+      "f": "077f9e48eee2fa6d71a6a603736fce34f4eac2d9",
+      "branch": "077f9e48eee2fa6d71a6a603736fce34f4eac2d9"
+    },
+    "src/sic/choice-route-rationales.ts": {
+      "f": "1995a597b3241b1470cbfcf91a5e9739b2ca9c63",
+      "branch": "1995a597b3241b1470cbfcf91a5e9739b2ca9c63"
+    }
+  },
+  "decision": "No own-producer modification: both cycle and fog branches are actually shared with LS20. No game-name isolation.",
+  "rating": "Unchanged historical1.9/5 on F L1A1–5 and L8A279–332 only; all177judgments retained.",
+  "cases": [
+    {
+      "sequence": 315,
+      "level": 8,
+      "command": {
+        "id": 1
+      },
+      "criterion": "frames.test_rotation_change",
+      "legacyAndComposed": {
+        "reason": {
+          "structured": "The current orientation does not match the orientation of the exit so check whether the selected contact may change the orientation to preserve the shape and the modeled alignment requires 3 contacts and 6 required moves exceed 4 available moves so the complete route requires the refill.",
+          "legacy": "The exit needs a different orientation. If the station repeats the observed turn, 3 contacts would align the motif. The route to row 21, column 25 takes 6 moves. The gauge shows 4 moves available. The route includes the refill at row 21, column 13. The plan projects 19 moves left on arrival.",
+          "category": "prewritten",
+          "displayText": "The exit needs a different orientation. If the station repeats the observed turn, 3 contacts would align the motif. The route to row 21, column 25 takes 6 moves. The gauge shows 4 moves available. The route includes the refill at row 21, column 13. The plan projects 19 moves left on arrival.",
+          "structuredQualificationPending": true,
+          "provenance": "legacy_wording"
+        },
+        "expectation": {
+          "structured": null,
+          "legacy": "Check the piece at row 29, column 13. Check the map and the movement reserve after the step.",
+          "category": "prewritten",
+          "displayText": "Check the piece at row 29, column 13. Check the map and the movement reserve after the step.",
+          "structuredQualificationPending": false,
+          "provenance": "legacy_wording"
+        },
+        "result": {
+          "structured": "A pattern moved from pixel (13, 33) to pixel (13, 29). The return supported the prediction after Up.",
+          "legacy": "The piece reached row 29, column 13. The displayed motif stayed the same. The gauge showed 3 moves available after the command.",
+          "category": "prewritten",
+          "displayText": "The piece reached row 29, column 13. The displayed motif stayed the same. The gauge showed 3 moves available after the command.",
+          "structuredQualificationPending": true,
+          "provenance": "legacy_wording"
+        }
+      },
+      "sourceFacts": {
+        "kind": "fog",
+        "purpose": "rotation",
+        "contact": false,
+        "known": {
+          "shape": false,
+          "color": false,
+          "rotation": false
+        },
+        "current": {
+          "ink": 12,
+          "mask": "100010111",
+          "turn": 2
+        },
+        "target": {
+          "at": [
+            48,
+            12
+          ],
+          "box": [
+            48,
+            12,
+            51,
+            15
+          ],
+          "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:279:frame:fdf1e36900ea8e05",
+          "glyph": {
+            "ink": 12,
+            "mask": "100010111",
+            "turn": 1
+          },
+          "rim": 5
+        },
+        "step": {
+          "action": "ACTION1",
+          "entry": [
+            12,
+            28
+          ],
+          "to": [
+            12,
+            28
+          ],
+          "target": [
+            24,
+            20
+          ],
+          "need": "rotation",
+          "effect": null,
+          "units": 19,
+          "distance": 6,
+          "refills": [
+            [
+              12,
+              20
+            ]
+          ]
+        },
+        "reserve": 4,
+        "distance": 6,
+        "index": 0,
+        "rotationContacts": 3,
+        "model": {
+          "at": [
+            12,
+            32
+          ],
+          "glyph": {
+            "ink": 12,
+            "mask": "100010111",
+            "turn": 2
+          },
+          "units": 4,
+          "reservePixels": 4,
+          "spent": [
+            "56,36"
+          ],
+          "target": {
+            "at": [
+              48,
+              12
+            ],
+            "box": [
+              48,
+              12,
+              51,
+              15
+            ],
+            "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:279:frame:fdf1e36900ea8e05",
+            "glyph": {
+              "ink": 12,
+              "mask": "100010111",
+              "turn": 1
+            },
+            "rim": 5
+          }
+        },
+        "display": {
+          "box": [
+            1,
+            54,
+            9,
+            62
+          ],
+          "scale": 3
+        },
+        "measuredReserveRule": {
+          "active": 15,
+          "cost": 1,
+          "depleted": 3,
+          "left": 2,
+          "right": 45,
+          "row": 2,
+          "samples": 4
+        }
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:315:frame:fdd16e51e95f97e3",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:308:frame:c45d31c8af741c63",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:309:frame:32d2128e2fdc0ee6",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:310:frame:34727392a00fd956",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:311:frame:5f4a1f6ca3e56f59",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:312:frame:6cf47afa20a6727f",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:313:frame:54c4f4bcce8f5978",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:314:frame:9160b95d3532923a"
+      ],
+      "capturedAt": {
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:315:frame:fdd16e51e95f97e3",
+        "sequence": 314,
+        "level": 8,
+        "stepIndex": 0
+      },
+      "sourceLocations": {
+        "detail": {
+          "artifact": "choice-rationale-lot-22-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "f9e1d32edd164a0e6e314f33e9761c2d41e67677b185a5087a1cb3d843fee12b",
+          "member": "candidate.jsonl.audit.jsonl",
+          "offset": 86056156,
+          "bytes": 323163,
+          "sha256": "daa726abdef5c1a7a276dd15a8be4c4a3f06d997bf822bb55817265e8a70eb7d"
+        },
+        "executed": {
+          "artifact": "choice-rationale-lot-22-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "f9e1d32edd164a0e6e314f33e9761c2d41e67677b185a5087a1cb3d843fee12b",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 82449235,
+          "bytes": 215680,
+          "sha256": "e6a4fae50db5d4cd6c9915fdb710b6a5865b37b03382962d67edf7b738167c60"
+        },
+        "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:315:frame:fdd16e51e95f97e3",
+        "sourceChoiceSha256": "5ad30946adaa60bd351ac380ac719d7155697fa4b79c535f9764ccfe3795df3b",
+        "knownCitedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:315:frame:fdd16e51e95f97e3",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:308:frame:c45d31c8af741c63",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:309:frame:32d2128e2fdc0ee6",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:310:frame:34727392a00fd956",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:311:frame:5f4a1f6ca3e56f59",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:312:frame:6cf47afa20a6727f",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:313:frame:54c4f4bcce8f5978",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:314:frame:9160b95d3532923a"
+        ],
+        "citedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:315:frame:fdd16e51e95f97e3",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:308:frame:c45d31c8af741c63",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:309:frame:32d2128e2fdc0ee6",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:310:frame:34727392a00fd956",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:311:frame:5f4a1f6ca3e56f59",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:312:frame:6cf47afa20a6727f",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:313:frame:54c4f4bcce8f5978",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:314:frame:9160b95d3532923a"
+        ],
+        "beforeSha256": "dcee5630f9d642e58614ef491b6a9ab27bc7a795f44bf6334da62291ab9470b8",
+        "publicCommandSha256": "037c9214eef74cc3887f3a4f085b4e17d76280dafd273b0ee160c09c4ba1cfd4",
+        "acquired": {
+          "artifact": "choice-rationale-lot-22-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "f9e1d32edd164a0e6e314f33e9761c2d41e67677b185a5087a1cb3d843fee12b",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 82664915,
+          "bytes": 100018,
+          "sha256": "c77e56fabbc44ff25d95f444140609875c00bb127e80b48132c02f0c7e1790dc"
+        }
+      },
+      "verdict": {
+        "Why": "retain_orange",
+        "Check": "retain_orange_missing",
+        "Observed": "retain_orange"
+      },
+      "note": "No new native run or editorial admission; same F action already within the 59-action review."
+    },
+    {
+      "sequence": 316,
+      "level": 8,
+      "command": {
+        "id": 1
+      },
+      "criterion": "frames.test_rotation_change",
+      "legacyAndComposed": {
+        "reason": {
+          "structured": "The current orientation does not match the orientation of the exit so check whether the selected contact may change the orientation to preserve the shape and the modeled alignment requires 3 contacts and 5 required moves exceed 3 available moves so the complete route requires the refill.",
+          "legacy": "The exit needs a different orientation. If the station repeats the observed turn, 3 contacts would align the motif. The route to row 21, column 25 takes 5 moves. The gauge shows 3 moves available. The route includes the refill at row 21, column 13. The plan projects 19 moves left on arrival.",
+          "category": "prewritten",
+          "displayText": "The exit needs a different orientation. If the station repeats the observed turn, 3 contacts would align the motif. The route to row 21, column 25 takes 5 moves. The gauge shows 3 moves available. The route includes the refill at row 21, column 13. The plan projects 19 moves left on arrival.",
+          "structuredQualificationPending": true,
+          "provenance": "legacy_wording"
+        },
+        "expectation": {
+          "structured": null,
+          "legacy": "Check the piece at row 25, column 13. Check the map and the movement reserve after the step.",
+          "category": "prewritten",
+          "displayText": "Check the piece at row 25, column 13. Check the map and the movement reserve after the step.",
+          "structuredQualificationPending": false,
+          "provenance": "legacy_wording"
+        },
+        "result": {
+          "structured": "A pattern moved from pixel (13, 29) to pixel (13, 25). The return supported the prediction after Up.",
+          "legacy": "The piece reached row 25, column 13. The displayed motif stayed the same. The gauge showed 2 moves available after the command.",
+          "category": "prewritten",
+          "displayText": "The piece reached row 25, column 13. The displayed motif stayed the same. The gauge showed 2 moves available after the command.",
+          "structuredQualificationPending": true,
+          "provenance": "legacy_wording"
+        }
+      },
+      "sourceFacts": {
+        "kind": "fog",
+        "purpose": "rotation",
+        "contact": false,
+        "known": {
+          "shape": false,
+          "color": false,
+          "rotation": false
+        },
+        "current": {
+          "ink": 12,
+          "mask": "100010111",
+          "turn": 2
+        },
+        "target": {
+          "at": [
+            48,
+            12
+          ],
+          "box": [
+            48,
+            12,
+            51,
+            15
+          ],
+          "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:279:frame:fdf1e36900ea8e05",
+          "glyph": {
+            "ink": 12,
+            "mask": "100010111",
+            "turn": 1
+          },
+          "rim": 5
+        },
+        "step": {
+          "action": "ACTION1",
+          "entry": [
+            12,
+            24
+          ],
+          "to": [
+            12,
+            24
+          ],
+          "target": [
+            24,
+            20
+          ],
+          "need": "rotation",
+          "effect": null,
+          "units": 19,
+          "distance": 5,
+          "refills": [
+            [
+              12,
+              20
+            ]
+          ]
+        },
+        "reserve": 3,
+        "distance": 5,
+        "index": 0,
+        "rotationContacts": 3,
+        "model": {
+          "at": [
+            12,
+            28
+          ],
+          "glyph": {
+            "ink": 12,
+            "mask": "100010111",
+            "turn": 2
+          },
+          "units": 3,
+          "reservePixels": 3,
+          "spent": [
+            "56,36"
+          ],
+          "target": {
+            "at": [
+              48,
+              12
+            ],
+            "box": [
+              48,
+              12,
+              51,
+              15
+            ],
+            "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:279:frame:fdf1e36900ea8e05",
+            "glyph": {
+              "ink": 12,
+              "mask": "100010111",
+              "turn": 1
+            },
+            "rim": 5
+          }
+        },
+        "display": {
+          "box": [
+            1,
+            54,
+            9,
+            62
+          ],
+          "scale": 3
+        },
+        "measuredReserveRule": {
+          "active": 15,
+          "cost": 1,
+          "depleted": 3,
+          "left": 2,
+          "right": 45,
+          "row": 2,
+          "samples": 4
+        }
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:316:frame:a404c0c2c2450c19",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:309:frame:32d2128e2fdc0ee6",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:310:frame:34727392a00fd956",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:311:frame:5f4a1f6ca3e56f59",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:312:frame:6cf47afa20a6727f",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:313:frame:54c4f4bcce8f5978",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:314:frame:9160b95d3532923a",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:315:frame:fdd16e51e95f97e3"
+      ],
+      "capturedAt": {
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:316:frame:a404c0c2c2450c19",
+        "sequence": 315,
+        "level": 8,
+        "stepIndex": 0
+      },
+      "sourceLocations": {
+        "detail": {
+          "artifact": "choice-rationale-lot-22-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "f9e1d32edd164a0e6e314f33e9761c2d41e67677b185a5087a1cb3d843fee12b",
+          "member": "candidate.jsonl.audit.jsonl",
+          "offset": 86379319,
+          "bytes": 322978,
+          "sha256": "4b6d9011796362215e2667ddb90101186d155a23494e98940f0f12401109779d"
+        },
+        "executed": {
+          "artifact": "choice-rationale-lot-22-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "f9e1d32edd164a0e6e314f33e9761c2d41e67677b185a5087a1cb3d843fee12b",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 82764933,
+          "bytes": 215721,
+          "sha256": "2dd3a24341a70c60b08da2977b0811e6781dd6663fc6fcb5c8b2f1254dfe9624"
+        },
+        "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:316:frame:a404c0c2c2450c19",
+        "sourceChoiceSha256": "47d6872772bf714c2d0338c46b29fbc1253a71ebeb96d6390c16604f215e40f3",
+        "knownCitedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:316:frame:a404c0c2c2450c19",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:309:frame:32d2128e2fdc0ee6",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:310:frame:34727392a00fd956",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:311:frame:5f4a1f6ca3e56f59",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:312:frame:6cf47afa20a6727f",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:313:frame:54c4f4bcce8f5978",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:314:frame:9160b95d3532923a",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:315:frame:fdd16e51e95f97e3"
+        ],
+        "citedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:316:frame:a404c0c2c2450c19",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:309:frame:32d2128e2fdc0ee6",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:310:frame:34727392a00fd956",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:311:frame:5f4a1f6ca3e56f59",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:312:frame:6cf47afa20a6727f",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:313:frame:54c4f4bcce8f5978",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:314:frame:9160b95d3532923a",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:315:frame:fdd16e51e95f97e3"
+        ],
+        "beforeSha256": "47e6284fc3a8f9d2b7f9e76330ab73c5a860050a7a8669ec0e9d33bdfc1d349e",
+        "publicCommandSha256": "037c9214eef74cc3887f3a4f085b4e17d76280dafd273b0ee160c09c4ba1cfd4",
+        "acquired": {
+          "artifact": "choice-rationale-lot-22-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "f9e1d32edd164a0e6e314f33e9761c2d41e67677b185a5087a1cb3d843fee12b",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 82980654,
+          "bytes": 99870,
+          "sha256": "4e15e9345dfe6432724c016871cd5d8ee94ed2a6f10822116e71c0bdc059e485"
+        }
+      },
+      "verdict": {
+        "Why": "retain_orange",
+        "Check": "retain_orange_missing",
+        "Observed": "retain_orange"
+      },
+      "note": "No new native run or editorial admission; same F action already within the 59-action review."
+    },
+    {
+      "sequence": 317,
+      "level": 8,
+      "command": {
+        "id": 1
+      },
+      "criterion": "frames.test_rotation_change",
+      "legacyAndComposed": {
+        "reason": {
+          "structured": "The current orientation does not match the orientation of the exit so check whether the selected contact may change the orientation to preserve the shape and the modeled alignment requires 3 contacts and 4 required moves exceed 2 available moves so the complete route requires the refill.",
+          "legacy": "The exit needs a different orientation. If the station repeats the observed turn, 3 contacts would align the motif. The route to row 21, column 25 takes 4 moves. The gauge shows 2 moves available. The route includes the refill at row 21, column 13. The plan projects 19 moves left on arrival.",
+          "category": "prewritten",
+          "displayText": "The exit needs a different orientation. If the station repeats the observed turn, 3 contacts would align the motif. The route to row 21, column 25 takes 4 moves. The gauge shows 2 moves available. The route includes the refill at row 21, column 13. The plan projects 19 moves left on arrival.",
+          "structuredQualificationPending": true,
+          "provenance": "legacy_wording"
+        },
+        "expectation": {
+          "structured": null,
+          "legacy": "Check the piece at row 21, column 13. Look for the reserve to increase and the refill to disappear.",
+          "category": "prewritten",
+          "displayText": "Check the piece at row 21, column 13. Look for the reserve to increase and the refill to disappear.",
+          "structuredQualificationPending": false,
+          "provenance": "legacy_wording"
+        },
+        "result": {
+          "structured": "A pattern moved from pixel (13, 25) to pixel (13, 21). The return supported the prediction after Up.",
+          "legacy": "The piece reached row 21, column 13. The gauge rose from 2 moves to 22 moves at the refill. The gauge showed 22 moves available after the command.",
+          "category": "prewritten",
+          "displayText": "The piece reached row 21, column 13. The gauge rose from 2 moves to 22 moves at the refill. The gauge showed 22 moves available after the command.",
+          "structuredQualificationPending": true,
+          "provenance": "legacy_wording"
+        }
+      },
+      "sourceFacts": {
+        "kind": "fog",
+        "purpose": "rotation",
+        "contact": true,
+        "known": {
+          "shape": false,
+          "color": false,
+          "rotation": false
+        },
+        "current": {
+          "ink": 12,
+          "mask": "100010111",
+          "turn": 2
+        },
+        "target": {
+          "at": [
+            48,
+            12
+          ],
+          "box": [
+            48,
+            12,
+            51,
+            15
+          ],
+          "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:279:frame:fdf1e36900ea8e05",
+          "glyph": {
+            "ink": 12,
+            "mask": "100010111",
+            "turn": 1
+          },
+          "rim": 5
+        },
+        "step": {
+          "action": "ACTION1",
+          "entry": [
+            12,
+            20
+          ],
+          "to": [
+            12,
+            20
+          ],
+          "target": [
+            24,
+            20
+          ],
+          "need": "rotation",
+          "effect": "charge",
+          "units": 19,
+          "distance": 4,
+          "refills": [
+            [
+              12,
+              20
+            ]
+          ]
+        },
+        "reserve": 2,
+        "distance": 4,
+        "index": 0,
+        "rotationContacts": 3,
+        "model": {
+          "at": [
+            12,
+            24
+          ],
+          "glyph": {
+            "ink": 12,
+            "mask": "100010111",
+            "turn": 2
+          },
+          "units": 2,
+          "reservePixels": 2,
+          "spent": [
+            "56,36"
+          ],
+          "target": {
+            "at": [
+              48,
+              12
+            ],
+            "box": [
+              48,
+              12,
+              51,
+              15
+            ],
+            "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:279:frame:fdf1e36900ea8e05",
+            "glyph": {
+              "ink": 12,
+              "mask": "100010111",
+              "turn": 1
+            },
+            "rim": 5
+          }
+        },
+        "display": {
+          "box": [
+            1,
+            54,
+            9,
+            62
+          ],
+          "scale": 3
+        },
+        "measuredReserveRule": {
+          "active": 15,
+          "cost": 1,
+          "depleted": 3,
+          "left": 2,
+          "right": 45,
+          "row": 2,
+          "samples": 4
+        }
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:317:frame:8f0133fc175b2ec3",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:310:frame:34727392a00fd956",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:311:frame:5f4a1f6ca3e56f59",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:312:frame:6cf47afa20a6727f",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:313:frame:54c4f4bcce8f5978",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:314:frame:9160b95d3532923a",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:315:frame:fdd16e51e95f97e3",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:316:frame:a404c0c2c2450c19"
+      ],
+      "capturedAt": {
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:317:frame:8f0133fc175b2ec3",
+        "sequence": 316,
+        "level": 8,
+        "stepIndex": 0
+      },
+      "sourceLocations": {
+        "detail": {
+          "artifact": "choice-rationale-lot-22-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "f9e1d32edd164a0e6e314f33e9761c2d41e67677b185a5087a1cb3d843fee12b",
+          "member": "candidate.jsonl.audit.jsonl",
+          "offset": 86702297,
+          "bytes": 323155,
+          "sha256": "66665d5eb39bf17543f0bde9eb2314fa5cd6e13b2cb813a57d73cad309769a3b"
+        },
+        "executed": {
+          "artifact": "choice-rationale-lot-22-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "f9e1d32edd164a0e6e314f33e9761c2d41e67677b185a5087a1cb3d843fee12b",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 83080524,
+          "bytes": 215974,
+          "sha256": "29af3d96e8ccebcce6d7c8308b47c8fbf7fa3b2f4b7c18598212ebd4d8674db1"
+        },
+        "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:317:frame:8f0133fc175b2ec3",
+        "sourceChoiceSha256": "dfe429211297f48773dc6434d074313a00aca89036371162a38ae499dd1712b5",
+        "knownCitedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:317:frame:8f0133fc175b2ec3",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:310:frame:34727392a00fd956",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:311:frame:5f4a1f6ca3e56f59",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:312:frame:6cf47afa20a6727f",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:313:frame:54c4f4bcce8f5978",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:314:frame:9160b95d3532923a",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:315:frame:fdd16e51e95f97e3",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:316:frame:a404c0c2c2450c19"
+        ],
+        "citedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:317:frame:8f0133fc175b2ec3",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:310:frame:34727392a00fd956",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:311:frame:5f4a1f6ca3e56f59",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:312:frame:6cf47afa20a6727f",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:313:frame:54c4f4bcce8f5978",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:314:frame:9160b95d3532923a",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:315:frame:fdd16e51e95f97e3",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:316:frame:a404c0c2c2450c19"
+        ],
+        "beforeSha256": "6a619089a21d68248eb2247c599c686f598b0fd33e74ab785054f267587b7ee5",
+        "publicCommandSha256": "037c9214eef74cc3887f3a4f085b4e17d76280dafd273b0ee160c09c4ba1cfd4",
+        "acquired": {
+          "artifact": "choice-rationale-lot-22-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "f9e1d32edd164a0e6e314f33e9761c2d41e67677b185a5087a1cb3d843fee12b",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 83296498,
+          "bytes": 99799,
+          "sha256": "271638d9af83f6e0b1d58292e23d0dd4b5ca0332b78cea7ca4cc5f69504a6985"
+        }
+      },
+      "verdict": {
+        "Why": "retain_orange",
+        "Check": "retain_orange_missing",
+        "Observed": "retain_orange"
+      },
+      "note": "No new native run or editorial admission; same F action already within the 59-action review."
+    },
+    {
+      "sequence": 320,
+      "level": 8,
+      "command": {
+        "id": 4
+      },
+      "criterion": "frames.test_rotation_change",
+      "legacyAndComposed": {
+        "reason": {
+          "structured": "The current orientation does not match the orientation of the exit so check whether the selected contact may change the orientation to preserve the shape and the modeled alignment requires 3 contacts and 1 required move is at most 20 available moves.",
+          "legacy": "The exit needs a different orientation. If the station repeats the observed turn, 3 contacts would align the motif. The route to row 21, column 25 takes 1 move. The gauge shows 20 moves available. The plan projects 19 moves left on arrival.",
+          "category": "prewritten",
+          "displayText": "The exit needs a different orientation. If the station repeats the observed turn, 3 contacts would align the motif. The route to row 21, column 25 takes 1 move. The gauge shows 20 moves available. The plan projects 19 moves left on arrival.",
+          "structuredQualificationPending": true,
+          "provenance": "legacy_wording"
+        },
+        "expectation": {
+          "structured": null,
+          "legacy": "Check the piece at row 21, column 25. Check how the displayed motif turns and whether its color and shape stay the same.",
+          "category": "prewritten",
+          "displayText": "Check the piece at row 21, column 25. Check how the displayed motif turns and whether its color and shape stay the same.",
+          "structuredQualificationPending": false,
+          "provenance": "legacy_wording"
+        },
+        "result": {
+          "structured": "A pattern moved from pixel (21, 21) to pixel (25, 21). The return supported the prediction after Right.",
+          "legacy": "The piece reached row 21, column 25. The display made the same turn measured earlier. The gauge showed 19 moves available after the command.",
+          "category": "prewritten",
+          "displayText": "The piece reached row 21, column 25. The display made the same turn measured earlier. The gauge showed 19 moves available after the command.",
+          "structuredQualificationPending": true,
+          "provenance": "legacy_wording"
+        }
+      },
+      "sourceFacts": {
+        "kind": "fog",
+        "purpose": "rotation",
+        "contact": true,
+        "known": {
+          "shape": false,
+          "color": false,
+          "rotation": false
+        },
+        "current": {
+          "ink": 12,
+          "mask": "100010111",
+          "turn": 2
+        },
+        "target": {
+          "at": [
+            48,
+            12
+          ],
+          "box": [
+            48,
+            12,
+            51,
+            15
+          ],
+          "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:279:frame:fdf1e36900ea8e05",
+          "glyph": {
+            "ink": 12,
+            "mask": "100010111",
+            "turn": 1
+          },
+          "rim": 5
+        },
+        "step": {
+          "action": "ACTION4",
+          "entry": [
+            24,
+            20
+          ],
+          "to": [
+            24,
+            20
+          ],
+          "target": [
+            24,
+            20
+          ],
+          "need": "rotation",
+          "effect": "rotation",
+          "units": 19,
+          "distance": 1
+        },
+        "reserve": 20,
+        "distance": 1,
+        "index": 0,
+        "rotationContacts": 3,
+        "model": {
+          "at": [
+            20,
+            20
+          ],
+          "glyph": {
+            "ink": 12,
+            "mask": "100010111",
+            "turn": 2
+          },
+          "units": 20,
+          "reservePixels": 20,
+          "spent": [
+            "56,36",
+            "12,20"
+          ],
+          "target": {
+            "at": [
+              48,
+              12
+            ],
+            "box": [
+              48,
+              12,
+              51,
+              15
+            ],
+            "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:279:frame:fdf1e36900ea8e05",
+            "glyph": {
+              "ink": 12,
+              "mask": "100010111",
+              "turn": 1
+            },
+            "rim": 5
+          }
+        },
+        "display": {
+          "box": [
+            1,
+            54,
+            9,
+            62
+          ],
+          "scale": 3
+        },
+        "measuredReserveRule": {
+          "active": 15,
+          "cost": 1,
+          "depleted": 3,
+          "left": 2,
+          "right": 45,
+          "row": 2,
+          "samples": 4
+        }
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:320:frame:a2e64c85701a4079",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:313:frame:54c4f4bcce8f5978",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:314:frame:9160b95d3532923a",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:315:frame:fdd16e51e95f97e3",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:316:frame:a404c0c2c2450c19",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:317:frame:8f0133fc175b2ec3",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:318:frame:d67e03000f8ef6c3",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:319:frame:ecba737067086f27",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:279:frame:fdf1e36900ea8e05"
+      ],
+      "capturedAt": {
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:320:frame:a2e64c85701a4079",
+        "sequence": 319,
+        "level": 8,
+        "stepIndex": 0
+      },
+      "sourceLocations": {
+        "detail": {
+          "artifact": "choice-rationale-lot-22-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "f9e1d32edd164a0e6e314f33e9761c2d41e67677b185a5087a1cb3d843fee12b",
+          "member": "candidate.jsonl.audit.jsonl",
+          "offset": 87670440,
+          "bytes": 325011,
+          "sha256": "db2f0c7cbcd815805aaa986d07046be36b8ed4cb3fbc212208ff1e6db50d54f3"
+        },
+        "executed": {
+          "artifact": "choice-rationale-lot-22-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "f9e1d32edd164a0e6e314f33e9761c2d41e67677b185a5087a1cb3d843fee12b",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 84027557,
+          "bytes": 217771,
+          "sha256": "6b86b9fbc2613fcece3ffed3d1df6d5ecef6313f2206e0ad91af2b15d9a25053"
+        },
+        "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:320:frame:a2e64c85701a4079",
+        "sourceChoiceSha256": "834ad76b0119e49d723a704923d62d72fa88c464f794c73001108c8f5dd71df1",
+        "knownCitedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:320:frame:a2e64c85701a4079",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:313:frame:54c4f4bcce8f5978",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:314:frame:9160b95d3532923a",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:315:frame:fdd16e51e95f97e3",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:316:frame:a404c0c2c2450c19",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:317:frame:8f0133fc175b2ec3",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:318:frame:d67e03000f8ef6c3",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:319:frame:ecba737067086f27",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:279:frame:fdf1e36900ea8e05"
+        ],
+        "citedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:320:frame:a2e64c85701a4079",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:313:frame:54c4f4bcce8f5978",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:314:frame:9160b95d3532923a",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:315:frame:fdd16e51e95f97e3",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:316:frame:a404c0c2c2450c19",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:317:frame:8f0133fc175b2ec3",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:318:frame:d67e03000f8ef6c3",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:319:frame:ecba737067086f27",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:279:frame:fdf1e36900ea8e05"
+        ],
+        "beforeSha256": "2a7ac678e6081e2e93db16272cb6bc6a3a97a6bf60e02986ce7c1f84e0fc42c4",
+        "publicCommandSha256": "fe94ccbd074bb18b213f513152e3e3d0503e3746292df1d92bdd30aa4aaaee76",
+        "acquired": {
+          "artifact": "choice-rationale-lot-22-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "f9e1d32edd164a0e6e314f33e9761c2d41e67677b185a5087a1cb3d843fee12b",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 84245328,
+          "bytes": 100284,
+          "sha256": "fd52c3888bd0432cf7ba32692cbf0783d25a7fb19a81cca23ad7a05660bacbeb"
+        }
+      },
+      "verdict": {
+        "Why": "retain_orange",
+        "Check": "retain_orange_missing",
+        "Observed": "retain_orange"
+      },
+      "note": "No new native run or editorial admission; same F action already within the 59-action review."
+    },
+    {
+      "sequence": 322,
+      "level": 8,
+      "command": {
+        "id": 1
+      },
+      "criterion": "frames.test_rotation_change",
+      "legacyAndComposed": {
+        "reason": {
+          "structured": "The current orientation does not match the orientation of the exit so check whether the selected contact may change the orientation to preserve the shape and the modeled alignment requires 2 contacts and 1 required move is at most 18 available moves.",
+          "legacy": "The exit needs a different orientation. If the station repeats the observed turn, 2 contacts would align the motif. The route to row 21, column 25 takes 1 move. The gauge shows 18 moves available. The plan projects 17 moves left on arrival.",
+          "category": "prewritten",
+          "displayText": "The exit needs a different orientation. If the station repeats the observed turn, 2 contacts would align the motif. The route to row 21, column 25 takes 1 move. The gauge shows 18 moves available. The plan projects 17 moves left on arrival.",
+          "structuredQualificationPending": true,
+          "provenance": "legacy_wording"
+        },
+        "expectation": {
+          "structured": null,
+          "legacy": "Check the piece at row 21, column 25. Check how the displayed motif turns and whether its color and shape stay the same.",
+          "category": "prewritten",
+          "displayText": "Check the piece at row 21, column 25. Check how the displayed motif turns and whether its color and shape stay the same.",
+          "structuredQualificationPending": false,
+          "provenance": "legacy_wording"
+        },
+        "result": {
+          "structured": "A pattern moved from pixel (25, 25) to pixel (25, 21). The return supported the prediction after Up.",
+          "legacy": "The piece reached row 21, column 25. The display made the same turn measured earlier. The gauge showed 17 moves available after the command.",
+          "category": "prewritten",
+          "displayText": "The piece reached row 21, column 25. The display made the same turn measured earlier. The gauge showed 17 moves available after the command.",
+          "structuredQualificationPending": true,
+          "provenance": "legacy_wording"
+        }
+      },
+      "sourceFacts": {
+        "kind": "fog",
+        "purpose": "rotation",
+        "contact": true,
+        "known": {
+          "shape": false,
+          "color": false,
+          "rotation": false
+        },
+        "current": {
+          "ink": 12,
+          "mask": "100010111",
+          "turn": 3
+        },
+        "target": {
+          "at": [
+            48,
+            12
+          ],
+          "box": [
+            48,
+            12,
+            51,
+            15
+          ],
+          "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:279:frame:fdf1e36900ea8e05",
+          "glyph": {
+            "ink": 12,
+            "mask": "100010111",
+            "turn": 1
+          },
+          "rim": 5
+        },
+        "step": {
+          "action": "ACTION1",
+          "entry": [
+            24,
+            20
+          ],
+          "to": [
+            24,
+            20
+          ],
+          "target": [
+            24,
+            20
+          ],
+          "need": "rotation",
+          "effect": "rotation",
+          "units": 17,
+          "distance": 1
+        },
+        "reserve": 18,
+        "distance": 1,
+        "index": 0,
+        "rotationContacts": 2,
+        "model": {
+          "at": [
+            24,
+            24
+          ],
+          "glyph": {
+            "ink": 12,
+            "mask": "100010111",
+            "turn": 3
+          },
+          "units": 18,
+          "reservePixels": 18,
+          "spent": [
+            "56,36",
+            "12,20"
+          ],
+          "target": {
+            "at": [
+              48,
+              12
+            ],
+            "box": [
+              48,
+              12,
+              51,
+              15
+            ],
+            "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:279:frame:fdf1e36900ea8e05",
+            "glyph": {
+              "ink": 12,
+              "mask": "100010111",
+              "turn": 1
+            },
+            "rim": 5
+          }
+        },
+        "display": {
+          "box": [
+            1,
+            54,
+            9,
+            62
+          ],
+          "scale": 3
+        },
+        "measuredReserveRule": {
+          "active": 15,
+          "cost": 1,
+          "depleted": 3,
+          "left": 2,
+          "right": 45,
+          "row": 2,
+          "samples": 4
+        }
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:322:frame:93d93748a9a96773",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:315:frame:fdd16e51e95f97e3",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:316:frame:a404c0c2c2450c19",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:317:frame:8f0133fc175b2ec3",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:318:frame:d67e03000f8ef6c3",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:319:frame:ecba737067086f27",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:320:frame:a2e64c85701a4079",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:321:frame:2e155510d64f9f00",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:279:frame:fdf1e36900ea8e05"
+      ],
+      "capturedAt": {
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:322:frame:93d93748a9a96773",
+        "sequence": 321,
+        "level": 8,
+        "stepIndex": 0
+      },
+      "sourceLocations": {
+        "detail": {
+          "artifact": "choice-rationale-lot-22-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "f9e1d32edd164a0e6e314f33e9761c2d41e67677b185a5087a1cb3d843fee12b",
+          "member": "candidate.jsonl.audit.jsonl",
+          "offset": 88318428,
+          "bytes": 325236,
+          "sha256": "68adc1bdeea13953488ae1115e669e8fdc526a648122b987ba6d820b14496ccd"
+        },
+        "executed": {
+          "artifact": "choice-rationale-lot-22-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "f9e1d32edd164a0e6e314f33e9761c2d41e67677b185a5087a1cb3d843fee12b",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 84661952,
+          "bytes": 218215,
+          "sha256": "c60063886bc6d9f0d3bd73b501c7edf83fcab4e6dd5dbae62d5c5e1cd21fd7b5"
+        },
+        "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:322:frame:93d93748a9a96773",
+        "sourceChoiceSha256": "4ddb4c10aab500d0aced9ddf0414dc564870d7f7a8c209345fa3beb5f77fc3a8",
+        "knownCitedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:322:frame:93d93748a9a96773",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:315:frame:fdd16e51e95f97e3",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:316:frame:a404c0c2c2450c19",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:317:frame:8f0133fc175b2ec3",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:318:frame:d67e03000f8ef6c3",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:319:frame:ecba737067086f27",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:320:frame:a2e64c85701a4079",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:321:frame:2e155510d64f9f00",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:279:frame:fdf1e36900ea8e05"
+        ],
+        "citedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:322:frame:93d93748a9a96773",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:315:frame:fdd16e51e95f97e3",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:316:frame:a404c0c2c2450c19",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:317:frame:8f0133fc175b2ec3",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:318:frame:d67e03000f8ef6c3",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:319:frame:ecba737067086f27",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:320:frame:a2e64c85701a4079",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:321:frame:2e155510d64f9f00",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:279:frame:fdf1e36900ea8e05"
+        ],
+        "beforeSha256": "a7ec09171e7da7487db34061b11621096c709025bdea9878de8d6a19f7ad8a2b",
+        "publicCommandSha256": "037c9214eef74cc3887f3a4f085b4e17d76280dafd273b0ee160c09c4ba1cfd4",
+        "acquired": {
+          "artifact": "choice-rationale-lot-22-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "f9e1d32edd164a0e6e314f33e9761c2d41e67677b185a5087a1cb3d843fee12b",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 84880167,
+          "bytes": 100306,
+          "sha256": "7e4bfc3cc11e197f23880c9ef3488be1b43ed65403c05559ade598ad56db7da9"
+        }
+      },
+      "verdict": {
+        "Why": "retain_orange",
+        "Check": "retain_orange_missing",
+        "Observed": "retain_orange"
+      },
+      "note": "No new native run or editorial admission; same F action already within the 59-action review."
+    },
+    {
+      "sequence": 324,
+      "level": 8,
+      "command": {
+        "id": 1
+      },
+      "criterion": "frames.test_rotation_change",
+      "legacyAndComposed": {
+        "reason": {
+          "structured": "The current orientation does not match the orientation of the exit so check whether the selected contact may change the orientation to preserve the shape and the modeled alignment requires 1 contact and 1 required move is at most 16 available moves.",
+          "legacy": "The exit needs a different orientation. If the station repeats the observed turn, one contact would align the motif. The route to row 21, column 25 takes 1 move. The gauge shows 16 moves available. The plan projects 15 moves left on arrival.",
+          "category": "prewritten",
+          "displayText": "The exit needs a different orientation. If the station repeats the observed turn, one contact would align the motif. The route to row 21, column 25 takes 1 move. The gauge shows 16 moves available. The plan projects 15 moves left on arrival.",
+          "structuredQualificationPending": true,
+          "provenance": "legacy_wording"
+        },
+        "expectation": {
+          "structured": null,
+          "legacy": "Check the piece at row 21, column 25. Check how the displayed motif turns and whether its color and shape stay the same.",
+          "category": "prewritten",
+          "displayText": "Check the piece at row 21, column 25. Check how the displayed motif turns and whether its color and shape stay the same.",
+          "structuredQualificationPending": false,
+          "provenance": "legacy_wording"
+        },
+        "result": {
+          "structured": "A pattern moved from pixel (25, 25) to pixel (25, 21). The return supported the prediction after Up.",
+          "legacy": "The piece reached row 21, column 25. The display made the same turn measured earlier. The resulting motif matches the remembered exit. The gauge showed 15 moves available after the command.",
+          "category": "prewritten",
+          "displayText": "The piece reached row 21, column 25. The display made the same turn measured earlier. The resulting motif matches the remembered exit. The gauge showed 15 moves available after the command.",
+          "structuredQualificationPending": true,
+          "provenance": "legacy_wording"
+        }
+      },
+      "sourceFacts": {
+        "kind": "fog",
+        "purpose": "rotation",
+        "contact": true,
+        "known": {
+          "shape": false,
+          "color": false,
+          "rotation": false
+        },
+        "current": {
+          "ink": 12,
+          "mask": "100010111",
+          "turn": 0
+        },
+        "target": {
+          "at": [
+            48,
+            12
+          ],
+          "box": [
+            48,
+            12,
+            51,
+            15
+          ],
+          "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:279:frame:fdf1e36900ea8e05",
+          "glyph": {
+            "ink": 12,
+            "mask": "100010111",
+            "turn": 1
+          },
+          "rim": 5
+        },
+        "step": {
+          "action": "ACTION1",
+          "entry": [
+            24,
+            20
+          ],
+          "to": [
+            24,
+            20
+          ],
+          "target": [
+            24,
+            20
+          ],
+          "need": "rotation",
+          "effect": "rotation",
+          "units": 15,
+          "distance": 1
+        },
+        "reserve": 16,
+        "distance": 1,
+        "index": 0,
+        "rotationContacts": 1,
+        "model": {
+          "at": [
+            24,
+            24
+          ],
+          "glyph": {
+            "ink": 12,
+            "mask": "100010111",
+            "turn": 0
+          },
+          "units": 16,
+          "reservePixels": 16,
+          "spent": [
+            "56,36",
+            "12,20"
+          ],
+          "target": {
+            "at": [
+              48,
+              12
+            ],
+            "box": [
+              48,
+              12,
+              51,
+              15
+            ],
+            "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:279:frame:fdf1e36900ea8e05",
+            "glyph": {
+              "ink": 12,
+              "mask": "100010111",
+              "turn": 1
+            },
+            "rim": 5
+          }
+        },
+        "display": {
+          "box": [
+            1,
+            54,
+            9,
+            62
+          ],
+          "scale": 3
+        },
+        "measuredReserveRule": {
+          "active": 15,
+          "cost": 1,
+          "depleted": 3,
+          "left": 2,
+          "right": 45,
+          "row": 2,
+          "samples": 4
+        }
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:324:frame:0ada58d1cd591a2c",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:317:frame:8f0133fc175b2ec3",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:318:frame:d67e03000f8ef6c3",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:319:frame:ecba737067086f27",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:320:frame:a2e64c85701a4079",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:321:frame:2e155510d64f9f00",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:322:frame:93d93748a9a96773",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:323:frame:9f18514fa59239ec",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:279:frame:fdf1e36900ea8e05"
+      ],
+      "capturedAt": {
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:324:frame:0ada58d1cd591a2c",
+        "sequence": 323,
+        "level": 8,
+        "stepIndex": 0
+      },
+      "sourceLocations": {
+        "detail": {
+          "artifact": "choice-rationale-lot-22-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "f9e1d32edd164a0e6e314f33e9761c2d41e67677b185a5087a1cb3d843fee12b",
+          "member": "candidate.jsonl.audit.jsonl",
+          "offset": 88967100,
+          "bytes": 325753,
+          "sha256": "8f26160474fea667ac1e5b19413ad351dda97044b224f46a32c7bd42cd474715"
+        },
+        "executed": {
+          "artifact": "choice-rationale-lot-22-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "f9e1d32edd164a0e6e314f33e9761c2d41e67677b185a5087a1cb3d843fee12b",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 85297400,
+          "bytes": 218677,
+          "sha256": "f2c6d5f4998c08ba3430c5e2cc3e450ae71e52e026a7f1ef7c9b0bb19f180a2c"
+        },
+        "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:324:frame:0ada58d1cd591a2c",
+        "sourceChoiceSha256": "eb9327eed954ac44b9ff0995cb4c604a8b601da1bdd51c91d950bef9de2804b9",
+        "knownCitedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:324:frame:0ada58d1cd591a2c",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:317:frame:8f0133fc175b2ec3",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:318:frame:d67e03000f8ef6c3",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:319:frame:ecba737067086f27",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:320:frame:a2e64c85701a4079",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:321:frame:2e155510d64f9f00",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:322:frame:93d93748a9a96773",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:323:frame:9f18514fa59239ec",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:279:frame:fdf1e36900ea8e05"
+        ],
+        "citedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:324:frame:0ada58d1cd591a2c",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:317:frame:8f0133fc175b2ec3",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:318:frame:d67e03000f8ef6c3",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:319:frame:ecba737067086f27",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:320:frame:a2e64c85701a4079",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:321:frame:2e155510d64f9f00",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:322:frame:93d93748a9a96773",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:323:frame:9f18514fa59239ec",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:279:frame:fdf1e36900ea8e05"
+        ],
+        "beforeSha256": "3b82cba6acbbff75087f873fbf55d852047c184c81298c84db9a315c7d8c92c5",
+        "publicCommandSha256": "037c9214eef74cc3887f3a4f085b4e17d76280dafd273b0ee160c09c4ba1cfd4",
+        "acquired": {
+          "artifact": "choice-rationale-lot-22-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "f9e1d32edd164a0e6e314f33e9761c2d41e67677b185a5087a1cb3d843fee12b",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 85516077,
+          "bytes": 100448,
+          "sha256": "57dcb0281db2ed46d1dc1197c717a44d3f66dba3682e2849e0cd81de87945dd9"
+        }
+      },
+      "verdict": {
+        "Why": "retain_orange",
+        "Check": "retain_orange_missing",
+        "Observed": "retain_orange"
+      },
+      "note": "No new native run or editorial admission; same F action already within the 59-action review."
+    },
+    {
+      "sequence": 325,
+      "level": 8,
+      "command": {
+        "id": 4
+      },
+      "criterion": "frames.preserve_matching_motif_until_arrival",
+      "legacyAndComposed": {
+        "reason": {
+          "structured": "The displayed motif matches the exit so the selected route preserves the motif until the arrival and 8 required moves are at most 15 available moves.",
+          "legacy": "The displayed motif matches the remembered exit. The route uses the cells learned earlier to return to it. The route to row 13, column 49 takes 8 moves. The gauge shows 15 moves available. The plan projects 7 moves left on arrival.",
+          "category": "prewritten",
+          "displayText": "The displayed motif matches the remembered exit. The route uses the cells learned earlier to return to it. The route to row 13, column 49 takes 8 moves. The gauge shows 15 moves available. The plan projects 7 moves left on arrival.",
+          "structuredQualificationPending": true,
+          "provenance": "legacy_wording"
+        },
+        "expectation": {
+          "structured": null,
+          "legacy": "Check the piece at row 21, column 29. Check the map and the movement reserve after the step.",
+          "category": "prewritten",
+          "displayText": "Check the piece at row 21, column 29. Check the map and the movement reserve after the step.",
+          "structuredQualificationPending": false,
+          "provenance": "legacy_wording"
+        },
+        "result": {
+          "structured": "A pattern moved from pixel (25, 21) to pixel (29, 21). The return supported the prediction after Right.",
+          "legacy": "The piece reached row 21, column 29. The displayed motif stayed the same. The gauge showed 14 moves available after the command.",
+          "category": "prewritten",
+          "displayText": "The piece reached row 21, column 29. The displayed motif stayed the same. The gauge showed 14 moves available after the command.",
+          "structuredQualificationPending": true,
+          "provenance": "legacy_wording"
+        }
+      },
+      "sourceFacts": {
+        "kind": "fog",
+        "purpose": "exit",
+        "contact": false,
+        "known": {
+          "shape": false,
+          "color": false,
+          "rotation": false
+        },
+        "current": {
+          "ink": 12,
+          "mask": "100010111",
+          "turn": 1
+        },
+        "target": {
+          "at": [
+            48,
+            12
+          ],
+          "box": [
+            48,
+            12,
+            51,
+            15
+          ],
+          "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:279:frame:fdf1e36900ea8e05",
+          "glyph": {
+            "ink": 12,
+            "mask": "100010111",
+            "turn": 1
+          },
+          "rim": 5
+        },
+        "step": {
+          "action": "ACTION4",
+          "entry": [
+            28,
+            20
+          ],
+          "to": [
+            28,
+            20
+          ],
+          "target": [
+            48,
+            12
+          ],
+          "need": "exit",
+          "effect": null,
+          "units": 7,
+          "distance": 8
+        },
+        "reserve": 15,
+        "distance": 8,
+        "index": 0,
+        "rotationContacts": null,
+        "model": {
+          "at": [
+            24,
+            20
+          ],
+          "glyph": {
+            "ink": 12,
+            "mask": "100010111",
+            "turn": 1
+          },
+          "units": 15,
+          "reservePixels": 15,
+          "spent": [
+            "56,36",
+            "12,20"
+          ],
+          "target": {
+            "at": [
+              48,
+              12
+            ],
+            "box": [
+              48,
+              12,
+              51,
+              15
+            ],
+            "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:279:frame:fdf1e36900ea8e05",
+            "glyph": {
+              "ink": 12,
+              "mask": "100010111",
+              "turn": 1
+            },
+            "rim": 5
+          }
+        },
+        "display": {
+          "box": [
+            1,
+            54,
+            9,
+            62
+          ],
+          "scale": 3
+        },
+        "measuredReserveRule": {
+          "active": 15,
+          "cost": 1,
+          "depleted": 3,
+          "left": 2,
+          "right": 45,
+          "row": 2,
+          "samples": 4
+        }
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:325:frame:cd78cb96541b3c3a",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:318:frame:d67e03000f8ef6c3",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:319:frame:ecba737067086f27",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:320:frame:a2e64c85701a4079",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:321:frame:2e155510d64f9f00",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:322:frame:93d93748a9a96773",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:323:frame:9f18514fa59239ec",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:324:frame:0ada58d1cd591a2c"
+      ],
+      "capturedAt": {
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:325:frame:cd78cb96541b3c3a",
+        "sequence": 324,
+        "level": 8,
+        "stepIndex": 0
+      },
+      "sourceLocations": {
+        "detail": {
+          "artifact": "choice-rationale-lot-22-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "f9e1d32edd164a0e6e314f33e9761c2d41e67677b185a5087a1cb3d843fee12b",
+          "member": "candidate.jsonl.audit.jsonl",
+          "offset": 89292853,
+          "bytes": 321944,
+          "sha256": "30c6a94295bcaf9df65ec8377706b1c5c169439098cbb394655c50272d955ff0"
+        },
+        "executed": {
+          "artifact": "choice-rationale-lot-22-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "f9e1d32edd164a0e6e314f33e9761c2d41e67677b185a5087a1cb3d843fee12b",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 85616525,
+          "bytes": 216310,
+          "sha256": "44cd973d40fff8d4a38ed19bc053005011d0fba94c8f99b64eaf45369d9858ff"
+        },
+        "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:325:frame:cd78cb96541b3c3a",
+        "sourceChoiceSha256": "7757665e3bf5d68394b747fbc648086de8037d2e34c295110fbe62ccc58527ff",
+        "knownCitedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:325:frame:cd78cb96541b3c3a",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:318:frame:d67e03000f8ef6c3",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:319:frame:ecba737067086f27",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:320:frame:a2e64c85701a4079",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:321:frame:2e155510d64f9f00",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:322:frame:93d93748a9a96773",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:323:frame:9f18514fa59239ec",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:324:frame:0ada58d1cd591a2c"
+        ],
+        "citedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:325:frame:cd78cb96541b3c3a",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:318:frame:d67e03000f8ef6c3",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:319:frame:ecba737067086f27",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:320:frame:a2e64c85701a4079",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:321:frame:2e155510d64f9f00",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:322:frame:93d93748a9a96773",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:323:frame:9f18514fa59239ec",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:324:frame:0ada58d1cd591a2c"
+        ],
+        "beforeSha256": "45042cffc1d56217ec055000a04cbf5e0525ef475502790c168f895f66398a5f",
+        "publicCommandSha256": "fe94ccbd074bb18b213f513152e3e3d0503e3746292df1d92bdd30aa4aaaee76",
+        "acquired": {
+          "artifact": "choice-rationale-lot-22-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "f9e1d32edd164a0e6e314f33e9761c2d41e67677b185a5087a1cb3d843fee12b",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 85832835,
+          "bytes": 100110,
+          "sha256": "75c89b4a7367cd5748d0e324c657587a46fee276775e77edf6ea22a5b9e9325a"
+        }
+      },
+      "verdict": {
+        "Why": "retain_orange",
+        "Check": "retain_orange_missing",
+        "Observed": "retain_orange"
+      },
+      "note": "No new native run or editorial admission; same F action already within the 59-action review."
+    },
+    {
+      "sequence": 332,
+      "level": 8,
+      "command": {
+        "id": 4
+      },
+      "criterion": "frames.preserve_matching_motif_until_arrival",
+      "legacyAndComposed": {
+        "reason": {
+          "structured": "The displayed motif matches the exit so the selected route preserves the motif until the arrival and 1 required move is at most 8 available moves.",
+          "legacy": "The displayed motif matches the remembered exit. The route uses the cells learned earlier to return to it. The route to row 13, column 49 takes 1 move. The gauge shows 8 moves available. The plan projects 7 moves left on arrival.",
+          "category": "prewritten",
+          "displayText": "The displayed motif matches the remembered exit. The route uses the cells learned earlier to return to it. The route to row 13, column 49 takes 1 move. The gauge shows 8 moves available. The plan projects 7 moves left on arrival.",
+          "structuredQualificationPending": true,
+          "provenance": "legacy_wording"
+        },
+        "expectation": {
+          "structured": null,
+          "legacy": "Check the piece at row 13, column 49. Check the map and the movement reserve after the step.",
+          "category": "prewritten",
+          "displayText": "Check the piece at row 13, column 49. Check the map and the movement reserve after the step.",
+          "structuredQualificationPending": false,
+          "provenance": "legacy_wording"
+        },
+        "result": {
+          "structured": "SIC completed level 8.",
+          "legacy": "The winning animation shows the piece at the exit found on the partial map, with the matching motif on the display. The game recorded another completed level.",
+          "category": "prewritten",
+          "displayText": "The winning animation shows the piece at the exit found on the partial map, with the matching motif on the display. The game recorded another completed level.",
+          "structuredQualificationPending": true,
+          "provenance": "legacy_wording"
+        }
+      },
+      "sourceFacts": {
+        "kind": "fog",
+        "purpose": "exit",
+        "contact": false,
+        "known": {
+          "shape": false,
+          "color": false,
+          "rotation": false
+        },
+        "current": {
+          "ink": 12,
+          "mask": "100010111",
+          "turn": 1
+        },
+        "target": {
+          "at": [
+            48,
+            12
+          ],
+          "box": [
+            48,
+            12,
+            51,
+            15
+          ],
+          "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:279:frame:fdf1e36900ea8e05",
+          "glyph": {
+            "ink": 12,
+            "mask": "100010111",
+            "turn": 1
+          },
+          "rim": 5
+        },
+        "step": {
+          "action": "ACTION4",
+          "entry": [
+            48,
+            12
+          ],
+          "to": [
+            48,
+            12
+          ],
+          "target": [
+            48,
+            12
+          ],
+          "need": "exit",
+          "effect": null,
+          "units": 7,
+          "distance": 1
+        },
+        "reserve": 8,
+        "distance": 1,
+        "index": 0,
+        "rotationContacts": null,
+        "model": {
+          "at": [
+            44,
+            12
+          ],
+          "glyph": {
+            "ink": 12,
+            "mask": "100010111",
+            "turn": 1
+          },
+          "units": 8,
+          "reservePixels": 8,
+          "spent": [
+            "56,36",
+            "12,20"
+          ],
+          "target": {
+            "at": [
+              48,
+              12
+            ],
+            "box": [
+              48,
+              12,
+              51,
+              15
+            ],
+            "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:279:frame:fdf1e36900ea8e05",
+            "glyph": {
+              "ink": 12,
+              "mask": "100010111",
+              "turn": 1
+            },
+            "rim": 5
+          }
+        },
+        "display": {
+          "box": [
+            1,
+            54,
+            9,
+            62
+          ],
+          "scale": 3
+        },
+        "measuredReserveRule": {
+          "active": 15,
+          "cost": 1,
+          "depleted": 3,
+          "left": 2,
+          "right": 45,
+          "row": 2,
+          "samples": 4
+        }
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:332:frame:3522728a6455803b",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:325:frame:cd78cb96541b3c3a",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:326:frame:2688ac93d5c84d84",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:327:frame:7fed40defcdcfa98",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:328:frame:6417a0c8421b3ba9",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:329:frame:981c8c4ad9b76da5",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:330:frame:33532bb92d2742d7",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:331:frame:06d2864af071b70d"
+      ],
+      "capturedAt": {
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:332:frame:3522728a6455803b",
+        "sequence": 331,
+        "level": 8,
+        "stepIndex": 0
+      },
+      "sourceLocations": {
+        "detail": {
+          "artifact": "choice-rationale-lot-22-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "f9e1d32edd164a0e6e314f33e9761c2d41e67677b185a5087a1cb3d843fee12b",
+          "member": "candidate.jsonl.audit.jsonl",
+          "offset": 91546610,
+          "bytes": 319375,
+          "sha256": "07300d5e4dffcb5706ab6ad4a85aedf01ac4f9022c5fdd3333e3b5eb73dc01c4"
+        },
+        "executed": {
+          "artifact": "choice-rationale-lot-22-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "f9e1d32edd164a0e6e314f33e9761c2d41e67677b185a5087a1cb3d843fee12b",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 87832160,
+          "bytes": 217175,
+          "sha256": "a1eb0ec0c0544bd89a0217f0cb72a0a3702c608b42888edff59e4a07f6aa73e0"
+        },
+        "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:332:frame:3522728a6455803b",
+        "sourceChoiceSha256": "cf5ff0f27579c3314c53de70c45b8a0360ce7ffb579f53c62d251ac66e5d03f1",
+        "knownCitedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:332:frame:3522728a6455803b",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:325:frame:cd78cb96541b3c3a",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:326:frame:2688ac93d5c84d84",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:327:frame:7fed40defcdcfa98",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:328:frame:6417a0c8421b3ba9",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:329:frame:981c8c4ad9b76da5",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:330:frame:33532bb92d2742d7",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:331:frame:06d2864af071b70d"
+        ],
+        "citedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:332:frame:3522728a6455803b",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:325:frame:cd78cb96541b3c3a",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:326:frame:2688ac93d5c84d84",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:327:frame:7fed40defcdcfa98",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:328:frame:6417a0c8421b3ba9",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:329:frame:981c8c4ad9b76da5",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:330:frame:33532bb92d2742d7",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:331:frame:06d2864af071b70d"
+        ],
+        "beforeSha256": "23d252a69c49cc26338725b4b563313ac94910805a991086f4071000e555fb6d",
+        "publicCommandSha256": "fe94ccbd074bb18b213f513152e3e3d0503e3746292df1d92bdd30aa4aaaee76",
+        "acquired": {
+          "artifact": "choice-rationale-lot-22-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "f9e1d32edd164a0e6e314f33e9761c2d41e67677b185a5087a1cb3d843fee12b",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 88049335,
+          "bytes": 97971,
+          "sha256": "2880403897176c567c2d304df9ea7cf7950fc1a1c1620824343c1d93b944ccb2"
+        }
+      },
+      "verdict": {
+        "Why": "retain_orange",
+        "Check": "retain_orange_missing",
+        "Observed": "retain_orange"
+      },
+      "note": "No new native run or editorial admission; same F action already within the 59-action review."
+    }
+  ],
+  "images": [
+    {
+      "sequence": 315,
+      "path": "/home/agent/lot4-artifacts/LS19-A315.png",
+      "sha256": "6e0bf38456b13397f6ff73ad319a0cece5560ce8a967a0a000ae86c3eadb8a65",
+      "inspectedFor": "identity of lower motif display, immediate command and movement reserve; no extension of rating scope"
+    },
+    {
+      "sequence": 324,
+      "path": "/home/agent/lot4-artifacts/LS19-A324.png",
+      "sha256": "40de7b477e4d43e1265a33f561135d462171a22735253ac4c4c40cffcc4419c3",
+      "inspectedFor": "identity of lower motif display, immediate command and movement reserve; no extension of rating scope"
+    }
+  ],
+  "integrationTests": [
+    {
+      "name": "current reserve versus future destination reserve",
+      "actions": [
+        315,
+        316,
+        317,
+        320
+      ],
+      "assertions": [
+        "A315 uses current4, expected next3, and projected station-arrival19 as three different horizons.",
+        "Refill at(12,20) is reached on A317 and observes2→22;19 is the later projection to rotation station(24,20), not refill yield.",
+        "Changing future step.units must not change immediate Check or Observed."
+      ]
+    },
+    {
+      "name": "immediate charge versus later rotation",
+      "actions": [
+        315,
+        316,
+        317
+      ],
+      "assertions": [
+        "contact=false on A315/A316 remains approach, with no claim that this gesture rotates the motif.",
+        "A317 purpose=rotation but step.effect=charge; explain the immediate refill and preserve the motif, then the later rotation station."
+      ]
+    },
+    {
+      "name": "conditional sequence of rotation contacts",
+      "actions": [
+        320,
+        322,
+        324
+      ],
+      "assertions": [
+        "The proposed3/2/1contacts retain the premise that the station repeats the witnessed turn.",
+        "Locate the station and lower motif display; keep current color and shape invariant separate from orientation.",
+        "A324Observed explicitly compares returned turn1 and matching mask/ink to remembered exit evidence."
+      ]
+    },
+    {
+      "name": "preserve achieved motif on the exit route",
+      "actions": [
+        325,
+        332
+      ],
+      "assertions": [
+        "A325 locates immediate landing(28,20), remembered exit(48,12), current15, next14 and projected destination7.",
+        "Do not describe the remembered exit as currently visible unless current board evidence supports that.",
+        "Winning animation and official progress stay independent; do not infer a settled final position or final reserve only from level completion."
+      ]
+    }
+  ],
+  "nextExactAction": "Merge the cross-lot framed producer cases with LS20; change shared source only in common integration; native L1 replays of all affected games after that change.",
+  "comparedBranchSha": "e331b3a0f9923bc8ff1ec095373a72d1e0535d24",
+  "sourceIdentityScope": "Exact files compared on e331b3a0; later changes require comparison of framedChoiceRationale and its helpers, not a claim of whole-file identity.",
+  "sharedFunctionBodySha256": "d208cf5e8f1424a0e03718dad486a774312a98d0f8f1a1b1d9568791810b2430"
+}

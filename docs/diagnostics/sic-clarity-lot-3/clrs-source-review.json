@@ -1,0 +1,707 @@
+{
+  "schema": "sic.clarity-lot-source-review.v1",
+  "game": "CLRS",
+  "lot": 3,
+  "series": 2,
+  "branch": "codex/sic-clarity-lot-3",
+  "reviewer": "/root/review_prtl",
+  "reviewDate": "2026-12-10",
+  "status": "source_and_fixture_validated_pending_native_replay",
+  "sources": {
+    "baseMainSha": "966661d1a2537918c5bb9be20f980efafdabd2ef",
+    "historicalNativeSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+    "historicalRunId": 48395000648,
+    "prereview": "docs/diagnostics/sic-clarity-lot-3/series-02-prereview.json",
+    "receipt": "docs/diagnostics/sic-choice-rationale-109/candidate-f-native-receipts/CLRS.json",
+    "sampleCorpus": "docs/diagnostics/sic-choice-rationale-109/candidate-f-sampled-quality-corpus.json.gz",
+    "legacyCorpus": "docs/diagnostics/sic-choice-rationale-109/candidate-f-sampled-quality-legacy.json.gz",
+    "localFiles": [
+      {
+        "path": "src/sic/layered-fit.ts",
+        "sha256": "fe7b5334f4af42c9034ae4015496b4919c73dba4707d0abbdc5a2b48ed5c34bf",
+        "gitBlobSha": "ce5652c3397467671d107aad409d527e0d168da0"
+      },
+      {
+        "path": "src/sic/choice-layered-fit-rationale.ts",
+        "sha256": "4f72f8f735d356e841dbb7c37c829cdc9cffc78f2aed9754dd6d0817a34470a8",
+        "gitBlobSha": "3acfbce22d5f3c90aa2bc92203732267d43b1550"
+      },
+      {
+        "path": "tests/sic-layered-fit-action-rationale.test.ts",
+        "sha256": "9a7818d23b74d60f5f06796d70f8314d6f6cfc9d4f0a55d7a936cac934dd09fa",
+        "gitBlobSha": "17cf40be7b77407d6f92ac9f1d2d0c2def65a550"
+      }
+    ],
+    "newCommittedSourceSha": null
+  },
+  "scope": {
+    "sourceReadBeforeEditing": true,
+    "nativeSamplePairsRead": [
+      "CLRS:L1:action:1",
+      "CLRS:L5:action:60",
+      "CLRS:L6:action:84"
+    ],
+    "additionalFactsAndComposedRead": [
+      "CLRS:L6:action:61"
+    ],
+    "fullLevelChronologyReviewed": false,
+    "imagesInspected": false,
+    "newNativeReplay": false,
+    "whiteAdmissionsAdded": 0,
+    "historicalRatingChanged": false,
+    "palette": "Local preview uses src/runtime/display-palette.ts fallbackPalette. Red/green wording agrees with the supplied legacy samples; the new native palette and screenshots still require review."
+  },
+  "baseline": {
+    "levels": 6,
+    "actions": 84,
+    "perLevelActions": [
+      8,
+      10,
+      13,
+      15,
+      14,
+      24
+    ],
+    "trace": "4aed1452c9c8ed2fa5d672736b94ccffb12119ad625fb66cfe31d25692ad00ea",
+    "historicalSampleRating": 1.7,
+    "ratingOutOf": 5,
+    "ratingStatus": "Not updated from source fixtures."
+  },
+  "changes": [
+    {
+      "path": "src/sic/layered-fit.ts",
+      "scope": "Explanation metadata only",
+      "description": "Passes the already chosen NativeCommand, actual pane object, current marker, shared step and completesOverlap flag to a dedicated producer. Commands, route search, candidate costs, input guards, memory and physical return checks are unchanged."
+    },
+    {
+      "path": "src/sic/choice-layered-fit-rationale.ts",
+      "scope": "Owned composer with existing typed grammar",
+      "description": "Names layer and current input, retains independent-selection uncertainty, identifies the tracked mark for measuring, separates original fit cost from remaining transforms, and emits a separate Check. Space names the projected clockwise rotation and a quarter-turn check, using the transform consumed by fitProjection/shared-color move."
+    },
+    {
+      "path": "tests/sic-layered-fit-action-rationale.test.ts",
+      "scope": "Premise and language guards",
+      "description": "Seven tests exercise source-bound layer/action, clipped outline, Space, shared-color final Right, altered or missing premises, singular/plural compatible-model wording, and an intermediate transform that must not promise the final full match."
+    }
+  ],
+  "decisionFactSources": [
+    {
+      "path": "src/sic/layered-fit.ts",
+      "functions": [
+        "createSicLayeredFit.propose",
+        "fitPane",
+        "fitProjection",
+        "planComposite"
+      ],
+      "facts": "current action_ref, pane identity, marker, stage, remaining route, initial FitBasis cost and the model target/occlusion sets."
+    },
+    {
+      "path": "src/sic/shared-color-panes.ts",
+      "functions": [
+        "fit",
+        "chooseSharedColorMove",
+        "move"
+      ],
+      "facts": "The fit cost includes movement/rotation commands plus required selection clicks. Its plan array contains transforms only; state.plan is sliced after each accepted transform. ACTION5 is a clockwise quarter turn in the projected geometry."
+    },
+    {
+      "path": "src/sic/layered-fit.ts",
+      "functions": [
+        "movedSelection",
+        "observeComposite",
+        "observeReturn"
+      ],
+      "facts": "Recorded marker and measured pitch locate the expected next mark for translations. Previously fitted layer membership is checked separately. The modeled rotation is described as projected, not as a new observed return."
+    }
+  ],
+  "criticalScopeCorrection": {
+    "id": "CLRS:L6:action:84",
+    "costObservation": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:76:frame:50a31613c0f69195",
+    "initialCostCommands": 9,
+    "initialTransformCount": 8,
+    "initialSelectionCount": 1,
+    "remainingTransformCount": 1,
+    "remainingInput": "Right",
+    "reason": "The cost belongs to the A76 planning decision. It must never be read as nine commands still required at A84."
+  },
+  "cases": [
+    {
+      "id": "CLRS:L1:action:1",
+      "sourceKind": "local re-render of retained native F facts plus producer action context; not a new native action",
+      "legacy": {
+        "reason": "SIC needs to place the red layer against its part of the reference. The click tests whether this layer can be selected independently.",
+        "expectation": "Look for a selection mark on the clicked piece while the other layers stay in place.",
+        "result": "The click on the red piece revealed a selection mark at column 26, row 9."
+      },
+      "previousComposed": {
+        "reason": "Check whether the selection enables the independent movement because the reference requires the overlap between 2 layers.",
+        "expectation": null,
+        "result": "1 pixel changed. The return supported the prediction after Click."
+      },
+      "candidate": {
+        "why": "The plan fits the red layer to its reference pattern. Click at pixel (25, 9) can test the independent selection of the red layer.",
+        "check": "Check whether the selection mark appears on the red layer. Check whether the other layers stay in place."
+      },
+      "facts": {
+        "stage": "select",
+        "command": {
+          "action_ref": "ACTION6",
+          "data": {
+            "x": 24,
+            "y": 8
+          }
+        },
+        "shared": false,
+        "paneColor": 8,
+        "paneBox": [
+          13,
+          0,
+          36,
+          17
+        ],
+        "marker": null,
+        "paneIndex": 0,
+        "panes": 2,
+        "compatibleModels": 1,
+        "targetCount": 56,
+        "occluded": 0,
+        "measuredStep": null,
+        "routeLength": 0,
+        "minimumCost": null,
+        "remaining": [],
+        "initialPlan": [],
+        "fitBasisEvidence": null,
+        "completesOverlap": false
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:e2b4355c3cbb57a2"
+      ],
+      "sourceProof": {
+        "detail": {
+          "artifact": "choice-rationale-lot-25-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "6ccfed6397a3f15209876933c62c02f1f85581c2dc33a8099c26502556df52cf",
+          "member": "candidate.jsonl.audit.jsonl",
+          "offset": 172723268,
+          "bytes": 123480,
+          "sha256": "28766df3ecafb55eaef0891d0b2d5d7833740ed558ecd242910bf45c493b3dc4"
+        },
+        "executed": {
+          "artifact": "choice-rationale-lot-25-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "6ccfed6397a3f15209876933c62c02f1f85581c2dc33a8099c26502556df52cf",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 339581029,
+          "bytes": 91988,
+          "sha256": "e4eda16a9b10ff169c5f413ea0d2f4c2615b6e9eadc32fcbc6f9bd4029917ccc"
+        },
+        "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:e2b4355c3cbb57a2",
+        "sourceChoiceSha256": "37349e460112077780856760a980a6fdb3ccd5e1981dac29435b7173f1b8be31",
+        "knownCitedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:e2b4355c3cbb57a2"
+        ],
+        "citedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:e2b4355c3cbb57a2"
+        ],
+        "beforeSha256": "01ef7f6293140b47c5cc79d94d3bd539c2e3fc671a656306d9b3384664576eb2",
+        "publicCommandSha256": "adce6f693f16eceafd8d1f3e1f30bdfb375fe6f8e04f94262780afc265532835",
+        "acquired": {
+          "artifact": "choice-rationale-lot-25-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "6ccfed6397a3f15209876933c62c02f1f85581c2dc33a8099c26502556df52cf",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 339673017,
+          "bytes": 7299,
+          "sha256": "6c78a6be87140e18e6747d626851bd87dbc3c278100e83b7e92d60f033dac2cd"
+        }
+      },
+      "review": {
+        "Why": "Candidate improvement pending native replay: named current command/layer, purpose and retained scopes.",
+        "Check": "Candidate improvement pending native replay: selected mark, actual transform, fitted layers and appropriate partial/final target.",
+        "Observed": "Unchanged. Keep legacy orange: no physical return was recomposed by this patch."
+      }
+    },
+    {
+      "id": "CLRS:L6:action:61",
+      "sourceKind": "local re-render of retained native F facts plus producer action context; not a new native action",
+      "legacy": null,
+      "previousComposed": {
+        "reason": "Check whether the selection enables the independent movement because the reference requires the overlap between 3 layers.",
+        "expectation": null,
+        "result": "1 pixel changed. The return supported the prediction after Click."
+      },
+      "candidate": {
+        "why": "The plan fits the green layer to its reference pattern. Click at pixel (26, 18) can test the independent selection of the green layer.",
+        "check": "Check whether the selection mark appears on the green layer. Check whether the other layers stay in place."
+      },
+      "facts": {
+        "stage": "select",
+        "command": {
+          "action_ref": "ACTION6",
+          "data": {
+            "x": 25,
+            "y": 17
+          }
+        },
+        "shared": false,
+        "paneColor": 14,
+        "paneBox": [
+          19,
+          10,
+          31,
+          24
+        ],
+        "marker": null,
+        "paneIndex": 0,
+        "panes": 3,
+        "compatibleModels": 1,
+        "targetCount": 27,
+        "occluded": 0,
+        "measuredStep": 5,
+        "routeLength": 0,
+        "minimumCost": null,
+        "remaining": [],
+        "initialPlan": [],
+        "fitBasisEvidence": null,
+        "completesOverlap": false
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:61:frame:9781cdfb67fe333c",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:60:frame:29892aaabb8ebfb5"
+      ],
+      "sourceProof": {
+        "detail": {
+          "artifact": "choice-rationale-lot-25-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "6ccfed6397a3f15209876933c62c02f1f85581c2dc33a8099c26502556df52cf",
+          "member": "candidate.jsonl.audit.jsonl",
+          "offset": 189637206,
+          "bytes": 438719,
+          "sha256": "d3578189827d817073d032ffe3a77a2595b994ae844c873a9cb1ea16222bd84f"
+        },
+        "executed": {
+          "artifact": "choice-rationale-lot-25-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "6ccfed6397a3f15209876933c62c02f1f85581c2dc33a8099c26502556df52cf",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 355113003,
+          "bytes": 337195,
+          "sha256": "a21e8d2f57a459321eedb8980f87e107ce479d84a4c2c97d4a31fb80def80371"
+        },
+        "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:61:frame:9781cdfb67fe333c",
+        "sourceChoiceSha256": "4578ca5433a99fa3008cb980e08048e1edf35219bc9db98ce027227aa719e74c",
+        "knownCitedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:61:frame:9781cdfb67fe333c",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:60:frame:29892aaabb8ebfb5"
+        ],
+        "citedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:61:frame:9781cdfb67fe333c",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:60:frame:29892aaabb8ebfb5"
+        ],
+        "beforeSha256": "dbca4c638b39c4b59b9bd11926d789d1c1a036c933883868f1f50d810a6889ef",
+        "publicCommandSha256": "eb6779b58db57838a6355b6113ba2b6d207df8d9d3a1ef4dcce389fc47a9daed",
+        "acquired": {
+          "artifact": "choice-rationale-lot-25-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "6ccfed6397a3f15209876933c62c02f1f85581c2dc33a8099c26502556df52cf",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 355450198,
+          "bytes": 86134,
+          "sha256": "ff7ba43eef360f43fd9d7b4e036607edf8404913dfc5b4158defc652124931dc"
+        }
+      },
+      "review": {
+        "Why": "Candidate improvement pending native replay: named current command/layer, purpose and retained scopes.",
+        "Check": "Candidate improvement pending native replay: selected mark, actual transform, fitted layers and appropriate partial/final target.",
+        "Observed": "Unchanged. Keep legacy orange: no physical return was recomposed by this patch."
+      }
+    },
+    {
+      "id": "CLRS:L6:action:84",
+      "sourceKind": "local re-render of retained native F facts plus producer action context; not a new native action",
+      "legacy": {
+        "reason": "Right is the next step of the measured route that places both red pieces over their shared part of the reference.",
+        "expectation": "Check whether the layer follows the predicted transform and whether the overlap colors agree with the reference.",
+        "result": "The winning animation shows the assembled colors matching the reference in every cell. The game recorded another completed level."
+      },
+      "previousComposed": {
+        "reason": "1 compatible model agrees the same transform and the projected combination matches 29 required pixels at the canvas and the retained transform minimizes the cost among the compatible transform over 9 commands. The selected transform preserves 2 fitted layers.",
+        "expectation": null,
+        "result": "SIC completed level 6."
+      },
+      "candidate": {
+        "why": "Use Right to continue the measured route for the selected red piece. 1 compatible model supports the projected fit. The projected combination of both red pieces matches 29 required pixels on the canvas. The initial plan minimized the cost among the compatible placements and it required 9 commands. The initial cost included 1 selection. 1 transform remains in the current route. The plan uses the final layer to match the combined colors to the reference. The plan preserves 2 fitted layers.",
+        "check": "Check whether the selected red piece follows the predicted transform. Check whether the selection mark moves from pixel (25, 11) to pixel (30, 11). Check whether the combined colors at the canvas match the reference. Check whether 2 fitted layers stay in place."
+      },
+      "facts": {
+        "stage": "fit",
+        "command": {
+          "action_ref": "ACTION4",
+          "data": {}
+        },
+        "shared": true,
+        "paneColor": 8,
+        "paneBox": [
+          16,
+          1,
+          31,
+          18
+        ],
+        "marker": [
+          24,
+          10
+        ],
+        "paneIndex": 2,
+        "panes": 3,
+        "compatibleModels": 1,
+        "targetCount": 29,
+        "occluded": 0,
+        "measuredStep": 5,
+        "routeLength": 1,
+        "minimumCost": 9,
+        "remaining": [
+          {
+            "command": {
+              "action_ref": "ACTION4",
+              "data": {}
+            },
+            "index": 0,
+            "kind": "place"
+          }
+        ],
+        "initialPlan": [
+          {
+            "command": {
+              "action_ref": "ACTION1",
+              "data": {}
+            },
+            "index": 1,
+            "kind": "place"
+          },
+          {
+            "command": {
+              "action_ref": "ACTION1",
+              "data": {}
+            },
+            "index": 1,
+            "kind": "place"
+          },
+          {
+            "command": {
+              "action_ref": "ACTION3",
+              "data": {}
+            },
+            "index": 1,
+            "kind": "place"
+          },
+          {
+            "command": {
+              "action_ref": "ACTION3",
+              "data": {}
+            },
+            "index": 1,
+            "kind": "place"
+          },
+          {
+            "command": {
+              "action_ref": "ACTION5",
+              "data": {}
+            },
+            "index": 1,
+            "kind": "place"
+          },
+          {
+            "command": {
+              "action_ref": "ACTION4",
+              "data": {}
+            },
+            "index": 0,
+            "kind": "place"
+          },
+          {
+            "command": {
+              "action_ref": "ACTION4",
+              "data": {}
+            },
+            "index": 0,
+            "kind": "place"
+          },
+          {
+            "command": {
+              "action_ref": "ACTION4",
+              "data": {}
+            },
+            "index": 0,
+            "kind": "place"
+          }
+        ],
+        "fitBasisEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:76:frame:50a31613c0f69195"
+        ],
+        "completesOverlap": true
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:84:frame:a15dacaf1ad634f5",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:80:frame:63d4fbff8d4e0e8a",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:81:frame:1f8780e9b5ec2903",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:82:frame:1ea94e83758bc2fe",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:83:frame:df8b118e76cdaf95",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:60:frame:29892aaabb8ebfb5",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:61:frame:9781cdfb67fe333c",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:65:frame:308f18ba517d1890",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:66:frame:296ccb733760b0fd",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:76:frame:50a31613c0f69195"
+      ],
+      "sourceProof": {
+        "detail": {
+          "artifact": "choice-rationale-lot-25-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "6ccfed6397a3f15209876933c62c02f1f85581c2dc33a8099c26502556df52cf",
+          "member": "candidate.jsonl.audit.jsonl",
+          "offset": 196659444,
+          "bytes": 505373,
+          "sha256": "2cb55197107188aee5b4ec76a3d7928929059e49d779266792e6414bbb27d1ab"
+        },
+        "executed": {
+          "artifact": "choice-rationale-lot-25-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "6ccfed6397a3f15209876933c62c02f1f85581c2dc33a8099c26502556df52cf",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 361695085,
+          "bytes": 380187,
+          "sha256": "05c98982abb3a474ab73a559386fe98443f346e4d27045f28f63d28d8b101839"
+        },
+        "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:84:frame:a15dacaf1ad634f5",
+        "sourceChoiceSha256": "fed6fc486c3b4abbffb471f60b974b54446449b8397fd2be3dd39a6220ccb4d4",
+        "knownCitedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:84:frame:a15dacaf1ad634f5",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:80:frame:63d4fbff8d4e0e8a",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:81:frame:1f8780e9b5ec2903",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:82:frame:1ea94e83758bc2fe",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:83:frame:df8b118e76cdaf95",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:60:frame:29892aaabb8ebfb5",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:61:frame:9781cdfb67fe333c",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:65:frame:308f18ba517d1890",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:66:frame:296ccb733760b0fd",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:76:frame:50a31613c0f69195"
+        ],
+        "citedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:84:frame:a15dacaf1ad634f5",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:80:frame:63d4fbff8d4e0e8a",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:81:frame:1f8780e9b5ec2903",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:82:frame:1ea94e83758bc2fe",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:83:frame:df8b118e76cdaf95",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:60:frame:29892aaabb8ebfb5",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:61:frame:9781cdfb67fe333c",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:65:frame:308f18ba517d1890",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:66:frame:296ccb733760b0fd",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:76:frame:50a31613c0f69195"
+        ],
+        "beforeSha256": "b45f5a150a68123c377e40b5b0211cc4a539592109f6656175d03ddd2baeba2b",
+        "publicCommandSha256": "fe94ccbd074bb18b213f513152e3e3d0503e3746292df1d92bdd30aa4aaaee76",
+        "acquired": {
+          "artifact": "choice-rationale-lot-25-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "6ccfed6397a3f15209876933c62c02f1f85581c2dc33a8099c26502556df52cf",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 362075272,
+          "bytes": 99798,
+          "sha256": "f98ddd5456984034ef0371cc28058e95b6079331e889c4a5cffb553163c51b95"
+        }
+      },
+      "review": {
+        "Why": "Candidate improvement pending native replay: named current command/layer, purpose and retained scopes.",
+        "Check": "Candidate improvement pending native replay: selected mark, actual transform, fitted layers and appropriate partial/final target.",
+        "Observed": "Unchanged. Keep legacy orange: no physical return was recomposed by this patch."
+      }
+    },
+    {
+      "id": "CLRS:L5:action:60",
+      "sourceKind": "local re-render of retained native F facts plus producer action context; not a new native action",
+      "legacy": {
+        "reason": "Space is the next measured transform for the red layer. This final layer must complete the overlap colors in the reference.",
+        "expectation": "Check whether the layer follows the predicted transform and whether the overlap colors agree with the reference.",
+        "result": "The winning animation shows the assembled colors matching the reference in every cell. The game recorded another completed level."
+      },
+      "previousComposed": {
+        "reason": "1 compatible model agrees the same transform and the projected outline matches 16 required pixels at the canvas and the retained transform minimizes the cost among the compatible transform over 1 command. The selected transform preserves 2 fitted layers. Check whether 10 occluded pixels match the reference.",
+        "expectation": null,
+        "result": "SIC completed level 5."
+      },
+      "candidate": {
+        "why": "Use Space to continue the measured route for the red layer. The projected transform is a clockwise rotation of the red layer. 1 compatible model supports the projected fit. The projected outline of the red layer may match 16 required pixels on the canvas. The initial plan minimized the cost among the compatible placements and it required 1 command. 1 transform remains in the current route. The plan uses the final layer to match the combined colors to the reference. The plan preserves 2 fitted layers.",
+        "check": "Check whether the red layer rotates by a quarter turn. Check whether the combined colors at the canvas match the reference. Check whether 10 occluded pixels match the reference. Check whether 2 fitted layers stay in place."
+      },
+      "facts": {
+        "stage": "fit",
+        "command": {
+          "action_ref": "ACTION5",
+          "data": {}
+        },
+        "shared": false,
+        "paneColor": 8,
+        "paneBox": [
+          13,
+          0,
+          30,
+          16
+        ],
+        "marker": [
+          22,
+          12
+        ],
+        "paneIndex": 2,
+        "panes": 3,
+        "compatibleModels": 1,
+        "targetCount": 16,
+        "occluded": 10,
+        "measuredStep": 5,
+        "routeLength": 1,
+        "minimumCost": 1,
+        "remaining": [
+          "ACTION5"
+        ],
+        "initialPlan": [
+          [
+            "ACTION5"
+          ]
+        ],
+        "fitBasisEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:59:frame:bb4ca64a091704a3",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:60:frame:29892aaabb8ebfb5"
+        ],
+        "completesOverlap": true
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:60:frame:29892aaabb8ebfb5",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:56:frame:9958cd3f1a6d73f6",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:57:frame:d34324285dbf9834",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:58:frame:2ec6f059baa5a013",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:59:frame:bb4ca64a091704a3",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:46:frame:b8934927ddaaacd3",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:47:frame:f0efe394cd1087f2"
+      ],
+      "sourceProof": {
+        "detail": {
+          "artifact": "choice-rationale-lot-25-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "6ccfed6397a3f15209876933c62c02f1f85581c2dc33a8099c26502556df52cf",
+          "member": "candidate.jsonl.audit.jsonl",
+          "offset": 189153370,
+          "bytes": 483836,
+          "sha256": "aad5781c60252e33b0c60e9eef2d7d052183365a5f2571c6287d54babea33d7a"
+        },
+        "executed": {
+          "artifact": "choice-rationale-lot-25-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "6ccfed6397a3f15209876933c62c02f1f85581c2dc33a8099c26502556df52cf",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 354656800,
+          "bytes": 362525,
+          "sha256": "5af908296bb66d56fa4a71d6e08622c31a1fe51deced689fae5018b4f18df09f"
+        },
+        "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:60:frame:29892aaabb8ebfb5",
+        "sourceChoiceSha256": "0130a6b7727352afeca3e65c185b952110ee0501a374c061308a2a87b0fc632c",
+        "knownCitedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:60:frame:29892aaabb8ebfb5",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:56:frame:9958cd3f1a6d73f6",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:57:frame:d34324285dbf9834",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:58:frame:2ec6f059baa5a013",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:59:frame:bb4ca64a091704a3",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:46:frame:b8934927ddaaacd3",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:47:frame:f0efe394cd1087f2"
+        ],
+        "citedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:60:frame:29892aaabb8ebfb5",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:56:frame:9958cd3f1a6d73f6",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:57:frame:d34324285dbf9834",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:58:frame:2ec6f059baa5a013",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:59:frame:bb4ca64a091704a3",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:46:frame:b8934927ddaaacd3",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:47:frame:f0efe394cd1087f2"
+        ],
+        "beforeSha256": "5d6e16a0908185e8997e92f53f1165ce9b4b3f75ddbe18c2f198cfc2ebd7fe67",
+        "publicCommandSha256": "e8e98768123683faf07ea4586bb803ae43def7f89bf7887be08af614bd910827",
+        "acquired": {
+          "artifact": "choice-rationale-lot-25-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "6ccfed6397a3f15209876933c62c02f1f85581c2dc33a8099c26502556df52cf",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 355019325,
+          "bytes": 93678,
+          "sha256": "69f7c83459fc3513077eb1907b56239699a985f925aeb6dec3d5814b2591813d"
+        }
+      },
+      "review": {
+        "Why": "Candidate improvement pending native replay: named current command/layer, purpose and retained scopes.",
+        "Check": "Candidate improvement pending native replay: selected mark, actual transform, fitted layers and appropriate partial/final target.",
+        "Observed": "Unchanged. Keep legacy orange: no physical return was recomposed by this patch."
+      }
+    }
+  ],
+  "validation": {
+    "testCommand": "node --experimental-strip-types --test tests/sic-layered-fit-action-rationale.test.ts",
+    "testResult": {
+      "tests": 7,
+      "pass": 7,
+      "fail": 0
+    },
+    "testLog": "/tmp/sic-lot3-tests/clrs-targeted-tests.log",
+    "typecheckCommand": "node --max-old-space-size=1536 node_modules/typescript/bin/tsc --noEmit --skipLibCheck --allowImportingTsExtensions --target ES2022 --module ESNext --moduleResolution Bundler --strict --noUncheckedIndexedAccess --verbatimModuleSyntax --isolatedModules --lib ES2022,DOM,DOM.Iterable src/sic/choice-layered-fit-rationale.ts src/sic/layered-fit.ts",
+    "typecheckResult": "Passed for the two source entry points and their transitive imports; this is not the repository-wide CI gate.",
+    "typecheckLog": "/tmp/sic-lot3-tests/clrs-source-typecheck.log",
+    "nativeFactPreviews": 4,
+    "previewFiles": [
+      "/tmp/sic-lot3-tests/clrs-native-facts-preview.json",
+      "/tmp/sic-lot3-tests/clrs-native-facts-rendered.json"
+    ]
+  },
+  "commonIntegrationCases": [
+    {
+      "id": "layered_fit_shared_grammar_agree",
+      "path": "src/sic/choice-spatial-rationales.ts:177-197",
+      "finding": "The shared old producer still constructs model agrees the same transform. No common source is changed here; the owned composer uses existing support grammar.",
+      "testProposed": "Render one and multiple retained compatible models with a real current command and layer. Reject a wording which treats agree as a transitive verb or omits the next command."
+    },
+    {
+      "id": "layered_fit_result_and_completion_details",
+      "path": "src/sic/layered-fit.ts record() and common Observed composition",
+      "finding": "A1 generic Observed loses the actual selection-mark position. A60/A84 generic completion loses the verified winning-animation match of all reference cells. The current producer already records these legacy details and their completion frames.",
+      "testProposed": "Retain structured source return facts for selection marker and full reference match; compare exact same-action Observed. A partial animation match or boundary without a physical witness must remain explicitly unverified."
+    },
+    {
+      "id": "layered_fit_cost_scope",
+      "path": "src/sic/choice-spatial-rationales.ts:192-193",
+      "finding": "Other callers of the shared producer can still conflate minimumCost from an earlier plan and current routeLength.",
+      "testProposed": "Use initial cost9 with eight initial transforms and one selection, and a current one-transform Right suffix. Assert both scopes and retained cost evidence are explicit."
+    }
+  ],
+  "remainingLimits": [
+    "This is a source-only candidate. It has not yet been issued by the new native producer or compared with the new replay images.",
+    "The four sample re-renders do not constitute a chronological reading of the 84-action game.",
+    "A60/A84 Why is longer because it retains model, geometry, original cost, current suffix and preservation details; assess novice readability in chronological native context before admission.",
+    "Check requests final combined-color equality only at the last transform of the last layer; earlier steps compare colors without promising completion.",
+    "Shared grammar/Observed fixes are reserved for common integration. No score or white registry is changed by this patch."
+  ],
+  "playgroundActionsToOpen": [
+    {
+      "level": 1,
+      "globalAction": 1,
+      "levelAction": 1,
+      "purpose": "Red layer selection and visible mark."
+    },
+    {
+      "level": 5,
+      "globalAction": 60,
+      "levelAction": 14,
+      "purpose": "Space, projected clockwise quarter turn, occluded points and final overlap."
+    },
+    {
+      "level": 6,
+      "globalAction": 61,
+      "levelAction": 1,
+      "purpose": "Green layer selection at the start of the new layout."
+    },
+    {
+      "level": 6,
+      "globalAction": 76,
+      "levelAction": 16,
+      "purpose": "Original same-color fit cost: eight transforms plus one selection."
+    },
+    {
+      "level": 6,
+      "globalAction": 84,
+      "levelAction": 24,
+      "purpose": "Last Right, one transform left, marker destination and physical final reference match."
+    }
+  ],
+  "nextAction": "Freeze this source on codex/sic-clarity-lot-3 and replay CLRS from L1 through all six levels. Require trace/per-level prefix and budget comparison to F, then read L1, L5 through A60 and L6 A61-A84 in order, validating Why, Check and Observed separately. No admission, integration or publication before that review."
+}

@@ -1,0 +1,13 @@
+[
+  {
+    "id": 48466261560,
+    "jobId": 148878948564,
+    "sourceSha": "f8a2d8497f18411e0ddcaf392e4929759abc5a15",
+    "stage": "targeted-tests",
+    "testPass": 65,
+    "testTotal": 66,
+    "typecheck": "pass",
+    "nativeStarted": false,
+    "reason": "Test regex omitted the article in the grammatical phrase 'showed the motion'; source producer unchanged."
+  }
+]

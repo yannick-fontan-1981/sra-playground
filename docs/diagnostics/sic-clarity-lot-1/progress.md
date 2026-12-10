@@ -1,0 +1,194 @@
+# SIC — clarté du lot 1
+
+## Point de reprise du 10 décembre 2026
+
+**Séries 03 à 06 terminées sur la branche `codex/sic-clarity-lot-1`.** Dernier SHA des catalogues et du rendu vérifié [`a7e744ce453a2206f1c03f5b35c2cc4e4afaef67`](https://github.com/yannick-fontan-1981/sra-playground/commit/a7e744ce453a2206f1c03f5b35c2cc4e4afaef67). Les quatre SHA de preuve restent distincts. Les contrôles et la documentation qui suivent ce rendu ne changent aucune phrase.
+
+| Série | Actions | Why admis | Check admis | Observed admis | Blancs | Orange |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| [03](reviews-42e7cd34/audit.json) | 1 015 | 64 | 313 | 6 | 383 | 2 662 |
+| [04](reviews-17ead5ea/audit.json) | 340 | 28 | 53 | 0 | 81 | 939 |
+| [05](reviews-1cbf184b/audit.json) | 449 | 78 | 172 | 6 | 256 | 1 091 |
+| [06](reviews-73aa8ed0/audit.json) | 310 | 8 | 196 | 0 | 204 | 726 |
+| **12 jeux** | **2 114** | **178** | **734** | **12** | **924** | **5 418** |
+
+**6 342 verdicts, aucun en attente.** Les 75 niveaux concordent avec F, sans rejeu. Les totaux proviennent des verdicts par champ. Le sous-total 05 précédent avait trois blancs de trop. Les 90 admissions de G50T, les 25 de GIGO et les 141 de HOLE en donnent 256. Aucun verdict de ces trois jeux n’a changé.
+
+**Prochaine action exacte** — Passer à la série 07. Commencer par [SP80](remainder-inventory.md#sp80) A82 puis A110 et son [reçu F](../sic-choice-rationale-109/candidate-f-native-receipts/SP80.json) pour distinguer la préparation de la barre du lancement. Poursuivre avec SS03 A343 et [SS04 A130 → reset → A131](ss04-reset-proof.md), puis A443. Avant toute demande de rejeu, vérifier les notes, les reçus et la prise en charge des récupérations dans les contrôles. Le vérificateur de reçus des séries 03 à 06 suppose zéro récupération. SS04 exige 443 commandes et 444 opérations.
+
+## Reçus et revues du 10 décembre 2026
+
+Branche `codex/sic-clarity-lot-1`, tête de reprise vérifiée `2970dd2b71ed13e90cc41b329c9404150cc1e11f` (descend de `1cbf184b`). Référence F `4f9d2632957dfafcb9752a870435ca91d6ac4bc4`. Les sources des reçus restent distinctes.
+
+| Série | Source native | Run | Résultat vérifié |
+| --- | --- | --- | --- |
+| 03 | `42e7cd34789dd5807f255b8952930dd635c1bd3d` | 48471840399 | CD82 111, DC22 630, ETAG 274. 18 niveaux, 1 015 actions. [3 045 verdicts contrôlés](reviews-42e7cd34/audit.json). |
+| 04 | `17ead5ea26d49f15c37a1e45d2ae9bf143feacda` | [48473060324](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48473060324) | EVAS 86, FITE 64, FUIT 190. 18 niveaux, 340 actions. TypeScript et 120 tests réussis. |
+| 05 | `1cbf184b1993db969491a811fd242a7ecadd962f` | [48474411488](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48474411488) | G50T 301, GIGO 70, HOLE 78. 19 niveaux, 449 actions. TypeScript et 122 tests réussis. |
+
+Les index [04](native-17ead5ea/artifact-index.json) et [05](native-1cbf184b/artifact-index.json) identifient les preuves, les archives et les journaux. Les deux ZIP correspondent aux empreintes GitHub. Le contrôle indépendant de 04 et 05 compare les 37 préfixes, les budgets, les six traces publiques et les six traces d’événements aux fichiers F. Zéro reset ou undo. Les 2 367 références aux lignes de détail, d’exécution et de retour sont vérifiées aux offsets indiqués. Aucun rejeu nécessaire. Les verdicts éditoriaux des séries 04 et 05 figurent plus bas.
+
+**Série 06 vérifiée** pour `series-06-isos-keyd-sb26-facets-inventory-slots`. Source vérifiée `73aa8ed06f3bfdcf2d64e071d6ae750c8faf2817`, [run 48550003121](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48550003121) terminé. Les reçus F, leurs empreintes, les notes et les 20 préfixes ont été relus. ISOS 33, KEYD 153, SB26 124. Les 20 préfixes, les budgets, les trois traces et les trois eventTrace concordent avec F. Aucune récupération. TypeScript et 122 tests réussis. Les [preuves](native-73aa8ed0/artifact-index.json) et le [contrôle indépendant](native-73aa8ed0/independent-verification.json) couvrent les 930 lignes référencées dans les fichiers natifs.
+
+### Série 03 relue sur chaque action
+
+| Note et revue | Why blancs | Check blancs | Observed blancs | Orange |
+| --- | ---: | ---: | ---: | ---: |
+| [CD82 · 3,3/5](reviews-42e7cd34/CD82-review-42e7cd34.md) | 58 | 87 | 0 | 188 |
+| [DC22 · 1,7/5](reviews-42e7cd34/DC22-review-42e7cd34.md) | 1 | 0 | 6 | 1 883 |
+| [ETAG · 3,1/5](reviews-42e7cd34/ETAG-review-42e7cd34.md) | 5 | 226 | 0 | 591 |
+| **Total** | **64** | **313** | **6** | **2 662** |
+
+383 champs admissibles sur 3 045, aucun triplet. Les catalogues portent sur la session exacte et restent propres au viewer du lot. CD82 A88 situe le geste qui prépare la marque orange, mais le résultat perd l’effet physique. Le clic de DC22 A553 produit un premier déplacement conjoint. Seul le Why d’A570 est admis, car le mouvement d’A569 vient de confirmer l’effet requis pour le dernier pas vers (13, 9). ETAG A131 garde le Check du pas immédiat. Le Why généralise à plusieurs précédents à partir d’un témoin comparable.
+
+**Contrôle navigateur 03 terminé.** Le [run 48550766163](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48550766163) a vérifié le viewer `e1545e657a9ec4716249ec9e7bef8017f582d6b2` sans rejeu. 15 actions, 45 textes et couleurs, 30 images comparées pixel par pixel, 12 liens, 15 ouvertures du résumé. Les [captures et le rapport](viewer-e1545e65/artifact-index.json) ont été contrôlés. La comparaison montre les deux versions, l’héritage en orange et les seuls candidats admis en blanc.
+
+### Série 04 relue sur chaque action
+
+| Note et revue | Why blancs | Check blancs | Observed blancs | Orange |
+| --- | ---: | ---: | ---: | ---: |
+| [EVAS · 3,1/5](reviews-17ead5ea/EVAS-review-17ead5ea.md) | 16 | 19 | 0 | 223 |
+| [FITE · 3,2/5](reviews-17ead5ea/FITE-review-17ead5ea.md) | 12 | 34 | 0 | 146 |
+| [FUIT · 1,4/5](reviews-17ead5ea/FUIT-review-17ead5ea.md) | 0 | 0 | 0 | 570 |
+
+[81 blancs et 939 orange sur 1 020 champs](reviews-17ead5ea/audit.json). EVAS A86 distingue les 160 images du cycle et les 16 de la traversée. FITE A64 situe les deux rivaux. FUIT reste orange, avec 190 Check absents et 43 Why où le texte confond la prise d’un obstacle et une capture.
+
+**Contrôle navigateur 04 terminé.** Le [run 48551957075](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48551957075) sur `49dd3340dac1a24565da13f7fb03a1ed76d7a9c4` a vérifié 17 actions, 51 champs, 34 images, 12 liens et 17 ouvertures du résumé. [Captures et empreintes](viewer-49dd3340/artifact-index.json).
+
+### Série 05 relue sur chaque action
+
+| Note et revue | Why blancs | Check blancs | Observed blancs | Orange |
+| --- | ---: | ---: | ---: | ---: |
+| [G50T · 3,0/5](reviews-1cbf184b/G50T-review-1cbf184b.md) | 7 | 77 | 6 | 813 |
+| [GIGO · 3,0/5](reviews-1cbf184b/GIGO-review-1cbf184b.md) | 7 | 18 | 0 | 185 |
+| [HOLE · 3,6/5](reviews-1cbf184b/HOLE-review-1cbf184b.md) | 64 | 77 | 0 | 93 |
+
+[256 blancs et 1 091 orange sur 1 347 champs](reviews-1cbf184b/audit.json). G50T A301 confond les deux pièces enregistrées qui doivent tenir deux contacts distincts. GIGO A27 perd le lien avec les deux refus de Down. HOLE A43 permet de vérifier la bonne région, mais le Why situe mal le bord coupé.
+
+**Contrôle navigateur 05 terminé.** Le [run 48552100556](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48552100556) sur `2970dd2b71ed13e90cc41b329c9404150cc1e11f` a vérifié 17 actions, 51 champs, 34 images, 12 liens et 17 ouvertures du résumé. [Captures et empreintes](viewer-2970dd2b/artifact-index.json).
+
+### Contre-vérification du 10 décembre
+
+Les quatre archives natives 03 à 06 ont été téléchargées de nouveau et comparées aux empreintes GitHub. Les contrôles de reçus ont retrouvé 75 niveaux, 2 114 actions et 6 342 emplacements de preuve, tous conformes. Le [rapport 03](native-42e7cd34/independent-verification.json) complète les rapports 04 à 06. Pour les neuf jeux des séries 03 à 05, le nouvel audit des textes, des preuves et des données installées reproduit les trois rapports existants à l’octet près. Aucun rejeu.
+
+Pour 04 et 05, les 102 verdicts du navigateur ont été rapprochés des demandes et des données de chaque SHA de rendu. Les 24 fichiers liés concordent avec les empreintes du transport et du dépôt. Les 68 cadrages avant/après des PNG coïncident pixel par pixel avec les matrices publiques agrandies six fois. Les index donnent les coordonnées de chaque cadrage. La comparaison du lot présente les candidats admis en blanc, les refusés en gris et le texte hérité en orange. L’ouverture du résumé commun ne signifie pas que les admissions du lot y sont intégrées.
+
+### Série 06 relue sur chaque action
+
+Point de contrôle précédent `1788bf74734eaa9bbdee6ae7c7839d8379fe5e58`. Les verdicts portent sur les preuves natives `73aa8ed06f3bfdcf2d64e071d6ae750c8faf2817` du [run 48550003121](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48550003121).
+
+| Note et revue | Actions | Why blancs | Check blancs | Observed blancs | Orange |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| [ISOS · 2,8/5](reviews-73aa8ed0/ISOS-review-73aa8ed0.md) | 33 | 5 | 1 | 0 | 93 |
+| [KEYD · 2,7/5](reviews-73aa8ed0/KEYD-review-73aa8ed0.md) | 153 | 2 | 89 | 0 | 368 |
+| [SB26 · 3,0/5](reviews-73aa8ed0/SB26-review-73aa8ed0.md) | 124 | 1 | 106 | 0 | 265 |
+| **Total** | **310** | **8** | **196** | **0** | **726** |
+
+[L’audit](reviews-73aa8ed0/audit.json) vérifie les 930 comparaisons et leur installation. **204 blancs, 726 orange, aucun triplet**. Les neuf tests locaux d’admission et de récupération passent. Les catalogues gardent les deux textes, leurs preuves et les raisons des décisions. Les quatre séries 03 à 06 totalisent 924 champs admis sur 6 342, dont 12 Observed. Les 5 418 autres gardent l’hérité. Les notes de F, le registre commun et le site restent inchangés.
+
+- **ISOS A2–3**. Les 89 pixels annoncés au retour ne disent pas que le sommet est monté de six lignes, ce qui motive la répétition. À A7 le Why nomme la face verte et le précédent A6, tandis que le Check indique un coin vide.
+- **KEYD A132–133**. Le porteur arrive bien à la case prévue. La disparition imprévue de l’objet orange libère la place. Le dépôt prévu devient inutile et SIC repart vers le jaune.
+- **SB26 A44–45 et A86–87**. Le Check de sélection montre la bordure. Le placement d’un anneau ne fait pas apparaître la rangée associée. Pour le doublon magenta, le Why perd le numéro de la case, alors que le Check localise les deux extrémités du transfert.
+
+**Contrôle navigateur 06 terminé.** Le [run 48563555357](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48563555357) a vérifié le rendu `a7e744ce453a2206f1c03f5b35c2cc4e4afaef67` à partir du natif `73aa8ed0`, sans exécuter SIC. Les 31 actions demandées ont chacune trois champs vérifiés, deux images conformes et un résumé accessible. Les 12 liens ont les empreintes attendues. Les [captures et le rapport](viewer-a7e744ce/artifact-index.json) conservent les 62 cadrages du plateau, tous comparés pixel par pixel aux matrices. Aux fins de niveau, l’image après commande peut déjà montrer le niveau suivant. Les contrôles physiques utilisent alors les images de l’animation dans la preuve native.
+
+Le [contrôle des observations](reviews-73aa8ed0/verify-observations.mjs) recalcule 620 empreintes, compare les 307 raccords et résout 15 844 chemins de preuve distincts par champ. Il reproduit les deux montées d’ISOS, les trois écarts de recharge de KEYD, les huit désaccords natifs et les dix placements d’anneau de SB26. Le [résultat vérifié](reviews-73aa8ed0/observations.json) est indépendant des admissions éditoriales.
+
+Pour reproduire les deux vérifications depuis la racine du dépôt sans lancer de jeu, utiliser les commandes suivantes.
+
+```sh
+node scripts/audit-sic-lot1-editorial.mjs 73aa8ed0 ISOS KEYD SB26
+node docs/diagnostics/sic-clarity-lot-1/reviews-73aa8ed0/verify-observations.mjs
+```
+
+<details>
+<summary>Historique des séries 01 à 05 avant la reprise</summary>
+
+## Série 03 terminée ; série 05 gelée
+
+**Source native 42e7cd34789dd5807f255b8952930dd635c1bd3d, run 48471840399 : 18/18 niveaux, 1 015 actions.** CD82 111, DC22 630, ETAG 274 ; les 18 préfixes, trois traces publiques et trois eventTrace correspondent à F, zéro reset/undo, limites conservées. TypeScript et tests réussis. Archive vérifiée (`92475ed66f197cdcdc1680c7b32ebf539e32667020410fbcbdf7e89d783ddfcd`), preuves/lectures/viewer conservés dans `native-42e7cd34/`. Les revues chronologiques de cette source sont en cours ; aucune admission ni note nouvelle n’est déduite du succès du parcours.
+
+**Série 04 : source 17ead5ea26d49f15c37a1e45d2ae9bf143feacda, run 48473060324 actif.** EVAS/FITE/FUIT, à collecter avant toute nouvelle relance.
+
+**Série 05 : demande `series-05-g50t-gigo-hole-recorded-access-and-layout`.** Le SHA du commit contenant cette demande est sa source exacte. G50T explicite le passage enregistré et les contacts à maintenir au bon pas du rejeu ; GIGO rattache l’ouverture immédiate à la sortie visée ; HOLE conserve région, exemple et priorité réelle du contour. Les préparations ISOS/KEYD/SB26 et SWCH/THER/TU93 sont aussi sauvegardées, sans leur attribuer un reçu natif. Notes de préparation et tests dans les fichiers `preflight-*`.
+
+Le harnais conserve désormais les récupérations comme événements distincts. Le témoin F de SS04 (A130, reset, A131) confirme 443 commandes et 444 opérations ; 6 tests de récupération et les 3 contre-épreuves d’admission du viewer passent. Aucun rejeu SS04 n’est encore revendiqué.
+
+**Prochaine action exacte :** terminer les catalogues exacts CD82/DC22/ETAG à partir de `native-42e7cd34/`, collecter les séries 04 et 05 sans les relancer, puis demander ISOS/KEYD/SB26. Garder tous les champs en attente orange.
+
+## Dernier résultat et prochaine action
+
+**Viewer terminé : `4a2f94be9b65e2c9fbddadb59c9a57bbbc9ca85c`, run 48472069950.** 12 actions, 36 champs, 24 images et 12 liens contrôlés ; les 12 captures ont été inspectées. Rapport/captures/empreintes : `viewer-4a2f94be/`. La tentative précédente a été conservée comme échec du contrôle HTTP gzip, sans résultat positif attribué.
+
+**Série 03 en cours : `42e7cd34789dd5807f255b8952930dd635c1bd3d`, run 48471840399.** TypeScript et tests du SHA figé passent. CD82/DC22/ETAG sont en rejeu séquentiel depuis L1 ; ne pas relancer ce run. Attendre ses reçus, comparer les 18 préfixes et les trois traces à F, puis lire les parcours complets dans l’ordre. Les notes F échantillonnées demeurent inchangées.
+
+**Série 04 demandée : EVAS/FITE/FUIT**, parent sauvegardé `4a2f94be9b65e2c9fbddadb59c9a57bbbc9ca85c`. Le SHA exact à évaluer est le commit contenant `series-04-evas-fite-fuit-physical-preparation`. EVAS sépare le cycle de 160 frames et le trajet projeté de 16 frames ; FITE explique la séparation physique avec les positions actuelles des rivaux ; FUIT fournit la chronologie du producteur commun inchangé, avec ses questions ouvertes. Tests locaux des changements EVAS/FITE : 46/46. Attendre le typecheck et les reçus de ce nouveau SHA avant toute admission.
+
+**Prochaine action exacte :** collecter d’abord le run 48471840399 et ses preuves, puis le run de série 04. Ouvrir CD82 A1/A88/A90/A111, DC22 A1/A389/A630, ETAG A1/A131/A274 ; continuer chaque niveau dans l’ordre. Revoir ensuite EVAS A86, FITE A64, FUIT A174 dans leur chronologie native.
+
+## Série 03 : gel CD82 / DC22 / ETAG
+
+Parent sauvegardé : `bdb0710f3edf409b1414bfb6a23c8705dc6b1b7b`. Le commit qui contient `series-03-cd82-dc22-etag-preparation-and-contact` est la source exacte à vérifier. Les trois reçus F et leurs notes échantillonnées ont été relus avant relance : 18 niveaux, 1 015 actions. Les corrections capturent le geste préparatoire et sa cible physique, gardent les hypothèses ouvertes et ajoutent des Check indépendants. Elles ne changent ni les commandes sélectionnées ni leurs limites.
+
+Tests locaux : CD82 28/28 ; ETAG/DC22 57/57. Le typecheck complet de la source figée reste requis en CI. L'extracteur recompose les cinq producteurs propres ajoutés (CD82/DC22/ETAG/EVAS/FITE) depuis leurs faits conservés ; cette égalité mécanique ne vaut aucune admission. Les notes F demeurent inchangées.
+
+**Prochaine action exacte :** lire le run déclenché par cette demande, contrôler les 18 préfixes et les trois traces, puis attribuer les revues aux reçus de ce SHA uniquement. Lire les trois parcours dans l'ordre ; entrées décisives CD82 A1/A88/A90/A111, DC22 A1/A389/A630, ETAG A1/A131/A274.
+
+Viewer des priorités : le run `48471125787` sur `bdb0710f` a échoué avant le premier contrôle d'action sur la vérification des octets d'un lien. Aucune des 12 actions n'est déclarée vérifiée. Diagnostiquer le transport du lien, corriger le contrôle ou le service selon la cause et relancer seulement le viewer, sans rejeu natif.
+
+## Dernier résultat sauvegardé
+
+**Série 02 vérifiée : `0ebd49b4aefc387a5780fe588c8c496f89b006fc`, [run 48468687513](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48468687513).** KLOT 6/6 et 100 actions ; GORI 6/6 et 46 actions. Les 12 préfixes et les deux traces complètes sont identiques à F, sans changement de plafonds. TypeScript et 68 tests réussis. Preuves dans `native-0ebd49b4/` ; archive vérifiée par SHA-256. REGN conserve son reçu natif inchangé sur `475de557`, sans rejeu inutile.
+
+Les revues historiques sont sauvegardées séparément : KLOT 300 champs relus, 113 admissibles (24 Why, 89 Check), note 3,1/5 ; GORI 138 champs, 54 admissibles (28 Why, 24 Check, 2 Observed), note 3,0/5 ; REGN 396 champs, 21 admissibles (1 Why, 18 Check, 2 Observed), note 2,0/5. Ces nombres concernent uniquement le texte exact de `475de557`. Les deux catalogues actualisés sur `0ebd49b4` sont maintenant terminés ; leurs nouveaux verdicts sont détaillés ci-dessous. Les notes F restent intactes.
+
+**Prochaine action immédiate :** lire le run du viewer dédié, vérifier les 12 captures puis conserver son reçu sur son SHA de rendu. Les catalogues KLOT/GORI de `0ebd49b4` sont terminés. La série CD82/DC22/ETAG est préparée à partir des reçus F existants ; ses changements n'ont pas encore de reçu natif.
+
+## Admission des trois priorités et contrôle du viewer
+
+La lecture de la source corrigée est terminée : KLOT **85 Why, 89 Check, 0 Observed** admissibles sur 300 champs, note **3,7/5** sur ses 100 actions ; GORI **32 Why, 43 Check, 2 Observed** sur 138 champs, note **3,4/5** sur ses 46 actions. Ces deux catalogues appartiennent à `0ebd49b4`. REGN conserve **1 Why, 18 Check, 2 Observed** sur 396 champs, note **2,0/5** sur ses 132 actions, source `475de557`. Total **272 champs admissibles / 834**, aucun triplet intégral. Les textes et toutes les preuves exactes sont dans `reviews-0ebd49b4/` et `reviews-475de557/`.
+
+Le viewer du lot charge ces verdicts séparés. L'installation vérifie chaque ancien/nouveau texte, sa source et son empreinte ; trois contre-épreuves empêchent de transférer une admission à un autre SHA, à une phrase modifiée ou à un Observed refusé. Le registre commun de Playground demeure intact en attendant le rapprochement.
+
+Le navigateur local est absent et son téléchargement est refusé (HTTP403). Le contrôle visuel est donc préparé dans le workflow dédié `sic-clarity-lot-1-viewer.yml`, avec la dépendance Playwright 1.56.1 déjà utilisée par le dépôt. Il ouvre 12 actions, compare leurs 36 champs et tous les pixels des 24 images aux reçus, teste les liens et conserve les captures. Il ne rejoue aucun jeu. **Lire son run et ses captures avant de marquer ce contrôle réussi.** Actions : KLOT A1/A8/A62/A100 ; GORI A5/A6/A29/A43 ; REGN A3/A67/A92/A132.
+
+## Première série vérifiée et source
+
+Branche `codex/sic-clarity-lot-1`, issue de `main` `966661d1a2537918c5bb9be20f980efafdabd2ef` (PR #318). Aucun rapprochement sur main ni publication.
+
+Première source native vérifiée : **`475de557a0086129a9bf0c3bd9283dd24c66c830`**, [run 48466663429](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48466663429). TypeScript et 66 tests réussis. Un seul worker, trois parcours consécutifs depuis L1, budgets F inchangés.
+
+| Jeu | Niveaux | Actions | Préfixes publics identiques à F | Why composés absents |
+| --- | ---: | ---: | --- | ---: |
+| KLOT | 6/6 | 100 | oui, chaque niveau et parcours entier | 0 |
+| GORI | 6/6 | 46 | oui, chaque niveau et parcours entier | 0 |
+| REGN | 6/6 | 132 | oui, chaque niveau et parcours entier | 2 |
+
+Les 132 anciens Why absents de KLOT/GORI disposent maintenant d'un candidat ; cela ne constitue pas une admission. Les 134 absences initiales appartiennent à F `4f9d2632957dfafcb9752a870435ca91d6ac4bc4`, run `48395000648`. Aucun nouveau score global n'est attribué.
+
+Les reçus, faits avant commande, retours, comparaisons exactes et contrôles sont conservés sous `native-475de557/`. Les journaux complets sont dans l'artefact lié depuis `artifact-index.json`, dont le SHA-256 a été vérifié. La revue des 834 champs des trois parcours reste indépendante de la réussite des parcours.
+
+## Série 02 : défauts trouvés dans la lecture et corrections propres
+
+- KLOT : le candidat A1 L1 nomme l'espace libéré et la pièce qui l'utilisera, mais perd le but final de l'hérité. Le producteur rattache désormais chaque suite préparée à l'insertion du contour complet de la pièce cible dans l'ouverture, avec le nombre de mouvements restants. Faits : cible, masque, ouverture, route et positions retenus avant la commande. Exemple natif avant correction : `native-475de557/KLOT-source-proof.json.gz`, A1 ; la nouvelle phrase attend son propre rejeu.
+- GORI : A5 attendait abusivement une hausse de 25 à 28 pixels ; le retour réel est 27. Le garde natif n'utilise que le signe positif. Check vérifie désormais une hausse depuis la valeur courante, tandis que Why conserve la hausse antérieure réellement mesurée. A6/A12 expliquent les deux réglages requis par la projection ; A23 conserve l'essai animé antérieur ; A1 commence par chercher la présence d'un mouvement ; A13 garde l'ambiguïté entre pièces candidates.
+- REGN : les producteurs concernés sont communs ; aucune modification propre à ce jeu. A83/A84 restent sans Why candidat. Son reçu 475 est réutilisé.
+
+Les deux producteurs et leurs tests sont sauvegardés avec la demande `priority-series-02-goal-and-gauge-check`. Le SHA à évaluer est celui du commit contenant cette demande. Ne pas lui attribuer les preuves natives de 475.
+
+## Défauts communs à rapprocher
+
+`common-integration-gori-regn.md` et les catalogues de revue détaillent les faits et tests proposés. La lecture a également trouvé des noms de couleurs ambigus dans KLOT (palette 6 mauve appelée gray, palette 9 bleue appelée cyan alors que la vraie cyan 10 coexiste), la perte d'une insertion partielle dans Observed, des coordonnées REGN de transfert mal converties, et l'assimilation GORI d'une absence de confirmation à une contradiction. Les champs concernés restent orange ; aucun producteur commun n'est modifié dans le lot.
+
+## Périmètre restant et prochaine action exacte
+
+1. Le run `48468687513` a été lu et vérifié ; ne pas relancer les mêmes sources. Conserver les preuves sous leur propre SHA.
+2. Achever les catalogues exacts Why/Check/Observed pour KLOT, GORI, REGN, avec preuves avant/après et verdicts séparés ; reporter seulement le périmètre effectivement relu dans les notes.
+3. Installer les preuves et catalogues dans le viewer du lot, ouvrir les actions décisives et vérifier leurs images, liens et la continuité de lecture par niveau.
+4. Passer à CD82, DC22, ETAG à partir de l'inventaire et des reçus déjà relus, puis EVAS, FITE, FUIT, G50T, GIGO, HOLE, ISOS, KEYD, SB26, SP80, SS03, SS04, SWCH, THER, TU93 par petites séries. Les 54 actions historiques de l'inventaire sont des échantillons, pas une revue intégrale des 18 jeux.
+
+## Règle d'admission
+
+Chaque canal est comparé à l'hérité sur la même action. Il faut un texte exact plus clair, fidèle et traçable pour l'admettre. Une réussite du jeu, une forme AST similaire ou l'approbation d'un autre canal ne suffit pas. Les textes en attente ou moins précis restent orange. Les notes F restent liées à F jusqu'à une nouvelle revue explicitement bornée.
+
+</details>

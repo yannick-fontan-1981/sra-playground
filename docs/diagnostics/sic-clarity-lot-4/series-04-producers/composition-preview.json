@@ -1,0 +1,977 @@
+{
+  "schema": "sic.retained-fixture-composition-preview.v1",
+  "inputSourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+  "inputSourceRun": 48395000648,
+  "candidateBaseSha": "745d9eb4618e91b1188c01d86f503f8eb59ace42",
+  "nativeReplay": false,
+  "note": "Source producers invoked on retained public F fixtures. MIND decision-card stub is scoped to narration; compiled card and full native transfer are covered by the separate existing transfer test.",
+  "rows": [
+    {
+      "game": "HPDL",
+      "level": 5,
+      "sequence": 32,
+      "sourceLine": {
+        "artifact": "choice-rationale-lot-07-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+        "artifactSha256": "0052d42992b9fac1e974da4931636c75b16a5a662b50adee401baaede6801281",
+        "member": "candidate.jsonl.audit.jsonl",
+        "offset": 164856041,
+        "bytes": 228549,
+        "sha256": "fc98a185f4f354ba95812b3eb354ae1fe6f5fe7f0b90a7dbbfe7f824adb24c13"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:32:frame:5946a11834514ed7",
+      "command": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 59,
+          "y": 29
+        }
+      },
+      "legacy": {
+        "reason": {
+          "structured": "The model predicts 4 captures and 2 changes for all 13 pieces and the selected arrangement minimizes the cost among 1 compatible arrangement over 3 commands and the modeled arrangement requires the light gray setting of the selected receiver so the command can prepare the modeled arrangement.",
+          "legacy": "The projected arrangement covers all 13 units. It needs receiver 6 to use output color light gray.",
+          "category": "prewritten",
+          "displayText": "The projected arrangement covers all 13 units. It needs receiver 6 to use output color light gray.",
+          "structuredQualificationPending": true,
+          "provenance": "legacy_wording"
+        },
+        "expectation": {
+          "structured": null,
+          "legacy": "The output color should change from cyan to red. The sequence and the other settings should stay in place.",
+          "category": "prewritten",
+          "displayText": "The output color should change from cyan to red. The sequence and the other settings should stay in place.",
+          "structuredQualificationPending": false,
+          "provenance": "legacy_wording"
+        },
+        "result": {
+          "structured": "118 pixels changed. The return supported the prediction after Click.",
+          "legacy": "Receiver 6 changed its output color to red. The sequence and the other settings stayed in place.",
+          "category": "prewritten",
+          "displayText": "Receiver 6 changed its output color to red. The sequence and the other settings stayed in place.",
+          "structuredQualificationPending": true,
+          "provenance": "legacy_wording"
+        }
+      },
+      "beforeComposed": {
+        "why": "The model predicts 4 captures and 2 changes for all 13 pieces and the selected arrangement minimizes the cost among 1 compatible arrangement over 3 commands and the modeled arrangement requires the light gray setting of the selected receiver so the command can prepare the modeled arrangement.",
+        "check": null
+      },
+      "afterComposed": {
+        "why": "The modeled arrangement requires the light gray color from the selected receiver at pixel (54, 30). Click should change the color at pixel (59, 29) from the cyan color to the red color. The planned setting requires 1 remaining change after Click. The model predicts 4 captures and 2 changes for all 13 pieces. The selected arrangement minimizes the cost among 1 compatible arrangement over 3 commands. The route of 3 commands includes 1 launch.",
+        "check": "Check whether the color at pixel (59, 29) changes from the cyan color to the red color. Check whether the sequence at pixel (31, 7) and the other settings stay unchanged."
+      },
+      "facts": {
+        "units": 13,
+        "captures": 4,
+        "paints": 2,
+        "cost": 3,
+        "eligibleCosts": [
+          3
+        ],
+        "linked": true,
+        "command": "ACTION6",
+        "sequenceBox": [
+          6,
+          6,
+          56,
+          8
+        ],
+        "edit": {
+          "field": "second_field",
+          "current": 9,
+          "desired": 14,
+          "expected": 8,
+          "reused": false,
+          "receiver": 5,
+          "point": [
+            59,
+            29
+          ],
+          "receiverBox": [
+            46,
+            27,
+            62,
+            34
+          ],
+          "cycleDomain": [
+            9,
+            8,
+            14
+          ],
+          "increment": 1,
+          "remainingAfter": 1
+        }
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:32:frame:5946a11834514ed7",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:28:frame:e037b0f871e9d168",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:29:frame:77e453fed526b031",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:30:frame:67c6ddd3fc43aa00",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:31:frame:8486886b3c1102d6"
+      ],
+      "admission": "pending native L1 replay and independent review; no registry mutation"
+    },
+    {
+      "game": "HPDL",
+      "level": 5,
+      "sequence": 33,
+      "sourceLine": {
+        "artifact": "choice-rationale-lot-07-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+        "artifactSha256": "0052d42992b9fac1e974da4931636c75b16a5a662b50adee401baaede6801281",
+        "member": "candidate.jsonl.audit.jsonl",
+        "offset": 165084590,
+        "bytes": 228364,
+        "sha256": "ac3686307e3d6964e3497692812c7354aa61a8bfaa27feb69ff6f6eec5abb2a0"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:33:frame:4ff980e55d0e1d78",
+      "command": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 59,
+          "y": 29
+        }
+      },
+      "legacy": {
+        "reason": {
+          "structured": "The model predicts 4 captures and 2 changes for all 13 pieces and the selected arrangement minimizes the cost among 1 compatible arrangement over 2 commands and the modeled arrangement requires the light gray setting of the selected receiver so the command can prepare the modeled arrangement.",
+          "legacy": "The projected arrangement covers all 13 units. It needs receiver 6 to use output color light gray.",
+          "category": "prewritten",
+          "displayText": "The projected arrangement covers all 13 units. It needs receiver 6 to use output color light gray.",
+          "structuredQualificationPending": true,
+          "provenance": "legacy_wording"
+        },
+        "expectation": {
+          "structured": null,
+          "legacy": "The output color should change from red to light gray. The sequence and the other settings should stay in place.",
+          "category": "prewritten",
+          "displayText": "The output color should change from red to light gray. The sequence and the other settings should stay in place.",
+          "structuredQualificationPending": false,
+          "provenance": "legacy_wording"
+        },
+        "result": {
+          "structured": "12 pixels changed. The return supported the prediction after Click.",
+          "legacy": "Receiver 6 changed its output color to light gray. The sequence and the other settings stayed in place.",
+          "category": "prewritten",
+          "displayText": "Receiver 6 changed its output color to light gray. The sequence and the other settings stayed in place.",
+          "structuredQualificationPending": true,
+          "provenance": "legacy_wording"
+        }
+      },
+      "beforeComposed": {
+        "why": "The model predicts 4 captures and 2 changes for all 13 pieces and the selected arrangement minimizes the cost among 1 compatible arrangement over 2 commands and the modeled arrangement requires the light gray setting of the selected receiver so the command can prepare the modeled arrangement.",
+        "check": null
+      },
+      "afterComposed": {
+        "why": "The modeled arrangement requires the light gray color from the selected receiver at pixel (54, 30). Click should change the color at pixel (59, 29) from the red color to the light gray color. The next change should reach the planned setting. The model predicts 4 captures and 2 changes for all 13 pieces. The selected arrangement minimizes the cost among 1 compatible arrangement over 2 commands. The route of 2 commands includes 1 launch.",
+        "check": "Check whether the color at pixel (59, 29) changes from the red color to the light gray color. Check whether the sequence at pixel (31, 7) and the other settings stay unchanged."
+      },
+      "facts": {
+        "units": 13,
+        "captures": 4,
+        "paints": 2,
+        "cost": 2,
+        "eligibleCosts": [
+          2
+        ],
+        "linked": true,
+        "command": "ACTION6",
+        "sequenceBox": [
+          6,
+          6,
+          56,
+          8
+        ],
+        "edit": {
+          "field": "second_field",
+          "current": 8,
+          "desired": 14,
+          "expected": 14,
+          "reused": false,
+          "receiver": 5,
+          "point": [
+            59,
+            29
+          ],
+          "receiverBox": [
+            46,
+            27,
+            62,
+            34
+          ],
+          "cycleDomain": [
+            9,
+            8,
+            14
+          ],
+          "increment": 1,
+          "remainingAfter": 0
+        }
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:33:frame:4ff980e55d0e1d78",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:29:frame:77e453fed526b031",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:30:frame:67c6ddd3fc43aa00",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:31:frame:8486886b3c1102d6",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:32:frame:5946a11834514ed7"
+      ],
+      "admission": "pending native L1 replay and independent review; no registry mutation"
+    },
+    {
+      "game": "HPDL",
+      "level": 6,
+      "sequence": 54,
+      "sourceLine": {
+        "artifact": "choice-rationale-lot-07-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+        "artifactSha256": "0052d42992b9fac1e974da4931636c75b16a5a662b50adee401baaede6801281",
+        "member": "candidate.jsonl.audit.jsonl",
+        "offset": 173277939,
+        "bytes": 2552645,
+        "sha256": "9b6f32f51f513d75e64c0eb3ce47d20ac97e6bf52294e21e927846178c3b5acc"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:54:frame:37502c5c132fbec8",
+      "command": {
+        "action_ref": "ACTION5",
+        "data": {}
+      },
+      "legacy": {
+        "reason": {
+          "structured": "The model predicts 6 captures and 2 changes for all 18 pieces and the selected arrangement minimizes the cost among 1 compatible arrangement over 1 command and the observed setting matches the modeled arrangement so check whether the selected arrangement covers all 18 pieces.",
+          "legacy": "The model covers all 18 units with 6 captures and 2 color changes using the current settings. Launch tests that prediction.",
+          "category": "prewritten",
+          "displayText": "The model covers all 18 units with 6 captures and 2 color changes using the current settings. Launch tests that prediction.",
+          "structuredQualificationPending": true,
+          "provenance": "legacy_wording"
+        },
+        "expectation": {
+          "structured": null,
+          "legacy": "Watch whether the sequence is processed completely and whether the level advances.",
+          "category": "prewritten",
+          "displayText": "Watch whether the sequence is processed completely and whether the level advances.",
+          "structuredQualificationPending": false,
+          "provenance": "legacy_wording"
+        },
+        "result": {
+          "structured": "SIC completed level 6.",
+          "legacy": "In the winning animation the strip fills as the sequence indicators change. The last frame of that measurement shows all 18 units marked and the strip full. The game recorded another completed level.",
+          "category": "prewritten",
+          "displayText": "In the winning animation the strip fills as the sequence indicators change. The last frame of that measurement shows all 18 units marked and the strip full. The game recorded another completed level.",
+          "structuredQualificationPending": true,
+          "provenance": "legacy_wording"
+        }
+      },
+      "beforeComposed": {
+        "why": "The model predicts 6 captures and 2 changes for all 18 pieces and the selected arrangement minimizes the cost among 1 compatible arrangement over 1 command and the observed setting matches the modeled arrangement so check whether the selected arrangement covers all 18 pieces.",
+        "check": null
+      },
+      "afterComposed": {
+        "why": "The observed setting matches the modeled arrangement. Check whether the selected arrangement covers all 18 pieces. The model predicts 6 captures and 2 changes for all 18 pieces. The selected arrangement minimizes the cost among 1 compatible arrangement over 1 command. The route of 1 command includes 1 launch.",
+        "check": "Check whether the receivers process all 18 pieces. Check whether the level advances."
+      },
+      "facts": {
+        "units": 18,
+        "captures": 6,
+        "paints": 2,
+        "cost": 1,
+        "eligibleCosts": [
+          1
+        ],
+        "linked": true,
+        "command": "ACTION5",
+        "sequenceBox": [
+          6,
+          6,
+          58,
+          7
+        ],
+        "edit": null
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:54:frame:37502c5c132fbec8",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:50:frame:a3087c8816a9d57a",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:51:frame:b21c283b172b581a",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:52:frame:7c8668a905a65aa5",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:53:frame:03ce80cc9448f688"
+      ],
+      "admission": "pending native L1 replay and independent review; no registry mutation"
+    },
+    {
+      "game": "MIND",
+      "level": 6,
+      "sequence": 70,
+      "sourceLine": {
+        "artifact": "choice-rationale-lot-20-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+        "artifactSha256": "79b431e5cad0f14b55787c17899d6030db0aed75e49bd887fb1ca59db8879a76",
+        "member": "candidate.jsonl.audit.jsonl",
+        "offset": 305486540,
+        "bytes": 583879,
+        "sha256": "db05ffd4a31ed4515bca84a34d528ff13de8af3db4ec71136702bdf0bbce6a4a"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:70:frame:760eebff33bf89a7",
+      "command": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 4,
+          "y": 54
+        }
+      },
+      "legacy": {
+        "reason": {
+          "structured": "7776 answers fit the observed feedback and the selected trial minimizes the worst-case count of 155 answers among 52 tested trials.",
+          "legacy": "7776 answers fit the current feedback. This tile preserves the chosen trial, which leaves at most 155 possible answers if it is rejected, the smallest worst case among the trials compared.",
+          "category": "prewritten",
+          "displayText": "7776 answers fit the current feedback. This tile preserves the chosen trial, which leaves at most 155 possible answers if it is rejected, the smallest worst case among the trials compared.",
+          "structuredQualificationPending": true,
+          "provenance": "legacy_wording"
+        },
+        "expectation": {
+          "structured": null,
+          "legacy": "The tile appears in slot 1, with previously entered tiles preserved.",
+          "category": "prewritten",
+          "displayText": "The tile appears in slot 1, with previously entered tiles preserved.",
+          "structuredQualificationPending": false,
+          "provenance": "legacy_wording"
+        },
+        "result": {
+          "structured": "25 pixels changed. The return supported the prediction after Click.",
+          "legacy": "The tile appeared in slot 1, with earlier entries preserved. The palette kept this color available for another selection.",
+          "category": "prewritten",
+          "displayText": "The tile appeared in slot 1, with earlier entries preserved. The palette kept this color available for another selection.",
+          "structuredQualificationPending": true,
+          "provenance": "legacy_wording"
+        }
+      },
+      "beforeComposed": {
+        "why": "7776 answers fit the observed feedback and the selected trial minimizes the worst-case count of 155 answers among 52 tested trials.",
+        "check": null
+      },
+      "afterComposed": {
+        "why": "7776 possible answers remain. The red tile at pixel (4, 54) should fill the next slot at pixel (4, 46) to continue the selected trial. The model predicts at most 155 remaining answers if the positional feedback contradicts the complete trial after the submission. The selected trial minimizes the worst-case count of the answers among 52 compared trials.",
+        "check": "Check whether the red tile appears in the next slot at pixel (4, 46)."
+      },
+      "facts": {
+        "command": "ACTION6",
+        "value": 8,
+        "slots": 5,
+        "prefix": [],
+        "candidates": 7776,
+        "active": true,
+        "knownSubmission": false,
+        "worstResidual": 155,
+        "evaluatedTrials": 52,
+        "trial": [
+          8,
+          14,
+          9,
+          6,
+          12
+        ],
+        "revealed": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "feedbackRows": [],
+        "palettePoint": [
+          4,
+          54
+        ],
+        "slotPoints": [
+          [
+            4,
+            46
+          ],
+          [
+            10,
+            46
+          ],
+          [
+            16,
+            46
+          ],
+          [
+            22,
+            46
+          ],
+          [
+            28,
+            46
+          ]
+        ],
+        "entryRows": [
+          [
+            4,
+            5
+          ],
+          [
+            4,
+            46
+          ]
+        ]
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:70:frame:760eebff33bf89a7",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:66:frame:d0ee034a0a6acdab",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:67:frame:bf8b245d2a55716d",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:68:frame:187bc56bf1080d0d",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:69:frame:bd54a00df2847bbc"
+      ],
+      "admission": "pending native L1 replay and independent review; no registry mutation"
+    },
+    {
+      "game": "MIND",
+      "level": 6,
+      "sequence": 72,
+      "sourceLine": {
+        "artifact": "choice-rationale-lot-20-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+        "artifactSha256": "79b431e5cad0f14b55787c17899d6030db0aed75e49bd887fb1ca59db8879a76",
+        "member": "candidate.jsonl.audit.jsonl",
+        "offset": 306320571,
+        "bytes": 250222,
+        "sha256": "ff39a01cce087d3ee2ccc97c86b403717327acabace859cc36af0461a8202d12"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:72:frame:76906f57ebe67199",
+      "command": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 16,
+          "y": 54
+        }
+      },
+      "legacy": {
+        "reason": {
+          "structured": "7776 answers fit the observed feedback and the prefix of 2 tiles matches the selected trial and the selected trial minimizes the worst-case count of 155 answers.",
+          "legacy": "7776 answers fit the current feedback. This tile preserves the chosen trial, which leaves at most 155 possible answers if it is rejected, the smallest worst case among the trials compared.",
+          "category": "prewritten",
+          "displayText": "7776 answers fit the current feedback. This tile preserves the chosen trial, which leaves at most 155 possible answers if it is rejected, the smallest worst case among the trials compared.",
+          "structuredQualificationPending": true,
+          "provenance": "legacy_wording"
+        },
+        "expectation": {
+          "structured": null,
+          "legacy": "The tile appears in slot 3, with previously entered tiles preserved.",
+          "category": "prewritten",
+          "displayText": "The tile appears in slot 3, with previously entered tiles preserved.",
+          "structuredQualificationPending": false,
+          "provenance": "legacy_wording"
+        },
+        "result": {
+          "structured": "25 pixels changed. The return supported the prediction after Click.",
+          "legacy": "The tile appeared in slot 3, with earlier entries preserved.",
+          "category": "prewritten",
+          "displayText": "The tile appeared in slot 3, with earlier entries preserved.",
+          "structuredQualificationPending": true,
+          "provenance": "legacy_wording"
+        }
+      },
+      "beforeComposed": {
+        "why": "7776 answers fit the observed feedback and the prefix of 2 tiles matches the selected trial and the selected trial minimizes the worst-case count of 155 answers.",
+        "check": null
+      },
+      "afterComposed": {
+        "why": "7776 possible answers remain. The blue tile at pixel (16, 54) should fill the next slot at pixel (16, 46) to continue the selected trial. The prefix of the red tile at pixel (4, 46) and the green tile at pixel (10, 46) matches the selected trial. The model predicts at most 155 remaining answers if the positional feedback contradicts the complete trial after the submission. The selected trial minimizes the worst-case count of the answers.",
+        "check": "Check whether the blue tile appears in the next slot at pixel (16, 46). Check whether the prefix of the red tile at pixel (4, 46) and the green tile at pixel (10, 46) stays unchanged."
+      },
+      "facts": {
+        "command": "ACTION6",
+        "value": 9,
+        "slots": 5,
+        "prefix": [
+          8,
+          14
+        ],
+        "candidates": 7776,
+        "active": true,
+        "knownSubmission": false,
+        "worstResidual": 155,
+        "continuedPlan": true,
+        "trial": [
+          8,
+          14,
+          9,
+          6,
+          12
+        ],
+        "revealed": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "feedbackRows": [],
+        "palettePoint": [
+          16,
+          54
+        ],
+        "slotPoints": [
+          [
+            4,
+            46
+          ],
+          [
+            10,
+            46
+          ],
+          [
+            16,
+            46
+          ],
+          [
+            22,
+            46
+          ],
+          [
+            28,
+            46
+          ]
+        ],
+        "entryRows": [
+          [
+            4,
+            5
+          ],
+          [
+            4,
+            46
+          ]
+        ]
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:72:frame:76906f57ebe67199",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:67:frame:bf8b245d2a55716d",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:68:frame:187bc56bf1080d0d",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:69:frame:bd54a00df2847bbc",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:70:frame:760eebff33bf89a7",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:71:frame:b7c2e1afaa287553"
+      ],
+      "admission": "pending native L1 replay and independent review; no registry mutation"
+    },
+    {
+      "game": "MIND",
+      "level": 6,
+      "sequence": 75,
+      "sourceLine": {
+        "artifact": "choice-rationale-lot-20-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+        "artifactSha256": "79b431e5cad0f14b55787c17899d6030db0aed75e49bd887fb1ca59db8879a76",
+        "member": "candidate.jsonl.audit.jsonl",
+        "offset": 307071411,
+        "bytes": 287941,
+        "sha256": "fb3c62d1833c9f8a42c85fed57ddfa1b6901e8b343e81fd56539a8f34aa886ce"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:75:frame:4d41c7f3bfb8f32e",
+      "command": {
+        "action_ref": "ACTION5",
+        "data": {}
+      },
+      "legacy": {
+        "reason": {
+          "structured": "5 tiles occupy 5 slots and Space produced the positional feedback for the earlier trial.",
+          "legacy": "Every slot is filled and this command produced positional feedback for an earlier trial.",
+          "category": "prewritten",
+          "displayText": "Every slot is filled and this command produced positional feedback for an earlier trial.",
+          "structuredQualificationPending": true,
+          "provenance": "legacy_wording"
+        },
+        "expectation": {
+          "structured": null,
+          "legacy": "The game accepts the submitted sequence or returns positional marks for the next comparison.",
+          "category": "prewritten",
+          "displayText": "The game accepts the submitted sequence or returns positional marks for the next comparison.",
+          "structuredQualificationPending": false,
+          "provenance": "legacy_wording"
+        },
+        "result": {
+          "structured": "394 pixels changed.",
+          "legacy": "The submitted trial appeared in a feedback row with 5 marks. The entry row cleared for the next trial.",
+          "category": "prewritten",
+          "displayText": "The submitted trial appeared in a feedback row with 5 marks. The entry row cleared for the next trial.",
+          "structuredQualificationPending": true,
+          "provenance": "legacy_wording"
+        }
+      },
+      "beforeComposed": {
+        "why": "5 tiles occupy 5 slots and Space produced the positional feedback for the earlier trial.",
+        "check": null
+      },
+      "afterComposed": {
+        "why": "All 5 tiles occupy all 5 slots. Space completed the earlier level with the earlier trial.",
+        "check": "Check whether the submission completes the level or the game returns the positional feedback."
+      },
+      "facts": {
+        "command": "ACTION5",
+        "value": null,
+        "slots": 5,
+        "prefix": [
+          8,
+          14,
+          9,
+          6,
+          12
+        ],
+        "candidates": null,
+        "active": true,
+        "knownSubmission": true,
+        "trial": [
+          8,
+          14,
+          9,
+          6,
+          12
+        ],
+        "feedbackRows": [],
+        "slotPoints": [
+          [
+            4,
+            46
+          ],
+          [
+            10,
+            46
+          ],
+          [
+            16,
+            46
+          ],
+          [
+            22,
+            46
+          ],
+          [
+            28,
+            46
+          ]
+        ],
+        "entryRows": [
+          [
+            4,
+            5
+          ],
+          [
+            4,
+            46
+          ]
+        ],
+        "submissionEvidence": {
+          "command": "ACTION5",
+          "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:69:frame:bd54a00df2847bbc",
+          "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:70:frame:760eebff33bf89a7",
+          "values": [
+            14,
+            12,
+            9,
+            8,
+            6
+          ],
+          "outcome": "accepted"
+        }
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:75:frame:4d41c7f3bfb8f32e",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:70:frame:760eebff33bf89a7",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:71:frame:b7c2e1afaa287553",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:72:frame:76906f57ebe67199",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:73:frame:ef81b24ee7c03aa9",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:74:frame:e9f856961a48915e",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:69:frame:bd54a00df2847bbc"
+      ],
+      "admission": "pending native L1 replay and independent review; no registry mutation"
+    },
+    {
+      "game": "MIND",
+      "level": 6,
+      "sequence": 76,
+      "sourceLine": {
+        "artifact": "choice-rationale-lot-20-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+        "artifactSha256": "79b431e5cad0f14b55787c17899d6030db0aed75e49bd887fb1ca59db8879a76",
+        "member": "candidate.jsonl.audit.jsonl",
+        "offset": 307359352,
+        "bytes": 284572,
+        "sha256": "d7d0ef05659c42032f89c3ffc4e353b48c65b0a2cc3ad8e219af065956a501fe"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:76:frame:6772fc8a2a0c7f7d",
+      "command": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 16,
+          "y": 54
+        }
+      },
+      "legacy": {
+        "reason": {
+          "structured": "104 answers fit the observed feedback and the selected trial minimizes the worst-case count of 12 answers.",
+          "legacy": "104 answers fit the current feedback. This tile preserves the chosen trial, which leaves at most 12 possible answers if it is rejected, the smallest worst case among the trials compared.",
+          "category": "prewritten",
+          "displayText": "104 answers fit the current feedback. This tile preserves the chosen trial, which leaves at most 12 possible answers if it is rejected, the smallest worst case among the trials compared.",
+          "structuredQualificationPending": true,
+          "provenance": "legacy_wording"
+        },
+        "expectation": {
+          "structured": null,
+          "legacy": "The tile appears in slot 1, with previously entered tiles preserved.",
+          "category": "prewritten",
+          "displayText": "The tile appears in slot 1, with previously entered tiles preserved.",
+          "structuredQualificationPending": false,
+          "provenance": "legacy_wording"
+        },
+        "result": {
+          "structured": "25 pixels changed. The return supported the prediction after Click.",
+          "legacy": "The tile appeared in slot 1, with earlier entries preserved.",
+          "category": "prewritten",
+          "displayText": "The tile appeared in slot 1, with earlier entries preserved.",
+          "structuredQualificationPending": true,
+          "provenance": "legacy_wording"
+        }
+      },
+      "beforeComposed": {
+        "why": "104 answers fit the observed feedback and the selected trial minimizes the worst-case count of 12 answers.",
+        "check": null
+      },
+      "afterComposed": {
+        "why": "104 answers fit the observed feedback. The blue tile at pixel (16, 54) should fill the next slot at pixel (4, 46) to continue the selected trial. The model predicts at most 12 remaining answers if the positional feedback contradicts the complete trial after the submission. The selected trial minimizes the worst-case count of the answers.",
+        "check": "Check whether the blue tile appears in the next slot at pixel (4, 46)."
+      },
+      "facts": {
+        "command": "ACTION6",
+        "value": 9,
+        "slots": 5,
+        "prefix": [],
+        "candidates": 104,
+        "active": true,
+        "knownSubmission": false,
+        "worstResidual": 12,
+        "trial": [
+          9,
+          12,
+          8,
+          7,
+          12
+        ],
+        "revealed": [
+          null,
+          null,
+          null,
+          null,
+          4
+        ],
+        "feedbackRows": [
+          {
+            "y": 12,
+            "values": [
+              8,
+              14,
+              9,
+              6,
+              12
+            ],
+            "marks": [
+              "style:cc4da5498be93ad2",
+              "style:3378871137247659",
+              "style:cc4da5498be93ad2",
+              "style:3378871137247659",
+              "style:fd76db5c8ad0929a"
+            ],
+            "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:76:frame:6772fc8a2a0c7f7d",
+            "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:75:frame:4d41c7f3bfb8f32e"
+          }
+        ],
+        "palettePoint": [
+          16,
+          54
+        ],
+        "slotPoints": [
+          [
+            4,
+            46
+          ],
+          [
+            10,
+            46
+          ],
+          [
+            16,
+            46
+          ],
+          [
+            22,
+            46
+          ],
+          [
+            28,
+            46
+          ]
+        ],
+        "entryRows": [
+          [
+            4,
+            5
+          ],
+          [
+            4,
+            46
+          ]
+        ]
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:76:frame:6772fc8a2a0c7f7d",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:71:frame:b7c2e1afaa287553",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:72:frame:76906f57ebe67199",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:73:frame:ef81b24ee7c03aa9",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:74:frame:e9f856961a48915e",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:75:frame:4d41c7f3bfb8f32e"
+      ],
+      "admission": "pending native L1 replay and independent review; no registry mutation"
+    },
+    {
+      "game": "MIND",
+      "level": 6,
+      "sequence": 81,
+      "sourceLine": {
+        "artifact": "choice-rationale-lot-20-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+        "artifactSha256": "79b431e5cad0f14b55787c17899d6030db0aed75e49bd887fb1ca59db8879a76",
+        "member": "candidate.jsonl.audit.jsonl",
+        "offset": 308653439,
+        "bytes": 249399,
+        "sha256": "3eee811e42a5076a0535eba257afb6fa00b43260fbb168de7ad7586004d78f90"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:81:frame:bac8d96b9c12dec7",
+      "command": {
+        "action_ref": "ACTION5",
+        "data": {}
+      },
+      "legacy": {
+        "reason": {
+          "structured": "5 tiles occupy 5 slots and Space produced the positional feedback for the earlier trial.",
+          "legacy": "Every slot is filled and this command produced positional feedback for an earlier trial.",
+          "category": "prewritten",
+          "displayText": "Every slot is filled and this command produced positional feedback for an earlier trial.",
+          "structuredQualificationPending": true,
+          "provenance": "legacy_wording"
+        },
+        "expectation": {
+          "structured": null,
+          "legacy": "The game accepts the submitted sequence or returns positional marks for the next comparison.",
+          "category": "prewritten",
+          "displayText": "The game accepts the submitted sequence or returns positional marks for the next comparison.",
+          "structuredQualificationPending": false,
+          "provenance": "legacy_wording"
+        },
+        "result": {
+          "structured": "355 pixels changed.",
+          "legacy": "The submitted trial appeared in a feedback row with 5 marks. The entry row cleared for the next trial.",
+          "category": "prewritten",
+          "displayText": "The submitted trial appeared in a feedback row with 5 marks. The entry row cleared for the next trial.",
+          "structuredQualificationPending": true,
+          "provenance": "legacy_wording"
+        }
+      },
+      "beforeComposed": {
+        "why": "5 tiles occupy 5 slots and Space produced the positional feedback for the earlier trial.",
+        "check": null
+      },
+      "afterComposed": {
+        "why": "All 5 tiles occupy all 5 slots. Space produced the positional feedback for the earlier trial.",
+        "check": "Check whether the submission completes the level or the game returns the positional feedback."
+      },
+      "facts": {
+        "command": "ACTION5",
+        "value": null,
+        "slots": 5,
+        "prefix": [
+          9,
+          12,
+          8,
+          7,
+          12
+        ],
+        "candidates": null,
+        "active": true,
+        "knownSubmission": true,
+        "trial": [
+          9,
+          12,
+          8,
+          7,
+          12
+        ],
+        "feedbackRows": [
+          {
+            "y": 12,
+            "values": [
+              8,
+              14,
+              9,
+              6,
+              12
+            ],
+            "marks": [
+              "style:cc4da5498be93ad2",
+              "style:3378871137247659",
+              "style:cc4da5498be93ad2",
+              "style:3378871137247659",
+              "style:fd76db5c8ad0929a"
+            ],
+            "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:76:frame:6772fc8a2a0c7f7d",
+            "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:75:frame:4d41c7f3bfb8f32e"
+          }
+        ],
+        "slotPoints": [
+          [
+            4,
+            46
+          ],
+          [
+            10,
+            46
+          ],
+          [
+            16,
+            46
+          ],
+          [
+            22,
+            46
+          ],
+          [
+            28,
+            46
+          ]
+        ],
+        "entryRows": [
+          [
+            4,
+            5
+          ],
+          [
+            4,
+            46
+          ]
+        ],
+        "submissionEvidence": {
+          "command": "ACTION5",
+          "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:75:frame:4d41c7f3bfb8f32e",
+          "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:76:frame:6772fc8a2a0c7f7d",
+          "values": [
+            8,
+            14,
+            9,
+            6,
+            12
+          ],
+          "outcome": "feedback"
+        }
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:81:frame:bac8d96b9c12dec7",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:76:frame:6772fc8a2a0c7f7d",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:77:frame:aed80e4733a91b68",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:78:frame:7f939917147ad7ee",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:79:frame:37c510468861472c",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:80:frame:cf44a3bab40d2575",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:75:frame:4d41c7f3bfb8f32e"
+      ],
+      "admission": "pending native L1 replay and independent review; no registry mutation"
+    }
+  ]
+}
