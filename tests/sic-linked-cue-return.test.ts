@@ -79,3 +79,20 @@ test('A trajectory without an open passage or an opening without the trajectory 
   after[2]![8] = 7;
   assert.equal(read([start, approach, after]), undefined);
 });
+
+test('Copying another square must preserve the earlier selection in both boards', () => {
+  const { read, data, facts, before, after, receipt } = fixture();
+  Object.assign(facts, { kind: 'copy', work: 'resize', remainingMarks: 2, requiredMarks: 3 });
+  Object.assign(facts.landmarks, { cell: [1, 1] });
+  Object.assign(receipt, { command: 6, clickPosition: [1, 1] });
+  Object.assign(data, { reason: 'visible_recipe_cell_changed', input: 'ACTION6', after: data.before,
+    cell: { point: [1, 1], initial: 0 }, previous: [[2, 1]] });
+  paint(after, 5, 5, 2);
+  before[1]![2] = after[1]![2] = after[1]![1] = 9;
+  assert.match(read()!, /earlier square at pixel \(3, 2\) kept the same color/);
+  after[1]![2] = 0;
+  assert.equal(read(), undefined);
+  after[1]![2] = 9;
+  before[1]![2] = 0;
+  assert.equal(read(), undefined);
+});

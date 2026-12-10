@@ -24,7 +24,11 @@ export function linkedCueObservation(start: LinkedCue, step: LinkedCueStep, outc
     ...(step.kind === 'select' && recipe ? { marks: run.activation?.pending.map(c => c.point) ?? [],
       rest: scene.cells.filter((_, i) => !recipe.cells.includes(i)).map(c => c.point) } : {}),
     ...(step.kind === 'apply' && recipe ? { pattern: { points: recipe.cells.map(i => scene.cells[i]!.point), ink: recipe.ink } } : {}),
-    ...(step.kind === 'copy' && step.activation?.pending[0] ? { cell: step.activation.pending[0] } : {}),
+    ...(step.kind === 'copy' && step.activation?.pending[0] && recipe ? {
+      cell: step.activation.pending[0],
+      previous: recipe.cells.map(i => scene.cells[i]!.point).filter(p =>
+        !step.activation!.pending.some(c => same(c.point, p))),
+    } : {}),
     ...(step.kind === 'apply' && step.work === 'launch' ? { opening: { route: scene.routes[step.target]!,
       fill: scene.fill, supply: scene.supply ? null : run.recovery?.box ?? null } } : {}),
   };
@@ -77,8 +81,14 @@ export function linkedCueFinding(receipt: DirectionalReturn, choice: CapturedCho
   if (q.kind === 'copy' && f.reason === 'visible_recipe_cell_changed' && stationary && f.cell) {
     const old = ink(before, f.cell.point), now = ink(after, f.cell.point);
     if (old === undefined || now === undefined || !same(f.cell.point, place.cell) || old !== f.cell.initial || old === now) return;
+    if (!f.previous || f.previous.length !== q.requiredMarks - q.remainingMarks
+        || f.previous.some(p => ink(before, p) !== now || ink(after, p) !== now)) return;
     return sentences(action('change', { subject: noun('square', { location: pixel(f.cell.point) }), origin: color(old),
       destination: { preposition: 'to', term: color(now) }, tense: 'past' }),
+      ...(f.previous.length ? [action('keep', { subject: f.previous.length === 1
+        ? noun('square', { modifier: 'earlier', location: pixel(f.previous[0]!) })
+        : count('square', f.previous.length, undefined, 'earlier'),
+        object: such('the same color'), tense: 'past' })] : []),
       action('stay', { subject: noun('piece', { location: start }), manner: 'in place', tense: 'past' }));
   }
   if (q.kind === 'apply') {

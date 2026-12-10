@@ -57,8 +57,9 @@ function describeBars(before: Pose, after: Pose, field: NativeBox, colors: reado
     if ([width(start), height(start), width(end), height(end)].some(n => n <= 0)) return;
     const clipped = !same(start, box) || !same(end, now);
     const changedAxis = width(box) === height(now) && height(box) === width(now) && width(box) !== height(box);
+    const axisSwitch = (width(start) - height(start)) * (width(end) - height(end)) < 0;
     const bar = noun('bar', { ink: colors[i], location: pixel(start),
-      ...(changedAxis ? { modifier: width(box) > height(box) ? 'horizontal' as const : 'vertical' as const } : {}) });
+      ...(changedAxis || axisSwitch ? { modifier: width(box) > height(box) ? 'horizontal' as const : 'vertical' as const } : {}) });
     if (clipped && !changedAxis && (width(box) !== width(now) || height(box) !== height(now))) {
       const horizontal = width(box) !== width(now), length = horizontal ? width : height;
       result.push(action('change', { subject: noun(horizontal ? 'width' : 'height', { modifier: 'modeled', of: bar }),
@@ -80,6 +81,8 @@ function describeBars(before: Pose, after: Pose, field: NativeBox, colors: reado
       result.push(action('change', { subject: noun(horizontal ? 'width' : 'height', { of: bar }),
         origin: count('pixel', measure(start)), destination: { preposition: 'to', term: count('pixel', measure(end)) },
         ...(!same(topLeft(start), topLeft(end)) ? { location: pixel(end) } : {}), tense: 'past' }));
+      if (axisSwitch) result.push(action('become', { subject: noun('outline', { article: 'its' }), tense: 'past',
+        state: width(end) > height(end) ? 'horizontal' : 'vertical' }));
     }
   }
   if (differences.length > 2) {

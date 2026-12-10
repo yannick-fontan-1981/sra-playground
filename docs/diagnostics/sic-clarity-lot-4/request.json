@@ -1,71 +1,42 @@
 {
-  "series": "series-26d-selection-and-feedback",
+  "series": "series-27c-change-of-axis",
   "games": [
-    "CRAF",
-    "MIND",
-    "HANO"
+    "S5I5",
+    "SC25"
   ],
   "replay": true,
   "tests": [
-    "tests/sic-symbol-contribution-phase.test.ts",
-    "tests/sic-symbol-contribution-clarity.test.ts",
-    "tests/sic-feedback-trial-clarity.test.ts",
-    "tests/sic-workshop-finding.test.ts",
-    "tests/sic-ordered-support-clarity.test.ts"
+    "tests/sic-extension-return.test.ts",
+    "tests/sic-gauge-turn-clarity.test.ts",
+    "tests/sic-linked-cue-return.test.ts"
   ],
   "focus": {
-    "CRAF": [
-      1,
-      2,
-      5,
-      9,
-      32,
-      48,
-      91,
-      94,
-      99,
-      104,
-      106
-    ],
-    "MIND": [
-      1,
-      4,
-      5,
-      8,
-      9,
-      10,
-      11,
-      12,
-      13,
-      32,
-      33,
-      34,
-      35,
-      36,
-      37,
-      72,
-      75,
-      81,
-      87,
-      93
-    ],
-    "HANO": [
-      1,
-      2,
-      6,
-      8,
-      13,
-      14,
-      15,
-      16,
+    "S5I5": [
       17,
-      37,
-      38,
-      39,
-      40,
-      41,
-      42,
-      60
+      108,
+      173,
+      194,
+      195,
+      196,
+      214,
+      218,
+      219
+    ],
+    "SC25": [
+      64,
+      65,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      96,
+      122,
+      139,
+      152,
+      153
     ]
   }
 }
