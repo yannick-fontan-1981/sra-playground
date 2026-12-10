@@ -19,3 +19,9 @@ Le [premier essai](https://github.com/yannick-fontan-1981/sra-playground/actions
 - WA30 A379–380. « 2 waiting turns are at most 2 allowed turns » devient un dernier tour d’attente avec la position de l’autre porteur et la case de contact à surveiller. A403 conserve comme témoin de transport la première prise déplacée à A387. La prise actuelle reste à vérifier.
 
 Prochaine action — terminer les matrices pour les trois jeux. Dans WA30, ouvrir le changement de famille A70→81 et les 121 Check qui exigent des positions projetées sans encore les nommer. Vérifier le nouveau reçu depuis L1.
+
+## Revues intégrales
+
+- [S5I5 sur e09ef02a](S5I5-native-review-e09ef02a.md), [base historique complète](../series-12/S5I5-native-review-b525faab.md) et [passage précédent](../series-14/S5I5-native-review-39bb2c62.md). 252 gestes, dix Why ajustés depuis 14 et 746 champs identiques. 4,1/5, 252 Why, 252 Check et 3 Observed proposés.
+- [FOGW sur e09ef02a](FOGW-full-e09ef02a.md), [comparaison d2bb9230](FOGW-full-d2bb9230.md). Sur 173 gestes, 123 Why et 51 Check changent. Les 114 panneaux des 38 images de contrôle concordent avec les trois vues natives par échantillonnage au centre de chaque pixel logique. 4,2/5, 167 Why et 167 Check proposés. Tous les Observed gardent l’orange.
+- WA30 sur e09ef02a. 178 Why et 39 Check modifiés depuis 14. Le contrôle des 597 positions du porteur et des 511 poses prédites sur les trames ne révèle pas d’écart. A81 conserve une pièce non adjacente dans le modèle. A612 et A613 conservent une position externe ancienne. Ces trois réserves sont distinctes de la position du porteur.

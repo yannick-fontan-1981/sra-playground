@@ -67,12 +67,15 @@ Relier la recette au consommateur qui ne dispose pas d’assez d’autres exempl
 
 ## FOGW
 
-Directions non mesurées, support bleu et suivi de la couleur actuelle du porteur. [Revue](series-03/d2bb9230/review-d2bb9230.json.gz) · [Run d2bb9230](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48481898597)
+Suivre les deux demandes. Revenir à la septième image du retour A137 pour comprendre la reprise de A138. [Revue](series-15/FOGW-full-e09ef02a.md) · [Run e09ef02a](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48559107195)
 
 | Niveau | Actions globales A | Rangs locaux |
 |---|---|---|
-| L1 | 1, 4, 9, 11 | 1, 4, 9, 11 |
-| L4 | 48, 69–70, 72 | 5, 26–27, 29 |
+| L1 | 1–4, 9, 11 | 1–4, 9, 11 |
+| L2 | 19, 24–25 | 1, 6–7 |
+| L4 | 45–48, 69–70, 72 | 2–5, 26–27, 29 |
+| L5 | 73, 92–93, 101–106 | 1, 20–21, 29–34 |
+| L6 | 135–138, 156–158 | 25–28, 46–48 |
 
 ## GABA
 
@@ -142,13 +145,14 @@ Distinguer une sortie inverse prévue d’une liaison mesurée et suivre les por
 
 ## S5I5
 
-Distinguer un quart de tour d’un demi-tour et situer la partie visible de la jauge. [Revue](series-14/S5I5-native-review-39bb2c62.md) · [Run 39bb2c62](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48556879253)
+Situer le bras bleu autour du carré jaune, distinguer les deux cibles et retrouver la partie visible de la jauge. [Revue](series-15/S5I5-native-review-e09ef02a.md) · [Run e09ef02a](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48559107195)
 
 | Niveau | Actions globales A | Rangs locaux |
 |---|---|---|
+| L2 | 17 | 4 |
 | L5 | 124–125, 144–146 | 6–7, 26–28 |
 | L6 | 147 | 1 |
-| L7 | 194–195, 209–210, 214 | 23–24, 38–39, 43 |
+| L7 | 194–196, 209–210, 214 | 23–25, 38–39, 43 |
 | L8 | 218–219, 228, 235–236, 249 | 2–3, 12, 19–20, 33 |
 
 ## SC25

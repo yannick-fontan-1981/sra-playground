@@ -2,7 +2,7 @@
 
 Branche `codex/sic-clarity-lot-4` issue de la PR #318 `966661d1`. [Index](review-index.json) · [Actions Playground](playground-actions.md) · [Cas communs](common-integration.md).
 
-**18 revues intégrales sur 21**, 3041 actions relues, 9123 champs, 1338 Why, 1717 Check et 19 Observed proposés en blanc. Aucune activation commune. Les 17 raisons encore absentes des priorités sont GARE A1–16 et PIPE A13.
+**19 revues intégrales sur 21**, 3167 actions relues et 9501 champs. 1479 Why, 1843 Check et 19 Observed proposés en blanc. Aucune activation commune. Les 17 raisons encore absentes des priorités sont GARE A1–16 et PIPE A13.
 
 ## Derniers résultats vérifiés
 
@@ -37,6 +37,6 @@ Le [rejeu 15b](https://github.com/yannick-fontan-1981/sra-playground/actions/run
 
 ## Série 15 vérifiée
 
-[Reçu et preuves](series-15/README.md) au SHA `e09ef02afc05fd5d1d4b2817136d5da0c77a8ef0`. 112 tests, 1 038 gestes et 23 niveaux depuis L1. Trace, effets, préfixes et budgets identiques à F. S5I5 A219 situe le bras bleu mobile et WA30 A380 signale la dernière attente. Les notes restent celles des matrices sauvegardées jusqu’à clôture des nouvelles lectures.
+[Reçu et preuves](series-15/README.md) au SHA `e09ef02afc05fd5d1d4b2817136d5da0c77a8ef0`. 112 tests, 1 038 gestes et 23 niveaux depuis L1. Trace, effets, préfixes et budgets identiques à F. S5I5 A219 situe le bras bleu mobile et WA30 A380 signale la dernière attente. S5I5 atteint 4,1/5 sur 252 actions et FOGW 4,2/5 sur 173. Les 173 Observed de FOGW restent orange.
 
-**Prochaine action** — lire le reçu de CN04 sur `ff6c10c2c608c22e34ee54207ff3cfa46998e1a8`. Puis vérifier en série 17 le porteur distant WA30 A81, le bord attendu à A558 et les coûts de 24, 27 et 28 commandes à A487. Le premier geste retenu reste identique.
+**Prochaine action** — lire le reçu de CN04 sur `ff6c10c2c608c22e34ee54207ff3cfa46998e1a8`. Puis vérifier en série 17 sur `df61125cbbc05a50ab896a0842747e6c99190f7e` le porteur distant WA30 A81, le bord attendu à A558 et les coûts de 24, 27 et 28 commandes à A487. Le premier geste retenu reste identique.

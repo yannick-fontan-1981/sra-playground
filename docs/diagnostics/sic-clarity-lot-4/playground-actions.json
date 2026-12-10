@@ -359,16 +359,26 @@
     },
     {
       "game": "FOGW",
-      "sourceSha": "d2bb9230ca263f06a019e71bf52acae5dee4c097",
-      "runId": 48481898597,
-      "reviewFile": "series-03/d2bb9230/review-d2bb9230.json.gz",
-      "purpose": "Directions non mesurées, support bleu et suivi de la couleur actuelle du porteur.",
-      "numberingEvidence": "source-identity-78666b51.json#nativeResultsBySource",
+      "sourceSha": "e09ef02afc05fd5d1d4b2817136d5da0c77a8ef0",
+      "runId": 48559107195,
+      "reviewFile": "series-15/FOGW-full-e09ef02a.json.gz",
+      "purpose": "Suivre les deux demandes. Revenir à la septième image du retour A137 pour comprendre la reprise de A138.",
+      "numberingEvidence": "series-15/receipt.json",
       "anchors": [
         {
           "level": 1,
           "globalAction": 1,
           "localAction": 1
+        },
+        {
+          "level": 1,
+          "globalAction": 2,
+          "localAction": 2
+        },
+        {
+          "level": 1,
+          "globalAction": 3,
+          "localAction": 3
         },
         {
           "level": 1,
@@ -384,6 +394,36 @@
           "level": 1,
           "globalAction": 11,
           "localAction": 11
+        },
+        {
+          "level": 2,
+          "globalAction": 19,
+          "localAction": 1
+        },
+        {
+          "level": 2,
+          "globalAction": 24,
+          "localAction": 6
+        },
+        {
+          "level": 2,
+          "globalAction": 25,
+          "localAction": 7
+        },
+        {
+          "level": 4,
+          "globalAction": 45,
+          "localAction": 2
+        },
+        {
+          "level": 4,
+          "globalAction": 46,
+          "localAction": 3
+        },
+        {
+          "level": 4,
+          "globalAction": 47,
+          "localAction": 4
         },
         {
           "level": 4,
@@ -404,6 +444,86 @@
           "level": 4,
           "globalAction": 72,
           "localAction": 29
+        },
+        {
+          "level": 5,
+          "globalAction": 73,
+          "localAction": 1
+        },
+        {
+          "level": 5,
+          "globalAction": 92,
+          "localAction": 20
+        },
+        {
+          "level": 5,
+          "globalAction": 93,
+          "localAction": 21
+        },
+        {
+          "level": 5,
+          "globalAction": 101,
+          "localAction": 29
+        },
+        {
+          "level": 5,
+          "globalAction": 102,
+          "localAction": 30
+        },
+        {
+          "level": 5,
+          "globalAction": 103,
+          "localAction": 31
+        },
+        {
+          "level": 5,
+          "globalAction": 104,
+          "localAction": 32
+        },
+        {
+          "level": 5,
+          "globalAction": 105,
+          "localAction": 33
+        },
+        {
+          "level": 5,
+          "globalAction": 106,
+          "localAction": 34
+        },
+        {
+          "level": 6,
+          "globalAction": 135,
+          "localAction": 25
+        },
+        {
+          "level": 6,
+          "globalAction": 136,
+          "localAction": 26
+        },
+        {
+          "level": 6,
+          "globalAction": 137,
+          "localAction": 27
+        },
+        {
+          "level": 6,
+          "globalAction": 138,
+          "localAction": 28
+        },
+        {
+          "level": 6,
+          "globalAction": 156,
+          "localAction": 46
+        },
+        {
+          "level": 6,
+          "globalAction": 157,
+          "localAction": 47
+        },
+        {
+          "level": 6,
+          "globalAction": 158,
+          "localAction": 48
         }
       ],
       "purposeByLevel": {
@@ -1108,12 +1228,17 @@
     },
     {
       "game": "S5I5",
-      "sourceSha": "39bb2c629a198fc8a1d2b2d4c1c1e800e1d3c96b",
-      "runId": 48556879253,
-      "reviewFile": "series-14/S5I5-native-review-39bb2c62.json.gz",
-      "purpose": "Distinguer un quart de tour d’un demi-tour et situer la partie visible de la jauge.",
-      "numberingEvidence": "series-14/receipt.json",
+      "sourceSha": "e09ef02afc05fd5d1d4b2817136d5da0c77a8ef0",
+      "runId": 48559107195,
+      "reviewFile": "series-15/S5I5-native-review-e09ef02a.json.gz",
+      "purpose": "Situer le bras bleu autour du carré jaune, distinguer les deux cibles et retrouver la partie visible de la jauge.",
+      "numberingEvidence": "series-15/receipt.json",
       "anchors": [
+        {
+          "level": 2,
+          "globalAction": 17,
+          "localAction": 4
+        },
         {
           "level": 5,
           "globalAction": 124,
@@ -1153,6 +1278,11 @@
           "level": 7,
           "globalAction": 195,
           "localAction": 24
+        },
+        {
+          "level": 7,
+          "globalAction": 196,
+          "localAction": 25
         },
         {
           "level": 7,
