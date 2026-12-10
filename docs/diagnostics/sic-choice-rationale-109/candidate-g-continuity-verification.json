@@ -1,0 +1,194 @@
+{
+  "schema": "sic.continuity-resumed-verification.v1",
+  "candidate": "G",
+  "sourceSha": "81e97572a31cb2b1592d21ab0f71e86de0d32066",
+  "verificationScope": "Local 27-game protected continuity contract including SS10 L1-L5; not a 109-game strict campaign and not editorial admission.",
+  "status": "in-progress",
+  "passed": false,
+  "sourceBoundFinal": false,
+  "completeRoster": false,
+  "expectedRoster": [
+    "AR25",
+    "CGWL",
+    "COLM",
+    "DC22",
+    "ESCT",
+    "ETAG",
+    "GABA",
+    "GRAV",
+    "HANO",
+    "LF52",
+    "LKEY",
+    "LS20",
+    "PORT",
+    "SIGN",
+    "SK48",
+    "SNAR",
+    "SS01",
+    "SS02",
+    "SS03",
+    "SS04",
+    "SS05",
+    "SS06",
+    "SS07",
+    "SS10",
+    "VOIS",
+    "WA30",
+    "WEAV"
+  ],
+  "expectedGames": 27,
+  "expectedLevels": 175,
+  "actualRoster": [
+    "WA30"
+  ],
+  "missingRoster": [
+    "AR25",
+    "CGWL",
+    "COLM",
+    "DC22",
+    "ESCT",
+    "ETAG",
+    "GABA",
+    "GRAV",
+    "HANO",
+    "LF52",
+    "LKEY",
+    "LS20",
+    "PORT",
+    "SIGN",
+    "SK48",
+    "SNAR",
+    "SS01",
+    "SS02",
+    "SS03",
+    "SS04",
+    "SS05",
+    "SS06",
+    "SS07",
+    "SS10",
+    "VOIS",
+    "WEAV"
+  ],
+  "games": 1,
+  "levels": 9,
+  "wonLevels": 9,
+  "executedCommands": 613,
+  "resets": 0,
+  "collection": {
+    "singleNativeRun": false,
+    "reusedGames": [
+      "WA30"
+    ],
+    "newlyCollectedGames": [],
+    "reusedSourceProof": "original-source-before.json plus matching clean source-before.json of continuation",
+    "originalStartedUtc": "2026-12-10T01:04:48.179070+00:00",
+    "continuationStartedUtc": "2026-12-10T01:21:37.616250+00:00",
+    "lastCheckpointUtc": "2026-12-10T01:21:38.018904+00:00",
+    "continuationElapsedSeconds": 0.16925930976867676,
+    "newCollectionCumulativeSeconds": 0,
+    "maxConcurrentGameWorkers": 1,
+    "finalVerifierExitCode": null,
+    "finalVerifierCommand": null
+  },
+  "sourceProof": {
+    "beforeSha256": "37eb1856ec4b21a0d4189b4fa3dd96bd4ced377767ae53610a7f1c3dc9599dac",
+    "originalBeforeSha256": "d156292f65e34cf7d2c97552a5cf64bd8592dff8b2dbdb977496c76a61d737e3",
+    "afterSha256": null,
+    "sourceFiles": 4866,
+    "sourceFingerprint": "a382c92e4bf901e3747545c7ae1dbe49d75e84de0ea07c08345fdbd6e042a107",
+    "tree": "7e5c2edee83e659f5e7c26c5361f078ed19718c2",
+    "originalFingerprintMatches": true,
+    "sourceCleanBefore": true,
+    "sourceCleanAfter": null,
+    "sameFingerprintBeforeAfter": null
+  },
+  "archive": {
+    "path": "candidate-g-continuity-verification-traces.tar.gz",
+    "sha256": "bf8741381daa7ec1ea1781df8ff79c9c7dcddd7d7ff754660fad68c70cd751fb",
+    "bytes": 512259,
+    "members": 9
+  },
+  "records": [
+    {
+      "game": "WA30",
+      "receipt": "oriented-delivery.jsonl",
+      "sha256": "103b78702a706075006e4aba1f493728ef60ff8e16db3976c051467ec96eaf7b",
+      "bytes": 574932,
+      "reused": true,
+      "elapsedSeconds": 0.16904067993164062,
+      "levels": 9,
+      "wonLevels": 9,
+      "executedCommands": 613,
+      "resets": 0,
+      "contractPassed": true,
+      "archiveMember": "receipts/oriented-delivery.jsonl",
+      "startLevel": 1,
+      "finishLevel": 9,
+      "workers": 1,
+      "cap": 166,
+      "trajectory": "b66300dd5d4096e5a33d3facc34ff9f5ff21fcd6d2238d60f5f69b93a8c9add9",
+      "levelDetails": [
+        {
+          "level": 1,
+          "won": true,
+          "actions": 26
+        },
+        {
+          "level": 2,
+          "won": true,
+          "actions": 59
+        },
+        {
+          "level": 3,
+          "won": true,
+          "actions": 76
+        },
+        {
+          "level": 4,
+          "won": true,
+          "actions": 48
+        },
+        {
+          "level": 5,
+          "won": true,
+          "actions": 113
+        },
+        {
+          "level": 6,
+          "won": true,
+          "actions": 48
+        },
+        {
+          "level": 7,
+          "won": true,
+          "actions": 42
+        },
+        {
+          "level": 8,
+          "won": true,
+          "actions": 135
+        },
+        {
+          "level": 9,
+          "won": true,
+          "actions": 66
+        }
+      ],
+      "error": null
+    }
+  ],
+  "previousPartialEvidence": {
+    "path": "candidate-g-retained-continuity-check.json",
+    "games": 10,
+    "sourceAttribution": null,
+    "includedInThisVerdict": false
+  },
+  "limits": [
+    "27 protected games and 175 levels is the continuity contract, not the full G 109-game / 708-level strict campaign.",
+    "WA30 is reused from an earlier source-bound launch; remaining games are a sequential continuation, so this is not a single native launch.",
+    "The 10 older post-F receipts without recorded source identity are excluded.",
+    "The three FT09, SPOR and ESCT editorial replay receipts and scores are unchanged by this continuity gate.",
+    "Source-before/source-after equality and exact Git SHA bind this verification only to 81e97572; later commits inherit no new gameplay result."
+  ],
+  "nextAction": "Continue the remaining source-bound receipts, run the complete original verifier, and check the final source fingerprint before qualifying continuity."
+}

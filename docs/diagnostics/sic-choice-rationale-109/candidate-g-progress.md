@@ -1,8 +1,14 @@
 # Après F — source G et qualification humaine
 
-## Point de reprise du 9 décembre 2026, 19 h 19 à Recife
+## Point de reprise du 9 décembre 2026, 22 h 27 à Recife
 
-Branche de livraison : `codex/sic-choice-rationale-109`. La source G est figée et publiée sur **`81e97572a31cb2b1592d21ab0f71e86de0d32066`**. Les producteurs restent identiques pendant la revue. Les documents, catalogues et aides visuelles qui suivent ce gel n'acquièrent pas rétroactivement ses résultats.
+- **Branche :** `codex/sic-choice-rationale-109`. Dernière tête distante vérifiée : **`6f7c4cda8648ab2e91ac9b6a4273764de80da0fc`**.
+- **Source native G :** **`81e97572a31cb2b1592d21ab0f71e86de0d32066`**. Les trois reçus existants FT09/SPOR/ESCT restent inchangés ; aucun nouveau rejeu de ces jeux ni campagne G des 109 jeux.
+- **Registre d'admission figé :** **`6f7c4cda8648ab2e91ac9b6a4273764de80da0fc`**. Ses deux copies sont identiques après recompilation. Les trois projections régénérées reproduisent **759 champs blancs, 183 orange, zéro absent** ; les 180 refus, trois suspensions SPOR et 17 Check ESCT sans composition sont conservés. Preuve : [gel et empreintes](candidate-g-admission-freeze.md).
+- **Viewer à contrôler :** FT09 63/64/75 ; SPOR 23/31/48 ; ESCT 40/81/82/83/84/115. Attendu sur les 36 champs : **29 blancs et sept orange**, Why/Check/Observed séparément. Les couleurs attendues ne valent pas encore contrôle du rendu, des images ou des liens.
+- **Continuité G :** le lancement retrouvé n'avait livré que WA30. Le complément des 26 témoins manquants est en cours sur une source G propre ; [checkpoint explicite](candidate-g-continuity-verification.md). Aucun succès global n'est encore annoncé.
+- **Notes conservées :** FT09 **4,5/5**, SPOR **3,9/5**, ESCT **3,4/5**, chacune sur les six niveaux relus intégralement de G. Les 106 autres notes restent sur F avec leur périmètre par échantillons.
+- **Prochaine action exacte :** ouvrir les 12 actions et leurs preuves dans le composant Resolution Summary, conserver le contrôle des 36 champs et le fil chronologique ; terminer le contrat de continuité, puis intégrer et publier le Playground existant après vérification. F reste la dernière campagne complète vérifiée (109 jeux, 708 niveaux).
 
 ## Acquis F repris et vérifiés
 
