@@ -1,5 +1,13 @@
 # SIC clarté — lot 4
 
+## Reprise actuelle — priorités vérifiées, corrections propres suivantes
+
+- **Priorités** : GRIL source `2c1678a3`, run48470656875,6/6/74 et22tests ; GARE source `ed3accf7`, run48471529024,6/6/56 et17tests ; PIPE source `822f7bb7`, run48469574987,6/6/84. Typecheck réussi, mêmes traces/préfixes/plafonds queF ; les différences d’effets GARE/PIPE avecF ne touchent que le nombre de références de preuve, sans changement physique. GARE final ajoute seulement cinq Why, leurs réceptions futures effectivement observées aux horizons2/3/3/2/2 ; autres champs et images identiques à822. Notes intégrales GRIL3,3 ; GARE3,6 ; PIPE3,3, chacune sur son propre SHA.
+- **Tous les21jeux ont une revue sauvegardée, avec des portées différentes.** Les18autres totalisent914actions/2742champs F relus (séries2:156 ;3:89 ;4:109 ;5:162 ;6:228 ;7:170). Avec les214prioritaires,1128actions/3384champs. Cela ne constitue pas une revue intégrale des21jeux ni une migration activée.
+- **Correction de classement** : la présence d’une fonction dans un fichier choice-* partagé ne prouve pas qu’elle est transverse. Le comptage des109compacts et des appels identifie des producteurs propres restant à corriger. Leur relecture F précède ces nouvelles mutations ; elle ne leur prête aucun résultat.
+- **En cours** : FOGW/GABA/HANO ; PORT/S5I5/SC25 ; SERI/CRAF puisCN04 ; TICT/WA30/ZIPP. Fonctions isolées en modules dédiés, sans aiguillage par nom de jeu. SKBN reste commun car transport-contact apparaît également dansSK48 ; SS02 public-input reste commun. Grammaire, palette, renduObserved et résolution des références anciennes restent dans les remises communes.
+- **Prochaine action exacte** : terminer et tester chaque série de producteurs propres, pousser ses modules/tests et request.json, rejouer uniquement ses jeux modifiés depuisL1, comparer les parcours et relire séparément les champs modifiés avant de changer leurs notes. Aucune intégration main/campagne109/publication du site dans ce lot.
+
 ## Relectures enregistrées avant la clôture des dernières séries
 
 - Source native GARE finale en cours de contrôle : `ed3accf70678e8e32a7cafe601a9e7b56dbef820`, run `48471529024`. Les revues intégrales GRIL2c et GARE822 sont conservées sous leurs propres SHA.
