@@ -81,9 +81,9 @@ function trialResult(r: DirectionalReturn, choice: CapturedChoiceRationale, f: F
     const tile = noun('tile', { ink: a.value });
     const result: Clause[] = [action('fill', { subject: tile, object: noun('slot', { ...(slot ? {} : { modifier: 'first' as const }), location: feedbackPixel(center(slot, y)) }), tense: 'past' })];
     if (slot) result.push(action('stay', { subject: count('tile', slot, undefined, 'earlier'), manner: 'in place', tense: 'past' }));
-    result.push(kept ? action('keep', { subject: noun('palette'), object: tile, tense: 'past',
-      destination: { preposition: 'for', term: noun('selection', { article: 'a', modifier: 'additional' }) } })
-      : action('disappear', { subject: tile, origin: noun('palette'), tense: 'past' }));
+    if (!kept) result.push(action('disappear', { subject: tile, origin: noun('palette'), tense: 'past' }));
+    else if (slot + 1 < a.slots) result.push(action('keep', { subject: noun('palette'), object: tile, tense: 'past',
+      destination: { preposition: 'for', term: noun('selection', { article: 'a', modifier: 'additional' }) } }));
     if (slot) result.push(action('be', { subject: count('slot', slot + 1, a.slots), state: 'filled' }));
     return sentences(...result);
   }

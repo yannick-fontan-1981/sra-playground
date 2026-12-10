@@ -28,7 +28,14 @@ test('entry needs the actual prefix, appended tile and a consistent palette', ()
       values: [9, 8], empty: 3, beforePalette: [8, 9], afterPalette: [9], paletteY: 1, ...extra }, [[9, 3], [8, 9]], after);
   const visible = [[9, 8], [9, 5]];
   assert.match(entry(visible)!, /pixel \(2, 1\).*disappeared from the palette/);
-  assert.match(entry([[9, 8], [8, 9]], { afterPalette: [8, 9] })!, /palette kept the red tile for an additional selection/);
+  const full = entry([[9, 8], [8, 9]], { afterPalette: [8, 9] })!;
+  assert.match(full, /Both slots are filled/);
+  assert.doesNotMatch(full, /additional selection/);
+  const partial = read('sic_verify_ordered_feedback', 'feedback.minimax_trial', 'ordered_tile_appended', [0, 1],
+    { command: 'ACTION6', prefix: [], value: 8, slots: 2, palettePoint: [0, 1] },
+    { schema: 'sic.feedback-return.v1', command: 'ACTION6', kind: 'entry', xs: [0, 1], size: [1, 1], y: 0,
+      values: [8], empty: 3, beforePalette: [8, 9], afterPalette: [8, 9], paletteY: 1 }, [[3, 3], [8, 9]], [[8, 3], [8, 9]]);
+  assert.match(partial!, /palette kept the red tile for an additional selection/);
   assert.equal(entry([[8, 9], [9, 5]]), undefined);
   assert.equal(entry(visible, { beforeRef: 'stale' }), undefined);
   assert.equal(entry(visible, { afterPalette: [8] }), undefined);
