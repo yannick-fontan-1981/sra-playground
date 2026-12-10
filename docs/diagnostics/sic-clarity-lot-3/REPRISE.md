@@ -4,7 +4,7 @@
 
 Départ du lot `b1a4c322`, dernier `main` vérifié `1e48ce6c` (PR #320). Sur main, 22 champs retenus pour SS01 et 9 pour SS05. Les propositions de la série 16 ne sont pas des admissions. Le dossier de la série 17 garde les textes de départ.
 
-Les producteurs distinguent l’appui avant la prochaine poussée du but final et le trajet avant une réflexion de son essai. SS01 A376 conserve le précédent de la marque, la silhouette partielle et la position requise par A377. SS05 A19 à A33 séparent l’approche, le test et le trajet vers la sortie. Étape suivante, comparer les trois champs sur le rejeu complet avant décision, puis synchroniser depuis main. Aucune publication.
+Les producteurs distinguent l’appui avant la prochaine poussée du but final et le trajet avant une réflexion de son essai. SS01 A376 conserve le précédent de la marque, la silhouette partielle et la position requise par A377. SS05 A19 à A33 séparent l’approche, le test et le trajet vers la sortie. Producteurs et tests poussés sur `f920936d`. Le rejeu série 18 conserve le contrôle des témoins de la série 17. Étape suivante, comparer les trois champs sur le rejeu complet avant décision, puis synchroniser depuis main. Aucune publication.
 
 ## Série 17 · SS01 et SS05
 
