@@ -2,6 +2,8 @@
 
 ## État sauvegardé
 
+Dernier point de reprise déjà poussé : `ea80cd6c222e0f4586f298737b35547cd61721df`. La sauvegarde suivante ajoute le producteur KLOT, ses contre-exemples et l'inventaire F des 18 jeux restants. Sources et tests sont préparés ; leur exécution reste ouverte. Voir [revue source](series-01-source-review.md) et [inventaire](remainder-inventory.md).
+
 - Branche : `codex/sic-clarity-lot-1`.
 - Base vérifiée : `main` `966661d1a2537918c5bb9be20f980efafdabd2ef`, PR #318 intégrée.
 - Périmètre : KLOT, GORI, REGN en priorité ; puis CD82, DC22, ETAG, EVAS, FITE, FUIT, G50T, GIGO, HOLE, ISOS, KEYD, SB26, SP80, SS03, SS04, SWCH, THER, TU93.
