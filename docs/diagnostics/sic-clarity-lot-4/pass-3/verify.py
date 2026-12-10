@@ -96,7 +96,36 @@ for game,info in index['games'].items():
         assert len(bits)==3 and set(bits)<=set('01')
         assert seen.setdefault((code,n),(local,bits))==(local,bits)
     assert sorted((n,local) for (g,n),(local,_) in seen.items() if game==g)==sorted((n,k) for _,n,k in info['focus'])
-assert len(seen)==303
+assert len(seen)==310
 assert [sum(bits[k]=='1' for _,bits in seen.values()) for k in range(3)]==[100,122,0]
-assert [sum(n in index['games'][g]['candidates'][k] for g,n in seen) for k in range(3)]==[241,278,246]
-print('303 distinct steps, 222 rendered white fields, 765 proposed')
+assert [sum(n in index['games'][g]['candidates'][k] for g,n in seen) for k in range(3)]==[248,285,251]
+print('310 distinct steps, 222 rendered white fields, 784 proposed')
+
+# Compare every legacy field and count changed candidates independently.
+changed=0
+prior=[0,0,0]
+for game,info in index['games'].items():
+    old=base['games'][game].get('matrix') or ('series-13/'+game+'-full-4f9d2632.json.gz')
+    before=json.loads(gzip.decompress((here.parent/old).read_bytes()))['rows']
+    now=matrix(game)
+    assert len(before)==len(now)
+    assert info['missing']==[sum(not row[3][k][1] for row in now) for k in range(3)]
+    assert info['decisive']['score']==info['axes'][4]
+    prior=[a+b for a,b in zip(prior,info['prior'])]
+    delta=0
+    for n,(a,b) in enumerate(zip(before,now),1):
+        assert a['sequence']==n and a['level']==b[0]
+        for k,key in enumerate(['reason','expectation','result']):
+            oldpair=[a['fields'][key].get(c) if 'fields' in a else a[c].get(key) for c in ['legacy','composed']]
+            legacy,composed=b[3][k]
+            assert legacy==oldpair[0],(game,n,key,'legacy')
+            if oldpair[1]==composed: continue
+            delta+=1
+            if game=='S5I5':
+                assert key=='reason'
+                fixed=re.sub(r'leave the (.+? mark) at pixel \(\d+, \d+\) at pixel',r'leave this \1 at pixel',oldpair[1])
+                assert fixed==composed
+    assert delta==info['changed'],(game,delta,info['changed'])
+    changed+=delta
+assert prior==index['prior'] and changed==3571
+print(changed,'changed candidates. All legacy fields preserved.')

@@ -1,5 +1,7 @@
 # SIC · lot 4 · état de reprise
 
+**Série 38.** [S5I5](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48641289155) termine 8 niveaux et 252 commandes, avec 62 Why révisés sur `e80fcf39`. [310 repères uniques](pass-3/playground.md) et [104 comparaisons](pass-3/examples.md). Les [30 contrôles de continuité](pass-3/continuity.json) retrouvent 8 551 commandes et 4 945 en poursuite. Vérifier l’intégrité des 21 comparaisons et rapprocher à nouveau les reçus protégés avec le dernier rendu.
+
 **Série 37.** [Vérification 36 réussie](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48640025217). Le rapprochement de S5I5 relève 62 Why avec deux positions juxtaposées. À L2 A26/13 le point actuel est (17, 38), le point prévu sans appui est (50, 32). Le groupe nominal conserve l’identification précédente. Vérifier la destination, la portée conditionnelle et les contrôles sans omission sur les huit niveaux.
 
 **Série 36.** WA30 L1 à L9 est complet sur `097824bf` avec 613 gestes. Le dernier niveau consomme 42 396 ms actives, le plafond reste à 51 000 ms. Les [21 matrices](pass-3/index.json) donnent 9 267 propositions pour 11 646 champs. La [lecture comparée](pass-3/examples.md) sépare l’écran vérifié des propositions. Vérification indépendante des matrices lancée.
@@ -26,7 +28,7 @@
 
 Branche `codex/sic-clarity-lot-4`. Départ `380188801e0527709e74cc6c558049deff42d0ec`. La PR #319 a intégré la première passe sur main `8ba33093ab9a5df17b87dfc1e78ff1cf37d76a65`. La branche de travail a avancé jusqu’à cette base sans réécriture. La version privée 382 reste la référence de lecture. Aucun changement d’admission, aucune fusion sur main et aucune publication depuis ce chantier.
 
-## Derniers contrôles de la deuxième passe de la deuxième passe de la deuxième passe de la deuxième passe de la deuxième passe de la deuxième passe de la deuxième passe de la deuxième passe de la deuxième passe de la deuxième passe de la deuxième passe
+## Derniers contrôles de la deuxième passe de la deuxième passe de la deuxième passe de la deuxième passe de la deuxième passe de la deuxième passe de la deuxième passe de la deuxième passe de la deuxième passe de la deuxième passe de la deuxième passe de la deuxième passe
 
 - Dernière source modifiée et rejouée pour HPDL · [f494cb81e4d463d36b1357f2b18e9c17fb0a2838](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48617003732). Le filtre de L6 A44/10 passe du violet au bleu, puis du bleu au cyan à A45/11. Les autres jeux conservent leur propre source.
 - Matrices individuelles réunies au commit [11380f0f](https://github.com/yannick-fontan-1981/sra-playground/commit/11380f0f945836e92d673678c6bb381e9aeae576). Les 18 rejeux depuis L1 couvrent 111 niveaux et 2 843 gestes, hors témoin SK48. Les 1 039 autres gestes sont comparés sur archive dans la [série 21](series-21/README.md). Ils n’ont pas de nouvelle note.
