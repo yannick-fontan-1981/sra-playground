@@ -25,7 +25,7 @@ export function windowCoverageChoice(facts: WindowCoverageFacts, evidence: reado
     : edit?.field === 'filter' ? noun('filter', focus)
       : edit?.field === 'second_field' ? noun('recoloring', { modifier: 'planned', ...focus }) : noun('color', focus);
   const value = (number: number | null): Term => edit?.field === 'capacity' && number !== null ? count('slot', number)
-    : number === null ? noun('color', { modifier: 'all', plural: true }) : {kind:'color',ink:number,contrast:true};
+    : number === null ? noun('color', { modifier: 'all', plural: true }) : {kind:'color',ink:number,contrast:'swatch'};
   const clauses: Clause[] = [];
   const checks: Clause[] = [];
   if (edit) {
@@ -35,7 +35,7 @@ export function windowCoverageChoice(facts: WindowCoverageFacts, evidence: reado
         ? action('require', { subject: noun('arrangement', { modifier: 'modeled' }), object: receiver,
           purpose: action('produce', { object: value(edit.desired) }) })
         : action('require', { subject: noun('arrangement', { modifier: 'modeled' }), object: noun('filter', {
-          ...(edit.desired === null ? { with: noun('color', { modifier: 'all', plural: true }) } : { ink: edit.desired, contrast:true as const }), of: receiver }) }));
+          ...(edit.desired === null ? { with: noun('color', { modifier: 'all', plural: true }) } : { ink: edit.desired, contrast:'swatch' as const }), of: receiver }) }));
     clauses.push(action('change', { subject: command, object: setting, origin: value(edit.current),
       destination: { preposition: 'to', term: value(edit.expected) }, tense: 'should' }));
     if (edit.remainingAfter !== undefined) clauses.push(edit.remainingAfter === 0

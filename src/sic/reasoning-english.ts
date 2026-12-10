@@ -8,11 +8,18 @@ function rankWord(n: number): string {
   return n + (form==='one'?'st':form==='two'?'nd':form==='few'?'rd':'th');
 }
 // Distinguish blue from cyan only for terms requesting that contrast.
-function distinctInk(ink: number, palette: readonly string[], contrast?: boolean) {
+function distinctInk(ink: number, palette: readonly string[], contrast?: boolean | 'swatch') {
   const name = colorName(ink,palette);
-  if (!contrast || name !== 'cyan') return name;
+  if (!contrast || (name !== 'cyan' && !(contrast==='swatch' && name==='light gray'))) return name;
   const rgb = palette[ink]!;
   const [r,g,b] = [1,3,5].map(i=>parseInt(rgb.slice(i,i+2),16)) as [number,number,number];
+  // Nearest RGB anchors can merge two distinct settings on a muted palette.
+  // Refine only explicitly labelled swatches using hue and channel separation.
+  if (contrast==='swatch') {
+    if(name==='light gray' && g-Math.max(r,b)>30) return 'light green';
+    if(name==='cyan' && b>g && g>r && (b-g)/(b-r)>0.42) return 'blue';
+    return name;
+  }
   return b > g && g > r && (b-g)/(b-r) > 0.5 ? 'blue' : name;
 }
 const nouns = {
@@ -216,12 +223,12 @@ type Modifier = 'linked' | 'upper left' | 'upper right' | 'lower left' | 'lower 
   | 'small' | 'large' | 'unused' | 'farther' | 'best' | 'fewest' | 'settled' | 'indicated' | 'targeted' | 'most' | 'tied'
   | 'earliest' | 'unmarked' | 'visited' | 'returned' | 'unexpected';
 export type Term = { kind: 'noun'; head: Noun; article?: 'the' | 'a' | 'this' | 'these' | 'each' | 'its' | 'their' | 'no'; modifier?: Modifier; plural?: true; ink?: number; of?: Term; with?: Term; containing?: Term; location?: Term;
-    rankFromLeft?: number; contrast?: true; relativeTo?: { anchor: Term; dx: number; dy: number; unit: 'cell' | 'square' }; evidenceActionRef?: string }
-  | { kind: 'color'; ink: number; contrast?: true }
+    rankFromLeft?: number; contrast?: true | 'swatch'; relativeTo?: { anchor: Term; dx: number; dy: number; unit: 'cell' | 'square' }; evidenceActionRef?: string }
+  | { kind: 'color'; ink: number; contrast?: true | 'swatch' }
   | { kind: 'input'; command: number; point?: readonly [number, number] }
   | { kind: 'reference'; unit: 'turn' | 'receiver' | 'level' | 'frame' | 'action' | 'step'; index: number }
   | { kind: 'site'; column: number; row: number; unit: 'cell' | 'pixel' }
-  | { kind: 'count'; count: number; total?: number; head: Noun; modifier?: Modifier; contrast?: true; ink?: number; state?: 'active'; literal?: true; quantity?: 'no' | 'at most' }
+  | { kind: 'count'; count: number; total?: number; head: Noun; modifier?: Modifier; contrast?: true | 'swatch'; ink?: number; state?: 'active'; literal?: true; quantity?: 'no' | 'at most' }
   | { kind: 'such'; value: 'SIC' | 'it' | 'them' | 'its place' | 'the same color' | 'level completion' }
   | { kind: 'list'; items: readonly Term[] }
   | { kind: 'pair'; left: Term; right: Term };
@@ -391,7 +398,7 @@ export function isReasoningClause(value: unknown, depth = 0, validActionEvidence
   const term = (value: unknown, n = depth + 1): value is Term => {
     if (n > 48 || !value || typeof value !== 'object' || Array.isArray(value)) return false;
     const t = value as Record<string, unknown>, finite = (v: unknown) => typeof v === 'number' && Number.isFinite(v);
-    if (t.contrast !== undefined && t.contrast !== true) return false;
+    if (t.contrast !== undefined && t.contrast !== true && t.contrast !== 'swatch') return false;
     switch (t.kind) {
       case 'color': return finite(t.ink);
       case 'noun': return typeof t.head === 'string' && Object.hasOwn(nouns, t.head)

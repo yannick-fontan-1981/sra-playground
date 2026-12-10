@@ -12,7 +12,7 @@ function example(family:string,schema:string,criterion:string,facts:any,observat
     const clause=progressFinding(receipt,choice,win,{frames});
     if(!clause)return '';
     assert.ok(isReasoningClause(clause));
-    return renderSentence(clause,['#000000','#00ffff','#0070ff']);
+    return renderSentence(clause,['#000000','#76dbd8','#68aceb']);
   };
   return {show,check,f:check.observationFacts};
 }

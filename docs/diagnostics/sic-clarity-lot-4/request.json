@@ -1,42 +1,23 @@
 {
-  "series": "series-27c-change-of-axis",
+  "series": "series-28c-swatch-contrast",
   "games": [
-    "S5I5",
-    "SC25"
+    "HPDL"
   ],
   "replay": true,
   "tests": [
-    "tests/sic-extension-return.test.ts",
-    "tests/sic-gauge-turn-clarity.test.ts",
-    "tests/sic-linked-cue-return.test.ts"
+    "tests/sic-field-progress-return.test.ts",
+    "tests/sic-window-coverage-clarity.test.ts",
+    "tests/sic-choice-route-rationales.test.ts"
   ],
   "focus": {
-    "S5I5": [
-      17,
-      108,
-      173,
-      194,
-      195,
-      196,
-      214,
-      218,
-      219
-    ],
-    "SC25": [
-      64,
-      65,
-      71,
-      72,
-      73,
-      74,
-      75,
-      76,
-      77,
-      96,
-      122,
-      139,
-      152,
-      153
+    "HPDL": [
+      1,
+      26,
+      32,
+      33,
+      44,
+      45,
+      54
     ]
   }
 }

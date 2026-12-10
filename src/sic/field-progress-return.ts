@@ -47,7 +47,7 @@ export function progressFinding(r: DirectionalReturn,q: CapturedChoiceRationale,
       (field!=='filter'&&field!=='capacity'&&field!=='second_field'))return;
     const setting=field==='capacity'?'capacity':field==='filter'?'filter':'recoloring';
     const value=(v:unknown):Term=>v===null?noun('color',{modifier:'all',plural:true}):
-      field==='capacity'?count('slot',Number(v)):{kind:'color',ink:Number(v),contrast:true};
+      field==='capacity'?count('slot',Number(v)):{kind:'color',ink:Number(v),contrast:'swatch'};
     return sentences(action('change',{subject:noun(setting,{of:reference('receiver',receiver+1),location:pixel(p)}),
       origin:value(previous),destination:{preposition:'to',term:value(current)},tense:'past'}),
       action('stay',{subject:pair(noun('sequence'),noun('setting',{modifier:'other',plural:true})),state:'unchanged',tense:'past'}));
