@@ -1,7 +1,7 @@
 {
   "schema": "sic.lot2.review-index.v1",
-  "status": "verified_sources_pending_sk48_delta",
-  "assemblyParentSha": "24cb204382dd0c488c9b8b882632b2e168dcea8f",
+  "status": "lot_review_complete_common_admission_pending",
+  "assemblyParentSha": "8e3b7cee18d93a3d0d5704378853bd26bf37a5c1",
   "branch": "codex/sic-clarity-lot-2",
   "baseSha": "966661d1a2537918c5bb9be20f980efafdabd2ef",
   "baselineF": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
@@ -19,9 +19,7 @@
     "displayCounts": null,
     "policy": "Independent per-field review proposals only. Unproposed slots include missing candidates and do not measure displayed orange strings. No pooled, cross-source rating."
   },
-  "pending": [
-    "SK48"
-  ],
+  "pending": [],
   "games": [
     {
       "game": "R11L",
@@ -978,20 +976,29 @@
         80,
         42
       ],
-      "score": 3.8,
-      "nativeSource": "65c45cd3bc8b6a6478d74b39f79c4425c78a0988",
-      "run": 48503388745,
-      "report": "sk48-review-65c45cd3.md",
+      "score": 4,
+      "nativeSource": "24cb204382dd0c488c9b8b882632b2e168dcea8f",
+      "run": 48506315389,
+      "report": "sk48-review-24cb2043.md",
       "proposals": {
-        "why": 195,
-        "check": 325,
+        "why": 332,
+        "check": 338,
         "observed": 1
       },
       "reviewStatus": "complete_for_named_source",
-      "pendingCorrectionDelta": true,
-      "ratingSource": "65c45cd3bc8b6a6478d74b39f79c4425c78a0988",
-      "ratingScope": "Revue des 348 actions sur 65c45cd3. 156/160 moments ; 39 comparaisons visuelles du delta. Les 137 Why sans opération future et les 13 Check sans immobilité restent réservés.",
+      "pendingCorrectionDelta": false,
+      "ratingSource": "24cb204382dd0c488c9b8b882632b2e168dcea8f",
+      "ratingScope": "348 actions, 137 Why et 13 Check modifiés relus contre l’hérité et 65c45cd3. 14 témoins mobiles, preuves, animations, autres champs et 8 préfixes vérifiés. 180/184 moments dont 171/173 mécaniques.",
       "fieldReviewFiles": [
+        "sk48-actions-review-24cb2043.json",
+        "sk48-field-review-24cb2043-L1.json",
+        "sk48-field-review-24cb2043-L2.json",
+        "sk48-field-review-24cb2043-L3.json",
+        "sk48-field-review-24cb2043-L4.json",
+        "sk48-field-review-24cb2043-L5.json",
+        "sk48-field-review-24cb2043-L6.json",
+        "sk48-field-review-24cb2043-L7.json",
+        "sk48-field-review-24cb2043-L8.json",
         "sk48-actions-review-65c45cd3.json",
         "sk48-field-review-65c45cd3-L1.json",
         "sk48-field-review-65c45cd3-L2.json",
@@ -1003,15 +1010,15 @@
         "sk48-field-review-65c45cd3-L8.json"
       ],
       "nativeArtifact": {
-        "run": 48503388745,
-        "job": 149003055093,
-        "artifactId": 16381079353,
-        "artifactDigest": "sha256:7747445886a365b42ceee4d80f22dde23ed165dadfd387706745c446afee9371",
-        "runUrl": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48503388745"
+        "run": 48506315389,
+        "job": 149012998133,
+        "artifactId": 16384746059,
+        "artifactDigest": "sha256:bd662cb11cbef17247d0de7b8270411529a70a504088da5dde27b60f2cd9abed",
+        "runUrl": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48506315389"
       },
       "traceVerification": {
-        "report": "series12-65c45cd3-report.json",
-        "sourceSha": "65c45cd3bc8b6a6478d74b39f79c4425c78a0988",
+        "report": "series14-24cb2043-report.json",
+        "sourceSha": "24cb204382dd0c488c9b8b882632b2e168dcea8f",
         "trace": "8a2de5509a5edd2f058a373dfd64b55a0e6434524d53d36e4c5cdcfd385ddf21",
         "baselineTrace": "8a2de5509a5edd2f058a373dfd64b55a0e6434524d53d36e4c5cdcfd385ddf21",
         "sameFTrace": true,
@@ -1138,10 +1145,10 @@
     "futureEvidence": 0,
     "untraceableEvidence": 0,
     "foreignEvidence": 0,
-    "why": 2259,
-    "check": 3026,
+    "why": 2396,
+    "check": 3039,
     "observed": 120,
-    "proposedFields": 5405,
-    "notProposed": 6259
+    "proposedFields": 5555,
+    "notProposed": 6109
   }
 }

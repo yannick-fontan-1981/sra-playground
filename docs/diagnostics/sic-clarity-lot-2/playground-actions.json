@@ -1,6 +1,6 @@
 {
   "schema": "sic.lot2.playground-actions.v1",
-  "preparedFromHead": "65c45cd3bc8b6a6478d74b39f79c4425c78a0988",
+  "preparedFromHead": "24cb204382dd0c488c9b8b882632b2e168dcea8f",
   "numbering": "Action number is global to the continuous L1 session; localAction is only a cross-check within its level.",
   "uiSourceFiles": [
     "src/main.ts",
@@ -867,6 +867,16 @@
           "localAction": 25
         },
         {
+          "sequence": 79,
+          "level": 3,
+          "localAction": 6
+        },
+        {
+          "sequence": 82,
+          "level": 3,
+          "localAction": 9
+        },
+        {
           "sequence": 140,
           "level": 4,
           "localAction": 6
@@ -907,6 +917,11 @@
           "localAction": 46
         },
         {
+          "sequence": 186,
+          "level": 4,
+          "localAction": 52
+        },
+        {
           "sequence": 191,
           "level": 5,
           "localAction": 5
@@ -922,9 +937,24 @@
           "localAction": 15
         },
         {
+          "sequence": 214,
+          "level": 5,
+          "localAction": 28
+        },
+        {
           "sequence": 215,
           "level": 5,
           "localAction": 29
+        },
+        {
+          "sequence": 238,
+          "level": 5,
+          "localAction": 52
+        },
+        {
+          "sequence": 262,
+          "level": 5,
+          "localAction": 76
         },
         {
           "sequence": 263,
@@ -992,7 +1022,7 @@
           "localAction": 155
         }
       ],
-      "purpose": "A5 : ultime commande non mesurée. A33 : pourquoi tester Right plutôt que Left ? A155→163 et A201 : distinguer rapprochement et arrivée. A266 et A411 : comparer un redimensionnement utile et un détour qui reste à expliquer. A419→420 : couleur reçue différente puis révision. A560→561 : dernier mouvement puis couverture."
+      "purpose": "A5 : ultime commande non mesurée. A33 : pourquoi tester Right plutôt que Left ? A155→163 et A201 : distinguer rapprochement et arrivée. A266 et A411 : comparer un redimensionnement utile et un détour qui reste à expliquer. A419→420 : couleur reçue différente puis révision. A560→561 : dernier mouvement puis couverture. A79/A82 : deux exclusions à des adresses différentes. A186 et A262 : regarder Q, l’image de fin conservée : le retour public R affiche déjà le niveau suivant."
     },
     {
       "game": "RECR",
@@ -1311,6 +1341,21 @@
           "localAction": 7
         },
         {
+          "sequence": 102,
+          "level": 4,
+          "localAction": 11
+        },
+        {
+          "sequence": 105,
+          "level": 4,
+          "localAction": 14
+        },
+        {
+          "sequence": 120,
+          "level": 4,
+          "localAction": 29
+        },
+        {
           "sequence": 124,
           "level": 4,
           "localAction": 33
@@ -1341,9 +1386,29 @@
           "localAction": 4
         },
         {
+          "sequence": 162,
+          "level": 6,
+          "localAction": 5
+        },
+        {
+          "sequence": 172,
+          "level": 6,
+          "localAction": 15
+        },
+        {
+          "sequence": 213,
+          "level": 6,
+          "localAction": 56
+        },
+        {
           "sequence": 226,
           "level": 6,
           "localAction": 69
+        },
+        {
+          "sequence": 249,
+          "level": 7,
+          "localAction": 23
         },
         {
           "sequence": 255,
@@ -1359,6 +1424,11 @@
           "sequence": 262,
           "level": 7,
           "localAction": 36
+        },
+        {
+          "sequence": 290,
+          "level": 7,
+          "localAction": 64
         },
         {
           "sequence": 306,
@@ -1391,12 +1461,22 @@
           "localAction": 16
         },
         {
+          "sequence": 327,
+          "level": 8,
+          "localAction": 21
+        },
+        {
+          "sequence": 343,
+          "level": 8,
+          "localAction": 37
+        },
+        {
           "sequence": 348,
           "level": 8,
           "localAction": 42
         }
       ],
-      "purpose": "A12→13 : les trois pièces se déplacent ensemble. A43 : distinguer geste, futur contact et simulation sans commande. A92–98 : témoins d’autres niveaux, deux essais différents. A124 : guides de réception. A255 : support mobile, pièce fixe. A261→262 : la pointe rentre sans les cubes. A307 et A348 : deux supports, puis deux ordres."
+      "purpose": "A12→13 : les trois pièces se déplacent ensemble. A43 : distinguer geste, futur contact et simulation sans commande. A92–98 : témoins d’autres niveaux, deux essais différents. A124 : guides de réception. A255 : support mobile, pièce fixe. A261→262 : la pointe rentre sans les cubes. A307 et A348 : deux supports, puis deux ordres. A172, A213, A249, A290, A327 et A343 : voir le retrait prévu après l’extension. A261 prépare un retrait sur un autre support. A102 et A120 : vérifier que les pièces restent en place. A105 : la bleue change de ligne. A162 : déplacer le support vers la droite, puis préparer son allongement."
     },
     {
       "game": "SNAR",
@@ -1405,6 +1485,11 @@
           "sequence": 6,
           "level": 1,
           "localAction": 6
+        },
+        {
+          "sequence": 7,
+          "level": 1,
+          "localAction": 7
         },
         {
           "sequence": 8,
@@ -1447,6 +1532,11 @@
           "localAction": 18
         },
         {
+          "sequence": 103,
+          "level": 5,
+          "localAction": 4
+        },
+        {
           "sequence": 104,
           "level": 5,
           "localAction": 5
@@ -1465,6 +1555,16 @@
           "sequence": 111,
           "level": 5,
           "localAction": 12
+        },
+        {
+          "sequence": 114,
+          "level": 5,
+          "localAction": 15
+        },
+        {
+          "sequence": 115,
+          "level": 5,
+          "localAction": 16
         },
         {
           "sequence": 123,

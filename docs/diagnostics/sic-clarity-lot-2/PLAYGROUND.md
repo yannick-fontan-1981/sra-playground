@@ -5,9 +5,9 @@
 1. Sur la version à examiner, choisir le jeu, puis **SRA Agent → Planning SIC → Solve All** depuis L1, dans une seule session. Les paramètres de session indiqués par jeu s’ajoutent à l’URL du Playground ; `runThrough` désigne le niveau à atteindre, jamais l’action. Éviter un départ direct en milieu de jeu.
 2. Ouvrir **Current decision → Resolution summary → Review level**. Choisir le niveau, saisir le numéro global dans **Action number**, puis **Go to action**. Pour une série, lire dans l’ordre, en commençant par le retour précédent.
 3. Vérifier **Why** sur l’image avant, **Check** sur l’effet attendu du seul geste, puis **Observed** sur le retour, y compris l’animation de fin si nécessaire. En cas de victoire, le plateau du niveau suivant ne prouve pas la position finale.
-4. Pour comparer les formulations, consulter la revue liée ou le fichier `review.html` de l’artefact du rejeu correspondant, s’il existe. Les avis du lot ne modifient pas le registre d’admission. Une proposition favorable peut donc encore être affichée en orange, sous **Prewritten explanation**. Les notes sont attachées aux sources dans [l’index](review-index.json).
+4. Pour comparer les formulations, consulter la revue liée ou le fichier `review.html` de l’artefact du rejeu correspondant, s’il existe. Les avis du lot ne modifient pas le registre d’admission. Une proposition favorable peut donc encore être affichée en orange, sous **Prewritten explanation**. Les notes sont attachées aux sources dans [le bilan](BILAN.md).
 
-**Contrôle effectué :** 300 repères recalculés à partir des coûts par niveau des reçus et de la navigation définie dans `src/main.ts` et `src/sic/panel.ts`. Aucun essai de navigation dans un navigateur ni déploiement du site n’est revendiqué. [Repères au format JSON](playground-actions.json).
+**Contrôle effectué :** 320 repères recalculés à partir des coûts par niveau des reçus et de la navigation définie dans `src/main.ts` et `src/sic/panel.ts`. Aucun essai de navigation dans un navigateur ni déploiement du site n’est revendiqué. [Repères au format JSON](playground-actions.json).
 
 ### R11L
 
@@ -131,11 +131,11 @@ L1 **A6–7** (6–7) · L4 **A32–33** (2–3) · L5 **A41–43** (1–3) · L
 
 ### RE86
 
-A5 : ultime commande non mesurée. A33 : pourquoi tester Right plutôt que Left ? A155→163 et A201 : distinguer rapprochement et arrivée. A266 et A411 : comparer un redimensionnement utile et un détour qui reste à expliquer. A419→420 : couleur reçue différente puis révision. A560→561 : dernier mouvement puis couverture.
+A5 : ultime commande non mesurée. A33 : pourquoi tester Right plutôt que Left ? A155→163 et A201 : distinguer rapprochement et arrivée. A266 et A411 : comparer un redimensionnement utile et un détour qui reste à expliquer. A419→420 : couleur reçue différente puis révision. A560→561 : dernier mouvement puis couverture. A79/A82 : deux exclusions à des adresses différentes. A186 et A262 : regarder Q, l’image de fin conservée : le retour public R affiche déjà le niveau suivant.
 
-L1 **A5–8** (5–8) · L1 **A20** (20) · L1 **A25–26** (25–26) · L2 **A33** (7) · L2 **A51** (25) · L4 **A140** (6) · L4 **A143** (9) · L4 **A154–155** (20–21) · L4 **A163–164** (29–30) · L4 **A179–180** (45–46) · L5 **A191–192** (5–6) · L5 **A201** (15) · L5 **A215** (29) · L6 **A263** (1) · L6 **A266** (4) · L6 **A288** (26) · L7 **A387** (79) · L8 **A407** (1) · L8 **A411** (5) · L8 **A419–420** (13–14) · L8 **A489–490** (83–84) · L8 **A494** (88) · L8 **A560–561** (154–155).
+L1 **A5–8** (5–8) · L1 **A20** (20) · L1 **A25–26** (25–26) · L2 **A33** (7) · L2 **A51** (25) · L3 **A79** (6) · L3 **A82** (9) · L4 **A140** (6) · L4 **A143** (9) · L4 **A154–155** (20–21) · L4 **A163–164** (29–30) · L4 **A179–180** (45–46) · L4 **A186** (52) · L5 **A191–192** (5–6) · L5 **A201** (15) · L5 **A214–215** (28–29) · L5 **A238** (52) · L5 **A262** (76) · L6 **A263** (1) · L6 **A266** (4) · L6 **A288** (26) · L7 **A387** (79) · L8 **A407** (1) · L8 **A411** (5) · L8 **A419–420** (13–14) · L8 **A489–490** (83–84) · L8 **A494** (88) · L8 **A560–561** (154–155).
 
-[Revue](re86-delta-d693e563-3c2eb27f.md) · [Rejeu 3c2eb27f](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48493618837) · session : `?game=RE86&runThrough=8`.
+[Revue](re86-review-6e0047b4.md) · [Rejeu 6e0047b4](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48505029560) · session : `?game=RE86&runThrough=8`.
 
 ### RECR
 
@@ -163,19 +163,19 @@ L2 **A5** (1) · L2 **A8** (4) · L4 **A21–23** (3–5) · L5 **A29–31** (2�
 
 ### SK48
 
-A12→13 : les trois pièces se déplacent ensemble. A43 : distinguer geste, futur contact et simulation sans commande. A92–98 : témoins d’autres niveaux, deux essais différents. A124 : guides de réception. A255 : support mobile, pièce fixe. A261→262 : la pointe rentre sans les cubes. A307 et A348 : deux supports, puis deux ordres.
+A12→13 : les trois pièces se déplacent ensemble. A43 : distinguer geste, futur contact et simulation sans commande. A92–98 : témoins d’autres niveaux, deux essais différents. A124 : guides de réception. A255 : support mobile, pièce fixe. A261→262 : la pointe rentre sans les cubes. A307 et A348 : deux supports, puis deux ordres. A172, A213, A249, A290, A327 et A343 : voir le retrait prévu après l’extension. A261 prépare un retrait sur un autre support. A102 et A120 : vérifier que les pièces restent en place. A105 : la bleue change de ligne. A162 : déplacer le support vers la droite, puis préparer son allongement.
 
-L1 **A1** (1) · L1 **A4–5** (4–5) · L1 **A11–13** (11–13) · L1 **A19** (19) · L2 **A43** (24) · L2 **A52** (33) · L2 **A58** (39) · L3 **A91** (33) · L4 **A92–98** (1–7) · L4 **A124** (33) · L5 **A125** (1) · L5 **A157** (33) · L6 **A158–159** (1–2) · L6 **A161** (4) · L6 **A226** (69) · L7 **A255** (29) · L7 **A261–262** (35–36) · L7 **A306** (80) · L8 **A307** (1) · L8 **A311–313** (5–7) · L8 **A322** (16) · L8 **A348** (42).
+L1 **A1** (1) · L1 **A4–5** (4–5) · L1 **A11–13** (11–13) · L1 **A19** (19) · L2 **A43** (24) · L2 **A52** (33) · L2 **A58** (39) · L3 **A91** (33) · L4 **A92–98** (1–7) · L4 **A102** (11) · L4 **A105** (14) · L4 **A120** (29) · L4 **A124** (33) · L5 **A125** (1) · L5 **A157** (33) · L6 **A158–159** (1–2) · L6 **A161–162** (4–5) · L6 **A172** (15) · L6 **A213** (56) · L6 **A226** (69) · L7 **A249** (23) · L7 **A255** (29) · L7 **A261–262** (35–36) · L7 **A290** (64) · L7 **A306** (80) · L8 **A307** (1) · L8 **A311–313** (5–7) · L8 **A322** (16) · L8 **A327** (21) · L8 **A343** (37) · L8 **A348** (42).
 
-[Revue](sk48-review-a738.md) · [Rejeu a7382ae9](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48487009279) · session : `?game=SK48&runThrough=8`.
+[Revue](sk48-review-24cb2043.md) · [Rejeu 24cb2043](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48506315389) · session : `?game=SK48&runThrough=8`.
 
 ### SNAR
 
 A8–11 : dater le déplacement antérieur malgré les retours immobiles. A33→34 : refus puis détour. A104→105 : changement de route dont la cause précise reste ouverte. A123, A149 et A158–159 : passage écarté ou danger prévu. A140 : vérifier le passage actuel. A163 : arrivée.
 
-L1 **A6** (6) · L1 **A8–12** (8–12) · L1 **A16** (16) · L2 **A33–34** (17–18) · L5 **A104–105** (5–6) · L5 **A110–111** (11–12) · L5 **A123** (24) · L6 **A139–140** (5–6) · L6 **A142** (8) · L6 **A144** (10) · L6 **A149** (15) · L6 **A158–159** (24–25) · L6 **A162–163** (28–29).
+L1 **A6–12** (6–12) · L1 **A16** (16) · L2 **A33–34** (17–18) · L5 **A103–105** (4–6) · L5 **A110–111** (11–12) · L5 **A114–115** (15–16) · L5 **A123** (24) · L6 **A139–140** (5–6) · L6 **A142** (8) · L6 **A144** (10) · L6 **A149** (15) · L6 **A158–159** (24–25) · L6 **A162–163** (28–29).
 
-[Revue](snar-review-613e24d6.md) · [Rejeu 613e24d6](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48497681757) · session : `?game=SNAR&runThrough=6`.
+[Revue](snar-review-65c45cd3.md) · [Rejeu 65c45cd3](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48503388745) · session : `?game=SNAR&runThrough=6`.
 
 ### SS07
 
