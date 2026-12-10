@@ -25,7 +25,24 @@ jobs:
           node --check scripts/verify-sic-lot5-reprojection.mjs
           node --input-type=module -e "import {readFieldReviews} from './scripts/sic-exact-field-catalogue.mjs'; const r=readFieldReviews(); console.log('REVIEWED',r.records.size)"
           git fetch --depth=1 --no-tags origin "$SOURCE"
-          git diff --quiet "$SOURCE" HEAD -- src package.json package-lock.json
+          # The sole permitted data delta is rederived and checked below.
+          git diff --quiet "$SOURCE" HEAD -- src package.json package-lock.json ':!src/sic/exact-field-reviews.json'
+          git show "$SOURCE:src/sic/exact-field-reviews.json" > "$RUNNER_TEMP/native-registry.json"
+          node --input-type=module <<'NODE'
+          import {readFileSync} from 'node:fs';
+          import assert from 'node:assert/strict';
+          const old=JSON.parse(readFileSync(process.env.RUNNER_TEMP+'/native-registry.json'));
+          const current=JSON.parse(readFileSync('src/sic/exact-field-reviews.json'));
+          const shared=JSON.parse(readFileSync('docs/diagnostics/sic-clarity-lot-3/series-17-combined.json')).observed;
+          for (const entry of shared) for(const [label,field] of Object.entries({Why:'reason',Check:'expectation',Observed:'result'})){
+            const i=entry.action-1;
+            if(entry.status[label]==='composed_qualified' && old[entry.game]?.[field]?.[i]===entry.signatures[label]){
+              assert.match(current[entry.game][field][i],/^[a-f0-9]{64}$/);
+              old[entry.game][field][i]=current[entry.game][field][i];
+            }
+          }
+          assert.deepEqual(old,current);
+          NODE
       - name: Rebuild reviewed signatures from the merged native source
         run: |
           gh run download 48643419924 --pattern 'verified-*-1' -D before
