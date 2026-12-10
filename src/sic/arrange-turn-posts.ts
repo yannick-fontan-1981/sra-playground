@@ -8,6 +8,7 @@ import { sicNeedId } from './need-identity.ts';
 import { observedMechanicsGroup } from './strategy-agenda.ts';
 import { returningTranslation } from './observed-animation.ts';
 import { boardPixelLocation } from './public-command-label.ts';
+import { turnPostChoiceRationale, type TurnPostChoiceFacts, type TurnPostLayoutProof, type TurnPostReturnFacts } from './arrange-turn-posts-rationale.ts';
 
 export const arrangeTurnPostsId = 'sic_arrange_turn_posts';
 export const learnTurnPostsId = 'sic_redirect_observed_autonomous_motion';
@@ -17,11 +18,11 @@ type Post = { color: number; quarters: number; point: NativePoint; mask: NativeP
 type Scene = { pitch: number; start: NativePoint; heading: number; exit: NativeBox; exitHeading: number; wall: number;
   width: number; height: number; posts: Post[]; actorMask: NativePoint[]; marker: number };
 type Layout = NativePoint[];
-type Choice = { action: NativeCommand; kind: 'observe' | 'select' | 'place' | 'launch'; index?: number; point?: NativePoint; layout?: Layout };
+type Choice = { action: NativeCommand; kind: 'observe' | 'select' | 'place' | 'launch'; index?: number; point?: NativePoint; layout?: Layout; proof?: TurnPostLayoutProof | null };
 type State = { epoch: number; scene: Scene; refs: string[]; observedLaunch: boolean; selected: number | null; layout: Layout | null;
-  rejected: string[]; positions?: Layout };
+  rejected: string[]; positions?: Layout; layoutProof?: TurnPostLayoutProof | null };
 type LaunchModel = { completed: number; pitch: number; actorMask: NativePoint[]; ref: string };
-type Proposal = NativeProposal & { local: State; choice: Choice; needId: string };
+type Proposal = NativeProposal & { local: State; choice: Choice; choiceFacts: TurnPostChoiceFacts; needId: string };
 
 const width = ([l, , r]: NativeBox) => r - l + 1;
 const height = ([, t, , b]: NativeBox) => b - t + 1;
@@ -153,7 +154,8 @@ function towardExit(scene: Scene, rows: NativeRows, { point, heading }: Aim): bo
   return false;
 }
 
-export function planTurnPostLayout(scene: Scene, rows: NativeRows, posts: Post[], rejected: string[], execution?: NativeExecution): Layout | null {
+export function planTurnPostLayout(scene: Scene, rows: NativeRows, posts: Post[], rejected: string[], execution?: NativeExecution,
+  retainProof?: (proof: Omit<TurnPostLayoutProof, 'beforeRef'>) => void): Layout | null {
   const { pitch } = scene, mid = Math.floor(pitch / 2);
   const initial = posts.map(post => post.point);
   const valid = (post: Post, [x,y]: NativePoint) => post.mask.every(([dx,dy]) => {
@@ -175,6 +177,8 @@ export function planTurnPostLayout(scene: Scene, rows: NativeRows, posts: Post[]
   const now = execution?.now ?? (() => performance.now());
   const deadline = execution?.deadlineMs ?? Infinity;
   let best: Layout | null = null, bestCost = Infinity, visited = 0, interrupted = false;
+  let bestRoute: TurnPostLayoutProof['route'] = [], comparedLayouts = 0;
+  const route: TurnPostLayoutProof['route'][number][] = [];
   const costOf = (layout: Layout) => layout.reduce((sum,p,i) => sum + (same(initial[i]!,p) ? 0 : 2 + distance(initial[i]!,p) / 100), 0);
   function geometry(aim: Aim, afterTurn: boolean) {
     const key = JSON.stringify([aim.point, aim.heading, afterTurn]);
@@ -201,7 +205,8 @@ export function planTurnPostLayout(scene: Scene, rows: NativeRows, posts: Post[]
     if (exits) {
       if (placements.some((a,i) => placements.some((b,j) => j > i && overlaps(a, b))) || refusals.has(JSON.stringify(placements))) return;
       const cost = costOf(placements);
-      if (cost < bestCost) { best = placements.slice(); bestCost = cost; }
+      comparedLayouts++;
+      if (cost < bestCost) { best = placements.slice(); bestCost = cost; bestRoute = route.slice(); }
       return;
     }
     for (const edge of edges) {
@@ -209,23 +214,28 @@ export function planTurnPostLayout(scene: Scene, rows: NativeRows, posts: Post[]
       const bit = 1 << edge.index;
       if ((used & bit) || placements.some((point, i) => (used & (1 << i)) && overlaps(point, edge.point))) continue;
       placements[edge.index] = edge.point;
+      route.push({ index: edge.index, point: edge.point, from: aim.point, incoming: aim.heading, to: edge.aim.point, outgoing: edge.aim.heading });
       visit(edge.aim, used | bit);
+      route.pop();
       placements[edge.index] = initial[edge.index]!;
     }
   }
   visit({ point: scene.start, heading: scene.heading }, 0);
+  if (best) retainProof?.({ route: bestRoute, comparedLayouts, placementCost: bestCost, searchComplete: !interrupted });
   return best;
 }
 
 const activation: NativeCommand = { action_ref: 'ACTION5', data: {} };
-function choose(local: State, rows: NativeRows, posts: Post[], execution?: NativeExecution): Choice | null {
+function choose(local: State, rows: NativeRows, posts: Post[], ref: string, execution?: NativeExecution): Choice | null {
   if (!local.observedLaunch) return { action: activation, kind: 'observe' };
-  const layout = local.layout ?? planTurnPostLayout(local.scene, rows, posts, local.rejected, execution);
+  let proof = local.layoutProof ?? null;
+  const layout = local.layout ?? planTurnPostLayout(local.scene, rows, posts, local.rejected, execution,
+    captured => { proof = { ...captured, beforeRef: ref }; });
   if (!layout) return null;
   const index = layout.findIndex((point,i) => !same(point,posts[i]!.point));
-  if (index < 0) return { action: activation, kind: 'launch', layout };
+  if (index < 0) return { action: activation, kind: 'launch', layout, proof };
   const select = local.selected !== index, point = select ? posts[index]!.point : layout[index]!;
-  return { action: { action_ref: 'ACTION6', data: { x: point[0], y: point[1] } }, kind: select ? 'select' : 'place', index, point, layout };
+  return { action: { action_ref: 'ACTION6', data: { x: point[0], y: point[1] } }, kind: select ? 'select' : 'place', index, point, layout, proof };
 }
 
 function box(point: NativePoint, radius: number): NativeBox {
@@ -336,9 +346,18 @@ export function createSicArrangeTurnPosts(family = arrangeTurnPostsId): NativeFa
       if (learns && !prior && !observedLaunch) return null;
       const local = prior ?? { epoch: observation.level_epoch, scene, refs: reusable ? [reusable.ref] : observedLaunch && receipt ? [receipt.beforeRef, ref] : [],
         observedLaunch, selected: null, layout: null, rejected: [] };
-      const choice = choose(local, rows, posts, execution);
+      const choice = choose(local, rows, posts, ref, execution);
       if (!choice) return null;
-      const evidence: [string, ...string[]] = [ref, ...local.refs.filter(v => v !== ref)];
+      const choiceFacts: TurnPostChoiceFacts = {
+        kind: choice.kind, command: Number(choice.action.action_ref.slice(6)), point: choice.point ?? null,
+        start: scene.start, heading: scene.heading, marker: scene.marker, exit: scene.exit, exitHeading: scene.exitHeading,
+        observedLaunch: local.observedLaunch, selected: local.selected, index: choice.index ?? null,
+        posts: posts.map(({ color, quarters, point }) => ({ color, quarters, point })),
+        layout: choice.layout ?? null, proof: choice.proof ?? null,
+        misplaced: choice.layout?.flatMap((point, index) => same(point, posts[index]!.point) ? [] : [index]) ?? [],
+      };
+      const evidence: [string, ...string[]] = [ref, ...local.refs.filter(v => v !== ref),
+        ...(choice.proof?.beforeRef && choice.proof.beforeRef !== ref ? [choice.proof.beforeRef] : [])];
       const mode = execution?.reasoningMode ?? 'exploration';
       const offer = { input: choice.action.action_ref, expected: choice.point ?? null, evidence };
       const probe = choice.kind === 'observe' || choice.kind === 'select';
@@ -361,9 +380,11 @@ export function createSicArrangeTurnPosts(family = arrangeTurnPostsId): NativeFa
       const need = { ...objective, id: sicNeedId(objective), status: 'assigned', evidence };
       const id = arrangeTurnPostsId + ':' + need.id, action = choice.action;
       return {
-        status: 'proposed', kind: family, local, choice, needId: need.id,
+        status: 'proposed', kind: family, local, choice, choiceFacts, needId: need.id,
         binding: { observation_ref: ref, level_epoch: observation.level_epoch }, actions: [action],
-        steps: [{ action, expected_after: choice.point ?? null, resolutionExplanation: explainTurnPostStep(local, choice),
+        steps: [{ action, expected_after: choice.point ?? null, resolutionExplanation: {
+          ...explainTurnPostStep(local, choice), choice: turnPostChoiceRationale(choiceFacts, evidence),
+        },
           ...(witness ? { point_binding: witness } : {}) }],
         ...(decision ? { sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
           instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true, situation: facts } } : {}),
@@ -396,7 +417,12 @@ export function createSicArrangeTurnPosts(family = arrangeTurnPostsId): NativeFa
           actorMask: proposal.local.scene.actorMask, ref: after.observation_ref };
         completion = launchEvidence(proposal.local, proposal.choice, first, frames);
       }
-      if (before.level_epoch !== after.level_epoch || before.state !== after.state) return completion ?? { events: [] };
+      const resolutionObservation = measureTurnPostReturn(proposal, first, second, frames,
+        before.observation_ref, after.observation_ref,
+        after.levels_completed > before.levels_completed ? before.levels_completed + 1 : null, completion?.resolutionCompletion);
+      if (before.level_epoch !== after.level_epoch || before.state !== after.state) return {
+        ...(completion ?? { events: [] }), resolutionObservation: { ...resolutionObservation },
+      };
       const { local, choice } = proposal, confirmed = checked(proposal, first, second);
       const observedLaunch = local.observedLaunch || choice.kind === 'observe' && frames.length > 2
         && (frames.some(rows => rows[local.scene.start[1]]?.[local.scene.start[0]] !== first[local.scene.start[1]]?.[local.scene.start[0]])
@@ -405,12 +431,13 @@ export function createSicArrangeTurnPosts(family = arrangeTurnPostsId): NativeFa
       const positions = confirmed && choice.kind === 'place' ? movedPostPositions(local, choice) : local.positions;
       state = { ...local, observedLaunch, refs: [...local.refs.slice(-4), after.observation_ref],
         selected: confirmed && choice.kind === 'select' ? choice.index! : local.selected,
-        layout: failed ? null : choice.layout ?? null,
+        layout: failed ? null : choice.layout ?? null, layoutProof: failed ? null : choice.proof ?? local.layoutProof ?? null,
         rejected: failed ? [...local.rejected, JSON.stringify(failed)] : local.rejected, ...(positions ? { positions } : {}) };
       const reviewEvidence = confirmed && choice.kind === 'place' ? `The selected post appeared at ${positionLabel(choice.point!)}.`
         : confirmed && choice.kind === 'select' ? 'The selection marks appeared around the addressed post.'
           : observedLaunch && !local.observedLaunch ? 'The animation shows a change involving the moving piece at its starting position.' : null;
-      return completion ?? { events: [], ...(reviewEvidence ? { reviewEvidence } : {}) };
+      return { ...(completion ?? { events: [], ...(reviewEvidence ? { reviewEvidence } : {}) }),
+        resolutionObservation: { ...resolutionObservation } };
     },
     state: () => ({ state, known }),
     restore(value: NativeRecord) {
@@ -439,4 +466,58 @@ function checked({ local, choice }: Proposal, first: NativeRows, second: NativeR
   const posts = readPosts(geometricComponents(first), local.scene, local.positions, { rows: first, index: local.selected });
   return first[b]?.[a] === second[b]?.[a] && !!posts?.some((post, index) => index !== choice.index
     && post.mask.some(([dx,dy]) => post.point[0] + dx === a && post.point[1] + dy === b));
+}
+
+/** Explanation-only measurements: no new fact changes selection or admission. */
+export function measureTurnPostReturn(proposal: Proposal, first: NativeRows, second: NativeRows, frames: readonly NativeRows[],
+  beforeRef: string, afterRef: string, completedLevel: number | null,
+  completion?: { frameIndex: number | null }): TurnPostReturnFacts {
+  const { local, choice } = proposal, { scene } = local;
+  const result: TurnPostReturnFacts = {
+    schema: 'sic.turn-post-return.v1', beforeRef, afterRef, choice: proposal.choiceFacts,
+    confirmed: completedLevel !== null || checked(proposal, first, second), observed: 'unverified', frameIndex: null,
+    displacement: null, returnedToStart: false, selectionMarks: 0, positions: null,
+    otherPostsUnchanged: null, remainingPlacements: null, completedLevel,
+  };
+  if (choice.kind === 'observe') {
+    const start = actorFootprint(scene);
+    const matches = (rows: NativeRows, sites: readonly NativePoint[]) => sites.every(([x, y]) => rows[y]?.[x] === scene.marker);
+    const displacement = returningTranslation(first, second, frames, start);
+    result.returnedToStart = matches(first, start) && matches(second, start);
+    if (displacement) {
+      const moved = start.map(([x, y]): NativePoint => [x + displacement[0], y + displacement[1]]);
+      const index = frames.findIndex(frame => !matches(frame, start) && matches(frame, moved));
+      if (index >= 0) {
+        result.observed = 'returned_translation'; result.displacement = displacement; result.frameIndex = index; result.confirmed = true;
+      }
+    } else {
+      const [x, y] = scene.start, index = frames.findIndex(frame => frame[y]?.[x] !== undefined && frame[y]![x] !== first[y]?.[x]);
+      if (index >= 0) { result.observed = 'origin_changed'; result.frameIndex = index; }
+    }
+    return result;
+  }
+  if (choice.kind === 'launch') {
+    if (completion) {
+      result.observed = completion.frameIndex === null ? 'launch_arrangement' : 'opening_entry';
+      result.frameIndex = completion.frameIndex;
+    }
+    return result;
+  }
+  const prior = readPosts(geometricComponents(first), scene, local.positions, { rows: first, index: local.selected });
+  const next = readPosts(geometricComponents(second), scene,
+    choice.kind === 'place' ? movedPostPositions(local, choice) : local.positions,
+    { rows: second, index: choice.index! });
+  if (next) {
+    result.positions = next.map(post => post.point);
+    result.otherPostsUnchanged = !!prior && next.every((post, index) =>
+      choice.kind === 'place' && index === choice.index || same(post.point, prior![index]!.point));
+    result.remainingPlacements = choice.layout
+      ? next.filter((post, index) => !same(post.point, choice.layout![index]!)).length : null;
+  }
+  if (result.confirmed) {
+    result.observed = choice.kind === 'place' ? 'placement' : 'selection';
+    if (choice.kind === 'select') result.selectionMarks = selectionCorners(choice.point!, scene.pitch - 1)
+      .filter(([x, y]) => second[y]?.[x] === scene.marker).length;
+  }
+  return result;
 }

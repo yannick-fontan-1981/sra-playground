@@ -1,0 +1,55 @@
+name: SIC clarity lot 5 targeted checks
+on:
+  push:
+    branches: [codex/sic-clarity-lot-5]
+    paths:
+      - '.github/workflows/sic-clarity-lot-5.yml'
+      - 'src/sic/arrange-turn-posts*.ts'
+      - 'src/sic/field-isolation*.ts'
+      - 'src/sic/program-origin*.ts'
+      - 'tests/sic-*-clarity.test.ts'
+      - 'scripts/sic-clarity-lot-5-report.mjs'
+permissions:
+  contents: read
+concurrency:
+  group: sic-clarity-lot-5
+  cancel-in-progress: false
+jobs:
+  targeted:
+    name: Lot 5 tests and three serial native replays
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      SIC_REPLAY_REFERENCES: docs/architecture/sic-replay-reference-levels-20261126.json
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Check the exact source and family-local tests
+        run: |
+          mkdir -p lot5-artifacts
+          git rev-parse HEAD > lot5-artifacts/source.sha
+          npm run typecheck
+          node --test tests/sic-arrange-turn-posts-clarity.test.ts tests/sic-field-isolation-clarity.test.ts tests/sic-program-origin-clarity.test.ts
+      - run: node scripts/prepare-python.mjs
+      - name: Replay MOTO then VALV then GLOB from L1
+        run: node scripts/check-sic-choice-rationale.mjs MOTO,VALV,GLOB auto lot5-artifacts/priority.jsonl 1 sic > lot5-artifacts/replay.log 2>&1
+      - name: Compare F public trajectories and export actual and proposed sentences
+        if: always()
+        run: |
+          if test -f lot5-artifacts/priority.jsonl; then
+            node scripts/sic-clarity-lot-5-report.mjs lot5-artifacts/priority.jsonl
+          fi
+      - name: Retain journals and exact-source evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sic-clarity-lot-5-${{ github.sha }}-attempt-${{ github.run_attempt }}
+          path: lot5-artifacts/
+          if-no-files-found: error
+          retention-days: 90
