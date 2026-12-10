@@ -8,6 +8,8 @@ import { action, check, count, noun, relate, sentences, site, termList, type Cla
 export type Passage = { at: string; marks: string[]; closed: boolean; occupied: string[] };
 type Grid = { pitch: number; phase: NativePoint };
 const point = (cell: string) => cell.split(',').map(Number);
+const bridgePose = (p: FieldCarryPlan['start']): p is BridgePose =>
+  'supports' in p && Array.isArray(p.supports) && 'hazards' in p && Array.isArray(p.hazards);
 const occupants = (p: BridgePose) => [p.actor, ...p.bodies, ...p.hazards];
 
 export function bridgeTerms({ phase, pitch }: Grid) {
@@ -27,7 +29,7 @@ export function bridgeChoice(plan: FieldCarryPlan, index: number, details: Param
   const before = plan.steps[index - 1]?.after ?? plan.start, { action: input, after } = plan.steps[index]!;
   const { criterion } = fallback;
   const { profile, body, witness, support, supportRef, mirror, mobile } = memory;
-  if (!bridge || !('supports' in before) || !('supports' in after)
+  if (!bridge || !bridgePose(before) || !bridgePose(after)
     || plan.observe || plan.composition || plan.gateProbe || plan.testControl || plan.reflectionTrial
     || !['carry.measure_prepared_control_access', 'carry.reuse_measured_reflection', 'carry.place_crossing_support',
       'carry.use_supported_landing', 'carry.prepare_unmeasured_crossing_control', 'carry.leave_piece_holding_control'].includes(criterion)
@@ -80,12 +82,12 @@ export function bridgeChoice(plan: FieldCarryPlan, index: number, details: Param
   // throughout the prefix, including the command currently under review.
   const passage = linked.find(g => !g.closed && g.at === after.actor && g.marks.every(k =>
     g.occupied.includes(k) && held.includes(k) && plan.steps.slice(0, index).every(s =>
-      'supports' in s.after && occupants(s.after).includes(k))));
+      bridgePose(s.after) && occupants(s.after).includes(k))));
   const remaining = bridge.commands - index;
   const hold = (keys: string[]) => action('remain', { subject: group('mark', keys), state: 'occupied' });
   const waypoint = details.onSupport ? group('support', [after.actor]) : at(after.actor);
   const landing = action('reach', { subject: actor, object: waypoint });
-  const movements = shifts.map(({ kind, from, to }) => action('move', { subject: group(kind, [from]),
+  const movements: Clause[] = shifts.map(({ kind, from, to }) => action('move', { subject: group(kind, [from]),
     destination: { preposition: 'to', term: at(to) } }));
   if (!movements.length && before.bodies.length && !probe)
     movements.push(action('stay', { subject: noun('piece', { modifier: 'movable', plural: before.bodies.length > 1 ? true : undefined }), manner: 'in place' }));
