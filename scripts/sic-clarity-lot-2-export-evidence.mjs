@@ -81,7 +81,7 @@ for(const [game, selection] of Object.entries(spec.games)){
         acquired:raw.acquired?{member:game+'/native.jsonl.audit-events.jsonl',...raw.acquired}:null},
       knownCitedEvidence:raw.knownCitedEvidence,
       choiceSha256:choice?hash(choice):null,factsSha256:choice?.facts?hash(choice.facts):null,
-      proof:text.proof,nativeCheck,receiptNativeCheck:r.receipt?.nativeCheck??null,
+      proof:text.proof,retainedProofSha256:hash(step.proof??null),proofFrameSha256:{before:hash(step.proof?.before??null),after:hash(step.proof?.after??null)},nativeCheck,receiptNativeCheck:r.receipt?.nativeCheck??null,
       resolutionFinding:r.receipt?.resolutionFinding??null,
       publicReturnAnimationFrames:r.publicAfter?.frames?.length??0};
     metadata.push(meta);

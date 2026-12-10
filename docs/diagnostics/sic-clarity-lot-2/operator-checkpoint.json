@@ -1,7 +1,7 @@
 {
   "repo": "yannick-fontan-1981/sra-playground",
   "branch": "codex/sic-clarity-lot-2",
-  "head": "a7382ae96a4e05159326c5b18dd4a37d1b59ea7c",
+  "head": "eac52f907d0e1985727129e0da75be1443ff4f21",
   "base": "966661d1a2537918c5bb9be20f980efafdabd2ef",
   "baselineF": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
   "priority": {
@@ -2114,7 +2114,7 @@
     }
   ],
   "series7": {
-    "status": "requested_by_next_commit",
+    "status": "pending_after_series6",
     "games": [
       "COLM",
       "RECR",
@@ -2123,6 +2123,8 @@
     "expected": {
       "levels": 18,
       "actions": 354
-    }
+    },
+    "source": "eac52f907d0e1985727129e0da75be1443ff4f21",
+    "run": 48487463707
   }
 }

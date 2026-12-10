@@ -318,3 +318,7 @@ RECR d693 : 134actions/402champs lus. Vingt-sept Why ajoutent le segment de duel
 SELE98 : 117actions/351champs lus. Le Check nomme le relais nouvellement choisi au lieu d’exiger un seul changement visuel ; l’ancien repère peut s’éteindre simultanément. Le Why rattache les choix suivants à l’essai précédent capturé, borne ce qui reste inconnu pour ce relais et conserve la direction qualitative vers le prochain relais. Onze tests préparés, CI requise.
 
 Cette demande rejoue seulement COLM/RECR/SELE depuis L1 sur son propre commit. Les notes c410/d693/98 n’incluent pas ces changements avant lecture de leurs nouveaux reçus. Prochaine action exacte : contrôler types/tests, traces/préfixes, puis tous les champs modifiés et leurs preuves.
+
+## Compléments de revue conservés à distance
+
+Source COLM/RECR/SELE `eac52f907d0e1985727129e0da75be1443ff4f21`, run48487463707 en attente du run48487009279. La deuxième extraction de preuves relit les verdicts sauvegardés CWSEb209/CGWL98/MEMO98 pour réutiliser exactement les champs inchangés ; elle ajoute les empreintes des recadrages natifs des deux côtés et les huit décisions RE86 demandées après lecture. Aucun jeu n'est rejoué par cet export. Le résultat sera lié à ses sources natives et à son SHA d'extraction distinct.
