@@ -1,7 +1,7 @@
 {
   "repo": "yannick-fontan-1981/sra-playground",
   "branch": "codex/sic-clarity-lot-2",
-  "head": "068bbb4db38d6dd4af85214b60f1545c84e6f7d2",
+  "head": "a7382ae96a4e05159326c5b18dd4a37d1b59ea7c",
   "base": "966661d1a2537918c5bb9be20f980efafdabd2ef",
   "baselineF": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
   "priority": {
@@ -2002,16 +2002,25 @@
       "SNAR",
       "SS07"
     ],
-    "status": "requested_by_next_commit",
+    "status": "types_tests_passed_replay_running",
     "expected": {
       "levels": 28,
       "actions": 1106
-    }
+    },
+    "source": "a7382ae96a4e05159326c5b18dd4a37d1b59ea7c",
+    "run": 48487009279,
+    "job": 148948287316
   },
   "evidenceExport": {
     "source": "068bbb4db38d6dd4af85214b60f1545c84e6f7d2",
-    "status": "pending",
-    "run": 48486786372
+    "status": "success",
+    "run": 48486786372,
+    "jobs": {
+      "series5a": 148947548516,
+      "c410": 148947548782,
+      "d693": 148947548786,
+      "a988": 148947548834
+    }
   },
   "series6Failed": {
     "status": "typecheck_failed_before_any_game",
@@ -2077,5 +2086,43 @@
       "mode": "100644",
       "type": "blob"
     }
-  ]
+  ],
+  "recrCorrectionEntries": [
+    {
+      "path": "src/sic/choice-replenishment-clarity.ts",
+      "sha": "2ba4385ce28a5d30abbb1a788e776c28f350a680",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "tests/sic-replenishment-clarity.test.ts",
+      "sha": "c49250c3587fc05700eae9e7bbcf15d1d01f1ad7",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/recr-duel-bridge.md",
+      "sha": "cdd9af22710288a58adcf9e52f544f261a82195f",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/recr-duel-bridge-examples.json",
+      "sha": "8deec1fe9761a8ee87b4f63c2a443942d1011a35",
+      "mode": "100644",
+      "type": "blob"
+    }
+  ],
+  "series7": {
+    "status": "requested_by_next_commit",
+    "games": [
+      "COLM",
+      "RECR",
+      "SELE"
+    ],
+    "expected": {
+      "levels": 18,
+      "actions": 354
+    }
+  }
 }

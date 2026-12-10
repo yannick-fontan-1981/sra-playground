@@ -36,6 +36,7 @@ test('the initial queue experiment identifies its input, group and column before
   assert.doesNotMatch(row.check, /reach|clear/);
   assert.doesNotMatch(row.why, /selected placement/);
   assert.notEqual(row.original.criterion, 'queued-placement.robust-clears-and-probe-order.v1');
+  assert.match(row.why, /Identify the controls to move.*or change the order.*or complete the placement/);
 });
 
 test('an ambiguous reordering stays a test rather than an invented unique order', () => {
@@ -118,4 +119,66 @@ test('native first public queue frame produces a named experiment and an indepen
   assert.ok(captured?.expected);
   assert.match(renderSentence(captured.clause), /group of 3 cells at row 1, column 4/);
   assert.match(renderSentence(captured.expected), /settled cells after Up/);
+});
+
+const nativeCounterexamples = JSON.parse(readFileSync(new URL('./fixtures/sic-queued-clarity-c410.json', import.meta.url), 'utf8'));
+function nativeRow(sequence: number) {
+  const saved = nativeCounterexamples.rows.find((row: { sequence: number }) => row.sequence === sequence);
+  assert.ok(saved);
+  const { display, grammarDependency: _grammarDependency, ...facts } = saved.facts;
+  const original = queuedGroupChoice(facts as QueuedGroupFacts, display as QueuedGroupDisplay, saved.evidence);
+  const captured = captureChoiceRationale(original, saved.capturedAt);
+  assert.ok(captured?.expected);
+  return { saved, original, why: renderSentence(captured.clause), check: renderSentence(captured.expected) };
+}
+
+test('native A8 keeps the before and after color order in Why independently of Check', () => {
+  const row = nativeRow(8);
+  assert.match(row.why, /from color 11, color 14, and color 11 to color 11, color 11, and color 14/);
+  assert.match(row.why, /selected placement in the column at row 1, column 4/);
+  assert.match(row.check, /cell at row 2, column 4 is color 11/);
+});
+
+test('native A9 says why a zero-clear placement prepares later groups and names its actual landing', () => {
+  const row = nativeRow(9);
+  assert.match(row.why, /complete the selected placement.*landing at row 5, column 4/);
+  assert.match(row.why, /current placement should clear 0 occupied cells/);
+  assert.match(row.why, /selected placement prepares the field for 2 later groups/);
+  assert.match(row.why, /removal of 9 cells over 3 visible groups/);
+  assert.match(row.check, /cell at row 5, column 4 is color 11 during the animation/);
+  assert.match(row.check, /0 occupied cells should clear/);
+  assert.doesNotMatch(row.check, /before the clear/);
+});
+
+test('native A20 keeps positive clear uncertainty and its animation timing', () => {
+  const row = nativeRow(20);
+  assert.match(row.check, /retained forecasts differ/);
+  assert.match(row.check, /between 3 cells and 5 cells/);
+  assert.match(row.check, /before the clear/);
+  assert.doesNotMatch(row.why, /should clear 0/);
+});
+
+test('native A59 names the tied Right competitor before search order breaks the tie', () => {
+  const row = nativeRow(59);
+  assert.match(row.why, /forecasts of the selected placement and the forecasts of the competing plan with Right tie/);
+  assert.match(row.why, /ranks first with the order of the search/);
+  assert.deepEqual(row.original.facts.grammarDependency, ['matching_line_rule_directions']);
+});
+
+test('native A73 can complete placement without inventing movement when the landing is already occupied', () => {
+  const row = nativeRow(73);
+  assert.match(row.why, /column and the order of the group.*match the requirements of the selected placement/);
+  assert.match(row.why, /complete the selected placement.*landing at row 1, column 2/);
+  assert.doesNotMatch(row.why, /Use Down to move/);
+  assert.match(row.check, /occupies the landing at row 1, column 2 during the animation/);
+  assert.doesNotMatch(row.check, /before the clear/);
+});
+
+test('native A90 observes an unknown immediate clear without promising its occurrence or count', () => {
+  const row = nativeRow(90);
+  assert.match(row.why, /removal of 20 cells over 6 visible groups/);
+  assert.match(row.check, /cell at row 2, column 6 is color 8 during the animation/);
+  assert.match(row.check, /Check whether the occupied cells clear/);
+  assert.doesNotMatch(row.check, /before the clear|occupied cells should clear/);
+  assert.doesNotMatch(row.why, /current placement should clear 0/);
 });

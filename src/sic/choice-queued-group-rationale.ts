@@ -1,7 +1,7 @@
 import { choiceRationale } from './choice-rationale.ts';
 import type { queuedPlacementChoice } from './choice-visual-rationales.ts';
 import type { NativePoint } from '../logos-engine/v6-native-types.ts';
-import { action, check, color, count, input, noun, pair, relate, sentences, site, type Clause, type Term } from './reasoning-english.ts';
+import { action, check, color, count, input, noun, pair, relate, sentences, site, termList, type Clause, type Term } from './reasoning-english.ts';
 
 export type QueuedGroupFacts = Parameters<typeof queuedPlacementChoice>[0];
 export interface QueuedGroupDisplay {
@@ -43,7 +43,10 @@ export function queuedGroupChoice(f: QueuedGroupFacts, d: QueuedGroupDisplay, ev
     else clauses.push(action('rank', { subject: command(d.input), state: 'first',
       destination: { preposition: 'among', term: count('control', f.eligibleProbes, undefined, 'unmeasured') } }),
     action('measure', { object: noun('effect', { of: command(d.input) }), destination: { preposition: 'on', term: group },
-      purpose: action('prepare', { object: noun('placement') }) }));
+      purpose: action('prepare', { object: noun('placement') }) }),
+    action('identify', { object: noun('control', { plural: true }),
+      purpose: relate('or', action('move', { object: group }), relate('or', action('change', { object: order }),
+        action('complete', { object: noun('placement', { of: group }) }))) }));
     expected.push(action('compare', { object: { kind: 'list', items: [currentColumn, order, settled] },
       destination: { preposition: 'after', term: command(d.input) } }));
   } else {
@@ -57,20 +60,23 @@ export function queuedGroupChoice(f: QueuedGroupFacts, d: QueuedGroupDisplay, ev
         action('stay', { subject: order, state: 'unchanged' }), action('stay', { subject: settled, manner: 'in place' })])));
     } else if (f.control === 'reorder' && f.afterValues) {
       clauses.push(action('change', { subject: command(d.input), object: order,
+        origin: termList(...f.beforeValues.map(color)), destination: { preposition: 'to', term: termList(...f.afterValues.map(color)) },
         purpose: action('prepare', { object: placement, destination: { preposition: 'in', term: targetColumn } }) }));
       const ordered = f.afterValues.map((ink, index) => action('be', { subject: noun('cell', { location: at(f.nextColumn ?? f.currentColumn, d.rows[index] ?? row + index) }), object: color(ink) }));
       expected.push(check(conjunction(ordered)), check(action('stay', { subject: settled, manner: 'in place' })));
     } else {
-      clauses.push(action('match', { subject: group, object: placement }),
-      action('use', { object: command(d.input), purpose: action('move', { object: group,
-        destination: { preposition: 'to', term: noun('landing', { of: currentColumn }) } }) }));
       const landing = d.landing[0]?.cell;
-      expected.push(check(action('reach', { subject: group,
-        object: noun('landing', { ...(landing ? { location: at(landing[0], landing[1]) } : { of: currentColumn }) }),
+      const landingSite = noun('landing', { ...(landing ? { location: at(landing[0], landing[1]) } : { of: currentColumn }) });
+      clauses.push(action('match', { subject: pair(noun('column'), order),
+        object: noun('requirement', { plural: true, of: placement }) }),
+      action('use', { object: command(d.input), purpose: action('complete', { object: placement,
+        destination: { preposition: 'at', term: landingSite } }) }));
+      expected.push(check(action('occupy', { subject: group, object: landingSite,
         destination: { preposition: 'during', term: noun('animation') } })));
+      const beforeClear = d.immediateClears.length > 0 && d.immediateClears.every(value => value > 0);
       if (d.landing.length) expected.push(check(conjunction(d.landing.map(item => action('be', {
         subject: noun('cell', { location: at(item.cell[0], item.cell[1]) }), object: color(item.color),
-        destination: { preposition: 'before', term: noun('clear') },
+        destination: beforeClear ? { preposition: 'before', term: noun('clear') } : { preposition: 'during', term: noun('animation') },
       })))));
       if (d.immediateClears.length === 1) expected.push(action('clear', { subject: count('cell', d.immediateClears[0]!, undefined, 'occupied'), tense: 'should' }));
       else if (d.immediateClears.length > 1) expected.push(action('differ', { subject: noun('forecast', { modifier: 'retained', plural: true }) }),
@@ -78,6 +84,15 @@ export function queuedGroupChoice(f: QueuedGroupFacts, d: QueuedGroupDisplay, ev
           destination: { preposition: 'between', term: pair(count('cell', Math.min(...d.immediateClears)), count('cell', Math.max(...d.immediateClears))) } }),
         check(action('clear', { subject: noun('cell', { modifier: 'occupied', plural: true }) })));
       else expected.push(check(action('clear', { subject: noun('cell', { modifier: 'occupied', plural: true }) })));
+    }
+    // A zero immediate return can still be the selected preparation for later
+    // groups. Keep the scope explicit; do not infer it from the eventual return.
+    if (d.immediateClears.length === 1 && d.immediateClears[0] === 0
+      && d.lookedAheadGroups > 1 && (f.horizon?.projected ?? f.rank[0] ?? 0) > 0) {
+      clauses.push(action('clear', { subject: noun('placement', { modifier: 'current' }),
+        object: count('cell', 0, undefined, 'occupied'), tense: 'should' }),
+      action('prepare', { subject: placement, object: noun('field'),
+        destination: { preposition: 'for', term: count('group', d.lookedAheadGroups - 1, undefined, 'later') } }));
     }
     if (f.measured) clauses.push(action('predict', { subject: noun('forecast', { modifier: 'lowest', of: placement }),
       object: noun('removal', { of: count('cell', f.horizon?.projected ?? f.rank[0] ?? 0) }),
@@ -99,8 +114,9 @@ export function queuedGroupChoice(f: QueuedGroupFacts, d: QueuedGroupDisplay, ev
         action('require', { subject: placement, object: count('command', d.selectedCommands) }),
         action('require', { subject: other, object: count('command', d.alternativeCommands) }));
       } else if (different === 1) {
-        clauses.push(action('tie', { subject: f.measured ? noun('forecast', { modifier: 'lowest', plural: true })
-          : noun('count', { of: noun('rule', { modifier: 'compatible', plural: true }), plural: true }) }));
+        clauses.push(action('tie', { subject: pair(
+          f.measured ? noun('forecast', { modifier: 'lowest', of: placement }) : noun('count', { of: noun('rule', { modifier: 'compatible', plural: true, with: placement }) }),
+          f.measured ? noun('forecast', { modifier: 'lowest', of: other }) : noun('count', { of: noun('rule', { modifier: 'compatible', plural: true, with: other }) })) }));
         if (f.measured && !f.horizon) {
           // This component is an arithmetic mean over modeled futures. The
           // shared grammar has no average term; do not relabel it as a sum.
@@ -108,7 +124,7 @@ export function queuedGroupChoice(f: QueuedGroupFacts, d: QueuedGroupDisplay, ev
           clauses.push(action('rank', { subject: placement, state: 'first',
             destination: { preposition: 'among', term: noun('placement', { modifier: 'compared', plural: true }) } }));
         } else clauses.push(action('rank', { subject: placement, state: 'first', instrument: noun('sum', { of: noun('forecast', { plural: true }) }) }));
-      } else clauses.push(action('tie', { subject: noun('forecast', { plural: true }) }),
+      } else clauses.push(action('tie', { subject: pair(noun('forecast', { plural: true, of: placement }), noun('forecast', { plural: true, of: other })) }),
         action('rank', { subject: placement, state: 'first', instrument: noun('order', { of: noun('search') }) }));
     }
   }

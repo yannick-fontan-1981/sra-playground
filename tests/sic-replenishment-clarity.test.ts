@@ -42,7 +42,7 @@ test('the first encounter separates immediate two-piece order from the single fi
   assert.match(out.why, /2 remaining pieces for the next stage/);
   assert.match(out.why, /1 remaining piece after the final encounter/);
   assert.match(out.why, /conditional model.*visible legend/);
-  assert.match(out.why, /cyan controlled piece.*meets the red opposing piece.*front/);
+  assert.match(out.why, /first comparison would remove the red opposing piece.*while the cyan controlled piece.*would remain in the controlled queue/);
   assert.match(out.check, /Begin the comparison at the marked front/);
   assert.match(out.check, /sequence of cyan and cyan/);
   assert.match(out.check, /allowance permits 1 reinforcement/);
@@ -64,8 +64,8 @@ test('the final encounter checks the actual projected survivor types and empty o
   const { facts, row } = fixture(134), out = text(facts, row);
   assert.deepEqual(facts.clarity.finalTypes, [0, 2]);
   assert.match(out.why, /last encounter of the visible route/);
-  assert.match(out.why, /blue controlled piece.*meets the yellow opposing piece/);
-  assert.match(out.why, /blue remaining piece after this comparison/);
+  assert.match(out.why, /first comparisons would remove 3 yellow opposing pieces.*while the blue controlled piece.*would remain in the controlled queue/);
+  assert.match(out.why, /following comparison would remove the blue controlled piece.*and the green opposing piece/);
   assert.match(out.check, /opposing queue.*clears/);
   assert.match(out.check, /sequence of purple and cyan/);
   assert.doesNotMatch(out.why, /2 remaining pieces for the next stage/);
@@ -89,7 +89,7 @@ test('an equal-type duel predicts both removals without asserting a colored surv
   const { facts, row } = fixture(1);
   facts.trace = [{ duel_cursor: 0, left_head_ref: 'ally:0', right_head_ref: 'enemy:0', outcome: 'BOTH' }];
   const out = text(facts, row);
-  assert.match(out.why, /predicts the removal of the cyan controlled piece.*and the red opposing piece/);
+  assert.match(out.why, /first comparison would remove the cyan controlled piece.*and the red opposing piece/);
   assert.doesNotMatch(out.why, /predicts the cyan remaining piece/);
 });
 
@@ -99,7 +99,7 @@ test('following ties name both colors, and a zero projected allowance remains an
   facts.forecast = { ...facts.forecast!, quota: 0, phase: 'RECRUIT' };
   const out = text(facts, row);
   assert.match(out.why, /2 tied plans agree on Click/);
-  assert.match(out.why, /next reinforcement of purple and blue/);
+  assert.match(out.why, /tied options include purple and blue for the next reinforcement/);
   assert.match(out.check, /allowance permits 0 reinforcements/);
 });
 
@@ -128,4 +128,54 @@ test('the connection is confined to the dedicated family, retaining the prepared
   assert.match(source, /family === orderedReplenishmentId\s*\? replenishmentClarityRationale/);
   assert.match(source, /: replenishmentChoiceRationale\(choiceFacts, evidence\)/);
   assert.doesNotMatch(source, /gameCode|=== ['"]RECR['"]/);
+});
+
+test('ordered terminal comparisons explain why a first winner is absent from the final queue', () => {
+  const { facts, row } = fixture(134), out = text(facts, row);
+  const first = out.why.indexOf('first comparisons would remove 3 yellow opposing pieces');
+  const loss = out.why.indexOf('following comparison would remove the blue controlled piece');
+  assert.ok(first >= 0 && loss > first, 'Three victories precede the same blue occurrence being removed in the tie');
+  assert.match(out.check, /sequence of purple and cyan/);
+  assert.doesNotMatch(out.why, /blue remaining piece after this comparison/);
+});
+
+test('grouped duel counts never merge different surviving occurrences or different opposing colors', () => {
+  const { facts, row } = fixture(1);
+  facts.clarity.nextEncounter = { room: 0, phase: 'COMBAT', quota: null, queue: [2, 2], enemy: [0, 0] };
+  facts.trace = [
+    { duel_cursor: 0, left_head_ref: 'ally:0', right_head_ref: 'enemy:0', outcome: 'LEFT' },
+    { duel_cursor: 1, left_head_ref: 'ally:1', right_head_ref: 'enemy:1', outcome: 'LEFT' },
+  ];
+  const differentWinner = text(facts, row).why;
+  assert.match(differentWinner, /first comparison would remove the red opposing piece/);
+  assert.match(differentWinner, /following comparison would remove the red opposing piece/);
+  assert.doesNotMatch(differentWinner, /2 red opposing pieces/);
+  facts.clarity.nextEncounter = { ...facts.clarity.nextEncounter, enemy: [0, 1] };
+  facts.trace = [{ ...facts.trace[0]! }, { ...facts.trace[1]!, left_head_ref: 'ally:0' }];
+  const differentColor = text(facts, row).why;
+  assert.match(differentColor, /following comparison would remove the green opposing piece/);
+  assert.doesNotMatch(differentColor, /2 red opposing pieces|2 green opposing pieces/);
+});
+
+test('engagement explanations end before the next encounter resets the retained duel cursor', () => {
+  const { facts, row } = fixture(1);
+  facts.trace = [
+    { duel_cursor: 0, left_head_ref: 'ally:0', right_head_ref: 'enemy:0', outcome: 'LEFT' },
+    { duel_cursor: 0, left_head_ref: 'ally:0', right_head_ref: 'enemy:0', outcome: 'BOTH' },
+  ];
+  const out = text(facts, row);
+  assert.match(out.why, /first comparison would remove the red opposing piece/);
+  assert.doesNotMatch(out.why, /following comparison|would remove the cyan controlled piece/);
+  assert.match(out.why, /next reinforcement of the selected route is purple/);
+});
+
+test('a stopped encounter keeps its partial prediction without describing an invented continuation', () => {
+  const { facts, row } = fixture(1);
+  facts.trace = [
+    { duel_cursor: 0, left_head_ref: 'ally:0', right_head_ref: 'enemy:0', outcome: 'LEFT' },
+    { duel_cursor: 1, left_head_ref: 'ally:1', right_head_ref: 'enemy:1', outcome: 'STOP' },
+  ];
+  const out = text(facts, row);
+  assert.match(out.why, /cyan remaining piece after this comparison/);
+  assert.doesNotMatch(out.why, /following comparison|2 red opposing pieces/);
 });

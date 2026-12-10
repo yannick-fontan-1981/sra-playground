@@ -5,13 +5,13 @@
 - Branche : `codex/sic-clarity-lot-2`, base main/PR318 `966661d1a2537918c5bb9be20f980efafdabd2ef`.
 - Dernière source native vérifiée : `a988df137c8d010bb5db96f8a6dd5ba161234eb3`, run [48483478029](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48483478029), CGWL/MEMO/LOGI : 18 niveaux /257 actions, traces et préfixes F identiques. Artefact16371950911, SHA2563f45e5a651fa5d065512a0de8b34948c8149b4f8daa525b6bcdae6c77e8206d2.
 - Cumul distinct vérifié : **18 jeux /115 niveaux /2782 actions**. RE86 et RECR sont acquis par d693, même si son export HTML a échoué après la sauvegarde complète des reçus.
-- Série SEQN/SK48/SNAR/SS07 : première tentative `dcbf155e`, run48485888455, arrêtée avant les jeux au typage SNAR. La nouvelle demande de ce commit corrige les deux états avec `unconfirmed`, déjà admis, et conserve les plafonds et l'ordre L1.
+- Série SEQN/SK48/SNAR/SS07 : source `a7382ae96a4e05159326c5b18dd4a37d1b59ea7c`, run48487009279, job148948287316 ; typage et tests réussis, rejeux en cours lors de cette sauvegarde. Ne pas créditer les28niveaux/1106actions avant le reçu.
 - Notes et avis de champs sont liés à leurs sources réellement relues. Registre commun inchangé ; aucun nombre d'avis favorables ne représente des admissions blanches.
 - Main, campagne complète 109 jeux et site attendent le rapprochement des cinq lots.
 
 ## Prochaine action exacte
 
-1. Lire le run déclenché par `replay-request.json` à cette tête ; ne relancer aucun jeu avant d'avoir exploité son reçu.
+1. Recueillir le run48487009279 (derniers quatre) ; lire ensuite le run déclenché par cette demande COLM/RECR/SELE. Un seul run reste en attente du groupe sériel. Ne pas relancer les mêmes jeux sans exploiter leur reçu.
 2. Reconstruire la galerie d693 depuis son artefact16371366380, sans rejouer les980actions. Cet export récupérera aussi les images de revue à distance pendant la coupure du runtime.
 3. Terminer les deltas CGWL/MEMO/LOGI a988 et CWSE/COMB d693. Lire COLM c410, AR25 98, SELE98, RE86/RECR d693 ; les corrections propres COLM/RECR éventuellement justifiées auront leur petite série L1.
 4. Relire les quatre derniers jeux natifs quand le reçu est acquis. Consolider notes par source, avis séparés Why/Check/Observed, cas communs et actions exactes à ouvrir.
@@ -306,3 +306,15 @@ L’erreur d693 est confirmée : `RangeError: Invalid string length` dans `Array
 ## Correction du contrôle SNAR avant toute exécution de la dernière série
 
 Run48485888455, source dcbf155e : deux états `unverified` ne font pas partie de l'union grammaticale ; le modificateur du même mot existe mais ne rend pas cet état valide. Les deux états deviennent `unconfirmed` et l'attente correspondante est ajustée. Aucun changement de grammaire ni de décision. Aucun jeu de cette tentative n'a été exécuté. La nouvelle demande porte uniquement SEQN/SK48/SNAR/SS07. Prochaine action exacte : lire son résultat puis les reçus. L'export des preuves historiques est en parallèle dans le run48486786372.
+
+## Preuves récupérées et complément propre COLM/RECR/SELE
+
+Le run d’export48486786372 est réussi sur ses quatre jobs : c410148947548782, série5a148947548516, d693148947548786, a988148947548834. La galerie d693 est reconstruite ; ses textes/frames restent liés à d693 et ne deviennent pas ceux du SHA de l’export. Les planches et métadonnées chronologiques sont disponibles pour lecture effective.
+
+COLM c410 : 103actions/309champs lus. Le correctif propre distingue rangée de départ, arrivée et rangée de groupe ; garde l’ordre des couleurs avant/après ; n’annonce plus un effacement quand aucun n’est prévu ; relie le placement aux groupes suivants ; cite les égalités de commandes réellement comparées. Quinze tests préparés, CI requise.
+
+RECR d693 : 134actions/402champs lus. Vingt-sept Why ajoutent le segment de duels déjà conservé qui relie le premier duel aux survivants finaux. A3 explique les deux cyan retirés avant le violet conservé ; A134 les trois jaunes puis bleu+orange retirés. Aucun Check/fait/choix modifié. Treize tests préparés, CI requise.
+
+SELE98 : 117actions/351champs lus. Le Check nomme le relais nouvellement choisi au lieu d’exiger un seul changement visuel ; l’ancien repère peut s’éteindre simultanément. Le Why rattache les choix suivants à l’essai précédent capturé, borne ce qui reste inconnu pour ce relais et conserve la direction qualitative vers le prochain relais. Onze tests préparés, CI requise.
+
+Cette demande rejoue seulement COLM/RECR/SELE depuis L1 sur son propre commit. Les notes c410/d693/98 n’incluent pas ces changements avant lecture de leurs nouveaux reçus. Prochaine action exacte : contrôler types/tests, traces/préfixes, puis tous les champs modifiés et leurs preuves.

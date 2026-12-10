@@ -91,8 +91,44 @@ export function replenishmentClarityRationale(f: ReplenishmentClarityFacts, evid
   const encounter = c.nextEncounter;
   const end = f.trace.findIndex((duel, index) => index > 0 && duel.duel_cursor === 0);
   const firstTrace = end < 0 ? f.trace : f.trace.slice(0, end);
+  // Read the retained first encounter in order. Group only consecutive identical
+  // outcomes with the same surviving occurrence (or matching pairs removed).
+  // This describes the selected trace; it does not reduce queues or search again.
+  const groups: { outcome: string; left: number[]; right: number[]; key: string }[] = [];
+  const completeTrace = f.engage && encounter && firstTrace.length > 0 && firstTrace.every(item => {
+    const left = Number(item.left_head_ref.split(':')[1]), right = Number(item.right_head_ref.split(':')[1]);
+    return ['LEFT', 'RIGHT', 'BOTH'].includes(item.outcome) && Number.isInteger(left) && Number.isInteger(right)
+      && encounter.queue[left] !== undefined && encounter.enemy[right] !== undefined;
+  });
+  if (completeTrace && encounter) {
+    for (const item of firstTrace) {
+      const left = Number(item.left_head_ref.split(':')[1]), right = Number(item.right_head_ref.split(':')[1]);
+      const key = item.outcome + ':' + (item.outcome === 'LEFT' ? left + ':' + encounter.enemy[right]
+        : item.outcome === 'RIGHT' ? right + ':' + encounter.queue[left] : encounter.queue[left] + ':' + encounter.enemy[right]);
+      const previous = groups.at(-1);
+      if (previous?.key === key) { previous.left.push(left); previous.right.push(right); }
+      else groups.push({ outcome: item.outcome, left: [left], right: [right], key });
+    }
+    const participants = (indices: readonly number[], side: 'controlled' | 'opposing'): Term => {
+      const unique = [...new Set(indices)], types = side === 'controlled' ? encounter.queue : encounter.enemy;
+      const locations = side === 'controlled' ? c.ownSites : c.enemySites;
+      if (unique.length === 1) return piece(types[unique[0]!]!, side, locations[unique[0]!]);
+      const value = ink(types[unique[0]!]!, side);
+      return { ...count('piece', unique.length, undefined, side), ...(value === undefined ? {} : { ink: value }) };
+    };
+    for (const [index, group] of groups.entries()) {
+      const left = participants(group.left, 'controlled'), right = participants(group.right, 'opposing');
+      const comparison = noun('comparison', { modifier: index === 0 ? 'first' : 'following',
+        ...(group.left.length > 1 ? { plural: true as const } : {}) });
+      const removal = action('remove', { subject: comparison, object: group.outcome === 'BOTH' ? pair(left, right)
+        : group.outcome === 'LEFT' ? right : left, tense: 'would' });
+      why.push(group.outcome === 'BOTH' ? removal : relate('while', removal, action('remain', {
+        subject: group.outcome === 'LEFT' ? left : right, tense: 'would',
+        destination: { preposition: 'in', term: queue(group.outcome === 'LEFT' ? 'controlled' : 'opposing') } })));
+    }
+  }
   const duel = f.engage ? firstTrace[0] : firstTrace.find(item => item.left_head_ref === `ally:${f.own.length}`);
-  if (encounter && duel && duel.outcome !== 'STOP') {
+  if (!completeTrace && encounter && duel && duel.outcome !== 'STOP') {
     const leftIndex = Number(duel.left_head_ref.split(':')[1]), rightIndex = Number(duel.right_head_ref.split(':')[1]);
     const leftType = encounter.queue[leftIndex], rightType = encounter.enemy[rightIndex];
     if (leftType !== undefined && rightType !== undefined) {
@@ -108,9 +144,13 @@ export function replenishmentClarityRationale(f: ReplenishmentClarityFacts, evid
     destination: { preposition: 'after', term: noun('encounter', { modifier: 'next' }) } }));
   if (f.offers > 1) why.push(action('agree', { subject: count('plan', f.offers, undefined, 'tied'),
     destination: { preposition: 'on', term: f.engage ? input(5) : input(6, c.lineup.find(item => item.type === f.selectedType)?.button) } }));
-  if (f.followingTypes.length > 1) why.push(action('differ', { subject: noun('route', { modifier: 'tied', plural: true }),
-    destination: { preposition: 'on', term: noun('reinforcement', { modifier: 'next', of: termList(...f.followingTypes.map(type =>
-      ink(type, 'controlled') === undefined ? noun('piece', { modifier: 'unknown' }) : color(ink(type, 'controlled')!))) }) } }));
+  const following = f.followingTypes.map(type => ink(type, 'controlled') === undefined
+    ? noun('piece', { modifier: 'unknown' }) : color(ink(type, 'controlled')!));
+  if (following.length === 1) why.push(action('be', {
+    subject: noun('reinforcement', { modifier: 'next', of: noun('route', { modifier: 'selected' }) }), object: following[0]! }));
+  else if (following.length > 1) why.push(action('include', {
+    subject: noun('option', { modifier: 'tied', plural: true }), object: termList(...following),
+    destination: { preposition: 'for', term: noun('reinforcement', { modifier: 'next' }) } }));
 
   expected.push(action('begin', { object: noun('comparison'), destination: { preposition: 'at', term: noun('front', { modifier: 'marked' }) } }));
   if (f.final) {

@@ -101,7 +101,7 @@ test('a rotation tie cites the forward policy and an unrecognized phase preserve
   assert.match(tie.why, /search ranks Right first among 2 tied directions/);
   const recover = captured(observedRelayDetailRationale({ ...base, strategy: 'find_observed_relay_phase',
     command: { action_ref: 'ACTION3', data: {} }, slot: 1, selected: 1, phase: 'unrecognized', directions: {} }, [ref, prior]));
-  assert.match(recover.why, /current appearance of the control at pixel \(21, 53\) does not match the recorded orientation/);
+  assert.match(recover.why, /current orientation of the relay at pixel \(29, 12\) remains unknown/);
   assert.match(recover.why, /Left may reveal the known orientation of the relay at pixel \(29, 12\)/);
   assert.match(recover.check, /orientation of the relay at pixel \(29, 12\) may remain unknown/);
 });
@@ -113,4 +113,50 @@ test('the route and slot witnesses are immutable after a decision', () => {
   (base.bindings as Record<number, string>)[1] = 'other';
   assert.deepEqual(raw.facts.routeControlSlots, [1, 2, 4, 3, 0]);
   assert.equal(renderSentence(raw.clause), why);
+});
+
+
+test('switching an unmapped controller checks the new recipient rather than exactly one changed relay', () => {
+  const base = ready();
+  const f: ObservedRelayChoiceFacts = { ...base, strategy: 'identify_relay_control',
+    command: { action_ref: 'ACTION6', data: { x: 20, y: 52 } }, slot: 1, selected: 0, linked: false,
+    bindings: { 0: 'relay4' }, bindingRefs: { 0: prior }, directions: {}, directionRefs: {} };
+  const { why, check } = captured(observedRelayDetailRationale(f, [ref, prior]));
+  assert.match(why, /earlier selection identified the control at pixel \(9, 53\) and the relay at pixel \(16, 21\)/);
+  assert.match(why, /relay at pixel \(16, 21\) belongs to the later stage of the planned route/);
+  assert.match(check, /selection moves from the relay at pixel \(16, 21\) to a different relay/);
+  assert.doesNotMatch(check, /1 relay changes/);
+  assert.match(why, /control at pixel \(21, 53\) ranks first among the unmapped controls/);
+  const unlinked = captured(observedRelayDetailRationale({ ...f, bindingRefs: {} }, [ref]));
+  assert.doesNotMatch(unlinked.why, /earlier selection identified|later stage/);
+});
+
+test('a known recipient switch compares the previous and next route bodies', () => {
+  const base = ready();
+  const { check } = captured(observedRelayDetailRationale({ ...base, strategy: 'identify_relay_control',
+    command: { action_ref: 'ACTION6', data: { x: 20, y: 52 } }, slot: 1, selected: 0,
+    directions: {}, linked: true }, [ref, prior]));
+  assert.match(check, /selection moves from the relay at pixel \(16, 21\) to the relay at pixel \(29, 12\)/);
+  assert.match(check, /returned selection matches the relay at pixel \(29, 12\)/);
+  assert.doesNotMatch(check, /1 relay changes/);
+});
+
+test('a retained phase outside the current recognition branch does not become a global missing-record claim', () => {
+  const base = ready();
+  const { why, check } = captured(observedRelayDetailRationale({ ...base, strategy: 'find_observed_relay_phase',
+    command: { action_ref: 'ACTION3', data: {} }, slot: 1, selected: 1, phase: 'retained-but-ineligible',
+    phaseDirections: { 'retained-but-ineligible': 2 }, directions: {} }, [ref, prior]));
+  assert.match(why, /current orientation of the relay at pixel \(29, 12\) remains unknown/);
+  assert.doesNotMatch(why, /does not match the recorded orientation|no recorded/);
+  assert.match(check, /may remain unknown/);
+});
+
+test('a real route leg retains its qualitative upper-left direction without inventing a cell distance', () => {
+  const base = ready();
+  const { why } = captured(observedRelayDetailRationale({ ...base, strategy: 'align_relay_with_receiver',
+    command: { action_ref: 'ACTION3', data: {} }, slot: 4, selected: 4,
+    currentDirection: 2, direction: 1, chosenTurns: 3, otherTurns: 13,
+    directions: { ...base.directions, 4: 2 } }, [ref, prior]));
+  assert.match(why, /relay at pixel \(56, 34\) must redirect the signal to the relay at pixel \(46, 9\) above and to the left of this relay/);
+  assert.doesNotMatch(why, /10 cells|25 cells|10 squares|25 squares/);
 });

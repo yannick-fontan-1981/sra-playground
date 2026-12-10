@@ -68,6 +68,20 @@ export function observedRelayDetailRationale(facts: ObservedRelayChoiceFacts, ev
     if (!leg || slot === null || !control) return;
     const controlTerm = noun('control', { location: at(control.point) }), nextRelay = relay(leg.body.point);
     const nextReceiver = leg.receiver.ref === facts.goal.ref ? goal : relay(leg.receiver.point);
+    const receiverOffset = leg.receiver.point.map((value, axis) => {
+      const difference = value - leg.body.point[axis]!;
+      return Math.abs(difference) <= 1 ? 0 : Math.sign(difference);
+    });
+    // Qualitative directions retain the useful above/below/left/right cue.
+    // Normalized signs never present a pixel offset as a number of board cells.
+    const locatedReceiver = noun(leg.receiver.ref === facts.goal.ref ? 'receiver' : 'relay', {
+      location: at(leg.receiver.point), relativeTo: { anchor: noun('relay', { article: 'this' }),
+        dx: receiverOffset[0]!, dy: receiverOffset[1]!, unit: 'cell' } });
+    const previousSlot = facts.selected;
+    const previousLegIndex = previousSlot === null ? -1 : route.legs.findIndex(item => item.body.ref === facts.bindings[previousSlot]);
+    const previousLeg = route.legs[previousLegIndex];
+    const previousControl = previousSlot === null ? undefined : facts.controls[previousSlot];
+    const previousBindingRef = previousSlot === null ? undefined : facts.bindingRefs[previousSlot];
     const bound = facts.bindings[slot] !== undefined;
     if (bound && facts.bindings[slot] !== leg.body.ref) return;
     clauses.push(action('require', { subject: shortest, object: count('relay', route.legs.length),
@@ -75,13 +89,21 @@ export function observedRelayDetailRationale(facts: ObservedRelayChoiceFacts, ev
     if (nextIndex) clauses.push(action('match', { subject: noun('orientation', { plural: true,
       of: noun('relay', { modifier: 'earlier', plural: true }) }), object: routeTerm }));
     clauses.push(action('redirect', { subject: nextRelay, object: noun('signal'), tense: 'must',
-      destination: { preposition: 'to', term: nextReceiver } }));
+      destination: { preposition: 'to', term: locatedReceiver } }));
     if (facts.strategy === 'identify_relay_control') {
       if (facts.command.action_ref !== 'ACTION6' || !point || point.some((value, index) => value !== control.point[index])) return;
       if (facts.linked) clauses.push(action('connect', { subject: noun('line', { modifier: 'visible' }), object: controlTerm,
         destination: { preposition: 'to', term: nextRelay } }));
       else if (bound) clauses.push(action('identify', { subject: noun('selection', { modifier: 'earlier' }), object: pair(controlTerm, nextRelay), tense: 'past' }));
       else {
+        // The previous mapping experiment may have identified a later relay.
+        // Name that acquired link before trying the next unmapped controller.
+        if (previousLeg && previousControl && previousLegIndex > nextIndex && previousBindingRef
+          && evidence.includes(previousBindingRef)) {
+          clauses.push(action('identify', { subject: noun('selection', { modifier: 'earlier', evidenceActionRef: previousBindingRef }),
+            object: pair(noun('control', { location: at(previousControl.point) }), relay(previousLeg.body.point)), tense: 'past' }),
+          action('belong', { subject: relay(previousLeg.body.point), object: noun('stage', { modifier: 'later', of: routeTerm }) }));
+        }
         const firstUnmapped = facts.controls.findIndex((_item, index) => !facts.bindings[index]);
         if (slot !== firstUnmapped) return;
         clauses.push(action('remain', { subject: noun('connection', { of: controlTerm }), state: 'unknown' }),
@@ -90,14 +112,20 @@ export function observedRelayDetailRationale(facts: ObservedRelayChoiceFacts, ev
       }
       clauses.push(action('identify', { subject: command, object: noun('relay', { modifier: 'selected' }), tense: 'can',
         purpose: action('prepare', { object: noun('rotation', { of: nextRelay }) }) }));
-      checks.push(check(action('change', { subject: bound ? nextRelay : count('relay', 1), object: noun('appearance', { article: 'its' }) })),
+      // The native guard accepts two reciprocal decoration changes when the
+      // selected recipient changes. One recipient does not mean one changed body.
+      checks.push(previousLeg && previousSlot !== slot
+        ? check(action('move', { subject: noun('selection'), origin: relay(previousLeg.body.point),
+          destination: { preposition: 'to', term: bound ? nextRelay : noun('relay', { article: 'a', modifier: 'different' }) } }))
+        : check(action('change', { subject: bound ? nextRelay : count('relay', 1), object: noun('appearance', { article: 'its' }) })),
         action('identify', { object: noun('relay', { modifier: 'selected' }),
           instrument: noun('appearance', { modifier: 'changed' }) }));
       if (bound) checks.push(check(action('match', { subject: noun('selection', { modifier: 'returned' }), object: nextRelay })));
     } else if (facts.strategy === 'find_observed_relay_phase') {
       if (!bound || facts.selected !== slot || facts.command.action_ref !== calibration.reverse || facts.direction !== null) return;
-      clauses.push(action('match', { subject: noun('appearance', { modifier: 'current', of: controlTerm }),
-        object: noun('orientation', { modifier: 'recorded' }), negative: true }),
+      // A phase can exist in retained memory without being admissible for the
+      // current relay. State the branch's unknown heading, not a global absence.
+      clauses.push(action('remain', { subject: noun('orientation', { modifier: 'current', of: nextRelay }), state: 'unknown' }),
       action('reveal', { subject: command, object: noun('orientation', { modifier: 'known', of: nextRelay }), tense: 'may' }));
       checks.push(check(action('change', { subject: controlTerm, object: noun('appearance', { article: 'its' }) })),
         check(action('match', { subject: noun('appearance', { modifier: 'returned', of: controlTerm }), object: noun('orientation', { modifier: 'measured' }) })),
