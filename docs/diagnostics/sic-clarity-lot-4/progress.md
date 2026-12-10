@@ -1,6 +1,6 @@
 # SIC — point de reprise du lot 4
 
-Branche `codex/sic-clarity-lot-4`, issue du main de la PR #318 `966661d1a2537918c5bb9be20f980efafdabd2ef`. Dernier SHA de code vérifié `6568ecba126890753873a2e692d428cbcb946483`. [Index](review-index.json) · [Actions Playground](playground-actions.md) · [Cas communs](common-integration.md).
+Branche `codex/sic-clarity-lot-4`, issue du main de la PR #318 `966661d1a2537918c5bb9be20f980efafdabd2ef`. Dernier palier consolidé `6568ecba126890753873a2e692d428cbcb946483`. [Index](review-index.json) · [Actions Playground](playground-actions.md) · [Cas communs](common-integration.md).
 
 **11 jeux relus intégralement sur 21, 1 792 actions et 5 376 champs examinés.** Les matrices proposent 986 Why, 1 358 Check et 17 Observed en blanc. Aucun changement au registre commun. Les 17 raisons encore absentes sur les trois priorités restent GARE A1–16 et PIPE A13. Le contrôle du viewer, le rapprochement des cinq lots, l'intégration sur main, la campagne complète et la publication restent à faire ensemble.
 
@@ -19,6 +19,8 @@ Branche `codex/sic-clarity-lot-4`, issue du main de la PR #318 `966661d1a2537918
 
 [Série 10](series-10/README.md) · [Série 09](series-09/README.md) · [Série 08](series-08/README.md) · [Bilan antérieur sur d34b1d49](delivery.md). Les notes antérieures restent attribuées à leur propre source.
 
-## Prochaine action précise
+## Nouvelle source vérifiée
 
-Série 12 soumise. Les témoins b525faab ont été repris pour les trois jeux. Lire le reçu du push puis ouvrir PORT A26–27 et A101–104, S5I5 A194–195 et SC25 A71–77. Comparer les trois champs séparément. La projection des reçus F pour AS66, LS19, SKBN et SS02 est disponible sans nouveau rejeu. Les revoir après la série 12.
+[Série 12](series-12/README.md) sur `0cbd3acde3adbd5c27c9aea7407f348d7f6c3b32`, 521 actions et 20 niveaux, 26 tests et quatre contrôles F au vert. SC25 retrouve l'autre encoche en (5,45), S5I5 distingue un demi-tour d'un quart de tour et PORT sépare la paire mesurée de l'hypothèse inverse. Les décomptes de l'index restent ceux du palier 11 en attendant les matrices.
+
+**Prochaine action** — reprendre S5I5 L7 A214, où le Check propose (13,−5), puis WA30 A174 et A570, pour localiser le contrôle de repos sans inventer de changement de couleur. Vérifier en parallèle les quatre revues F communes sans rejeu.
