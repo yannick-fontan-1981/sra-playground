@@ -80,26 +80,31 @@ export function cavityAccessChoice(facts: CavityAccessChoiceFacts, evidence: rea
       why.push(timed
         ? action('agree', { subject: c('hypothesis', 2, 'compatible'), destination: { preposition: 'on', term: noun('stop', { modifier: 'projected', ...(stopSite ? { location: stopSite } : {}) }) } })
         : action('support', { subject: pair(n('direction', 'measured'), n('surface', 'observed')), object: n('route', 'projected') }),
-      action('have', { subject: n('route', 'projected'), object: c('command', facts.distance!, 'remaining') }),
-      action('follow', { subject: direction, object: n('route', 'projected'), purpose: action('reach', { object: opening }) }));
-      expected = list(check(action('stop', { subject: piece, destination: { preposition: 'at', term: stopSite ?? noun('stop', { modifier: 'projected' }) } })),
+      action('follow', { subject: direction, object: noun('route', { with: c('command', facts.distance!, 'remaining') }),
+        destination: { preposition: 'toward', term: opening } }));
+      expected = list(check(action('stop', { subject: piece, destination: { preposition: 'at', term: stopSite ?? (facts.distance === 1 && facts.openings?.length === 1 ? opening : noun('stop', { modifier: 'projected' })) } })),
         timed && action('compare', { object: noun('position', { modifier: 'next', of: n('obstacle') }), destination: { preposition: 'with', term: n('forecast') } }),
-        action('compare', { object: noun('stop', { of: piece }), destination: { preposition: 'with', term: opening } }));
+        (stopSite || facts.distance !== 1 || facts.openings?.length !== 1) && action('compare', { object: noun('stop', { of: piece }), destination: { preposition: 'with', term: opening } }));
     } else if (facts.strategy === 'learn_slide_control') {
-      why.push(facts.priorTests
-        ? action('establish', { subject: c('test', facts.priorTests, 'earlier'), object: noun('slide', { of: direction }), tense: 'past', negative: true })
-        : action('have', { subject: direction, object: noun('test', { article: 'no', modifier: 'recorded' }) }),
-      action('rank', { subject: direction, state: 'first', destination: { preposition: 'among', term: c('direction', facts.firstTests || facts.unmeasured, 'unmeasured') },
-        instrument: noun('order', { of: n(facts.firstTests ? 'inputValue' : 'test') }) }),
-      action('test', { subject: direction, object: noun('movement', { of: piece }), purpose: action('identify', { object: pair(n('piece', 'controlled'), n('stop')) }) }));
-      if (facts.priorTests) why.push(action('change', { subject: n('arrangement'), tense: 'past' }));
-      expected = action('compare', { object: pair(noun('piece', { modifier: 'matching', plural: true }), noun('position', { modifier: 'resting', plural: true })),
-        destination: { preposition: 'between', term: pair(n('board', 'current'), n('return', 'next')) } });
+      if (facts.priorTests) {
+        why.push(action('establish', { subject: c('test', facts.priorTests, 'earlier'), object: noun('slide', { of: direction }), tense: 'past', negative: true }),
+          action('change', { subject: n('arrangement'), tense: 'past' }));
+      } else {
+        why.push(action('rank', { subject: n('testOrder'), object: direction, state: 'first',
+          destination: { preposition: 'among', term: c('direction', facts.firstTests, 'untried') } }));
+      }
+      why.push(action('test', { object: direction, purpose: action('identify', {
+        object: facts.tracked ? noun('stop', { of: piece }) : pair(n('piece', 'controlled'), n('stop')) }) }));
+      expected = facts.priorTests
+        ? action('compare', { object: pair(noun('piece', { modifier: 'matching', plural: true }), noun('position', { modifier: 'resting', plural: true })),
+          destination: { preposition: 'between', term: pair(n('board', 'current'), n('return', 'next')) } })
+        : list(check(action('move', { subject: piece })), action('compare', {
+          object: pair(n('position', 'initial'), n('position', 'resting')), destination: { preposition: 'after', term: direction } }));
     } else {
       if (facts.slots) {
         why.push(action('mark', { subject: n('border', 'paired'), object: c('opening', facts.slots, 'candidate') }));
         if (facts.openings?.length) why.push(action('include', { subject: noun('opening', { modifier: 'candidate', plural: true }),
-          object: termList(...facts.openings.slice(0, 3).map(box => noun('opening', { location: center(box) }))) }));
+          object: termList(...facts.openings.slice(0, 3).map(center)) }));
         why.push(action('remain', { subject: noun('role', { of: noun('opening', { article: 'these', plural: true }) }), state: 'unknown' }));
       } else why.push(action('change', { subject: n('obstacle'), object: noun('stop', { of: piece }), tense: 'may' }));
       if (control?.depth && probe) why.push(action('repeat', { subject: direction, object: n('transition', 'observed'),

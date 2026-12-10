@@ -1,3 +1,4 @@
+import { controlSample } from './slide-control-return.ts';
 import { explainSlide, measureSlide } from './slide-projection-clarity.ts';
 import { cavityAccessChoice, jointSlideChoice } from './choice-motion-rationales.ts';
 import { inputChoiceRationale } from './choice-input-rationale.ts';
@@ -694,6 +695,8 @@ export function createSicCavityAccess(): NativeFamily<Proposal> {
       return { matched, seal_prefix: true, reason: scored ? 'official_boundary'
         : matched === false ? proposal.expectedFrame ? 'observed_board_differs_from_replayed_transition'
           : 'observed_return_contradicts_timing_forecast' : 'observe_slide_and_stop',
+        ...(!scored && proposal.measuresDirection && before.level_epoch === after.level_epoch
+          ? { resolutionObservation: controlSample(command.action_ref, before.observation_ref, after.observation_ref, { before:first, after:second }) } : {}),
         ...(!scored && matched === true ? { observed: proposal.expectedFrame ? 'The board returned to the observed arrangement selected for the next comparison.'
           : 'The moving piece stopped at the projected square.' } : {}),
         ...(scored ? { sic_need: { id: proposal.needId, status: 'satisfied' } } : {}) };
