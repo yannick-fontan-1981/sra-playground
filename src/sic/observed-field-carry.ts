@@ -999,9 +999,9 @@ export function observeFieldCarryAnimation(plan: FieldCarryPlan, index: number, 
   return observedTrackedRegions(frames, second, focus);
 }
 
-function explainFieldCarryStep(plan: FieldCarryPlan, index: number, exit: Cell | undefined) {
+function explainFieldCarryStep(plan: FieldCarryPlan, index: number, exit: Cell | undefined, gates?: Gate[]) {
   const { before, step, after, placed, movedSupport, addedSupport, onSupport, supportAt } = fieldStep(plan, index);
-  const choice = fieldCarryStepChoice(plan, index, { placed, movedSupport: !!movedSupport, addedSupport: !!addedSupport, onSupport: !!onSupport, supportAt }, exit, pitch);
+  const choice = fieldCarryStepChoice(plan, index, { placed, movedSupport: !!movedSupport, addedSupport: !!addedSupport, onSupport: !!onSupport, supportAt }, exit, pitch, gates);
   const evidence = plan.evidence, where = squareName(after.actor, plan.memory.profile);
   if (plan.observe) return {
     choice, purpose: 'Measure the effect of an untested input',
@@ -1097,8 +1097,8 @@ function explainFieldCarryStep(plan: FieldCarryPlan, index: number, exit: Cell |
 }
 
 export function explainFieldCarrySteps(plan: FieldCarryPlan, rows: NativeRows) {
-  const exit = plan.observe ? undefined : picture(rows, plan.memory, plan.marks)?.exit;
-  return plan.steps.map((_, index) => explainFieldCarryStep(plan, index, exit));
+  const scene = plan.observe ? undefined : picture(rows, plan.memory, plan.marks);
+  return plan.steps.map((_, index) => explainFieldCarryStep(plan, index, scene?.exit, scene?.gates));
 }
 
 export function describeFieldCarryReturn(plan: FieldCarryPlan, index: number, first: NativeRows, second: NativeRows,
@@ -1146,4 +1146,13 @@ export function describeFieldCarryReturn(plan: FieldCarryPlan, index: number, fi
     ? `A movable piece left ${squareName(vacated[0]!, profile)} and appeared at ${squareName(placed[0]!, profile)}.`
     : `A movable piece appeared at ${squareName(placed[0]!, profile)}.`;
   return `${landing} ${movement}${markResult}`;
+}
+
+// Re-read the public board for the explanation. The native verdict on a
+// control probe certifies a change, not which passage opened or who held it.
+export function readBridgeFrame(rows: NativeRows, memory: FieldCarryMemory, marks: Marks) {
+  const scene = picture(rows, memory, marks);
+  if (!scene) return;
+  const { pose } = chartForBridge(scene, rows, memory);
+  return { pose, gates: scene.gates, preview: scene.preview };
 }

@@ -1,3 +1,4 @@
+import { bridgeChoice, type Passage } from './choice-bridge-carry.ts';
 import type { FieldCarryPlan } from './observed-field-carry.ts';
 import { fieldCarryChoice } from './choice-transport-rationales.ts';
 import { commandTerm } from './choice-input-rationale.ts';
@@ -7,7 +8,7 @@ import { choiceRationale } from './choice-rationale.ts';
 // Planner keys locate the top-left pixels of tiles. Capture the measured grid
 // before converting those positions to the same cells as the board description.
 export function fieldCarryStepChoice(plan: FieldCarryPlan, index: number,
-  details: Parameters<typeof fieldCarryChoice>[2], exit: string | undefined, pitch: number) {
+  details: Parameters<typeof fieldCarryChoice>[2], exit: string | undefined, pitch: number, gates: readonly Passage[] = []) {
   const fallback = fieldCarryChoice(plan, index, details, exit);
   const { memory, evidence, composition, bridge, localRoute } = plan;
   const { phase, radius } = memory.profile;
@@ -28,6 +29,10 @@ export function fieldCarryStepChoice(plan: FieldCarryPlan, index: number,
   const pieces = (cells: readonly string[]) => noun('piece', { plural: cells.length > 1 ? true : undefined,
     location: termList(...cells.map(at)) });
   const direction = memory.controls[input.action_ref];
+  if (bridge) {
+    const crossing = bridgeChoice(plan, index, details, fallback, command, grid, gates);
+    if (crossing) return crossing;
+  }
   if (plan.observe) {
     if (direction || index || memory.tried.includes(input.action_ref) || !before.bodies.length
       || before.actor !== after.actor) return fallback;

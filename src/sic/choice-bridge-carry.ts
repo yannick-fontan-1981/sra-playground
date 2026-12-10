@@ -1,0 +1,132 @@
+import type { NativePoint } from '../logos-engine/v6-native-types.ts';
+import type { FieldCarryPlan } from './observed-field-carry.ts';
+import type { BridgePose } from './field-bridge-route.ts';
+import type { fieldCarryChoice } from './choice-transport-rationales.ts';
+import { choiceRationale } from './choice-rationale.ts';
+import { action, check, count, noun, relate, sentences, site, termList, type Clause, type Term } from './reasoning-english.ts';
+
+export type Passage = { at: string; marks: string[]; closed: boolean; occupied: string[] };
+type Grid = { pitch: number; phase: NativePoint };
+const point = (cell: string) => cell.split(',').map(Number);
+const occupants = (p: BridgePose) => [p.actor, ...p.bodies, ...p.hazards];
+
+export function bridgeTerms({ phase, pitch }: Grid) {
+  const at = (key: string) => site(1 + (point(key)[0]! - phase[0]) / pitch, 1 + (point(key)[1]! - phase[1]) / pitch);
+  const sites = (keys: readonly string[]) => termList(...keys.map(at));
+  const group = (head: 'passage' | 'mark' | 'piece' | 'pattern' | 'support', keys: readonly string[]) =>
+    noun(head, { plural: keys.length > 1 ? true : undefined, location: sites(keys) });
+  const actor = noun('piece', { with: noun('outline') });
+  return { at, sites, group, actor };
+}
+
+// Differentiate weights, moving motifs and floating supports. Treat an
+// occupation as a test even when the planner associates a mark with a gate.
+export function bridgeChoice(plan: FieldCarryPlan, index: number, details: Parameters<typeof fieldCarryChoice>[2],
+  fallback: ReturnType<typeof fieldCarryChoice>, command: Term, grid: Grid, gates: readonly Passage[]) {
+  const { bridge, memory, evidence, marks } = plan, { pitch, phase } = grid;
+  const before = plan.steps[index - 1]?.after ?? plan.start, { action: input, after } = plan.steps[index]!;
+  const { criterion } = fallback;
+  const { profile, body, witness, support, supportRef, mirror, mobile } = memory;
+  if (!bridge || !('supports' in before) || !('supports' in after)
+    || plan.observe || plan.composition || plan.gateProbe || plan.testControl || plan.reflectionTrial
+    || !['carry.measure_prepared_control_access', 'carry.reuse_measured_reflection', 'carry.place_crossing_support',
+      'carry.use_supported_landing', 'carry.prepare_unmeasured_crossing_control', 'carry.leave_piece_holding_control'].includes(criterion)
+    || !Number.isSafeInteger(index) || index < 0 || !Number.isSafeInteger(bridge.commands) || bridge.commands < plan.steps.length
+    || !body || !witness || !evidence.includes(witness) || !support || !supportRef || !evidence.includes(supportRef)
+    || !Object.values(mobile ?? {}).every(ref => evidence.includes(ref))
+    || !Number.isSafeInteger(profile.radius) || profile.radius < 0 || !phase.every(v => Number.isSafeInteger(v) && v >= 0 && v < pitch)) return;
+  const aligned = (key: string) => /^\d+,\d+$/.test(key) && point(key).every((v, i) => Number.isSafeInteger(v) && v % pitch === phase[i]);
+  const coherent = (p: BridgePose) => Array.isArray(p.hazards) && (!p.hazards.length || Object.keys(mobile ?? {}).length > 0)
+    && new Set(occupants(p)).size === occupants(p).length && new Set(p.supports).size === p.supports.length
+    && [...occupants(p), ...p.supports].every(aligned);
+  if (!coherent(before) || !coherent(after)) return;
+
+  const controls = bridge.controls ?? [], probe = bridge.probeAt === index;
+  const direction = memory.controls[input.action_ref];
+  const reflected = criterion === 'carry.reuse_measured_reflection';
+  const held = Object.keys(marks).filter(k => occupants(before).includes(k) && occupants(after).includes(k));
+  const toTest = controls.filter(cell => !occupants(before).includes(cell));
+  if (new Set(controls).size !== controls.length || !controls.every(cell => !!marks[cell])
+    || probe && (bridge.commands !== index + 1 || !toTest.length || !controls.every(cell => occupants(after).includes(cell)))
+    || !probe && controls.length && index + 1 === bridge.commands
+    || before.actor === after.actor || details.onSupport !== after.supports.includes(after.actor)) return;
+  if (reflected) {
+    if (direction || !mirror || mirror.action !== input.action_ref || !evidence.includes(mirror.ref)) return;
+  } else if (!direction || !evidence.includes(direction.ref) || direction.delta.length !== 2
+    || !direction.delta.every(Number.isSafeInteger) || direction.delta.reduce((n, v) => n + Math.abs(v), 0) !== 1
+    || !point(before.actor).every((v, i) => v + pitch * direction.delta[i]! === point(after.actor)[i])) return;
+
+  const shifts: { kind: 'piece' | 'pattern' | 'support'; from: string; to: string }[] = [];
+  for (const key of ['bodies', 'hazards', 'supports'] as const) {
+    if (before[key].length !== after[key].length) return;
+    for (const [i, from] of before[key].entries()) {
+      const to = after[key][i]!;
+      if (from === to) continue;
+      if (!direction || !point(from).every((v, axis) =>
+        v + pitch * direction.delta[axis]! === point(to)[axis]
+        && Math.abs(v - point(before.actor)[axis]!) <= profile.radius * pitch)) return;
+      shifts.push({ kind: key === 'bodies' ? 'piece' : key === 'hazards' ? 'pattern' : 'support', from, to });
+    }
+  }
+  // Preserve the witnessed single-weight explanation.
+  if (criterion === 'carry.leave_piece_holding_control' && shifts.length === 1 && shifts[0]!.kind === 'piece') return;
+  const supportShift = shifts.find(s => s.kind === 'support');
+  if (!!supportShift !== details.movedSupport || supportShift?.to !== details.supportAt) return;
+  const { at, sites, group, actor } = bridgeTerms(grid);
+  const linked = gates.filter(g => aligned(g.at) && g.marks.length && g.marks.every(k => !!marks[k]));
+  const affected = linked.filter(g => g.closed && g.marks.some(k => toTest.includes(k))
+    && g.marks.every(k => controls.includes(k))).map(g => g.at);
+  // An open passage can be reused when every linked mark stays occupied
+  // throughout the prefix, including the command currently under review.
+  const passage = linked.find(g => !g.closed && g.at === after.actor && g.marks.every(k =>
+    g.occupied.includes(k) && held.includes(k) && plan.steps.slice(0, index).every(s =>
+      'supports' in s.after && occupants(s.after).includes(k))));
+  const remaining = bridge.commands - index;
+  const hold = (keys: string[]) => action('remain', { subject: group('mark', keys), state: 'occupied' });
+  const waypoint = details.onSupport ? group('support', [after.actor]) : at(after.actor);
+  const landing = action('reach', { subject: actor, object: waypoint });
+  const movements = shifts.map(({ kind, from, to }) => action('move', { subject: group(kind, [from]),
+    destination: { preposition: 'to', term: at(to) } }));
+  if (!movements.length && before.bodies.length && !probe)
+    movements.push(action('stay', { subject: noun('piece', { modifier: 'movable', plural: before.bodies.length > 1 ? true : undefined }), manner: 'in place' }));
+  const compare: Clause[] = [check(movements.length ? relate('while', landing, movements.shift()!) : landing)];
+  if (movements.length) compare.push(check(movements.reduce((a, b) => relate('and', a, b))));
+  const why: Clause[] = [];
+  let goal: Clause;
+  if (probe) {
+    goal = affected.length ? action('test', { object: noun('access', { article: undefined }),
+      destination: { preposition: 'through', term: group('passage', affected) } })
+      : action('test', { object: noun('crossing', { article: 'a', modifier: 'new' }) });
+    const mover = shifts.find(s => toTest.includes(s.to));
+    if (mover) why.push(action('carry', { subject: command, tense: 'can', object: group(mover.kind, [mover.from]),
+      destination: { preposition: 'onto', term: group('mark', [mover.to]) } }));
+    else if (toTest.includes(after.actor)) why.push(action('move', { subject: command, tense: 'can', object: actor,
+      destination: { preposition: 'onto', term: group('mark', [after.actor]) } }));
+    else return;
+    why.push(action('use', { object: noun('placement', { article: 'this' }), purpose: goal }));
+    compare.push(check(relate('or', action('open', { subject: affected.length ? group('passage', affected) : noun('passage', { article: 'a' }) }),
+      action('appear', { subject: noun('support', { article: 'a', modifier: 'new' }) }))));
+  } else if (reflected) {
+    goal = action('reach', { object: noun('landing', { modifier: 'paired', location: at(after.actor) }) });
+    why.push(action('use', { object: command, purpose: goal }), action('match', { subject: noun('landing', { article: 'this' }),
+      object: noun('reflection', { modifier: 'measured' }) }));
+  } else {
+    goal = controls.length ? action(bridge.linked ? 'hold' : 'test', { object: group('mark', controls) })
+      : action('reach', { object: at(plan.target) });
+    why.push(action('move', { subject: command, tense: 'would', object: actor, destination: {
+      preposition: details.onSupport ? 'onto' : 'to', term: waypoint } }));
+    const carried = shifts.filter(s => s.kind !== 'support');
+    if (carried.length && carried.every(s => s.kind === carried[0]!.kind))
+      why.push(action('carry', { subject: noun('outline'), tense: 'should', object: group(carried[0]!.kind, carried.map(s => s.from)),
+        destination: { preposition: 'to', term: sites(carried.map(s => s.to)) } }));
+    if (supportShift) why.push(action('move', { subject: group('support', [supportShift.from]), tense: 'should',
+      destination: { preposition: 'to', term: at(supportShift.to) } }));
+    why.push(action('remain', { subject: count('command', remaining), purpose: goal }));
+  }
+  if (passage) why.push(relate('while', action('stay', { subject: group('passage', [passage.at]), state: 'open', tense: 'should' }),
+    hold(passage.marks)));
+  if (held.length) compare.push(check(hold(held)));
+  const reader = { profile, body, support, mobile, mirror, controls: {}, tried: [] };
+  return choiceRationale(criterion, sentences(...why), { ...fallback.facts, grid, reader, direction, supportRef, witness,
+    remaining, held, affected, passage: passage?.marks, shifts }, evidence, { goal, expected: sentences(...compare) });
+}

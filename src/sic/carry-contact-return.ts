@@ -1,3 +1,4 @@
+import { observedBridge } from './bridge-carry-return.ts';
 import type { NativePoint, NativeRows } from '../logos-engine/v6-native-types.ts';
 import type { FieldCarryPlan } from './observed-field-carry.ts';
 import type { CapturedChoiceRationale } from './choice-rationale.ts';
@@ -21,6 +22,8 @@ const same = (a: NativeRows, b: NativeRows) => a.length === b.length && a.every(
  * the approach or their disappearance from the tested cells. */
 export function observedCarryContact(choice: CapturedChoiceRationale, receipt: DirectionalReturn, won: boolean,
   boards?: Boards): Clause | undefined {
+  if (choice.criterion.startsWith('carry.') && choice.facts.reader && !won && boards)
+    return observedBridge(choice, receipt, boards);
   if (choice.criterion === 'carry.test_matching_reflection' && !won && boards)
     return observedExchange(choice, receipt, boards);
   if (choice.criterion === 'carry.reuse_feasible_carry_route' && !won && boards)
