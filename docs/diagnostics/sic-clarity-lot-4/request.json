@@ -1,48 +1,50 @@
 {
-  "series": "series-28-return-scope",
+  "series": "series-27-pairings-extensions-cues",
   "games": [
-    "ZIPP",
-    "HPDL",
-    "FOGW"
+    "CN04",
+    "S5I5",
+    "SC25"
   ],
   "replay": true,
   "tests": [
-    "tests/sic-trace-forced-clarity.test.ts",
-    "tests/sic-choice-navigation-rationales.test.ts",
-    "tests/sic-reception-requests.test.ts",
-    "tests/sic-fogw-current-carrier.test.ts",
-    "tests/sic-reception-access-clarity.test.ts",
-    "tests/sic-choice-progress-rationales.test.ts",
-    "tests/sic-window-coverage-clarity.test.ts",
-    "tests/sic-lot4-series07-clarity.test.ts",
-    "tests/sic-choice-route-rationales.test.ts",
-    "tests/v6-trace-continuation.test.ts",
-    "tests/sic-field-progress-return.test.ts"
+    "tests/sic-port-pairing-return.test.ts",
+    "tests/sic-port-pairing-clarity.test.ts",
+    "tests/sic-extension-return.test.ts",
+    "tests/sic-gauge-turn-clarity.test.ts",
+    "tests/sic-linked-cue-return.test.ts"
   ],
   "focus": {
-    "ZIPP": [
-      1,
-      69,
-      83,
-      101
-    ],
-    "HPDL": [
-      1,
-      26,
-      44,
-      45,
-      54
-    ],
-    "FOGW": [
-      3,
-      73,
-      86,
+    "CN04": [
+      92,
       93,
-      135,
-      136,
-      137,
-      138,
-      156
+      153,
+      168,
+      169,
+      170
+    ],
+    "S5I5": [
+      17,
+      173,
+      194,
+      195,
+      196,
+      214,
+      218,
+      219
+    ],
+    "SC25": [
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      96,
+      122,
+      139,
+      152,
+      153
     ]
   }
 }
