@@ -1,5 +1,11 @@
 # SIC — clarté du lot 1
 
+## 10 décembre · Campagne 2 · Revue des passages
+
+[Rejeu ETAG](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48641856266) sur `1ab0eafe625d44100d8df1280289ba37c0eb6a90`. 204 tests réussis, 6 niveaux, 274 commandes conformes. Les 231 blancs de départ ont le même texte et les mêmes preuves. Les 220 mesures de mouvement restent identiques au gel `195f23c1`.
+
+Les 252 raisons modifiées ont été rapprochées de leur texte hérité, de la position de l’ouverture et de l’étape du trajet. Les 51 préparations et 10 tests fondés sur un précédent comparable ainsi que les 154 préparations et 24 tests d’une connexion possible sont retenus. Les 13 cas où une seule ouverture est accessible perdent cette précision. Ils restent orange. Les [décisions](campaign-2/decisions-04.json) donnent 690 blancs proposés contre 451 au premier passage et 231 à la campagne 1. Vérifier les deux modes et les raccords autour des essais, puis arrêter le bilan des 21 jeux.
+
 ## 10 décembre · Campagne 2 · Relier la préparation au précédent
 
 [Troisième installation](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48640210821) contrôlée sur `96013be6` et poussée dans `2ede2e5a222283ae0e3260b7bc24e33a75c6cd6d`. Les deux modes et les liens de SS04, TU93, CD82 et DC22 sont validés. Les [quatre catalogues](campaign-2/series-03-results.json) comptent 372, 251, 151 et 57 blancs.
