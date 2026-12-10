@@ -6,6 +6,7 @@ on:
 permissions:
   contents: read
   actions: read
+jobs:
   reader:
     runs-on: ubuntu-24.04
     timeout-minutes: 35
@@ -15,7 +16,7 @@ permissions:
     strategy:
       fail-fast: false
       matrix:
-        games: ['GLOB,GMAP,TRIA,ONDE,DICO','RSWP,REWI,UPST,CATR','LS20,LS19,TR87','SS06','SS09','SS08','SS07','WA30','CASC,GRAV,KATA,TRCP,MOTO','VC33,TEQU,VALV,VOIS']
+        games: ['GLOB,GMAP,TRIA,ONDE,DICO','RSWP,REWI,UPST,CATR','LS20,LS19,TR87','SS06','SS09','SS08','SS07','WA30','CASC,GRAV,KATA,TRCP,MOTO','VC33,TEQU,VALV,VOIS','REGN,DC22']
     env:
       GAMES: ${{ matrix.games }}
       SIC_REPLAY_REFERENCES: docs/architecture/sic-replay-reference-levels-20261126.json
