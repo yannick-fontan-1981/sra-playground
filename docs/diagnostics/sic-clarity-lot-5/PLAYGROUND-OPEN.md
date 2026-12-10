@@ -4,16 +4,22 @@
 
 Construire Playground à la source indiquée, démarrer **SIC depuis le niveau 1**, puis laisser le parcours atteindre les repères. Les acquis des niveaux précédents font partie du raisonnement. **L** est le niveau, **g** la commande dans ce niveau et **A** l'action globale du reçu. Les resets ont des événements séparés.
 
-VALV et VC33 sont liés au dernier rejeu natif **`8c8add9f485006b1a4569ab78b6042096802424a`**, run [48494141710](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48494141710). Les autres jeux conservent leur source effectivement exécutée ; la présence de leurs corrections sur la tête de branche ne réattribue pas leurs résultats à un nouveau SHA.
+Le [rejeu 48553580133](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48553580133) de VALV et VOIS sur `a59347e0cfd97cff345e0896a72583728bb5d618` couvre 12 niveaux et 253 gestes. Les deux jeux ont passé les neuf contrôles face à F. Le typage et les 48 tests ciblés ont réussi. Les autres sources natives restent inchangées.
 
 Lire séparément **Why**, **Check** et **Observed**, puis comparer à l'hérité de la même action. Le retour propre proposé dans le ledger reste distinct du retour actuellement composé par le rendu commun. Une candidature éditoriale n'active pas automatiquement le blanc. Les champs insuffisants conservent la formulation héritée en orange ; une absence de texte est comptée séparément.
+
+## Lecture guidée
+
+- **VALV L1 g2–5 / A2–5**. Le deuxième clic compare les trois champs. Après le contrôle inverse, vérifier la première apparence, puis l’apparence initiale. À A4, le contrôle en (51,34) n’est identifié qu’après le retour. A5 teste s’il protège (51,24).
+- **VALV L3 g6–8 / A24–26**. Regarder le vide dans le compartiment (13,34) et les trois récepteurs du haut. À A25 il reste 9 pixels vides et les trois récepteurs en ont encore 81 chacun. À A26 seulement, comparer les images 6 et 7. Chaque récepteur passe à 63 pixels vides. Comparer aussi L5 g12–13 / A41–42 et L6 g14–15 / A56–57, où le premier essai ne confirme rien.
+- **VOIS L6 g54–60 / A179–185**, puis **g70–71 / A195–196**. En ligne 5, suivre les colonnes 10, 11 et 12. A180 mesure le violet en colonne 10. A181 sélectionne la pièce en 11. A182 dégage cette case et la pièce en 10 devient orange. A184 libère la colonne 10 pour la pièce de (11,5). A185 sélectionne cette dernière. Le texte mesuré d’A185 est publié à A196. L’arrivée en colonne 10 rétablit le voisinage attendu.
 
 ## Repères exacts
 
 | Jeu et revue | Source native | Actions à ouvrir | Lien à vérifier |
 |---|---|---|---|
 | [**MOTO**](moto-b60b274e-field-review.json) | `b60b274e` | L1 g3 / A3 ; L2 g1 / A7 ; L2 g3 / A9 ; L3 g1 / A14 ; L4 g2 / A24 ; L6 g12–13 / A56–57 | Pièce sélectionnée, plots préservés, trajet du véhicule et dernier placement. |
-| [**VALV**](valv-8c8add9f-field-review.json) | `8c8add9f` | L1 g1–4 / A1–4 ; L1 g7–10 / A7–10 ; L2 g1 / A11 ; L2 g3–4 / A13–14 ; L2 g8 / A18 ; L3 g3 / A21 ; L3 g7–8 / A25–26 ; L5 g4 / A33 ; L5 g12–13 / A41–42 ; L6 g2 / A44 ; L6 g4 / A46 ; L6 g6 / A48 ; L6 g14–15 / A56–57 | Relier chaque répétition au retour précédent ; distinguer amorçage, charge, réception et essai de libération ; vérifier les contrôleurs protégés. |
+| [**VALV**](valv-a59347e0-field-review.json) | `a59347e0` | L1 g1–10 / A1–10 · L2 g1 / A11 · L2 g3–4 / A13–14 · L2 g8 / A18 · L3 g1–3 / A19–21 · L3 g6–8 / A24–26 · L5 g4–6 / A33–35 · L5 g11–13 / A40–42 · L6 g1–9 / A43–51 · L6 g13–15 / A55–57 | Repérer les trois champs, puis celui à préserver. Comparer le seuil de libération aux gains réels dans les récepteurs. |
 | [**GLOB**](glob-7f8293b2-field-review.json) | `7f8293b2` | L1 g1–4 / A1–4 ; L4 g1–2 / A11–12 ; L6 g43–44 / A74–75 ; L6 g48 / A79 | Forme d'instruction distincte du surlignage ; origine choisie ; relecture commune A74–75 ; composition finale. |
 | [**CASC**](casc-2d56-review.json) | `2d56bdb4` | L1 g1–3 / A1–3 ; L2 g1 / A7 ; L2 g11–12 / A17–18 ; L3 g13 / A33 ; L3 g18 / A38 ; L4 g1 / A43 ; L4 g13 / A55 ; L5 g1 / A63 ; L5 g5–6 / A67–68 ; L6 g9–10 / A82–83 ; L6 g22 / A95 | Prendre le contrôle de cette pièce pour dévoiler une connexion, combler un trou ou préparer une jonction ; vérifier la sélection obtenue. |
 | [**DICO**](dico-review.md) | `4f9d2632` | L1 g1 / A1 ; L5 g2 / A29 ; L6 g37 / A71 | Relier l'ensemble visible retiré aux candidats éliminés ; séparer apparition de la fin et plein effet. |
@@ -32,9 +38,14 @@ Lire séparément **Why**, **Check** et **Observed**, puis comparer à l'hérit�
 | [**TRCP**](trcp-8c289c99-field-review.json) | `8c289c99` | L1 g1 / A1 ; L1 g19 / A19 ; L4 g9 / A100 ; L4 g12–13 / A103–104 ; L5 g6 / A143 ; L6 g49 / A240 | Activation utile au circuit suivant, sorties remplies et frame gagnante ; collision des noms de couleur A143. |
 | [**TRIA**](tria-72ce3f1f-field-review.json) | `72ce3f1f` | L2 g1–2 / A16–17 ; L2 g10–11 / A25–26 ; L3 g4 / A33 ; L4 g1–2 / A34–35 ; L4 g31 / A64 ; L5 g23 / A87 ; L6 g10–11 / A97–98 ; L6 g17 / A104 ; L6 g23–24 / A110–111 ; L6 g32 / A119 | Sélection et indicateur de commande distincts ; premier départage réel ; nouveau plan A110→111 depuis les positions retournées. |
 | [**VC33**](vc33-8c8add9f-field-review.json) | `8c8add9f` | L3 g12 / A26 ; L4 g1 / A38 ; L4 g3 / A40 ; L4 g9 / A46 ; L5 g40–43 / A98–101 ; L5 g46–47 / A104–105 ; L5 g56 / A114 ; L7 g35 / A178 ; L7 g49 / A192 | Seuil temporaire et cible finale ; approvisionner avant retrait ; refus limité au transfert dans cette disposition ; alignement final. |
-| [**VOIS**](vois-db100123-field-review.json) | `db100123` | L2 g13 / A27 ; L3 g27 / A59 ; L4 g4 / A70 ; L5 g27 / A116 ; L5 g36 / A125 ; L6 g27 / A152 ; L6 g45 / A170 ; L6 g57 / A182 ; L6 g59 / A184 ; L6 g71 / A196 | Pièce mobile et nouvelle couleur ; voisins affectés, références et auxiliaires séparés ; cadrage et frame terminale. |
+| [**VOIS**](vois-a59347e0-field-review.json) | `a59347e0` | L2 g13 / A27 · L3 g27 / A59 · L4 g4 / A70 · L5 g26–27 / A115–116 · L5 g36 / A125 · L6 g1–2 / A126–127 · L6 g9 / A134 · L6 g14 / A139 · L6 g25–27 / A150–152 · L6 g34–35 / A159–160 · L6 g44–45 / A169–170 · L6 g54–60 / A179–185 · L6 g70–71 / A195–196 | Suivre la case libérée pour la prochaine pièce. Comparer la couleur de la pièce (5,10) quand le voisin de droite arrive, part et revient. |
 
-## Images décisives des dernières corrections
+## Images du rejeu a59347e0
+
+- VALV — [champs et inversion](images/valv-fields.png), [seuil](images/valv-concise-threshold.png), [contrôles](images/valv-concise-gates.png), [dernier essai](images/valv-concise-retry.png). Vérifier la source et les contrôles sur les vues complètes lorsque le recadrage terminal montre seulement le stockage et les récepteurs.
+- VOIS — [cases à libérer](images/vois-vacancies.png), [première mesure](images/vois-concise-witness.png), [réutilisation](images/vois-concise-reuse.png). La vue complète permet de repérer la pièce suivante hors du gros plan.
+
+## Images des séries antérieures
 
 - **VALV** : [essais et calibration](images/valv-followup-part1.png), [réception, charge et première libération](images/valv-followup-part2.png), [reprises et libérations finales](images/valv-followup-part3.png), [relais entrant et contrôleurs protégés A44/A46/A48](images/valv-final-incoming-relay.png). Les retours terminaux A26 et A42 comparent les frames 6→7 ; A57 compare 7→8, à l'intérieur de l'animation de la même action.
 - **VC33** : [préparation et premiers refus](images/vc33-followup-part1.png), [révision et cibles finales](images/vc33-followup-part2.png). A99, A101 et A178 ont un résultat propre publié plus tard, respectivement à A100, A104 et A180. Le reçu initial ne possède pas encore ce retour.

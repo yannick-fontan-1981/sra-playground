@@ -8,7 +8,7 @@ Ce dossier rassemble **14 adaptateurs de retour**, **7 remises nécessitant l’
 
 L’inspection des modules et des cas part de `72ce3f1fafd481640a036b3a843b289280abccb0`, sur la branche `codex/sic-clarity-lot-5`, issue du main PR #318 `966661d1a2537918c5bb9be20f980efafdabd2ef`. Les exemples natifs gardent leur SHA propre : F `4f9d2632`, GRAV `599f4c67`, TEQU/TR87/TRCP `8c289c99`, KATA/CASC `2d56bdb4`, TRIA `72ce3f1f`. Le dernier contrôle propre VALV/VC33 a été exécuté sur `8c8add9f485006b1a4569ab78b6042096802424a` ; les métadonnées historiques gardent leur source d'inspection.
 
-**Aucun producteur commun, rendu, registre d’admission ou workflow n’a été modifié par ce dossier.** Aucun nouveau rejeu, test commun, score ou blanc UI n’est annoncé. Les corrections propres VALV/VC33 sont vérifiées sur `8c8add9f` : 31 tests, 13 niveaux et 249 actions identiques à F. Leurs ledgers finaux font autorité ; leurs anciennes lacunes corrigées ne sont pas transférées au backlog commun. Les revues finales VOIS/TRIA/GMAP déjà publiées font autorité pour leurs textes.
+Le [rejeu 48553580133](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48553580133) de VALV et VOIS sur `a59347e0cfd97cff345e0896a72583728bb5d618` couvre 12 niveaux et 253 gestes. Les deux jeux ont passé les neuf contrôles face à F. Le typage et les 48 tests ciblés ont réussi. Les autres sources natives restent inchangées. Les changements concernent les producteurs propres, les tests et l’export du lot 5. La grammaire, les producteurs communs et le registre partagé sont inchangés.
 
 Le fichier [common-integration-final.json](./common-integration-final.json) contient les contrats, les faits avant/retour, les comparaisons anglaises, les localisateurs bruts, les empreintes et les références aux dossiers d’origine. Les identifiants C01–C21 et T01–T10 ci-dessous renvoient à ses objets.
 
@@ -73,7 +73,7 @@ Tous les fichiers ci-dessous sont sous `src/sic/`. Les schémas et les SHA exact
 | VC33 | 192 | `band-alignment-clarity.ts` | `readBandAlignmentReturn` / `composeBandAlignmentReturn` |
 | VOIS | 196 | `population-placement-clarity.ts` | `readPopulationPlacementReturn` / `composePopulationPlacementReturn` |
 
-Les découpages immédiat/différé vérifiés incluent CASC **92+1**, GRAV **17+15**, KATA **52+92**, TEQU **102+0**, TR87 **92+95** et TRCP **186+0**. Les revues [VC33](vc33-8c8add9f-field-review.md) et [VOIS](vois-db100123-review.md) confirment respectivement **54+138** sur `8c8add9f` et **66+130** sur `db100123`. Le [rapprochement des cinq lots](rapprochement-5-lots.md) situe les cas partagés et les réserves de publication.
+Le [contrôle sur les archives authentifiées](archive-return-audit-a59347e0.json) retrouve 972 publications immédiates et 471 différées. Le lecteur ne reçoit aucun des 471 résultats avant la première publication. Le texte, les faits, le schéma et les références concordent pour les 1 443 résultats. VALV en compte 57 immédiats, VOIS 66 immédiats et 130 différés. Le contrôle du viewer commun reste à réaliser.
 
 Le gate actuel du report qui exige seulement **au moins un** retour propre doit devenir un contrôle du **nombre exact attendu par famille**, avec compteurs séparés immédiats, différés, absents, malformés, conflictuels et étrangers. Les 54 actions communes initiales de TRCP ne doivent pas être absorbées par ses 186 retours propres ; le même principe vaut pour les actions communes de GLOB, GMAP, GRAV, ONDE, TEQU, TR87 et TRIA.
 
@@ -290,15 +290,16 @@ Le dossier [f-family-ownership.json](https://github.com/yannick-fontan-1981/sra-
 Les contrats proposés ne constituent pas des résultats de test. Ce dossier est la remise concrète pour exécuter ce prochain travail, avec les lacunes encore ouvertes et leur preuve manquante explicitement nommées.
 
 
-## Dernier complément : VALV/VC33 et grammaire des mesures
+## Historique de VALV et VC33 sur 8c8add9f
 
 Le [reçu final 8c8add9f](final-followup-native-8c8add9f.json) conserve le résultat natif et les neuf contrôles par jeu. [VALV](valv-8c8add9f-field-review.json) et [VC33](vc33-8c8add9f-field-review.json) séparent les champs actifs, les propositions propres et leur disponibilité immédiate ou différée. La [contrelecture VC33](vc33-8c8add9f-counter-review.md) porte sur six actions et ne crée aucune note globale supplémentaire. La [planche VALV A44/A46/A48](images/valv-final-incoming-relay.png) rouvre trois preuves du même artefact, sans nouveau rejeu.
 
-**C19 / T10 — VALV A25 :** le retour propre contient les bonnes mesures, mais répète les constructions « the count of the empty pixels » et les noms des récepteurs. L'intégration de la grammaire doit permettre une formulation plus courte sans perdre les coordonnées, les unités, les valeurs, les preuves ni la distinction entre seuil atteint et libération encore à essayer. Le JSON donne le texte actuel, une cible de formulation et le contrat de test. Cette cible n'est pas un texte déjà exécuté ou admis.
+## Cas actualisés pour l’intégration
 
-Les 31 tests propres ne valent pas exécution de la suite commune T01–T10. Les notes restent attachées aux champs réellement composés et au périmètre relu ; les retours proposés ne sont pas comptés comme déjà affichés en blanc.
+**C19 / T10**. Sur VALV A25, le producteur regroupe les trois valeurs identiques sans effacer les coordonnées. Tester une capacité différente et un récepteur fermé. Seuls les comptes compatibles peuvent être regroupés. Le passage de 18 à 9 autorise le test. La réception doit avoir ses propres témoins en A26. Les cas de palette et de singulier des autres familles restent ouverts.
 
+**T03 / T04**. Reprendre CASC A2 avant et après publication à A3. Altérer séparément le texte, le schéma, la paire, le contenu ou son empreinte, puis vérifier le refus. Refaire ce test dans le rendu commun. Sur VOIS A181, la mesure de couleur d’A180 est déjà acquise, mais la confirmation de la sélection n’est publiée qu’à A182. À A185 le texte de retour propre doit attendre A196. Une action prévisible ne vaut jamais preuve de son résultat.
 
-## Provenance des modules livrés
+**T05 / T06 / T07**. VALV A4 ne possède pas de contrôle aligné avant la réponse. Tester la disparition du témoin de retour. VOIS A182 peut citer le violet obtenu à A180, mais le Check porte sur une autre configuration. Supprimer l’étape suivante du plan doit enlever la mention de la pièce bénéficiaire. Prévoir un lien vers la vue complète quand le témoin du geste suivant est hors du détail recadré. Garder les champs indépendants. Les phrases mesurées restent à raccorder.
 
-Les 28 fichiers propres (producteur et module de retour de chacun des 14 jeux) ont été comparés à leur dernière source native : **28 identités de blobs, aucun écart** à `d135edab`. Le [registre de provenance](own-return-module-provenance-d135edab.json) fournit les SHA complets. Les trois anciennes empreintes de modules de retour VALV, VC33 et VOIS ont été actualisées dans `ownReturnRegistry`, avec la source native et le run correspondant. Ce contrôle documentaire ne constitue pas un nouveau rejeu ni une preuve d'identité de tout le dépôt.
+Les [28 fichiers des producteurs et lecteurs](own-return-module-provenance-a59347e0.json) correspondent aux sources natives déclarées. Les tests T01–T10 restent des contrats pour l’intégration commune. Le [guide](PLAYGROUND-OPEN.md) et la [reprise](REPRISE.md) précisent les actions à vérifier.

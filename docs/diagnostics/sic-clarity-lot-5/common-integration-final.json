@@ -4,8 +4,8 @@
   "repository": "yannick-fontan-1981/sra-playground",
   "branch": "codex/sic-clarity-lot-5",
   "baseMainSha": "966661d1a2537918c5bb9be20f980efafdabd2ef",
-  "sourceInspectionSha": "72ce3f1fafd481640a036b3a843b289280abccb0",
-  "latestRootHandoffSha": "d135edab06d1ab8dd554ce1e62c2a6bd889f18a5",
+  "sourceInspectionSha": "a59347e0cfd97cff345e0896a72583728bb5d618",
+  "latestRootHandoffSha": "694f435a177f43fb793e084dca0cad2bf6d5fa75",
   "status": "Shared integration contracts and tests remain proposed. No shared producer, renderer or admission registry is changed. Completed own-family validation is linked separately in finalOwnFollowup and the final field ledgers.",
   "scope": {
     "ownAdapters": 14,
@@ -1095,8 +1095,15 @@
       "reader": "readTurnPostReturn",
       "composer": "composeTurnPostReturn",
       "moduleBlobSha": "97f4d2e95c938ddd6b69a0e087ee53ccb2275134",
-      "sourceInspectionSha": "d135edab06d1ab8dd554ce1e62c2a6bd889f18a5",
-      "knownPublicationSplit": null,
+      "sourceInspectionSha": "a59347e0cfd97cff345e0896a72583728bb5d618",
+      "knownPublicationSplit": {
+        "immediate": 57,
+        "deferred": 0,
+        "source": "b60b274e7b1fc3c1fc09e63a52a676ab9ffd6e36",
+        "historical": false,
+        "runId": 48471166084,
+        "review": "moto-b60b274e-field-review.json"
+      },
       "countMeaning": "Exact retained route own-family coverage target, not a semantic acceptance or white-UI count.",
       "specificTests": [
         "Validate opening-entry frame/completedLevel, measured translation displacement/frame, and selected-post index bounds.",
@@ -1123,7 +1130,7 @@
       "nativeRunId": 48471166084,
       "nativeArtifactId": 16364979992,
       "provenanceCheck": "git_blob_identity_against_last_native",
-      "provenanceScope": "Git blob identity for this producer and return module only; prior semantic review stays tied to nativeSourceSha."
+      "provenanceScope": "This producer and reader only. The native result stays bound to nativeSourceSha."
     },
     {
       "game": "VALV",
@@ -1135,20 +1142,21 @@
       "module": "src/sic/field-isolation-clarity.ts",
       "reader": "readFieldIsolationReturn",
       "composer": "composeFieldIsolationReturn",
-      "moduleBlobSha": "e043767613949fd7c105b5a4c51dee486c7cbb64",
-      "sourceInspectionSha": "d135edab06d1ab8dd554ce1e62c2a6bd889f18a5",
+      "moduleBlobSha": "a27a74aecdddcf9b59cd1db455910b880c9bf283",
+      "sourceInspectionSha": "a59347e0cfd97cff345e0896a72583728bb5d618",
       "knownPublicationSplit": {
         "immediate": 57,
         "deferred": 0,
-        "source": "8c8add9f485006b1a4569ab78b6042096802424a",
+        "source": "a59347e0cfd97cff345e0896a72583728bb5d618",
         "historical": false,
-        "runId": 48494141710,
-        "review": "valv-8c8add9f-field-review.json"
+        "runId": 48553580133,
+        "review": "valv-a59347e0-field-review.json"
       },
       "countMeaning": "Exact retained route own-family coverage target, not a semantic acceptance or white-UI count.",
       "specificTests": [
         "Bind filled storage and receiver gain to actual sequential native frames; an already empty source cannot replace the filled-storage witness.",
-        "Use the latest own VALV ledger after root's follow-up. Historical b60 content reservations are not transferred to the common backlog."
+        "Use the latest own VALV ledger after root's follow-up. Historical b60 content reservations are not transferred to the common backlog.",
+        "A4 aligned field and A5 isolated field agree. A25 reaches the test limit. Only A26 frames 6 and 7 certify receiver gain."
       ],
       "requiredCommonTests": [
         "T01",
@@ -1160,17 +1168,17 @@
         "T07",
         "T08"
       ],
-      "nativeSourceSha": "8c8add9f485006b1a4569ab78b6042096802424a",
-      "nativeModuleBlobSha": "e043767613949fd7c105b5a4c51dee486c7cbb64",
+      "nativeSourceSha": "a59347e0cfd97cff345e0896a72583728bb5d618",
+      "nativeModuleBlobSha": "a27a74aecdddcf9b59cd1db455910b880c9bf283",
       "moduleMatchesNative": true,
       "producerModule": "src/sic/field-isolation.ts",
       "producerBlobSha": "ab2b13b0e7d65cd7b654e0ce574f8df195d59147",
       "nativeProducerBlobSha": "ab2b13b0e7d65cd7b654e0ce574f8df195d59147",
       "producerMatchesNative": true,
-      "nativeRunId": 48494141710,
-      "nativeArtifactId": 16377020557,
+      "nativeRunId": 48553580133,
+      "nativeArtifactId": 16409736150,
       "provenanceCheck": "git_blob_identity_against_last_native",
-      "provenanceScope": "Git blob identity for this producer and return module only; prior semantic review stays tied to nativeSourceSha."
+      "provenanceScope": "This producer and reader only. The native result stays bound to nativeSourceSha."
     },
     {
       "game": "GLOB",
@@ -1183,8 +1191,15 @@
       "reader": "readProgramOriginReturn",
       "composer": "composeProgramOriginReturn",
       "moduleBlobSha": "1856f71af27427863884b3f687a6fa33f3a57d8c",
-      "sourceInspectionSha": "d135edab06d1ab8dd554ce1e62c2a6bd889f18a5",
-      "knownPublicationSplit": null,
+      "sourceInspectionSha": "a59347e0cfd97cff345e0896a72583728bb5d618",
+      "knownPublicationSplit": {
+        "immediate": 12,
+        "deferred": 0,
+        "source": "7f8293b2ffd15077414e98a827f1f7c50bc97ba4",
+        "historical": false,
+        "runId": 48476838310,
+        "review": "glob-7f8293b2-field-review.json"
+      },
       "countMeaning": "Exact retained route own-family coverage target, not a semantic acceptance or white-UI count.",
       "specificTests": [
         "Preserve instruction shapes without claiming unchanged highlight/colors.",
@@ -1210,7 +1225,7 @@
       "nativeRunId": 48476838310,
       "nativeArtifactId": 16368867565,
       "provenanceCheck": "git_blob_identity_against_last_native",
-      "provenanceScope": "Git blob identity for this producer and return module only; prior semantic review stays tied to nativeSourceSha."
+      "provenanceScope": "This producer and reader only. The native result stays bound to nativeSourceSha."
     },
     {
       "game": "CASC",
@@ -1223,11 +1238,14 @@
       "reader": "readCascadeReturn",
       "composer": "composeCascadeReturn",
       "moduleBlobSha": "d1c81ab04c3d886cccaf7d99a2b4fbd506b28757",
-      "sourceInspectionSha": "d135edab06d1ab8dd554ce1e62c2a6bd889f18a5",
+      "sourceInspectionSha": "a59347e0cfd97cff345e0896a72583728bb5d618",
       "knownPublicationSplit": {
         "immediate": 92,
         "deferred": 1,
-        "source": "2d56bdb4"
+        "source": "2d56bdb4a55e144d15b8ce7b8aa3588c0d9d1343",
+        "historical": false,
+        "runId": 48482008654,
+        "review": "casc-2d56-review.json"
       },
       "countMeaning": "Exact retained route own-family coverage target, not a semantic acceptance or white-UI count.",
       "specificTests": [
@@ -1254,7 +1272,7 @@
       "nativeRunId": 48482008654,
       "nativeArtifactId": 16371312545,
       "provenanceCheck": "git_blob_identity_against_last_native",
-      "provenanceScope": "Git blob identity for this producer and return module only; prior semantic review stays tied to nativeSourceSha."
+      "provenanceScope": "This producer and reader only. The native result stays bound to nativeSourceSha."
     },
     {
       "game": "GMAP",
@@ -1267,11 +1285,14 @@
       "reader": "readChartRouteReturn",
       "composer": "composeChartRouteReturn",
       "moduleBlobSha": "a323aea5ad1858c357fc8dbb7c03430762bc84e2",
-      "sourceInspectionSha": "d135edab06d1ab8dd554ce1e62c2a6bd889f18a5",
+      "sourceInspectionSha": "a59347e0cfd97cff345e0896a72583728bb5d618",
       "knownPublicationSplit": {
         "immediate": 60,
         "deferred": 0,
-        "source": "2d56bdb4"
+        "source": "db10012306fd4073935c873605ff823b8c02942f",
+        "historical": false,
+        "runId": 48486866050,
+        "review": "gmap-db100123-field-review.json"
       },
       "countMeaning": "Exact retained route own-family coverage target, not a semantic acceptance or white-UI count.",
       "specificTests": [
@@ -1298,7 +1319,7 @@
       "nativeRunId": 48486866050,
       "nativeArtifactId": 16373074394,
       "provenanceCheck": "git_blob_identity_against_last_native",
-      "provenanceScope": "Git blob identity for this producer and return module only; prior semantic review stays tied to nativeSourceSha."
+      "provenanceScope": "This producer and reader only. The native result stays bound to nativeSourceSha."
     },
     {
       "game": "GRAV",
@@ -1311,11 +1332,14 @@
       "reader": "readMatchingEdgesReturn",
       "composer": "composeMatchingEdgesReturn",
       "moduleBlobSha": "e097a0629b4b610e7df21d3cd241fd6a08a3187c",
-      "sourceInspectionSha": "d135edab06d1ab8dd554ce1e62c2a6bd889f18a5",
+      "sourceInspectionSha": "a59347e0cfd97cff345e0896a72583728bb5d618",
       "knownPublicationSplit": {
         "immediate": 17,
         "deferred": 15,
-        "source": "599f4c67"
+        "source": "599f4c6785c1e1cefb8dbe58b7fac452e008109e",
+        "historical": false,
+        "runId": 48478941113,
+        "review": "grav-599f4c67-field-review.json"
       },
       "countMeaning": "Exact retained route own-family coverage target, not a semantic acceptance or white-UI count.",
       "specificTests": [
@@ -1342,7 +1366,7 @@
       "nativeRunId": 48478941113,
       "nativeArtifactId": 16369795728,
       "provenanceCheck": "git_blob_identity_against_last_native",
-      "provenanceScope": "Git blob identity for this producer and return module only; prior semantic review stays tied to nativeSourceSha."
+      "provenanceScope": "This producer and reader only. The native result stays bound to nativeSourceSha."
     },
     {
       "game": "KATA",
@@ -1355,11 +1379,14 @@
       "reader": "readPreviewPlacementReturn",
       "composer": "composePreviewPlacementReturn",
       "moduleBlobSha": "a5726edde98bff1f5df992dc9b6245555cc64c1f",
-      "sourceInspectionSha": "d135edab06d1ab8dd554ce1e62c2a6bd889f18a5",
+      "sourceInspectionSha": "a59347e0cfd97cff345e0896a72583728bb5d618",
       "knownPublicationSplit": {
         "immediate": 52,
         "deferred": 92,
-        "source": "2d56bdb4"
+        "source": "2d56bdb4a55e144d15b8ce7b8aa3588c0d9d1343",
+        "historical": false,
+        "runId": 48482008654,
+        "review": "kata-2d56bdb4-field-review.json"
       },
       "countMeaning": "Exact retained route own-family coverage target, not a semantic acceptance or white-UI count.",
       "specificTests": [
@@ -1386,7 +1413,7 @@
       "nativeRunId": 48482008654,
       "nativeArtifactId": 16371312545,
       "provenanceCheck": "git_blob_identity_against_last_native",
-      "provenanceScope": "Git blob identity for this producer and return module only; prior semantic review stays tied to nativeSourceSha."
+      "provenanceScope": "This producer and reader only. The native result stays bound to nativeSourceSha."
     },
     {
       "game": "ONDE",
@@ -1399,8 +1426,15 @@
       "reader": "readPeriodicProfileReturn",
       "composer": "composePeriodicProfileReturn",
       "moduleBlobSha": "e72aeda061880cd7a8e0e1d79d3a2e2404f22b5c",
-      "sourceInspectionSha": "d135edab06d1ab8dd554ce1e62c2a6bd889f18a5",
-      "knownPublicationSplit": null,
+      "sourceInspectionSha": "a59347e0cfd97cff345e0896a72583728bb5d618",
+      "knownPublicationSplit": {
+        "immediate": 21,
+        "deferred": 0,
+        "source": "72ce3f1fafd481640a036b3a843b289280abccb0",
+        "historical": false,
+        "runId": 48485082391,
+        "review": "onde-72ce3f1f-field-review.json"
+      },
       "countMeaning": "Exact retained route own-family coverage target, not a semantic acceptance or white-UI count.",
       "specificTests": [
         "Name moved profile and fixed reference with measured anchor/relationship.",
@@ -1426,7 +1460,7 @@
       "nativeRunId": 48485082391,
       "nativeArtifactId": 16372366772,
       "provenanceCheck": "git_blob_identity_against_last_native",
-      "provenanceScope": "Git blob identity for this producer and return module only; prior semantic review stays tied to nativeSourceSha."
+      "provenanceScope": "This producer and reader only. The native result stays bound to nativeSourceSha."
     },
     {
       "game": "TEQU",
@@ -1439,11 +1473,14 @@
       "reader": "readStagedMarksReturn",
       "composer": "composeStagedMarksReturn",
       "moduleBlobSha": "f50856f6f027a3cb979b5534ce8ed90cd8e0726a",
-      "sourceInspectionSha": "d135edab06d1ab8dd554ce1e62c2a6bd889f18a5",
+      "sourceInspectionSha": "a59347e0cfd97cff345e0896a72583728bb5d618",
       "knownPublicationSplit": {
         "immediate": 102,
         "deferred": 0,
-        "source": "8c289c99"
+        "source": "8c289c99fb7b31258f3e5cf169e4ba15d622db12",
+        "historical": false,
+        "runId": 48481924547,
+        "review": "tequ-8c289c99-field-review.json"
       },
       "countMeaning": "Exact retained route own-family coverage target, not a semantic acceptance or white-UI count.",
       "specificTests": [
@@ -1470,7 +1507,7 @@
       "nativeRunId": 48481924547,
       "nativeArtifactId": 16369628862,
       "provenanceCheck": "git_blob_identity_against_last_native",
-      "provenanceScope": "Git blob identity for this producer and return module only; prior semantic review stays tied to nativeSourceSha."
+      "provenanceScope": "This producer and reader only. The native result stays bound to nativeSourceSha."
     },
     {
       "game": "TR87",
@@ -1483,11 +1520,14 @@
       "reader": "readGlyphReturn",
       "composer": "composeGlyphReturn",
       "moduleBlobSha": "aa85673d44f05e5a982a1b8dd4d2347b09a85fec",
-      "sourceInspectionSha": "d135edab06d1ab8dd554ce1e62c2a6bd889f18a5",
+      "sourceInspectionSha": "a59347e0cfd97cff345e0896a72583728bb5d618",
       "knownPublicationSplit": {
         "immediate": 92,
         "deferred": 95,
-        "source": "8c289c99"
+        "source": "8c289c99fb7b31258f3e5cf169e4ba15d622db12",
+        "historical": false,
+        "runId": 48481924547,
+        "review": "tr87-8c289c99-field-review.json"
       },
       "countMeaning": "Exact retained route own-family coverage target, not a semantic acceptance or white-UI count.",
       "specificTests": [
@@ -1514,7 +1554,7 @@
       "nativeRunId": 48481924547,
       "nativeArtifactId": 16369628862,
       "provenanceCheck": "git_blob_identity_against_last_native",
-      "provenanceScope": "Git blob identity for this producer and return module only; prior semantic review stays tied to nativeSourceSha."
+      "provenanceScope": "This producer and reader only. The native result stays bound to nativeSourceSha."
     },
     {
       "game": "TRCP",
@@ -1527,11 +1567,14 @@
       "reader": "readPairedChannelsReturn",
       "composer": "composePairedChannelsReturn",
       "moduleBlobSha": "858a254df1860bf1f72f4b0c9b247ce6f1399429",
-      "sourceInspectionSha": "d135edab06d1ab8dd554ce1e62c2a6bd889f18a5",
+      "sourceInspectionSha": "a59347e0cfd97cff345e0896a72583728bb5d618",
       "knownPublicationSplit": {
         "immediate": 186,
         "deferred": 0,
-        "source": "8c289c99"
+        "source": "8c289c99fb7b31258f3e5cf169e4ba15d622db12",
+        "historical": false,
+        "runId": 48481924547,
+        "review": "trcp-8c289c99-field-review.json"
       },
       "countMeaning": "Exact retained route own-family coverage target, not a semantic acceptance or white-UI count.",
       "specificTests": [
@@ -1558,7 +1601,7 @@
       "nativeRunId": 48481924547,
       "nativeArtifactId": 16369628862,
       "provenanceCheck": "git_blob_identity_against_last_native",
-      "provenanceScope": "Git blob identity for this producer and return module only; prior semantic review stays tied to nativeSourceSha."
+      "provenanceScope": "This producer and reader only. The native result stays bound to nativeSourceSha."
     },
     {
       "game": "TRIA",
@@ -1571,8 +1614,15 @@
       "reader": "readObservedActuatorReturn",
       "composer": "composeObservedActuatorReturn",
       "moduleBlobSha": "b4b227072ce49b905a3e1ba4180679d3e56b0c53",
-      "sourceInspectionSha": "d135edab06d1ab8dd554ce1e62c2a6bd889f18a5",
-      "knownPublicationSplit": null,
+      "sourceInspectionSha": "a59347e0cfd97cff345e0896a72583728bb5d618",
+      "knownPublicationSplit": {
+        "immediate": 104,
+        "deferred": 0,
+        "source": "72ce3f1fafd481640a036b3a843b289280abccb0",
+        "historical": false,
+        "runId": 48485082391,
+        "review": "tria-72ce3f1f-field-review.json"
+      },
       "countMeaning": "Exact retained route own-family coverage target, not a semantic acceptance or white-UI count.",
       "specificTests": [
         "A selection is immediate; the next movement remains future, null measurement retained.",
@@ -1598,7 +1648,7 @@
       "nativeRunId": 48485082391,
       "nativeArtifactId": 16372366772,
       "provenanceCheck": "git_blob_identity_against_last_native",
-      "provenanceScope": "Git blob identity for this producer and return module only; prior semantic review stays tied to nativeSourceSha."
+      "provenanceScope": "This producer and reader only. The native result stays bound to nativeSourceSha."
     },
     {
       "game": "VC33",
@@ -1611,7 +1661,7 @@
       "reader": "readBandAlignmentReturn",
       "composer": "composeBandAlignmentReturn",
       "moduleBlobSha": "12fecc0896a67429ee288ea479360d94b6c5cf2c",
-      "sourceInspectionSha": "d135edab06d1ab8dd554ce1e62c2a6bd889f18a5",
+      "sourceInspectionSha": "a59347e0cfd97cff345e0896a72583728bb5d618",
       "knownPublicationSplit": {
         "immediate": 54,
         "deferred": 138,
@@ -1645,7 +1695,7 @@
       "nativeRunId": 48494141710,
       "nativeArtifactId": 16377020557,
       "provenanceCheck": "git_blob_identity_against_last_native",
-      "provenanceScope": "Git blob identity for this producer and return module only; prior semantic review stays tied to nativeSourceSha."
+      "provenanceScope": "This producer and reader only. The native result stays bound to nativeSourceSha."
     },
     {
       "game": "VOIS",
@@ -1658,20 +1708,21 @@
       "module": "src/sic/population-placement-clarity.ts",
       "reader": "readPopulationPlacementReturn",
       "composer": "composePopulationPlacementReturn",
-      "moduleBlobSha": "e78d8264522aacc1290fa1f2dd1971ef2c643cf3",
-      "sourceInspectionSha": "d135edab06d1ab8dd554ce1e62c2a6bd889f18a5",
+      "moduleBlobSha": "b9e082eff4cd4e4fb44ffef8a0eb2c8374bf0187",
+      "sourceInspectionSha": "a59347e0cfd97cff345e0896a72583728bb5d618",
       "knownPublicationSplit": {
         "immediate": 66,
         "deferred": 130,
-        "source": "db10012306fd4073935c873605ff823b8c02942f",
+        "source": "a59347e0cfd97cff345e0896a72583728bb5d618",
         "historical": false,
-        "runId": 48486866050,
-        "review": "vois-db100123-field-review.json"
+        "runId": 48553580133,
+        "review": "vois-a59347e0-field-review.json"
       },
       "countMeaning": "Exact retained route own-family coverage target, not a semantic acceptance or white-UI count.",
       "specificTests": [
         "Support cell is not reference slot; moving-piece returned color and actual neighbors remain distinct.",
-        "Require proof to contain all described sites; use latest final review, not stale9b deficits."
+        "Require proof to contain all described sites; use latest final review, not stale9b deficits.",
+        "The next piece is named from the retained order before the selection. Broken or blocked paths invalidate this claim. A180 supplies the purple witness. A182 must not predict purple for two neighbors. A184 leaves a vacancy."
       ],
       "requiredCommonTests": [
         "T01",
@@ -1683,17 +1734,17 @@
         "T07",
         "T08"
       ],
-      "nativeSourceSha": "db10012306fd4073935c873605ff823b8c02942f",
-      "nativeModuleBlobSha": "e78d8264522aacc1290fa1f2dd1971ef2c643cf3",
+      "nativeSourceSha": "a59347e0cfd97cff345e0896a72583728bb5d618",
+      "nativeModuleBlobSha": "b9e082eff4cd4e4fb44ffef8a0eb2c8374bf0187",
       "moduleMatchesNative": true,
       "producerModule": "src/sic/population-placement.ts",
-      "producerBlobSha": "6a804f7763231881a3374c1d404122b9ec9386c2",
-      "nativeProducerBlobSha": "6a804f7763231881a3374c1d404122b9ec9386c2",
+      "producerBlobSha": "b53b0145e944bb0f217409888581e93b6985f76f",
+      "nativeProducerBlobSha": "b53b0145e944bb0f217409888581e93b6985f76f",
       "producerMatchesNative": true,
-      "nativeRunId": 48486866050,
-      "nativeArtifactId": 16373074394,
+      "nativeRunId": 48553580133,
+      "nativeArtifactId": 16409736150,
       "provenanceCheck": "git_blob_identity_against_last_native",
-      "provenanceScope": "Git blob identity for this producer and return module only; prior semantic review stays tied to nativeSourceSha."
+      "provenanceScope": "This producer and reader only. The native result stays bound to nativeSourceSha."
     }
   ],
   "sharedGameHandoffs": [
@@ -10750,6 +10801,31 @@
           },
           "contract": "Coalesce repeated measures only when all subjects, coordinates, values, units and time are retained. Cite the union of actual measured witnesses. Preserve 'try' rather than promise a release; threshold attainment is not receiver gain.",
           "beforeKind": "Own measured return candidate before common grammar revision; not the active rendered Observed."
+        },
+        {
+          "game": "VALV",
+          "sourceSha": "a59347e0cfd97cff345e0896a72583728bb5d618",
+          "action": 25,
+          "composedProposal": "The source at pixel (51, 61) changed from 14 material pixels to 8 material pixels. The compartment at pixel (13, 34) changed from 18 empty pixels to 9 empty pixels. The fill of the compartment increased. The receivers at pixel (9, 7), pixel (33, 7), and pixel (57, 7) did not receive material. Each receiver kept 81 empty pixels. The compartment meets the limit of 9 empty pixels, so SIC can use Click at pixel (33, 52) to test the release of material.",
+          "activeObserved": "15 pixels changed.",
+          "evidence": {
+            "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:25:frame:59f979da6aab009d",
+            "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:26:frame:1954fbabf6558a69",
+            "cited": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:25:frame:59f979da6aab009d",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:20:frame:bbe90f95ef3d7cea",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:21:frame:60f49934d3485571",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:22:frame:72a906f33a25b542",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:23:frame:ad72758d4ef7fc66",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:24:frame:fd7e77b605bd520c"
+            ],
+            "file": "lot5-artifacts/series-concise.jsonl.audit.jsonl",
+            "offset": 8477462,
+            "bytes": 410913,
+            "sha256": "f4c55631720eaf4c4c37fb503c89ee107e602543082fca3afb0e596356bf5fac"
+          },
+          "review": "valv-a59347e0-field-review.json",
+          "scope": "Measured own result. Requires common qualification and rendering."
         }
       ],
       "source": {
@@ -10760,8 +10836,9 @@
         "T10",
         "T07"
       ],
-      "open": "TRCP A7/A25/A72/A76/A143; ONDE A24/A43; VC33 A46. VALV A25 repeated counts: shorten through common closed grammar, preserving each receiver, its measured capacity and the conditional next trial.",
-      "editorialHoldScopes": [
+      "open": "Palette and singular counts for TRCP, ONDE and VC33 remain open. VALV now groups identical counts in the producer. The common grammar and renderer still need the regression test in T10.",
+      "editorialHoldScopes": [],
+      "previousHoldScopes": [
         {
           "game": "VALV",
           "sourceSha": "8c8add9f485006b1a4569ab78b6042096802424a",
@@ -11035,7 +11112,16 @@
         "Describe synthetic delayed delivery as a naturally delayed native record.",
         "Use TRIA A14 combined comparison without locating both measurements and real publication."
       ],
-      "status": "Proposed common integration test; not newly executed by this dossier."
+      "status": "Proposed common integration test; not newly executed by this dossier.",
+      "lot5Evidence": {
+        "archiveAudit": "archive-return-audit-a59347e0.json",
+        "tests": {
+          "tests": 48,
+          "pass": 48,
+          "fail": 0
+        },
+        "scope": "Targeted producer and offline exporter only. The common path, admissions and viewer are still to test."
+      }
     },
     {
       "id": "T04",
@@ -11047,7 +11133,16 @@
         "Reject foreign family/game, swapped/equal refs, mismatched entry.observation_ref, malformed branch fields and projected-state payloads.",
         "Retain inherited text on denial; no guessed partial result."
       ],
-      "status": "Proposed common integration test; not newly executed by this dossier."
+      "status": "Proposed common integration test; not newly executed by this dossier.",
+      "lot5Evidence": {
+        "archiveAudit": "archive-return-audit-a59347e0.json",
+        "tests": {
+          "tests": 48,
+          "pass": 48,
+          "fail": 0
+        },
+        "scope": "Targeted producer and offline exporter only. The common path, admissions and viewer are still to test."
+      }
     },
     {
       "id": "T05",
@@ -11115,7 +11210,16 @@
         "GRAV/KATA9b missing transported returns despite valid helper.",
         "KATA599 native stop after2 actions despite passing type/unit gates."
       ],
-      "status": "Proposed common integration test; not newly executed by this dossier."
+      "status": "Proposed common integration test; not newly executed by this dossier.",
+      "lot5Evidence": {
+        "archiveAudit": "archive-return-audit-a59347e0.json",
+        "tests": {
+          "tests": 48,
+          "pass": 48,
+          "fail": 0
+        },
+        "scope": "Targeted producer and offline exporter only. The common path, admissions and viewer are still to test."
+      }
     },
     {
       "id": "T09",
@@ -11157,7 +11261,16 @@
         "Shape/dominant-color preservation does not imply all pixels/highlights/pieces unchanged.",
         "VALV A25: coalesce identical receiver measures while retaining every coordinate, unit, measured value, cited witness and the conditional release trial; a receiver with a different value must remain distinct."
       ],
-      "status": "Proposed common integration test; not newly executed by this dossier."
+      "status": "Proposed common integration test; not newly executed by this dossier.",
+      "lot5Evidence": {
+        "archiveAudit": "archive-return-audit-a59347e0.json",
+        "tests": {
+          "tests": 48,
+          "pass": 48,
+          "fail": 0
+        },
+        "scope": "Targeted producer and offline exporter only. The common path, admissions and viewer are still to test."
+      }
     }
   ],
   "chronologyRules": [
@@ -11256,52 +11369,181 @@
     }
   ],
   "validation": {
-    "newTestsRun": false,
-    "newNativeReplays": false,
-    "newWhiteAdmissions": 0,
-    "ratingChanges": 0,
     "commonFilesModified": 0,
-    "workflowWritten": false,
-    "REPRISEWritten": false
+    "sharedTestsRun": false,
+    "newWhiteAdmissions": 0,
+    "nativeGames": [
+      "VALV",
+      "VOIS"
+    ],
+    "workflowScope": "Dedicated lot-5 workflow only",
+    "nativeSourceSha": "a59347e0cfd97cff345e0896a72583728bb5d618",
+    "localArchiveAudit": "archive-return-audit-a59347e0.json"
   },
-  "nextExactAction": "Après rapprochement des cinq lots, figer le SHA commun puis commencer par T01–T08 sur les 14 lecteurs, avec les modules et revues finaux indiqués au registre. Traiter ensuite les cas de producteurs communs et T09–T10, dont la répétition des mesures VALV A25. Garder RSWP A110 et TRIA A14 réservés tant que leur preuve physique/publication manque.",
+  "nextExactAction": "Après accord des cinq lots, figer la source commune et vérifier le raccord du premier cas différé CASC A2 à A3. Tester les 14 lecteurs sur cette source. Reprendre GLOB A74 et A75 avec le producteur partagé. Ne qualifier que le texte et les témoins exacts de chaque champ.",
   "finalOwnFollowup": {
-    "sourceSha": "8c8add9f485006b1a4569ab78b6042096802424a",
-    "runId": 48494141710,
-    "jobId": 148972083739,
+    "sourceSha": "a59347e0cfd97cff345e0896a72583728bb5d618",
+    "runId": 48553580133,
+    "jobId": 149176709035,
+    "artifactId": 16409736150,
+    "archiveSha256": "7b15f92e3959bea38263e49da5d0c5ba28c8b37c87845803b8e5c9d7c1d8f6bd",
+    "tests": {
+      "tests": 48,
+      "pass": 48,
+      "fail": 0
+    },
+    "typecheck": true,
+    "comparisons": [
+      {
+        "code": "VALV",
+        "sourceSha": "a59347e0cfd97cff345e0896a72583728bb5d618",
+        "referenceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+        "checks": {
+          "source": true,
+          "cleanSource": true,
+          "fromL1": true,
+          "completed": true,
+          "actions": true,
+          "publicEffects": true,
+          "levelPrefixes": true,
+          "budgets": true,
+          "auditComplete": true
+        },
+        "levels": 6,
+        "actions": 57,
+        "levelActions": [
+          10,
+          8,
+          8,
+          3,
+          13,
+          15
+        ],
+        "missingWhy": 0,
+        "invalidChoice": 0,
+        "futureEvidence": 0,
+        "foreignEvidence": 0,
+        "untraceableEvidence": 0,
+        "sourceTreeFingerprint": "c7e776a8ceb563840cb58f61a42e7cf5b6b8c967653e3cf2ab4defd9863f9015",
+        "trace": "3679e26e7b98a7acd4abd3f322750cad1dc5acec61550673ee1fc829ae1da50a",
+        "verified": true
+      },
+      {
+        "code": "VOIS",
+        "sourceSha": "a59347e0cfd97cff345e0896a72583728bb5d618",
+        "referenceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+        "checks": {
+          "source": true,
+          "cleanSource": true,
+          "fromL1": true,
+          "completed": true,
+          "actions": true,
+          "publicEffects": true,
+          "levelPrefixes": true,
+          "budgets": true,
+          "auditComplete": true
+        },
+        "levels": 6,
+        "actions": 196,
+        "levelActions": [
+          14,
+          18,
+          34,
+          23,
+          36,
+          71
+        ],
+        "missingWhy": 0,
+        "invalidChoice": 0,
+        "futureEvidence": 0,
+        "foreignEvidence": 0,
+        "untraceableEvidence": 0,
+        "sourceTreeFingerprint": "c7e776a8ceb563840cb58f61a42e7cf5b6b8c967653e3cf2ab4defd9863f9015",
+        "trace": "8324e6a9e34907ce62fe0b49a7ec8453fddd36705ad9309f756dedd3f3aff4bd",
+        "verified": true
+      }
+    ],
+    "proofRecovery": {
+      "rawAnchorsVerified": 506,
+      "comparedActions": 253,
+      "locatedCrops": 253,
+      "images": 7,
+      "manifest": "proof-recovery-concise-a59347e0.json"
+    },
     "games": [
       "VALV",
-      "VC33"
+      "VOIS"
     ],
-    "levels": 13,
-    "actions": 249,
-    "typecheck": true,
-    "tests": {
-      "passed": 31,
-      "total": 31
-    },
-    "artifactId": 16377020557,
-    "archiveSha256": "4fedd78cd9066913f5fcf175ce9c64c0f69ddc43fa4cf38782f1e6799f5ee4a7",
-    "scope": "Own-family validation only. The shared T01–T10 suite below has not been executed as a common integration suite.",
+    "levels": 12,
+    "actions": 253,
     "reviews": [
-      "valv-8c8add9f-field-review.json",
-      "vc33-8c8add9f-field-review.json"
+      "valv-a59347e0-field-review.json",
+      "vois-a59347e0-field-review.json"
     ],
-    "counterReview": "vc33-8c8add9f-counter-review.json",
-    "proofSupplement": "valv-relay-proof-supplement-8c8add9f.json"
+    "scope": "VALV and VOIS native replays. The other twelve retain their previous runs. No execution of the common integration suite."
   },
   "moduleProvenance": {
-    "path": "own-return-module-provenance-d135edab.json",
-    "comparedHeadSha": "d135edab06d1ab8dd554ce1e62c2a6bd889f18a5",
+    "path": "own-return-module-provenance-a59347e0.json",
+    "comparedHeadSha": "a59347e0cfd97cff345e0896a72583728bb5d618",
     "games": 14,
     "comparisons": 28,
     "matchesLastNative": 28,
-    "differencesSinceLastNative": 0,
-    "staleRegistryReturnBlobGames": [
-      "VALV",
-      "VC33",
-      "VOIS"
-    ],
-    "proposedRegistryMetadataUpdates": 14
+    "differencesSinceLastNative": 0
+  },
+  "historicalDossier": {
+    "sourceInspectionSha": "72ce3f1fafd481640a036b3a843b289280abccb0",
+    "latestRootHandoffSha": "d135edab06d1ab8dd554ce1e62c2a6bd889f18a5",
+    "validation": {
+      "newTestsRun": false,
+      "newNativeReplays": false,
+      "newWhiteAdmissions": 0,
+      "ratingChanges": 0,
+      "commonFilesModified": 0,
+      "workflowWritten": false,
+      "REPRISEWritten": false
+    },
+    "finalOwnFollowup": {
+      "sourceSha": "8c8add9f485006b1a4569ab78b6042096802424a",
+      "runId": 48494141710,
+      "jobId": 148972083739,
+      "games": [
+        "VALV",
+        "VC33"
+      ],
+      "levels": 13,
+      "actions": 249,
+      "typecheck": true,
+      "tests": {
+        "passed": 31,
+        "total": 31
+      },
+      "artifactId": 16377020557,
+      "archiveSha256": "4fedd78cd9066913f5fcf175ce9c64c0f69ddc43fa4cf38782f1e6799f5ee4a7",
+      "scope": "Own-family validation only. The shared T01–T10 suite below has not been executed as a common integration suite.",
+      "reviews": [
+        "valv-8c8add9f-field-review.json",
+        "vc33-8c8add9f-field-review.json"
+      ],
+      "counterReview": "vc33-8c8add9f-counter-review.json",
+      "proofSupplement": "valv-relay-proof-supplement-8c8add9f.json"
+    }
+  },
+  "archiveAudit": {
+    "file": "archive-return-audit-a59347e0.json",
+    "readerSourceSha": "a59347e0cfd97cff345e0896a72583728bb5d618",
+    "checkerSourceSha": "68a64ab573207edd0e4016ad9f6c90d37caa9c70",
+    "actions": 1443,
+    "exactPairs": 1443,
+    "prematureReads": 0,
+    "immediate": 972,
+    "deferred": 471,
+    "sameActionPublication": 0,
+    "missing": 0,
+    "malformed": 0,
+    "conflicting": 0,
+    "foreign": 0,
+    "checkedLocators": 471,
+    "withheldBeforePublication": 471,
+    "firstAvailableAtPublication": 471
   }
 }

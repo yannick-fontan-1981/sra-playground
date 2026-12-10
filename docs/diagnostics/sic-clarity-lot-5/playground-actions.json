@@ -59,8 +59,8 @@
     },
     {
       "game": "VALV",
-      "sourceSha": "8c8add9f485006b1a4569ab78b6042096802424a",
-      "runId": 48494141710,
+      "sourceSha": "a59347e0cfd97cff345e0896a72583728bb5d618",
+      "runId": 48553580133,
       "levelActions": [
         10,
         8,
@@ -89,6 +89,16 @@
           "level": 1,
           "gesture": 4,
           "action": 4
+        },
+        {
+          "level": 1,
+          "gesture": 5,
+          "action": 5
+        },
+        {
+          "level": 1,
+          "gesture": 6,
+          "action": 6
         },
         {
           "level": 1,
@@ -132,8 +142,23 @@
         },
         {
           "level": 3,
+          "gesture": 1,
+          "action": 19
+        },
+        {
+          "level": 3,
+          "gesture": 2,
+          "action": 20
+        },
+        {
+          "level": 3,
           "gesture": 3,
           "action": 21
+        },
+        {
+          "level": 3,
+          "gesture": 6,
+          "action": 24
         },
         {
           "level": 3,
@@ -152,6 +177,21 @@
         },
         {
           "level": 5,
+          "gesture": 5,
+          "action": 34
+        },
+        {
+          "level": 5,
+          "gesture": 6,
+          "action": 35
+        },
+        {
+          "level": 5,
+          "gesture": 11,
+          "action": 40
+        },
+        {
+          "level": 5,
           "gesture": 12,
           "action": 41
         },
@@ -162,8 +202,18 @@
         },
         {
           "level": 6,
+          "gesture": 1,
+          "action": 43
+        },
+        {
+          "level": 6,
           "gesture": 2,
           "action": 44
+        },
+        {
+          "level": 6,
+          "gesture": 3,
+          "action": 45
         },
         {
           "level": 6,
@@ -172,8 +222,33 @@
         },
         {
           "level": 6,
+          "gesture": 5,
+          "action": 47
+        },
+        {
+          "level": 6,
           "gesture": 6,
           "action": 48
+        },
+        {
+          "level": 6,
+          "gesture": 7,
+          "action": 49
+        },
+        {
+          "level": 6,
+          "gesture": 8,
+          "action": 50
+        },
+        {
+          "level": 6,
+          "gesture": 9,
+          "action": 51
+        },
+        {
+          "level": 6,
+          "gesture": 13,
+          "action": 55
         },
         {
           "level": 6,
@@ -186,8 +261,8 @@
           "action": 57
         }
       ],
-      "question": "Relier chaque répétition au retour précédent ; distinguer amorçage, charge, réception et essai de libération ; vérifier les contrôleurs protégés.",
-      "review": "valv-8c8add9f-field-review.json",
+      "question": "Repérer les trois champs, puis celui à préserver. Comparer le seuil de libération aux gains réels dans les récepteurs.",
+      "review": "valv-a59347e0-field-review.json",
       "scope": "Full chronological baseline review plus independently checked final source deltas."
     },
     {
@@ -1324,8 +1399,8 @@
     },
     {
       "game": "VOIS",
-      "sourceSha": "db10012306fd4073935c873605ff823b8c02942f",
-      "runId": 48486866050,
+      "sourceSha": "a59347e0cfd97cff345e0896a72583728bb5d618",
+      "runId": 48553580133,
       "levelActions": [
         14,
         18,
@@ -1352,6 +1427,11 @@
         },
         {
           "level": 5,
+          "gesture": 26,
+          "action": 115
+        },
+        {
+          "level": 5,
           "gesture": 27,
           "action": 116
         },
@@ -1362,8 +1442,53 @@
         },
         {
           "level": 6,
+          "gesture": 1,
+          "action": 126
+        },
+        {
+          "level": 6,
+          "gesture": 2,
+          "action": 127
+        },
+        {
+          "level": 6,
+          "gesture": 9,
+          "action": 134
+        },
+        {
+          "level": 6,
+          "gesture": 14,
+          "action": 139
+        },
+        {
+          "level": 6,
+          "gesture": 25,
+          "action": 150
+        },
+        {
+          "level": 6,
+          "gesture": 26,
+          "action": 151
+        },
+        {
+          "level": 6,
           "gesture": 27,
           "action": 152
+        },
+        {
+          "level": 6,
+          "gesture": 34,
+          "action": 159
+        },
+        {
+          "level": 6,
+          "gesture": 35,
+          "action": 160
+        },
+        {
+          "level": 6,
+          "gesture": 44,
+          "action": 169
         },
         {
           "level": 6,
@@ -1372,8 +1497,28 @@
         },
         {
           "level": 6,
+          "gesture": 54,
+          "action": 179
+        },
+        {
+          "level": 6,
+          "gesture": 55,
+          "action": 180
+        },
+        {
+          "level": 6,
+          "gesture": 56,
+          "action": 181
+        },
+        {
+          "level": 6,
           "gesture": 57,
           "action": 182
+        },
+        {
+          "level": 6,
+          "gesture": 58,
+          "action": 183
         },
         {
           "level": 6,
@@ -1382,13 +1527,24 @@
         },
         {
           "level": 6,
+          "gesture": 60,
+          "action": 185
+        },
+        {
+          "level": 6,
+          "gesture": 70,
+          "action": 195
+        },
+        {
+          "level": 6,
           "gesture": 71,
           "action": 196
         }
       ],
-      "question": "Pièce mobile et nouvelle couleur ; voisins affectés, références et auxiliaires séparés ; cadrage et frame terminale.",
-      "review": "vois-db100123-field-review.json",
+      "question": "Suivre la case libérée pour la prochaine pièce. Comparer la couleur de la pièce (5,10) quand le voisin de droite arrive, part et revient.",
+      "review": "vois-a59347e0-field-review.json",
       "scope": "Full chronological baseline review plus independently checked final source deltas."
     }
-  ]
+  ],
+  "anchorCount": 231
 }

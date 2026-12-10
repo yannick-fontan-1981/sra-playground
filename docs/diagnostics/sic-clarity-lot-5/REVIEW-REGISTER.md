@@ -11,7 +11,7 @@ Les notes ci-dessous portent sur les textes actuellement composés, à la source
 | Jeu et revue | Source native | Niveaux / actions du reçu | Note /5 | Portée |
 |---|---|---:|---:|---|
 | [MOTO](moto-b60b274e-field-review.json) | `b60b274e` | 6 / 57 | **3,9** | Parcours intégral relu ; deltas finaux et preuves rattachés à cette source. |
-| [VALV](valv-8c8add9f-field-review.json) | `8c8add9f` | 6 / 57 | **3,7** | Parcours intégral relu ; deltas finaux et preuves rattachés à cette source. |
+| [VALV](valv-a59347e0-field-review.json) | `a59347e0` | 6 / 57 | **4,1** | Parcours relu dans l’ordre et comparé aux deux points intermédiaires. |
 | [GLOB](glob-7f8293b2-field-review.json) | `7f8293b2` | 6 / 79 | **3,2** | Parcours intégral relu ; deltas finaux et preuves rattachés à cette source. |
 | [CASC](casc-2d56-review.json) | `2d56bdb4` | 6 / 95 | **3,7** | Parcours intégral relu ; deltas finaux et preuves rattachés à cette source. |
 | [DICO](dico-review.md) | `4f9d2632` | 6 / 71 | **3,5** | 3 échantillons F (3 actions) ; note conservée. |
@@ -30,7 +30,7 @@ Les notes ci-dessous portent sur les textes actuellement composés, à la source
 | [TRCP](trcp-8c289c99-field-review.json) | `8c289c99` | 6 / 240 | **3,8** | Parcours intégral relu ; deltas finaux et preuves rattachés à cette source. |
 | [TRIA](tria-72ce3f1f-field-review.json) | `72ce3f1f` | 6 / 119 | **3,0** | Parcours intégral relu ; deltas finaux et preuves rattachés à cette source. |
 | [VC33](vc33-8c8add9f-field-review.json) | `8c8add9f` | 7 / 192 | **3,9** | Parcours intégral relu ; deltas finaux et preuves rattachés à cette source. |
-| [VOIS](vois-db100123-field-review.json) | `db100123` | 6 / 196 | **3,9** | Parcours intégral relu ; deltas finaux et preuves rattachés à cette source. |
+| [VOIS](vois-a59347e0-field-review.json) | `a59347e0` | 6 / 196 | **4,1** | Parcours relu dans l’ordre et comparé aux deux points intermédiaires. |
 
 ## Verdicts distincts
 
@@ -39,7 +39,7 @@ Les chiffres de candidature éditoriale ne modifient pas le registre partagé d'
 | Jeu propre | Why admissibles | Check admissibles | Observed actifs admissibles | Retours propres proposés admissibles / relus |
 |---|---:|---:|---:|---:|
 | MOTO | 57 / 57 | 57 / 57 | 0 / 57 | 57 / 57 |
-| VALV | 31 / 57 | 57 / 57 | 0 / 57 | 30 / 57 |
+| VALV | 57 / 57 | 57 / 57 | 0 / 57 | 57 / 57 |
 | GLOB | 57 / 79 | 68 / 79 | 53 / 79 | 12 / 12 |
 | CASC | 93 / 95 | 93 / 95 | 0 / 95 | 93 / 93 |
 | GMAP | 60 / 69 | 60 / 69 | 0 / 69 | 60 / 60 |
@@ -55,14 +55,18 @@ Les chiffres de candidature éditoriale ne modifient pas le registre partagé d'
 
 Le dénominateur des retours proposés est le nombre d'actions de la famille propre, et non toutes les actions du jeu. Les lectures de producteurs communs gardent leurs dossiers et leurs réserves séparés. Un résultat différé reste attaché à son action originale et à sa première publication réelle.
 
-**VALV :** les 57 retours propres sont factuellement vérifiés ; 30 sont éditorialement admissibles. Les 23 Why de charge et A26/A41/A56 restent trop chargés face à l'hérité. Les 23 retours de charge, A41/A56 et A43/A45 gardent la même réserve. La simplification par grammaire commune est consignée en C19/T10, avec conservation des mesures et des preuves.
+**VALV** regroupe désormais les mesures identiques. Le Why d’A4 décrit le but de préserver un champ. Seul le retour mesuré peut nommer le contrôle aligné. Le seuil atteint à A25 autorise l’essai d’A26. Les 57 Observed actifs gardent l’héritage.
+
+**VOIS** rattache douze choix à la case qu’il faut libérer pour la pièce suivante. A180 est la première mesure violette de cette configuration. Les 196 Observed actifs gardent l’héritage, y compris les 130 propositions publiées plus tard.
 
 **VC33 :** les 192 Why et Check sont admissibles, ainsi que les 192 retours propres proposés. Les 192 Observed actifs restent insuffisants face à ces propositions. Les retours différés ne peuvent pas apparaître avant leur publication. La contrelecture indépendante de six actions complète le ledger intégral sans ajouter une deuxième note.
 
 ## Sources et vérification
 
-[validation-runs.json](validation-runs.json) conserve les réussites et les arrêts avant natif. [final-followup-native-8c8add9f.json](final-followup-native-8c8add9f.json) détaille le dernier contrôle : typage, 31 tests, VC33 7/192 et VALV 6/57, neuf comparaisons F vraies pour chaque jeu.
+Le [rejeu 48553580133](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48553580133) de VALV et VOIS sur `a59347e0cfd97cff345e0896a72583728bb5d618` couvre 12 niveaux et 253 gestes. Les deux jeux ont passé les neuf contrôles face à F. Le typage et les 48 tests ciblés ont réussi. Les autres sources natives restent inchangées. Voir le [registre des runs](validation-runs.json) et les [preuves contrôlées](proof-recovery-concise-a59347e0.json).
 
-[own-return-module-provenance-d135edab.json](own-return-module-provenance-d135edab.json) vérifie l'identité des 28 fichiers propres livrés avec leur dernier natif respectif. Les SHA du registre JSON sont complets.
+[own-return-module-provenance-a59347e0.json](own-return-module-provenance-a59347e0.json) vérifie l'identité des 28 fichiers propres livrés avec leur dernier natif respectif. Les SHA du registre JSON sont complets.
 
-Le [guide Playground](PLAYGROUND-OPEN.md) fournit 200 repères exacts. La prochaine étape commune est décrite dans [REPRISE.md](REPRISE.md) et [common-integration-final.md](common-integration-final.md).
+Le [guide Playground](PLAYGROUND-OPEN.md) fournit 231 repères exacts. La prochaine étape commune est décrite dans [REPRISE.md](REPRISE.md) et [common-integration-final.md](common-integration-final.md).
+
+L’[audit des archives](archive-return-audit-a59347e0.json) relie les 1 443 retours au texte et aux faits exacts. Les 471 différés restent indisponibles avant publication. Deux propositions TRCP restent réservées. Voir [la reprise](REPRISE.md) pour le périmètre des 14 jeux.
