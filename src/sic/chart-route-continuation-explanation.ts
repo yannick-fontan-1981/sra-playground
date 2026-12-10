@@ -165,7 +165,7 @@ export function readChartContinuationReturn(value: unknown, beforeRef: string, a
     if (!integer(f.ink) || !integer(f.fieldBottom) || f.fieldBottom < 1 || f.fieldBottom > f.height || !link(f.link)
       || !inks(f.beforeInventory) || !inks(f.afterInventory) || !f.beforeInventory.includes(f.ink) || f.afterInventory.includes(f.ink)
       || !Array.isArray(f.slots) || !f.slots.length || !f.slots.every(s => s && fits(s.box, f.width, f.height) && inks(s.before) && inks(s.after)
-        && s.before.includes(f.ink) && !s.after.includes(f.ink) && s.before.every(i => f.beforeInventory.includes(i)) && s.after.every(i => f.afterInventory.includes(i)))
+        && s.before.includes(f.ink) && !s.after.includes(f.ink) && s.before.every((i: number) => f.beforeInventory.includes(i)) && s.after.every((i: number) => f.afterInventory.includes(i)))
       || !b || !fits(b.box, f.width, f.fieldBottom) || !['left', 'right', 'top', 'bottom'].includes(b.side)
       || !integer(b.thickness) || b.thickness < 2
       || !integer(b.beforePixels) || !integer(b.afterPixels) || b.beforePixels <= b.afterPixels
