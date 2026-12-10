@@ -50,3 +50,10 @@ Les producteurs et tests spécifiques sont sauvegardés avec un workflow ciblé 
 La revue source a corrigé avant gel une erreur du nouveau Check UPST : après taille acquise, contrôler les passages restants et comparer la taille, sans demander une croissance supplémentaire. La contre-épreuve augmente la taille de référence et exige alors à nouveau la croissance.
 Les 19 reçus et revues échantillonnées restants sont inventoriés dans remaining-series.json (3 598 actions historiques, aucune nouvelle campagne implicite).
 Prochaine action immédiate : lire le résultat Actions de ce gel, corriger toute erreur de type/test/rejeu, puis relire les 290 actions candidates et leurs preuves. Les textes restent orange sans admission éditoriale indépendante.
+
+## Exécution ciblée en cours
+- Source de rejeu : `5c4e65977e91c78c68fa8b3ecca7304e4fb63659`.
+- Run : [48465920834](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48465920834).
+- Première tentative `48465820793` sur `d10e4bbf` : workflow refusé avant création d'un job. Le chemin de sortie utilisant le contexte runner au niveau job a été remplacé par un chemin temporaire propre au job ; le nouveau workflow est bien démarré.
+- Dernier état observé : préparation réussie, contrôles de types/contre-exemples en cours. Aucun résultat natif encore crédité.
+- Si interruption : lire ce run et ses artefacts avant de relancer. Les sources des jeux n'ont pas changé entre d10e4bbf et 5c4e6597 ; la preuve reste attachée au SHA réellement exécuté.
