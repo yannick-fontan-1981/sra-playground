@@ -98,7 +98,7 @@
             "schema": "sic.explanation-editorial-review.v1",
             "reviewed": false,
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:1:1:reason"
           },
           "match": {
@@ -158,7 +158,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": false,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:1:1:expectation"
             }
           },
@@ -195,7 +195,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": false,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:1:1:result"
             }
           }
@@ -256,7 +256,7 @@
             "schema": "sic.explanation-editorial-review.v1",
             "reviewed": false,
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:1:2:reason"
           },
           "match": {
@@ -316,7 +316,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": false,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:1:2:expectation"
             }
           },
@@ -353,7 +353,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": false,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:1:2:result"
             }
           }
@@ -396,7 +396,7 @@
             "schema": "sic.explanation-editorial-review.v1",
             "reviewed": false,
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:1:3:reason"
           },
           "match": {
@@ -456,7 +456,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": false,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:1:3:expectation"
             }
           },
@@ -493,7 +493,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": false,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:1:3:result"
             }
           }
@@ -536,7 +536,7 @@
             "schema": "sic.explanation-editorial-review.v1",
             "reviewed": false,
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:1:4:reason"
           },
           "match": {
@@ -596,7 +596,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": false,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:1:4:expectation"
             }
           },
@@ -633,7 +633,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": false,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:1:4:result"
             }
           }
@@ -676,7 +676,7 @@
             "schema": "sic.explanation-editorial-review.v1",
             "reviewed": false,
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:1:5:reason"
           },
           "match": {
@@ -736,7 +736,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": false,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:1:5:expectation"
             }
           },
@@ -773,7 +773,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": false,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:1:5:result"
             }
           }
@@ -834,7 +834,7 @@
             "schema": "sic.explanation-editorial-review.v1",
             "reviewed": false,
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:1:6:reason"
           },
           "match": {
@@ -894,7 +894,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": false,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:1:6:expectation"
             }
           },
@@ -931,7 +931,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": false,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:1:6:result"
             }
           }
@@ -992,7 +992,7 @@
             "schema": "sic.explanation-editorial-review.v1",
             "reviewed": false,
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:1:7:reason"
           },
           "match": {
@@ -1052,7 +1052,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": false,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:1:7:expectation"
             }
           },
@@ -1089,7 +1089,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": false,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:1:7:result"
             }
           }
@@ -1132,7 +1132,7 @@
             "schema": "sic.explanation-editorial-review.v1",
             "reviewed": false,
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:1:8:reason"
           },
           "match": {
@@ -1192,7 +1192,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": false,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:1:8:expectation"
             }
           },
@@ -1229,7 +1229,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": false,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:1:8:result"
             }
           }
@@ -1272,7 +1272,7 @@
             "schema": "sic.explanation-editorial-review.v1",
             "reviewed": false,
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:1:9:reason"
           },
           "match": {
@@ -1332,7 +1332,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": false,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:1:9:expectation"
             }
           },
@@ -1369,7 +1369,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": false,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:1:9:result"
             }
           }
@@ -1412,7 +1412,7 @@
             "schema": "sic.explanation-editorial-review.v1",
             "reviewed": false,
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:1:10:reason"
           },
           "match": {
@@ -1472,7 +1472,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": false,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:1:10:expectation"
             }
           },
@@ -1509,7 +1509,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": false,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:1:10:result"
             }
           }
@@ -1552,7 +1552,7 @@
             "schema": "sic.explanation-editorial-review.v1",
             "reviewed": false,
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:1:11:reason"
           },
           "match": {
@@ -1612,7 +1612,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": false,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:1:11:expectation"
             }
           },
@@ -1649,7 +1649,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": false,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:1:11:result"
             }
           }
@@ -1692,7 +1692,7 @@
             "schema": "sic.explanation-editorial-review.v1",
             "reviewed": false,
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:1:13:reason"
           },
           "match": {
@@ -1752,7 +1752,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": false,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:1:13:expectation"
             }
           },
@@ -1789,7 +1789,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": false,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:1:13:result"
             }
           }
@@ -1832,7 +1832,7 @@
             "schema": "sic.explanation-editorial-review.v1",
             "reviewed": false,
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:1:14:reason"
           },
           "match": {
@@ -1892,7 +1892,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": false,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:1:14:expectation"
             }
           },
@@ -1929,7 +1929,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": false,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:1:14:result"
             }
           }
@@ -1972,7 +1972,7 @@
             "schema": "sic.explanation-editorial-review.v1",
             "reviewed": false,
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:1:15:reason"
           },
           "match": {
@@ -2032,7 +2032,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": false,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:1:15:expectation"
             }
           },
@@ -2069,7 +2069,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": false,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:1:15:result"
             }
           }
@@ -2130,7 +2130,7 @@
             "schema": "sic.explanation-editorial-review.v1",
             "reviewed": false,
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:1:12:reason"
           },
           "match": {
@@ -2190,7 +2190,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": false,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:1:12:expectation"
             }
           },
@@ -2227,7 +2227,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": false,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:1:12:result"
             }
           }
@@ -2288,7 +2288,7 @@
             "schema": "sic.explanation-editorial-review.v1",
             "reviewed": false,
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:1:16:reason"
           },
           "match": {
@@ -2348,7 +2348,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": false,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:1:16:expectation"
             }
           },
@@ -2385,7 +2385,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": false,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:1:16:result"
             }
           }
@@ -2446,7 +2446,7 @@
             "schema": "sic.explanation-editorial-review.v1",
             "reviewed": false,
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:2:17:reason"
           },
           "match": {
@@ -2559,7 +2559,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:2:17:expectation"
             }
           },
@@ -2596,7 +2596,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": false,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:2:17:result"
             }
           }
@@ -2639,7 +2639,7 @@
             "schema": "sic.explanation-editorial-review.v1",
             "reviewed": true,
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:2:18:reason"
           },
           "match": {
@@ -2752,7 +2752,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:2:18:expectation"
             }
           },
@@ -2789,7 +2789,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": false,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:2:18:result"
             }
           }
@@ -2832,7 +2832,7 @@
             "schema": "sic.explanation-editorial-review.v1",
             "reviewed": true,
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:2:19:reason"
           },
           "match": {
@@ -2945,7 +2945,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:2:19:expectation"
             }
           },
@@ -2982,7 +2982,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": false,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:2:19:result"
             }
           }
@@ -3025,7 +3025,7 @@
             "schema": "sic.explanation-editorial-review.v1",
             "reviewed": false,
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:2:20:reason"
           },
           "match": {
@@ -3138,7 +3138,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:2:20:expectation"
             }
           },
@@ -3175,7 +3175,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": false,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:2:20:result"
             }
           }
@@ -3218,7 +3218,7 @@
             "schema": "sic.explanation-editorial-review.v1",
             "reviewed": true,
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:2:21:reason"
           },
           "match": {
@@ -3331,7 +3331,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:2:21:expectation"
             }
           },
@@ -3368,7 +3368,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": false,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:2:21:result"
             }
           }
@@ -3411,7 +3411,7 @@
             "schema": "sic.explanation-editorial-review.v1",
             "reviewed": false,
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:4:64:reason"
           },
           "match": {
@@ -3524,7 +3524,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:4:64:expectation"
             }
           },
@@ -3561,7 +3561,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": false,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:4:64:result"
             }
           }
@@ -3604,7 +3604,7 @@
             "schema": "sic.explanation-editorial-review.v1",
             "reviewed": false,
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:4:66:reason"
           },
           "match": {
@@ -3717,7 +3717,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:4:66:expectation"
             }
           },
@@ -3754,7 +3754,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": false,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:4:66:result"
             }
           }
@@ -3797,7 +3797,7 @@
             "schema": "sic.explanation-editorial-review.v1",
             "reviewed": true,
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:4:67:reason"
           },
           "match": {
@@ -3910,7 +3910,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:4:67:expectation"
             }
           },
@@ -3947,7 +3947,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": false,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:4:67:result"
             }
           }
@@ -3990,7 +3990,7 @@
             "schema": "sic.explanation-editorial-review.v1",
             "reviewed": false,
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:4:68:reason"
           },
           "match": {
@@ -4103,7 +4103,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:4:68:expectation"
             }
           },
@@ -4140,7 +4140,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": false,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:4:68:result"
             }
           }
@@ -4183,7 +4183,7 @@
             "schema": "sic.explanation-editorial-review.v1",
             "reviewed": false,
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:4:70:reason"
           },
           "match": {
@@ -4296,7 +4296,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:4:70:expectation"
             }
           },
@@ -4333,7 +4333,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": false,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:4:70:result"
             }
           }
@@ -4376,7 +4376,7 @@
             "schema": "sic.explanation-editorial-review.v1",
             "reviewed": true,
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:4:71:reason"
           },
           "match": {
@@ -4489,7 +4489,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:4:71:expectation"
             }
           },
@@ -4526,7 +4526,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": false,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:4:71:result"
             }
           }
@@ -4569,7 +4569,7 @@
             "schema": "sic.explanation-editorial-review.v1",
             "reviewed": true,
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:4:72:reason"
           },
           "match": {
@@ -4682,7 +4682,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:4:72:expectation"
             }
           },
@@ -4719,7 +4719,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": false,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:4:72:result"
             }
           }
@@ -4780,7 +4780,7 @@
             "schema": "sic.explanation-editorial-review.v1",
             "reviewed": false,
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:2:22:reason"
           },
           "match": {
@@ -4889,7 +4889,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:2:22:expectation"
             }
           },
@@ -4926,7 +4926,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:2:22:result"
             }
           }
@@ -4969,7 +4969,7 @@
             "schema": "sic.explanation-editorial-review.v1",
             "reviewed": false,
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:4:69:reason"
           },
           "match": {
@@ -5078,7 +5078,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:4:69:expectation"
             }
           },
@@ -5111,7 +5111,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:4:69:result"
             }
           }
@@ -5154,7 +5154,7 @@
             "schema": "sic.explanation-editorial-review.v1",
             "reviewed": false,
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:4:73:reason"
           },
           "match": {
@@ -5263,7 +5263,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:4:73:expectation"
             }
           },
@@ -5300,7 +5300,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:4:73:result"
             }
           }
@@ -5361,7 +5361,7 @@
             "schema": "sic.explanation-editorial-review.v1",
             "reviewed": false,
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:2:23:reason"
           },
           "match": {
@@ -5474,7 +5474,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:2:23:expectation"
             }
           },
@@ -5511,7 +5511,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:2:23:result"
             }
           }
@@ -5554,7 +5554,7 @@
             "schema": "sic.explanation-editorial-review.v1",
             "reviewed": false,
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:2:24:reason"
           },
           "match": {
@@ -5667,7 +5667,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:2:24:expectation"
             }
           },
@@ -5704,7 +5704,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:2:24:result"
             }
           }
@@ -5747,7 +5747,7 @@
             "schema": "sic.explanation-editorial-review.v1",
             "reviewed": false,
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:2:25:reason"
           },
           "match": {
@@ -5860,7 +5860,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:2:25:expectation"
             }
           },
@@ -5897,7 +5897,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:2:25:result"
             }
           }
@@ -5940,7 +5940,7 @@
             "schema": "sic.explanation-editorial-review.v1",
             "reviewed": false,
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:2:26:reason"
           },
           "match": {
@@ -6053,7 +6053,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:2:26:expectation"
             }
           },
@@ -6090,7 +6090,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:2:26:result"
             }
           }
@@ -6151,7 +6151,7 @@
             "schema": "sic.explanation-editorial-review.v1",
             "reviewed": false,
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:2:27:reason"
           },
           "match": {
@@ -6264,7 +6264,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:2:27:expectation"
             }
           },
@@ -6301,7 +6301,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:2:27:result"
             }
           }
@@ -6362,7 +6362,7 @@
             "schema": "sic.explanation-editorial-review.v1",
             "reviewed": false,
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:2:28:reason"
           },
           "match": {
@@ -6475,7 +6475,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:2:28:expectation"
             }
           },
@@ -6512,7 +6512,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:2:28:result"
             }
           }
@@ -6555,7 +6555,7 @@
             "schema": "sic.explanation-editorial-review.v1",
             "reviewed": false,
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:2:29:reason"
           },
           "match": {
@@ -6668,7 +6668,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:2:29:expectation"
             }
           },
@@ -6705,7 +6705,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:2:29:result"
             }
           }
@@ -6748,7 +6748,7 @@
             "schema": "sic.explanation-editorial-review.v1",
             "reviewed": false,
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:3:34:reason"
           },
           "match": {
@@ -6865,7 +6865,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:3:34:expectation"
             }
           },
@@ -6902,7 +6902,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:3:34:result"
             }
           }
@@ -6945,7 +6945,7 @@
             "schema": "sic.explanation-editorial-review.v1",
             "reviewed": false,
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:3:35:reason"
           },
           "match": {
@@ -7062,7 +7062,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:3:35:expectation"
             }
           },
@@ -7099,7 +7099,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:3:35:result"
             }
           }
@@ -7142,7 +7142,7 @@
             "schema": "sic.explanation-editorial-review.v1",
             "reviewed": false,
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:3:36:reason"
           },
           "match": {
@@ -7259,7 +7259,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:3:36:expectation"
             }
           },
@@ -7296,7 +7296,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:3:36:result"
             }
           }
@@ -7339,7 +7339,7 @@
             "schema": "sic.explanation-editorial-review.v1",
             "reviewed": false,
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:4:56:reason"
           },
           "match": {
@@ -7456,7 +7456,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:4:56:expectation"
             }
           },
@@ -7493,7 +7493,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:4:56:result"
             }
           }
@@ -7536,7 +7536,7 @@
             "schema": "sic.explanation-editorial-review.v1",
             "reviewed": false,
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:4:57:reason"
           },
           "match": {
@@ -7653,7 +7653,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:4:57:expectation"
             }
           },
@@ -7690,7 +7690,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:4:57:result"
             }
           }
@@ -7733,7 +7733,7 @@
             "schema": "sic.explanation-editorial-review.v1",
             "reviewed": false,
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:4:58:reason"
           },
           "match": {
@@ -7850,7 +7850,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:4:58:expectation"
             }
           },
@@ -7887,7 +7887,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:4:58:result"
             }
           }
@@ -7930,7 +7930,7 @@
             "schema": "sic.explanation-editorial-review.v1",
             "reviewed": false,
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:4:65:reason"
           },
           "match": {
@@ -8047,7 +8047,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:4:65:expectation"
             }
           },
@@ -8084,7 +8084,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:4:65:result"
             }
           }
@@ -8127,7 +8127,7 @@
             "schema": "sic.explanation-editorial-review.v1",
             "reviewed": false,
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:6:94:reason"
           },
           "match": {
@@ -8244,7 +8244,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:6:94:expectation"
             }
           },
@@ -8281,7 +8281,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:6:94:result"
             }
           }
@@ -8324,7 +8324,7 @@
             "schema": "sic.explanation-editorial-review.v1",
             "reviewed": false,
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:6:95:reason"
           },
           "match": {
@@ -8441,7 +8441,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:6:95:expectation"
             }
           },
@@ -8478,7 +8478,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:6:95:result"
             }
           }
@@ -8539,7 +8539,7 @@
             "schema": "sic.explanation-editorial-review.v1",
             "reviewed": false,
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:2:30:reason"
           },
           "match": {
@@ -8652,7 +8652,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:2:30:expectation"
             }
           },
@@ -8689,7 +8689,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:2:30:result"
             }
           }
@@ -8732,7 +8732,7 @@
             "schema": "sic.explanation-editorial-review.v1",
             "reviewed": true,
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:3:39:reason"
           },
           "match": {
@@ -8849,7 +8849,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:3:39:expectation"
             }
           },
@@ -8886,7 +8886,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:3:39:result"
             }
           }
@@ -8929,7 +8929,7 @@
             "schema": "sic.explanation-editorial-review.v1",
             "reviewed": true,
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:6:100:reason"
           },
           "match": {
@@ -9046,7 +9046,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:6:100:expectation"
             }
           },
@@ -9083,7 +9083,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:6:100:result"
             }
           }
@@ -9136,7 +9136,7 @@
             "schema": "sic.explanation-editorial-review.v1",
             "reviewed": false,
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:2:31:reason"
           },
           "match": {
@@ -9249,7 +9249,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:2:31:expectation"
             }
           },
@@ -9286,7 +9286,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:2:31:result"
             }
           }
@@ -9321,7 +9321,7 @@
             "schema": "sic.explanation-editorial-review.v1",
             "reviewed": false,
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:2:32:reason"
           },
           "match": {
@@ -9434,7 +9434,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:2:32:expectation"
             }
           },
@@ -9471,7 +9471,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:2:32:result"
             }
           }
@@ -9506,7 +9506,7 @@
             "schema": "sic.explanation-editorial-review.v1",
             "reviewed": false,
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:2:33:reason"
           },
           "match": {
@@ -9619,7 +9619,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:2:33:expectation"
             }
           },
@@ -9656,7 +9656,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:2:33:result"
             }
           }
@@ -9691,7 +9691,7 @@
             "schema": "sic.explanation-editorial-review.v1",
             "reviewed": false,
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:3:48:reason"
           },
           "match": {
@@ -9804,7 +9804,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:3:48:expectation"
             }
           },
@@ -9841,7 +9841,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:3:48:result"
             }
           }
@@ -9876,7 +9876,7 @@
             "schema": "sic.explanation-editorial-review.v1",
             "reviewed": false,
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:3:49:reason"
           },
           "match": {
@@ -9989,7 +9989,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:3:49:expectation"
             }
           },
@@ -10026,7 +10026,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:3:49:result"
             }
           }
@@ -10061,7 +10061,7 @@
             "schema": "sic.explanation-editorial-review.v1",
             "reviewed": false,
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:3:50:reason"
           },
           "match": {
@@ -10174,7 +10174,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:3:50:expectation"
             }
           },
@@ -10211,7 +10211,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:3:50:result"
             }
           }
@@ -10246,7 +10246,7 @@
             "schema": "sic.explanation-editorial-review.v1",
             "reviewed": false,
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:3:51:reason"
           },
           "match": {
@@ -10359,7 +10359,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:3:51:expectation"
             }
           },
@@ -10396,7 +10396,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:3:51:result"
             }
           }
@@ -10431,7 +10431,7 @@
             "schema": "sic.explanation-editorial-review.v1",
             "reviewed": false,
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:3:52:reason"
           },
           "match": {
@@ -10544,7 +10544,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:3:52:expectation"
             }
           },
@@ -10581,7 +10581,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:3:52:result"
             }
           }
@@ -10616,7 +10616,7 @@
             "schema": "sic.explanation-editorial-review.v1",
             "reviewed": false,
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:3:53:reason"
           },
           "match": {
@@ -10729,7 +10729,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:3:53:expectation"
             }
           },
@@ -10766,7 +10766,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:3:53:result"
             }
           }
@@ -10801,7 +10801,7 @@
             "schema": "sic.explanation-editorial-review.v1",
             "reviewed": false,
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:3:54:reason"
           },
           "match": {
@@ -10914,7 +10914,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:3:54:expectation"
             }
           },
@@ -10951,7 +10951,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:3:54:result"
             }
           }
@@ -10986,7 +10986,7 @@
             "schema": "sic.explanation-editorial-review.v1",
             "reviewed": false,
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:4:55:reason"
           },
           "match": {
@@ -11099,7 +11099,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:4:55:expectation"
             }
           },
@@ -11136,7 +11136,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:4:55:result"
             }
           }
@@ -11171,7 +11171,7 @@
             "schema": "sic.explanation-editorial-review.v1",
             "reviewed": false,
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:4:59:reason"
           },
           "match": {
@@ -11284,7 +11284,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:4:59:expectation"
             }
           },
@@ -11321,7 +11321,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:4:59:result"
             }
           }
@@ -11356,7 +11356,7 @@
             "schema": "sic.explanation-editorial-review.v1",
             "reviewed": false,
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:4:60:reason"
           },
           "match": {
@@ -11469,7 +11469,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:4:60:expectation"
             }
           },
@@ -11506,7 +11506,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:4:60:result"
             }
           }
@@ -11541,7 +11541,7 @@
             "schema": "sic.explanation-editorial-review.v1",
             "reviewed": false,
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:4:61:reason"
           },
           "match": {
@@ -11654,7 +11654,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:4:61:expectation"
             }
           },
@@ -11691,7 +11691,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:4:61:result"
             }
           }
@@ -11726,7 +11726,7 @@
             "schema": "sic.explanation-editorial-review.v1",
             "reviewed": false,
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:4:62:reason"
           },
           "match": {
@@ -11839,7 +11839,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:4:62:expectation"
             }
           },
@@ -11876,7 +11876,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:4:62:result"
             }
           }
@@ -11911,7 +11911,7 @@
             "schema": "sic.explanation-editorial-review.v1",
             "reviewed": false,
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:4:63:reason"
           },
           "match": {
@@ -12024,7 +12024,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:4:63:expectation"
             }
           },
@@ -12061,7 +12061,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:4:63:result"
             }
           }
@@ -12096,7 +12096,7 @@
             "schema": "sic.explanation-editorial-review.v1",
             "reviewed": false,
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:4:74:reason"
           },
           "match": {
@@ -12209,7 +12209,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:4:74:expectation"
             }
           },
@@ -12246,7 +12246,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:4:74:result"
             }
           }
@@ -12281,7 +12281,7 @@
             "schema": "sic.explanation-editorial-review.v1",
             "reviewed": false,
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:4:75:reason"
           },
           "match": {
@@ -12394,7 +12394,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:4:75:expectation"
             }
           },
@@ -12431,7 +12431,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:4:75:result"
             }
           }
@@ -12466,7 +12466,7 @@
             "schema": "sic.explanation-editorial-review.v1",
             "reviewed": false,
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:4:76:reason"
           },
           "match": {
@@ -12579,7 +12579,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:4:76:expectation"
             }
           },
@@ -12616,7 +12616,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:4:76:result"
             }
           }
@@ -12677,7 +12677,7 @@
             "schema": "sic.explanation-editorial-review.v1",
             "reviewed": true,
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:3:37:reason"
           },
           "match": {
@@ -12794,7 +12794,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:3:37:expectation"
             }
           },
@@ -12831,7 +12831,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:3:37:result"
             }
           }
@@ -12874,7 +12874,7 @@
             "schema": "sic.explanation-editorial-review.v1",
             "reviewed": true,
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:3:38:reason"
           },
           "match": {
@@ -12991,7 +12991,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:3:38:expectation"
             }
           },
@@ -13028,7 +13028,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:3:38:result"
             }
           }
@@ -13071,7 +13071,7 @@
             "schema": "sic.explanation-editorial-review.v1",
             "reviewed": true,
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:6:96:reason"
           },
           "match": {
@@ -13188,7 +13188,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:6:96:expectation"
             }
           },
@@ -13225,7 +13225,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:6:96:result"
             }
           }
@@ -13268,7 +13268,7 @@
             "schema": "sic.explanation-editorial-review.v1",
             "reviewed": true,
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:6:97:reason"
           },
           "match": {
@@ -13385,7 +13385,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:6:97:expectation"
             }
           },
@@ -13422,7 +13422,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:6:97:result"
             }
           }
@@ -13465,7 +13465,7 @@
             "schema": "sic.explanation-editorial-review.v1",
             "reviewed": true,
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:6:98:reason"
           },
           "match": {
@@ -13582,7 +13582,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:6:98:expectation"
             }
           },
@@ -13619,7 +13619,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:6:98:result"
             }
           }
@@ -13662,7 +13662,7 @@
             "schema": "sic.explanation-editorial-review.v1",
             "reviewed": true,
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:6:99:reason"
           },
           "match": {
@@ -13779,7 +13779,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:6:99:expectation"
             }
           },
@@ -13816,7 +13816,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:6:99:result"
             }
           }
@@ -13869,7 +13869,7 @@
             "schema": "sic.explanation-editorial-review.v1",
             "reviewed": false,
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:3:40:reason"
           },
           "match": {
@@ -13986,7 +13986,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:3:40:expectation"
             }
           },
@@ -14023,7 +14023,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:3:40:result"
             }
           }
@@ -14066,7 +14066,7 @@
             "schema": "sic.explanation-editorial-review.v1",
             "reviewed": false,
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:3:41:reason"
           },
           "match": {
@@ -14179,7 +14179,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:3:41:expectation"
             }
           },
@@ -14216,7 +14216,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:3:41:result"
             }
           }
@@ -14259,7 +14259,7 @@
             "schema": "sic.explanation-editorial-review.v1",
             "reviewed": false,
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:3:42:reason"
           },
           "match": {
@@ -14372,7 +14372,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:3:42:expectation"
             }
           },
@@ -14409,7 +14409,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:3:42:result"
             }
           }
@@ -14452,7 +14452,7 @@
             "schema": "sic.explanation-editorial-review.v1",
             "reviewed": false,
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:3:43:reason"
           },
           "match": {
@@ -14565,7 +14565,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:3:43:expectation"
             }
           },
@@ -14602,7 +14602,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:3:43:result"
             }
           }
@@ -14645,7 +14645,7 @@
             "schema": "sic.explanation-editorial-review.v1",
             "reviewed": false,
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:3:44:reason"
           },
           "match": {
@@ -14758,7 +14758,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:3:44:expectation"
             }
           },
@@ -14795,7 +14795,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:3:44:result"
             }
           }
@@ -14838,7 +14838,7 @@
             "schema": "sic.explanation-editorial-review.v1",
             "reviewed": false,
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:3:45:reason"
           },
           "match": {
@@ -14951,7 +14951,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:3:45:expectation"
             }
           },
@@ -14988,7 +14988,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:3:45:result"
             }
           }
@@ -15031,7 +15031,7 @@
             "schema": "sic.explanation-editorial-review.v1",
             "reviewed": false,
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:3:46:reason"
           },
           "match": {
@@ -15144,7 +15144,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:3:46:expectation"
             }
           },
@@ -15181,7 +15181,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:3:46:result"
             }
           }
@@ -15242,7 +15242,7 @@
             "schema": "sic.explanation-editorial-review.v1",
             "reviewed": false,
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:3:47:reason"
           },
           "match": {
@@ -15355,7 +15355,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:3:47:expectation"
             }
           },
@@ -15392,7 +15392,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:3:47:result"
             }
           }
@@ -15453,7 +15453,7 @@
             "schema": "sic.explanation-editorial-review.v1",
             "reviewed": false,
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:5:77:reason"
           },
           "match": {
@@ -15566,7 +15566,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:5:77:expectation"
             }
           },
@@ -15603,7 +15603,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:5:77:result"
             }
           }
@@ -15646,7 +15646,7 @@
             "schema": "sic.explanation-editorial-review.v1",
             "reviewed": true,
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:5:78:reason"
           },
           "match": {
@@ -15763,7 +15763,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:5:78:expectation"
             }
           },
@@ -15800,7 +15800,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:5:78:result"
             }
           }
@@ -15843,7 +15843,7 @@
             "schema": "sic.explanation-editorial-review.v1",
             "reviewed": true,
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:5:79:reason"
           },
           "match": {
@@ -15960,7 +15960,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:5:79:expectation"
             }
           },
@@ -15997,7 +15997,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:5:79:result"
             }
           }
@@ -16040,7 +16040,7 @@
             "schema": "sic.explanation-editorial-review.v1",
             "reviewed": true,
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:5:80:reason"
           },
           "match": {
@@ -16157,7 +16157,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:5:80:expectation"
             }
           },
@@ -16194,7 +16194,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:5:80:result"
             }
           }
@@ -16255,7 +16255,7 @@
             "schema": "sic.explanation-editorial-review.v1",
             "reviewed": false,
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:5:81:reason"
           },
           "match": {
@@ -16372,7 +16372,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:5:81:expectation"
             }
           },
@@ -16405,7 +16405,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:5:81:result"
             }
           }
@@ -16458,7 +16458,7 @@
             "schema": "sic.explanation-editorial-review.v1",
             "reviewed": false,
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:5:82:reason"
           },
           "match": {
@@ -16571,7 +16571,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:5:82:expectation"
             }
           },
@@ -16604,7 +16604,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:5:82:result"
             }
           }
@@ -16657,7 +16657,7 @@
             "schema": "sic.explanation-editorial-review.v1",
             "reviewed": false,
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:5:83:reason"
           },
           "match": {
@@ -16770,7 +16770,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:5:83:expectation"
             }
           },
@@ -16803,7 +16803,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:5:83:result"
             }
           }
@@ -16856,7 +16856,7 @@
             "schema": "sic.explanation-editorial-review.v1",
             "reviewed": true,
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:5:84:reason"
           },
           "match": {
@@ -16973,7 +16973,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:5:84:expectation"
             }
           },
@@ -17010,7 +17010,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:5:84:result"
             }
           }
@@ -17035,7 +17035,7 @@
       "variants": [
         {
           "id": "esct-g-action-85",
-          "reviewed": true,
+          "reviewed": false,
           "sourceAndCounterexampleReviewed": true,
           "clauseShapeSha256": "e87847348544bb304c1ae38e28a9c878b4798d2432327f35917dc34cc0cba851",
           "tests": [
@@ -17050,6 +17050,10 @@
             {
               "path": "tests/sic-observed-route-transfer.test.ts",
               "name": "a contradictory route return suspends early ownership while retaining the older roles"
+            },
+            {
+              "path": "tests/sic-esct-g-escort-admission.test.mjs",
+              "name": "each reviewed G escort identifies its actual mark and a changed or missing mark does not inherit admission"
             }
           ],
           "actionReview": {
@@ -17069,9 +17073,9 @@
           },
           "editorialReview": {
             "schema": "sic.explanation-editorial-review.v1",
-            "reviewed": true,
+            "reviewed": false,
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:5:85:reason"
           },
           "match": {
@@ -17188,7 +17192,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:5:85:expectation"
             }
           },
@@ -17225,7 +17229,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:5:85:result"
             }
           }
@@ -17286,7 +17290,7 @@
             "schema": "sic.explanation-editorial-review.v1",
             "reviewed": true,
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:5:86:reason"
           },
           "match": {
@@ -17403,7 +17407,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:5:86:expectation"
             }
           },
@@ -17440,7 +17444,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:5:86:result"
             }
           }
@@ -17505,7 +17509,7 @@
             "schema": "sic.explanation-editorial-review.v1",
             "reviewed": true,
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:5:87:reason"
           },
           "match": {
@@ -17622,7 +17626,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:5:87:expectation"
             }
           },
@@ -17659,7 +17663,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:5:87:result"
             }
           }
@@ -17706,7 +17710,7 @@
             "schema": "sic.explanation-editorial-review.v1",
             "reviewed": true,
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:5:88:reason"
           },
           "match": {
@@ -17823,7 +17827,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:5:88:expectation"
             }
           },
@@ -17860,7 +17864,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:5:88:result"
             }
           }
@@ -17907,7 +17911,7 @@
             "schema": "sic.explanation-editorial-review.v1",
             "reviewed": true,
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:5:89:reason"
           },
           "match": {
@@ -18024,7 +18028,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:5:89:expectation"
             }
           },
@@ -18061,7 +18065,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:5:89:result"
             }
           }
@@ -18108,7 +18112,7 @@
             "schema": "sic.explanation-editorial-review.v1",
             "reviewed": true,
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:5:90:reason"
           },
           "match": {
@@ -18225,7 +18229,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:5:90:expectation"
             }
           },
@@ -18262,7 +18266,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:5:90:result"
             }
           }
@@ -18309,7 +18313,7 @@
             "schema": "sic.explanation-editorial-review.v1",
             "reviewed": true,
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:5:91:reason"
           },
           "match": {
@@ -18426,7 +18430,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:5:91:expectation"
             }
           },
@@ -18463,7 +18467,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:5:91:result"
             }
           }
@@ -18510,7 +18514,7 @@
             "schema": "sic.explanation-editorial-review.v1",
             "reviewed": true,
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:5:92:reason"
           },
           "match": {
@@ -18627,7 +18631,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:5:92:expectation"
             }
           },
@@ -18664,7 +18668,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:5:92:result"
             }
           }
@@ -18711,7 +18715,7 @@
             "schema": "sic.explanation-editorial-review.v1",
             "reviewed": true,
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:5:93:reason"
           },
           "match": {
@@ -18828,7 +18832,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:5:93:expectation"
             }
           },
@@ -18865,7 +18869,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:5:93:result"
             }
           }
@@ -18912,7 +18916,7 @@
             "schema": "sic.explanation-editorial-review.v1",
             "reviewed": true,
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:6:101:reason"
           },
           "match": {
@@ -19025,7 +19029,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:6:101:expectation"
             }
           },
@@ -19062,7 +19066,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:6:101:result"
             }
           }
@@ -19109,7 +19113,7 @@
             "schema": "sic.explanation-editorial-review.v1",
             "reviewed": true,
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:6:102:reason"
           },
           "match": {
@@ -19222,7 +19226,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:6:102:expectation"
             }
           },
@@ -19259,7 +19263,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:6:102:result"
             }
           }
@@ -19306,7 +19310,7 @@
             "schema": "sic.explanation-editorial-review.v1",
             "reviewed": true,
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:6:103:reason"
           },
           "match": {
@@ -19419,7 +19423,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:6:103:expectation"
             }
           },
@@ -19456,7 +19460,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:6:103:result"
             }
           }
@@ -19503,7 +19507,7 @@
             "schema": "sic.explanation-editorial-review.v1",
             "reviewed": true,
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:6:104:reason"
           },
           "match": {
@@ -19616,7 +19620,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:6:104:expectation"
             }
           },
@@ -19653,7 +19657,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:6:104:result"
             }
           }
@@ -19700,7 +19704,7 @@
             "schema": "sic.explanation-editorial-review.v1",
             "reviewed": true,
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:6:105:reason"
           },
           "match": {
@@ -19813,7 +19817,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:6:105:expectation"
             }
           },
@@ -19850,7 +19854,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:6:105:result"
             }
           }
@@ -19897,7 +19901,7 @@
             "schema": "sic.explanation-editorial-review.v1",
             "reviewed": true,
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:6:106:reason"
           },
           "match": {
@@ -20010,7 +20014,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:6:106:expectation"
             }
           },
@@ -20047,7 +20051,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:6:106:result"
             }
           }
@@ -20094,7 +20098,7 @@
             "schema": "sic.explanation-editorial-review.v1",
             "reviewed": true,
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:6:107:reason"
           },
           "match": {
@@ -20207,7 +20211,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:6:107:expectation"
             }
           },
@@ -20244,7 +20248,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:6:107:result"
             }
           }
@@ -20291,7 +20295,7 @@
             "schema": "sic.explanation-editorial-review.v1",
             "reviewed": true,
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:6:108:reason"
           },
           "match": {
@@ -20404,7 +20408,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:6:108:expectation"
             }
           },
@@ -20441,7 +20445,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:6:108:result"
             }
           }
@@ -20488,7 +20492,7 @@
             "schema": "sic.explanation-editorial-review.v1",
             "reviewed": true,
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:6:109:reason"
           },
           "match": {
@@ -20601,7 +20605,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:6:109:expectation"
             }
           },
@@ -20638,7 +20642,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:6:109:result"
             }
           }
@@ -20685,7 +20689,7 @@
             "schema": "sic.explanation-editorial-review.v1",
             "reviewed": true,
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:6:110:reason"
           },
           "match": {
@@ -20798,7 +20802,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:6:110:expectation"
             }
           },
@@ -20835,7 +20839,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:6:110:result"
             }
           }
@@ -20882,7 +20886,7 @@
             "schema": "sic.explanation-editorial-review.v1",
             "reviewed": true,
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:6:111:reason"
           },
           "match": {
@@ -20995,7 +20999,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:6:111:expectation"
             }
           },
@@ -21032,7 +21036,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:6:111:result"
             }
           }
@@ -21079,7 +21083,7 @@
             "schema": "sic.explanation-editorial-review.v1",
             "reviewed": true,
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:6:116:reason"
           },
           "match": {
@@ -21192,7 +21196,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:6:116:expectation"
             }
           },
@@ -21229,7 +21233,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:6:116:result"
             }
           }
@@ -21276,7 +21280,7 @@
             "schema": "sic.explanation-editorial-review.v1",
             "reviewed": true,
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:6:117:reason"
           },
           "match": {
@@ -21389,7 +21393,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:6:117:expectation"
             }
           },
@@ -21426,7 +21430,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:6:117:result"
             }
           }
@@ -21487,7 +21491,7 @@
             "schema": "sic.explanation-editorial-review.v1",
             "reviewed": false,
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:6:112:reason"
           },
           "match": {
@@ -21600,7 +21604,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:6:112:expectation"
             }
           },
@@ -21637,7 +21641,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:6:112:result"
             }
           }
@@ -21680,7 +21684,7 @@
             "schema": "sic.explanation-editorial-review.v1",
             "reviewed": false,
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:6:113:reason"
           },
           "match": {
@@ -21793,7 +21797,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:6:113:expectation"
             }
           },
@@ -21830,7 +21834,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:6:113:result"
             }
           }
@@ -21891,7 +21895,7 @@
             "schema": "sic.explanation-editorial-review.v1",
             "reviewed": false,
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:6:114:reason"
           },
           "match": {
@@ -22000,7 +22004,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:6:114:expectation"
             }
           },
@@ -22033,7 +22037,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:6:114:result"
             }
           }
@@ -22094,7 +22098,7 @@
             "schema": "sic.explanation-editorial-review.v1",
             "reviewed": false,
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:6:115:reason"
           },
           "match": {
@@ -22203,7 +22207,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:6:115:expectation"
             }
           },
@@ -22240,7 +22244,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": true,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:6:115:result"
             }
           }
@@ -22301,7 +22305,7 @@
             "schema": "sic.explanation-editorial-review.v1",
             "reviewed": false,
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:6:118:reason"
           },
           "match": {
@@ -22349,7 +22353,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": false,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:6:118:expectation"
             }
           },
@@ -22386,7 +22390,7 @@
               "schema": "sic.explanation-editorial-review.v1",
               "reviewed": false,
               "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-              "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+              "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
               "exampleId": "ESCT:6:118:result"
             }
           }

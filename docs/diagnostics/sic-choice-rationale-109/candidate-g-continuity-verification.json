@@ -39,25 +39,14 @@
   "expectedGames": 27,
   "expectedLevels": 175,
   "actualRoster": [
-    "WA30"
-  ],
-  "missingRoster": [
-    "AR25",
-    "CGWL",
     "COLM",
-    "DC22",
     "ESCT",
-    "ETAG",
     "GABA",
     "GRAV",
-    "HANO",
-    "LF52",
     "LKEY",
     "LS20",
     "PORT",
     "SIGN",
-    "SK48",
-    "SNAR",
     "SS01",
     "SS02",
     "SS03",
@@ -67,25 +56,55 @@
     "SS07",
     "SS10",
     "VOIS",
+    "WA30"
+  ],
+  "missingRoster": [
+    "AR25",
+    "CGWL",
+    "DC22",
+    "ETAG",
+    "HANO",
+    "LF52",
+    "SK48",
+    "SNAR",
     "WEAV"
   ],
-  "games": 1,
-  "levels": 9,
-  "wonLevels": 9,
-  "executedCommands": 613,
-  "resets": 0,
+  "games": 18,
+  "levels": 125,
+  "wonLevels": 125,
+  "executedCommands": 6034,
+  "resets": 3,
   "collection": {
     "singleNativeRun": false,
+    "originalSourceCheckpointPreviouslyCommitted": false,
     "reusedGames": [
       "WA30"
     ],
-    "newlyCollectedGames": [],
+    "newlyCollectedGames": [
+      "SS06",
+      "GABA",
+      "SS07",
+      "SS04",
+      "SS02",
+      "SS03",
+      "SS05",
+      "SIGN",
+      "GRAV",
+      "SS01",
+      "ESCT",
+      "PORT",
+      "VOIS",
+      "SS10",
+      "LKEY",
+      "COLM",
+      "LS20"
+    ],
     "reusedSourceProof": "original-source-before.json plus matching clean source-before.json of continuation",
     "originalStartedUtc": "2026-12-10T01:04:48.179070+00:00",
     "continuationStartedUtc": "2026-12-10T01:21:37.616250+00:00",
-    "lastCheckpointUtc": "2026-12-10T01:21:38.018904+00:00",
-    "continuationElapsedSeconds": 0.16925930976867676,
-    "newCollectionCumulativeSeconds": 0,
+    "lastCheckpointUtc": "2026-12-10T01:46:52.517208+00:00",
+    "continuationElapsedSeconds": 1514.6675629615784,
+    "newCollectionCumulativeSeconds": 1514.4911487102509,
     "maxConcurrentGameWorkers": 1,
     "finalVerifierExitCode": null,
     "finalVerifierCommand": null
@@ -104,11 +123,653 @@
   },
   "archive": {
     "path": "candidate-g-continuity-verification-traces.tar.gz",
-    "sha256": "bf8741381daa7ec1ea1781df8ff79c9c7dcddd7d7ff754660fad68c70cd751fb",
-    "bytes": 512259,
-    "members": 9
+    "sha256": "020b917f9121dbae987fcf3fa8d73e6dded53b7d21daab943b44512f23f90893",
+    "bytes": 785683,
+    "members": 28
   },
   "records": [
+    {
+      "game": "SS06",
+      "receipt": "actor-composition.jsonl",
+      "sha256": "85c9f00ff47b3c12c54251c96b3a79e5fea2875624d02e2f00fb72b43216f375",
+      "bytes": 696352,
+      "reused": false,
+      "elapsedSeconds": 140.91515445709229,
+      "levels": 8,
+      "wonLevels": 8,
+      "executedCommands": 405,
+      "resets": 0,
+      "contractPassed": true,
+      "archiveMember": "receipts/actor-composition.jsonl",
+      "startLevel": 1,
+      "finishLevel": 8,
+      "workers": 1,
+      "cap": 125,
+      "trajectory": "e7b6540731de85c2552ca5b3a3f37f19f8106ea8dd68bf49572a11a245cf9760",
+      "levelDetails": [
+        {
+          "level": 1,
+          "won": true,
+          "actions": 36
+        },
+        {
+          "level": 2,
+          "won": true,
+          "actions": 41
+        },
+        {
+          "level": 3,
+          "won": true,
+          "actions": 89
+        },
+        {
+          "level": 4,
+          "won": true,
+          "actions": 37
+        },
+        {
+          "level": 5,
+          "won": true,
+          "actions": 45
+        },
+        {
+          "level": 6,
+          "won": true,
+          "actions": 33
+        },
+        {
+          "level": 7,
+          "won": true,
+          "actions": 63
+        },
+        {
+          "level": 8,
+          "won": true,
+          "actions": 61
+        }
+      ],
+      "error": null
+    },
+    {
+      "game": "GABA",
+      "receipt": "cargo-transport.jsonl",
+      "sha256": "b3a9eca7aa218157b7f54f7f103fe98887362d2f8b5423637a6bc7d1292b48f4",
+      "bytes": 325785,
+      "reused": false,
+      "elapsedSeconds": 107.65465235710144,
+      "levels": 6,
+      "wonLevels": 6,
+      "executedCommands": 447,
+      "resets": 0,
+      "contractPassed": true,
+      "archiveMember": "receipts/cargo-transport.jsonl",
+      "startLevel": 1,
+      "finishLevel": 6,
+      "workers": 1,
+      "cap": 128,
+      "trajectory": "6e150708fd23daf07480d4e310a4fe9855659861132d179b26a9a9822cc412cc",
+      "levelDetails": [
+        {
+          "level": 1,
+          "won": true,
+          "actions": 47
+        },
+        {
+          "level": 2,
+          "won": true,
+          "actions": 37
+        },
+        {
+          "level": 3,
+          "won": true,
+          "actions": 67
+        },
+        {
+          "level": 4,
+          "won": true,
+          "actions": 88
+        },
+        {
+          "level": 5,
+          "won": true,
+          "actions": 106
+        },
+        {
+          "level": 6,
+          "won": true,
+          "actions": 102
+        }
+      ],
+      "error": null
+    },
+    {
+      "game": "SS07",
+      "receipt": "destination-set.jsonl",
+      "sha256": "8bacb9414bb7c3b2fe0a8501b28f4fa4af36c027fbc8f52b0277bb179c9a2189",
+      "bytes": 944090,
+      "reused": false,
+      "elapsedSeconds": 183.08286309242249,
+      "levels": 8,
+      "wonLevels": 8,
+      "executedCommands": 549,
+      "resets": 0,
+      "contractPassed": true,
+      "archiveMember": "receipts/destination-set.jsonl",
+      "startLevel": 1,
+      "finishLevel": 8,
+      "workers": 1,
+      "cap": 180,
+      "trajectory": "879a8eef9f3b634269c66d60adca7315bbda3a150ae483bea13c0cf4e2e54e69",
+      "levelDetails": [
+        {
+          "level": 1,
+          "won": true,
+          "actions": 54
+        },
+        {
+          "level": 2,
+          "won": true,
+          "actions": 59
+        },
+        {
+          "level": 3,
+          "won": true,
+          "actions": 28
+        },
+        {
+          "level": 4,
+          "won": true,
+          "actions": 73
+        },
+        {
+          "level": 5,
+          "won": true,
+          "actions": 69
+        },
+        {
+          "level": 6,
+          "won": true,
+          "actions": 45
+        },
+        {
+          "level": 7,
+          "won": true,
+          "actions": 87
+        },
+        {
+          "level": 8,
+          "won": true,
+          "actions": 134
+        }
+      ],
+      "error": null
+    },
+    {
+      "game": "SS04",
+      "receipt": "l-axe-violet.jsonl",
+      "sha256": "7fa690f54c5dbf26d6e02ccb831f4534f4a89b008906c10d5bc8c7f3f7e2db31",
+      "bytes": 284621,
+      "reused": false,
+      "elapsedSeconds": 84.27241134643555,
+      "levels": 8,
+      "wonLevels": 8,
+      "executedCommands": 443,
+      "resets": 1,
+      "contractPassed": true,
+      "archiveMember": "receipts/l-axe-violet.jsonl",
+      "startLevel": 1,
+      "finishLevel": 8,
+      "workers": 1,
+      "cap": 150,
+      "trajectory": "edd2a72881e8a3ceb9ef474839491ececb9198884912422803ec2adda1e33340",
+      "levelDetails": [
+        {
+          "level": 1,
+          "won": true,
+          "actions": 51
+        },
+        {
+          "level": 2,
+          "won": true,
+          "actions": 54
+        },
+        {
+          "level": 3,
+          "won": true,
+          "actions": 14
+        },
+        {
+          "level": 4,
+          "won": true,
+          "actions": 47
+        },
+        {
+          "level": 5,
+          "won": true,
+          "actions": 79
+        },
+        {
+          "level": 6,
+          "won": true,
+          "actions": 35
+        },
+        {
+          "level": 7,
+          "won": true,
+          "actions": 82
+        },
+        {
+          "level": 8,
+          "won": true,
+          "actions": 81
+        }
+      ],
+      "error": null
+    },
+    {
+      "game": "SS02",
+      "receipt": "la-force-rouge.jsonl",
+      "sha256": "0a1fe50ad9953312529b88d6bc899ec5f0541709dca7cdc12ca722ce0bb4e976",
+      "bytes": 329245,
+      "reused": false,
+      "elapsedSeconds": 127.05439376831055,
+      "levels": 8,
+      "wonLevels": 8,
+      "executedCommands": 546,
+      "resets": 0,
+      "contractPassed": true,
+      "archiveMember": "receipts/la-force-rouge.jsonl",
+      "startLevel": 1,
+      "finishLevel": 8,
+      "workers": 1,
+      "cap": 160,
+      "trajectory": "2931b7f4370ac9ea22385ded59f95e9febb9ac3f155094aaade9aca105e58eef",
+      "levelDetails": [
+        {
+          "level": 1,
+          "won": true,
+          "actions": 40
+        },
+        {
+          "level": 2,
+          "won": true,
+          "actions": 27
+        },
+        {
+          "level": 3,
+          "won": true,
+          "actions": 39
+        },
+        {
+          "level": 4,
+          "won": true,
+          "actions": 80
+        },
+        {
+          "level": 5,
+          "won": true,
+          "actions": 126
+        },
+        {
+          "level": 6,
+          "won": true,
+          "actions": 96
+        },
+        {
+          "level": 7,
+          "won": true,
+          "actions": 54
+        },
+        {
+          "level": 8,
+          "won": true,
+          "actions": 84
+        }
+      ],
+      "error": null
+    },
+    {
+      "game": "SS03",
+      "receipt": "la-ruse-verte.jsonl",
+      "sha256": "dd2362c09cd7ae1b6ae44bb5171b91138a1cf2dc6dfd4c52336f07ccba744041",
+      "bytes": 296915,
+      "reused": false,
+      "elapsedSeconds": 92.1182713508606,
+      "levels": 8,
+      "wonLevels": 8,
+      "executedCommands": 491,
+      "resets": 0,
+      "contractPassed": true,
+      "archiveMember": "receipts/la-ruse-verte.jsonl",
+      "startLevel": 1,
+      "finishLevel": 8,
+      "workers": 1,
+      "cap": 240,
+      "trajectory": "e06f94f8470254872b27af9d412318d13f21207938841c94e5976fed8cba791f",
+      "levelDetails": [
+        {
+          "level": 1,
+          "won": true,
+          "actions": 47
+        },
+        {
+          "level": 2,
+          "won": true,
+          "actions": 27
+        },
+        {
+          "level": 3,
+          "won": true,
+          "actions": 63
+        },
+        {
+          "level": 4,
+          "won": true,
+          "actions": 40
+        },
+        {
+          "level": 5,
+          "won": true,
+          "actions": 38
+        },
+        {
+          "level": 6,
+          "won": true,
+          "actions": 56
+        },
+        {
+          "level": 7,
+          "won": true,
+          "actions": 60
+        },
+        {
+          "level": 8,
+          "won": true,
+          "actions": 160
+        }
+      ],
+      "error": null
+    },
+    {
+      "game": "SS05",
+      "receipt": "local-carry.jsonl",
+      "sha256": "3ccecc4b2086fad6ca0d225039c0aaa462357b0fa2a6b8b248b1fb72e1b90bd1",
+      "bytes": 236034,
+      "reused": false,
+      "elapsedSeconds": 53.646891593933105,
+      "levels": 8,
+      "wonLevels": 8,
+      "executedCommands": 393,
+      "resets": 0,
+      "contractPassed": true,
+      "archiveMember": "receipts/local-carry.jsonl",
+      "startLevel": 1,
+      "finishLevel": 8,
+      "workers": 1,
+      "cap": 155,
+      "trajectory": "abc0ae249bc5b543b5b608f8c4fad4c3ec85050825580fd5eae64045ca5c0aa7",
+      "levelDetails": [
+        {
+          "level": 1,
+          "won": true,
+          "actions": 36
+        },
+        {
+          "level": 2,
+          "won": true,
+          "actions": 65
+        },
+        {
+          "level": 3,
+          "won": true,
+          "actions": 51
+        },
+        {
+          "level": 4,
+          "won": true,
+          "actions": 87
+        },
+        {
+          "level": 5,
+          "won": true,
+          "actions": 31
+        },
+        {
+          "level": 6,
+          "won": true,
+          "actions": 26
+        },
+        {
+          "level": 7,
+          "won": true,
+          "actions": 59
+        },
+        {
+          "level": 8,
+          "won": true,
+          "actions": 38
+        }
+      ],
+      "error": null
+    },
+    {
+      "game": "SIGN",
+      "receipt": "marked-field.jsonl",
+      "sha256": "0b285ba1178bba6b6c559aad1575cf708fd0c5a609caa5f833b60d98eec45833",
+      "bytes": 197559,
+      "reused": false,
+      "elapsedSeconds": 78.41408967971802,
+      "levels": 6,
+      "wonLevels": 6,
+      "executedCommands": 271,
+      "resets": 0,
+      "contractPassed": true,
+      "archiveMember": "receipts/marked-field.jsonl",
+      "startLevel": 1,
+      "finishLevel": 6,
+      "workers": 1,
+      "cap": 98,
+      "trajectory": "896620cdb06459d7d13b2f3f0f53060869bbc929cf850bf22b9b2c78e99dafd7",
+      "levelDetails": [
+        {
+          "level": 1,
+          "won": true,
+          "actions": 15
+        },
+        {
+          "level": 2,
+          "won": true,
+          "actions": 44
+        },
+        {
+          "level": 3,
+          "won": true,
+          "actions": 56
+        },
+        {
+          "level": 4,
+          "won": true,
+          "actions": 22
+        },
+        {
+          "level": 5,
+          "won": true,
+          "actions": 53
+        },
+        {
+          "level": 6,
+          "won": true,
+          "actions": 81
+        }
+      ],
+      "error": null
+    },
+    {
+      "game": "GRAV",
+      "receipt": "matching-edges.jsonl",
+      "sha256": "c0a87c2ada809b13d435e31f076cef3d5d113fad098c8a7215bb8cfae6ecd758",
+      "bytes": 681087,
+      "reused": false,
+      "elapsedSeconds": 34.98932194709778,
+      "levels": 6,
+      "wonLevels": 6,
+      "executedCommands": 80,
+      "resets": 0,
+      "contractPassed": true,
+      "archiveMember": "receipts/matching-edges.jsonl",
+      "startLevel": 1,
+      "finishLevel": 6,
+      "workers": 1,
+      "cap": 57,
+      "trajectory": "7c68292ee088c2255825aed1532df38862bce5d42b83ec83c50ae4001d27226e",
+      "levelDetails": [
+        {
+          "level": 1,
+          "won": true,
+          "actions": 11
+        },
+        {
+          "level": 2,
+          "won": true,
+          "actions": 32
+        },
+        {
+          "level": 3,
+          "won": true,
+          "actions": 6
+        },
+        {
+          "level": 4,
+          "won": true,
+          "actions": 8
+        },
+        {
+          "level": 5,
+          "won": true,
+          "actions": 13
+        },
+        {
+          "level": 6,
+          "won": true,
+          "actions": 10
+        }
+      ],
+      "error": null
+    },
+    {
+      "game": "SS01",
+      "receipt": "mirror-isles.jsonl",
+      "sha256": "0b0e5e303e463c5317446d79edbc552ed630dd42702567d0caa6117d87e58171",
+      "bytes": 455693,
+      "reused": false,
+      "elapsedSeconds": 131.58171129226685,
+      "levels": 8,
+      "wonLevels": 8,
+      "executedCommands": 444,
+      "resets": 1,
+      "contractPassed": true,
+      "archiveMember": "receipts/mirror-isles.jsonl",
+      "startLevel": 1,
+      "finishLevel": 8,
+      "workers": 1,
+      "cap": 120,
+      "trajectory": "fa0a9473ed9bc3257f157ef41ff5e5bd9399cdc5d74807407fca0530c0498044",
+      "levelDetails": [
+        {
+          "level": 1,
+          "won": true,
+          "actions": 36
+        },
+        {
+          "level": 2,
+          "won": true,
+          "actions": 32
+        },
+        {
+          "level": 3,
+          "won": true,
+          "actions": 42
+        },
+        {
+          "level": 4,
+          "won": true,
+          "actions": 79
+        },
+        {
+          "level": 5,
+          "won": true,
+          "actions": 61
+        },
+        {
+          "level": 6,
+          "won": true,
+          "actions": 116
+        },
+        {
+          "level": 7,
+          "won": true,
+          "actions": 37
+        },
+        {
+          "level": 8,
+          "won": true,
+          "actions": 41
+        }
+      ],
+      "error": null
+    },
+    {
+      "game": "ESCT",
+      "receipt": "observed-openings.jsonl",
+      "sha256": "3cc551a59cf41dc411d64e40448c7006d905b866515469cbaf1bc878548f7826",
+      "bytes": 403636,
+      "reused": false,
+      "elapsedSeconds": 65.78653168678284,
+      "levels": 6,
+      "wonLevels": 6,
+      "executedCommands": 118,
+      "resets": 0,
+      "contractPassed": true,
+      "archiveMember": "receipts/observed-openings.jsonl",
+      "startLevel": 1,
+      "finishLevel": 6,
+      "workers": 1,
+      "cap": 30,
+      "trajectory": "59f699cae3803de03a511ccd66d05bc71ae5df61e2dcdcfb7e869ab0b8f06ef8",
+      "levelDetails": [
+        {
+          "level": 1,
+          "won": true,
+          "actions": 16
+        },
+        {
+          "level": 2,
+          "won": true,
+          "actions": 17
+        },
+        {
+          "level": 3,
+          "won": true,
+          "actions": 21
+        },
+        {
+          "level": 4,
+          "won": true,
+          "actions": 22
+        },
+        {
+          "level": 5,
+          "won": true,
+          "actions": 17
+        },
+        {
+          "level": 6,
+          "won": true,
+          "actions": 25
+        }
+      ],
+      "error": null
+    },
     {
       "game": "WA30",
       "receipt": "oriented-delivery.jsonl",
@@ -175,6 +836,318 @@
         }
       ],
       "error": null
+    },
+    {
+      "game": "PORT",
+      "receipt": "passage-walking.jsonl",
+      "sha256": "dca4032ca9fec9238a614f3cf5ed109a0148b5c4c836954356fd8d0ca8654219",
+      "bytes": 247605,
+      "reused": false,
+      "elapsedSeconds": 44.45358443260193,
+      "levels": 6,
+      "wonLevels": 6,
+      "executedCommands": 116,
+      "resets": 0,
+      "contractPassed": true,
+      "archiveMember": "receipts/passage-walking.jsonl",
+      "startLevel": 1,
+      "finishLevel": 6,
+      "workers": 1,
+      "cap": 32,
+      "trajectory": "6ac0996092896e035f77015d8a6f76a5aaba6857ca936c6af7832723877834e1",
+      "levelDetails": [
+        {
+          "level": 1,
+          "won": true,
+          "actions": 16
+        },
+        {
+          "level": 2,
+          "won": true,
+          "actions": 18
+        },
+        {
+          "level": 3,
+          "won": true,
+          "actions": 26
+        },
+        {
+          "level": 4,
+          "won": true,
+          "actions": 19
+        },
+        {
+          "level": 5,
+          "won": true,
+          "actions": 19
+        },
+        {
+          "level": 6,
+          "won": true,
+          "actions": 18
+        }
+      ],
+      "error": null
+    },
+    {
+      "game": "VOIS",
+      "receipt": "population-preparation.jsonl",
+      "sha256": "b9eb8e12e901e6d69b7e6bf5928c471c6c150f2b72b41cd0ef4e9262adfe451e",
+      "bytes": 591850,
+      "reused": false,
+      "elapsedSeconds": 50.45400810241699,
+      "levels": 6,
+      "wonLevels": 6,
+      "executedCommands": 196,
+      "resets": 0,
+      "contractPassed": true,
+      "archiveMember": "receipts/population-preparation.jsonl",
+      "startLevel": 1,
+      "finishLevel": 6,
+      "workers": 1,
+      "cap": 80,
+      "trajectory": "8324e6a9e34907ce62fe0b49a7ec8453fddd36705ad9309f756dedd3f3aff4bd",
+      "levelDetails": [
+        {
+          "level": 1,
+          "won": true,
+          "actions": 14
+        },
+        {
+          "level": 2,
+          "won": true,
+          "actions": 18
+        },
+        {
+          "level": 3,
+          "won": true,
+          "actions": 34
+        },
+        {
+          "level": 4,
+          "won": true,
+          "actions": 23
+        },
+        {
+          "level": 5,
+          "won": true,
+          "actions": 36
+        },
+        {
+          "level": 6,
+          "won": true,
+          "actions": 71
+        }
+      ],
+      "error": null
+    },
+    {
+      "game": "SS10",
+      "receipt": "pressure-transfer.jsonl",
+      "sha256": "1e1d697bbc93345ede00c44c2f5907965c3f820b4d1628d82f8b55182ce28c43",
+      "bytes": 348928,
+      "reused": false,
+      "elapsedSeconds": 78.45167446136475,
+      "levels": 5,
+      "wonLevels": 5,
+      "executedCommands": 307,
+      "resets": 1,
+      "contractPassed": true,
+      "archiveMember": "receipts/pressure-transfer.jsonl",
+      "startLevel": 1,
+      "finishLevel": 5,
+      "workers": 1,
+      "cap": 150,
+      "trajectory": "72b4dfc41500b8d5c4ce0661f21841f0df968875b89127e66d74b3e20e2e97a0",
+      "levelDetails": [
+        {
+          "level": 1,
+          "won": true,
+          "actions": 73
+        },
+        {
+          "level": 2,
+          "won": true,
+          "actions": 114
+        },
+        {
+          "level": 3,
+          "won": true,
+          "actions": 62
+        },
+        {
+          "level": 4,
+          "won": true,
+          "actions": 40
+        },
+        {
+          "level": 5,
+          "won": true,
+          "actions": 18
+        }
+      ],
+      "error": null
+    },
+    {
+      "game": "LKEY",
+      "receipt": "profile-preparation.jsonl",
+      "sha256": "a6bbe9380ea3951da4705dc86651e8ff8a37f556dc30fefc8c59f21c1f85515e",
+      "bytes": 99547,
+      "reused": false,
+      "elapsedSeconds": 47.1459379196167,
+      "levels": 6,
+      "wonLevels": 6,
+      "executedCommands": 119,
+      "resets": 0,
+      "contractPassed": true,
+      "archiveMember": "receipts/profile-preparation.jsonl",
+      "startLevel": 1,
+      "finishLevel": 6,
+      "workers": 1,
+      "cap": 36,
+      "trajectory": "3f50d25d81af73c6f4f1c523f037de1cac53f3974558751f7182e87b071c300c",
+      "levelDetails": [
+        {
+          "level": 1,
+          "won": true,
+          "actions": 8
+        },
+        {
+          "level": 2,
+          "won": true,
+          "actions": 8
+        },
+        {
+          "level": 3,
+          "won": true,
+          "actions": 20
+        },
+        {
+          "level": 4,
+          "won": true,
+          "actions": 29
+        },
+        {
+          "level": 5,
+          "won": true,
+          "actions": 24
+        },
+        {
+          "level": 6,
+          "won": true,
+          "actions": 30
+        }
+      ],
+      "error": null
+    },
+    {
+      "game": "COLM",
+      "receipt": "queue-receipts.jsonl",
+      "sha256": "6139c8122e31d492b7cd187fe61535d838ab2c3943f26ef340952ee753a82bff",
+      "bytes": 154167,
+      "reused": false,
+      "elapsedSeconds": 34.37823963165283,
+      "levels": 6,
+      "wonLevels": 6,
+      "executedCommands": 103,
+      "resets": 0,
+      "contractPassed": true,
+      "archiveMember": "receipts/queue-receipts.jsonl",
+      "startLevel": 1,
+      "finishLevel": 6,
+      "workers": 1,
+      "cap": 69,
+      "trajectory": "96fa4f9de4fa3bdd962b528ee2cd5b87cb45f32b373cc4545c3aa208986102db",
+      "levelDetails": [
+        {
+          "level": 1,
+          "won": true,
+          "actions": 17
+        },
+        {
+          "level": 2,
+          "won": true,
+          "actions": 17
+        },
+        {
+          "level": 3,
+          "won": true,
+          "actions": 20
+        },
+        {
+          "level": 4,
+          "won": true,
+          "actions": 23
+        },
+        {
+          "level": 5,
+          "won": true,
+          "actions": 10
+        },
+        {
+          "level": 6,
+          "won": true,
+          "actions": 16
+        }
+      ],
+      "error": null
+    },
+    {
+      "game": "LS20",
+      "receipt": "workshop-phase.jsonl",
+      "sha256": "0550181e26f0548e9bec7163e99495758d9a7789db01ff5124f7b34b26d893c4",
+      "bytes": 392803,
+      "reused": false,
+      "elapsedSeconds": 160.09141159057617,
+      "levels": 7,
+      "wonLevels": 7,
+      "executedCommands": 393,
+      "resets": 0,
+      "contractPassed": true,
+      "archiveMember": "receipts/workshop-phase.jsonl",
+      "startLevel": 1,
+      "finishLevel": 7,
+      "workers": 1,
+      "cap": 129,
+      "trajectory": "6541166c4d64796d06e108954750d594316b53e70ce94d0f11001fadce5d2eb7",
+      "levelDetails": [
+        {
+          "level": 1,
+          "won": true,
+          "actions": 15
+        },
+        {
+          "level": 2,
+          "won": true,
+          "actions": 45
+        },
+        {
+          "level": 3,
+          "won": true,
+          "actions": 41
+        },
+        {
+          "level": 4,
+          "won": true,
+          "actions": 43
+        },
+        {
+          "level": 5,
+          "won": true,
+          "actions": 48
+        },
+        {
+          "level": 6,
+          "won": true,
+          "actions": 94
+        },
+        {
+          "level": 7,
+          "won": true,
+          "actions": 107
+        }
+      ],
+      "error": null
     }
   ],
   "previousPartialEvidence": {
@@ -190,5 +1163,5 @@
     "The three FT09, SPOR and ESCT editorial replay receipts and scores are unchanged by this continuity gate.",
     "Source-before/source-after equality and exact Git SHA bind this verification only to 81e97572; later commits inherit no new gameplay result."
   ],
-  "nextAction": "Continue the remaining source-bound receipts, run the complete original verifier, and check the final source fingerprint before qualifying continuity."
+  "nextAction": "Compléter les reçus manquants liés à G, appliquer le vérificateur d’origine au roster complet et vérifier l’empreinte de source finale avant de qualifier la continuité."
 }

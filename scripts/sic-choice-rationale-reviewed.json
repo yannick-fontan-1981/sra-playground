@@ -44,7 +44,7 @@
     },
     {
       "path": "docs/diagnostics/sic-choice-rationale-109/review-esct.json",
-      "sha256": "da4764f5f08cd0d8269b923503cd96a0856c13ac37f801ede4df19850e4a22c3",
+      "sha256": "68dbc9f9c7e90632ab10f1b4bd9f0751c06f2ce54acd88fd5588eef604566a90",
       "entries": 28
     }
   ],
@@ -289,15 +289,15 @@
     }
   ],
   "counts": {
-    "reviewedCriteria": 22,
-    "reviewedVariants": 205,
-    "channelOnlyVariants": 93,
+    "reviewedCriteria": 21,
+    "reviewedVariants": 204,
+    "channelOnlyVariants": 94,
     "independentlyReviewedChannels": {
       "expectation": 283,
       "result": 282
     },
-    "pendingCriteria": 565,
-    "pendingVariants": 1360
+    "pendingCriteria": 566,
+    "pendingVariants": 1361
   },
   "criteria": {
     "recovery.reset.actor_revision_restart": {
@@ -95868,7 +95868,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:2:17:expectation",
                 "channel": "expectation",
                 "composedTextSha256": "4be78f2de9312bff162adf13f19fd7a0ce1f9f61e373a556ad931d7eb730f4aa"
@@ -96058,7 +96058,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:2:18:expectation",
                 "channel": "expectation",
                 "composedTextSha256": "d25acd25835b7bbb9335c76263a59a3c26055e085e2c7da3bb48f01d61db4e3a"
@@ -96123,7 +96123,7 @@
           "editorialReview": {
             "schema": "sic.explanation-editorial-review.v1",
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:2:18:reason",
             "channel": "reason",
             "composedTextSha256": "a042fd9370106872907e1d49cf0c64f316a08ab787df1c2b6daedfeff3e1159c"
@@ -96256,7 +96256,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:2:19:expectation",
                 "channel": "expectation",
                 "composedTextSha256": "effa44b7b866187ed926b3d8de31c1f9fee44eb0a49d7f78ffd501ef85c69d56"
@@ -96321,7 +96321,7 @@
           "editorialReview": {
             "schema": "sic.explanation-editorial-review.v1",
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:2:19:reason",
             "channel": "reason",
             "composedTextSha256": "a042fd9370106872907e1d49cf0c64f316a08ab787df1c2b6daedfeff3e1159c"
@@ -96454,7 +96454,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:2:20:expectation",
                 "channel": "expectation",
                 "composedTextSha256": "264db5a29b53e29a490f34ed4999bd4947bcbc42dbab13fca4860600a76974a3"
@@ -96644,7 +96644,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:2:21:expectation",
                 "channel": "expectation",
                 "composedTextSha256": "9c7ca3a60752d8bfa7659d97454ac6bd2504b72de8d69c383c8b59e3215b919b"
@@ -96709,7 +96709,7 @@
           "editorialReview": {
             "schema": "sic.explanation-editorial-review.v1",
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:2:21:reason",
             "channel": "reason",
             "composedTextSha256": "791ec5fa14d81874a41555b0d3c568680e77ede8a6a399816ec2673559f906e2"
@@ -96842,7 +96842,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:4:64:expectation",
                 "channel": "expectation",
                 "composedTextSha256": "f5aedc49eed14b4c4ba71da0134d3ba416b4a4f959a413425ac2e80da5642515"
@@ -97032,7 +97032,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:4:66:expectation",
                 "channel": "expectation",
                 "composedTextSha256": "2cbb83ebd8b14ee542d9b7a74914949438777205496513790f811672c4c4014f"
@@ -97222,7 +97222,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:4:67:expectation",
                 "channel": "expectation",
                 "composedTextSha256": "7647ef1a7480421e840a2502c049cfb4016cd60523951697692de15b9547b656"
@@ -97287,7 +97287,7 @@
           "editorialReview": {
             "schema": "sic.explanation-editorial-review.v1",
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:4:67:reason",
             "channel": "reason",
             "composedTextSha256": "0980b6fc7d01db0918ad7c89dbfbb9b8aa85671643f6446967a2e99d9f44560b"
@@ -97420,7 +97420,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:4:68:expectation",
                 "channel": "expectation",
                 "composedTextSha256": "64ac227aa2c4c15bd5407a841fa2ccebae329c7a286479c329d765804ece27d0"
@@ -97610,7 +97610,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:4:70:expectation",
                 "channel": "expectation",
                 "composedTextSha256": "dfe1a45e481c8517aabfe8d980a0fde47db1727cd7e16f96c5ef688c6b876f58"
@@ -97800,7 +97800,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:4:71:expectation",
                 "channel": "expectation",
                 "composedTextSha256": "6ca79abbbeb433a4ec34847700fa126c7cd098a8163826d1ff8e87633701c508"
@@ -97865,7 +97865,7 @@
           "editorialReview": {
             "schema": "sic.explanation-editorial-review.v1",
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:4:71:reason",
             "channel": "reason",
             "composedTextSha256": "4cf225c61bcb50956a3ce042c259a772bf0ea9b6f6e7f5b61bb2adea33e996c0"
@@ -97998,7 +97998,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:4:72:expectation",
                 "channel": "expectation",
                 "composedTextSha256": "7ce19cd0b6a19c243d58e633e7d0c072035ccd55fb89ad18aa848b6d6c88bc33"
@@ -98063,7 +98063,7 @@
           "editorialReview": {
             "schema": "sic.explanation-editorial-review.v1",
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:4:72:reason",
             "channel": "reason",
             "composedTextSha256": "4cf225c61bcb50956a3ce042c259a772bf0ea9b6f6e7f5b61bb2adea33e996c0"
@@ -98196,7 +98196,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:2:22:expectation",
                 "channel": "expectation",
                 "composedTextSha256": "2d101a2e28f3a057d90234117528354a3e1d91d73ab6af2a52959209082d950d"
@@ -98232,7 +98232,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:2:22:result",
                 "channel": "result",
                 "composedTextSha256": "1b124d67d06c7ade5e570c7adc98055cc166281ea2aaf848649d7c1f58588ebb"
@@ -98418,7 +98418,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:4:69:expectation",
                 "channel": "expectation",
                 "composedTextSha256": "06f839c5b1451010ef29c8b766381e40e05db27358d1bad741c2cf6b2ec91aa6"
@@ -98450,7 +98450,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:4:69:result",
                 "channel": "result",
                 "composedTextSha256": "ddf71ac92d597ecab54eb87b82f90333a1bdad706d9e336e9e9ed37ca39a282c"
@@ -98636,7 +98636,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:4:73:expectation",
                 "channel": "expectation",
                 "composedTextSha256": "41a905993bc055673a32f0f2467b6c3d83e2230fc3781f656075af65046379e0"
@@ -98672,7 +98672,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:4:73:result",
                 "channel": "result",
                 "composedTextSha256": "6b9d72911a11f16d2f303c0193883b7fd6e0291f126b7ee605f0fd558f26898c"
@@ -98866,7 +98866,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:2:23:expectation",
                 "channel": "expectation",
                 "composedTextSha256": "a1b6238d6380769ba9309dfafdcd02f6c6590754d0976f75ea829c97bec17ab9"
@@ -98902,7 +98902,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:2:23:result",
                 "channel": "result",
                 "composedTextSha256": "fa688303136066de5e85991b7a0fe1118e428e7f21b480f3891c98670ddcfee1"
@@ -99092,7 +99092,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:2:24:expectation",
                 "channel": "expectation",
                 "composedTextSha256": "731eeddba8638f7c88e8a897b29ab4bca7dbe19dc49bf63edca9e20d8c8eef41"
@@ -99128,7 +99128,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:2:24:result",
                 "channel": "result",
                 "composedTextSha256": "b8388a84ec96742bc2bffd6c8f69d116ec676e7fd763059d79aa2a8c3e9910e4"
@@ -99318,7 +99318,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:2:25:expectation",
                 "channel": "expectation",
                 "composedTextSha256": "c1d2f968e01d0f0fb975a79918e48aa392e43e5ff9a5c0ef80ce7e9f6eb990ba"
@@ -99354,7 +99354,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:2:25:result",
                 "channel": "result",
                 "composedTextSha256": "6ae5fa15c8faa41af25ee1ecfead32c423ef0e0bfc71fe3eab15612fa5291fa3"
@@ -99544,7 +99544,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:2:26:expectation",
                 "channel": "expectation",
                 "composedTextSha256": "2109266335655d0c4f600cbf5de0cefb2a3644600861b52cf02769075af8075e"
@@ -99580,7 +99580,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:2:26:result",
                 "channel": "result",
                 "composedTextSha256": "88b31b8e41e09006dfa76a23f08b24aa539b5592cc375846bb58d93fd2f9ca69"
@@ -99774,7 +99774,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:2:27:expectation",
                 "channel": "expectation",
                 "composedTextSha256": "77714cf73e17ea7511e0e1d4c32fba2edb245ca9c1f27d86aefa5a283dfd1070"
@@ -99810,7 +99810,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:2:27:result",
                 "channel": "result",
                 "composedTextSha256": "81f8380e1b68841ff0dde546ae09e292620b0fd9e8333d48c3887f30e8fc345a"
@@ -100004,7 +100004,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:2:28:expectation",
                 "channel": "expectation",
                 "composedTextSha256": "29cdb2f95d6cbd61d3520603e6ac37bef092df15f2181116977cbcbbd3118c80"
@@ -100040,7 +100040,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:2:28:result",
                 "channel": "result",
                 "composedTextSha256": "389f5c3daa086556bebb82305b2fa76bbe869bde6c8f8482048feac3a9b9493a"
@@ -100230,7 +100230,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:2:29:expectation",
                 "channel": "expectation",
                 "composedTextSha256": "fcaf1ca2b21eab9e7343444ca29bb59abe1f789580c9d8127e54f9a2bf5f6de1"
@@ -100266,7 +100266,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:2:29:result",
                 "channel": "result",
                 "composedTextSha256": "6882f8cb62a1aab581c876ca49021b3fbe079cbe3af0cfe33d28d92909c1f0ed"
@@ -100460,7 +100460,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:3:34:expectation",
                 "channel": "expectation",
                 "composedTextSha256": "6e779cb82eaa449dbae78345759de6c54927fd44b0f667f1d0cbf34df8953cfe"
@@ -100496,7 +100496,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:3:34:result",
                 "channel": "result",
                 "composedTextSha256": "0fbb3851c044849cbae247f13f6261412747d995b8be91b2dd617261d1bef882"
@@ -100690,7 +100690,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:3:35:expectation",
                 "channel": "expectation",
                 "composedTextSha256": "73736e0c695a2f96c13c1e712d86c3d961daddd33f3aec4b2a13d04cf86b03c4"
@@ -100726,7 +100726,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:3:35:result",
                 "channel": "result",
                 "composedTextSha256": "5eceefb0bec438243a77f718d3a347e37607ff3e783d486900c379c5a029313c"
@@ -100920,7 +100920,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:3:36:expectation",
                 "channel": "expectation",
                 "composedTextSha256": "6cc6d15ad1f0af5b0713259745e3b1346814ab9e93016bdbd16647c3216c50a4"
@@ -100956,7 +100956,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:3:36:result",
                 "channel": "result",
                 "composedTextSha256": "49e901a7db88f17dfb60cd9b891475c9c4215c9ca0d3ee4416979d54dfaadf24"
@@ -101150,7 +101150,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:4:56:expectation",
                 "channel": "expectation",
                 "composedTextSha256": "0b7c2c53bf576b7cae9752186c5dc2736d52b19c80be7bc0a08befc34e99474b"
@@ -101186,7 +101186,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:4:56:result",
                 "channel": "result",
                 "composedTextSha256": "ac5d26a7e4bcfc6cf73b9934fe22c2794600450a089261992728e322c35bb9f1"
@@ -101380,7 +101380,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:4:57:expectation",
                 "channel": "expectation",
                 "composedTextSha256": "91bf3fd1846c4460587941206207964b105310edb2e424028d7b5cb0cb130db5"
@@ -101416,7 +101416,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:4:57:result",
                 "channel": "result",
                 "composedTextSha256": "d34daced47e28a8e7b5dc40c8b7139f0b6e31c7de222a32547f7f536dabedb59"
@@ -101610,7 +101610,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:4:58:expectation",
                 "channel": "expectation",
                 "composedTextSha256": "a5b424805c5dd688b3450c69723b63cc6982de82af7494014ac1da86e8bd129e"
@@ -101646,7 +101646,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:4:58:result",
                 "channel": "result",
                 "composedTextSha256": "fc690e994d8a8670e149273ff5c7ca1e86061387a54a60bb9261f42f0e287f6c"
@@ -101840,7 +101840,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:4:65:expectation",
                 "channel": "expectation",
                 "composedTextSha256": "35912d7e6419bdc11de8248e2dcc5cfb59fbb2c7000d92e45ec5842a221f59d8"
@@ -101876,7 +101876,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:4:65:result",
                 "channel": "result",
                 "composedTextSha256": "1a68d24fac8d67bc8fbccf611bcf515d98f1de4559c63c6e42acc443a842cb3c"
@@ -102070,7 +102070,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:6:94:expectation",
                 "channel": "expectation",
                 "composedTextSha256": "6e779cb82eaa449dbae78345759de6c54927fd44b0f667f1d0cbf34df8953cfe"
@@ -102106,7 +102106,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:6:94:result",
                 "channel": "result",
                 "composedTextSha256": "84dd822fcd30dd7a8cacc630644f8ed840ea0688ab82b0c5100ff75e72acf939"
@@ -102300,7 +102300,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:6:95:expectation",
                 "channel": "expectation",
                 "composedTextSha256": "01f2e9ec19bb898b32c5dd3eb2f1b934873b8fbfeffac7f9317e088b3ae4dbfa"
@@ -102336,7 +102336,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:6:95:result",
                 "channel": "result",
                 "composedTextSha256": "cdc8cfbde7e98b311758eeee737fc5d392789ebe50ab5a73ba6b2d963408787e"
@@ -102530,7 +102530,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:2:30:expectation",
                 "channel": "expectation",
                 "composedTextSha256": "602af53125ebd0e189f1e9bb40dec332e7bd1db27f957d375e4595476425d512"
@@ -102566,7 +102566,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:2:30:result",
                 "channel": "result",
                 "composedTextSha256": "ad0e63921ed2a6a2cd5eb03f7be456a376902c513318ed885c675ddd568e06c0"
@@ -102760,7 +102760,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:3:39:expectation",
                 "channel": "expectation",
                 "composedTextSha256": "de04588a3a52bc05719ff33e09b6040dcff4daff6b743fee266c1e4fdc17a739"
@@ -102796,7 +102796,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:3:39:result",
                 "channel": "result",
                 "composedTextSha256": "c03bcaeaded9874904bfcdb36116326c997060f8c7a5cdc970aebe7f545731fe"
@@ -102861,7 +102861,7 @@
           "editorialReview": {
             "schema": "sic.explanation-editorial-review.v1",
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:3:39:reason",
             "channel": "reason",
             "composedTextSha256": "e35f859a4f68f335912e4da0ac1f6e9238f517f0994025b4145e837bc4117162"
@@ -102998,7 +102998,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:6:100:expectation",
                 "channel": "expectation",
                 "composedTextSha256": "1df6aae5cd28dd30f1d679e5462b31837d8255faa1199300c1f149ae691ceef5"
@@ -103034,7 +103034,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:6:100:result",
                 "channel": "result",
                 "composedTextSha256": "9122e898bcaad18ba94bd36412e4fe9dad5f1e5e2273e0c633e2322e19bc9cd6"
@@ -103099,7 +103099,7 @@
           "editorialReview": {
             "schema": "sic.explanation-editorial-review.v1",
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:6:100:reason",
             "channel": "reason",
             "composedTextSha256": "1f446f39a410b6d0d5594185cef12a2e0b46e251538b87c52ca5c0ebcddb8025"
@@ -103228,7 +103228,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:2:31:expectation",
                 "channel": "expectation",
                 "composedTextSha256": "bfb5164d985d0505c3fdddb0f6223563947906f0bba50442265ff4d3d002a191"
@@ -103264,7 +103264,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:2:31:result",
                 "channel": "result",
                 "composedTextSha256": "b121591eac2cd98ac9aad67b0aeb313f3c8727b74011eec162c4a7dfd83cb4e6"
@@ -103446,7 +103446,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:2:32:expectation",
                 "channel": "expectation",
                 "composedTextSha256": "14d971a6cf6b6235c58345a43d8fd1d0839f5f2c488deb0d2fabe25775478bdf"
@@ -103482,7 +103482,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:2:32:result",
                 "channel": "result",
                 "composedTextSha256": "ec1fe836d3e65f53b25eac71f104e549a241daa714bfdbfb136031ae2ed80e2b"
@@ -103664,7 +103664,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:2:33:expectation",
                 "channel": "expectation",
                 "composedTextSha256": "5cb3cd945d24226318fa1e5fe398c695ab2b1c09919c256135f0822bc502453f"
@@ -103700,7 +103700,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:2:33:result",
                 "channel": "result",
                 "composedTextSha256": "a7597886eb9f622f3f2ab0ada9f46e35f15549ad68c60cb8e04613110f3827f5"
@@ -103882,7 +103882,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:3:48:expectation",
                 "channel": "expectation",
                 "composedTextSha256": "a722be906e9b0ec206cb84f30120230c63cb36347f65e2adca23f4051f6016bf"
@@ -103918,7 +103918,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:3:48:result",
                 "channel": "result",
                 "composedTextSha256": "6c3adacdf5b95be3f3f88c8d4abddf7edaaa3a20e0ba008685d7d108dd929fe4"
@@ -104100,7 +104100,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:3:49:expectation",
                 "channel": "expectation",
                 "composedTextSha256": "c3d80914a563db6e6e82e20d022e5f060b184afe38379730d3f4cd8e84417783"
@@ -104136,7 +104136,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:3:49:result",
                 "channel": "result",
                 "composedTextSha256": "1d8780538488e747aad699bec15d141ea89b6d8d64d3a18f4a58818f5f74578c"
@@ -104318,7 +104318,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:3:50:expectation",
                 "channel": "expectation",
                 "composedTextSha256": "7cc9eb6c093a597be344436f6c2309f8574a4c9df7ea4eff349a8d254f5d3414"
@@ -104354,7 +104354,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:3:50:result",
                 "channel": "result",
                 "composedTextSha256": "28997ae88767fd7755eaa8418f36c8da32334968245aa7fa8c045efbc6efe371"
@@ -104536,7 +104536,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:3:51:expectation",
                 "channel": "expectation",
                 "composedTextSha256": "d99fea51bb3d1fe459e50ae9c0f38fe1b0170b1f64e50a17b17a4935ed39d53b"
@@ -104572,7 +104572,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:3:51:result",
                 "channel": "result",
                 "composedTextSha256": "71d86932dbc26c4b61e7730a2821172db69731e6043122a48fcea18a40e97332"
@@ -104754,7 +104754,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:3:52:expectation",
                 "channel": "expectation",
                 "composedTextSha256": "e38988f444bf1c75c133dd8060cfbc6d10ba5452ba8a4f8845110e0b80ddd28b"
@@ -104790,7 +104790,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:3:52:result",
                 "channel": "result",
                 "composedTextSha256": "0e532731afa7c88f9392f4d9c6c8d73b0610f27517ed1cdb77372840fb217723"
@@ -104972,7 +104972,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:3:53:expectation",
                 "channel": "expectation",
                 "composedTextSha256": "d3891bf85f33e4b933b557bbf38bc5f368d6a6b8cd14548a05c8d46a1204bf03"
@@ -105008,7 +105008,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:3:53:result",
                 "channel": "result",
                 "composedTextSha256": "5ec5d50a460b6174553acb52b70be2fa58a4d7c6d235ea7c404d6d06d640fef6"
@@ -105190,7 +105190,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:3:54:expectation",
                 "channel": "expectation",
                 "composedTextSha256": "000d685305a88377fe0fcc6433032947e24a711221a7249a8efe9b10bdef4eb3"
@@ -105226,7 +105226,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:3:54:result",
                 "channel": "result",
                 "composedTextSha256": "81d29ac60345c4f42a026d84ff72f6b4a985db0a106a70fd6d49494dbf2cc847"
@@ -105408,7 +105408,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:4:55:expectation",
                 "channel": "expectation",
                 "composedTextSha256": "17bbaf5266e7f34b6f39658bfb71db4952dfc015153da01869f601eab40ccade"
@@ -105444,7 +105444,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:4:55:result",
                 "channel": "result",
                 "composedTextSha256": "86794c6fde9dcd9feefa0c1017d019b66b5855565d11656edcb7cea2e9d118ba"
@@ -105626,7 +105626,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:4:59:expectation",
                 "channel": "expectation",
                 "composedTextSha256": "5b6324522d38d837e554d9b07fb1cf7d61c16a30224d4af7ea771e3ae6819f96"
@@ -105662,7 +105662,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:4:59:result",
                 "channel": "result",
                 "composedTextSha256": "bee4a1f22be98e42cc8885cfad18c6f5456b5d059e9944693879e1302e093cb6"
@@ -105844,7 +105844,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:4:60:expectation",
                 "channel": "expectation",
                 "composedTextSha256": "cf1cec9e53a5df49ffeae2d7cb494033a52651b5cab9dc1052d403e6841e3965"
@@ -105880,7 +105880,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:4:60:result",
                 "channel": "result",
                 "composedTextSha256": "5c926ce87731c9459cb48073d76e26509c793153d1eb6c8fdaba7a7dba42a054"
@@ -106062,7 +106062,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:4:61:expectation",
                 "channel": "expectation",
                 "composedTextSha256": "04758b564c7199cbade3d6e93c07074ff3a5e48849ae70a5954eace6cfe4256a"
@@ -106098,7 +106098,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:4:61:result",
                 "channel": "result",
                 "composedTextSha256": "e2547b33adc2fae1431e1df3ec84dcd4b17d8949fe3c24806c0bf7964c22dd1f"
@@ -106280,7 +106280,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:4:62:expectation",
                 "channel": "expectation",
                 "composedTextSha256": "77fa4836bbffd85a59a7a0de6fe1ce8cad012a8bb98a55b450b587026576f169"
@@ -106316,7 +106316,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:4:62:result",
                 "channel": "result",
                 "composedTextSha256": "236a1fb01e85615a13e7a30fd730ce9aef779621e92e2a36a52e0c67bf00271d"
@@ -106498,7 +106498,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:4:63:expectation",
                 "channel": "expectation",
                 "composedTextSha256": "4eb4edbb09ac0c86afb6a1c4b291fb87776f63c69356c2dbf123dca6b8132b8c"
@@ -106534,7 +106534,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:4:63:result",
                 "channel": "result",
                 "composedTextSha256": "50ea3e1765bfeff63ab5e836975e257922d95ae2d874ba5c4928544b43205f4a"
@@ -106716,7 +106716,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:4:74:expectation",
                 "channel": "expectation",
                 "composedTextSha256": "f2ac643685912bf6f3bdeda6af39cd532a59aacc266a22352eb750322a4948df"
@@ -106752,7 +106752,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:4:74:result",
                 "channel": "result",
                 "composedTextSha256": "4617929d429cea028848d0f6d8ba69a0cb6c9c22f61ba22ec31e8ea014b98410"
@@ -106934,7 +106934,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:4:75:expectation",
                 "channel": "expectation",
                 "composedTextSha256": "a9cfd0143fc9e39a64814bbe11fb02cfc405dcd7a068858f0af26548bf249a91"
@@ -106970,7 +106970,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:4:75:result",
                 "channel": "result",
                 "composedTextSha256": "4700a7a768d2e1365203b8ef232d2e3295fe6c9f05be230abd12b605f5951f63"
@@ -107152,7 +107152,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:4:76:expectation",
                 "channel": "expectation",
                 "composedTextSha256": "f155d9da1d533edeef8ef2d3a8dba14fff37d21cfc85772c8dacee99a8f15ec7"
@@ -107188,7 +107188,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:4:76:result",
                 "channel": "result",
                 "composedTextSha256": "3551e36213967cdbe0c3c5e88835bed0742a5ebe80d6d19b99cc43a1acf7136b"
@@ -107386,7 +107386,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:3:37:expectation",
                 "channel": "expectation",
                 "composedTextSha256": "48c5ff1e9145897bc0f52bfaaec0b45260026a1e9995c21f602669ece686a0ff"
@@ -107422,7 +107422,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:3:37:result",
                 "channel": "result",
                 "composedTextSha256": "8693519cbcb384cd048ef2d29a9db7283c88016ba14ddf2bbfd4614224a0d3f3"
@@ -107487,7 +107487,7 @@
           "editorialReview": {
             "schema": "sic.explanation-editorial-review.v1",
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:3:37:reason",
             "channel": "reason",
             "composedTextSha256": "17000c8f3bb6170bc6c0ad6f57f517a302e0c29faf9cb44376eca9088ae86941"
@@ -107624,7 +107624,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:3:38:expectation",
                 "channel": "expectation",
                 "composedTextSha256": "166facdb43bc05a1e79d709b42f3539c167dda7d4ed000853b3cf92efd67cd06"
@@ -107660,7 +107660,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:3:38:result",
                 "channel": "result",
                 "composedTextSha256": "026efb056ff8119cb4a697b6f7fdd463632c0d708f8a558ff6a578f164cdc808"
@@ -107725,7 +107725,7 @@
           "editorialReview": {
             "schema": "sic.explanation-editorial-review.v1",
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:3:38:reason",
             "channel": "reason",
             "composedTextSha256": "5175c1c6d80641e3c562a33e570e9a5df10f57a7cad763cdab22d39fb2a4d1e2"
@@ -107862,7 +107862,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:6:96:expectation",
                 "channel": "expectation",
                 "composedTextSha256": "cc1e1ce6242270c1b51e833fe664a3920426b996293d5ceb5e228d040be6e380"
@@ -107898,7 +107898,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:6:96:result",
                 "channel": "result",
                 "composedTextSha256": "c1b7b219c780e99ea7a64e798f8fe4d6ce7ae1417b61a96853029c0a5fe22fde"
@@ -107963,7 +107963,7 @@
           "editorialReview": {
             "schema": "sic.explanation-editorial-review.v1",
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:6:96:reason",
             "channel": "reason",
             "composedTextSha256": "adb2dda3e4f684c94ec75d1a15167b070fbdb3e2e54ded6103de5d38df1d1fee"
@@ -108100,7 +108100,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:6:97:expectation",
                 "channel": "expectation",
                 "composedTextSha256": "da023e34c6cc9b38c24259806c463dc4b7fdab3d5e9b999681934206bbb19836"
@@ -108136,7 +108136,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:6:97:result",
                 "channel": "result",
                 "composedTextSha256": "61b0947918cf95d8c80b857a5019ccf0bd6069ecc490ba3144b1a2aa19d8b104"
@@ -108201,7 +108201,7 @@
           "editorialReview": {
             "schema": "sic.explanation-editorial-review.v1",
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:6:97:reason",
             "channel": "reason",
             "composedTextSha256": "acb3d2f214c7fa70e2031e00c4b2ea783d19460dbcb511915cf761be0748380c"
@@ -108338,7 +108338,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:6:98:expectation",
                 "channel": "expectation",
                 "composedTextSha256": "cc34c09ad5c8842b924d219534fb07fc4a6eb8d1b021a173ac156e2aae16acec"
@@ -108374,7 +108374,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:6:98:result",
                 "channel": "result",
                 "composedTextSha256": "38659df6d22a8c029b9ff5874d2d583f3e1959b015a172eb35dcaf8cb17e80de"
@@ -108439,7 +108439,7 @@
           "editorialReview": {
             "schema": "sic.explanation-editorial-review.v1",
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:6:98:reason",
             "channel": "reason",
             "composedTextSha256": "2d6a73effe1b51399b715c4156abc6c4b71f1337526f5586a6e88c5d793a736e"
@@ -108576,7 +108576,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:6:99:expectation",
                 "channel": "expectation",
                 "composedTextSha256": "7f6bb0655b99c926721108344084e4391aa88a9ce0e2e2725c0d0716bdec862c"
@@ -108612,7 +108612,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:6:99:result",
                 "channel": "result",
                 "composedTextSha256": "b9a4c4ae5d291893cad391ba0788d642e2d7c7da0a778b70c654ca4a5185dc4b"
@@ -108677,7 +108677,7 @@
           "editorialReview": {
             "schema": "sic.explanation-editorial-review.v1",
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:6:99:reason",
             "channel": "reason",
             "composedTextSha256": "e4d63ad8693a5d9e886e94ec768e5d2ccefe638732c4fec722a260df38bd44ce"
@@ -108810,7 +108810,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:3:40:expectation",
                 "channel": "expectation",
                 "composedTextSha256": "854816908d8f25e59d1ba84685f6cde8d591c0edcc5975fbabb1b7b6bbd900e7"
@@ -108846,7 +108846,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:3:40:result",
                 "channel": "result",
                 "composedTextSha256": "56039f0e897c22bb866572f74f413d0cc0003c381e47560de3158d93342fe001"
@@ -109036,7 +109036,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:3:41:expectation",
                 "channel": "expectation",
                 "composedTextSha256": "98c7d19670130c4100f5438979451788aa1c99bead1fce9cbec9423dcd5129a8"
@@ -109072,7 +109072,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:3:41:result",
                 "channel": "result",
                 "composedTextSha256": "c50a8cfcb7285e86e71d332975e8f5b460aaffc180d1b0951d96d5925f45dee6"
@@ -109262,7 +109262,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:3:42:expectation",
                 "channel": "expectation",
                 "composedTextSha256": "82a0b1e0749481e8471802037c8e7a9546ad7606597e33083f1cef7f84b1d57b"
@@ -109298,7 +109298,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:3:42:result",
                 "channel": "result",
                 "composedTextSha256": "dd0f09f66ae72398b7a181b0cc8f81a4f8c989f7261a6bd3cba232d3969928bc"
@@ -109488,7 +109488,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:3:43:expectation",
                 "channel": "expectation",
                 "composedTextSha256": "1e5248bd87197ccad0bb5fd45377b25ec163d0c8fefc8a1f581edb7a1f0bce36"
@@ -109524,7 +109524,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:3:43:result",
                 "channel": "result",
                 "composedTextSha256": "65b2b9e34e2f24a3dc6e3f8fdf0157b1128fb7424a625c6edebe9feb411ae278"
@@ -109714,7 +109714,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:3:44:expectation",
                 "channel": "expectation",
                 "composedTextSha256": "53f178432fd7ce3c39c862a1a9303a15ccaf854ceeadccdc2f77223a39f3617f"
@@ -109750,7 +109750,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:3:44:result",
                 "channel": "result",
                 "composedTextSha256": "b6eabf0d3812283b33d57b7c3d969d7de3bd0dae1fa4ca379e785631f4174bdb"
@@ -109940,7 +109940,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:3:45:expectation",
                 "channel": "expectation",
                 "composedTextSha256": "fbbdad2dafff419895e3a05bd454f9f84c30e24e4d4e79b150d79e12703705d9"
@@ -109976,7 +109976,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:3:45:result",
                 "channel": "result",
                 "composedTextSha256": "cefcc650e1357c50ffd70ae7427fa84624c79dc1bce9828b7b532bbf11cb8ffb"
@@ -110166,7 +110166,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:3:46:expectation",
                 "channel": "expectation",
                 "composedTextSha256": "bc6995f1eceed996d32b24dc64763a3c9a8a8d0a7b81d5f2ed106e0004fba64a"
@@ -110202,7 +110202,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:3:46:result",
                 "channel": "result",
                 "composedTextSha256": "eb6d441c6f1b7ddc2862a6951c5fae525640846b01779f3907a751131709db40"
@@ -110396,7 +110396,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:3:47:expectation",
                 "channel": "expectation",
                 "composedTextSha256": "dbf37251abfe615a199524ee9c0ef20ee7f3fbe1096d855c73110b0db856686e"
@@ -110432,7 +110432,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:3:47:result",
                 "channel": "result",
                 "composedTextSha256": "23fd75ecc166e07da2202fd95f97981f61a89999f0cff2e69daefe6d01f4eccd"
@@ -110626,7 +110626,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:5:77:expectation",
                 "channel": "expectation",
                 "composedTextSha256": "4eabc3fd6e79d945c5164428ad261a49d227cfdf9f6599ef386517c3f41b10a7"
@@ -110662,7 +110662,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:5:77:result",
                 "channel": "result",
                 "composedTextSha256": "a2efe37ce2d240a03b02a7ecb4e9ead25a376e3b05f8a873b72f9f621fa2667e"
@@ -110856,7 +110856,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:5:78:expectation",
                 "channel": "expectation",
                 "composedTextSha256": "73736e0c695a2f96c13c1e712d86c3d961daddd33f3aec4b2a13d04cf86b03c4"
@@ -110892,7 +110892,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:5:78:result",
                 "channel": "result",
                 "composedTextSha256": "40e1c1b336bd6a908828216cbe8ae7d2aa74daf0227a2f77df78d42b4dc11126"
@@ -110957,7 +110957,7 @@
           "editorialReview": {
             "schema": "sic.explanation-editorial-review.v1",
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:5:78:reason",
             "channel": "reason",
             "composedTextSha256": "9f7f0a90dde1b00069b608a194cc57a1a82725d7d965766cc34983b5005fc2a2"
@@ -111094,7 +111094,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:5:79:expectation",
                 "channel": "expectation",
                 "composedTextSha256": "731eeddba8638f7c88e8a897b29ab4bca7dbe19dc49bf63edca9e20d8c8eef41"
@@ -111130,7 +111130,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:5:79:result",
                 "channel": "result",
                 "composedTextSha256": "d9f140e187baa8028ba9de6db1f8687fa1801a5ae22f123c434203aa2356ccc9"
@@ -111195,7 +111195,7 @@
           "editorialReview": {
             "schema": "sic.explanation-editorial-review.v1",
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:5:79:reason",
             "channel": "reason",
             "composedTextSha256": "e650e736bfe8e5a245f1c2fddc3083cc87ea75963ce9e4c657aa3bd97df5adc8"
@@ -111332,7 +111332,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:5:80:expectation",
                 "channel": "expectation",
                 "composedTextSha256": "6953ca89bb7df1573d9babc559bd57f82004f6d4e7ee426033bcd55d1cee7305"
@@ -111368,7 +111368,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:5:80:result",
                 "channel": "result",
                 "composedTextSha256": "5d9a8b19460d0d4142166fcc1fde78f0e8436ada46519f4a1f6086400723a474"
@@ -111433,7 +111433,7 @@
           "editorialReview": {
             "schema": "sic.explanation-editorial-review.v1",
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:5:80:reason",
             "channel": "reason",
             "composedTextSha256": "6eec04d8d6079118a4d98b1e7a216e403e7e8b0659b04ff3c895c96bc3396f18"
@@ -111574,7 +111574,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:5:81:expectation",
                 "channel": "expectation",
                 "composedTextSha256": "98d1297cf3d885fabc4ed21fa2a555eba881ff77e2b1728a2e2482e9c8cc25e2"
@@ -111606,7 +111606,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:5:81:result",
                 "channel": "result",
                 "composedTextSha256": "936da688a4a46282d28cd1d9a9f644cb06aff7a5dd83afdc580d86fc1501d713"
@@ -111792,7 +111792,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:5:82:expectation",
                 "channel": "expectation",
                 "composedTextSha256": "2b62cf8f2a6950a899fbbdaed7e5e12d81bdf6f6be043f2c808ce439dda17fed"
@@ -111824,7 +111824,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:5:82:result",
                 "channel": "result",
                 "composedTextSha256": "3d32fa25b7310244f76bfc2fedd1ca777840220af261e4d55cd046b6c22b995d"
@@ -112010,7 +112010,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:5:83:expectation",
                 "channel": "expectation",
                 "composedTextSha256": "d30a9afb213cf5ade5a28cec0bddfe91f7bc7cc060b72b048f3c35890450251f"
@@ -112042,7 +112042,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:5:83:result",
                 "channel": "result",
                 "composedTextSha256": "9c900ba2ba57950ffef2de407ef239550f14580cd4ee8d866932c40b2d60a54a"
@@ -112232,7 +112232,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:5:84:expectation",
                 "channel": "expectation",
                 "composedTextSha256": "e4052bbc6d483126643b45510708289c697d15ade21e0d3bb57ba047b66075d3"
@@ -112268,7 +112268,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:5:84:result",
                 "channel": "result",
                 "composedTextSha256": "e30a8ab560e4ca2dd7804959e23ae71fd7ae6bdba8000beccf2aed3b23e8e397"
@@ -112333,7 +112333,7 @@
           "editorialReview": {
             "schema": "sic.explanation-editorial-review.v1",
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:5:84:reason",
             "channel": "reason",
             "composedTextSha256": "feb65994fae0149db0da87d9c806f321f001e5ee9044021303acb8b29266f26d"
@@ -112346,8 +112346,8 @@
         {
           "id": "esct-g-action-85",
           "catalogue": "docs/diagnostics/sic-choice-rationale-109/review-esct.json",
-          "reviewed": true,
-          "reasonReviewed": true,
+          "reviewed": false,
+          "reasonReviewed": false,
           "match": {
             "all": [
               {
@@ -112440,6 +112440,10 @@
             {
               "path": "tests/sic-observed-route-transfer.test.ts",
               "name": "a contradictory route return suspends early ownership while retaining the older roles"
+            },
+            {
+              "path": "tests/sic-esct-g-escort-admission.test.mjs",
+              "name": "each reviewed G escort identifies its actual mark and a changed or missing mark does not inherit admission"
             }
           ],
           "reviewDocument": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-review.md",
@@ -112474,7 +112478,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:5:85:expectation",
                 "channel": "expectation",
                 "composedTextSha256": "73866a57c636cb00d76b003afa3ee1e5240ee1acb98aafb18a358edbd4231b8b"
@@ -112510,7 +112514,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:5:85:result",
                 "channel": "result",
                 "composedTextSha256": "ad1be6ae0f06d989b8e6d48019ea7651d6a36322459cce2a4a4240ea8453f4da"
@@ -112571,14 +112575,6 @@
               "sha256": "ad81d5a0f36a62f688e341f1537a52f1e4ac9d9076204aeffbcda12f24bae3d9"
             },
             "frozenReview": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-source-proof.json.gz"
-          },
-          "editorialReview": {
-            "schema": "sic.explanation-editorial-review.v1",
-            "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
-            "exampleId": "ESCT:5:85:reason",
-            "channel": "reason",
-            "composedTextSha256": "31e178164d9e63017bf718ef31ee46987824d5522ff6e79146bdf1b12046af2d"
           }
         }
       ]
@@ -112716,7 +112712,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:5:86:expectation",
                 "channel": "expectation",
                 "composedTextSha256": "06b4b438112400b271b5973f8e6bba3d0394eea25f9bed1cef8354c8bdff548d"
@@ -112752,7 +112748,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:5:86:result",
                 "channel": "result",
                 "composedTextSha256": "b29f4b0a077f90472b5f1de685e12aa0ab2afb4047be92efdb12dc025b6ddd4b"
@@ -112817,7 +112813,7 @@
           "editorialReview": {
             "schema": "sic.explanation-editorial-review.v1",
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:5:86:reason",
             "channel": "reason",
             "composedTextSha256": "6ab7e8279fd9813e299f077eef85f518d1280339a08a2f81fd0e7b615784687d"
@@ -112962,7 +112958,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:5:87:expectation",
                 "channel": "expectation",
                 "composedTextSha256": "e288b618fc93900dc0bc77f2de4e9921ffbc2a27675bfda0cbf902a2209c5448"
@@ -112998,7 +112994,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:5:87:result",
                 "channel": "result",
                 "composedTextSha256": "c42c3c62d5b7a61bafedfd49ed2f834c397807ae2303882da999ed69b271e42f"
@@ -113063,7 +113059,7 @@
           "editorialReview": {
             "schema": "sic.explanation-editorial-review.v1",
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:5:87:reason",
             "channel": "reason",
             "composedTextSha256": "d8bb1ff54e7757e1d7fc97817d1798918733e760a70a7b63eb7b8b9e598bbb0c"
@@ -113204,7 +113200,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:5:88:expectation",
                 "channel": "expectation",
                 "composedTextSha256": "eb778b58aca1be6fb6d0d40da938bb7a4d02bbc3dee23e0e85804b06cde5040f"
@@ -113240,7 +113236,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:5:88:result",
                 "channel": "result",
                 "composedTextSha256": "f9f6752ed9220bc622afdfe605165ce29b09b94c74a445bba0e961f35771a692"
@@ -113305,7 +113301,7 @@
           "editorialReview": {
             "schema": "sic.explanation-editorial-review.v1",
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:5:88:reason",
             "channel": "reason",
             "composedTextSha256": "30125315e3a91ddafbf0722d0025572c93cd79dd92cb4e427acfd59665083ad3"
@@ -113446,7 +113442,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:5:89:expectation",
                 "channel": "expectation",
                 "composedTextSha256": "bce7365ac20df96da629c31049cd7f91b977c8525078493c34b63086ec61ca65"
@@ -113482,7 +113478,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:5:89:result",
                 "channel": "result",
                 "composedTextSha256": "9f5803c00d840bd8f221100aeb6fc56110990a8ed33d780e33cf8701a5fbd8ce"
@@ -113547,7 +113543,7 @@
           "editorialReview": {
             "schema": "sic.explanation-editorial-review.v1",
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:5:89:reason",
             "channel": "reason",
             "composedTextSha256": "59bc5a91ee6171403af3c6c3ba382b1723f2a544a195e67d6bf60cb0d3637f18"
@@ -113688,7 +113684,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:5:90:expectation",
                 "channel": "expectation",
                 "composedTextSha256": "9fed35ec0cc0bc1c370ca052e4cca9ef64b5d9a16b9a762daa9b0e22e1a2354f"
@@ -113724,7 +113720,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:5:90:result",
                 "channel": "result",
                 "composedTextSha256": "6f2e952863872a609d367cd5a1a1b6385be5ebaffaa063d29060841137444f38"
@@ -113789,7 +113785,7 @@
           "editorialReview": {
             "schema": "sic.explanation-editorial-review.v1",
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:5:90:reason",
             "channel": "reason",
             "composedTextSha256": "c625c7faa969e20267e0d3b692b6693d3a0e55821b2dece1c38d611006a539fc"
@@ -113930,7 +113926,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:5:91:expectation",
                 "channel": "expectation",
                 "composedTextSha256": "919c86320f3f28c4b866377facd273f905583d868769d5d1eb5a3dbe7ba1e32e"
@@ -113966,7 +113962,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:5:91:result",
                 "channel": "result",
                 "composedTextSha256": "710f2664e2fe60991e9de274687f74696786a24a4b95e043a871a65391b2930b"
@@ -114031,7 +114027,7 @@
           "editorialReview": {
             "schema": "sic.explanation-editorial-review.v1",
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:5:91:reason",
             "channel": "reason",
             "composedTextSha256": "9626177e4d3bfc9f551e27a7b69a65f5914ca654b672773d8221ec2e7afc1c9a"
@@ -114172,7 +114168,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:5:92:expectation",
                 "channel": "expectation",
                 "composedTextSha256": "34339b8d4e72d06d9cc301117a1ae4dc9e096f31b6a27c55c82df59f06731be7"
@@ -114208,7 +114204,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:5:92:result",
                 "channel": "result",
                 "composedTextSha256": "9c4bbcde58f198b38b466ef8cca4ee1fdfc0b538f53c45dec200b8b197d7e2ed"
@@ -114273,7 +114269,7 @@
           "editorialReview": {
             "schema": "sic.explanation-editorial-review.v1",
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:5:92:reason",
             "channel": "reason",
             "composedTextSha256": "2c33b5f54502e9a92a3f940196cbb42d44ebb1e34e5108b92b4bd2ba4ea40750"
@@ -114414,7 +114410,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:5:93:expectation",
                 "channel": "expectation",
                 "composedTextSha256": "b5ad27ccc1491c60d7d43819bcfc345ee0c4a8dc922eb71c83990959057f2c38"
@@ -114450,7 +114446,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:5:93:result",
                 "channel": "result",
                 "composedTextSha256": "fee92a6ccf3c7f9c948f7e70a9c0a4a4417b74ef25bfdd39aae03daa21e5d0e1"
@@ -114515,7 +114511,7 @@
           "editorialReview": {
             "schema": "sic.explanation-editorial-review.v1",
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:5:93:reason",
             "channel": "reason",
             "composedTextSha256": "c02b9ef4e121cd42edd74c0ff8c441875bd07772c1d8fa9657d6614d29620e86"
@@ -114652,7 +114648,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:6:101:expectation",
                 "channel": "expectation",
                 "composedTextSha256": "71ce97c8f682eb2f3937907afb1f975e39ee15e4d39a0184e6c1c3d4e5101463"
@@ -114688,7 +114684,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:6:101:result",
                 "channel": "result",
                 "composedTextSha256": "9520d008715d35153ec5849cbd6a136c5198f27027f8300f17fcb0ea777b06d3"
@@ -114753,7 +114749,7 @@
           "editorialReview": {
             "schema": "sic.explanation-editorial-review.v1",
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:6:101:reason",
             "channel": "reason",
             "composedTextSha256": "c390b8fa03ca502fdcc80416ae03b134ecbc5b7406b93acde47e6c98e86e964f"
@@ -114890,7 +114886,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:6:102:expectation",
                 "channel": "expectation",
                 "composedTextSha256": "6a2e279a1253ad13c8fe44ff00535a61ab05f55ef17a388a495378027522ac03"
@@ -114926,7 +114922,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:6:102:result",
                 "channel": "result",
                 "composedTextSha256": "416d274e4d3389a6f93e911940e7aebf64cbb095e0f9f942d925e188b766d2ab"
@@ -114991,7 +114987,7 @@
           "editorialReview": {
             "schema": "sic.explanation-editorial-review.v1",
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:6:102:reason",
             "channel": "reason",
             "composedTextSha256": "c720ef931bc181b888c67f48273ef265b908388fa88d7541dc181ebf6c03f9fb"
@@ -115128,7 +115124,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:6:103:expectation",
                 "channel": "expectation",
                 "composedTextSha256": "2dc0845d3184aad97a8b047408afbc12ec359532040aaf29bdbb353e6c81c9d6"
@@ -115164,7 +115160,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:6:103:result",
                 "channel": "result",
                 "composedTextSha256": "3dce7950c3d9a274375c1086c4853d9d7c8e3da6f90c39bc2f12f5fb49766c38"
@@ -115229,7 +115225,7 @@
           "editorialReview": {
             "schema": "sic.explanation-editorial-review.v1",
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:6:103:reason",
             "channel": "reason",
             "composedTextSha256": "2ecb9d620acb3021187ff2878f26566414fbb23740b547500be74976b784aa65"
@@ -115366,7 +115362,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:6:104:expectation",
                 "channel": "expectation",
                 "composedTextSha256": "6da12e1b881868fa36c5eb84d7d6d5dc1c4bb374bb0bc8ffc8e4f82af9a5f6e8"
@@ -115402,7 +115398,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:6:104:result",
                 "channel": "result",
                 "composedTextSha256": "66bf5063311c784358f1bb7a184699c5b21adf42ce397a99aa60a84c1d8d6548"
@@ -115467,7 +115463,7 @@
           "editorialReview": {
             "schema": "sic.explanation-editorial-review.v1",
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:6:104:reason",
             "channel": "reason",
             "composedTextSha256": "3f75e51cb288784dc077fb632d23f71b5ebe775c982ad0a8b16065ae6882106a"
@@ -115604,7 +115600,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:6:105:expectation",
                 "channel": "expectation",
                 "composedTextSha256": "f3dbb8d0b18f2f684dedbb94938a47ee6796549598f7352d15b64356607bf84d"
@@ -115640,7 +115636,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:6:105:result",
                 "channel": "result",
                 "composedTextSha256": "3915c46345ee9aa98a916139ca3fe6dbb7a0075a1261ad5f81921095361ee08b"
@@ -115705,7 +115701,7 @@
           "editorialReview": {
             "schema": "sic.explanation-editorial-review.v1",
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:6:105:reason",
             "channel": "reason",
             "composedTextSha256": "f9e25153c7f5e59bdc04a556b652acb6aea26fa67888e454a9a1d72e931bad16"
@@ -115842,7 +115838,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:6:106:expectation",
                 "channel": "expectation",
                 "composedTextSha256": "d4f44819156f93da4611b934ba361bf1c4fecf98f2fe140747d72dc2a74eb677"
@@ -115878,7 +115874,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:6:106:result",
                 "channel": "result",
                 "composedTextSha256": "094a38fe32b0e7005f7138ea8c2b7cabdcf6cc2ede9a9c517d7f1195da00d707"
@@ -115943,7 +115939,7 @@
           "editorialReview": {
             "schema": "sic.explanation-editorial-review.v1",
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:6:106:reason",
             "channel": "reason",
             "composedTextSha256": "fa85d116fdddb55504056b1a52c7ca4825a3029117884c0a017b95d9a1dfcaa9"
@@ -116080,7 +116076,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:6:107:expectation",
                 "channel": "expectation",
                 "composedTextSha256": "2978b1148a3bd43687da581623e9c635721c232b0ac06de29cd2efb1b7d3b8fe"
@@ -116116,7 +116112,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:6:107:result",
                 "channel": "result",
                 "composedTextSha256": "a2458505b8ee666b2925561c01a76d4c4087865e785e0ac91747e284b10b8346"
@@ -116181,7 +116177,7 @@
           "editorialReview": {
             "schema": "sic.explanation-editorial-review.v1",
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:6:107:reason",
             "channel": "reason",
             "composedTextSha256": "8eecae4e828bb7fb3c497d433efe3a4d3a13ebc7f2e376c43030ef79fd446648"
@@ -116318,7 +116314,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:6:108:expectation",
                 "channel": "expectation",
                 "composedTextSha256": "c368d20f3c47bb0ed39b1c81ce6a3cf0fdf472606a7149d99b4311074afc9773"
@@ -116354,7 +116350,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:6:108:result",
                 "channel": "result",
                 "composedTextSha256": "d056d454b0bf47e99e8893988822e6470aff7eef978f14f23853232635a187e8"
@@ -116419,7 +116415,7 @@
           "editorialReview": {
             "schema": "sic.explanation-editorial-review.v1",
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:6:108:reason",
             "channel": "reason",
             "composedTextSha256": "31e3f9939d333816add42ad7497541d23ad464a98021229e0b77e64bf3227edf"
@@ -116556,7 +116552,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:6:109:expectation",
                 "channel": "expectation",
                 "composedTextSha256": "a3660ab87acdac4f692fec7434bd8afee4c8e5bd87e6da28b053d29e69b720f7"
@@ -116592,7 +116588,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:6:109:result",
                 "channel": "result",
                 "composedTextSha256": "dff4ae40ecbaf59040938ffa95926bee6be29c57f0381fcee3d53866237c51b3"
@@ -116657,7 +116653,7 @@
           "editorialReview": {
             "schema": "sic.explanation-editorial-review.v1",
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:6:109:reason",
             "channel": "reason",
             "composedTextSha256": "de5c9fd4c643960a67c0d92dccce64776cef57b4efb261c8b42c05901565faf4"
@@ -116794,7 +116790,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:6:110:expectation",
                 "channel": "expectation",
                 "composedTextSha256": "14bd00b56a2cad2772d72f72b10e55793809f66b2c08b14abda1bb1917a404e6"
@@ -116830,7 +116826,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:6:110:result",
                 "channel": "result",
                 "composedTextSha256": "cdc2cf23b640cf646a809e35f343355f8829c5b37a529ae2f0c65b26f35336b4"
@@ -116895,7 +116891,7 @@
           "editorialReview": {
             "schema": "sic.explanation-editorial-review.v1",
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:6:110:reason",
             "channel": "reason",
             "composedTextSha256": "7bc86f331c7c9d379961d07ac67419311156fe0cbc9d2b9ba7067a051a3c72e7"
@@ -117032,7 +117028,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:6:111:expectation",
                 "channel": "expectation",
                 "composedTextSha256": "5868bf367c0a1b6efe208d75e6812bb9e6dfa1ee1caf27474cb85be0a2cf5eb7"
@@ -117068,7 +117064,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:6:111:result",
                 "channel": "result",
                 "composedTextSha256": "e13fcf49b90727e04f89ddf3e04b85283e75f608b70b8d32f3bfc33ee889eee0"
@@ -117133,7 +117129,7 @@
           "editorialReview": {
             "schema": "sic.explanation-editorial-review.v1",
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:6:111:reason",
             "channel": "reason",
             "composedTextSha256": "f71623d259e5197019a3c441d5a19e6540df4ea3624b1844e54316c8caebcb1e"
@@ -117270,7 +117266,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:6:116:expectation",
                 "channel": "expectation",
                 "composedTextSha256": "11eff9f14c838e0c28ea176011189c483623e18033ebe155302eb61a414d2566"
@@ -117306,7 +117302,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:6:116:result",
                 "channel": "result",
                 "composedTextSha256": "70bac7ccff3e0320ee54a7b02808f1b8d05f2a7ec3ac0fed0cc8beb7110ad64d"
@@ -117371,7 +117367,7 @@
           "editorialReview": {
             "schema": "sic.explanation-editorial-review.v1",
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:6:116:reason",
             "channel": "reason",
             "composedTextSha256": "013de650c47671d94e1fe73861c95269aa0d71522e7f2f7c18f23ac10b375a36"
@@ -117508,7 +117504,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:6:117:expectation",
                 "channel": "expectation",
                 "composedTextSha256": "1b4446fd18d5c129f8dcd9f73ed56512468e66ae0a07dd13be73288d9100b17c"
@@ -117544,7 +117540,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:6:117:result",
                 "channel": "result",
                 "composedTextSha256": "5ee9a9352ca678586cc5cc67953b5531f0ceb225ee8618625d0708c49a50e041"
@@ -117609,7 +117605,7 @@
           "editorialReview": {
             "schema": "sic.explanation-editorial-review.v1",
             "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-            "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+            "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
             "exampleId": "ESCT:6:117:reason",
             "channel": "reason",
             "composedTextSha256": "7b986635a975799ed70426cfd912fdb88bf5e6b5cf9abd5c07b03145c676b0be"
@@ -117746,7 +117742,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:6:112:expectation",
                 "channel": "expectation",
                 "composedTextSha256": "5758671cfd3275809dd83bc9bdfba2f546ab5b1ca2430264bd2111ac3059dd75"
@@ -117782,7 +117778,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:6:112:result",
                 "channel": "result",
                 "composedTextSha256": "5510f48c48f7e6d6361e580bba183707eba54de069bb5a7cf93c4d622f2340d6"
@@ -117972,7 +117968,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:6:113:expectation",
                 "channel": "expectation",
                 "composedTextSha256": "77513bc45619f5817ce9e500c748a9b910d64245803597b7cf94698a679304f5"
@@ -118008,7 +118004,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:6:113:result",
                 "channel": "result",
                 "composedTextSha256": "cc1feffe399f266bb059ab8bcaa6a33c773068089db563eb5f43ceb3c07dc7a9"
@@ -118198,7 +118194,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:6:114:expectation",
                 "channel": "expectation",
                 "composedTextSha256": "66e53d4963dafdd5b04ffddc9cc55ad36243687a8fd52719ab483561ea099cfc"
@@ -118230,7 +118226,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:6:114:result",
                 "channel": "result",
                 "composedTextSha256": "f2be70bc1bdc62ccd90d03911b5a05d630c4b0e793a6532d3006b8534fa8db7c"
@@ -118420,7 +118416,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:6:115:expectation",
                 "channel": "expectation",
                 "composedTextSha256": "abd3f52f5d4edd1ca520d4e64d7bfbf35ee5b35d866bd49d15c65c081774cc1e"
@@ -118456,7 +118452,7 @@
               "editorialReview": {
                 "schema": "sic.explanation-editorial-review.v1",
                 "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
-                "sha256": "b0f65f7ec287b76e745adbdf2ea32abf4da5de47fed6ce63b4e65cbbdbdb6d1d",
+                "sha256": "3aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4",
                 "exampleId": "ESCT:6:115:result",
                 "channel": "result",
                 "composedTextSha256": "668fb72ab40bb1770bd80ae759809704b71717be235e336759157066f34543a6"
@@ -176798,6 +176794,98 @@
             {
               "path": "source.releaseOptions.length",
               "eq": 1
+            },
+            {
+              "path": "source.forecast.length",
+              "eq": 0
+            }
+          ]
+        },
+        "reasons": [
+          "variant_not_reviewed",
+          "human_clarity_comparison_not_reviewed"
+        ],
+        "remainingReview": null
+      }
+    ],
+    "route_intervention.release_test": [
+      {
+        "catalogue": "docs/diagnostics/sic-choice-rationale-109/review-esct.json",
+        "id": "esct-g-action-85",
+        "when": "Only this semantic source branch and an independently approved exact clause shape. No game, action number, absolute coordinate or color is a predicate.",
+        "match": {
+          "all": [
+            {
+              "path": "selected.kind",
+              "eq": "release"
+            },
+            {
+              "path": "selected.toggle",
+              "eq": true
+            },
+            {
+              "path": "selected.basis",
+              "exists": false
+            },
+            {
+              "path": "selected.rival",
+              "exists": false
+            },
+            {
+              "path": "selected.rival.cue",
+              "exists": false
+            },
+            {
+              "path": "before.cue",
+              "exists": true
+            },
+            {
+              "path": "source.retainedInterception",
+              "eq": false
+            },
+            {
+              "path": "source.retainedShield",
+              "eq": false
+            },
+            {
+              "path": "source.priorRouteVerified",
+              "eq": true
+            },
+            {
+              "path": "source.previousMatched",
+              "eq": true
+            },
+            {
+              "path": "source.prefixIndex",
+              "eq": 0
+            },
+            {
+              "path": "source.totalPrefixSteps",
+              "eq": 1
+            },
+            {
+              "path": "source.meetingTurn",
+              "exists": false
+            },
+            {
+              "path": "source.shelter",
+              "exists": true
+            },
+            {
+              "path": "source.shelter.phase",
+              "eq": "release"
+            },
+            {
+              "path": "source.candidateRivals.length",
+              "eq": 0
+            },
+            {
+              "path": "source.candidateMoves.length",
+              "eq": 3
+            },
+            {
+              "path": "source.releaseOptions.length",
+              "eq": 0
             },
             {
               "path": "source.forecast.length",

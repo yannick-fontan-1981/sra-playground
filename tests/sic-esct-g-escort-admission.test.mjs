@@ -33,7 +33,7 @@ test('each reviewed G escort identifies its actual mark and a changed or missing
     const registry = compileReviewRegistry(isolated, { actionExamples });
     const projection = projectNativeEditorialProof(proof, comparisons, registry.criteria);
     assert.deepEqual(projection.counts, {
-      reason: { composed_qualified: 40, prewritten: 78, absent: 0 },
+      reason: { composed_qualified: 39, prewritten: 79, absent: 0 },
       expectation: { composed_qualified: 101, prewritten: 17, absent: 0 },
       result: { composed_qualified: 89, prewritten: 29, absent: 0 },
     });
@@ -62,7 +62,17 @@ test('each reviewed G escort identifies its actual mark and a changed or missing
           'prewritten', `ESCT:${action.sequence}: a new mark cannot borrow exact wording approval`);
       }
     }
-    for (const sequence of [40, 81, 82, 83, 115]) assert.equal(projection.rows
+    const release = proof.examples.find(action => action.sequence === 85);
+    const releaseReason = projection.rows.find(row => row.sequence === 85 && row.channel === 'reason');
+    assert.equal(releaseReason.status, 'prewritten');
+    assert.equal(releaseReason.text, release.legacy.reason,
+      'the ambiguous mark/piece location must retain the clearer inherited release cue');
+    for (const channel of ['expectation', 'result']) {
+      const row = projection.rows.find(row => row.sequence === 85 && row.channel === channel);
+      assert.equal(row.status, 'composed_qualified', 'a refused Why does not revoke its independent companions');
+      assert.equal(row.text, release.phrases[channel]);
+    }
+    for (const sequence of [40, 81, 82, 83, 85, 115]) assert.equal(projection.rows
       .find(row => row.sequence === sequence && row.channel === 'reason').status, 'prewritten');
   } finally { rmSync(isolated, { recursive: true, force: true }); }
 });

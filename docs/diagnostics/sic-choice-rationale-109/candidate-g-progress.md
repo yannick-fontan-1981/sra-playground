@@ -2,13 +2,14 @@
 
 ## Point de reprise du 9 décembre 2026, 22 h 27 à Recife
 
-- **Branche :** `codex/sic-choice-rationale-109`. Dernière tête distante vérifiée : **`6f7c4cda8648ab2e91ac9b6a4273764de80da0fc`**.
+- **Branche :** `codex/sic-choice-rationale-109`. Dernier lot sauvegardé sur GitHub : **`186c184b12b74e17f93778b26fa731a03ac41625`** (gel, trois projections, checkpoint de continuité).
 - **Source native G :** **`81e97572a31cb2b1592d21ab0f71e86de0d32066`**. Les trois reçus existants FT09/SPOR/ESCT restent inchangés ; aucun nouveau rejeu de ces jeux ni campagne G des 109 jeux.
-- **Registre d'admission figé :** **`6f7c4cda8648ab2e91ac9b6a4273764de80da0fc`**. Ses deux copies sont identiques après recompilation. Les trois projections régénérées reproduisent **759 champs blancs, 183 orange, zéro absent** ; les 180 refus, trois suspensions SPOR et 17 Check ESCT sans composition sont conservés. Preuve : [gel et empreintes](candidate-g-admission-freeze.md).
-- **Viewer à contrôler :** FT09 63/64/75 ; SPOR 23/31/48 ; ESCT 40/81/82/83/84/115. Attendu sur les 36 champs : **29 blancs et sept orange**, Why/Check/Observed séparément. Les couleurs attendues ne valent pas encore contrôle du rendu, des images ou des liens.
+- **Gel historique reproduit :** **`6f7c4cda8648ab2e91ac9b6a4273764de80da0fc`**. Ses deux copies sont identiques après recompilation. Les trois projections régénérées reproduisent **759 champs blancs, 183 orange, zéro absent** ; les 180 refus, trois suspensions SPOR et 17 Check ESCT sans composition sont conservés. Preuve : [gel et empreintes](candidate-g-admission-freeze.md).
+- **Viewer contrôlé :** FT09 63/64/75 ; SPOR 23/31/48 ; ESCT 40/81/82/83/84/115. Les **36 champs affichent 29 blancs et sept orange**, avec textes identiques aux projections, images ouvertes et 12 liens principaux suivis. Les liens de revue et de notes sont désormais figés au SHA d’admission dans cette page conservée. La vérification finale doit reprendre le gel correctif ci-dessous.
 - **Continuité G :** le lancement retrouvé n'avait livré que WA30. Le complément des 26 témoins manquants est en cours sur une source G propre ; [checkpoint explicite](candidate-g-continuity-verification.md). Aucun succès global n'est encore annoncé.
+- **Correction d’admission à figer dans ce lot :** la lecture chronologique révèle que **Why ESCT85** est moins clair que son ancien texte (position du repère ambiguë et moment de libération moins explicite). Le jugement précédent est conservé ; le Why revient en orange, ses Check/Observed restent blancs. Comparaison des **942 champs : un seul changement**, nouveau total **758 blancs / 184 orange**. Aucun producteur G, reçu ou score modifié ; [réouverture exacte](esct-g-action-85-reopened-review.md).
 - **Notes conservées :** FT09 **4,5/5**, SPOR **3,9/5**, ESCT **3,4/5**, chacune sur les six niveaux relus intégralement de G. Les 106 autres notes restent sur F avec leur périmètre par échantillons.
-- **Prochaine action exacte :** ouvrir les 12 actions et leurs preuves dans le composant Resolution Summary, conserver le contrôle des 36 champs et le fil chronologique ; terminer le contrat de continuité, puis intégrer et publier le Playground existant après vérification. F reste la dernière campagne complète vérifiée (109 jeux, 708 niveaux).
+- **Prochaine action exacte :** relever le SHA de ce correctif d’admission, régénérer trois projections distinctes et les données publiques du viewer ; vérifier le repli orange de Why85, conserver le contrôle des 36 priorités et terminer les liens/notes. Terminer le contrat de continuité, puis intégrer et publier le Playground existant après vérification. F reste la dernière campagne complète vérifiée (109 jeux, 708 niveaux).
 
 ## Acquis F repris et vérifiés
 

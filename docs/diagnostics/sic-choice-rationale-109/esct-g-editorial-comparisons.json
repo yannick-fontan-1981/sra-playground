@@ -25416,10 +25416,10 @@
       "legacyText": "The next-position mark now points through the new opening. This is the cue SIC was waiting for before releasing the marked piece.",
       "composedTextSha256": "31e178164d9e63017bf718ef31ee46987824d5522ff6e79146bdf1b12046af2d",
       "clauseShapeSha256": "e87847348544bb304c1ae38e28a9c878b4798d2432327f35917dc34cc0cba851",
-      "reviewNotes": "Independent G rereading against the legacy field and the current native proof. The new green marker points into the passage opened at action 83. The colored marker and the opening share the named cell, making the cue that authorizes release directly findable. The accompanying expectation states the actual opening and carrier movement to test; no successful release is asserted before it happens.",
+      "reviewNotes": "Chronological reopening of this exact Why after comparing the inherited sentence and the retained pre-command facts. The AST places row 4, column 5 on the small mark, while before.carrier=28 and before.cue=40 in a width-12 grid keep the green piece at row 3, column 5. The intended facts are faithful, but the rendered ending of the green marked piece at row 4, column 5 can attach that location to the piece and appear to contradict the second sentence. The inherited next-position mark now and cue SIC was waiting for also explain the timing more directly than last mark allows. The extra coordinates do not establish an overall clarity improvement. Hold this Why independently; its separately accepted Check and Observed remain unchanged.",
       "grammaticalEnglish": true,
-      "understandableWithoutProofPanel": true,
-      "improvesExplanation": true,
+      "understandableWithoutProofPanel": false,
+      "improvesExplanation": false,
       "faithfulToDecision": true,
       "decisiveFacts": [
         "choice.facts.selected",
@@ -25439,22 +25439,22 @@
         "why": {
           "applicable": true,
           "answered": true,
-          "explanation": "The new green marker points into the passage opened at action 83. The colored marker and the opening share the named cell, making the cue that authorizes release directly findable. The accompanying expectation states the actual opening and carrier movement to test; no successful release is asserted before it happens."
+          "explanation": "The intended next-position mark through the newly opened passage supplies the release prerequisite, matching the prestate and the preceding return84."
         },
         "how": {
           "applicable": true,
           "answered": true,
-          "explanation": "The new green marker points into the passage opened at action 83. The colored marker and the opening share the named cell, making the cue that authorizes release directly findable. The accompanying expectation states the actual opening and carrier movement to test; no successful release is asserted before it happens."
+          "explanation": "The reason prepares release; the independently reviewed Check85 specifies the Space intervention and expected piece movement. No successful release is asserted in the intended Why."
         },
         "where": {
           "applicable": true,
-          "answered": true,
-          "explanation": "The exact retained sentence identifies colored pieces or the colored wall first and uses the named row/column cells to distinguish the cursor, marked piece and target. Those cells are bound to the source scene in the proof."
+          "answered": false,
+          "explanation": "The AST locates the mark at row4,column5, but the English at-phrase can attach to piece. The next sentence locates that piece at row3,column5. A first-time reader must resolve this apparent position contradiction."
         },
         "when": {
           "applicable": true,
-          "answered": true,
-          "explanation": "The choice was captured before command 85 at sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:85:frame:65e76c5bea830870. The retained prior result or marker is distinguished from the next test."
+          "answered": false,
+          "explanation": "The retained facts show that return84 supplied the new mark, but the composed last mark allows weakens the inherited now and cue SIC was waiting for. The changed prerequisite is less explicit for a reader."
         }
       },
       "counterexamples": [
@@ -25469,6 +25469,10 @@
         {
           "path": "tests/sic-observed-route-transfer.test.ts",
           "name": "a contradictory route return suspends early ownership while retaining the older roles"
+        },
+        {
+          "path": "tests/sic-esct-g-escort-admission.test.mjs",
+          "name": "each reviewed G escort identifies its actual mark and a changed or missing mark does not inherit admission"
         }
       ],
       "previousNativeReview": {
@@ -25480,11 +25484,83 @@
         "sameWording": true
       },
       "currentRead": {
-        "reviewer": "/root/f_editorial_reviews",
+        "reviewer": "/root/chronological_review",
         "reviewDate": "2026-12-09",
-        "scope": "All354Gfields read chronologically; individual old/new comparison. No automatic transfer of an F verdict."
+        "reviewedAtUtc": "2026-12-10T01:51:18.609614+00:00",
+        "scope": "Exact Why85 old/new rereading after complete chronological reading of ESCT L5; retained G prestate, AST and indexed command/return byte ranges. No native replay or phrase rewrite."
       },
-      "verdict": "approved",
+      "finalReviewPreviousJudgment": {
+        "recommendedVerdict": "accept",
+        "reviewNotes": "Independent G rereading against the legacy field and the current native proof. The new green marker points into the passage opened at action 83. The colored marker and the opening share the named cell, making the cue that authorizes release directly findable. The accompanying expectation states the actual opening and carrier movement to test; no successful release is asserted before it happens.",
+        "grammaticalEnglish": true,
+        "understandableWithoutProofPanel": true,
+        "improvesExplanation": true,
+        "faithfulToDecision": true,
+        "questions": {
+          "why": {
+            "applicable": true,
+            "answered": true,
+            "explanation": "The new green marker points into the passage opened at action 83. The colored marker and the opening share the named cell, making the cue that authorizes release directly findable. The accompanying expectation states the actual opening and carrier movement to test; no successful release is asserted before it happens."
+          },
+          "how": {
+            "applicable": true,
+            "answered": true,
+            "explanation": "The new green marker points into the passage opened at action 83. The colored marker and the opening share the named cell, making the cue that authorizes release directly findable. The accompanying expectation states the actual opening and carrier movement to test; no successful release is asserted before it happens."
+          },
+          "where": {
+            "applicable": true,
+            "answered": true,
+            "explanation": "The exact retained sentence identifies colored pieces or the colored wall first and uses the named row/column cells to distinguish the cursor, marked piece and target. Those cells are bound to the source scene in the proof."
+          },
+          "when": {
+            "applicable": true,
+            "answered": true,
+            "explanation": "The choice was captured before command 85 at sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:85:frame:65e76c5bea830870. The retained prior result or marker is distinguished from the next test."
+          }
+        },
+        "currentRead": {
+          "reviewer": "/root/f_editorial_reviews",
+          "reviewDate": "2026-12-09",
+          "scope": "All354Gfields read chronologically; individual old/new comparison. No automatic transfer of an F verdict."
+        }
+      },
+      "reopenedReview": {
+        "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-action-85-reopened-review.md",
+        "jsonDocument": "docs/diagnostics/sic-choice-rationale-109/esct-g-action-85-reopened-review.json",
+        "previousAdmissionSourceSha": "6f7c4cda8648ab2e91ac9b6a4273764de80da0fc",
+        "nativeSourceSha": "81e97572a31cb2b1592d21ab0f71e86de0d32066",
+        "reason": "Ambiguous location attachment and less explicit timing; source and AST facts remain coherent. Comparative clarity, not target white-count preservation, determines this hold.",
+        "factPaths": [
+          "choice.facts.grid.width",
+          "choice.facts.before.carrier",
+          "choice.facts.before.cue",
+          "choice.capturedAt",
+          "choice.clause.clauses[0].subject.location",
+          "choice.clause.clauses[0].subject.of",
+          "choice.clause.clauses[1].object.of.location"
+        ],
+        "locations": {
+          "detail": {
+            "member": "esct-g.jsonl.audit.jsonl",
+            "offset": 36035366,
+            "bytes": 496022,
+            "sha256": "ad81d5a0f36a62f688e341f1537a52f1e4ac9d9076204aeffbcda12f24bae3d9"
+          },
+          "executed": {
+            "member": "esct-g.jsonl.audit-events.jsonl",
+            "offset": 34915549,
+            "bytes": 308613,
+            "sha256": "cd20ccc4883ee830d0b40261c070042952e9d408833e62f0f569675894cbf931"
+          },
+          "acquired": {
+            "member": "esct-g.jsonl.audit-events.jsonl",
+            "offset": 35224162,
+            "bytes": 176612,
+            "sha256": "4e8356bef97c2aa0b95978e83a0afb932607d8b872370c59a2f2922909ad7342"
+          }
+        }
+      },
+      "verdict": "rejected",
       "proof": {
         "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-source-proof.json.gz",
         "sequence": 85,
