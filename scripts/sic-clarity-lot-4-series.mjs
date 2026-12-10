@@ -57,6 +57,11 @@ if(request.replay&&typed&&tested) {
     const found=native.filter(row=>row.code===game);assert.equal(found.length,1,game+': one receipt');
     const row=found[0],baseline=JSON.parse(readFileSync('docs/diagnostics/sic-choice-rationale-109/candidate-f-native-receipts/'+game+'.json','utf8'));
     verifyMeasuredSource(row,frozen);
+    if(!Array.isArray(row.effects)){
+      console.log('SIC_INCOMPLETE '+JSON.stringify({game,status:row.status,reason:row.reason,message:row.message,
+        levels:row.levels,actions:row.actions,levelStats:row.levelStats}));
+      throw Error('Partial receipt lacks public effects. See native-replay.log');
+    }
     const result={game,sourceSha,sourceDirty:row.sourceDirty,startLevel:row.startLevel,workers:row.parallelWorkers,
       actions:row.actions,levels:row.levels,target:row.target,reason:row.reason,trace:row.trace,
       sameTrace:row.trace===baseline.trace,

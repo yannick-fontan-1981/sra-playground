@@ -53,7 +53,10 @@ for(const game of games) {
   const packed=gzipSync(bytes,{level:9});
   writeFileSync(join(out,game+'-comparison.json.gz'),packed);
   console.log('SIC_DELTA '+JSON.stringify({game,levels,changes:differences.length,sha256:createHash('sha256').update(bytes).digest('hex')}));
-  for (const piece of packed.toString('base64').match(/.{1,12000}/g)) console.log('SIC_MATRIX '+game+' '+piece);
+  // The archive keeps the full audit references. Avoid duplicating the per-row
+  // audit hashes in the console of the longest runs.
+  const excerpt=packed.length<95000 ? packed : gzipSync(JSON.stringify(compact.map(r=>[...r.slice(0,5),null,r[6]])));
+  for (const piece of excerpt.toString('base64').match(/.{1,12000}/g)) console.log('SIC_MATRIX '+game+' '+piece);
   focused[game]=sample[game];
 }
 if(Object.keys(focused).length) {
