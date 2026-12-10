@@ -156,3 +156,33 @@ test('a future source observation cannot certify an earlier compartment decision
     observationRef: current, level: 4, sequence: 50, stepIndex: 0,
   }), undefined);
 });
+
+test('joining checks accessibility rather than claiming that the participants physically meet in this turn', () => {
+  const f: CompartmentGrowthChoiceFacts = { ...facts('join_candidates'),
+    tracked: { box: [30, 33, 32, 35], area: 5, color: 8, room: 5 },
+    reference: { box: [51, 40, 53, 42], area: 9, color: 15, room: 11 },
+    gate: [49, 34], connectedAfter: false, newlyReachable: 2,
+    companions: [
+      { box: [59, 27, 59, 27], area: 1, color: 11, room: 7 },
+      { box: [59, 34, 59, 34], area: 1, color: 11, room: 7 },
+    ], route: [{ point: [49, 34], open: false }], turns: 9 };
+  const { check, captured } = texts(composeCompartmentGrowthChoice(f, evidence));
+  assert.match(check, /Check whether.*can reach the other pieces/);
+  assert.doesNotMatch(check, /Check whether.*reaches the other pieces|meet/);
+  assert.equal(captured.facts.newlyReachable, 2);
+});
+
+test('a participant of equal area is not described as smaller than the tracked piece', () => {
+  const f: CompartmentGrowthChoiceFacts = { ...facts('stage_growth'),
+    tracked: { box: [38, 6, 39, 7], area: 4, color: 8, room: 2 },
+    reference: { box: [57, 39, 61, 43], area: 13, color: 15, room: 11 },
+    companions: [{ box: [45, 27, 46, 28], area: 4, color: 11, room: 6 }],
+    route: [{ point: [38, 17], open: false }, { point: [49, 41], open: false }],
+    gate: [38, 17], connectedAfter: false, boundary: [49, 41] };
+  const equal = texts(composeCompartmentGrowthChoice(f, evidence));
+  assert.match(equal.why, /to reach 1 other piece/);
+  assert.doesNotMatch(equal.why, /smaller piece/);
+  const smaller = texts(composeCompartmentGrowthChoice({ ...f,
+    companions: [{ ...f.companions[0]!, area: 1 }] }, evidence));
+  assert.match(smaller.why, /to reach 1 smaller piece/);
+});

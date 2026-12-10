@@ -2,7 +2,7 @@ import { linkedMarkerChoice } from './choice-linked-marker-rationale.ts';
 import { geometricComponents, ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import type { NativeBox, NativeFamily, NativePoint, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
-import { observedCompletionFrame } from './completion-evidence.ts';
+import { observedCompletionFrame, observedTrackedRegions, observedSettledRegions } from './completion-evidence.ts';
 import { chooseLanding, landingModule } from './highlighted-route-card.ts';
 import { navigationPrimitives } from './navigation-primitives.ts';
 import { sicNeedId } from './need-identity.ts';
@@ -194,7 +194,7 @@ export function createSicVerifyLinkedMotion(): NativeFamily<Proposal> {
         && same(next.passive.point, selected ? proposal.scene.active.point : proposal.scene.passive.point);
       return { matched, seal_prefix: true, reason: matched ? selected ? 'active_marker_switched' : 'linked_midpoint_observed' : 'predicted_linked_motion_missing' };
     },
-    record(before, after, _action, _first, second, proposal, _index, frames) {
+    record(before, after, _action, first, second, proposal, _index, frames) {
       const { local, scene, target, prediction, intent } = proposal;
       if (after.levels_completed > before.levels_completed && intent === 'align' && !same(scene.actor.point, local.layout.goal)
         && same(prediction, local.layout.goal)) {
@@ -217,7 +217,20 @@ export function createSicVerifyLinkedMotion(): NativeFamily<Proposal> {
         switches: moved && intent === 'select' ? [...local.switches.slice(-2), after.observation_ref] : local.switches,
         tried: moved ? local.tried : [...local.tried, key(scene.active.point) + '/' + key(scene.passive.point) + '/' + key(target)] };
       const verified = moved && same(next.passive.point, intent === 'select' ? scene.active.point : scene.passive.point);
-      return { events: [], reviewEvidence: verified ? intent === 'select'
+      const focus = [
+        { label: 'Active marker before this click', box: scene.active.box },
+        { label: 'Other marker before this click', box: scene.passive.box },
+        { label: 'Linked piece before this click', box: scene.actor.box },
+        ...(verified && next ? [
+          { label: 'Active marker after this click', box: next.active.box },
+          { label: 'Linked piece after this click', box: next.actor.box },
+        ] : []),
+        { label: 'Marked destination', box: local.layout.goalBox },
+      ];
+      const proof = verified ? observedTrackedRegions(frames ?? [], second, focus)
+        ?? observedSettledRegions(first, second, focus) : undefined;
+      return { events: [], ...(proof ? { resolutionAnimation: proof } : {}),
+        reviewEvidence: verified ? intent === 'select'
         ? 'The other marker became active and the central piece stayed in place.'
         : 'The central piece moved to the predicted midpoint.'
         : 'The return did not show the predicted marker and midpoint positions.' };

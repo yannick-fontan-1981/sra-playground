@@ -1,21 +1,15 @@
 {
   "schema": "sic.clarity-lot-2-request.v1",
-  "series": "series-2-ar25-bp35-catl",
+  "series": "priority-1-corrected-after-full-field-review",
   "baseSha": "966661d1a2537918c5bb9be20f980efafdabd2ef",
   "baselineSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
   "games": [
-    "AR25",
-    "BP35",
-    "CATL"
+    "R11L",
+    "UPST",
+    "CATR"
   ],
   "requestedFromLevel": 1,
   "parallelWorkers": 1,
-  "notes": "Existing F receipts and sampled reviews reread. Three family-specific producer changes; original budgets and native chronological harness. No automatic admission or rating.",
-  "revision": 2,
-  "previousRun": {
-    "sourceSha": "ce67dbad2d9f54e363e9f7b60c12e9c20cfc284c",
-    "runId": 48467884509,
-    "conclusion": "failed_before_replay",
-    "reason": "AR25 reflection article in two rendered-string counterexamples"
-  }
+  "reviewedSourceSha": "5c4e65977e91c78c68fa8b3ecca7304e4fb63659",
+  "notes": "R11L and CATR retain physical comparison images; CATR explains newly detected frames and unaccepted full occupancy; UPST corrects access-vs-contact and equal-size companions. No admission inferred."
 }

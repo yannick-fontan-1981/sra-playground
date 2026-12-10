@@ -66,7 +66,7 @@ Prochaine action immédiate : lire le résultat Actions de ce gel, corriger tout
 - Typecheck et contre-exemples ciblés réussis. R11L : 6 niveaux / 97 actions ; UPST : 6 / 72 ; CATR : 6 / 121. Tous leurs préfixes de niveau et traces complètes correspondent à F, dans les budgets d'origine, sans récupération.
 - Les 139 raisons auparavant manquantes sont produites. Pour chaque jeu : `missingWhy=0`, `invalidChoice=0`, `untraceableEvidence=0`, `futureEvidence=0`, `foreignEvidence=0`. Cela ne vaut pas admission éditoriale : `qualified=0`, revue de 870 champs à terminer.
 - Artefact `16364047274`, `sic-clarity-lot-2-5c4e65977e91c78c68fa8b3ecca7304e4fb63659-attempt-1`, digest `sha256:bccdcab0df0479c7a7d3e8d701985442755847b2329450471e954359a8be864f`. Il contient reçus, journaux compressés, textes comparés, images avant/après dans `review.html`, manifestes et tests ; conservation annoncée jusqu'au 9 janvier 2027.
-- Limites déjà constatées : R11L conserve la dépendance grammaticale milieu/moyenne ; Observed composé générique perd des retours physiques utiles et se répète. Ces champs restent orange. Les augmentations du nombre de cadres de CATR demandent une liaison narrative explicite.
+- Limites déjà constatées : R11L conserve la dépendance grammaticale milieu/moyenne ; Les candidats alternatifs d'Observed perdent des retours physiques utiles. Le viewer en choisit un seul : le doublon de l'ancien review.html était une concaténation incorrecte des alternatives par le script de revue, corrigée ci-dessous. Ces champs restent orange. Les augmentations du nombre de cadres de CATR demandent une liaison narrative explicite.
 - Prochaine action exacte : terminer les 97 / 72 / 121 lignes dans l'ordre, rendre un verdict séparé par champ lié au reçu et mettre à jour seulement ces périmètres. Les producteurs AR25 et CATL sont prêts en blobs ; attendre BP35, assembler les trois puis demander uniquement leur rejeu L1 sur un nouveau SHA.
 
 
@@ -85,3 +85,17 @@ Les reçus F et notes existantes ont été relus avant ces changements. Attendus
 - `ce67dbad2d9f54e363e9f7b60c12e9c20cfc284c`, run `48467884509` : typecheck réussi, deux assertions de rendu AR25 échouées (`line of the reflection`). Aucun des trois jeux n'a été rejoué dans ce run. Journaux conservés dans l'artefact `16365290835`.
 - Le producteur AR25 construit désormais `line of reflection` et évite l'imbrication `Check whether … should cover`. Les six contre-exemples AR25 passent localement avec la grammaire publiée.
 - Le nouveau changement de demande relance uniquement AR25, BP35 et CATL. Lire ce run avant toute autre relance.
+
+
+## Complément prioritaire après lecture ordonnée
+
+Les 97 actions R11L, 72 UPST et 121 CATR de `5c4e6597` ont maintenant été lues dans l'ordre par les relecteurs de chaque jeu. Les verdicts détaillés et notes restent rattachés à cette source jusqu'à publication de leurs fichiers.
+
+- R11L : fournir une comparaison observée contenant les anciennes et nouvelles positions, marqueurs et cible, plutôt qu'un petit crop fixe où le corps mobile disparaît. Les tests emploient des images réellement enregistrées sur A1/A2 du reçu 5c et une acquisition partielle de couleurs.
+- CATR : situer le contrôle entre ses échantillons, montrer les pièces et les cadres dans la preuve, citer les cadres nouvellement détectés et rappeler qu'un remplissage antérieur n'a pas avancé le compteur officiel.
+- UPST : A28 Check devient une vérification d'accès possible au compartiment ; A38/A39 ne qualifient plus de plus petites des pièces de taille égale.
+- Le script de revue distingue maintenant les candidats Observed exclusifs et affiche séparément la comparaison native conservée. Ce changement corrige l'artefact de revue, pas le viewer.
+
+La demande ci-jointe rejoue les trois jeux depuis L1 sur le nouveau commit, sans changer les plafonds. Prochaine action exacte : attendre ce run ciblé, lire ses reçus puis contrôler uniquement les phrases et preuves modifiées en conservant les comparaisons des 870 champs déjà relus.
+
+La série AR25/BP35/CATL reste liée à `874aeb063c4f63bbbe7b9abf35fe207809b4cccb`, run `48468246045`. Les lignes de résultat reçues attestent déjà AR25 (255 actions, 8 niveaux) et BP35 (397, 9), toutes traces/prefixes F identiques et zéro certificat invalide ou preuve future/intraçable. Attendre la conclusion et CATL avant de déclarer la série complète.

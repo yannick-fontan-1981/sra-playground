@@ -1,6 +1,7 @@
 import type { NativeBox, NativePoint } from '../logos-engine/v6-native-types.ts';
 import { choiceRationale } from './choice-rationale.ts';
 import { action, check, count, input, noun, pair, sentences, site, such, type Clause } from './reasoning-english.ts';
+import type { SharedRelationClarityContext } from './shared-relation-clarity.ts';
 
 export interface SharedRelationSettingFacts {
   readonly relation: string;
@@ -24,6 +25,7 @@ export interface SharedRelationChoiceFacts {
   readonly expected: readonly NativePoint[];
   /** Observations retained by the acquisition witness consumed by this branch. */
   readonly learnedEvidence: readonly string[];
+  readonly context?: SharedRelationClarityContext;
 }
 
 /** Explain the selected combination and its next control, without rerunning
@@ -42,14 +44,26 @@ export function sharedRelationChoiceRationale(facts: SharedRelationChoiceFacts, 
     object: noun('position', { modifier: 'predicted', plural: true, of: noun('piece', { plural: true }) }),
     tense: 'past',
   }));
+  const { frameChange, unaccepted } = facts.context ?? {};
+  if (unaccepted) clauses.push(
+    action('be', { subject: count('frame', unaccepted.targets, unaccepted.targets, 'known'), state: 'occupied', tense: 'past',
+      destination: { preposition: 'in', term: noun('return', { modifier: 'earlier' }) } }),
+    action('advance', { subject: noun('counter', { of: noun('level') }), tense: 'past', negative: true,
+      destination: { preposition: 'after', term: noun('return', { article: 'this' }) } }),
+  );
+  if (frameChange) clauses.push(
+    action('include', { subject: noun('plan', { modifier: 'earlier' }), object: count('frame', frameChange.before.length, undefined, 'known'), tense: 'past' }),
+    ...frameChange.added.map(({ point }) => action('reveal', { subject: noun('observation', { modifier: 'current' }),
+      object: noun('frame', { modifier: 'additional', location: site(point[0] + 1, point[1] + 1, 'pixel') }) })),
+  );
   clauses.push(
-    action('show', { subject: noun('panel', { modifier: 'small' }), object: samples,
-      destination: { preposition: 'beside', term: control } }),
+    action('show', { subject: noun('panel', { modifier: 'small' }), object: control,
+      destination: { preposition: 'between', term: samples } }),
     action(facts.sign < 0 ? 'reduce' : 'increase', { subject: input(6, selected.point), object: noun('separation'),
       destination: { preposition: 'between', term: pieces }, tense: 'may' }),
     action('share', { subject: count('pair', facts.pairs, undefined, 'neighboring'), object: noun('control', { article: 'this' }) }),
     action('find', { subject: noun('search'), object: noun('plan', { article: 'a', of: count('change', facts.flips) }),
-      tense: 'past', purpose: action('fill', { object: count('frame', facts.targets, facts.targets) }) }),
+      tense: 'past', purpose: action('fill', { object: count('frame', facts.targets, facts.targets, 'known') }) }),
     action('require', { subject: noun('plan', { article: 'this' }), object: noun('change', { modifier: 'fewest', plural: true }),
       destination: { preposition: 'among', term: noun('plan', { modifier: 'compared', plural: true }) } }),
   );
@@ -58,12 +72,14 @@ export function sharedRelationChoiceRationale(facts: SharedRelationChoiceFacts, 
   const expected = sentences(
     action('move', { subject: count('piece', facts.moved), tense: 'should',
       destination: { preposition: 'after', term: input(6, selected.point) } }),
-    action('be', { subject: count('frame', facts.seated, facts.targets), state: 'occupied', tense: 'should' }),
+    action('be', { subject: count('frame', facts.seated, facts.targets, 'known'), state: 'occupied', tense: 'should' }),
     ...(facts.seated === facts.targets ? [check(action('advance', { subject: noun('counter', { of: noun('level') }) }))] : []),
   );
   return choiceRationale(facts.sign < 0 ? 'relations.addressed_minimum_toggles_toward' : 'relations.addressed_minimum_toggles_apart',
-    sentences(...clauses), { ...facts }, [...evidence, ...facts.learnedEvidence], {
-      goal: action('fill', { subject: such('SIC'), object: count('frame', facts.targets, facts.targets) }),
+    sentences(...clauses), { ...facts }, [...evidence, ...facts.learnedEvidence,
+      ...(frameChange ? [frameChange.beforeRef, frameChange.afterRef] : []), ...(unaccepted ? [unaccepted.observationRef] : [])], {
+      goal: action('fill', { subject: such('SIC'), object: count('frame', facts.targets, facts.targets, 'known') }),
       expected,
     });
 }
+

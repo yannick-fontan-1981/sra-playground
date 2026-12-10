@@ -40,6 +40,7 @@ export function composeCompartmentGrowthChoice(f: CompartmentGrowthChoiceFacts, 
   const tracked = locatedPiece(f.tracked, 'tracked'), reference = locatedPiece(f.reference, 'reference');
   const pending = f.route.filter(step => !step.open).length;
   const ready = f.tracked.area >= f.reference.area;
+  const companionSize = f.companions.every(piece => piece.area < f.tracked.area) ? 'smaller' : 'other';
   const sizes = sentences(
     action('cover', { subject: tracked, object: count('pixel', f.tracked.area) }),
     action('cover', { subject: reference, object: count('pixel', f.reference.area) }));
@@ -96,14 +97,14 @@ export function composeCompartmentGrowthChoice(f: CompartmentGrowthChoiceFacts, 
         action('open', { object: gate, purpose: ready
           ? action('extend', { object: noun('approach', { modifier: 'planned' }),
             destination: { preposition: 'toward', term: referenceShort } })
-          : action('reach', { object: count('piece', f.companions.length, undefined, 'smaller') }) }));
+          : action('reach', { object: count('piece', f.companions.length, undefined, companionSize) }) }));
       if (ready) clauses.push(action('contain', { subject: noun('compartment', { modifier: 'next' }),
-        object: count('piece', f.companions.length, undefined, 'smaller') }));
+        object: count('piece', f.companions.length, undefined, companionSize) }));
     } else if (f.phase === 'join_candidates') {
       clauses.push(compareTerms(count('pixel', f.tracked.area), 'is less than', count('pixel', f.reference.area)),
         action('open', { object: gate, purpose: action('prepare', { object: noun('route'),
           origin: tracked, destination: { preposition: 'to', term: count('piece', f.companions.length, undefined, 'other') } }) }));
-      checks.push(check(action('reach', { subject: tracked, object: noun('piece', { modifier: 'other', plural: true }) })));
+      checks.push(check(action('reach', { subject: tracked, object: noun('piece', { modifier: 'other', plural: true }), tense: 'can' })));
     } else if (f.phase === 'advance_growth' || f.phase === 'grow') {
       clauses.push(action('reach', { subject: noun('piece', { modifier: 'tracked' }),
         object: count('piece', f.reachableBefore, undefined, 'other'), tense: 'can' }),

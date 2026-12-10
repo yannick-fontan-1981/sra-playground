@@ -104,23 +104,29 @@ for (const code of request.games) {
         factsSha256: choice?.facts ? digest(choice.facts) : null,
         composed: { why: render(step.reasoning?.why), check: render(step.reasoning?.expected),
           observed: resultClauses(step).map(render).filter(Boolean) },
+        observedCandidatePolicy: 'Exclusive alternatives; Playground selects one admitted candidate or keeps the inherited text. These strings are never concatenated by the native viewer.',
         inherited: { why: step.rationale ?? null, check: step.expected ?? null, observed: step.result ?? null },
         check: step.check ?? null, audit: row.audit,
         proof: { beforeSha256: digest(row.publicBefore?.frame ?? null), afterSha256: digest(row.publicAfter?.frame ?? null),
           beforeLevel: row.publicBefore?.level, afterLevel: row.publicAfter?.level,
-          acquired: Boolean(row.acquiredState), caption: step.proof?.caption ?? null },
+          acquired: Boolean(row.acquiredState), caption: step.proof?.label ?? null,
+          cropBeforeShape: step.proof?.before ? [step.proof.before[0]?.length ?? 0, step.proof.before.length] : null,
+          cropAfterShape: step.proof?.after ? [step.proof.after[0]?.length ?? 0, step.proof.after.length] : null },
         admission: 'unchanged_pending_independent_field_review' };
       reviewedRows.push(record);
       console.log('SIC_LOT2_REVIEW ' + JSON.stringify(record));
       const anchor = code + '-' + row.sequence;
       const channels = ['why', 'check', 'observed'].map(field => '<tr><th>' + field + '</th><td class="legacy">'
         + escape(record.inherited[field]) + '</td><td>' + escape(Array.isArray(record.composed[field])
-          ? record.composed[field].join(' ') : record.composed[field]) + '</td></tr>').join('');
+          ? record.composed[field].map((text, index) => 'Alternative ' + (index + 1) + ': ' + text).join('\n\n') : record.composed[field]) + '</td></tr>').join('');
       visualSections.push('<section id="' + anchor + '"><h2>' + code + ' · level ' + row.level + ' · action ' + row.sequence
         + '</h2><a href="#' + anchor + '">Exact action</a><div class="boards"><figure>' + svgBoard(row.publicBefore)
         + '<figcaption>Before the command</figcaption></figure><figure>' + svgBoard(row.publicAfter)
         + '<figcaption>Public return · level ' + escape(row.publicAfter?.level) + '</figcaption></figure></div>'
-        + '<table><thead><tr><th>Field</th><th>Prewritten explanation</th><th>Composed candidate — pending review</th></tr></thead><tbody>'
+        + (step.proof?.before && step.proof?.after ? '<h3>Retained proof: ' + escape(step.proof.label) + '</h3><div class="boards"><figure>'
+          + svgBoard({ frame: step.proof.before, palette }) + '<figcaption>Before: retained comparison crop</figcaption></figure><figure>'
+          + svgBoard({ frame: step.proof.after, palette }) + '<figcaption>After: retained comparison or completion animation</figcaption></figure></div>' : '')
+        + '<table><thead><tr><th>Field</th><th>Prewritten explanation</th><th>Composed candidates — pending independent review</th></tr></thead><tbody>'
         + channels + '</tbody></table><details><summary>Captured facts and evidence</summary><pre>'
         + escape(JSON.stringify(record, null, 2)) + '</pre></details></section>');
     }
@@ -137,7 +143,7 @@ const nav = reviewedRows.map(row => '<a href="#' + row.game + '-' + row.sequence
 writeFileSync(join(output, 'review.html'), '<!doctype html><html lang="en"><meta charset="utf-8"><title>SIC lot 2 source-bound review</title>'
   + '<style>body{font:16px system-ui;margin:2rem;background:#111827;color:#e5e7eb}a{color:#7dd3fc}nav{line-height:2}section{margin:4rem 0;scroll-margin-top:1rem}table{width:100%;table-layout:fixed;border-collapse:collapse}td,th{padding:1rem;vertical-align:top;border:1px solid #475569;white-space:pre-wrap}th:first-child{width:5rem}.legacy{color:#fbbf24}.boards{display:flex;gap:2rem}figure{margin:1rem 0}svg{width:256px;height:256px;background:#000}pre{white-space:pre-wrap;overflow-wrap:anywhere}p{max-width:90ch}</style>'
   + '<h1>SIC lot 2 — chronological text and evidence review</h1><p>Source ' + escape(sha)
-  + '. These candidates are not admitted by this report. Why, Check and Observed require independent human comparisons. A public return may already show the next level; consult the retained animation and receipt before inferring a physical final contact.</p><nav>'
+  + '. These candidates are not admitted by this report. Why, Check and Observed require independent human comparisons. Observed candidates are exclusive alternatives: the native viewer selects one admitted wording or keeps the inherited text. A public return may already show the next level; consult the retained animation and receipt before inferring a physical final contact.</p><nav>'
   + nav + '</nav>' + visualSections.join('\n') + '</html>');
 const files = [];
 async function collect(directory, prefix = '') {

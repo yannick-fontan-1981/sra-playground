@@ -3,7 +3,7 @@ import { geometricComponents, ObservedInputDomain } from '../logos-engine/v6-nat
 import type { NativeBox, NativeEntity, NativeFamily, NativeObservation, NativePoint, NativeProgramHandle, NativeProposal,
   NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
-import { observedCompletionFrame, observedTrackedRegions } from './completion-evidence.ts';
+import { observedCompletionFrame, observedTrackedRegions, observedSettledRegions } from './completion-evidence.ts';
 import { completionAnimationOnOldBoard } from './observed-role-completion.ts';
 import { chooseLanding, landingModule } from './highlighted-route-card.ts';
 import { findLinkedGoal } from './linked-midpoint.ts';
@@ -711,7 +711,23 @@ export function createSicLinkedGroupRoute(): NativeFamily<Proposal> {
             destination: move.point, prediction, mismatch: mismatch?.kind ?? 'unconfirmed_return' } };
       } else state = { ...local, stopped: true };
       if (mismatch) return { events: [], ...linkedReturnEvidence(proposal, mismatch, retained, second, frames ?? []) };
-      return { events: [], reviewEvidence: selecting ? `The marker at ${location(group.anchors[move.index]!)} became active and the central pieces stayed in place.`
+      const radius = (local.scene.side - 1) / 2;
+      const focus = [
+        { label: selecting ? 'Marker selected by this click' : 'Marker before this click', box: areaBox(group.anchors[move.index]!, radius) },
+        ...(selecting ? [] : [{ label: 'Marker after this click', box: areaBox(move.point, radius) }]),
+        ...group.anchors.filter((_anchor, anchorIndex) => anchorIndex !== move.index)
+          .map(anchor => ({ label: 'Other linked marker', box: areaBox(anchor, radius) })),
+        { label: 'Linked piece before this click', box: areaBox(centroid(group.anchors), radius) },
+        ...(selecting ? [] : [{ label: 'Linked piece after this click', box: areaBox(prediction, radius) }]),
+        { label: 'Marked destination', box: group.target },
+        ...(group.pickups?.[0] ? [{ label: 'Source of required colors', box: group.pickups[0].box }] : []),
+        ...local.groups.filter((_item, groupIndex) => groupIndex !== index)
+          .map(item => ({ label: item.contactAt ? 'Earlier contact' : 'Other linked piece', box: areaBox(centroid(item.anchors), radius) })),
+      ];
+      const proof = matched ? observedTrackedRegions(frames ?? [], second, focus)
+        ?? observedSettledRegions(first, second, focus) : undefined;
+      return { events: [], ...(proof ? { resolutionAnimation: proof } : {}),
+        reviewEvidence: selecting ? `The marker at ${location(group.anchors[move.index]!)} became active and the central pieces stayed in place.`
           : touching ? 'The central piece reached its destination and the target changed shade. The other contacts stayed in place.'
             : acquired ? 'The central piece gained the expected colors and kept the others.'
               : 'The piece moved to the projected center of its linked markers.' };
