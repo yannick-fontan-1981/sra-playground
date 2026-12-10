@@ -1,20 +1,32 @@
 {
   "schema": "sic.clarity-lot-2-request.v1",
-  "series": "series-16-explain-temporary-outlines-on-the-selected-route",
+  "series": "series-17-retain-physical-results-for-linked-groups-gates-and-panel-changes",
   "baseSha": "966661d1a2537918c5bb9be20f980efafdabd2ef",
   "baselineSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
   "games": [
-    "RE86"
+    "R11L",
+    "UPST",
+    "CATR"
   ],
   "requestedFromLevel": 1,
   "parallelWorkers": 1,
   "revision": 1,
   "previousRuns": [
     {
-      "game": "RE86",
-      "sourceSha": "6e0047b498234cd48652034bb1122c15336d7121",
-      "runId": 48505029560
+      "game": "R11L",
+      "sourceSha": "046ec049d8e29055889336e6fa86f8b0a376edd1",
+      "runId": 48470168870
+    },
+    {
+      "game": "UPST",
+      "sourceSha": "046ec049d8e29055889336e6fa86f8b0a376edd1",
+      "runId": 48470168870
+    },
+    {
+      "game": "CATR",
+      "sourceSha": "046ec049d8e29055889336e6fa86f8b0a376edd1",
+      "runId": 48470168870
     }
   ],
-  "notes": "Show the actual later contact or preserved-color crossing, plus restoration of dimensions from the pre-command plan. Do not imply necessity across alternative paths. Compare the ten withheld cases and A266 on all 561 actions from L1."
+  "notes": "Verify measured registration via record.resolutionObservation on unchanged inputs, without rerouting the shared grammar, viewer or admission. Test the five retained priority returns and negative boards against 046, plus all three complete F prefixes from L1."
 }

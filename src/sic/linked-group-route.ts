@@ -710,7 +710,18 @@ export function createSicLinkedGroupRoute(): NativeFamily<Proposal> {
           lastRejected: { observationRef: after.observation_ref, anchor: group.anchors[move.index]!,
             destination: move.point, prediction, mismatch: mismatch?.kind ?? 'unconfirmed_return' } };
       } else state = { ...local, stopped: true };
-      if (mismatch) return { events: [], ...linkedReturnEvidence(proposal, mismatch, retained, second, frames ?? []) };
+      // The decision projection alone cannot establish either the piece position
+      // or a rejected placement. Publish only the linked-scene guard's result.
+      const observedLink = {
+        schema: 'sic.linked-group-return.v1',
+        beforeObservationRef: before.observation_ref, afterObservationRef: after.observation_ref,
+        marker: group.anchors[move.index]!, from: centroid(group.anchors),
+        plannedPlacement: move.point, predicted: prediction,
+      } as const;
+      if (mismatch) return { events: [], ...linkedReturnEvidence(proposal, mismatch, retained, second, frames ?? []),
+        ...(retained && mismatch.kind === 'piece_colors' && same(mismatch.at, prediction)
+          ? { resolutionObservation: { ...observedLink, kind: 'refused_pattern', testedCenter: mismatch.at,
+            excluded: true, actual: centroid(group.anchors) } } : {}) };
       const radius = (local.scene.side - 1) / 2;
       const focus = [
         { label: selecting ? 'Marker selected by this click' : 'Marker before this click', box: areaBox(group.anchors[move.index]!, radius) },
@@ -727,6 +738,11 @@ export function createSicLinkedGroupRoute(): NativeFamily<Proposal> {
       const proof = matched ? observedTrackedRegions(frames ?? [], second, focus)
         ?? observedSettledRegions(first, second, focus) : undefined;
       return { events: [], ...(proof ? { resolutionAnimation: proof } : {}),
+        ...(matched && !touching && !acquired ? { resolutionObservation: {
+          ...observedLink, kind: selecting ? 'selected' : 'moved',
+          actual: centroid(points), activeMarker: points[move.index]!,
+          stationaryCenters: local.groups.filter((_, i) => selecting || i !== index).map(item => centroid(item.anchors)),
+        } } : {}),
         reviewEvidence: selecting ? `The marker at ${location(group.anchors[move.index]!)} became active and the central pieces stayed in place.`
           : touching ? 'The central piece reached its destination and the target changed shade. The other contacts stayed in place.'
             : acquired ? 'The central piece gained the expected colors and kept the others.'

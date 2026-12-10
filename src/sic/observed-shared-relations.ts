@@ -444,7 +444,23 @@ export function createSicObservedSharedRelations(): NativeFamily<Proposal> {
       const focus = sharedRelationBoardFocus(proposal.scene, proposal.selected, proposal.expected, result);
       const animation = after.level_epoch === before.level_epoch && after.state === before.state
         ? observedTrackedRegions(frames ?? [], second, focus) ?? observedSettledRegions(first, second, focus) : undefined;
-      return { events: [], ...(animation ? { resolutionAnimation: animation } : {}) };
+      // Compare the same switch in the two measured panels. A sign reversal
+      // does not mean that two colours have swapped places.
+      const prior = proposal.scene.settings[proposal.selected]!;
+      const returned = result?.settings.find(item => item.relation === prior.relation && same(item.point, prior.point));
+      const samples = (setting: PanelSetting, rows: NativeRows) =>
+        setting.samples.map(box => ({ box, ink: rows[box[1]]![box[0]]! }));
+      const resolutionObservation = matched && result && returned ? {
+        schema: 'sic.shared-relation-return.v1', kind: 'measured_panel_change',
+        beforeObservationRef: before.observation_ref, afterObservationRef: after.observation_ref,
+        control: prior.point, previousSign: prior.sign, currentSign: returned.sign,
+        samplesBefore: samples(prior, first), samplesAfter: samples(returned, second),
+        positions: result.rooms.map((room, i) => ({ ink: room.pigment,
+          from: proposal.scene.rooms[i]!.position, to: room.position, target: room.destination })),
+        ...countRoomPositions(proposal.scene, result.rooms.map(room => room.position)),
+      } : undefined;
+      return { events: [], ...(resolutionObservation ? { resolutionObservation } : {}),
+        ...(animation ? { resolutionAnimation: animation } : {}) };
     },
     state: () => ({ training, witness, local }),
     restore(value: NativeRecord) {

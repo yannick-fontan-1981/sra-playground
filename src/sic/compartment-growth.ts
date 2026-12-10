@@ -510,7 +510,8 @@ export function assessCompartmentInteraction(proposal: Pick<Proposal, 'local' | 
   return null;
 }
 
-function timedPassageReturn(proposal: Proposal, first: NativeRows, second: NativeRows, frames: readonly NativeRows[]) {
+function timedPassageReturn(proposal: Proposal, first: NativeRows, second: NativeRows, frames: readonly NativeRows[],
+  before: NativeObservation, after: NativeObservation) {
   const { choice, timing, local: { layout } } = proposal;
   if (!timing || !('expectedOpen' in choice)) return { events: [] };
   const { gate, expectedOpen, phase } = choice, { meter, turns } = timing;
@@ -522,6 +523,7 @@ function timedPassageReturn(proposal: Proposal, first: NativeRows, second: Nativ
     openGates(layout, frame).includes(gate) === expectedOpen && readMeter(frame, meter) === turns - 1);
   let extra = '';
   let unresolved = false;
+  let resolutionObservation: Readonly<Record<string, unknown>> | undefined;
   if (phase === 'stage_growth' || phase === 'advance_growth' || phase === 'prepare_route') {
     const size = choice.focus[0]?.area ?? 0;
     const largest = Math.max(0, ...readInhabitants(layout, second).filter(sprite => sprite.color === proposal.grower).map(sprite => sprite.area));
@@ -532,6 +534,26 @@ function timedPassageReturn(proposal: Proposal, first: NativeRows, second: Nativ
     const from = choice.focus[0].room;
     const prior = gateRegion(from, openGates(layout, first)), current = gateRegion(from, openGates(layout, second));
     const rooms = new Set(choice.focus.slice(1).map(sprite => sprite.room).filter(room => !prior.has(room) && current.has(room)));
+    // Access to a compartment is observable without assuming contact, feeding
+    // or a unique identity for two otherwise indistinguishable inhabitants.
+    const measuredBefore = readMeter(first, meter), measuredAfter = readMeter(second, meter);
+    if (rooms.size && expectedOpen && measuredBefore === turns && measuredAfter === turns - 1) {
+      const tracked = choice.focus[0];
+      const candidates = choice.focus.slice(1).filter(sprite => rooms.has(sprite.room));
+      const identify = (rows: NativeRows) => readInhabitants(layout, rows)
+        .filter(item => item.color === tracked.color && item.area === tracked.area);
+      const original = identify(first), returned = identify(second);
+      resolutionObservation = {
+        schema: 'sic.growth-access-return.v1', kind: 'joined_compartments',
+        beforeObservationRef: before.observation_ref, afterObservationRef: after.observation_ref,
+        gate: gate.point, opened: true, turnsBefore: measuredBefore, turnsAfter: measuredAfter,
+        priorRooms: [...prior], reachableRooms: [...current], targetRooms: [...rooms],
+        targetsBefore: candidates.map(({ room, color, box }) => ({ room, color, box })),
+        ...(original.length === 1 && returned.length === 1 ? {
+          tracked: { color: tracked.color, from: original[0]!.box, to: returned[0]!.box },
+        } : {}),
+      };
+    }
     if (rooms.size) extra = ` The measured passages now reach ${quantity(rooms.size, 'additional compartment')} where a targeted piece was seen before the click.`;
   } else if (phase === 'feed_route') {
     const count = (rows: NativeRows) => readInhabitants(layout, rows).filter(sprite => sprite.color === proposal.food).length;
@@ -542,6 +564,7 @@ function timedPassageReturn(proposal: Proposal, first: NativeRows, second: Nativ
   }
   const observed = `The passage at ${gateLocation(gate)} ${expectedOpen ? 'opened' : 'closed'}. The reserve went from ${turns} to ${turns - 1} turns.${extra}`;
   return { events: [], reviewEvidence: observed,
+    ...(resolutionObservation ? { resolutionObservation } : {}),
     ...(unresolved ? { resolutionFinding: { verdict: 'undecided' as const, observed } } : {}),
     ...(animation ? { resolutionAnimation: { ...animation, comparison: 'tracked_sites' as const, focus: [
       { label: expectedOpen ? 'Opened passage' : 'Closed passage', box: passage },
@@ -808,7 +831,7 @@ export function createSicVerifyCompartmentGrowth(): NativeFamily<Proposal> {
         local = { ...proposal.local, evidence: [...proposal.local.evidence, after.observation_ref].slice(-4),
           stopped: !confirmed, stagedGrowth: !!confirmed && stagedGrowth,
           ...(phase === 'advance_encounter' ? { clockGate: proposal.choice.gate } : {}) };
-        if (confirmed === 'door_changed_and_turn_spent') return timedPassageReturn(proposal, first, second, frames ?? []);
+        if (confirmed === 'door_changed_and_turn_spent') return timedPassageReturn(proposal, first, second, frames ?? [], before, after);
         if (confirmed === 'gate_opened_and_observed_resource_consumed') return {
           events: [], reviewEvidence: 'The passage opened and the accessible resource count went down.',
         };

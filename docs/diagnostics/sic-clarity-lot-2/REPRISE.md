@@ -1,5 +1,12 @@
 # SIC — lot 2 | Point de reprise
 
+## Série 17 en vérification
+
+Parent publié `136ad2d6d48ba417c361653db66b44d5d264af3c`. La mesure du retour est désormais exposée dans les trois producteurs privés. R11L A42 sépare la position essayée du centre testé. UPST A28 distingue les pièces du compartiment ouvert. CATR A111 compare les positions des échantillons, celles des pièces et les cadres connus. Le témoin de 046 et ses neuf tests restent isolés. Quatre nouveaux tests de mesure passent sur les cinq gestes. Contrôler le passage effectif des faits dans nativeCheck.observationFacts et les joindre à la décision et au retour exacts. Le rendu et l’admission restent en attente du rapprochement. Le rejeu RE86 de bd7359e1 se poursuit dans le run 48549146496.
+
+**Prochaine action**  Relever le run du dernier changement de replay-request.json. Vérifier les tests et les préfixes F depuis L1 pour R11L et UPST et CATR. Comparer chaque texte modifié au dernier reçu et à l’hérité avec les preuves avant et après. Les avis et les notes du bilan restent liés aux sources précédentes en attendant le contrôle.
+
+
 ## Série 16 en vérification
 
 Parent publié `8216c070312c77c6eb4ed8a8881638178767f7b7`. RE86 sur 6e0047b4 conservait dix Why en orange. Le changement de dimensions à A411 paraissait éloigner le cadre de son objectif. Le trajet choisi réutilise une largeur de 22 pour toucher la source magenta. À A448 la largeur 4 permet un passage entre deux sources en gardant la couleur. Les tests locaux distinguent ces usages et le cas A266. Contrôler les dix textes natifs et vérifier la reprise de taille. SNAR est suivi séparément sur 8216c070, run 48548855768.
