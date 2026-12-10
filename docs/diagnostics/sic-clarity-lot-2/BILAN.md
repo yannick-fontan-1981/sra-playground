@@ -18,7 +18,7 @@
 
 ## Avis par jeu et par champ
 
-**5 555 champs proposés au blanc sur 11 664.** Les 6 109 autres comprennent les candidats absents, incomplets ou moins utiles que l’hérité. Ce ne sont pas des compteurs de couleurs affichées. Les notes sont provisoires, sur 5, sans moyenne de versions différentes.
+**5 566 champs proposés au blanc sur 11 664.** Les 6 098 autres comprennent les candidats absents, incomplets ou moins utiles que l’hérité. Ce ne sont pas des compteurs de couleurs affichées. Les notes sont provisoires, sur 5, sans moyenne de versions différentes.
 
 | Jeu et dossier | Niveaux | Actions | Note /5 | Why | Check | Observed | Source → run |
 |---|---:|---:|---:|---:|---:|---:|---|
@@ -37,21 +37,21 @@
 | [LOGI](logi-review.md) | 6 | 30 | 4,0 | 30 | 30 | 0 | [a988df13](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48483478029) |
 | [M0R0](m0r0-review.md) | 6 | 210 | 1,6 | 0 | 0 | 0 | [b2094b93](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48477801292) |
 | [MEMO](memo-delta-98-a988.md) | 6 | 60 | 3,8 | 60 | 0 | 0 | [a988df13](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48483478029) |
-| [RE86](re86-review-6e0047b4.md) | 8 | 561 | 4,3 | 551 | 561 | 0 | [6e0047b4](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48505029560) |
+| [RE86](re86-review-bd7359e1.md) | 8 | 561 | 4,4 | 561 | 561 | 0 | [bd7359e1](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48549146496) |
 | [RECR](recr-delta-eac52f.md) | 6 | 134 | 3,7 | 107 | 121 | 61 | [eac52f90](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48487463707) |
 | [SELE](sele-review.md) | 6 | 117 | 3,8 | 88 | 93 | 27 | [eac52f90](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48487463707) |
 | [SEQN](seqn-review.md) | 6 | 46 | 3,9 | 42 | 42 | 0 | [dd6b4115](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48491114876) |
 | [SK48](sk48-review-24cb2043.md) | 8 | 348 | 4,0 | 332 | 338 | 1 | [24cb2043](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48506315389) |
-| [SNAR](snar-review-65c45cd3.md) | 6 | 163 | 3,9 | 162 | 163 | 0 | [65c45cd3](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48503388745) |
+| [SNAR](snar-review-8216c070.md) | 6 | 163 | 4,1 | 163 | 163 | 0 | [8216c070](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48548855768) |
 | [SS07](ss07-review.md) | 8 | 549 | 2,5 | 2 | 340 | 0 | [a7382ae9](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48487009279) |
-| **Total** | **143** | **3 888** | | **2 396** | **3 039** | **120** | |
+| **Total** | **143** | **3 888** | | **2 407** | **3 039** | **120** | |
 
 ¹ La note UPST porte sur [5c4e6597](upst-review.md). Les trois champs modifiés ont été relus sur 046ec049 ; les 213 autres sont identiques. Les compteurs intègrent le delta, sans inventer une seconde note.
 
 ## Ce que les derniers rejeux ont permis de vérifier
 
-- [SNAR](snar-review-65c45cd3.md) : A8 cite le mouvement vu à A6 malgré le retour immobile A7. À A158, l’obstacle occupe le passage écarté ; à A159 il n’y est plus. L’évitement est donc raconté au passé. A105 reste orange : les deux coûts viennent de cartes différentes et ne prouvent pas que la première cible a été rejetée au profit de la seconde.
-- [RE86](re86-review-6e0047b4.md) : A33 explique l’exclusion de Left, occupé en (37, 28). À A155, « prepares the assigned placement » devient « Down reduces the distance… ». La pose passe de (34, 22) à (34, 25) pour une cible en (16, 31). Les 39 Why de trajet conservent aussi l’immobilité possible des autres pièces, prouvée par 62 comparaisons. À A411, l’utilité du détour de forme reste ouverte.
+- [SNAR](snar-review-65c45cd3.md) : A8 cite le mouvement vu à A6 malgré le retour immobile A7. À A158, l’obstacle occupe le passage écarté ; à A159 il n’y est plus. L’évitement est donc raconté au passé. [A105 sur 8216c070](snar-review-8216c070.md) relie l’attente, le passage encore occupé et l’ouverture à droite, sans comparer les coûts de deux cartes différentes.
+- [RE86](re86-review-6e0047b4.md) : A33 explique l’exclusion de Left, occupé en (37, 28). À A155, « prepares the assigned placement » devient « Down reduces the distance… ». La pose passe de (34, 22) à (34, 25) pour une cible en (16, 31). Les 39 Why de trajet conservent aussi l’immobilité possible des autres pièces, prouvée par 62 comparaisons. [Dix changements de forme sur bd7359e1](re86-review-bd7359e1.md) distinguent le contact prévu, le passage qui conserve la couleur et le retour à la taille finale.
 - [SK48](sk48-review-24cb2043.md) : à A172, la pointe atteint la ligne 41. Dire seulement qu’au prochain contact elle atteindra 41 ne permettait pas de comprendre la suite. Le texte dit désormais « Up should shorten the vertical support at pixel (38, 5) from pixel (38, 47) to pixel (38, 41) at the next contact. » La preuve vient de la pose projetée juste avant le contact, pas d’une observation future. À A102 les pièces restent fixes ; à A105 la bleue change de ligne.
 
 | Source finale par jeu | Tests ciblés | Parcours depuis L1 | Delta de texte face au reçu précédent |
@@ -61,6 +61,8 @@
 | [SK48 · 24cb2043](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48506315389) | 295 | 8 niveaux · 348 actions | 137 Why et 13 Check |
 
 Les mêmes tests peuvent être exécutés dans plusieurs runs ; les nombres ne s’additionnent pas. Le delta décrit ce qui a changé, pas un nombre automatique d’avis favorables.
+| [SNAR · 8216c070](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48548855768) | 297 | 6 niveaux · 163 actions | A105 seul Why modifié |
+| [RE86 · bd7359e1](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48549146496) | 299 | 8 niveaux · 561 actions | Dix Why de forme |
 
 ## Priorités de l’intégration commune
 

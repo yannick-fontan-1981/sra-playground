@@ -1,7 +1,7 @@
 {
   "schema": "sic.lot2.review-index.v1",
   "status": "lot_review_complete_common_admission_pending",
-  "assemblyParentSha": "8e3b7cee18d93a3d0d5704378853bd26bf37a5c1",
+  "assemblyParentSha": "4373f85f21e7e3b9359c5aad32abb1598c49d92a",
   "branch": "codex/sic-clarity-lot-2",
   "baseSha": "966661d1a2537918c5bb9be20f980efafdabd2ef",
   "baselineF": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
@@ -771,20 +771,21 @@
         98,
         155
       ],
-      "score": 4.3,
-      "nativeSource": "6e0047b498234cd48652034bb1122c15336d7121",
-      "run": 48505029560,
-      "report": "re86-review-6e0047b4.md",
+      "score": 4.4,
+      "nativeSource": "bd7359e19d5cfd8358f7f853a3975dffd5f0b03d",
+      "run": 48549146496,
+      "report": "re86-review-bd7359e1.md",
       "proposals": {
-        "why": 551,
+        "why": 561,
         "check": 561,
         "observed": 0
       },
       "reviewStatus": "complete_for_named_source",
       "pendingCorrectionDelta": false,
-      "ratingSource": "6e0047b498234cd48652034bb1122c15336d7121",
-      "ratingScope": "Revue chronologique 3c suivie des 42 Why relus sur 65c, puis 39 Pourquoi finalisés sur 6e0047b4. Identité des textes, preuves et traces repris contrôlée sur les 561 actions. 72/72 moments mécaniques.",
+      "ratingSource": "bd7359e19d5cfd8358f7f853a3975dffd5f0b03d",
+      "ratingScope": "561 actions, dix Pourquoi de forme relus avec les treize témoins et les revues précédentes. 74 moments mécaniques. Check et Observed inchangés.",
       "fieldReviewFiles": [
+        "re86-delta-bd7359e1.json",
         "re86-delta-6e0047b4.json",
         "re86-delta-65c45cd3.json",
         "re86-delta-d693e563-3c2eb27f.json",
@@ -798,15 +799,15 @@
         "re86-delta-3c2eb27f-L8.json"
       ],
       "nativeArtifact": {
-        "run": 48505029560,
-        "job": 149008637353,
-        "artifactId": 16384070853,
-        "artifactDigest": "sha256:a6c0366c0f2465e7bc41a7f0ef37befdb293337edfc01552c6bb69d8721c2009",
-        "runUrl": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48505029560"
+        "run": 48549146496,
+        "job": 149162320002,
+        "artifactId": 16406203233,
+        "artifactDigest": "sha256:ec62ca79ef4877c4b5b3549dfe566f1e5cb9504ac7c6290b4a04f7c74776bd38",
+        "runUrl": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48549146496"
       },
       "traceVerification": {
-        "report": "series13-6e0047b4-report.json",
-        "sourceSha": "6e0047b498234cd48652034bb1122c15336d7121",
+        "report": "series16-bd7359e1-report.json",
+        "sourceSha": "bd7359e19d5cfd8358f7f853a3975dffd5f0b03d",
         "trace": "84051177248408ec33e9ec8107c0a602f3edc80c418aeed0548ea4849b080963",
         "baselineTrace": "84051177248408ec33e9ec8107c0a602f3edc80c418aeed0548ea4849b080963",
         "sameFTrace": true,
@@ -1041,32 +1042,33 @@
         35,
         29
       ],
-      "score": 3.9,
-      "nativeSource": "65c45cd3bc8b6a6478d74b39f79c4425c78a0988",
-      "run": 48503388745,
-      "report": "snar-review-65c45cd3.md",
+      "score": 4.1,
+      "nativeSource": "8216c070312c77c6eb4ed8a8881638178767f7b7",
+      "run": 48548855768,
+      "report": "snar-review-8216c070.md",
       "proposals": {
-        "why": 162,
+        "why": 163,
         "check": 163,
         "observed": 0
       },
       "reviewStatus": "complete_for_named_source",
       "pendingCorrectionDelta": false,
-      "ratingSource": "65c45cd3bc8b6a6478d74b39f79c4425c78a0988",
-      "ratingScope": "163 actions, six Why et un Check modifiés ; autres champs réutilisés par identité. 84 moments relus, dont 62 mécaniques. A105 Why et tous les Observed réservés.",
+      "ratingSource": "8216c070312c77c6eb4ed8a8881638178767f7b7",
+      "ratingScope": "163 actions, seul Why A105 change. Huit paires relues, 89 distinctes avec les revues précédentes. Check et Observed inchangés.",
       "fieldReviewFiles": [
+        "snar-delta-8216c070.json",
         "snar-field-review-65c45cd3.json"
       ],
       "nativeArtifact": {
-        "run": 48503388745,
-        "job": 149003055093,
-        "artifactId": 16381079353,
-        "artifactDigest": "sha256:7747445886a365b42ceee4d80f22dde23ed165dadfd387706745c446afee9371",
-        "runUrl": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48503388745"
+        "run": 48548855768,
+        "job": 149160137432,
+        "artifactId": 16408142183,
+        "artifactDigest": "sha256:6e64f7a4b4ac5827eeb014640eb04d7ba69b67b2c3c13ed85195051055180121",
+        "runUrl": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48548855768"
       },
       "traceVerification": {
-        "report": "series12-65c45cd3-report.json",
-        "sourceSha": "65c45cd3bc8b6a6478d74b39f79c4425c78a0988",
+        "report": "series15-8216c070-report.json",
+        "sourceSha": "8216c070312c77c6eb4ed8a8881638178767f7b7",
         "trace": "40b06f85374db265048d2038dc306694100f2092255abc2059fea4e09f79169b",
         "baselineTrace": "40b06f85374db265048d2038dc306694100f2092255abc2059fea4e09f79169b",
         "sameFTrace": true,
@@ -1145,10 +1147,10 @@
     "futureEvidence": 0,
     "untraceableEvidence": 0,
     "foreignEvidence": 0,
-    "why": 2396,
+    "why": 2407,
     "check": 3039,
     "observed": 120,
-    "proposedFields": 5555,
-    "notProposed": 6109
+    "proposedFields": 5566,
+    "notProposed": 6098
   }
 }
