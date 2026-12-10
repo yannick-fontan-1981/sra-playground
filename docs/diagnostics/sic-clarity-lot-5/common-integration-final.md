@@ -1,5 +1,17 @@
 # Lot 5 — dossier final pour l’intégration commune SIC
 
+## Deuxième série · décisions et contrôles natifs
+
+Le [rejeu natif](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48635255005) de `2f0d331c` retrouve les commandes, les images publiques et les préfixes des 21 jeux. Il produit 2 665 Check, soit 219 de plus. Les 142 actions relues couvrent les 21 jeux. Le détail des 57 Why, 61 Check et 72 Observed retenus figure dans [les décisions par champ](reader-admissions.json). Huit Why de TR87 conservent leur texte après ajout de la prédiction.
+
+Deux incidents expliquent le statut rouge de ce run. Le test de KATA présentait un seul repère comme preuve d’un changement. Le [test corrigé](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48636621596) rejette ce cas et vérifie le couple avant/après. Les 147 tests ciblés passent sur `ef8a8916`. WA30 a atteint son plafond mural à 600 gestes. [Même source et mêmes plafonds](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48638018950) depuis L1, 613 gestes et neuf niveaux validés, 1 109 champs blancs conservés. Conserver les deux reçus. Sur SS07, les 23 prédictions de relais gardent le texte, l’arbre de prédiction, les références et la date de capture. Le changement de critère requiert une nouvelle signature. Aucun autre champ de ce témoin n’est proposé.
+
+Les douze groupes natifs retenus, témoins inclus, ont pris environ 2 498 secondes cumulées et 902 secondes du premier démarrage de groupe au dernier contrôle avec un pic de sept rejeux simultanés. La durée de chaque rejeu est encadrée par la fin de la préparation Python et le début de l’étape suivante. Les estimations excluent l’essai WA30 interrompu, les tests indépendants et la file initiale.
+
+[Validation du registre](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48639459037) sur `92c56118`. Comparer les couleurs et les preuves de chaque admission avant de les décompter. Aucun changement de stratégie ou de plafond.
+
+[Tableau des 21 jeux](lecture-21.md) · [Registre chiffré](lecture-21.json)
+
 ## Première série · comparaison et contrôles
 
 Le [contrôle des pages](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48633976353) ouvre dans Chromium chaque plage du panneau de production avec les reçus de `7674863d`. Il confirme les 4 163 blancs et 7 504 orange sans champ absent. Les 11 786 canevas et 35 911 liens sont dénombrés. Ce contrôle ne teste pas encore chaque destination. L’essai sans bloc jobs puis le sélecteur trop large sont consignés dans le registre.

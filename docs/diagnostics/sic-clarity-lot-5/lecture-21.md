@@ -27,3 +27,5 @@ Les triplets suivent Why, Check et Observed. La colonne « admis en revue » con
 | TR87 | 4 → 4 | intégrale historique, 199 | 6 / 199 | 199/191/199 | 195/187/0 | 195/187/92 | 123 | 0 | 79.4 | Séparer essai couplé et prise de contrôle |
 | VALV | 4.1 → 4.1 | intégrale historique, 57 | 6 / 57 | 57/57/57 | 57/57/0 | 57/57/57 | 0 | 0 | 100.0 | Réception et diminution du stock distinctes |
 | VOIS | 4.1 → 4.1 | intégrale historique, 196 | 6 / 196 | 196/196/196 | 196/196/0 | 196/196/66 | 130 | 0 | 77.9 | Sélection et publication pendant le préfixe |
+
+Les décisions de la seconde série sont détaillées dans [le registre des champs](reader-admissions.json). Ce tableau conserve encore la mesure de départ.

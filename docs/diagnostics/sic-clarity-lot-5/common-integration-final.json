@@ -12091,6 +12091,291 @@
       "nextSource": "2f0d331ce49965932b479a535c44eed9e647a24a",
       "nextRun": 48635255005,
       "newAdmissions": 0
+    },
+    {
+      "phase": "second-native-series",
+      "source": "2f0d331ce49965932b479a535c44eed9e647a24a",
+      "run": 48635255005,
+      "overall": "failure",
+      "native": "21 games and 7 controls complete. WA30 timed out on action 600 and was replayed from L1 under the same limits on the same SHA.",
+      "artifacts": [
+        {
+          "id": 16453000059,
+          "name": "reader-LS20,LS19,TR87-1",
+          "digest": "sha256:41f6bbd8d77ce109bcb941d7aca45bf2dc7acc70185435fa97d5d7b89a900b6d",
+          "expires_at": "2027-02-08T20:15:51Z"
+        },
+        {
+          "id": 16452496766,
+          "name": "reader-GLOB,GMAP,TRIA,ONDE,DICO-1",
+          "digest": "sha256:7df895c4cfc3bcea1b788a9c2c42f13a73dea4bcd3b0a323e8889241f694e779",
+          "expires_at": "2027-02-08T20:14:57Z"
+        },
+        {
+          "id": 16452486296,
+          "name": "reader-SS07-1",
+          "digest": "sha256:7ed8877a055fa820d4e08c2ead671d5bea928310ff10a5e32efd7be9dfdfae40",
+          "expires_at": "2027-02-08T20:13:01Z"
+        },
+        {
+          "id": 16452041076,
+          "name": "reader-LP85-1",
+          "digest": "sha256:eaa4a76c05d8f241eb6a25bfc6d66bb6660cac4e6a04d98e7b8388c57ad195bf",
+          "expires_at": "2027-02-08T20:15:39Z"
+        },
+        {
+          "id": 16451913757,
+          "name": "reader-REGN,DC22-1",
+          "digest": "sha256:203bd8889de1deb6fe0e716d3d4d8fa5dc7d9a92a0fdff37cee0889f9d3d48bc",
+          "expires_at": "2027-02-08T20:20:34Z"
+        },
+        {
+          "id": 16451777841,
+          "name": "reader-CASC,GRAV,KATA,TRCP,MOTO-1",
+          "digest": "sha256:a5a6557ba97f4c19b3e8167b64a37453c1017f48844d9ee5d33c74a561b01308",
+          "expires_at": "2027-02-08T20:16:41Z"
+        },
+        {
+          "id": 16451626963,
+          "name": "reader-SS09-1",
+          "digest": "sha256:85c5f81e6315b2ee51959e763ea53aaf1a0ac4c2def79711337c8d0b3d055b32",
+          "expires_at": "2027-02-08T20:19:30Z"
+        },
+        {
+          "id": 16451421524,
+          "name": "reader-RSWP,REWI,UPST,CATR-1",
+          "digest": "sha256:20aab6bcb15df5ead017fd32b96c5482c311b044e4d6acf4e86f3f201fe92a1c",
+          "expires_at": "2027-02-08T20:14:45Z"
+        },
+        {
+          "id": 16451416118,
+          "name": "reader-SS08-1",
+          "digest": "sha256:90851a72d438198d7dfb378ff75259dd2d66c6a6821ef2208c2729785eaeb449",
+          "expires_at": "2027-02-08T20:12:56Z"
+        },
+        {
+          "id": 16450624280,
+          "name": "reader-SS06-1",
+          "digest": "sha256:3552f957ff6a078f2bf069ca8b3ae40ff1af17796a8b59354b15edc25212a842",
+          "expires_at": "2027-02-08T20:11:53Z"
+        },
+        {
+          "id": 16450579580,
+          "name": "reader-WA30-1",
+          "digest": "sha256:ddb0f4ba6b5df35d1c798ba97605d091026c4f72d75894247d86823e6b2c3e52",
+          "expires_at": "2027-02-08T20:14:12Z"
+        },
+        {
+          "id": 16450109878,
+          "name": "reader-VC33,TEQU,VALV,VOIS-1",
+          "digest": "sha256:dfd08215b19a8b4d9e8ac7d0461de13a370bd751311104412191a0683ba5dd02",
+          "expires_at": "2027-02-08T20:15:34Z"
+        }
+      ],
+      "controlRun": 48638018950,
+      "controlSource": "2f0d331ce49965932b479a535c44eed9e647a24a",
+      "driver": "f1725acfeb15201509fb2e4e2165e73c3ebef970",
+      "controlArtifacts": [
+        {
+          "id": 16451512564,
+          "name": "reader-WA30-1",
+          "digest": "sha256:10dcf91bb781678a09f859490abc594f3963c51367785b878941489430389720",
+          "expires_at": "2027-02-08T20:22:50Z"
+        }
+      ],
+      "superseded": [
+        "reader-WA30-1 at 48635255005"
+      ],
+      "extraChecks": [
+        {
+          "source": "2f0d331ce49965932b479a535c44eed9e647a24a",
+          "run": 48635255026,
+          "tests": 119,
+          "artifacts": [
+            {
+              "id": 16452422015,
+              "name": "sic-clarity-lot-5-2f0d331ce49965932b479a535c44eed9e647a24a-attempt-1",
+              "digest": "sha256:f490e5c22f12488d38c270644a5b9d939966060150c40aa7be7362130d822dbe",
+              "expires_at": "2027-03-10T20:02:37Z"
+            },
+            {
+              "id": 16452132114,
+              "name": "shared-consumers-2f0d331ce49965932b479a535c44eed9e647a24a-attempt-1",
+              "digest": "sha256:f4bffd19f6013d2c3fa31831e63e2e1370aa1d209db80f0ecdc6cf0361659d75",
+              "expires_at": "2027-03-10T20:02:37Z"
+            }
+          ]
+        },
+        {
+          "source": "ef8a89165d988f100ca96d999a6ea19509ca3aec",
+          "run": 48636621596,
+          "tests": 147,
+          "artifacts": [
+            {
+              "id": 16451297363,
+              "name": "sic-clarity-lot-5-ef8a89165d988f100ca96d999a6ea19509ca3aec-attempt-1",
+              "digest": "sha256:8a9ec02b517568e51e3e7b0789c80101bd55dc3d414c2359362287af46235f50",
+              "expires_at": "2027-03-10T20:09:34Z"
+            }
+          ]
+        }
+      ],
+      "timing": {
+        "parallel": 7,
+        "seconds": 2498,
+        "elapsed": 902,
+        "groups": [
+          {
+            "id": 149469742925,
+            "group": "reader (SS07)",
+            "from": "2026-12-10T20:10:18.108Z",
+            "to": "2026-12-10T20:12:35.021Z",
+            "s": 136.913,
+            "boot": 1796933364805,
+            "close": 1796933586033,
+            "a": 292,
+            "b": 293
+          },
+          {
+            "id": 149469742934,
+            "group": "reader (LS20,LS19,TR87)",
+            "from": "2026-12-10T20:09:33.827Z",
+            "to": "2026-12-10T20:14:50.544Z",
+            "s": 316.717,
+            "boot": 1796933305647,
+            "close": 1796933759897,
+            "a": 294,
+            "b": 295
+          },
+          {
+            "id": 149469742969,
+            "group": "reader (SS08)",
+            "from": "2026-12-10T20:10:13.425Z",
+            "to": "2026-12-10T20:12:23.102Z",
+            "s": 129.677,
+            "boot": 1796933329581,
+            "close": 1796933580644,
+            "a": 296,
+            "b": 297
+          },
+          {
+            "id": 149469743037,
+            "group": "reader (SS06)",
+            "from": "2026-12-10T20:09:30.478Z",
+            "to": "2026-12-10T20:11:26.279Z",
+            "s": 115.801,
+            "boot": 1796933303547,
+            "close": 1796933517855,
+            "a": 295,
+            "b": 296
+          },
+          {
+            "id": 149469743101,
+            "group": "reader (CASC,GRAV,KATA,TRCP,MOTO)",
+            "from": "2026-12-10T20:11:19.554Z",
+            "to": "2026-12-10T20:16:00.212Z",
+            "s": 280.658,
+            "boot": 1796933407195,
+            "close": 1796933807591,
+            "a": 295,
+            "b": 296
+          },
+          {
+            "id": 149469743132,
+            "group": "reader (REGN,DC22)",
+            "from": "2026-12-10T20:12:53.659Z",
+            "to": "2026-12-10T20:19:53.492Z",
+            "s": 419.833,
+            "boot": 1796933503793,
+            "close": 1796934041496,
+            "a": 295,
+            "b": 296
+          },
+          {
+            "id": 149469743134,
+            "group": "reader (RSWP,REWI,UPST,CATR)",
+            "from": "2026-12-10T20:11:17.255Z",
+            "to": "2026-12-10T20:14:11.744Z",
+            "s": 174.489,
+            "boot": 1796933406801,
+            "close": 1796933689184,
+            "a": 296,
+            "b": 297
+          },
+          {
+            "id": 149469743168,
+            "group": "reader (GLOB,GMAP,TRIA,ONDE,DICO)",
+            "from": "2026-12-10T20:11:31.078Z",
+            "to": "2026-12-10T20:14:19.579Z",
+            "s": 168.501,
+            "boot": 1796933408338,
+            "close": 1796933702023,
+            "a": 296,
+            "b": 297
+          },
+          {
+            "id": 149469743221,
+            "group": "reader (VC33,TEQU,VALV,VOIS)",
+            "from": "2026-12-10T20:11:30.580Z",
+            "to": "2026-12-10T20:14:43.839Z",
+            "s": 193.259,
+            "boot": 1796933417450,
+            "close": 1796933740622,
+            "a": 296,
+            "b": 297
+          },
+          {
+            "id": 149469743313,
+            "group": "reader (LP85)",
+            "from": "2026-12-10T20:14:34.046Z",
+            "to": "2026-12-10T20:15:22.545Z",
+            "s": 48.499,
+            "boot": 1796933588212,
+            "close": 1796933743527,
+            "a": 296,
+            "b": 297
+          },
+          {
+            "id": 149469743400,
+            "group": "reader (SS09)",
+            "from": "2026-12-10T20:14:33.542Z",
+            "to": "2026-12-10T20:18:50.985Z",
+            "s": 257.443,
+            "boot": 1796933593853,
+            "close": 1796933977102,
+            "a": 296,
+            "b": 297
+          },
+          {
+            "id": 149479585519,
+            "group": "check (WA30)",
+            "from": "2026-12-10T20:18:34.107Z",
+            "to": "2026-12-10T20:22:49.874Z",
+            "s": 255.767,
+            "boot": 1796933813956,
+            "close": 1796934205865,
+            "a": 320,
+            "b": 321
+          }
+        ]
+      },
+      "sampled": 142,
+      "generated": [
+        3889,
+        2665,
+        3889
+      ],
+      "reviewedForActivation": [
+        57,
+        61,
+        72
+      ],
+      "retainedSS07": 23,
+      "next": {
+        "source": "92c561186b6dcd40a7f774b42b3909f979668ced",
+        "run": 48639459037,
+        "action": "Verify before-and-after text, immediate receipts, retained signatures, links, canvases and actual panel colors."
+      }
     }
   ]
 }
