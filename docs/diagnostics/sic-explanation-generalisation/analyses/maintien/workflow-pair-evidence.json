@@ -1,0 +1,78 @@
+{
+  "schema": "sra.workflow-pair-analysis-evidence.v1",
+  "repository": "yannick-fontan-1981/sra-playground",
+  "analyzedCommit": "6f7c4cda8648ab2e91ac9b6a4273764de80da0fc",
+  "decision": {
+    "SPOR-UPST": "rejected_as_shared_causal_strategy",
+    "M0R0-ESCT": "partial_selective_hold_operator_hypothesis_only",
+    "transferValidated": false
+  },
+  "scope": {
+    "engineModified": false,
+    "gameReplay": false,
+    "campaign": false,
+    "reservedGamesRead": false,
+    "visualPairQualification": false
+  },
+  "nativeSources": {
+    "SPOR_G": "81e97572a31cb2b1592d21ab0f71e86de0d32066",
+    "ESCT_G": "81e97572a31cb2b1592d21ab0f71e86de0d32066",
+    "M0R0_F": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+    "UPST_F": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4"
+  },
+  "reviewSources": [
+    "source-manifest.json",
+    "esct-temporal-facts.json",
+    "m0r0-native-receipt-selection.json",
+    "upst-native-receipt-selection.json"
+  ],
+  "uncertainties": [
+    "M0R0 L6 full public frames and detailed native decision facts were not re-extracted; receipt labels + historical qualification + current code only.",
+    "ESCT editorial proof reconstructs 101 route choices and links prior facts/public returns; it is not a fresh game replay.",
+    "ESCT hold at action81 is undecided. Later matched movement is not a direct observation of the wall hidden under the carrier.",
+    "No graphic difference was qualified for either pair.",
+    "No pair has a demonstrated transfer result."
+  ],
+  "probes": {
+    "artifact": "temporal-guard-probe-results.json",
+    "passed": 8,
+    "scope": "Pure source function calls, four abstract pressure probes and four ESCT archived-state/counterfactual guard probes; no games."
+  },
+  "artifacts": [
+    {
+      "path": "workflow-pair-analysis.md",
+      "sha256": "1ad9fbc4399ea64de2f9fa974aee61965f7e30db449cff8a2453f9d6b7601af1",
+      "bytes": 21898
+    },
+    {
+      "path": "source-manifest.json",
+      "sha256": "8e6c96c6c4506a0810e6cf7a952974dc17e97c5218187f1f30d10a199acd26f1",
+      "bytes": 8598
+    },
+    {
+      "path": "esct-temporal-facts.json",
+      "sha256": "c899a5f0f7987759146e2be2de3b711c2930a73dc6447685d30f753285d7ef0c",
+      "bytes": 17599
+    },
+    {
+      "path": "m0r0-native-receipt-selection.json",
+      "sha256": "9c7d1d607ce8d18591d05953b0c90da2c180ec625af669a9fe2d72da9f79557e",
+      "bytes": 21691
+    },
+    {
+      "path": "upst-native-receipt-selection.json",
+      "sha256": "f0ec458b2d71724082263f87cf63075a0d222ef08ae64fb52f0bf0aadd0bf987",
+      "bytes": 13383
+    },
+    {
+      "path": "probe-temporal-guards.mjs",
+      "sha256": "09eca9b84b33b38c6e712970e9d636cf32a3ddd2dc41b1a47af660bb0f1d78bc",
+      "bytes": 4974
+    },
+    {
+      "path": "temporal-guard-probe-results.json",
+      "sha256": "617fd1a3b6a38f76c9636a2e08581a7e586934a3c8288526b32298e55f9bb916",
+      "bytes": 3213
+    }
+  ]
+}

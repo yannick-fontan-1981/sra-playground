@@ -1,0 +1,194 @@
+[
+  {
+    "path": "src/sic/subset-experiment.ts",
+    "source": "6f7c4cda8648ab2e91ac9b6a4273764de80da0fc",
+    "sha": "7ff932220daa9fdbdc4ff1e45a420ffed61dffe7",
+    "encoding": "utf-8",
+    "url": "https://github.com/yannick-fontan-1981/sra-playground/blob/6f7c4cda8648ab2e91ac9b6a4273764de80da0fc/src/sic/subset-experiment.ts"
+  },
+  {
+    "path": "src/sic/learn-scope-effects.ts",
+    "source": "6f7c4cda8648ab2e91ac9b6a4273764de80da0fc",
+    "sha": "ecb8e3e1570e22093ec67d4a6255e5cb421db090",
+    "encoding": "utf-8",
+    "url": "https://github.com/yannick-fontan-1981/sra-playground/blob/6f7c4cda8648ab2e91ac9b6a4273764de80da0fc/src/sic/learn-scope-effects.ts"
+  },
+  {
+    "path": "src/sic/choice-scope-rationale.ts",
+    "source": "6f7c4cda8648ab2e91ac9b6a4273764de80da0fc",
+    "sha": "7c95989642ad984c4e71c73c572351ece5515f88",
+    "encoding": "utf-8",
+    "url": "https://github.com/yannick-fontan-1981/sra-playground/blob/6f7c4cda8648ab2e91ac9b6a4273764de80da0fc/src/sic/choice-scope-rationale.ts"
+  },
+  {
+    "path": "tests/sic-scope-choice-rationale.test.ts",
+    "source": "6f7c4cda8648ab2e91ac9b6a4273764de80da0fc",
+    "sha": "c89f36b66eeb8afe6933cc850059b4f342afc240",
+    "encoding": "utf-8",
+    "url": "https://github.com/yannick-fontan-1981/sra-playground/blob/6f7c4cda8648ab2e91ac9b6a4273764de80da0fc/tests/sic-scope-choice-rationale.test.ts"
+  },
+  {
+    "path": "src/logos-engine/v6-subset-diagnosis.ts",
+    "source": "6f7c4cda8648ab2e91ac9b6a4273764de80da0fc",
+    "sha": "57dc0a24a896a5cd9d93e8a5b573ed6dc79389b9",
+    "encoding": "utf-8",
+    "url": "https://github.com/yannick-fontan-1981/sra-playground/blob/6f7c4cda8648ab2e91ac9b6a4273764de80da0fc/src/logos-engine/v6-subset-diagnosis.ts",
+    "verifiedSameAt": [
+      "71ad8b32e1f0f18529e4221438ab02c45392f625"
+    ]
+  },
+  {
+    "path": "src/sic/observed-group-effects.ts",
+    "source": "6f7c4cda8648ab2e91ac9b6a4273764de80da0fc",
+    "sha": "e51b7a5b831d3a6c61ec25d3856e206637119304",
+    "encoding": "utf-8",
+    "url": "https://github.com/yannick-fontan-1981/sra-playground/blob/6f7c4cda8648ab2e91ac9b6a4273764de80da0fc/src/sic/observed-group-effects.ts"
+  },
+  {
+    "path": "src/sic/group-test-exhaustion.ts",
+    "source": "6f7c4cda8648ab2e91ac9b6a4273764de80da0fc",
+    "sha": "6c32ea13aeb25d14bfac8c306f60bd4146601564",
+    "encoding": "utf-8",
+    "url": "https://github.com/yannick-fontan-1981/sra-playground/blob/6f7c4cda8648ab2e91ac9b6a4273764de80da0fc/src/sic/group-test-exhaustion.ts",
+    "verifiedSameAt": [
+      "71ad8b32e1f0f18529e4221438ab02c45392f625"
+    ]
+  },
+  {
+    "path": "src/sic/strategy-agenda.ts",
+    "source": "6f7c4cda8648ab2e91ac9b6a4273764de80da0fc",
+    "sha": "34eb22c541204eb62d1f808837345ab27d52d88b",
+    "encoding": "utf-8",
+    "url": "https://github.com/yannick-fontan-1981/sra-playground/blob/6f7c4cda8648ab2e91ac9b6a4273764de80da0fc/src/sic/strategy-agenda.ts",
+    "verifiedSameAt": [
+      "71ad8b32e1f0f18529e4221438ab02c45392f625"
+    ]
+  },
+  {
+    "path": "src/sic/discriminating-experiment.ts",
+    "source": "6f7c4cda8648ab2e91ac9b6a4273764de80da0fc",
+    "sha": "058fa1a65fa0bb7a16b0662c2402a50b42e92092",
+    "encoding": "utf-8",
+    "url": "https://github.com/yannick-fontan-1981/sra-playground/blob/6f7c4cda8648ab2e91ac9b6a4273764de80da0fc/src/sic/discriminating-experiment.ts",
+    "verifiedSameAt": [
+      "71ad8b32e1f0f18529e4221438ab02c45392f625"
+    ]
+  },
+  {
+    "path": "src/logos-engine/v6-support-measurements.ts",
+    "source": "6f7c4cda8648ab2e91ac9b6a4273764de80da0fc",
+    "sha": "ac03bfbdbc29be5f6f250987da08443ddf86cd12",
+    "encoding": "utf-8",
+    "url": "https://github.com/yannick-fontan-1981/sra-playground/blob/6f7c4cda8648ab2e91ac9b6a4273764de80da0fc/src/logos-engine/v6-support-measurements.ts",
+    "verifiedSameAt": [
+      "71ad8b32e1f0f18529e4221438ab02c45392f625"
+    ]
+  },
+  {
+    "path": "src/logos-engine/v6-hash.ts",
+    "source": "6f7c4cda8648ab2e91ac9b6a4273764de80da0fc",
+    "sha": "3c12c475dd35d3170d49ae26b53ada9a026f65b5",
+    "encoding": "utf-8",
+    "url": "https://github.com/yannick-fontan-1981/sra-playground/blob/6f7c4cda8648ab2e91ac9b6a4273764de80da0fc/src/logos-engine/v6-hash.ts",
+    "verifiedSameAt": [
+      "71ad8b32e1f0f18529e4221438ab02c45392f625"
+    ]
+  },
+  {
+    "path": "src/logos-engine/v6-native-observer.ts",
+    "source": "6f7c4cda8648ab2e91ac9b6a4273764de80da0fc",
+    "sha": "d0badb403b1d1a9d42383a0f5045b685f9d8493d",
+    "encoding": "utf-8",
+    "url": "https://github.com/yannick-fontan-1981/sra-playground/blob/6f7c4cda8648ab2e91ac9b6a4273764de80da0fc/src/logos-engine/v6-native-observer.ts",
+    "verifiedSameAt": [
+      "71ad8b32e1f0f18529e4221438ab02c45392f625"
+    ]
+  },
+  {
+    "path": "src/logos-engine/canonical.ts",
+    "source": "6f7c4cda8648ab2e91ac9b6a4273764de80da0fc",
+    "sha": "c8da3a57a8aef9c201e80aa40968ef776c63d502",
+    "encoding": "utf-8",
+    "url": "https://github.com/yannick-fontan-1981/sra-playground/blob/6f7c4cda8648ab2e91ac9b6a4273764de80da0fc/src/logos-engine/canonical.ts",
+    "verifiedSameAt": [
+      "71ad8b32e1f0f18529e4221438ab02c45392f625"
+    ]
+  },
+  {
+    "path": "src/logos-engine/bounded-weak-cache.ts",
+    "source": "6f7c4cda8648ab2e91ac9b6a4273764de80da0fc",
+    "sha": "e88949110bd30370b3792409c4c883485ecbb582",
+    "encoding": "utf-8",
+    "url": "https://github.com/yannick-fontan-1981/sra-playground/blob/6f7c4cda8648ab2e91ac9b6a4273764de80da0fc/src/logos-engine/bounded-weak-cache.ts",
+    "verifiedSameAt": [
+      "71ad8b32e1f0f18529e4221438ab02c45392f625"
+    ]
+  },
+  {
+    "path": "src/logos-engine/sharded-weak-set.ts",
+    "source": "6f7c4cda8648ab2e91ac9b6a4273764de80da0fc",
+    "sha": "80c6557963f1cc1a3026b57c01d19aa68b826309",
+    "encoding": "utf-8",
+    "url": "https://github.com/yannick-fontan-1981/sra-playground/blob/6f7c4cda8648ab2e91ac9b6a4273764de80da0fc/src/logos-engine/sharded-weak-set.ts",
+    "verifiedSameAt": [
+      "71ad8b32e1f0f18529e4221438ab02c45392f625"
+    ]
+  },
+  {
+    "path": "src/sic/need-identity.ts",
+    "source": "6f7c4cda8648ab2e91ac9b6a4273764de80da0fc",
+    "sha": "7bae7e3fd3551fd8b3ad131abc1e5930d339da6a",
+    "encoding": "utf-8",
+    "url": "https://github.com/yannick-fontan-1981/sra-playground/blob/6f7c4cda8648ab2e91ac9b6a4273764de80da0fc/src/sic/need-identity.ts",
+    "verifiedSameAt": [
+      "71ad8b32e1f0f18529e4221438ab02c45392f625"
+    ]
+  },
+  {
+    "path": "src/logos-engine/v6-public-return-visuals.ts",
+    "source": "6f7c4cda8648ab2e91ac9b6a4273764de80da0fc",
+    "sha": "9f78d8dd4cb0409c320000eab6e5f87014577f57",
+    "encoding": "utf-8",
+    "url": "https://github.com/yannick-fontan-1981/sra-playground/blob/6f7c4cda8648ab2e91ac9b6a4273764de80da0fc/src/logos-engine/v6-public-return-visuals.ts",
+    "verifiedSameAt": [
+      "71ad8b32e1f0f18529e4221438ab02c45392f625"
+    ]
+  },
+  {
+    "path": "src/sic/navigation-primitives.ts",
+    "source": "6f7c4cda8648ab2e91ac9b6a4273764de80da0fc",
+    "sha": "8bf868651f63f1d1793c8f62e0440943c6600674",
+    "encoding": "utf-8",
+    "url": "https://github.com/yannick-fontan-1981/sra-playground/blob/6f7c4cda8648ab2e91ac9b6a4273764de80da0fc/src/sic/navigation-primitives.ts",
+    "verifiedSameAt": [
+      "71ad8b32e1f0f18529e4221438ab02c45392f625"
+    ]
+  },
+  {
+    "path": "source-c/src/sic/subset-experiment.ts",
+    "source": "71ad8b32e1f0f18529e4221438ab02c45392f625",
+    "sha": "c0f0219216a02b219ac5c66a16e3349d73f93b67",
+    "encoding": "utf-8",
+    "url": "https://github.com/yannick-fontan-1981/sra-playground/blob/71ad8b32e1f0f18529e4221438ab02c45392f625/src/sic/subset-experiment.ts"
+  },
+  {
+    "path": "source-c/src/sic/learn-scope-effects.ts",
+    "source": "71ad8b32e1f0f18529e4221438ab02c45392f625",
+    "sha": "0b5d31fd2f19d0c881dadb4d131ace7c74c37ab4",
+    "encoding": "utf-8",
+    "url": "https://github.com/yannick-fontan-1981/sra-playground/blob/71ad8b32e1f0f18529e4221438ab02c45392f625/src/sic/learn-scope-effects.ts"
+  },
+  {
+    "path": "src/sic/slot-permutation.ts",
+    "source": "6f7c4cda8648ab2e91ac9b6a4273764de80da0fc",
+    "sha": "018a92ddc4c4c9ba9131f9a1450569b00d0fba02",
+    "url": "https://github.com/yannick-fontan-1981/sra-playground/blob/6f7c4cda8648ab2e91ac9b6a4273764de80da0fc/src/sic/slot-permutation.ts"
+  },
+  {
+    "path": "LP85-F-native-receipt.json",
+    "source": "6f7c4cda8648ab2e91ac9b6a4273764de80da0fc",
+    "nativeRunSource": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+    "sha": "60f430079ce212d075ff7b0baf479022831f92ef",
+    "url": "https://github.com/yannick-fontan-1981/sra-playground/blob/6f7c4cda8648ab2e91ac9b6a4273764de80da0fc/docs/diagnostics/sic-choice-rationale-109/candidate-f-native-receipts/LP85.json"
+  }
+]

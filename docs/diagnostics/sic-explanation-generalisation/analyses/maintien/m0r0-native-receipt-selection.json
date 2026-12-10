@@ -1,0 +1,1185 @@
+{
+  "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+  "sourceDirty": false,
+  "sourceTreeFingerprint": "27c8a9cb42c9cf3ce60cabf6d2b2a971bfa94d062b6e56ac9c84398cbdfb3f16",
+  "trace": "d52f4f1d457c15cef26f2e207f68d5aa33b6df93ca2d756f9a095580200dfa53",
+  "eventTrace": "5af5e3d485dcb382392dfcb55fd7642eb05e4a473b7fe472b522bd45e63980e5",
+  "levelStats": [
+    {
+      "level": 1,
+      "won": true,
+      "activeMs": 3240,
+      "budget": {
+        "actions": 24,
+        "activeTimeMs": 11000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=M0R0; level=1; won=true",
+        "timeBasis": "measured"
+      },
+      "actions": 19,
+      "ms": 3556,
+      "gameMs": 98,
+      "costs": {
+        "init": {
+          "ms": 694,
+          "count": 1
+        },
+        "advance": {
+          "ms": 2157,
+          "count": 19
+        },
+        "resume": {
+          "ms": 368,
+          "count": 4
+        }
+      },
+      "graph": "c76d033d1e0a5324b8509fec0c15a0bf25d1235b73cbeca5f56d75bd7108a686",
+      "deltas": 1586,
+      "acquiredRecords": 19,
+      "nodes": 525,
+      "traceEvents": 58,
+      "prefixHash": "7a4a5f9132ebaf038bf0ec96697749301b7c1e1b65ac0388de0925b0cfb94e98",
+      "scoredMs": 2095,
+      "settlementMs": 1460
+    },
+    {
+      "level": 2,
+      "won": true,
+      "activeMs": 7128,
+      "budget": {
+        "actions": 33,
+        "activeTimeMs": 18000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=M0R0; level=2; won=true",
+        "timeBasis": "measured"
+      },
+      "actions": 27,
+      "ms": 7540,
+      "gameMs": 150,
+      "costs": {
+        "init": {
+          "ms": 0,
+          "count": 0
+        },
+        "advance": {
+          "ms": 6486,
+          "count": 27
+        },
+        "resume": {
+          "ms": 573,
+          "count": 6
+        }
+      },
+      "graph": "62715f46933499d520acef1c0976c0d16472feba21e9a633e0ce943426cc0b01",
+      "deltas": 3107,
+      "acquiredRecords": 46,
+      "nodes": 766,
+      "traceEvents": 128,
+      "prefixHash": "b5218c24cf5c27a1edcaaec26cd34fa5903e3fc59190c70e6c6ad14986ce9f7d",
+      "scoredMs": 5913,
+      "settlementMs": 1627
+    },
+    {
+      "level": 3,
+      "won": true,
+      "activeMs": 13848,
+      "budget": {
+        "actions": 69,
+        "activeTimeMs": 30000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=M0R0; level=3; won=true",
+        "timeBasis": "measured"
+      },
+      "actions": 57,
+      "ms": 14856,
+      "gameMs": 252,
+      "costs": {
+        "init": {
+          "ms": 0,
+          "count": 0
+        },
+        "advance": {
+          "ms": 10146,
+          "count": 57
+        },
+        "resume": {
+          "ms": 3708,
+          "count": 57
+        }
+      },
+      "graph": "f3dea1851b58102d650bd4b40f2db3a6b31451a45d5f9998b51ebe83068d59d9",
+      "deltas": 15973,
+      "acquiredRecords": 103,
+      "nodes": 1487,
+      "traceEvents": 128,
+      "prefixHash": "b80f1b6d498d2d0deeee9476a1ce96f08c83d023396dad42a5aba4e674c594c5",
+      "scoredMs": 14709,
+      "settlementMs": 148
+    },
+    {
+      "level": 4,
+      "won": true,
+      "activeMs": 3569,
+      "budget": {
+        "actions": 16,
+        "activeTimeMs": 12000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=M0R0; level=4; won=true",
+        "timeBasis": "measured"
+      },
+      "actions": 11,
+      "ms": 3759,
+      "gameMs": 56,
+      "costs": {
+        "init": {
+          "ms": 0,
+          "count": 0
+        },
+        "advance": {
+          "ms": 2860,
+          "count": 11
+        },
+        "resume": {
+          "ms": 703,
+          "count": 11
+        }
+      },
+      "graph": "6e2bf0aa299c45c257d786dbc2292cbfd28c1c8eba2ef9ed1be8585418d982c0",
+      "deltas": 18459,
+      "acquiredRecords": 114,
+      "nodes": 1628,
+      "traceEvents": 128,
+      "prefixHash": "7f58445a5f1ef979b31c4cb121a5bc50169012536ff96997e68f136982b76439",
+      "scoredMs": 3645,
+      "settlementMs": 114
+    },
+    {
+      "level": 5,
+      "won": true,
+      "activeMs": 9325,
+      "budget": {
+        "actions": 59,
+        "activeTimeMs": 24000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=M0R0; level=5; won=true",
+        "timeBasis": "measured"
+      },
+      "actions": 49,
+      "ms": 10224,
+      "gameMs": 236,
+      "costs": {
+        "init": {
+          "ms": 0,
+          "count": 0
+        },
+        "advance": {
+          "ms": 7888,
+          "count": 49
+        },
+        "resume": {
+          "ms": 1415,
+          "count": 21
+        }
+      },
+      "graph": "fecbd88a393b6c4579f373f5f5bc6375c1d77f0de0a148ebdcf0152c393102fe",
+      "deltas": 23330,
+      "acquiredRecords": 163,
+      "nodes": 2024,
+      "traceEvents": 128,
+      "prefixHash": "268518470ced21b331a1591ec79263a3b4dadf15984124d5d347049f843b70a8",
+      "scoredMs": 9805,
+      "settlementMs": 419
+    },
+    {
+      "level": 6,
+      "won": true,
+      "activeMs": 14557,
+      "budget": {
+        "actions": 57,
+        "activeTimeMs": 25000,
+        "source": "docs/architecture/sic-v8-validation.md :: M0R0 niveau 6, tenir une plaque avec un bloc mobile",
+        "timeBasis": "measured"
+      },
+      "actions": 47,
+      "ms": 15525,
+      "gameMs": 372,
+      "costs": {
+        "init": {
+          "ms": 0,
+          "count": 0
+        },
+        "advance": {
+          "ms": 9866,
+          "count": 47
+        },
+        "resume": {
+          "ms": 4580,
+          "count": 47
+        }
+      },
+      "graph": "97647c0d527423ccaa8e8298cd4a73638e59b392b36fae75d4120309308cee53",
+      "deltas": 33951,
+      "acquiredRecords": 210,
+      "nodes": 2726,
+      "traceEvents": 128,
+      "prefixHash": "d52f4f1d457c15cef26f2e207f68d5aa33b6df93ca2d756f9a095580200dfa53",
+      "scoredMs": 15362,
+      "settlementMs": 164
+    }
+  ],
+  "selectedEffects": [
+    {
+      "sequence": 164,
+      "effect": [
+        1,
+        null,
+        64,
+        [
+          18,
+          18,
+          45,
+          25
+        ],
+        1,
+        5,
+        "P05",
+        "sic_verify_coupled_route",
+        "Measure how this direction moves each member on the new board",
+        9
+      ]
+    },
+    {
+      "sequence": 165,
+      "effect": [
+        2,
+        null,
+        66,
+        [
+          0,
+          0,
+          63,
+          63
+        ],
+        1,
+        5,
+        "P05",
+        "sic_verify_coupled_route",
+        "Measure how this direction moves each member on the new board",
+        8
+      ]
+    },
+    {
+      "sequence": 166,
+      "effect": [
+        3,
+        null,
+        64,
+        [
+          14,
+          22,
+          49,
+          25
+        ],
+        1,
+        5,
+        "P05",
+        "sic_verify_coupled_route",
+        "Measure how this direction moves each member on the new board",
+        8
+      ]
+    },
+    {
+      "sequence": 167,
+      "effect": [
+        4,
+        null,
+        66,
+        [
+          1,
+          0,
+          62,
+          63
+        ],
+        1,
+        5,
+        "P05",
+        "sic_verify_coupled_route",
+        "Measure how this direction moves each member on the new board",
+        8
+      ]
+    },
+    {
+      "sequence": 168,
+      "effect": [
+        1,
+        null,
+        64,
+        [
+          18,
+          18,
+          45,
+          25
+        ],
+        1,
+        5,
+        "P07",
+        "sic_verify_coupled_route",
+        "Reach the next joint position using the observed shared controls",
+        16
+      ]
+    },
+    {
+      "sequence": 169,
+      "effect": [
+        1,
+        null,
+        162,
+        [
+          2,
+          0,
+          61,
+          63
+        ],
+        1,
+        5,
+        "P05",
+        "sic_verify_coupled_route",
+        "Compare the marked passage before and after the move onto or off its plate",
+        8
+      ]
+    },
+    {
+      "sequence": 170,
+      "effect": [
+        6,
+        {
+          "x": 31,
+          "y": 43
+        },
+        36,
+        [
+          18,
+          14,
+          45,
+          44
+        ],
+        1,
+        5,
+        "P05",
+        "sic_verify_coupled_route",
+        "Select the movable stop",
+        8
+      ]
+    },
+    {
+      "sequence": 171,
+      "effect": [
+        3,
+        null,
+        8,
+        [
+          27,
+          43,
+          32,
+          44
+        ],
+        1,
+        5,
+        "P07",
+        "sic_verify_coupled_route",
+        "Reposition the selected stop while both pieces stay in place",
+        8
+      ]
+    },
+    {
+      "sequence": 172,
+      "effect": [
+        1,
+        null,
+        10,
+        [
+          3,
+          0,
+          60,
+          63
+        ],
+        1,
+        5,
+        "P07",
+        "sic_verify_coupled_route",
+        "Reposition the selected stop while both pieces stay in place",
+        8
+      ]
+    },
+    {
+      "sequence": 173,
+      "effect": [
+        1,
+        null,
+        8,
+        [
+          27,
+          35,
+          28,
+          40
+        ],
+        1,
+        5,
+        "P07",
+        "sic_verify_coupled_route",
+        "Reposition the selected stop while both pieces stay in place",
+        8
+      ]
+    },
+    {
+      "sequence": 174,
+      "effect": [
+        3,
+        null,
+        10,
+        [
+          4,
+          0,
+          59,
+          63
+        ],
+        1,
+        5,
+        "P07",
+        "sic_verify_coupled_route",
+        "Reposition the selected stop while both pieces stay in place",
+        8
+      ]
+    },
+    {
+      "sequence": 175,
+      "effect": [
+        1,
+        null,
+        8,
+        [
+          23,
+          31,
+          24,
+          36
+        ],
+        1,
+        5,
+        "P07",
+        "sic_verify_coupled_route",
+        "Move the selected stop through the open passage",
+        8
+      ]
+    },
+    {
+      "sequence": 176,
+      "effect": [
+        1,
+        null,
+        10,
+        [
+          5,
+          0,
+          58,
+          63
+        ],
+        1,
+        5,
+        "P07",
+        "sic_verify_coupled_route",
+        "Reposition the selected stop while both pieces stay in place",
+        8
+      ]
+    },
+    {
+      "sequence": 177,
+      "effect": [
+        1,
+        null,
+        8,
+        [
+          23,
+          23,
+          24,
+          28
+        ],
+        1,
+        5,
+        "P07",
+        "sic_verify_coupled_route",
+        "Reposition the selected stop while both pieces stay in place",
+        8
+      ]
+    },
+    {
+      "sequence": 178,
+      "effect": [
+        1,
+        null,
+        8,
+        [
+          23,
+          19,
+          24,
+          24
+        ],
+        1,
+        5,
+        "P07",
+        "sic_verify_coupled_route",
+        "Reposition the selected stop while both pieces stay in place",
+        8
+      ]
+    },
+    {
+      "sequence": 179,
+      "effect": [
+        3,
+        null,
+        10,
+        [
+          6,
+          0,
+          57,
+          63
+        ],
+        1,
+        5,
+        "P07",
+        "sic_verify_coupled_route",
+        "Reposition the selected stop while both pieces stay in place",
+        8
+      ]
+    },
+    {
+      "sequence": 180,
+      "effect": [
+        6,
+        {
+          "x": 19,
+          "y": 15
+        },
+        36,
+        [
+          18,
+          14,
+          45,
+          20
+        ],
+        1,
+        5,
+        "P07",
+        "sic_verify_coupled_route",
+        "Return the directional controls to the two pieces",
+        8
+      ]
+    },
+    {
+      "sequence": 181,
+      "effect": [
+        2,
+        null,
+        82,
+        [
+          7,
+          0,
+          56,
+          63
+        ],
+        1,
+        5,
+        "P05",
+        "sic_verify_coupled_route",
+        "Keep one piece on its plate while the other moves",
+        8
+      ]
+    },
+    {
+      "sequence": 182,
+      "effect": [
+        2,
+        null,
+        32,
+        [
+          42,
+          18,
+          45,
+          25
+        ],
+        1,
+        5,
+        "P07",
+        "sic_verify_coupled_route",
+        "Keep one piece on its plate while the other moves",
+        8
+      ]
+    },
+    {
+      "sequence": 183,
+      "effect": [
+        2,
+        null,
+        34,
+        [
+          8,
+          0,
+          55,
+          63
+        ],
+        1,
+        5,
+        "P07",
+        "sic_verify_coupled_route",
+        "Keep one piece on its plate while the other moves",
+        8
+      ]
+    },
+    {
+      "sequence": 184,
+      "effect": [
+        2,
+        null,
+        32,
+        [
+          42,
+          26,
+          45,
+          33
+        ],
+        1,
+        5,
+        "P07",
+        "sic_verify_coupled_route",
+        "Keep one piece on its plate while the other moves",
+        8
+      ]
+    },
+    {
+      "sequence": 185,
+      "effect": [
+        6,
+        {
+          "x": 19,
+          "y": 19
+        },
+        36,
+        [
+          18,
+          14,
+          45,
+          33
+        ],
+        1,
+        5,
+        "P07",
+        "sic_verify_coupled_route",
+        "Select the movable stop",
+        8
+      ]
+    },
+    {
+      "sequence": 186,
+      "effect": [
+        2,
+        null,
+        10,
+        [
+          9,
+          0,
+          54,
+          63
+        ],
+        1,
+        5,
+        "P07",
+        "sic_verify_coupled_route",
+        "Reposition the selected stop while both pieces stay in place",
+        8
+      ]
+    },
+    {
+      "sequence": 187,
+      "effect": [
+        2,
+        null,
+        8,
+        [
+          19,
+          23,
+          20,
+          28
+        ],
+        1,
+        5,
+        "P07",
+        "sic_verify_coupled_route",
+        "Reposition the selected stop while both pieces stay in place",
+        8
+      ]
+    },
+    {
+      "sequence": 188,
+      "effect": [
+        4,
+        null,
+        10,
+        [
+          10,
+          0,
+          53,
+          63
+        ],
+        1,
+        5,
+        "P07",
+        "sic_verify_coupled_route",
+        "Reposition the selected stop while both pieces stay in place",
+        8
+      ]
+    },
+    {
+      "sequence": 189,
+      "effect": [
+        6,
+        {
+          "x": 19,
+          "y": 15
+        },
+        36,
+        [
+          18,
+          14,
+          45,
+          33
+        ],
+        1,
+        5,
+        "P07",
+        "sic_verify_coupled_route",
+        "Return the directional controls to the two pieces",
+        8
+      ]
+    },
+    {
+      "sequence": 190,
+      "effect": [
+        2,
+        null,
+        98,
+        [
+          11,
+          0,
+          52,
+          63
+        ],
+        1,
+        5,
+        "P05",
+        "sic_verify_coupled_route",
+        "Compare the marked passage before and after the move onto or off its plate",
+        8
+      ]
+    },
+    {
+      "sequence": 191,
+      "effect": [
+        2,
+        null,
+        64,
+        [
+          18,
+          18,
+          45,
+          41
+        ],
+        1,
+        5,
+        "P07",
+        "sic_verify_coupled_route",
+        "Reach the next joint position using the observed shared controls",
+        8
+      ]
+    },
+    {
+      "sequence": 192,
+      "effect": [
+        2,
+        null,
+        64,
+        [
+          18,
+          22,
+          45,
+          45
+        ],
+        1,
+        5,
+        "P07",
+        "sic_verify_coupled_route",
+        "Reach the next joint position using the observed shared controls",
+        8
+      ]
+    },
+    {
+      "sequence": 193,
+      "effect": [
+        4,
+        null,
+        34,
+        [
+          12,
+          0,
+          51,
+          63
+        ],
+        1,
+        5,
+        "P07",
+        "sic_verify_coupled_route",
+        "Use the movable stop to hold one piece while the other moves",
+        8
+      ]
+    },
+    {
+      "sequence": 194,
+      "effect": [
+        4,
+        null,
+        32,
+        [
+          34,
+          42,
+          41,
+          45
+        ],
+        1,
+        5,
+        "P07",
+        "sic_verify_coupled_route",
+        "Use the movable stop to hold one piece while the other moves",
+        8
+      ]
+    },
+    {
+      "sequence": 195,
+      "effect": [
+        4,
+        null,
+        34,
+        [
+          13,
+          0,
+          50,
+          63
+        ],
+        1,
+        5,
+        "P07",
+        "sic_verify_coupled_route",
+        "Use the movable stop to hold one piece while the other moves",
+        8
+      ]
+    },
+    {
+      "sequence": 196,
+      "effect": [
+        4,
+        null,
+        32,
+        [
+          26,
+          42,
+          33,
+          45
+        ],
+        1,
+        5,
+        "P07",
+        "sic_verify_coupled_route",
+        "Use the movable stop to hold one piece while the other moves",
+        8
+      ]
+    },
+    {
+      "sequence": 197,
+      "effect": [
+        4,
+        null,
+        34,
+        [
+          14,
+          0,
+          49,
+          63
+        ],
+        1,
+        5,
+        "P07",
+        "sic_verify_coupled_route",
+        "Use the movable stop to hold one piece while the other moves",
+        8
+      ]
+    },
+    {
+      "sequence": 198,
+      "effect": [
+        4,
+        null,
+        80,
+        [
+          14,
+          30,
+          25,
+          45
+        ],
+        1,
+        5,
+        "P07",
+        "sic_verify_coupled_route",
+        "Use the movable stop to hold one piece while the other moves",
+        8
+      ]
+    },
+    {
+      "sequence": 199,
+      "effect": [
+        6,
+        {
+          "x": 23,
+          "y": 27
+        },
+        36,
+        [
+          18,
+          26,
+          24,
+          45
+        ],
+        1,
+        5,
+        "P07",
+        "sic_verify_coupled_route",
+        "Select the movable stop",
+        8
+      ]
+    },
+    {
+      "sequence": 200,
+      "effect": [
+        2,
+        null,
+        10,
+        [
+          15,
+          0,
+          48,
+          63
+        ],
+        1,
+        5,
+        "P07",
+        "sic_verify_coupled_route",
+        "Move the selected stop through the open passage",
+        8
+      ]
+    },
+    {
+      "sequence": 201,
+      "effect": [
+        2,
+        null,
+        8,
+        [
+          23,
+          31,
+          24,
+          36
+        ],
+        1,
+        5,
+        "P07",
+        "sic_verify_coupled_route",
+        "Reposition the selected stop while both pieces stay in place",
+        8
+      ]
+    },
+    {
+      "sequence": 202,
+      "effect": [
+        2,
+        null,
+        10,
+        [
+          16,
+          0,
+          47,
+          63
+        ],
+        1,
+        5,
+        "P07",
+        "sic_verify_coupled_route",
+        "Reposition the selected stop while both pieces stay in place",
+        8
+      ]
+    },
+    {
+      "sequence": 203,
+      "effect": [
+        2,
+        null,
+        8,
+        [
+          23,
+          39,
+          24,
+          44
+        ],
+        1,
+        5,
+        "P07",
+        "sic_verify_coupled_route",
+        "Reposition the selected stop while both pieces stay in place",
+        8
+      ]
+    },
+    {
+      "sequence": 204,
+      "effect": [
+        2,
+        null,
+        8,
+        [
+          23,
+          43,
+          24,
+          48
+        ],
+        1,
+        5,
+        "P07",
+        "sic_verify_coupled_route",
+        "Reposition the selected stop while both pieces stay in place",
+        8
+      ]
+    },
+    {
+      "sequence": 205,
+      "effect": [
+        3,
+        null,
+        10,
+        [
+          17,
+          0,
+          46,
+          63
+        ],
+        1,
+        5,
+        "P07",
+        "sic_verify_coupled_route",
+        "Reposition the selected stop while both pieces stay in place",
+        8
+      ]
+    },
+    {
+      "sequence": 206,
+      "effect": [
+        6,
+        {
+          "x": 19,
+          "y": 27
+        },
+        36,
+        [
+          18,
+          26,
+          21,
+          48
+        ],
+        1,
+        5,
+        "P07",
+        "sic_verify_coupled_route",
+        "Return the directional controls to the two pieces",
+        8
+      ]
+    },
+    {
+      "sequence": 207,
+      "effect": [
+        2,
+        null,
+        34,
+        [
+          18,
+          0,
+          45,
+          63
+        ],
+        1,
+        5,
+        "P07",
+        "sic_verify_coupled_route",
+        "Keep one piece on its plate while the other moves",
+        8
+      ]
+    },
+    {
+      "sequence": 208,
+      "effect": [
+        2,
+        null,
+        32,
+        [
+          18,
+          30,
+          21,
+          37
+        ],
+        1,
+        5,
+        "P07",
+        "sic_verify_coupled_route",
+        "Keep one piece on its plate while the other moves",
+        8
+      ]
+    },
+    {
+      "sequence": 209,
+      "effect": [
+        2,
+        null,
+        34,
+        [
+          18,
+          0,
+          44,
+          63
+        ],
+        1,
+        5,
+        "P07",
+        "sic_verify_coupled_route",
+        "Keep one piece on its plate while the other moves",
+        8
+      ]
+    },
+    {
+      "sequence": 210,
+      "effect": [
+        2,
+        null,
+        64,
+        [
+          14,
+          30,
+          25,
+          41
+        ],
+        1,
+        6,
+        "P07",
+        "sic_verify_coupled_route",
+        "Keep one piece on its plate while the other moves",
+        8
+      ]
+    }
+  ]
+}

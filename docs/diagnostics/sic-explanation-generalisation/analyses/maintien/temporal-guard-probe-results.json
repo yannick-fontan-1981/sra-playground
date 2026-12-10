@@ -1,0 +1,100 @@
+{
+  "schema": "sra.workflow-temporal-source-probe.v1",
+  "analyzedCommit": "6f7c4cda8648ab2e91ac9b6a4273764de80da0fc",
+  "nativeEsctSource": "81e97572a31cb2b1592d21ab0f71e86de0d32066",
+  "node": "v24.22.3",
+  "scope": "Read-only source function probes on one abstract pressure state and two archived ESCT public decision states. No game replay, no transfer test, no held-out content.",
+  "sourceFingerprints": {
+    "src/sic/pressure-coupled-route.ts": "04bac08a6447219e32762fec318e208d3a99eacd26732339367c9ad9c41f39af",
+    "src/sic/observed-route-intervention.ts": "844d8781188dd38c4c63a4a2f64f53ba432016495baf5c88737c55c1c3f854ba"
+  },
+  "passed": 8,
+  "checks": [
+    {
+      "name": "release_holder_while_other_enters_gate",
+      "value": null,
+      "interpretation": "Rejected: before-open is insufficient when the move removes the last plate occupant and leaves the other member in the gate."
+    },
+    {
+      "name": "same_move_with_stop_preserving_holder",
+      "value": {
+        "command": "ACTION2",
+        "positions": [
+          6,
+          12
+        ],
+        "changes": [],
+        "gateCrossings": [
+          0
+        ]
+      },
+      "interpretation": "Accepted projected step: a stop blocks only the holder, preserving the gate while the other member enters."
+    },
+    {
+      "name": "release_when_other_leaves_gate",
+      "value": {
+        "command": "ACTION2",
+        "positions": [
+          11,
+          17
+        ],
+        "changes": [
+          0
+        ],
+        "gateCrossings": []
+      },
+      "interpretation": "The projection allows closure once no member remains in the gate. This does not prove that the remaining full plan succeeds."
+    },
+    {
+      "name": "establish_and_try_consume_in_same_move",
+      "value": {
+        "command": "ACTION2",
+        "positions": [
+          6,
+          7
+        ],
+        "changes": [
+          0
+        ],
+        "gateCrossings": []
+      },
+      "interpretation": "The engine checks entry against the opening before the command; opening and entering in one step are not interchangeable."
+    },
+    {
+      "name": "esct_native_choice_85",
+      "value": {
+        "kind": "release",
+        "target": 28,
+        "actor": 28,
+        "action": "ACTION5",
+        "carrier": 40,
+        "toggle": true,
+        "rival": null
+      },
+      "interpretation": "Reproduces this archived native branch from its retained structured facts, not a new game execution."
+    },
+    {
+      "name": "esct_counterfactual_guard_85",
+      "value": null,
+      "interpretation": "At the release position, a cue away from the prepared opening prevents release."
+    },
+    {
+      "name": "esct_native_choice_86",
+      "value": {
+        "kind": "seal",
+        "target": 28,
+        "actor": 28,
+        "action": "ACTION5",
+        "carrier": 52,
+        "toggle": true,
+        "rival": null
+      },
+      "interpretation": "Reproduces this archived native branch from its retained structured facts, not a new game execution."
+    },
+    {
+      "name": "esct_counterfactual_guard_86",
+      "value": null,
+      "interpretation": "If the carrier has not left its held square, sealing is not proposed."
+    }
+  ]
+}

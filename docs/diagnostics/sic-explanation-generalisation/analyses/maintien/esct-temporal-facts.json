@@ -1,0 +1,420 @@
+{
+  "schema": "sra.esct-public-temporal-extract.v1",
+  "sourceSha": "81e97572a31cb2b1592d21ab0f71e86de0d32066",
+  "sourceDirty": false,
+  "sourceTreeFingerprint": "ff47b71d9de51d52929580007a718a21a9d94c35f85ce580c472ac068d44cc37",
+  "sourceFile": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-source-proof.json.gz",
+  "examples": [
+    {
+      "sequence": 81,
+      "level": 5,
+      "command": {
+        "id": 5
+      },
+      "kind": "hold",
+      "toggle": true,
+      "before": {
+        "actor": 28,
+        "carrier": 28,
+        "cue": 29
+      },
+      "after": {
+        "actor": 28,
+        "carrier": 28,
+        "cue": 29
+      },
+      "closedBeforeAtHeldCell": false,
+      "closedAfterAtHeldCell": true,
+      "preparedOpeningClosedBefore": true,
+      "preparedOpeningClosedAfter": true,
+      "wallsCaution": "The wall under the carrier is inferred while covered; its presence in the projected walls list is not a new direct visual observation.",
+      "sourceShelter": {
+        "cell": 28,
+        "phase": "meet"
+      },
+      "releaseOptions": [],
+      "previousMatched": true,
+      "matched": null,
+      "experimentVerdict": "undecided",
+      "capturedAt": {
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:81:frame:fd63d8e0a45d5ff2",
+        "sequence": 80,
+        "level": 5,
+        "stepIndex": 0
+      },
+      "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:82:frame:843a4084a3a0ce06",
+      "phrases": {
+        "reason": "The small mark of the red rival at row 3, column 5 points to the green marked piece at row 3, column 5. The magenta cursor and the green marked piece at row 3, column 5 share the square at row 3, column 5, so check whether Space may close the square at row 3, column 5 to keep the green marked piece at row 3, column 5 in place during the preparation of the new route.",
+        "expectation": "Check whether the green marked piece at row 3, column 5 stays in place. Check whether the rivals do not enter the square at row 3, column 5.",
+        "result": "The magenta cursor at row 3, column 5 stayed in place. The green marked piece at row 3, column 5 stayed in place. The rivals did not enter the square at row 3, column 5. The green marked piece covers the square at row 3, column 5, so the hold of the green marked piece remains unconfirmed. The small mark of the green marked piece points to row 3, column 6."
+      },
+      "publicBeforeSha256": "659f12ec272f60e1e1ebc22fe616dcc3a748cdf5f0ac4e3f2944fb999c6abb44",
+      "publicAfterSha256": "124845a3f0fb838b346c0a8ce58231908c67112fbd4d34b1ec9bce1cff953f48",
+      "locations": {
+        "detail": {
+          "member": "esct-g.jsonl.audit.jsonl",
+          "offset": 34028010,
+          "bytes": 504785,
+          "sha256": "95077e6241e704fbd1908fd707fbe2e8794a9a0590165bb1d08ef7a578852422"
+        },
+        "executed": {
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 32957023,
+          "bytes": 313044,
+          "sha256": "27c9c5bc142401d7b6cb3a6772aed5ad80d5895ec05daa1c0538be691841d941"
+        },
+        "acquired": {
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 33270067,
+          "bytes": 178578,
+          "sha256": "a20e5f8998907b8fdfc388febf2b8bddf3e7549da6c07624828a9fdbecbd0005"
+        }
+      }
+    },
+    {
+      "sequence": 82,
+      "level": 5,
+      "command": {
+        "id": 2
+      },
+      "kind": "prepare",
+      "toggle": false,
+      "before": {
+        "actor": 28,
+        "carrier": 28,
+        "cue": 29
+      },
+      "after": {
+        "actor": 40,
+        "carrier": 28,
+        "cue": 29
+      },
+      "closedBeforeAtHeldCell": true,
+      "closedAfterAtHeldCell": true,
+      "preparedOpeningClosedBefore": true,
+      "preparedOpeningClosedAfter": true,
+      "wallsCaution": "The wall under the carrier is inferred while covered; its presence in the projected walls list is not a new direct visual observation.",
+      "sourceShelter": {
+        "cell": 28,
+        "phase": "hold"
+      },
+      "releaseOptions": [
+        {
+          "opening": 40,
+          "length": 9,
+          "cursorDistance": 1
+        }
+      ],
+      "previousMatched": null,
+      "matched": true,
+      "experimentVerdict": null,
+      "capturedAt": {
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:82:frame:843a4084a3a0ce06",
+        "sequence": 81,
+        "level": 5,
+        "stepIndex": 0
+      },
+      "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:83:frame:41be7d2ec491da1d",
+      "phrases": {
+        "reason": "The plan keeps the green marked piece at row 3, column 5 in place during the preparation of the new route. The hold of the green marked piece at row 3, column 5 remains unconfirmed. The selected route at the passage at row 4, column 5 avoids the visited squares and the visible rivals and the marks of the rivals. The selected route minimizes the length among 1 compared route.",
+        "expectation": "Check whether the magenta cursor reaches row 4, column 5. The plan requires that the gray inferred wall at row 3, column 5 remains closed. Check whether the green marked piece at row 3, column 5 stays in place.",
+        "result": "The magenta cursor reached row 4, column 5. The green marked piece at row 3, column 5 stayed in place. The small mark of the green marked piece points to row 3, column 6."
+      },
+      "publicBeforeSha256": "124845a3f0fb838b346c0a8ce58231908c67112fbd4d34b1ec9bce1cff953f48",
+      "publicAfterSha256": "094ebd18d3e8af48043e737898847a552a7950979211eefa932992402d600586",
+      "locations": {
+        "detail": {
+          "member": "esct-g.jsonl.audit.jsonl",
+          "offset": 34532795,
+          "bytes": 504097,
+          "sha256": "cd72e3a0f9b847d14b950f4edd5687f80529d6dd54f4281c22a3f071ec7bc5cf"
+        },
+        "executed": {
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 33448645,
+          "bytes": 313149,
+          "sha256": "cc8496325d9d854dc3027f97f6a33d388dc1f4062d9fee82a9ec728ce5e6b4a6"
+        },
+        "acquired": {
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 33761794,
+          "bytes": 178090,
+          "sha256": "f4cba413384c3dede9961d2d1b25a3ee8a93f533b1db4b51f0497a9e79a57f2c"
+        }
+      }
+    },
+    {
+      "sequence": 83,
+      "level": 5,
+      "command": {
+        "id": 5
+      },
+      "kind": "prepare",
+      "toggle": true,
+      "before": {
+        "actor": 40,
+        "carrier": 28,
+        "cue": 29
+      },
+      "after": {
+        "actor": 40,
+        "carrier": 28,
+        "cue": 29
+      },
+      "closedBeforeAtHeldCell": true,
+      "closedAfterAtHeldCell": true,
+      "preparedOpeningClosedBefore": true,
+      "preparedOpeningClosedAfter": false,
+      "wallsCaution": "The wall under the carrier is inferred while covered; its presence in the projected walls list is not a new direct visual observation.",
+      "sourceShelter": {
+        "cell": 28,
+        "phase": "hold"
+      },
+      "releaseOptions": [
+        {
+          "opening": 40,
+          "length": 9,
+          "cursorDistance": 0
+        }
+      ],
+      "previousMatched": true,
+      "matched": true,
+      "experimentVerdict": null,
+      "capturedAt": {
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:83:frame:41be7d2ec491da1d",
+        "sequence": 82,
+        "level": 5,
+        "stepIndex": 0
+      },
+      "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:84:frame:0800ab4c52e29709",
+      "phrases": {
+        "reason": "The plan keeps the green marked piece at row 3, column 5 in place during the preparation of the new route. The selected route at the passage at row 4, column 5 avoids the visited squares and the visible rivals and the marks of the rivals. The selected route minimizes the length among 1 compared route.",
+        "expectation": "Check whether the square at row 4, column 5 is open. The plan requires that the gray inferred wall at row 3, column 5 remains closed. Check whether the green marked piece at row 3, column 5 stays in place.",
+        "result": "The magenta cursor at row 4, column 5 stayed in place. The green marked piece at row 3, column 5 stayed in place. The passage at row 4, column 5 opened. The small mark of the green marked piece points to row 3, column 6."
+      },
+      "publicBeforeSha256": "094ebd18d3e8af48043e737898847a552a7950979211eefa932992402d600586",
+      "publicAfterSha256": "e0be95efd1d3237215284b3500b4ac1fe19cd93ec997b53bab46ef8bd864e68b",
+      "locations": {
+        "detail": {
+          "member": "esct-g.jsonl.audit.jsonl",
+          "offset": 35036892,
+          "bytes": 502115,
+          "sha256": "b608c8c7fdeaa22719cd9c8be5aa2f48aaef666e6cd50a74d93c1701f6c22a7d"
+        },
+        "executed": {
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 33939884,
+          "bytes": 311744,
+          "sha256": "93147ebe64e812dabf44a38c1c4af202deeb5d91af8df6b2fec7092bf6647c44"
+        },
+        "acquired": {
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 34251628,
+          "bytes": 177846,
+          "sha256": "0a80806b81e0e79522c6d8b7c2fe75613994e859088c26aa95b969cda90ab43e"
+        }
+      }
+    },
+    {
+      "sequence": 84,
+      "level": 5,
+      "command": {
+        "id": 1
+      },
+      "kind": "release",
+      "toggle": false,
+      "before": {
+        "actor": 40,
+        "carrier": 28,
+        "cue": 29
+      },
+      "after": {
+        "actor": 28,
+        "carrier": 28,
+        "cue": 40
+      },
+      "closedBeforeAtHeldCell": true,
+      "closedAfterAtHeldCell": true,
+      "preparedOpeningClosedBefore": false,
+      "preparedOpeningClosedAfter": false,
+      "wallsCaution": "The wall under the carrier is inferred while covered; its presence in the projected walls list is not a new direct visual observation.",
+      "sourceShelter": {
+        "cell": 28,
+        "opening": 40,
+        "phase": "release"
+      },
+      "releaseOptions": [],
+      "previousMatched": true,
+      "matched": true,
+      "experimentVerdict": null,
+      "capturedAt": {
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:84:frame:0800ab4c52e29709",
+        "sequence": 83,
+        "level": 5,
+        "stepIndex": 0
+      },
+      "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:85:frame:65e76c5bea830870",
+      "phrases": {
+        "reason": "The new passage at row 4, column 5 is open beside the green marked piece at row 3, column 5. The magenta cursor must reach the square at row 3, column 5 to release the green marked piece at row 3, column 5.",
+        "expectation": "Check whether the magenta cursor reaches row 3, column 5. Check whether the green marked piece at row 3, column 5 stays in place.",
+        "result": "The magenta cursor reached row 3, column 5. The green marked piece at row 3, column 5 stayed in place. The small mark of the green marked piece points to row 4, column 5."
+      },
+      "publicBeforeSha256": "e0be95efd1d3237215284b3500b4ac1fe19cd93ec997b53bab46ef8bd864e68b",
+      "publicAfterSha256": "6a98e921341f653d86c69fb7a27f8fbb13e834472809021ba19fbcab52dd45ad",
+      "locations": {
+        "detail": {
+          "member": "esct-g.jsonl.audit.jsonl",
+          "offset": 35539007,
+          "bytes": 496359,
+          "sha256": "977143c61eb94dc965f8185ca81add48401e0f4fbfa5adc7dde1d7182ce1f326"
+        },
+        "executed": {
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 34429474,
+          "bytes": 308941,
+          "sha256": "19060291b205e8a7e8999f58d349e5f652a7edc88bffff280f7a3281e8ca50c8"
+        },
+        "acquired": {
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 34738415,
+          "bytes": 177134,
+          "sha256": "b5aa1b6d0f2b11070490ea016491bf39753a1dc06a12af4b189d80750161111e"
+        }
+      }
+    },
+    {
+      "sequence": 85,
+      "level": 5,
+      "command": {
+        "id": 5
+      },
+      "kind": "release",
+      "toggle": true,
+      "before": {
+        "actor": 28,
+        "carrier": 28,
+        "cue": 40
+      },
+      "after": {
+        "actor": 28,
+        "carrier": 40,
+        "cue": 52
+      },
+      "closedBeforeAtHeldCell": true,
+      "closedAfterAtHeldCell": false,
+      "preparedOpeningClosedBefore": false,
+      "preparedOpeningClosedAfter": false,
+      "wallsCaution": "The wall under the carrier is inferred while covered; its presence in the projected walls list is not a new direct visual observation.",
+      "sourceShelter": {
+        "cell": 28,
+        "opening": 40,
+        "phase": "release"
+      },
+      "releaseOptions": [],
+      "previousMatched": true,
+      "matched": true,
+      "experimentVerdict": null,
+      "capturedAt": {
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:85:frame:65e76c5bea830870",
+        "sequence": 84,
+        "level": 5,
+        "stepIndex": 0
+      },
+      "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:86:frame:f54831fbb2ca9993",
+      "phrases": {
+        "reason": "The small mark of the green marked piece at row 4, column 5 points through the new passage at row 4, column 5. The last mark allows the release of the green marked piece at row 3, column 5.",
+        "expectation": "Check whether the square at row 3, column 5 is open. Check whether the green marked piece at row 3, column 5 reaches row 4, column 5.",
+        "result": "The magenta cursor at row 3, column 5 stayed in place. The green marked piece reached the marked square at row 4, column 5. The passage at row 3, column 5 opened. The small mark of the green marked piece points to row 5, column 5."
+      },
+      "publicBeforeSha256": "6a98e921341f653d86c69fb7a27f8fbb13e834472809021ba19fbcab52dd45ad",
+      "publicAfterSha256": "14cf2e7ff810299cfd13241c8f73e26c874a3185db08dbff98adab0182f7a64b",
+      "locations": {
+        "detail": {
+          "member": "esct-g.jsonl.audit.jsonl",
+          "offset": 36035366,
+          "bytes": 496022,
+          "sha256": "ad81d5a0f36a62f688e341f1537a52f1e4ac9d9076204aeffbcda12f24bae3d9"
+        },
+        "executed": {
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 34915549,
+          "bytes": 308613,
+          "sha256": "cd20ccc4883ee830d0b40261c070042952e9d408833e62f0f569675894cbf931"
+        },
+        "acquired": {
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 35224162,
+          "bytes": 176612,
+          "sha256": "4e8356bef97c2aa0b95978e83a0afb932607d8b872370c59a2f2922909ad7342"
+        }
+      }
+    },
+    {
+      "sequence": 86,
+      "level": 5,
+      "command": {
+        "id": 5
+      },
+      "kind": "seal",
+      "toggle": true,
+      "before": {
+        "actor": 28,
+        "carrier": 40,
+        "cue": 52
+      },
+      "after": {
+        "actor": 28,
+        "carrier": 52,
+        "cue": 64
+      },
+      "closedBeforeAtHeldCell": false,
+      "closedAfterAtHeldCell": true,
+      "preparedOpeningClosedBefore": false,
+      "preparedOpeningClosedAfter": false,
+      "wallsCaution": "The wall under the carrier is inferred while covered; its presence in the projected walls list is not a new direct visual observation.",
+      "sourceShelter": {
+        "cell": 28,
+        "opening": 40,
+        "phase": "seal"
+      },
+      "releaseOptions": [],
+      "previousMatched": true,
+      "matched": true,
+      "experimentVerdict": null,
+      "capturedAt": {
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:86:frame:f54831fbb2ca9993",
+        "sequence": 85,
+        "level": 5,
+        "stepIndex": 0
+      },
+      "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:87:frame:96087dcf0ae2d7c4",
+      "phrases": {
+        "reason": "The green marked piece at row 4, column 5 left the square at row 3, column 5. Check whether Space may close the square at row 3, column 5 to block the route of the rivals behind the green marked piece at row 4, column 5.",
+        "expectation": "Check whether the square at row 3, column 5 is closed. Check whether the green marked piece at row 4, column 5 reaches row 5, column 5.",
+        "result": "The magenta cursor at row 3, column 5 stayed in place. The green marked piece reached the marked square at row 5, column 5. The passage at row 3, column 5 closed. The small mark of the green marked piece points to row 6, column 5."
+      },
+      "publicBeforeSha256": "14cf2e7ff810299cfd13241c8f73e26c874a3185db08dbff98adab0182f7a64b",
+      "publicAfterSha256": "1c92186d12585a60ae684d13acadf23d22acbff099715c0041e1574e9b7e26b2",
+      "locations": {
+        "detail": {
+          "member": "esct-g.jsonl.audit.jsonl",
+          "offset": 36531388,
+          "bytes": 495756,
+          "sha256": "d1a4167920470e8ef277147a89518d35551849b2c1901cd148d00d5a567356b5"
+        },
+        "executed": {
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 35400774,
+          "bytes": 308482,
+          "sha256": "06f34c54a602ccda3d6243f6c032b271d69ab34a45301e1eab2577fc78c9d94c"
+        },
+        "acquired": {
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 35709256,
+          "bytes": 176311,
+          "sha256": "db60d0e09d6e85d091a8286b931429f67d5fe77d73bdc8e1a19b3de7df5bb6b6"
+        }
+      }
+    }
+  ]
+}

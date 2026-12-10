@@ -1,0 +1,6321 @@
+{
+  "schema": "sra.scope-episodes.v1",
+  "source": "71ad8b32e1f0f18529e4221438ab02c45392f625",
+  "selection": "DICO L1-L2 and contradiction seed; LP85 duplicate sequence boundaries. Full public pixels remain in the cited source fixture.",
+  "observations": [
+    {
+      "code": "DICO",
+      "level": 1,
+      "sequence": 1,
+      "family": "sic_subset_experiment",
+      "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:4c66a07b55379fb4",
+      "universe": "d123ec8c392b8357a5f7677527c36ecd1699bd3dfa6252e4887b4aee29f34194",
+      "focus": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "palette": 11,
+      "candidates": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "candidateCount": 8,
+      "priorAttemptCount": 0,
+      "basis": "dense_probe",
+      "action": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 16,
+          "y": 3
+        }
+      },
+      "group": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "groupOverlap": 4,
+      "shape": "[6,5,[[0,0],[0,1],[0,2],[0,3],[0,4],[0,5],[1,0],[1,5],[2,0],[2,1],[2,2],[2,3],[2,4],[2,5],[3,0],[3,5],[4,0],[4,1],[4,2],[4,3],[4,4],[4,5]]]",
+      "goal": {
+        "kind": "identify_influential_member",
+        "scope": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1",
+        "subjects": [
+          "d123ec8c392b8357a5f7677527c36ecd1699bd3dfa6252e4887b4aee29f34194"
+        ],
+        "parentObjective": "G_official_completion",
+        "satisfactionContract": "observe_official_progress_after_testing_a_member",
+        "id": "sic-need:8d97f60e310ea31bc49de4a99f41c9dc7996b1205566dc507d84591b38c919ee",
+        "status": "assigned",
+        "evidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:4c66a07b55379fb4"
+        ]
+      },
+      "posteriorRef": null,
+      "narrowing": null,
+      "lastAttemptRef": null,
+      "refs": null,
+      "historicalLocation": {
+        "artifact": "choice-rationale-lot-23-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "e0d77b3a22c7e5fe0a0f25e4d928dd5dd15baeaf99049eefc2dd6db03ead424f",
+        "member": "candidate.jsonl.audit.jsonl",
+        "offset": 121540282,
+        "bytes": 60421,
+        "sha256": "07e0ce2f52b1d18df9ad4fe15e9074857b50b9076f8dd026165333fea0cfcead"
+      },
+      "executedLocation": {
+        "artifact": "choice-rationale-lot-23-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "e0d77b3a22c7e5fe0a0f25e4d928dd5dd15baeaf99049eefc2dd6db03ead424f",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 239183603,
+        "bytes": 45412,
+        "sha256": "103e9f20308b89dfa6e7334c60987562fe3c877b44982460b08d187bf100c0d4"
+      },
+      "trackedBoxes": [
+        [
+          12,
+          25,
+          14,
+          27
+        ],
+        [
+          24,
+          25,
+          26,
+          27
+        ],
+        [
+          36,
+          25,
+          38,
+          27
+        ],
+        [
+          48,
+          25,
+          50,
+          27
+        ],
+        [
+          12,
+          37,
+          14,
+          39
+        ],
+        [
+          24,
+          37,
+          26,
+          39
+        ],
+        [
+          36,
+          37,
+          38,
+          39
+        ],
+        [
+          48,
+          37,
+          50,
+          39
+        ]
+      ],
+      "measuredControlCount": 6,
+      "knownTestShapeCount": 0,
+      "knownNavigationShapeCount": 0
+    },
+    {
+      "code": "DICO",
+      "level": 1,
+      "sequence": 2,
+      "family": "sic_subset_experiment",
+      "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:9e2ffdc8dbb22e33",
+      "universe": "d123ec8c392b8357a5f7677527c36ecd1699bd3dfa6252e4887b4aee29f34194",
+      "focus": [
+        0,
+        1,
+        4,
+        5,
+        6,
+        7
+      ],
+      "palette": 11,
+      "candidates": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "candidateCount": 8,
+      "priorAttemptCount": 1,
+      "basis": "dense_probe",
+      "action": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 6,
+          "y": 3
+        }
+      },
+      "group": [
+        0,
+        4
+      ],
+      "groupOverlap": 2,
+      "shape": "[10,3,[[0,0],[0,1],[0,2],[0,3],[0,4],[0,5],[0,6],[0,7],[0,8],[0,9],[1,0],[1,1],[1,2],[1,3],[1,4],[1,5],[1,6],[1,7],[1,8],[1,9],[2,0],[2,1],[2,2],[2,3],[2,4],[2,5],[2,6],[2,7],[2,8],[2,9]]]",
+      "goal": {
+        "kind": "identify_influential_member",
+        "scope": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1",
+        "subjects": [
+          "d123ec8c392b8357a5f7677527c36ecd1699bd3dfa6252e4887b4aee29f34194"
+        ],
+        "parentObjective": "G_official_completion",
+        "satisfactionContract": "observe_official_progress_after_testing_a_member",
+        "id": "sic-need:8d97f60e310ea31bc49de4a99f41c9dc7996b1205566dc507d84591b38c919ee",
+        "status": "assigned",
+        "evidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:9e2ffdc8dbb22e33"
+        ]
+      },
+      "posteriorRef": null,
+      "narrowing": null,
+      "lastAttemptRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:9e2ffdc8dbb22e33",
+      "refs": null,
+      "historicalLocation": {
+        "artifact": "choice-rationale-lot-23-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "e0d77b3a22c7e5fe0a0f25e4d928dd5dd15baeaf99049eefc2dd6db03ead424f",
+        "member": "candidate.jsonl.audit.jsonl",
+        "offset": 121600703,
+        "bytes": 139979,
+        "sha256": "619d5788e653db019d7e95b764884d9f16dd746b64764ef292f14a78b1bfa31f"
+      },
+      "executedLocation": {
+        "artifact": "choice-rationale-lot-23-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "e0d77b3a22c7e5fe0a0f25e4d928dd5dd15baeaf99049eefc2dd6db03ead424f",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 239235447,
+        "bytes": 119329,
+        "sha256": "f09e1ae63926202da3b52441184a799e09239c3121a059b51f218cc706d18f7b"
+      },
+      "trackedBoxes": [
+        [
+          12,
+          25,
+          14,
+          27
+        ],
+        [
+          24,
+          25,
+          26,
+          27
+        ],
+        [
+          36,
+          25,
+          38,
+          27
+        ],
+        [
+          48,
+          25,
+          50,
+          27
+        ],
+        [
+          12,
+          37,
+          14,
+          39
+        ],
+        [
+          24,
+          37,
+          26,
+          39
+        ],
+        [
+          36,
+          37,
+          38,
+          39
+        ],
+        [
+          48,
+          37,
+          50,
+          39
+        ]
+      ],
+      "measuredControlCount": 4,
+      "knownTestShapeCount": 0,
+      "knownNavigationShapeCount": 1
+    },
+    {
+      "code": "DICO",
+      "level": 1,
+      "sequence": 3,
+      "family": "sic_subset_experiment",
+      "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:2a7497df8cc93d94",
+      "universe": "d123ec8c392b8357a5f7677527c36ecd1699bd3dfa6252e4887b4aee29f34194",
+      "focus": [
+        0,
+        1,
+        4,
+        5,
+        6,
+        7
+      ],
+      "palette": 11,
+      "candidates": [
+        1,
+        2,
+        3,
+        5,
+        6,
+        7
+      ],
+      "candidateCount": 6,
+      "priorAttemptCount": 2,
+      "basis": "known_split",
+      "action": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 27,
+          "y": 3
+        }
+      },
+      "group": [
+        1,
+        5
+      ],
+      "groupOverlap": 2,
+      "shape": "[10,3,[[0,0],[0,1],[0,2],[0,3],[0,4],[0,5],[0,6],[0,7],[0,8],[0,9],[1,0],[1,1],[1,2],[1,3],[1,4],[1,5],[1,6],[1,7],[1,8],[1,9],[2,0],[2,1],[2,2],[2,3],[2,4],[2,5],[2,6],[2,7],[2,8],[2,9]]]",
+      "goal": {
+        "kind": "identify_influential_member",
+        "scope": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1",
+        "subjects": [
+          "d123ec8c392b8357a5f7677527c36ecd1699bd3dfa6252e4887b4aee29f34194"
+        ],
+        "parentObjective": "G_official_completion",
+        "satisfactionContract": "observe_official_progress_after_testing_a_member",
+        "id": "sic-need:8d97f60e310ea31bc49de4a99f41c9dc7996b1205566dc507d84591b38c919ee",
+        "status": "assigned",
+        "evidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:2a7497df8cc93d94"
+        ]
+      },
+      "posteriorRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:2a7497df8cc93d94",
+      "narrowing": {
+        "previousCount": 8,
+        "response": "LOCAL"
+      },
+      "lastAttemptRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:2a7497df8cc93d94",
+      "refs": null,
+      "historicalLocation": {
+        "artifact": "choice-rationale-lot-23-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "e0d77b3a22c7e5fe0a0f25e4d928dd5dd15baeaf99049eefc2dd6db03ead424f",
+        "member": "candidate.jsonl.audit.jsonl",
+        "offset": 121740682,
+        "bytes": 275727,
+        "sha256": "81f1792b369daaffcd217617ee9e973a4f1400be8cf5d2fab69c7dcf2aad6966"
+      },
+      "executedLocation": {
+        "artifact": "choice-rationale-lot-23-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "e0d77b3a22c7e5fe0a0f25e4d928dd5dd15baeaf99049eefc2dd6db03ead424f",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 239370721,
+        "bytes": 251805,
+        "sha256": "591e87b9e2bc6ead27e25d78163c89f3c905fd87b3e270cd91b17bfadca2804a"
+      },
+      "trackedBoxes": [
+        [
+          12,
+          25,
+          14,
+          27
+        ],
+        [
+          24,
+          25,
+          26,
+          27
+        ],
+        [
+          36,
+          25,
+          38,
+          27
+        ],
+        [
+          48,
+          25,
+          50,
+          27
+        ],
+        [
+          12,
+          37,
+          14,
+          39
+        ],
+        [
+          24,
+          37,
+          26,
+          39
+        ],
+        [
+          36,
+          37,
+          38,
+          39
+        ],
+        [
+          48,
+          37,
+          50,
+          39
+        ]
+      ],
+      "measuredControlCount": 4,
+      "knownTestShapeCount": 1,
+      "knownNavigationShapeCount": 1
+    },
+    {
+      "code": "DICO",
+      "level": 1,
+      "sequence": 4,
+      "family": "sic_subset_experiment",
+      "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:fa0bdd2c27cb9a90",
+      "universe": "d123ec8c392b8357a5f7677527c36ecd1699bd3dfa6252e4887b4aee29f34194",
+      "focus": [
+        0,
+        1,
+        4,
+        5,
+        6,
+        7
+      ],
+      "palette": 11,
+      "candidates": [
+        1,
+        5
+      ],
+      "candidateCount": 2,
+      "priorAttemptCount": 3,
+      "basis": "first_candidate",
+      "action": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 25,
+          "y": 26
+        }
+      },
+      "group": [
+        1
+      ],
+      "groupOverlap": 1,
+      "shape": null,
+      "goal": {
+        "kind": "identify_influential_member",
+        "scope": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1",
+        "subjects": [
+          "d123ec8c392b8357a5f7677527c36ecd1699bd3dfa6252e4887b4aee29f34194"
+        ],
+        "parentObjective": "G_official_completion",
+        "satisfactionContract": "observe_official_progress_after_testing_a_member",
+        "id": "sic-need:8d97f60e310ea31bc49de4a99f41c9dc7996b1205566dc507d84591b38c919ee",
+        "status": "assigned",
+        "evidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:fa0bdd2c27cb9a90"
+        ]
+      },
+      "posteriorRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:fa0bdd2c27cb9a90",
+      "narrowing": {
+        "previousCount": 6,
+        "response": "GLOBAL"
+      },
+      "lastAttemptRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:fa0bdd2c27cb9a90",
+      "refs": null,
+      "historicalLocation": {
+        "artifact": "choice-rationale-lot-23-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "e0d77b3a22c7e5fe0a0f25e4d928dd5dd15baeaf99049eefc2dd6db03ead424f",
+        "member": "candidate.jsonl.audit.jsonl",
+        "offset": 122016409,
+        "bytes": 275235,
+        "sha256": "2c32e5e70e8894bee5f40d91bc9b3564fde575b00bf99b7d16d9d2f6c9495a1c"
+      },
+      "executedLocation": {
+        "artifact": "choice-rationale-lot-23-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "e0d77b3a22c7e5fe0a0f25e4d928dd5dd15baeaf99049eefc2dd6db03ead424f",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 239642148,
+        "bytes": 246892,
+        "sha256": "a88ff2f0c4c58b808033948c33a2314d2c82e1af0d63ace6145cdb5006ade2c4"
+      },
+      "trackedBoxes": [
+        [
+          12,
+          25,
+          14,
+          27
+        ],
+        [
+          24,
+          25,
+          26,
+          27
+        ],
+        [
+          36,
+          25,
+          38,
+          27
+        ],
+        [
+          48,
+          25,
+          50,
+          27
+        ],
+        [
+          12,
+          37,
+          14,
+          39
+        ],
+        [
+          24,
+          37,
+          26,
+          39
+        ],
+        [
+          36,
+          37,
+          38,
+          39
+        ],
+        [
+          48,
+          37,
+          50,
+          39
+        ]
+      ],
+      "measuredControlCount": 4,
+      "knownTestShapeCount": 1,
+      "knownNavigationShapeCount": 1
+    },
+    {
+      "code": "DICO",
+      "level": 1,
+      "sequence": 5,
+      "family": "sic_subset_experiment",
+      "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:5:frame:517d8b9c898d6752",
+      "universe": "d123ec8c392b8357a5f7677527c36ecd1699bd3dfa6252e4887b4aee29f34194",
+      "focus": [
+        0,
+        1,
+        4,
+        5,
+        6,
+        7
+      ],
+      "palette": 11,
+      "candidates": [
+        5
+      ],
+      "candidateCount": 1,
+      "priorAttemptCount": 4,
+      "basis": "single_candidate",
+      "action": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 25,
+          "y": 38
+        }
+      },
+      "group": [
+        5
+      ],
+      "groupOverlap": 1,
+      "shape": null,
+      "goal": {
+        "kind": "identify_influential_member",
+        "scope": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1",
+        "subjects": [
+          "d123ec8c392b8357a5f7677527c36ecd1699bd3dfa6252e4887b4aee29f34194"
+        ],
+        "parentObjective": "G_official_completion",
+        "satisfactionContract": "observe_official_progress_after_testing_a_member",
+        "id": "sic-need:8d97f60e310ea31bc49de4a99f41c9dc7996b1205566dc507d84591b38c919ee",
+        "status": "assigned",
+        "evidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:5:frame:517d8b9c898d6752"
+        ]
+      },
+      "posteriorRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:5:frame:517d8b9c898d6752",
+      "narrowing": {
+        "previousCount": 2,
+        "response": "LOCAL"
+      },
+      "lastAttemptRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:5:frame:517d8b9c898d6752",
+      "refs": null,
+      "historicalLocation": {
+        "artifact": "choice-rationale-lot-23-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "e0d77b3a22c7e5fe0a0f25e4d928dd5dd15baeaf99049eefc2dd6db03ead424f",
+        "member": "candidate.jsonl.audit.jsonl",
+        "offset": 122291644,
+        "bytes": 282571,
+        "sha256": "01844a10b9056fe58fe3366554067003407d4ae42c15790341ca4e4dc9a0e7a0"
+      },
+      "executedLocation": {
+        "artifact": "choice-rationale-lot-23-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "e0d77b3a22c7e5fe0a0f25e4d928dd5dd15baeaf99049eefc2dd6db03ead424f",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 239912856,
+        "bytes": 251805,
+        "sha256": "63c975fb9169da8d640202b19926128e0269934ea38e7af7640cbfdf0a473ebf"
+      },
+      "trackedBoxes": [
+        [
+          12,
+          25,
+          14,
+          27
+        ],
+        [
+          24,
+          25,
+          26,
+          27
+        ],
+        [
+          36,
+          25,
+          38,
+          27
+        ],
+        [
+          48,
+          25,
+          50,
+          27
+        ],
+        [
+          12,
+          37,
+          14,
+          39
+        ],
+        [
+          24,
+          37,
+          26,
+          39
+        ],
+        [
+          36,
+          37,
+          38,
+          39
+        ],
+        [
+          48,
+          37,
+          50,
+          39
+        ]
+      ],
+      "measuredControlCount": 4,
+      "knownTestShapeCount": 1,
+      "knownNavigationShapeCount": 1
+    },
+    {
+      "code": "DICO",
+      "level": 2,
+      "sequence": 6,
+      "family": "sic_subset_experiment",
+      "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:6:frame:27d236e1c999562e",
+      "universe": "a9ca0978ff0865e327437446ab8c17e20ac031fcfe4c3967112e4e2cf8ed38c8",
+      "focus": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "palette": 11,
+      "candidates": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "candidateCount": 16,
+      "priorAttemptCount": 0,
+      "basis": "known_split",
+      "action": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 6,
+          "y": 3
+        }
+      },
+      "group": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "groupOverlap": 8,
+      "shape": "[10,3,[[0,0],[0,1],[0,2],[0,3],[0,4],[0,5],[0,6],[0,7],[0,8],[0,9],[1,0],[1,1],[1,2],[1,3],[1,4],[1,5],[1,6],[1,7],[1,8],[1,9],[2,0],[2,1],[2,2],[2,3],[2,4],[2,5],[2,6],[2,7],[2,8],[2,9]]]",
+      "goal": {
+        "kind": "identify_influential_member",
+        "scope": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2",
+        "subjects": [
+          "a9ca0978ff0865e327437446ab8c17e20ac031fcfe4c3967112e4e2cf8ed38c8"
+        ],
+        "parentObjective": "G_official_completion",
+        "satisfactionContract": "observe_official_progress_after_testing_a_member",
+        "id": "sic-need:f93ff3a377c1c63bc6b03cfefe34ea83f133b13110a3f5e3dbe9af0eb4ba6b7f",
+        "status": "assigned",
+        "evidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:6:frame:27d236e1c999562e",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:fa0bdd2c27cb9a90"
+        ]
+      },
+      "posteriorRef": null,
+      "narrowing": null,
+      "lastAttemptRef": null,
+      "refs": null,
+      "historicalLocation": {
+        "artifact": "choice-rationale-lot-23-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "e0d77b3a22c7e5fe0a0f25e4d928dd5dd15baeaf99049eefc2dd6db03ead424f",
+        "member": "candidate.jsonl.audit.jsonl",
+        "offset": 122574215,
+        "bytes": 347917,
+        "sha256": "f836400b3ee039d36e62eba94c7814ae90734202627df20cecf14761e5d59168"
+      },
+      "executedLocation": {
+        "artifact": "choice-rationale-lot-23-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "e0d77b3a22c7e5fe0a0f25e4d928dd5dd15baeaf99049eefc2dd6db03ead424f",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 240191175,
+        "bytes": 309029,
+        "sha256": "009067eba64a7d91996000eeba7ea07c27f058af9d6172603f56aa32db87bf51"
+      },
+      "trackedBoxes": [
+        [
+          12,
+          13,
+          14,
+          15
+        ],
+        [
+          24,
+          13,
+          26,
+          15
+        ],
+        [
+          36,
+          13,
+          38,
+          15
+        ],
+        [
+          48,
+          13,
+          50,
+          15
+        ],
+        [
+          12,
+          25,
+          14,
+          27
+        ],
+        [
+          24,
+          25,
+          26,
+          27
+        ],
+        [
+          36,
+          25,
+          38,
+          27
+        ],
+        [
+          48,
+          25,
+          50,
+          27
+        ],
+        [
+          12,
+          37,
+          14,
+          39
+        ],
+        [
+          24,
+          37,
+          26,
+          39
+        ],
+        [
+          36,
+          37,
+          38,
+          39
+        ],
+        [
+          48,
+          37,
+          50,
+          39
+        ],
+        [
+          12,
+          49,
+          14,
+          51
+        ],
+        [
+          24,
+          49,
+          26,
+          51
+        ],
+        [
+          36,
+          49,
+          38,
+          51
+        ],
+        [
+          48,
+          49,
+          50,
+          51
+        ]
+      ],
+      "measuredControlCount": 6,
+      "knownTestShapeCount": 1,
+      "knownNavigationShapeCount": 1
+    },
+    {
+      "code": "DICO",
+      "level": 2,
+      "sequence": 7,
+      "family": "sic_subset_experiment",
+      "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:7:frame:16c8dbdbd82a4f9a",
+      "universe": "a9ca0978ff0865e327437446ab8c17e20ac031fcfe4c3967112e4e2cf8ed38c8",
+      "focus": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "palette": 11,
+      "candidates": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "candidateCount": 8,
+      "priorAttemptCount": 1,
+      "basis": "known_navigation",
+      "action": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 16,
+          "y": 3
+        }
+      },
+      "group": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "groupOverlap": 8,
+      "shape": "[6,5,[[0,0],[0,1],[0,2],[0,3],[0,4],[0,5],[1,0],[1,5],[2,0],[2,1],[2,2],[2,3],[2,4],[2,5],[3,0],[3,5],[4,0],[4,1],[4,2],[4,3],[4,4],[4,5]]]",
+      "goal": {
+        "kind": "identify_influential_member",
+        "scope": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2",
+        "subjects": [
+          "a9ca0978ff0865e327437446ab8c17e20ac031fcfe4c3967112e4e2cf8ed38c8"
+        ],
+        "parentObjective": "G_official_completion",
+        "satisfactionContract": "observe_official_progress_after_testing_a_member",
+        "id": "sic-need:f93ff3a377c1c63bc6b03cfefe34ea83f133b13110a3f5e3dbe9af0eb4ba6b7f",
+        "status": "assigned",
+        "evidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:7:frame:16c8dbdbd82a4f9a",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:9e2ffdc8dbb22e33"
+        ]
+      },
+      "posteriorRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:7:frame:16c8dbdbd82a4f9a",
+      "narrowing": {
+        "previousCount": 16,
+        "response": "GLOBAL"
+      },
+      "lastAttemptRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:7:frame:16c8dbdbd82a4f9a",
+      "refs": null,
+      "historicalLocation": {
+        "artifact": "choice-rationale-lot-23-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "e0d77b3a22c7e5fe0a0f25e4d928dd5dd15baeaf99049eefc2dd6db03ead424f",
+        "member": "candidate.jsonl.audit.jsonl",
+        "offset": 122922132,
+        "bytes": 218885,
+        "sha256": "e91b86fb6782332388f53d446eb8c6d42293710d3532aa6fc0dffbd447b17ae4"
+      },
+      "executedLocation": {
+        "artifact": "choice-rationale-lot-23-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "e0d77b3a22c7e5fe0a0f25e4d928dd5dd15baeaf99049eefc2dd6db03ead424f",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 240530955,
+        "bytes": 184510,
+        "sha256": "b05495f5104f9267ede5bc748725496eeffdaaee933da2e0ee39f82a9d95b350"
+      },
+      "trackedBoxes": [
+        [
+          12,
+          13,
+          14,
+          15
+        ],
+        [
+          24,
+          13,
+          26,
+          15
+        ],
+        [
+          36,
+          13,
+          38,
+          15
+        ],
+        [
+          48,
+          13,
+          50,
+          15
+        ],
+        [
+          12,
+          25,
+          14,
+          27
+        ],
+        [
+          24,
+          25,
+          26,
+          27
+        ],
+        [
+          36,
+          25,
+          38,
+          27
+        ],
+        [
+          48,
+          25,
+          50,
+          27
+        ],
+        [
+          12,
+          37,
+          14,
+          39
+        ],
+        [
+          24,
+          37,
+          26,
+          39
+        ],
+        [
+          36,
+          37,
+          38,
+          39
+        ],
+        [
+          48,
+          37,
+          50,
+          39
+        ],
+        [
+          12,
+          49,
+          14,
+          51
+        ],
+        [
+          24,
+          49,
+          26,
+          51
+        ],
+        [
+          36,
+          49,
+          38,
+          51
+        ],
+        [
+          48,
+          49,
+          50,
+          51
+        ]
+      ],
+      "measuredControlCount": 6,
+      "knownTestShapeCount": 1,
+      "knownNavigationShapeCount": 1
+    },
+    {
+      "code": "DICO",
+      "level": 2,
+      "sequence": 8,
+      "family": "sic_subset_experiment",
+      "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:8:frame:045dea94808e1683",
+      "universe": "a9ca0978ff0865e327437446ab8c17e20ac031fcfe4c3967112e4e2cf8ed38c8",
+      "focus": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "palette": 11,
+      "candidates": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "candidateCount": 8,
+      "priorAttemptCount": 2,
+      "basis": "known_split",
+      "action": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 27,
+          "y": 3
+        }
+      },
+      "group": [
+        2,
+        3,
+        6,
+        7
+      ],
+      "groupOverlap": 4,
+      "shape": "[10,3,[[0,0],[0,1],[0,2],[0,3],[0,4],[0,5],[0,6],[0,7],[0,8],[0,9],[1,0],[1,1],[1,2],[1,3],[1,4],[1,5],[1,6],[1,7],[1,8],[1,9],[2,0],[2,1],[2,2],[2,3],[2,4],[2,5],[2,6],[2,7],[2,8],[2,9]]]",
+      "goal": {
+        "kind": "identify_influential_member",
+        "scope": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2",
+        "subjects": [
+          "a9ca0978ff0865e327437446ab8c17e20ac031fcfe4c3967112e4e2cf8ed38c8"
+        ],
+        "parentObjective": "G_official_completion",
+        "satisfactionContract": "observe_official_progress_after_testing_a_member",
+        "id": "sic-need:f93ff3a377c1c63bc6b03cfefe34ea83f133b13110a3f5e3dbe9af0eb4ba6b7f",
+        "status": "assigned",
+        "evidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:8:frame:045dea94808e1683",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:7:frame:16c8dbdbd82a4f9a"
+        ]
+      },
+      "posteriorRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:7:frame:16c8dbdbd82a4f9a",
+      "narrowing": {
+        "previousCount": 16,
+        "response": "GLOBAL"
+      },
+      "lastAttemptRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:8:frame:045dea94808e1683",
+      "refs": null,
+      "historicalLocation": {
+        "artifact": "choice-rationale-lot-23-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "e0d77b3a22c7e5fe0a0f25e4d928dd5dd15baeaf99049eefc2dd6db03ead424f",
+        "member": "candidate.jsonl.audit.jsonl",
+        "offset": 123141017,
+        "bytes": 251202,
+        "sha256": "82d41899bfeff0f2a58cd45d7bd58338207e168113bc6f0602f53d76e5056a9d"
+      },
+      "executedLocation": {
+        "artifact": "choice-rationale-lot-23-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "e0d77b3a22c7e5fe0a0f25e4d928dd5dd15baeaf99049eefc2dd6db03ead424f",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 240744188,
+        "bytes": 205040,
+        "sha256": "b160919addffa7405de6aed69d0ffc0cbd8e9d54f01eff6883d18bfc5040192a"
+      },
+      "trackedBoxes": [
+        [
+          12,
+          13,
+          14,
+          15
+        ],
+        [
+          24,
+          13,
+          26,
+          15
+        ],
+        [
+          36,
+          13,
+          38,
+          15
+        ],
+        [
+          48,
+          13,
+          50,
+          15
+        ],
+        [
+          12,
+          25,
+          14,
+          27
+        ],
+        [
+          24,
+          25,
+          26,
+          27
+        ],
+        [
+          36,
+          25,
+          38,
+          27
+        ],
+        [
+          48,
+          25,
+          50,
+          27
+        ],
+        [
+          12,
+          37,
+          14,
+          39
+        ],
+        [
+          24,
+          37,
+          26,
+          39
+        ],
+        [
+          36,
+          37,
+          38,
+          39
+        ],
+        [
+          48,
+          37,
+          50,
+          39
+        ],
+        [
+          12,
+          49,
+          14,
+          51
+        ],
+        [
+          24,
+          49,
+          26,
+          51
+        ],
+        [
+          36,
+          49,
+          38,
+          51
+        ],
+        [
+          48,
+          49,
+          50,
+          51
+        ]
+      ],
+      "measuredControlCount": 4,
+      "knownTestShapeCount": 1,
+      "knownNavigationShapeCount": 1
+    },
+    {
+      "code": "DICO",
+      "level": 2,
+      "sequence": 9,
+      "family": "sic_subset_experiment",
+      "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:9:frame:ac70ca4213a720f3",
+      "universe": "a9ca0978ff0865e327437446ab8c17e20ac031fcfe4c3967112e4e2cf8ed38c8",
+      "focus": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "palette": 11,
+      "candidates": [
+        2,
+        3,
+        6,
+        7
+      ],
+      "candidateCount": 4,
+      "priorAttemptCount": 3,
+      "basis": "known_navigation",
+      "action": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 37,
+          "y": 3
+        }
+      },
+      "group": [
+        2,
+        3,
+        6,
+        7
+      ],
+      "groupOverlap": 4,
+      "shape": "[6,5,[[0,0],[0,1],[0,2],[0,3],[0,4],[0,5],[1,0],[1,5],[2,0],[2,1],[2,2],[2,3],[2,4],[2,5],[3,0],[3,5],[4,0],[4,1],[4,2],[4,3],[4,4],[4,5]]]",
+      "goal": {
+        "kind": "identify_influential_member",
+        "scope": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2",
+        "subjects": [
+          "a9ca0978ff0865e327437446ab8c17e20ac031fcfe4c3967112e4e2cf8ed38c8"
+        ],
+        "parentObjective": "G_official_completion",
+        "satisfactionContract": "observe_official_progress_after_testing_a_member",
+        "id": "sic-need:f93ff3a377c1c63bc6b03cfefe34ea83f133b13110a3f5e3dbe9af0eb4ba6b7f",
+        "status": "assigned",
+        "evidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:9:frame:ac70ca4213a720f3",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:9e2ffdc8dbb22e33"
+        ]
+      },
+      "posteriorRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:9:frame:ac70ca4213a720f3",
+      "narrowing": {
+        "previousCount": 8,
+        "response": "GLOBAL"
+      },
+      "lastAttemptRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:9:frame:ac70ca4213a720f3",
+      "refs": null,
+      "historicalLocation": {
+        "artifact": "choice-rationale-lot-23-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "e0d77b3a22c7e5fe0a0f25e4d928dd5dd15baeaf99049eefc2dd6db03ead424f",
+        "member": "candidate.jsonl.audit.jsonl",
+        "offset": 123392219,
+        "bytes": 255263,
+        "sha256": "97e998125144573e193fe7de5a73ae12097521286643cdae431d94c7db14cd61"
+      },
+      "executedLocation": {
+        "artifact": "choice-rationale-lot-23-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "e0d77b3a22c7e5fe0a0f25e4d928dd5dd15baeaf99049eefc2dd6db03ead424f",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 240987490,
+        "bytes": 209066,
+        "sha256": "44617148ed46f98f5022a29f1dac1ce3bf3163835449a649f42bbcbab06a1af1"
+      },
+      "trackedBoxes": [
+        [
+          12,
+          13,
+          14,
+          15
+        ],
+        [
+          24,
+          13,
+          26,
+          15
+        ],
+        [
+          36,
+          13,
+          38,
+          15
+        ],
+        [
+          48,
+          13,
+          50,
+          15
+        ],
+        [
+          12,
+          25,
+          14,
+          27
+        ],
+        [
+          24,
+          25,
+          26,
+          27
+        ],
+        [
+          36,
+          25,
+          38,
+          27
+        ],
+        [
+          48,
+          25,
+          50,
+          27
+        ],
+        [
+          12,
+          37,
+          14,
+          39
+        ],
+        [
+          24,
+          37,
+          26,
+          39
+        ],
+        [
+          36,
+          37,
+          38,
+          39
+        ],
+        [
+          48,
+          37,
+          50,
+          39
+        ],
+        [
+          12,
+          49,
+          14,
+          51
+        ],
+        [
+          24,
+          49,
+          26,
+          51
+        ],
+        [
+          36,
+          49,
+          38,
+          51
+        ],
+        [
+          48,
+          49,
+          50,
+          51
+        ]
+      ],
+      "measuredControlCount": 4,
+      "knownTestShapeCount": 1,
+      "knownNavigationShapeCount": 1
+    },
+    {
+      "code": "DICO",
+      "level": 2,
+      "sequence": 10,
+      "family": "sic_subset_experiment",
+      "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:10:frame:c030e893677f6125",
+      "universe": "a9ca0978ff0865e327437446ab8c17e20ac031fcfe4c3967112e4e2cf8ed38c8",
+      "focus": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "palette": 11,
+      "candidates": [
+        2,
+        3,
+        6,
+        7
+      ],
+      "candidateCount": 4,
+      "priorAttemptCount": 4,
+      "basis": "known_split",
+      "action": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 6,
+          "y": 3
+        }
+      },
+      "group": [
+        2,
+        3
+      ],
+      "groupOverlap": 2,
+      "shape": "[10,3,[[0,0],[0,1],[0,2],[0,3],[0,4],[0,5],[0,6],[0,7],[0,8],[0,9],[1,0],[1,1],[1,2],[1,3],[1,4],[1,5],[1,6],[1,7],[1,8],[1,9],[2,0],[2,1],[2,2],[2,3],[2,4],[2,5],[2,6],[2,7],[2,8],[2,9]]]",
+      "goal": {
+        "kind": "identify_influential_member",
+        "scope": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2",
+        "subjects": [
+          "a9ca0978ff0865e327437446ab8c17e20ac031fcfe4c3967112e4e2cf8ed38c8"
+        ],
+        "parentObjective": "G_official_completion",
+        "satisfactionContract": "observe_official_progress_after_testing_a_member",
+        "id": "sic-need:f93ff3a377c1c63bc6b03cfefe34ea83f133b13110a3f5e3dbe9af0eb4ba6b7f",
+        "status": "assigned",
+        "evidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:10:frame:c030e893677f6125",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:9:frame:ac70ca4213a720f3"
+        ]
+      },
+      "posteriorRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:9:frame:ac70ca4213a720f3",
+      "narrowing": {
+        "previousCount": 8,
+        "response": "GLOBAL"
+      },
+      "lastAttemptRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:10:frame:c030e893677f6125",
+      "refs": null,
+      "historicalLocation": {
+        "artifact": "choice-rationale-lot-23-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "e0d77b3a22c7e5fe0a0f25e4d928dd5dd15baeaf99049eefc2dd6db03ead424f",
+        "member": "candidate.jsonl.audit.jsonl",
+        "offset": 123647482,
+        "bytes": 257867,
+        "sha256": "fbb3f9a7b9f8cca13b689926bcd949326ff1467ef5b06cb62a8ba51a5456de01"
+      },
+      "executedLocation": {
+        "artifact": "choice-rationale-lot-23-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "e0d77b3a22c7e5fe0a0f25e4d928dd5dd15baeaf99049eefc2dd6db03ead424f",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 241232522,
+        "bytes": 204268,
+        "sha256": "293ecacbb34ee81bb3dd3c01b747f7f9556416f4d15acd22d1b7f66f8acdc15f"
+      },
+      "trackedBoxes": [
+        [
+          12,
+          13,
+          14,
+          15
+        ],
+        [
+          24,
+          13,
+          26,
+          15
+        ],
+        [
+          36,
+          13,
+          38,
+          15
+        ],
+        [
+          48,
+          13,
+          50,
+          15
+        ],
+        [
+          12,
+          25,
+          14,
+          27
+        ],
+        [
+          24,
+          25,
+          26,
+          27
+        ],
+        [
+          36,
+          25,
+          38,
+          27
+        ],
+        [
+          48,
+          25,
+          50,
+          27
+        ],
+        [
+          12,
+          37,
+          14,
+          39
+        ],
+        [
+          24,
+          37,
+          26,
+          39
+        ],
+        [
+          36,
+          37,
+          38,
+          39
+        ],
+        [
+          48,
+          37,
+          50,
+          39
+        ],
+        [
+          12,
+          49,
+          14,
+          51
+        ],
+        [
+          24,
+          49,
+          26,
+          51
+        ],
+        [
+          36,
+          49,
+          38,
+          51
+        ],
+        [
+          48,
+          49,
+          50,
+          51
+        ]
+      ],
+      "measuredControlCount": 4,
+      "knownTestShapeCount": 1,
+      "knownNavigationShapeCount": 1
+    },
+    {
+      "code": "DICO",
+      "level": 2,
+      "sequence": 11,
+      "family": "sic_subset_experiment",
+      "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:11:frame:904432849a3751d6",
+      "universe": "a9ca0978ff0865e327437446ab8c17e20ac031fcfe4c3967112e4e2cf8ed38c8",
+      "focus": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "palette": 11,
+      "candidates": [
+        2,
+        3
+      ],
+      "candidateCount": 2,
+      "priorAttemptCount": 5,
+      "basis": "first_candidate",
+      "action": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 37,
+          "y": 14
+        }
+      },
+      "group": [
+        2
+      ],
+      "groupOverlap": 1,
+      "shape": null,
+      "goal": {
+        "kind": "identify_influential_member",
+        "scope": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2",
+        "subjects": [
+          "a9ca0978ff0865e327437446ab8c17e20ac031fcfe4c3967112e4e2cf8ed38c8"
+        ],
+        "parentObjective": "G_official_completion",
+        "satisfactionContract": "observe_official_progress_after_testing_a_member",
+        "id": "sic-need:f93ff3a377c1c63bc6b03cfefe34ea83f133b13110a3f5e3dbe9af0eb4ba6b7f",
+        "status": "assigned",
+        "evidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:11:frame:904432849a3751d6"
+        ]
+      },
+      "posteriorRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:11:frame:904432849a3751d6",
+      "narrowing": {
+        "previousCount": 4,
+        "response": "GLOBAL"
+      },
+      "lastAttemptRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:11:frame:904432849a3751d6",
+      "refs": null,
+      "historicalLocation": {
+        "artifact": "choice-rationale-lot-23-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "e0d77b3a22c7e5fe0a0f25e4d928dd5dd15baeaf99049eefc2dd6db03ead424f",
+        "member": "candidate.jsonl.audit.jsonl",
+        "offset": 123905349,
+        "bytes": 402079,
+        "sha256": "9fcc194afe5b83e97943fb00dcd31d2311958a335ad613809bdb44d00c6a56b1"
+      },
+      "executedLocation": {
+        "artifact": "choice-rationale-lot-23-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "e0d77b3a22c7e5fe0a0f25e4d928dd5dd15baeaf99049eefc2dd6db03ead424f",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 241482462,
+        "bytes": 345191,
+        "sha256": "f7dfb506ba84d5a35edfdcf64c2cc03a77443c1759fa0e8d0afb7b9c747cf46d"
+      },
+      "trackedBoxes": [
+        [
+          12,
+          13,
+          14,
+          15
+        ],
+        [
+          24,
+          13,
+          26,
+          15
+        ],
+        [
+          36,
+          13,
+          38,
+          15
+        ],
+        [
+          48,
+          13,
+          50,
+          15
+        ],
+        [
+          12,
+          25,
+          14,
+          27
+        ],
+        [
+          24,
+          25,
+          26,
+          27
+        ],
+        [
+          36,
+          25,
+          38,
+          27
+        ],
+        [
+          48,
+          25,
+          50,
+          27
+        ],
+        [
+          12,
+          37,
+          14,
+          39
+        ],
+        [
+          24,
+          37,
+          26,
+          39
+        ],
+        [
+          36,
+          37,
+          38,
+          39
+        ],
+        [
+          48,
+          37,
+          50,
+          39
+        ],
+        [
+          12,
+          49,
+          14,
+          51
+        ],
+        [
+          24,
+          49,
+          26,
+          51
+        ],
+        [
+          36,
+          49,
+          38,
+          51
+        ],
+        [
+          48,
+          49,
+          50,
+          51
+        ]
+      ],
+      "measuredControlCount": 4,
+      "knownTestShapeCount": 1,
+      "knownNavigationShapeCount": 1
+    },
+    {
+      "code": "DICO",
+      "level": 6,
+      "sequence": 36,
+      "family": "sic_subset_experiment",
+      "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:36:frame:67034c17cdaff9c8",
+      "universe": "a8a273d145810fafe4e9e3f8331e90cdca2c8eed802b2bff4020198c67042d7f",
+      "focus": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        134,
+        135,
+        136,
+        137,
+        138,
+        139,
+        140,
+        141,
+        142,
+        143,
+        144,
+        145,
+        146,
+        147,
+        148,
+        149,
+        150,
+        151,
+        152,
+        153,
+        154,
+        155,
+        156,
+        157,
+        158,
+        159,
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167,
+        168,
+        169,
+        170,
+        171,
+        172,
+        173,
+        174,
+        175,
+        176,
+        177,
+        178,
+        179,
+        180,
+        181,
+        182,
+        183,
+        184,
+        185,
+        186,
+        187,
+        188,
+        189,
+        190,
+        191,
+        192,
+        193,
+        194,
+        195,
+        196,
+        197,
+        198,
+        199,
+        200,
+        201,
+        202,
+        203,
+        204,
+        205,
+        206,
+        207,
+        208,
+        209,
+        210,
+        211,
+        212,
+        213,
+        214,
+        215,
+        216,
+        217,
+        218,
+        219,
+        220,
+        221,
+        222,
+        223,
+        224,
+        225,
+        226,
+        227,
+        228,
+        229,
+        230,
+        231,
+        232,
+        233,
+        234,
+        235,
+        236,
+        237,
+        238,
+        239,
+        240,
+        241,
+        242,
+        243,
+        244,
+        245,
+        246,
+        247,
+        248,
+        249,
+        250,
+        251,
+        252,
+        253,
+        254,
+        255,
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270,
+        271,
+        272,
+        273,
+        274,
+        275,
+        276,
+        277,
+        278,
+        279,
+        280,
+        281,
+        282,
+        283,
+        284,
+        285,
+        286,
+        287,
+        288,
+        289,
+        290,
+        291,
+        292,
+        293,
+        294,
+        295,
+        296,
+        297,
+        298,
+        299,
+        300,
+        301,
+        302,
+        303,
+        304,
+        305,
+        306,
+        307,
+        308,
+        309,
+        310,
+        311,
+        312,
+        313,
+        314,
+        315,
+        316,
+        317,
+        318,
+        319,
+        320,
+        321,
+        322,
+        323,
+        324,
+        325,
+        326,
+        327,
+        328,
+        329,
+        330,
+        331,
+        332,
+        333,
+        334,
+        335,
+        336,
+        337,
+        338,
+        339,
+        340,
+        341,
+        342,
+        343,
+        344,
+        345,
+        346,
+        347,
+        348,
+        349,
+        350,
+        351,
+        352,
+        353,
+        354,
+        355,
+        356,
+        357,
+        358,
+        359
+      ],
+      "palette": 12,
+      "candidates": [
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        130,
+        131,
+        132,
+        133,
+        134,
+        135,
+        136,
+        137,
+        138,
+        139,
+        150,
+        151,
+        152,
+        153,
+        154,
+        155,
+        156,
+        157,
+        158,
+        159,
+        170,
+        171,
+        172,
+        173,
+        174,
+        175,
+        176,
+        177,
+        178,
+        179,
+        190,
+        191,
+        192,
+        193,
+        194,
+        195,
+        196,
+        197,
+        198,
+        199,
+        210,
+        211,
+        212,
+        213,
+        214,
+        215,
+        216,
+        217,
+        218,
+        219,
+        230,
+        231,
+        232,
+        233,
+        234,
+        235,
+        236,
+        237,
+        238,
+        239,
+        250,
+        251,
+        252,
+        253,
+        254,
+        255,
+        256,
+        257,
+        258,
+        259,
+        270,
+        271,
+        272,
+        273,
+        274,
+        275,
+        276,
+        277,
+        278,
+        279,
+        290,
+        291,
+        292,
+        293,
+        294,
+        295,
+        296,
+        297,
+        298,
+        299,
+        310,
+        311,
+        312,
+        313,
+        314,
+        315,
+        316,
+        317,
+        318,
+        319,
+        330,
+        331,
+        332,
+        333,
+        334,
+        335,
+        336,
+        337,
+        338,
+        339,
+        350,
+        351,
+        352,
+        353,
+        354,
+        355,
+        356,
+        357,
+        358,
+        359
+      ],
+      "candidateCount": 180,
+      "priorAttemptCount": 1,
+      "basis": "unknown_access",
+      "action": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 37,
+          "y": 3
+        }
+      },
+      "group": [
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        130,
+        131,
+        132,
+        133,
+        134,
+        135,
+        136,
+        137,
+        138,
+        139,
+        150,
+        151,
+        152,
+        153,
+        154,
+        155,
+        156,
+        157,
+        158,
+        159,
+        170,
+        171,
+        172,
+        173,
+        174,
+        175,
+        176,
+        177,
+        178,
+        179,
+        190,
+        191,
+        192,
+        193,
+        194,
+        195,
+        196,
+        197,
+        198,
+        199,
+        210,
+        211,
+        212,
+        213,
+        214,
+        215,
+        216,
+        217,
+        218,
+        219,
+        230,
+        231,
+        232,
+        233,
+        234,
+        235,
+        236,
+        237,
+        238,
+        239,
+        250,
+        251,
+        252,
+        253,
+        254,
+        255,
+        256,
+        257,
+        258,
+        259,
+        270,
+        271,
+        272,
+        273,
+        274,
+        275,
+        276,
+        277,
+        278,
+        279,
+        290,
+        291,
+        292,
+        293,
+        294,
+        295,
+        296,
+        297,
+        298,
+        299,
+        310,
+        311,
+        312,
+        313,
+        314,
+        315,
+        316,
+        317,
+        318,
+        319,
+        330,
+        331,
+        332,
+        333,
+        334,
+        335,
+        336,
+        337,
+        338,
+        339,
+        350,
+        351,
+        352,
+        353,
+        354,
+        355,
+        356,
+        357,
+        358,
+        359
+      ],
+      "groupOverlap": 180,
+      "shape": "[6,6,[[0,0],[0,1],[0,2],[0,3],[0,4],[0,5],[1,0],[1,5],[2,0],[2,1],[2,2],[2,3],[2,4],[2,5],[3,0],[3,5],[4,0],[4,1],[4,2],[4,3],[4,4],[4,5],[5,1],[5,3],[5,5]]]",
+      "goal": {
+        "kind": "identify_influential_member",
+        "scope": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6",
+        "subjects": [
+          "a8a273d145810fafe4e9e3f8331e90cdca2c8eed802b2bff4020198c67042d7f"
+        ],
+        "parentObjective": "G_official_completion",
+        "satisfactionContract": "observe_official_progress_after_testing_a_member",
+        "id": "sic-need:07a0f66a77c2f98e359663dadb89a5d01346ce265b75c4b67b2ea22f133f8ea8",
+        "status": "assigned",
+        "evidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:36:frame:67034c17cdaff9c8"
+        ]
+      },
+      "posteriorRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:36:frame:67034c17cdaff9c8",
+      "narrowing": {
+        "previousCount": 360,
+        "response": "LOCAL"
+      },
+      "lastAttemptRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:36:frame:67034c17cdaff9c8",
+      "refs": null,
+      "historicalLocation": {
+        "artifact": "choice-rationale-lot-23-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "e0d77b3a22c7e5fe0a0f25e4d928dd5dd15baeaf99049eefc2dd6db03ead424f",
+        "member": "candidate.jsonl.audit.jsonl",
+        "offset": 132362260,
+        "bytes": 298966,
+        "sha256": "09a65318177eb63dc2fdb5e1c0826166b91651680d0c6469bbfbffeb41bbaab5"
+      },
+      "executedLocation": {
+        "artifact": "choice-rationale-lot-23-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "e0d77b3a22c7e5fe0a0f25e4d928dd5dd15baeaf99049eefc2dd6db03ead424f",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 249770575,
+        "bytes": 211974,
+        "sha256": "525d1fd7b628e905d40019faa73c2807b110002ac60cb94e1370e115351383a9"
+      },
+      "trackedBoxes": [
+        [
+          2,
+          8,
+          2,
+          8
+        ],
+        [
+          5,
+          8,
+          5,
+          8
+        ],
+        [
+          8,
+          8,
+          8,
+          8
+        ],
+        [
+          11,
+          8,
+          11,
+          8
+        ],
+        [
+          14,
+          8,
+          14,
+          8
+        ],
+        [
+          17,
+          8,
+          17,
+          8
+        ],
+        [
+          20,
+          8,
+          20,
+          8
+        ],
+        [
+          23,
+          8,
+          23,
+          8
+        ],
+        [
+          26,
+          8,
+          26,
+          8
+        ],
+        [
+          29,
+          8,
+          29,
+          8
+        ],
+        [
+          32,
+          8,
+          32,
+          8
+        ],
+        [
+          35,
+          8,
+          35,
+          8
+        ],
+        [
+          38,
+          8,
+          38,
+          8
+        ],
+        [
+          41,
+          8,
+          41,
+          8
+        ],
+        [
+          44,
+          8,
+          44,
+          8
+        ],
+        [
+          47,
+          8,
+          47,
+          8
+        ],
+        [
+          50,
+          8,
+          50,
+          8
+        ],
+        [
+          53,
+          8,
+          53,
+          8
+        ],
+        [
+          56,
+          8,
+          56,
+          8
+        ],
+        [
+          59,
+          8,
+          59,
+          8
+        ],
+        [
+          2,
+          11,
+          2,
+          11
+        ],
+        [
+          5,
+          11,
+          5,
+          11
+        ],
+        [
+          8,
+          11,
+          8,
+          11
+        ],
+        [
+          11,
+          11,
+          11,
+          11
+        ],
+        [
+          14,
+          11,
+          14,
+          11
+        ],
+        [
+          17,
+          11,
+          17,
+          11
+        ],
+        [
+          20,
+          11,
+          20,
+          11
+        ],
+        [
+          23,
+          11,
+          23,
+          11
+        ],
+        [
+          26,
+          11,
+          26,
+          11
+        ],
+        [
+          29,
+          11,
+          29,
+          11
+        ],
+        [
+          32,
+          11,
+          32,
+          11
+        ],
+        [
+          35,
+          11,
+          35,
+          11
+        ],
+        [
+          38,
+          11,
+          38,
+          11
+        ],
+        [
+          41,
+          11,
+          41,
+          11
+        ],
+        [
+          44,
+          11,
+          44,
+          11
+        ],
+        [
+          47,
+          11,
+          47,
+          11
+        ],
+        [
+          50,
+          11,
+          50,
+          11
+        ],
+        [
+          53,
+          11,
+          53,
+          11
+        ],
+        [
+          56,
+          11,
+          56,
+          11
+        ],
+        [
+          59,
+          11,
+          59,
+          11
+        ],
+        [
+          2,
+          14,
+          2,
+          14
+        ],
+        [
+          5,
+          14,
+          5,
+          14
+        ],
+        [
+          8,
+          14,
+          8,
+          14
+        ],
+        [
+          11,
+          14,
+          11,
+          14
+        ],
+        [
+          14,
+          14,
+          14,
+          14
+        ],
+        [
+          17,
+          14,
+          17,
+          14
+        ],
+        [
+          20,
+          14,
+          20,
+          14
+        ],
+        [
+          23,
+          14,
+          23,
+          14
+        ],
+        [
+          26,
+          14,
+          26,
+          14
+        ],
+        [
+          29,
+          14,
+          29,
+          14
+        ],
+        [
+          32,
+          14,
+          32,
+          14
+        ],
+        [
+          35,
+          14,
+          35,
+          14
+        ],
+        [
+          38,
+          14,
+          38,
+          14
+        ],
+        [
+          41,
+          14,
+          41,
+          14
+        ],
+        [
+          44,
+          14,
+          44,
+          14
+        ],
+        [
+          47,
+          14,
+          47,
+          14
+        ],
+        [
+          50,
+          14,
+          50,
+          14
+        ],
+        [
+          53,
+          14,
+          53,
+          14
+        ],
+        [
+          56,
+          14,
+          56,
+          14
+        ],
+        [
+          59,
+          14,
+          59,
+          14
+        ],
+        [
+          2,
+          17,
+          2,
+          17
+        ],
+        [
+          5,
+          17,
+          5,
+          17
+        ],
+        [
+          8,
+          17,
+          8,
+          17
+        ],
+        [
+          11,
+          17,
+          11,
+          17
+        ],
+        [
+          14,
+          17,
+          14,
+          17
+        ],
+        [
+          17,
+          17,
+          17,
+          17
+        ],
+        [
+          20,
+          17,
+          20,
+          17
+        ],
+        [
+          23,
+          17,
+          23,
+          17
+        ],
+        [
+          26,
+          17,
+          26,
+          17
+        ],
+        [
+          29,
+          17,
+          29,
+          17
+        ],
+        [
+          32,
+          17,
+          32,
+          17
+        ],
+        [
+          35,
+          17,
+          35,
+          17
+        ],
+        [
+          38,
+          17,
+          38,
+          17
+        ],
+        [
+          41,
+          17,
+          41,
+          17
+        ],
+        [
+          44,
+          17,
+          44,
+          17
+        ],
+        [
+          47,
+          17,
+          47,
+          17
+        ],
+        [
+          50,
+          17,
+          50,
+          17
+        ],
+        [
+          53,
+          17,
+          53,
+          17
+        ],
+        [
+          56,
+          17,
+          56,
+          17
+        ],
+        [
+          59,
+          17,
+          59,
+          17
+        ],
+        [
+          2,
+          20,
+          2,
+          20
+        ],
+        [
+          5,
+          20,
+          5,
+          20
+        ],
+        [
+          8,
+          20,
+          8,
+          20
+        ],
+        [
+          11,
+          20,
+          11,
+          20
+        ],
+        [
+          14,
+          20,
+          14,
+          20
+        ],
+        [
+          17,
+          20,
+          17,
+          20
+        ],
+        [
+          20,
+          20,
+          20,
+          20
+        ],
+        [
+          23,
+          20,
+          23,
+          20
+        ],
+        [
+          26,
+          20,
+          26,
+          20
+        ],
+        [
+          29,
+          20,
+          29,
+          20
+        ],
+        [
+          32,
+          20,
+          32,
+          20
+        ],
+        [
+          35,
+          20,
+          35,
+          20
+        ],
+        [
+          38,
+          20,
+          38,
+          20
+        ],
+        [
+          41,
+          20,
+          41,
+          20
+        ],
+        [
+          44,
+          20,
+          44,
+          20
+        ],
+        [
+          47,
+          20,
+          47,
+          20
+        ],
+        [
+          50,
+          20,
+          50,
+          20
+        ],
+        [
+          53,
+          20,
+          53,
+          20
+        ],
+        [
+          56,
+          20,
+          56,
+          20
+        ],
+        [
+          59,
+          20,
+          59,
+          20
+        ],
+        [
+          2,
+          23,
+          2,
+          23
+        ],
+        [
+          5,
+          23,
+          5,
+          23
+        ],
+        [
+          8,
+          23,
+          8,
+          23
+        ],
+        [
+          11,
+          23,
+          11,
+          23
+        ],
+        [
+          14,
+          23,
+          14,
+          23
+        ],
+        [
+          17,
+          23,
+          17,
+          23
+        ],
+        [
+          20,
+          23,
+          20,
+          23
+        ],
+        [
+          23,
+          23,
+          23,
+          23
+        ],
+        [
+          26,
+          23,
+          26,
+          23
+        ],
+        [
+          29,
+          23,
+          29,
+          23
+        ],
+        [
+          32,
+          23,
+          32,
+          23
+        ],
+        [
+          35,
+          23,
+          35,
+          23
+        ],
+        [
+          38,
+          23,
+          38,
+          23
+        ],
+        [
+          41,
+          23,
+          41,
+          23
+        ],
+        [
+          44,
+          23,
+          44,
+          23
+        ],
+        [
+          47,
+          23,
+          47,
+          23
+        ],
+        [
+          50,
+          23,
+          50,
+          23
+        ],
+        [
+          53,
+          23,
+          53,
+          23
+        ],
+        [
+          56,
+          23,
+          56,
+          23
+        ],
+        [
+          59,
+          23,
+          59,
+          23
+        ],
+        [
+          2,
+          26,
+          2,
+          26
+        ],
+        [
+          5,
+          26,
+          5,
+          26
+        ],
+        [
+          8,
+          26,
+          8,
+          26
+        ],
+        [
+          11,
+          26,
+          11,
+          26
+        ],
+        [
+          14,
+          26,
+          14,
+          26
+        ],
+        [
+          17,
+          26,
+          17,
+          26
+        ],
+        [
+          20,
+          26,
+          20,
+          26
+        ],
+        [
+          23,
+          26,
+          23,
+          26
+        ],
+        [
+          26,
+          26,
+          26,
+          26
+        ],
+        [
+          29,
+          26,
+          29,
+          26
+        ],
+        [
+          32,
+          26,
+          32,
+          26
+        ],
+        [
+          35,
+          26,
+          35,
+          26
+        ],
+        [
+          38,
+          26,
+          38,
+          26
+        ],
+        [
+          41,
+          26,
+          41,
+          26
+        ],
+        [
+          44,
+          26,
+          44,
+          26
+        ],
+        [
+          47,
+          26,
+          47,
+          26
+        ],
+        [
+          50,
+          26,
+          50,
+          26
+        ],
+        [
+          53,
+          26,
+          53,
+          26
+        ],
+        [
+          56,
+          26,
+          56,
+          26
+        ],
+        [
+          59,
+          26,
+          59,
+          26
+        ],
+        [
+          2,
+          29,
+          2,
+          29
+        ],
+        [
+          5,
+          29,
+          5,
+          29
+        ],
+        [
+          8,
+          29,
+          8,
+          29
+        ],
+        [
+          11,
+          29,
+          11,
+          29
+        ],
+        [
+          14,
+          29,
+          14,
+          29
+        ],
+        [
+          17,
+          29,
+          17,
+          29
+        ],
+        [
+          20,
+          29,
+          20,
+          29
+        ],
+        [
+          23,
+          29,
+          23,
+          29
+        ],
+        [
+          26,
+          29,
+          26,
+          29
+        ],
+        [
+          29,
+          29,
+          29,
+          29
+        ],
+        [
+          32,
+          29,
+          32,
+          29
+        ],
+        [
+          35,
+          29,
+          35,
+          29
+        ],
+        [
+          38,
+          29,
+          38,
+          29
+        ],
+        [
+          41,
+          29,
+          41,
+          29
+        ],
+        [
+          44,
+          29,
+          44,
+          29
+        ],
+        [
+          47,
+          29,
+          47,
+          29
+        ],
+        [
+          50,
+          29,
+          50,
+          29
+        ],
+        [
+          53,
+          29,
+          53,
+          29
+        ],
+        [
+          56,
+          29,
+          56,
+          29
+        ],
+        [
+          59,
+          29,
+          59,
+          29
+        ],
+        [
+          2,
+          32,
+          2,
+          32
+        ],
+        [
+          5,
+          32,
+          5,
+          32
+        ],
+        [
+          8,
+          32,
+          8,
+          32
+        ],
+        [
+          11,
+          32,
+          11,
+          32
+        ],
+        [
+          14,
+          32,
+          14,
+          32
+        ],
+        [
+          17,
+          32,
+          17,
+          32
+        ],
+        [
+          20,
+          32,
+          20,
+          32
+        ],
+        [
+          23,
+          32,
+          23,
+          32
+        ],
+        [
+          26,
+          32,
+          26,
+          32
+        ],
+        [
+          29,
+          32,
+          29,
+          32
+        ],
+        [
+          32,
+          32,
+          32,
+          32
+        ],
+        [
+          35,
+          32,
+          35,
+          32
+        ],
+        [
+          38,
+          32,
+          38,
+          32
+        ],
+        [
+          41,
+          32,
+          41,
+          32
+        ],
+        [
+          44,
+          32,
+          44,
+          32
+        ],
+        [
+          47,
+          32,
+          47,
+          32
+        ],
+        [
+          50,
+          32,
+          50,
+          32
+        ],
+        [
+          53,
+          32,
+          53,
+          32
+        ],
+        [
+          56,
+          32,
+          56,
+          32
+        ],
+        [
+          59,
+          32,
+          59,
+          32
+        ],
+        [
+          2,
+          35,
+          2,
+          35
+        ],
+        [
+          5,
+          35,
+          5,
+          35
+        ],
+        [
+          8,
+          35,
+          8,
+          35
+        ],
+        [
+          11,
+          35,
+          11,
+          35
+        ],
+        [
+          14,
+          35,
+          14,
+          35
+        ],
+        [
+          17,
+          35,
+          17,
+          35
+        ],
+        [
+          20,
+          35,
+          20,
+          35
+        ],
+        [
+          23,
+          35,
+          23,
+          35
+        ],
+        [
+          26,
+          35,
+          26,
+          35
+        ],
+        [
+          29,
+          35,
+          29,
+          35
+        ],
+        [
+          32,
+          35,
+          32,
+          35
+        ],
+        [
+          35,
+          35,
+          35,
+          35
+        ],
+        [
+          38,
+          35,
+          38,
+          35
+        ],
+        [
+          41,
+          35,
+          41,
+          35
+        ],
+        [
+          44,
+          35,
+          44,
+          35
+        ],
+        [
+          47,
+          35,
+          47,
+          35
+        ],
+        [
+          50,
+          35,
+          50,
+          35
+        ],
+        [
+          53,
+          35,
+          53,
+          35
+        ],
+        [
+          56,
+          35,
+          56,
+          35
+        ],
+        [
+          59,
+          35,
+          59,
+          35
+        ],
+        [
+          2,
+          38,
+          2,
+          38
+        ],
+        [
+          5,
+          38,
+          5,
+          38
+        ],
+        [
+          8,
+          38,
+          8,
+          38
+        ],
+        [
+          11,
+          38,
+          11,
+          38
+        ],
+        [
+          14,
+          38,
+          14,
+          38
+        ],
+        [
+          17,
+          38,
+          17,
+          38
+        ],
+        [
+          20,
+          38,
+          20,
+          38
+        ],
+        [
+          23,
+          38,
+          23,
+          38
+        ],
+        [
+          26,
+          38,
+          26,
+          38
+        ],
+        [
+          29,
+          38,
+          29,
+          38
+        ],
+        [
+          32,
+          38,
+          32,
+          38
+        ],
+        [
+          35,
+          38,
+          35,
+          38
+        ],
+        [
+          38,
+          38,
+          38,
+          38
+        ],
+        [
+          41,
+          38,
+          41,
+          38
+        ],
+        [
+          44,
+          38,
+          44,
+          38
+        ],
+        [
+          47,
+          38,
+          47,
+          38
+        ],
+        [
+          50,
+          38,
+          50,
+          38
+        ],
+        [
+          53,
+          38,
+          53,
+          38
+        ],
+        [
+          56,
+          38,
+          56,
+          38
+        ],
+        [
+          59,
+          38,
+          59,
+          38
+        ],
+        [
+          2,
+          41,
+          2,
+          41
+        ],
+        [
+          5,
+          41,
+          5,
+          41
+        ],
+        [
+          8,
+          41,
+          8,
+          41
+        ],
+        [
+          11,
+          41,
+          11,
+          41
+        ],
+        [
+          14,
+          41,
+          14,
+          41
+        ],
+        [
+          17,
+          41,
+          17,
+          41
+        ],
+        [
+          20,
+          41,
+          20,
+          41
+        ],
+        [
+          23,
+          41,
+          23,
+          41
+        ],
+        [
+          26,
+          41,
+          26,
+          41
+        ],
+        [
+          29,
+          41,
+          29,
+          41
+        ],
+        [
+          32,
+          41,
+          32,
+          41
+        ],
+        [
+          35,
+          41,
+          35,
+          41
+        ],
+        [
+          38,
+          41,
+          38,
+          41
+        ],
+        [
+          41,
+          41,
+          41,
+          41
+        ],
+        [
+          44,
+          41,
+          44,
+          41
+        ],
+        [
+          47,
+          41,
+          47,
+          41
+        ],
+        [
+          50,
+          41,
+          50,
+          41
+        ],
+        [
+          53,
+          41,
+          53,
+          41
+        ],
+        [
+          56,
+          41,
+          56,
+          41
+        ],
+        [
+          59,
+          41,
+          59,
+          41
+        ],
+        [
+          2,
+          44,
+          2,
+          44
+        ],
+        [
+          5,
+          44,
+          5,
+          44
+        ],
+        [
+          8,
+          44,
+          8,
+          44
+        ],
+        [
+          11,
+          44,
+          11,
+          44
+        ],
+        [
+          14,
+          44,
+          14,
+          44
+        ],
+        [
+          17,
+          44,
+          17,
+          44
+        ],
+        [
+          20,
+          44,
+          20,
+          44
+        ],
+        [
+          23,
+          44,
+          23,
+          44
+        ],
+        [
+          26,
+          44,
+          26,
+          44
+        ],
+        [
+          29,
+          44,
+          29,
+          44
+        ],
+        [
+          32,
+          44,
+          32,
+          44
+        ],
+        [
+          35,
+          44,
+          35,
+          44
+        ],
+        [
+          38,
+          44,
+          38,
+          44
+        ],
+        [
+          41,
+          44,
+          41,
+          44
+        ],
+        [
+          44,
+          44,
+          44,
+          44
+        ],
+        [
+          47,
+          44,
+          47,
+          44
+        ],
+        [
+          50,
+          44,
+          50,
+          44
+        ],
+        [
+          53,
+          44,
+          53,
+          44
+        ],
+        [
+          56,
+          44,
+          56,
+          44
+        ],
+        [
+          59,
+          44,
+          59,
+          44
+        ],
+        [
+          2,
+          47,
+          2,
+          47
+        ],
+        [
+          5,
+          47,
+          5,
+          47
+        ],
+        [
+          8,
+          47,
+          8,
+          47
+        ],
+        [
+          11,
+          47,
+          11,
+          47
+        ],
+        [
+          14,
+          47,
+          14,
+          47
+        ],
+        [
+          17,
+          47,
+          17,
+          47
+        ],
+        [
+          20,
+          47,
+          20,
+          47
+        ],
+        [
+          23,
+          47,
+          23,
+          47
+        ],
+        [
+          26,
+          47,
+          26,
+          47
+        ],
+        [
+          29,
+          47,
+          29,
+          47
+        ],
+        [
+          32,
+          47,
+          32,
+          47
+        ],
+        [
+          35,
+          47,
+          35,
+          47
+        ],
+        [
+          38,
+          47,
+          38,
+          47
+        ],
+        [
+          41,
+          47,
+          41,
+          47
+        ],
+        [
+          44,
+          47,
+          44,
+          47
+        ],
+        [
+          47,
+          47,
+          47,
+          47
+        ],
+        [
+          50,
+          47,
+          50,
+          47
+        ],
+        [
+          53,
+          47,
+          53,
+          47
+        ],
+        [
+          56,
+          47,
+          56,
+          47
+        ],
+        [
+          59,
+          47,
+          59,
+          47
+        ],
+        [
+          2,
+          50,
+          2,
+          50
+        ],
+        [
+          5,
+          50,
+          5,
+          50
+        ],
+        [
+          8,
+          50,
+          8,
+          50
+        ],
+        [
+          11,
+          50,
+          11,
+          50
+        ],
+        [
+          14,
+          50,
+          14,
+          50
+        ],
+        [
+          17,
+          50,
+          17,
+          50
+        ],
+        [
+          20,
+          50,
+          20,
+          50
+        ],
+        [
+          23,
+          50,
+          23,
+          50
+        ],
+        [
+          26,
+          50,
+          26,
+          50
+        ],
+        [
+          29,
+          50,
+          29,
+          50
+        ],
+        [
+          32,
+          50,
+          32,
+          50
+        ],
+        [
+          35,
+          50,
+          35,
+          50
+        ],
+        [
+          38,
+          50,
+          38,
+          50
+        ],
+        [
+          41,
+          50,
+          41,
+          50
+        ],
+        [
+          44,
+          50,
+          44,
+          50
+        ],
+        [
+          47,
+          50,
+          47,
+          50
+        ],
+        [
+          50,
+          50,
+          50,
+          50
+        ],
+        [
+          53,
+          50,
+          53,
+          50
+        ],
+        [
+          56,
+          50,
+          56,
+          50
+        ],
+        [
+          59,
+          50,
+          59,
+          50
+        ],
+        [
+          2,
+          53,
+          2,
+          53
+        ],
+        [
+          5,
+          53,
+          5,
+          53
+        ],
+        [
+          8,
+          53,
+          8,
+          53
+        ],
+        [
+          11,
+          53,
+          11,
+          53
+        ],
+        [
+          14,
+          53,
+          14,
+          53
+        ],
+        [
+          17,
+          53,
+          17,
+          53
+        ],
+        [
+          20,
+          53,
+          20,
+          53
+        ],
+        [
+          23,
+          53,
+          23,
+          53
+        ],
+        [
+          26,
+          53,
+          26,
+          53
+        ],
+        [
+          29,
+          53,
+          29,
+          53
+        ],
+        [
+          32,
+          53,
+          32,
+          53
+        ],
+        [
+          35,
+          53,
+          35,
+          53
+        ],
+        [
+          38,
+          53,
+          38,
+          53
+        ],
+        [
+          41,
+          53,
+          41,
+          53
+        ],
+        [
+          44,
+          53,
+          44,
+          53
+        ],
+        [
+          47,
+          53,
+          47,
+          53
+        ],
+        [
+          50,
+          53,
+          50,
+          53
+        ],
+        [
+          53,
+          53,
+          53,
+          53
+        ],
+        [
+          56,
+          53,
+          56,
+          53
+        ],
+        [
+          59,
+          53,
+          59,
+          53
+        ],
+        [
+          2,
+          56,
+          2,
+          56
+        ],
+        [
+          5,
+          56,
+          5,
+          56
+        ],
+        [
+          8,
+          56,
+          8,
+          56
+        ],
+        [
+          11,
+          56,
+          11,
+          56
+        ],
+        [
+          14,
+          56,
+          14,
+          56
+        ],
+        [
+          17,
+          56,
+          17,
+          56
+        ],
+        [
+          20,
+          56,
+          20,
+          56
+        ],
+        [
+          23,
+          56,
+          23,
+          56
+        ],
+        [
+          26,
+          56,
+          26,
+          56
+        ],
+        [
+          29,
+          56,
+          29,
+          56
+        ],
+        [
+          32,
+          56,
+          32,
+          56
+        ],
+        [
+          35,
+          56,
+          35,
+          56
+        ],
+        [
+          38,
+          56,
+          38,
+          56
+        ],
+        [
+          41,
+          56,
+          41,
+          56
+        ],
+        [
+          44,
+          56,
+          44,
+          56
+        ],
+        [
+          47,
+          56,
+          47,
+          56
+        ],
+        [
+          50,
+          56,
+          50,
+          56
+        ],
+        [
+          53,
+          56,
+          53,
+          56
+        ],
+        [
+          56,
+          56,
+          56,
+          56
+        ],
+        [
+          59,
+          56,
+          59,
+          56
+        ],
+        [
+          2,
+          59,
+          2,
+          59
+        ],
+        [
+          5,
+          59,
+          5,
+          59
+        ],
+        [
+          8,
+          59,
+          8,
+          59
+        ],
+        [
+          11,
+          59,
+          11,
+          59
+        ],
+        [
+          14,
+          59,
+          14,
+          59
+        ],
+        [
+          17,
+          59,
+          17,
+          59
+        ],
+        [
+          20,
+          59,
+          20,
+          59
+        ],
+        [
+          23,
+          59,
+          23,
+          59
+        ],
+        [
+          26,
+          59,
+          26,
+          59
+        ],
+        [
+          29,
+          59,
+          29,
+          59
+        ],
+        [
+          32,
+          59,
+          32,
+          59
+        ],
+        [
+          35,
+          59,
+          35,
+          59
+        ],
+        [
+          38,
+          59,
+          38,
+          59
+        ],
+        [
+          41,
+          59,
+          41,
+          59
+        ],
+        [
+          44,
+          59,
+          44,
+          59
+        ],
+        [
+          47,
+          59,
+          47,
+          59
+        ],
+        [
+          50,
+          59,
+          50,
+          59
+        ],
+        [
+          53,
+          59,
+          53,
+          59
+        ],
+        [
+          56,
+          59,
+          56,
+          59
+        ],
+        [
+          59,
+          59,
+          59,
+          59
+        ]
+      ],
+      "measuredControlCount": 31,
+      "knownTestShapeCount": 1,
+      "knownNavigationShapeCount": 1
+    },
+    {
+      "code": "LP85",
+      "level": 8,
+      "sequence": 108,
+      "family": "sic_subset_experiment",
+      "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:108:frame:d99131cd6f7e95e0",
+      "universe": "b3ebd0434b1c798040f32da8f5478b89c4910b435f79b909f4faba1d9dcf2e4e",
+      "focus": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "palette": 11,
+      "candidates": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "candidateCount": 12,
+      "priorAttemptCount": 0,
+      "basis": "dense_probe",
+      "action": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 6,
+          "y": 6
+        }
+      },
+      "group": [
+        3,
+        4
+      ],
+      "groupOverlap": 2,
+      "shape": "[2,2,[[0,0],[0,1],[1,0],[1,1]]]",
+      "goal": {
+        "kind": "identify_influential_member",
+        "scope": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8",
+        "subjects": [
+          "b3ebd0434b1c798040f32da8f5478b89c4910b435f79b909f4faba1d9dcf2e4e"
+        ],
+        "parentObjective": "G_official_completion",
+        "satisfactionContract": "observe_official_progress_after_testing_a_member",
+        "id": "sic-need:844ddbc4d6d418be805fa44aecf483a594a14d7cbad2da40858b6e9034e1ebe7",
+        "status": "assigned",
+        "evidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:108:frame:d99131cd6f7e95e0"
+        ]
+      },
+      "posteriorRef": null,
+      "narrowing": null,
+      "lastAttemptRef": null,
+      "refs": null,
+      "historicalLocation": {
+        "artifact": "choice-rationale-lot-09-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "ec60342e18d52fd4f803db936b611cf67099094dd85d54dfd4cede9efefaff5b",
+        "member": "candidate.jsonl.audit.jsonl",
+        "offset": 183510362,
+        "bytes": 216276,
+        "sha256": "e71930dade0cc5303933c3265c13e3f368f59094656a4e90c92b86975b2dbd56"
+      },
+      "executedLocation": {
+        "artifact": "choice-rationale-lot-09-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "ec60342e18d52fd4f803db936b611cf67099094dd85d54dfd4cede9efefaff5b",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 345545041,
+        "bytes": 141872,
+        "sha256": "46bd05d0425e9d30f0ae950fd81c4b8d016736804e2f6b9c7336390661c6cbbb"
+      },
+      "trackedBoxes": [
+        [
+          23,
+          50,
+          23,
+          50
+        ],
+        [
+          26,
+          50,
+          26,
+          50
+        ],
+        [
+          29,
+          50,
+          29,
+          50
+        ],
+        [
+          32,
+          50,
+          32,
+          50
+        ],
+        [
+          35,
+          50,
+          35,
+          50
+        ],
+        [
+          38,
+          50,
+          38,
+          50
+        ],
+        [
+          23,
+          53,
+          23,
+          53
+        ],
+        [
+          26,
+          53,
+          26,
+          53
+        ],
+        [
+          29,
+          53,
+          29,
+          53
+        ],
+        [
+          32,
+          53,
+          32,
+          53
+        ],
+        [
+          35,
+          53,
+          35,
+          53
+        ],
+        [
+          38,
+          53,
+          38,
+          53
+        ]
+      ],
+      "measuredControlCount": 23,
+      "knownTestShapeCount": 0,
+      "knownNavigationShapeCount": 0
+    },
+    {
+      "code": "LP85",
+      "level": 8,
+      "sequence": 109,
+      "family": "sic_subset_experiment",
+      "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:109:frame:d99131cd6f7e95e0",
+      "universe": "b3ebd0434b1c798040f32da8f5478b89c4910b435f79b909f4faba1d9dcf2e4e",
+      "focus": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "palette": 11,
+      "candidates": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "candidateCount": 12,
+      "priorAttemptCount": 1,
+      "basis": "dense_probe",
+      "action": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 24,
+          "y": 6
+        }
+      },
+      "group": [
+        3,
+        4
+      ],
+      "groupOverlap": 2,
+      "shape": "[2,2,[[0,0],[0,1],[1,0],[1,1]]]",
+      "goal": {
+        "kind": "identify_influential_member",
+        "scope": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8",
+        "subjects": [
+          "b3ebd0434b1c798040f32da8f5478b89c4910b435f79b909f4faba1d9dcf2e4e"
+        ],
+        "parentObjective": "G_official_completion",
+        "satisfactionContract": "observe_official_progress_after_testing_a_member",
+        "id": "sic-need:844ddbc4d6d418be805fa44aecf483a594a14d7cbad2da40858b6e9034e1ebe7",
+        "status": "assigned",
+        "evidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:109:frame:d99131cd6f7e95e0"
+        ]
+      },
+      "posteriorRef": null,
+      "narrowing": null,
+      "lastAttemptRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:109:frame:d99131cd6f7e95e0",
+      "refs": null,
+      "historicalLocation": {
+        "artifact": "choice-rationale-lot-09-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "ec60342e18d52fd4f803db936b611cf67099094dd85d54dfd4cede9efefaff5b",
+        "member": "candidate.jsonl.audit.jsonl",
+        "offset": 183726638,
+        "bytes": 207055,
+        "sha256": "16e88c551a2ae3fdee5f55ddd6836d44bfc8e76031d76faeeb79f44a9d3a0464"
+      },
+      "executedLocation": {
+        "artifact": "choice-rationale-lot-09-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "ec60342e18d52fd4f803db936b611cf67099094dd85d54dfd4cede9efefaff5b",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 345768835,
+        "bytes": 133248,
+        "sha256": "e18a3c477ebbabddf74ed6f96382ca9c16ac260cbd2951cb238266e70f18c0ed"
+      },
+      "trackedBoxes": [
+        [
+          23,
+          50,
+          23,
+          50
+        ],
+        [
+          26,
+          50,
+          26,
+          50
+        ],
+        [
+          29,
+          50,
+          29,
+          50
+        ],
+        [
+          32,
+          50,
+          32,
+          50
+        ],
+        [
+          35,
+          50,
+          35,
+          50
+        ],
+        [
+          38,
+          50,
+          38,
+          50
+        ],
+        [
+          23,
+          53,
+          23,
+          53
+        ],
+        [
+          26,
+          53,
+          26,
+          53
+        ],
+        [
+          29,
+          53,
+          29,
+          53
+        ],
+        [
+          32,
+          53,
+          32,
+          53
+        ],
+        [
+          35,
+          53,
+          35,
+          53
+        ],
+        [
+          38,
+          53,
+          38,
+          53
+        ]
+      ],
+      "measuredControlCount": 23,
+      "knownTestShapeCount": 0,
+      "knownNavigationShapeCount": 0
+    },
+    {
+      "code": "LP85",
+      "level": 8,
+      "sequence": 130,
+      "family": "sic_subset_experiment",
+      "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:130:frame:d99131cd6f7e95e0",
+      "universe": "b3ebd0434b1c798040f32da8f5478b89c4910b435f79b909f4faba1d9dcf2e4e",
+      "focus": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "palette": 11,
+      "candidates": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "candidateCount": 12,
+      "priorAttemptCount": 22,
+      "basis": "dense_probe",
+      "action": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 42,
+          "y": 45
+        }
+      },
+      "group": [
+        3,
+        4
+      ],
+      "groupOverlap": 2,
+      "shape": "[2,2,[[0,0],[0,1],[1,0],[1,1]]]",
+      "goal": {
+        "kind": "identify_influential_member",
+        "scope": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8",
+        "subjects": [
+          "b3ebd0434b1c798040f32da8f5478b89c4910b435f79b909f4faba1d9dcf2e4e"
+        ],
+        "parentObjective": "G_official_completion",
+        "satisfactionContract": "observe_official_progress_after_testing_a_member",
+        "id": "sic-need:844ddbc4d6d418be805fa44aecf483a594a14d7cbad2da40858b6e9034e1ebe7",
+        "status": "assigned",
+        "evidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:130:frame:d99131cd6f7e95e0"
+        ]
+      },
+      "posteriorRef": null,
+      "narrowing": null,
+      "lastAttemptRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:130:frame:d99131cd6f7e95e0",
+      "refs": null,
+      "historicalLocation": {
+        "artifact": "choice-rationale-lot-09-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "ec60342e18d52fd4f803db936b611cf67099094dd85d54dfd4cede9efefaff5b",
+        "member": "candidate.jsonl.audit.jsonl",
+        "offset": 187646487,
+        "bytes": 168701,
+        "sha256": "72908e079af162eac04ac641af7a121b841d4dca1f5ade22f5663137e74265c9"
+      },
+      "executedLocation": {
+        "artifact": "choice-rationale-lot-09-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "ec60342e18d52fd4f803db936b611cf67099094dd85d54dfd4cede9efefaff5b",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 349867140,
+        "bytes": 116658,
+        "sha256": "7e62d31eb275e7cd24d009c0d355d4396a8c737c36a410932ddb6876a2dc5f67"
+      },
+      "trackedBoxes": [
+        [
+          23,
+          50,
+          23,
+          50
+        ],
+        [
+          26,
+          50,
+          26,
+          50
+        ],
+        [
+          29,
+          50,
+          29,
+          50
+        ],
+        [
+          32,
+          50,
+          32,
+          50
+        ],
+        [
+          35,
+          50,
+          35,
+          50
+        ],
+        [
+          38,
+          50,
+          38,
+          50
+        ],
+        [
+          23,
+          53,
+          23,
+          53
+        ],
+        [
+          26,
+          53,
+          26,
+          53
+        ],
+        [
+          29,
+          53,
+          29,
+          53
+        ],
+        [
+          32,
+          53,
+          32,
+          53
+        ],
+        [
+          35,
+          53,
+          35,
+          53
+        ],
+        [
+          38,
+          53,
+          38,
+          53
+        ]
+      ],
+      "measuredControlCount": 23,
+      "knownTestShapeCount": 0,
+      "knownNavigationShapeCount": 0
+    },
+    {
+      "code": "LP85",
+      "level": 8,
+      "sequence": 131,
+      "family": "sic_subset_experiment",
+      "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:131:frame:d99131cd6f7e95e0",
+      "universe": "b3ebd0434b1c798040f32da8f5478b89c4910b435f79b909f4faba1d9dcf2e4e",
+      "focus": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "palette": 11,
+      "candidates": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "candidateCount": 12,
+      "priorAttemptCount": 23,
+      "basis": "first_candidate",
+      "action": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 23,
+          "y": 50
+        }
+      },
+      "group": [
+        0
+      ],
+      "groupOverlap": 1,
+      "shape": null,
+      "goal": {
+        "kind": "identify_influential_member",
+        "scope": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8",
+        "subjects": [
+          "b3ebd0434b1c798040f32da8f5478b89c4910b435f79b909f4faba1d9dcf2e4e"
+        ],
+        "parentObjective": "G_official_completion",
+        "satisfactionContract": "observe_official_progress_after_testing_a_member",
+        "id": "sic-need:844ddbc4d6d418be805fa44aecf483a594a14d7cbad2da40858b6e9034e1ebe7",
+        "status": "assigned",
+        "evidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:131:frame:d99131cd6f7e95e0"
+        ]
+      },
+      "posteriorRef": null,
+      "narrowing": null,
+      "lastAttemptRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:131:frame:d99131cd6f7e95e0",
+      "refs": null,
+      "historicalLocation": {
+        "artifact": "choice-rationale-lot-09-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "ec60342e18d52fd4f803db936b611cf67099094dd85d54dfd4cede9efefaff5b",
+        "member": "candidate.jsonl.audit.jsonl",
+        "offset": 187815188,
+        "bytes": 168434,
+        "sha256": "5c9ee7d22ec804017bffc369abc804f0f1eba2777dd1530e2ffc3e0004a4ce94"
+      },
+      "executedLocation": {
+        "artifact": "choice-rationale-lot-09-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "ec60342e18d52fd4f803db936b611cf67099094dd85d54dfd4cede9efefaff5b",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 350045475,
+        "bytes": 116565,
+        "sha256": "c8087844b19eca173bd5737b9b3a605197d9172586006f6cba498bc5b3cfe261"
+      },
+      "trackedBoxes": [
+        [
+          23,
+          50,
+          23,
+          50
+        ],
+        [
+          26,
+          50,
+          26,
+          50
+        ],
+        [
+          29,
+          50,
+          29,
+          50
+        ],
+        [
+          32,
+          50,
+          32,
+          50
+        ],
+        [
+          35,
+          50,
+          35,
+          50
+        ],
+        [
+          38,
+          50,
+          38,
+          50
+        ],
+        [
+          23,
+          53,
+          23,
+          53
+        ],
+        [
+          26,
+          53,
+          26,
+          53
+        ],
+        [
+          29,
+          53,
+          29,
+          53
+        ],
+        [
+          32,
+          53,
+          32,
+          53
+        ],
+        [
+          35,
+          53,
+          35,
+          53
+        ],
+        [
+          38,
+          53,
+          38,
+          53
+        ]
+      ],
+      "measuredControlCount": 23,
+      "knownTestShapeCount": 0,
+      "knownNavigationShapeCount": 0
+    },
+    {
+      "code": "LP85",
+      "level": 8,
+      "sequence": 142,
+      "family": "sic_subset_experiment",
+      "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:142:frame:d99131cd6f7e95e0",
+      "universe": "b3ebd0434b1c798040f32da8f5478b89c4910b435f79b909f4faba1d9dcf2e4e",
+      "focus": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "palette": 11,
+      "candidates": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "candidateCount": 12,
+      "priorAttemptCount": 34,
+      "basis": "first_candidate",
+      "action": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 38,
+          "y": 53
+        }
+      },
+      "group": [
+        11
+      ],
+      "groupOverlap": 1,
+      "shape": null,
+      "goal": {
+        "kind": "identify_influential_member",
+        "scope": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8",
+        "subjects": [
+          "b3ebd0434b1c798040f32da8f5478b89c4910b435f79b909f4faba1d9dcf2e4e"
+        ],
+        "parentObjective": "G_official_completion",
+        "satisfactionContract": "observe_official_progress_after_testing_a_member",
+        "id": "sic-need:844ddbc4d6d418be805fa44aecf483a594a14d7cbad2da40858b6e9034e1ebe7",
+        "status": "assigned",
+        "evidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:142:frame:d99131cd6f7e95e0"
+        ]
+      },
+      "posteriorRef": null,
+      "narrowing": null,
+      "lastAttemptRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:142:frame:d99131cd6f7e95e0",
+      "refs": null,
+      "historicalLocation": {
+        "artifact": "choice-rationale-lot-09-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "ec60342e18d52fd4f803db936b611cf67099094dd85d54dfd4cede9efefaff5b",
+        "member": "candidate.jsonl.audit.jsonl",
+        "offset": 189665954,
+        "bytes": 167467,
+        "sha256": "e1722f4907e8618c3c0a4391adc0a0a45442ae3bea526828515b217ad8e93d82"
+      },
+      "executedLocation": {
+        "artifact": "choice-rationale-lot-09-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "ec60342e18d52fd4f803db936b611cf67099094dd85d54dfd4cede9efefaff5b",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 352008324,
+        "bytes": 117085,
+        "sha256": "31d5ddca13f322fa34845cb10c68513f003e5ada038c556f68868d4ba6ae2e87"
+      },
+      "trackedBoxes": [
+        [
+          23,
+          50,
+          23,
+          50
+        ],
+        [
+          26,
+          50,
+          26,
+          50
+        ],
+        [
+          29,
+          50,
+          29,
+          50
+        ],
+        [
+          32,
+          50,
+          32,
+          50
+        ],
+        [
+          35,
+          50,
+          35,
+          50
+        ],
+        [
+          38,
+          50,
+          38,
+          50
+        ],
+        [
+          23,
+          53,
+          23,
+          53
+        ],
+        [
+          26,
+          53,
+          26,
+          53
+        ],
+        [
+          29,
+          53,
+          29,
+          53
+        ],
+        [
+          32,
+          53,
+          32,
+          53
+        ],
+        [
+          35,
+          53,
+          35,
+          53
+        ],
+        [
+          38,
+          53,
+          38,
+          53
+        ]
+      ],
+      "measuredControlCount": 23,
+      "knownTestShapeCount": 0,
+      "knownNavigationShapeCount": 0
+    },
+    {
+      "code": "LP85",
+      "level": 8,
+      "sequence": 143,
+      "family": "sic_learn_scope_effects",
+      "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:143:frame:d99131cd6f7e95e0",
+      "universe": "b3ebd0434b1c798040f32da8f5478b89c4910b435f79b909f4faba1d9dcf2e4e",
+      "focus": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "palette": 11,
+      "candidates": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "candidateCount": 12,
+      "priorAttemptCount": 0,
+      "basis": "dense_probe",
+      "action": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 6,
+          "y": 6
+        }
+      },
+      "group": [
+        3,
+        4
+      ],
+      "groupOverlap": 2,
+      "shape": "[2,2,[[0,0],[0,1],[1,0],[1,1]]]",
+      "goal": {
+        "kind": "resolve_scope_feedback",
+        "scope": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8",
+        "subjects": [
+          "b3ebd0434b1c798040f32da8f5478b89c4910b435f79b909f4faba1d9dcf2e4e"
+        ],
+        "parentObjective": "G_official_completion",
+        "satisfactionContract": "official_progress_after_candidate_confirmation",
+        "id": "sic-need:cbca077e21e087f67b6c07eec677ee339cba5e74ab4ebb4f1cc6a0c6deecdeb5",
+        "status": "assigned",
+        "evidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:143:frame:d99131cd6f7e95e0"
+        ]
+      },
+      "posteriorRef": null,
+      "narrowing": null,
+      "lastAttemptRef": null,
+      "refs": [],
+      "historicalLocation": {
+        "artifact": "choice-rationale-lot-09-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "ec60342e18d52fd4f803db936b611cf67099094dd85d54dfd4cede9efefaff5b",
+        "member": "candidate.jsonl.audit.jsonl",
+        "offset": 189833421,
+        "bytes": 175929,
+        "sha256": "68df98915c4d5de622b26c1f224114ce84b157a53db3612b598742552a65e500"
+      },
+      "executedLocation": {
+        "artifact": "choice-rationale-lot-09-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "ec60342e18d52fd4f803db936b611cf67099094dd85d54dfd4cede9efefaff5b",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 352186686,
+        "bytes": 123463,
+        "sha256": "cf8d9274172ee8ac711f3059ee9576e3cc008fc1cafe6ce5151d9136b6479003"
+      },
+      "trackedBoxes": [
+        [
+          23,
+          50,
+          23,
+          50
+        ],
+        [
+          26,
+          50,
+          26,
+          50
+        ],
+        [
+          29,
+          50,
+          29,
+          50
+        ],
+        [
+          32,
+          50,
+          32,
+          50
+        ],
+        [
+          35,
+          50,
+          35,
+          50
+        ],
+        [
+          38,
+          50,
+          38,
+          50
+        ],
+        [
+          23,
+          53,
+          23,
+          53
+        ],
+        [
+          26,
+          53,
+          26,
+          53
+        ],
+        [
+          29,
+          53,
+          29,
+          53
+        ],
+        [
+          32,
+          53,
+          32,
+          53
+        ],
+        [
+          35,
+          53,
+          35,
+          53
+        ],
+        [
+          38,
+          53,
+          38,
+          53
+        ]
+      ],
+      "measuredControlCount": 23,
+      "knownTestShapeCount": 0,
+      "knownNavigationShapeCount": 0
+    },
+    {
+      "code": "LP85",
+      "level": 8,
+      "sequence": 144,
+      "family": "sic_learn_scope_effects",
+      "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:144:frame:d99131cd6f7e95e0",
+      "universe": "b3ebd0434b1c798040f32da8f5478b89c4910b435f79b909f4faba1d9dcf2e4e",
+      "focus": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "palette": 11,
+      "candidates": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "candidateCount": 12,
+      "priorAttemptCount": 1,
+      "basis": "dense_probe",
+      "action": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 24,
+          "y": 6
+        }
+      },
+      "group": [
+        3,
+        4
+      ],
+      "groupOverlap": 2,
+      "shape": "[2,2,[[0,0],[0,1],[1,0],[1,1]]]",
+      "goal": {
+        "kind": "resolve_scope_feedback",
+        "scope": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8",
+        "subjects": [
+          "b3ebd0434b1c798040f32da8f5478b89c4910b435f79b909f4faba1d9dcf2e4e"
+        ],
+        "parentObjective": "G_official_completion",
+        "satisfactionContract": "official_progress_after_candidate_confirmation",
+        "id": "sic-need:cbca077e21e087f67b6c07eec677ee339cba5e74ab4ebb4f1cc6a0c6deecdeb5",
+        "status": "assigned",
+        "evidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:144:frame:d99131cd6f7e95e0"
+        ]
+      },
+      "posteriorRef": null,
+      "narrowing": null,
+      "lastAttemptRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:144:frame:d99131cd6f7e95e0",
+      "refs": [],
+      "historicalLocation": {
+        "artifact": "choice-rationale-lot-09-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "ec60342e18d52fd4f803db936b611cf67099094dd85d54dfd4cede9efefaff5b",
+        "member": "candidate.jsonl.audit.jsonl",
+        "offset": 190009350,
+        "bytes": 173836,
+        "sha256": "28184ebeaabab0cfc6bfad1811661a4e777224556a11e91a90fa0791de70576e"
+      },
+      "executedLocation": {
+        "artifact": "choice-rationale-lot-09-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "ec60342e18d52fd4f803db936b611cf67099094dd85d54dfd4cede9efefaff5b",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 352372957,
+        "bytes": 121767,
+        "sha256": "1aa174a519d6c71bb1b6de263af6aefe50cd54a62dc5c32dc7304ea55ffe72be"
+      },
+      "trackedBoxes": [
+        [
+          23,
+          50,
+          23,
+          50
+        ],
+        [
+          26,
+          50,
+          26,
+          50
+        ],
+        [
+          29,
+          50,
+          29,
+          50
+        ],
+        [
+          32,
+          50,
+          32,
+          50
+        ],
+        [
+          35,
+          50,
+          35,
+          50
+        ],
+        [
+          38,
+          50,
+          38,
+          50
+        ],
+        [
+          23,
+          53,
+          23,
+          53
+        ],
+        [
+          26,
+          53,
+          26,
+          53
+        ],
+        [
+          29,
+          53,
+          29,
+          53
+        ],
+        [
+          32,
+          53,
+          32,
+          53
+        ],
+        [
+          35,
+          53,
+          35,
+          53
+        ],
+        [
+          38,
+          53,
+          38,
+          53
+        ]
+      ],
+      "measuredControlCount": 23,
+      "knownTestShapeCount": 0,
+      "knownNavigationShapeCount": 0
+    },
+    {
+      "code": "LP85",
+      "level": 8,
+      "sequence": 165,
+      "family": "sic_learn_scope_effects",
+      "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:165:frame:d99131cd6f7e95e0",
+      "universe": "b3ebd0434b1c798040f32da8f5478b89c4910b435f79b909f4faba1d9dcf2e4e",
+      "focus": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "palette": 11,
+      "candidates": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "candidateCount": 12,
+      "priorAttemptCount": 22,
+      "basis": "dense_probe",
+      "action": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 42,
+          "y": 45
+        }
+      },
+      "group": [
+        3,
+        4
+      ],
+      "groupOverlap": 2,
+      "shape": "[2,2,[[0,0],[0,1],[1,0],[1,1]]]",
+      "goal": {
+        "kind": "resolve_scope_feedback",
+        "scope": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8",
+        "subjects": [
+          "b3ebd0434b1c798040f32da8f5478b89c4910b435f79b909f4faba1d9dcf2e4e"
+        ],
+        "parentObjective": "G_official_completion",
+        "satisfactionContract": "official_progress_after_candidate_confirmation",
+        "id": "sic-need:cbca077e21e087f67b6c07eec677ee339cba5e74ab4ebb4f1cc6a0c6deecdeb5",
+        "status": "assigned",
+        "evidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:165:frame:d99131cd6f7e95e0"
+        ]
+      },
+      "posteriorRef": null,
+      "narrowing": null,
+      "lastAttemptRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:165:frame:d99131cd6f7e95e0",
+      "refs": [],
+      "historicalLocation": {
+        "artifact": "choice-rationale-lot-09-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "ec60342e18d52fd4f803db936b611cf67099094dd85d54dfd4cede9efefaff5b",
+        "member": "candidate.jsonl.audit.jsonl",
+        "offset": 193716004,
+        "bytes": 177471,
+        "sha256": "09428a3fddb79e273e20fd591116b417eb8703119bef154c3347f290e6dc7f5e"
+      },
+      "executedLocation": {
+        "artifact": "choice-rationale-lot-09-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "ec60342e18d52fd4f803db936b611cf67099094dd85d54dfd4cede9efefaff5b",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 356325662,
+        "bytes": 125760,
+        "sha256": "33003780634267b8a15aba629c991aeff505d14b9e1011d7a7f1d0fd6f887756"
+      },
+      "trackedBoxes": [
+        [
+          23,
+          50,
+          23,
+          50
+        ],
+        [
+          26,
+          50,
+          26,
+          50
+        ],
+        [
+          29,
+          50,
+          29,
+          50
+        ],
+        [
+          32,
+          50,
+          32,
+          50
+        ],
+        [
+          35,
+          50,
+          35,
+          50
+        ],
+        [
+          38,
+          50,
+          38,
+          50
+        ],
+        [
+          23,
+          53,
+          23,
+          53
+        ],
+        [
+          26,
+          53,
+          26,
+          53
+        ],
+        [
+          29,
+          53,
+          29,
+          53
+        ],
+        [
+          32,
+          53,
+          32,
+          53
+        ],
+        [
+          35,
+          53,
+          35,
+          53
+        ],
+        [
+          38,
+          53,
+          38,
+          53
+        ]
+      ],
+      "measuredControlCount": 23,
+      "knownTestShapeCount": 0,
+      "knownNavigationShapeCount": 0
+    },
+    {
+      "code": "LP85",
+      "level": 8,
+      "sequence": 166,
+      "family": "sic_learn_scope_effects",
+      "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:166:frame:d99131cd6f7e95e0",
+      "universe": "b3ebd0434b1c798040f32da8f5478b89c4910b435f79b909f4faba1d9dcf2e4e",
+      "focus": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "palette": 11,
+      "candidates": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "candidateCount": 12,
+      "priorAttemptCount": 23,
+      "basis": "first_candidate",
+      "action": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 23,
+          "y": 50
+        }
+      },
+      "group": [
+        0
+      ],
+      "groupOverlap": 1,
+      "shape": null,
+      "goal": {
+        "kind": "resolve_scope_feedback",
+        "scope": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8",
+        "subjects": [
+          "b3ebd0434b1c798040f32da8f5478b89c4910b435f79b909f4faba1d9dcf2e4e"
+        ],
+        "parentObjective": "G_official_completion",
+        "satisfactionContract": "official_progress_after_candidate_confirmation",
+        "id": "sic-need:cbca077e21e087f67b6c07eec677ee339cba5e74ab4ebb4f1cc6a0c6deecdeb5",
+        "status": "assigned",
+        "evidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:166:frame:d99131cd6f7e95e0"
+        ]
+      },
+      "posteriorRef": null,
+      "narrowing": null,
+      "lastAttemptRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:166:frame:d99131cd6f7e95e0",
+      "refs": [],
+      "historicalLocation": {
+        "artifact": "choice-rationale-lot-09-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "ec60342e18d52fd4f803db936b611cf67099094dd85d54dfd4cede9efefaff5b",
+        "member": "candidate.jsonl.audit.jsonl",
+        "offset": 193893475,
+        "bytes": 176340,
+        "sha256": "b33b3be3b9920dc348af032b503b078eb3d5417f9246d10b1ab7bfeeef154f1e"
+      },
+      "executedLocation": {
+        "artifact": "choice-rationale-lot-09-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "ec60342e18d52fd4f803db936b611cf67099094dd85d54dfd4cede9efefaff5b",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 356515839,
+        "bytes": 125131,
+        "sha256": "e6ebd8c249b18245f27edfd36164171fb0e5f9fa0f7854eabd61b1eaf7ff70f3"
+      },
+      "trackedBoxes": [
+        [
+          23,
+          50,
+          23,
+          50
+        ],
+        [
+          26,
+          50,
+          26,
+          50
+        ],
+        [
+          29,
+          50,
+          29,
+          50
+        ],
+        [
+          32,
+          50,
+          32,
+          50
+        ],
+        [
+          35,
+          50,
+          35,
+          50
+        ],
+        [
+          38,
+          50,
+          38,
+          50
+        ],
+        [
+          23,
+          53,
+          23,
+          53
+        ],
+        [
+          26,
+          53,
+          26,
+          53
+        ],
+        [
+          29,
+          53,
+          29,
+          53
+        ],
+        [
+          32,
+          53,
+          32,
+          53
+        ],
+        [
+          35,
+          53,
+          35,
+          53
+        ],
+        [
+          38,
+          53,
+          38,
+          53
+        ]
+      ],
+      "measuredControlCount": 23,
+      "knownTestShapeCount": 0,
+      "knownNavigationShapeCount": 0
+    },
+    {
+      "code": "LP85",
+      "level": 8,
+      "sequence": 177,
+      "family": "sic_learn_scope_effects",
+      "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:177:frame:d99131cd6f7e95e0",
+      "universe": "b3ebd0434b1c798040f32da8f5478b89c4910b435f79b909f4faba1d9dcf2e4e",
+      "focus": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "palette": 11,
+      "candidates": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "candidateCount": 12,
+      "priorAttemptCount": 34,
+      "basis": "first_candidate",
+      "action": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 38,
+          "y": 53
+        }
+      },
+      "group": [
+        11
+      ],
+      "groupOverlap": 1,
+      "shape": null,
+      "goal": {
+        "kind": "resolve_scope_feedback",
+        "scope": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8",
+        "subjects": [
+          "b3ebd0434b1c798040f32da8f5478b89c4910b435f79b909f4faba1d9dcf2e4e"
+        ],
+        "parentObjective": "G_official_completion",
+        "satisfactionContract": "official_progress_after_candidate_confirmation",
+        "id": "sic-need:cbca077e21e087f67b6c07eec677ee339cba5e74ab4ebb4f1cc6a0c6deecdeb5",
+        "status": "assigned",
+        "evidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:177:frame:d99131cd6f7e95e0"
+        ]
+      },
+      "posteriorRef": null,
+      "narrowing": null,
+      "lastAttemptRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:177:frame:d99131cd6f7e95e0",
+      "refs": [],
+      "historicalLocation": {
+        "artifact": "choice-rationale-lot-09-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "ec60342e18d52fd4f803db936b611cf67099094dd85d54dfd4cede9efefaff5b",
+        "member": "candidate.jsonl.audit.jsonl",
+        "offset": 195831139,
+        "bytes": 175920,
+        "sha256": "2d3b6be2826fa367b034ff93a3ddc733c2d7466d481fb22c70a6b359af440315"
+      },
+      "executedLocation": {
+        "artifact": "choice-rationale-lot-09-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+        "artifactSha256": "ec60342e18d52fd4f803db936b611cf67099094dd85d54dfd4cede9efefaff5b",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 358601893,
+        "bytes": 126038,
+        "sha256": "96a031b6020288cc8c5f5510a1cdf5944138cb49a0ba9552603f6d455a484e8a"
+      },
+      "trackedBoxes": [
+        [
+          23,
+          50,
+          23,
+          50
+        ],
+        [
+          26,
+          50,
+          26,
+          50
+        ],
+        [
+          29,
+          50,
+          29,
+          50
+        ],
+        [
+          32,
+          50,
+          32,
+          50
+        ],
+        [
+          35,
+          50,
+          35,
+          50
+        ],
+        [
+          38,
+          50,
+          38,
+          50
+        ],
+        [
+          23,
+          53,
+          23,
+          53
+        ],
+        [
+          26,
+          53,
+          26,
+          53
+        ],
+        [
+          29,
+          53,
+          29,
+          53
+        ],
+        [
+          32,
+          53,
+          32,
+          53
+        ],
+        [
+          35,
+          53,
+          35,
+          53
+        ],
+        [
+          38,
+          53,
+          38,
+          53
+        ]
+      ],
+      "measuredControlCount": 23,
+      "knownTestShapeCount": 0,
+      "knownNavigationShapeCount": 0
+    }
+  ]
+}

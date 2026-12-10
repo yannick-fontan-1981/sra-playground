@@ -1,0 +1,183 @@
+{
+  "schema": "sra.generalisation.analysis-delivery.v1",
+  "dateUserTimezone": "2026-12-09",
+  "userTimezone": "Etc/GMT+3",
+  "sourceCode": "6f7c4cda8648ab2e91ac9b6a4273764de80da0fc",
+  "previousDocumentCommit": "f2f694ff47ca6f6d09db7d8b900b2dbbf7eb4f7e",
+  "branch": "docs/sic-generalisation-composition-20261209",
+  "nativeSources": {
+    "C": "71ad8b32e1f0f18529e4221438ab02c45392f625",
+    "F": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+    "G": "81e97572a31cb2b1592d21ab0f71e86de0d32066"
+  },
+  "scope": {
+    "engineChanged": false,
+    "newNativeReplay": false,
+    "newTransferQualified": false,
+    "newGamesCreated": false,
+    "primaryGoal": "complete source-bound reasoning episodes before automated generalisation"
+  },
+  "files": [
+    {
+      "path": "ANALYSE-01.md",
+      "bytes": 25975,
+      "characters": 24893,
+      "sha256": "9db080d4edd8b21f6f60c941baee700bd0ead2d068537fadaf16812fa84e5239",
+      "gitBlob": "c34cecdcab54aca627719fae897ad1db778c161d"
+    },
+    {
+      "path": "CHANTIER.md",
+      "bytes": 47058,
+      "characters": 45343,
+      "sha256": "39df821981c655ac148be2fa7bc6e7a7a2dfd02e25bc510347ed00d5a5047bb5",
+      "gitBlob": "6c2a33647ec60237c0838c59915d5e602315aba2"
+    },
+    {
+      "path": "analyses/README.md",
+      "bytes": 4912,
+      "characters": 4759,
+      "sha256": "ba7ea39c6f2d9692ee19a5bf6a3d716f47a19ba7958d2f331f5915109d121ce2",
+      "gitBlob": "6f74bd22c43d6ffccf9518b80ba8a5c0a53e4d76"
+    },
+    {
+      "path": "analyses/contraintes/analysis-evidence.json",
+      "bytes": 21709,
+      "characters": 21709,
+      "sha256": "9dae0a50d7647e14455d2a3f3429e9f8391c284813f0a19835f90200e4a2fdfb",
+      "gitBlob": "6198cc5bf2e84009ed073ad65e2317ef93086ed5"
+    },
+    {
+      "path": "analyses/contraintes/check-ft09-l6.ts",
+      "bytes": 3958,
+      "characters": 3958,
+      "sha256": "8d031ea5ce3c290ee01ff03095bb732b0db1ca9ed4696c258de0a9b482c627bb",
+      "gitBlob": "8d617cdaa50f28ca7902eba08f46c152038f5758"
+    },
+    {
+      "path": "analyses/contraintes/check-logi-l5.ts",
+      "bytes": 1718,
+      "characters": 1718,
+      "sha256": "2e30a005740641eab406262361723af6ffceedda9d84e4cf6084f68ba589e64b",
+      "gitBlob": "944a46bd2bfeef4375eca26dfd5cc6c894fb78fd"
+    },
+    {
+      "path": "analyses/contraintes/ft09-logi-initial-analysis.md",
+      "bytes": 13938,
+      "characters": 13577,
+      "sha256": "915e5396f392630d89ce51666c399bb2ea464d70e797997ff664b03c657f3dcf",
+      "gitBlob": "645f56bf778a967748be95e79817413b8c0979d0"
+    },
+    {
+      "path": "analyses/contraintes/logi-l5-source-fixtures.json",
+      "bytes": 52387,
+      "characters": 52387,
+      "sha256": "2a16f99f36c00439f22c9a2631cde7f4323dbb1a887323fff20b40bb0fc76d17",
+      "gitBlob": "796426675f221e3418db804fd28ce3c4f9166738"
+    },
+    {
+      "path": "analyses/contraintes/measure-logi-l5.py",
+      "bytes": 1997,
+      "characters": 1997,
+      "sha256": "cff3967ac2e92a08d33ca2df170dba8e84619d903073062c41308c03c3cd3819",
+      "gitBlob": "e1d9838e75e5d28cc28ec0f2b118520421de32a7"
+    },
+    {
+      "path": "analyses/maintien/esct-temporal-facts.json",
+      "bytes": 17599,
+      "characters": 17599,
+      "sha256": "c899a5f0f7987759146e2be2de3b711c2930a73dc6447685d30f753285d7ef0c",
+      "gitBlob": "4cb319f043ad9622f4d15109315baacb35d8396a"
+    },
+    {
+      "path": "analyses/maintien/m0r0-native-receipt-selection.json",
+      "bytes": 21691,
+      "characters": 21691,
+      "sha256": "9c7d1d607ce8d18591d05953b0c90da2c180ec625af669a9fe2d72da9f79557e",
+      "gitBlob": "9a2ab54d6b372e5c2e5d4be41d9cbcaa01b80f88"
+    },
+    {
+      "path": "analyses/maintien/probe-temporal-guards.mjs",
+      "bytes": 4974,
+      "characters": 4974,
+      "sha256": "09eca9b84b33b38c6e712970e9d636cf32a3ddd2dc41b1a47af660bb0f1d78bc",
+      "gitBlob": "3edeef68c84e268f78b81a1942bb846ad229a464"
+    },
+    {
+      "path": "analyses/maintien/source-manifest.json",
+      "bytes": 8598,
+      "characters": 8598,
+      "sha256": "8e6c96c6c4506a0810e6cf7a952974dc17e97c5218187f1f30d10a199acd26f1",
+      "gitBlob": "d2f557d377729f32aebd627bdc590809c2bfd958"
+    },
+    {
+      "path": "analyses/maintien/temporal-guard-probe-results.json",
+      "bytes": 3213,
+      "characters": 3213,
+      "sha256": "617fd1a3b6a38f76c9636a2e08581a7e586934a3c8288526b32298e55f9bb916",
+      "gitBlob": "1582f185a1ffd6e9209d1a2dbc6c5d2c069de709"
+    },
+    {
+      "path": "analyses/maintien/upst-native-receipt-selection.json",
+      "bytes": 13383,
+      "characters": 13370,
+      "sha256": "f0ec458b2d71724082263f87cf63075a0d222ef08ae64fb52f0bf0aadd0bf987",
+      "gitBlob": "04958ddea097bb9620beef17505b595a60703c73"
+    },
+    {
+      "path": "analyses/maintien/workflow-pair-analysis.md",
+      "bytes": 21898,
+      "characters": 21290,
+      "sha256": "1ad9fbc4399ea64de2f9fa974aee61965f7e30db449cff8a2453f9d6b7601af1",
+      "gitBlob": "826fc909bce482e4e4affd5b9d087338cccf14ec"
+    },
+    {
+      "path": "analyses/maintien/workflow-pair-evidence.json",
+      "bytes": 2886,
+      "characters": 2886,
+      "sha256": "b4d0d92a4b3f626b5d9478d42ee4efc6bd9cb39d37187a6db3a439c1bf9f4b3d",
+      "gitBlob": "cc8f155102fb29d948772fb5e17f940abc24424c"
+    },
+    {
+      "path": "analyses/portee/REPORT.md",
+      "bytes": 26888,
+      "characters": 25859,
+      "sha256": "feddb930992a8a777a801fd79a59f409cd5366098bc6fa392d469a68d606d1cd",
+      "gitBlob": "bf403bb712dbf3115045ee3ab9028c21a71ccc38"
+    },
+    {
+      "path": "analyses/portee/analyze.mjs",
+      "bytes": 14684,
+      "characters": 14684,
+      "sha256": "e5c57f271b771135e981132a955ff93fdb1111cb7c556707ddd25f08986d6e2a",
+      "gitBlob": "211330c2909923cb3c0db8128f3625b458dd2d74"
+    },
+    {
+      "path": "analyses/portee/completion-evidence.json",
+      "bytes": 9901,
+      "characters": 9901,
+      "sha256": "a9c7d17c9af4a56f4a36d09f5c3df5a8219afe8fa584f5db9775801ee3fa80a4",
+      "gitBlob": "c29442b8b08940a02f93c184c306d0cd4172217c"
+    },
+    {
+      "path": "analyses/portee/episodes.json",
+      "bytes": 118442,
+      "characters": 118442,
+      "sha256": "18b7baf4e0fe398708629ba751dd958caf56b8465ee9efcdc93ea5b885cee116",
+      "gitBlob": "90ab7f7d0305368f7a2926f23024c179978464ad"
+    },
+    {
+      "path": "analyses/portee/metrics.json",
+      "bytes": 42597,
+      "characters": 42597,
+      "sha256": "0729096610b149636712dcd7ffbd0694147566030904af9bd57d33bb77975685",
+      "gitBlob": "efcfe4033eadbe8b026725d47ea97b18b57a0d0f"
+    },
+    {
+      "path": "analyses/portee/source-manifest.json",
+      "bytes": 8663,
+      "characters": 8663,
+      "sha256": "c95f31de7550fa4e134cc9933f7afddff7b8997814988f896327755d91ab540f",
+      "gitBlob": "3fab932fc92e1a83b86cdae011dca3450cb43cbc"
+    }
+  ]
+}

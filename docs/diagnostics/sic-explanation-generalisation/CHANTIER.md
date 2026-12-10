@@ -1,11 +1,14 @@
 # Chantier SIC — généraliser les stratégies de composition à partir des explications
 
 **Date : 9 décembre 2026 — fuseau utilisateur UTC−03.**  
-**Statut : cadrage opérationnel et premières analyses documentaires terminés ; aucune nouvelle capacité de transfert revendiquée.**  
+**Statut : premières analyses poussées effectuées ; priorité à la complétude de quelques explications sourcées. FT09–KA59 retirée. Aucune nouvelle capacité de transfert revendiquée.**  
 **Dépôt :** [yannick-fontan-1981/sra-playground](https://github.com/yannick-fontan-1981/sra-playground).  
 **Branche source examinée :** codex/sic-choice-rationale-109.  
-**Commit de l’état des lieux :** [bc698dc0d89f91a7d42d1fb9673ef296afe25836](https://github.com/yannick-fontan-1981/sra-playground/commit/bc698dc0d89f91a7d42d1fb9673ef296afe25836).  
-**Branche de ce document :** docs/sic-generalisation-composition-20261209.
+**Commit de l’audit grammatical historique :** [bc698dc0d89f91a7d42d1fb9673ef296afe25836](https://github.com/yannick-fontan-1981/sra-playground/commit/bc698dc0d89f91a7d42d1fb9673ef296afe25836).  
+**Branche de ce document :** docs/sic-generalisation-composition-20261209.  
+**Source de la première analyse poussée :** 6f7c4cda8648ab2e91ac9b6a4273764de80da0fc.
+
+**Révision après retour de Yannick :** FT09–KA59 est retirée. Le [rapport ANALYSE-01.md](ANALYSE-01.md) remplace le premier choix de paire et précise ce qui reste possible malgré la maturité limitée des phrases dynamiques. La grammaire historique de la section 12 n’a pas été remesurée dans cette révision.
 
 Ce document traduit la demande de Yannick : utiliser les explications dynamiques, précises et compréhensibles pour reconnaître des stratégies de composition communes, déterminer leurs conditions relationnelles, proposer de nouveaux domaines d’application et éprouver ces propositions dans de vrais jeux interactifs. Il contient un plan de travail et une analyse initiale du code et des témoins existants. Les étapes futures sont explicitement distinguées de ce qui a été effectivement lu ou mesuré.
 
@@ -29,7 +32,7 @@ Le partage d’une fonction de code, la ressemblance des phrases et la réussite
 
 | Point | Décision du chantier | Conséquence pratique |
 | --- | --- | --- |
-| 1. Deux jeux proches par le raisonnement, différents graphiquement | Commencer par une paire de jeux existants ; documenter leur parenté relationnelle et leur différence visuelle. | FT09–KA59 est la paire candidate initiale ; DICO–LP85 fournit un témoin de calibration. La sélection reste révocable après l’analyse. |
+| 1. Deux jeux proches par le raisonnement, différents graphiquement | Commencer par une paire de jeux existants ; documenter leur parenté relationnelle et leur différence visuelle. | FT09–KA59 est retirée. Comparer des épisodes aux dépendances explicites ; DICO–LP85 devient un contraste positif/négatif de l’expérimentation, pas une preuve de transfert partagé. Aucune paire de transfert n’est encore qualifiée. |
 | 2. Priorité à la stratégie de composition | Extraire les règles d’organisation des effets et obligations. | Une liste de primitives ou un scénario fixe ne suffit pas. Les nouvelles situations doivent pouvoir exiger un ordre ou des sous-buts différents. |
 | 3. Conditions relationnelles | Décrire l’applicabilité par les rôles, relations, dépendances, incompatibilités et conditions temporelles. | Les noms de jeux, numéros de niveaux, couleurs absolues, coordonnées fixes et routes témoins restent des métadonnées de diagnostic, jamais des sélecteurs de comportement. |
 | 4. De vrais jeux ARC-AGI-3 et des raccourcis contrôlés | Produire des jeux inédits jouables, multiétapes et compatibles avec les conditions d’interaction ARC-AGI-3 du projet. | Un moteur de règles indépendant fournit les observations et la victoire. La nécessité de la capacité visée est examinée séparément de la solvabilité. Ces jeux ne sont pas présentés comme des jeux officiels de l’organisateur. |
@@ -38,94 +41,57 @@ Le partage d’une fonction de code, la ressemblance des phrases et la réussite
 
 ## 3. État des lieux vérifié et capacité à commencer maintenant
 
-### 3.1 Corpus disponible
+### 3.1 Corpus et maturité des explications
 
-Le rapport de reçus E, consulté au commit d’état des lieux, conserve les résultats de la source figée **d634ed055be4d381f9fcf57d31f436cc0c84a3a8**, run **48378843208** :
+Le point de reprise lu à **6f7c4cda8648ab2e91ac9b6a4273764de80da0fc** distingue la campagne complète F, la source native G et les admissions éditoriales. Ces états ne sont pas interchangeables.
 
-- 109 jeux et 708 niveaux terminés ;
-- 19 768 actions publiques et cinq récupérations ;
-- 708 préfixes de niveau et 109 traces publiques intégrales identiques à la référence conservée ;
-- 19 031 raisons composées et 737 raisons composées absentes ;
-- un registre d’admission vide dans le gel E, distinct des admissions FT09 postérieures au gel.
+- **F**, source **4f9d2632957dfafcb9752a870435ca91d6ac4bc4**, run **48395000648** : 109 jeux, 708 niveaux, 19 768 actions et cinq récupérations. La projection corrigée compte **657 champs blancs et 58 662 orange sur 59 319 champs**. Le blanc mesure une admission éditoriale précise ; l’orange peut contenir un texte hérité, des faits utilisables ou une composition qui n’est pas admise.
+- **G**, source native **81e97572a31cb2b1592d21ab0f71e86de0d32066** : trois parcours locaux FT09, SPOR et ESCT entièrement relus, **314 actions et 942 champs**. La projection conservée au point de reprise donne **759 champs blancs et 183 orange**. Ces nombres ne décrivent pas les 109 jeux sur G.
+- Les **106 autres jeux** conservent leur qualification F par échantillons. Les faits structurés disponibles, la clarté des phrases, l’admission des champs et une preuve de généralisation sont quatre mesures distinctes.
 
-Ces données proviennent du [rapport archivé de campagne E][e-audit]. Elles ne constituent pas une nouvelle exécution de ce chantier. Une raison composée n’est pas automatiquement une raison admise en blanc, ni une preuve de généralisation.
+Source : [point de reprise G au SHA examiné](https://github.com/yannick-fontan-1981/sra-playground/blob/6f7c4cda8648ab2e91ac9b6a4273764de80da0fc/docs/diagnostics/sic-choice-rationale-109/candidate-g-progress.md).
 
-Lors de la lecture directe de GitHub Actions pour ce document, les 26 lots étaient réussis. Le job de continuité E **148572136077** s’est terminé avec succès le 9 décembre à **16:48:17 UTC−03** ; l’agrégation finale était encore en cours lors de cette lecture. Cet état est une observation de l’API, et ne réécrit pas le rapport archivé qui indiquait encore la continuité ouverte. [Run et jobs][e-run].
+### 3.2 Décision après la réserve sur la maturité
 
-Les notes E disponibles dans le point de reprise concernent les rejeux natifs locaux FT09 et SPOR ; les 107 autres jeux conservent leur note historique C. Une note de clarté sur cinq n’est pas un score de généralisation. Voir le [point de reprise E][e-progress] et les [règles de qualification humaine][clarity].
+**La généralisation automatique à partir des phrases est prématurée.** Une phrase grammaticale peut omettre une condition, effacer une incertitude ou expliquer après coup une propriété du parcours qui n’a pas guidé le choix. Elle ne devient pas une connaissance réutilisable par sa seule qualité rédactionnelle.
 
-### 3.2 Ce que l’on peut analyser immédiatement
+**Une analyse manuelle de quelques épisodes est possible et a commencé.** Elle part des observations, mémoires, propositions, critères, commandes et retours. Les phrases sont relues en regard de ces preuves. Le produit immédiat est une liste de relations indispensables à rendre explicites, de rapprochements valides ou rejetés et de contrôles nécessaires.
 
-| Travail | État | Limite |
-| --- | --- | --- |
-| Lire le code des producteurs, le langage de clauses et les conditions d’admission | Commencé et documenté dans ce fichier | L’audit est lié au commit bc698dc0. |
-| Examiner les preuves de composition et les effets localement neutres ou défavorables | Premiers témoins FT09 et KA59 identifiés | Certains témoins détaillés sont des rejeux locaux historiques ; ils ne doivent pas être rebaptisés E. |
-| Comparer les graphismes | Quatre images publiques C examinées, dont FT09 et KA59 | Une image de chaque jeu ne prouve pas l’indépendance des mécanismes. |
-| Construire deux graphes relationnels d’épisodes | Prêt à commencer avec les sources citées | Il faut suivre chaque prémisse jusqu’à sa capture et sa consommation. |
-| Rechercher une stratégie commune et des conditions d’application | Prêt comme analyse de candidats | La similarité d’un justificatif ne prouve pas un mécanisme commun de sélection. |
-| Généraliser les conclusions à toute la cohorte | Pas établi | Les textes et leurs preuves demandent des revues ciblées ; la complétude du corpus ne vaut pas complétude de l’analyse. |
-| Affirmer un nouveau transfert ou une nouvelle composition autonome | Pas établi | Nécessite des jeux nouveaux, des traces natives et les comparaisons décrites plus bas. |
+Il n’est pas nécessaire d’attendre une migration parfaite des 109 jeux. Il faut rendre chaque épisode retenu suffisamment complet pour qu’un lecteur distingue ce qui est connu, supposé, testé, confirmé, contredit et encore manquant. La priorité est ce petit socle commun aux explications et à l’analyse de généralisation.
 
-**Décision : commencer les analyses poussées sur une paire maintenant.** Une revue éditoriale parfaite des 109 jeux n’est pas un préalable à cette première analyse. Pour chaque épisode choisi, il faut cependant revenir aux faits et au code, plutôt que prendre une phrase disponible comme une connaissance certifiée.
+## 4. Première analyse effective et révision des paires
 
-## 4. Sélection de la paire et première analyse effective
+### 4.1 FT09–KA59 : retirée
 
-### 4.1 Paire candidate principale : FT09–KA59
+Le rapprochement initial reposait surtout sur un effet localement neutre dans FT09 et un détour localement défavorable dans KA59. Ces propriétés existent dans les revues historiques citées lors de la première remise, mais elles ne suffisent pas à identifier la même stratégie de composition. Une réparation de contraintes et un contournement géométrique ne deviennent pas un mécanisme commun parce qu’ils acceptent tous deux une absence de progrès immédiat.
 
-| Dimension | FT09 | KA59 |
-| --- | --- | --- |
-| Présentation observée | Cellules colorées, petits motifs d’instruction et correspondances entre motifs et champ. | Pièces, ouverture, passages et séparations géométriques. |
-| Témoin de composition | Au niveau 6, les actions 66, 71 et 72 sont décrites comme neutres pour le nombre immédiat de contraintes insatisfaites. | Au niveau 5, l’action 145 augmente une distance locale de 21 à 24 pixels. |
-| Justification disponible | La combinaison complète satisfait les contraintes ; l’omission d’un effet laisse une contrainte insatisfaite. | Le détour contourne une séparation ; le suffixe choisi atteint l’ouverture et le même suffixe privé du geste termine ailleurs. |
-| Expérimentation | L’action 63 teste un effet groupé ; 64 exploite le retour confirmé. | Les effets de déplacement, transfert et rythmes ont leurs mesures et conditions de réemploi. |
-| Hypothèse commune | Accepter une neutralité ou une dégradation locale lorsque des dépendances établies et un suffixe admissible permettent d’accomplir les obligations finales. | Même hypothèse à examiner, avec des mécanismes géométriques et temporels différents. |
+La paire est retirée à la demande de Yannick. Elle ne sert plus de pilote, de priorité d’exécution ni de témoin positif de généralisation. Les références historiques restent accessibles dans Git sans être réattribuées à la nouvelle analyse.
 
-Sources : [revue FT09][ft09-review] et [première divergence KA59][ka59-review].
+### 4.2 DICO–LP85 : contraste de l’expérimentation
 
-**Ce qui est établi :** les revues décrivent des contributions utiles sans amélioration immédiate du critère local, et les présentations publiques examinées diffèrent nettement.
+Les **141 pré-décisions publiques de C** ont été examinées et leurs propositions reproduites isolément : **71 DICO et 70 LP85**. DICO L1 réduit son ensemble de candidats **8 → 6 → 2 → 1**, en distinguant acquisition d’une commande, test discriminant et choix d’un candidat. Au L2, des effets acquis sont réutilisés avec des changements d’accès.
 
-**Ce qui reste une hypothèse :** un même mécanisme de composition peut reconnaître, sélectionner et réviser ces contributions dans les deux domaines.
+Dans LP85 L8, les actions **108–142**, puis **143–177**, parcourent deux fois **35 essais correspondants**. L’observation publique, les commandes, les groupes, les candidats et les effets connus coïncident pour chaque paire. L’ensemble reste à 12 candidats. Le reçu F conserve 70 retours sans changement de pixels ; les 12 dernières actions, **178–189**, viennent d’un producteur de permutation et terminent le niveau.
 
-**Limite essentielle :** supprimer un geste du suffixe déjà choisi démontre au mieux sa contribution à ce suffixe. Cela ne démontre ni sa nécessité dans toutes les solutions, ni l’optimalité du parcours, ni l’existence actuelle d’une stratégie générique de sélection. « Ce geste fait partie d’un plan gagnant » est une description trop faible pour constituer le principe recherché.
+Le partage d’un producteur ne prouve donc pas une stratégie gagnante commune. DICO est un témoin de réduction effective ; LP85 fournit un contre-exemple pour la reconnaissance du domaine d’application, le partage des essais et les conditions de reprise. La comparaison aide à préparer les explications et les contrôles de l’expérimentation, sans valider un transfert nouveau. Les sources natives C et F restent séparées de G.
 
-L’analyse doit identifier la condition produite ou préservée par le geste, l’opération qui la consomme, les alternatives considérées et les gardes qui rendent le suffixe admissible. Elle doit vérifier si ces relations ont guidé le choix ou ont été reconstruites sur le plan choisi.
+### 4.3 FT09 L6–LOGI L5 : correspondance partielle à étudier
 
-### 4.2 Identité des témoins historiques
+La parenté plus précise concerne des commandes qui affectent plusieurs obligations simultanément. FT09 compose des effets binaires confirmés pour réparer un champ. LOGI combine des contraintes logiques dont les fonctions restent partiellement hypothétiques pendant la recherche.
 
-La revue FT09 décrit notamment un rejeu local à tête 5e72ec62, avec source modifiée et empreinte d’arbre **7c087ae0b844507239742b005c1b698cae9c126624bd70248ce6e315f6fd31b0**. L’épisode 63/64 expose les observations et confirmations utilisées. Le document de revue reste historique, même lorsqu’il est lu depuis bc698dc0.
+L’analyse montre une différence décisive : **réparation exacte sous modèle confirmé** dans FT09, **exploration et révision du modèle** dans LOGI. La représentation des obligations partagées et des contrats d’effets peut fournir une base commune. Les deux modes de décision doivent rester distincts tant qu’un mécanisme conditionnel commun n’est pas établi.
 
-Le témoin KA59 détaillé dans [ka59-local-acceptance.json][ka59-local] indique :
+Cette paire est retenue comme comparaison analytique de deux modes, pas comme paire de transfert qualifiée. Les premières vérifications, leurs données et leurs limites sont dans [ANALYSE-01.md](ANALYSE-01.md).
 
-- tête source 0ca02038aabdb99708f95fb95558181d6b6987f4 ;
-- source modifiée : true ;
-- empreinte d’arbre **3589b697cbd0c81c8fca0714668a9024cac73ebc0e0fc2492db11375f3e1f531** ;
-- action 145, niveau 5, critère **contacts.detour_for_complete_fitting_route** ;
-- observation de décision finissant par **epoch:5:revision:145:frame:f7ed603725c01899**.
+### 4.4 ESCT : maintien, préparation et libération
 
-La comparaison des trajectoires E avec la référence ne transfère pas automatiquement les certificats ni la revue éditoriale de ces témoins sur E. Les analyses s’appuient d’abord sur ces références comme points d’entrée ; les décisions retenues pour une qualification doivent ensuite être liées à leur source native exacte.
+ESCT G L5, actions **81–86**, fournit une chaîne pertinente : tenter un maintien, préparer une issue, constater son ouverture, revenir et libérer sous condition. Le mur sous la pièce est masqué : un retour favorable du déplacement du curseur ne confirme pas ce maintien. L’incertitude doit rester attachée à toutes les décisions qui en dépendent.
 
-### 4.3 Témoin de calibration : DICO–LP85
+M0R0 offre une piste de comparaison avec un maintien d’appui pendant le déplacement d’un partenaire. Les rôles du support et du bénéficiaire diffèrent ; la correspondance reste partielle. SPOR–UPST et FT09–CLRS ne sont pas retenues comme paires décrivant une même stratégie causale.
 
-La [revue des choix de portée][scope-review] décrit un traitement déjà partiellement commun : **sic_subset_experiment**, avec 71 décisions historiques DICO et 35 LP85 ; LP85 apporte aussi 35 décisions de **sic_learn_scope_effects**.
+### 4.5 Résultat utilisable maintenant
 
-Le rapprochement porte sur : acquérir le rôle d’un contrôle, accéder à un groupe utile, choisir un test qui distingue des hypothèses, conserver les candidats compatibles et confirmer. Cette paire est utile pour vérifier que l’analyse retrouve un mécanisme commun réel et distingue expérimentation et application.
-
-Les images publiques examinées montrent des lampes/circuits groupés dans DICO et une autre géométrie de cellules et contrôles dans LP85. Sa redescription ne sera pas comptée comme une nouvelle généralisation : une partie de la factorisation existe déjà.
-
-M0R0–KA59 reste une autre piste sur maintien d’appui et préparation de contact. Son alignement relationnel et la différence visuelle de M0R0 ne sont pas établis par cette lecture ; cette paire n’est pas retenue comme premier pilote.
-
-### 4.4 Provenance de l’inspection visuelle
-
-Les matrices et palettes ont été lues dans les fixtures publiques, puis affichées au plus proche, sans nouvelle exécution :
-
-| Jeu | Fixture | Épisode public |
-| --- | --- | --- |
-| FT09 | tests/fixtures/sic-field-prefix-public.json.gz | L1, séquence 3 |
-| KA59 | tests/fixtures/sic-contact-prefix-public.json.gz | L5, séquence 142 |
-| DICO | tests/fixtures/sic-scope-choice-public.json.gz | L1, séquence 1 |
-| LP85 | tests/fixtures/sic-scope-choice-public.json.gz | L8, séquence 108 |
-
-Les fixtures portent la source C **71ad8b32…**. Ce sont des témoins graphiques historiques, pas des captures E ni un test de transfert.
+Les analyses servent à définir un petit corpus d’épisodes complets : une expérimentation qui réduit les hypothèses, une expérimentation répétée sans réduction, une composition exacte, une composition exploratoire et une condition de maintien incertaine. Chaque épisode doit exposer les faits disponibles au choix, les retours et les limites de la conclusion. Ce corpus est le prochain support du chantier de phrases dynamiques ; il ne prétend pas déjà constituer une bibliothèque de principes généraux.
 
 ## 5. Objet à extraire : une stratégie de composition conditionnelle
 
@@ -172,7 +138,7 @@ Les quatre niveaux ont une valeur. Aucun ne donne automatiquement le crédit du 
 
 ### Étape 1 — Choisir deux épisodes comparables
 
-Dans la paire FT09–KA59, sélectionner un épisode de préparation ou de recul local et ses retours. Conserver les préfixes nécessaires à l’acquisition des effets ; ne pas examiner un état tardif comme si le moteur disposait de connaissances innées.
+Sélectionner un épisode dont les dépendances et les connaissances antérieures sont traçables. Le rapport ANALYSE-01 fournit les premiers cas. Conserver les préfixes nécessaires à l’acquisition des effets ; ne pas examiner un état tardif comme si le moteur disposait de connaissances innées. Ne retenir une paire positive qu’après vérification de son alignement relationnel.
 
 Documenter le SHA ou l’empreinte de source, les références natives, les observations antérieures, le but courant, les commandes et les budgets. Conserver les anciennes formulations et les phrases dynamiques comme deux sources de questions ; revenir aux faits pour trancher.
 
@@ -363,7 +329,7 @@ Un rejet de paire, une condition restrictive découverte ou un principe scindé 
 
 | Lot | Travail | Livrable | Condition de sortie |
 | --- | --- | --- | --- |
-| A — Analyse de paire | Lire les épisodes FT09/KA59, reconstruire les dépendances, distinguer critère de choix et analyse du suffixe. | Revue de paire et deux graphes liés aux traces. | Principe candidat précis, rejet motivé ou données manquantes nommées. |
+| A — Complétude des épisodes | Exploiter ANALYSE-01 : expliciter les obligations, expériences, incertitudes et retours des épisodes choisis ; compléter leur explication. | Petit corpus annoté et phrases fidèles, liens natifs vérifiables. | Chaque condition décisive est connue, inconnue ou contredite, avec son effet sur la suite. |
 | B — Conditions et reconnaissance | Définir les rôles, gardes, obligations, incertitudes et conditions de réemploi. Rechercher le mécanisme commun existant avant d’ajouter du code. | Une fiche de principe et un adaptateur minimal vers les structures existantes. | Conditions opérationnelles et expériences discriminantes identifiées. |
 | C — Jeux | Créer deux présentations de développement et des recompositions, puis une réserve indépendante. Vérifier les raccourcis et l’information accessible. | Jeux exécutables, manifeste et rapport de validité. | Jeux jouables, nécessaires à la mesure et budgets figés. |
 | D — Moteur et diagnostic | Modifier seulement le mécanisme justifié par les constats ; comparer référence, candidate et condition privée du mécanisme. | Traces natives et bilan des causes d’échec. | Gain ou absence de gain établi dans le périmètre annoncé. |
@@ -373,7 +339,7 @@ Les noms de fichiers futurs sont décidés au moment des premiers livrables. Ré
 
 ### Priorité immédiate
 
-Effectuer le lot A sur le recul local FT09/KA59 et utiliser DICO/LP85 pour vérifier la capacité de la méthode à retrouver une expérimentation déjà partagée. Ne pas créer immédiatement une grande collection de jeux ni une nouvelle couche universelle.
+**Faire du lot A un appui ciblé au chantier des phrases dynamiques.** Compléter la chaîne ESCT 81–86 et le contraste expérimental DICO–LP85 ; conserver FT09–LOGI comme analyse des modes confirmé/exploratoire. Reporter l’extraction automatique et la production étendue de nouveaux jeux jusqu’à ce que les épisodes retenus aient des explications fidèles et leurs conditions relationnelles explicites.
 
 Les travaux de qualification des phrases sur les 109 jeux peuvent continuer parallèlement. L’analyse de généralisation consomme des épisodes sourcés et signale leurs lacunes ; elle ne modifie pas rétroactivement les admissions ni les résultats de campagne.
 
@@ -488,28 +454,24 @@ Préserver le cœur de réalisation, clarifier les données sémantiques et test
 
 ## 14. Bilan de cette remise et prochaine action
 
-### Effectué
+La première remise a livré le cadrage et l’audit grammatical historique au SHA bc698dc0. La présente révision retire FT09–KA59, corrige le statut DICO–LP85 et consigne les premières analyses poussées dans [ANALYSE-01.md](ANALYSE-01.md).
 
-- Lecture des règles du dépôt et des rapports E au commit bc698dc0.
-- Vérification ponctuelle du run E : lots et continuité réussis ; agrégation encore en cours à cette lecture.
-- Analyse des témoins FT09 et KA59, avec conservation de leurs limites et identités historiques.
-- Identification du témoin DICO–LP85 déjà partiellement factorisé.
-- Inspection des quatre représentations publiques historiques.
-- Audit de 33 modules de la couche d’explication, métriques des sources et examen de l’architecture grammaticale.
-- Définition du protocole, des jeux, des diagnostics d’expérimentation et des critères de décision.
+### Effectué dans l’analyse 01
 
-### Non effectué dans cette remise
+- Relecture de l’état éditorial G au SHA 6f7c4cda, en conservant l’identité des preuves C, F et G.
+- Analyse des 141 pré-décisions publiques DICO/LP85 et reproduction isolée des propositions.
+- Identification de 35 paires d’essais LP85 correspondants et de la différence avec la réduction observée dans DICO.
+- Comparaison des obligations de FT09 L6 et LOGI L5, avec maintien de la différence entre modèle confirmé et hypothèses révisables.
+- Lecture des dépendances et incertitudes d’ESCT G 81–86 et comparaison conditionnelle avec M0R0.
+- Définition des informations à rendre explicites avant toute extraction automatique d’un principe.
 
-- Aucun nouveau jeu de ce chantier créé ou exécuté.
-- Aucune modification de l’apprentissage, de la composition ou de la grammaire.
-- Aucun nouveau score de transfert ni admission éditoriale attribué.
-- Aucun lot réservé ouvert, aucune campagne relancée, aucun site publié.
+### Limites de cette remise
+
+Les vérifications ciblées portent sur des fonctions, fixtures, sources et reçus identifiés. Aucun nouveau parcours natif complet, score de transfert, jeu de ce chantier, admission éditoriale ou correctif du moteur n’est revendiqué. Les réserves existantes n’ont pas été ouvertes pour développer les principes ; aucune publication du site n’est associée à ces documents.
 
 ### Prochaine action recommandée
 
-**Lot A : reconstruire et comparer les dépendances de FT09 L6 et KA59 L5, puis décider si l’acceptation d’un recul local peut devenir une stratégie de composition commune et opérationnelle.**
-
-Le premier livrable doit nommer la condition préparée ou préservée, son consommateur, les gardes, les alternatives et l’expérience nécessaire lorsque ces relations sont incertaines. Il doit conclure par une proposition précise, un rejet de l’analogie ou la liste courte des preuves manquantes.
+**Compléter un premier épisode de bout en bout dans le chantier des phrases dynamiques, en prenant ESCT 81–86 comme témoin de la portée d’une confirmation et de la persistance d’une incertitude.** Le contraste DICO–LP85 prépare ensuite la condition de répétition d’une expérience et le partage des essais entre producteurs. Ces travaux doivent fournir des faits et clauses réutilisables, avant de décider si un mécanisme commun de généralisation est justifié.
 
 ## 15. Références scientifiques et portée
 
@@ -518,7 +480,7 @@ Le premier livrable doit nommer la condition préparée ou préservée, son cons
 - [Wong et al. — Leveraging Language to Learn Program Abstractions and Search Heuristics, 2021](https://proceedings.mlr.press/v139/wong21a.html) : utilisation d’annotations langagières pour guider abstraction et recherche. Les annotations externes de cette méthode diffèrent des explications produites par SIC.
 - [Solar-Lezama — Program Sketching](https://dspace.mit.edu/entities/publication/ba8c3c2f-ab29-4334-bcb1-abcb8da0f6a9) : boucle de proposition et validation par contre-exemples. Des jeux échantillonnés ne donnent pas les garanties d’un vérificateur exhaustif.
 
-Ces travaux fournissent des idées méthodologiques. Ils ne valident ni le principe candidat FT09–KA59 ni l’architecture de généralisation future du SRA.
+Ces travaux fournissent des idées méthodologiques. Ils ne valident aucune des paires étudiées ni l’architecture de généralisation future du SRA.
 
 [e-audit]: https://github.com/yannick-fontan-1981/sra-playground/blob/bc698dc0d89f91a7d42d1fb9673ef296afe25836/docs/diagnostics/sic-choice-rationale-109/candidate-e-campaign-audit.md
 [e-progress]: https://github.com/yannick-fontan-1981/sra-playground/blob/bc698dc0d89f91a7d42d1fb9673ef296afe25836/docs/diagnostics/sic-choice-rationale-109/candidate-e-progress.md

@@ -1,0 +1,155 @@
+[
+  {
+    "path": "src/sic/marked-compartment-flow.ts",
+    "repositoryCommit": "6f7c4cda8648ab2e91ac9b6a4273764de80da0fc",
+    "gitBlobSha": "1c56d81272ab097cd25b651a269523882f57a337",
+    "url": "https://github.com/yannick-fontan-1981/sra-playground/blob/6f7c4cda8648ab2e91ac9b6a4273764de80da0fc/src/sic/marked-compartment-flow.ts",
+    "encoding": "utf-8",
+    "localSha256": "98c8f7ab34006e75bb3e4e69c43264c6e03d255b7849bf08175c71b5d65b39c0",
+    "bytes": 50485
+  },
+  {
+    "path": "src/sic/compartment-growth.ts",
+    "repositoryCommit": "6f7c4cda8648ab2e91ac9b6a4273764de80da0fc",
+    "gitBlobSha": "66022d3f5d3e48fdf0d3fb9ad606d6d1d6b93960",
+    "url": "https://github.com/yannick-fontan-1981/sra-playground/blob/6f7c4cda8648ab2e91ac9b6a4273764de80da0fc/src/sic/compartment-growth.ts",
+    "encoding": "utf-8",
+    "localSha256": "d605d65acd9f9c89ae050f485a41766858096a8b60ef0998565b8c86adafb30a",
+    "bytes": 55906
+  },
+  {
+    "path": "src/sic/timed-compartment-growth.ts",
+    "repositoryCommit": "6f7c4cda8648ab2e91ac9b6a4273764de80da0fc",
+    "gitBlobSha": "2bb2e08d0cc5b118f4179d3e0a06c2a4715f800c",
+    "url": "https://github.com/yannick-fontan-1981/sra-playground/blob/6f7c4cda8648ab2e91ac9b6a4273764de80da0fc/src/sic/timed-compartment-growth.ts",
+    "encoding": "utf-8",
+    "localSha256": "6958f4e7b66626d9836fadb00a552285480c0efd30fb5fb887cad82e8f424360",
+    "bytes": 8951
+  },
+  {
+    "path": "src/sic/coupled-motion.ts",
+    "repositoryCommit": "6f7c4cda8648ab2e91ac9b6a4273764de80da0fc",
+    "gitBlobSha": "f4ed259bd58ba8042cfd75262cea8332c44ad986",
+    "url": "https://github.com/yannick-fontan-1981/sra-playground/blob/6f7c4cda8648ab2e91ac9b6a4273764de80da0fc/src/sic/coupled-motion.ts",
+    "encoding": "utf-8",
+    "localSha256": "736fc7461fc710496292e8d3425ee4ec65c55d178c8293663774dd53bb756e14",
+    "bytes": 67598
+  },
+  {
+    "path": "src/sic/pressure-coupled-route.ts",
+    "repositoryCommit": "6f7c4cda8648ab2e91ac9b6a4273764de80da0fc",
+    "gitBlobSha": "a63f51e4740e48265d4c51024f9d5f156d3d8b33",
+    "url": "https://github.com/yannick-fontan-1981/sra-playground/blob/6f7c4cda8648ab2e91ac9b6a4273764de80da0fc/src/sic/pressure-coupled-route.ts",
+    "encoding": "utf-8",
+    "localSha256": "04bac08a6447219e32762fec318e208d3a99eacd26732339367c9ad9c41f39af",
+    "bytes": 10871
+  },
+  {
+    "path": "src/sic/pressure-movable-stop.ts",
+    "repositoryCommit": "6f7c4cda8648ab2e91ac9b6a4273764de80da0fc",
+    "gitBlobSha": "189deea864f6424a0348429eb14682358493e5ad",
+    "url": "https://github.com/yannick-fontan-1981/sra-playground/blob/6f7c4cda8648ab2e91ac9b6a4273764de80da0fc/src/sic/pressure-movable-stop.ts",
+    "encoding": "utf-8",
+    "localSha256": "f39d0ebe932d6891e627542c3fe4a1d2a1da4be66cd8678c2471301e8e19d970",
+    "bytes": 5616
+  },
+  {
+    "path": "src/sic/observed-route-intervention.ts",
+    "repositoryCommit": "6f7c4cda8648ab2e91ac9b6a4273764de80da0fc",
+    "gitBlobSha": "4b337b3f3d506a55df9a48fa33143cec0d187260",
+    "url": "https://github.com/yannick-fontan-1981/sra-playground/blob/6f7c4cda8648ab2e91ac9b6a4273764de80da0fc/src/sic/observed-route-intervention.ts",
+    "encoding": "utf-8",
+    "localSha256": "844d8781188dd38c4c63a4a2f64f53ba432016495baf5c88737c55c1c3f854ba",
+    "bytes": 62208
+  },
+  {
+    "path": "src/sic/choice-observed-route-rationale.ts",
+    "repositoryCommit": "6f7c4cda8648ab2e91ac9b6a4273764de80da0fc",
+    "gitBlobSha": "b23eb9843aa386df178e686b4369126021b7100c",
+    "url": "https://github.com/yannick-fontan-1981/sra-playground/blob/6f7c4cda8648ab2e91ac9b6a4273764de80da0fc/src/sic/choice-observed-route-rationale.ts",
+    "encoding": "utf-8",
+    "localSha256": "9937f433752562b8013b39d7976b6da35d80e3128171565c3a69f49b7e2486b7",
+    "bytes": 27864
+  },
+  {
+    "path": "src/sic/choice-marked-compartment-rationale.ts",
+    "repositoryCommit": "6f7c4cda8648ab2e91ac9b6a4273764de80da0fc",
+    "gitBlobSha": "5ef56dd4a91a8a481e627c4192b79cbb044fe85d",
+    "url": "https://github.com/yannick-fontan-1981/sra-playground/blob/6f7c4cda8648ab2e91ac9b6a4273764de80da0fc/src/sic/choice-marked-compartment-rationale.ts",
+    "encoding": "utf-8",
+    "localSha256": "8659d09a82b58f3d543f880c352871300620112b0c61725ec19acb1e63307f6d",
+    "bytes": 13891
+  },
+  {
+    "path": "docs/diagnostics/sic-choice-rationale-109/esct-g-final-review.md",
+    "repositoryCommit": "6f7c4cda8648ab2e91ac9b6a4273764de80da0fc",
+    "gitBlobSha": "20ed5430af09f6ef43673e2b065f1ad879ca650b",
+    "url": "https://github.com/yannick-fontan-1981/sra-playground/blob/6f7c4cda8648ab2e91ac9b6a4273764de80da0fc/docs/diagnostics/sic-choice-rationale-109/esct-g-final-review.md",
+    "encoding": "utf-8",
+    "localSha256": "b25a4fafc555ee82a51999991ad27f6f2f78073dc841d2fe5b984f4cf677444c",
+    "bytes": 20212
+  },
+  {
+    "path": "docs/diagnostics/sic-choice-rationale-109/spor-g-final-review.md",
+    "repositoryCommit": "6f7c4cda8648ab2e91ac9b6a4273764de80da0fc",
+    "gitBlobSha": "2b094dc8f5987c7071b2974351ef06cad310d308",
+    "url": "https://github.com/yannick-fontan-1981/sra-playground/blob/6f7c4cda8648ab2e91ac9b6a4273764de80da0fc/docs/diagnostics/sic-choice-rationale-109/spor-g-final-review.md",
+    "encoding": "utf-8",
+    "localSha256": "8daf461ae294033d92b421cf9fd288a6998bcc676ce530cdcb0b0568a298fdc1",
+    "bytes": 15331
+  },
+  {
+    "path": "docs/diagnostics/sic-choice-rationale-109/candidate-g-esct-native-quality-receipt.json",
+    "repositoryCommit": "6f7c4cda8648ab2e91ac9b6a4273764de80da0fc",
+    "gitBlobSha": "c9db28adf6fc158c953d4e411d29397089ed8d41",
+    "url": "https://github.com/yannick-fontan-1981/sra-playground/blob/6f7c4cda8648ab2e91ac9b6a4273764de80da0fc/docs/diagnostics/sic-choice-rationale-109/candidate-g-esct-native-quality-receipt.json",
+    "encoding": "utf-8",
+    "localSha256": "6c26eb7d43587f77f87a57d42eb035e24707c20959f9341251ad6da2deb62391",
+    "bytes": 22061
+  },
+  {
+    "path": "docs/diagnostics/sic-choice-rationale-109/candidate-g-spor-native-quality-receipt.json",
+    "repositoryCommit": "6f7c4cda8648ab2e91ac9b6a4273764de80da0fc",
+    "gitBlobSha": "eff3374439ac910cdef30353b96c791bcfa1ff10",
+    "url": "https://github.com/yannick-fontan-1981/sra-playground/blob/6f7c4cda8648ab2e91ac9b6a4273764de80da0fc/docs/diagnostics/sic-choice-rationale-109/candidate-g-spor-native-quality-receipt.json",
+    "encoding": "utf-8",
+    "localSha256": "f634792c2748cf6f76f9efa112b3d97e92e9a3abd924f1333b2d129f654c0e2a",
+    "bytes": 26706
+  },
+  {
+    "path": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-source-proof.json.gz",
+    "repositoryCommit": "6f7c4cda8648ab2e91ac9b6a4273764de80da0fc",
+    "gitBlobSha": "4876607be16d5f01d4ad7ce3c82fa0bf6cbceb11",
+    "url": "https://github.com/yannick-fontan-1981/sra-playground/blob/6f7c4cda8648ab2e91ac9b6a4273764de80da0fc/docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-source-proof.json.gz",
+    "encoding": "base64",
+    "localSha256": "3a23434f9eef32c1fa316aeac9cdfe8a739f5fe6896fa3e93e436d3e707b903e",
+    "bytes": 117795
+  },
+  {
+    "path": "docs/diagnostics/sic-choice-rationale-109/candidate-f-native-receipts/M0R0.json",
+    "repositoryCommit": "6f7c4cda8648ab2e91ac9b6a4273764de80da0fc",
+    "gitBlobSha": "b8ac9006b5284d182c548f978e7f4343f5a7b0df",
+    "url": "https://github.com/yannick-fontan-1981/sra-playground/blob/6f7c4cda8648ab2e91ac9b6a4273764de80da0fc/docs/diagnostics/sic-choice-rationale-109/candidate-f-native-receipts/M0R0.json",
+    "encoding": "utf-8",
+    "localSha256": "5c4782dc52b05728bae14473db411f03ad51c911110b771f22306475442062fc",
+    "bytes": 31916
+  },
+  {
+    "path": "docs/diagnostics/sic-choice-rationale-109/candidate-f-native-receipts/UPST.json",
+    "repositoryCommit": "6f7c4cda8648ab2e91ac9b6a4273764de80da0fc",
+    "gitBlobSha": "01658a54b9fef22483f1a124539f18f683ddbfa0",
+    "url": "https://github.com/yannick-fontan-1981/sra-playground/blob/6f7c4cda8648ab2e91ac9b6a4273764de80da0fc/docs/diagnostics/sic-choice-rationale-109/candidate-f-native-receipts/UPST.json",
+    "encoding": "utf-8",
+    "localSha256": "875d09c66cbd7e47a604906a500595d77ae6dc1efb076ecfd091e30c31088afc",
+    "bytes": 17516
+  },
+  {
+    "path": "docs/architecture/sic-v8-validation.md",
+    "repositoryCommit": "6f7c4cda8648ab2e91ac9b6a4273764de80da0fc",
+    "gitBlobSha": "553fa1480e8fca3aadfbdfd527ebec220f4b9e76",
+    "url": "https://github.com/yannick-fontan-1981/sra-playground/blob/6f7c4cda8648ab2e91ac9b6a4273764de80da0fc/docs/architecture/sic-v8-validation.md",
+    "encoding": "utf-8",
+    "localSha256": "9bd1438c35e337359b5fb21c29c2ede635a352ed9e65536998a16ea4a5911cce",
+    "bytes": 584753
+  }
+]

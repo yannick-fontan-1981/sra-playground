@@ -1,0 +1,238 @@
+{
+  "schema": "sic.explainability-quality-corpus.v1",
+  "sourceSha": "71ad8b32e1f0f18529e4221438ab02c45392f625",
+  "runId": 48314867800,
+  "reportSha256": "932cf4e9105e7e73e94be611352e306e569a9059b3390402aa49611509720219",
+  "indexSha256": "054f6ba54dda292e5ad6a0b49b2f3a2af8ad1f0b12804085b56cbb438f44592f",
+  "game": "LP85",
+  "actions": 189,
+  "completedLevels": 8,
+  "samples": {
+    "108": {
+      "id": "LP85:L8:action:108",
+      "game": "LP85",
+      "level": 8,
+      "sequence": 108,
+      "kind": "action",
+      "operation": null,
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 6,
+          "y": 6
+        }
+      },
+      "criterion": null,
+      "variant": "<missing>:<missing>",
+      "selection": [
+        "last_reached_level_entry",
+        "first_missing_dynamic_reason"
+      ],
+      "texts": {
+        "reason": null,
+        "expectation": null,
+        "result": "The board did not change after Click at pixel (7, 7)."
+      },
+      "displayCategories": {
+        "reason": "prewritten",
+        "expectation": "prewritten",
+        "result": "prewritten"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:108:frame:d99131cd6f7e95e0",
+      "knownCitedEvidence": [],
+      "facts": null,
+      "audit": {
+        "status": "gap",
+        "qualified": false,
+        "reasons": [
+          "structured_choice_rationale_unavailable",
+          "missing_why",
+          "source_choice_not_retained",
+          "criterion_semantics_not_reviewed"
+        ],
+        "plan": null,
+        "why": null,
+        "criterion": null,
+        "review": null,
+        "unavailable": true,
+        "missingWhy": true,
+        "restatedPlan": false,
+        "missingChoice": true,
+        "invalidChoice": false,
+        "untraceableEvidence": false,
+        "futureEvidence": false,
+        "foreignEvidence": false,
+        "unreviewed": true
+      },
+      "locations": {
+        "detail": {
+          "artifact": "choice-rationale-lot-09-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+          "artifactSha256": "ec60342e18d52fd4f803db936b611cf67099094dd85d54dfd4cede9efefaff5b",
+          "member": "candidate.jsonl.audit.jsonl",
+          "offset": 183510362,
+          "bytes": 216276,
+          "sha256": "e71930dade0cc5303933c3265c13e3f368f59094656a4e90c92b86975b2dbd56"
+        },
+        "executed": {
+          "artifact": "choice-rationale-lot-09-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+          "artifactSha256": "ec60342e18d52fd4f803db936b611cf67099094dd85d54dfd4cede9efefaff5b",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 345545041,
+          "bytes": 141872,
+          "sha256": "46bd05d0425e9d30f0ae950fd81c4b8d016736804e2f6b9c7336390661c6cbbb"
+        },
+        "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:108:frame:d99131cd6f7e95e0",
+        "sourceChoiceSha256": null,
+        "knownCitedEvidence": [],
+        "citedEvidence": [],
+        "beforeSha256": "59c95dd593adbe4a16ccca24e284356e94472bd59aa7d1007fb96621794986ca",
+        "publicCommandSha256": "0a260ec1dcd0bf1ae07f389bd663bd030bfcc07b8030b5881fbd72c46fe62b3c",
+        "acquired": {
+          "artifact": "choice-rationale-lot-09-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+          "artifactSha256": "ec60342e18d52fd4f803db936b611cf67099094dd85d54dfd4cede9efefaff5b",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 345686913,
+          "bytes": 81922,
+          "sha256": "66aab676336bbf46ea02d825ee7c1dcd70d0bb599809b3efef763fc5cb3ca50f"
+        }
+      },
+      "legacyExcludedFromQualityScore": true
+    },
+    "189": {
+      "id": "LP85:L8:action:189",
+      "game": "LP85",
+      "level": 8,
+      "sequence": 189,
+      "kind": "action",
+      "operation": null,
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 31,
+          "y": 57
+        }
+      },
+      "criterion": "slots.route",
+      "variant": "slots.route:061342f113aeab581a50bbe438ac828e246a31c304293b6a33db96fa32c14a67",
+      "selection": [
+        "last_action"
+      ],
+      "texts": {
+        "reason": "The return of action 188 supported the prediction. The shortest route can match 3 marks within 1 click and Click at pixel (32, 58) may move the yellow color from pixel (4, 13) to pixel (25, 52) to reach the mark at pixel (25, 52).",
+        "expectation": null,
+        "result": "SIC completed level 8."
+      },
+      "displayCategories": {
+        "reason": "prewritten",
+        "expectation": "prewritten",
+        "result": "prewritten"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:189:frame:650bef7d26818912",
+      "knownCitedEvidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:185:frame:9d3fe96f066e0e71",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:182:frame:aa374b6e77dbd183",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:180:frame:06efcecaf3a7c32e",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:183:frame:142e6b3e8119fa07",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:184:frame:75fa5b58ce1be27d",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:189:frame:650bef7d26818912"
+      ],
+      "facts": {
+        "control": [
+          31,
+          57
+        ],
+        "alternatives": 1,
+        "projected": true,
+        "phase": "route",
+        "routeLength": 1,
+        "targetCount": 3,
+        "matchesBefore": 0,
+        "matchesAfter": 3,
+        "movement": {
+          "from": [
+            3,
+            12
+          ],
+          "to": [
+            24,
+            51
+          ],
+          "ink": 11,
+          "target": [
+            24,
+            51
+          ],
+          "clicks": 1
+        }
+      },
+      "audit": {
+        "status": "gap",
+        "qualified": false,
+        "reasons": [
+          "criterion_semantics_not_reviewed"
+        ],
+        "plan": "Match the marked slots with Click at pixel (32, 58).",
+        "why": "The return of action 188 supported the prediction. The shortest route can match 3 marks within 1 click and Click at pixel (32, 58) may move the yellow color from pixel (4, 13) to pixel (25, 52) to reach the mark at pixel (25, 52).",
+        "criterion": "slots.route",
+        "review": null,
+        "unavailable": false,
+        "missingWhy": false,
+        "restatedPlan": false,
+        "missingChoice": false,
+        "invalidChoice": false,
+        "untraceableEvidence": false,
+        "futureEvidence": false,
+        "foreignEvidence": false,
+        "unreviewed": true
+      },
+      "locations": {
+        "detail": {
+          "artifact": "choice-rationale-lot-09-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+          "artifactSha256": "ec60342e18d52fd4f803db936b611cf67099094dd85d54dfd4cede9efefaff5b",
+          "member": "candidate.jsonl.audit.jsonl",
+          "offset": 198406809,
+          "bytes": 234251,
+          "sha256": "baa148f01052f3b8ab80d5442d8f03f2f5488490836d571ee74df6f055460f56"
+        },
+        "executed": {
+          "artifact": "choice-rationale-lot-09-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+          "artifactSha256": "ec60342e18d52fd4f803db936b611cf67099094dd85d54dfd4cede9efefaff5b",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 361273635,
+          "bytes": 161451,
+          "sha256": "e8678c9283a93d5bbe5394e828f40afa0cb5f2f86f38f1e90958796611d385fd"
+        },
+        "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:189:frame:650bef7d26818912",
+        "sourceChoiceSha256": "5f5060152d6e52988ae62290689be03e6cea92f9189c199e9efa614121a4a039",
+        "knownCitedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:185:frame:9d3fe96f066e0e71",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:182:frame:aa374b6e77dbd183",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:180:frame:06efcecaf3a7c32e",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:183:frame:142e6b3e8119fa07",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:184:frame:75fa5b58ce1be27d",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:189:frame:650bef7d26818912"
+        ],
+        "citedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:185:frame:9d3fe96f066e0e71",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:182:frame:aa374b6e77dbd183",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:180:frame:06efcecaf3a7c32e",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:183:frame:142e6b3e8119fa07",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:184:frame:75fa5b58ce1be27d",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:189:frame:650bef7d26818912"
+        ],
+        "beforeSha256": "eb12ff3b0c537d1ed539b96f6fd14bda4b45f3717bba71e682f2944b5b1b4f5d",
+        "publicCommandSha256": "8ba6f759a2f17d46f00572c76fd33251c3202fcbd8467d2ef3e132604d5eaef8",
+        "acquired": {
+          "artifact": "choice-rationale-lot-09-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+          "artifactSha256": "ec60342e18d52fd4f803db936b611cf67099094dd85d54dfd4cede9efefaff5b",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 361435086,
+          "bytes": 72460,
+          "sha256": "fb60a82e34ae84cdf40f997781804e0d6176b22f2e45d4a5f07dcf9fc4cc09dc"
+        }
+      },
+      "legacyExcludedFromQualityScore": true
+    }
+  },
+  "sourceCorpusSha256": "e52b8211c1be530a106c206560f7cb370285353b0ef4f5e437b83845555a7e92"
+}

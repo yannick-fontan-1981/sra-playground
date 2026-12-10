@@ -1,0 +1,889 @@
+{
+  "schema": "sra.composition-pair-initial-analysis.v1",
+  "analysisSourceCommit": "6f7c4cda8648ab2e91ac9b6a4273764de80da0fc",
+  "scope": "FT09 L6 and LOGI L5; source analysis and bounded function checks; no full native replay; no policy changes",
+  "nativeEvidence": {
+    "LOGI": {
+      "path": "docs/diagnostics/sic-choice-rationale-109/candidate-f-native-receipts/LOGI.json",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "sourceDirty": false,
+      "actions": 30,
+      "levels": 6,
+      "usage": {
+        "sic_display_coupling": 30
+      },
+      "decisions": {
+        "test_aligned_switch": 1,
+        "vary_coupled_switches": 1,
+        "recheck_scored_switch_spacing": 5,
+        "P05": 23
+      },
+      "L5Effects": [
+        [
+          6,
+          {
+            "x": 27,
+            "y": 50
+          },
+          85,
+          [
+            26,
+            3,
+            35,
+            51
+          ],
+          2,
+          4,
+          "P05",
+          "sic_display_coupling",
+          "Test the new switch setting and compare its effect on every terminal lamp.",
+          1
+        ],
+        [
+          6,
+          {
+            "x": 49,
+            "y": 50
+          },
+          32,
+          [
+            48,
+            32,
+            57,
+            51
+          ],
+          2,
+          4,
+          "P05",
+          "sic_display_coupling",
+          "Test the new switch setting and compare its effect on every terminal lamp.",
+          2
+        ],
+        [
+          6,
+          {
+            "x": 38,
+            "y": 50
+          },
+          185,
+          [
+            7,
+            3,
+            40,
+            51
+          ],
+          2,
+          4,
+          "P05",
+          "sic_display_coupling",
+          "Test the new switch setting and compare its effect on every terminal lamp.",
+          3
+        ],
+        [
+          6,
+          {
+            "x": 5,
+            "y": 50
+          },
+          221,
+          [
+            3,
+            3,
+            57,
+            54
+          ],
+          2,
+          4,
+          "P05",
+          "sic_display_coupling",
+          "Prepare an untested setting in 4 switch changes and compare the intermediate signals.",
+          4
+        ],
+        [
+          6,
+          {
+            "x": 38,
+            "y": 50
+          },
+          928,
+          [
+            3,
+            1,
+            59,
+            59
+          ],
+          11,
+          5,
+          "P05",
+          "sic_display_coupling",
+          "Test the new switch setting and compare its effect on every terminal lamp.",
+          5
+        ]
+      ]
+    },
+    "FT09": {
+      "publicFixturePath": "tests/fixtures/sic-ft09-public-returns.json.gz",
+      "publicFixtureSource": "c570fb3a5caaaf46a426182c676dadf97d4abff4",
+      "publicFixtureSourceDirty": false,
+      "proofPath": "docs/diagnostics/sic-choice-rationale-109/ft09-g-editorial-source-proof.json.gz",
+      "proofSource": "81e97572a31cb2b1592d21ab0f71e86de0d32066",
+      "proofSourceDirty": false
+    }
+  },
+  "LOGI_L5": {
+    "privilegedAnalystInput": "Game engine and JSON level read to render fixture frames and characterize ground truth. Solver functions receive public pixels only. This is not an independent agent performance evaluation.",
+    "level": {
+      "name": "L05_dense_abstract_bus",
+      "switch_count": 5,
+      "gates": [
+        {
+          "id": "c0",
+          "op": "ODD",
+          "a": "i0",
+          "b": "i1",
+          "c": "i3",
+          "layer": 1
+        },
+        {
+          "id": "c1",
+          "op": "ONE",
+          "a": "i1",
+          "b": "i2",
+          "c": "i3",
+          "layer": 1
+        },
+        {
+          "id": "c2",
+          "op": "AND",
+          "a": "i0",
+          "b": "i4",
+          "layer": 1
+        }
+      ],
+      "outputs": [
+        "c0",
+        "c1",
+        "c2"
+      ]
+    },
+    "allConfigurationsEnumerated": 32,
+    "solutions": [
+      [
+        1,
+        0,
+        1,
+        0,
+        1
+      ]
+    ],
+    "nonlinearWitness": [
+      {
+        "setting": 0,
+        "toggle": 0,
+        "before": [
+          0,
+          0,
+          0
+        ],
+        "after": [
+          1,
+          0,
+          0
+        ],
+        "difference": [
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "setting": 16,
+        "toggle": 0,
+        "before": [
+          0,
+          0,
+          0
+        ],
+        "after": [
+          1,
+          0,
+          1
+        ],
+        "difference": [
+          1,
+          0,
+          1
+        ]
+      }
+    ],
+    "decisions": [
+      {
+        "setting": 0,
+        "inputBits": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "actualOutputs": [
+          0,
+          0,
+          0
+        ],
+        "samples": 1,
+        "choice": {
+          "index": 2,
+          "setting": 4,
+          "seen": false,
+          "distance": 1,
+          "predictedActivation": 0.04429817368211411,
+          "settingsCompared": 31,
+          "ranking": {
+            "goalSetting": 4,
+            "score": 0.04429817368211411,
+            "preparationCost": 0,
+            "skippedInaccessible": 0,
+            "runner": {
+              "setting": 20,
+              "distance": 2,
+              "predictedActivation": 0.16030518694404963,
+              "score": 0.04030518694404964
+            },
+            "nextClicks": [
+              {
+                "index": 2,
+                "setting": 4,
+                "seen": false
+              }
+            ]
+          },
+          "hypotheses": 170
+        }
+      },
+      {
+        "setting": 4,
+        "inputBits": [
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "actualOutputs": [
+          0,
+          1,
+          0
+        ],
+        "samples": 2,
+        "choice": {
+          "index": 4,
+          "setting": 20,
+          "seen": false,
+          "distance": 1,
+          "predictedActivation": 0.14325978312880228,
+          "settingsCompared": 30,
+          "ranking": {
+            "goalSetting": 20,
+            "score": 0.14325978312880228,
+            "preparationCost": 0,
+            "skippedInaccessible": 0,
+            "runner": {
+              "setting": 12,
+              "distance": 1,
+              "predictedActivation": 0.09745387265479473,
+              "score": 0.09745387265479473
+            },
+            "nextClicks": [
+              {
+                "index": 4,
+                "setting": 20,
+                "seen": false
+              }
+            ]
+          },
+          "hypotheses": 70
+        }
+      },
+      {
+        "setting": 20,
+        "inputBits": [
+          0,
+          0,
+          1,
+          0,
+          1
+        ],
+        "actualOutputs": [
+          0,
+          1,
+          0
+        ],
+        "samples": 3,
+        "choice": {
+          "index": 3,
+          "setting": 28,
+          "seen": false,
+          "distance": 1,
+          "predictedActivation": 0.1593893979680782,
+          "settingsCompared": 29,
+          "ranking": {
+            "goalSetting": 28,
+            "score": 0.1593893979680782,
+            "preparationCost": 0,
+            "skippedInaccessible": 0,
+            "runner": {
+              "setting": 22,
+              "distance": 1,
+              "predictedActivation": 0.11308433938203058,
+              "score": 0.11308433938203058
+            },
+            "nextClicks": [
+              {
+                "index": 3,
+                "setting": 28,
+                "seen": false
+              }
+            ]
+          },
+          "hypotheses": 22
+        }
+      },
+      {
+        "setting": 28,
+        "inputBits": [
+          0,
+          0,
+          1,
+          1,
+          1
+        ],
+        "actualOutputs": [
+          1,
+          0,
+          0
+        ],
+        "samples": 4,
+        "choice": {
+          "index": 0,
+          "setting": 29,
+          "seen": false,
+          "distance": 4,
+          "predictedActivation": 0.5,
+          "settingsCompared": 28,
+          "ranking": {
+            "goalSetting": 19,
+            "score": 0.14,
+            "preparationCost": 0.36,
+            "skippedInaccessible": 0,
+            "runner": {
+              "setting": 21,
+              "distance": 2,
+              "predictedActivation": 0.25744565637812333,
+              "score": 0.13744565637812334
+            },
+            "nextClicks": [
+              {
+                "index": 0,
+                "setting": 29,
+                "seen": false
+              },
+              {
+                "index": 1,
+                "setting": 30,
+                "seen": false
+              },
+              {
+                "index": 2,
+                "setting": 24,
+                "seen": false
+              },
+              {
+                "index": 3,
+                "setting": 20,
+                "seen": true
+              }
+            ]
+          },
+          "hypotheses": 10
+        }
+      },
+      {
+        "setting": 29,
+        "inputBits": [
+          1,
+          0,
+          1,
+          1,
+          1
+        ],
+        "actualOutputs": [
+          0,
+          0,
+          1
+        ],
+        "samples": 5,
+        "choice": {
+          "index": 3,
+          "setting": 21,
+          "seen": false,
+          "distance": 1,
+          "predictedActivation": 1,
+          "settingsCompared": 27,
+          "ranking": {
+            "goalSetting": 21,
+            "score": 1,
+            "preparationCost": 0,
+            "skippedInaccessible": 0,
+            "runner": {
+              "setting": 31,
+              "distance": 1,
+              "predictedActivation": 0.25,
+              "score": 0.25
+            },
+            "nextClicks": [
+              {
+                "index": 3,
+                "setting": 21,
+                "seen": false
+              }
+            ]
+          },
+          "hypotheses": 5
+        }
+      },
+      {
+        "setting": 21,
+        "inputBits": [
+          1,
+          0,
+          1,
+          0,
+          1
+        ],
+        "actualOutputs": [
+          1,
+          1,
+          1
+        ],
+        "samples": 6,
+        "choice": null
+      }
+    ],
+    "hypothesisCountMeaning": "Sum of compatible local terminal gate models, not number of coherent global theories",
+    "functionalAssertionsPassed": true
+  },
+  "FT09_L6": {
+    "initialRecomputedComparison": {
+      "freeDimensions": 0,
+      "assignmentsCompared": 1,
+      "selectedClicks": 13,
+      "comparedClickCounts": [
+        13
+      ]
+    },
+    "initialRecomputedControls": [
+      "4,6",
+      "4,14",
+      "12,22",
+      "12,30",
+      "20,14",
+      "20,22",
+      "20,38",
+      "28,30",
+      "36,14",
+      "36,30",
+      "44,30",
+      "44,38",
+      "52,38"
+    ],
+    "records": [
+      {
+        "sequence": 63,
+        "criterion": "field.group_effect_probe",
+        "controls": 22,
+        "constraints": 22,
+        "chosenControl": "44,38",
+        "mismatchesBefore": 12,
+        "mismatchesAfter": 12,
+        "omittedControlMismatches": 2,
+        "publicHashesMatch": true,
+        "publicFootprintVerified": true,
+        "officialCompletion": false,
+        "tradeoffs": [
+          {
+            "box": [
+              44,
+              30,
+              49,
+              35
+            ],
+            "from": 11,
+            "to": 14,
+            "restoration": {
+              "controlBox": [
+                44,
+                30,
+                49,
+                35
+              ],
+              "from": 14,
+              "to": 11,
+              "affectsOnlyRestoredCell": false,
+              "keepsNewMatches": 1,
+              "preserved": [
+                {
+                  "box": [
+                    44,
+                    38,
+                    49,
+                    43
+                  ],
+                  "to": 14
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "sequence": 64,
+        "criterion": "field.group_repair",
+        "controls": 22,
+        "constraints": 22,
+        "chosenControl": "20,38",
+        "mismatchesBefore": 12,
+        "mismatchesAfter": 11,
+        "omittedControlMismatches": 1,
+        "publicHashesMatch": true,
+        "publicFootprintVerified": true,
+        "officialCompletion": false,
+        "tradeoffs": []
+      },
+      {
+        "sequence": 65,
+        "criterion": "field.group_repair",
+        "controls": 22,
+        "constraints": 22,
+        "chosenControl": "52,38",
+        "mismatchesBefore": 11,
+        "mismatchesAfter": 10,
+        "omittedControlMismatches": 1,
+        "publicHashesMatch": true,
+        "publicFootprintVerified": true,
+        "officialCompletion": false,
+        "tradeoffs": []
+      },
+      {
+        "sequence": 66,
+        "criterion": "field.group_repair",
+        "controls": 22,
+        "constraints": 22,
+        "chosenControl": "12,30",
+        "mismatchesBefore": 10,
+        "mismatchesAfter": 10,
+        "omittedControlMismatches": 2,
+        "publicHashesMatch": true,
+        "publicFootprintVerified": true,
+        "officialCompletion": false,
+        "tradeoffs": [
+          {
+            "box": [
+              12,
+              22,
+              17,
+              27
+            ],
+            "from": 11,
+            "to": 14,
+            "restoration": {
+              "controlBox": [
+                12,
+                22,
+                17,
+                27
+              ],
+              "from": 14,
+              "to": 11,
+              "affectsOnlyRestoredCell": false,
+              "keepsNewMatches": 1,
+              "preserved": [
+                {
+                  "box": [
+                    12,
+                    30,
+                    17,
+                    35
+                  ],
+                  "to": 14
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "sequence": 67,
+        "criterion": "field.group_repair",
+        "controls": 22,
+        "constraints": 22,
+        "chosenControl": "28,30",
+        "mismatchesBefore": 10,
+        "mismatchesAfter": 8,
+        "omittedControlMismatches": 2,
+        "publicHashesMatch": true,
+        "publicFootprintVerified": true,
+        "officialCompletion": false,
+        "tradeoffs": []
+      },
+      {
+        "sequence": 68,
+        "criterion": "field.group_repair",
+        "controls": 22,
+        "constraints": 22,
+        "chosenControl": "36,30",
+        "mismatchesBefore": 8,
+        "mismatchesAfter": 7,
+        "omittedControlMismatches": 1,
+        "publicHashesMatch": true,
+        "publicFootprintVerified": true,
+        "officialCompletion": false,
+        "tradeoffs": []
+      },
+      {
+        "sequence": 69,
+        "criterion": "field.group_repair",
+        "controls": 22,
+        "constraints": 22,
+        "chosenControl": "44,30",
+        "mismatchesBefore": 7,
+        "mismatchesAfter": 5,
+        "omittedControlMismatches": 2,
+        "publicHashesMatch": true,
+        "publicFootprintVerified": true,
+        "officialCompletion": false,
+        "tradeoffs": []
+      },
+      {
+        "sequence": 70,
+        "criterion": "field.group_repair",
+        "controls": 22,
+        "constraints": 22,
+        "chosenControl": "12,22",
+        "mismatchesBefore": 5,
+        "mismatchesAfter": 3,
+        "omittedControlMismatches": 2,
+        "publicHashesMatch": true,
+        "publicFootprintVerified": true,
+        "officialCompletion": false,
+        "tradeoffs": []
+      },
+      {
+        "sequence": 71,
+        "criterion": "field.group_repair",
+        "controls": 22,
+        "constraints": 22,
+        "chosenControl": "20,22",
+        "mismatchesBefore": 3,
+        "mismatchesAfter": 3,
+        "omittedControlMismatches": 2,
+        "publicHashesMatch": true,
+        "publicFootprintVerified": true,
+        "officialCompletion": false,
+        "tradeoffs": [
+          {
+            "box": [
+              20,
+              14,
+              25,
+              19
+            ],
+            "from": 11,
+            "to": 14,
+            "restoration": {
+              "controlBox": [
+                20,
+                14,
+                25,
+                19
+              ],
+              "from": 14,
+              "to": 11,
+              "affectsOnlyRestoredCell": true,
+              "keepsNewMatches": 1,
+              "preserved": [
+                {
+                  "box": [
+                    20,
+                    22,
+                    25,
+                    27
+                  ],
+                  "to": 14
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "sequence": 72,
+        "criterion": "field.group_repair",
+        "controls": 22,
+        "constraints": 22,
+        "chosenControl": "4,14",
+        "mismatchesBefore": 3,
+        "mismatchesAfter": 3,
+        "omittedControlMismatches": 2,
+        "publicHashesMatch": true,
+        "publicFootprintVerified": true,
+        "officialCompletion": false,
+        "tradeoffs": [
+          {
+            "box": [
+              4,
+              6,
+              9,
+              11
+            ],
+            "from": 11,
+            "to": 14,
+            "restoration": {
+              "controlBox": [
+                4,
+                6,
+                9,
+                11
+              ],
+              "from": 14,
+              "to": 11,
+              "affectsOnlyRestoredCell": true,
+              "keepsNewMatches": 1,
+              "preserved": [
+                {
+                  "box": [
+                    4,
+                    14,
+                    9,
+                    19
+                  ],
+                  "to": 14
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "sequence": 73,
+        "criterion": "field.group_repair",
+        "controls": 22,
+        "constraints": 22,
+        "chosenControl": "20,14",
+        "mismatchesBefore": 3,
+        "mismatchesAfter": 2,
+        "omittedControlMismatches": 1,
+        "publicHashesMatch": true,
+        "publicFootprintVerified": true,
+        "officialCompletion": false,
+        "tradeoffs": []
+      },
+      {
+        "sequence": 74,
+        "criterion": "field.group_repair",
+        "controls": 22,
+        "constraints": 22,
+        "chosenControl": "36,14",
+        "mismatchesBefore": 2,
+        "mismatchesAfter": 1,
+        "omittedControlMismatches": 1,
+        "publicHashesMatch": true,
+        "publicFootprintVerified": true,
+        "officialCompletion": false,
+        "tradeoffs": []
+      },
+      {
+        "sequence": 75,
+        "criterion": "field.group_repair",
+        "controls": 22,
+        "constraints": 22,
+        "chosenControl": "4,6",
+        "mismatchesBefore": 1,
+        "mismatchesAfter": 0,
+        "omittedControlMismatches": 1,
+        "publicHashesMatch": true,
+        "publicFootprintVerified": true,
+        "officialCompletion": true,
+        "tradeoffs": []
+      }
+    ],
+    "functionalAssertionsPassed": true
+  },
+  "boundedTests": {
+    "command": "node --test tests/sic-logic-terminals.test.ts tests/sic-binary-field-effects.test.ts",
+    "passed": 5,
+    "failed": 0
+  },
+  "cachedSourceChecksums": [
+    {
+      "path": "src/sic/binary-field-effects.ts",
+      "bytes": 7406,
+      "sha256": "e2e4a715f4ce9f5acd1b38046d4fb5db15244e3a169b5ea3ad5f2eaaae015799",
+      "gitBlob": "d693062747fde4f6cdb0925d4acb404d3b9d4e76"
+    },
+    {
+      "path": "src/sic/window-relation.ts",
+      "bytes": 42926,
+      "sha256": "e6f1b2c1c7ce89c59f878df49228edaf3f9e042799e703d0cc3a06d16ed08548",
+      "gitBlob": "2ece6bd10bff6e62e41bcc5d729b10172577304c"
+    },
+    {
+      "path": "src/sic/logic-cascade.ts",
+      "bytes": 11554,
+      "sha256": "14b0cfaee724d9c211e1fcefec0aa34793f940e8c65cb0963a3a22e8b5d97140",
+      "gitBlob": "4176c2103610a21783d294ef54088abedbfb46be"
+    },
+    {
+      "path": "src/sic/display-coupling.ts",
+      "bytes": 35591,
+      "sha256": "06be3723868abf6f368e6d13c186aa150a5c4a67f717a4ec97869a78b8d5ba28",
+      "gitBlob": "ada599b84a58b25ca1bc30c9a0fa7a435f7a971f"
+    },
+    {
+      "path": "src/sic/choice-visual-rationales.ts",
+      "bytes": 35339,
+      "sha256": "d2e1f74bd94bc24f659dd1e7bef95dcf5e86b525a9cd432352ab00f5e02cfbc5",
+      "gitBlob": "a76cbc44345a039b0984c56f1da7202530aa7abe"
+    },
+    {
+      "path": "src/logos-engine/v6-field-constraints.ts",
+      "bytes": 37491,
+      "sha256": "979bdf17a934e8267d1a2ec83e72c8a734790c5eb9e2dfffd60f528de78dc73d",
+      "gitBlob": "76a424ed7a3c03b5cbbf38cb7fea5441f3f6fc78"
+    },
+    {
+      "path": "tests/sic-binary-field-effects.test.ts",
+      "bytes": 3835,
+      "sha256": "a7e09f9ac1256c4e6b6e86a939e320df30756461c322891e245b440e2394a316",
+      "gitBlob": "d7f2cfc0da7d784f8fb869f74e172ef5b460fa43"
+    },
+    {
+      "path": "tests/sic-logic-terminals.test.ts",
+      "bytes": 1760,
+      "sha256": "b12fc52205155fd1b380e4aace619fb6ec51f944bb638b83db687e0984863e28",
+      "gitBlob": "769d8e48f94abb6f697d4b725ac14189704bc3e8"
+    },
+    {
+      "path": "game-source/custom_games/engines/logic_circuit.py",
+      "bytes": 25992,
+      "sha256": "08b1448e45fadb17c168b1bae406020f87eef58e04533fca92713cbea08d03d2",
+      "gitBlob": "801b96de2242aba52c4d99b1d8b8b3a969564a52"
+    },
+    {
+      "path": "game-source/custom_games/games/logic_circuit/levels/L05.json",
+      "bytes": 259,
+      "sha256": "78557cb1c724c5ebdf1f429a557ecb53039fc478197154bd5358155c12de3d83",
+      "gitBlob": "887f2d02d6f9514cc0fa31e9724a5b75890fb700"
+    }
+  ]
+}

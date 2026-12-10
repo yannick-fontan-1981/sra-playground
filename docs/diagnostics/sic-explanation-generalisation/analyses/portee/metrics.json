@@ -1,0 +1,1181 @@
+{
+  "schema": "sra.scope-composition-analysis.v1",
+  "currentSource": "6f7c4cda8648ab2e91ac9b6a4273764de80da0fc",
+  "fixtureSource": "71ad8b32e1f0f18529e4221438ab02c45392f625",
+  "fixtureRun": 48314867800,
+  "fixtureSha256": "2f2be824e0646b96a3010b4b259a39c67b7e2e9ec000126393df33f5aa5a8929",
+  "scope": "historical C public pre-decision snapshots; isolated C producers; no native campaign or new victory",
+  "replay": {
+    "decisions": 141,
+    "exactCommands": 141,
+    "exactNativeChoices": 141,
+    "exactObservationRefs": 141
+  },
+  "counters": {
+    "DICO": {
+      "total": 71,
+      "criteria": {
+        "dense_probe": 2,
+        "known_split": 16,
+        "first_candidate": 28,
+        "single_candidate": 1,
+        "known_navigation": 9,
+        "unknown_access": 15
+      }
+    },
+    "DICO:L1": {
+      "total": 5,
+      "criteria": {
+        "dense_probe": 2,
+        "known_split": 1,
+        "first_candidate": 1,
+        "single_candidate": 1
+      }
+    },
+    "DICO:sic_subset_experiment": {
+      "total": 71,
+      "criteria": {
+        "dense_probe": 2,
+        "known_split": 16,
+        "first_candidate": 28,
+        "single_candidate": 1,
+        "known_navigation": 9,
+        "unknown_access": 15
+      }
+    },
+    "DICO:L2": {
+      "total": 6,
+      "criteria": {
+        "known_split": 3,
+        "known_navigation": 2,
+        "first_candidate": 1
+      }
+    },
+    "DICO:L3": {
+      "total": 8,
+      "criteria": {
+        "known_split": 4,
+        "known_navigation": 3,
+        "first_candidate": 1
+      }
+    },
+    "DICO:L4": {
+      "total": 8,
+      "criteria": {
+        "known_split": 2,
+        "known_navigation": 1,
+        "first_candidate": 5
+      }
+    },
+    "DICO:L5": {
+      "total": 7,
+      "criteria": {
+        "known_split": 3,
+        "known_navigation": 2,
+        "first_candidate": 2
+      }
+    },
+    "DICO:L6": {
+      "total": 37,
+      "criteria": {
+        "known_split": 3,
+        "unknown_access": 15,
+        "known_navigation": 1,
+        "first_candidate": 18
+      }
+    },
+    "LP85": {
+      "total": 70,
+      "criteria": {
+        "dense_probe": 46,
+        "first_candidate": 24
+      }
+    },
+    "LP85:L8": {
+      "total": 70,
+      "criteria": {
+        "dense_probe": 46,
+        "first_candidate": 24
+      }
+    },
+    "LP85:sic_subset_experiment": {
+      "total": 35,
+      "criteria": {
+        "dense_probe": 23,
+        "first_candidate": 12
+      }
+    },
+    "LP85:sic_learn_scope_effects": {
+      "total": 35,
+      "criteria": {
+        "dense_probe": 23,
+        "first_candidate": 12
+      }
+    }
+  },
+  "lp85": {
+    "observations": 70,
+    "uniquePublicFrames": 1,
+    "firstSequence": 108,
+    "lastSequence": 177,
+    "candidateCounts": [
+      12
+    ],
+    "knownEffectsAtEverySnapshot": 0,
+    "duplicatePairs": [
+      {
+        "first": 108,
+        "second": 143,
+        "compared": {
+          "command": true,
+          "frame": true,
+          "stateAndLevel": true,
+          "universe": true,
+          "focus": true,
+          "candidates": true,
+          "group": true,
+          "shape": true,
+          "criterion": true,
+          "knownTests": true,
+          "knownNavigation": true,
+          "relativeTried": true
+        },
+        "firstRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:108:frame:d99131cd6f7e95e0",
+        "secondRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:143:frame:d99131cd6f7e95e0",
+        "firstLastAttempt": null,
+        "secondLastAttempt": null
+      },
+      {
+        "first": 109,
+        "second": 144,
+        "compared": {
+          "command": true,
+          "frame": true,
+          "stateAndLevel": true,
+          "universe": true,
+          "focus": true,
+          "candidates": true,
+          "group": true,
+          "shape": true,
+          "criterion": true,
+          "knownTests": true,
+          "knownNavigation": true,
+          "relativeTried": true
+        },
+        "firstRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:109:frame:d99131cd6f7e95e0",
+        "secondRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:144:frame:d99131cd6f7e95e0",
+        "firstLastAttempt": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:109:frame:d99131cd6f7e95e0",
+        "secondLastAttempt": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:144:frame:d99131cd6f7e95e0"
+      },
+      {
+        "first": 110,
+        "second": 145,
+        "compared": {
+          "command": true,
+          "frame": true,
+          "stateAndLevel": true,
+          "universe": true,
+          "focus": true,
+          "candidates": true,
+          "group": true,
+          "shape": true,
+          "criterion": true,
+          "knownTests": true,
+          "knownNavigation": true,
+          "relativeTried": true
+        },
+        "firstRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:110:frame:d99131cd6f7e95e0",
+        "secondRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:145:frame:d99131cd6f7e95e0",
+        "firstLastAttempt": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:110:frame:d99131cd6f7e95e0",
+        "secondLastAttempt": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:145:frame:d99131cd6f7e95e0"
+      },
+      {
+        "first": 111,
+        "second": 146,
+        "compared": {
+          "command": true,
+          "frame": true,
+          "stateAndLevel": true,
+          "universe": true,
+          "focus": true,
+          "candidates": true,
+          "group": true,
+          "shape": true,
+          "criterion": true,
+          "knownTests": true,
+          "knownNavigation": true,
+          "relativeTried": true
+        },
+        "firstRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:111:frame:d99131cd6f7e95e0",
+        "secondRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:146:frame:d99131cd6f7e95e0",
+        "firstLastAttempt": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:111:frame:d99131cd6f7e95e0",
+        "secondLastAttempt": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:146:frame:d99131cd6f7e95e0"
+      },
+      {
+        "first": 112,
+        "second": 147,
+        "compared": {
+          "command": true,
+          "frame": true,
+          "stateAndLevel": true,
+          "universe": true,
+          "focus": true,
+          "candidates": true,
+          "group": true,
+          "shape": true,
+          "criterion": true,
+          "knownTests": true,
+          "knownNavigation": true,
+          "relativeTried": true
+        },
+        "firstRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:112:frame:d99131cd6f7e95e0",
+        "secondRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:147:frame:d99131cd6f7e95e0",
+        "firstLastAttempt": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:112:frame:d99131cd6f7e95e0",
+        "secondLastAttempt": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:147:frame:d99131cd6f7e95e0"
+      },
+      {
+        "first": 113,
+        "second": 148,
+        "compared": {
+          "command": true,
+          "frame": true,
+          "stateAndLevel": true,
+          "universe": true,
+          "focus": true,
+          "candidates": true,
+          "group": true,
+          "shape": true,
+          "criterion": true,
+          "knownTests": true,
+          "knownNavigation": true,
+          "relativeTried": true
+        },
+        "firstRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:113:frame:d99131cd6f7e95e0",
+        "secondRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:148:frame:d99131cd6f7e95e0",
+        "firstLastAttempt": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:113:frame:d99131cd6f7e95e0",
+        "secondLastAttempt": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:148:frame:d99131cd6f7e95e0"
+      },
+      {
+        "first": 114,
+        "second": 149,
+        "compared": {
+          "command": true,
+          "frame": true,
+          "stateAndLevel": true,
+          "universe": true,
+          "focus": true,
+          "candidates": true,
+          "group": true,
+          "shape": true,
+          "criterion": true,
+          "knownTests": true,
+          "knownNavigation": true,
+          "relativeTried": true
+        },
+        "firstRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:114:frame:d99131cd6f7e95e0",
+        "secondRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:149:frame:d99131cd6f7e95e0",
+        "firstLastAttempt": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:114:frame:d99131cd6f7e95e0",
+        "secondLastAttempt": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:149:frame:d99131cd6f7e95e0"
+      },
+      {
+        "first": 115,
+        "second": 150,
+        "compared": {
+          "command": true,
+          "frame": true,
+          "stateAndLevel": true,
+          "universe": true,
+          "focus": true,
+          "candidates": true,
+          "group": true,
+          "shape": true,
+          "criterion": true,
+          "knownTests": true,
+          "knownNavigation": true,
+          "relativeTried": true
+        },
+        "firstRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:115:frame:d99131cd6f7e95e0",
+        "secondRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:150:frame:d99131cd6f7e95e0",
+        "firstLastAttempt": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:115:frame:d99131cd6f7e95e0",
+        "secondLastAttempt": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:150:frame:d99131cd6f7e95e0"
+      },
+      {
+        "first": 116,
+        "second": 151,
+        "compared": {
+          "command": true,
+          "frame": true,
+          "stateAndLevel": true,
+          "universe": true,
+          "focus": true,
+          "candidates": true,
+          "group": true,
+          "shape": true,
+          "criterion": true,
+          "knownTests": true,
+          "knownNavigation": true,
+          "relativeTried": true
+        },
+        "firstRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:116:frame:d99131cd6f7e95e0",
+        "secondRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:151:frame:d99131cd6f7e95e0",
+        "firstLastAttempt": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:116:frame:d99131cd6f7e95e0",
+        "secondLastAttempt": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:151:frame:d99131cd6f7e95e0"
+      },
+      {
+        "first": 117,
+        "second": 152,
+        "compared": {
+          "command": true,
+          "frame": true,
+          "stateAndLevel": true,
+          "universe": true,
+          "focus": true,
+          "candidates": true,
+          "group": true,
+          "shape": true,
+          "criterion": true,
+          "knownTests": true,
+          "knownNavigation": true,
+          "relativeTried": true
+        },
+        "firstRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:117:frame:d99131cd6f7e95e0",
+        "secondRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:152:frame:d99131cd6f7e95e0",
+        "firstLastAttempt": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:117:frame:d99131cd6f7e95e0",
+        "secondLastAttempt": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:152:frame:d99131cd6f7e95e0"
+      },
+      {
+        "first": 118,
+        "second": 153,
+        "compared": {
+          "command": true,
+          "frame": true,
+          "stateAndLevel": true,
+          "universe": true,
+          "focus": true,
+          "candidates": true,
+          "group": true,
+          "shape": true,
+          "criterion": true,
+          "knownTests": true,
+          "knownNavigation": true,
+          "relativeTried": true
+        },
+        "firstRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:118:frame:d99131cd6f7e95e0",
+        "secondRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:153:frame:d99131cd6f7e95e0",
+        "firstLastAttempt": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:118:frame:d99131cd6f7e95e0",
+        "secondLastAttempt": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:153:frame:d99131cd6f7e95e0"
+      },
+      {
+        "first": 119,
+        "second": 154,
+        "compared": {
+          "command": true,
+          "frame": true,
+          "stateAndLevel": true,
+          "universe": true,
+          "focus": true,
+          "candidates": true,
+          "group": true,
+          "shape": true,
+          "criterion": true,
+          "knownTests": true,
+          "knownNavigation": true,
+          "relativeTried": true
+        },
+        "firstRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:119:frame:d99131cd6f7e95e0",
+        "secondRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:154:frame:d99131cd6f7e95e0",
+        "firstLastAttempt": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:119:frame:d99131cd6f7e95e0",
+        "secondLastAttempt": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:154:frame:d99131cd6f7e95e0"
+      },
+      {
+        "first": 120,
+        "second": 155,
+        "compared": {
+          "command": true,
+          "frame": true,
+          "stateAndLevel": true,
+          "universe": true,
+          "focus": true,
+          "candidates": true,
+          "group": true,
+          "shape": true,
+          "criterion": true,
+          "knownTests": true,
+          "knownNavigation": true,
+          "relativeTried": true
+        },
+        "firstRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:120:frame:d99131cd6f7e95e0",
+        "secondRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:155:frame:d99131cd6f7e95e0",
+        "firstLastAttempt": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:120:frame:d99131cd6f7e95e0",
+        "secondLastAttempt": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:155:frame:d99131cd6f7e95e0"
+      },
+      {
+        "first": 121,
+        "second": 156,
+        "compared": {
+          "command": true,
+          "frame": true,
+          "stateAndLevel": true,
+          "universe": true,
+          "focus": true,
+          "candidates": true,
+          "group": true,
+          "shape": true,
+          "criterion": true,
+          "knownTests": true,
+          "knownNavigation": true,
+          "relativeTried": true
+        },
+        "firstRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:121:frame:d99131cd6f7e95e0",
+        "secondRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:156:frame:d99131cd6f7e95e0",
+        "firstLastAttempt": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:121:frame:d99131cd6f7e95e0",
+        "secondLastAttempt": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:156:frame:d99131cd6f7e95e0"
+      },
+      {
+        "first": 122,
+        "second": 157,
+        "compared": {
+          "command": true,
+          "frame": true,
+          "stateAndLevel": true,
+          "universe": true,
+          "focus": true,
+          "candidates": true,
+          "group": true,
+          "shape": true,
+          "criterion": true,
+          "knownTests": true,
+          "knownNavigation": true,
+          "relativeTried": true
+        },
+        "firstRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:122:frame:d99131cd6f7e95e0",
+        "secondRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:157:frame:d99131cd6f7e95e0",
+        "firstLastAttempt": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:122:frame:d99131cd6f7e95e0",
+        "secondLastAttempt": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:157:frame:d99131cd6f7e95e0"
+      },
+      {
+        "first": 123,
+        "second": 158,
+        "compared": {
+          "command": true,
+          "frame": true,
+          "stateAndLevel": true,
+          "universe": true,
+          "focus": true,
+          "candidates": true,
+          "group": true,
+          "shape": true,
+          "criterion": true,
+          "knownTests": true,
+          "knownNavigation": true,
+          "relativeTried": true
+        },
+        "firstRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:123:frame:d99131cd6f7e95e0",
+        "secondRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:158:frame:d99131cd6f7e95e0",
+        "firstLastAttempt": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:123:frame:d99131cd6f7e95e0",
+        "secondLastAttempt": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:158:frame:d99131cd6f7e95e0"
+      },
+      {
+        "first": 124,
+        "second": 159,
+        "compared": {
+          "command": true,
+          "frame": true,
+          "stateAndLevel": true,
+          "universe": true,
+          "focus": true,
+          "candidates": true,
+          "group": true,
+          "shape": true,
+          "criterion": true,
+          "knownTests": true,
+          "knownNavigation": true,
+          "relativeTried": true
+        },
+        "firstRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:124:frame:d99131cd6f7e95e0",
+        "secondRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:159:frame:d99131cd6f7e95e0",
+        "firstLastAttempt": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:124:frame:d99131cd6f7e95e0",
+        "secondLastAttempt": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:159:frame:d99131cd6f7e95e0"
+      },
+      {
+        "first": 125,
+        "second": 160,
+        "compared": {
+          "command": true,
+          "frame": true,
+          "stateAndLevel": true,
+          "universe": true,
+          "focus": true,
+          "candidates": true,
+          "group": true,
+          "shape": true,
+          "criterion": true,
+          "knownTests": true,
+          "knownNavigation": true,
+          "relativeTried": true
+        },
+        "firstRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:125:frame:d99131cd6f7e95e0",
+        "secondRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:160:frame:d99131cd6f7e95e0",
+        "firstLastAttempt": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:125:frame:d99131cd6f7e95e0",
+        "secondLastAttempt": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:160:frame:d99131cd6f7e95e0"
+      },
+      {
+        "first": 126,
+        "second": 161,
+        "compared": {
+          "command": true,
+          "frame": true,
+          "stateAndLevel": true,
+          "universe": true,
+          "focus": true,
+          "candidates": true,
+          "group": true,
+          "shape": true,
+          "criterion": true,
+          "knownTests": true,
+          "knownNavigation": true,
+          "relativeTried": true
+        },
+        "firstRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:126:frame:d99131cd6f7e95e0",
+        "secondRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:161:frame:d99131cd6f7e95e0",
+        "firstLastAttempt": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:126:frame:d99131cd6f7e95e0",
+        "secondLastAttempt": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:161:frame:d99131cd6f7e95e0"
+      },
+      {
+        "first": 127,
+        "second": 162,
+        "compared": {
+          "command": true,
+          "frame": true,
+          "stateAndLevel": true,
+          "universe": true,
+          "focus": true,
+          "candidates": true,
+          "group": true,
+          "shape": true,
+          "criterion": true,
+          "knownTests": true,
+          "knownNavigation": true,
+          "relativeTried": true
+        },
+        "firstRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:127:frame:d99131cd6f7e95e0",
+        "secondRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:162:frame:d99131cd6f7e95e0",
+        "firstLastAttempt": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:127:frame:d99131cd6f7e95e0",
+        "secondLastAttempt": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:162:frame:d99131cd6f7e95e0"
+      },
+      {
+        "first": 128,
+        "second": 163,
+        "compared": {
+          "command": true,
+          "frame": true,
+          "stateAndLevel": true,
+          "universe": true,
+          "focus": true,
+          "candidates": true,
+          "group": true,
+          "shape": true,
+          "criterion": true,
+          "knownTests": true,
+          "knownNavigation": true,
+          "relativeTried": true
+        },
+        "firstRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:128:frame:d99131cd6f7e95e0",
+        "secondRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:163:frame:d99131cd6f7e95e0",
+        "firstLastAttempt": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:128:frame:d99131cd6f7e95e0",
+        "secondLastAttempt": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:163:frame:d99131cd6f7e95e0"
+      },
+      {
+        "first": 129,
+        "second": 164,
+        "compared": {
+          "command": true,
+          "frame": true,
+          "stateAndLevel": true,
+          "universe": true,
+          "focus": true,
+          "candidates": true,
+          "group": true,
+          "shape": true,
+          "criterion": true,
+          "knownTests": true,
+          "knownNavigation": true,
+          "relativeTried": true
+        },
+        "firstRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:129:frame:d99131cd6f7e95e0",
+        "secondRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:164:frame:d99131cd6f7e95e0",
+        "firstLastAttempt": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:129:frame:d99131cd6f7e95e0",
+        "secondLastAttempt": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:164:frame:d99131cd6f7e95e0"
+      },
+      {
+        "first": 130,
+        "second": 165,
+        "compared": {
+          "command": true,
+          "frame": true,
+          "stateAndLevel": true,
+          "universe": true,
+          "focus": true,
+          "candidates": true,
+          "group": true,
+          "shape": true,
+          "criterion": true,
+          "knownTests": true,
+          "knownNavigation": true,
+          "relativeTried": true
+        },
+        "firstRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:130:frame:d99131cd6f7e95e0",
+        "secondRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:165:frame:d99131cd6f7e95e0",
+        "firstLastAttempt": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:130:frame:d99131cd6f7e95e0",
+        "secondLastAttempt": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:165:frame:d99131cd6f7e95e0"
+      },
+      {
+        "first": 131,
+        "second": 166,
+        "compared": {
+          "command": true,
+          "frame": true,
+          "stateAndLevel": true,
+          "universe": true,
+          "focus": true,
+          "candidates": true,
+          "group": true,
+          "shape": true,
+          "criterion": true,
+          "knownTests": true,
+          "knownNavigation": true,
+          "relativeTried": true
+        },
+        "firstRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:131:frame:d99131cd6f7e95e0",
+        "secondRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:166:frame:d99131cd6f7e95e0",
+        "firstLastAttempt": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:131:frame:d99131cd6f7e95e0",
+        "secondLastAttempt": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:166:frame:d99131cd6f7e95e0"
+      },
+      {
+        "first": 132,
+        "second": 167,
+        "compared": {
+          "command": true,
+          "frame": true,
+          "stateAndLevel": true,
+          "universe": true,
+          "focus": true,
+          "candidates": true,
+          "group": true,
+          "shape": true,
+          "criterion": true,
+          "knownTests": true,
+          "knownNavigation": true,
+          "relativeTried": true
+        },
+        "firstRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:132:frame:d99131cd6f7e95e0",
+        "secondRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:167:frame:d99131cd6f7e95e0",
+        "firstLastAttempt": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:132:frame:d99131cd6f7e95e0",
+        "secondLastAttempt": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:167:frame:d99131cd6f7e95e0"
+      },
+      {
+        "first": 133,
+        "second": 168,
+        "compared": {
+          "command": true,
+          "frame": true,
+          "stateAndLevel": true,
+          "universe": true,
+          "focus": true,
+          "candidates": true,
+          "group": true,
+          "shape": true,
+          "criterion": true,
+          "knownTests": true,
+          "knownNavigation": true,
+          "relativeTried": true
+        },
+        "firstRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:133:frame:d99131cd6f7e95e0",
+        "secondRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:168:frame:d99131cd6f7e95e0",
+        "firstLastAttempt": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:133:frame:d99131cd6f7e95e0",
+        "secondLastAttempt": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:168:frame:d99131cd6f7e95e0"
+      },
+      {
+        "first": 134,
+        "second": 169,
+        "compared": {
+          "command": true,
+          "frame": true,
+          "stateAndLevel": true,
+          "universe": true,
+          "focus": true,
+          "candidates": true,
+          "group": true,
+          "shape": true,
+          "criterion": true,
+          "knownTests": true,
+          "knownNavigation": true,
+          "relativeTried": true
+        },
+        "firstRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:134:frame:d99131cd6f7e95e0",
+        "secondRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:169:frame:d99131cd6f7e95e0",
+        "firstLastAttempt": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:134:frame:d99131cd6f7e95e0",
+        "secondLastAttempt": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:169:frame:d99131cd6f7e95e0"
+      },
+      {
+        "first": 135,
+        "second": 170,
+        "compared": {
+          "command": true,
+          "frame": true,
+          "stateAndLevel": true,
+          "universe": true,
+          "focus": true,
+          "candidates": true,
+          "group": true,
+          "shape": true,
+          "criterion": true,
+          "knownTests": true,
+          "knownNavigation": true,
+          "relativeTried": true
+        },
+        "firstRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:135:frame:d99131cd6f7e95e0",
+        "secondRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:170:frame:d99131cd6f7e95e0",
+        "firstLastAttempt": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:135:frame:d99131cd6f7e95e0",
+        "secondLastAttempt": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:170:frame:d99131cd6f7e95e0"
+      },
+      {
+        "first": 136,
+        "second": 171,
+        "compared": {
+          "command": true,
+          "frame": true,
+          "stateAndLevel": true,
+          "universe": true,
+          "focus": true,
+          "candidates": true,
+          "group": true,
+          "shape": true,
+          "criterion": true,
+          "knownTests": true,
+          "knownNavigation": true,
+          "relativeTried": true
+        },
+        "firstRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:136:frame:d99131cd6f7e95e0",
+        "secondRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:171:frame:d99131cd6f7e95e0",
+        "firstLastAttempt": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:136:frame:d99131cd6f7e95e0",
+        "secondLastAttempt": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:171:frame:d99131cd6f7e95e0"
+      },
+      {
+        "first": 137,
+        "second": 172,
+        "compared": {
+          "command": true,
+          "frame": true,
+          "stateAndLevel": true,
+          "universe": true,
+          "focus": true,
+          "candidates": true,
+          "group": true,
+          "shape": true,
+          "criterion": true,
+          "knownTests": true,
+          "knownNavigation": true,
+          "relativeTried": true
+        },
+        "firstRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:137:frame:d99131cd6f7e95e0",
+        "secondRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:172:frame:d99131cd6f7e95e0",
+        "firstLastAttempt": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:137:frame:d99131cd6f7e95e0",
+        "secondLastAttempt": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:172:frame:d99131cd6f7e95e0"
+      },
+      {
+        "first": 138,
+        "second": 173,
+        "compared": {
+          "command": true,
+          "frame": true,
+          "stateAndLevel": true,
+          "universe": true,
+          "focus": true,
+          "candidates": true,
+          "group": true,
+          "shape": true,
+          "criterion": true,
+          "knownTests": true,
+          "knownNavigation": true,
+          "relativeTried": true
+        },
+        "firstRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:138:frame:d99131cd6f7e95e0",
+        "secondRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:173:frame:d99131cd6f7e95e0",
+        "firstLastAttempt": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:138:frame:d99131cd6f7e95e0",
+        "secondLastAttempt": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:173:frame:d99131cd6f7e95e0"
+      },
+      {
+        "first": 139,
+        "second": 174,
+        "compared": {
+          "command": true,
+          "frame": true,
+          "stateAndLevel": true,
+          "universe": true,
+          "focus": true,
+          "candidates": true,
+          "group": true,
+          "shape": true,
+          "criterion": true,
+          "knownTests": true,
+          "knownNavigation": true,
+          "relativeTried": true
+        },
+        "firstRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:139:frame:d99131cd6f7e95e0",
+        "secondRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:174:frame:d99131cd6f7e95e0",
+        "firstLastAttempt": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:139:frame:d99131cd6f7e95e0",
+        "secondLastAttempt": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:174:frame:d99131cd6f7e95e0"
+      },
+      {
+        "first": 140,
+        "second": 175,
+        "compared": {
+          "command": true,
+          "frame": true,
+          "stateAndLevel": true,
+          "universe": true,
+          "focus": true,
+          "candidates": true,
+          "group": true,
+          "shape": true,
+          "criterion": true,
+          "knownTests": true,
+          "knownNavigation": true,
+          "relativeTried": true
+        },
+        "firstRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:140:frame:d99131cd6f7e95e0",
+        "secondRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:175:frame:d99131cd6f7e95e0",
+        "firstLastAttempt": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:140:frame:d99131cd6f7e95e0",
+        "secondLastAttempt": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:175:frame:d99131cd6f7e95e0"
+      },
+      {
+        "first": 141,
+        "second": 176,
+        "compared": {
+          "command": true,
+          "frame": true,
+          "stateAndLevel": true,
+          "universe": true,
+          "focus": true,
+          "candidates": true,
+          "group": true,
+          "shape": true,
+          "criterion": true,
+          "knownTests": true,
+          "knownNavigation": true,
+          "relativeTried": true
+        },
+        "firstRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:141:frame:d99131cd6f7e95e0",
+        "secondRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:176:frame:d99131cd6f7e95e0",
+        "firstLastAttempt": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:141:frame:d99131cd6f7e95e0",
+        "secondLastAttempt": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:176:frame:d99131cd6f7e95e0"
+      },
+      {
+        "first": 142,
+        "second": 177,
+        "compared": {
+          "command": true,
+          "frame": true,
+          "stateAndLevel": true,
+          "universe": true,
+          "focus": true,
+          "candidates": true,
+          "group": true,
+          "shape": true,
+          "criterion": true,
+          "knownTests": true,
+          "knownNavigation": true,
+          "relativeTried": true
+        },
+        "firstRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:142:frame:d99131cd6f7e95e0",
+        "secondRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:177:frame:d99131cd6f7e95e0",
+        "firstLastAttempt": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:142:frame:d99131cd6f7e95e0",
+        "secondLastAttempt": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:177:frame:d99131cd6f7e95e0"
+      }
+    ]
+  },
+  "syntheticContradiction": {
+    "label": "synthetic_public_return_not_a_game_result",
+    "sourceCase": "DICO:L6:36",
+    "assumption": "one_member_causes_global_response",
+    "beforeCandidates": 180,
+    "returnedLabel": "LOCAL",
+    "returnedTestedCount": 180,
+    "subset": {
+      "candidates": 180,
+      "event": {
+        "kind": "sic_observed_scope_feedback",
+        "result": "LOCAL",
+        "tested": 180,
+        "candidates": 180,
+        "modelRefuted": true,
+        "observation": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:37:frame:67034c17cdaff9c8"
+      },
+      "hypothesisRefuted": null,
+      "nextProposalExists": true,
+      "nextCommand": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 46,
+          "y": 3
+        }
+      }
+    },
+    "learnScope": {
+      "candidates": 0,
+      "event": {
+        "kind": "sic_observed_scope_feedback",
+        "result": "LOCAL",
+        "tested": 180,
+        "candidates": 0,
+        "modelRefuted": true,
+        "observation": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:37:frame:67034c17cdaff9c8"
+      },
+      "hypothesisRefuted": true,
+      "nextProposalExists": false
+    }
+  },
+  "limitations": [
+    "No transient return frames in this fixture",
+    "No full game or arbiter replay",
+    "The last action outcome is not provided by a following snapshot",
+    "Native G behavior not inferred from C"
+  ],
+  "sourceComparison": [
+    {
+      "name": "subset-experiment.ts",
+      "reference": "71ad8b32e1f0f18529e4221438ab02c45392f625",
+      "current": "6f7c4cda8648ab2e91ac9b6a4273764de80da0fc",
+      "recordBodyIdentical": true,
+      "inspectedChanges": "Choice certificate construction, captured ranked offers, typed metadata. Selection thresholds, ordering, guards and memory updates unchanged in the inspected diff."
+    },
+    {
+      "name": "learn-scope-effects.ts",
+      "reference": "71ad8b32e1f0f18529e4221438ab02c45392f625",
+      "current": "6f7c4cda8648ab2e91ac9b6a4273764de80da0fc",
+      "recordBodyIdentical": true,
+      "inspectedChanges": "Choice certificate construction, captured ranked offers, typed metadata. Selection thresholds, ordering, guards and memory updates unchanged in the inspected diff."
+    }
+  ],
+  "nativeF": {
+    "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+    "sourceDirty": false,
+    "sourceTreeFingerprint": "27c8a9cb42c9cf3ce60cabf6d2b2a971bfa94d062b6e56ac9c84398cbdfb3f16",
+    "receiptBlob": "60f430079ce212d075ff7b0baf479022831f92ef",
+    "actions": 189,
+    "completedLevels": 8,
+    "level8": {
+      "actions": 82,
+      "budget": {
+        "actions": 99,
+        "activeTimeMs": 48000,
+        "source": "docs/architecture/sic-v8-validation.md :: LP85 niveau 8",
+        "timeBasis": "measured"
+      },
+      "scopeActions": 70,
+      "scopeZeroChangedPixels": true,
+      "winningSuffixActions": 12,
+      "winningSuffixFamily": "sic_verify_slot_permutation",
+      "suffix": [
+        {
+          "sequence": 178,
+          "action": {
+            "id": 6,
+            "data": {
+              "x": 31,
+              "y": 57
+            }
+          },
+          "changedPixels": 141,
+          "levelsCompletedAfter": 7,
+          "primitive": "P05",
+          "family": "sic_verify_slot_permutation",
+          "purpose": "Test how a visible control rearranges the slots",
+          "decisionIndex": 1
+        },
+        {
+          "sequence": 179,
+          "action": {
+            "id": 6,
+            "data": {
+              "x": 36,
+              "y": 57
+            }
+          },
+          "changedPixels": 141,
+          "levelsCompletedAfter": 7,
+          "primitive": "P05",
+          "family": "sic_verify_slot_permutation",
+          "purpose": "Test how a visible control rearranges the slots",
+          "decisionIndex": 2
+        },
+        {
+          "sequence": 180,
+          "action": {
+            "id": 6,
+            "data": {
+              "x": 49,
+              "y": 24
+            }
+          },
+          "changedPixels": 8,
+          "levelsCompletedAfter": 7,
+          "primitive": "P05",
+          "family": "sic_verify_slot_permutation",
+          "purpose": "Test how a visible control rearranges the slots",
+          "decisionIndex": 3
+        },
+        {
+          "sequence": 181,
+          "action": {
+            "id": 6,
+            "data": {
+              "x": 31,
+              "y": 57
+            }
+          },
+          "changedPixels": 137,
+          "levelsCompletedAfter": 7,
+          "primitive": "P07",
+          "family": "sic_verify_slot_permutation",
+          "purpose": "The measured rearrangements give a route in 17 moves.",
+          "decisionIndex": 4
+        },
+        {
+          "sequence": 182,
+          "action": {
+            "id": 6,
+            "data": {
+              "x": 49,
+              "y": 24
+            }
+          },
+          "changedPixels": 9,
+          "levelsCompletedAfter": 7,
+          "primitive": "P07",
+          "family": "sic_verify_slot_permutation",
+          "purpose": "The measured rearrangements give a route in 17 moves.",
+          "decisionIndex": 4
+        },
+        {
+          "sequence": 183,
+          "action": {
+            "id": 6,
+            "data": {
+              "x": 49,
+              "y": 29
+            }
+          },
+          "changedPixels": 25,
+          "levelsCompletedAfter": 7,
+          "primitive": "P05",
+          "family": "sic_verify_slot_permutation",
+          "purpose": "Test how a visible control rearranges the slots",
+          "decisionIndex": 4
+        },
+        {
+          "sequence": 184,
+          "action": {
+            "id": 6,
+            "data": {
+              "x": 49,
+              "y": 34
+            }
+          },
+          "changedPixels": 29,
+          "levelsCompletedAfter": 7,
+          "primitive": "P05",
+          "family": "sic_verify_slot_permutation",
+          "purpose": "Test how a visible control rearranges the slots",
+          "decisionIndex": 5
+        },
+        {
+          "sequence": 185,
+          "action": {
+            "id": 6,
+            "data": {
+              "x": 49,
+              "y": 34
+            }
+          },
+          "changedPixels": 28,
+          "levelsCompletedAfter": 7,
+          "primitive": "P07",
+          "family": "sic_verify_slot_permutation",
+          "purpose": "The measured rearrangements give a route in 5 moves.",
+          "decisionIndex": 6
+        },
+        {
+          "sequence": 186,
+          "action": {
+            "id": 6,
+            "data": {
+              "x": 49,
+              "y": 34
+            }
+          },
+          "changedPixels": 29,
+          "levelsCompletedAfter": 7,
+          "primitive": "P07",
+          "family": "sic_verify_slot_permutation",
+          "purpose": "The measured rearrangements give a route in 5 moves.",
+          "decisionIndex": 6
+        },
+        {
+          "sequence": 187,
+          "action": {
+            "id": 6,
+            "data": {
+              "x": 49,
+              "y": 29
+            }
+          },
+          "changedPixels": 25,
+          "levelsCompletedAfter": 7,
+          "primitive": "P07",
+          "family": "sic_verify_slot_permutation",
+          "purpose": "The measured rearrangements give a route in 5 moves.",
+          "decisionIndex": 6
+        },
+        {
+          "sequence": 188,
+          "action": {
+            "id": 6,
+            "data": {
+              "x": 31,
+              "y": 57
+            }
+          },
+          "changedPixels": 141,
+          "levelsCompletedAfter": 7,
+          "primitive": "P07",
+          "family": "sic_verify_slot_permutation",
+          "purpose": "The measured rearrangements give a route in 5 moves.",
+          "decisionIndex": 6
+        },
+        {
+          "sequence": 189,
+          "action": {
+            "id": 6,
+            "data": {
+              "x": 31,
+              "y": 57
+            }
+          },
+          "changedPixels": 140,
+          "levelsCompletedAfter": 8,
+          "primitive": "P07",
+          "family": "sic_verify_slot_permutation",
+          "purpose": "The measured rearrangements give a route in 5 moves.",
+          "decisionIndex": 6
+        }
+      ]
+    },
+    "audit": {
+      "unreviewed": 189,
+      "qualified": 0
+    },
+    "scope": "Independent archived F receipt; not a replay performed by this analysis and not G."
+  }
+}
