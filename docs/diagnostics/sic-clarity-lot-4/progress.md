@@ -382,3 +382,12 @@ La source de départ est `1d433334430e6531bba4949b8f08673cb2d48821`, revue sur 7
 Le module et ses tests seuls changent ; le demandeur, la recherche, les commandes et la grammaire restent identiques. Les 19 tests privés prévus incluent la fidélité des tuples, la présence de la preuve, les cas incomplets et la conservation JSON native. Les archives 1d433334 sont corrigées uniquement pour classer ces faits comme disponibles ou absents ; leurs verdicts restent liés à cette ancienne source.
 
 **Prochaine action exacte :** attendre les contrôles TypeScript/tests et le rejeu WA30 depuis L1 déclenchés par ce commit ; relever son SHA et son run. Relire le delta natif des mêmes 70 actions, vérifier l'identité des champs conservés, puis fixer la remise. Aucun autre jeu n'est relancé.
+
+
+## Dernier WA30 d34b1d49 : validation native réussie
+
+Code `d34b1d497de7a9d7ef388d6a1b864c5b6aaaa1da`, run `48493388728`, job `148969570298` : TypeScript/tests/rejeu réussis, 613 actions / neuf niveaux depuis L1 / zéro récupération. Les quatre comparaisons à F sont vraies. Le journal fournit 613 lignes natives, aucune preuve future/étrangère/non traçable. L'artefact `16376052368` et son digest GitHub sont enregistrés ; aucun hash indépendant du ZIP n'est revendiqué.
+
+A596 dit exactement « The other carrier at row 6, column 5 is in front of the controlled carrier at row 7, column 5. » A558 cite le retour A557 : bord gris attendu puis bord noir mesuré en ligne 4, colonne 12. A559 cite le retour A558 : aucune pièce attendue puis pièce à bord noir en ligne 4, colonne 13. A570 ne reçoit aucune cellule inventée.
+
+**Prochaine action exacte :** sauvegarder la revue finale des mêmes 70 actions, puis l'index, la remise et le point de reprise court. Le code est figé ; les changements suivants de cette remise sont documentaires.
