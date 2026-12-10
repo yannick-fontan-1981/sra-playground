@@ -1,50 +1,31 @@
 {
-  "series": "series-27b-pairings-extensions-cues",
+  "series": "series-25d-prefix-and-new-board",
   "games": [
-    "CN04",
-    "S5I5",
-    "SC25"
+    "GABA",
+    "TICT"
   ],
   "replay": true,
   "tests": [
-    "tests/sic-port-pairing-return.test.ts",
-    "tests/sic-port-pairing-clarity.test.ts",
-    "tests/sic-extension-return.test.ts",
-    "tests/sic-gauge-turn-clarity.test.ts",
-    "tests/sic-linked-cue-return.test.ts"
+    "tests/sic-pivot-cargo-return.test.ts",
+    "tests/sic-pivot-cargo-single-clarity.test.ts",
+    "tests/sic-observed-line-placement.test.ts",
+    "tests/sic-passage-and-grid-return.test.ts"
   ],
   "focus": {
-    "CN04": [
-      92,
-      93,
-      153,
-      168,
-      169,
-      170
+    "GABA": [
+      1,
+      2,
+      356,
+      357,
+      358
     ],
-    "S5I5": [
-      17,
-      173,
-      194,
-      195,
-      196,
-      214,
-      218,
-      219
-    ],
-    "SC25": [
-      71,
-      72,
-      73,
-      74,
-      75,
-      76,
-      77,
-      96,
-      122,
-      139,
-      152,
-      153
+    "TICT": [
+      19,
+      34,
+      40,
+      48,
+      49,
+      58
     ]
   }
 }
