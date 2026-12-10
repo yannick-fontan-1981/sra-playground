@@ -88,3 +88,11 @@ Lancer SIC depuis L1 pour conserver les apprentissages ; ouvrir ensuite la ligne
 - **CLRS** L5 A60 (14), L6 A84 (24).
 
 Les images des reçus ont été inspectées. Cela ne vaut pas inspection du viewer publié ; le site n’a pas été publié pendant ce lot.
+
+## Gel correctif série 02b
+
+Point documentaire publié `330611deb84301d30d5edafd01c2a712d417a3cd`. Les rapports natifs 86c99 sont maintenant terminés : PRTL 40 actions relues, 2,8/5 sur ce périmètre ; CLRS 84 actions, 3,4/5 ; CAVA cinq transferts, 3,6/5. Les notes historiques restent intactes.
+
+La requête 02b rejoue CAVA/CLRS avec PRTL témoin depuis L1. Corrections : CAVA ne mentionne un support fragile que s’il est utilisé par le trajet et distingue départ immédiat et départ ultérieur ; CLRS ne dit plus qu’une pièce est déjà sélectionnée avant le clic et réserve le contrôle d’accord complet au dernier ajustement ; PRTL décrit le besoin de charge durable sans appeler vide une plaque occupée momentanément par le personnage. Tests ciblés et TypeScript ciblé réussis. Le CI doit confirmer la source gelée.
+
+Le relais PRTL L2 reste une tranche séparée ; il sera rejoué avec DAME/ELAS/LIFE après ses contre-épreuves. Prochaine action exacte après 02b : relire CAVA A39/A41/A72/A74/A76, CLRS A48/A49/A62/A63/A70/A73/A74/A75/A81, PRTL A90–103 ; conserver les autres champs hérités.

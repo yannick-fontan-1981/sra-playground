@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { readFileSync } from 'node:fs';
 import { captureChoiceRationale } from '../src/sic/choice-rationale.ts';
 import { supportLinkChoiceRationale, type SupportLinkChoiceFacts } from '../src/sic/choice-support-link-rationale.ts';
 import type { LinkedSupportLinkPlan } from '../src/sic/linked-support-route.ts';
@@ -25,7 +26,7 @@ test('selecting the next portal slot prepares its placement without promising mo
   assert.ok(choice && choice.expected);
   assert.ok(captureChoiceRationale(choice, { observationRef: evidence[0]!, sequence: 85, level: 6, stepIndex: 0 }));
   const why = renderSentence(choice.clause), expected = renderSentence(choice.expected);
-  assert.match(why, /empty plate at pixel \(51, 55\) needs a load, so the plan uses the free load at pixel \(35, 51\)/);
+  assert.match(why, /plate at pixel \(51, 55\) needs a load to stay occupied when the moving piece leaves, so the plan uses the free load at pixel \(35, 51\)/);
   assert.match(why, /Select the control at pixel \(21, 4\) to prepare the placement of the symbol at pixel \(31, 51\)/);
   assert.match(why, /Leave the placed load on the occupied plate at pixel \(43, 55\)/);
   assert.match(expected, /selection mark moves to the control at pixel \(21, 4\)/);
@@ -67,7 +68,7 @@ test('link entry requires both observed endpoints and keeps transfer distinct fr
   assert.doesNotMatch(renderSentence(choice.expected), /pixel \(43, 33\)/);
   const carried = supportLinkChoiceRationale({ ...facts, plan: { ...plan, carried: true, freeLoad: null } }, evidence);
   assert.ok(carried && carried.expected);
-  assert.match(renderSentence(carried.expected), /compartment containing the empty plate at pixel \(51, 55\)/);
+  assert.match(renderSentence(carried.expected), /compartment containing the plate at pixel \(51, 55\)/);
   assert.doesNotMatch(renderSentence(carried.expected), /pixel \(43, 33\)/);
   assert.equal(supportLinkChoiceRationale({ ...facts, plan: { ...plan, links: p.links } }, evidence), undefined);
   assert.equal(supportLinkChoiceRationale({ ...facts, command: 4 }, evidence), undefined);
@@ -83,7 +84,27 @@ test('the producer refuses a selected control, a wrong target and a missing dest
 test('carrying binds the plan to the empty plate and preserves the observed held state', () => {
   const choice = supportLinkChoiceRationale({ ...selecting, plan: { ...p, carried: true, freeLoad: null } }, evidence);
   assert.ok(choice && choice.expected);
-  assert.match(renderSentence(choice.clause), /empty plate at pixel \(51, 55\) needs a load, so the plan uses the held load/);
+  assert.match(renderSentence(choice.clause), /plate at pixel \(51, 55\) needs a load to stay occupied when the moving piece leaves, so the plan uses the held load/);
   assert.doesNotMatch(renderSentence(choice.clause), /free load/);
   assert.match(renderSentence(choice.expected), /the load stays held/);
+});
+
+
+test('a plate under the actor still needs a deposited load after the actor leaves', () => {
+  const native = JSON.parse(readFileSync(new URL('./fixtures/sic-support-link-actor-on-plate.json', import.meta.url), 'utf8')) as {
+    facts: SupportLinkChoiceFacts; evidence: string[]; gateOpenBefore: boolean;
+  };
+  const plate = native.facts.plan.emptyPlates[0]!;
+  assert.equal(native.gateOpenBefore, true);
+  assert.ok(native.facts.actor[0] <= plate[2] && native.facts.actor[2] >= plate[0]);
+  assert.equal(native.facts.actor[3] + 1, plate[1]);
+  const choice = supportLinkChoiceRationale(native.facts, native.evidence);
+  assert.ok(choice && choice.expected);
+  const why = renderSentence(choice.clause);
+  assert.match(why, /plate at pixel \(39, 55\) needs a load to stay occupied when the moving piece leaves/);
+  assert.match(why, /free load at pixel \(25, 54\)/);
+  assert.match(why, /Leave the placed load on the occupied plate at pixel \(49, 55\)/);
+  assert.doesNotMatch(why, /empty plate|passage.*closed|first opening/);
+  assert.equal(supportLinkChoiceRationale({ ...native.facts,
+    plan: { ...native.facts.plan, emptyPlates: native.facts.plan.occupiedPlates } }, native.evidence), undefined);
 });

@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import fixture from './fixtures/sic-highlighted-transfer-cava-f.json' with { type: 'json' };
+import supportFixture from './fixtures/sic-highlighted-transfer-cava-support-86c99.json' with { type: 'json' };
 import { highlightedTransferChoiceRationale } from '../src/sic/choice-highlighted-transfer.ts';
 import { captureChoiceRationale } from '../src/sic/choice-rationale.ts';
 import { renderSentence } from '../src/sic/reasoning-english.ts';
@@ -22,10 +23,53 @@ test('the retained portal trial names the clicked entrance and remote landing wi
   assert.match(why, /10 modeled jumps.*exit at pixel \(29, 9\)/);
   assert.match(why, /2 unverified marks/);
   assert.match(why, /collection of the mark at pixel \(22, 58\) remains unconfirmed/);
+  assert.doesNotMatch(why, /support/);
   assert.doesNotMatch(why, /earlier return showed|verified landing/);
   assert.match(check, /piece at pixel \(22, 58\).*matching portal at pixel \(43, 58\)/);
   assert.match(check, /highlighted landings from pixel \(43, 58\)/);
   assert.match(check, /mark at pixel \(22, 58\) does not appear after the departure/);
+  assert.doesNotMatch(check, /support/);
+});
+
+test('the native departure from a marked support is located and checked, while a persistent support is not called disappearing', () => {
+  const base = structuredClone(supportFixture.facts) as unknown as Facts & { scene: typeof supportFixture.facts.scene };
+  const command = supportFixture.selected as { click: NativePoint; arrival: NativePoint };
+  const choice = highlightedTransferChoiceRationale(base, supportFixture.evidence, command);
+  assert.ok(choice?.expected);
+  assert.match(renderSentence(choice.clause), /marked support at pixel \(36, 44\) may disappear after the departure/);
+  assert.match(renderSentence(choice.expected), /marked support at pixel \(36, 44\) disappears after the departure/);
+  assert.deepEqual((choice.facts.transfer as { supportDepartures: unknown }).supportDepartures,
+    [{ point: [35, 43], routeIndex: 0 }]);
+  const persistentFacts: Facts = { ...base, possibleSupports: base.possibleSupports - 1,
+    scene: { ...base.scene, scene: { ...base.scene.scene,
+      supports: { ...base.scene.scene.supports, persistent: ['35,43'] } } } };
+  const persistent = highlightedTransferChoiceRationale(persistentFacts, supportFixture.evidence, command);
+  assert.ok(persistent?.expected);
+  assert.doesNotMatch(renderSentence(persistent.clause), /support/);
+  assert.doesNotMatch(renderSentence(persistent.expected), /support/);
+  assert.match(renderSentence(persistent.clause), /Click at pixel \(43, 58\) may transfer/);
+});
+
+test('a support reached later on the route is identified without becoming a current-departure check', () => {
+  const base: Facts = { ...facts(), known: false, requiredMarks: 1, confirmedMarks: 0, provisional: false,
+    possibleSupports: 1, consumedSupports: 0, routeLength: 3, offset: [1, 2],
+    route: [{ point: [1, 2] }, { point: [11, 12] }, { point: [13, 13] }],
+    scene: { scene: { actor: { point: [0, 0] }, goal: { point: [13, 13] }, moves: [{ point: [1, 2] }],
+      portal: { ends: [{ point: [1, 2] }, { point: [10, 10] }], pattern: 'paired patterned tiles' },
+      supports: { sites: [{ point: [11, 12] }], persistent: [], consumed: [] } },
+    collection: { goals: [[11, 12]], verified: [], provisional: null }, checkedTransfers: [] } };
+  const command = { click: [1, 2] as NativePoint, arrival: [10, 10] as NativePoint };
+  const choice = highlightedTransferChoiceRationale(base, fixture.evidence, command);
+  assert.ok(choice?.expected);
+  assert.match(renderSentence(choice.clause), /projected route uses the marked support at pixel \(12, 13\)/);
+  assert.match(renderSentence(choice.clause), /marked support at pixel \(12, 13\) may disappear after the departure/);
+  assert.doesNotMatch(renderSentence(choice.expected), /support/);
+  const unused = structuredClone(base) as Facts & { scene: { scene: { supports: { sites: { point: NativePoint }[] } } } };
+  unused.scene.scene.supports.sites[0]!.point = [12, 11];
+  const absent = highlightedTransferChoiceRationale(unused, fixture.evidence, command);
+  assert.ok(absent?.expected);
+  assert.doesNotMatch(renderSentence(absent.clause), /support/);
+  assert.equal(renderSentence(absent.expected), renderSentence(choice.expected));
 });
 
 test('an unhighlighted click, wrong paired endpoint, wrong route end or absent evidence cannot certify a portal trial', () => {

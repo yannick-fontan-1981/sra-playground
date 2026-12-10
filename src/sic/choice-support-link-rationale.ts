@@ -28,6 +28,7 @@ export function supportLinkChoiceRationale(facts: SupportLinkChoiceFacts, eviden
   if (!evidence.length || boxes.some(box => !validBox(box)) || !p.emptyPlates.length
     || !slot(p.selected) || !slot(p.entry.slot) || !slot(p.exit.slot) || p.entry.slot === p.exit.slot
     || p.buttons.length !== 2 || p.links.length !== 2 || p.pending.length > 2
+    || p.emptyPlates.some(plate => p.occupiedPlates.some(occupied => same(plate, occupied)))
     || !Number.isFinite(p.routeCost) || p.routeCost < 0 || !Number.isInteger(p.eligibleRoutes) || p.eligibleRoutes < 1
     || p.buttons.some(button => !Number.isInteger(button.color) || button.color < 0)
     || !p.carried && (!p.freeLoad || !validBox(p.freeLoad))) return;
@@ -47,13 +48,15 @@ export function supportLinkChoiceRationale(facts: SupportLinkChoiceFacts, eviden
       ...(p.occupiedPlates.length > 1 ? { plural: true as const } : {}),
       location: termList(...p.occupiedPlates.map(at)) }) },
   }));
-  const emptyPlates = noun('plate', { modifier: 'empty', ...(p.emptyPlates.length > 1 ? { plural: true as const } : {}),
+  // These plates have no deposited load; the actor may already activate one temporarily.
+  const platesNeedingLoads = noun('plate', { ...(p.emptyPlates.length > 1 ? { plural: true as const } : {}),
     location: termList(...p.emptyPlates.map(at)) });
   const targetLoad = p.carried ? noun('load', { modifier: 'held' }) : noun('load', { modifier: 'free', location: at(p.freeLoad!) });
-  const purpose = relate('so', action('need', { subject: emptyPlates,
-    object: noun('load', { article: p.emptyPlates.length > 1 ? undefined : 'a', ...(p.emptyPlates.length > 1 ? { plural: true as const } : {}) }) }),
+  const purpose = relate('so', action('need', { subject: platesNeedingLoads,
+    object: noun('load', { article: p.emptyPlates.length > 1 ? undefined : 'a', ...(p.emptyPlates.length > 1 ? { plural: true as const } : {}) }),
+    purpose: relate('when', action('stay', { state: 'occupied' }), action('leave', { subject: piece })) }),
     action('use', { subject: noun('plan'), object: targetLoad }), 'comma');
-  const targetCompartment = noun('compartment', { containing: p.carried ? emptyPlates : targetLoad });
+  const targetCompartment = noun('compartment', { containing: p.carried ? platesNeedingLoads : targetLoad });
   const link = action('connect', { subject: noun('transfer', { modifier: 'planned' }),
     object: opening(p.entry.box, p.entry.slot), destination: { preposition: 'to', term: opening(p.exit.box, p.exit.slot) } });
   const why: Clause[] = [purpose, link];

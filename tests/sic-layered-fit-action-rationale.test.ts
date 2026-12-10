@@ -51,14 +51,16 @@ const rotation: LayeredFitActionFacts = {
   fitBasis: { cost: 1, models: [{ route: ['ACTION5'] }], evidence: [evidence[1]] }, completesOverlap: true,
 };
 
-test('final Space retains the named layer, overlap goal, fitted layers and occluded-pixel check', () => {
+test('final Space keeps the overlap goal while unobserved outline positions remain uncertain', () => {
   const result = read(rotation);
   assert.match(result.why, /Use Space to continue the measured route for the red layer/);
   assert.match(result.why, /projected transform is a clockwise rotation of the red layer/);
   assert.match(result.check, /red layer rotates by a quarter turn/);
   assert.match(result.why, /projected outline of the red layer may match 16 required pixels/);
   assert.match(result.why, /final layer.*match the combined colors to the reference/);
-  assert.match(result.check, /10 occluded pixels match the reference/);
+  assert.match(result.why, /10 occluded positions remain unconfirmed/);
+  assert.match(result.check, /combined colors at the canvas match the reference/);
+  assert.doesNotMatch(result.check, /occluded.*match/);
   assert.match(result.check, /2 fitted layers stay in place/);
   assert.doesNotMatch(result.why, /agrees the/);
 });
@@ -105,5 +107,29 @@ test('an intermediate transform compares the colors without promising the final 
     selected: { pane, marker: rotation.marker, remaining: ['ACTION5', 'ACTION5'] },
     fitBasis: { cost: 2, models: [{ route: ['ACTION5', 'ACTION5'] }], evidence: [evidence[1]] } });
   assert.match(result.check, /Compare the combined colors at the canvas with the reference/);
-  assert.doesNotMatch(result.check, /combined colors at the canvas match the reference/);
+  assert.doesNotMatch(result.check, /combined colors at the canvas match the reference|occluded.*match/);
+  assert.match(result.why, /10 occluded positions remain unconfirmed/);
+});
+
+
+test('selecting one of two same-color pieces names the click target before selection', () => {
+  const command = { action_ref: 'ACTION6', data: { x: 16, y: 1 } };
+  const facts: LayeredFitActionFacts = { ...shared, stage: 'select', command,
+    sharedStep: { kind: 'select', index: 0, command } };
+  const result = read(facts);
+  assert.match(result.why, /both red pieces.*reference pattern/);
+  assert.match(result.why, /independent selection of the red piece at pixel \(17, 2\)/);
+  assert.match(result.check, /selection mark appears on the red piece at pixel \(17, 2\)/);
+  assert.doesNotMatch(result.why, /selected red piece/);
+  assert.doesNotMatch(result.check, /selected red piece/);
+  assert.equal(layeredFitActionChoice({ ...facts, command: { action_ref: 'ACTION6', data: { x: 17, y: 2 } } }, evidence), undefined);
+});
+
+test('shared color alone does not make an unclipped outline clipped', () => {
+  const command = { action_ref: 'ACTION2', data: {} };
+  const result = read({ ...shared, stage: 'measure', command,
+    sharedStep: { kind: 'reveal', index: 0, command } });
+  assert.match(result.why, /measure the displacement of the selected red piece/);
+  assert.doesNotMatch(result.why, /clipped outline/);
+  assert.match(result.check, /visible outline of the selected red piece/);
 });

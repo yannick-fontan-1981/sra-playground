@@ -75,7 +75,9 @@ export function layeredFitActionChoice(f: LayeredFitActionFacts, evidence: reado
   } else if (command < 1 || command > 4 || !f.marker) return;
 
   const layer = noun('layer', { ink: pane.color });
-  const moving = f.shared ? noun('piece', { modifier: 'selected', ink: pane.color }) : layer;
+  const moving = f.shared ? f.stage === 'select'
+    ? noun('piece', { ink: pane.color, location: at([f.command.data.x!, f.command.data.y!]) })
+    : noun('piece', { modifier: 'selected', ink: pane.color }) : layer;
   const fitted = count('layer', f.paneIndex, undefined, 'fitted');
   const pieces = noun('piece', { modifier: 'both', plural: true, ink: pane.color });
   const commandTerm = input(command, command === 6 ? [f.command.data.x!, f.command.data.y!] : undefined);
@@ -92,7 +94,7 @@ export function layeredFitActionChoice(f: LayeredFitActionFacts, evidence: reado
   } else if (f.stage === 'measure') {
     why.push(action('use', { object: commandTerm, purpose: action('measure', { object: noun('displacement', { of: moving }) }) }),
       action('give', { subject: mark, object: noun('position', { modifier: 'tracked' }) }));
-    if (f.clipped || f.shared) why.push(action('reveal', { subject: noun('movement', { article: 'this' }),
+    if (f.clipped) why.push(action('reveal', { subject: noun('movement', { article: 'this' }),
       object: noun('outline', { modifier: 'clipped', of: moving }), tense: 'may' }));
     expected.push(action('compare', { object: pair(mark, noun('outline', { modifier: 'visible', of: moving })),
       destination: { preposition: 'between', term: pair(noun('board', { modifier: 'current' }), noun('board', { modifier: 'return' })) } }));
@@ -126,7 +128,9 @@ export function layeredFitActionChoice(f: LayeredFitActionFacts, evidence: reado
     const colors = noun('color', { modifier: 'combined', plural: true, location: noun('canvas') });
     if (f.routeLength === 1 && f.paneIndex === f.panes - 1) expected.push(check(action('match', { subject: colors, object: noun('reference') })));
     else expected.push(action('compare', { object: colors, destination: { preposition: 'with', term: noun('reference') } }));
-    if (f.occluded) expected.push(check(action('match', { subject: count('pixel', f.occluded, undefined, 'occluded'), object: noun('reference') })));
+    // These are unobserved outline positions retained at planning time, not a
+    // set of currently visible pixels whose colors can already be checked.
+    if (f.occluded) why.push(action('remain', { subject: count('position', f.occluded, undefined, 'occluded'), state: 'unconfirmed' }));
   }
   if (f.paneIndex > 0) {
     why.push(action('preserve', { subject: noun('plan'), object: fitted }));

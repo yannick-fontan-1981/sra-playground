@@ -52,11 +52,15 @@ export function highlightedTransferChoiceRationale(facts: RouteFacts, evidence: 
   const possible = supports?.sites.filter(site => !supports.persistent.includes(site.point.join(','))).map(site => site.point.join(',')) ?? [];
   if (facts.possibleSupports !== possible.length || facts.consumedSupports !== (supports?.consumed.length ?? 0)) return;
   const spent = new Set(supports?.consumed ?? []), visits = new Set<string>();
+  const supportDepartures: { point: NativePoint; routeIndex: number }[] = [];
   let position = scene.actor.point;
-  for (const target of facts.route) {
+  for (const [routeIndex, target] of facts.route.entries()) {
     const dx = Math.abs(position[0] - target.point[0]), dy = Math.abs(position[1] - target.point[1]);
     if (Math.min(dx, dy) !== facts.offset[0] || Math.max(dx, dy) !== facts.offset[1]) return;
-    if (possible.includes(position.join(','))) spent.add(position.join(','));
+    if (possible.includes(position.join(','))) {
+      spent.add(position.join(','));
+      supportDepartures.push({ point: position, routeIndex });
+    }
     const arrival = portal.ends.some(end => same(end.point, target.point))
       ? portal.ends.find(end => !same(end.point, target.point))!.point : target.point;
     if (spent.has(target.point.join(',')) || spent.has(arrival.join(','))) return;
@@ -91,16 +95,23 @@ export function highlightedTransferChoiceRationale(facts: RouteFacts, evidence: 
     object: count('mark', goals.length - verified.length, undefined, 'unverified') }));
   if (provisional) clauses.push(action('remain', { subject: noun('collection', { of: noun('mark', { location: at(provisional) }) }),
     state: 'unconfirmed' }));
-  if (facts.possibleSupports) clauses.push(relate('so', action('disappear', { subject: noun('support', { modifier: 'marked' }),
-    tense: 'may', destination: { preposition: 'after', term: noun('departure') } }),
-  action('repeat', { subject: noun('route', { modifier: 'projected' }), object: noun('visit'),
-    location: noun('support', { modifier: 'same' }), negative: true })));
+  for (const departure of supportDepartures) {
+    const support = noun('support', { modifier: 'marked', location: at(departure.point) });
+    if (departure.routeIndex > 0) clauses.push(action('use', { subject: noun('route', { modifier: 'projected' }), object: support }));
+    clauses.push(relate('so', action('disappear', { subject: support,
+      tense: 'may', destination: { preposition: 'after', term: noun('departure') } }),
+    action('repeat', { subject: noun('route', { modifier: 'projected' }), object: noun('visit'),
+      location: support, negative: true })));
+  }
+  const departingSupport = supportDepartures.find(departure => departure.routeIndex === 0);
   const expected = sentences(check(action('reach', { subject: piece, object: arrival })),
     action('compare', { object: noun('landing', { modifier: 'highlighted', plural: true }), origin: at(selected.arrival) }),
     ...(provisional ? [check(action('appear', { subject: noun('mark', { location: at(provisional) }), negative: true,
+      destination: { preposition: 'after', term: noun('departure') } }))] : []),
+    ...(departingSupport ? [check(action('disappear', { subject: noun('support', { modifier: 'marked', location: at(departingSupport.point) }),
       destination: { preposition: 'after', term: noun('departure') } }))] : []));
   return choiceRationale('highlighted-route.bound-portal-transfer.v1', sentences(...clauses),
     { ...facts, transfer: { actor: scene.actor.point, entrance: selected.click, arrival: selected.arrival,
-      exit: scene.goal.point, prior: known ? prior : [], provisionalMark: provisional ?? null } }, evidence,
+      exit: scene.goal.point, prior: known ? prior : [], provisionalMark: provisional ?? null, supportDepartures } }, evidence,
     { expected, goal: check(action('reach', { subject: piece, object: arrival })) });
 }
