@@ -1,0 +1,161 @@
+{
+  "schema": "sic.clarity-lot-1-viewer-manifest.v1",
+  "games": [
+    {
+      "schema": "sic.clarity-lot-1-viewer-install.v1",
+      "game": "SP80",
+      "sourceSha": "5fc2bedb56e2d42db65f5400a2ba16d5a442765c",
+      "reviewSha256": "b57745019b89fee2317c56d402fa8b291d93b38429f73c16489c8cec44bf0e27",
+      "proofSha256": "3f99f6c3ddf8366c868995de58bc2c52caae7dddb194f7071941c44c06b80327",
+      "counts": {
+        "reason": {
+          "approved": 53,
+          "rejected": 57,
+          "pending": 0
+        },
+        "expectation": {
+          "approved": 84,
+          "rejected": 26,
+          "pending": 0
+        },
+        "result": {
+          "approved": 91,
+          "rejected": 19,
+          "pending": 0
+        }
+      },
+      "fields": 330,
+      "nativeReplay": false
+    },
+    {
+      "schema": "sic.clarity-lot-1-viewer-install.v1",
+      "game": "SS03",
+      "sourceSha": "5fc2bedb56e2d42db65f5400a2ba16d5a442765c",
+      "reviewSha256": "4ad040e4fde6b8a592e38c2c4b9ee0b6c7c9a2010b3d7c7704e701251f67109c",
+      "proofSha256": "3b8916d4fbac2df30b0cd35b88f7b03b7b28056912c5d49df80078be35db0ee6",
+      "counts": {
+        "reason": {
+          "approved": 130,
+          "rejected": 361,
+          "pending": 0
+        },
+        "expectation": {
+          "approved": 193,
+          "rejected": 298,
+          "pending": 0
+        },
+        "result": {
+          "approved": 10,
+          "rejected": 481,
+          "pending": 0
+        }
+      },
+      "fields": 1473,
+      "nativeReplay": false
+    },
+    {
+      "schema": "sic.clarity-lot-1-viewer-install.v1",
+      "game": "SS04",
+      "sourceSha": "5fc2bedb56e2d42db65f5400a2ba16d5a442765c",
+      "reviewSha256": "7a452caf4602622b7cb9af2400aae2e654f53028a67c5d020975066572cd7a2f",
+      "proofSha256": "158faecb47625a5c8293128478e8fb5696b100309f1aaafcc708587e91464691",
+      "counts": {
+        "reason": {
+          "approved": 30,
+          "rejected": 414,
+          "pending": 0
+        },
+        "expectation": {
+          "approved": 59,
+          "rejected": 385,
+          "pending": 0
+        },
+        "result": {
+          "approved": 128,
+          "rejected": 316,
+          "pending": 0
+        }
+      },
+      "fields": 1332,
+      "nativeReplay": false
+    },
+    {
+      "schema": "sic.clarity-lot-1-viewer-install.v1",
+      "game": "SWCH",
+      "sourceSha": "5fc2bedb56e2d42db65f5400a2ba16d5a442765c",
+      "reviewSha256": "c57c979be6e9137c6330dc00069c71e32d61d1e943b2ba509245604cf72d7516",
+      "proofSha256": "704be0583402a0177ad0f73c1cc215b3ec2523eab2f6b85ff44323e4cb53727b",
+      "counts": {
+        "reason": {
+          "approved": 14,
+          "rejected": 184,
+          "pending": 0
+        },
+        "expectation": {
+          "approved": 170,
+          "rejected": 28,
+          "pending": 0
+        },
+        "result": {
+          "approved": 30,
+          "rejected": 168,
+          "pending": 0
+        }
+      },
+      "fields": 594,
+      "nativeReplay": false
+    },
+    {
+      "schema": "sic.clarity-lot-1-viewer-install.v1",
+      "game": "THER",
+      "sourceSha": "5fc2bedb56e2d42db65f5400a2ba16d5a442765c",
+      "reviewSha256": "45bf3360aaefde5d90e49325a2e725baeae0ba1e6d43d9b0a4ae0d9a3f0f598b",
+      "proofSha256": "414c60f9cd2b648fb779402f56637d44df0a7738e83c63dbabc6bb3fd850d24a",
+      "counts": {
+        "reason": {
+          "approved": 22,
+          "rejected": 25,
+          "pending": 0
+        },
+        "expectation": {
+          "approved": 31,
+          "rejected": 16,
+          "pending": 0
+        },
+        "result": {
+          "approved": 22,
+          "rejected": 25,
+          "pending": 0
+        }
+      },
+      "fields": 141,
+      "nativeReplay": false
+    },
+    {
+      "schema": "sic.clarity-lot-1-viewer-install.v1",
+      "game": "TU93",
+      "sourceSha": "5fc2bedb56e2d42db65f5400a2ba16d5a442765c",
+      "reviewSha256": "3df0b90d49d6edff4e4c90bdcb2412a9e9b970af2b9097a0bcecba96aa06d057",
+      "proofSha256": "4693f00fd673d3af5da6f75e73d9130a17f1927a319d6dce6b4e5127a3c7c7f2",
+      "counts": {
+        "reason": {
+          "approved": 89,
+          "rejected": 116,
+          "pending": 0
+        },
+        "expectation": {
+          "approved": 126,
+          "rejected": 79,
+          "pending": 0
+        },
+        "result": {
+          "approved": 26,
+          "rejected": 179,
+          "pending": 0
+        }
+      },
+      "fields": 615,
+      "nativeReplay": false
+    }
+  ]
+}

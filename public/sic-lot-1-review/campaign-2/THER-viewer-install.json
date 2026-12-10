@@ -1,0 +1,26 @@
+{
+  "schema": "sic.clarity-lot-1-viewer-install.v1",
+  "game": "THER",
+  "sourceSha": "5fc2bedb56e2d42db65f5400a2ba16d5a442765c",
+  "reviewSha256": "45bf3360aaefde5d90e49325a2e725baeae0ba1e6d43d9b0a4ae0d9a3f0f598b",
+  "proofSha256": "414c60f9cd2b648fb779402f56637d44df0a7738e83c63dbabc6bb3fd850d24a",
+  "counts": {
+    "reason": {
+      "approved": 22,
+      "rejected": 25,
+      "pending": 0
+    },
+    "expectation": {
+      "approved": 31,
+      "rejected": 16,
+      "pending": 0
+    },
+    "result": {
+      "approved": 22,
+      "rejected": 25,
+      "pending": 0
+    }
+  },
+  "fields": 141,
+  "nativeReplay": false
+}
