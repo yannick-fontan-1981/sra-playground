@@ -2,7 +2,7 @@
 
 [219 repères dans Playground](playground-pass-2.md) · [Index des sources et des décisions](pass-2-index.json) · [Changements par champ](delta.json) · [Coordination](common-integration.md)
 
-La [référence intégrée](pass-2.md) est la version privée 382 après la PR #319. Les 21 jeux comptent 3 882 gestes et 11 646 champs. Les 18 jeux modifiés ont été rejoués individuellement depuis L1 sur les sources ci-dessous, soit **111 niveaux et 2 843 gestes distincts**. Les 1 039 gestes de AS66, LS19 et SS02 restent comparés aux reçus F et à la campagne commune. Leurs 25 niveaux n’ont pas été rejoués ici.
+La [référence intégrée](pass-2.md) est la version privée 382 après la PR #319. Les 21 jeux comptent 3 882 gestes et 11 646 champs. Les 18 jeux modifiés ont été rejoués depuis L1 sur les sources ci-dessous, soit **111 niveaux et 2 843 gestes distincts**. Les 1 039 gestes de AS66, LS19 et SS02 restent comparés aux reçus F et à la campagne commune. Leurs 25 niveaux n’ont pas fait l’objet d’un nouveau rejeu éditorial. Le contrôle de continuité séparé reprend les huit niveaux de SS02.
 
 ## Ce que le lecteur peut suivre
 
@@ -56,4 +56,12 @@ Les colonnes Why, Check et Observed comptent les propositions. La note est la mo
 
 - Les commandes, les empreintes des images avant et après, les effets physiques publics, les préfixes et les budgets concordent avec les témoins. Les listes de preuves ont une taille différente sur 25 gestes de GARE et 43 de PIPE. La différence est consignée séparément. Les 348 gestes du contrôle SK48 sont hors décompte.
 - Le [premier passage Chromium](series-18/links.json) vérifie les huit liens GRIL et PIPE, 48 champs et 48 images. Le [second](series-18/links-final.json) recontrôle les quatre liens GRIL sur son dernier reçu, 24 champs et 24 images. Ces deux passages recouvrent les mêmes actions GRIL. Les 219 repères du guide sont indexés par niveau et par commande, sans extrapoler un contrôle navigateur aux autres lignes.
-- Chaque matrice garde son SHA natif. Le [reconstructeur](matrix.py) lit le ZIP de référence, l’archive native et les décisions de son jeu. Les revues spécialisées de SKBN, WA30 et GABA précisent les contrôles supplémentaires. Un lecteur peut exécuter `python3 verify-pass-2.py` dans ce dossier pour vérifier les dix-huit empreintes, les comptes, les huit renvois et les repères natifs. Pour contrôler les différences avec la version 382, exécuter `python3 compare-pass-2.py DOSSIER` en donnant le répertoire extrait du [contrôle de la projection](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48607263988/artifacts/16434576265).
+- Chaque matrice garde son SHA natif. Le [reconstructeur](matrix.py) lit le ZIP de référence, l’archive native et les décisions de son jeu. Les revues spécialisées de SKBN, WA30 et GABA précisent les contrôles supplémentaires. Un lecteur peut exécuter `python3 verify-pass-2.py` dans ce dossier pour vérifier les dix-huit empreintes, les comptes, les huit renvois et les 219 repères. Pour contrôler les différences avec la version 382, exécuter `python3 compare-pass-2.py DOSSIER` en donnant le répertoire extrait du [contrôle de la projection](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48607263988/artifacts/16434576265).
+
+## Continuité et contrôle du dépôt
+
+[Continuité SIC réussie](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48616356921) sur `d6fcb2df652e1616a35d0b8fc50c9093911c162e`. Les 30 tâches ont réussi, dont le rapprochement final de `npm run test:sic-continuity`. Le [relevé par niveau](continuity-pass-2.json) couvre 27 jeux, 175 niveaux et 8 551 commandes. La correction des teintes de HPDL est postérieure à ce gel et a son propre rejeu.
+
+La campagne de continuité recoupe des actions de cette revue. Ses 8 551 commandes ne s’ajoutent pas aux 2 843 gestes des rejeux éditoriaux. Les huit niveaux de SS02 comptent respectivement 40, 27, 39, 80, 126, 96, 54 et 84 commandes. Le contrôle des séries exécutées n’ajoute aucun champ qualifié à SS02.
+
+Les [empreintes Git des 18 matrices](matrix-blobs.json) au commit `e0929f86` correspondent aux fichiers qui ont servi aux décomptes. Le code de la branche reste celui de `f494cb81`. Aucun rejeu éditorial des 109 jeux n’est imputé à cette branche.

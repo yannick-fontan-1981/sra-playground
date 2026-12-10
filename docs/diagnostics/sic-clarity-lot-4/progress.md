@@ -10,7 +10,9 @@ Branche `codex/sic-clarity-lot-4`. Départ `380188801e0527709e74cc6c558049deff42
 - Matrices individuelles réunies au commit [11380f0f](https://github.com/yannick-fontan-1981/sra-playground/commit/11380f0f945836e92d673678c6bb381e9aeae576). Les 18 rejeux depuis L1 couvrent 111 niveaux et 2 843 gestes, hors témoin SK48. Les 1 039 autres gestes sont comparés sur archive dans la [série 21](series-21/README.md). Ils n’ont pas de nouvelle note.
 - Les scripts [verify-pass-2.py](verify-pass-2.py) et [compare-pass-2.py](compare-pass-2.py) retrouvent 2 236 Why, 2 752 Check et 2 044 Observed proposés. Les 4 614 autres champs gardent « Prewritten explanation ». Les 18 retraits proposés sont détaillés dans [delta.json](delta.json).
 - Les huit liens vers les preuves antérieures sont contrôlés dans Chromium. Le second contrôle de GRIL porte sur 19e5f602, dont L6 A72/33 vers A61/22. La cinquième carte jaune a déjà été éliminée avant A72.
-- [Continuité SIC](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48616356921) sur `d6fcb2df652e1616a35d0b8fc50c9093911c162e` en cours. La correction des teintes de HPDL est postérieure à ce contrôle.
+- [Continuité SIC réussie](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48616356921) sur `d6fcb2df652e1616a35d0b8fc50c9093911c162e`. Les 30 tâches ont réussi, dont le rapprochement final de `npm run test:sic-continuity`. Le [relevé par niveau](continuity-pass-2.json) couvre 27 jeux, 175 niveaux et 8 551 commandes. La correction des teintes de HPDL est postérieure à ce gel et a son propre rejeu.
+
+La remise [e0929f86](https://github.com/yannick-fontan-1981/sra-playground/commit/e0929f86b66e8f3f506a2019d1c34185a8c65cb2) a été relue sur GitHub. Les 18 fichiers compressés correspondent octet pour octet aux matrices vérifiées. Les 219 repères reprennent les numéros de la projection. Les 546 commandes de SS02 apparaissent aussi dans le contrôle de continuité. Elles ne comptent pas comme un nouveau rejeu éditorial.
 
 ## Prochaine action exacte
 
