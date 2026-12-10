@@ -11,7 +11,7 @@ const region = (bank: number) => noun('region', { modifier: bank === 0 ? 'initia
 /** Retain the identities and counterfactual already used by the guarded ferry
  * explanation. This function never chooses or extends a route. */
 export function guardedCarryChoice(facts: CarryChoiceFacts, run: GuardedFerry,
-  plan: readonly Plan[number][], index: number, evidence: readonly string[]) {
+  plan: readonly Plan[number][], index: number, evidence: readonly string[], newPlan = false) {
   const step = plan[index]!, before = plan[index - 1]?.expect ?? run.at;
   const nextIndex = plan.findIndex((leg, i) => i > index && leg.role !== 'move');
   const next = plan[nextIndex];
@@ -30,8 +30,15 @@ export function guardedCarryChoice(facts: CarryChoiceFacts, run: GuardedFerry,
       && before.banks[a] === before.bank && before.banks[b] === before.bank) : undefined;
   const conflictRef = conflict ? run.hazardRefs?.[run.hazards.indexOf(conflict)] : undefined;
   const why: Clause[] = [], expected: Clause[] = [];
+  if (facts.guarded?.revised) for (const [i, [a,b]] of run.hazards.entries()) {
+    const ref = run.hazardRefs?.[i];
+    if (ref && evidence.includes(ref)) why.push(action('precede', {
+      subject: noun('pairing', { modifier:'projected',of:pair(describe(a),describe(b)),evidenceActionRef:ref }),
+      object:noun('reset',{modifier:'earlier'}),tense:'past',
+    }));
+  }
   const matchingReceiver = active === null ? noun('receiver', { modifier: 'matching' })
-    : noun('receiver', { modifier: 'matching', ink: run.ferry.cargo[active]!.ink,
+    : noun(before.bank === 0 ? 'position' : 'receiver', { modifier: 'matching', ink: run.ferry.cargo[active]!.ink,
       location: at(run.ferry.cargo[active]!.centers[before.bank]) });
 
   if (step.role === 'release') {
@@ -81,13 +88,28 @@ export function guardedCarryChoice(facts: CarryChoiceFacts, run: GuardedFerry,
     else if (next) {
       const target = next.role === 'take' && next.expect.held !== null
         ? describe(next.expect.held, run.ferry.cargo[next.expect.held]!.centers[next.expect.bank])
-        : next.role === 'release' && before.held !== null ? noun('receiver', { modifier: 'matching',
+        : next.role === 'release' && before.held !== null ? noun(next.expect.bank === 0 ? 'position' : 'receiver', { modifier: 'matching',
           ink: run.ferry.cargo[before.held]!.ink, location: at(run.ferry.cargo[before.held]!.centers[next.expect.bank]) })
           : noun('departure', { of: noun('crossing'), location: at(plan[nextIndex - 1]!.expect.actor) });
       why.push(action('require', { subject: noun('approach', { of: target }), object: count('move', nextIndex - index) }),
         action('reach', { subject: noun('carrier'), object: at(step.expect.actor), tense: 'should' }));
       if (next.role === 'release' && futureIndex !== null) why.push(action('free', { subject: noun('release', { of: object }),
         object: noun('carrier'), purpose: action('prepare', { object: noun('pickup', { of: describe(futureIndex) }) }) }));
+      if (next.role === 'cross') {
+        const transferIndex = plan.findIndex((leg,i)=>i>nextIndex&&leg.role!=='move');
+        const transfer = plan[transferIndex];
+        const cargoIndex = transfer?.role==='release' ? before.held : transfer?.role==='take' ? transfer.expect.held : null;
+        if (transfer && cargoIndex !== null) {
+          const target = transfer.role==='release' ? noun(transfer.expect.bank===1?'receiver':'position',{
+            modifier:'matching',ink:run.ferry.cargo[cargoIndex]!.ink,location:at(run.ferry.cargo[cargoIndex]!.centers[transfer.expect.bank]),
+          }) : describe(cargoIndex,run.ferry.cargo[cargoIndex]!.centers[transfer.expect.bank]);
+          const moves = transferIndex-nextIndex-1;
+          why.push(action('require',{subject:noun('approach',{of:target}),object:count('move',moves),
+            destination:{preposition:'after',term:noun('crossing',{modifier:'next'})}}));
+          why.push(action('prepare',{subject:noun('crossing',{modifier:'next'}),
+            object:noun(transfer.role==='release'?'release':'pickup',{of:describe(cargoIndex)}),tense:'can'}));
+        }
+      }
     } else why.push(action('reach', { subject: noun('move', { modifier: 'selected' }),
       object: noun('position', { modifier: 'final', location: at(step.expect.actor) }) }));
     expected.push(check(action('reach', { subject: noun('center', { of: noun('carrier') }), object: at(step.expect.actor) })));
@@ -110,11 +132,13 @@ export function guardedCarryChoice(facts: CarryChoiceFacts, run: GuardedFerry,
   }
   if (!terminal) why.push(action('have', { subject: noun('route', { modifier: 'retained' }),
     object: count('command', plan.length - index, undefined, 'remaining') }));
+  if(newPlan) why.push(action('require',{subject:noun('route',{modifier:'selected'}),
+    object:noun('command',{modifier:'fewest',plural:true}),destination:{preposition:'among',term:noun('route',{modifier:'tested',plural:true})}}));
   return choiceRationale('carry_identity.' + step.role + (terminal ? '.final_delivery' : '.next_obligation'),
     sentences(...why), { ...facts, display: {
       beforeActor: before.actor, afterActor: step.expect.actor, active, terminal,
       cargo: run.ferry.cargo.map(p => ({ ink: p.ink, centers: p.centers, berths: p.berths })),
       next: next ? { index: nextIndex, role: next.role, expected: next.expect } : null,
-      nextPickup: futureIndex, conflict: conflict ?? null, conflictRef: conflictRef ?? null,
+      nextPickup: futureIndex, conflict: conflict ?? null, conflictRef: conflictRef ?? null, newPlan,
     } }, evidence, { expected: sentences(...expected) });
 }

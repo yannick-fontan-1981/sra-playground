@@ -1,5 +1,11 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { readFileSync } from 'node:fs';
+import { gunzipSync } from 'node:zlib';
+import type { NativeRows } from '../src/logos-engine/v6-native-types.ts';
+import { measureNativeObservation } from '../src/logos-engine/v6-native-observer.ts';
+import { cropObservedAnimation } from '../src/sic/completion-evidence.ts';
+import { createSicReflectedPlacement } from '../src/sic/reflected-placement.ts';
 import { captureChoiceRationale } from '../src/sic/choice-rationale.ts';
 import { renderSentence } from '../src/sic/reasoning-english.ts';
 import type { ReflectionChoiceFacts } from '../src/sic/choice-route-rationales.ts';
@@ -33,6 +39,9 @@ function rendered(f = facts, d = display) {
 
 test('a reflection-axis move names the line, immediate position, required position and newly covered target', () => {
   const row = rendered();
+  assert.match(row.why, /The selected plan requires/);
+  assert.doesNotMatch(row.why, /complete cover requires/);
+  assert.match(row.check, /positions of the reflections match the projected positions/);
   assert.match(row.why, /horizontal line of reflection at pixel \(1, 14\)/);
   assert.match(row.why, /at pixel \(1, 9\)/);
   assert.match(row.why, /reach pixel \(1, 13\)/);
@@ -85,6 +94,7 @@ test('a temporary loss of coverage remains explicit instead of being described a
     ...display, newlyCoveredTarget: null, retainedTarget: [5, 6], newTargetCount: 0, lostTargetCount: 4,
   });
   assert.match(result.why, /from 8 of 26 marked cells to 4 of 26 marked cells/);
+  assert.match(result.why, /prepares the planned alignment at pixel \(1, 9\)/);
   assert.equal((result.value.facts.display as ReflectionDisplayFacts).lostTargetCount, 4);
   assert.doesNotMatch(result.why, /increase|improve/);
 });
@@ -96,4 +106,108 @@ test('later observations cannot rewrite the before-command reflection explanatio
   assert.deepEqual((original.facts.display as ReflectionDisplayFacts).projected?.point, [0, 12]);
   const future = 'reflection-review:epoch:3:revision:33:frame:abc033';
   assert.equal(captureChoiceRationale({ ...original, evidence: [future] }, at), undefined);
+});
+
+
+test('orthogonal selection does not promise an unmeasured Space recipient', () => {
+  const result = rendered({ ...facts, orthogonal: true, strategy: 'select_reflected_contributor', input: 'ACTION5', coveredAfter: null },
+    { ...display, projected: null });
+  assert.match(result.why, /Check whether Space transfers the selection to the horizontal line/);
+  assert.match(result.check, /selection changes/);
+  assert.match(result.check, /arrangement stays in place/);
+  assert.doesNotMatch(result.check, /selection transfers to/);
+});
+
+type NativeReturnCase = { sequence: number; level: number; beforeRef: string; afterRef: string;
+  facts: ReflectionChoiceFacts; first: NativeRows; second: NativeRows };
+const returnCases = JSON.parse(gunzipSync(readFileSync(new URL('./fixtures/sic-reflection-returns-874aeb06.json.gz', import.meta.url))).toString('utf8')) as {
+  sourceSha: string; cases: NativeReturnCase[]; proofCases: NativeReturnCase[] };
+for (const sample of returnCases.cases) test(`native AR25 A${sample.sequence}: next Why explains a measured change without changing the chosen command`, async () => {
+  const observe = async (frame_rows: NativeRows, revision: number, ref: string) => ({ ...await measureNativeObservation({ frame_rows,
+    frame_hash: String(revision), level: sample.level, levels_completed: sample.level - 1,
+    available_action_refs: ['ACTION1', 'ACTION2', 'ACTION3', 'ACTION4', 'ACTION5'], state: 'NOT_FINISHED' }, revision),
+    observation_ref: ref });
+  const before = await observe(sample.first, sample.sequence, sample.beforeRef);
+  const after = await observe(sample.second, sample.sequence + 1, sample.afterRef);
+  const family = createSicReflectedPlacement();
+  family.restore!({ state: null, transfer: null, orthogonal: { epoch: before.level_epoch,
+    world: sample.facts.before, controls: sample.facts.controls, evidence: [], stopped: false, confirmed: [], selections: [] } });
+  const proposal = await family.propose(before, sample.first, [], 20);
+  assert.ok(proposal);
+  assert.equal(proposal.actions[0]!.action_ref, sample.facts.input);
+  const command = proposal.actions[0]!;
+  const checked = await family.after!(proposal, 0, before, after, sample.first, sample.second);
+  assert.equal(checked.matched, true);
+  const recorded = await family.record!(before, after, command, sample.first, sample.second, proposal, 0, []);
+  const saved = family.state!();
+  const next = await family.propose(after, sample.second, [], 20);
+  assert.ok(next);
+  const raw = (next.steps![0]!.resolutionExplanation as { choice: ReturnType<typeof reflectedPlacementChoice> }).choice;
+  const choice = captureChoiceRationale(raw, { observationRef: sample.afterRef, sequence: sample.sequence,
+    level: sample.level, stepIndex: 0 });
+  assert.ok(choice);
+  const text = renderSentence(choice.clause);
+  const detail = choice.facts.display as unknown as ReflectionDisplayFacts;
+  assert.equal(detail.returned?.observationRef, sample.afterRef);
+  if (sample.sequence === 209) {
+    assert.equal(next.actions[0]!.action_ref, 'ACTION2');
+    assert.deepEqual(detail.returned?.targets, { before: 58, after: 60, revealed: [[22, 10], [25, 10]] });
+    assert.match(text, /Action 209 revealed the marked cell at pixel \(23, 11\) and the marked cell at pixel \(26, 11\)/);
+    assert.match(text, /count of the marked cells changed from 58 cells to 60 cells/);
+    assert.equal(checked.seal_prefix, true, 'new visible targets already seal the native prefix');
+    assert.ok(recorded.resolutionAnimation);
+    const proof = cropObservedAnimation(recorded.resolutionAnimation, sample.first, [], sample.second);
+    assert.ok(proof);
+    assert.ok(proof.before.length > 1 && proof.after.length > 1, 'an old 16×1 line crop cannot show vertical movement');
+    const [left, top, right, bottom] = recorded.resolutionAnimation.bounds;
+    for (const [x, y] of [[1, 16], [1, 19], [22, 10], [25, 10]])
+      assert.ok(left <= x! && x! <= right && top <= y! && y! <= bottom, 'retain old/new line and newly visible targets');
+  } else {
+    assert.equal(next.actions[0]!.action_ref, 'ACTION3');
+    const wanted = sample.sequence === 132 ? [43, 13] : [22, 22];
+    const actual = sample.sequence === 132 ? [52, 28] : [40, 40];
+    assert.deepEqual(detail.returned?.selection?.requested.point, wanted);
+    assert.deepEqual(detail.returned?.selection?.observed.point, actual);
+    assert.match(text, /Action (132|225) showed that .* received the selection and .* did not receive the selection/);
+  }
+  // Explanation metadata is orthogonal to planning: restoring the same measured
+  // state without that metadata must produce the identical actions and forecasts.
+  const untouched = structuredClone(saved) as { orthogonal: { explanationReturn?: unknown } };
+  delete untouched.orthogonal.explanationReturn;
+  const baseline = createSicReflectedPlacement();
+  baseline.restore!(untouched);
+  const same = await baseline.propose(after, sample.second, [], 20);
+  assert.ok(same);
+  assert.deepEqual(next.actions, same.actions);
+  assert.deepEqual(next.steps!.map(step => step.expected_after), same.steps!.map(step => step.expected_after));
+  for (const step of next.steps!.slice(1)) {
+    const subsequent = (step.resolutionExplanation as { choice: ReturnType<typeof reflectedPlacementChoice> }).choice;
+    assert.equal((subsequent.facts.display as unknown as ReflectionDisplayFacts).returned, undefined);
+  }
+  const future = sample.afterRef.replace(/:revision:(\d+):/, (_match, value) => `:revision:${Number(value) + 1}:`);
+  const invalid = reflectedPlacementChoice(sample.facts, { ...detail, returned: { ...detail.returned!, observationRef: future } }, [...raw.evidence, future]);
+  assert.equal(captureChoiceRationale(invalid, { observationRef: sample.afterRef, sequence: sample.sequence, level: sample.level, stepIndex: 0 }), undefined);
+});
+
+
+for (const sample of returnCases.proofCases) test(`native AR25 A${sample.sequence}: acquired movement proof retains the piece, reflection, line and marked cells`, async () => {
+  const observe = (frame_rows: NativeRows, revision: number) => measureNativeObservation({ frame_rows,
+    frame_hash: String(revision), level: sample.level, levels_completed: sample.level - 1,
+    available_action_refs: ['ACTION1', 'ACTION2', 'ACTION3', 'ACTION4', 'ACTION5'], state: 'NOT_FINISHED' }, revision);
+  const before = await observe(sample.first, sample.sequence), after = await observe(sample.second, sample.sequence + 1);
+  const family = createSicReflectedPlacement();
+  const command = { action_ref: sample.facts.input, data: {} };
+  const proposal = { status: 'proposed', kind: family.id, actions: [command], needId: 'native-proof-regression',
+    local: { epoch: before.level_epoch, world: sample.facts.before, controls: sample.facts.controls,
+      tested: [], evidence: [], stopped: false }, plan: { action: command, after: sample.facts.expected, attempt: 'native-proof-regression' } };
+  const result = await family.record!(before, after, command, sample.first, sample.second, proposal, 0, []);
+  assert.ok(result.resolutionAnimation);
+  const proof = cropObservedAnimation(result.resolutionAnimation, sample.first, [], sample.second);
+  assert.ok(proof);
+  assert.ok(proof.before.length > 9 && proof.after.length > 9, 'the old one-row axis or fixed piece crop misses the causal comparison');
+  assert.ok(result.resolutionAnimation.focus?.some(region => region.label === 'Measured marked cells'));
+  assert.ok(result.resolutionAnimation.focus?.some(region => region.label === 'Line of reflection after the move'));
+  const [left, top, right, bottom] = result.resolutionAnimation.bounds;
+  for (const point of [(sample.facts as unknown as { display: ReflectionDisplayFacts }).display.selected?.point, (sample.facts as unknown as { display: ReflectionDisplayFacts }).display.projected?.point].filter(Boolean) as number[][])
+    assert.ok(left <= point[0]! && point[0]! <= right && top <= point[1]! && point[1]! <= bottom);
 });

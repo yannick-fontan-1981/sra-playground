@@ -8,7 +8,13 @@ export interface ReflectedSubject {
   readonly color: number;
   readonly point: NativePoint;
 }
+export interface ReflectionReturnFacts {
+  readonly observationRef: string;
+  readonly selection?: { readonly requested: ReflectedSubject; readonly observed: ReflectedSubject };
+  readonly targets?: { readonly before: number; readonly after: number; readonly revealed: readonly NativePoint[] };
+}
 export interface ReflectionDisplayFacts {
+  readonly returned?: ReflectionReturnFacts;
   readonly selected: ReflectedSubject | null;
   readonly requested: ReflectedSubject | null;
   readonly projected: ReflectedSubject | null;
@@ -37,7 +43,7 @@ export function reflectedPlacementChoice(f: ReflectionChoiceFacts, d: Reflection
   const copies = noun('reflection', { plural: true });
   const cover = pair(pieces, copies);
   const required: Clause[] = d.required ? [action('require', {
-    subject: noun('cover', { modifier: 'complete' }), content: action('be', {
+    subject: noun('plan', { modifier: 'selected' }), content: action('be', {
       subject: requested, location: at(d.required.point),
     }),
   })] : [];
@@ -48,8 +54,8 @@ export function reflectedPlacementChoice(f: ReflectionChoiceFacts, d: Reflection
       object: noun('selection', { of: requested }) }),
     check(action('transfer', { subject: command, object: noun('selection'),
       destination: { preposition: 'to', term: requested } })));
-    expected = check(relate('and', action('transfer', { subject: noun('selection'),
-      destination: { preposition: 'to', term: requested } }),
+    expected = check(relate('and', f.orthogonal ? action('change', { subject: noun('selection') })
+      : action('transfer', { subject: noun('selection'), destination: { preposition: 'to', term: requested } }),
     action('stay', { subject: noun('arrangement'), manner: 'in place' })));
   } else if (!d.projected || f.coveredAfter === null) {
     criterion = 'measure_named_contributor';
@@ -78,11 +84,33 @@ export function reflectedPlacementChoice(f: ReflectionChoiceFacts, d: Reflection
       subject: command, state: 'first', destination: { preposition: 'among', term: count('control', f.eligibleControls!.length, undefined, 'compatible') },
       instrument: f.orthogonal ? noun('order', { modifier: 'observed' }) : noun('priority', { of: noun('role', { of: selected }) }),
     })] : [];
-    why = sentences(...required, observedBasis, position, result, ...sample, ...priority);
+    const preparation: Clause[] = d.required && f.coveredAfter <= f.coveredBefore
+      ? [action('prepare', { subject: noun('movement', { modifier: 'projected' }),
+        object: noun('alignment', { modifier: 'planned', location: at(d.required.point) }) })] : [];
+    why = sentences(...required, observedBasis, position, result, ...preparation, ...sample, ...priority);
     const fixed = d.selected?.kind === 'piece' ? noun('line', { of: noun('reflection', { article: undefined }), plural: true }) : pieces;
     expected = sentences(check(relate('and', action('reach', { subject: selected, object: at(d.projected.point) }),
-      action('stay', { subject: fixed, manner: 'in place' }))), coverage, ...sample);
+      action('stay', { subject: fixed, manner: 'in place' }))),
+    check(action('match', { subject: noun('position', { of: copies, plural: true }),
+      object: noun('position', { modifier: 'projected', plural: true }) })), coverage, ...sample);
   }
-  return choiceRationale('reflection_detail.' + criterion, why, { ...f, display: d }, evidence,
+  const returned: Clause[] = [];
+  if (d.returned?.selection) {
+    const actual = d.returned.selection;
+    returned.push(action('show', { subject: noun('return', { modifier: 'earlier', evidenceActionRef: d.returned.observationRef }),
+      content: relate('and', action('receive', { subject: subject(actual.observed), object: noun('selection'), tense: 'past' }),
+        action('receive', { subject: subject(actual.requested), object: noun('selection'), tense: 'past', negative: true })), tense: 'past' }));
+  }
+  if (d.returned?.targets?.revealed.length) {
+    const targets = d.returned.targets;
+    const revealed = targets.revealed.map(point => noun('cell', { modifier: 'marked', location: at(point) }));
+    returned.push(action('reveal', { subject: noun('return', { modifier: 'earlier', evidenceActionRef: d.returned.observationRef }),
+      object: revealed.length <= 2 ? (revealed.length === 2 ? pair(revealed[0]!, revealed[1]!) : revealed[0]!)
+        : count('cell', revealed.length, undefined, 'marked'), tense: 'past' }),
+    action('change', { subject: noun('count', { of: noun('cell', { modifier: 'marked', plural: true }) }),
+      origin: count('cell', targets.before), destination: { preposition: 'to', term: count('cell', targets.after) }, tense: 'past' }));
+  }
+  return choiceRationale('reflection_detail.' + criterion, returned.length ? sentences(...returned, why) : why, { ...f, display: d }, evidence,
     { goal: action('cover', { object: count('cell', f.total, f.total, 'marked'), instrument: cover }), expected });
 }
+

@@ -14,6 +14,7 @@ import { assessDelivery, deliveryPigment, nextDeliveryStep, startRecoveredDelive
 import { explainGuardedFerryLeg, measureGuardedFerry, observeGuardedFerry, planGuardedFerry, type GuardedFerry } from './guarded-ferry.ts';
 import { carryChoiceRationale } from './choice-navigation-rationales.ts';
 import { guardedCarryChoice } from './choice-guarded-carry-clarity.ts';
+import { sequentialCarryChoice } from './choice-sequential-carry-clarity.ts';
 
 export const carryToFrameId = 'sic_carry_to_frame';
 export const learnCarryToFrameId = 'sic_learn_transport_from_motion';
@@ -214,7 +215,7 @@ function multipleProposal(family: string, observation: NativeObservation, delive
   const action = { action_ref: transfer.command, data: {} };
   return { status: 'proposed', kind: family, deliveries, actor, transfer, needId: need.id, actions: [action],
     steps: [{ action, expected_after: transfer.expect, resolutionExplanation: { ...explanation, evidence,
-      choice: carryChoiceRationale({ phase: transfer.phase, command: transfer.command, actor,
+      choice: sequentialCarryChoice({ phase: transfer.phase, command: transfer.command, actor,
         object: active.object.bbox, frame: active.frame.bbox, held: deliveries.held,
         movedTogether: !!deliveries.held, interaction: deliveries.model.interaction,
         delivered: deliveries.delivered, crossing: deliveries.model.crossing,
@@ -222,6 +223,9 @@ function multipleProposal(family: string, observation: NativeObservation, delive
         ...(nextPickup && next ? { nextPickup: next.object.bbox } : {}),
         ...(deliveries.pickupOrder ? { pickupOrder: { ...deliveries.pickupOrder, selected: deliveries.delivered,
           distance: deliveries.pickupOrder.options[deliveries.delivered]!.distance } } : {}) },
+      { ink:active.object.palette_value,expectedActor:transfer.expect,total:deliveries.cargo.length,
+        finalDelivery:transfer.phase==='release'&&deliveries.delivered+1===deliveries.cargo.length,
+        ...(next?{nextPickup:{ink:next.object.palette_value,box:next.object.bbox}}:{}) },
       [...new Set([...evidence, ...(deliveries.pickupOrder ? [deliveries.pickupOrder.evidence] : [])])]),
       ...(deliveries.held && deliveries.refs.length ? { primaryEvidence: deliveries.refs.at(-1) } : {}) } }],
     binding: { observation_ref: ref, level_epoch: observation.level_epoch },
@@ -305,7 +309,7 @@ function guardedProposal(family: string, observation: NativeObservation, run: Gu
               radius: run.radius, remaining: plan.length - index, revised: !!revision, rejected: run.rejected.length,
               ...(next ? { next: { role: next.role, after: nextIndex - index, at: plan[nextIndex - 1]!.expect.actor } } : {}),
               ...(run.transportEvidence?.movement ? { transportEvidence: run.transportEvidence.movement } : {}),
-              ...(pickupDistances ? { pickupDistances } : {}) } }, run, plan, index, choiceEvidence),
+              ...(pickupDistances ? { pickupDistances } : {}) } }, run, plan, index, choiceEvidence, newPlan),
           ...(contactFocus.length ? { boardFocus: contactFocus, retainDecisionBoard: true } : {}),
           ...(revision ? { revision } : {}) } };
     }),

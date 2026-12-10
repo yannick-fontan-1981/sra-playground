@@ -3,13 +3,13 @@
 ## Point de reprise
 - Branche : `codex/sic-clarity-lot-2`.
 - Base imposée et vérifiée sur GitHub : `966661d1a2537918c5bb9be20f980efafdabd2ef` (main, PR #318).
-- Stade : 6 jeux rejoués avec succès, 41 niveaux et 990 actions conformes à F. Revue complète des trois priorités effectuée ; complément des preuves R11L/CATR et des trois champs UPST rejoué avec succès sur `046ec049`, delta éditorial en cours de revue.
+- Stade : 6 jeux rejoués avec succès, 41 niveaux et 990 actions conformes à F. Revue complète des trois priorités effectuée ; complément des preuves R11L/CATR et des trois champs UPST rejoué avec succès sur `046ec049`, delta éditorial CATR effectué (3,3/5 sur046), deltas R11L/UPST en cours de revue.
 - Sources évaluées : priorités initiales `5c4e65977e91c78c68fa8b3ecca7304e4fb63659`, complément natif `046ec049d8e29055889336e6fa86f8b0a376edd1` ; AR25/BP35/CATL `874aeb063c4f63bbbe7b9abf35fe207809b4cccb`. Les notes F restent liées à `4f9d2632957dfafcb9752a870435ca91d6ac4bc4`.
 - Intégration main, campagne complète et publication : différées jusqu'au rapprochement des cinq lots, conformément à la demande.
 
 ## Prochaine action à cette tête
 1. Comparer uniquement les champs et preuves modifiés des priorités entre 5c4e6597 et 046ec049 ; conserver les revues intégrales déjà faites.
-2. Terminer les revues ordonnées AR25/BP35 sur 874aeb06 ; intégrer leurs corrections avec celle des groupes CATL, puis rejouer ces seuls jeux depuis L1.
+2. Lire le nouveau run AR25/BP35/CATL demandé dans ce commit. Leurs 700 actions sur874aeb06 ont été relues ; les corrections sont intégrées. Après succès, examiner leurs seuls deltas, sans répéter la campagne initiale.
 3. Préparer CGWL/COLM/COMB/CONN. CGWL, CWSE, MEMO et SEQN ont des producteurs spécifiques et contre-exemples locaux, sans nouvelle preuve native à ce stade.
 
 Les sections ci-dessous conservent l'historique ; cette section et le dernier reçu priment pour la reprise.
@@ -141,3 +141,14 @@ Le correctif CATL des groupes contigus et les producteurs CGWL, CWSE, MEMO et SE
 Les quatre fiches précisent les preuves F relues, ce qui est construit dans les tests et ce qui doit encore être mesuré. Les notes historiques ne sont pas réattribuées à ces nouvelles sources.
 
 Prochaine action exacte : recevoir les correctifs groupés AR25/BP35, compléter les tests ciblés dans le workflow puis figer le rejeu AR25/BP35/CATL. Ensuite CGWL/COLM/COMB/CONN ; les autres préparations sont déjà sauvées, sans campagne implicite.
+
+
+## Gel du complément AR25 / BP35 / CATL après lecture intégrale
+
+- AR25 : 255 actions et 765 champs relus sur874, neuf preuves visuelles inspectées. Note **3,0/5**, propositions Why4/Check9/Observed0 sur cette source seulement. `ar25-review.md` et `ar25-actions-874aeb06.json` conservent les verdicts. Le nouveau producteur distingue le plan retenu de toute solution, explique les sélections réellement obtenues A132→133/A225→226 et les deux cibles découvertes A209→210, et conserve des preuves couvrant axes, pièces, reflets et cibles. Les 12 tests AR25 natifs/synthétiques passent localement.
+- BP35 : les 397 actions et les trois canaux ont été relus, avec douze paires de preuves. Les corrections incluent les commandes encore inconnues, alternatives situées, arrêt immédiat distinct du trajet futur, vrais témoins persistants d'inversion/propagation, et Check stationnaire après inversion quand un support empêche le mouvement. Dix-sept tests ciblés passent. Le producteur ne prétend pas que la nouvelle tuile partage l'encre de l'ancien témoin d'inversion. Le lien avec le nœud futur non conservé par la recherche reste ouvert et orange.
+- CATL : correction des huit décisions de groupes contigus, avec contre-exemple où une seule couleur est séparée. Note3,8 liée874 tant que le delta n'est pas relu.
+- CATR : revue différentielle046 sauvegardée, note **3,3/5** ; 41 paires Why/Check relues,80 textes repris avec empreintes,14 preuves inspectées. Propositions Why38/Check106/Observed0 sur121actions. Sept Why modifiés restent orange ; aucune admission commune.
+- CGWL : préparation étendue aux dépôts séquentiels A31/A46/A64 ; l'ancien site d'attente n'est plus utilisé pour localiser un objet tenu. Les mouvements avant traversée conservent le transfert prévu de l'autre côté. Dix contre-exemples locaux passent, aucun nouveau rejeu CGWL crédité.
+
+La demande de ce commit rejoue **uniquement AR25, BP35 et CATL**, depuis L1, un worker et budgets d'origine. Prochaine action exacte : lire la conclusion/artefact du run de ce SHA ; vérifier 23niveaux/700actions et tracesF, puis revue différentielle. Après ce résultat, lancer CGWL/COLM/COMB/CONN lorsque les deux producteurs restants sont prêts. Les tests des préparations CGWL/CWSE/MEMO/SEQN sont ajoutés au contrôle de types du checkout complet, sans crédit de réussite native pour ces jeux.

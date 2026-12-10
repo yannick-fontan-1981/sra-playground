@@ -21,3 +21,8 @@ Les 101 actions F du parcours gardé sont le périmètre du producteur modifié 
 ## Prochaine action exacte
 
 Inclure CGWL dans la série CGWL/COLM/COMB/CONN après les priorités et AR25/BP35/CATL. Relire ensuite les 167 actions dans l'ordre, comparer Why, Check et chaque candidat Observed séparément, inspecter en particulier L5 A104–106 puis L6 A166–167.
+
+
+## Complément avant rejeu
+
+Lecture ordonnée F terminée sur les167actions. Les dépôts finaux séquentiels A31/A46/A64 annonçaient une autre traversée : le producteur propre distingue maintenant le dernier dépôt de la collecte suivante. Il conserve le nom du prochain objet, la position immédiate et les livraisons antérieures. Les positions d'un objet tenu viennent de sa boîte courante. Les mouvements gardés précisent aussi le transfert après traversée et le nombre de mouvements de l'autre côté ; un dépôt sur le côté de départ ne devient pas un récepteur inventé. Dix contre-exemples passent. Statut toujours : en attente du rejeu de la série3. Note et blancs inchangés.

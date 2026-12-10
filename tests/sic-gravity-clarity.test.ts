@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { chooseProtectedGravityStep } from '../src/sic/protect-gravity-route.ts';
+import { chooseProtectedGravityStep, createSicProtectGravityRoute } from '../src/sic/protect-gravity-route.ts';
 import { gravityChoiceSites, gravityClarityRationale, descentClarityRationale,
   type GravityClarityFacts, type DescentClarityFacts } from '../src/sic/choice-gravity-clarity.ts';
 import { captureChoiceRationale, type ChoiceRationale } from '../src/sic/choice-rationale.ts';
@@ -136,10 +136,153 @@ test('predicted propagation does not invent an earlier-return proof', () => {
   const tiles = Array<string>(100).fill('air');
   tiles[26] = 'propagating'; tiles[73] = 'wall';
   const sites = gravityChoiceSites({ width: 10, tiles, target: 26, landing: 63, direction: 1,
-    edit: 'spread', frontier: false, visibleExit: null, previousDirection: 1, knownExit: false });
+    edit: 'spread', changes: [[16, 'propagating']], frontier: false, visibleExit: null, previousDirection: 1, knownExit: false });
   const { why } = text(gravityClarityRationale({ edit: 'spread', frontier: false,
     unknownEdit: true, direction: 1, at: 63, landing: 63, exit: null, scene: { width: 10, tiles },
     spreading: false, sites }, [ref]));
   assert.match(why, /projected change may extend/);
   assert.doesNotMatch(why, /earlier return|showed/);
+});
+
+test('an unlearned movement is a hypothesis and an equal-score comparison names both actual options', () => {
+  const unknown = descent();
+  unknown.movementKnown = false;
+  assert.match(text(descentClarityRationale(unknown, evidence)).why, /Right may approach/);
+  assert.match(text(descentClarityRationale(descent(), evidence)).why, /Right can approach/);
+  const tie = descent();
+  tie.candidates = [tie.candidates[0]!, { ...tie.candidates[1]!, score: 12, commands: 5 }];
+  const selected = text(descentClarityRationale(tie, evidence)).why;
+  assert.match(selected, /selected option at pixel \(46, 40\).*other option at pixel \(10, 40\)/);
+  assert.match(selected, /because 3 commands (?:is|are) less than 5 commands/i);
+  tie.candidates = [tie.candidates[0]!, { ...tie.candidates[1]!, commands: 3 }];
+  const equal = text(descentClarityRationale(tie, evidence)).why;
+  assert.match(equal, /selected option at pixel \(46, 40\).*other option at pixel \(10, 40\).*require 3 commands/);
+  assert.match(equal, /tied routes follow the order of the search/i);
+  assert.doesNotMatch(equal, /less than/);
+});
+
+test('a drop still checks entry into the chosen column before identifying an unknown returned stop', () => {
+  const facts = { ...descent(), drop: true };
+  const { check } = text(descentClarityRationale(facts, evidence));
+  assert.match(check, /piece enters the projected column at pixel \(28, 40\)/);
+  assert.match(check, /Identify the stop of the piece in the returned view/);
+  assert.doesNotMatch(check, /piece reaches pixel/);
+});
+
+function gravityFixture(overrides: Partial<GravityClarityFacts> = {}): GravityClarityFacts {
+  const tiles = Array<string>(100).fill('air');
+  tiles[26] = 'propagating'; tiles[73] = 'wall';
+  return { edit: 'spread', frontier: false, unknownEdit: false, direction: 1, at: 63, landing: 63,
+    exit: null, scene: { width: 10, tiles }, spreading: true,
+    sites: gravityChoiceSites({ width: 10, tiles, target: 26, landing: 63, direction: 1,
+      edit: 'spread', changes: [[26, 'air'], [16, 'propagating']], frontier: false,
+      visibleExit: null, previousDirection: 1, knownExit: false }),
+    ...overrides };
+}
+
+test('a new immediate support appears whereas an observed support remains visible', () => {
+  const facts = gravityFixture();
+  const tiles = Array<string>(100).fill('air'); tiles[26] = 'propagating';
+  facts.sites = gravityChoiceSites({ width: 10, tiles, target: 26, landing: 63, direction: 1,
+    edit: 'spread', changes: [[26, 'air'], [73, 'propagating']], frontier: false,
+    visibleExit: null, previousDirection: 1, knownExit: false });
+  assert.equal(facts.sites.supportPresentBefore, false);
+  const created = text(gravityClarityRationale(facts, evidence)).check;
+  assert.match(created, /support at row 8, column 4 appears/);
+  assert.doesNotMatch(created, /support at row 8, column 4 remains/);
+  tiles[73] = 'wall';
+  facts.sites = gravityChoiceSites({ width: 10, tiles, target: 26, landing: 63, direction: 1,
+    edit: 'spread', changes: [[26, 'air']], frontier: false,
+    visibleExit: null, previousDirection: 1, knownExit: false });
+  assert.equal(facts.sites.supportPresentBefore, true);
+  assert.match(text(gravityClarityRationale(facts, evidence)).check, /support at row 8, column 4 remains visible/);
+});
+
+test('the visible exit behind one control and the planned later approach are not confused with the immediate stop', () => {
+  const facts = gravityFixture({ edit: 'invert', direction: -1, routeBasis: { kind: 'openExitCorridor' } });
+  facts.sites = { ...facts.sites, visibleExit: [2, 4], knownExit: true };
+  const corridor = text(gravityClarityRationale(facts, evidence));
+  assert.match(corridor.why, /tile at row 3, column 7 blocks the route to the visible exit at row 5, column 3/);
+  assert.match(corridor.check, /tile at row 3, column 7 opens/);
+  const approach = gravityFixture({ edit: undefined, routeBasis: { kind: 'approach', moves: 7, rows: 7 } });
+  approach.sites = { ...approach.sites, knownExit: true };
+  const planned = text(gravityClarityRationale(approach, evidence)).why;
+  assert.match(planned, /projected route requires 7 commands to approach the remembered exit by 7 rows/);
+  assert.doesNotMatch(planned, /next stop over 7|distance/);
+});
+
+test('terrain outside the current view need not be unknown and the Check retains the direction to inspect', () => {
+  const facts = gravityFixture({ edit: undefined, frontier: true, landing: 118, direction: 1,
+    routeBasis: { kind: 'approach', moves: 1, rows: 7 } });
+  facts.sites = { ...facts.sites, landing: null, support: null, knownExit: true };
+  const { why, check } = text(gravityClarityRationale(facts, evidence));
+  assert.match(why, /terrain beyond the current view/);
+  assert.doesNotMatch(why, /unknown terrain|terrain that is unknown/);
+  assert.match(check, /piece moves toward the lower rows/);
+  assert.match(check, /Identify the observed stop/);
+});
+
+test('a learned effect cites its retained prior return and cannot borrow the current or future observation', () => {
+  const spread = gravityFixture({ spreadingEvidence: [earlier] });
+  const accepted = text(gravityClarityRationale(spread, evidence));
+  assert.match(accepted.why, /earlier return showed.*matching tile extends into the adjacent cells/);
+  assert.ok(JSON.stringify(accepted.captured.clause).includes('"evidenceActionRef":"' + earlier + '"'));
+  assert.doesNotMatch(text(gravityClarityRationale({ ...spread, spreadingEvidence: [ref] }, evidence)).why, /earlier return/);
+  assert.doesNotMatch(text(gravityClarityRationale({ ...spread, spreadingEvidence: undefined }, evidence)).why, /earlier return/);
+  const future = 'native:gravity-clarity:epoch:4:revision:65:frame:cdef';
+  const invalid = gravityClarityRationale({ ...spread, spreadingEvidence: [future] }, [ref, future]);
+  assert.equal(captureChoiceRationale(invalid, { observationRef: ref, sequence: 64, level: 3, stepIndex: 0 }), undefined);
+  const invert = gravityFixture({ edit: 'invert', inversionEvidence: [earlier] });
+  assert.match(text(gravityClarityRationale(invert, evidence)).why, /earlier return showed.*a tile reverses the direction/);
+  invert.unknownEdit = true;
+  const unlearned = text(gravityClarityRationale(invert, evidence)).why;
+  assert.match(unlearned, /tile at row 3, column 7 may reverse/);
+  assert.doesNotMatch(unlearned, /earlier return/);
+});
+
+test('clearing a propagated center with no new supports opens the named passage without inventing new stops', () => {
+  const facts = gravityFixture();
+  facts.sites = { ...facts.sites, newSupports: [] };
+  const { why, check } = text(gravityClarityRationale(facts, evidence));
+  assert.match(why, /Clear the tile at row 3, column 7 to open the passage at row 3, column 7/);
+  assert.doesNotMatch(why, /prepare the projected supports|projected change may extend/);
+  assert.doesNotMatch(check, /supports.*appear/);
+});
+
+test('restoring a level boundary keeps the witnessed effect and observation together only from the immediately preceding level', () => {
+  const family = createSicProtectGravityRoute();
+  assert.ok(family.restore); assert.ok(family.state);
+  const saved = { state: null,
+    reversal: { epoch: 2, spreadingInk: 11, spreadingRef: earlier, inversionRef: earlier, refs: [ref] },
+    reversalWitness: { epoch: 3, refs: [ref] } };
+  family.restore(saved);
+  const restored = family.state() as { reversalWitness: { spreadingInk?: number; spreadingRef?: string; inversionRef?: string; refs: string[] } };
+  assert.equal(restored.reversalWitness.spreadingInk, 11);
+  assert.equal(restored.reversalWitness.spreadingRef, earlier);
+  assert.equal(restored.reversalWitness.inversionRef, earlier);
+  assert.deepEqual(restored.reversalWitness.refs, [ref], 'Navigation refs remain unchanged');
+  family.restore({ ...saved, reversalWitness: { epoch: 4, refs: [ref] } });
+  const unrelated = family.state() as typeof restored;
+  assert.equal(unrelated.reversalWitness.spreadingRef, undefined);
+  assert.equal(unrelated.reversalWitness.inversionRef, undefined);
+});
+
+test('a reversal blocked by an immediate support checks the control and stationary piece instead of promising movement now', () => {
+  const facts = gravityFixture({ edit: 'invert', direction: -1, at: 63, landing: 63, inversionEvidence: [earlier] });
+  const { why, check } = text(gravityClarityRationale(facts, evidence));
+  assert.match(why, /selected route requires the upward movement/);
+  assert.match(check, /tile at row 3, column 7 opens/);
+  assert.match(check, /piece remains at row 7, column 4/);
+  assert.doesNotMatch(check, /piece moves toward|piece reaches/);
+  const moved = { ...facts, landing: 53, sites: { ...facts.sites, landing: [3, 5] as const } };
+  assert.match(text(gravityClarityRationale(moved, evidence)).check, /piece moves toward the upper rows/);
+});
+
+test('one newly projected support remains singular in both channels', () => {
+  const facts = gravityFixture();
+  assert.equal(facts.sites.newSupports.length, 1);
+  const { why, check } = text(gravityClarityRationale(facts, evidence));
+  assert.match(why, /projected support at row 2, column 7/);
+  assert.match(check, /support at row 2, column 7 appears/);
+  assert.doesNotMatch(check, /supports at row 2, column 7/);
 });

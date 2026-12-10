@@ -1,90 +1,95 @@
-# Lot 2 — AR25: name the selected piece or reflection axis
+# Lot 2 — AR25 : revue chronologique A1–255
 
-## Reprise
+## Reprise et périmètre
 
-- Branch: `codex/sic-clarity-lot-2`.
-- Source inspected: `966661d1a2537918c5bb9be20f980efafdabd2ef`.
-- Producer: `src/sic/reflected-placement.ts`, blob `f58d81259b9cde39bd85715c41e0917a01cc81a0`.
-- Status: prepared candidate; tests, AR25 native replay and viewer reading pending.
-- Source SHA for measurement: freeze the commit containing these changes and record its SHA in the lot resume before running the game.
-- Next action: run `tests/sic-reflection-clarity.test.ts` and `tests/sic-choice-route-rationales.test.ts`; replay AR25 from L1 with the frozen budgets, compare its 255 public commands/returns to F, then read A1, A4, A32, A209 and A255 in sequence with the new fields and images.
-- Admission and score: unchanged. No native quality score is assigned from this source inspection.
+- Branche : `codex/sic-clarity-lot-2` ; départ main PR #318 `966661d1a2537918c5bb9be20f980efafdabd2ef`.
+- Source native relue : **`874aeb063c4f63bbbe7b9abf35fe207809b4cccb`**.
+- [Run 48468246045](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48468246045), job `148885648545`, artefact `16365410739`.
+- Résultat vérifié : **8 niveaux, 255 actions**, réparties **17, 11, 40, 22, 28, 53, 37, 47** ; commandes/niveaux et préfixes identiques à F, sans récupération.
+- Lecture effectuée : les **255 Why, Check et alternatives Observed**, dans l’ordre et face au texte hérité de la même action. Inspection visuelle de neuf couples de plateaux publics et preuves recadrées : A1, A33, A132, A133, A209, A210, A225, A226, A255. Aucune inspection live de Playground, ni déclaration de lecture des 255 images.
+- Note de ce seul périmètre : **3,0/5**. La note historique F, fondée sur A1/A4/A32/A209/A255, reste inchangée.
+- Prochaine action : rejouer le correctif groupé depuis L1, comparer les 255 commandes et huit préfixes à F, relire les deltas de texte A33/A132–133/A209–210/A225–226 et les preuves A1/A33/A209. Les correctifs préparés ne sont pas crédités à la source 874aeb06.
 
-## Reused F evidence
+Le [relevé intégral des 255 actions](ar25-actions-874aeb06.json) contient les textes comparés, les verdicts séparés et motivés, les faits source, leurs empreintes, les références connues avant commande et les preuves. Les [corrections préparées après cette lecture](ar25-corrections-874aeb06.md) restent distinctes du reçu natif initial. Aucun registre commun n’est modifié.
 
-The F receipt [candidate-f-native-receipts/AR25.json](../sic-choice-rationale-109/candidate-f-native-receipts/AR25.json) is attached to `4f9d2632957dfafcb9752a870435ca91d6ac4bc4`. It records **8 levels and 255 actions**, without recovery: **17, 11, 40, 22, 28, 53, 37, 47**. All actions came from `sic_reflected_placement`; none lacked a candidate Why, but all remained unreviewed for admission.
+## Reçus, source et contrôle de fidélité
 
-The [F sampled quality review](../sic-choice-rationale-109/candidate-f-sampled-quality-review.json) covers **A1, A4, A32, A209 and A255**, five of 255 actions and five of ten clause forms. Its dimensions remain historical: clarity 1.5, fidelity 3, continuity 1.5, evidence 3, decisive dynamic coverage 0/24. This work does not relabel that review as a complete current-source review.
+Les notes F et le reçu AR25 ont été relus avant le premier rejeu : le défaut signalé était l’identité de la pièce ou de l’axe, la cible visée et un Check insuffisant. La source exacte 966661d1 a servi de base ; le vieux checkout modifié n’a pas été repris comme source. Le premier essai sur ce67 avait échoué dans deux assertions de grammaire avant le rejeu ; seul 874aeb06 porte le résultat natif présenté ici.
 
-## Problem reconstructed from the actual selecting branch
+Sur les 255 actions, les faits exportés sont identiques à ceux du producteur ; hashes des faits et plateaux publics, références connues avant commande, coordonnées sélectionnées/projetées et nombres de cibles couvertes ont été recalculés. Aucun écart. Le parcours de huit niveaux est celui de F. Ces contrôles démontrent la traçabilité mécanique, sans suffire à qualifier la phrase pour un novice.
 
-The common `reflectionChoiceRationale` receives the selected `focus`, requested `desired`, before/expected worlds, complete-cover solution and control roles. Its sentence nevertheless says only “measured displacement”, “modeled placement” and “matching role”. The information needed to say **which piece or axis, which immediate position and which required final position** is already available.
+Le dénominateur canonique est **35 moments décisifs**, issus de **22 variantes de clauses**, des entrées et dernières actions de niveaux. Les 35 ont Why, Check, au moins un candidat Observed, faits source et preuve antérieure liée. Les ruptures de sélection A132/A225 et la découverte A209 ont aussi été relues explicitement, bien qu’une rupture importante ne crée pas toujours une nouvelle forme grammaticale.
 
-In `coveragePlan`, the complete-cover solution first selects the axis when its position differs, otherwise an unfinished piece. When the desired contributor is unselected, the command tests selection. Once selected, controls are filtered for direction and distance, with matching-role controls sorted before compatible piece controls. The native branch distinguishes measuring, transferring a learned displacement and using a confirmed displacement. The explanation must preserve those distinctions.
+## Verdicts sur la source 874aeb06
 
-The orthogonal branch separately identifies a horizontal line, vertical line or individual selected piece, then plans the axis positions or piece translation. Its count of projected covered cells is already computed for each step.
+| Champ | Proposition en blanc sur les actions relues | Orange à conserver | Motif principal |
+| --- | ---: | ---: | --- |
+| Why | 4 | 251 | Les quatre mesures initiales nomment objet et but sans annoncer d’acquis. Les autres formulations transforment le plan choisi en nécessité de toute couverture ; certaines perdent préparation, sélection réelle ou découverte. |
+| Check | 9 | 246 | Quatre mesures et cinq sélections à un axe conservent la portée utile. Les mouvements perdent la vérification des reflets ; onze sélections orthogonales prétendent vérifier un destinataire encore inconnu. |
+| Observed | 0 | 255 | Chaque alternative générique perd une identité, un retour physique, une couverture mesurée ou une limite du témoin de fin. |
 
-## Candidate correction
+Les alternatives Observed ne sont pas concaténées dans Playground : `findingPresentation` choisit un candidat ou l’hérité. Des chaînes identiques dans l’export ne sont pas un bug de duplication du rendu. Chaque candidat est évalué séparément. Aucun critère n’est globalement qualifié par ces propositions par action.
 
-A separate `choice-reflected-placement-rationale.ts` names the selected and requested contributors, their current, projected and required positions, and a marked target newly covered by the projection when one exists. The complete native solution and controls stay in the retained facts.
+## Premier lien à deviner : A4, déplacer sans gagner de couverture
 
-The source derives those display facts from the same native worlds and solution. For a committed sequence, the immediate positions come from that step's previous and predicted worlds. The required final position is derived from the original selected solution, so the solution's displacement is not applied twice to later prefix steps.
+**Hérité A4 :** “The cover plan moves this piece so its reflected copy can reach marked cells. This step keeps the current coverage while setting up the remaining moves.”
 
-The extra coverage facts use the existing `reflectCoverPoints` operation, without changing the plan or controls. They include a sample of newly covered and retained targets and counts of newly covered/lost targets.
+**Composé A4 :** “The complete cover requires that the black piece at pixel (17, 17) is at pixel (5, 47).” La suite annonce la prochaine position (14,17), la mesure acquise et une couverture inchangée à 0/5.
 
-The new composer is used only for `sic_reflected_placement`. The other entry point in the same file, `sic_coordinate_observed_motion`, retains the common composer; its new display derivation is lazy and is not evaluated there. No game identifier gates the production explanation.
+Le nom, la position de départ et l’arrivée immédiate sont meilleurs. Mais « complete cover requires » affirme une nécessité que `solution` ne démontre pas pour toutes les solutions. Le fait réel est : SIC a choisi un plan qui place cette pièce en (5,47). Le lecteur doit aussi deviner pourquoi le pas intermédiaire à couverture nulle prépare ce plan. Le correctif propre au lot dit **“The selected plan requires …”** et explicite la préparation vers cet alignement quand la couverture n’augmente pas.
 
-New criteria use `reflection_detail.*`. They cannot inherit a broad admission for the former `reflection.*` sentence. No admission registry, shared grammar, renderer or public rating file is changed.
+A33 est le cas plus sensible : la ligne horizontale va de (2,38) à (2,35), vers l’alignement (2,29), mais la couverture baisse de 4/26 à 2/26. L’hérité nommait cette perte temporaire. Le nouveau texte initial gardait le compte sans sa fonction préparatoire ; le correctif conserve la baisse et l’articule au plan. Il ne la présente pas comme un progrès immédiat.
 
-## Separate channels and examples
+## Contrôle transféré et plan maintenu pendant un préfixe
 
-The following are source-level comparisons. Exact rendered native text and hashes must be added after the replay.
+A18 vérifie Left sur la ligne verticale et A29 vérifie Up sur la ligne horizontale. Le candidat distingue correctement la commande transférée d’une mesure acquise : “Check whether …” avant confirmation, “The measured displacement supports …” ensuite. Ce gain est réel, même quand le Why entier reste orange pour un autre défaut.
 
-### L3 A32 — line selection and movement
+La destination finale ne dérive pas pendant les préfixes. A104–111 garde (14,17), tandis que l’hérité répète une distance restante de neuf cases déjà partiellement parcourue. La nouvelle phrase est plus fidèle sur ce point. Elle ne doit donc pas être jugée uniquement par ressemblance avec une formulation héritée parfois périmée.
 
-- **Legacy Why:** “The cover plan moves the line of reflection from row 14 to 13 on this step. The projected coverage changes from 0 to 4 of 26 marked cells.”
-- **F composed Why:** a measured displacement supports required alignment; complete cover requires a modeled placement; coverage changes from 0 to 4; Up wins among two controls by a “matching role”.
-- **Candidate Why:** names the horizontal/vertical reflection line from the native world, its current and next pixel positions, the final position needed by the complete-cover solution, the 0→4/26 coverage projection and one newly covered marked cell. The priority sentence refers to the role of that named contributor.
-- **Candidate Check:** check the named line's next position, unchanged direct pieces, four of 26 marked cells covered and the located example target.
-- **Evidence:** `world.focus`, `world.dim`, `axis`, `plan.choice.axis`, `plan.choice.eligibleControls`, before/expected worlds and current/prior observation references.
-- **Verdict:** both candidate fields await exact native reading and independent admission.
+À A32/A33, “with the priority of the role” demeure abstrait. La source `coveragePlan` trie d’abord les contrôles déjà mesurés pour le rôle sélectionné, puis ceux transférés depuis une pièce, puis l’ordre de commande. Il faut nommer cette préférence réelle dans le producteur propre au lot ; tant que cette liaison reste opaque, ces Why gardent leur réserve même après les autres corrections.
 
-### L8 A209 — horizontal axis, not an anonymous pattern
+## A132→133 et A225→226 : la sélection change le plan
 
-- **Legacy Observed:** “The selected horizontal line reached its predicted position. The measured layout accounts for 0 of 60 marked cells under pieces or reflections.”
-- **F composed Observed:** “A pattern moved from pixel (1, 16) to pixel (1, 19). The return supported the prediction after Down.”
-- **Candidate Why/Check:** identify the selected horizontal reflection line and the position expected after Down, explain the final line position required by the cover plan, and preserve the check that the pieces stay in place.
-- **Observed:** unchanged orange. Naming the contributor before the action does not repair the common generic return projector.
+A132 veut sélectionner la pièce noire (44,14), que le plan courant déplacerait en (23,50). Son Check composé demande que la sélection arrive précisément sur cette pièce. Le retour réel sélectionne pourtant **la pièce (53,29)** ; la réconciliation accepte cet arrangement fixe avec son nouveau foyer. A133 recalcule un plan pour la pièce effectivement sélectionnée, la déplace à gauche en (50,29) et vise (8,41).
 
-### L8 A255 — complete cover
+L’hérité demandait prudemment **quel élément reçoit le marqueur**. Le Check composé a perdu cette incertitude, tandis que son Observed générique ne permet pas de comprendre le changement du geste suivant. La même rupture se reproduit à A225→226 : la pièce demandée est (23,23), la pièce réellement sélectionnée est (41,41), puis SIC la déplace à gauche.
 
-- **Legacy Observed:** the winning animation shows a piece or reflection covering every marked cell, followed by official completion.
-- **F composed Observed:** only “SIC completed level 8.”
-- **Candidate Check:** names the contributor's final movement and asks for all 60 marked cells covered by the pieces and reflected copies.
-- **Observed:** remains orange; official completion cannot replace the physical coverage proof.
+Le correctif conserve un fait d’explication **après le retour réellement réconcilié**, sans modifier la recherche. Le Why suivant cite l’action acquise : **“Action 132 showed that the piece at pixel (53, 29) received the selection and the piece at pixel (44, 14) did not receive the selection.”** Avec la palette native, l’objet retrouve sa couleur noire. Le nouveau Check orthogonal demande changement de sélection et arrangement fixe, sans garantir la pièce souhaitée. Les tests rejouent les images et mondes natifs de A132/A225 et vérifient que commandes et prédictions restent identiques avec ou sans cette mémoire d’explication.
 
-### Initial measurement, selection, and temporary loss
+## A209→210 : deux cibles deviennent visibles
 
-The candidate never describes an unmeasured direction as a measured displacement. A selection checks whether the marker transfers to the requested piece or line while the arrangement stays fixed; it does not promise movement during selection. A transferred control remains a question until its current-instance displacement is confirmed. A temporary decrease in coverage is explicitly reported rather than called progress.
+Le Check avant A209 prévoit correctement **0/58** : à cet instant, 58 cibles sont connues. Son retour rend visibles deux cellules supplémentaires aux pixels **(23,11) et (26,11)**. Le modèle réconcilié compte donc 60 cibles, et A210 parle de 0/60.
 
-## Common integration request: the return must keep the contributor's identity
+Il serait infidèle de réécrire le Check de A209 avec 60 avant la découverte. Le manque est dans le lien de retour vers A210. Le correctif cite A209, nomme les deux cellules révélées, puis dit que le compte est passé de 58 à 60. Le fait contient l’observation acquise et les deux sites ; une référence future est refusée par les tests. Le sceau du préfixe sur nouvelles cibles est celui du moteur déjà existant.
 
-The common result projector reduces the selected axis to “a pattern”, and final coverage to official completion. Proposed return schema should retain:
+## Check et Observed : fidélité séparée
 
-- selected contributor kind/orientation/color and before/actual positions;
-- measured or unverified actual displacement;
-- physical target coverage in the returned frame and the exact checked animation-frame index;
-- preserved axes/pieces, and a bounded example of a newly covered or still-uncovered target;
-- before/after observation references and whether the final arrangement was actually observed.
+Le Check des mouvements situe bien la pièce ou la ligne à sa position suivante, conserve les éléments fixes et donne le compte projeté de cibles. Il ne demande plus explicitement de comparer les positions des copies réfléchies, alors que l’hérité et la réconciliation le faisaient. Un compte identique ne suffit pas à rendre la géométrie compréhensible. Le correctif ajoute **“Check whether the positions of the reflections match the projected positions.”**
 
-Tests proposed for common integration: horizontal and vertical axes vs a piece, a selection-only command, same command with a different selected contributor, transferred displacement contradicted by return, coverage decreasing temporarily, incomplete/wrong winning animation, and next-level frame rejection. Keep Why, Check and Observed independently qualified.
+Les Observed génériques ne disent pas quel contributeur ou quel reflet produit le motif déplacé, ni combien de cibles sont effectivement couvertes. À A145/A165/A193/A198/A200–202, le déplacement du « pattern » diffère du pas de la pièce ; une copie, un autre composant ou un autre repère peut l’expliquer, mais la phrase ne le relie pas. Ce constat n’est pas transformé en accusation numérique sans correspondance d’objet. Le cas et un test de liaison du retour physique sont remis à l’intégration commune.
 
-## Validation scope and remaining reading
+Aux fins **A17/A28/A118**, l’hérité garde une réserve : la couverture complète était projetée mais le retour ne la confirme pas entièrement. Aux fins **A68/A90/A171/A208/A255**, le témoin d’animation soutient effectivement la couverture complète. “SIC completed level …” perd cette distinction dans les deux cas. L’orange doit donc rester par candidat Observed jusqu’à une projection commune fidèle des faits acquis.
 
-- Existing F receipt and five historical sample notes read before any new replay: yes.
-- Current selection/planning branches and the common composer read: yes.
-- Common grammar vocabulary used by the new composer checked statically: yes.
-- Local execution: unavailable (executor offline).
-- New targeted tests: `tests/sic-reflection-clarity.test.ts`, for contributor identity, current/required position, target coverage, selection timing, unknown vs transferred controls, temporary loss and immutable evidence.
-- New native replay, source-bound path comparison and viewer reading: pending.
-- Remaining scope: read the whole native action order after the initial five anchors, including transitions between piece and axes and all prefix steps. No complete narrative review or new /5 score is claimed.
+## Utilité des images et correction de cadrage
+
+Les [planches 1](ar25-proof-samples-874aeb06-1.png) et [2](ar25-proof-samples-874aeb06-2.png) distinguent les plateaux publics complets des preuves recadrées réellement proposées.
+
+A33/A209/A210 ne conservent qu’une bande **16×1** à l’ancienne ligne ; cette preuve ne montre pas le déplacement vertical de l’axe, les copies réorganisées, ni les cibles révélées. A1/A133/A226 conservent l’ancienne empreinte de la pièce : une partie du mouvement et les reflets disparaissent du contexte. A132/A225 sélection et A255 fin offrent au contraire une comparaison utile.
+
+Le correctif du producteur fournit un témoin acquis réunissant pièces, reflets, ligne avant/après et cellules marquées. Il utilise une image d’animation mesurée, sinon le plateau stabilisé acquis, avec limites du plateau pour les reflets partiellement hors écran. Aucun rendu commun ne change. Les chemins natifs A1/A33/A209 sont couverts par des tests ; la note de 874aeb06 ne reçoit aucun crédit pour ce correctif encore à rejouer.
+
+## Note limitée au périmètre relu
+
+| Axe | Note / 5 | Justification |
+| --- | ---: | --- |
+| Clarté, vocabulaire | 3,0 | Objets et positions identifiables ; préparation, nécessité du plan et priorité restent imparfaites. |
+| Fidélité | 2,5 | Faits exacts et traçables ; suraffirmation du plan, destinataire de sélection non garanti, reflets et limites de retour perdus. |
+| Enchaînement | 2,0 | Réutilisation des mesures visible, mais sélection d’une autre pièce, révision 58→60 et résultat physique ne ferment pas la chaîne. |
+| Preuves | 2,5 | Ancrages corrects, neuf comparaisons visuelles ; cadrages de mouvement souvent trop étroits. |
+| Couverture décisive | 5,0 | 35/35 moments possèdent trois candidats, faits et preuve liée ; ce n’est pas leur admission sémantique. |
+
+**(3,0 + 2,5 + 2,0 + 2,5 + 5,0) / 5 = 3,0/5.** L’empreinte du corpus relu est `ac5b06457f596cb627bbb7990033eb4d0c69238fa9a3011aa26b4969fbd73fbf`. La note demeure provisoire pour les images non inspectées et ne s’applique ni aux correctifs ultérieurs ni à toute la campagne.
+
+## Actions exactes à ouvrir dans Playground
+
+Ouvrir **AR25**, repartir du niveau 1 avec SIC, puis examiner : **L1 A1 et A4 ; L3 A32/A33 ; L6 A132 puis A133 ; L8 A209 puis A210, A225 puis A226, et A255**. Les indices locaux correspondants sont dans le JSON. Pour les ruptures, garder les deux actions successives côte à côte : Why avant le geste, Check, retour réel, puis Why suivant. Main, campagne complète et site restent au rapprochement des cinq lots.

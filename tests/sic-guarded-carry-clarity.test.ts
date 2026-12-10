@@ -83,3 +83,25 @@ test('the captured cargo identities and target sites do not change with a later 
   assert.equal(captureChoiceRationale({ ...result.raw, evidence: [future] },
     { observationRef: ref, sequence: 166, level: 6, stepIndex: 0 }), undefined);
 });
+
+test('returning an object to the starting side does not invent a receiver there', () => {
+  const run = fixture();
+  run.at.bank=0;run.at.banks=[1,1,0];
+  run.plan=[{input:'ACTION5',role:'release',expect:{...run.at,banks:[1,0,0],held:null}},
+    {input:'ACTION5',role:'take',expect:{...run.at,banks:[1,0,0],held:2}}];
+  const text=render(run).check;
+  assert.match(text,/light gray matching position at pixel \(13, 29\)/);
+  assert.doesNotMatch(text,/receiver|game completes/);
+});
+
+test('the height of a preparatory crossing remains linked to the far-side transfer', () => {
+  const run=fixture();run.at.bank=0;run.at.actor=[16,32];run.at.held=0;run.at.banks=[0,0,1];
+  run.plan=[{input:'ACTION4',role:'move',expect:{...run.at,actor:[20,32]}},
+    {input:'ACTION4',role:'cross',expect:{...run.at,actor:[40,32],bank:1}},
+    {input:'ACTION4',role:'move',expect:{...run.at,actor:[44,32],bank:1}},
+    {input:'ACTION4',role:'move',expect:{...run.at,actor:[48,32],bank:1}},
+    {input:'ACTION5',role:'release',expect:{...run.at,actor:[48,32],bank:1,banks:[1,0,1],held:null}}];
+  const text=render(run,{...facts,phase:'move'}).why;
+  assert.match(text,/dark gray matching receiver at pixel \(53, 13\).*requires 2 moves after the next crossing/);
+  assert.match(text,/next crossing can prepare the release of the dark gray object/);
+});

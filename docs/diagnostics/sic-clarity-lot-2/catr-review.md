@@ -1,175 +1,254 @@
-# CATR — revue chronologique du lot 2
+# Lot 2 — CATR : revue chronologique et complément 046
 
-## État de reprise
+## Reprise vérifiée
 
 - Branche : `codex/sic-clarity-lot-2`.
-- Base demandée : `966661d1a2537918c5bb9be20f980efafdabd2ef` (main incluant PR #318).
-- Source **relue et notée** : `5c4e65977e91c78c68fa8b3ecca7304e4fb63659`.
-- [Run vérifié 48465920834](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48465920834), job `148877796639`, artefact `16364047274`.
-- Rejeu SIC depuis L1 : **121 actions, 6 niveaux**, commandes par niveau **32 / 4 / 5 / 6 / 66 / 8**.
-- Parcours identique à F : empreinte `d7b968a945b368ea28bea4308057298bed82344fb99ce17952e14b41267e4d93`.
-- Audit natif : **0 missingWhy, 0 invalidChoice, 0 futureEvidence, 0 untraceableEvidence, 0 foreignEvidence**. Les 121 choix restent sans admission commune.
-- **121 actions et 363 champs relus dans l'ordre** ; 19 variantes de critère/forme. Les images de sept moments ont été inspectées par le coordinateur ; cette note ne prétend pas à une inspection visuelle des 121 actions.
-- Correctif descriptif complémentaire poussé par le coordinateur sous `69ece9b7` ; run complémentaire `48469148801` en cours au moment de cette note. Aucun résultat de ce correctif n'est crédité à la note 5c.
-- Main et site : intégration/publication différées conformément à la demande.
-- Prochaine action exacte : terminer le rejeu propre CATR de `69ece9b7` depuis L1 ; comparer les 121 commandes et les clôtures à la trace ci-dessus ; relire les nouvelles phrases et leurs images aux actions 33, 45, 46, 50, 52–55, 66–75, 105–111, 114 et 121. Ensuite, relire les 48 actions CATL de la série 2.
+- **Source relue actuelle : `046ec049d8e29055889336e6fa86f8b0a376edd1`.**
+- Base main : `966661d1a2537918c5bb9be20f980efafdabd2ef` ; PR #318 incluse.
+- Référence native F : `4f9d2632957dfafcb9752a870435ca91d6ac4bc4` ; [reçu CATR F](../sic-choice-rationale-109/candidate-f-native-receipts/CATR.json).
+- Rejeu complémentaire depuis L1 : run [48470168870](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48470168870), artefact `16365213889`.
+- **Résultat : 121 actions, six niveaux, frontières 32/4/5/6/66/8, mêmes commandes et même trace F.** Trace : `d7b968a945b368ea28bea4308057298bed82344fb99ce17952e14b41267e4d93`.
+- Aucun Why manquant ; aucun choix invalide ni preuve future, étrangère ou non traçable. Aucun registre d'admission modifié.
+- **Prochaine action exacte :** poursuivre COMB dans ce lot. Pour l'intégration commune, ouvrir CATR43 et 55/58/61/64/67/106 avec la décision précédente ; expliquer la baisse temporaire d'occupation et la restauration après les essais d'une autre famille. Traiter séparément les six Check absents et les Observed physiques.
 
-## Pièces conservées et méthode
+La [revue complète source 046](catr-field-review-046ec049.json) contient les 121 opérations et trois verdicts indépendants par opération. Elle complète la [revue complète source 5c](catr-field-review-5c4e659.json), figée sur `5c4e65977e91c78c68fa8b3ecca7304e4fb63659`, run `48465920834`, artefact `16364047274`.
 
-La comparaison intégrale est dans [catr-field-review-5c4e659.json](catr-field-review-5c4e659.json). Chaque action conserve la formulation héritée, le candidat composé de Why et Check, les **alternatives exclusives** d'Observed, trois verdicts distincts, leurs raisons, les faits retenus, les références avant/après et les empreintes. Le JSON nomme aussi la ligne et l'offset décompressé du journal source. Le viewer choisit une seule alternative d'Observed : les répétitions de texte dans l'ancien HTML de revue ne constituent pas un doublon du viewer et ne sont pas pénalisées.
+## Portée exacte de la reprise
 
-Source native : `CATR/native.jsonl.audit.jsonl.gz`, SHA-256 `90800d6345e362ac3ead991844f0c203adecd2d102c11e0988d30d3a04604836`. Empreinte des textes relus : `c2ffc954669a308f353bdd3d3039579c066edaaa082b7d07f8b26e2d0d9365ac`. Les journaux complets et les plateaux restent dans l'artefact du run.
+Les **41 Why et 41 Check modifiés ont été relus dans l'ordre**. Les **80 autres actions** conservent exactement leurs trois textes composés et leurs faits ; leurs jugements précédents sont repris avec les empreintes. Les 121 textes hérités et tous les candidats Observed sont inchangés. Reprendre un jugement ne signifie pas que le champ passe : les réserves orange sont conservées.
 
-Les verdicts positifs du JSON signifient **texte favorable, preuve visuelle et admission commune à terminer**. Ils ne changent aucune phrase en blanc. Le registre commun n'a pas été modifié.
+Quatorze plateaux de décision et preuves natives avant/après ont été inspectés sur le complément : **33, 35, 45, 46, 50, 52, 55, 71, 74, 105, 106, 111, 114, 121**. La revue ne revendique pas une inspection visuelle des 121 actions.
 
-| Champ | Texte favorable sous réserve des preuves/admission | Hérité conservé pour perte ou question ouverte | Candidat absent |
+| Champ | Texte favorable à une admission ultérieure | Orange maintenu | Absent |
 | --- | ---: | ---: | ---: |
-| Why | 4 | 117 | 0 |
+| Why | 38 | 83 | 0 |
 | Check | 106 | 9 | 6 |
 | Observed | 0 | 121 | 0 |
 
-Cette sévérité distingue une phrase dynamique présente d'une phrase effectivement meilleure que l'hérité. Les quatre Why favorables sont les combinaisons de contrôles L1, actions 27, 28, 31 et 32. Les Check absents sont A53, A68, A69, A70, A109 et A110.
+Dans le delta de 41 actions, **34 Why** conservent maintenant les détails utiles de l'héritage et ferment les lacunes visées ; sept gardent un lien important ouvert. Les 41 Check gardent un verdict favorable indépendant. L'admission reste à faire lors de l'intégration commune : aucun de ces nombres n'est un compteur de phrases blanches.
 
-## Lecture du parcours
+Les tableaux de candidats Observed sont des alternatives exclusives. Le viewer en sélectionne une ; l'ancien runner les concaténait dans son document de revue. Ce défaut du runner n'est pas un défaut de `panel.ts` et n'entre pas dans la note.
 
-### L1, actions 1–32 : premiers effets et combinaison
+## Ce qui a été corrigé dans les producteurs propres
 
-Les essais 1–21 identifient bien les formes, les adresses et le classement par taille ou ordre. Le Why composé perd cependant la question utile de l'hérité : le point répond-il localement ou affecte-t-il une autre partie du plateau ? Le Check restitue cette question et ajoute la comparaison de l'animation au plateau stabilisé. Il est donc jugé séparément.
+### Pourquoi ce contrôle
 
-A22, A25 et A29 sont les premiers retours où un contrôle déplace des pièces. Les candidats Observed deviennent des compteurs de pixels ; ils perdent les pièces déplacées et l'occupation 0/3 puis 1/3. Ce sont précisément les faits nécessaires pour comprendre pourquoi SIC compose ensuite les contrôles A27–32.
+Le producteur conserve le couple de couleurs effectivement lié au contrôle, les paires voisines concernées, le sens prédit de leur séparation, le nombre de changements du plan et l'ordre du panneau qui tranche parmi les contrôles planifiés. Le texte situe maintenant le contrôle **entre les deux échantillons**, relation utile que le premier candidat avait réduite à « beside ».
 
-Pour ces configurations, le Why ajoute utilement le nombre de sites retenus et conserve le minimum de route. Check et Observed perdent toutefois **tracked** devant « other sites ». Le test ne protège que les sites mesurés ; les pièces ailleurs peuvent bouger. Le retour de fin A32 perd aussi la présence simultanée des trois cadres occupés.
+La sélection de contrôle et la simulation restent inchangées. La mesure `moved` et l'occupation projetée `seated/targets` alimentent Check indépendamment du Why. L'incertitude « may » distingue le sens attendu de la relation du mouvement effectivement observé.
 
-### L2–L4, actions 33–47 : réemploi et expansion de la cible
+### Pourquoi le nombre de cadres change
 
-Le nouveau producteur de relations conserve le fait acquis, les deux couleurs, le point, le sens du changement, les paires concernées, le nombre minimal de changements et le choix du premier contrôle dans le panneau. Les comptes de pièces et de cadres de Check correspondent aux projections retenues avant le geste.
+Le producteur compare les destinations effectivement reconnues dans deux scènes successives de cette famille. Il conserve le repère de chaque cadre, la scène précédente et l'observation courante. Une destination nouvellement reconnue est décrite seulement si la correspondance avec les anciens cadres reste cohérente.
 
-La phrase spatiale de 5c dit néanmoins « beside the control », moins précise que « on either side of the control ». Cette perte suffit à garder Why orange jusqu'au correctif « control … between … samples ».
+| Action | Plan précédent | Cadres reconnus maintenant | Nouveau repère, coordonnées affichées |
+| --- | ---: | ---: | --- |
+| 45 | 5 | 6 | pixel (26, 6) |
+| 46 | 6 | 7 | pixel (35, 18) |
+| 50 | 4 | 5 | pixel (23, 24) |
+| 71 | 5 | 6 | pixel (29, 30) |
+| 111 | 6 | 7 | pixel (38, 6) |
 
-A43 fait baisser l'occupation de 1 à 0 avant la réalisation du plan. A45 passe de cinq à six cadres ; A46 de six à sept. Les comptes sont fidèles au détecteur, mais aucun texte ne dit alors qu'un cadre supplémentaire a été reconnu. Le lecteur doit reconstruire lui-même le lien entre déplacement, nouvelle observation et changement de cible.
+Le texte parle de **known frames**. Le nombre correspond aux destinations que SIC a reconnues pour son plan, pas à une affirmation que tous les cadres du jeu ont déjà été identifiés. Cette précision est essentielle lorsque cinq ou six cadres reconnus sont occupés sans victoire.
 
-### L5, actions 48–113 : limite du modèle et changements de famille
+### Pourquoi l'occupation complète connue ne prouve pas la victoire
 
-Le cinquième cadre devient connu A50. A52 remplit 5/5 sans progression officielle. A53 essaie un motif 5×5 unique puis est réfutée ; son Check composé manque.
+Le producteur retient les retours qui confirment les positions prévues, occupent toutes les destinations alors connues et ne font pas avancer le compteur officiel. Le Why suivant peut citer ce fait et sa référence exacte. Check demande l'avancement officiel quand toutes les destinations reconnues doivent être occupées.
 
-A54–67 alternent des expériences de configuration et la restauration de cinq cadres remplis. Le Why du producteur de relations ne rappelle pas que ce remplissage a déjà laissé le compteur immobile. Il serait infidèle d'inventer une stratégie de découverte pour justifier cette restauration : le décideur minimise réellement les changements nécessaires pour remplir les cadres qu'il connaît. La correction expose cette limite, sans changer l'arbitrage.
+À A55, le contexte renvoie au retour de A52, révision 53 : cinq cadres connus occupés, compteur inchangé. À A71, la même limite de cinq cadres précède la reconnaissance d'un sixième. À A111, six cadres occupés sans victoire précèdent la reconnaissance d'un septième. Le texte ne transforme jamais l'absence de victoire en une règle cachée inventée.
 
-A66 annonce une cible à deux sites cyan, mais le retour est seulement la combinaison intermédiaire `01111` avant `00111`. Le résultat composé perd cette distinction. A67 restaure ensuite la configuration précédente. Ce changement de famille reste un sujet commun à traiter.
+### Où regarder
 
-A68–70 réutilisent une préparation locale en trois étapes ; les trois Check composés manquent. A71 connaît six cadres après cette séquence. A74 remplit 6/6 sans victoire, puis A75 reprend les essais publics. A101–103, A107 et A108 produisent « 1 test equals 1 test », sans rattacher les compteurs à leurs commandes.
+**42 plateaux de décision** ont un focus changé : les 41 décisions de relation et A105. **37 preuves de retour** changent réellement : les 36 retours non terminaux de relation et A105 ; les cinq animations terminales de relation avaient déjà un cadrage plus large.
 
-A105 possède enfin un Why dynamique, construit avec les 18 lignes de longueur cinq, les compteurs de comparaison et l'ordre réellement retenu. Son Check sépare bien ligne sélectionnée, autres lignes et changement distant. Le Why doit encore préserver la question local/ailleurs et borner l'inconnu à **cette comparaison** : la famille de relations connaît déjà l'effet du contrôle. Observed perd les 17 lignes stables et le changement distant localisé.
+Les nouveaux crops inspectés montrent le contrôle et les échantillons concernés, les pièces qui bougent et les cadres connus. Le contrôle n'est plus seul dans une bande 1×5 ou 5×1. À A105, le plateau complet permet de comparer la ligne essayée, les 17 autres lignes et la région distante. Les preuves renforcent la traçabilité ; elles ne rendent pas automatiquement satisfaisant un Observed qui ne verbalise que les pixels ou le verdict officiel.
 
-A109–110 réemploient une transformation à de nouveaux sites. Les faits retiennent la condition orange→cyan et les deux boîtes à préserver ; les phrases restent à « matches the condition » et « required result », et Check manque. A111 reconnaît ensuite le septième cadre ; A113 remplit enfin les sept dans l'animation gagnante.
+## Comparaisons sur les mêmes actions
 
-### L6, actions 114–121 : plan minimal de huit changements
+### A45 — L4, geste 4
 
-Les huit changements du plan et leurs projections sont cohérents. Les Why et Check sont correctement liés aux faits du choix, sous réserve des défauts déjà nommés. Chaque Observed générique omet encore l'effet physique détaillé ; A121 réduit la preuve des huit cadres simultanément occupés à l'annonce de niveau terminé.
+**Why, héritage :**
 
-## Exemples sur la même action
+> The small panel shows the green and purple samples on either side of the control at row 52, column 36. Changing it is predicted to make one neighbouring pair of those colors tend to move toward each other. The plan fills all 6 frames in 3 control changes, the fewest found. SIC starts with the first control in panel order within that combination.
 
-### A114, L6 geste 1, pixel affiché (11, 48)
+**Why, composé 5c :**
 
-**Why hérité :**
+> The earlier return confirmed the predicted positions of the pieces. The small panel shows the green sample and the purple sample beside the control at pixel (36, 52). Click at pixel (36, 52) may reduce the separation between the green pieces and the purple pieces. 1 neighboring pair shares this control. The search found a plan of 3 changes to fill all 6 frames. This plan requires the fewest changes among the compared plans. The order of the panel ranks the control at pixel (36, 52) first among 3 planned controls.
 
-> The small panel shows the blue and orange samples on either side of the control at row 48, column 11. Changing it is predicted to make 2 neighbouring pairs of those colors tend to move toward each other. The plan fills all 8 frames in 8 control changes, the fewest found. SIC starts with the first control in panel order within that combination.
+**Why, composé 046 :**
 
-**Why composé 5c :**
+> The earlier return confirmed the predicted positions of the pieces. The earlier plan included 5 known frames. The current observation reveals the additional frame at pixel (26, 6). The small panel shows the control at pixel (36, 52) between the green sample and the purple sample. Click at pixel (36, 52) may reduce the separation between the green pieces and the purple pieces. 1 neighboring pair shares this control. The search found a plan of 3 changes to fill all 6 known frames. This plan requires the fewest changes among the compared plans. The order of the panel ranks the control at pixel (36, 52) first among 3 planned controls.
 
-> The earlier return confirmed the predicted positions of the pieces. The small panel shows the blue sample and the orange sample beside the control at pixel (11, 48). Click at pixel (11, 48) may reduce the separation between the blue pieces and the orange pieces. 2 neighboring pairs share this control. The search found a plan of 8 changes to fill all 8 frames. This plan requires the fewest changes among the compared plans. The order of the panel ranks the control at pixel (11, 48) first among 8 planned controls.
+Le contrôle est maintenant identifié entre les deux échantillons, relation spatiale utile conservée de l’héritage. Le signe, les paires voisines, le plan minimal et son ordre sont fidèles ; « known frames » limite la prétention aux destinations effectivement reconnues. Le passage de 5 à 6 cadres connus et le nouvel ancrage [[26, 6]] expliquent la révision du plan. Les deux observations comparées sont conservées dans context.frameChange. Sur cette action, le composé conserve le détail utile de l’héritage et rend explicites le cadre du savoir et le geste qui suit le plan. Admission commune et portée visuelle restent à qualifier séparément.
 
-Les valeurs viennent de `settings[0]`, `sign=-1`, `pairs=2`, `flips=8` et `mask=3415`. Les observations d'acquisition sont dans `learnedEvidence`. Le candidat explicite le fait acquis, mais perd la relation « de part et d'autre » : verdict Why orange.
+**Check, héritage :**
 
-**Check hérité :** 3 pieces should move after the control changes. 2 of the 8 framed positions should then be occupied.
+> 2 pieces should move after the control changes. 2 of the 6 framed positions should then be occupied.
 
-**Check composé :** 3 pieces should move after Click at pixel (11, 48). 2 of 8 frames should be occupied.
+**Check, composé 5c :**
 
-Le candidat conserve trois pièces et 2/8 cadres, en nommant le clic : texte favorable. Le crop de preuve 5c ne contient que la ligne du contrôle ; il ne permet pas de vérifier les trois pièces.
+> 2 pieces should move after Click at pixel (36, 52). 2 of 6 frames should be occupied.
 
-**Observed hérité :** The selected control reversed the arrangement of the two samples. 3 pieces moved as projected, and 2 of the 8 framed positions are occupied.
+**Check, composé 046 :**
 
-**Candidat générique :** 77 pixels changed.
+> 2 pieces should move after Click at pixel (36, 52). 2 of 6 known frames should be occupied.
 
-La perte est substantielle. Le verdict Observed reste orange.
+Les 2 pièces attendues et les 2/6 cadres connus sont fidèles aux positions projetées ; le clic est adressé. Le texte conserve les comptes hérités et précise qu’ils portent sur les cadres connus.
 
-### A105, L5 geste 58, pixel affiché (11, 48)
+**Observed, héritage :**
 
-**Why hérité :**
+> The selected control reversed the arrangement of the two samples. 2 pieces moved as projected, and 2 of the 6 framed positions are occupied.
 
-> Several visible lines have the same length. A click on the position at row 48, column 11 tests whether that spot responds on its own or affects another part of the board. This comparison has no recorded tests of Click at row 48, column 11 or Click at row 48, column 32. The test order breaks the tie by putting Click at row 48, column 11 first. There are 17 other inputs to test on this board.
+**Observed, candidats 046 exclusifs, inchangés :**
 
-**Why composé 5c :**
+> 74 pixels changed. / The return supported the prediction after Click.
 
-> 18 visible lines have the same length of 5 pixels. The effect of Click at pixel (11, 48) is unknown in this arrangement. Click at pixel (11, 48) and Click at pixel (32, 48) have no recorded test in this comparison. The test order ranks Click at pixel (11, 48) first. This comparison has 17 other inputs to test.
+Observed reste orange : le mouvement et l'occupation nommés par l'héritage ne sont toujours pas exprimés dans chaque candidat générique.
 
-Faits : `repeatedLines.length=5`, 17 `comparableSites`, zéro retour pour les deux premiers candidats, `otherInputs=17`. L'absence dynamique F est corrigée ; la revue éditoriale ne transforme pas automatiquement ce gain de présence en admission.
+Preuve : `sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:45:frame:d244e1b110b1aa26` ; faits SHA256 `237e8e6ce2edb0acd32f1e158a4c32321922a7b9b2137c30ecf35dadce9c98b9`. Reçu `CATR/native.jsonl.audit.jsonl.gz`, ligne **45**.
 
-**Check composé :** Check whether the selected line at pixel (11, 48) changes. Check whether the other lines with the same length respond. Check whether the board changes elsewhere.
+### A55 — L5, geste 8
 
-Les trois observations attendues sont conservées. **Observed reste orange** : le candidat « 77 pixels changed » perd la stabilité des 17 autres lignes et la localisation du changement distant. La référence du retour est `sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:106:frame:6addc5bff09438c3`.
+**Why, héritage :**
 
-### A45 puis A55 : correction complémentaire, aperçu non crédité au rejeu 5c
+> The small panel shows the blue and orange samples on either side of the control at row 48, column 11. Changing it is predicted to make one neighbouring pair of those colors tend to move away from each other. The plan fills all 5 frames in one control change, the fewest found.
 
-A45, le fait nouveau est le cadre au pixel affiché **(26, 6)**. Les destinations du plan précédent en comptaient cinq ; le plan courant en compte six. L'aperçu construit par la même grammaire à partir des faits natifs 5c commence ainsi :
+**Why, composé 5c :**
 
-> The earlier plan included 5 known frames. The current observation reveals the additional frame at pixel (26, 6).
+> The earlier return confirmed the predicted positions of the pieces. The small panel shows the blue sample and the orange sample beside the control at pixel (11, 48). Click at pixel (11, 48) may increase the separation between the blue pieces and the orange pieces. 1 neighboring pair shares this control. The search found a plan of 1 change to fill all 5 frames. This plan requires the fewest changes among the compared plans.
 
-A55, le fait conservé de A52 permet désormais :
+**Why, composé 046 :**
 
-> All 5 known frames were occupied in the earlier return. The counter of the level did not advance after this return.
+> The earlier return confirmed the predicted positions of the pieces. All 5 known frames were occupied in the earlier return. The counter of the level did not advance after this return. The small panel shows the control at pixel (11, 48) between the blue sample and the orange sample. Click at pixel (11, 48) may increase the separation between the blue pieces and the orange pieces. 1 neighboring pair shares this control. The search found a plan of 1 change to fill all 5 known frames. This plan requires the fewest changes among the compared plans.
 
-La nouvelle formulation cible ensuite les **known frames** et conserve le test du compteur officiel. Ces phrases sont des aperçus du correctif `69ece9b7` sur les faits déjà retenus, pas une déclaration de nouveau rejeu réussi.
+Le contrôle est maintenant identifié entre les deux échantillons, relation spatiale utile conservée de l’héritage. Le signe, les paires voisines, le plan minimal et son ordre sont fidèles ; « known frames » limite la prétention aux destinations effectivement reconnues. Le retour sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:53:frame:38c2edda7c3c9d3f atteste les 5 cadres connus occupés sans avancement officiel ; cette non-confirmation reste explicitement séparée du nouveau plan sur 5 cadres connus. Le texte dit maintenant pourquoi remplir les cadres connus ne prouve pas la victoire, mais ne relie pas l’essai intermédiaire d’une autre famille à cette restauration du même objectif. Pourquoi ce retour est repris maintenant reste une question ouverte ; garder Why orange.
 
-## Correctifs propres à CATR
+**Check, héritage :**
 
-Les premiers producteurs ajoutés sont `choice-shared-relation-rationale.ts` et `choice-repeated-linear-rationale.ts`, raccordés aux deux familles. Ils construisent leurs phrases avec la grammaire existante ; aucune phrase finale préécrite n'est injectée dans le candidat.
+> 2 pieces should move after the control changes. 5 of the 5 framed positions should then be occupied.
 
-Le complément `shared-relation-clarity.ts` conserve uniquement des métadonnées descriptives : destinations connues lors de la décision précédente, référence de cette décision, cadre supplémentaire constaté au choix courant, et remplissage confirmé sans hausse officielle. Les objets du détecteur et les positions réellement vérifiées sont utilisés ; aucune couleur, coordonnée, identité de jeu ou numéro de niveau ne sélectionne le comportement.
+**Check, composé 5c :**
 
-Le cadrage a deux chemins distincts. `boardFocus` organise le plateau de décision. `resolutionAnimation` fourni dans le record propre conserve une comparaison avant/après des échantillons, des pièces et des cadres ; une simple extension de boardFocus ne corrige pas le crop de résultat. Le producteur de lignes conserve le plateau entier puisque son Check demande aussi les changements ailleurs. Aucun texte Observed commun n'est modifié.
+> 2 pieces should move after Click at pixel (11, 48). All 5 frames should be occupied. Check whether the counter of the level advances.
 
-Les tests locaux **13/13** couvrent le signe, les couleurs/adresses, l'immuabilité, la cible finale sans victoire annoncée, l'apparition d'un cadre, une correspondance contradictoire qui ne doit pas devenir une « découverte », le remplissage sans hausse du compteur et la présence de pixels éloignés dans le crop. Le rejeu depuis L1 reste la validation nécessaire du parcours et du branchement natif.
+**Check, composé 046 :**
 
-## Cas à rapprocher dans l'intégration commune
+> 2 pieces should move after Click at pixel (11, 48). All 5 known frames should be occupied. Check whether the counter of the level advances.
 
-| Cas | Défaut observé | Test proposé |
-| --- | --- | --- |
-| A1–26, A56–104, A107–108 | Le Why perd la question local/ailleurs ; les égalités A101–103/107–108 détachent les compteurs des commandes | Varier les deux commandes et leurs compteurs ; exiger leur rattachement explicite et la question conservée dans Why |
-| A105 | « Unknown » paraît global alors que seul le comparateur de lignes manque d'un essai | Fournir un effet appris par une autre famille ; le texte doit borner l'inconnu à la comparaison courante |
-| A27/28/31/32/54/57/60/63/66 | « Other sites » perd « tracked » ; la cible et l'étape intermédiaire se confondent dans le retour | Faire bouger une région hors des sites suivis, puis distinguer `expected` de `target` ; ne pas déclarer la cible finale atteinte |
-| A53, A68–70, A109–110 | Six Check absents | Fournir les fenêtres/états/sites réellement comparés ; exiger une attente adressée avant l'action |
-| A22/25/29 et toutes les relations | Pixels/support perdent contrôles, pièces et occupation | Changer le nombre de pièces, le signe, une destination ou l'occupation ; Observed doit varier sur les faits vérifiés |
-| A32/36/41/47/113/121 | L'annonce officielle perd le contenu de l'animation gagnante | Exiger ensemble le résultat officiel et le fait physique vérifié sur la bonne image, sans inférer le contenu du niveau suivant |
-| A52–75, A105–111 | Les changements de famille et restaurations ne rendent pas leur motif intelligible | À parcours inchangé, exposer le dernier résultat pertinent et la limite du modèle ; ne pas inventer une stratégie absente du décideur |
+Les 2 pièces attendues et les 5/5 cadres connus sont fidèles aux positions projetées ; le clic est adressé. La demande séparée d’avancement du compteur évite de confondre occupation complète reconnue et victoire.
 
-## Note du seul périmètre relu : 2,7/5 provisoire
+**Observed, héritage :**
 
-Barème : [explainability-rubric.md](../sic-choice-rationale-109/explainability-rubric.md). Les textes hérités n'apportent aucun point ; les corrections postérieures à 5c non plus.
+> The selected control reversed the arrangement of the two samples. 2 pieces moved as projected, and 5 of the 5 framed positions are occupied.
 
-| Axe | Note /5 | Motif |
+**Observed, candidats 046 exclusifs, inchangés :**
+
+> 73 pixels changed. / The return supported the prediction after Click.
+
+Observed reste orange : le mouvement et l'occupation nommés par l'héritage ne sont toujours pas exprimés dans chaque candidat générique.
+
+Preuve : `sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:55:frame:4f3435ecfbc4e4d0` ; faits SHA256 `9bddd45f2c45c7cac9057d9c7dd835739028d6140b824a52f5479f14ec86c616`. Reçu `CATR/native.jsonl.audit.jsonl.gz`, ligne **55**.
+
+### A111 — L5, geste 64
+
+**Why, héritage :**
+
+> The small panel shows the blue and orange samples on either side of the control at row 48, column 11. Changing it is predicted to make one neighbouring pair of those colors tend to move away from each other. The plan fills all 7 frames in 3 control changes, the fewest found. SIC starts with the first control in panel order within that combination.
+
+**Why, composé 5c :**
+
+> The earlier return confirmed the predicted positions of the pieces. The small panel shows the blue sample and the orange sample beside the control at pixel (11, 48). Click at pixel (11, 48) may increase the separation between the blue pieces and the orange pieces. 1 neighboring pair shares this control. The search found a plan of 3 changes to fill all 7 frames. This plan requires the fewest changes among the compared plans. The order of the panel ranks the control at pixel (11, 48) first among 3 planned controls.
+
+**Why, composé 046 :**
+
+> The earlier return confirmed the predicted positions of the pieces. All 6 known frames were occupied in the earlier return. The counter of the level did not advance after this return. The earlier plan included 6 known frames. The current observation reveals the additional frame at pixel (38, 6). The small panel shows the control at pixel (11, 48) between the blue sample and the orange sample. Click at pixel (11, 48) may increase the separation between the blue pieces and the orange pieces. 1 neighboring pair shares this control. The search found a plan of 3 changes to fill all 7 known frames. This plan requires the fewest changes among the compared plans. The order of the panel ranks the control at pixel (11, 48) first among 3 planned controls.
+
+Le contrôle est maintenant identifié entre les deux échantillons, relation spatiale utile conservée de l’héritage. Le signe, les paires voisines, le plan minimal et son ordre sont fidèles ; « known frames » limite la prétention aux destinations effectivement reconnues. Le passage de 6 à 7 cadres connus et le nouvel ancrage [[38, 6]] expliquent la révision du plan. Les deux observations comparées sont conservées dans context.frameChange. Le retour sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:107:frame:3081270a0b00a6db atteste les 6 cadres connus occupés sans avancement officiel ; cette non-confirmation reste explicitement séparée du nouveau plan sur 7 cadres connus. Sur cette action, le composé conserve le détail utile de l’héritage et rend explicites le cadre du savoir et le geste qui suit le plan. Admission commune et portée visuelle restent à qualifier séparément.
+
+**Check, héritage :**
+
+> 2 pieces should move after the control changes. 5 of the 7 framed positions should then be occupied.
+
+**Check, composé 5c :**
+
+> 2 pieces should move after Click at pixel (11, 48). 5 of 7 frames should be occupied.
+
+**Check, composé 046 :**
+
+> 2 pieces should move after Click at pixel (11, 48). 5 of 7 known frames should be occupied.
+
+Les 2 pièces attendues et les 5/7 cadres connus sont fidèles aux positions projetées ; le clic est adressé. Le texte conserve les comptes hérités et précise qu’ils portent sur les cadres connus.
+
+**Observed, héritage :**
+
+> The selected control reversed the arrangement of the two samples. 2 pieces moved as projected, and 5 of the 7 framed positions are occupied.
+
+**Observed, candidats 046 exclusifs, inchangés :**
+
+> 73 pixels changed. / The return supported the prediction after Click.
+
+Observed reste orange : le mouvement et l'occupation nommés par l'héritage ne sont toujours pas exprimés dans chaque candidat générique.
+
+Preuve : `sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:111:frame:3028627d4c8b1679` ; faits SHA256 `45de5a41a2ba5aa45a13ca0059f9ed6dc93997334ae94946d7b0b9a34f0d5631`. Reçu `CATR/native.jsonl.audit.jsonl.gz`, ligne **111**.
+
+## Liens encore ouverts
+
+### Sept Why modifiés restent orange
+
+- **A43** : Check prévoit 0/5 cadres occupés après une situation à 1/5. Le plan minimal est décrit, mais la phrase ne rend pas explicite le rôle de cette baisse temporaire. Il faut rattacher la libération du cadre à la position actuelle, à la projection et au plan réellement retenu.
+- **A55, 58, 61, 64, 67, 106** : le nouvel historique dit que tous les cadres connus étaient occupés sans avancement. Il manque encore la liaison entre l'essai intermédiaire d'une autre famille, l'état présent et la restauration proposée. Le texte ne doit pas laisser penser que la même occupation répétée prouvera nécessairement la victoire.
+
+La transition entre familles exige de capturer la décision réellement retenue à cette frontière. Aucun récit d'intention stratégique n'est ajouté après coup. Le correctif de contexte propre rend le constat disponible ; le raccord de cette explication au choix commun reste à rapprocher avec les autres lots.
+
+### Champs inchangés : verdicts 5c conservés
+
+Les producteurs communs d'exploration, de préparation et de composition gardent leurs lacunes déjà consignées dans le JSON 5c. En particulier :
+
+- l'exploration perd parfois la question locale/à distance de l'héritage ;
+- neuf Check de préparation disent « other sites » alors que l'héritage borne « other tracked sites » ;
+- Check reste absent à **53, 68, 69, 70, 109, 110** ;
+- les 121 Observed omettent encore les retours physiques utiles : contrôle inversé, pièces déplacées, occupation des cadres, région distante ou tableau final.
+
+Pour la grammaire et le composeur de retour, préparer un test qui distingue l'occupation de toutes les destinations reconnues d'un avancement officiel, puis un cas où une destination supplémentaire devient reconnue après un autre essai. Pour les preuves, conserver les deux bornes d'observation et vérifier que le crop contient les objets nommés. Le test négatif doit empêcher qu'un simple changement de pixels établisse une relation ou une victoire.
+
+## Note sur le périmètre relu
+
+**3,3/5, provisoire, source 046**, sur les 121 triplets textuels via la relecture du delta et la reprise vérifiée des textes identiques. Les quatorze inspections nouvelles de preuves sont explicitement bornées.
+
+| Axe, sur 5 | Note | Motif |
 | --- | ---: | --- |
-| Clarté | 2,5 | Couleurs, contrôle, minimum de plan et comparaisons compréhensibles ; plusieurs conditions et égalités restent trop abstraites |
-| Fidélité | 3,0 | Signes, compteurs, ordre et projections fidèles ; portée de sites/inconnu trop large et détails de retour perdus |
-| Enchaînement | 1,5 | Cadres ajoutés, remplissage sans victoire, changements de famille et six Check absents rompent des liens décisifs |
-| Preuves | 2,0 | Faits et références avant action retenus ; les crops inspectés ne montrent pas les relations physiques annoncées |
-| Couverture décisive | 4,4 | **45/51** moments possèdent trois candidats composés, faits source et lien préalable ; cela ne vaut pas qualification |
+| Clarté, vocabulaire compris | 3 | Contrôle entre échantillons, nouveaux cadres et limite aux cadres connus deviennent lisibles. Les lacunes des textes inchangés et sept Why du delta restent présentes. |
+| Fidélité au choix | 3,5 | Les destinations et la non-progression sont rattachées à des faits antérieurs réels. Observed perd encore le détail physique. |
+| Logique des enchaînements | 2,5 | Révisions 5→6→7 et 4→5 puis5→6→7 explicites ; l'occupation sans victoire est conservée. Les restaurations, A43 et six attentes absentes restent des ruptures. |
+| Utilité des preuves | 3 | Les crops inspectés montrent les objets nommés et A105 la zone distante. La revue visuelle exhaustive et les retours composés restent ouverts. |
+| Couverture des moments décisifs | 4,4 | **46/52** moments ont le triplet candidat, les faits et l'ancrage préalable. Six Check manquent. |
 
-Calcul : `(2,5 + 3,0 + 1,5 + 2,0 + 4,4) / 5 = 2,7`.
+Calcul : `(3 + 3,5 + 2,5 + 3 + 4,4) / 5 = 3,28`, affiché **3,3** conformément au [barème](../sic-choice-rationale-109/explainability-rubric.md).
 
-Le dénominateur est explicite dans le JSON : **28 moments mécaniques** du sélecteur existant et **23 ajouts** motivés par la lecture chronologique. Les six échecs du numérateur sont A53, A68, A69, A70, A109 et A110. Le résultat ne modifie aucune note des autres jeux ni la note historique F fondée sur son périmètre échantillonné.
+Le dénominateur réunit les **32 moments mécaniques** de 046 et les moments chronologiques déjà nommés sur 5c, sans effacer de lacune. Leur union comporte 52 actions ; A72 s'ajoute aux 51 précédentes parce que le contexte de non-progression change la forme. L'énumération complète est conservée dans le JSON. La couverture candidat 46/52 ne vaut pas admission : la couverture sémantiquement qualifiée reste 0/52.
 
-## Actions exactes à ouvrir dans Playground lors du rejeu livré
+La note **2,7/5 sur 5c** reste historique et inchangée. Aucun autre jeu et aucun producteur non modifié n'est réévalué comme s'il avait reçu une correction.
 
-Les pixels sont affichés en colonnes/lignes commençant à 1 ; les commandes natives dans le JSON restent indexées à 0.
+## Actions exactes à ouvrir dans Playground
 
-| Niveau | Geste dans le niveau | Action de la session | Pixel affiché | À vérifier |
-| --- | ---: | ---: | --- | --- |
-| 2 | 1 | 33 | (18, 52) | Contrôle entre les deux échantillons ; pièces et cadres visibles dans la preuve |
-| 4 | 4 | 45 | (36, 52) | Passage de cinq à six cadres ; nouveau cadre (26, 6) |
-| 4 | 5 | 46 | (53, 48) | Passage de six à sept cadres ; nouveau cadre (35, 18) |
-| 5 | 3 | 50 | (32, 56) | Cinquième cadre reconnu au pixel (23, 24) |
-| 5 | 5 puis 8 | 52 puis 55 | (57, 52), puis (11, 48) | 5/5 sans victoire, puis rappel fidèle de cette limite |
-| 5 | 19–27 | 66–74 | Voir les commandes du JSON | Préparation interrompue, trois Check manquants, sixième cadre (29, 30), 6/6 sans victoire |
-| 5 | 58 | 105 | (11, 48) | 18 lignes de cinq pixels ; 17 lignes inchangées et changement distant |
-| 5 | 62–64 | 109–111 | (32, 48), (11, 48), (11, 48) | Conditions des compositions, Check absents, septième cadre (38, 6) |
-| 6 | 1 puis 8 | 114 puis 121 | (11, 48), puis (53, 56) | Plan de huit changements ; trois pièces projetées ; huit cadres dans l'animation finale |
+Choisir **CATR**, lancer **SIC depuis le niveau 1** sur le SHA de la revue, puis ouvrir **Resolution Summary** :
+
+| Niveau | Geste dans le niveau | Action globale | À vérifier |
+| --- | ---: | ---: | --- |
+| L2 | 1, 3 | 33, 35 | Contrôle entre ses deux échantillons ; pièces et cadres dans la preuve. |
+| L4 | 2 | 43 | Baisse 1→0 encore à expliquer : Why reste orange. |
+| L4 | 4, 5 | 45, 46 | Sixième puis septième cadre nouvellement reconnus et leurs pixels. |
+| L5 | 3 | 50 | Cinquième cadre reconnu après un plan sur quatre. |
+| L5 | 5, 8 | 52, 55 | Plein connu sans avancement ; reprise après un autre essai encore ouverte. |
+| L5 | 24, 27 | 71, 74 | Sixième cadre, puis occupation connue 6/6 sans victoire. |
+| L5 | 58, 59 | 105, 106 | Lignes et changement distant ; restauration encore à relier. |
+| L5 | 64, 66 | 111, 113 | Septième cadre reconnu, puis dernière vérification de niveau. |
+| L6 | 1, 8 | 114, 121 | Plan sur huit cadres connus et preuve de fin. |
+
+La stratégie, la trace, les frontières et les registres communs restent inchangés. L'intégration sur main, la campagne complète et la publication du site appartiennent au rapprochement des cinq lots.
+
+## Empreintes
+
+- Archive native 046 : `aae7482af3d6ba6ee7f5ed3424096c1431dade4dc65097c6e261611b11d4e2c5`.
+- Textes comparés : `3be758a52b7c06c43c2740ca3143ae57c405ebf7869234a91c5eb76ee52185a2`.
+- JSON de revue : `9944ab2584b348f9b82a9794ede5d99a6f90ab601908476e009dd96b66c45cb5`.
