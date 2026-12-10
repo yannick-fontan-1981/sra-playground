@@ -16,4 +16,4 @@ Les [métadonnées d'artefact](series-07/artifact-metadata-d34b1d49.json) décri
 
 ## Portée
 
-WA30 reçoit ce nouveau reçu. Les seize autres jeux rejoués et les quatre jeux historiques F gardent leurs propres SHA, runs et revues. L'identité des autres fichiers prolonge les contrôles précédents ; elle ne réattribue aucun résultat à ce gel. Cette vérification n'est ni une campagne commune, ni une admission éditoriale, ni une publication du site. La matrice WA30 qualifie séparément le delta des 70 actions déjà relues.
+WA30 reçoit ce nouveau reçu. Les seize autres jeux rejoués et les quatre jeux historiques F gardent leurs propres SHA, runs et revues. L'identité des autres fichiers prolonge les contrôles précédents ; elle ne réattribue aucun résultat à ce gel. Cette vérification n'est ni une campagne commune, ni une admission éditoriale, ni une publication du site. La [matrice finale WA30](series-07/WA30-native-review-d34b1d49.json.gz) qualifie séparément le delta des 70 actions déjà relues : 16 Why modifiés, 194 autres champs conservés après contrôle d'identité. La note 4,0/5 et les verdicts 65 Why / 47 Check / deux Observed ne valent que pour ces actions.

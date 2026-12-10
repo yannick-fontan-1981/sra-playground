@@ -1,6 +1,5 @@
 {
   "schema": "sic.lot4.playground-actions.v1",
-  "codeFreeze": "78666b5195d8e41e6f8d094ecdf0677781bf1d03",
   "numbering": "One-based global since L1; one-based local within the level of the cited native receipt.",
   "games": [
     {
@@ -293,7 +292,7 @@
       "sourceSha": "d2bb9230ca263f06a019e71bf52acae5dee4c097",
       "runId": 48481898597,
       "reviewFile": "series-03/d2bb9230/review-d2bb9230.json.gz",
-      "purpose": "Direction non mesurée, support bleu et couleur actuelle du porteur blanc.",
+      "purpose": "Directions non mesurées, support bleu et suivi de la couleur actuelle du porteur.",
       "numberingEvidence": "source-identity-78666b51.json#nativeResultsBySource",
       "anchors": [
         {
@@ -336,7 +335,11 @@
           "globalAction": 72,
           "localAction": 29
         }
-      ]
+      ],
+      "purposeByLevel": {
+        "1": "Porteur cyan aux actions A1, A4, A9 et A11 listées.",
+        "4": "Après A69, porteur blanc avant les gestes A70–72."
+      }
     },
     {
       "game": "GABA",
@@ -498,7 +501,7 @@
       "sourceSha": "78666b5195d8e41e6f8d094ecdf0677781bf1d03",
       "runId": 48482958716,
       "reviewFile": "series-04/78666b51/review-78666b51.json.gz",
-      "purpose": "A69 est un témoin hors note ; A75 le cite, A81 utilise son retour. Minimisation limitée aux essais comparés.",
+      "purpose": "A69 est un témoin hors note ; A75 le cite, A81 utilise le retour de A75. Minimisation limitée aux essais comparés.",
       "numberingEvidence": "source-identity-78666b51.json#nativeResultsBySource",
       "anchors": [
         {
@@ -795,11 +798,11 @@
     },
     {
       "game": "WA30",
-      "sourceSha": "d2bb9230ca263f06a019e71bf52acae5dee4c097",
-      "runId": 48481898597,
-      "reviewFile": "series-07/WA30-native-review-d2bb9230.json.gz",
-      "purpose": "Transfert, rotation sur place, dépôt/contact et réserve ancienne décrite comme ancienne.",
-      "numberingEvidence": "source-identity-78666b51.json#nativeResultsBySource",
+      "sourceSha": "d34b1d497de7a9d7ef388d6a1b864c5b6aaaa1da",
+      "runId": 48493388728,
+      "reviewFile": "series-07/WA30-native-review-d34b1d49.json.gz",
+      "purpose": "Transfert et contact prévu, relation devant démontrée par pose+face=cible, puis retour de réfutation à la cellule et au bord retenus ; réserve ancienne décrite comme ancienne.",
+      "numberingEvidence": "series-07/native-receipt-d34b1d49.json",
       "anchors": [
         {
           "level": 9,
@@ -815,6 +818,16 @@
           "level": 9,
           "globalAction": 557,
           "localAction": 10
+        },
+        {
+          "level": 9,
+          "globalAction": 558,
+          "localAction": 11
+        },
+        {
+          "level": 9,
+          "globalAction": 559,
+          "localAction": 12
         },
         {
           "level": 9,
@@ -883,5 +896,6 @@
         }
       ]
     }
-  ]
+  ],
+  "sourceAuditBaseSha": "78666b5195d8e41e6f8d094ecdf0677781bf1d03"
 }

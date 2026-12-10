@@ -2,8 +2,8 @@
   "schema": "sic.lot4.review-index.v1",
   "branch": "codex/sic-clarity-lot-4",
   "baseSha": "966661d1a2537918c5bb9be20f980efafdabd2ef",
-  "codeFreeze": "1d433334430e6531bba4949b8f08673cb2d48821",
-  "status": "Final WA30 private wording correction in progress; review sources below remain exact.",
+  "codeFreeze": "d34b1d497de7a9d7ef388d6a1b864c5b6aaaa1da",
+  "status": "Saved review checkpoint for five-lot integration: private source changes verified on individually attributed L1 receipts, remaining text scopes and shared cases explicit.",
   "sources": [
     {
       "sourceSha": "2c1678a3163b142d6ca0745f90e015c555adef61",
@@ -200,6 +200,30 @@
       "archive": "/home/agent/lot4-artifacts/series02-04-78666b51.zip",
       "archiveSha256": "62e761c2ac701e2a39bf18061bd26ec3ec0b612544a3274ed1db5dbb3f3da2a7",
       "receiptSha256": "ca45d15e18ef24fb237020d2da024011f1fe5ecc92a8b9dfe5ca18bea0916149",
+      "runValidation": {
+        "typecheck": {
+          "exitCode": 0,
+          "signal": null
+        },
+        "targeted-tests": {
+          "exitCode": 0,
+          "signal": null
+        },
+        "native-replay": {
+          "exitCode": 0,
+          "signal": null
+        }
+      }
+    },
+    {
+      "sourceSha": "d34b1d497de7a9d7ef388d6a1b864c5b6aaaa1da",
+      "runId": "48493388728",
+      "receipt": "series-07/native-receipt-d34b1d49.json",
+      "artifactMetadata": "series-07/artifact-metadata-d34b1d49.json",
+      "artifactId": 16376052368,
+      "archiveSha256": "a82348d9882740c4ed0e4a63ae874450e7ee3f39dd1fde248bb1ddaab603c82a",
+      "archiveHashAuthority": "GitHub artifact metadata",
+      "independentArchiveDownloadAndHash": false,
       "runValidation": {
         "typecheck": {
           "exitCode": 0,
@@ -1555,20 +1579,20 @@
       "levels": 9,
       "reviewedActions": 70,
       "reviewedFields": 210,
-      "score": 3.8,
-      "reviewFile": "series-07/WA30-native-review-1d433334.json.gz",
+      "score": 4,
+      "reviewFile": "series-07/WA30-native-review-d34b1d49.json.gz",
       "eligibleWhyCheckObserved": [
-        62,
+        65,
         47,
         2
       ],
-      "sourceSha": "1d433334430e6531bba4949b8f08673cb2d48821",
-      "runId": 48487371366,
+      "sourceSha": "d34b1d497de7a9d7ef388d6a1b864c5b6aaaa1da",
+      "runId": 48493388728,
       "historicalF": false,
       "completeTextReview": false,
       "native": {
         "game": "WA30",
-        "sourceSha": "1d433334430e6531bba4949b8f08673cb2d48821",
+        "sourceSha": "d34b1d497de7a9d7ef388d6a1b864c5b6aaaa1da",
         "sourceDirty": false,
         "startLevel": 1,
         "workers": 1,
@@ -1661,69 +1685,94 @@
             "level": 1,
             "won": true,
             "actions": 26,
-            "activeMs": 5487,
+            "activeMs": 5844,
             "prefixHash": "b8590d9cd1f336a57ab225ee2221c5dad1bb5bc156b281cd9fce79e6b4889dd0"
           },
           {
             "level": 2,
             "won": true,
             "actions": 59,
-            "activeMs": 13407,
+            "activeMs": 14680,
             "prefixHash": "8719651603c98bc70a2b99158bc36466a6fa7dcebbf5b2c85f7a8f13e4d2680e"
           },
           {
             "level": 3,
             "won": true,
             "actions": 76,
-            "activeMs": 18883,
+            "activeMs": 20618,
             "prefixHash": "1edf2d53da640199b3f81fa992c683adf76bde5c48dd1f1789c41c94cf9ccd20"
           },
           {
             "level": 4,
             "won": true,
             "actions": 48,
-            "activeMs": 17699,
+            "activeMs": 18530,
             "prefixHash": "28496b886b71f98917c9d5fc36cc7aa70065aaf39e3e794c0acff950611acd8f"
           },
           {
             "level": 5,
             "won": true,
             "actions": 113,
-            "activeMs": 27676,
+            "activeMs": 29049,
             "prefixHash": "9accdb2af15f5800704fda20e8ab8e61df1a8a6181e8130f6d97424a64c85f79"
           },
           {
             "level": 6,
             "won": true,
             "actions": 48,
-            "activeMs": 12108,
+            "activeMs": 12851,
             "prefixHash": "73ffd1e2c54aa69168c2146652a2ad1d8a8a34a80ac8ef01a98aff8f13c12f6f"
           },
           {
             "level": 7,
             "won": true,
             "actions": 42,
-            "activeMs": 11868,
+            "activeMs": 12818,
             "prefixHash": "9eaad4abd00b3cac9da6b297f2872829cdf8d1425a6bc5154f40c7bb186e5240"
           },
           {
             "level": 8,
             "won": true,
             "actions": 135,
-            "activeMs": 55977,
+            "activeMs": 59609,
             "prefixHash": "f7087cebfb21f5416cf68869f13a27cf4c92462870f06ecf7677cbef1d5ed8e0"
           },
           {
             "level": 9,
             "won": true,
             "actions": 66,
-            "activeMs": 37922,
+            "activeMs": 42999,
             "prefixHash": "b66300dd5d4096e5a33d3facc34ff9f5ff21fcd6d2238d60f5f69b93a8c9add9"
           }
         ]
       },
       "runtimeAdmissionsActivated": 0,
-      "scoreQualification": "Provisional on these exact reviewed actions only."
+      "scoreQualification": "Provisional on these exact reviewed actions only.",
+      "editorialDelta": {
+        "previousSourceSha": "1d433334430e6531bba4949b8f08673cb2d48821",
+        "reviewedChangedWhy": 16,
+        "retainedIdenticalFields": 194,
+        "newlyEligibleWhyActions": [
+          558,
+          559,
+          596
+        ],
+        "remainingHeldWhyActions": [
+          548,
+          549,
+          570,
+          612,
+          613
+        ],
+        "criteria": {
+          "clarity": 4,
+          "fidelity": 4,
+          "continuity": 4,
+          "evidence": 3,
+          "presence": 5
+        },
+        "verificationMethod": "Raw identity on the 70 native command, legacy, facts, evidence, decisionRef and nativeCheck objects using JSON.stringify; no session normalization. Text field comparisons retain 194 unchanged composed fields. See final WA30 matrix."
+      }
     },
     {
       "game": "ZIPP",
@@ -1812,6 +1861,100 @@
     "notACombinedCampaign": true,
     "newRuntimeAdmissions": 0,
     "notASitePublication": true,
-    "noMainIntegration": true
+    "noMainIntegration": true,
+    "noteScope": "Only explicitly reviewed actions and their retained native source.",
+    "replayScope": "Seventeen individual native receipts, not a combined campaign on the final code freeze.",
+    "viewerChecked": false,
+    "sharedIntegrationDeferred": true,
+    "physicalEffectsComparisonNuance": "GARE and PIPE keep raw sameEffects=false because the evidence-count slot changed; their separate physical-effect verification is preserved in source-identity-78666b51.json."
+  },
+  "summary": {
+    "games": 21,
+    "fullReviewGames": [
+      "GRIL",
+      "GARE",
+      "PIPE",
+      "SERI",
+      "TICT"
+    ],
+    "partialReviewGames": [
+      "AS66",
+      "CN04",
+      "CRAF",
+      "FOGW",
+      "GABA",
+      "HANO",
+      "HPDL",
+      "LS19",
+      "MIND",
+      "PORT",
+      "S5I5",
+      "SC25",
+      "SKBN",
+      "SS02",
+      "WA30",
+      "ZIPP"
+    ],
+    "reviewedActions": 1128,
+    "reviewedFields": 3384,
+    "totalActions": 3882,
+    "unreviewedActions": 2754,
+    "totalLevels": 136,
+    "nativeReplayedGames": 17,
+    "nativeReplayedActions": 2734,
+    "nativeReplayedLevels": 105,
+    "remainingSharedMissingWhy": 17,
+    "filledInitiallyMissingWhy": 111,
+    "newRuntimeAdmissions": 0,
+    "playgroundAnchors": 136,
+    "priorityDynamicWhyPresence": {
+      "initiallyMissing": 128,
+      "newlyProduced": 111,
+      "remainingMissing": 17,
+      "remaining": [
+        {
+          "game": "GARE",
+          "actions": "1–16",
+          "producerScope": "shared"
+        },
+        {
+          "game": "PIPE",
+          "actions": "13",
+          "producerScope": "shared"
+        }
+      ],
+      "notEditorialAdmission": true
+    },
+    "editoriallyEligibleFields": {
+      "Why": 491,
+      "Check": 686,
+      "Observed": 15,
+      "total": 1192
+    },
+    "notAdmittedFields": 2192
+  },
+  "sourceAudits": [
+    "source-identity-78666b51.json",
+    "source-identity-1d433334.json",
+    "source-identity-d34b1d49.json"
+  ],
+  "nextExactAction": {
+    "lot": {
+      "game": "GABA",
+      "level": 1,
+      "globalActions": "15–47",
+      "sourceSha": "745d9eb4618e91b1188c01d86f503f8eb59ace42",
+      "runId": 48475744479,
+      "replayFirst": false,
+      "method": "Read the existing chronological receipt after the reviewed A1–14, compare Why/Check/Observed independently and extend the score only to that newly read scope."
+    },
+    "shared": {
+      "priority": [
+        "GRIL L6 A40–43",
+        "GARE L5 A39–41",
+        "PIPE L5 A49–51"
+      ],
+      "file": "common-integration.md"
+    }
   }
 }

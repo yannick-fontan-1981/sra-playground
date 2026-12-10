@@ -404,5 +404,23 @@
       }
     }
   },
-  "nextAction": "Complete the same 70-action editorial delta review before updating its score; preserve every other game's individual native-source attribution."
+  "nextAction": {
+    "lot": {
+      "game": "GABA",
+      "level": 1,
+      "globalActions": "15–47",
+      "sourceSha": "745d9eb4618e91b1188c01d86f503f8eb59ace42",
+      "runId": 48475744479,
+      "replayFirst": false,
+      "method": "Read the existing chronological receipt after the reviewed A1–14, compare Why/Check/Observed independently and extend the score only to that newly read scope."
+    },
+    "shared": {
+      "priority": [
+        "GRIL L6 A40–43",
+        "GARE L5 A39–41",
+        "PIPE L5 A49–51"
+      ],
+      "file": "common-integration.md"
+    }
+  }
 }

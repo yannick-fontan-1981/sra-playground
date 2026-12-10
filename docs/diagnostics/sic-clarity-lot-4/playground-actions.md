@@ -27,16 +27,16 @@ Utiliser la version de la branche du lot, ou la version commune après intégrat
 | CRAF L2 | A15 (local 6), A17 (local 8) | Case vide avant chargement, stock et symbole solide ; consommateur futur encore à relier. |
 | CRAF L3 | A24 (local 4) | Case vide avant chargement, stock et symbole solide ; consommateur futur encore à relier. |
 | CRAF L6 | A91 (local 12), A94 (local 15), A99 (local 20), A106 (local 27) | Case vide avant chargement, stock et symbole solide ; consommateur futur encore à relier. |
-| FOGW L1 | A1 (local 1), A4 (local 4), A9 (local 9), A11 (local 11) | Direction non mesurée, support bleu et couleur actuelle du porteur blanc. |
-| FOGW L4 | A48 (local 5), A69 (local 26), A70 (local 27), A72 (local 29) | Direction non mesurée, support bleu et couleur actuelle du porteur blanc. |
+| FOGW L1 | A1 (local 1), A4 (local 4), A9 (local 9), A11 (local 11) | Tester les directions encore non mesurées et localiser le porteur cyan ainsi que le support bleu. |
+| FOGW L4 | A48 (local 5), A69 (local 26), A70 (local 27), A72 (local 29) | Relier le retour au départ et l’attente à la reprise ; après A69, identifier le porteur devenu blanc à A70–72. |
 | GABA L1 | A1 (local 1), A2 (local 2), A6 (local 6), A10 (local 10), A14 (local 14) | Apprentissage de rotation, accroche et libération ; seulement les 14 premiers gestes sont relus. |
 | HANO L1 | A3 (local 3) | Accès au support, transfert conservant l’ordre et empilement final ; A47–54 hors revue. |
 | HANO L4 | A31 (local 1), A32 (local 2), A33 (local 3), A44 (local 14), A46 (local 16), A55 (local 25), A60 (local 30) | Accès au support, transfert conservant l’ordre et empilement final ; A47–54 hors revue. |
 | HPDL L5 | A26 (local 3), A32 (local 9), A33 (local 10) | Capacité déjà acquise et prochain palier ; couleur immédiate et réglage final. |
 | HPDL L6 | A54 (local 20) | Capacité déjà acquise et prochain palier ; couleur immédiate et réglage final. |
 | LS19 L8 | A315 (local 37), A317 (local 39), A320 (local 42), A322 (local 44), A324 (local 46), A325 (local 47) | Réserve, ravitaillement et contacts préservant la sortie ; historique F. |
-| MIND L5 | A69 (local 18) | A69 est un témoin hors note ; A75 le cite, A81 utilise son retour. Minimisation limitée aux essais comparés. |
-| MIND L6 | A70 (local 1), A75 (local 6), A76 (local 7), A81 (local 12), A93 (local 24) | A69 est un témoin hors note ; A75 le cite, A81 utilise son retour. Minimisation limitée aux essais comparés. |
+| MIND L5 | A69 (local 18) | A69 est un témoin hors note ; A75 le cite, A81 utilise le retour de A75. Minimisation limitée aux essais comparés. |
+| MIND L6 | A70 (local 1), A75 (local 6), A76 (local 7), A81 (local 12), A93 (local 24) | A69 est un témoin hors note ; A75 le cite, A81 utilise le retour de A75. Minimisation limitée aux essais comparés. |
 | PORT L6 | A104 (local 6), A105 (local 7), A110 (local 12), A111 (local 13), A114 (local 16), A116 (local 18) | Nouvelle paire, franchissements et sortie pendant une animation non stable. |
 | S5I5 L5 | A124 (local 6), A125 (local 7), A144 (local 26), A145 (local 27), A146 (local 28) | Hypothèses de rotation et comparaison de la même barre bleue avec marqueur fixe. |
 | S5I5 L6 | A147 (local 1) | Hypothèses de rotation et comparaison de la même barre bleue avec marqueur fixe. |
@@ -51,7 +51,7 @@ Utiliser la version de la branche du lot, ou la version commune après intégrat
 | SS02 L8 | A525 (local 63) | Poussée projetée au-delà du préfixe engagé, réalisation puis barrière ouverte ; historique F. |
 | TICT L2 | A6 (local 3) | Départage d’ex æquo, nouvelle grille et diagonale terminale à nommer. |
 | TICT L6 | A48 (local 4), A49 (local 5), A58 (local 14) | Départage d’ex æquo, nouvelle grille et diagonale terminale à nommer. |
-| WA30 L9 | A553 (local 6), A556 (local 9), A557 (local 10), A575 (local 28), A586 (local 39), A595 (local 48), A596 (local 49), A609 (local 62), A612 (local 65), A613 (local 66) | Transfert, rotation sur place, dépôt/contact et réserve ancienne décrite comme ancienne. |
+| WA30 L9 | A553 (local 6), A556 (local 9), A557 (local 10), A558 (local 11), A559 (local 12), A575 (local 28), A586 (local 39), A595 (local 48), A596 (local 49), A609 (local 62), A612 (local 65), A613 (local 66) | Transfert et contact prévu ; position devant démontrée ; réfutation localisée à la cellule et au bord retenus ; réserve ancienne décrite comme ancienne. |
 | ZIPP L5 | A69 (local 16) | Préserver l’accès aux cellules restantes, éviter une fin prématurée et constater les nouveaux liens. |
 | ZIPP L6 | A78 (local 1), A83 (local 6), A101 (local 24) | Préserver l’accès aux cellules restantes, éviter une fin prématurée et constater les nouveaux liens. |
 
@@ -81,5 +81,5 @@ Les inspections effectuées portent sur les images natives. La vérification de 
 - SKBN : `4f9d2632957dfafcb9752a870435ca91d6ac4bc4`, [run 48395000648](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48395000648).
 - SS02 : `4f9d2632957dfafcb9752a870435ca91d6ac4bc4`, [run 48395000648](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48395000648).
 - TICT : `f12a6fb95fee7a6fc53da59ca81f8b7ea83c6def`, [run 48479074026](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48479074026).
-- WA30 : `d2bb9230ca263f06a019e71bf52acae5dee4c097`, [run 48481898597](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48481898597).
+- WA30 : `d34b1d497de7a9d7ef388d6a1b864c5b6aaaa1da`, [run 48493388728](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48493388728).
 - ZIPP : `f12a6fb95fee7a6fc53da59ca81f8b7ea83c6def`, [run 48479074026](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48479074026).

@@ -1,6 +1,6 @@
 # Lot 4 — reprise des cas communs
 
-Les corrections privées sont figées à `78666b5195d8e41e6f8d094ecdf0677781bf1d03`. Les textes exacts, faits, images et jugements restent rattachés aux sources natives individuelles de [l’index](review-index.json). Ce dossier prépare le rapprochement des cinq lots ; il ne modifie ni grammaire commune, ni rendu, ni registre d’admission.
+Les corrections privées et leurs reçus restent attachés aux SHAs individuels de l’index. Les textes exacts, faits, images et jugements restent rattachés aux sources natives individuelles de [l’index](review-index.json). Ce dossier prépare le rapprochement des cinq lots ; il ne modifie ni grammaire commune, ni rendu, ni registre d’admission.
 
 Une présence mécanique de phrase ne vaut pas qualification. Why, Check et Observed doivent être admis séparément, seulement si le nouveau texte est plus clair, fidèle et traçable que l’héritage de la même action. Les cas non résolus conservent l’orange.
 
@@ -29,7 +29,7 @@ Les cas et tests détaillés sont dans `gril/review-2c1678a3.json.gz`, `gare/rev
 | CRAF A15 / A17 / A24 puis A91 / A94 / A99 | Une case est vide avant le chargement ; elle ne reste pas vide après. Le consommateur futur d’un intermédiaire n’est pas toujours retenu. | Le correctif privé dit « is empty » et conserve stock/symbole solide. Pour les liens encore manquants, retenir au moment du plan le chemin vers le consommateur et sa preuve. Ne pas déduire cette finalité en lisant la fin de la résolution. Ce complément de preuve propre reste à raccorder au récit commun. |
 | FOGW A1, A48 / A54, A58, A70–72 | Position non vérifiée, retour au départ, maintien temporel et réception encore incertaine. | A70–72 nomme le porteur blanc courant et le support bleu. Le bleu ne prouve pas une réception. Observed doit conserver les retours au départ, l’effet de l’attente et le changement de demande pendant la victoire A72. |
 | GABA A1–14 | Accroche, orientation et libération observées sont distinctes des cellules projetées. | Vérifier le pivot ligne 1 / colonne 9, les cellules finales ligne 1 / colonnes 2–4 et l’acteur en colonne 5 avant libération. Ne pas extrapoler la revue des 14 premiers gestes aux 447 actions. |
-| HANO A43→44 puis A55–60 | Sélection d’une pièce et placement sont distincts. | A43→44 libère la pièce de 19 pixels pour le transfert suivant. Le retour final doit montrer les quatre pièces du plus large au plus étroit. A47–54 reste hors portée relue. |
+| HANO A43→44 puis A55–60 | Sélection d’une pièce et placement sont distincts. | A43→44 libère la pièce large de 19 pixels pour le transfert suivant. Le retour final doit montrer les quatre pièces du plus large au plus étroit. A47–54 reste hors portée relue. |
 | HPDL A26→27, A32→33 | Palier immédiat et réglage final ne sont pas le même effet. | Capacité 1→2 puis 3 ; cyan→rouge puis rouge→gris clair. Observed doit raconter les valeurs mesurées, sans attribuer le réglage final au premier clic. |
 | MIND A69→75→81 ; A70–76 | Témoin durable, essai comparé, saisie et soumission sont distincts. | A75 cite l’acceptation A69 ; son retour justifie A81. Les 52 essais de A70 sont comparés par le calcul. La borne 155 est conditionnelle au rejet de l’essai complet après soumission ; le retour de A75 laisse effectivement 104 réponses à A76. Garder « among the compared trials » pendant les saisies suivantes. |
 | PORT A104→105→110→111→114–116 | Une arrivée d’animation n’est pas un plateau final stable. | A104 retient la nouvelle paire `19,15 / 31,19`. À A116 : `landed=null`, `stableBoard=false`, `animationArrivalFrame=1`, puis six niveaux terminés. Le lecteur commun doit conserver ces distinctions ; la capture et le formatage propres peuvent aussi devoir être complétés. |
@@ -63,3 +63,10 @@ Ces quatre revues restent attribuées à `4f9d2632957dfafcb9752a870435ca91d6ac4b
 6. Mettre à jour les admissions qualifiées, effectuer le contrôle commun de continuité SIC et la campagne complète prévue, puis publier après le rapprochement des cinq lots.
 
 **Prochaine action précise :** reprendre le rôle du sujet préparé de GRIL A40 et son lien avec A43 depuis les preuves du dossier `gril/`, en conservant l’orange sur toute ambiguïté restante.
+
+
+## Dernier delta privé WA30 et frontières conservées
+
+Le complément `source-identity-d34b1d49.json` rattache la formulation « in front of » aux positions et à l'orientation retenues par SIC, ainsi que les réfutations A558/A559 à leurs tuples [cellule, bord] et au retour antérieur exact. Ce correctif reste dans le producteur privé. Aucun ajout à la grammaire ou au rendu commun ne lui est attribué.
+
+A570 conserve une limite distincte : les valeurs 4/4 sont des codes de bord issus de `rest_shell`, sans cellule conservée pour expliquer la divergence. Elles ne sont ni un comptage de pièces ni une preuve d'absence de changement. A612–613 ne fournissent pas les positions externes courantes ; ces lacunes restent orange dans la matrice. Les positions présentes dans une ancienne preuve doivent rester décrites comme anciennes.
