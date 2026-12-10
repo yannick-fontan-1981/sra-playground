@@ -16,6 +16,11 @@ const allowed = ['PRTL', 'KA59', 'LF52', 'AMZE', 'CAVA', 'CLRS', 'DAME', 'ELAS',
 assert.ok(Array.isArray(request.games) && request.games.length && request.games.length <= 3);
 assert.equal(new Set(request.games).size, request.games.length);
 for (const code of request.games) assert.ok(allowed.includes(code), 'Only the assigned lot can run');
+const witnesses = request.witnessGames ?? [];
+assert.ok(Array.isArray(witnesses) && witnesses.length <= 1);
+assert.ok(witnesses.every(code => ['PRTL', 'KA59', 'LF52'].includes(code) && !request.games.includes(code)),
+  'One modified priority game may accompany a small series as an explicit witness');
+const scheduled = [...witnesses, ...request.games];
 const output = resolve(process.argv[2] ?? 'qualification/sic-clarity-lot-3');
 mkdirSync(output, { recursive: true });
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
@@ -26,13 +31,14 @@ const referencePath = 'docs/architecture/sic-replay-reference-levels-20261126.js
 assert.equal(hash(readFileSync(referencePath)), '6e5332322bd7d46e8f25babc72eafd086059f65984931e6b3c3277303f482f56');
 const receiptDirectory = 'docs/diagnostics/sic-choice-rationale-109/candidate-f-native-receipts';
 const report = { schema: 'sic.clarity-lot-replay.v1', lot: 3, series: request.series, sourceSha: sha,
+  requestedGames: request.games, witnessGames: witnesses,
   sourceTreeFingerprint: frozen.sourceTreeFingerprint, runId: process.env.GITHUB_RUN_ID ?? null,
   attempt: Number(process.env.GITHUB_RUN_ATTEMPT ?? 1), games: [], startedAt: new Date().toISOString(),
   admission: 'No new field is admitted by this mechanical run.', ratings: 'Historical ratings are unchanged.' };
 const save = () => writeFileSync(join(output, 'report.json'), JSON.stringify(report, null, 2) + '\n');
 save();
 let failed = false;
-for (const code of request.games) {
+for (const code of scheduled) {
   const destination = join(output, code);
   mkdirSync(destination, { recursive: true });
   const path = join(destination, 'native.jsonl');
@@ -111,6 +117,7 @@ for (const code of request.games) {
     assert.equal(reading.length, native.actions, code + ': full chronological reading export');
   } catch (error) { errors.push(String(error)); }
   const game = { code, sourceSha: sha, startedAt, finishedAt: new Date().toISOString(),
+    role: witnesses.includes(code) ? 'modified_priority_witness' : 'requested_series',
     processExit: processResult.status, errors, verified: errors.length === 0,
     levels: native?.levels ?? null, actions: native?.actions ?? null,
     counts: native?.levelStats?.map(level => level.actions) ?? [], audit: native?.rationaleAudit ?? null,

@@ -80,6 +80,16 @@ Après ce rejeu, relire d'abord les nouveaux Why/Check de PRTL L6 et des onze ac
 
 ## Actions exactes à ouvrir dans Playground
 
+## Série 02 préparée après le gel priorité-02
+
+Le gel priorité-02 est `150118b7dbe828c7945341929228fd9991abbf41`, run `48469925609`. TypeScript et les 50 tests ciblés ont réussi en CI ; le rejeu est en cours au moment de cette sauvegarde.
+
+AMZE conserve la chaîne réelle de flèches et la direction du prochain saut. CAVA distingue entrée cliquée, arrivée par portail, sortie visée et collecte encore provisoire. CLRS nomme la couche et la commande actuelle, puis sépare coût initial et transformations restantes. Leurs rapports source contiennent les comparaisons F, les exemples, les contre-épreuves et les limites. Le complément PRTL L1 conserve le retour réel de traversée pour justifier l'approche de sortie. Les 22 tests ciblés de cette série et les contrôles TypeScript ciblés réussissent ; le typecheck global sera vérifié en CI.
+
+Requête suivante : AMZE/CAVA/CLRS, avec PRTL comme témoin explicitement modifié, tous en série depuis L1. Ce témoin complète la validation du premier niveau PRTL. Les nombres et notes de ces nouveaux producteurs restent en attente du reçu de ce nouveau SHA. Les nouvelles branches ne sont pas enregistrées dans l'admission commune ; l'hérité reste disponible.
+
+### Repères à ouvrir
+
 Numéros A globaux depuis L1 ; numéro local entre parenthèses.
 
 - PRTL L1 A1–6 ; L6 A85 (11), A103–108 (29–34).

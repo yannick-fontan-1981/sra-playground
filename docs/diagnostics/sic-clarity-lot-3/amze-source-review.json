@@ -1,0 +1,501 @@
+{
+  "schema": "sic.clarity-lot-source-review.v1",
+  "lot": 3,
+  "game": "AMZE",
+  "baseMainSha": "966661d1a2537918c5bb9be20f980efafdabd2ef",
+  "historicalSource": {
+    "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+    "runId": 48395000648,
+    "proof": {
+      "game": "AMZE",
+      "kind": "github_actions_native_replay",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "runId": 48395000648,
+      "receiptPath": "docs/diagnostics/sic-choice-rationale-109/candidate-f-native-receipts/AMZE.json",
+      "receiptSha256": "f139151d7631db47c9f781e59feefd225ec9fbbde6b217507333fdd6a2dfed45",
+      "receiptBytes": 10003,
+      "sourceDirty": false,
+      "checkoutDirty": true,
+      "sourceTreeFingerprint": "27c8a9cb42c9cf3ce60cabf6d2b2a971bfa94d062b6e56ac9c84398cbdfb3f16",
+      "archive": {
+        "sha256": "02b46ecf8bc20705b9cdf0a398e5ccb067109aab693a0accc00a4170df7ea4e7",
+        "bytes": 31515226,
+        "id": 16332371003,
+        "name": "choice-rationale-lot-24-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1"
+      },
+      "member": "candidate.jsonl",
+      "memberDigest": {
+        "sha256": "78bc8acb93bf41144e616b27b4054f9dd2a19670eaa7edb0ca8346c1b48406d3",
+        "bytes": 118712
+      },
+      "index": {
+        "path": "by-game/AMZE.jsonl.gz",
+        "rows": 34,
+        "sha256": "ae8ea6ac952f0052a94e14b13cac2f39dbb5472e7a19858533d841f2ee7441ea",
+        "bytes": 27444
+      },
+      "artifact": {
+        "sha256": "02b46ecf8bc20705b9cdf0a398e5ccb067109aab693a0accc00a4170df7ea4e7",
+        "bytes": 31515226,
+        "id": 16332371003,
+        "name": "choice-rationale-lot-24-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1"
+      },
+      "receiptMember": "candidate.jsonl"
+    },
+    "receipt": {
+      "path": "docs/diagnostics/sic-choice-rationale-109/candidate-f-native-receipts/AMZE.json",
+      "actions": 34,
+      "levels": 6,
+      "levelActions": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        9
+      ],
+      "trace": "cca080cbe2380941325904a54e94477be6ed4de604e461c99d255538276cd159",
+      "missingWhy": 0,
+      "reason": "target_levels_completed"
+    }
+  },
+  "historicalComparisons": [
+    {
+      "id": "AMZE:L1:action:1",
+      "level": 1,
+      "globalSequence": 1,
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 19,
+          "y": 31
+        }
+      },
+      "criterion": "jumps.follow_arrow_route",
+      "legacyText": {
+        "reason": "The current arrow points down to this marked landing. Its arrow points right toward row 32, column 44. The visible arrows suggest a route to the exit in 3 jumps, including this jump.",
+        "expectation": "Check whether the outline moves to row 32, column 20 and leaves the selected arrow pointing right.",
+        "result": "The arrow landed at row 32, column 20 as expected. It now points right, which determines the next landings SIC can test."
+      },
+      "composedText": {
+        "reason": "The current arrow points toward the highlighted landing at pixel (20, 32) so the visible arrows suggest the route of 3 jumps to the exit. 3 jumps are less than 4 jumps.",
+        "expectation": null,
+        "result": "343 pixels changed. The return supported the prediction after Click."
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:0859ffa1372ea6ac",
+      "sourceProof": {
+        "detail": {
+          "artifact": "choice-rationale-lot-24-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "02b46ecf8bc20705b9cdf0a398e5ccb067109aab693a0accc00a4170df7ea4e7",
+          "member": "candidate.jsonl.audit.jsonl",
+          "offset": 204867439,
+          "bytes": 113722,
+          "sha256": "e49415d57f8f7649bc3ef508a43ca212fd1a3c064fc0100abca13548e176a541"
+        },
+        "executed": {
+          "artifact": "choice-rationale-lot-24-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "02b46ecf8bc20705b9cdf0a398e5ccb067109aab693a0accc00a4170df7ea4e7",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 404788136,
+          "bytes": 84768,
+          "sha256": "adc6780b2f1c0e7d2d7df26a4c2039d599fd8c352dab96756565cf6811b8116b"
+        },
+        "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:0859ffa1372ea6ac",
+        "sourceChoiceSha256": "2b5b9b58343c4102b7dd8557661901009d28e2dc328729cfc396085671f93818",
+        "knownCitedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:0859ffa1372ea6ac"
+        ],
+        "citedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:0859ffa1372ea6ac"
+        ],
+        "beforeSha256": "67d85f1b4519bd327ff5b47c0fa84967a3de9e768d52b334201481de4c6154ae",
+        "publicCommandSha256": "1dfd975ab14d9b4a24616825f3ef7fb50741eea7edcfcf6d2dd0017ce0dcaaa9",
+        "acquired": {
+          "artifact": "choice-rationale-lot-24-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "02b46ecf8bc20705b9cdf0a398e5ccb067109aab693a0accc00a4170df7ea4e7",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 404872904,
+          "bytes": 15092,
+          "sha256": "065e3c03749366ece5d4fa3adbe7b65325f63b7f26ccbd46a5c8443976b4fbe9"
+        }
+      }
+    },
+    {
+      "id": "AMZE:L6:action:26",
+      "level": 6,
+      "globalSequence": 26,
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 11,
+          "y": 35
+        }
+      },
+      "criterion": "jumps.follow_arrow_route",
+      "legacyText": {
+        "reason": "The current arrow points up to this marked landing. Its arrow points right toward row 36, column 28. The visible arrows suggest a route to the exit in 9 jumps, including this jump.",
+        "expectation": "Check whether the outline moves to row 36, column 12 and leaves the selected arrow pointing right.",
+        "result": "The arrow landed at row 36, column 12 as expected. It now points right, which determines the next landings SIC can test."
+      },
+      "composedText": {
+        "reason": "The current arrow points toward the highlighted landing at pixel (12, 36) so the visible arrows suggest the route of 9 jumps to the exit. 9 jumps are less than 10 jumps.",
+        "expectation": null,
+        "result": "247 pixels changed. The return supported the prediction after Click."
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:26:frame:6af986764a0b388e",
+      "sourceProof": {
+        "detail": {
+          "artifact": "choice-rationale-lot-24-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "02b46ecf8bc20705b9cdf0a398e5ccb067109aab693a0accc00a4170df7ea4e7",
+          "member": "candidate.jsonl.audit.jsonl",
+          "offset": 210620378,
+          "bytes": 301576,
+          "sha256": "b7a5d83d312c56e352433bdd1d45ca914aba3c17bf48a335d4e006c4f3fd523c"
+        },
+        "executed": {
+          "artifact": "choice-rationale-lot-24-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "02b46ecf8bc20705b9cdf0a398e5ccb067109aab693a0accc00a4170df7ea4e7",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 410197163,
+          "bytes": 209939,
+          "sha256": "0f711a518549cb707ec1b286f08196a55c188253a00f2bde79ec4d2a0549dcc1"
+        },
+        "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:26:frame:6af986764a0b388e",
+        "sourceChoiceSha256": "451da38e81700982a46eafcaac16472de2c0aacf724e90c2a9a4c0815ba4bdda",
+        "knownCitedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:26:frame:6af986764a0b388e"
+        ],
+        "citedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:26:frame:6af986764a0b388e"
+        ],
+        "beforeSha256": "7024f24144a8c71fa1311efd7e0a4cc58ab0ae418b8bcea24366eff9d949237a",
+        "publicCommandSha256": "9a530e0f99101e95e62e6bc2af2b7fc3dcf16fa8adba138302b0af551368602a",
+        "acquired": {
+          "artifact": "choice-rationale-lot-24-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "02b46ecf8bc20705b9cdf0a398e5ccb067109aab693a0accc00a4170df7ea4e7",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 410407102,
+          "bytes": 79108,
+          "sha256": "ef53c7924a0ea2027504f8a3cce769b7b678a5600e2326136a6e3855f632a307"
+        }
+      }
+    },
+    {
+      "id": "AMZE:L6:action:34",
+      "level": 6,
+      "globalSequence": 34,
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 51,
+          "y": 11
+        }
+      },
+      "criterion": "jumps.exit_after_guarded_landing",
+      "legacyText": {
+        "reason": "The arrow at the projected landing points straight toward the exit. The next click is bound to that arrow after the landing is observed.",
+        "expectation": "Check whether the selection outline surrounds the exit marker and the game advances.",
+        "result": "The selection outline leaves the previous arrow and surrounds the distinct exit marker in the winning animation. The game recorded another completed level."
+      },
+      "composedText": {
+        "reason": "The return of action 33 supported the prediction. The projected arrow at pixel (36, 12) points toward the visible exit at pixel (52, 12) so check whether the arrival may complete the level.",
+        "expectation": null,
+        "result": "SIC completed level 6."
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:34:frame:64b3fe64c24e05ad",
+      "sourceProof": {
+        "detail": {
+          "artifact": "choice-rationale-lot-24-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "02b46ecf8bc20705b9cdf0a398e5ccb067109aab693a0accc00a4170df7ea4e7",
+          "member": "candidate.jsonl.audit.jsonl",
+          "offset": 212960944,
+          "bytes": 315696,
+          "sha256": "347e61d231bde4f5efbff435fe596217d7d3d64a9e4572ffb145ebe65516110a"
+        },
+        "executed": {
+          "artifact": "choice-rationale-lot-24-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "02b46ecf8bc20705b9cdf0a398e5ccb067109aab693a0accc00a4170df7ea4e7",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 412438318,
+          "bytes": 221858,
+          "sha256": "52afdf41af02444a160d31e8241b4051bea40a806d2ec6dfeeed4d76286e5de2"
+        },
+        "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:34:frame:64b3fe64c24e05ad",
+        "sourceChoiceSha256": "a31f348d361946d5c3d53d38d89f3b7e7adc144ee33f04c064e35d9e59c77be4",
+        "knownCitedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:33:frame:da76b406f5633e0e",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:28:frame:25dd49e7b3d35e09",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:29:frame:91e9c71f3f2f4e37",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:30:frame:2a97922e0ab1530a",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:31:frame:aded6aae77cd415e",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:32:frame:943ce5e547753046",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:34:frame:64b3fe64c24e05ad"
+        ],
+        "citedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:33:frame:da76b406f5633e0e",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:28:frame:25dd49e7b3d35e09",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:29:frame:91e9c71f3f2f4e37",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:30:frame:2a97922e0ab1530a",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:31:frame:aded6aae77cd415e",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:32:frame:943ce5e547753046",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:34:frame:64b3fe64c24e05ad"
+        ],
+        "beforeSha256": "599aa2ac2dfb635b7753b8e1c0bf9c4d1fd8528213cf3b4c2c4dfc53ae40c17c",
+        "publicCommandSha256": "ade090d7f0a17ed6ca9a972169ab5042b914ae693c9fdd81644b742dc0b91888",
+        "acquired": {
+          "artifact": "choice-rationale-lot-24-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "02b46ecf8bc20705b9cdf0a398e5ccb067109aab693a0accc00a4170df7ea4e7",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 412660176,
+          "bytes": 81393,
+          "sha256": "ce186e442b746161e015d07453cbf738c2e0200c8ad2f9555e1ba788fc853fad"
+        }
+      }
+    },
+    {
+      "id": "AMZE:L1:action:3",
+      "level": 1,
+      "globalSequence": 3,
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 43,
+          "y": 43
+        }
+      },
+      "criterion": "jumps.exit_after_guarded_landing",
+      "legacyText": {
+        "reason": "The arrow at the projected landing points straight toward the exit. The next click is bound to that arrow after the landing is observed.",
+        "expectation": "Check whether the selection outline surrounds the exit marker and the game advances.",
+        "result": "The selection outline leaves the previous arrow and surrounds the distinct exit marker in the winning animation. The game recorded another completed level."
+      },
+      "composedText": {
+        "reason": "The return of action 2 supported the prediction. The projected arrow at pixel (44, 32) points toward the visible exit at pixel (44, 44) so check whether the arrival may complete the level.",
+        "expectation": null,
+        "result": "SIC completed level 1."
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:b0cd737358c52a2a",
+      "sourceProof": {
+        "detail": {
+          "artifact": "choice-rationale-lot-24-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "02b46ecf8bc20705b9cdf0a398e5ccb067109aab693a0accc00a4170df7ea4e7",
+          "member": "candidate.jsonl.audit.jsonl",
+          "offset": 205138200,
+          "bytes": 174470,
+          "sha256": "6e1e0a250f6a0576ff973fc0e90787f584a6c619ba927873cf1774d8109d8828"
+        },
+        "executed": {
+          "artifact": "choice-rationale-lot-24-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "02b46ecf8bc20705b9cdf0a398e5ccb067109aab693a0accc00a4170df7ea4e7",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 405031096,
+          "bytes": 142179,
+          "sha256": "2f495b2adeac4d1d9e220f811b206bb3b267578098013b779c85d56a90a2faf8"
+        },
+        "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:b0cd737358c52a2a",
+        "sourceChoiceSha256": "ba1c23a53e6de76e941b6dd4911abe63d668fbcc83ca4b3669a84bfdabdd131f",
+        "knownCitedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:8576dfc4049a454e",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:b0cd737358c52a2a"
+        ],
+        "citedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:8576dfc4049a454e",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:b0cd737358c52a2a"
+        ],
+        "beforeSha256": "26814f508f7b9d1bf664a133615995a303d3bb26478b026404f063e76e60f4f3",
+        "publicCommandSha256": "0d53eaf219222f6e3e4babd12a385b426bde7ab5604be1739dbf05c1f7f42386",
+        "acquired": {
+          "artifact": "choice-rationale-lot-24-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "02b46ecf8bc20705b9cdf0a398e5ccb067109aab693a0accc00a4170df7ea4e7",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 405173275,
+          "bytes": 17850,
+          "sha256": "e1d08ceb30805090a545d68456fc6512e201a3845628be73d468fff47372377f"
+        }
+      }
+    },
+    {
+      "id": "AMZE:L3:action:12",
+      "level": 3,
+      "globalSequence": 12,
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 49,
+          "y": 13
+        }
+      },
+      "criterion": "jumps.exit_after_guarded_landing",
+      "legacyText": {
+        "reason": "The arrow at the projected landing points straight toward the exit. The next click is bound to that arrow after the landing is observed.",
+        "expectation": "Check whether the selection outline surrounds the exit marker and the game advances.",
+        "result": "The selection outline leaves the previous arrow and surrounds the distinct exit marker in the winning animation. The game recorded another completed level."
+      },
+      "composedText": {
+        "reason": "The return of action 11 supported the prediction. The projected arrow at pixel (50, 50) points toward the visible exit at pixel (50, 14) so check whether the arrival may complete the level.",
+        "expectation": null,
+        "result": "SIC completed level 3."
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:12:frame:fed586972d7043c2",
+      "sourceProof": {
+        "detail": {
+          "artifact": "choice-rationale-lot-24-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "02b46ecf8bc20705b9cdf0a398e5ccb067109aab693a0accc00a4170df7ea4e7",
+          "member": "candidate.jsonl.audit.jsonl",
+          "offset": 206883848,
+          "bytes": 236869,
+          "sha256": "fc86ba8def2112e1d3c55778e227f54adba7c066f0c03dba2148b3429e246bb2"
+        },
+        "executed": {
+          "artifact": "choice-rationale-lot-24-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "02b46ecf8bc20705b9cdf0a398e5ccb067109aab693a0accc00a4170df7ea4e7",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 406650324,
+          "bytes": 175639,
+          "sha256": "619b723dd22043815b7a328df26be279df917f35e862304eff91aef006120fbe"
+        },
+        "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:12:frame:fed586972d7043c2",
+        "sourceChoiceSha256": "c66cc2e601a870e617d16d848b8c023dc487d488dc2a61183c1abf3f0bb2aac3",
+        "knownCitedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:11:frame:65245965f60ad271",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:9:frame:dac7c4d92decbbec",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:10:frame:00b106d10eee73ca",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:12:frame:fed586972d7043c2"
+        ],
+        "citedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:11:frame:65245965f60ad271",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:9:frame:dac7c4d92decbbec",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:10:frame:00b106d10eee73ca",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:12:frame:fed586972d7043c2"
+        ],
+        "beforeSha256": "e620d1146570610a38afce3a15e77a79d7c9dc333d68c7f11c6e41fa610be0ed",
+        "publicCommandSha256": "5ed30fffb108ded41ffa964346f694ba7f66c07c28d70f5d11e30d03e7c3d3cf",
+        "acquired": {
+          "artifact": "choice-rationale-lot-24-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "02b46ecf8bc20705b9cdf0a398e5ccb067109aab693a0accc00a4170df7ea4e7",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 406825963,
+          "bytes": 45705,
+          "sha256": "b25f8a1fb91a76db57d666295a6812538a597971f765727b8010a45dc93b2766"
+        }
+      }
+    }
+  ],
+  "scope": "Source correction and synthetic premise counterexamples. No new native review, score or admission.",
+  "defect": "The shared reason retains a route length but loses the current direction and next turn. The owned producer now retains the actual measured arrow point/face list used by routeToExit.",
+  "sourceFiles": [
+    "src/sic/indicated-jump.ts",
+    "src/sic/choice-indicated-jump-rationale.ts"
+  ],
+  "syntheticExample": {
+    "facts": {
+      "prepared": false,
+      "known": false,
+      "terminal": false,
+      "origin": [
+        19,
+        19
+      ],
+      "target": [
+        19,
+        31
+      ],
+      "exit": [
+        43,
+        43
+      ],
+      "face": [
+        0,
+        1
+      ],
+      "nextFace": [
+        1,
+        0
+      ],
+      "candidates": [
+        {
+          "point": [
+            19,
+            31
+          ],
+          "jumps": 3,
+          "distance": 12
+        }
+      ],
+      "route": [
+        [
+          19,
+          31
+        ],
+        [
+          43,
+          31
+        ],
+        [
+          43,
+          43
+        ]
+      ],
+      "highlight": null,
+      "tried": [],
+      "pitch": 12,
+      "arrows": [
+        {
+          "point": [
+            19,
+            19
+          ],
+          "face": [
+            0,
+            1
+          ]
+        },
+        {
+          "point": [
+            19,
+            31
+          ],
+          "face": [
+            1,
+            0
+          ]
+        },
+        {
+          "point": [
+            43,
+            31
+          ],
+          "face": [
+            0,
+            1
+          ]
+        }
+      ]
+    },
+    "Why": "The current arrow at pixel (20, 20) points toward the highlighted landing at pixel (20, 32) directly below the current arrow. The arrow at pixel (20, 32) points toward the next landing at pixel (44, 32) directly to the right of this arrow. The visible arrows suggest the route of 3 jumps to the exit at pixel (44, 44).",
+    "Check": "Check whether the selection outline appears around the arrow at pixel (20, 32). Check whether the arrow at pixel (20, 32) keeps the rightward heading.",
+    "Observed": "Unchanged shared producer; retain inherited wording until independently reviewed.",
+    "evidenceScope": "Synthetic fixture only; full native arrows will be captured in the next L1 replay."
+  },
+  "validation": {
+    "tests": "tests/sic-choice-indicated-jump-rationale.test.ts",
+    "passed": 5,
+    "negativeCases": [
+      "changed current heading",
+      "changed next heading",
+      "missing route arrow",
+      "broken route segment",
+      "better alternative than the allegedly selected route",
+      "missing evidence"
+    ],
+    "transfer": "shifted and rotated chain; exact heading and pixel anchors change together",
+    "typecheck": "Strict targeted TypeScript for helper and indicated-jump passed."
+  },
+  "commonCases": [
+    "Vary current and next arrow directions while keeping the chosen landing and route length. Verify the two directions are both stated and remain hypotheses when known=false.",
+    "At the terminal click, require the outline-at-exit check independently from official completion; do not replace the physical return with a pixel count."
+  ],
+  "admissionChanged": false,
+  "ratingsChanged": false,
+  "nextAction": "Replay AMZE from L1 on the frozen series-02 source, read all 34 actions in order, compare each field to the inherited text, and inspect A1, A3, A12, A26 and A34."
+}
