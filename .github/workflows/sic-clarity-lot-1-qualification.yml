@@ -1,0 +1,34 @@
+name: SIC lot 1 editorial qualification
+on:
+  push:
+    branches: [codex/sic-clarity-lot-1]
+    paths:
+      - docs/diagnostics/sic-clarity-lot-1/qualification.json
+permissions:
+  contents: read
+jobs:
+  qualification:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Check isolated recovery addresses and retained command evidence
+        run: |
+          dir="$RUNNER_TEMP/lot1"
+          mkdir -p "$dir"
+          node --test --test-concurrency=1 tests/sic-exact-field-{catalogue,reviews}.test.mjs tests/sic-clarity-lot-1-recovery.test.mjs > "$dir/catalogue.log" 2>&1 || { tail -80 "$dir/catalogue.log"; exit 1; }
+          tail -10 "$dir/catalogue.log"
+          git ls-tree HEAD src experiments public/python reference/v6 package.json package-lock.json scripts/verify-sic-continuity.mjs scripts/prepare-python.mjs scripts/compare-source100.mjs scripts/measure-ss01-manipulation.mjs scripts/python-runtime-assets.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sic-lot1-qualification-${{ github.sha }}
+          path: ${{ runner.temp }}/lot1/
+          if-no-files-found: error
+          retention-days: 30

@@ -1,5 +1,9 @@
 # SIC — clarté du lot 1
 
+## 10 décembre · Campagne 2 · Identité des récupérations
+
+Départ vérifié sur `21426d57`, 28 commits propres et aucun retard sur `8ba33093` (PR #319). Le catalogue de comparaison inclut les commandes de 07 et 08 et réserve une entrée indépendante aux récupérations avant tout remplacement de verdict. Sur SS04, les trois champs d’A130 et d’A131 restent orange et les trois champs du reset restent distincts. Le registre de production est inchangé. Contrôle prévu sur les neuf champs et sur des cas contradictoires. Suite immédiate, raccorder les mesures du retour aux preuves natives et figer la source.
+
 ## 10 décembre 2026 · Branche du lot 1 synchronisée avec main
 
 La [fusion `e1a28c5e`](https://github.com/yannick-fontan-1981/sra-playground/commit/e1a28c5e91de7e326e92ffeef737b044d81cc7cb) a pour parents le lot `7ee8e127bf40622821a37381199910741cd74774` et `main` sur `8ba33093ab9a5df17b87dfc1e78ff1cf37d76a65`. Les 25 commits propres au lot et les 201 commits entrants restent dans l’historique. Aucun changement sur `main` ni sur le site.
