@@ -357,3 +357,10 @@ Les textes, faits, références et localisateurs proviennent exclusivement de F 
 LS19 L8 : A315 réserve 4→3, A316 3→2, A317 recharge 2→22 ; 19 reste une prévision à l’arrivée. A295 puis A324 perdent dans le composé l’acquisition du motif compatible. AS66 A147 perd l’horizon de quinze commandes, A153 ne prévoit encore qu’une ouverture occupée. Les matrices gardent ces pertes en orange.
 
 **Prochaine action exacte :** sauvegarder la revue WA30 `1d433334` puis corriger un dernier détail privé disponible à A596 (« directly in front », démontré par pose+face=goal), avec la formulation naturelle déjà permise par la grammaire. Rejouer uniquement WA30 après ce dernier delta, puis figer la remise. Les lacunes de preuve absente restent documentées ; aucun autre périmètre n’est ouvert.
+
+
+## Documents de rapprochement sauvegardés
+
+`common-integration.md` et `playground-actions.md/json` sont désormais présents sur la branche. Ils gardent les sources effectivement relues, les rangs globaux/locaux et les limites de qualification. Le dossier commun corrige l’erratum LS19 : 3 est la réserve restante après A315, pas un coût. Les derniers verdicts WA30 seront rattachés à leur nouveau SHA après le correctif privé A596/front ; aucune note n’est transférée au code en attente.
+
+**Prochaine action exacte :** appliquer les deux fichiers privés WA30 bornés à ce détail, vérifier un dernier L1, puis publier l’index consolidé et le point de reprise court. Les 3 384 jugements des sources déjà qualifiées sont sauvegardés dans les matrices.

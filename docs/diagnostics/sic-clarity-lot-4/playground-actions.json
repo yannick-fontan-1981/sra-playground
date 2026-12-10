@@ -1,0 +1,887 @@
+{
+  "schema": "sic.lot4.playground-actions.v1",
+  "codeFreeze": "78666b5195d8e41e6f8d094ecdf0677781bf1d03",
+  "numbering": "One-based global since L1; one-based local within the level of the cited native receipt.",
+  "games": [
+    {
+      "game": "GRIL",
+      "sourceSha": "2c1678a3163b142d6ca0745f90e015c555adef61",
+      "runId": 48470656875,
+      "reviewFile": "gril/review-2c1678a3.json.gz",
+      "purpose": "Contour de sélection, puis comparaison des catalogues ; déplacement immédiat et vue projetée.",
+      "numberingEvidence": "source-identity-78666b51.json#nativeResultsBySource",
+      "anchors": [
+        {
+          "level": 6,
+          "globalAction": 40,
+          "localAction": 1
+        },
+        {
+          "level": 6,
+          "globalAction": 41,
+          "localAction": 2
+        },
+        {
+          "level": 6,
+          "globalAction": 42,
+          "localAction": 3
+        },
+        {
+          "level": 6,
+          "globalAction": 43,
+          "localAction": 4
+        },
+        {
+          "level": 6,
+          "globalAction": 48,
+          "localAction": 9
+        },
+        {
+          "level": 6,
+          "globalAction": 49,
+          "localAction": 10
+        },
+        {
+          "level": 6,
+          "globalAction": 57,
+          "localAction": 18
+        },
+        {
+          "level": 6,
+          "globalAction": 60,
+          "localAction": 21
+        },
+        {
+          "level": 6,
+          "globalAction": 63,
+          "localAction": 24
+        },
+        {
+          "level": 6,
+          "globalAction": 64,
+          "localAction": 25
+        },
+        {
+          "level": 6,
+          "globalAction": 74,
+          "localAction": 35
+        }
+      ]
+    },
+    {
+      "game": "GARE",
+      "sourceSha": "ed3accf70678e8e32a7cafe601a9e7b56dbef820",
+      "runId": 48471529024,
+      "reviewFile": "gare/review-ed3accf7.json",
+      "purpose": "Première réception avant que le même train reparte ; horizon intermédiaire distinct du remplissage final.",
+      "numberingEvidence": "source-identity-78666b51.json#nativeResultsBySource",
+      "anchors": [
+        {
+          "level": 4,
+          "globalAction": 22,
+          "localAction": 4
+        },
+        {
+          "level": 4,
+          "globalAction": 23,
+          "localAction": 5
+        },
+        {
+          "level": 4,
+          "globalAction": 25,
+          "localAction": 7
+        },
+        {
+          "level": 4,
+          "globalAction": 26,
+          "localAction": 8
+        },
+        {
+          "level": 4,
+          "globalAction": 27,
+          "localAction": 9
+        },
+        {
+          "level": 5,
+          "globalAction": 39,
+          "localAction": 5
+        },
+        {
+          "level": 5,
+          "globalAction": 41,
+          "localAction": 7
+        },
+        {
+          "level": 5,
+          "globalAction": 44,
+          "localAction": 10
+        },
+        {
+          "level": 5,
+          "globalAction": 47,
+          "localAction": 13
+        },
+        {
+          "level": 5,
+          "globalAction": 48,
+          "localAction": 14
+        },
+        {
+          "level": 5,
+          "globalAction": 50,
+          "localAction": 16
+        },
+        {
+          "level": 6,
+          "globalAction": 52,
+          "localAction": 2
+        },
+        {
+          "level": 6,
+          "globalAction": 54,
+          "localAction": 4
+        },
+        {
+          "level": 6,
+          "globalAction": 56,
+          "localAction": 6
+        }
+      ]
+    },
+    {
+      "game": "PIPE",
+      "sourceSha": "822f7bb72ed008baf0704e9d6761283b1546147c",
+      "runId": 48469574987,
+      "reviewFile": "pipe/review-822f7bb7.json.gz",
+      "purpose": "Sens de rotation inconnu, témoin antérieur et raccordement confirmé dans la frame gagnante.",
+      "numberingEvidence": "source-identity-78666b51.json#nativeResultsBySource",
+      "anchors": [
+        {
+          "level": 3,
+          "globalAction": 13,
+          "localAction": 1
+        },
+        {
+          "level": 3,
+          "globalAction": 14,
+          "localAction": 2
+        },
+        {
+          "level": 5,
+          "globalAction": 49,
+          "localAction": 8
+        },
+        {
+          "level": 5,
+          "globalAction": 50,
+          "localAction": 9
+        },
+        {
+          "level": 5,
+          "globalAction": 51,
+          "localAction": 10
+        },
+        {
+          "level": 6,
+          "globalAction": 84,
+          "localAction": 24
+        }
+      ]
+    },
+    {
+      "game": "AS66",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "runId": 48395000648,
+      "reviewFile": "series-02/AS66-field-review-F.json",
+      "purpose": "Pièces couplées, place libérée et passage terminal ; historique F.",
+      "numberingEvidence": "playground-anchors-source-bound.json",
+      "anchors": [
+        {
+          "level": 3,
+          "globalAction": 14,
+          "localAction": 1
+        },
+        {
+          "level": 9,
+          "globalAction": 147,
+          "localAction": 1
+        },
+        {
+          "level": 9,
+          "globalAction": 161,
+          "localAction": 15
+        }
+      ]
+    },
+    {
+      "game": "CN04",
+      "sourceSha": "1bdb93530c95b7e3d682f3fb0fdefb2969759214",
+      "runId": 48479980776,
+      "reviewFile": "series-02/CN04-native-review-1bdb9353.json.gz",
+      "purpose": "Témoin de rotation et repère actuel du contrôle avant/après sélection.",
+      "numberingEvidence": "source-identity-78666b51.json#nativeResultsBySource",
+      "anchors": [
+        {
+          "level": 1,
+          "globalAction": 7,
+          "localAction": 7
+        },
+        {
+          "level": 6,
+          "globalAction": 202,
+          "localAction": 11
+        },
+        {
+          "level": 6,
+          "globalAction": 203,
+          "localAction": 12
+        },
+        {
+          "level": 6,
+          "globalAction": 240,
+          "localAction": 49
+        }
+      ]
+    },
+    {
+      "game": "CRAF",
+      "sourceSha": "78666b5195d8e41e6f8d094ecdf0677781bf1d03",
+      "runId": 48482958716,
+      "reviewFile": "series-02/CRAF-native-review-78666b51.json.gz",
+      "purpose": "Case vide avant chargement, stock et symbole solide ; consommateur futur encore à relier.",
+      "numberingEvidence": "source-identity-78666b51.json#nativeResultsBySource",
+      "anchors": [
+        {
+          "level": 2,
+          "globalAction": 15,
+          "localAction": 6
+        },
+        {
+          "level": 2,
+          "globalAction": 17,
+          "localAction": 8
+        },
+        {
+          "level": 3,
+          "globalAction": 24,
+          "localAction": 4
+        },
+        {
+          "level": 6,
+          "globalAction": 91,
+          "localAction": 12
+        },
+        {
+          "level": 6,
+          "globalAction": 94,
+          "localAction": 15
+        },
+        {
+          "level": 6,
+          "globalAction": 99,
+          "localAction": 20
+        },
+        {
+          "level": 6,
+          "globalAction": 106,
+          "localAction": 27
+        }
+      ]
+    },
+    {
+      "game": "FOGW",
+      "sourceSha": "d2bb9230ca263f06a019e71bf52acae5dee4c097",
+      "runId": 48481898597,
+      "reviewFile": "series-03/d2bb9230/review-d2bb9230.json.gz",
+      "purpose": "Direction non mesurée, support bleu et couleur actuelle du porteur blanc.",
+      "numberingEvidence": "source-identity-78666b51.json#nativeResultsBySource",
+      "anchors": [
+        {
+          "level": 1,
+          "globalAction": 1,
+          "localAction": 1
+        },
+        {
+          "level": 1,
+          "globalAction": 4,
+          "localAction": 4
+        },
+        {
+          "level": 1,
+          "globalAction": 9,
+          "localAction": 9
+        },
+        {
+          "level": 1,
+          "globalAction": 11,
+          "localAction": 11
+        },
+        {
+          "level": 4,
+          "globalAction": 48,
+          "localAction": 5
+        },
+        {
+          "level": 4,
+          "globalAction": 69,
+          "localAction": 26
+        },
+        {
+          "level": 4,
+          "globalAction": 70,
+          "localAction": 27
+        },
+        {
+          "level": 4,
+          "globalAction": 72,
+          "localAction": 29
+        }
+      ]
+    },
+    {
+      "game": "GABA",
+      "sourceSha": "745d9eb4618e91b1188c01d86f503f8eb59ace42",
+      "runId": 48475744479,
+      "reviewFile": "series-03/review-745d9eb4.json.gz",
+      "purpose": "Apprentissage de rotation, accroche et libération ; seulement les 14 premiers gestes sont relus.",
+      "numberingEvidence": "source-identity-78666b51.json#nativeResultsBySource",
+      "anchors": [
+        {
+          "level": 1,
+          "globalAction": 1,
+          "localAction": 1
+        },
+        {
+          "level": 1,
+          "globalAction": 2,
+          "localAction": 2
+        },
+        {
+          "level": 1,
+          "globalAction": 6,
+          "localAction": 6
+        },
+        {
+          "level": 1,
+          "globalAction": 10,
+          "localAction": 10
+        },
+        {
+          "level": 1,
+          "globalAction": 14,
+          "localAction": 14
+        }
+      ]
+    },
+    {
+      "game": "HANO",
+      "sourceSha": "745d9eb4618e91b1188c01d86f503f8eb59ace42",
+      "runId": 48475744479,
+      "reviewFile": "series-03/review-745d9eb4.json.gz",
+      "purpose": "Accès au support, transfert conservant l’ordre et empilement final ; A47–54 hors revue.",
+      "numberingEvidence": "source-identity-78666b51.json#nativeResultsBySource",
+      "anchors": [
+        {
+          "level": 1,
+          "globalAction": 3,
+          "localAction": 3
+        },
+        {
+          "level": 4,
+          "globalAction": 31,
+          "localAction": 1
+        },
+        {
+          "level": 4,
+          "globalAction": 32,
+          "localAction": 2
+        },
+        {
+          "level": 4,
+          "globalAction": 33,
+          "localAction": 3
+        },
+        {
+          "level": 4,
+          "globalAction": 44,
+          "localAction": 14
+        },
+        {
+          "level": 4,
+          "globalAction": 46,
+          "localAction": 16
+        },
+        {
+          "level": 4,
+          "globalAction": 55,
+          "localAction": 25
+        },
+        {
+          "level": 4,
+          "globalAction": 60,
+          "localAction": 30
+        }
+      ]
+    },
+    {
+      "game": "HPDL",
+      "sourceSha": "1bdb93530c95b7e3d682f3fb0fdefb2969759214",
+      "runId": 48479980776,
+      "reviewFile": "series-04/review-1bdb9353.json.gz",
+      "purpose": "Capacité déjà acquise et prochain palier ; couleur immédiate et réglage final.",
+      "numberingEvidence": "source-identity-78666b51.json#nativeResultsBySource",
+      "anchors": [
+        {
+          "level": 5,
+          "globalAction": 26,
+          "localAction": 3
+        },
+        {
+          "level": 5,
+          "globalAction": 32,
+          "localAction": 9
+        },
+        {
+          "level": 5,
+          "globalAction": 33,
+          "localAction": 10
+        },
+        {
+          "level": 6,
+          "globalAction": 54,
+          "localAction": 20
+        }
+      ]
+    },
+    {
+      "game": "LS19",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "runId": 48395000648,
+      "reviewFile": "series-04/LS19-field-review-F.json",
+      "purpose": "Réserve, ravitaillement et contacts préservant la sortie ; historique F.",
+      "numberingEvidence": "playground-anchors-source-bound.json",
+      "anchors": [
+        {
+          "level": 8,
+          "globalAction": 315,
+          "localAction": 37
+        },
+        {
+          "level": 8,
+          "globalAction": 317,
+          "localAction": 39
+        },
+        {
+          "level": 8,
+          "globalAction": 320,
+          "localAction": 42
+        },
+        {
+          "level": 8,
+          "globalAction": 322,
+          "localAction": 44
+        },
+        {
+          "level": 8,
+          "globalAction": 324,
+          "localAction": 46
+        },
+        {
+          "level": 8,
+          "globalAction": 325,
+          "localAction": 47
+        }
+      ]
+    },
+    {
+      "game": "MIND",
+      "sourceSha": "78666b5195d8e41e6f8d094ecdf0677781bf1d03",
+      "runId": 48482958716,
+      "reviewFile": "series-04/78666b51/review-78666b51.json.gz",
+      "purpose": "A69 est un témoin hors note ; A75 le cite, A81 utilise son retour. Minimisation limitée aux essais comparés.",
+      "numberingEvidence": "source-identity-78666b51.json#nativeResultsBySource",
+      "anchors": [
+        {
+          "level": 5,
+          "globalAction": 69,
+          "localAction": 18
+        },
+        {
+          "level": 6,
+          "globalAction": 70,
+          "localAction": 1
+        },
+        {
+          "level": 6,
+          "globalAction": 75,
+          "localAction": 6
+        },
+        {
+          "level": 6,
+          "globalAction": 76,
+          "localAction": 7
+        },
+        {
+          "level": 6,
+          "globalAction": 81,
+          "localAction": 12
+        },
+        {
+          "level": 6,
+          "globalAction": 93,
+          "localAction": 24
+        }
+      ]
+    },
+    {
+      "game": "PORT",
+      "sourceSha": "b525faabad37ac45a63c6fc51a8fb4ca7983f799",
+      "runId": 48479717980,
+      "reviewFile": "PORT-review-b525faab.json.gz",
+      "purpose": "Nouvelle paire, franchissements et sortie pendant une animation non stable.",
+      "numberingEvidence": "source-identity-78666b51.json#nativeResultsBySource",
+      "anchors": [
+        {
+          "level": 6,
+          "globalAction": 104,
+          "localAction": 6
+        },
+        {
+          "level": 6,
+          "globalAction": 105,
+          "localAction": 7
+        },
+        {
+          "level": 6,
+          "globalAction": 110,
+          "localAction": 12
+        },
+        {
+          "level": 6,
+          "globalAction": 111,
+          "localAction": 13
+        },
+        {
+          "level": 6,
+          "globalAction": 114,
+          "localAction": 16
+        },
+        {
+          "level": 6,
+          "globalAction": 116,
+          "localAction": 18
+        }
+      ]
+    },
+    {
+      "game": "S5I5",
+      "sourceSha": "b525faabad37ac45a63c6fc51a8fb4ca7983f799",
+      "runId": 48479717980,
+      "reviewFile": "S5I5-review-b525faab.json.gz",
+      "purpose": "Hypothèses de rotation et comparaison de la même barre bleue avec marqueur fixe.",
+      "numberingEvidence": "source-identity-78666b51.json#nativeResultsBySource",
+      "anchors": [
+        {
+          "level": 5,
+          "globalAction": 124,
+          "localAction": 6
+        },
+        {
+          "level": 5,
+          "globalAction": 125,
+          "localAction": 7
+        },
+        {
+          "level": 5,
+          "globalAction": 144,
+          "localAction": 26
+        },
+        {
+          "level": 5,
+          "globalAction": 145,
+          "localAction": 27
+        },
+        {
+          "level": 5,
+          "globalAction": 146,
+          "localAction": 28
+        },
+        {
+          "level": 6,
+          "globalAction": 147,
+          "localAction": 1
+        },
+        {
+          "level": 8,
+          "globalAction": 218,
+          "localAction": 2
+        }
+      ]
+    },
+    {
+      "game": "SC25",
+      "sourceSha": "b525faabad37ac45a63c6fc51a8fb4ca7983f799",
+      "runId": 48479717980,
+      "reviewFile": "SC25-review-b525faab.json.gz",
+      "purpose": "Exemple, tir, ouverture, recharge après contact et incertitude terminale.",
+      "numberingEvidence": "source-identity-78666b51.json#nativeResultsBySource",
+      "anchors": [
+        {
+          "level": 4,
+          "globalAction": 39,
+          "localAction": 5
+        },
+        {
+          "level": 4,
+          "globalAction": 50,
+          "localAction": 16
+        },
+        {
+          "level": 6,
+          "globalAction": 111,
+          "localAction": 5
+        },
+        {
+          "level": 6,
+          "globalAction": 116,
+          "localAction": 10
+        },
+        {
+          "level": 6,
+          "globalAction": 122,
+          "localAction": 16
+        },
+        {
+          "level": 6,
+          "globalAction": 123,
+          "localAction": 17
+        },
+        {
+          "level": 6,
+          "globalAction": 139,
+          "localAction": 33
+        },
+        {
+          "level": 6,
+          "globalAction": 140,
+          "localAction": 34
+        },
+        {
+          "level": 6,
+          "globalAction": 152,
+          "localAction": 46
+        },
+        {
+          "level": 6,
+          "globalAction": 153,
+          "localAction": 47
+        }
+      ]
+    },
+    {
+      "game": "SERI",
+      "sourceSha": "57a94cee059e66d9b3ff5651528bef8e57ebbb93",
+      "runId": 48478834894,
+      "reviewFile": "series-06/SERI-review-57a94cee.json.gz",
+      "purpose": "Carte de référence, périodes, sens et dernière victoire issue d’un sondage.",
+      "numberingEvidence": "source-identity-78666b51.json#nativeResultsBySource",
+      "anchors": [
+        {
+          "level": 5,
+          "globalAction": 18,
+          "localAction": 2
+        },
+        {
+          "level": 6,
+          "globalAction": 29,
+          "localAction": 9
+        },
+        {
+          "level": 6,
+          "globalAction": 54,
+          "localAction": 34
+        }
+      ]
+    },
+    {
+      "game": "SKBN",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "runId": 48395000648,
+      "reviewFile": "series-06/SKBN-review.json.gz",
+      "purpose": "Marche de préparation puis poussée vers une destination ; historique F.",
+      "numberingEvidence": "playground-anchors-source-bound.json",
+      "anchors": [
+        {
+          "level": 5,
+          "globalAction": 89,
+          "localAction": 20
+        },
+        {
+          "level": 5,
+          "globalAction": 90,
+          "localAction": 21
+        },
+        {
+          "level": 6,
+          "globalAction": 91,
+          "localAction": 1
+        },
+        {
+          "level": 6,
+          "globalAction": 109,
+          "localAction": 19
+        }
+      ]
+    },
+    {
+      "game": "SS02",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "runId": 48395000648,
+      "reviewFile": "series-06/SS02-review.json.gz",
+      "purpose": "Poussée projetée au-delà du préfixe engagé, réalisation puis barrière ouverte ; historique F.",
+      "numberingEvidence": "playground-anchors-source-bound.json",
+      "anchors": [
+        {
+          "level": 5,
+          "globalAction": 227,
+          "localAction": 41
+        },
+        {
+          "level": 5,
+          "globalAction": 243,
+          "localAction": 57
+        },
+        {
+          "level": 5,
+          "globalAction": 252,
+          "localAction": 66
+        },
+        {
+          "level": 8,
+          "globalAction": 525,
+          "localAction": 63
+        }
+      ]
+    },
+    {
+      "game": "TICT",
+      "sourceSha": "f12a6fb95fee7a6fc53da59ca81f8b7ea83c6def",
+      "runId": 48479074026,
+      "reviewFile": "series-07/TICT-review-f12a6fb9.json.gz",
+      "purpose": "Départage d’ex æquo, nouvelle grille et diagonale terminale à nommer.",
+      "numberingEvidence": "source-identity-78666b51.json#nativeResultsBySource",
+      "anchors": [
+        {
+          "level": 2,
+          "globalAction": 6,
+          "localAction": 3
+        },
+        {
+          "level": 6,
+          "globalAction": 48,
+          "localAction": 4
+        },
+        {
+          "level": 6,
+          "globalAction": 49,
+          "localAction": 5
+        },
+        {
+          "level": 6,
+          "globalAction": 58,
+          "localAction": 14
+        }
+      ]
+    },
+    {
+      "game": "WA30",
+      "sourceSha": "d2bb9230ca263f06a019e71bf52acae5dee4c097",
+      "runId": 48481898597,
+      "reviewFile": "series-07/WA30-native-review-d2bb9230.json.gz",
+      "purpose": "Transfert, rotation sur place, dépôt/contact et réserve ancienne décrite comme ancienne.",
+      "numberingEvidence": "source-identity-78666b51.json#nativeResultsBySource",
+      "anchors": [
+        {
+          "level": 9,
+          "globalAction": 553,
+          "localAction": 6
+        },
+        {
+          "level": 9,
+          "globalAction": 556,
+          "localAction": 9
+        },
+        {
+          "level": 9,
+          "globalAction": 557,
+          "localAction": 10
+        },
+        {
+          "level": 9,
+          "globalAction": 575,
+          "localAction": 28
+        },
+        {
+          "level": 9,
+          "globalAction": 586,
+          "localAction": 39
+        },
+        {
+          "level": 9,
+          "globalAction": 595,
+          "localAction": 48
+        },
+        {
+          "level": 9,
+          "globalAction": 596,
+          "localAction": 49
+        },
+        {
+          "level": 9,
+          "globalAction": 609,
+          "localAction": 62
+        },
+        {
+          "level": 9,
+          "globalAction": 612,
+          "localAction": 65
+        },
+        {
+          "level": 9,
+          "globalAction": 613,
+          "localAction": 66
+        }
+      ]
+    },
+    {
+      "game": "ZIPP",
+      "sourceSha": "f12a6fb95fee7a6fc53da59ca81f8b7ea83c6def",
+      "runId": 48479074026,
+      "reviewFile": "series-07/ZIPP-review-f12a6fb9.json.gz",
+      "purpose": "Préserver l’accès aux cellules restantes, éviter une fin prématurée et constater les nouveaux liens.",
+      "numberingEvidence": "source-identity-78666b51.json#nativeResultsBySource",
+      "anchors": [
+        {
+          "level": 5,
+          "globalAction": 69,
+          "localAction": 16
+        },
+        {
+          "level": 6,
+          "globalAction": 78,
+          "localAction": 1
+        },
+        {
+          "level": 6,
+          "globalAction": 83,
+          "localAction": 6
+        },
+        {
+          "level": 6,
+          "globalAction": 101,
+          "localAction": 24
+        }
+      ]
+    }
+  ]
+}
