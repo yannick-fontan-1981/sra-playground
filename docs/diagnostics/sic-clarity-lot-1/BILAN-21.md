@@ -4,6 +4,8 @@
 
 **La difficulté principale est de restituer ce qui a changé.** Sur les 17 Observed admis, 16 concernent les quinze premiers jeux et le dernier concerne le reset. Sur les six dernières parties, aucun résultat composé de commande ne restitue mieux que l’hérité l’effet physique et ses conséquences. À SWCH A162, trois pixels changent malgré le refus du déplacement. À TU93 A190, le poursuivant reste impossible à distinguer d’une patrouille. Ni la différence globale ni le succès d’une prévision ne suffisent à raconter ces retours.
 
+Les **séries 07 et 08** ajoutent 43 niveaux et 1 494 commandes, plus le reset. Les 4 485 comparaisons donnent 227 Why, 546 Check et 1 Observed blancs. Les 3 711 autres champs conservent l’hérité. Le catalogue attribue un verdict à chaque champ. Les formulations récurrentes ont été examinées par familles, avec une vérification par commande et une lecture détaillée des changements de décision. Les contrôles automatiques portent sur l’identité, la chronologie et la présence des preuves. Les appréciations éditoriales restent des jugements de lecture.
+
 ## Résultats par jeu
 
 Cliquer sur le code ouvre sa revue et les preuves correspondantes. Les trois colonnes centrales comptent les admissions indépendantes. Les notes évaluent la qualité des candidats selon le [barème à cinq axes](../sic-choice-rationale-109/explainability-rubric.md). Chaque note reste liée à son reçu. Celle de REGN demeure provisoire. Les notes historiques de F et le registre de production sont inchangés.
@@ -50,6 +52,12 @@ Le [run 48604129231](https://github.com/yannick-fontan-1981/sra-playground/actio
 Les 61 captures des décisions ciblées comprennent 62 opérations, 186 champs et 124 images. Le reset après A130 apparaît sous son propre titre, avec ses deux plateaux. Les 24 fichiers liés ont été contrôlés octet par octet. Les deux suites ciblées de 100 et 107 tests, partiellement communes, les trois tests d’admission et TypeScript ont réussi.
 
 Le panneau supplémentaire **Resolution Summary** s’ouvre pour 56 des 61 commandes essayées. Les cinq autres (SS04 A120, A129, A130, A131 et A132) appartiennent à une page contenant le reset. Le résumé commun n’identifie pas indépendamment ses champs. Le viewer revient donc à la comparaison exacte pour cette page. La numérotation et les deux modes demandés sont préservés.
+
+## Continuité et comportement de résolution
+
+Le [contrat de continuité](continuity-061acd6c/README.md) a réussi dans le [run 48601308206](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48601308206) sur `061acd6ca6b332c241431e67d4803815e4eead99`. Les 27 témoins couvrent 175 niveaux et 8 551 commandes, dont 4 945 en continuation. Chaque décision couvre au plus 16 commandes. Les 26 fichiers de tickets et leurs clôtures ont été relus. Les 491 commandes de SS03 et les 443 de SS04 correspondent à la source `9cd99f85`, y compris les longueurs des séries et la place de la récupération. Le contrôle de SS01 retrouve 10 séries de poussées d’une même caisse, 8 d’un même miroir et 15 positionnements suivis d’un transfert réussi.
+
+Entre cette source de continuité et la revue, les seuls changements de `src` et `scripts` concernent le viewer autonome, son installation et son contrôle. Aucun changement sous `src/sic/` ni `src/logos-engine/`. Le contrat ne valide pas les textes. La vérification des trajectoires et des budgets des six jeux repose sur les deux sources natives de la revue.
 
 ## Corrections proposées pour Observed
 

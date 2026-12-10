@@ -1,0 +1,86 @@
+{
+  "sourceSha": "061acd6ca6b332c241431e67d4803815e4eead99",
+  "referenceSha": "1815b2d2f92afdbfcd0662cadecf4dd9559d5af3",
+  "runId": 48601308206,
+  "runUrl": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48601308206",
+  "jobUrl": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48601308206/job/149348301047",
+  "artifactId": 16437040541,
+  "artifactUrl": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48601308206/artifacts/16437040541",
+  "artifactBytes": 1006780,
+  "artifactSha256": "52491660992bccb32cd3c0e008e43bb2bd59a495ae8844c93552ece1ee0b7c4a",
+  "summarySha256": "8719be2e32fa8f436ac03752ff9b97ce4bb1274051fc7806f3bce2d5d0f447ac",
+  "testedInputs": 11,
+  "jsonlFiles": 26,
+  "elapsedTestSeconds": 2991.852,
+  "decisions": 3606,
+  "seriesTypes": {
+    "other": 819,
+    "click": 4,
+    "mixed": 43
+  },
+  "multiCommandSeries": 866,
+  "nativeComparison": {
+    "SS04": {
+      "nativeSource": "9cd99f85155c81c634eeffa58b0069ca8324604b",
+      "commandCount": 443,
+      "nativeProofSha256": "e981d8464de597d5edc0c03a7ddf031ba0598ec2760f517f34f67a277c7e2396",
+      "nativeReceiptSha256": "6964c047f09a2dc925a8771cbd4a63e0af2004917307cc7425fe82c6057186eb",
+      "sameOrderedLevelsAndCommands": true,
+      "sameSeriesLengths": true,
+      "resetAfter": [
+        130
+      ],
+      "sameResetPositions": true,
+      "levelCounts": [
+        51,
+        54,
+        14,
+        47,
+        79,
+        35,
+        82,
+        81
+      ],
+      "continuedByLevel": [
+        25,
+        50,
+        9,
+        33,
+        74,
+        32,
+        76,
+        75
+      ]
+    },
+    "SS03": {
+      "nativeSource": "9cd99f85155c81c634eeffa58b0069ca8324604b",
+      "commandCount": 491,
+      "nativeProofSha256": "5f7359d669a39e459157c9fe0c677ce23926ac664756a7273d70c8fb4213fc29",
+      "nativeReceiptSha256": "e7d726a6d09e73187cf0b7cdb3720f87ec11e8bac94dacb1ba5faea802783d7b",
+      "sameOrderedLevelsAndCommands": true,
+      "sameSeriesLengths": true,
+      "resetAfter": [],
+      "sameResetPositions": true,
+      "levelCounts": [
+        47,
+        27,
+        63,
+        40,
+        38,
+        56,
+        60,
+        160
+      ],
+      "continuedByLevel": [
+        34,
+        20,
+        58,
+        36,
+        35,
+        51,
+        49,
+        141
+      ]
+    }
+  }
+}

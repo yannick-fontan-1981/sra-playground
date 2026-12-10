@@ -1,0 +1,190 @@
+{
+  "sourceSha": "061acd6ca6b332c241431e67d4803815e4eead99",
+  "referenceSha": "1815b2d2f92afdbfcd0662cadecf4dd9559d5af3",
+  "requestSha256": "895ca875925b87bfdac53c6fa0077eb867de160acb3bc62b890d62ea6941032a",
+  "runId": "48601308206",
+  "attempt": "1",
+  "node": "v24.22.3",
+  "command": "npm run test:sic-continuity",
+  "testSha256": "90201b2fc8ec09f8e7fcb3c82344338c701052f8ae853c5c57d38867d65cebfe",
+  "startedAt": "2026-12-10T17:12:06.269Z",
+  "finishedAt": "2026-12-10T18:01:58.121Z",
+  "exitCode": 0,
+  "signal": null,
+  "logSha256": "7071ff0912135f0df26d6b21ff10199bcc152e0d4c70c3ea0b4111cd776ec830",
+  "games": 27,
+  "levels": 175,
+  "commands": 8551,
+  "continued": 4945,
+  "longest": 16,
+  "ss01Series": {
+    "crate": 10,
+    "mirror": 8,
+    "position": 15
+  },
+  "perGame": {
+    "AR25": {
+      "levels": 1,
+      "commands": 17,
+      "continued": 12,
+      "longest": 10
+    },
+    "CGWL": {
+      "levels": 6,
+      "commands": 167,
+      "continued": 45,
+      "longest": 7
+    },
+    "COLM": {
+      "levels": 6,
+      "commands": 103,
+      "continued": 57,
+      "longest": 4
+    },
+    "DC22": {
+      "levels": 6,
+      "commands": 630,
+      "continued": 131,
+      "longest": 16
+    },
+    "ESCT": {
+      "levels": 6,
+      "commands": 118,
+      "continued": 9,
+      "longest": 6
+    },
+    "ETAG": {
+      "levels": 6,
+      "commands": 274,
+      "continued": 223,
+      "longest": 16
+    },
+    "GABA": {
+      "levels": 6,
+      "commands": 447,
+      "continued": 408,
+      "longest": 16
+    },
+    "GRAV": {
+      "levels": 6,
+      "commands": 80,
+      "continued": 15,
+      "longest": 10
+    },
+    "HANO": {
+      "levels": 1,
+      "commands": 6,
+      "continued": 3,
+      "longest": 2
+    },
+    "LF52": {
+      "levels": 10,
+      "commands": 713,
+      "continued": 177,
+      "longest": 13
+    },
+    "LKEY": {
+      "levels": 6,
+      "commands": 119,
+      "continued": 78,
+      "longest": 16
+    },
+    "LS20": {
+      "levels": 7,
+      "commands": 393,
+      "continued": 127,
+      "longest": 14
+    },
+    "PORT": {
+      "levels": 6,
+      "commands": 116,
+      "continued": 65,
+      "longest": 9
+    },
+    "SIGN": {
+      "levels": 6,
+      "commands": 271,
+      "continued": 117,
+      "longest": 10
+    },
+    "SK48": {
+      "levels": 8,
+      "commands": 348,
+      "continued": 297,
+      "longest": 16
+    },
+    "SNAR": {
+      "levels": 6,
+      "commands": 163,
+      "continued": 42,
+      "longest": 8
+    },
+    "SS01": {
+      "levels": 8,
+      "commands": 444,
+      "continued": 243,
+      "longest": 16
+    },
+    "SS02": {
+      "levels": 8,
+      "commands": 546,
+      "continued": 439,
+      "longest": 16
+    },
+    "SS03": {
+      "levels": 8,
+      "commands": 491,
+      "continued": 424,
+      "longest": 16
+    },
+    "SS04": {
+      "levels": 8,
+      "commands": 443,
+      "continued": 374,
+      "longest": 16
+    },
+    "SS05": {
+      "levels": 8,
+      "commands": 393,
+      "continued": 351,
+      "longest": 16
+    },
+    "SS06": {
+      "levels": 8,
+      "commands": 405,
+      "continued": 287,
+      "longest": 16
+    },
+    "SS07": {
+      "levels": 8,
+      "commands": 549,
+      "continued": 437,
+      "longest": 16
+    },
+    "SS10": {
+      "levels": 5,
+      "commands": 307,
+      "continued": 192,
+      "longest": 15
+    },
+    "VOIS": {
+      "levels": 6,
+      "commands": 196,
+      "continued": 130,
+      "longest": 12
+    },
+    "WA30": {
+      "levels": 9,
+      "commands": 613,
+      "continued": 252,
+      "longest": 16
+    },
+    "WEAV": {
+      "levels": 6,
+      "commands": 199,
+      "continued": 10,
+      "longest": 3
+    }
+  },
+  "ticketsSha256": "d35c7a52fab248b23011c60c695531898811fa037fd8d1cde35c66885c7a3447"
+}

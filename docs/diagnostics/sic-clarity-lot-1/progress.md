@@ -1,5 +1,11 @@
 # SIC — clarté du lot 1
 
+## 10 décembre · Contrat de continuité réussi
+
+Tête vérifiée `df610e5e5844fa9cef8b34b81963b615deee89fe`. Le [run 48601308206](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48601308206) sur `061acd6ca6b332c241431e67d4803815e4eead99` a réussi. Les [26 fichiers de tickets vérifiés](continuity-061acd6c/README.md) couvrent 27 témoins, 175 niveaux, 8 551 commandes et 4 945 continuations. Les parcours de SS03 et SS04, leurs séries et le reset après A130 concordent avec `9cd99f85`. Le moteur de résolution reste inchangé.
+
+Pour clôturer, contrôler le [run 48611445109](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48611445109) sur `df610e5e5844fa9cef8b34b81963b615deee89fe`, les 44 tests, les deux catalogues expérimentaux et le rendu comparé des grammaires. Relire main et la branche avant d’inscrire le bilan final. Aucun rejeu ni déploiement requis.
+
 ## 10 décembre · Comparaison avec la grammaire de main
 
 Dernier SHA poussé et vérifié `e72f7c37ea3e33a9ceca07539bf5150e460ad51a`. Sur les [4 485 champs de 07 et 08](../sic-clarity-integration/lot-1-observed/grammar-8ba33093.json), la grammaire de `8ba33093ab9a5df17b87dfc1e78ff1cf37d76a65` rend les mêmes 4 217 textes et laisse les 268 candidats absents. Les faits d’origine sont inchangés pour ce contrôle. [23 Why expérimentaux](../sic-clarity-integration/lot-1-observed/archived-choices.json) complètent les 156 propositions Observed sur archives. TypeScript strict et 44 tests locaux réussis. Aucun changement des admissions.
