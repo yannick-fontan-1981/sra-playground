@@ -130,7 +130,10 @@ export function railTransferChoice(facts: RailChoiceFacts, evidence: readonly st
       object: noun('prediction', { of: count('transfer', prediction.transfers) }) }))
       : check(action('stay', { subject: noun('load', { article: 'each' }), state: 'unchanged',
         destination: { preposition: 'on', term: noun('carrier', { article: 'its' }) } }));
-  const expected = sentences(check({ ...(shift as Extract<Clause, { kind: 'action' }>), tense: 'present' }), orientation, returnedLoad);
+  const firstArm = prediction.transfers > 0 ? prediction.arms[0] : undefined;
+  const expected = sentences(check({ ...(shift as Extract<Clause, { kind: 'action' }>), tense: 'present' }), orientation, returnedLoad,
+    ...(firstArm ? [action('predict', { subject: noun('model'),
+      object: noun('transfer', { article: 'a', location: position(grid, firstArm) }) })] : []));
   return choiceRationale('rail.' + criterion, why, facts as unknown as Record<string, unknown>, evidence, {
     goal: action('fill', { object: noun('slot', { modifier: 'matching', plural: true }), instrument: noun('load', { plural: true }) }),
     expected,

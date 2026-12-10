@@ -63,12 +63,14 @@ test('Check distinguishes carrying loads unchanged from placing a load and uncov
   const unchanged = railTransferChoice({ ...facts, continuation: null,
     prediction: { ...facts.prediction, transfers: 0 } }, [current]);
   assert.match(renderSentence(unchanged.expected!), /each load stays unchanged on its carrier/i);
+  assert.doesNotMatch(renderSentence(unchanged.expected!), /predicts a transfer/i);
   const effect = { ...facts.continuation!.terminalEffect!, fills: false, exposes: true };
   const uncover = railTransferChoice({ ...facts, effect, continuation: null }, [current]);
   const check = renderSentence(uncover.expected!);
   assert.match(check, /load occupies the receiving slot/i);
   assert.match(check, /slot at pixel \(23, 13\) is visible/i);
   assert.doesNotMatch(check, /completed|confirmed/i);
+  assert.match(check, /model predicts a transfer at pixel \(18, 8\)/i);
 });
 
 test('a retained route cites the preceding actual action and rejects future evidence', () => {

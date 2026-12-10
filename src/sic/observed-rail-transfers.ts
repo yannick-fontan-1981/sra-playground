@@ -395,7 +395,7 @@ function explainRailMove(choice: Choice, board: Board, selection: RailSelection,
     boardFocus: [
       { label: 'Train before the click', box: box(board.grid, board.trains[move.train]!, board.trains[move.train]!.length) },
       { label: 'Rail clicked', box: box(board.grid, move.rail) },
-      ...(effect ? transferFocus(board.grid, effect) : []),
+      ...(effect ? transferFocus(board.grid, effect) : prediction.arms.map(arm => ({ label: 'Transfer arm to watch', box: box(board.grid, arm) }))),
     ] };
 }
 

@@ -1,0 +1,145 @@
+{
+  "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+  "runId": 48395000648,
+  "score": 2.1,
+  "scope": "Three retained F samples; no new review",
+  "samples": [
+    {
+      "id": "GRIL:L1:action:1",
+      "level": 1,
+      "sequence": 1,
+      "kind": "action",
+      "texts": {
+        "reason": null,
+        "expectation": null,
+        "result": "67 pixels changed. The return supported the prediction after Left."
+      },
+      "locations": {
+        "detail": {
+          "artifact": "choice-rationale-lot-15-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "2703967d499175048e4131863070bc6af737b6beb0a31ba856a022376c68e55f",
+          "member": "candidate.jsonl.audit.jsonl",
+          "offset": 215195139,
+          "bytes": 61620,
+          "sha256": "46848afbdd8c32f9c424c76a28db780ec1c3350c6706e1eb1f5e461b1b9eee5d"
+        },
+        "executed": {
+          "artifact": "choice-rationale-lot-15-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "2703967d499175048e4131863070bc6af737b6beb0a31ba856a022376c68e55f",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 423511769,
+          "bytes": 49039,
+          "sha256": "37d4308a07d93d2f70a4ef3212008f6d7b0ee1c715df10971979260167722704"
+        },
+        "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:586f549f81987020",
+        "sourceChoiceSha256": null,
+        "knownCitedEvidence": [],
+        "citedEvidence": [],
+        "beforeSha256": "d269b0251beeaf7e0080537c7741754d0ee5f7d80941554d67338e14cafeb9c1",
+        "publicCommandSha256": "a22883e93273fa52419f3f34bb7e1125f2cd14a1f32561e419adc15324916c4b",
+        "acquired": {
+          "artifact": "choice-rationale-lot-15-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "2703967d499175048e4131863070bc6af737b6beb0a31ba856a022376c68e55f",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 423560808,
+          "bytes": 10039,
+          "sha256": "7841d11e02af70931b1c0bc8632a5f4a5b0c1d46c82519696e2f8c25aaa5beed"
+        }
+      }
+    },
+    {
+      "id": "GRIL:L6:action:40",
+      "level": 6,
+      "sequence": 40,
+      "kind": "action",
+      "texts": {
+        "reason": "The matching indicator predicted an arrival in an earlier level. The current indicator marks pixel (22, 5). Click at pixel (22, 5) can test the observed rule at the current arrangement.",
+        "expectation": "Check whether the piece at pixel (12, 5) covers pixel (22, 5).",
+        "result": "The tracked piece at pixel (12, 5) moved to pixel (22, 5). It covered the indicated position at pixel (22, 5)."
+      },
+      "locations": {
+        "detail": {
+          "artifact": "choice-rationale-lot-15-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "2703967d499175048e4131863070bc6af737b6beb0a31ba856a022376c68e55f",
+          "member": "candidate.jsonl.audit.jsonl",
+          "offset": 222459598,
+          "bytes": 269040,
+          "sha256": "44bd70230f69d46698cb1ca87887db153fd6026a30dc6acc496eeb6176cfad66"
+        },
+        "executed": {
+          "artifact": "choice-rationale-lot-15-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "2703967d499175048e4131863070bc6af737b6beb0a31ba856a022376c68e55f",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 430690121,
+          "bytes": 165934,
+          "sha256": "f27d651618cf0fa2c5b5dd62f48d2bb6b51a46350fccacdb074dbe5834be6b91"
+        },
+        "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:40:frame:8ab49eb888b770eb",
+        "sourceChoiceSha256": "e2040f7ef0c39f38b005fae7dbd74948d3613d442de2acfcf41e75c8ebce99f8",
+        "knownCitedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:40:frame:8ab49eb888b770eb",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:29:frame:13c2cab481425689",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:30:frame:5529f807cfa8d45d"
+        ],
+        "citedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:40:frame:8ab49eb888b770eb",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:29:frame:13c2cab481425689",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:30:frame:5529f807cfa8d45d"
+        ],
+        "beforeSha256": "957ba9b8c927962cc73b97df98d1d1f142c35e049cdf8286a0df33b7b13dd97f",
+        "publicCommandSha256": "3dbedf36809ceb63cb0d905e83a8e22132eacdfc68df84290ec45aacbb7b1601",
+        "acquired": {
+          "artifact": "choice-rationale-lot-15-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "2703967d499175048e4131863070bc6af737b6beb0a31ba856a022376c68e55f",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 430856055,
+          "bytes": 88400,
+          "sha256": "7a19789a4f997eede8cdb8caef02ff59b8c88a2fd28bca68c027cf6c545f5419"
+        }
+      }
+    },
+    {
+      "id": "GRIL:L6:action:74",
+      "level": 6,
+      "sequence": 74,
+      "kind": "action",
+      "texts": {
+        "reason": null,
+        "expectation": null,
+        "result": "SIC completed level 6."
+      },
+      "locations": {
+        "detail": {
+          "artifact": "choice-rationale-lot-15-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "2703967d499175048e4131863070bc6af737b6beb0a31ba856a022376c68e55f",
+          "member": "candidate.jsonl.audit.jsonl",
+          "offset": 231055627,
+          "bytes": 263403,
+          "sha256": "941869341f086ddc6d29d718a0a4e97b8cfdb269ea5a21e6aa1beaae6ceb9d76"
+        },
+        "executed": {
+          "artifact": "choice-rationale-lot-15-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "2703967d499175048e4131863070bc6af737b6beb0a31ba856a022376c68e55f",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 439308026,
+          "bytes": 168215,
+          "sha256": "06d89993510d76a46ea4bf934631647003939b924436ade98cd95165afc2acc7"
+        },
+        "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:74:frame:a5450d88c1fbcff0",
+        "sourceChoiceSha256": null,
+        "knownCitedEvidence": [],
+        "citedEvidence": [],
+        "beforeSha256": "9e4415536ae33369be6cbc9c512d2fc001464d7534ec5a38b8e770e9134217b2",
+        "publicCommandSha256": "770b874deaa07844877c4946d5932862991de16811459b7adffbd741c0570699",
+        "acquired": {
+          "artifact": "choice-rationale-lot-15-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "2703967d499175048e4131863070bc6af737b6beb0a31ba856a022376c68e55f",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 439476241,
+          "bytes": 92393,
+          "sha256": "0264ae1d13d2b08c6d35bac271f14351a2d5e7a8cedb57586a26fefe8026c428"
+        }
+      }
+    }
+  ]
+}

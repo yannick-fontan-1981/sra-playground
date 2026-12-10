@@ -8,6 +8,7 @@ import { createInterface } from 'node:readline';
 import { pipeline } from 'node:stream/promises';
 import { createGzip } from 'node:zlib';
 import { resolutionSentence, resultClauses } from '../src/sic/resolution-language-en.ts';
+import { choiceClauseShapeSha256 } from './sic-choice-rationale-review.mjs';
 import { frozenSourceFingerprint, verifyMeasuredSource } from './sic-frozen-source-identity.mjs';
 
 const requestPath=process.argv[2],output=resolve(process.argv[3]??'');
@@ -76,7 +77,8 @@ if(request.replay&&typed&&tested) {
     const composed={reason:render(clauses.reason),expectation:render(clauses.expectation),
       result:[...new Set(clauses.result.map(render).filter(Boolean))].join(' ')||null};
     const proof={game,sourceSha,level:row.level,sequence:row.sequence,command:row.command,family:row.family,criterion:choice?.criterion??null,
-      legacy,composed,choice,clauses,decisionRef:row.decisionRef,receipt:row.receipt,location,
+      legacy,composed,choice,clauses,audit:row.audit,decisionRef:row.decisionRef,receipt:row.receipt,location,
+      fieldHashes:Object.fromEntries(['reason','expectation','result'].map(field=>[field,{legacy:legacy[field]?digest(legacy[field]):null,composed:composed[field]?digest(composed[field]):null}])),
       beforeSha256:digest(JSON.stringify(row.publicBefore)),afterSha256:digest(JSON.stringify(row.publicAfter)),
       palette,publicBefore:row.publicBefore,publicAfter:row.publicAfter};
     if(!proofRows.has(game))proofRows.set(game,[]);proofRows.get(game).push(proof);
@@ -95,6 +97,20 @@ if(request.replay&&typed&&tested) {
       decisionRef:row.decisionRef,sourceSha,location,check:row.receipt?.nativeCheck??null}));
   }
   for(const [game,rows] of proofRows) {
+    const moments=new Set(), variants=new Set();
+    for(const level of new Set(rows.map(row=>row.level))) {
+      const actions=rows.filter(row=>row.level===level);moments.add(actions[0].sequence);moments.add(actions.at(-1).sequence);
+    }
+    for(const row of rows) {
+      const variant=(row.criterion??'missing')+':'+(row.choice?.clause?choiceClauseShapeSha256(row.choice.clause):'missing');
+      if(!variants.has(variant)){moments.add(row.sequence);variants.add(variant);}
+      if(row.receipt?.nativeCheck?.matched===false)moments.add(row.sequence);
+    }
+    const usable=rows.filter(row=>moments.has(row.sequence)&&Object.values(row.composed).every(Boolean)&&row.choice?.facts
+      &&row.choice?.evidence?.length&&!row.audit?.invalidChoice&&!row.audit?.futureEvidence&&!row.audit?.foreignEvidence&&!row.audit?.untraceableEvidence);
+    counts[game].decisiveCoverage={moments:[...moments].sort((a,b)=>a-b),complete:usable.map(row=>row.sequence),
+      score:Math.round(50*usable.length/moments.size)/10,
+      qualification:'Mechanical content coverage only; no channel admission or human quality inferred.'};
     const file=join(output,game+'-review.json');json(file,{schema:'sic.clarity-lot-4.review-source.v1',sourceSha,game,sourceDirty:false,rows});
     await pipeline(createReadStream(file),createGzip(),createWriteStream(file+'.gz'));
   }

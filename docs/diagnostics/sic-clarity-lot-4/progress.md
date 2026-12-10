@@ -1,6 +1,14 @@
 # SIC clarté — lot 4
 
-## Point de reprise — 10 décembre 2026
+## Série prioritaire en cours — 10 décembre 2026
+- Dernier checkpoint de producteurs : `318ba8da720b2afec7bdef2ad486280f2f27fc71`. Les corrections complémentaires de preuve et le producteur catalogue sont sauvegardés avec cette demande de rejeu.
+- Producteurs : catalogue GRIL, transferts ferroviaires GARE et rotation PIPE. Le choix des commandes est conservé ; la preuve de continuation GARE et la preuve discriminante PIPE sont retenues explicitement.
+- Tests demandés : typecheck et neuf fichiers de tests ciblés. Le runner ne lance les replays que si ces portes réussissent.
+- Rejeu demandé : GRIL, GARE, PIPE, depuis L1, un worker, en série, plafonds F d'origine. Comparaison de tous les préfixes de niveau et de la trace publique à F.
+- Prochaine action exacte : vérifier le run déclenché par `request.json`, corriger tout échec réel, récupérer les 214 comparaisons ordonnées et leurs images, puis juger Why/Check/Observed indépendamment. Aucun blanc et aucune nouvelle note ne sont attribués avant cette revue.
+- Infrastructure : la compilation de la base a réussi sur `2efd65948af749320486f0b7b754949a79483b21`, run `48465196732`. Son export d'artefact a échoué par chemin erroné ; ce chemin est corrigé. Ce run n'a exécuté aucun jeu ni test ciblé. Le premier run `48465022933` a été rejeté avant création du job (contexte runner placé au niveau job.env), corrigé ensuite.
+
+## Diagnostic initial — 10 décembre 2026
 - Branche : `codex/sic-clarity-lot-4`.
 - Base vérifiée : `966661d1a2537918c5bb9be20f980efafdabd2ef` (main, PR #318).
 - Source F conservée : `4f9d2632957dfafcb9752a870435ca91d6ac4bc4`, run `48395000648`.

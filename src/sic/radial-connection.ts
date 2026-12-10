@@ -29,7 +29,7 @@ const graph = compileStrategyGraph({ id: 'connect_fixed_tiles_by_rotation', vers
   },
 }, ['known']);
 type Scene = RadialExplanationScene;
-type State = { epoch: number; geometry: string; turn: number | null; evidence: string[]; count: number; stopped: boolean };
+type State = { epoch: number; geometry: string; turn: number | null; rotationProofRef?: string; evidence: string[]; count: number; stopped: boolean };
 type Rotation = { before: Scene; cell: number };
 type Proposal = NativeProposal & { local: State; rotations: Rotation[]; connected?: number[][]; needId: string };
 const equal = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
@@ -107,7 +107,9 @@ export function createSicRadialConnection(family = radialConnectionId): NativeFa
       const focus = scene.cells[cell]!, [x, y] = focus.point;
       if (learns && local.turn === null && equal(rotateRadialPorts(focus.ports, 1), rotateRadialPorts(focus.ports, 3))) return null;
       const command = { action_ref: 'ACTION6', data: { x, y } };
-      const ref = observation.observation_ref, evidence: [string, ...string[]] = [ref, ...local.evidence.filter(value => value !== ref)];
+      const ref = observation.observation_ref;
+      const retainedEvidence = [...local.evidence, ...(local.rotationProofRef ? [local.rotationProofRef] : [])];
+      const evidence: [string, ...string[]] = [ref, ...[...new Set(retainedEvidence)].filter(value => value !== ref)];
       const mode = execution?.reasoningMode ?? 'exploration';
       const facts = { probeNeededInteraction: local.turn === null, repeatSupportedInteraction: local.turn !== null, mode };
       const decision = learns ? await decide?.run({ situation: facts }, { signal: execution?.signal }) : null;
@@ -126,7 +128,7 @@ export function createSicRadialConnection(family = radialConnectionId): NativeFa
       const rotations: Rotation[] = [{ before: scene, cell }];
       const connected = target.map(([rotation], index) => rotateRadialPorts(scene.cells[index]!.ports, rotation));
       const steps: NativeRecord[] = [{ action: command, expected_after: null, point_binding: binding,
-        resolutionExplanation: explainTurn(rotations[0]!, local.turn, connected, evidence, false, local.evidence.at(-1)) }];
+        resolutionExplanation: explainTurn(rotations[0]!, local.turn, connected, evidence, false, local.rotationProofRef) }];
       if (local.turn !== null) {
         let projected = scene;
         for (const [index, [rotation]] of target.entries()) {
@@ -139,7 +141,7 @@ export function createSicRadialConnection(family = radialConnectionId): NativeFa
             actions.push(next);
             const step = { before: projected, cell: index };
             steps.push({ action: next, expected_after: null, point_binding: witness,
-              resolutionExplanation: explainTurn(step, local.turn, connected, evidence, true, local.evidence.at(-1)) });
+              resolutionExplanation: explainTurn(step, local.turn, connected, evidence, true, local.rotationProofRef) });
             rotations.push(step);
           }
           if (rotation !== local.turn) break;
@@ -201,7 +203,9 @@ export function createSicRadialConnection(family = radialConnectionId): NativeFa
       if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
       const local = (index > 0 && state?.count === proposal.local.count + index ? state : null) ?? proposal.local;
       const turn = returnedTurn(rotation, local.turn, second);
-      state = { ...local, turn, count: local.count + 1, stopped: turn === null, evidence: [...local.evidence.slice(-4), after.observation_ref] };
+      state = { ...local, turn,
+        rotationProofRef: local.turn === null && turn !== null ? after.observation_ref : local.rotationProofRef,
+        count: local.count + 1, stopped: turn === null, evidence: [...local.evidence.slice(-4), after.observation_ref] };
       return { events: [], resolutionObservation: radialExplanationReturn({
         scene: rotation.before, cell: rotation.cell, connected: proposal.connected, knownTurn: local.turn,
         beforeObservationRef: before.observation_ref, observationRef: after.observation_ref,

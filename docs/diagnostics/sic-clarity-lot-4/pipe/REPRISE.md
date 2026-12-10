@@ -33,7 +33,7 @@ Les trois anciens Why, Check et Observed ont été comparés séparément. Les 8
 3. Le critère « première tuile du balayage qui doit tourner » avait disparu. Le certificat conserve `selectedCell`, `unmatchedCells` et `scanOrder`. Il n’énonce cette priorité que si la tuile est effectivement le premier écart.
 4. Les Check composés manquaient. Le premier test expose séparément les ouvertures prédites après un quart de tour horaire ou antihoraire. Si ces deux retours sont indiscernables, le Check laisse le sens inconnu. Après mesure, le Check demande l’orientation suivante et la conservation des autres tuiles.
 5. Un tour intermédiaire est distingué du tour qui atteint la cible et du dernier raccord de tout le plateau. Le nombre de clics encore requis est calculé à partir de l’orientation courante, de la cible et du sens réellement mesuré.
-6. La raison connue cite `rotationProofRef`, fourni par le dernier retour gardé dans `local.evidence`. Elle ne rebaptise pas l’observation actuelle en mesure de rotation. Un témoin absent ou non cité ferme ce nouveau canal.
+6. La raison connue cite `rotationProofRef`, fourni par le premier retour qui a réellement départagé les deux quarts de tour possibles. Elle ne rebaptise pas l’observation actuelle en mesure de rotation. Un témoin absent ou non cité ferme ce nouveau canal.
 7. Les régions voisines du panneau de situation sont maintenant les véritables voisins orthogonaux de la tuile, au lieu des trois premières autres tuiles du tableau.
 8. `resolutionObservation` conserve les ouvertures avant/après, les autres tuiles, les quarts de tour compatibles, la connectivité réellement lue et l’index de la frame gagnante. Le dispatch commun de l’Observed n’est pas changé.
 
@@ -43,7 +43,7 @@ Dans `returnedTurn`, la garde native relit toutes les tuiles avec `radialAtGeome
 
 ### Pourquoi le témoin de rotation est séparé de l’observation courante
 
-`record` ajoute `after.observation_ref` à `local.evidence` après le contrôle de rotation et ferme la famille si le tour n’est pas confirmé. Une proposition connue reprend `local.evidence.at(-1)`. La valeur `evidence[0]` de la proposition désigne seulement son observation actuelle : elle peut suivre une action d’une autre famille et ne suffit donc pas à identifier la mesure antérieure. Le test d’une observation intercalée protège cette distinction.
+`record` retient `rotationProofRef` lorsque `local.turn` est encore inconnu et que le retour distingue un seul quart de tour. Les rotations suivantes gardent ce témoin, même lorsqu’une tuile symétrique donne un retour compatible avec les deux sens. Le témoin est ajouté explicitement aux preuves de la proposition, au-delà de la fenêtre des derniers retours. La valeur `evidence[0]` désigne seulement l’observation actuelle : elle peut suivre une autre famille. Un test exécute la découverte, cinq tours symétriques puis une observation après l’action d’une autre famille ; la proposition doit encore citer le premier retour discriminant. Un ancien snapshot sans ce témoin garde la nouvelle raison absente plutôt que d’inventer une preuve.
 
 ## Comparaisons exactes F conservées
 
@@ -113,12 +113,14 @@ Dans `returnedTurn`, la garde native relit toutes les tuiles avec `radialAtGeome
 ## Validation prévue
 
 ```bash
-node --test tests/sic-choice-radial-rationale.test.ts tests/sic-radial-explanation-return.test.ts
+node --test tests/sic-choice-radial-rationale.test.ts tests/sic-radial-explanation-return.test.ts tests/sic-radial-rotation-proof.test.ts
 npm run typecheck
 ```
 
 Les **9 tests de raison/attente** vérifient la localisation, les deux rotations possibles, l’ambiguïté symétrique, la vraie preuve antérieure, la continuation projetée, une orientation intermédiaire, le dernier raccord, le déplacement des repères et le refus d’un futur témoin.
 Les **7 tests de faits de retour** vérifient un tour horaire, sa contradiction, une modification de voisin, un tour indiscernable, une frame de raccord, une autre géométrie/palette et une tuile illisible.
+
+Le test natif supplémentaire de rétention fait passer un coude discriminant puis cinq rotations symétriques par la garde et le record de la famille, fait sortir le premier témoin de la fenêtre récente, ajoute une observation après une autre famille, puis vérifie la nouvelle proposition. Le même snapshot privé du témoin conserve les commandes et ferme le nouveau Why.
 
 Ce sont des contrôles locaux du producteur. Ils ne remplacent ni le rejeu natif depuis L1 ni la revue humaine des 84 actions.
 

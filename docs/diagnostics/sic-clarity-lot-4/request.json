@@ -1,10 +1,44 @@
 {
-  "series": "priority-source-check-2",
+  "series": "priority-native-1",
   "games": [
     "GRIL",
     "GARE",
     "PIPE"
   ],
-  "replay": false,
-  "tests": []
+  "replay": true,
+  "tests": [
+    "tests/sic-choice-catalogue-rationale.test.ts",
+    "tests/sic-joint-catalogue-views.test.ts",
+    "tests/sic-catalogue-view-transfer.test.ts",
+    "tests/sic-revealed-example-card.test.ts",
+    "tests/sic-choice-rail-transfer-rationale.test.ts",
+    "tests/sic-observed-rail-transfers.test.ts",
+    "tests/sic-choice-radial-rationale.test.ts",
+    "tests/sic-radial-explanation-return.test.ts",
+    "tests/sic-radial-rotation-proof.test.ts"
+  ],
+  "focus": {
+    "GRIL": [
+      1,
+      39,
+      40,
+      41,
+      74
+    ],
+    "GARE": [
+      1,
+      10,
+      17,
+      19,
+      20,
+      51,
+      56
+    ],
+    "PIPE": [
+      1,
+      2,
+      50,
+      84
+    ]
+  }
 }

@@ -3,6 +3,7 @@
 ## Identité et portée
 Base lue : `966661d1a2537918c5bb9be20f980efafdabd2ef` (main, PR #318).
 La preuve native réutilisée reste F : `4f9d2632957dfafcb9752a870435ca91d6ac4bc4`.
+Source candidate sauvegardée : `318ba8da720b2afec7bdef2ad486280f2f27fc71`.
 Aucun verdict GARE n'est réattribué à la nouvelle source avant son rejeu.
 La note **0,9/5** reste la note F sur **A1 et A56 seulement**. Pas de nouvelle admission blanche.
 
@@ -24,7 +25,12 @@ comparateur et les commandes restent inchangés.
 
 La préparation nomme le train à déplacer maintenant, le déplacement suivant et
 le transfert terminal qui justifie cet ordre. La continuation cite le retour
-qui a réellement confirmé l'étape précédente. Le Check est un champ séparé :
+qui a réellement confirmé l'étape précédente. Sa référence est stockée dans
+`continuationEvidence`, métadonnée sans influence sur le choix. Elle n'est écrite
+qu'après `matches(board, proposal.projection)` dans `record()`, et elle est
+annulée dès qu'une autre famille agit ou qu'un nouveau retour est enregistré.
+Elle ne prend jamais par défaut la référence de l'observation courante. Un ancien
+snapshot sans cette preuve ne dit pas que l'étape a été confirmée. Le Check est un champ séparé :
 déplacement attendu, charge conservée à bord ou charge reçue à l'emplacement prévu.
 Les positions d'un transfert sont explicitement **projetées** ; elles ne sont
 pas présentées comme des positions déjà visibles avant le clic.
@@ -72,6 +78,10 @@ Tests proposés :
 Ils couvrent le motif causal d'une préparation, les six priorités réelles du
 comparateur, les deux attentes de charge, le lien avec l'action précédente,
 le refus d'une preuve future et la copie du certificat avant mutation des faits.
+Le témoin natif reçoit un plateau concordant, puis une observation distincte du
+même plateau : la continuation doit citer le premier retour, pas l'observation
+plus récente. Il vérifie aussi l'effacement de cette preuve après l'action d'une
+autre famille et l'absence de confirmation sur un retour non conforme.
 
 **Statut à la création : non exécutés** (environnement local hors ligne).
 Prochaine action exacte : sur le SHA contenant ces fichiers, lancer ces tests et
