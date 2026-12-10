@@ -408,6 +408,15 @@ export function createSicVerifyCrossingRows(family = verifyCrossingRowsId, trans
       const need = { ...objective, id: sicNeedId(objective), status: 'assigned', evidence }, id = `crossing-rows:${need.id}`;
       const choice: Choice = { controller, action, cell, selecting, crossing,
         ...(priorCommand === undefined ? {} : { interaction: { peer, input: priorCommand, expected } }) };
+      // The cursor can cover a matching center as soon as we click. Take the
+      // measurement now, only on the last recorded return of this open level.
+      // record() does not advance the local evidence across an official boundary.
+      const pending = selecting && !crossingExperiment && observation.state === 'NOT_FINISHED'
+        && local.evidence.at(-1) === ref && index < controller.length
+        && matchingSquares(layout, rows) === layout.shape[0] * layout.shape[1]
+        ? { proof: ref, state: observation.state, completed: observation.levels_completed,
+          centers: layout.reference.values.map((row, y) => row.map((_, x) => painted(rows, layout, [x, y]) ?? null)) }
+        : undefined;
       const cursor = painted(rows, layout, cell);
       const prefix = [choice];
       if (measured && cursor !== undefined && !layout.reference.palette.includes(cursor) && cursor !== layout.empty_appearance
@@ -462,7 +471,7 @@ export function createSicVerifyCrossingRows(family = verifyCrossingRowsId, trans
               },knownPair && !evidence.includes(knownPair.proof) ? [...evidence, knownPair.proof] : evidence,
               { side: controller.side, point, ink: rows[point[1]]?.[point[0]] ?? null,
                 peerColor: (controller.axis === 0 ? byLane(vertical, selected.cell[0]) : byLane(horizontal, selected.cell[1])).color,
-                reference: layout.reference.values,
+                reference: layout.reference.values, ...(pending ? { pending } : {}),
                 ...(!route && !selecting && index + progress(controller) + 1 === controller.length
                   ? { otherMatches: matchingSquares(layout, rows) - Number(cursor === expected) } : {}) }); })() } })),
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },

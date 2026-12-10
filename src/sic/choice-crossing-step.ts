@@ -9,6 +9,7 @@ export type CrossingScene = {
   ink: number | null;
   peerColor: number;
   reference: readonly (readonly number[])[];
+  pending?: { proof: string; state: string; completed: number; centers: readonly (readonly (number | null)[])[] };
   // Only measured before a single stroke at the end of a line.
   otherMatches?: number;
 };
@@ -69,6 +70,21 @@ function crossingStep(f: Facts, evidence: readonly string[], scene: CrossingScen
       }
       return emit('crossings.prepare_distinguishing_colors', select, next);
     }
+    const explainProgress = () => reasons.push(
+      action('have', { subject: noun(line, { modifier: 'unfinished' }), object: count('square', length - progress, undefined, 'remaining') }),
+      action('be', { subject: noun('square', { modifier: 'next' }), location: at }));
+    const pending = scene.pending;
+    const allMatch = pending && pending.proof === evidence[0] && pending.state === 'NOT_FINISHED'
+      && natural(pending.completed) && width * height > 1 && pending.centers.length === height
+      && reference.every((row, y) => pending.centers[y]?.length === width
+        && row.every((ink, x) => pending.centers[y]![x] === ink));
+    if (allMatch) {
+      reasons.push(relate('but',
+        action('match', { subject: count('center', width * height, width * height),
+          object: noun('color', { modifier: 'reference', plural: true }) }),
+        action('remain', { subject: noun('level'), state: 'open' }), 'comma'));
+      explainProgress();
+    }
     if (swatch) {
       if (swatch.selected !== f.color || !natural(swatch.changes) || !swatch.supplied.every(p => onLine(p) && reference[p[1]]![p[0]] === f.color)
         || !f.pair || !evidence.includes(f.pair.proof)) return;
@@ -84,8 +100,7 @@ function crossingStep(f: Facts, evidence: readonly string[], scene: CrossingScen
         subject: noun('control', { of: noun(line) }), object: color(f.color),
         destination: { preposition: 'before', term: noun('move', { modifier: 'next' }) } })));
     }
-    reasons.push(action('have', { subject: noun(line, { modifier: 'unfinished' }), object: count('square', length - progress, undefined, 'remaining') }),
-      action('be', { subject: noun('square', { modifier: 'next' }), location: at }));
+    if (!allMatch) explainProgress();
     return emit('crossings.select_unfinished_contributor', select, next);
   }
 

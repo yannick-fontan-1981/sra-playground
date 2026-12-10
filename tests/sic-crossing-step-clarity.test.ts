@@ -86,3 +86,39 @@ test('swatch selection identifies the reference cells without treating the click
   assert.match(expected, /shows green before the next move/);
   assert.equal(crossingStepChoice({ ...choose, swatch: { ...swatch, supplied: [[3,0]] } }, [ref, proof], scene).expected, undefined);
 });
+
+test('matching colors do not settle the level or finish the selected line', () => {
+  const { experiment: _experiment, ...plain } = opening;
+  const choice = { ...plain, axis: 1 as const, lane: 1, length: 2, progress: 1,
+    cell: [1, 1] as const, color: 10, desired: 10 };
+  const scene = { ...first, ink: 10, point: [7, 14] as const, pending: {
+    proof: ref, state: 'NOT_FINISHED', completed: 2, centers: first.reference } };
+  const [why, check] = read(crossingStepChoice(choice, [ref, proof], scene));
+  assert.match(why, /^All 6 centers match the reference colors, but the level remains open\. The unfinished column has 1 remaining square\. The next square is at row 2, column 2\./);
+  assert.match(check, /next direction advances the cyan column/);
+  assert.doesNotMatch(check, /match|completed|open/);
+  assert.equal(crossingStepChoice({ ...choice, progress: 2 }, [ref], scene).expected, undefined);
+  assert.equal(crossingStepChoice(choice, [], scene).expected, undefined);
+  for (const change of [
+    { reference: [[12, 14, 14], [10, 10, 10]] },
+    { pending: undefined }, { pending: { ...scene.pending, proof } },
+    { pending: { ...scene.pending, state: 'WIN' } },
+    { pending: { ...scene.pending, centers: [[14, 14, null], [10, 10, 10]] } },
+  ]) {
+    const [plainWhy, plainCheck] = read(crossingStepChoice(choice, [ref, proof], { ...scene, ...change }));
+    assert.doesNotMatch(plainWhy, /centers|level remains/);
+    assert.equal(plainCheck, check);
+  }
+});
+
+test('a reversed row with a swatch can still need a pass over matching centers', () => {
+  const { experiment: _experiment, ...plain } = opening;
+  const chosen = { ...plain, progress: 1, cell: [1, 0] as const,
+    swatch: { selected: 14, original: 10, changes: 1, supplied: [] },
+    pair: { commands: ['ACTION1','ACTION3'] as const, owner: 1 as const, proof } };
+  const scene = { ...first, side: 1 as const, peerColor: 14,
+    pending: { proof: ref, state: 'NOT_FINISHED', completed: 2, centers: first.reference } };
+  const [why, check] = read(crossingStepChoice(chosen, [ref, proof], scene));
+  assert.match(why, /level remains open.*unfinished row has 2 remaining squares.*row 1, column 2.*columns should supply/);
+  assert.match(check, /control of the row shows green before the next move/);
+});

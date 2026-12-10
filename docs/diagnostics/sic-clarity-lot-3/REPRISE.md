@@ -1,5 +1,13 @@
 # Reprise — SIC explicabilité, lot 3
 
+## 10 décembre · WEAV, avant le gel 08
+
+La tête distante contrôlée est `d9e32a7af5ecb0883775a8f0a93e83a3ff96a7e6`. La PR #319 a porté main à `8ba33093ab9a5df17b87dfc1e78ff1cf37d76a65`. L’intégration a son propre périmètre. Le lot ne modifie aucun registre.
+
+Sur les [dix paquets complémentaires](weav-centers-e88dfd.json.gz) de 07, A17, A20, A24 et A76 partent de neuf centres concordants et d’un niveau ouvert. Le curseur du clic masque ensuite un centre. Le choix conserve maintenant la matrice mesurée avant le clic, la référence du dernier retour sans changement de niveau, l’état officiel et le nombre de niveaux validés. Le compte de cases qui restent à parcourir provient du contrôleur choisi. Aucune modification de plan ou de budget. Les tests de croisement passent (29/29), dont couleur contradictoire, colonne terminée, preuve absente ou étrangère, ligne inversée et sélection de teinte. Les onze index et le dossier des 58 passent. Le premier typecheck local a été interrompu par manque de mémoire et reste à refaire sur le gel.
+
+Dernier rejeu qualifié, **07** sur `e88dfd2b35ed5d66e99c2c4f568e870e10707f5e`, run 48583312102, artefact 16422333347. La note ciblée de WEAV reste 3,9/5 et le bilan dédoublonné reste de 479 propositions et 1 252 hérités. **Suite immédiate** — rattacher au retour les centres réellement visibles et le statut officiel, puis rejouer WEAV seul et contrôler les 199 gestes.
+
 ## Point de reprise du 10 décembre 2026 · série 07 relue
 
 Branche `codex/sic-clarity-lot-3`. Les [reçus archivés en 650af4ed](https://github.com/yannick-fontan-1981/sra-playground/commit/650af4ed71037512e12f0ffe5c0cd199bde7675b) proviennent du [run 48583312102](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48583312102), source exacte **`e88dfd2b35ed5d66e99c2c4f568e870e10707f5e`**. Les trois jeux terminent leurs 19 niveaux en 415 gestes. Les commandes et les observations publiques sont identiques à celles de F. L’[index de lecture](series-07-verification.json) ne compte que les 98 actions sélectionnées avant le rejeu. Les identifiants d’action sont globaux dans chaque jeu.
