@@ -2,7 +2,7 @@
   "schema": "sic.lot4.review-index.v1",
   "branch": "codex/sic-clarity-lot-4",
   "baseSha": "966661d1a2537918c5bb9be20f980efafdabd2ef",
-  "codeFreeze": "e09ef02afc05fd5d1d4b2817136d5da0c77a8ef0",
+  "codeFreeze": "ff6c10c2c608c22e34ee54207ff3cfa46998e1a8",
   "status": "Saved review checkpoint for five-lot integration: private source changes verified on individually attributed L1 receipts, remaining text scopes and shared cases explicit.",
   "sources": [
     {
@@ -392,6 +392,28 @@
         }
       },
       "receipt": "series-15/receipt.json"
+    },
+    {
+      "sourceSha": "ff6c10c2c608c22e34ee54207ff3cfa46998e1a8",
+      "runId": "48559430935",
+      "archive": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48559430935/artifacts/16413227824",
+      "archiveSha256": "b22f0a83ad62c5ae0144b22519724a070dcac04c140a2f7fbdfab0e672d36150",
+      "receiptSha256": "f0fa852e1c122363d537c3b8c900cdb68d6c9c6b9dc61eb7ee8ed0513c5f6511",
+      "runValidation": {
+        "typecheck": {
+          "exitCode": 0,
+          "signal": null
+        },
+        "targeted-tests": {
+          "exitCode": 0,
+          "signal": null
+        },
+        "native-replay": {
+          "exitCode": 0,
+          "signal": null
+        }
+      },
+      "receipt": "series-16/receipt.json"
     }
   ],
   "games": [
@@ -672,22 +694,22 @@
       "game": "CN04",
       "totalActions": 240,
       "levels": 6,
-      "reviewedActions": 68,
-      "reviewedFields": 204,
-      "score": 3.2,
-      "reviewFile": "series-02/CN04-native-review-1bdb9353.json.gz",
+      "reviewedActions": 240,
+      "reviewedFields": 720,
+      "score": 3.7,
+      "reviewFile": "series-16/CN04-full-ff6c10c2.json.gz",
       "eligibleWhyCheckObserved": [
-        20,
-        32,
+        215,
+        222,
         0
       ],
-      "sourceSha": "1bdb93530c95b7e3d682f3fb0fdefb2969759214",
-      "runId": "48479980776",
+      "sourceSha": "ff6c10c2c608c22e34ee54207ff3cfa46998e1a8",
+      "runId": "48559430935",
       "historicalF": false,
-      "completeTextReview": false,
+      "completeTextReview": true,
       "native": {
         "game": "CN04",
-        "sourceSha": "1bdb93530c95b7e3d682f3fb0fdefb2969759214",
+        "sourceSha": "ff6c10c2c608c22e34ee54207ff3cfa46998e1a8",
         "sourceDirty": false,
         "startLevel": 1,
         "workers": 1,
@@ -700,55 +722,56 @@
         "sameEffects": true,
         "sameLevelPrefixes": true,
         "sameBudgets": true,
-        "recoveryEvents": 0,
         "perLevel": [
           {
             "level": 1,
             "won": true,
             "actions": 18,
-            "activeMs": 4293,
+            "activeMs": 5397,
             "prefixHash": "2ca5cca4d493d40e38003380887a1cb178c887d645fdde548434b2a37b708205"
           },
           {
             "level": 2,
             "won": true,
             "actions": 43,
-            "activeMs": 11308,
+            "activeMs": 13867,
             "prefixHash": "519ef9d4bfa5b6a4ed35dc1da90987543cb80315601f53e70a1f862e78240dcd"
           },
           {
             "level": 3,
             "won": true,
             "actions": 32,
-            "activeMs": 9892,
+            "activeMs": 11994,
             "prefixHash": "75544b9500b73025160cbae35e1fa42e4be301d4aa6b94b165e233bc86e360bc"
           },
           {
             "level": 4,
             "won": true,
             "actions": 43,
-            "activeMs": 9744,
+            "activeMs": 11692,
             "prefixHash": "53d3e9a4b008c1b7b4bf58818d07046a7868316f08e8cc84e8d5d18d74e0d801"
           },
           {
             "level": 5,
             "won": true,
             "actions": 55,
-            "activeMs": 14719,
+            "activeMs": 16971,
             "prefixHash": "5b825d9793a7d32646aee38390b3da8628ea3bae4122c0481c2092e1aa4cbab7"
           },
           {
             "level": 6,
             "won": true,
             "actions": 49,
-            "activeMs": 21672,
+            "activeMs": 26629,
             "prefixHash": "9e71d73eb2dbe22346cc0c9e2837c16d83a75ffabffff44046682f5f2bac8965"
           }
         ],
+        "recoveryEvents": 0,
         "receiptApplication": "individual_source_only"
       },
       "runtimeAdmissionsActivated": 0,
-      "scoreQualification": "Provisional on these exact reviewed actions only."
+      "scoreQualification": "All actions of the cited individual L1 receipt. Field proposals only.",
+      "reviewNote": "series-16/CN04-full-ff6c10c2.md"
     },
     {
       "game": "CRAF",
@@ -2042,6 +2065,7 @@
       "GARE",
       "PIPE",
       "AS66",
+      "CN04",
       "CRAF",
       "FOGW",
       "GABA",
@@ -2059,13 +2083,12 @@
       "ZIPP"
     ],
     "partialReviewGames": [
-      "CN04",
       "WA30"
     ],
-    "reviewedActions": 3167,
-    "reviewedFields": 9501,
+    "reviewedActions": 3339,
+    "reviewedFields": 10017,
     "totalActions": 3882,
-    "unreviewedActions": 715,
+    "unreviewedActions": 543,
     "totalLevels": 136,
     "nativeReplayedGames": 17,
     "nativeReplayedActions": 2734,
@@ -2073,7 +2096,7 @@
     "remainingSharedMissingWhy": 17,
     "filledInitiallyMissingWhy": 111,
     "newRuntimeAdmissions": 0,
-    "playgroundAnchors": 313,
+    "playgroundAnchors": 334,
     "priorityDynamicWhyPresence": {
       "initiallyMissing": 128,
       "newlyProduced": 111,
@@ -2093,17 +2116,17 @@
       "notEditorialAdmission": true
     },
     "editoriallyEligibleFields": {
-      "Why": 1479,
-      "Check": 1843,
+      "Why": 1674,
+      "Check": 2033,
       "Observed": 19,
-      "total": 3341
+      "total": 3726
     },
-    "notAdmittedFields": 6160
+    "notAdmittedFields": 6291
   },
   "sourceAudits": [
     "source-identity-78666b51.json",
     "source-identity-1d433334.json",
     "source-identity-d34b1d49.json"
   ],
-  "nextExactAction": "Lire la comparaison CN04 du reçu 16 puis vérifier les 121 attentes de position WA30 sur 17."
+  "nextExactAction": "Vérifier le reçu WA30 du gel df61125c. Ouvrir A81 puis les attentes projetées de A558."
 }

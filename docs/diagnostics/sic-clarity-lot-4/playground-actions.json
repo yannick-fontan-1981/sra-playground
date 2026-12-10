@@ -239,16 +239,116 @@
     },
     {
       "game": "CN04",
-      "sourceSha": "1bdb93530c95b7e3d682f3fb0fdefb2969759214",
-      "runId": 48479980776,
-      "reviewFile": "series-02/CN04-native-review-1bdb9353.json.gz",
-      "purpose": "Témoin de rotation et repère actuel du contrôle avant/après sélection.",
-      "numberingEvidence": "source-identity-78666b51.json#nativeResultsBySource",
+      "sourceSha": "ff6c10c2c608c22e34ee54207ff3cfa46998e1a8",
+      "runId": 48559430935,
+      "reviewFile": "series-16/CN04-full-ff6c10c2.json.gz",
+      "purpose": "Repérer la cellule pleine exclusive de la pièce avant de suivre son coin. Retrouver à A153 le témoin de rotation réutilisé à A168.",
+      "numberingEvidence": "series-16/receipt.json",
       "anchors": [
+        {
+          "level": 1,
+          "globalAction": 1,
+          "localAction": 1
+        },
+        {
+          "level": 1,
+          "globalAction": 5,
+          "localAction": 5
+        },
         {
           "level": 1,
           "globalAction": 7,
           "localAction": 7
+        },
+        {
+          "level": 2,
+          "globalAction": 29,
+          "localAction": 11
+        },
+        {
+          "level": 2,
+          "globalAction": 31,
+          "localAction": 13
+        },
+        {
+          "level": 2,
+          "globalAction": 39,
+          "localAction": 21
+        },
+        {
+          "level": 3,
+          "globalAction": 62,
+          "localAction": 1
+        },
+        {
+          "level": 3,
+          "globalAction": 65,
+          "localAction": 4
+        },
+        {
+          "level": 3,
+          "globalAction": 80,
+          "localAction": 19
+        },
+        {
+          "level": 3,
+          "globalAction": 83,
+          "localAction": 22
+        },
+        {
+          "level": 3,
+          "globalAction": 92,
+          "localAction": 31
+        },
+        {
+          "level": 3,
+          "globalAction": 93,
+          "localAction": 32
+        },
+        {
+          "level": 4,
+          "globalAction": 94,
+          "localAction": 1
+        },
+        {
+          "level": 4,
+          "globalAction": 97,
+          "localAction": 4
+        },
+        {
+          "level": 4,
+          "globalAction": 118,
+          "localAction": 25
+        },
+        {
+          "level": 4,
+          "globalAction": 120,
+          "localAction": 27
+        },
+        {
+          "level": 5,
+          "globalAction": 153,
+          "localAction": 17
+        },
+        {
+          "level": 5,
+          "globalAction": 155,
+          "localAction": 19
+        },
+        {
+          "level": 5,
+          "globalAction": 168,
+          "localAction": 32
+        },
+        {
+          "level": 5,
+          "globalAction": 169,
+          "localAction": 33
+        },
+        {
+          "level": 5,
+          "globalAction": 170,
+          "localAction": 34
         },
         {
           "level": 6,
@@ -259,6 +359,11 @@
           "level": 6,
           "globalAction": 203,
           "localAction": 12
+        },
+        {
+          "level": 6,
+          "globalAction": 212,
+          "localAction": 21
         },
         {
           "level": 6,

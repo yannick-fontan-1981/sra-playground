@@ -45,12 +45,16 @@ Comparer le dernier retour et le point de départ du pas suivant avant d’attri
 
 ## CN04
 
-Témoin de rotation et repère actuel du contrôle avant/après sélection. [Revue](series-02/CN04-native-review-1bdb9353.json.gz) · [Run 1bdb9353](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48479980776)
+Repérer la cellule pleine exclusive de la pièce avant de suivre son coin. Retrouver à A153 le témoin de rotation réutilisé à A168. [Revue](series-16/CN04-full-ff6c10c2.md) · [Run ff6c10c2](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48559430935)
 
 | Niveau | Actions globales A | Rangs locaux |
 |---|---|---|
-| L1 | 7 | 7 |
-| L6 | 202–203, 240 | 11–12, 49 |
+| L1 | 1, 5, 7 | 1, 5, 7 |
+| L2 | 29, 31, 39 | 11, 13, 21 |
+| L3 | 62, 65, 80, 83, 92–93 | 1, 4, 19, 22, 31–32 |
+| L4 | 94, 97, 118, 120 | 1, 4, 25, 27 |
+| L5 | 153, 155, 168–170 | 17, 19, 32–34 |
+| L6 | 202–203, 212, 240 | 11–12, 21, 49 |
 
 ## CRAF
 
