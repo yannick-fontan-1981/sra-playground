@@ -12,6 +12,7 @@ export interface FeedbackChoiceFacts {
   trial?: readonly number[] | null; revealed?: readonly (number | null)[]; feedbackRows?: unknown;
   palettePoint?: NativePoint; slotPoints?: readonly NativePoint[]; entryRows?: readonly NativePoint[];
   submissionEvidence?: FeedbackSubmissionEvidence;
+  submissionControls?: readonly string[]; feedbackRuleCount?: number;
 }
 const pixel = (point: NativePoint) => site(point[0], point[1], 'pixel');
 
@@ -33,16 +34,25 @@ export function feedbackChoiceRationale(facts: FeedbackChoiceFacts, evidence: re
     const witness = facts.submissionEvidence;
     const supported = facts.knownSubmission && witness?.command === facts.command && witness.beforeRef !== witness.afterRef
       && witness.values.length > 0 && evidence.includes(witness.beforeRef) && evidence.includes(witness.afterRef);
-    clauses.push(supported ? witness.outcome === 'feedback'
+    // The selector considers only palette entry and the plain controls.
+    // Undo may still be publicly available, so do not call these all inputs.
+    const controls = facts.submissionControls;
+    if (!facts.knownSubmission && facts.active && facts.prefix.length === facts.slots
+      && controls?.length === 2 && controls.includes('ACTION6') && controls.includes(facts.command)
+      && /^ACTION[1-5]$/.test(facts.command) && evidence.length) {
+      clauses.push(action('be', { subject: noun('command', { modifier: 'eligible', plural: true }),
+        object: termList(input(6), command) }),
+        relate('so', action('select', { subject: input(6), object: { kind: 'noun', head: 'tile', plural: true } }),
+          action('test', { subject: command, object: noun('submission'), tense: 'can' }), 'comma'));
+    } else clauses.push(supported ? witness.outcome === 'feedback'
       ? action('produce', { subject: command, object: noun('feedback', { modifier: 'positional' }), tense: 'past',
         destination: { preposition: 'for', term: noun('trial', { modifier: 'earlier' }) } })
       : action('complete', { subject: command, object: noun('level', { modifier: 'earlier' }), tense: 'past',
         destination: { preposition: 'with', term: noun('trial', { modifier: 'earlier' }) } })
-      : facts.knownSubmission ? action('test', { subject: command, object: noun('submission'), tense: 'can' })
-        : relate('so', action('rank', { subject: command, state: 'first', destination: { preposition: 'among', term: count('command', 1, undefined, 'unaddressed') } }),
-          action('test', { subject: command, object: noun('submission'), tense: 'can' })));
+      : action('test', { subject: command, object: noun('submission'), tense: 'can' }));
     checks.push(check(relate('or', action('complete', { subject: noun('submission'), object: noun('level') }),
-      action('return', { subject: noun('game'), object: noun('feedback', { modifier: 'positional' }) }))));
+      action('return', { subject: noun('game'), object: noun('row', { article: 'a', of: count('mark', facts.slots, undefined, 'positional') }),
+        destination: { preposition: 'for', term: noun('comparison', { modifier: 'next' }) } }))));
   } else if (!facts.active) {
     criterion = 'feedback.distinctive_outline';
     clauses.push(relate('so', action('differ', { subject: noun('outline', { of: tile }), destination: { preposition: 'from', term: noun('outline', { modifier: 'other', plural: true }) } }),
@@ -53,12 +63,28 @@ export function feedbackChoiceRationale(facts: FeedbackChoiceFacts, evidence: re
       : action('appear', { subject: noun('tile', { ink: facts.value }), destination: { preposition: 'in', term: noun('row', { modifier: 'visible' }) } })));
   } else {
     criterion = facts.candidates === 1 ? 'feedback.unique_answer' : facts.continuedPlan ? 'feedback.preserve_trial' : 'feedback.minimax_trial';
+    const unique = facts.candidates === 1;
+    const trial = unique ? noun('answer', { modifier: 'remaining' }) : noun('trial', { modifier: 'selected' });
+    const ruleCount = facts.feedbackRuleCount;
+    // Before any marks, the solver compares trials under one feedback
+    // convention. Once marks exist it keeps each compatible convention.
+    if (!facts.prefix.length && !facts.continuedPlan && Array.isArray(facts.feedbackRows)
+      && ruleCount !== undefined && Number.isSafeInteger(ruleCount) && ruleCount > 0 && evidence.length) {
+      if (!facts.feedbackRows.length && ruleCount === 1) {
+        clauses.push(action('use', { subject: noun('model'), object: count('rule', ruleCount),
+          destination: { preposition: 'for', term: noun('mark', { modifier: 'positional', plural: true }) } }));
+      } else if (facts.feedbackRows.length && facts.feedbackRows.every(row =>
+        row && typeof row.ref === 'string' && evidence.includes(row.ref) && Array.isArray(row.marks) && row.marks.length === facts.slots)) {
+        clauses.push(action('fit', { subject: count('rule', ruleCount, undefined, 'possible'),
+          object: noun('mark', { modifier: 'observed', plural: true }) }));
+      }
+    }
     clauses.push(Array.isArray(facts.feedbackRows) && facts.feedbackRows.length === 0
       ? action('remain', { subject: count('answer', facts.candidates!, undefined, 'possible') })
       : action('fit', { subject: count('answer', facts.candidates!), object: noun('feedback', { modifier: 'observed' }) }));
-    clauses.push(action('fill', { subject: tile, object: slot, tense: 'should', purpose: action('continue', { object: noun('trial', { modifier: 'selected' }) }) }));
-    if (facts.prefix.length) clauses.push(action('match', { subject: prefix, object: noun('trial', { modifier: 'selected' }) }));
-    if (facts.worstResidual !== undefined) {
+    clauses.push(action('fill', { subject: tile, object: slot, tense: 'should', purpose: action(unique ? 'match' : 'continue', { object: trial }) }));
+    if (facts.prefix.length) clauses.push(action('match', { subject: prefix, object: trial }));
+    if (!unique && facts.worstResidual !== undefined) {
       clauses.push(relate('if', action('predict', { subject: noun('model'), object: { ...count('answer', facts.worstResidual, undefined, 'remaining'), quantity: 'at most' } }),
         action('contradict', { subject: noun('feedback', { modifier: 'positional' }), object: noun('trial', { modifier: 'complete' }),
           destination: { preposition: 'after', term: noun('submission') } })));

@@ -115,3 +115,54 @@ test('the real accepted L5 trial remains the submission proof after L6 entries e
     await family.record(before, after, proposal.actions[0]!, entry.before.frame, entry.after.frame, proposal, 0, []);
   }
 });
+
+test('a full row can test the only eligible non-click control without claiming an outcome or excluding Undo from the public API', async () => {
+  const entry = row(4), family = await familyFrom(entry), { before } = await observations(entry);
+  assert.ok(before.available_action_refs.includes('ACTION7'));
+  const proposal = await family.propose(before, entry.before.frame, [], entry.remaining); assert.ok(proposal);
+  assert.deepEqual(proposal.actions, entry.proposal.actions);
+  const raw = proposal.steps[0]!.resolutionExplanation!.choice!;
+  assert.deepEqual(raw.facts.submissionControls, ['ACTION6', 'ACTION5']);
+  const why = renderSentence(raw.clause, entry.before.palette);
+  assert.match(why, /eligible commands are Click and Space\. Click selects tiles, so Space can test the submission/);
+  assert.doesNotMatch(why, /available commands|ranks first|produced|completed/);
+  assert.match(renderSentence(raw.expected!), /whether the submission completes the level or the game returns a row of 3 positional marks for the next comparison/);
+  for (const controls of [undefined, ['ACTION6'], ['ACTION6', 'ACTION1'], ['ACTION6', 'ACTION5', 'ACTION1']]) {
+    const missing = feedbackChoiceRationale({ ...raw.facts, submissionControls: controls } as any, raw.evidence)!;
+    assert.doesNotMatch(renderSentence(missing.clause), /eligible commands|ranks first/);
+  }
+  const ambiguous = { ...before, available_action_refs: [...before.available_action_refs, 'ACTION1'] };
+  assert.equal(await family.propose(ambiguous, entry.before.frame, [], entry.remaining), null);
+});
+
+test('the opening estimate uses one rule and the first marks admit several rules, independently of the trial count', async () => {
+  for (const [sequence, rules] of [[70, 1], [76, 4]] as const) {
+    const entry = row(sequence), family = await familyFrom(entry), { before } = await observations(entry);
+    const proposal = await family.propose(before, entry.before.frame, [], entry.remaining); assert.ok(proposal);
+    assert.deepEqual(proposal.actions, entry.proposal.actions);
+    const raw = proposal.steps[0]!.resolutionExplanation!.choice!;
+    assert.equal(raw.facts.feedbackRuleCount, rules);
+    const why = renderSentence(raw.clause, entry.before.palette);
+    if (sequence === 70) {
+      assert.match(why, /model uses 1 rule for the positional marks.*7776 possible answers.*at most 155.*among 52 compared trials/);
+    } else {
+      assert.match(why, /4 possible rules fit the observed marks.*104 answers fit the observed feedback/);
+      const missing = feedbackChoiceRationale(raw.facts as any, raw.evidence.filter((ref: string) => ref !== before.observation_ref))!;
+      assert.doesNotMatch(renderSentence(missing.clause), /rules fit/);
+    }
+    const noCount = { ...raw.facts }; delete noCount.feedbackRuleCount;
+    assert.doesNotMatch(renderSentence(feedbackChoiceRationale(noCount as any, raw.evidence)!.clause), /rule/);
+  }
+});
+
+test('a unique answer explains the next tile without comparing alternatives or predicting a rejection with zero answers', () => {
+  const entry = row(72), { facts, evidence } = entry.rawChoice;
+  const raw = feedbackChoiceRationale({ ...facts, candidates: 1, worstResidual: 0 }, evidence)!;
+  assert.equal(raw.criterion, 'feedback.unique_answer');
+  const why = renderSentence(raw.clause, entry.before.palette);
+  assert.match(why, /blue tile.*next slot.*to match the remaining answer.*prefix.*matches the remaining answer/);
+  assert.doesNotMatch(why, /minimizes|at most 0|compared trials/);
+  assert.match(renderSentence(raw.expected!, entry.before.palette), /blue tile.*prefix.*stays unchanged/);
+  const known = row(75), reuse = feedbackChoiceRationale(known.rawChoice.facts, known.rawChoice.evidence)!;
+  assert.match(renderSentence(reuse.expected!), /a row of 5 positional marks for the next comparison/);
+});

@@ -1,5 +1,5 @@
 import { choiceRationale } from './choice-rationale.ts';
-import { action, count, input, noun, relate, sentences, site, termList, type Clause } from './reasoning-english.ts';
+import { action, check, count, input, noun, relate, sentences, site, such, termList, type Clause, type Term } from './reasoning-english.ts';
 import type { NativePoint } from '../logos-engine/v6-native-types.ts';
 const cell = (p: readonly number[]) => site(p[0]! + 1, p[1]! + 1);
 const command = (ref: string) => input(Number(ref.replace(/^ACTION/, '')));
@@ -16,55 +16,150 @@ export interface CargoChoiceFacts {
   deliveryOrder?: { firstPlacement: NativePoint[]; remainingGroups: number };
 }
 const cells = (points: readonly NativePoint[]) => termList(...points.map(cell));
-const receivers = (points?: readonly NativePoint[]) => noun('cell', { modifier: 'receiving', plural: true,
+const receivers = (points?: readonly NativePoint[]) => noun('cell', { modifier: 'receiving', ...(points?.length === 1 ? {} : { plural: true as const }),
   ...(points?.length ? { location: cells(points) } : {}) });
+
+const samePoint = (a: NativePoint, b: NativePoint) => a[0] === b[0] && a[1] === b[1];
+const atPoint = (p: NativePoint) => noun('position', { location: cell(p) });
+const heldTile = (p: NativePoint) => noun('tile', { modifier: 'held', location: cell(p) });
+
+// This is the attachment gate in pivot-cargo, applied to the retained pre-command
+// pose. A group touching the actor on two sides still counts only once.
+function soleUnplacedNeighbor({ at, subject }: CargoChoiceFacts) {
+  if (at.held >= 0) return false;
+  const neighbors = at.cargo.flatMap((group, j) => !(at.delivered & (1 << j))
+    && group.some(([x, y]) => Math.abs(x - at.actor[0]) + Math.abs(y - at.actor[1]) === 1) ? [j] : []);
+  return neighbors.length === 1 && neighbors[0] === subject;
+}
+
+// A single square has the same footprint after every turn. The useful change
+// is its position relative to the actor. A further planned turn breaks the link.
+function singleTileTurn(f: CargoChoiceFacts, subject: number, origin: NativePoint): Clause[] {
+  const pivot = f.at.actor, moved = f.next.cargo[subject]![0]!, next = f.nextInteraction;
+  const dx = moved[0] - pivot[0], dy = moved[1] - pivot[1];
+  const target = noun('cell', { modifier: 'free', location: cell(moved),
+    relativeTo: { anchor: noun('piece', { modifier: 'controlled' }), dx, dy, unit: 'cell' } });
+  const result: Clause[] = [action('move', { subject: noun('rotation', { modifier: 'clockwise' }), tense: 'should',
+    object: noun('tile', { modifier: 'held' }), origin: cell(origin), destination: { preposition: 'to', term: target } })];
+  const destination = f.placement?.[0];
+  if (next?.intent === 'drop' && next.subject === subject && f.placement?.length === 1 && destination
+    && next.cargo[subject]?.length === 1 && samePoint(next.cargo[subject]![0]!, destination)
+    && f.turningCell && f.pivot.includes(pivot.join(',')) && samePoint(pivot, f.next.actor)
+    && f.at.held === subject && f.next.held === subject && dx === pivot[1] - origin[1] && dy === origin[0] - pivot[0]
+    && !samePoint(origin, moved) && destination[0] - next.actor[0] === dx && destination[1] - next.actor[1] === dy
+    && f.destinations[subject]?.includes(destination.join(','))) {
+    result.push(relate('when', action('align', { subject: noun('offset', { modifier: 'same' }), tense: 'should',
+      object: noun('tile'), destination: { preposition: 'with', term: receivers(f.placement) } }),
+      action('reach', { subject: noun('piece', { modifier: 'controlled' }), object: cell(next.actor) })));
+  } else if (next?.intent === 'turn' && next.subject === subject) {
+    result.push(action('require', { subject: noun('plan'), object: noun('rotation', { article: 'a', modifier: 'later',
+      location: cell(next.actor) }) }));
+  }
+  if ((result.length === 1 || next?.intent === 'turn') && destination && f.placement?.length === 1) {
+    result.push(plannedDestination(f.placement));
+  }
+  return result;
+}
+
+const plannedDestination = (placement: NativePoint[]): Clause => action('be', {
+  subject: noun('destination', { modifier: 'planned', ...(placement.length > 1 ? { plural: true as const } : {}) }),
+  object: receivers(placement) });
 
 export function cargoChoiceRationale(facts: CargoChoiceFacts, evidence: readonly string[]) {
   const subject = facts.subject >= 0 ? facts.subject : facts.at.held;
   const group = subject >= 0 ? facts.at.cargo[subject]! : [];
-  const tiles = count('tile', group.length, group.length);
+  const single = group.length === 1;
+  const tiles: Term = single ? noun('tile', { modifier: 'held' }) : count('tile', group.length, group.length);
   const actor = noun('piece', { modifier: 'controlled', location: cell(facts.at.actor) });
   const next = facts.nextInteraction;
   const clauses: Clause[] = [];
   if (facts.intent === 'attach') {
-    clauses.push(relate('so', action('have', { subject: actor,
-      object: noun('group', { modifier: 'adjacent', location: cells(group) }) }),
-    action('test', { subject: command(facts.input), object: noun('attachment', { of: tiles }), tense: facts.known ? 'can' : 'may',
-      purpose: action('carry', { object: noun('group'), ...(next ? { destination: { preposition: 'to' as const, term: cell(next.actor) } } : {}) }) })));
+    const load = noun(single ? 'tile' : 'group', { modifier: 'adjacent', location: cells(group) });
+    if (soleUnplacedNeighbor(facts)) {
+      clauses.push(action('touch', { subject: actor, object: count('group', 1, undefined, 'unplaced') }));
+    }
+    clauses.push(check(action('attach', { subject: command(facts.input), object: load, ...(facts.known ? { tense: 'can' as const } : {}) })));
+    if (next?.intent === 'turn' && next.subject === subject) {
+      clauses.push(action('require', { subject: noun('plan'),
+        object: noun('rotation', { article: 'a', location: cell(next.actor) }) }));
+    } else if (next?.intent === 'drop' && next.subject === subject && facts.placement?.length) {
+      clauses.push(action('require', { subject: noun('plan'), object: noun('release', { article: 'a', location: cell(next.actor) }),
+        purpose: action('deliver', { object: noun(single ? 'tile' : 'group'), destination: { preposition: 'to', term: receivers(facts.placement) } }) }));
+    }
   } else if (facts.intent === 'turn') {
-    clauses.push(action('occupy', { subject: actor, object: noun('cell', { modifier: 'marked', location: cell(facts.at.actor) }) }));
-    clauses.push(action('move', { subject: noun('rotation', { modifier: 'clockwise' }), object: tiles, tense: 'should',
-      purpose: action('occupy', { object: noun('cell', { modifier: 'free', plural: true, location: cells(facts.next.cargo[subject]!) }) }) }));
-    clauses.push(facts.fitsAfterTurn ? relate('and',
-      action('match', { subject: noun('orientation', { modifier: 'current' }), object: receivers(facts.placement), negative: true }),
-      action('match', { subject: noun('orientation', { modifier: 'projected' }), object: receivers(facts.placement) }))
-      : action('preserve', { subject: noun('rotation', { modifier: 'modeled' }), object: noun('route', { modifier: 'compatible' }) }));
+    clauses.push(action('occupy', { subject: noun('piece', { modifier: 'controlled' }), object: noun('cell', { modifier: 'marked', location: cell(facts.at.actor) }) }));
+    if (single && facts.next.cargo[subject]?.length === 1) {
+      clauses.push(...singleTileTurn(facts, subject, group[0]!));
+    } else {
+      clauses.push(action('move', { subject: noun('rotation', { modifier: 'clockwise' }), object: tiles, tense: 'should',
+        purpose: action('occupy', { object: noun('cell', { modifier: 'free', plural: true, location: cells(facts.next.cargo[subject]!) }) }) }));
+      if (facts.fitsAfterTurn) {
+        clauses.push(relate('but',
+          action('match', { subject: noun('orientation', { modifier: 'current' }),
+            object: noun('layout', { modifier: 'required' }), negative: true }),
+          action('match', { subject: noun('orientation', { modifier: 'projected' }),
+            object: receivers(facts.placement) }), 'comma'));
+      } else if (!next || next.intent !== 'turn' || next.subject !== subject) {
+        clauses.push(action('preserve', { subject: noun('rotation', { modifier: 'modeled' }),
+          object: noun('route', { modifier: 'compatible' }) }));
+        if (facts.placement?.length) clauses.push(plannedDestination(facts.placement));
+      }
+      if (next?.intent === 'turn' && next.subject === subject) {
+        clauses.push(action('require', { subject: noun('plan'),
+          object: noun('rotation', { article: 'a', modifier: 'later', location: cell(next.actor) }) }));
+        if (!facts.fitsAfterTurn && facts.placement?.length) clauses.push(plannedDestination(facts.placement));
+      }
+    }
   } else if (facts.intent === 'drop') {
     const receiving = receivers(facts.next.cargo[subject]);
-    clauses.push(relate('so', action('occupy', { subject: tiles, object: receiving }),
-      action('leave', { subject: noun('release'), object: noun('group'), location: receiving, tense: facts.known ? 'can' : 'may', manner: 'in place' })));
+    if (single) {
+      clauses.push(relate('so', action('occupy', { subject: tiles, object: receiving }),
+        action('release', { subject: command(facts.input), object: such('it'), tense: facts.known ? 'can' : 'may', manner: 'in place' }), 'comma'));
+    } else {
+      clauses.push(relate('so', action('occupy', { subject: tiles, object: receiving }),
+        action('leave', { subject: noun('release'), object: noun('group'), tense: facts.known ? 'can' : 'may', manner: 'in place' }), 'comma'));
+    }
   } else if (next?.intent === 'turn') {
     const pivot = noun('cell', { modifier: 'marked', location: cell(next.actor) });
-    clauses.push(action('reach', { subject: actor, object: pivot, tense: facts.known ? 'can' : 'may',
-      purpose: action('change', { object: noun('orientation', { of: noun('tile', { modifier: 'held', plural: true }) }) }) }));
-    clauses.push(action('occupy', { subject: noun('group', { modifier: 'projected' }),
-      object: noun('cell', { modifier: 'free', plural: true, location: cells(next.cargo[next.subject]!) }),
-      destination: { preposition: 'after', term: noun('rotation', { location: cell(next.actor) }) } }));
+    if (single && next.subject === subject && next.cargo[subject]?.length === 1) {
+      clauses.push(action('reach', { subject: actor, object: pivot, tense: facts.known ? 'can' : 'may',
+        purpose: action('rotate', { object: tiles }) }));
+      clauses.push(action('move', { subject: noun('rotation', { modifier: 'clockwise' }), object: noun('tile'),
+        tense: 'would', destination: { preposition: 'to', term: noun('cell', { modifier: 'free', location: cell(next.cargo[subject]![0]!) }) } }));
+    } else {
+      clauses.push(action('reach', { subject: actor, object: pivot, tense: facts.known ? 'can' : 'may',
+        purpose: action('change', { object: noun('orientation', { of: noun('tile', { modifier: 'held', plural: true }) }) }) }));
+      clauses.push(action('occupy', { subject: noun('group', { modifier: 'projected' }),
+        object: noun('cell', { modifier: 'free', plural: true, location: cells(next.cargo[next.subject]!) }),
+        destination: { preposition: 'after', term: noun('rotation', { location: cell(next.actor) }) } }));
+    }
   } else if (next?.intent === 'drop') {
-    clauses.push(action('align', { subject: noun('route', { modifier: 'modeled' }), object: noun('tile', { modifier: 'held', plural: true }),
-      tense: 'can', destination: { preposition: 'with', term: receivers(next.cargo[next.subject]) } }));
-    clauses.push(action('enable', { subject: noun('position', { location: cell(next.actor) }), object: noun('release', { of: noun('group') }) }));
+    if (single && next.subject === subject && next.cargo[subject]?.length === 1) {
+      clauses.push(action('carry', { subject: actor, object: heldTile(group[0]!), tense: facts.known ? 'can' : 'may',
+        destination: { preposition: 'onto', term: receivers(next.cargo[subject]) } }));
+      clauses.push(action('release', { subject: noun('piece', { modifier: 'controlled' }), object: such('it'),
+        tense: 'can', origin: cell(next.actor) }));
+    } else {
+      clauses.push(action('align', { subject: noun('route', { modifier: 'modeled' }), object: noun('tile', { modifier: 'held', plural: true }),
+        tense: 'can', destination: { preposition: 'with', term: receivers(next.cargo[next.subject]) } }));
+      clauses.push(action('enable', { subject: noun('position', { location: cell(next.actor) }), object: noun('release', { of: noun('group') }) }));
+    }
   } else if (next?.intent === 'attach') {
-    clauses.push(action('reach', { subject: actor, object: noun('position', { location: cell(next.actor) }), tense: facts.known ? 'can' : 'may',
-      purpose: action('test', { object: noun('attachment', { of: noun('group', { location: cells(next.cargo[next.subject]!) }) }) }) }));
+    const target = next.cargo[next.subject]!;
+    clauses.push(action('reach', { subject: actor, object: atPoint(next.actor), tense: facts.known ? 'can' : 'may',
+      purpose: action('test', { object: noun('attachment', { of: noun(target.length === 1 ? 'tile' : 'group', { location: cells(target) }) }) }) }));
+    if (target.length === 1 && facts.placement?.length === 1) clauses.push(plannedDestination(facts.placement));
   } else clauses.push(action('preserve', { subject: noun('move', { modifier: 'modeled' }), object: noun('arrangement', { modifier: 'compatible' }) }));
 
-  if (facts.placement?.length && (facts.intent === 'attach' || next?.intent === 'turn')) {
-    clauses.push(action('occupy', { subject: noun('group', { modifier: 'planned' }), object: receivers(facts.placement),
-      destination: { preposition: 'after', term: noun('placement', { modifier: 'final' }) } }));
+  if (facts.placement?.length && (facts.intent === 'attach' && next?.intent !== 'drop'
+      || facts.intent === 'move' && next?.intent === 'turn')) {
+    clauses.push(plannedDestination(facts.placement));
   }
-  if (facts.intent === 'move' && facts.approach !== null) clauses.push(action('require', {
-    subject: noun('approach'), object: count('move', facts.approach) }));
+  if (facts.intent === 'move' && facts.approach !== null) {
+    const length = action('require', { subject: noun('approach'), object: count('move', facts.approach) });
+    clauses.push(facts.approachComparison ? relate('when', length,
+      action('begin', { subject: noun('route'), destination: { preposition: 'with', term: command(facts.input) } })) : length);
+  }
   const comparison = facts.approachComparison;
   if (comparison) clauses.push(comparison.shortestAlternative === null
     ? action('have', { subject: noun('direction', { article: 'no', modifier: 'other' }), object: noun('route', { article: 'a' }),
@@ -82,7 +177,10 @@ export function cargoChoiceRationale(facts: CargoChoiceFacts, evidence: readonly
     else clauses.push(action('minimize', { subject: noun('route', { modifier: 'selected' }), object: noun('count', { of: noun('command', { plural: true }) }),
       destination: { preposition: 'among', term: noun('route', { modifier: 'compared', plural: true }) } }));
     if (facts.deliveryOrder) clauses.push(action('preserve', {
-      subject: noun('placement', { modifier: 'modeled', location: cells(facts.deliveryOrder.firstPlacement) }), object: noun('route'),
+      subject: facts.intent === 'attach' && facts.placement?.length === facts.deliveryOrder.firstPlacement.length
+        && facts.placement.every((p, i) => samePoint(p, facts.deliveryOrder!.firstPlacement[i]!))
+        ? noun('placement', { article: 'this' })
+        : noun('placement', { modifier: 'modeled', location: cells(facts.deliveryOrder.firstPlacement) }), object: noun('route'),
       destination: { preposition: 'for', term: count('group', facts.deliveryOrder.remainingGroups, undefined, 'remaining') } }));
   }
   return choiceRationale(`cargo.${facts.intent}_${facts.known ? 'measured' : 'modeled'}`, sentences(...clauses), { ...facts }, evidence);

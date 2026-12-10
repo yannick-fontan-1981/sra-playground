@@ -1,0 +1,99 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { cargoChoiceRationale, type CargoChoiceFacts } from '../src/sic/choice-pivot-cargo-rationale.ts';
+import { isReasoningClause, renderSentence } from '../src/sic/reasoning-english.ts';
+
+function rotation(): CargoChoiceFacts {
+  return { intent: 'turn', input: 'ACTION5', subject: 0, known: true,
+    at: { actor: [8, 0], cargo: [[[8, 1]]], held: 0, delivered: 0 },
+    next: { actor: [8, 0], cargo: [[[7, 0]]], held: 0, delivered: 0 },
+    nextInteraction: { intent: 'drop', subject: 0, actor: [2, 2], cargo: [[[1, 2]]] },
+    placement: [[1, 2]], destinations: [['1,2']], pivot: ['8,0'], floor: ['8,0','7,0','8,1','1,2','2,2'],
+    approach: 9, fitsAfterTurn: false, turningCell: true, index: 7, totalSteps: 18 };
+}
+const explain = (facts: CargoChoiceFacts) => {
+  const before = structuredClone(facts);
+  const choice = cargoChoiceRationale(facts, ['before']);
+  assert.deepEqual(choice.facts, before);
+  assert.deepEqual(facts, before);
+  assert.deepEqual(choice.evidence, ['before']);
+  assert.ok(isReasoningClause(choice.clause));
+  const text = renderSentence(choice.clause);
+  assert.doesNotMatch(text, /1 of 1 tiles|undefined|NaN/);
+  return text;
+};
+
+test('a one-tile turn preserves its side at the planned release, not a new footprint', () => {
+  const text = explain(rotation());
+  assert.match(text, /marked cell at row 1, column 9/);
+  assert.match(text, /from row 2, column 9 to the free cell at row 1, column 8 directly to the left/);
+  assert.match(text, /same offset should align the tile with the receiving cell at row 3, column 2 when the controlled piece reaches row 3, column 3/);
+  assert.doesNotMatch(text, /current orientation does not match|receiving cells|compatible route/);
+  const mirrored = rotation();
+  mirrored.at = { ...mirrored.at, actor: [4, 3], cargo: [[[4, 2]]] };
+  mirrored.next = { ...mirrored.next, actor: [4, 3], cargo: [[[5, 3]]] };
+  mirrored.pivot = ['4,3']; mirrored.placement = [[5, 7]]; mirrored.destinations = [['5,7']];
+  mirrored.floor = ['4,3','4,2','5,3','4,7','5,7'];
+  mirrored.nextInteraction = { intent: 'drop', subject: 0, actor: [4,7], cargo: [[[5,7]]] };
+  assert.match(explain(mirrored), /directly to the right.*same offset.*row 8, column 6.*row 8, column 5/);
+});
+
+test('a further turn or missing delivery proof never earns the direct alignment claim', () => {
+  for (const change of [
+    (f: CargoChoiceFacts) => { f.nextInteraction!.actor = [1,3]; },
+    (f: CargoChoiceFacts) => { f.nextInteraction!.subject = 1; },
+    (f: CargoChoiceFacts) => { f.nextInteraction!.cargo = [[[2,3]]]; },
+    (f: CargoChoiceFacts) => { f.destinations = [['0,3']]; },
+    (f: CargoChoiceFacts) => { f.at.cargo = [[[8,2]]]; },
+    (f: CargoChoiceFacts) => { delete f.placement; },
+    (f: CargoChoiceFacts) => { delete f.nextInteraction; },
+  ]) {
+    const f = rotation(); change(f); assert.doesNotMatch(explain(f), /same offset/);
+  }
+  const more = rotation();
+  more.nextInteraction = { intent: 'turn', subject: 0, actor: [4,3], cargo: [[[4,2]]] };
+  const why = explain(more);
+  assert.match(why, /later rotation at row 4, column 5.*planned destination.*row 3, column 2/);
+  assert.doesNotMatch(why, /same offset/);
+});
+
+test('one reachable undelivered load is counted by group and does not guarantee attachment', () => {
+  const f = rotation();
+  f.intent = 'attach'; f.known = false;
+  f.at = { actor: [2, 2], cargo: [[[2, 3]], [[3, 2]]], held: -1, delivered: 2 };
+  f.next = { ...f.at, held: 0 };
+  f.nextInteraction = { intent: 'turn', subject: 0, actor: [8,0], cargo: [[[7,0]], [[3,2]]] };
+  const why = explain(f);
+  assert.match(why, /touches 1 unplaced group.*Check whether Space attaches the adjacent tile at row 4, column 3.*rotation at row 1, column 9.*receiving cell at row 3, column 2/);
+  assert.doesNotMatch(why, /attached|attachment of 1|receiving cells/);
+  f.at.delivered = 0;
+  assert.doesNotMatch(explain(f), /touches 1 unplaced group/);
+  f.at.cargo = [[[2,3],[3,3],[3,2]]];
+  assert.match(explain(f), /touches 1 unplaced group.*adjacent group/);
+});
+
+test('the actor reaches the pivot while its tile occupies a different cell, then releases on one receiver', () => {
+  const f = rotation();
+  f.intent = 'move'; f.input = 'ACTION4';
+  f.at = { ...f.at, actor: [7,0], cargo: [[[7,1]]] };
+  f.next = { ...f.next, actor: [8,0], cargo: [[[8,1]]] };
+  f.nextInteraction = { intent: 'turn', subject: 0, actor: [8,0], cargo: [[[7,0]]] };
+  f.approach = 1;
+  assert.match(explain(f), /reach the marked cell at row 1, column 9 to rotate the held tile.*free cell at row 1, column 8.*planned destination.*row 3, column 2/);
+  f.intent = 'drop'; f.input = 'ACTION5';
+  f.at = { actor: [2,2], cargo: [[[1,2]]], held: 0, delivered: 0 };
+  f.next = { ...f.at, held: -1, delivered: 1 };
+  delete f.nextInteraction;
+  assert.match(explain(f), /held tile occupies the receiving cell at row 3, column 2, so Space can release it in place/);
+  f.known = false;
+  assert.match(explain(f), /Space may release it in place/);
+});
+
+test('equally long approaches name both starts without inventing a strict advantage', () => {
+  const f = rotation();
+  f.intent = 'move'; f.input = 'ACTION2'; f.approach = 7;
+  f.approachComparison = { plannedMoves: 7, shortestAlternative: 7, stance: [2,2], otherInputs: ['ACTION3'] };
+  const why = explain(f);
+  assert.match(why, /7 moves when the route begins with Down.*7 moves.*when the route begins with Left/);
+  assert.doesNotMatch(why, /no other direction|fewer moves/i);
+});
