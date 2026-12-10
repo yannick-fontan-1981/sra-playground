@@ -2,7 +2,7 @@ import type { NativeBox, NativePoint } from '../logos-engine/v6-native-types.ts'
 import { choiceRationale } from './choice-rationale.ts';
 import type { MarkerChoiceFacts, StopMarkerFacts } from './choice-structure-rationales.ts';
 import { stopShapeBox, type StopScene } from './marker-stop-placement.ts';
-import { action, check, color, compare, count, input, noun, pair, relate, sentences, site, termList,
+import { action, check, color, compareTerms, count, input, noun, pair, relate, sentences, site, termList,
   type Clause, type Term } from './reasoning-english.ts';
 
 const pixel = ([x, y]: NativePoint) => site(x + 1, y + 1, 'pixel');
@@ -19,10 +19,25 @@ export interface MarkerPlacementDisplay {
   readonly backgroundInk?: number;
 }
 
+
+function measuredControls(value: unknown): readonly (readonly [string, NativePoint])[] {
+  if (!Array.isArray(value)) return [];
+  const entries: readonly unknown[] = value, controls: (readonly [string, NativePoint])[] = [];
+  for (const entry of entries) {
+    if (!Array.isArray(entry)) continue;
+    const fields: readonly unknown[] = entry;
+    if (typeof fields[0] !== 'string' || !Array.isArray(fields[1])) continue;
+    const vector: readonly unknown[] = fields[1], x = vector[0], y = vector[1];
+    if (vector.length === 2 && typeof x === 'number' && Number.isFinite(x) && typeof y === 'number' && Number.isFinite(y))
+      controls.push([fields[0], [x, y]]);
+  }
+  return controls;
+}
+
 /** Used only by the native marker-placement family. Its fallback projection
  * keeps the common composer. No command, assignment or acquisition order changes. */
 export function markerPlacementChoice(f: MarkerChoiceFacts, d: MarkerPlacementDisplay, evidence: readonly string[]) {
-  const button = command(f.command);
+  const button = command(f.command), controls = measuredControls(f.acquiredControls);
   const highlight = noun('pixel', { modifier: 'highlighted', ink: d.highlightInk, location: pixel(f.cursor) });
   const piece = locatedPiece(f.from ?? f.cursor, d.pieceInk ?? undefined);
   const why: Clause[] = [], expected: Clause[] = [];
@@ -30,8 +45,9 @@ export function markerPlacementChoice(f: MarkerChoiceFacts, d: MarkerPlacementDi
   if (f.mode === 'cycle') {
     criterion = f.knownSelector ? 'reuse_selector' : 'test_selector';
     if (!f.knownSelector) {
-      why.push(action('measure', { subject: noun('test', { modifier: 'earlier', plural: true }),
-        object: noun('movement', { article: undefined }), instrument: termList(...f.acquiredControls.map(([key]) => command(key))), tense: 'past' }),
+      if (controls.length) why.push(action('measure', { subject: noun('test', { modifier: 'earlier', plural: true }),
+        object: noun('movement', { article: undefined }), instrument: termList(...controls.map(([key]) => command(key))), tense: 'past' }));
+      why.push(
       f.unmeasured.length === 1 ? action('be', { subject: button, object: noun('command', { modifier: 'unmeasured', article: 'a' }) })
         : action('rank', { subject: button, state: 'first', destination: { preposition: 'among', term: termList(...f.unmeasured.map(command)) } }),
       action('test', { subject: button, object: noun('change', { of: noun('selection') }), tense: 'can' }));
@@ -97,16 +113,16 @@ export function markerPlacementChoice(f: MarkerChoiceFacts, d: MarkerPlacementDi
           why.push(action('have', { subject: noun('test', { modifier: 'selected' }),
             object: noun('score', { modifier: 'lowest' }) }));
           const riskier = candidates.filter(candidate => candidate.risk > selected.risk);
-          if (riskier.length) why.push(compare(noun('risk', { of: noun('contact'), with: button }), 'is less than',
+          if (riskier.length) why.push(compareTerms(noun('risk', { of: noun('contact'), with: button }), 'is less than',
             noun('risk', { of: noun('contact'), with: termList(...riskier.map(candidate => command(candidate.input))) })));
-          const vector = f.acquiredControls.find(([key]) => key === f.command)?.[1];
+          const vector = controls.find(([key]) => key === f.command)?.[1];
           const prior = vector && d.acquisitionOffsets?.find(offset => vector[0] * offset[1] !== vector[1] * offset[0]);
           if (selected.independent && vector && prior) why.push(action('compare', { subject: noun('test', { modifier: 'selected' }),
             object: noun('movement', { modifier: vector[0] ? 'horizontal' : 'vertical', article: undefined }),
             destination: { preposition: 'with', term: noun('measurement', { modifier: 'earlier',
               of: noun('movement', { modifier: prior[0] ? 'horizontal' : 'vertical', article: undefined }) }) } }));
           if (selected.backgroundMatching && candidates.some(candidate => !candidate.backgroundMatching) && d.backgroundInk !== undefined)
-            why.push(action('match', { subject: noun('pixel', { modifier: 'visible', location: pixel(selected.point) }),
+            why.push(action('match', { subject: noun('pixel', { modifier: 'visible', location: pixel(f.acquisitionProjection) }),
               object: color(d.backgroundInk) }));
         }
         if (tied.length > 1) why.push(action('rank', { subject: button, state: 'first',

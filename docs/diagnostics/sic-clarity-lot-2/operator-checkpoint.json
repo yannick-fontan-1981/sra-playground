@@ -1,7 +1,7 @@
 {
   "repo": "yannick-fontan-1981/sra-playground",
   "branch": "codex/sic-clarity-lot-2",
-  "head": "875fbe9755675ae372e2156ec613d1b999084fe2",
+  "head": "13df4fea8d86d11c1f330995c41a70b48159f66c",
   "base": "966661d1a2537918c5bb9be20f980efafdabd2ef",
   "baselineF": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
   "priority": {
@@ -3845,6 +3845,106 @@
       "levels": 8,
       "actions": 561
     },
-    "previousSource": "d693e56307b373918d39644c2491a4cbe6c23afd"
-  }
+    "previousFailure": {
+      "source": "13df4fea8d86d11c1f330995c41a70b48159f66c",
+      "run": 48492818047,
+      "artifact": {
+        "id": 16375002958,
+        "digest": "sha256:8a3b737ce372a4a3dfc7dca039a0af3131083f781ee14cb7dafca252e72e3200"
+      },
+      "reason": "typecheck_failed_before_any_game"
+    },
+    "previousNativeSource": "d693e56307b373918d39644c2491a4cbe6c23afd"
+  },
+  "series10Failed": {
+    "status": "typecheck_failed_before_any_game",
+    "games": [
+      "RE86"
+    ],
+    "expected": {
+      "levels": 8,
+      "actions": 561
+    },
+    "previousSource": "d693e56307b373918d39644c2491a4cbe6c23afd",
+    "source": "13df4fea8d86d11c1f330995c41a70b48159f66c",
+    "run": 48492818047,
+    "job": 148967654463,
+    "artifact": {
+      "id": 16375002958,
+      "digest": "sha256:8a3b737ce372a4a3dfc7dca039a0af3131083f781ee14cb7dafca252e72e3200"
+    },
+    "errors": [
+      "choice-marker-placement-rationale.ts imports nonexistent grammar export compare",
+      "acquiredControls must be narrowed from unknown",
+      "acquisition ranking candidate type lacks the observed point"
+    ]
+  },
+  "re86BaseReviewEntries": [
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/re86-actions-d693e563.json",
+      "sha": "7a7f2dda440d8def8c35f0c19f75cedd3fc94efa",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/re86-native-review-d693e563.md",
+      "sha": "367773b94e64364ac4be3bc879cc3e5d260c5cd9",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/re86-d693-A1-47.png",
+      "sha": "116af0586d94909062092e1df183e474fc5428cb",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/re86-d693-A61-489.png",
+      "sha": "d45bf4d7825df9ba0b54a6ea435ce2b073cd9d61",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/re86-d693-A490-561.png",
+      "sha": "0e652e716f92fbf2e85b8702e01ddba4aec50c8a",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/re86-d693-A5-143.png",
+      "sha": "73c055b2941c70f09e8b7cc1ded524c067da9faf",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/re86-d693-A154-282.png",
+      "sha": "c4773e9e76059c99225bce27bfda20964f650887",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/re86-d693-A561-animation-0.png",
+      "sha": "6deb573375dd1961e3e5117c26465b47e8b34954",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/re86-d693-A489-animation-0.png",
+      "sha": "b924b45b14df4f7bbdc8416db1216a5b651daa9a",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/re86-d693-A489-animation-8.png",
+      "sha": "1c92577150e5caff913d4ef8e6c354f0dd8bbe45",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/re86-d693-A489-animation-16.png",
+      "sha": "44cc476561357bb7af0f54e4414e79022564d997",
+      "mode": "100644",
+      "type": "blob"
+    }
+  ]
 }

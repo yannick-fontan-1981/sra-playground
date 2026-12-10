@@ -8,11 +8,16 @@
   ],
   "requestedFromLevel": 1,
   "parallelWorkers": 1,
-  "revision": 1,
+  "revision": 2,
   "previousRun": {
     "sourceSha": "d693e56307b373918d39644c2491a4cbe6c23afd",
     "runId": 48482544000,
     "conclusion": "native_verified_561_actions_complete_text_and_selected_image_review"
   },
-  "notes": "Own marker family only: explain acquisition and tie breaks, contact versus projected center, shape changes, out-of-view predictions and actual cyan-green revision; preserve native return witnesses and include distant targets. Full typecheck and 23 marker clarity plus six layer tests, then RE86 L1-L8 with original budgets and F prefixes."
+  "notes": "Own marker family only: explain acquisition and tie breaks, contact versus projected center, shape changes, out-of-view predictions and actual cyan-green revision; preserve native return witnesses and include distant targets. Full typecheck and 23 marker clarity plus six layer tests, then RE86 L1-L8 with original budgets and F prefixes. Correct local types and use the existing compareTerms grammar export; no shared file change.",
+  "previousAttempt": {
+    "sourceSha": "13df4fea8d86d11c1f330995c41a70b48159f66c",
+    "runId": 48492818047,
+    "status": "typecheck_failed_before_any_game"
+  }
 }
