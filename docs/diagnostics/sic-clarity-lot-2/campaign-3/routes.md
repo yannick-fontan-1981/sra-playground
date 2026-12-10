@@ -24,3 +24,7 @@ Les attentes A73, A83, A86 et A88 distinguent deux sites. Trois retours confirme
 ## Limite commune
 
 Sur 530ad61c, les dix retours gagnants situent le témoin dans l’animation et omettent la confirmation officielle du niveau présente auparavant. Conserver le texte antérieur jusqu’à vérification d’un rendu réunissant ces deux informations. La comparaison des champs textuels ne vérifie pas à elle seule le rendu du navigateur.
+
+## Relecture après correction
+
+Le [rejeu sur 5ac1cee0](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48639498092/artifacts/16451449081) présente dix différences de texte parmi 138 comparaisons. Le constat de réussite du niveau est maintenant joint aux faits mesurés pour [SELE](reviews/SELE.json) A47, A70, A82, A96 et A117, ainsi que [RECR](reviews/RECR.json) A3, A32, A63, A89 et A134. À SELE A82, la progression officielle ne transforme pas les deux tronçons visibles en quatre. Le contrôle de la file de RECR conserve les doublons et l’ordre des survivants. Les neuf autres formulations écartées sur 530ad61c restent en orange.
