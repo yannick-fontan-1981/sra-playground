@@ -294,3 +294,10 @@ Sur `d2bb9230`, run `48481898597`, les 70 actions / 210 champs sont qualifiés s
 Les coûts de portion et de trajet complet, l’espace partagé, la rotation sur place, le premier essai de reprise et le Check d’attente sont précisés. A612–613 ne présente plus les anciennes positions comme courantes et reste orange quand le fait courant manque. Les pertes « facing » et « other side » sont maintenant réexaminées pour déterminer si les faits privés permettent une correction complète ; elles ne sont pas transférées automatiquement à l’intégration commune.
 
 **Prochaine action exacte :** terminer CRAF sur `78666b51` ; borner ces deux pertes WA30 et corriger ce qui est disponible dans le producteur privé. Extraire les preuves F AS66/LS19 en lecture seule pour clore leurs matrices, sans relancer les jeux.
+
+
+## Extraction de secours des deux matrices F
+
+L’exécuteur local hors ligne ne permet plus de lire les originaux. Une projection GHA en lecture seule est préparée pour les 25 actions AS66 et 59 actions LS19 déjà bornées. Elle télécharge exclusivement les artefacts F `16333265704` et `16333041245`, vérifie leurs SHA-256 et les trois journaux originaux, conserve offsets et octets, puis rend les clauses avec le code F immuable. Aucun moteur de jeu ni agent n’est exécuté ; aucune preuve nouvelle n’est acquise.
+
+Les fichiers `matrix-source-request.json`, `project-f-matrix.mjs` et le workflow dédié rendent cette opération reproductible. La projection ne crée ni note ni admission. **Prochaine action exacte :** vérifier son reçu, puis relire/formaliser les 252 champs sur ces textes et preuves exacts. Ne pas lui attribuer le SHA de la branche comme source native : celle-ci reste F `4f9d2632` / run `48395000648`.
