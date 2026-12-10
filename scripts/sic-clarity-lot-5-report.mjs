@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { createReadStream, readFileSync, writeFileSync } from 'node:fs';
 import { createInterface } from 'node:readline';
 import { createHash } from 'node:crypto';
-import { indexAcquiredReturns, acquiredReturnFor } from './sic-clarity-lot-5-returns.mjs';
+import { indexAcquiredReturns, resolveOwnReturn, ownReturnCoverage } from './sic-clarity-lot-5-returns.mjs';
 import { resolutionSentence, resultClauses } from '../src/sic/resolution-language-en.ts';
 import { renderSentence } from '../src/sic/reasoning-english.ts';
 import { readTurnPostReturn, composeTurnPostReturn } from '../src/sic/arrange-turn-posts-rationale.ts';
@@ -23,6 +23,18 @@ import { readPopulationPlacementReturn, composePopulationPlacementReturn } from 
 
 const path = process.argv[2];
 assert.ok(path, 'Expected chronological result JSONL');
+const { ownReturnRegistry } = JSON.parse(readFileSync(new URL(
+  '../docs/diagnostics/sic-clarity-lot-5/common-integration-final.json', import.meta.url), 'utf8'));
+const rules = new Map(ownReturnRegistry.map(rule => [rule.game, rule]));
+const adapters = {
+  readTurnPostReturn, composeTurnPostReturn, readFieldIsolationReturn, composeFieldIsolationReturn,
+  readProgramOriginReturn, composeProgramOriginReturn, readCascadeReturn, composeCascadeReturn,
+  readChartRouteReturn, composeChartRouteReturn, readMatchingEdgesReturn, composeMatchingEdgesReturn,
+  readPreviewPlacementReturn, composePreviewPlacementReturn, readPeriodicProfileReturn, composePeriodicProfileReturn,
+  readStagedMarksReturn, composeStagedMarksReturn, readGlyphReturn, composeGlyphReturn,
+  readPairedChannelsReturn, composePairedChannelsReturn, readObservedActuatorReturn, composeObservedActuatorReturn,
+  readBandAlignmentReturn, composeBandAlignmentReturn, readPopulationPlacementReturn, composePopulationPlacementReturn,
+};
 const runs = readFileSync(path, 'utf8').trim().split(/\r?\n/).filter(Boolean).map(JSON.parse);
 const comparisons = runs.map(run => {
   const reference = JSON.parse(readFileSync('docs/diagnostics/sic-choice-rationale-109/candidate-f-native-receipts/' + run.code + '.json', 'utf8'));
@@ -55,7 +67,7 @@ for await (const line of createInterface({ input: createReadStream(path + '.audi
     sha256: createHash('sha256').update(line + '\n').digest('hex') });
   acquisitionOffset += bytes;
 }
-const pairs = [];
+const pairs = [], coverageRows = [];
 let offset = 0;
 for await (const line of createInterface({ input: createReadStream(path + '.audit.jsonl'), crlfDelay: Infinity })) {
   const lineBytes = Buffer.byteLength(line + '\n');
@@ -71,26 +83,21 @@ for await (const line of createInterface({ input: createReadStream(path + '.audi
   // one qualified presentation (or retains the inherited text). Keep each
   // candidate separately so this export cannot manufacture duplicated prose.
   const observedCandidates = [...new Set(resultClauses(step).map(render).filter(Boolean))];
-  const retained = acquiredReturnFor(retainedReturns, row.code ?? row.game, row.family, beforeRef, afterRef);
+  const game = row.code ?? row.game, rule = rules.get(game);
+  const request = { game, family: row.family, action: row.sequence, beforeRef, afterRef, returned };
+  const result = resolveOwnReturn(retainedReturns, rule, request, adapters[rule?.reader]);
   let candidateReturn = null, candidateSchema = null, deferredReturn = null;
-  const returnReaders = [[readTurnPostReturn, composeTurnPostReturn],
-    [readFieldIsolationReturn, composeFieldIsolationReturn], [readProgramOriginReturn, composeProgramOriginReturn],
-    [readCascadeReturn, composeCascadeReturn], [readChartRouteReturn, composeChartRouteReturn],
-    [readMatchingEdgesReturn, composeMatchingEdgesReturn], [readPreviewPlacementReturn, composePreviewPlacementReturn],
-    [readPeriodicProfileReturn, composePeriodicProfileReturn], [readStagedMarksReturn, composeStagedMarksReturn],
-    [readGlyphReturn, composeGlyphReturn], [readPairedChannelsReturn, composePairedChannelsReturn],
-    [readObservedActuatorReturn, composeObservedActuatorReturn], [readBandAlignmentReturn, composeBandAlignmentReturn],
-    [readPopulationPlacementReturn, composePopulationPlacementReturn]];
-  for (const [read, compose] of returnReaders) {
-    const data = read(returned, beforeRef, afterRef);
-    if (data) { candidateReturn = renderSentence(compose(data), palette); candidateSchema = data.schema; break; }
+  if (result.data) {
+    const { data, retained } = result;
+    const text = renderSentence(adapters[rule.composer](data), palette);
+    if (!text?.trim()) result.status = 'malformed';
+    else if (result.status === 'immediate') { candidateReturn = text; candidateSchema = data.schema; }
+    else deferredReturn = { text, schema: data.schema, facts: data, factsSha256: retained.factsSha256,
+      evidence: retained.evidence,
+      status: 'Retained after prefix closure; review candidate only, not present in the original action receipt or UI.' };
   }
-  if (!candidateReturn && retained) for (const [read, compose] of returnReaders) {
-    const data = read(retained.facts, beforeRef, afterRef);
-    if (data) { deferredReturn = { text: renderSentence(compose(data), palette), schema: data.schema,
-      facts: data, factsSha256: retained.factsSha256, evidence: retained.evidence,
-      status: 'Retained after prefix closure; review candidate only, not present in the original action receipt or UI.' }; break; }
-  }
+  coverageRows.push({ game, family: row.family, action: row.sequence, beforeRef, afterRef, status: result.status,
+    publishedAtAction: deferredReturn?.evidence.publishedAtAction });
   const entry = {
     game: row.code ?? row.game, level: row.level, action: row.sequence, command: row.command, family: row.family,
     criterion: choice?.criterion ?? null,
@@ -112,15 +119,10 @@ for await (const line of createInterface({ input: createReadStream(path + '.audi
 }
 writeFileSync(path + '.pairs.json', JSON.stringify({ schema: 'sic.lot5-pairs.v1', sourceSha: process.env.GITHUB_SHA,
   policy: 'Independent per-field review required. No automatic admission or rating.', pairs }, null, 2) + '\n');
-const returnCoverage = {};
-for (const row of pairs) {
-  const key = row.game + ':' + row.family;
-  const count = returnCoverage[key] ??= { actions: 0, immediate: 0, deferred: 0 };
-  count.actions++; count.immediate += Number(!!row.proposedObserved); count.deferred += Number(!!row.deferredObserved);
-}
-writeFileSync(path + '.return-coverage.json', JSON.stringify({ sourceSha: process.env.GITHUB_SHA, families: returnCoverage }, null, 2) + '\n');
+const coverage = ownReturnCoverage(runs, coverageRows, ownReturnRegistry);
+writeFileSync(path + '.return-coverage.json', JSON.stringify({ sourceSha: process.env.GITHUB_SHA, ...coverage }, null, 2) + '\n');
 assert.ok(comparisons.every(row => row.verified), 'Native trajectory or source verification failed; preserve artifacts before further editing');
-for (const game of ['MOTO', 'VALV', 'GLOB', 'CASC', 'GMAP', 'GRAV', 'KATA', 'ONDE', 'TEQU', 'TR87', 'TRCP', 'TRIA', 'VC33', 'VOIS']) {
-  if (runs.some(run => run.code === game)) assert.ok(pairs.some(row => row.game === game && (row.proposedObserved || row.deferredObserved)),
-    game + ': no typed family return reached the native audit; do not qualify the new Observed');
+for (const [game, totals] of Object.entries(coverage.games)) {
+  assert.ok(totals.verified, game + ': expected ' + totals.expectedOwnRecords + ' own returns, got '
+    + (totals.immediate + totals.deferred) + ' from ' + totals.actions + ' own actions. See .return-coverage.json');
 }

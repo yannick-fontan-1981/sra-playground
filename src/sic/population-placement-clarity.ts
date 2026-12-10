@@ -5,6 +5,8 @@ import { action, check, color, count, input, noun, reference, relate, sentences,
 
 type Cell = readonly [number, number];
 type Body = { readonly cell: Cell; readonly appearance: number };
+type PlannedColor = Body & { readonly neighbors: readonly Cell[]; readonly projectedMask?: number };
+type WitnessedColor = PlannedColor & { readonly mask: number; readonly evidenceRef: string };
 export type PopulationClarityScene = { readonly q: number; readonly offset: Cell; readonly floor: readonly Cell[];
   readonly target: readonly (readonly [number, number, number])[]; readonly bodies: readonly Body[]; readonly population: number;
   readonly reference_box: NativeBox; readonly reference_digest: string; readonly background: number; readonly empty: number; readonly border: number;
@@ -19,7 +21,8 @@ export interface PopulationPlacementIntent {
   readonly controls: number; readonly available: number; readonly changedNeighbors: readonly Cell[];
   readonly neighborEffectRef: string | null; readonly unknownMasks: readonly number[]; readonly stepsToSlot: number | null;
   readonly nextCommand: number | null;
-  readonly unconfirmedColors?: readonly { readonly cell: Cell; readonly appearance: number; readonly neighbors: readonly Cell[] }[];
+  readonly unconfirmedColors?: readonly PlannedColor[];
+  readonly witnessedColors?: readonly WitnessedColor[];
 }
 export interface PopulationPlacementReturn extends Readonly<Record<string, unknown>> {
   readonly schema: 'sic.population-placement.return.v1'; readonly beforeRef: string; readonly afterRef: string;
@@ -54,11 +57,20 @@ export function populationUnconfirmedColors(targets: PopulationClarityScene['tar
 /** The current command and its future purpose are distinct, especially for Click. */
 export function populationClarityChoice(intent: PopulationPlacementIntent, evidence: readonly string[]) {
   const why: Clause[] = [], expected: Clause[] = [];
+  const plannedColors: (PlannedColor | WitnessedColor)[] = [...(intent.unconfirmedColors ?? []), ...(intent.witnessedColors ?? [])];
+  const changesNeighborhood = (cell: Cell) => intent.phase !== 'select' && !!intent.expected
+    && (distance(intent.cell, cell) <= 1 || distance(intent.expected, cell) <= 1);
+  const explainsPlan = (target: PlannedColor) => intent.phase !== 'move' || changesNeighborhood(target.cell);
+  const arrivalColor = plannedColors.find(target => intent.expected && equal(intent.expected, target.cell));
+  const matchesPlan = (target: PlannedColor) => target.projectedMask !== undefined && target.projectedMask ===
+    referencePopulationNeighborhood(target.cell, new Set(target.neighbors.map(referencePopulationCellKey))).local_direction_mask;
   if (intent.phase === 'select') {
     if (intent.inquiry) why.push(action('require', { subject: noun('test', { of: noun('color', { of: piece(intent.inquiry.stationary) }) }),
       object: noun('movement', { of: piece(intent.cell) }) }));
-    else if (intent.ordered && intent.slot) why.push(action('require', { subject: noun('order', { modifier: 'selected' }),
-      object: noun('movement', { of: piece(intent.cell) }), destination: { preposition: 'toward', term: slot(intent.slot, intent.support) } }));
+    else if (intent.ordered && intent.slot) {
+      if (!plannedColors.length) why.push(action('require', { subject: noun('order', { modifier: 'selected' }),
+        object: noun('movement', { of: piece(intent.cell) }), destination: { preposition: 'toward', term: slot(intent.slot, intent.support) } }));
+    }
     else {
       why.push(action('occupy', { subject: piece(intent.cell), object: noun('slot', { modifier: 'reference' }), negative: true }));
       if (intent.selectedDistance !== null) why.push(action('have', { subject: piece(intent.cell), object: noun('distance', { modifier: 'shortest' }),
@@ -84,11 +96,13 @@ export function populationClarityChoice(intent: PopulationPlacementIntent, evide
     if (intent.slot) why.push(intent.support
       ? action('prepare', { subject: noun('placement', { location: at(intent.slot) }), object: noun('color', { modifier: 'matching', plural: true }),
         instrument: noun('arrangement', { of: noun('neighbor', { plural: true }) }), tense: 'may' })
-      : action('require', { subject: noun('reference'), object: piece(intent.slot) }));
+      : action('require', { subject: noun('reference'),
+        object: piece(intent.slot, arrivalColor && equal(intent.slot, arrivalColor.cell) ? arrivalColor.appearance : undefined) }));
     if (intent.inquiry) why.push(action('remain', { subject: noun('color', { of: piece(intent.inquiry.stationary) }), state: 'unconfirmed',
       destination: { preposition: 'after', term: noun('arrangement', { modifier: 'new' }) } }));
     expected.push(check(action('reach', { subject: piece(intent.cell), object: at(intent.expected) })),
-      action('compare', { object: noun('color', { of: piece(intent.expected) }) }),
+      action('compare', { object: noun('color', { of: piece(intent.expected) }),
+        ...(arrivalColor && matchesPlan(arrivalColor) ? { destination: { preposition: 'with' as const, term: color(arrivalColor.appearance) } } : {}) }),
       intent.inquiry ? action('compare', { object: noun('color', { of: piece(intent.inquiry.stationary) }) })
         : action('compare', { object: noun('color', { of: noun('neighbor', { modifier: 'stationary', plural: true }) }) }));
   }
@@ -102,19 +116,45 @@ export function populationClarityChoice(intent: PopulationPlacementIntent, evide
     object: noun('slot', { modifier: 'other', plural: true, of: noun('reference') }) }));
   if (intent.stepsToSlot !== null && intent.stepsToSlot > 0) why.push(action('require', { subject: noun('route'), object: count('move', intent.stepsToSlot, undefined, 'remaining'),
     purpose: action('reach', { object: intent.slot ? slot(intent.slot, intent.support) : noun('slot') }) }));
-  if (intent.changedNeighbors.length && intent.neighborEffectRef) {
-    why.push(action('change', { subject: noun('return', { modifier: 'earlier', evidenceActionRef: intent.neighborEffectRef }),
+  // A prefix can contain many steps after one observed color change. Avoid
+  // repeating its whole list while a different piece is still approaching.
+  if (intent.changedNeighbors.length && intent.neighborEffectRef && (!plannedColors.length
+    || intent.phase === 'select' || intent.changedNeighbors.some(changesNeighborhood))) {
+    // Keep the earlier changed cells and their source in facts. Do not read
+    // out a second list when the sourced plan below names the actual sites.
+    const namedPlan = evidence.includes(intent.neighborEffectRef) && plannedColors.some(target =>
+      explainsPlan(target) && target.neighbors.length > 0 && ('evidenceRef' in target
+        ? evidence.includes(target.evidenceRef)
+        : intent.unknownMasks.includes(referencePopulationNeighborhood(target.cell, new Set(target.neighbors.map(referencePopulationCellKey))).local_direction_mask)));
+    if (!namedPlan) why.push(action('change', { subject: noun('return', { modifier: 'earlier', evidenceActionRef: intent.neighborEffectRef }),
       object: noun('color', { of: group(intent.changedNeighbors) }), tense: 'past' }));
-    expected.push(action('compare', { object: noun('color', { modifier: 'returned', plural: true }), destination: { preposition: 'with', term: noun('reference') } }));
+    if (!plannedColors.length || intent.phase !== 'select') expected.push(action('compare', { object: noun('color', { modifier: 'returned', plural: true }), destination: { preposition: 'with', term: noun('reference') } }));
   }
-  if (intent.unconfirmedColors?.length) for (const unknown of intent.unconfirmedColors) {
-    why.push(action('require', { subject: noun('reference'), object: piece(unknown.cell, unknown.appearance) }),
-      action('remain', { subject: noun('response', { of: noun('color', { of: piece(unknown.cell) }) }), state: 'unconfirmed',
-        destination: { preposition: 'with', term: unknown.neighbors.length ? noun('neighbor', { modifier: 'planned', plural: true, location: termList(...unknown.neighbors.map(at)) }) : count('neighbor', 0) } }));
-    if (intent.phase !== 'select' && (intent.expected && equal(intent.expected, unknown.cell)
-      || !equal(intent.cell, unknown.cell) && intent.changedNeighbors.some(cell => equal(cell, unknown.cell)))) expected.push(action('compare', { object: noun('color', { of: piece(unknown.cell) }), destination: { preposition: 'with', term: color(unknown.appearance) } }));
+  // State the open question when selecting a leg and when the current step
+  // can affect it. Old changedNeighbors describe a prior return, not this move.
+  for (const target of plannedColors) {
+    if (!explainsPlan(target)) continue;
+    if (arrivalColor !== target || !intent.slot || !equal(intent.slot, target.cell) || intent.support)
+      why.push(action('require', { subject: noun('reference'), object: piece(target.cell, target.appearance) }));
+    const neighbors = target.neighbors.length ? noun('neighbor', { modifier: 'planned', plural: true, location: termList(...target.neighbors.map(at)) }) : count('neighbor', 0);
+    if ('evidenceRef' in target) {
+      why.push(action('require', { subject: noun('plan'), object: target.neighbors.length
+        ? noun('neighbor', { plural: true, location: termList(...target.neighbors.map(at)) }) : neighbors }));
+      why.push(action('show', { subject: noun('return', { modifier: 'earlier', evidenceActionRef: target.evidenceRef }),
+        object: color(target.appearance), tense: 'past',
+        destination: { preposition: 'for', term: noun('arrangement', { article: 'this' }) } }));
+    } else {
+      why.push(action('remain', { subject: noun('response', { modifier: 'predicted' }), state: 'unconfirmed',
+        destination: { preposition: 'with', term: neighbors } }));
+    }
+    if (changesNeighborhood(target.cell) && arrivalColor !== target && !equal(intent.cell, target.cell)
+      && !intent.emptySlots.some(cell => equal(cell, target.cell))) {
+      expected.push(action('compare', { object: noun('color', { of: piece(target.cell) }),
+        ...(matchesPlan(target) ? { destination: { preposition: 'with' as const, term: color(target.appearance) } } : {}) }));
+    }
   }
-  else if (intent.unknownMasks.length) why.push(action('remain', { subject: count('arrangement', intent.unknownMasks.length, undefined, 'neighboring'), state: 'unconfirmed' }));
+  if (!intent.unconfirmedColors?.length && intent.unknownMasks.length)
+    why.push(action('remain', { subject: count('arrangement', intent.unknownMasks.length, undefined, 'neighboring'), state: 'unconfirmed' }));
   return choiceRationale('population-placement.selected-piece-motion-and-neighbor-color.v1', sentences(...why), { ...intent }, evidence, { expected: sentences(...expected) });
 }
 
@@ -197,12 +237,22 @@ export function readPopulationPlacementReturn(value: unknown, beforeRef: string,
     || i.inquiry !== null && (!object(i.inquiry) || !cell(i.inquiry.stationary) || !integer(i.inquiry.mask))) return;
   if (i.unconfirmedColors !== undefined && (!Array.isArray(i.unconfirmedColors) || i.unconfirmedColors.some((unknown: any) => !object(unknown)
     || !cell(unknown.cell) || !integer(unknown.appearance) || !cells(unknown.neighbors)
+    || unknown.projectedMask !== undefined && (!integer(unknown.projectedMask) || unknown.projectedMask > 15)
     || unknown.neighbors.some((neighbor: Cell) => distance(unknown.cell, neighbor) !== 1)))) return;
+  if (i.witnessedColors !== undefined && (!Array.isArray(i.witnessedColors) || i.witnessedColors.some((known: any) => !object(known)
+    || !cell(known.cell) || !integer(known.appearance) || !cells(known.neighbors) || !integer(known.mask)
+    || known.projectedMask !== undefined && (!integer(known.projectedMask) || known.projectedMask > 15)
+    || typeof known.evidenceRef !== 'string' || !known.evidenceRef || known.evidenceRef === afterRef
+    || known.neighbors.some((neighbor: Cell) => distance(known.cell, neighbor) !== 1)
+    || referencePopulationNeighborhood(known.cell, new Set(known.neighbors.map(referencePopulationCellKey))).local_direction_mask !== known.mask
+    || i.unknownMasks.includes(known.mask)))) return;
   if (!object(value.grid) || !integer(value.grid.pitch) || value.grid.pitch < 2 || !cell(value.grid.offset)
     || !bodies(value.before) || !value.before.some(body => equal(body.cell, i.cell))
     || value.after !== null && (!bodies(value.after) || value.after.length !== value.before.length)
     || !Array.isArray(value.targets) || !value.targets.length || value.targets.some((target: any) => !Array.isArray(target) || target.length !== 3 || !target.every(integer))
     || new Set(value.targets.map((target: number[]) => key([target[0]!, target[1]!]))).size !== value.targets.length) return;
+  if (i.witnessedColors?.some((known: WitnessedColor) => !value.targets.some(([row, col, ink]: [number, number, number]) =>
+    known.cell[0] === row && known.cell[1] === col && known.appearance === ink))) return;
   if (value.selection !== null && (!object(value.selection) || i.phase !== 'select' || !cell(value.selection.cell)
     || !equal(value.selection.cell, i.cell) || !value.after || !value.before.every(body => value.after.some((peer: Body) => equal(body.cell, peer.cell)))
     || !Array.isArray(value.selection.samples) || !value.selection.samples.length || value.selection.samples.length * 2 >= (value.grid.pitch - 1) ** 2

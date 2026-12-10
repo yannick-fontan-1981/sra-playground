@@ -10,7 +10,8 @@ import re
 import sys
 
 RELAY_ONLY = "--relay-only" in sys.argv
-FOLLOWUP = "--final-followup" in sys.argv or RELAY_ONLY
+CONCISE = "--concise" in sys.argv
+FOLLOWUP = "--final-followup" in sys.argv or RELAY_ONLY or CONCISE
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
@@ -27,7 +28,8 @@ SPECS = {
     "7f82": (INPUT / "7f82", "series-2b"),
     "db100": (INPUT / "db100", "series-7b-final"),
     "b60": (INPUT / "b60", "priority"),
-    "current": (Path("lot5-artifacts"), "series-final-followup" if FOLLOWUP else "series-7b-final"),
+    "8c8a": (INPUT / "8c8a", "series-final-followup"),
+    "current": (Path("lot5-artifacts"), "series-concise" if CONCISE else "series-final-followup" if FOLLOWUP else "series-7b-final"),
 }
 indices = {}
 verified = {}
@@ -80,15 +82,18 @@ def compare(old, new, game):
     assert not changed["publicFramesPalette"] and not changed["command"], result
     return result
 
-comparisons = [] if RELAY_ONLY else ([compare("db100", "current", "VC33"), compare("b60", "current", "VALV")] if FOLLOWUP else [
-    compare("efef", "2d56", "KATA"),
-    compare("7f82", "2d56", "CASC"),
-    compare("2d56", "current", "GMAP"),
-    compare("599f", "72ce", "ONDE"),
-    compare("9b66", "72ce", "TRIA"),
-    compare("9b66", "current", "VC33"),
-    compare("9b66", "current", "VOIS"),
-])
+if CONCISE:
+    comparisons = [compare("8c8a", "current", "VALV"), compare("db100", "current", "VOIS")]
+else:
+    comparisons = [] if RELAY_ONLY else ([compare("db100", "current", "VC33"), compare("b60", "current", "VALV")] if FOLLOWUP else [
+        compare("efef", "2d56", "KATA"),
+        compare("7f82", "2d56", "CASC"),
+        compare("2d56", "current", "GMAP"),
+        compare("599f", "72ce", "ONDE"),
+        compare("9b66", "72ce", "TRIA"),
+        compare("9b66", "current", "VC33"),
+        compare("9b66", "current", "VOIS"),
+    ])
 (OUTPUT / "proof-comparison.json").write_text(json.dumps(comparisons, indent=2) + "\n")
 
 def locate(crop, board):
@@ -127,7 +132,11 @@ def verify_crops(key, game):
     print("LOT5_PROOF_CROPS " + json.dumps({"game": game, "sourceSha": obj["sourceSha"], "actions": len(details), "unlocated": missing}))
     return result
 
-for key, game in ([] if RELAY_ONLY else ([("current", "VC33"), ("current", "VALV")] if FOLLOWUP else [("current", "VC33"), ("current", "VOIS"), ("72ce", "TRIA"), ("2d56", "KATA")])):
+crop_jobs = (["VALV", "VOIS"] if CONCISE else ["VC33", "VALV"] if FOLLOWUP else ["VC33", "VOIS"])
+crop_sources = [("current", game) for game in crop_jobs]
+if not FOLLOWUP:
+    crop_sources += [("72ce", "TRIA"), ("2d56", "KATA")]
+for key, game in ([] if RELAY_ONLY else crop_sources):
     verify_crops(key, game)
 
 try:
@@ -223,6 +232,14 @@ followup_sheets = [
     ("current", "VALV", [13,14,18,21,25,26], "valv-followup-part2.png"),
     ("current", "VALV", [33,41,42,56,57], "valv-followup-part3.png"),
 ]
+if CONCISE:
+    followup_sheets = [
+        ("current", "VALV", [21,24,25,26,34,35], "valv-concise-threshold.png"),
+        ("current", "VALV", [41,42,43,44,45,46], "valv-concise-gates.png"),
+        ("current", "VALV", [47,49,50,51,56,57], "valv-concise-retry.png"),
+        ("current", "VOIS", [126,152,170,179,180,181], "vois-concise-witness.png"),
+        ("current", "VOIS", [182,183,184,185,195,196], "vois-concise-reuse.png"),
+    ]
 if RELAY_ONLY:
     followup_sheets = [("current", "VALV", [44,46,48], "valv-final-incoming-relay.png")]
 for key, game, ids, name in (followup_sheets if FOLLOWUP else [

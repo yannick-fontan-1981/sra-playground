@@ -70,11 +70,13 @@ test('the release test carries the exact room and row threshold, without asserti
   assert.ok(captureChoiceRationale(release, capturedAt));
   assert.ok(isReasoningClause(release.expected));
   assert.match(renderSentence(release.clause), /3 open receivers have room/);
-  assert.match(renderSentence(release.clause), /9 empty pixels are at most 9 pixels/);
+  assert.match(renderSentence(release.clause), /at most 9 empty pixels to test the release/);
+  assert.match(renderSentence(release.clause), /has 9 empty pixels, so SIC uses Click.*to test the release/);
   assert.match(renderSentence(release.clause), /width of a row/);
   assert.match(renderSentence(release.expected!), /reduces the visible material of the compartment/);
   assert.match(renderSentence(release.expected!), /prepared receiver receives material/);
-  assert.match(renderSentence(charging.clause), /18 empty pixels exceed 9 pixels/);
+  assert.match(renderSentence(charging.clause), /18 empty pixels, but SIC needs at most 9 empty pixels to test the release/);
+  assert.match(renderSentence(charging.clause), /to increase the fill of the compartment/);
   assert.equal((release.facts.storage as any).empty, 9);
   assert.equal((charging.facts.storage as any).empty, 18);
 });
@@ -297,12 +299,12 @@ test('fewer empty pixels mean increased storage fill, with the exact threshold c
   const text = renderSentence(composeFieldIsolationReturn(actual));
   assert.match(text, /from 18 empty pixels to 9 empty pixels/);
   assert.match(text, /fill of the compartment.*increased/);
-  assert.match(text, /test of the release requires at most 9 empty pixels/);
+  assert.match(text, /compartment meets the limit of 9 empty pixels/);
   assert.match(text, /SIC can use Click.*to test the release/);
   assert.doesNotMatch(text, /Material moved.*into the receiver|6 pixels.*9 pixels/);
   setStorage(second, 10);
   const below = measureSupplyReturn(choice, layout, board, second, beforeRef, afterRef, 'storage_charge_observed_without_outlet_transfer')!;
-  assert.match(renderSentence(composeFieldIsolationReturn(below)), /10 empty pixels exceed 9 pixels/);
+  assert.match(renderSentence(composeFieldIsolationReturn(below)), /10 empty pixels exceed the limit of 9 empty pixels/);
   assert.doesNotMatch(renderSentence(composeFieldIsolationReturn(below)), /to test the release/);
   const clipped = structuredClone(actual); (clipped as any).releaseLimit = -1;
   assert.equal(readFieldIsolationReturn(clipped, beforeRef, afterRef), undefined);
@@ -330,7 +332,8 @@ test('a release retry cites the immediately preceding unresolved return and surv
   const retry = fieldSupplyChoice(facts, [afterRef])!;
   assert.ok(captureChoiceRationale(retry, { ...capturedAt, observationRef: afterRef, sequence: 1 }));
   assert.match(renderSentence(retry.clause), /earlier return did not confirm the release/);
-  assert.match(renderSentence(retry.clause), /9 empty pixels are at most 9 pixels/);
+  assert.match(renderSentence(retry.clause), /at most 9 empty pixels to test the release/);
+  assert.match(renderSentence(retry.clause), /kept 9 empty pixels, so SIC uses Click/);
   assert.doesNotMatch(renderSentence(fieldSupplyChoice({ ...facts, previousReturn: { ...previousReturn, afterRef: 'foreign' } }, [afterRef])!.clause),
     /earlier return did not confirm/);
   assert.doesNotMatch(renderSentence(fieldSupplyChoice(supplyChoiceFacts(second, layout, choice), [afterRef])!.clause),
@@ -381,6 +384,11 @@ test('inlet appearance and paired branch states are read again from the return, 
   assert.match(renderSentence(composeFieldIsolationReturn(primed)), /appearance of the incoming relay at pixel \(6, 13\) changed/);
   assert.match(renderSentence(composeFieldIsolationReturn(primed)), /compartment.*kept 18 empty pixels/);
   assert.doesNotMatch(renderSentence(composeFieldIsolationReturn(primed)), /Material moved/);
+  const follow = fieldSupplyChoice(supplyChoiceFacts(charged, buffered, { kind: 'charge_storage', target },
+    { previousReturn: primed }), [afterRef])!;
+  assert.match(renderSentence(follow.clause), /earlier return changed the appearance of the relay/i);
+  assert.match(renderSentence(follow.clause), /kept 18 empty pixels/);
+  assert.doesNotMatch(renderSentence(follow.clause), /transfer.*receiver/);
   const missingChange = structuredClone(opened); setStock(missingChange, 4);
   const unresolved = measureSupplyReturn({ kind: 'charge_storage', target }, buffered, opened, missingChange, beforeRef, afterRef, 'upstream_relay_primed_before_storage')!;
   assert.doesNotMatch(renderSentence(composeFieldIsolationReturn(unresolved)), /appearance of the incoming relay[^.]* changed/);
@@ -462,4 +470,79 @@ test('relay calibration retains its actual earlier return across the level bound
   assert.doesNotMatch(renderSentence(foreign.clause), /earlier return supported/);
   const missing = fieldSupplyChoice(supplyChoiceFacts(board, layout, { kind: 'open_relay', target: relay.gate }), [boundary])!;
   assert.doesNotMatch(renderSentence(missing.clause), /earlier return supported/);
+});
+
+
+test('uniform capacity is distinct from open gates, and a changed receiver breaks the group', () => {
+  const { board, layout, receiver2 } = supplyFixture();
+  const choice: SupplyChoice = { kind: 'charge_storage', target };
+  const why = (rows: number[][]) => renderSentence(fieldSupplyChoice(supplyChoiceFacts(rows, layout, choice), [beforeRef])!.clause);
+  assert.match(why(board), /Both receivers are open at pixel \(16, 5\) and pixel \(20, 5\)/);
+  assert.match(why(board), /Each receiver has 9 empty pixels/);
+  const closed = structuredClone(board);
+  paintGate(closed, receiver2.gate.point, false);
+  assert.doesNotMatch(why(closed), /Both receivers are open|Each receiver/);
+  const unequal = structuredClone(board); unequal[5]![18] = 2;
+  assert.match(why(unequal), /receiver at pixel \(20, 5\) has 8 empty pixels/);
+  assert.doesNotMatch(why(unequal), /Each receiver/);
+
+  const opened = measureSupplyReturn({ kind: 'open_receiver', target: receiver2.gate }, layout,
+    closed, board, beforeRef, afterRef, 'gate_changed_preserving_visible_stock_and_contents')!;
+  const kept = renderSentence(composeFieldIsolationReturn(opened));
+  assert.match(kept, /control at pixel \(20, 14\) opened/i);
+  assert.match(kept, /receivers at pixel \(16, 5\) and pixel \(20, 5\) stayed unchanged/);
+  assert.match(kept, /Each receiver kept 9 empty pixels/);
+  assert.doesNotMatch(kept, /receivers are open/);
+  const moved = structuredClone(unequal); moved[5]![18] = 0; moved[5]![19] = 2;
+  const shuffled = measureSupplyReturn(choice, layout, unequal, moved, beforeRef, afterRef, 'supply_return_contradicted')!;
+  assert.doesNotMatch(renderSentence(composeFieldIsolationReturn(shuffled)), /Each receiver|did not receive material/);
+  const changeOnly = structuredClone(board);
+  changeOnly[3]![14] = 2; changeOnly[3]![18] = 2;
+  const movedButSameCount = structuredClone(changeOnly);
+  movedButSameCount[3]![14] = 0; movedButSameCount[4]![14] = 2;
+  const rearranged = measureSupplyReturn(choice, layout, changeOnly, movedButSameCount, beforeRef, afterRef,
+    'supply_return_contradicted')!;
+  assert.doesNotMatch(renderSentence(composeFieldIsolationReturn(rearranged)), /Each receiver|did not receive material/);
+  const damaged = { ...opened, receiverGates: opened.receiverGates!.slice(1) };
+  assert.doesNotMatch(renderSentence(composeFieldIsolationReturn(damaged)), /Each receiver/);
+});
+
+test('the preceding charge explains why the limit now permits a trial only on the matching return', () => {
+  const { board, layout } = supplyFixture(), second = structuredClone(board);
+  setStock(second, 4); setStorage(second, 9);
+  const previous = measureSupplyReturn({ kind: 'charge_storage', target }, layout, board, second,
+    beforeRef, afterRef, 'storage_charge_observed_without_outlet_transfer')!;
+  const choice: SupplyChoice = { kind: 'test_release', target };
+  const facts = supplyChoiceFacts(second, layout, choice, { previousReturn: previous });
+  const why = (retained: typeof previous) =>
+    renderSentence(fieldSupplyChoice({ ...facts, previousReturn: retained }, [afterRef])!.clause);
+  assert.match(why(previous), /earlier return left 9 empty pixels in the compartment.*so SIC uses Click.*test the release/i);
+  for (const other of [{ ...previous, afterRef: 'foreign' }, { ...previous, outcome: 'supply_return_contradicted' },
+    { ...previous, releaseLimit: 10 }, { ...previous, controlsReady: false },
+    { ...previous, completion: { level: 1, animationFrame: 1 } },
+    { ...previous, contents: previous.contents.map(part => part.role === 'compartment' ? { ...part, to: 10 } : part) }]) {
+    assert.doesNotMatch(why(other), /earlier return/i);
+  }
+  const unresolved = measureSupplyReturn({ kind: 'charge_storage', target }, layout, board, second,
+    beforeRef, afterRef, 'stock_decreased_without_resolved_storage_rise')!;
+  assert.doesNotMatch(why(unresolved), /did not confirm the destination/);
+});
+
+test('a simultaneous gain requires each receiver and the old-board pair, and stops at completion', () => {
+  const { board, layout } = supplyFixture(), second = structuredClone(board);
+  setStorage(board, 0); setStorage(second, 9);
+  second[5]![14] = 2; second[5]![18] = 2;
+  const trial: SupplyChoice = { kind: 'test_release', target };
+  const measured = () => measureSupplyReturn(trial, layout, board, second, beforeRef, afterRef,
+    'stored_supply_released_to_receivers', { level: 1, beforeAnimationFrame: 2, animationFrame: 3 })!;
+  const both = renderSentence(composeFieldIsolationReturn(measured()));
+  assert.match(both, /Compare frame 2 with frame 3/);
+  assert.match(both, /Each receiver changed from 9 empty pixels to 8 empty pixels/);
+  assert.match(both, /into the receivers at pixel \(16, 5\) and pixel \(20, 5\)/);
+  assert.doesNotMatch(both, /SIC can|SIC must/);
+  assert.doesNotMatch(renderSentence(composeFieldIsolationReturn({ ...measured(), completion: undefined })), /Each receiver changed/);
+  second[5]![18] = 0;
+  const one = renderSentence(composeFieldIsolationReturn(measured()));
+  assert.match(one, /into the receiver at pixel \(16, 5\)/);
+  assert.doesNotMatch(one, /Each receiver|into the receivers|into the receiver at pixel \(20, 5\)/);
 });

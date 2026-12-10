@@ -36,6 +36,9 @@ const full = (rows: NativeRows, box: NativeBox, empty: number) => {
   return values.length > 0 && values[0] !== empty && values.every(value => value === values[0]);
 };
 const list = (items: readonly Term[]) => items.length === 1 ? items[0]! : termList(...items);
+const distinctSites = (parts: readonly { box: NativeBox }[]) =>
+  new Set(parts.map(part => middle(part.box).join(','))).size === parts.length;
+const sitesOf = (parts: readonly { box: NativeBox }[]) => list(parts.map(part => at(middle(part.box))));
 const clickFor = (target: Target, purpose: Clause) => action('use', { subject: such('SIC'), object: input(6, target.point), purpose });
 const anyOf = (clauses: readonly Clause[]): Clause => clauses.reduce((left, right) => relate('or', left, right));
 const material = () => noun('material', { article: undefined });
@@ -203,24 +206,56 @@ export function fieldSupplyChoice(facts: SupplyFacts, evidence: readonly string[
   } else {
     const empty = count('pixel', storage!.empty, undefined, 'empty');
     const retained = facts.previousReturn;
-    const prior = retained && retained.afterRef === evidence[0] && retained.kind === 'test_release'
+    const linked = retained && !retained.completion && retained.controlsReady && retained.afterRef === evidence[0]
+      && retained.releaseLimit === storage!.limit && retained.control.every((n, i) => n === target.point[i])
       && retained.contents.some(part => part.role === 'source' && part.unit === 'material' && source
-        && sameBox(part.box, source.box) && part.to < part.from && part.to === source.material)
-      && retained.contents.some(part => part.role === 'compartment' && part.unit === 'empty'
-        && sameBox(part.box, storage!.box) && part.to === part.from && part.to === storage!.empty)
-      && retained.contents.filter(part => part.role === 'receiver').length > 0
-      && retained.contents.filter(part => part.role === 'receiver').every(part => !part.changed)
-      ? retained : undefined;
-    why = sentences(...(kind === 'test_release' && prior ? [
-      action('confirm', { subject: noun('return', { modifier: 'earlier', evidenceActionRef: prior.afterRef }),
-        object: noun('release', { of: supply }), tense: 'past', negative: true }),
-      action('keep', { subject: storeTerm, object: empty, tense: 'past' }),
-    ] : []), readyClause, ...preparedFacts, action('have', { subject: storeTerm, object: empty }),
-      compareTerms(empty, kind === 'test_release' ? 'is at most' : 'exceeds', count('pixel', storage!.limit)),
-      action('be', { subject: noun('limit', { of: noun('test', { of: noun('release') }) }),
-        object: noun('width', { of: noun('row', { article: 'a', of: storeTerm }) }) }),
-      ...(kind === 'charge_storage' ? [action('hold', { subject: sourceTerm, object: count('pixel', source!.material, undefined, 'material') })] : []),
-      clickFor(target, action(kind === 'test_release' ? 'test' : 'increase', { object: kind === 'test_release' ? noun('release', { of: supply }) : noun('fill', { of: storeTerm }) })));
+        && sameBox(part.box, source.box) && part.changed && part.to < part.from && part.to === source.material)
+      && facts.receivers.length > 0 && facts.receivers.every(item => retained.contents.some(part =>
+        part.role === 'receiver' && sameBox(part.box, item.box) && part.unit === 'empty'
+        && !part.changed && part.from === part.to && part.to === item.empty)) ? retained : undefined;
+    const chamber = linked?.contents.find(part => part.role === 'compartment' && part.unit === 'empty'
+      && sameBox(part.box, storage!.box) && part.to === storage!.empty);
+    const sameFill = chamber && !chamber.changed && chamber.to === chamber.from;
+    const prior = linked?.kind === 'test_release' && sameFill
+      && linked.outcome === 'stock_decreased_without_resolved_storage_rise' ? linked : undefined;
+    const charged = linked?.kind === 'charge_storage' && chamber?.changed && chamber.to < chamber.from
+      && linked.outcome === 'storage_charge_observed_without_outlet_transfer' ? linked : undefined;
+    const stalled = linked?.kind === 'charge_storage' && sameFill
+      && linked.outcome === 'stock_decreased_without_resolved_storage_rise' ? linked : undefined;
+    const inlet = linked?.kind === 'charge_storage' && sameFill && linked.inlet?.changed && facts.relay?.inletBox
+      && sameBox(linked.inlet.box, facts.relay.inletBox)
+      && linked.outcome === 'upstream_relay_primed_before_storage' ? linked : undefined;
+    const earlier = (witness: FieldIsolationReturn) => noun('return', { modifier: 'earlier', evidenceActionRef: witness.afterRef });
+    // Receiver readiness is a premise, not a separate subgoal per site.
+    // A single capacity is justified only for the complete prepared set.
+    const uniform = ready > 1 && ready === prepared.length && ready === facts.receivers.length
+      && distinctSites(prepared) && prepared.every(item => item.empty === prepared[0]!.empty);
+    const readiness = uniform ? [
+      action('be', { subject: count('receiver', ready, ready), state: 'open', location: sitesOf(prepared) }),
+      action('have', { subject: noun('receiver', { article: 'each' }), object: count('pixel', prepared[0]!.empty, undefined, 'empty') }),
+    ] : [readyClause, ...preparedFacts];
+    const testing = kind === 'test_release';
+    const room = charged ? action('leave', { subject: earlier(charged), object: empty,
+      destination: { preposition: 'in', term: storeTerm }, tense: 'past' })
+      : ((prior && testing) || stalled || inlet) ? action('keep', { subject: storeTerm, object: empty, tense: 'past' })
+      : action('have', { subject: storeTerm, object: empty });
+    const threshold = action('need', { subject: such('SIC'),
+      object: { ...count('pixel', storage!.limit, undefined, 'empty'), quantity: 'at most' },
+      purpose: action('test', { object: noun('release') }) });
+    const rowLimit = action('be', { subject: noun('limit'), object: noun('width', { of: noun('row', { article: 'a' }) }) });
+    const use = clickFor(target, testing ? action('test', { object: noun('release', { of: supply }) })
+      : action('increase', { object: noun('fill', { of: noun('compartment') }) }));
+    const previous = testing && prior ? action('confirm', { subject: earlier(prior),
+      object: noun('release', { of: supply }), tense: 'past', negative: true })
+      : stalled ? action('confirm', { subject: earlier(stalled), object: noun('destination', { of: supply }),
+        tense: 'past', negative: true })
+      : inlet ? action('change', { subject: earlier(inlet),
+        object: noun('appearance', { of: named('relay', inlet.inlet!.box) }), tense: 'past' }) : undefined;
+    why = sentences(...(previous ? [previous] : []),
+      ...(testing ? [threshold, rowLimit, ...readiness, relate('so', room, use, 'comma')]
+        : [relate('but', room, threshold, 'comma'), ...readiness,
+          relate('so', action('hold', { subject: sourceTerm, object: count('pixel', source!.material, undefined, 'material') }),
+            use, 'comma')]));
     expected = kind === 'test_release' ? sentences(originLoss(storeTerm), check(receiverGain))
       : sentences(check(action('reduce', { subject: noun('command'), object: noun('material', { modifier: 'visible', of: sourceTerm }) })),
         check(facts.relay?.inletBox ? relate('or', action('enter', { subject: supply, object: named('relay', facts.relay.inletBox) }),
@@ -458,21 +493,60 @@ export function composeFieldIsolationReturn(f: FieldIsolationReturn): Clause {
   }
   if (f.alignedControl) clauses.push(action('align', { subject: noun('control', { location: at(f.alignedControl.point) }),
     destination: { preposition: 'with', term: named('field', f.alignedControl.field) } }));
-  if (f.inlet) clauses.push(action(f.inlet.changed ? 'change' : 'keep', {
+  const observedReceivers = f.contents.filter(part => part.role === 'receiver');
+  const bufferedTrial = f.kind === 'charge_storage' || f.kind === 'test_release';
+  const gateOnly = (f.kind === 'open_receiver' && f.controlState === 'open'
+    || f.kind === 'close_loss' && f.controlState === 'closed') && acceptedSupply
+    && f.contents.length > 0 && f.contents.every(part => !part.changed && part.from === part.to);
+  // The opening of the inlet itself still has to prove that its peer stayed
+  // closed. For unrelated gates, keep unexpected and uncertain changes visible.
+  const quietInlet = gateOnly && f.inlet?.changed === false
+    && f.peerBranches?.every(peer => peer.before === false && peer.after === false);
+  if (!quietInlet && f.inlet) clauses.push(action(f.inlet.changed ? 'change' : 'keep', {
     subject: noun('appearance', { of: noun('relay', { modifier: 'incoming', location: at(middle(f.inlet.box)) }) }),
     ...(f.inlet.changed ? {} : { object: noun('pattern', { article: 'its', modifier: 'earlier' }) }), tense: 'past' }));
-  for (const peer of f.peerBranches ?? []) clauses.push(peer.before === false && peer.after === false
+  for (const peer of quietInlet ? [] : f.peerBranches ?? []) clauses.push(peer.before === false && peer.after === false
     ? action('stay', { subject: named('control', peer.box), state: 'closed', tense: 'past' })
     : peer.before === false && peer.after === true ? action('open', { subject: named('control', peer.box), tense: 'past' })
       : peer.before === true && peer.after === true ? action('stay', { subject: named('control', peer.box), state: 'open', tense: 'past' })
       : action('remain', { subject: noun('orientation', { of: named('control', peer.box) }), state: 'unconfirmed' }));
+  // The contents establish no gate orientation. Equal endpoints alone cannot
+  // prove either preservation or a gain on the same animation frames.
+  const equalMeasures = (bufferedTrial || gateOnly) && observedReceivers.length > 1
+    && distinctSites(observedReceivers) && observedReceivers.every(part => part.unit === 'empty'
+      && part.from === observedReceivers[0]!.from && part.to === observedReceivers[0]!.to)
+    && f.receiverGates?.length === observedReceivers.length
+    && observedReceivers.every(part => f.receiverGates?.some(gate => sameBox(gate.receiver, part.box)));
+  const uniformReceivers = equalMeasures && observedReceivers.every(part => !part.changed && part.from === part.to);
+  const simultaneousGain = equalMeasures && f.kind === 'test_release' && f.outcome === 'stored_supply_released_to_receivers'
+    && f.completion?.beforeAnimationFrame !== undefined
+    && f.contents.some(part => part.role === 'compartment' && part.changed && part.unit === 'empty' && part.to > part.from)
+    && observedReceivers.every(part => part.changed && part.to < part.from);
   for (const part of f.contents) {
+    if ((uniformReceivers || simultaneousGain) && part.role === 'receiver') continue;
     const subject = named(part.role, part.box);
-    if (part.from !== part.to) clauses.push(action('change', { subject: noun('count', { of: noun('pixel', { modifier: part.unit, plural: true, location: subject }) }),
+    if (bufferedTrial && part.from !== part.to) clauses.push(action('change', {
+      subject, origin: count('pixel', part.from, undefined, part.unit),
+      destination: { preposition: 'to', term: count('pixel', part.to, undefined, part.unit) }, tense: 'past' }));
+    else if (part.from !== part.to) clauses.push(action('change', { subject: noun('count', { of: noun('pixel', { modifier: part.unit, plural: true, location: subject }) }),
       origin: count('pixel', part.from, undefined, part.unit), destination: { preposition: 'to', term: count('pixel', part.to, undefined, part.unit) }, tense: 'past' }));
     else clauses.push(action('keep', { subject, object: count('pixel', part.to, undefined, part.unit), tense: 'past' }));
     if (part.unit === 'empty' && part.to < part.from) clauses.push(action('increase', {
-      subject: noun('fill', { of: subject }), tense: 'past' }));
+      subject: noun('fill', { of: bufferedTrial ? noun(part.role) : subject }), tense: 'past' }));
+  }
+  if (uniformReceivers) {
+    const group = noun('receiver', { plural: true, location: sitesOf(observedReceivers) });
+    clauses.push(bufferedTrial
+      ? action('receive', { subject: group, object: material(), tense: 'past', negative: true })
+      : action('stay', { subject: group, state: 'unchanged', tense: 'past' }),
+      action('keep', { subject: noun('receiver', { article: 'each' }),
+        object: count('pixel', observedReceivers[0]!.to, undefined, 'empty'), tense: 'past' }));
+  }
+  if (simultaneousGain) {
+    const shared = observedReceivers[0]!;
+    clauses.push(action('change', { subject: noun('receiver', { article: 'each' }),
+      origin: count('pixel', shared.from, undefined, 'empty'),
+      destination: { preposition: 'to', term: count('pixel', shared.to, undefined, 'empty') }, tense: 'past' }));
   }
   const receivers = f.contents.filter(part => part.role === 'receiver' && part.unit === 'empty' && part.to < part.from);
   const stores = f.contents.filter(part => part.role === 'compartment' && part.unit === 'empty' && part.to > part.from);
@@ -482,7 +556,8 @@ export function composeFieldIsolationReturn(f: FieldIsolationReturn): Clause {
   const origins = release ? stores.length ? stores : f.kind === 'release_store' ? sources : [] : sources;
   if ((release || delivery) && origins.length && receivers.length) clauses.push(action('move', { subject: noun('material', { article: undefined }),
     origin: list(origins.map(part => named(part.role, part.box))),
-    destination: { preposition: 'into', term: list(receivers.map(part => named('receiver', part.box))) }, tense: 'past' }));
+    destination: { preposition: 'into', term: simultaneousGain ? noun('receiver', { plural: true, location: sitesOf(receivers) })
+      : list(receivers.map(part => named('receiver', part.box))) }, tense: 'past' }));
   if (release && f.kind !== 'release_store' && f.kind !== 'test_release' && !stores.length) clauses.push(action('remain', {
     subject: noun('release', { of: noun('material', { article: undefined }), location: noun('compartment') }), state: 'unconfirmed' }));
   if (f.outcome === 'stock_decreased_without_resolved_storage_rise') clauses.push(action('remain', {
@@ -490,10 +565,10 @@ export function composeFieldIsolationReturn(f: FieldIsolationReturn): Clause {
   const compartments = f.contents.filter(part => part.role === 'compartment' && part.unit === 'empty');
   const relays = f.contents.filter(part => part.role === 'relay' && part.unit === 'empty');
   const relayFilled = relays.filter(part => part.to < part.from);
-  const observedReceivers = f.contents.filter(part => part.role === 'receiver');
   if (relayFilled.length && !receivers.length && sources.length) clauses.push(action('move', { subject: material(),
     origin: list(sources.map(part => named('source', part.box))), destination: { preposition: 'into', term: list(relayFilled.map(part => named('relay', part.box))) }, tense: 'past' }));
-  if (['deliver', 'charge_storage', 'test_release'].includes(f.kind) && observedReceivers.length && !receivers.length) clauses.push(action('receive', {
+  if (!uniformReceivers && ['deliver', 'charge_storage', 'test_release'].includes(f.kind)
+    && observedReceivers.length && observedReceivers.every(part => part.unit === 'empty' && !part.changed && part.from === part.to)) clauses.push(action('receive', {
     subject: list(observedReceivers.map(part => named('receiver', part.box))), object: material(), tense: 'past', negative: true }));
   if (f.kind === 'test_release' && !stores.length) clauses.push(action('remain', {
     subject: noun('release', { of: material(), location: compartments.length ? list(compartments.map(part => named('compartment', part.box))) : noun('compartment') }), state: 'unconfirmed' }));
@@ -503,13 +578,12 @@ export function composeFieldIsolationReturn(f: FieldIsolationReturn): Clause {
         ? list(relays.filter(part => part.to > 0).map(part => named('relay', part.box))) : noun('delivery', { of: material() }) }) }));
     if (['charge_storage', 'test_release'].includes(f.kind) && f.releaseLimit !== undefined && compartments.length === 1) {
       const store = compartments[0]!, within = store.to <= f.releaseLimit;
-      clauses.push(action('require', { subject: noun('test', { of: noun('release') }),
-        object: { ...count('pixel', f.releaseLimit, undefined, 'empty'), quantity: 'at most' },
-        destination: { preposition: 'in', term: named('compartment', store.box) } }),
-        relate('so', compareTerms(count('pixel', store.to, undefined, 'empty'), within ? 'is at most' : 'exceeds', count('pixel', f.releaseLimit)),
-          action('use', { subject: such('SIC'), object: input(6, f.control), tense: 'can', purpose: within
-            ? action('test', { object: noun('release', { of: material(), location: named('compartment', store.box) }) })
-            : check(action('increase', { subject: noun('fill', { of: named('compartment', store.box) }) })) })));
+      const limit = noun('limit', { of: count('pixel', f.releaseLimit, undefined, 'empty') });
+      clauses.push(relate('so', within ? action('meet', { subject: noun('compartment'), object: limit })
+        : compareTerms(count('pixel', store.to, undefined, 'empty'), 'exceeds', limit),
+        action('use', { subject: such('SIC'), object: input(6, f.control), tense: 'can', purpose: within
+          ? action('test', { object: noun('release', { of: material() }) })
+          : check(action('increase', { subject: noun('fill', { of: noun('compartment') }) })) }), 'comma'));
     }
   }
   if (!f.completion && acceptedSupply && ['deliver', 'release_store'].includes(f.kind)) {

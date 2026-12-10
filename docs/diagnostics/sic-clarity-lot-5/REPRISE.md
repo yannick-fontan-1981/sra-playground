@@ -4,9 +4,11 @@
 
 La [lecture croisée des cinq lots](rapprochement-5-lots.md) conserve les cinq SHA consultés et les cas des autres consommateurs. Les lots 1 et 3 poursuivent leurs séries. Les répartitions des retours de VC33 et de VOIS sont rattachées à leurs reçus effectifs dans le registre commun.
 
-Deux corrections propres sont en préparation. Pour VALV A25, regrouper les mesures identiques tout en montrant que le seuil autorise seulement un essai. Pour VOIS A180–196, vérifier quand la réponse violette de la pièce entourée en haut, en bas et à droite devient connue. L’ancien texte la déclare encore inconnue après A180. Conserver le parcours et les publications de chaque preuve.
+Point précédent `7b51f5fb7c503f041c1b6d765a708e2d685d89f2`. L’audit hors ligne des reçus déjà identifiés confirme 1 443 retours propres, dont 972 immédiats et 471 différés. Les 471 publications différées restent indisponibles juste avant leur première apparition. Le contrôle est limité à l’export du lot.
 
-**Prochaine action** — figer les deux producteurs et les tests ciblés, puis les rejouer depuis L1. Comparer VALV aux 57 actions de `8c8add9f` et VOIS aux 196 actions de `db100123`. Les notes ci-dessous conservent leur périmètre précédent en attendant les nouveaux reçus.
+**Source en validation.** Les 42 tests ciblés passent localement. VALV A25 regroupe les trois capacités égales sans confondre le seuil avec une libération. VOIS A181 cite la mesure violette d’A180 au lieu de répéter une incertitude levée. A182 change le voisinage et demande une nouvelle lecture. Les notes ci-dessous conservent leur périmètre précédent.
+
+**Prochaine action** — lire le run ciblé du présent commit, comparer depuis L1 les 57 actions de VALV à `8c8add9f` et les 196 de VOIS à `db100123`, puis vérifier les preuves et statuer champ par champ. Ne pas relancer les douze autres jeux.
 
 ## État du chantier au 10 décembre 2026
 
