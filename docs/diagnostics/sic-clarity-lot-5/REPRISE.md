@@ -10,12 +10,17 @@ L'intégration sur main, la campagne complète et la publication du site restent
 
 ## Prochaine action exacte
 
-1. Publier les trois fichiers VC33 déjà prêts : cibles finales copiées du plan déjà choisi, A46 retrait15→18, A178 progrès vers les cibles finales, A99/A101 refus limité au transfert et à sa disposition.
-2. Terminer VALV : suivi de l'isolement après les premiers essais ; destinataires individuels ; amorçage et charge ; seuil qui autorise le prochain test. Tout nouvel état d'entrée ou de pair doit être mesuré, pas déduit d'un simple compteur.
-3. Figer ces deux seuls jeux dans le prochain SHA et lancer le workflow préparé **VC33 puis VALV depuis L1**, un worker : **13 niveaux /249 actions** attendus. Comparer F, puis les preuves VC33db100 et VALVb60. Les autres jeux ne changent pas.
-4. Relire les deltas dans l'ordre, finaliser leurs notes, puis publier le registre des21jeux, le guide Playground et la remise commune.
+Ce gel contient les derniers correctifs propres **VC33 et VALV**, avec contrelecture statique indépendante. Le workflow doit vérifier le typage global, **31 tests ciblés** (11 VC33, 17 VALV, 3 export), puis **VC33 et VALV depuis L1** : 13 niveaux et249actions attendus. Aucun succès local n'est attribué à ce gel.
 
-L'exécuteur local est hors ligne. GitHub et CI restent opérationnels ; aucun contrôle local interrompu n'est déclaré réussi.
+1. Vérifier les neuf comparaisons F des deux reçus et conserver le SHA réellement exécuté.
+2. Lire les deltas dans l'ordre. VC33 : A46, A98–101 etA178, puis les autres Why modifiés. VALV : A6–10, A11–18, les charges et franchissements de seuil, A41→42/A56→57, les entrées/pairs et les trois témoins terminaux.
+3. Comparer les images publiques et les crops à VC33db100 et VALVb60 ; ouvrir les cinq planches produites par le workflow.
+4. Finaliser les deux ledgers et leurs notes uniquement sur le résultat obtenu ; actualiser [review-register.json](review-register.json) et [PLAYGROUND-OPEN.md](PLAYGROUND-OPEN.md).
+5. Remettre [common-integration-final.md](common-integration-final.md) au rapprochement des cinq lots : 14 adaptateurs, 7 remises, 21 groupes de cas, 10 contrats de test proposés. Main, campagne complète et site restent à cette étape commune.
+
+VALV conserve le retour précédent accepté, sa référence de calibration antérieure et les états du relais entrant/des pairs mesurés. Le remplissage du relais ne prouve pas une réception ; une baisse du stockage doit être accompagnée d'un gain mesuré avant d'affirmer le transfert. Les refus n'autorisent aucune continuation. VC33 copie la fin du plan déjà choisi : futur retrait15→18 à A46, progrès vers10/18 à A178, refus limité au transfert dans sa disposition à A99/A101.
+
+L'exécuteur local reste indisponible ; GitHub et CI sont opérationnels. Les résultats précédents restent attachés à leurs SHA dans le tableau ci-dessous.
 
 ## Sources, portée des notes et résultats
 

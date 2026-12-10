@@ -165,7 +165,8 @@ export function createSicVerifyBandTransfer(family = verifyBandTransferId): Nati
     const need = { ...goal, id: sicNeedId(goal), status: 'assigned', evidence }, id = `band-passage:${need.id}`;
     const nextDoor = plan.steps.findIndex(step => layout.controls[step.index]!.kind === 'door');
     const end = plan.steps.at(-1)!.next;
-    const targets = thresholds ?? end.carried.map(band => ({ band, amount: end.quantities[band]! }));
+    const finalTargets = end.carried.map(band => ({ band, amount: end.quantities[band]! }));
+    const targets = thresholds ?? finalTargets;
     const passageStep = nextDoor >= 0 ? plan.steps[nextDoor] : undefined;
     const passageGoal = passageStep && { control: (() => {
       const command = passageCommand(layout, layout.controls[passageStep.index]!);
@@ -204,7 +205,7 @@ export function createSicVerifyBandTransfer(family = verifyBandTransferId): Nati
           connected: operation.kind === 'door' ? passageThresholds(operation).map(target => target.band)
             : 'link' in operation ? operation.link : [Math.floor(operation.index / 2), Math.floor(operation.index / 2) + 1],
           before: previous.quantities, projected: step.next.quantities, targets, routeLength: remainingMoves,
-          targetPurpose: thresholds ? 'passage' : 'alignment', ...(passageGoal ? { passageGoal } : {}),
+          targetPurpose: thresholds ? 'passage' : 'alignment', ...(thresholds ? { finalTargets } : {}), ...(passageGoal ? { passageGoal } : {}),
           markerInks: layout.markers.map(marker => marker.accent),
           followingUse: bandAlignmentFollowingUse(previous.quantities, step.next.quantities,
             plan.steps.slice(actions.length, nextDoor < 0 ? undefined : nextDoor).map(later => later.next.quantities), targets),

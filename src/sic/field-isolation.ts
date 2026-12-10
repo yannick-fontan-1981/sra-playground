@@ -4,7 +4,8 @@ import { geometricComponents, ObservedInputDomain } from '../logos-engine/v6-nat
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import type { NativeBox, NativeFamily, NativeObservation, NativePoint, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { firstSceneChange, observedCompletionFrame, observedTrackedRegions } from './completion-evidence.ts';
-import { fieldIsolationChoice, fieldSupplyChoice, supplyChoiceFacts, measureIsolationReturn, measureSupplyReturn, measureSupplyCompletionReturn } from './field-isolation-clarity.ts';
+import { fieldIsolationChoice, fieldSupplyChoice, supplyChoiceFacts, measureIsolationReturn, measureSupplyReturn, measureSupplyCompletionReturn, fieldSupplyReturnFocus,
+  type FieldIsolationReturn, type RelayBasis } from './field-isolation-clarity.ts';
 import { sicNeedId } from './need-identity.ts';
 import { compileStrategyGraph, resolveStrategyGraph } from './strategy-agenda.ts';
 import { acquireSupplyCalibration, bindSupply, chooseSupplyCommand, compareSupplyControls, consolidateSupply, observeDirectSupplyDelivery,
@@ -52,9 +53,11 @@ type Field = ReturnType<typeof acquireFields>[number];
 type Snapshot = ReturnType<typeof fieldStates>;
 type Target = { bbox: NativeBox; point: NativePoint; orientation?: string };
 type State = { epoch: number; phase: Phase; forward: Target; inverse: Target | null; gate: Target | null; fields: Field[];
-  history: Snapshot[]; other: string | null; count: number; stopped: boolean; evidence: string[]; supplyCalibration?: SupplyCalibration | null };
+  history: Snapshot[]; other: string | null; count: number; stopped: boolean; evidence: string[]; supplyCalibration?: SupplyCalibration | null;
+  previousServe?: FieldIsolationReturn };
 type IsolationProposal = NativeProposal & { local: State; target: Target; needId: string };
-type Distribution = { epoch: number; layout: SupplyLayout; refs: string[]; stopped: boolean };
+type Distribution = { epoch: number; layout: SupplyLayout; refs: string[]; stopped: boolean;
+  previousReturn?: FieldIsolationReturn; relayBasis?: RelayBasis };
 type SupplyProposal = NativeProposal & { distribution: Distribution; choice: SupplyChoice; needId: string };
 type Proposal = IsolationProposal | SupplyProposal;
 const isSupplyProposal = (proposal: Proposal): proposal is SupplyProposal => 'distribution' in proposal;
@@ -149,7 +152,10 @@ async function supplyProposal(
   return { status: 'proposed', kind: family, distribution, choice, needId: need.id, actions: [action],
     steps: [{ action, expected_after: null, point_binding: witness,
       resolutionExplanation: { ...choice.explanation, evidence, alternatives: compareSupplyControls(rows, layout, choice),
-        choice: fieldSupplyChoice(supplyChoiceFacts(rows, layout, choice), evidence), retainDecisionBoard: true,
+        choice: fieldSupplyChoice(supplyChoiceFacts(rows, layout, choice, {
+          ...(distribution.previousReturn ? { previousReturn: distribution.previousReturn } : {}),
+          ...(distribution.relayBasis ? { relayBasis: distribution.relayBasis } : {}),
+        }), evidence), retainDecisionBoard: true,
         boardFocus: [{ label: 'Selected control', box: bbox }, ...layout.receivers.map(receiver => ({ label: 'Receiving area', box: receiver.box }))] } }],
     binding: { observation_ref: ref, level_epoch: observation.level_epoch },
     sicSituationCard: { strategy, need: 'Supply all receivers and preserve those already filled',
@@ -168,7 +174,7 @@ async function supplyProposal(
 export function createSicFieldIsolation(family = fieldIsolationId): NativeFamily<Proposal> {
   const learns = family === learnFieldIsolationId;
   let state: State | null = null;
-  let supply: SupplyModel | null = null;
+  let supply: (SupplyModel & { relayBasis?: RelayBasis }) | null = null;
   let distribution: Distribution | null = null;
   return {
     id: family,
@@ -189,6 +195,7 @@ export function createSicFieldIsolation(family = fieldIsolationId): NativeFamily
         if (layout) {
           const candidate = await supplyProposal(family, observation, rows, current ?? {
             epoch: observation.level_epoch, layout, refs: model.refs, stopped: false,
+            ...(model.relayBasis ? { relayBasis: model.relayBasis } : {}),
           });
           if (candidate) return candidate;
         }
@@ -283,14 +290,21 @@ export function createSicFieldIsolation(family = fieldIsolationId): NativeFamily
         }
         if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
         const received = supplyOutcome(proposal.choice, prior.layout, first, second);
-        distribution = { ...prior, refs, stopped: received === null };
-        return { events: [], resolutionObservation: measureSupplyReturn(proposal.choice, prior.layout, first, second,
-          before.observation_ref, after.observation_ref, received ?? 'supply_return_contradicted'),
-          ...(received ? reviewSupplyReturn(proposal.choice, prior.layout, first, second, frames, received) : {}) };
+        const measured = measureSupplyReturn(proposal.choice, prior.layout, first, second,
+          before.observation_ref, after.observation_ref, received ?? 'supply_return_contradicted');
+        const { previousReturn: _previousReturn, ...retained } = prior;
+        distribution = { ...retained, refs, stopped: received === null, ...(measured ? { previousReturn: measured } : {}) };
+        const proof = measured ? observedTrackedRegions(frames ?? [], second, fieldSupplyReturnFocus(measured, proposal.choice.target.bbox)) : undefined;
+        return { events: [], ...(measured ? { resolutionObservation: measured } : {}),
+          ...(received ? reviewSupplyReturn(proposal.choice, prior.layout, first, second, frames, received) : {}),
+          ...(proof ? { resolutionAnimation: proof } : {}) };
       }
       const { local, target } = proposal, { phase } = local;
       if (after.levels_completed > before.levels_completed && phase === 'serve') {
-        supply = consolidateSupply(local.supplyCalibration ?? null, local.forward.bbox, after.levels_completed, after.observation_ref);
+        const consolidated = consolidateSupply(local.supplyCalibration ?? null, local.forward.bbox, after.levels_completed, after.observation_ref);
+        const calibrationRef = local.supplyCalibration?.refs.at(-1);
+        supply = consolidated ? { ...consolidated, ...(calibrationRef
+          ? { relayBasis: { extent: consolidated.relay, calibrationRef } } : {}) } : null;
         if (before.level_epoch !== after.level_epoch || before.state !== after.state) {
           const isolated = local.fields.find(field => field.id === local.other);
           if (isolated) {
@@ -347,6 +361,10 @@ export function createSicFieldIsolation(family = fieldIsolationId): NativeFamily
           }
         }
       }
+      const measuredReturn = measureIsolationReturn(local, target, first, second, next.fields, before.observation_ref, after.observation_ref,
+        next.stopped ? 'field_prediction_refuted' : 'field_comparison_supported', next.stopped ? undefined : next.phase, undefined,
+        { gate: next.gate, other: next.other });
+      if (phase === 'serve' && measuredReturn) next.previousServe = measuredReturn;
       state = next;
       const measuredTrial = (phase === 'discover' || phase === 'repeat') && next.history.length >= 2;
       const reviewEvidence = measuredTrial ? describeFieldTrial(next, phase)
@@ -363,15 +381,13 @@ export function createSicFieldIsolation(family = fieldIsolationId): NativeFamily
         ...next.fields.map(field => ({ label: `Field at ${fieldPosition(field)}`, box: field.bbox })),
       ]) : undefined;
       return { events: [], reviewEvidence,
-        resolutionObservation: measureIsolationReturn(local, target, first, second, next.fields, before.observation_ref, after.observation_ref,
-          next.stopped ? 'field_prediction_refuted' : 'field_comparison_supported', next.stopped ? undefined : next.phase, undefined,
-          { gate: next.gate, other: next.other }),
+        ...(measuredReturn ? { resolutionObservation: measuredReturn } : {}),
         ...(proof ? { resolutionAnimation: proof } : {}) };
     },
     state: () => ({ state, supply, distribution }),
     restore(value: NativeRecord) {
       state = structuredClone(value.state as State | null);
-      supply = structuredClone((value.supply as SupplyModel | undefined) ?? null);
+      supply = structuredClone((value.supply as (SupplyModel & { relayBasis?: RelayBasis }) | undefined) ?? null);
       distribution = structuredClone((value.distribution as Distribution | undefined) ?? null);
     },
   };

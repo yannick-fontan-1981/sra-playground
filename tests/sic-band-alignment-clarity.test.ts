@@ -120,6 +120,8 @@ test('temporary passage quantities and the next withdrawal explain the refill, w
   assert.match(text, /current transfer supplies the compartment at pixel \(50, 32\)/);
   assert.match(text, /from the compartment at pixel \(50, 32\) to the compartment at pixel \(36, 32\) over 3 pixels/);
   assert.match(text, /passage at pixel \(29, 40\) requires 18 filled pixels in the compartment/);
+  assert.match(text, /later transfer should change the filled length of the compartment at pixel \(36, 32\) from 15 pixels to 18 pixels/);
+  assert.match(text, /mark should move from the compartment at pixel \(21, 32\) to the compartment at pixel \(36, 32\) when SIC uses the passage/);
   assert.match(text, /shortest route over 13 commands/);
   assert.doesNotMatch(text, /reference of|preserve alignment|13 transfers/);
   assert.match(renderSentence(choice.expected!), /marks follow the changed fill/);
@@ -160,4 +162,37 @@ test('a progressing target does not hide the temporary sacrifice needed to suppl
   assert.deepEqual(bandAlignmentFollowingUse(before, projected, [[6, 2, 6]], targets),
     { afterCommands: 1, before: projected, after: [6, 2, 6] });
   assert.equal(bandAlignmentFollowingUse(before, projected, [[6, 2, 6]], [{ band: 0, amount: 6 }]), undefined);
+});
+
+test('progress toward the selected final alignment explains a step away from a temporary passage threshold', () => {
+  const selected: BandAlignmentIntent = { ...intent, area: 'compartment', before: [0, 6, 28, 8, 10], projected: [0, 6, 26, 10, 10],
+    centers: [[5, 31], [20, 31], [35, 31], [49, 31], [60, 31]], connected: [2, 3], routeLength: 15, markerCount: 3,
+    targets: [{ band: 1, amount: 6 }, { band: 2, amount: 30 }], targetPurpose: 'passage',
+    finalTargets: [{ band: 2, amount: 10 }, { band: 3, amount: 18 }, { band: 1, amount: 18 }],
+    carried: [4, 3, 2], projectedCarried: [4, 3, 2], markerInks: [3, 4, 5],
+    passageGoal: { control: [22, 42], before: [4, 3, 2], after: [4, 3, 1] } };
+  const choice = bandAlignmentChoice(selected, [beforeRef]), text = renderSentence(choice.clause);
+  assert.ok(captureChoiceRationale(choice, { observationRef: beforeRef, sequence: 0, level: 7, stepIndex: 34 }));
+  assert.match(text, /from 28 pixels to 26 pixels/);
+  assert.match(text, /final alignment requires 10 filled pixels in the compartment at pixel \(36, 32\)/);
+  assert.match(text, /final alignment requires 18 filled pixels in the compartment at pixel \(50, 32\)/);
+  assert.match(text, /passage at pixel \(23, 43\) requires 30 filled pixels in the compartment at pixel \(36, 32\)/);
+  assert.doesNotMatch(text, /aligned|preserve alignment|reached/);
+  const away = bandAlignmentChoice({ ...selected, projected: [0, 6, 30, 6, 10] }, [beforeRef]);
+  assert.doesNotMatch(renderSentence(away.clause), /final alignment requires/);
+  const result = measure([6, 10]);
+  assert.ok(readBandAlignmentReturn({ ...result, intent: { ...intent, finalTargets: [{ band: 0, amount: 10 }] } }, beforeRef, afterRef));
+  for (const finalTargets of [[], [{ band: 2, amount: 10 }], [{ band: 0, amount: NaN }]]) {
+    assert.equal(readBandAlignmentReturn({ ...result, intent: { ...intent, finalTargets } }, beforeRef, afterRef), undefined);
+  }
+});
+
+test('one refused transition does not exclude an arrangement that another transfer can revisit', () => {
+  const choice = bandAlignmentChoice({ ...intent, recentRefusal: { band: 0, amount: 4, ref: beforeRef } }, [beforeRef]);
+  const captured = captureChoiceRationale(choice, { observationRef: beforeRef, sequence: 1, level: 5, stepIndex: 0 });
+  assert.ok(captured);
+  const text = renderSentence(choice.clause);
+  assert.match(text, /earlier return did not increase the filled length/);
+  assert.match(text, /search excludes the refused transfer in the earlier arrangement/);
+  assert.doesNotMatch(text, /excludes the refused arrangement/);
 });

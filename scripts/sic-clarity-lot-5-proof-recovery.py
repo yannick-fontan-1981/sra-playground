@@ -7,6 +7,9 @@ import hashlib
 import json
 import math
 import re
+import sys
+
+FOLLOWUP = "--final-followup" in sys.argv
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
@@ -21,7 +24,9 @@ SPECS = {
     "72ce": (INPUT / "72ce", "series-47-final"),
     "599f": (INPUT / "599f", "series-34-final"),
     "7f82": (INPUT / "7f82", "series-2b"),
-    "current": (Path("lot5-artifacts"), "series-7b-final"),
+    "db100": (INPUT / "db100", "series-7b-final"),
+    "b60": (INPUT / "b60", "priority"),
+    "current": (Path("lot5-artifacts"), "series-final-followup" if FOLLOWUP else "series-7b-final"),
 }
 indices = {}
 verified = {}
@@ -74,7 +79,7 @@ def compare(old, new, game):
     assert not changed["publicFramesPalette"] and not changed["command"], result
     return result
 
-comparisons = [
+comparisons = [compare("db100", "current", "VC33"), compare("b60", "current", "VALV")] if FOLLOWUP else [
     compare("efef", "2d56", "KATA"),
     compare("7f82", "2d56", "CASC"),
     compare("2d56", "current", "GMAP"),
@@ -105,7 +110,9 @@ def verify_crops(key, game):
         pair, row = action(key, game, number)
         proof = row.get("summary", {}).get("proof") or {}
         before, after = row.get("publicBefore") or {}, row.get("publicAfter") or {}
-        before_sites = locate(proof.get("before"), before.get("frame"))
+        before_candidates = [("before action", before.get("frame"))] + [(i+1, f) for i, f in enumerate(after.get("frames") or [])]
+        before_sites = [{"frame": label, "boxes": hits} for label, board in before_candidates
+                        if (hits := locate(proof.get("before"), board))]
         candidates = [(i+1, f) for i, f in enumerate(after.get("frames") or [])] + [("settled", after.get("frame"))]
         after_sites = [{"frame": label, "boxes": hits} for label, board in candidates
                        if (hits := locate(proof.get("after"), board))]
@@ -119,7 +126,7 @@ def verify_crops(key, game):
     print("LOT5_PROOF_CROPS " + json.dumps({"game": game, "sourceSha": obj["sourceSha"], "actions": len(details), "unlocated": missing}))
     return result
 
-for key, game in [("current", "VC33"), ("current", "VOIS"), ("72ce", "TRIA"), ("2d56", "KATA")]:
+for key, game in ([("current", "VC33"), ("current", "VALV")] if FOLLOWUP else [("current", "VC33"), ("current", "VOIS"), ("72ce", "TRIA"), ("2d56", "KATA")]):
     verify_crops(key, game)
 
 try:
@@ -180,9 +187,16 @@ def sheet(key, game, numbers, name):
         palette = before.get("palette") or (row.get("publicAfter") or {}).get("palette")
         assert palette, (key, game, number, "missing public palette")
         after_board, label = measured_after(pair, row)
-        draw.text((x, y+25), "Before", font=FONT, fill="#dddddd")
+        proof = row.get("summary", {}).get("proof") or {}
+        before_board, before_label = before.get("frame"), "Before action"
+        before_match = re.search(r"(?:Animation )?[Ff]rame (\d+)", proof.get("beforeLabel", ""))
+        returned_frames = (row.get("publicAfter") or {}).get("frames") or []
+        if before_match and 1 <= int(before_match.group(1)) <= len(returned_frames):
+            before_board = returned_frames[int(before_match.group(1))-1]
+            before_label = "Native animation frame " + before_match.group(1)
+        draw.text((x, y+25), before_label, font=FONT, fill="#dddddd")
         draw.text((x+280, y+25), label, font=FONT, fill="#dddddd")
-        paste(before.get("frame"), palette, canvas, (x, y+46), (256, 256))
+        paste(before_board, palette, canvas, (x, y+46), (256, 256))
         paste(after_board, palette, canvas, (x+280, y+46), (256, 256))
         proof = row.get("summary", {}).get("proof") or {}
         draw.text((x, y+307), "Native proof: before", font=FONT, fill="#a9c8ed")
@@ -201,7 +215,14 @@ def sheet(key, game, numbers, name):
     for n, part in enumerate(parts):
         print("LOT5_PROOF_IMAGE_DATA " + json.dumps({"filename": name, "part": n, "base64": part}, separators=(",", ":")))
 
-for key, game, ids, name in [
+followup_sheets = [
+    ("current", "VC33", [26,38,40,46,98,105], "vc33-followup-part1.png"),
+    ("current", "VC33", [99,101,114,178,192], "vc33-followup-part2.png"),
+    ("current", "VALV", [1,4,7,8,10,11], "valv-followup-part1.png"),
+    ("current", "VALV", [13,14,18,21,25,26], "valv-followup-part2.png"),
+    ("current", "VALV", [33,41,42,56,57], "valv-followup-part3.png"),
+]
+for key, game, ids, name in (followup_sheets if FOLLOWUP else [
     ("8c28", "TEQU", [1,2,3,4,5,6,7,8], "tequ-stages-8c289c99.png"),
     ("8c28", "TEQU", [27,28,41,50,51,106], "tequ-supports-8c289c99.png"),
     ("8c28", "TR87", [9,10,16,35,70,95], "tr87-learning-8c289c99.png"),
@@ -217,7 +238,7 @@ for key, game, ids, name in [
     ("current", "VOIS", [27,59,70,116,125,152], "vois-final-part1.png"),
     ("current", "VOIS", [170,182,184,196], "vois-final-part2.png"),
     ("current", "GMAP", [33,42,47,56,66,69], "gmap-final-revelations.png"),
-]:
+]):
     sheet(key, game, ids, name)
 
 manifest = {"schema": "sic.lot5-proof-recovery.v1", "rawAnchorsVerified": len(verified),
@@ -226,7 +247,7 @@ manifest = {"schema": "sic.lot5-proof-recovery.v1", "rawAnchorsVerified": len(ve
 (OUTPUT / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
 print("LOT5_PROOF_RECOVERY " + json.dumps(manifest, separators=(",", ":")))
 
-for key in ("8c28", "2d56", "72ce", "current"):
+for key in (("current",) if FOLLOWUP else ("8c28", "2d56", "72ce", "current")):
     root, stem = SPECS[key]
     path = root / "decisive-coverage.json"
     quality = json.loads(path.read_text())

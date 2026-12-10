@@ -30,7 +30,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   targeted:
-    name: Lot 5 VC33 VOIS GMAP final checks and archived proof recovery
+    name: Lot 5 VC33 VALV final follow-up and proof comparisons
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     defaults:
@@ -52,79 +52,40 @@ jobs:
           mkdir -p lot5-artifacts
           git rev-parse HEAD > lot5-artifacts/source.sha
           npm run typecheck 2>&1 | tee lot5-artifacts/typecheck.log
-          test_files=(tests/sic-band-alignment-clarity.test.ts tests/sic-population-placement-clarity.test.ts tests/sic-chart-route-explanation.test.ts tests/sic-chart-route-continuation-explanation.test.ts tests/sic-lot5-return-export.test.mjs)
+          test_files=(tests/sic-band-alignment-clarity.test.ts tests/sic-field-isolation-clarity.test.ts tests/sic-lot5-return-export.test.mjs)
           for test_file in "${test_files[@]}"; do test -f "$test_file"; done
           node --test "${test_files[@]}" 2>&1 | tee lot5-artifacts/tests.log
       - run: node scripts/prepare-python.mjs
-      - name: Replay corrected VC33 VOIS and GMAP from L1
-        run: node scripts/check-sic-choice-rationale.mjs VC33,VOIS,GMAP auto lot5-artifacts/series-7b-final.jsonl 1 sic > lot5-artifacts/replay.log 2>&1
+      - name: Replay final VC33 and VALV from L1
+        run: node scripts/check-sic-choice-rationale.mjs VC33,VALV auto lot5-artifacts/series-final-followup.jsonl 1 sic > lot5-artifacts/replay.log 2>&1
       - name: Compare F public trajectories and export actual and proposed sentences
         if: always()
         run: |
-          if test -f lot5-artifacts/series-7b-final.jsonl; then
-            node scripts/sic-clarity-lot-5-report.mjs lot5-artifacts/series-7b-final.jsonl
+          if test -f lot5-artifacts/series-final-followup.jsonl; then
+            node scripts/sic-clarity-lot-5-report.mjs lot5-artifacts/series-final-followup.jsonl
           fi
-      - name: Reopen archived proof source efef857a
+      - name: Reopen measured VC33 baseline db100123
         uses: actions/download-artifact@v4
         with:
-          name: sic-clarity-lot-5-efef857a2c3e5262a097c8e59e67a1f1099460f9-attempt-1
-          run-id: 48474888179
+          name: sic-clarity-lot-5-db10012306fd4073935c873605ff823b8c02942f-attempt-1
+          run-id: 48486866050
           github-token: ${{ github.token }}
-          path: lot5-proof-inputs/efef
-      - name: Reopen archived proof source 2d56bdb4
+          path: lot5-proof-inputs/db100
+      - name: Reopen measured VALV baseline b60b274e
         uses: actions/download-artifact@v4
         with:
-          name: sic-clarity-lot-5-2d56bdb4a55e144d15b8ce7b8aa3588c0d9d1343-attempt-1
-          run-id: 48482008654
+          name: sic-clarity-lot-5-b60b274e7b1fc3c1fc09e63a52a676ab9ffd6e36-attempt-1
+          run-id: 48471166084
           github-token: ${{ github.token }}
-          path: lot5-proof-inputs/2d56
-      - name: Reopen archived proof source 8c289c99
-        uses: actions/download-artifact@v4
-        with:
-          name: sic-clarity-lot-5-8c289c99fb7b31258f3e5cf169e4ba15d622db12-attempt-1
-          run-id: 48481924547
-          github-token: ${{ github.token }}
-          path: lot5-proof-inputs/8c28
-      - name: Reopen archived proof source 9b66471f
-        uses: actions/download-artifact@v4
-        with:
-          name: sic-clarity-lot-5-9b66471fdae9020a0db9c597f8833c41bc6ca8e6-attempt-1
-          run-id: 48479033426
-          github-token: ${{ github.token }}
-          path: lot5-proof-inputs/9b66
-      - name: Reopen archived proof source 72ce3f1f
-        uses: actions/download-artifact@v4
-        with:
-          name: sic-clarity-lot-5-72ce3f1fafd481640a036b3a843b289280abccb0-attempt-1
-          run-id: 48485082391
-          github-token: ${{ github.token }}
-          path: lot5-proof-inputs/72ce
-      - name: Reopen archived proof source 599f4c67
-        uses: actions/download-artifact@v4
-        with:
-          name: sic-clarity-lot-5-599f4c6785c1e1cefb8dbe58b7fac452e008109e-attempt-1
-          run-id: 48478941113
-          github-token: ${{ github.token }}
-          path: lot5-proof-inputs/599f
-      - name: Reopen archived proof source 7f8293b2
-        uses: actions/download-artifact@v4
-        with:
-          name: sic-clarity-lot-5-7f8293b2ffd15077414e98a827f1f7c50bc97ba4-attempt-1
-          run-id: 48476838310
-          github-token: ${{ github.token }}
-          path: lot5-proof-inputs/7f82
+          path: lot5-proof-inputs/b60
       - name: Recompute source-bound decisive coverage
-        run: |
-          node scripts/sic-clarity-lot-5-quality.mjs lot5-proof-inputs/8c28 series-6-final
-          node scripts/sic-clarity-lot-5-quality.mjs lot5-proof-inputs/2d56 series-235-final
-          node scripts/sic-clarity-lot-5-quality.mjs lot5-proof-inputs/72ce series-47-final
-          node scripts/sic-clarity-lot-5-quality.mjs lot5-artifacts series-7b-final
-      - name: Verify archived proof bytes and render the decisive public frames
+        run: node scripts/sic-clarity-lot-5-quality.mjs lot5-artifacts series-final-followup
+      - name: Verify source-bound proof bytes and decisive frames
         run: |
           python3 -m venv /tmp/lot5-proof-venv
           /tmp/lot5-proof-venv/bin/pip --disable-pip-version-check install --quiet Pillow==10.4.0
           /tmp/lot5-proof-venv/bin/python -m py_compile scripts/sic-clarity-lot-5-proof-recovery.py
-          /tmp/lot5-proof-venv/bin/python scripts/sic-clarity-lot-5-proof-recovery.py
+          /tmp/lot5-proof-venv/bin/python scripts/sic-clarity-lot-5-proof-recovery.py --final-followup
       - name: Retain journals and exact-source evidence
         if: always()
         uses: actions/upload-artifact@v4

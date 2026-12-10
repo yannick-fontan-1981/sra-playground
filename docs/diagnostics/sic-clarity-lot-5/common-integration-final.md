@@ -1,0 +1,290 @@
+# Lot 5 — dossier final pour l’intégration commune SIC
+
+## Décision et périmètre
+
+**Le prochain travail commun doit raccorder les preuves mesurées à la bonne action et à leur vrai moment de publication, puis qualifier Why, Check et Observed séparément.** Un texte composé ou un candidat propre jugé admissible n’est pas encore un champ blanc dans Playground.
+
+Ce dossier rassemble **14 adaptateurs de retour**, **7 remises nécessitant l’intégration commune**, **21 groupes de cas** et **10 contrats de test proposés**. Les 14 adaptateurs couvrent **15 identifiants de famille native** : VOIS en utilise deux. Leur parcours de référence contient **1 443 actions propres** à retrouver exactement après intégration. Ce nombre décrit la couverture du transport ; il ne compte ni des textes admis ni des champs blancs.
+
+L’inspection des modules et des cas part de `72ce3f1fafd481640a036b3a843b289280abccb0`, sur la branche `codex/sic-clarity-lot-5`, issue du main PR #318 `966661d1a2537918c5bb9be20f980efafdabd2ef`. Les exemples natifs gardent leur SHA propre : F `4f9d2632`, GRAV `599f4c67`, TEQU/TR87/TRCP `8c289c99`, KATA/CASC `2d56bdb4`, TRIA `72ce3f1f`. La tête de remise du coordinateur est `164e5eaadd0e19988a7c5b8699cd6a669d37e839`.
+
+**Aucun producteur commun, rendu, registre d’admission ou workflow n’a été modifié par ce dossier.** Aucun nouveau rejeu, test commun, score ou blanc UI n’est annoncé. Les corrections propres VALV/VC33 restent dans leur chantier et leur revue finale ; leurs anciennes lacunes ne sont pas transférées au backlog commun. Les revues finales VOIS/TRIA/GMAP déjà publiées font autorité pour leurs textes.
+
+Le fichier [common-integration-final.json](./common-integration-final.json) contient les contrats, les faits avant/retour, les comparaisons anglaises, les localisateurs bruts, les empreintes et les références aux dossiers d’origine. Les identifiants C01–C21 et T01–T10 ci-dessous renvoient à ses objets.
+
+## 1. P0 — transport, identité et temps de la preuve
+
+### Du vrai producteur au retour visible — C01
+
+Le contrat observé dans le runtime est `record.resolutionObservation`, publié comme `sic_resolution_observation` avec la famille et la référence d’observation retournée. Dans un reçu immédiat, le compositeur lit `receipt.nativeCheck.observationFacts`. Les quatorze nouveaux lecteurs ne sont pas encore raccordés au dispatch de `src/sic/resolution-reasoning.ts::projectResolutionReasoning`.
+
+Le raccord proposé doit choisir le lecteur par **famille native et schéma**, puis vérifier l'identité de l'exécution et le **couple exact beforeRef/afterRef**. Le code du jeu sert à isoler les preuves dans l'audit ; les mécanismes restent choisis à partir des observations et des faits symboliques. Un schéma présent ne suffit pas. Une branche incomplète, une frame absente, un index hors limites ou des données d’un autre jeu doivent empêcher la qualification et conserver l’héritage.
+
+Le précédent GRAV/KATA `9b27c536` explique pourquoi il faut tester le vrai chemin : des composeurs corrects ne recevaient aucun fait, parce que le producteur utilisait la mauvaise propriété. Le test doit passer par **propose → record → trace/reçu → lecteur → composition**, avec une vraie fixture native et le cycle `splitNativeState/hydrateNativeState`. Une invocation directe du composeur ne couvre pas ce défaut.
+
+### Publication différée — C01 et C20
+
+Le dossier de diagnostic sait retrouver un résultat dans `acquiredState.trace`. Son index exige une entrée `sic_resolution_observation`, des références différentes, et `entry.observation_ref === facts.afterRef`. Il garde le premier localisateur de publication. Deux copies identiques conservent ce premier témoin ; deux contenus différents pour la même identité rendent la clé conflictuelle.
+
+Le report fait deux passes sur tout l’audit pour la **relecture rétrospective**. Cela n’autorise pas le rendu d’un reçu ancien, ni une décision antérieure, à utiliser les faits d’une clôture future.
+
+| Jeu | Action mesurée | Première publication retenue | Pointeur |
+| --- | --- | --- | --- |
+| CASC | A2 | A3 | `/acquiredState/trace/14/facts` |
+| GRAV | A66 | A70 | `/acquiredState/trace/122/facts` |
+| KATA | A6 | A8 | `/acquiredState/trace/47/facts` |
+| TR87 | A14 | A26 | `/acquiredState/trace/114/facts` |
+
+Un résultat tardif peut donc être relié à son action d’origine dans une vue de revue, en indiquant **où et quand il a été publié**. Il ne doit jamais changer rétroactivement les faits du choix, sa question attendue ou ses références disponibles.
+
+TRIA A14 demande un contrôle supplémentaire : son Observed hérité décrit déjà deux essais comparés, tandis que son reçu actuel a `observationFacts=null` et `deferredObserved=null`. Le fait de posséder les nombres de références 13 et 14 ne prouve pas le moment où les deux retours sont devenus comparables. Le pointeur du comparatif reste à retrouver dans le journal brut ; ce cas ne doit pas être assimilé automatiquement aux retours propres différés du tableau.
+
+### Qualification séparée — C02
+
+Le rendu commun distingue `composed_qualified`, `prewritten` et `absent`. Le registre exige notamment le texte/la forme de clause exacte, la bonne variante et les preuves déjà connues. Le raccord doit maintenir quatre états distincts :
+
+1. Le lecteur accepte les faits.
+2. Le composeur produit une phrase.
+3. La revue juge la phrase et sa preuve admissibles.
+4. Le champ exact est qualifié pour l’UI.
+
+Il faut vérifier des permutations comme **Why qualifié, Check hérité, Observed hérité**. Retirer un ancien témoin de `knownEvidence` doit retirer la qualification qui en dépend ; aucune citation de remplacement ne doit être inventée.
+
+Les `resultClauses` et `observedCandidates` sont des **alternatives**. Leur concaténation par un report ne prouve pas un doublon dans le viewer. La revue doit porter sur le candidat réellement choisi et garder les autres séparés.
+
+## 2. Les 14 raccords à tester
+
+Tous les fichiers ci-dessous sont sous `src/sic/`. Les schémas et les SHA exacts des modules lus sont dans le JSON. Attention aux schémas VC33 et VOIS : ils emploient `.return.v1` et non `-return.v1`.
+
+| Jeu | Retours propres attendus | Module | Lecteur / composeur |
+| --- | ---: | --- | --- |
+| MOTO | 57 | `arrange-turn-posts-rationale.ts` | `readTurnPostReturn` / `composeTurnPostReturn` |
+| VALV | 57 | `field-isolation-clarity.ts` | `readFieldIsolationReturn` / `composeFieldIsolationReturn` |
+| GLOB | 12 | `program-origin-explanation.ts` | `readProgramOriginReturn` / `composeProgramOriginReturn` |
+| CASC | 93 | `gated-cascade-clarity.ts` | `readCascadeReturn` / `composeCascadeReturn` |
+| GMAP | 60 | `chart-route-explanation.ts` | `readChartRouteReturn` / `composeChartRouteReturn` |
+| GRAV | 32 | `settle-matching-edges-clarity.ts` | `readMatchingEdgesReturn` / `composeMatchingEdgesReturn` |
+| KATA | 144 | `preview-placement-clarity.ts` | `readPreviewPlacementReturn` / `composePreviewPlacementReturn` |
+| ONDE | 21 | `periodic-profile-explanation.ts` | `readPeriodicProfileReturn` / `composePeriodicProfileReturn` |
+| TEQU | 102 | `staged-marks-clarity.ts` | `readStagedMarksReturn` / `composeStagedMarksReturn` |
+| TR87 | 187 | `glyph-editing-clarity.ts` | `readGlyphReturn` / `composeGlyphReturn` |
+| TRCP | 186 | `paired-channels-explanation.ts` | `readPairedChannelsReturn` / `composePairedChannelsReturn` |
+| TRIA | 104 | `observed-actuator-explanation.ts` | `readObservedActuatorReturn` / `composeObservedActuatorReturn` |
+| VC33 | 192 | `band-alignment-clarity.ts` | `readBandAlignmentReturn` / `composeBandAlignmentReturn` |
+| VOIS | 196 | `population-placement-clarity.ts` | `readPopulationPlacementReturn` / `composePopulationPlacementReturn` |
+
+Les découpages immédiat/différé vérifiés incluent CASC **92+1**, GRAV **17+15**, KATA **52+92**, TEQU **102+0**, TR87 **92+95** et TRCP **186+0**. VC33 **54+138** et VOIS **66+130** sont les découpages du reçu historique 9b ; le reçu final doit confirmer son propre découpage. Leurs déficits éditoriaux historiques ne valent pas verdict final.
+
+Le gate actuel du report qui exige seulement **au moins un** retour propre doit devenir un contrôle du **nombre exact attendu par famille**, avec compteurs séparés immédiats, différés, absents, malformés, conflictuels et étrangers. Les 54 actions communes initiales de TRCP ne doivent pas être absorbées par ses 186 retours propres ; le même principe vaut pour les actions communes de GLOB, GMAP, GRAV, ONDE, TEQU, TR87 et TRIA.
+
+### Matrice de tests proposée
+
+Les T01–T08 s’appliquent à **chaque adaptateur**. Quand un jeu n’a pas de vrai retour différé dans le parcours retenu, T03 retarde explicitement la livraison de sa vraie charge utile : cela teste le transport, sans prétendre que son parcours natif publie naturellement en différé.
+
+| Test | Priorité | Contrat | Portée ou première assertion |
+| --- | --- | --- | --- |
+| T01 | P0 | Real propose→record transport | Every14 adapter /15 native IDs |
+| T02 | P0 | Immediate measured result | Every14 reader/composer |
+| T03 | P0 | First delayed publication | Every14 adapter; real delayed fixtures where present, explicitly simulated delivery delay for immediate-only family |
+| T04 | P0 | Identity, conflicts and malformed data | Identical duplicates keep first locator. |
+| T05 | P0 | Prediction never becomes observation | Mutation of prediction alone leaves measured result or explicit contradiction. |
+| T06 | P0 | Proof shows the claimed subjects | Crops must be real native old-board frame crops and include each claimed object/site. |
+| T07 | P0 | Independent field qualification | Readable payload, composed text, editorial admissibility and composed_qualified/white UI are distinct statuses. |
+| T08 | P0 | Exact own coverage and L1 route | Every14 adapter must reach its exact own record count; >=1 accepted result is insufficient. |
+| T09 | P1 | Common producer decision meaning | Capture actual selector/guard/model fact; do not parse legacy English. |
+| T10 | P1 | Palette and closed grammar | Use actual palette-aware color mapping; permuting indices must not preserve an incorrect name. |
+
+Les mutations utiles sont celles qui peuvent changer la conclusion : déplacer le marqueur actuel sans changer le témoin ancien ; laisser les pixels de stock intacts en modifiant la projection ; supprimer l’unique correspondance d’une paire ; retirer une preuve antérieure ; faire sortir un voisin du crop ; changer la famille ou les refs d’un retour. Des assertions qui répètent seulement le texte du composeur ne suffisent pas.
+
+## 3. Sept remises de producteurs communs
+
+Le périmètre des notes reste celui des dossiers existants. **Aucune lecture de quelques paires ne devient une relecture complète du jeu.** La table conserve les notes historiques sans les relever.
+
+| Jeu | Dossier de remise | Périmètre relu et note conservée | Consommateurs à rapprocher |
+| --- | --- | --- | --- |
+| DICO | [dico-review.md](https://github.com/yannick-fontan-1981/sra-playground/blob/72ce3f1fafd481640a036b3a843b289280abccb0/docs/diagnostics/sic-clarity-lot-5/dico-review.md) ; entrée DICO de [remaining-inventory.json](https://github.com/yannick-fontan-1981/sra-playground/blob/72ce3f1fafd481640a036b3a843b289280abccb0/docs/diagnostics/sic-clarity-lot-5/remaining-inventory.json) | 3 paires sur 71 actions ; 3.5/5 | `sic_subset_experiment` sert aussi LP85 |
+| LS20 | [ls20-common-integration.md](https://github.com/yannick-fontan-1981/sra-playground/blob/72ce3f1fafd481640a036b3a843b289280abccb0/docs/diagnostics/sic-clarity-lot-5/ls20-common-integration.md) et [ls20-common-integration-cases.json](https://github.com/yannick-fontan-1981/sra-playground/blob/72ce3f1fafd481640a036b3a843b289280abccb0/docs/diagnostics/sic-clarity-lot-5/ls20-common-integration-cases.json) | Reçu de 393 actions ; 3 triplets complets + contexte A2/A287 ; 2.2/5 | framed-contact : LS20/TR87 et WA30/LS19 hors lot |
+| REWI | [series-onde-rewi-rswp-review.md](https://github.com/yannick-fontan-1981/sra-playground/blob/72ce3f1fafd481640a036b3a843b289280abccb0/docs/diagnostics/sic-clarity-lot-5/series-onde-rewi-rswp-review.md) et JSON associé | 2 paires sur 31 actions ; 2.0/5 | stable-reference : UPST/CATR |
+| RSWP | Même dossier de série | 2 paires sur 110 actions ; 1.5/5 | panel-matching partagé entre modes ; ne pas inventer un autre consommateur F |
+| SS06 | [ss-common-cases.md](https://github.com/yannick-fontan-1981/sra-playground/blob/72ce3f1fafd481640a036b3a843b289280abccb0/docs/diagnostics/sic-clarity-lot-5/ss-common-cases.md) et [ss-common-cases.json](https://github.com/yannick-fontan-1981/sra-playground/blob/72ce3f1fafd481640a036b3a843b289280abccb0/docs/diagnostics/sic-clarity-lot-5/ss-common-cases.json) | 3 échantillons, 405 actions ; 2.2/5 | observed-actor-composition, dont SS07 hors lot |
+| SS08 | Même dossier SS | 4 échantillons, 463 actions + 1 reset ; 2.7/5 | Même producteur |
+| SS09 | Même dossier SS | 5 échantillons, 739 actions + 2 resets ; 2.4/5 | Même producteur |
+
+Les diffs `shared-integration/dico-subset-producer.patch` et `shared-integration/rewi-producer.patch` sont des **propositions différées**, jamais une correction active à créditer à un rejeu. DICO dispose d’un helper/test autonome ; RSWP reste un helper de faits avec tests tant que la grammaire de l’état des récepteurs n’est pas fidèle.
+
+### DICO — C03 : le changement de vue répond à une autre question que l’élimination
+
+En A1, la vue passe de **8 à 6 cellules**, mais les **8 réponses possibles restent en considération**. Le résultat composé F « 168 pixels changed. The return supported the prediction after Click. » ne dit pas pourquoi le prochain clic conserve les huit candidats.
+
+Cible proposée, à composer seulement après transport des vrais faits :
+
+> The visible group narrowed from 8 to 6 cells. The click changed the view, so SIC keeps all 8 possible answer cells and can use this control to inspect a different group.
+
+A29 répète la distinction : **128→120 cellules visibles**, **64 candidats conservés**, avec le témoin de navigation L3 A16. A71 teste la cellule **(54,45)**, première dans l’ordre parmi les 28 candidats restants ; elle n’était pas déjà connue comme solution unique. Le début de réponse **frame 2** et la propagation aux **360 cellules frame 8** doivent être séparés.
+
+Tests : changement de vue sans élimination ; réponse locale/globale limitée au groupe testé ; propagation partielle qui ne devient pas globale ; manque d’une frame qui ne permet aucune conclusion finale. Ouvrir **L1 A1–4, L5 A28–30, L6 A71**.
+
+### LS20 — C04 : déplacement actuel, contact futur, réserve et règle retenue
+
+A346 n’est pas un contact : `contact=false`, `step.effect=null`. Le mouvement va de **(9,40) à (9,35)** sur un parcours de 20 pas vers **(54,35)**. La règle de rotation vient réellement de **L1 A8 / révision 9**. Une absence de rotation sur ce déplacement n’efface pas cette connaissance.
+
+La station a été observée successivement en **(54,15), (54,25), (54,30)** ; la carte classe le lieu visé comme sol. La phrase ne doit pas la prétendre actuellement visible à la destination future. La réserve **15→14**, le ravitaillement prévu en **(54,50)** et l’arrivée projetée à réserve 16 expliquent le parcours, mais restent des faits de catégories différentes.
+
+A287 prévoit 21 cellules inconnues : il faut mesurer les révélations réelles avant d’en faire Observed. A393 doit montrer l’acteur quittant **(29,45)** et arrivant en **(29,50)** avec le motif compatible sur le même ancien plateau, puis le progrès officiel. Le numéro précis de sa frame finale n’est pas disponible dans l’échantillon retenu : ne pas l’inventer.
+
+Tests : approche/contact ; ancien apprentissage absent de la projection immédiate ; déplacement de station ; réserve/ravitaillement ; maintien de l’incertitude ; preuves antérieures vraiment transportées. Ouvrir **L1 A1–2, L7 A287, A345–347, A392–393**.
+
+### REWI — C05 : une fenêtre exacte autorise un test de sélection
+
+A2 passe de **0 fenêtre exacte sur 1 749** à **une fenêtre en (30,21)** après changement de vue, tandis que la référence **8×8** est conservée. Le changement sert le plan parce qu’il localise désormais une sélection à tester.
+
+A31 a une correspondance unique **(8,6)** avant le clic. L’égalité du motif et l’acceptation officielle après soumission sont deux preuves distinctes. Ni un motif exact sans acceptation, ni un compteur sans témoin de l’ancien plateau ne doivent remplacer leur combinaison.
+
+Tests : zéro/une/plusieurs correspondances, référence changée, clic au mauvais endroit, témoin manquant, seule image du niveau suivant. Ouvrir **L1 A1→A2→A3 et L6 A31**, puis contrôler UPST/CATR.
+
+### RSWP — C06 : résoudre le vrai état des récepteurs avant la phrase
+
+A67 ne lance pas trois activités interchangeables : le panneau 1 transforme **violet→orange dans la salle cyan**, le 2 **orange→brun dans la salle jaune**, et le 3 utilise le **brun avec le récepteur prêt dans la salle magenta**. Le stock et les états prêt/refroidissement du retour doivent être rattachés à la vraie image.
+
+A110 conserve une contradiction ouverte : l’hérité dit « ready stations », alors que `expected.hot=[true,true,true]` et le garde de l’observateur appellent un contrôle. **La projection hot ne prouve pas à elle seule que les récepteurs observés refroidissent.** Il faut mesurer la frame acceptée et résoudre ce désaccord.
+
+Test décisif : mettre le stock projeté à zéro tout en gardant du matériel dans les pixels retournés doit produire une contradiction, jamais un stock réel vide. Les variantes de panneau restent couvertes. Ouvrir **L6 A61–68, puis A109–110**.
+
+### SS06/08/09 — C07 à C09 : sélectionner, restaurer, puis constater ensemble
+
+SS06 A104 sélectionne l’acteur **8** à partir de **12** ; `ACTION5` vient ensuite. SS08 A335 sélectionne **15** avant le futur départ du contrôle **(14,14)**. SS09 A449 sélectionne **12** avant la future action près de **(12,7)**. Le clic doit expliquer le changement de destinataire immédiat ; il n’a pas encore produit le transfert, le départ de support ou la poussée.
+
+Les resets SS08 R379 et SS09 R398/R648 restaurent une pose. Les règles déjà mesurées restent retenues avec leurs preuves et leur domaine. R398 garde précisément **70 mouvements + 8 clics = 78 commandes**, dans un budget de **102** ; R648 garde l’absence de plan trouvé après le changement de deux réflecteurs. Aucun nouveau plan ne doit être ajouté par le texte.
+
+Les finales A405/A463/A739 demandent un témoin simultané : sur SS08, l’orange doit rester en place pendant que le violet arrive ; sur SS09, l’alignement du transfert et la destination orange doivent coexister. Deux frames séparées ne suffisent pas.
+
+Ouvrir **SS06 A103–105 et A404–405 ; SS08 A334–336, R379 et A462–463 ; SS09 A448–450, R398/R648 et A738–739**. Le JSON garde les identifiants de reset séparés des actions.
+
+## 4. TEQU — quatre Why communs à compléter, C10
+
+Les actions **A27/A28/A50/A51** viennent de `sic_test_prepared_effects`. Leurs faits possèdent déjà le témoin antérieur : commande, départ, arrivée, formes et refs. Le composé rappelle seulement une ancienne prédiction et laisse implicite la raison de réutiliser cette commande maintenant.
+
+| Action | Question actuelle | Ancien fait utile / retour courant |
+| --- | --- | --- |
+| L3 A27 | Down, marqueur en (52,62.5) | Ancien Down mesuré ; arrivée courante au marqueur |
+| L3 A28 | Up, départ (52,62.5), marqueur (44,62.5) | Ancien Up allait vers (60,62.5) ; retour courant en (60,62.5), marqueur contredit |
+| L4 A50 | Down, marqueur (52,62.5) | Ancien témoin L3 ; retour courant réalisé |
+| L4 A51 | Up, marqueur (52,62.5) | Ancien témoin L3 et un pair réellement suivi ; retour réalisé |
+
+Sur **A28**, avant :
+
+> The matching indicator predicted an arrival in an earlier level. The current indicator marks pixel (44, 62.5). Up can test the observed rule at the current arrangement.
+
+Cible de correction commune :
+
+> The earlier Up return moved the matching form from pixel (52, 62.5) to pixel (60, 62.5). Here the marker points to pixel (44, 62.5). Reuse Up to test whether that relation applies in this arrangement.
+
+La cible reste **proposée**, pas exécutée ni admise. Le Check et l’Observed existants ne sont pas déclassés par cette réserve de Why. Le retour courant conserve explicitement la contradiction.
+
+Les coordonnées natives sont doublées ; l’affichage suit **raw/2 + 1**. Changer le marqueur actuel doit modifier la question sans réécrire l’ancien mouvement. Les cas GLOB A77/A78 ont au contraire une commande ancienne différente de la commande actuelle : le même correctif doit les traiter sans prétendre que la commande actuelle a produit l’ancien effet. Une forme correspondante dans un autre niveau n’est pas nécessairement le même objet physique.
+
+## 5. TR87 — positions, zéro mouvement et douze Checks absents, C11/C12
+
+A27–A30 suivent deux pièces de même apparence situées en **(8,8)** et **(22,44)**. Les essais antérieurs s’accumulent, sans déplacement de ces deux pièces. A28 dit seulement :
+
+> Down ranks first among 3 unmeasured commands so Down can measure the displacement of 2 pieces to predict the meeting.
+
+L’hérité conserve les lieux, l’apparence et le fait décisif « Up moved 0 of the two pieces ». La correction doit reprendre ces faits au vrai sélecteur de paire et à la vraie correspondance mesurée. Les totaux **16/17/28/29 pixels changés** ailleurs ne prouvent ni un déplacement des pièces suivies ni un plateau entièrement immobile.
+
+Un piège du code doit entrer dans le test : le record peut conserver des vecteurs de secours **[0,0]** quand aucune correspondance unique n’a été trouvée. **Zéro mesuré et correspondance absente doivent rester distincts.** Transporter le succès de la correspondance et les positions retournées avant de qualifier l’immobilité.
+
+Les **12 Checks composés absents** sont précisément :
+
+| Famille commune | Actions globales | À ouvrir |
+| --- | --- | --- |
+| framed-contact, premiers essais | A1–A4 | L1, gestes 1–4 |
+| coupled-route | A27–A30 | L2, gestes 1–4 |
+| framed-contact, essais L6 | A161/A163/A165/A166 | L6, gestes 11/13/15/16 |
+
+Les huit essais framed-contact ont encore `current/target/step=null`. La question doit porter sur la réponse des formes réellement repérées, sans annoncer une pièce directement contrôlée ou une règle de translation déjà apprise. Le Check de la paire doit demander **si chacune bouge, de combien et dans quelle relation de direction**.
+
+## 6. Autres raccords communs décisifs
+
+| Cas | Fait à transporter ou préserver | Actions exactes |
+| --- | --- | --- |
+| C13 GLOB | Deux Why et Checks absents ; comparateurs Space/clics, deux comptes de tests et ordre réel. A75 doit conserver plateau **et commandes** inchangés. | L6 A74/A75, avec A73/A76 |
+| C14 GLOB | Lieux/forme des groupes, vraie alternative malgré égalité des comptes, ancien input différent, périmètre des pairs mesurés. Zéro pair n’autorise aucune phrase de préservation. | A13/A69/A77–79 |
+| C15 CASC | A67 approche l’acteur 136→152 avant le futur contact. A68 constate l’acteur en151 ; l’objet en150 reste à mesurer. Les prémisses de la poussée future ne décrivent pas l’approche actuelle. | L5 A66→67→68→69 |
+| C16 GRAV | A18 est déclenché après les deux clics calmes A16/A17, selon le vrai garde. Les changements locaux et distants A32/A35/A41 ont des lieux distincts. La victoire A43 ne donne pas une cause physique certaine. | L1 A1 ; L2 A12/A16–18/A32/A35/A41/A43 |
+| C17 TRCP | Le fallback possède déjà layout/threads/tile et mesure matchesChannelOpening, mais ses54 résultats restent du texte hérité. Capturer la vraie ouverture ou le mélange sans changer la famille native. | L1 A1 ; L2 A37/A54 |
+| C18 KATA | Le vecteur d’un sous-motif n’identifie pas l’outline sélectionné ; garder son ancre entière et les inconnues. | L4 A45–46/A68 ; L5 A75/A80 |
+| C20 TRIA | Deux essais comparés exigent leur vraie publication ; la seule référence13/14 ne la prouve pas. A15 garde la cause de victoire inconnue. | L1 A13→14→15 |
+
+### KATA A68 : même déplacement, objet différent
+
+Le générique dit :
+
+> A pattern moved from pixel (13, 13) to pixel (8, 13).
+
+Le candidat propre final `2d56bdb4` dit :
+
+> The selected outline moved one cell from pixel (8, 13) to pixel (3, 13). The shape of the outline remained unchanged. The positions of the placed pieces remain unconfirmed. The return supported the measured control of Left.
+
+Le premier énonce un vrai déplacement de sous-motif ; il ne répond pas à la question posée sur l’outline entier. Le raccord commun doit choisir le résultat propre fidèle à cet objet et garder `otherPiecesPreserved=null`. A45/A46/A75 gardent aussi `learnedEffect=null` quand plusieurs transformations expliquent le retour.
+
+### TRIA A14 : une preuve de comparaison manque encore
+
+Le reçu `72ce3f1f` contient `phase=control`, `a=ACTION3`, `b=ACTION4`, `rule=5|ACTION3|ACTION4`, `refs=[13,14]`, sans `expected` ni `prepEffect`. L’hérité Observed affirme :
+
+> The two recorded trials showed different effects for the same command after changing the preparation.
+
+Cette phrase peut être correcte comme comparaison finale des essais ; elle ne peut pas être qualifiée comme observation immédiate de Right seul avant d’avoir retrouvé les deux mesures et leur publication. Le localisateur de la ligne A14 est conservé ; le pointeur du comparatif reste explicitement ouvert.
+
+## 7. Palette et grammaire — C19
+
+| Jeu | Encre | Palette native | Problème à tester |
+| --- | ---: | --- | --- |
+| TRCP | 9 | #68ACEB | Bleu appelé cyan |
+| TRCP | 10 | #76DBD8 | Cyan confondu avec l’encre9 |
+| TRCP | 14 | #88CEA3 | Vert appelé light gray |
+| ONDE | 9 | #6BAAFF | Bleu clair appelé cyan |
+| ONDE | 10 | #6EDDD3 | Témoin de la distinction avec9 |
+| ONDE | 14 | #83D6A6 | Témoin de palette propre au jeu |
+
+Ouvrir **TRCP A7/A25/A72/A76/A143** et **ONDE A24/A43**. Les coordonnées et l’absence d’autre motif concurrent ont permis d’identifier les cas ONDE relus ; cet inventaire ne change pas automatiquement leurs verdicts. Il propose un test visuel et une permutation des indices : une même couleur visible ne doit pas recevoir un autre nom simplement parce que son index a changé.
+
+VC33 A46 fournit un petit cas grammatical :
+
+> 1 of 1 marks stayed in the same positions.
+
+La cible est « The mark stayed in the same position. » ; **2/2** doit conserver une formulation plurielle comme « Both marks… ». Cette maladresse seule ne contredit pas le fait mesuré. Tester également **a unique position**, **appears/stays**, les états **ready/cooling**, et le périmètre des objets réellement suivis. Une silhouette préservée n’implique pas des surlignages ou tous les pixels inchangés.
+
+## 8. Cadrage commun et corrections propres — C21
+
+Le contrat commun exige que la preuve montre ce que la phrase nomme. VALV A26/A42 utilisent les frames **6→7**, A57 **7→8** : le stockage se vide pendant que les récepteurs gagnent du contenu. La source déjà vide ne peut pas remplacer le témoin du stockage rempli.
+
+Les anciens crops VC33 9b centrés sur le bouton, ou VOIS coupant des voisins décrits, sont de bons **tests négatifs historiques**. Les nouvelles preuves et les corrections propres sont examinées dans leurs derniers reçus et ledgers. Le dossier commun ne reconduit pas leurs anciens comptes de défauts comme état final et n’ajoute pas leurs lacunes de contenu à un producteur partagé.
+
+Le gate `db100123` a retrouvé les crops natifs et mesuré les changements de cadrage. Pour KATA, il a établi l’identité de **144 paires**, rehashé **288 lignes brutes** et retrouvé les **144 crops** : matrices before/after, frames publiques, palettes, commandes et métadonnées sont identiques à efef. Les douze inspections déjà documentées sont donc réutilisées explicitement ; cela n’est pas une nouvelle inspection visuelle de144 actions. Note KATA **3.8/5 conservée**. Voir le [supplément KATA](./kata-2d56bdb4-proof-identity-supplement.md).
+
+## 9. Localisateurs de contrôle immédiat
+
+Toutes les lignes ci-dessous sont des audits natifs ; le JSON donne aussi les refs avant/après, les textes et les faits associés. Les empreintes permettent de vérifier la ligne exacte avant un test ou une relecture.
+
+| Jeu / action | Audit | Offset / octets | SHA256 |
+| --- | --- | --- | --- |
+| TEQU A28 | series-6-final.jsonl.audit.jsonl | 5 753 599 / 277 085 | `f04aca75003fb99003bb703d3eb784677852dd2b9a2aa2ce7d3619107048370c` |
+| TR87 A28 | series-6-final.jsonl.audit.jsonl | 34 981 280 / 274 126 | `2da46880b9aa3fe0530e64a55a2d2843b832ca087eb9ff1d1c3880fd493e2b94` |
+| CASC A67 | series-235-final.jsonl.audit.jsonl | 91 724 208 / 650 358 | `d66b5a0ba828c085a036a2105256fbf997dcdf4a14b9a8aa6a3c428cf702fcaa` |
+| KATA A68 | series-235-final.jsonl.audit.jsonl | 20 444 289 / 355 688 | `320440cc9bd0e4ed8bc3c05b40fea51445b937a662efa45f64232ef728aded5c` |
+| TRIA A14 | series-47-final.jsonl.audit.jsonl | 14 722 685 / 157 992 | `591f1f34bf336338d8cf2c4c1dc7a33c963cff0ef0f8e12228a76bcfc49d3a88` |
+
+Le dossier [f-family-ownership.json](https://github.com/yannick-fontan-1981/sra-playground/blob/72ce3f1fafd481640a036b3a843b289280abccb0/docs/diagnostics/sic-clarity-lot-5/f-family-ownership.json) donne les consommateurs constatés sur les 109 reçus F. Il sert à choisir les régressions hors lot : LP85 pour DICO, UPST/CATR pour REWI, WA30/LS19 pour framed-contact, SS07 pour observed-actor-composition, ainsi que les consommateurs des producteurs préparés, couplés et d’exploration publique. L’inventaire d’usage F n’est pas une preuve que les modes non rencontrés sont sans risque.
+
+## 10. Ordre exact proposé pour l’intégration commune
+
+1. Rapprocher les cinq lots et figer un SHA commun.
+2. Implémenter **T01–T08** sur les14 adaptateurs et vérifier les nombres exacts de retours. Contrôler immédiatement les quatre exemples de publication différée.
+3. Raccorder le résultat propre avec identité et preuve complètes ; maintenir les trois décisions éditoriales séparées.
+4. Corriger les producteurs communs à la source du fait : commencer par les patches différés **DICO/REWI**, puis les fixtures **TEQU A27/28/50/51** et **TR87 A1–4/A27–30/A161/163/165/166**.
+5. Garder **RSWP A110** et **TRIA A14** réservés tant que leur témoin physique ou leur publication manque ; compléter LS20 à partir des lignes brutes indiquées.
+6. Rejouer depuis L1 les consommateurs touchés, vérifier parcours/budgets/trace et relire les actions modifiées dans l’ordre.
+7. Qualifier les textes exacts par champ seulement après cette revue. Actualiser la note uniquement pour le périmètre effectivement relu, puis sauvegarder SHA, résultat, preuves et prochaine action.
+8. Réserver l’intégration main, la campagne complète et la publication du site au rapprochement collectif.
+
+Les contrats proposés ne constituent pas des résultats de test. Ce dossier est la remise concrète pour exécuter ce prochain travail, avec les lacunes encore ouvertes et leur preuve manquante explicitement nommées.

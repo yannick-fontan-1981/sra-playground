@@ -15,7 +15,8 @@
     "caseGroups": 21,
     "testContracts": 10,
     "qualification": "Admissible composed/proposed text is not white UI.",
-    "fullCampaignClaim": false
+    "fullCampaignClaim": false,
+    "sharedGamesMeaning": "Seven games handed to common integration because of shared producers, common grammar/rendering or missing public proof; RSWP's observed family has no other F consumer."
   },
   "referenceF": {
     "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
@@ -3115,7 +3116,7 @@
       "beforeFact": "Frozen choice contains expected result and only previously known evidence.",
       "returnedFact": "record.resolutionObservation becomes sic_resolution_observation; some results arrive in the immediate receipt, others only at prefix closure in acquiredState.trace.",
       "missingLink": "The fourteen own readers are absent from the current common result dispatch.",
-      "contract": "Match schema/game/family/exact refs; retain first publication; an offline full-run export cannot backfill live past knowledge.",
+      "contract": "Select the reader by schema and native family; isolate evidence by execution/game identity and exact before/after refs. Retain first publication. An offline full-run export cannot backfill live past knowledge.",
       "examples": [
         {
           "game": "GRAV",

@@ -13,6 +13,7 @@ export interface BandAlignmentIntent {
   readonly measuredLimits?: unknown;
   readonly carried?: readonly number[]; readonly projectedCarried?: readonly number[];
   readonly targetPurpose?: 'passage' | 'alignment';
+  readonly finalTargets?: readonly { band: number; amount: number }[];
   readonly passageGoal?: { readonly control: NativePoint; readonly before: readonly number[]; readonly after: readonly number[] };
   readonly markerInks?: readonly number[];
   readonly followingUse?: { readonly afterCommands: number; readonly before: readonly number[]; readonly after: readonly number[] };
@@ -102,7 +103,7 @@ function routeBasis(intent: BandAlignmentIntent): Clause[] {
       object: length(intent, limit.band), destination: { preposition: 'at', term: count('pixel', limit.amount, undefined, 'filled') }, tense: 'past' })));
   if (!limits.length && intent.recentRefusal) clauses.push(action('increase', { subject: noun('return', { modifier: 'earlier', evidenceActionRef: intent.recentRefusal.ref }),
     object: length(intent, intent.recentRefusal.band), tense: 'past', negative: true }),
-    action('exclude', { subject: noun('search'), object: noun('arrangement', { modifier: 'refused' }), destination: { preposition: 'from', term: noun('route') } }));
+    action('exclude', { subject: noun('search'), object: noun('transfer', { modifier: 'refused' }), destination: { preposition: 'in', term: noun('arrangement', { modifier: 'earlier' }) } }));
   return clauses;
 }
 
@@ -128,11 +129,19 @@ export function bandAlignmentChoice(intent: BandAlignmentIntent, evidence: reado
       subject: length(intent, index), origin: count('pixel', intent.before[index]!), destination: { preposition: 'to', term: count('pixel', amount) }, tense: 'should' })]) ?? [];
     const use = intent.followingUse, later = use && change(intent, use.before, use.after, 'should');
     const refill = use && later ? [relate('so', action('supply', { subject: noun('transfer', { modifier: 'current' }), object: band(intent, transfer(use.before, use.after)!.donor) }),
-      action('prepare', { subject: such('SIC'), object: noun('transfer', { modifier: 'later' }), destination: { preposition: 'after', term: count('command', use.afterCommands) } })), later] : [];
+      action('prepare', { subject: such('SIC'), object: noun('transfer', { modifier: 'later' }), destination: { preposition: 'after', term: count('command', use.afterCommands) } })), later,
+      ...intent.targets.flatMap(({ band: index, amount }) => Math.abs(use.after[index]! - amount) < Math.abs(use.before[index]! - amount)
+        ? [action('change', { subject: noun('transfer', { modifier: 'later' }), object: length(intent, index),
+          origin: count('pixel', use.before[index]!), destination: { preposition: 'to', term: count('pixel', use.after[index]!) }, tense: 'should' })] : [])] : [];
+    const finalProgress = intent.targetPurpose === 'passage' && intent.projected
+      ? (intent.finalTargets ?? []).flatMap(({ band: index, amount }) => intent.targets.some(target => target.band === index && target.amount === amount)
+        || Math.abs(intent.projected![index]! - amount) >= Math.abs(intent.before[index]! - amount) ? []
+        : [action('require', { subject: noun('alignment', { modifier: 'final' }), object: count('pixel', amount, undefined, 'filled'),
+          destination: { preposition: 'in', term: band(intent, index) } })]) : [];
     const passage = intent.targetPurpose === 'passage' && intent.passageGoal
       ? plannedMarkers(intent, intent.passageGoal.before, intent.passageGoal.after, 'should').map(clause =>
-        relate('when', action('use', { subject: such('SIC'), object: noun('passage', { location: at(intent.passageGoal!.control) }) }), clause)) : [];
-    why = sentences(...routeBasis(intent), ...(projected ? [projected] : []), ...changes, ...refill, ...targetClauses(intent), ...passage,
+        relate('when', clause, action('use', { subject: such('SIC'), object: noun('passage', { location: at(intent.passageGoal!.control) }) }))) : [];
+    why = sentences(...routeBasis(intent), ...(projected ? [projected] : []), ...changes, ...refill, ...finalProgress, ...targetClauses(intent), ...passage,
       action('find', { subject: noun('search'), object: noun('route', { modifier: 'shortest' }), extent: count(intent.area === 'compartment' ? 'command' : 'transfer', intent.routeLength), tense: 'past',
         purpose: action('align', { object: count('mark', intent.markerCount), destination: { preposition: 'with', term: noun('reference', { modifier: 'fixed', plural: true }) } }) }));
     // Why states the prediction; Check asks whether this return exhibits it.
@@ -233,6 +242,8 @@ export function readBandAlignmentReturn(value: unknown, beforeRef: string, after
   for (const indices of [i.carried, i.projectedCarried]) if (indices !== undefined && (!numbers(indices)
     || indices.length !== i.markerCount || indices.some(index => index >= i.before.length))) return;
   if (i.targetPurpose !== undefined && !['passage', 'alignment'].includes(i.targetPurpose)
+    || i.finalTargets !== undefined && (!Array.isArray(i.finalTargets) || !i.finalTargets.length
+      || i.finalTargets.some((target: any) => !object(target) || !natural(target.band) || target.band >= i.before.length || !natural(target.amount)))
     || i.markerInks !== undefined && (!numbers(i.markerInks) || i.markerInks.length !== i.markerCount)
     || i.passageGoal !== undefined && (!object(i.passageGoal) || !point(i.passageGoal.control)
       || !numbers(i.passageGoal.before) || !numbers(i.passageGoal.after) || i.passageGoal.before.length !== i.markerCount

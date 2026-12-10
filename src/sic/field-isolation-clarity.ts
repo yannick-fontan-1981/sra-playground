@@ -1,5 +1,5 @@
 import { currentControl, fieldDirections, fieldStates } from '../logos-engine/v6-field-service-observation.ts';
-import type { NativeBox, NativePoint, NativeRows } from '../logos-engine/v6-native-types.ts';
+import type { NativeBoardFocus, NativeBox, NativePoint, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { choiceRationale } from './choice-rationale.ts';
 import { firstSceneChange } from './completion-evidence.ts';
 import { action, check, compareTerms, count, input, noun, reference, relate, sentences, site, such, termList,
@@ -10,7 +10,10 @@ type Phase = 'discover' | 'repeat' | 'reverse' | 'restore' | 'isolate' | 'serve'
 type Target = { readonly bbox: NativeBox; readonly point: NativePoint; readonly orientation?: string };
 type Field = Record<string, any>;
 type State = { readonly phase: Phase; readonly forward: Target; readonly inverse: Target | null; readonly gate: Target | null;
-  readonly fields: readonly Field[]; readonly history: readonly Record<string, any>[]; readonly other: string | null };
+  readonly fields: readonly Field[]; readonly history: readonly Record<string, any>[]; readonly other: string | null;
+  readonly previousServe?: FieldIsolationReturn };
+export interface RelayBasis { readonly extent: readonly [number, number]; readonly calibrationRef: string }
+export interface SupplyExplanationContext { readonly previousReturn?: FieldIsolationReturn; readonly relayBasis?: RelayBasis }
 const at = ([x, y]: NativePoint) => site(x + 1, y + 1, 'pixel');
 const middle = ([l, t, r, b]: NativeBox): NativePoint => [Math.floor((l + r) / 2), Math.floor((t + b) / 2)];
 const named = (head: Parameters<typeof noun>[0], box: NativeBox) => noun(head, { location: at(middle(box)) });
@@ -34,6 +37,14 @@ const full = (rows: NativeRows, box: NativeBox, empty: number) => {
 };
 const list = (items: readonly Term[]) => items.length === 1 ? items[0]! : termList(...items);
 const clickFor = (target: Target, purpose: Clause) => action('use', { subject: such('SIC'), object: input(6, target.point), purpose });
+const anyOf = (clauses: readonly Clause[]): Clause => clauses.reduce((left, right) => relate('or', left, right));
+const material = () => noun('material', { article: undefined });
+const receiveAt = (boxes: readonly NativeBox[]) => boxes.length
+  ? anyOf(boxes.map(box => action('receive', { subject: named('receiver', box), object: material() })))
+  : action('receive', { subject: noun('receiver', { article: 'a', modifier: 'prepared' }), object: material() });
+const isolatedEffect = (value: FieldIsolationReturn | undefined) => !!value && value.kind === 'serve'
+  && value.fields.some(field => field.isolated) && value.fields.filter(field => field.isolated).every(field => !field.changed)
+  && value.fields.some(field => !field.isolated && field.changed);
 
 /** The certificate consumes retained comparisons at selection time. It never
  * parses inherited English or consults this command's future return. */
@@ -81,21 +92,29 @@ export function fieldIsolationChoice(local: State, target: Target, evidence: rea
     const isolatedField = isolated ? named('field', isolated.bbox) : noun('field', { modifier: 'other' });
     const active = fields.filter(field => field.id !== local.other);
     const activeFields = active.length ? list(active.map(field => named('field', field.bbox))) : noun('field', { modifier: 'active' });
-    why = sentences(relate('while', action('rotate', { subject: local.gate ? named('control', local.gate.bbox) : noun('control', { modifier: 'aligned' }), tense: 'past' }),
-      action('stay', { subject: tracked, state: 'unchanged', tense: 'past' })),
-      clickFor(target, check(relate('while', action('change', { subject: activeFields }),
+    const prior = local.previousServe?.afterRef === evidence[0] && isolatedEffect(local.previousServe)
+      && isolated && local.previousServe.fields.some(field => field.isolated && sameBox(field.box, isolated.bbox))
+      && local.previousServe.fields.every(field => fields.some(tracked => sameBox(field.box, tracked.bbox))) ? local.previousServe : undefined;
+    const activeChange = active.length ? anyOf(active.map(field => action('change', { subject: named('field', field.bbox) })))
+      : action('change', { subject: activeFields });
+    why = sentences(...(prior ? [
+      action('preserve', { subject: noun('return', { modifier: 'earlier', evidenceActionRef: prior.afterRef }), object: isolatedField, tense: 'past' }),
+      ...prior.fields.filter(field => !field.isolated && field.changed).map(field => action('change', { subject: named('field', field.box), tense: 'past' })),
+    ] : [relate('while', action('rotate', { subject: local.gate ? named('control', local.gate.bbox) : noun('control', { modifier: 'aligned' }), tense: 'past' }),
+      action('stay', { subject: tracked, state: 'unchanged', tense: 'past' }))]),
+      clickFor(target, check(relate('while', activeChange,
         action('keep', { subject: isolatedField, object: noun('appearance', { article: 'its', modifier: 'earlier' }) })))));
-    expected = sentences(check(action('change', { subject: activeFields })),
+    expected = sentences(check(activeChange),
       check(action('keep', { subject: isolatedField, object: noun('appearance', { article: 'its', modifier: 'earlier' }) }), 'that'));
   }
   return choiceRationale('field_isolation.' + phase, why, { phase, target, forward: local.forward, inverse: local.inverse,
-    gate: local.gate, fields, history, other: local.other }, evidence,
+    gate: local.gate, fields, history, other: local.other, ...(local.previousServe ? { previousServe: local.previousServe } : {}) }, evidence,
   { goal: action('test', { object: noun('effect', { of: input(6, target.point) }) }), expected });
 }
 
 /** Capture the exact predicates read by chooseSupplyCommand against the same
  * immutable board/layout. This is explanatory metadata, not another selector. */
-export function supplyChoiceFacts(rows: NativeRows, layout: SupplyLayout, choice: SupplyChoice) {
+export function supplyChoiceFacts(rows: NativeRows, layout: SupplyLayout, choice: SupplyChoice, context: SupplyExplanationContext = {}) {
   const receivers = layout.receivers.map(basin => ({ box: basin.box, gate: basin.gate, open: gateOpen(rows, basin.gate, layout),
     full: full(rows, basin.box, basin.empty), empty: pixels(rows, basin.box, basin.empty) }));
   const selectedReceiver = receivers.find(receiver => sameBox(receiver.gate.bbox, choice.target.bbox));
@@ -105,11 +124,12 @@ export function supplyChoiceFacts(rows: NativeRows, layout: SupplyLayout, choice
     source: source ? { box: source.box, material: pixels(rows, source.box, source.palette) } : null,
     storage: !layout.stored && layout.buffered ? { box: layout.relay.box, empty: pixels(rows, layout.relay.box, layout.relay.empty),
       limit: layout.relay.box[2] - layout.relay.box[0] + 1 } : null,
-    relay: !layout.stored ? { box: layout.relay.box, gate: layout.buffered ? layout.inlet?.gate : layout.relay.gate,
+    relay: !layout.stored ? { box: layout.relay.box, empty: pixels(rows, layout.relay.box, layout.relay.empty), gate: layout.buffered ? layout.inlet?.gate : layout.relay.gate,
       inletBox: layout.buffered ? layout.inlet?.box : undefined } : null,
     peerBranches: !layout.stored && layout.buffered ? layout.inlet?.peers.map(gate => ({ box: gate.bbox, open: gateOpen(rows, gate, layout) })) ?? [] : [],
-    loss: layout.lossOutlets?.map(outlet => ({ box: outlet.box, gate: outlet.gate, open: gateOpen(rows, outlet.gate, layout) })) ?? [],
-    stored: layout.stored === true, buffered: !layout.stored && layout.buffered === true };
+    loss: layout.lossOutlets?.map(outlet => ({ box: outlet.box, gate: outlet.gate, open: gateOpen(rows, outlet.gate, layout), patterned: true as const })) ?? [],
+    stored: layout.stored === true, buffered: !layout.stored && layout.buffered === true,
+    ...(context.previousReturn ? { previousReturn: context.previousReturn } : {}), ...(context.relayBasis ? { relayBasis: context.relayBasis } : {}) };
 }
 type SupplyFacts = ReturnType<typeof supplyChoiceFacts>;
 
@@ -123,22 +143,37 @@ export function fieldSupplyChoice(facts: SupplyFacts, evidence: readonly string[
   const receiverTerm = receiver ? named('receiver', receiver.box) : noun('receiver', { modifier: 'selected' });
   const sourceTerm = source ? named('source', source.box) : noun('source');
   const storeTerm = storage ? named('compartment', storage.box) : noun('compartment', { modifier: 'enclosed' });
-  const supply = noun('material', { article: undefined });
+  const supply = material();
+  const prepared = facts.receivers.filter(item => item.open && !item.full);
+  const receiverNames = prepared.map(item => named('receiver', item.box));
+  const destinations = receiverNames.length ? list(receiverNames) : noun('receiver', { modifier: 'prepared', plural: true });
+  const preparedFacts = prepared.map(item => sentences(action('be', { subject: named('receiver', item.box), state: 'open' }),
+    action('have', { subject: named('receiver', item.box), object: count('pixel', item.empty, undefined, 'empty') })));
+  const receiverGain = receiveAt(prepared.map(item => item.box));
+  const originLoss = (origin: Term) => check(action('reduce', { subject: noun('command'), object: noun('material', { modifier: 'visible', of: origin }) }));
   const readyClause = action('have', { subject: count('receiver', ready, undefined, 'open'), object: noun('room', { article: undefined }) });
   const preserve = check(action('stay', { subject: noun('material', { modifier: 'visible' }), state: 'unchanged' }), 'that');
   let why: Clause, expected: Clause;
   if (kind === 'close_loss') {
     const outlet = facts.loss.find(outlet => sameBox(outlet.gate.bbox, target.bbox));
-    const branch = noun('branch', { with: outlet ? named('outlet', outlet.box) : noun('outlet', { modifier: 'patterned' }) });
+    const branch = noun('branch', { with: outlet ? noun('outlet', { modifier: 'patterned', location: at(middle(outlet.box)) }) : noun('outlet', { modifier: 'patterned' }) });
     why = sentences(action('be', { subject: branch, state: 'open' }), clickFor(target, action('close', { object: branch,
       destination: { preposition: 'before', term: noun('transfer', { of: supply }) } })));
     expected = sentences(check(action('close', { subject: control }), 'that'), preserve);
   } else if (kind === 'open_relay') {
-    why = sentences(action('be', { subject: control, state: 'closed' }), clickFor(target, action('prepare', {
-      object: noun('transfer', { of: supply }), destination: { preposition: 'into', term: facts.relay ? named(facts.buffered ? 'compartment' : 'relay', facts.relay.box) : noun('relay') } })),
-      ...(facts.peerBranches.length ? [action('be', { subject: count('branch', facts.peerBranches.length, undefined, 'other'), state: 'closed' })] : []));
+    const basis = !facts.buffered && facts.relayBasis && facts.relay && facts.relayBasis.calibrationRef
+      && facts.relayBasis.calibrationRef !== evidence[0] && evidence.includes(facts.relayBasis.calibrationRef)
+      && facts.relay.box[2] - facts.relay.box[0] + 1 === facts.relayBasis.extent[0]
+      && facts.relay.box[3] - facts.relay.box[1] + 1 === facts.relayBasis.extent[1] ? facts.relayBasis : undefined;
+    why = sentences(...(basis ? [action('match', { subject: noun('size', { of: named('relay', facts.relay!.box) }),
+      object: noun('size', { of: noun('relay', { modifier: 'measured' }) }) }),
+      action('support', { subject: noun('return', { modifier: 'earlier', evidenceActionRef: basis.calibrationRef }),
+        object: noun('role', { of: noun('relay') }), tense: 'past' })] : []),
+      action('be', { subject: control, state: 'closed' }), clickFor(target, action('prepare', {
+        object: noun('transfer', { of: supply }), destination: { preposition: 'into', term: facts.relay ? named(facts.buffered ? 'compartment' : 'relay', facts.relay.box) : noun('relay') } })),
+      ...facts.peerBranches.map(peer => action('be', { subject: named('control', peer.box), state: peer.open === false ? 'closed' : 'unknown' })));
     expected = sentences(check(action('open', { subject: control }), 'that'), preserve,
-      ...(facts.peerBranches.length ? [check(action('stay', { subject: count('branch', facts.peerBranches.length, undefined, 'other'), state: 'closed' }), 'that')] : []));
+      ...facts.peerBranches.map(peer => check(action('stay', { subject: named('control', peer.box), state: 'closed' }), 'that')));
   } else if (kind === 'protect_receiver') {
     why = sentences(action('be', { subject: receiverTerm, state: 'filled' }), action('be', { subject: control, state: 'open' }),
       clickFor(target, action('protect', { object: noun('material', { modifier: 'transferred', of: receiverTerm }) })));
@@ -150,27 +185,41 @@ export function fieldSupplyChoice(facts: SupplyFacts, evidence: readonly string[
         destination: { preposition: 'before', term: noun('delivery', { of: supply }) } })));
     expected = sentences(check(action('open', { subject: control }), 'that'), preserve);
   } else if (kind === 'release_store') {
-    why = sentences(readyClause, action('hold', { subject: sourceTerm, object: count('pixel', source!.material, undefined, 'material') }),
+    why = sentences(readyClause, ...preparedFacts, action('hold', { subject: sourceTerm, object: count('pixel', source!.material, undefined, 'material') }),
       action('be', { subject: control, state: 'closed' }), clickFor(target, action('release', { object: supply,
-        origin: sourceTerm, destination: { preposition: 'toward', term: noun('receiver', { modifier: 'prepared', plural: true }) } })));
-    expected = check(action('move', { subject: supply, origin: sourceTerm,
-      destination: { preposition: 'into', term: noun('receiver', { modifier: 'prepared', plural: true }) } }));
+        origin: sourceTerm, destination: { preposition: 'toward', term: destinations } })));
+    expected = sentences(originLoss(sourceTerm), check(receiverGain));
   } else if (kind === 'deliver') {
-    why = sentences(readyClause, action('hold', { subject: sourceTerm, object: count('pixel', source!.material, undefined, 'material') }),
+    const relay = facts.relay && named('relay', facts.relay.box);
+    why = sentences(readyClause, ...preparedFacts, action('hold', { subject: sourceTerm, object: count('pixel', source!.material, undefined, 'material') }),
+      ...(relay ? [action('have', { subject: relay, object: count('pixel', facts.relay!.empty, undefined, 'empty') }),
+        action(facts.relay!.empty > 0 ? 'fill' : 'prepare', { subject: such('SIC'), object: facts.relay!.empty > 0 ? relay : noun('delivery', { of: supply }),
+          tense: 'can', destination: { preposition: facts.relay!.empty > 0 ? 'before' : 'to', term: facts.relay!.empty > 0 ? noun('delivery', { of: supply }) : destinations } })] : []),
       action('be', { subject: noun('access', { of: sourceTerm }), state: 'open' }), clickFor(target, action('deliver', {
-        object: supply, destination: { preposition: 'to', term: noun('receiver', { modifier: 'prepared', plural: true }) } })));
-    expected = check(action('move', { subject: supply, origin: sourceTerm,
-      destination: { preposition: 'toward', term: noun('receiver', { modifier: 'prepared', plural: true }) } }));
+        object: supply, destination: { preposition: 'toward', term: destinations } })));
+    expected = sentences(originLoss(sourceTerm), check(relay && facts.relay!.empty > 0
+      ? relate('or', action('fill', { subject: supply, object: relay }), receiverGain) : receiverGain));
   } else {
     const empty = count('pixel', storage!.empty, undefined, 'empty');
-    why = sentences(readyClause, action('have', { subject: storeTerm, object: empty }),
+    const prior = facts.previousReturn?.afterRef === evidence[0] && facts.previousReturn.kind === 'test_release'
+      && facts.previousReturn.contents.some(part => part.role === 'source' && part.unit === 'material' && source
+        && sameBox(part.box, source.box) && part.to < part.from && part.to === source.material)
+      && facts.previousReturn.contents.some(part => part.role === 'compartment' && part.unit === 'empty'
+        && sameBox(part.box, storage!.box) && part.to === part.from && part.to === storage!.empty)
+      && facts.previousReturn.contents.filter(part => part.role === 'receiver').length > 0
+      && facts.previousReturn.contents.filter(part => part.role === 'receiver').every(part => !part.changed)
+      ? facts.previousReturn : undefined;
+    why = sentences(...(kind === 'test_release' && prior ? [
+      action('confirm', { subject: noun('return', { modifier: 'earlier', evidenceActionRef: prior.afterRef }),
+        object: noun('release', { of: supply }), tense: 'past', negative: true }),
+      action('keep', { subject: storeTerm, object: empty, tense: 'past' }),
+    ] : []), readyClause, ...preparedFacts, action('have', { subject: storeTerm, object: empty }),
       compareTerms(empty, kind === 'test_release' ? 'is at most' : 'exceeds', count('pixel', storage!.limit)),
       action('be', { subject: noun('limit', { of: noun('test', { of: noun('release') }) }),
         object: noun('width', { of: noun('row', { article: 'a', of: storeTerm }) }) }),
       ...(kind === 'charge_storage' ? [action('hold', { subject: sourceTerm, object: count('pixel', source!.material, undefined, 'material') })] : []),
       clickFor(target, action(kind === 'test_release' ? 'test' : 'increase', { object: kind === 'test_release' ? noun('release', { of: supply }) : noun('fill', { of: storeTerm }) })));
-    expected = kind === 'test_release' ? check(action('move', { subject: supply, origin: storeTerm,
-      destination: { preposition: 'into', term: noun('receiver', { modifier: 'prepared', plural: true }) } }))
+    expected = kind === 'test_release' ? sentences(originLoss(storeTerm), check(receiverGain))
       : sentences(check(action('reduce', { subject: noun('command'), object: noun('material', { modifier: 'visible', of: sourceTerm }) })),
         check(facts.relay?.inletBox ? relate('or', action('enter', { subject: supply, object: named('relay', facts.relay.inletBox) }),
           action('fill', { subject: supply, object: storeTerm })) : action('fill', { subject: supply, object: storeTerm })));
@@ -211,6 +260,11 @@ export interface FieldIsolationReturn {
   readonly outcome: string;
   readonly continuation?: Phase;
   readonly alignedControl?: { readonly point: NativePoint; readonly field: NativeBox };
+  readonly releaseLimit?: number;
+  readonly inlet?: { readonly box: NativeBox; readonly before: readonly number[]; readonly after: readonly number[]; readonly changed: boolean };
+  readonly peerBranches?: readonly { readonly box: NativeBox; readonly before: boolean | null; readonly after: boolean | null }[];
+  readonly receiverGates?: readonly { readonly box: NativeBox; readonly receiver: NativeBox; readonly open: boolean | null; readonly full: boolean }[];
+  readonly controlsReady?: boolean;
   readonly completion?: { readonly level: number; readonly animationFrame: number; readonly beforeAnimationFrame?: number; readonly effectOnly?: true };
 }
 const span = (value: any): readonly [number, number] | null => value?.pixel_extent_interval?.length === 2
@@ -246,8 +300,11 @@ export function measureIsolationReturn(local: State, target: Target, before: Nat
 
 export function measureSupplyReturn(choice: SupplyChoice, layout: SupplyLayout, before: NativeRows, after: NativeRows,
   beforeRef: string, afterRef: string, outcome: string, completion?: FieldIsolationReturn['completion']): FieldIsolationReturn | undefined {
-  const boxes = [choice.target.bbox, ...layout.receivers.map(receiver => receiver.box),
-    ...(layout.stored ? layout.stores.map(store => store.box) : [layout.stock.box, layout.relay.box])];
+  const inlet = !layout.stored && layout.buffered ? layout.inlet : undefined;
+  const boxes = [choice.target.bbox, ...layout.receivers.flatMap(receiver => [receiver.box, receiver.gate.bbox]),
+    ...(layout.lossOutlets ?? []).map(outlet => outlet.gate.bbox),
+    ...(layout.stored ? layout.stores.map(store => store.box) : [layout.stock.box, layout.relay.box]),
+    ...(inlet ? [inlet.box, inlet.gate.bbox, ...inlet.peers.map(peer => peer.bbox)] : [])];
   if (!validRaster(before) || !validRaster(after) || before.length !== after.length || before[0]!.length !== after[0]!.length
     || !boxes.every(box => containsBox(before, box) && containsBox(after, box))) return;
   const contents: ContentsMeasure[] = [];
@@ -263,9 +320,33 @@ export function measureSupplyReturn(choice: SupplyChoice, layout: SupplyLayout, 
   }
   for (const receiver of layout.receivers) add('receiver', receiver.box, receiver.empty, 'empty');
   const wasOpen = gateOpen(before, choice.target, layout), opened = gateOpen(after, choice.target, layout);
+  const inletBefore = inlet && pixelValues(before, inlet.box), inletAfter = inlet && pixelValues(after, inlet.box);
+  const peerBranches = inlet?.peers.map(peer => ({ box: peer.bbox, before: gateOpen(before, peer, layout), after: gateOpen(after, peer, layout) }));
+  const receiverGates = layout.receivers.map(receiver => ({ box: receiver.gate.bbox, receiver: receiver.box,
+    open: gateOpen(after, receiver.gate, layout), full: full(after, receiver.box, receiver.empty) }));
+  const controlsReady = receiverGates.some(gate => gate.open === true && !gate.full)
+    && receiverGates.every(gate => gate.open === !gate.full)
+    && (layout.lossOutlets ?? []).every(outlet => gateOpen(after, outlet.gate, layout) === false)
+    && (!inlet || gateOpen(after, inlet.gate, layout) === true && peerBranches!.every(peer => peer.after === false))
+    && (layout.stored || layout.buffered || gateOpen(after, layout.relay.gate, layout) === true);
   return { schema: 'sic.field-isolation-return.v1', beforeRef, afterRef, kind: choice.kind, control: choice.target.point,
     fields: [], contents, ...(opened === null || opened === wasOpen ? {} : { controlState: opened ? 'open' as const : 'closed' as const }), outcome,
+    receiverGates, controlsReady,
+    ...(!layout.stored && layout.buffered ? { releaseLimit: layout.relay.box[2] - layout.relay.box[0] + 1 } : {}),
+    ...(inlet && inletBefore && inletAfter ? { inlet: { box: inlet.box, before: inletBefore, after: inletAfter,
+      changed: inletBefore.some((value, index) => value !== inletAfter[index]) }, peerBranches } : {}),
     ...(completion ? { completion } : {}) };
+}
+
+/** Every measured region named by the result belongs in the native comparison.
+ * Shared renderers may limit highlight labels, but this supplies the full crop. */
+export function fieldSupplyReturnFocus(value: FieldIsolationReturn, target: NativeBox): NativeBoardFocus[] {
+  return [{ label: 'Tested control', box: target },
+    ...value.contents.map(part => ({ label: part.role === 'source' ? 'Source contents' : part.role === 'compartment' ? 'Storage contents'
+      : part.role === 'relay' ? 'Relay contents' : 'Receiver contents', box: part.box })),
+    ...(value.receiverGates ?? []).map(gate => ({ label: 'Receiver control', box: gate.box })),
+    ...(value.inlet ? [{ label: 'Incoming relay appearance', box: value.inlet.box }] : []),
+    ...(value.peerBranches ?? []).map(peer => ({ label: 'Paired inlet control', box: peer.box }))];
 }
 
 /** The buffered chamber can fill and release during one command. Comparing
@@ -316,6 +397,18 @@ export function readFieldIsolationReturn(value: unknown, beforeRef: string, afte
     && ['empty', 'material'].includes(m.unit) && integer(m.from) && integer(m.to) && typeof m.changed === 'boolean'
     && Math.max(m.from, m.to) <= (m.box[2] - m.box[0] + 1) * (m.box[3] - m.box[1] + 1))) return;
   if (f.controlState !== undefined && !['open', 'closed', 'turned'].includes(f.controlState)) return;
+  if (f.releaseLimit !== undefined && (!integer(f.releaseLimit) || f.releaseLimit < 1)) return;
+  if (f.controlsReady !== undefined && typeof f.controlsReady !== 'boolean') return;
+  const orientation = (value: unknown) => value === true || value === false || value === null;
+  if (f.peerBranches !== undefined && (!Array.isArray(f.peerBranches) || f.peerBranches.some(peer => !peer || !box(peer.box)
+    || !orientation(peer.before) || !orientation(peer.after)))) return;
+  if (f.receiverGates !== undefined && (!Array.isArray(f.receiverGates) || f.receiverGates.some(gate => !gate || !box(gate.box)
+    || !box(gate.receiver) || !orientation(gate.open) || typeof gate.full !== 'boolean'))) return;
+  if (f.inlet !== undefined && (!f.inlet || !box(f.inlet.box) || !Array.isArray(f.inlet.before) || !Array.isArray(f.inlet.after)
+    || ![...f.inlet.before, ...f.inlet.after].every(integer)
+    || f.inlet.before.length !== (f.inlet.box[2] - f.inlet.box[0] + 1) * (f.inlet.box[3] - f.inlet.box[1] + 1)
+    || f.inlet.after.length !== f.inlet.before.length || typeof f.inlet.changed !== 'boolean'
+    || f.inlet.changed !== f.inlet.before.some((value, index) => value !== f.inlet!.after[index]))) return;
   if (f.continuation !== undefined && !['discover', 'repeat', 'reverse', 'restore', 'isolate', 'serve'].includes(f.continuation)) return;
   if (f.alignedControl && (!Array.isArray(f.alignedControl.point) || f.alignedControl.point.length !== 2
     || !f.alignedControl.point.every(integer) || !box(f.alignedControl.field))) return;
@@ -333,6 +426,12 @@ const intervalTerm = ([low, high]: readonly [number, number]) => low === high ? 
  * reserved for the five-lot integration; the live inherited result stays orange. */
 export function composeFieldIsolationReturn(f: FieldIsolationReturn): Clause {
   const clauses: Clause[] = [];
+  // These are the positive results returned by supplyOutcome. A measured crop
+  // alone does not authorize another action when the producer stopped.
+  const acceptedSupply = ['grated_outlet_isolated_preserving_supply', 'gate_changed_preserving_visible_stock_and_contents',
+    'stored_supply_released_by_its_gate', 'upstream_relay_primed_before_storage',
+    'storage_charge_observed_without_outlet_transfer', 'stock_decreased_without_resolved_storage_rise',
+    'stored_supply_released_to_receivers', 'receiver_saturation_observed', 'observed_stock_delivered_to_a_basin'].includes(f.outcome);
   if (f.completion?.beforeAnimationFrame !== undefined) clauses.push(action('compare', {
     object: reference('frame', f.completion.beforeAnimationFrame), destination: { preposition: 'with', term: reference('frame', f.completion.animationFrame) } }));
   if (f.controlState) clauses.push(action(f.controlState === 'turned' ? 'rotate' : f.controlState === 'open' ? 'open' : 'close', {
@@ -357,11 +456,21 @@ export function composeFieldIsolationReturn(f: FieldIsolationReturn): Clause {
   }
   if (f.alignedControl) clauses.push(action('align', { subject: noun('control', { location: at(f.alignedControl.point) }),
     destination: { preposition: 'with', term: named('field', f.alignedControl.field) } }));
+  if (f.inlet) clauses.push(action(f.inlet.changed ? 'change' : 'keep', {
+    subject: noun('appearance', { of: noun('relay', { modifier: 'incoming', location: at(middle(f.inlet.box)) }) }),
+    ...(f.inlet.changed ? {} : { object: noun('pattern', { article: 'its', modifier: 'earlier' }) }), tense: 'past' }));
+  for (const peer of f.peerBranches ?? []) clauses.push(peer.before === false && peer.after === false
+    ? action('stay', { subject: named('control', peer.box), state: 'closed', tense: 'past' })
+    : peer.before === false && peer.after === true ? action('open', { subject: named('control', peer.box), tense: 'past' })
+      : peer.before === true && peer.after === true ? action('stay', { subject: named('control', peer.box), state: 'open', tense: 'past' })
+      : action('remain', { subject: noun('orientation', { of: named('control', peer.box) }), state: 'unconfirmed' }));
   for (const part of f.contents) {
     const subject = named(part.role, part.box);
     if (part.from !== part.to) clauses.push(action('change', { subject: noun('count', { of: noun('pixel', { modifier: part.unit, plural: true, location: subject }) }),
       origin: count('pixel', part.from, undefined, part.unit), destination: { preposition: 'to', term: count('pixel', part.to, undefined, part.unit) }, tense: 'past' }));
     else clauses.push(action('keep', { subject, object: count('pixel', part.to, undefined, part.unit), tense: 'past' }));
+    if (part.unit === 'empty' && part.to < part.from) clauses.push(action('increase', {
+      subject: noun('fill', { of: subject }), tense: 'past' }));
   }
   const receivers = f.contents.filter(part => part.role === 'receiver' && part.unit === 'empty' && part.to < part.from);
   const stores = f.contents.filter(part => part.role === 'compartment' && part.unit === 'empty' && part.to > part.from);
@@ -372,12 +481,44 @@ export function composeFieldIsolationReturn(f: FieldIsolationReturn): Clause {
   if ((release || delivery) && origins.length && receivers.length) clauses.push(action('move', { subject: noun('material', { article: undefined }),
     origin: list(origins.map(part => named(part.role, part.box))),
     destination: { preposition: 'into', term: list(receivers.map(part => named('receiver', part.box))) }, tense: 'past' }));
-  if (release && f.kind !== 'release_store' && !stores.length) clauses.push(action('remain', {
+  if (release && f.kind !== 'release_store' && f.kind !== 'test_release' && !stores.length) clauses.push(action('remain', {
     subject: noun('release', { of: noun('material', { article: undefined }), location: noun('compartment') }), state: 'unconfirmed' }));
   if (f.outcome === 'stock_decreased_without_resolved_storage_rise') clauses.push(action('remain', {
     subject: noun('destination', { of: noun('material', { modifier: 'transferred' }) }), state: 'unconfirmed' }));
-  else if (f.outcome === 'upstream_relay_primed_before_storage') clauses.push(action('change', {
-    subject: noun('relay', { modifier: 'incoming' }), tense: 'past' }));
+  const compartments = f.contents.filter(part => part.role === 'compartment' && part.unit === 'empty');
+  const relays = f.contents.filter(part => part.role === 'relay' && part.unit === 'empty');
+  const relayFilled = relays.filter(part => part.to < part.from);
+  const observedReceivers = f.contents.filter(part => part.role === 'receiver');
+  if (relayFilled.length && !receivers.length && sources.length) clauses.push(action('move', { subject: material(),
+    origin: list(sources.map(part => named('source', part.box))), destination: { preposition: 'into', term: list(relayFilled.map(part => named('relay', part.box))) }, tense: 'past' }));
+  if (['deliver', 'charge_storage', 'test_release'].includes(f.kind) && observedReceivers.length && !receivers.length) clauses.push(action('receive', {
+    subject: list(observedReceivers.map(part => named('receiver', part.box))), object: material(), tense: 'past', negative: true }));
+  if (f.kind === 'test_release' && !stores.length) clauses.push(action('remain', {
+    subject: noun('release', { of: material(), location: compartments.length ? list(compartments.map(part => named('compartment', part.box))) : noun('compartment') }), state: 'unconfirmed' }));
+  if (!f.completion && acceptedSupply && f.controlsReady && f.contents.some(part => part.role === 'source' && part.to > 0)) {
+    if (f.kind === 'deliver' && relayFilled.length && !receivers.length) clauses.push(action('use', { subject: such('SIC'), object: input(6, f.control), tense: 'can',
+      purpose: action(relays.some(part => part.to > 0) ? 'fill' : 'test', { object: relays.some(part => part.to > 0)
+        ? list(relays.filter(part => part.to > 0).map(part => named('relay', part.box))) : noun('delivery', { of: material() }) }) }));
+    if (['charge_storage', 'test_release'].includes(f.kind) && f.releaseLimit !== undefined && compartments.length === 1) {
+      const store = compartments[0]!, within = store.to <= f.releaseLimit;
+      clauses.push(action('require', { subject: noun('test', { of: noun('release') }),
+        object: { ...count('pixel', f.releaseLimit, undefined, 'empty'), quantity: 'at most' },
+        destination: { preposition: 'in', term: named('compartment', store.box) } }),
+        relate('so', compareTerms(count('pixel', store.to, undefined, 'empty'), within ? 'is at most' : 'exceeds', count('pixel', f.releaseLimit)),
+          action('use', { subject: such('SIC'), object: input(6, f.control), tense: 'can', purpose: within
+            ? action('test', { object: noun('release', { of: material(), location: named('compartment', store.box) }) })
+            : check(action('increase', { subject: noun('fill', { of: named('compartment', store.box) }) })) })));
+    }
+  }
+  if (!f.completion && acceptedSupply && ['deliver', 'release_store'].includes(f.kind)) {
+    for (const gate of f.receiverGates ?? []) if (gate.open === true && gate.full) clauses.push(action('close', {
+      subject: such('SIC'), object: named('control', gate.box), tense: 'can', purpose: action('protect', {
+        object: noun('material', { of: named('receiver', gate.receiver) }) }) }));
+  }
+  if (f.kind === 'serve' && !f.completion) clauses.push(isolatedEffect(f)
+    ? action('repeat', { subject: such('SIC'), object: input(6, f.control), tense: 'can',
+      purpose: action('preserve', { object: list(f.fields.filter(field => field.isolated).map(field => named('field', field.box))) }) })
+    : action('stop', { subject: such('SIC'), object: noun('test'), tense: 'must' }));
   if (f.continuation === 'repeat') clauses.push(action('repeat', { subject: such('SIC'), object: input(6, f.control), tense: 'can',
     purpose: action('compare', { object: noun('change', { plural: true }) }) }));
   else if (f.continuation === 'reverse') clauses.push(action('test', { subject: such('SIC'), object: noun('control', { modifier: 'other' }), tense: 'can',

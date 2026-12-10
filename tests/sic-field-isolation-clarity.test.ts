@@ -5,7 +5,11 @@ import type { SupplyChoice, SupplyLayout } from '../src/sic/supply-distribution.
 import { captureChoiceRationale } from '../src/sic/choice-rationale.ts';
 import { isReasoningClause, renderSentence } from '../src/sic/reasoning-english.ts';
 import { fieldIsolationChoice, fieldSupplyChoice, supplyChoiceFacts, measureIsolationReturn, measureSupplyReturn,
-  measureSupplyCompletionReturn, readFieldIsolationReturn, composeFieldIsolationReturn } from '../src/sic/field-isolation-clarity.ts';
+  measureSupplyCompletionReturn, readFieldIsolationReturn, composeFieldIsolationReturn, fieldSupplyReturnFocus } from '../src/sic/field-isolation-clarity.ts';
+import { createSicFieldIsolation } from '../src/sic/field-isolation.ts';
+import { chooseSupplyCommand } from '../src/sic/supply-distribution.ts';
+import { measureNativeObservation } from '../src/logos-engine/v6-native-observer.ts';
+import { splitNativeState, hydrateNativeState } from '../src/logos-engine/v6-native-state-graph.ts';
 import { fieldStates } from '../src/logos-engine/v6-field-service-observation.ts';
 
 const beforeRef = 'clarity:epoch:1:revision:0:frame:0123456789abcdef';
@@ -68,7 +72,8 @@ test('the release test carries the exact room and row threshold, without asserti
   assert.match(renderSentence(release.clause), /3 open receivers have room/);
   assert.match(renderSentence(release.clause), /9 empty pixels are at most 9 pixels/);
   assert.match(renderSentence(release.clause), /width of a row/);
-  assert.match(renderSentence(release.expected!), /^Check whether material moves from the compartment/);
+  assert.match(renderSentence(release.expected!), /reduces the visible material of the compartment/);
+  assert.match(renderSentence(release.expected!), /prepared receiver receives material/);
   assert.match(renderSentence(charging.clause), /18 empty pixels exceed 9 pixels/);
   assert.equal((release.facts.storage as any).empty, 9);
   assert.equal((charging.facts.storage as any).empty, 18);
@@ -181,4 +186,279 @@ test('an effect-only winning witness keeps the exact winning condition open', ()
   assert.ok(result);
   assert.match(renderSentence(composeFieldIsolationReturn(result)), /SIC completed level 1/);
   assert.match(renderSentence(composeFieldIsolationReturn(result)), /exact condition of the completion remains unconfirmed/);
+});
+
+
+function paintGate(board: number[][], point: NativePoint, opened: boolean) {
+  const [x, y] = point;
+  for (let yy = y - 2; yy <= y + 2; yy++) for (let xx = x - 2; xx <= x + 2; xx++) board[yy]![xx] = 0;
+  const offsets = [[-2, -1], [-2, 0], [-2, 1], [-1, 0], [2, -1], [2, 0], [2, 1], [1, 0]];
+  for (const [dx, dy] of offsets) board[y + (opened ? dy! : dx!)]![x + (opened ? dx! : -dy!)] = 4;
+}
+const gateAt = (x: number, y: number) => ({ bbox: [x - 2, y - 1, x + 2, y + 1] as NativeBox,
+  point: [x, y] as NativePoint, orientation: 'horizontal' });
+function supplyFixture(buffered = true) {
+  const board = rows(), stock = { box: [1, 1, 8, 1] as NativeBox, palette: 2 };
+  const receiver1 = { box: [14, 3, 16, 5] as NativeBox, empty: 0, gate: gateAt(19, 9) };
+  const receiver2 = { box: [18, 3, 20, 5] as NativeBox, empty: 0, gate: gateAt(19, 13) };
+  const relay = { box: [5, 6, 13, 7] as NativeBox, empty: 0, gate: gateAt(3, 12) };
+  const layout: SupplyLayout = buffered
+    ? { buffered: true, stock, relay, pump: target, receivers: [receiver1, receiver2], openOrientation: 'horizontal', lossOutlets: [] }
+    : { buffered: false, stock, relay, pump: target, receivers: [receiver1, receiver2], openOrientation: 'horizontal' };
+  for (let x = 1; x <= 8; x++) board[1]![x] = 2;
+  paintGate(board, receiver1.gate.point, true); paintGate(board, receiver2.gate.point, true);
+  if (!buffered) paintGate(board, relay.gate.point, true);
+  return { board, layout, stock, relay, receiver1, receiver2 };
+}
+function setStorage(board: number[][], empty: number) {
+  let filled = 18 - empty;
+  for (let y = 7; y >= 6; y--) for (let x = 5; x <= 13; x++) board[y]![x] = filled-- > 0 ? 2 : 0;
+}
+function setStock(board: number[][], remaining: number) {
+  for (let x = 1; x <= 8; x++) board[1]![x] = x <= remaining ? 2 : 0;
+}
+
+test('serve repeats only after a changed active field and a preserved isolated field, including reservoir-only progress', () => {
+  const fields = [
+    { id: 'active', bbox: [10, 10, 13, 15] as NativeBox, axis: 1, side: 0, fill_palette: 2, alternative_fill_palette: 0 },
+    { id: 'isolated', bbox: [17, 10, 20, 15] as NativeBox, axis: 1, side: 0, fill_palette: 2, alternative_fill_palette: 0 },
+    { id: 'reserve', bbox: [2, 20, 7, 21] as NativeBox, axis: 0, side: 1, fill_palette: 2, alternative_fill_palette: 0 },
+  ];
+  const first = rows(), second = rows();
+  for (let y = 20; y <= 21; y++) for (let x = 2; x <= 7; x++) { first[y]![x] = 2; if (x < 6) second[y]![x] = 2; }
+  const serve = { ...local, phase: 'serve' as const, fields, other: 'isolated', gate: target, history: [fieldStates(first, fields)] };
+  const actual = measureIsolationReturn(serve, target, first, second, fields, beforeRef, afterRef, 'field_comparison_supported', 'serve')!;
+  assert.ok(readFieldIsolationReturn(actual, beforeRef, afterRef));
+  assert.equal(actual.fields.filter(field => field.changed).length, 1);
+  assert.match(renderSentence(composeFieldIsolationReturn(actual)), /SIC can repeat Click/);
+  const next = fieldIsolationChoice({ ...serve, previousServe: actual }, target, [afterRef]);
+  assert.ok(captureChoiceRationale(next, { ...capturedAt, observationRef: afterRef, sequence: 1 }));
+  assert.match(renderSentence(next.clause), /earlier return preserved the field/);
+  assert.match(renderSentence(next.expected!), /changes or the field/);
+  assert.doesNotMatch(renderSentence(fieldIsolationChoice({ ...serve, previousServe: { ...actual, afterRef: 'foreign' } }, target, [afterRef]).clause),
+    /earlier return preserved/);
+  const unchanged = measureIsolationReturn(serve, target, first, first, fields, beforeRef, afterRef, 'field_comparison_supported', 'serve')!;
+  assert.match(renderSentence(composeFieldIsolationReturn(unchanged)), /SIC must stop the test/);
+  assert.doesNotMatch(renderSentence(composeFieldIsolationReturn(unchanged)), /can repeat/);
+  second[15]![17] = 2;
+  const broken = measureIsolationReturn(serve, target, first, second, fields, beforeRef, afterRef, 'field_prediction_refuted')!;
+  assert.match(renderSentence(composeFieldIsolationReturn(broken)), /SIC must stop the test/);
+  assert.doesNotMatch(renderSentence(composeFieldIsolationReturn(broken)), /can repeat/);
+  const rotation = measureIsolationReturn({ ...serve, phase: 'isolate' }, target, first, first, fields, beforeRef, afterRef, 'field_comparison_supported', 'serve')!;
+  assert.doesNotMatch(renderSentence(composeFieldIsolationReturn(rotation)), /can repeat|preserved the field/);
+});
+
+test('priming a relay is separate from receiving material, and only the remaining prepared receiver is named', () => {
+  const { board, layout, receiver1, receiver2, relay } = supplyFixture(false), second = structuredClone(board);
+  setStock(second, 4); setStorage(second, 9);
+  const choice: SupplyChoice = { kind: 'deliver', target };
+  const result = measureSupplyReturn(choice, layout, board, second, beforeRef, afterRef, 'observed_stock_delivered_to_a_basin')!;
+  assert.equal(result.controlsReady, true);
+  assert.match(renderSentence(composeFieldIsolationReturn(result)), /fill of the relay.*increased/);
+  assert.match(renderSentence(composeFieldIsolationReturn(result)), /Material moved from the source.*into the relay/);
+  assert.doesNotMatch(renderSentence(composeFieldIsolationReturn(result)), /into the receiver/);
+  assert.match(renderSentence(composeFieldIsolationReturn(result)), /did not receive material/);
+  assert.match(renderSentence(composeFieldIsolationReturn(result)), /SIC can use Click.*to fill the relay/);
+  const waiting = fieldSupplyChoice(supplyChoiceFacts(board, layout, choice), [beforeRef])!;
+  assert.match(renderSentence(waiting.expected!), /fills the relay.*or the receiver/);
+  for (let y = 3; y <= 5; y++) for (let x = 14; x <= 16; x++) second[y]![x] = 2;
+  setStorage(second, 0); paintGate(second, receiver1.gate.point, false);
+  const pending = fieldSupplyChoice(supplyChoiceFacts(second, layout, choice), [afterRef])!;
+  assert.match(renderSentence(pending.clause), /receiver at pixel \(20, 5\)/);
+  assert.doesNotMatch(renderSentence(pending.clause), /receiver at pixel \(16, 5\)/);
+  const established = fieldSupplyChoice(supplyChoiceFacts(board, layout, { kind: 'open_relay', target: relay.gate },
+    { relayBasis: { extent: [9, 2], calibrationRef: beforeRef } }), [afterRef, beforeRef])!;
+  assert.match(renderSentence(established.clause), /size of the relay.*matches the size of the measured relay/);
+  assert.doesNotMatch(renderSentence(established.clause), /control.*transferred/);
+  assert.ok(fieldSupplyReturnFocus(result, target.bbox).some(item => JSON.stringify(item.box) === JSON.stringify(receiver2.gate.bbox)));
+});
+
+test('release Check names origin loss and an inclusive alternative between prepared receivers', () => {
+  const { board, layout } = supplyFixture();
+  setStorage(board, 9);
+  const choice = fieldSupplyChoice(supplyChoiceFacts(board, layout, { kind: 'test_release', target }), [beforeRef])!;
+  const expected = renderSentence(choice.expected!);
+  assert.match(expected, /reduces the visible material of the compartment/);
+  assert.match(expected, /receiver at pixel \(16, 5\) receives material or the receiver at pixel \(20, 5\) receives material/);
+  const changed = structuredClone(board); setStock(changed, 4); changed[5]![14] = 2;
+  const received = measureSupplyReturn({ kind: 'deliver', target }, layout, board, changed, beforeRef, afterRef, 'observed_stock_delivered_to_a_basin')!;
+  const text = renderSentence(composeFieldIsolationReturn(received));
+  assert.match(text, /into the receiver at pixel \(16, 5\)/);
+  assert.doesNotMatch(text, /into the receiver at pixel \(20, 5\)/);
+});
+
+test('fewer empty pixels mean increased storage fill, with the exact threshold controlling the next question', () => {
+  const { board, layout } = supplyFixture(), second = structuredClone(board);
+  setStock(second, 2); setStorage(second, 9);
+  const choice: SupplyChoice = { kind: 'charge_storage', target };
+  const actual = measureSupplyReturn(choice, layout, board, second, beforeRef, afterRef, 'storage_charge_observed_without_outlet_transfer')!;
+  assert.ok(readFieldIsolationReturn(actual, beforeRef, afterRef));
+  assert.equal(actual.releaseLimit, 9); assert.equal(actual.controlsReady, true);
+  const text = renderSentence(composeFieldIsolationReturn(actual));
+  assert.match(text, /from 18 empty pixels to 9 empty pixels/);
+  assert.match(text, /fill of the compartment.*increased/);
+  assert.match(text, /test of the release requires at most 9 empty pixels/);
+  assert.match(text, /SIC can use Click.*to test the release/);
+  assert.doesNotMatch(text, /Material moved.*into the receiver|6 pixels.*9 pixels/);
+  setStorage(second, 10);
+  const below = measureSupplyReturn(choice, layout, board, second, beforeRef, afterRef, 'storage_charge_observed_without_outlet_transfer')!;
+  assert.match(renderSentence(composeFieldIsolationReturn(below)), /10 empty pixels exceed 9 pixels/);
+  assert.doesNotMatch(renderSentence(composeFieldIsolationReturn(below)), /to test the release/);
+  const clipped = structuredClone(actual); (clipped as any).releaseLimit = -1;
+  assert.equal(readFieldIsolationReturn(clipped, beforeRef, afterRef), undefined);
+});
+
+test('a release retry cites the immediately preceding unresolved return and survives record/restore', async () => {
+  const { board, layout } = supplyFixture(), second = structuredClone(board);
+  setStorage(board, 9); setStorage(second, 9); setStock(second, 4);
+  const choice: SupplyChoice = { kind: 'test_release', target };
+  const calibrationRef = 'clarity:epoch:0:revision:8:frame:0011223344556677';
+  const relayBasis = { extent: [9, 2] as const, calibrationRef };
+  const producer = createSicFieldIsolation(), prior = { epoch: 1, layout, refs: [beforeRef, calibrationRef], stopped: false, relayBasis };
+  producer.restore!({ state: null, supply: { relay: [9, 2], receiver: [3, 3], stock: [8, 1], pump: [3, 3],
+    openOrientation: 'horizontal', completed: 0, refs: [calibrationRef, beforeRef], relayBasis }, distribution: prior });
+  const before = { observation_ref: beforeRef, level_epoch: 1, levels_completed: 0, state: 'NOT_FINISHED' } as any;
+  const after = { ...before, observation_ref: afterRef };
+  const proposal = { distribution: prior, choice, needId: 'test' } as any;
+  await producer.record!(before, after, { action_ref: 'ACTION6', data: { x: 3, y: 3 } }, board, second, proposal, 0, [second]);
+  const saved = producer.state!() as any, previousReturn = saved.distribution.previousReturn;
+  assert.equal(previousReturn.afterRef, afterRef);
+  assert.equal(saved.distribution.stopped, false);
+  const restored = createSicFieldIsolation(); restored.restore!(structuredClone(saved));
+  assert.deepEqual(restored.state!(), saved);
+  const facts = supplyChoiceFacts(second, layout, choice, { previousReturn: (restored.state!() as any).distribution.previousReturn });
+  const retry = fieldSupplyChoice(facts, [afterRef])!;
+  assert.ok(captureChoiceRationale(retry, { ...capturedAt, observationRef: afterRef, sequence: 1 }));
+  assert.match(renderSentence(retry.clause), /earlier return did not confirm the release/);
+  assert.match(renderSentence(retry.clause), /9 empty pixels are at most 9 pixels/);
+  assert.doesNotMatch(renderSentence(fieldSupplyChoice({ ...facts, previousReturn: { ...previousReturn, afterRef: 'foreign' } }, [afterRef])!.clause),
+    /earlier return did not confirm/);
+  assert.doesNotMatch(renderSentence(fieldSupplyChoice(supplyChoiceFacts(second, layout, choice), [afterRef])!.clause),
+    /earlier return did not confirm/);
+  const measuredAfter = await measureNativeObservation({ frame_rows: second, frame_hash: 'fedcba9876543210',
+    level: 1, state: 'NOT_FINISHED', levels_completed: 0, available_action_refs: ['ACTION6'] } as any, 1, 'clarity');
+  const proposed = await restored.propose(measuredAfter, second, [], 1);
+  assert.ok(proposed);
+  const actualChoice = (proposed as any).steps[0].resolutionExplanation.choice;
+  assert.ok(captureChoiceRationale(actualChoice, { ...capturedAt, observationRef: afterRef, sequence: 1 }));
+  assert.match(renderSentence(actualChoice.clause), /earlier return did not confirm the release/);
+  const graph = splitNativeState({ proposal: proposed, family: restored.state!() }, 'valv:retry');
+  const hydrated = hydrateNativeState(graph.root, id => graph.fragments.find(fragment => fragment.id === id)) as any;
+  assert.deepEqual(hydrated.proposal, proposed);
+  assert.equal(hydrated.family.distribution.previousReturn.afterRef, afterRef);
+  assert.equal(hydrated.family.distribution.relayBasis.calibrationRef, calibrationRef);
+  restored.restore!(hydrated.family);
+  const third = structuredClone(second); setStock(third, 2);
+  const nextRef = 'clarity:epoch:1:revision:2:frame:8899aabbccddeeff';
+  const recorded = await restored.record!(measuredAfter, { ...measuredAfter, revision: 2, observation_ref: nextRef },
+    proposed.actions[0]!, second, third, hydrated.proposal, 0, [third]);
+  const retained = splitNativeState({ record: recorded, family: restored.state!() }, 'valv:retry:return');
+  const retainedAfter = hydrateNativeState(retained.root, id => retained.fragments.find(fragment => fragment.id === id)) as any;
+  assert.equal(retainedAfter.family.distribution.previousReturn.afterRef, nextRef);
+  assert.deepEqual(retainedAfter.record, recorded);
+});
+
+test('inlet appearance and paired branch states are read again from the return, never copied from the choice', () => {
+  const { board, layout } = supplyFixture();
+  if (layout.stored || !layout.buffered) throw Error('buffered fixture');
+  const inlet = { box: [4, 11, 6, 13] as NativeBox, gate: gateAt(6, 16), peers: [gateAt(14, 16)] };
+  const buffered: SupplyLayout = { ...layout, inlet };
+  paintGate(board, inlet.gate.point, false); paintGate(board, inlet.peers[0]!.point, false);
+  const opened = structuredClone(board); paintGate(opened, inlet.gate.point, true);
+  const choice: SupplyChoice = { kind: 'open_relay', target: inlet.gate };
+  const returned = measureSupplyReturn(choice, buffered, board, opened, beforeRef, afterRef, 'gate_changed_preserving_visible_stock_and_contents')!;
+  assert.ok(readFieldIsolationReturn(returned, beforeRef, afterRef));
+  assert.deepEqual(returned.peerBranches?.map(peer => [peer.before, peer.after]), [[false, false]]);
+  assert.match(renderSentence(composeFieldIsolationReturn(returned)), /control at pixel \(15, 17\) stayed closed/);
+  const wrong = structuredClone(opened); paintGate(wrong, inlet.peers[0]!.point, true);
+  const violated = measureSupplyReturn(choice, buffered, board, wrong, beforeRef, afterRef, 'supply_return_contradicted')!;
+  assert.equal(violated.controlsReady, false);
+  assert.match(renderSentence(composeFieldIsolationReturn(violated)), /control at pixel \(15, 17\) opened/);
+  assert.doesNotMatch(renderSentence(composeFieldIsolationReturn(violated)), /control at pixel \(15, 17\) stayed closed/);
+  const charged = structuredClone(opened); setStock(charged, 4); charged[11]![4] = 7;
+  const primed = measureSupplyReturn({ kind: 'charge_storage', target }, buffered, opened, charged, beforeRef, afterRef, 'upstream_relay_primed_before_storage')!;
+  assert.equal(primed.inlet?.changed, true);
+  assert.match(renderSentence(composeFieldIsolationReturn(primed)), /appearance of the incoming relay at pixel \(6, 13\) changed/);
+  assert.match(renderSentence(composeFieldIsolationReturn(primed)), /compartment.*kept 18 empty pixels/);
+  assert.doesNotMatch(renderSentence(composeFieldIsolationReturn(primed)), /Material moved/);
+  const missingChange = structuredClone(opened); setStock(missingChange, 4);
+  const unresolved = measureSupplyReturn({ kind: 'charge_storage', target }, buffered, opened, missingChange, beforeRef, afterRef, 'upstream_relay_primed_before_storage')!;
+  assert.doesNotMatch(renderSentence(composeFieldIsolationReturn(unresolved)), /incoming relay.*changed/);
+  assert.equal(readFieldIsolationReturn({ ...primed, inlet: { ...primed.inlet!, changed: false } }, beforeRef, afterRef), undefined);
+  const focus = fieldSupplyReturnFocus(returned, inlet.gate.bbox);
+  assert.ok(focus.some(item => JSON.stringify(item.box) === JSON.stringify(inlet.peers[0]!.bbox)));
+  assert.ok(focus.some(item => JSON.stringify(item.box) === JSON.stringify(inlet.box)));
+});
+
+test('the selected patterned outlet stays identifiable among two branches', () => {
+  const { board, layout } = supplyFixture();
+  const closed = { box: [0, 21, 4, 23] as NativeBox, gate: gateAt(3, 18) };
+  const opened = { box: [11, 21, 15, 23] as NativeBox, gate: gateAt(13, 18) };
+  paintGate(board, closed.gate.point, false); paintGate(board, opened.gate.point, true);
+  const withLoss: SupplyLayout = { ...layout, lossOutlets: [closed, opened] };
+  const choice = chooseSupplyCommand(board, withLoss)!;
+  assert.equal(choice.kind, 'close_loss');
+  assert.deepEqual(choice.target.point, opened.gate.point);
+  const why = renderSentence(fieldSupplyChoice(supplyChoiceFacts(board, withLoss, choice), [beforeRef])!.clause);
+  assert.match(why, /patterned outlet at pixel \(14, 23\)/);
+  assert.doesNotMatch(why, /patterned outlet at pixel \(3, 23\)/);
+});
+
+
+test('a contradicted supply return stops the producer and cannot authorize another charge or protective closure', async () => {
+  const { board, layout, receiver1 } = supplyFixture(), producer = createSicFieldIsolation();
+  const prior = { epoch: 1, layout, refs: [beforeRef], stopped: false };
+  const before = { observation_ref: beforeRef, level_epoch: 1, levels_completed: 0, state: 'NOT_FINISHED' } as any;
+  const after = { ...before, observation_ref: afterRef };
+  const returned = await producer.record!(before, after, { action_ref: 'ACTION6', data: { x: 3, y: 3 } }, board, board,
+    { distribution: prior, choice: { kind: 'charge_storage', target }, needId: 'test' } as any, 0, [board]);
+  const measured = (returned as any).resolutionObservation;
+  assert.equal((producer.state!() as any).distribution.stopped, true);
+  assert.equal(measured.outcome, 'supply_return_contradicted');
+  assert.equal(measured.controlsReady, true);
+  const text = renderSentence(composeFieldIsolationReturn(measured));
+  assert.match(text, /did not support the prediction/);
+  assert.doesNotMatch(text, /SIC can use|SIC can close/);
+  assert.doesNotMatch(renderSentence(composeFieldIsolationReturn({ ...measured, outcome: 'unknown_return' })), /SIC can use|SIC can close/);
+  const filled = structuredClone(board);
+  for (let y = 3; y <= 5; y++) for (let x = 14; x <= 16; x++) filled[y]![x] = 2;
+  const failed = measureSupplyReturn({ kind: 'deliver', target }, layout, board, filled, beforeRef, afterRef, 'supply_return_contradicted')!;
+  assert.equal(failed.receiverGates?.find(gate => JSON.stringify(gate.box) === JSON.stringify(receiver1.gate.bbox))?.full, true);
+  assert.doesNotMatch(renderSentence(composeFieldIsolationReturn(failed)), /SIC can close/);
+  const direct = supplyFixture(false), saturated = structuredClone(direct.board);
+  setStock(saturated, 4);
+  for (let y = 3; y <= 5; y++) for (let x = 14; x <= 16; x++) saturated[y]![x] = 2;
+  const accepted = measureSupplyReturn({ kind: 'deliver', target }, direct.layout, direct.board, saturated, beforeRef, afterRef, 'receiver_saturation_observed')!;
+  assert.match(renderSentence(composeFieldIsolationReturn(accepted)), /SIC can close the control/);
+  assert.ok(fieldSupplyReturnFocus(accepted, target.bbox).some(item => JSON.stringify(item.box) === JSON.stringify(receiver1.gate.bbox)));
+});
+
+test('relay calibration retains its actual earlier return across the level boundary and restore', async () => {
+  const { board, layout, stock, relay, receiver1, receiver2 } = supplyFixture(false);
+  const calibrationBefore = 'clarity:epoch:1:revision:7:frame:0123456789abcdef';
+  const calibrationAfter = 'clarity:epoch:1:revision:8:frame:fedcba9876543210';
+  const boundary = 'clarity:epoch:2:revision:0:frame:0011223344556677';
+  const calibration = { basins: [relay, receiver1, receiver2], stock, relay: relay.box, receivers: [receiver1.box],
+    openOrientation: 'horizontal', refs: [calibrationBefore, calibrationAfter] };
+  const producer = createSicFieldIsolation();
+  const before = { observation_ref: calibrationAfter, level_epoch: 1, levels_completed: 0, state: 'NOT_FINISHED' } as any;
+  const after = { ...before, observation_ref: boundary, level_epoch: 2, levels_completed: 1 };
+  await producer.record!(before, after, { action_ref: 'ACTION6', data: { x: 3, y: 3 } }, board, board,
+    { local: { ...local, phase: 'serve', supplyCalibration: calibration }, target, needId: 'test' } as any, 0, [board]);
+  const saved = producer.state!() as any;
+  assert.deepEqual(saved.supply.refs, [calibrationBefore, calibrationAfter, boundary]);
+  assert.deepEqual(saved.supply.relayBasis, { extent: [9, 2], calibrationRef: calibrationAfter });
+  const restored = createSicFieldIsolation(); restored.restore!(structuredClone(saved));
+  assert.deepEqual(restored.state!(), saved);
+  const facts = supplyChoiceFacts(board, layout, { kind: 'open_relay', target: relay.gate },
+    { relayBasis: (restored.state!() as any).supply.relayBasis });
+  const why = fieldSupplyChoice(facts, [boundary, calibrationBefore, calibrationAfter])!;
+  assert.match(renderSentence(why.clause), /earlier return supported the role of the relay/);
+  const serialized = JSON.stringify(why.clause);
+  assert.ok(serialized.includes(calibrationAfter));
+  assert.ok(!serialized.includes(boundary));
+  const foreign = fieldSupplyChoice({ ...facts, relayBasis: { extent: [9, 2], calibrationRef: boundary } }, [boundary])!;
+  assert.doesNotMatch(renderSentence(foreign.clause), /earlier return supported/);
+  const missing = fieldSupplyChoice(supplyChoiceFacts(board, layout, { kind: 'open_relay', target: relay.gate }), [boundary])!;
+  assert.doesNotMatch(renderSentence(missing.clause), /earlier return supported/);
 });
