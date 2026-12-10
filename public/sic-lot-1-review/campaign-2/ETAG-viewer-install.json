@@ -1,0 +1,26 @@
+{
+  "schema": "sic.clarity-lot-1-viewer-install.v1",
+  "game": "ETAG",
+  "sourceSha": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+  "reviewSha256": "f11697548a3cbd258d547da01709a078973e936bf6889ed65f00390aeb0980f8",
+  "proofSha256": "4b5094cefdbdc7f8c133654b1eb5577c1f0f17dff1a5e76eaf673405a42fa6ef",
+  "counts": {
+    "reason": {
+      "approved": 5,
+      "rejected": 269,
+      "pending": 0
+    },
+    "expectation": {
+      "approved": 226,
+      "rejected": 48,
+      "pending": 0
+    },
+    "result": {
+      "approved": 220,
+      "rejected": 54,
+      "pending": 0
+    }
+  },
+  "fields": 822,
+  "nativeReplay": false
+}

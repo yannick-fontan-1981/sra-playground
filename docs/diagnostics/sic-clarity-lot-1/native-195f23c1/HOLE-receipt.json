@@ -1,0 +1,1889 @@
+{
+  "code": "HOLE",
+  "sourceIdentitySchema": "sic.measured-source-identity.v2",
+  "sourceSha": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+  "checkoutDirty": false,
+  "sourceDirty": false,
+  "sourceTreeFingerprint": "439681ba0a0e0327e8dc4dc4c8d027bac9224b5a08d9b7cfe3157d2b20a9fdd4",
+  "frozenSourceTreeFingerprint": "439681ba0a0e0327e8dc4dc4c8d027bac9224b5a08d9b7cfe3157d2b20a9fdd4",
+  "instrumentationSha": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+  "startLevel": 1,
+  "target": 6,
+  "mode": "sic",
+  "parallelWorkers": 1,
+  "wallMs": 35662,
+  "rationaleAudit": {
+    "actions": 78,
+    "unavailable": 0,
+    "missingWhy": 0,
+    "restatedPlan": 0,
+    "missingChoice": 0,
+    "invalidChoice": 0,
+    "untraceableEvidence": 0,
+    "futureEvidence": 0,
+    "foreignEvidence": 0,
+    "unreviewed": 78,
+    "qualified": 0,
+    "gaps": 78,
+    "operations": 78,
+    "recoveryEvents": 0,
+    "recoveryGaps": 0,
+    "timelineActions": 78,
+    "coverageComplete": true,
+    "levelCoverage": [
+      {
+        "level": 1,
+        "actions": 5,
+        "timeline": 5,
+        "completedAt": 5
+      },
+      {
+        "level": 2,
+        "actions": 6,
+        "timeline": 6,
+        "completedAt": 11
+      },
+      {
+        "level": 3,
+        "actions": 10,
+        "timeline": 10,
+        "completedAt": 21
+      },
+      {
+        "level": 4,
+        "actions": 9,
+        "timeline": 9,
+        "completedAt": 30
+      },
+      {
+        "level": 5,
+        "actions": 21,
+        "timeline": 21,
+        "completedAt": 51
+      },
+      {
+        "level": 6,
+        "actions": 27,
+        "timeline": 27,
+        "completedAt": 78
+      }
+    ]
+  },
+  "eventTrace": "c2500c8397b8532e9085018bb1cf7462b4c11414ebe24b05e0873427b77463e4",
+  "auditMs": 709,
+  "recoveries": {
+    "reset": 0,
+    "undo": 0
+  },
+  "resumes": 77,
+  "gaps": {
+    "continued": {
+      "count": 0,
+      "median": null
+    },
+    "boundary": {
+      "count": 77,
+      "median": 438
+    }
+  },
+  "series": [],
+  "pathKinds": [],
+  "effects": [
+    [
+      6,
+      {
+        "x": 22,
+        "y": 59
+      },
+      44,
+      [
+        1,
+        57,
+        25,
+        62
+      ],
+      1,
+      0,
+      "acquire_legend_pigment",
+      "sic_legend_recolor",
+      "The region and its example both have 0 enclosed spaces. Select the color indicated by the legend.",
+      1
+    ],
+    [
+      6,
+      {
+        "x": 18,
+        "y": 14
+      },
+      133,
+      [
+        12,
+        8,
+        24,
+        20
+      ],
+      1,
+      0,
+      "apply_legend_pigment",
+      "sic_legend_recolor",
+      "The region and its example both have 0 enclosed spaces. Apply the selected color to the matching region.",
+      1
+    ],
+    [
+      6,
+      {
+        "x": 20,
+        "y": 32
+      },
+      95,
+      [
+        20,
+        32,
+        31,
+        43
+      ],
+      1,
+      0,
+      "apply_legend_pigment",
+      "sic_legend_recolor",
+      "The region and its example both have 0 enclosed spaces. Apply the selected color to the matching region.",
+      2
+    ],
+    [
+      6,
+      {
+        "x": 40,
+        "y": 59
+      },
+      44,
+      [
+        19,
+        57,
+        43,
+        62
+      ],
+      1,
+      0,
+      "acquire_legend_pigment",
+      "sic_legend_recolor",
+      "The region and its example both have one enclosed space. Select the color indicated by the legend.",
+      3
+    ],
+    [
+      6,
+      {
+        "x": 43,
+        "y": 11
+      },
+      627,
+      [
+        1,
+        4,
+        51,
+        62
+      ],
+      16,
+      1,
+      "apply_legend_pigment",
+      "sic_legend_recolor",
+      "The region and its example both have one enclosed space. Apply the selected color to the matching region.",
+      4
+    ],
+    [
+      6,
+      {
+        "x": 22,
+        "y": 59
+      },
+      44,
+      [
+        1,
+        57,
+        25,
+        62
+      ],
+      1,
+      1,
+      "acquire_legend_pigment",
+      "sic_legend_recolor",
+      "The region and its example both have 0 enclosed spaces. Select the color indicated by the legend.",
+      1
+    ],
+    [
+      6,
+      {
+        "x": 10,
+        "y": 13
+      },
+      97,
+      [
+        10,
+        4,
+        21,
+        16
+      ],
+      1,
+      1,
+      "apply_legend_pigment",
+      "sic_legend_recolor",
+      "The region and its example both have 0 enclosed spaces. Apply the selected color to the matching region.",
+      1
+    ],
+    [
+      6,
+      {
+        "x": 13,
+        "y": 59
+      },
+      44,
+      [
+        10,
+        57,
+        25,
+        62
+      ],
+      1,
+      1,
+      "acquire_legend_pigment",
+      "sic_legend_recolor",
+      "The region and its example both have one enclosed space. Select the color indicated by the legend.",
+      2
+    ],
+    [
+      6,
+      {
+        "x": 43,
+        "y": 7
+      },
+      89,
+      [
+        36,
+        4,
+        51,
+        11
+      ],
+      1,
+      1,
+      "apply_legend_pigment",
+      "sic_legend_recolor",
+      "The region and its example both have one enclosed space. Apply the selected color to the matching region.",
+      3
+    ],
+    [
+      6,
+      {
+        "x": 31,
+        "y": 59
+      },
+      44,
+      [
+        10,
+        57,
+        34,
+        62
+      ],
+      1,
+      1,
+      "acquire_legend_pigment",
+      "sic_legend_recolor",
+      "The region and its example both have 2 enclosed spaces. Select the color indicated by the legend.",
+      4
+    ],
+    [
+      6,
+      {
+        "x": 18,
+        "y": 30
+      },
+      1070,
+      [
+        0,
+        0,
+        63,
+        62
+      ],
+      16,
+      2,
+      "apply_legend_pigment",
+      "sic_legend_recolor",
+      "The region and its example both have 2 enclosed spaces. Apply the selected color to the matching region.",
+      5
+    ],
+    [
+      6,
+      {
+        "x": 40,
+        "y": 59
+      },
+      44,
+      [
+        1,
+        57,
+        43,
+        62
+      ],
+      1,
+      2,
+      "acquire_legend_pigment",
+      "sic_legend_recolor",
+      "The region and its example both have 0 enclosed spaces. Select the color indicated by the legend.",
+      1
+    ],
+    [
+      6,
+      {
+        "x": 8,
+        "y": 2
+      },
+      95,
+      [
+        8,
+        2,
+        19,
+        13
+      ],
+      1,
+      2,
+      "apply_legend_pigment",
+      "sic_legend_recolor",
+      "The region and its example both have 0 enclosed spaces. Apply the selected color to the matching region.",
+      1
+    ],
+    [
+      6,
+      {
+        "x": 13,
+        "y": 59
+      },
+      44,
+      [
+        10,
+        57,
+        43,
+        62
+      ],
+      1,
+      2,
+      "acquire_legend_pigment",
+      "sic_legend_recolor",
+      "The region and its example both have one enclosed space. Select the color indicated by the legend.",
+      2
+    ],
+    [
+      6,
+      {
+        "x": 43,
+        "y": 5
+      },
+      92,
+      [
+        36,
+        2,
+        51,
+        9
+      ],
+      1,
+      2,
+      "apply_legend_pigment",
+      "sic_legend_recolor",
+      "The region and its example both have one enclosed space. Apply the selected color to the matching region.",
+      3
+    ],
+    [
+      6,
+      {
+        "x": 22,
+        "y": 59
+      },
+      44,
+      [
+        10,
+        57,
+        25,
+        62
+      ],
+      1,
+      2,
+      "acquire_legend_pigment",
+      "sic_legend_recolor",
+      "The region and its example both have 2 enclosed spaces. Select the color indicated by the legend.",
+      4
+    ],
+    [
+      6,
+      {
+        "x": 8,
+        "y": 28
+      },
+      177,
+      [
+        8,
+        26,
+        31,
+        35
+      ],
+      1,
+      2,
+      "apply_legend_pigment",
+      "sic_legend_recolor",
+      "The region and its example both have 2 enclosed spaces. Apply the selected color to the matching region.",
+      5
+    ],
+    [
+      6,
+      {
+        "x": 58,
+        "y": 59
+      },
+      44,
+      [
+        19,
+        57,
+        61,
+        62
+      ],
+      1,
+      2,
+      "acquire_legend_pigment",
+      "sic_legend_recolor",
+      "The visible outline meets the edge of the field and has 3 enclosed spaces. Select the color indicated by the legend.",
+      5
+    ],
+    [
+      6,
+      {
+        "x": 49,
+        "y": 30
+      },
+      203,
+      [
+        36,
+        26,
+        63,
+        35
+      ],
+      1,
+      2,
+      "apply_legend_pigment",
+      "sic_legend_recolor",
+      "The visible outline meets the edge of the field and has 3 enclosed spaces. Apply the selected color to the matching region.",
+      5
+    ],
+    [
+      6,
+      {
+        "x": 31,
+        "y": 59
+      },
+      44,
+      [
+        28,
+        57,
+        61,
+        62
+      ],
+      1,
+      2,
+      "acquire_legend_pigment",
+      "sic_legend_recolor",
+      "The surrounding regions of the example and the field correspond. Select the color indicated by the legend.",
+      5
+    ],
+    [
+      6,
+      {
+        "x": 34,
+        "y": 27
+      },
+      1549,
+      [
+        0,
+        0,
+        63,
+        62
+      ],
+      16,
+      3,
+      "apply_legend_pigment",
+      "sic_legend_recolor",
+      "The surrounding regions of the example and the field correspond. Apply the selected color to the matching region.",
+      5
+    ],
+    [
+      6,
+      {
+        "x": 14,
+        "y": 8
+      },
+      133,
+      [
+        8,
+        2,
+        20,
+        14
+      ],
+      1,
+      3,
+      "apply_legend_pigment",
+      "sic_legend_recolor",
+      "The smaller matching examples mark the legend. The region and its example both have 0 enclosed spaces. Apply the selected color to the matching region.",
+      1
+    ],
+    [
+      6,
+      {
+        "x": 40,
+        "y": 59
+      },
+      44,
+      [
+        1,
+        57,
+        43,
+        62
+      ],
+      1,
+      3,
+      "acquire_legend_pigment",
+      "sic_legend_recolor",
+      "The smaller matching examples mark the legend. The region and its example both have one enclosed space. Select the color indicated by the legend.",
+      1
+    ],
+    [
+      6,
+      {
+        "x": 43,
+        "y": 5
+      },
+      89,
+      [
+        36,
+        2,
+        51,
+        9
+      ],
+      1,
+      3,
+      "apply_legend_pigment",
+      "sic_legend_recolor",
+      "The smaller matching examples mark the legend. The region and its example both have one enclosed space. Apply the selected color to the matching region.",
+      2
+    ],
+    [
+      6,
+      {
+        "x": 22,
+        "y": 59
+      },
+      44,
+      [
+        19,
+        57,
+        43,
+        62
+      ],
+      1,
+      3,
+      "acquire_legend_pigment",
+      "sic_legend_recolor",
+      "The smaller matching examples mark the legend. The region and its example both have 2 enclosed spaces. Select the color indicated by the legend.",
+      3
+    ],
+    [
+      6,
+      {
+        "x": 8,
+        "y": 18
+      },
+      177,
+      [
+        8,
+        16,
+        31,
+        25
+      ],
+      1,
+      3,
+      "apply_legend_pigment",
+      "sic_legend_recolor",
+      "The smaller matching examples mark the legend. The region and its example both have 2 enclosed spaces. Apply the selected color to the matching region.",
+      4
+    ],
+    [
+      6,
+      {
+        "x": 13,
+        "y": 59
+      },
+      44,
+      [
+        10,
+        57,
+        25,
+        62
+      ],
+      1,
+      3,
+      "acquire_legend_pigment",
+      "sic_legend_recolor",
+      "The smaller matching examples mark the legend. The region and its example both have 3 enclosed spaces. Select the color indicated by the legend.",
+      5
+    ],
+    [
+      6,
+      {
+        "x": 8,
+        "y": 29
+      },
+      230,
+      [
+        8,
+        27,
+        38,
+        36
+      ],
+      1,
+      3,
+      "apply_legend_pigment",
+      "sic_legend_recolor",
+      "The smaller matching examples mark the legend. The region and its example both have 3 enclosed spaces. Apply the selected color to the matching region.",
+      5
+    ],
+    [
+      6,
+      {
+        "x": 49,
+        "y": 59
+      },
+      44,
+      [
+        10,
+        57,
+        52,
+        62
+      ],
+      1,
+      3,
+      "acquire_legend_pigment",
+      "sic_legend_recolor",
+      "The smaller matching examples mark the legend. The region and its example both have 4 enclosed spaces. Select the color indicated by the legend.",
+      5
+    ],
+    [
+      6,
+      {
+        "x": 26,
+        "y": 41
+      },
+      1802,
+      [
+        0,
+        0,
+        55,
+        62
+      ],
+      16,
+      4,
+      "apply_legend_pigment",
+      "sic_legend_recolor",
+      "The smaller matching examples mark the legend. The region and its example both have 4 enclosed spaces. Apply the selected color to the matching region.",
+      5
+    ],
+    [
+      6,
+      {
+        "x": 13,
+        "y": 59
+      },
+      44,
+      [
+        1,
+        57,
+        16,
+        62
+      ],
+      1,
+      4,
+      "witnessedPreview",
+      "sic_test_prepared_effects",
+      "Test whether this subject reaches the indicated site using its witnessed action",
+      3
+    ],
+    [
+      6,
+      {
+        "x": 4,
+        "y": 59
+      },
+      44,
+      [
+        1,
+        57,
+        16,
+        62
+      ],
+      1,
+      4,
+      "acquire_legend_pigment",
+      "sic_legend_recolor",
+      "The smaller matching examples mark the legend. The region and its example both have 0 enclosed spaces. Select the color indicated by the legend.",
+      1
+    ],
+    [
+      6,
+      {
+        "x": 8,
+        "y": 1
+      },
+      87,
+      [
+        8,
+        1,
+        19,
+        12
+      ],
+      1,
+      4,
+      "apply_legend_pigment",
+      "sic_legend_recolor",
+      "The smaller matching examples mark the legend. The region and its example both have 0 enclosed spaces. Apply the selected color to the matching region.",
+      1
+    ],
+    [
+      6,
+      {
+        "x": 31,
+        "y": 59
+      },
+      44,
+      [
+        1,
+        57,
+        34,
+        62
+      ],
+      1,
+      4,
+      "acquire_legend_pigment",
+      "sic_legend_recolor",
+      "The smaller matching examples mark the legend. The region and its example both have one enclosed space. Select the color indicated by the legend.",
+      2
+    ],
+    [
+      6,
+      {
+        "x": 47,
+        "y": 4
+      },
+      90,
+      [
+        40,
+        1,
+        55,
+        8
+      ],
+      1,
+      4,
+      "apply_legend_pigment",
+      "sic_legend_recolor",
+      "The smaller matching examples mark the legend. The region and its example both have one enclosed space. Apply the selected color to the matching region.",
+      3
+    ],
+    [
+      6,
+      {
+        "x": 40,
+        "y": 59
+      },
+      44,
+      [
+        28,
+        57,
+        43,
+        62
+      ],
+      1,
+      4,
+      "acquire_legend_pigment",
+      "sic_legend_recolor",
+      "The smaller matching examples mark the legend. The region and its example both have 2 enclosed spaces. Select the color indicated by the legend.",
+      4
+    ],
+    [
+      6,
+      {
+        "x": 8,
+        "y": 14
+      },
+      177,
+      [
+        8,
+        12,
+        31,
+        21
+      ],
+      1,
+      4,
+      "apply_legend_pigment",
+      "sic_legend_recolor",
+      "The smaller matching examples mark the legend. The region and its example both have 2 enclosed spaces. Apply the selected color to the matching region.",
+      5
+    ],
+    [
+      6,
+      {
+        "x": 22,
+        "y": 59
+      },
+      44,
+      [
+        19,
+        57,
+        43,
+        62
+      ],
+      1,
+      4,
+      "acquire_legend_pigment",
+      "sic_legend_recolor",
+      "The smaller matching examples mark the legend. The region and its example both have 3 enclosed spaces. Select the color indicated by the legend.",
+      5
+    ],
+    [
+      6,
+      {
+        "x": 8,
+        "y": 26
+      },
+      230,
+      [
+        8,
+        24,
+        38,
+        33
+      ],
+      1,
+      4,
+      "apply_legend_pigment",
+      "sic_legend_recolor",
+      "The smaller matching examples mark the legend. The region and its example both have 3 enclosed spaces. Apply the selected color to the matching region.",
+      5
+    ],
+    [
+      6,
+      {
+        "x": 58,
+        "y": 59
+      },
+      44,
+      [
+        19,
+        57,
+        61,
+        62
+      ],
+      1,
+      4,
+      "acquire_legend_pigment",
+      "sic_legend_recolor",
+      "The smaller matching examples mark the legend. The region and its example both have 4 enclosed spaces. Select the color indicated by the legend.",
+      5
+    ],
+    [
+      6,
+      {
+        "x": 26,
+        "y": 38
+      },
+      263,
+      [
+        8,
+        34,
+        45,
+        43
+      ],
+      1,
+      4,
+      "apply_legend_pigment",
+      "sic_legend_recolor",
+      "The smaller matching examples mark the legend. The region and its example both have 4 enclosed spaces. Apply the selected color to the matching region.",
+      5
+    ],
+    [
+      6,
+      {
+        "x": 49,
+        "y": 59
+      },
+      44,
+      [
+        46,
+        57,
+        61,
+        62
+      ],
+      1,
+      4,
+      "acquire_legend_pigment",
+      "sic_legend_recolor",
+      "The smaller matching examples mark the legend. The visible outline meets the edge of the field and has 5 enclosed spaces. Select the color indicated by the legend.",
+      5
+    ],
+    [
+      6,
+      {
+        "x": 8,
+        "y": 47
+      },
+      340,
+      [
+        8,
+        45,
+        52,
+        54
+      ],
+      1,
+      4,
+      "apply_legend_pigment",
+      "sic_legend_recolor",
+      "The smaller matching examples mark the legend. The visible outline meets the edge of the field and has 5 enclosed spaces. Apply the selected color to the matching region.",
+      5
+    ],
+    [
+      6,
+      {
+        "x": 13,
+        "y": 59
+      },
+      44,
+      [
+        10,
+        57,
+        52,
+        62
+      ],
+      1,
+      4,
+      "acquire_legend_pigment",
+      "sic_legend_recolor",
+      "The smaller matching examples mark the legend. The surrounding regions of the example and the field correspond. Select the color indicated by the legend.",
+      5
+    ],
+    [
+      6,
+      {
+        "x": 6,
+        "y": 0
+      },
+      1724,
+      [
+        6,
+        0,
+        63,
+        54
+      ],
+      1,
+      4,
+      "apply_legend_pigment",
+      "sic_legend_recolor",
+      "The smaller matching examples mark the legend. The surrounding regions of the example and the field correspond. Apply the selected color to the matching region.",
+      5
+    ],
+    [
+      6,
+      {
+        "x": 43,
+        "y": 5
+      },
+      12,
+      [
+        41,
+        4,
+        46,
+        7
+      ],
+      1,
+      4,
+      "apply_legend_pigment",
+      "sic_legend_recolor",
+      "The smaller matching examples mark the legend. The corresponding example shows a single color inside its pockets. Apply the selected color to the matching region.",
+      5
+    ],
+    [
+      6,
+      {
+        "x": 11,
+        "y": 17
+      },
+      18,
+      [
+        9,
+        15,
+        14,
+        20
+      ],
+      1,
+      4,
+      "apply_legend_pigment",
+      "sic_legend_recolor",
+      "The smaller matching examples mark the legend. The corresponding example shows a single color inside its pockets. Apply the selected color to the matching region.",
+      5
+    ],
+    [
+      6,
+      {
+        "x": 19,
+        "y": 17
+      },
+      20,
+      [
+        17,
+        15,
+        22,
+        19
+      ],
+      1,
+      4,
+      "apply_legend_pigment",
+      "sic_legend_recolor",
+      "The smaller matching examples mark the legend. The corresponding example shows a single color inside its pockets. Apply the selected color to the matching region.",
+      5
+    ],
+    [
+      6,
+      {
+        "x": 11,
+        "y": 29
+      },
+      18,
+      [
+        9,
+        27,
+        14,
+        32
+      ],
+      1,
+      4,
+      "apply_legend_pigment",
+      "sic_legend_recolor",
+      "The smaller matching examples mark the legend. The corresponding example shows a single color inside its pockets. Apply the selected color to the matching region.",
+      5
+    ],
+    [
+      6,
+      {
+        "x": 18,
+        "y": 29
+      },
+      20,
+      [
+        16,
+        27,
+        21,
+        31
+      ],
+      1,
+      4,
+      "apply_legend_pigment",
+      "sic_legend_recolor",
+      "The smaller matching examples mark the legend. The corresponding example shows a single color inside its pockets. Apply the selected color to the matching region.",
+      5
+    ],
+    [
+      6,
+      {
+        "x": 25,
+        "y": 29
+      },
+      3075,
+      [
+        1,
+        0,
+        63,
+        62
+      ],
+      16,
+      5,
+      "apply_legend_pigment",
+      "sic_legend_recolor",
+      "The smaller matching examples mark the legend. The corresponding example shows a single color inside its pockets. Apply the selected color to the matching region.",
+      5
+    ],
+    [
+      6,
+      {
+        "x": 14,
+        "y": 48
+      },
+      121,
+      [
+        14,
+        40,
+        57,
+        50
+      ],
+      1,
+      5,
+      "apply_legend_pigment",
+      "sic_legend_recolor",
+      "The region and its example both have 2 enclosed spaces. Apply the selected color to the matching region.",
+      1
+    ],
+    [
+      6,
+      {
+        "x": 31,
+        "y": 59
+      },
+      44,
+      [
+        1,
+        57,
+        34,
+        62
+      ],
+      1,
+      5,
+      "acquire_legend_pigment",
+      "sic_legend_recolor",
+      "The region and its example both have 0 enclosed spaces. Select the color indicated by the legend.",
+      1
+    ],
+    [
+      6,
+      {
+        "x": 20,
+        "y": 2
+      },
+      34,
+      [
+        11,
+        1,
+        30,
+        3
+      ],
+      1,
+      5,
+      "apply_legend_pigment",
+      "sic_legend_recolor",
+      "The region and its example both have 0 enclosed spaces. Apply the selected color to the matching region.",
+      2
+    ],
+    [
+      6,
+      {
+        "x": 36,
+        "y": 1
+      },
+      119,
+      [
+        36,
+        1,
+        60,
+        17
+      ],
+      1,
+      5,
+      "apply_legend_pigment",
+      "sic_legend_recolor",
+      "The region and its example both have 0 enclosed spaces. Apply the selected color to the matching region.",
+      3
+    ],
+    [
+      6,
+      {
+        "x": 48,
+        "y": 33
+      },
+      87,
+      [
+        38,
+        29,
+        58,
+        37
+      ],
+      1,
+      5,
+      "apply_legend_pigment",
+      "sic_legend_recolor",
+      "The region and its example both have 0 enclosed spaces. Apply the selected color to the matching region.",
+      4
+    ],
+    [
+      6,
+      {
+        "x": 10,
+        "y": 38
+      },
+      23,
+      [
+        8,
+        36,
+        13,
+        41
+      ],
+      1,
+      5,
+      "apply_legend_pigment",
+      "sic_legend_recolor",
+      "The region and its example both have 0 enclosed spaces. Apply the selected color to the matching region.",
+      5
+    ],
+    [
+      6,
+      {
+        "x": 55,
+        "y": 51
+      },
+      18,
+      [
+        52,
+        50,
+        58,
+        53
+      ],
+      1,
+      5,
+      "apply_legend_pigment",
+      "sic_legend_recolor",
+      "The region and its example both have 0 enclosed spaces. Apply the selected color to the matching region.",
+      5
+    ],
+    [
+      6,
+      {
+        "x": 13,
+        "y": 59
+      },
+      44,
+      [
+        10,
+        57,
+        34,
+        62
+      ],
+      1,
+      5,
+      "acquire_legend_pigment",
+      "sic_legend_recolor",
+      "The region and its example both have 4 enclosed spaces. Select the color indicated by the legend.",
+      5
+    ],
+    [
+      6,
+      {
+        "x": 10,
+        "y": 16
+      },
+      214,
+      [
+        10,
+        5,
+        45,
+        21
+      ],
+      1,
+      5,
+      "apply_legend_pigment",
+      "sic_legend_recolor",
+      "The region and its example both have 4 enclosed spaces. Apply the selected color to the matching region.",
+      5
+    ],
+    [
+      6,
+      {
+        "x": 49,
+        "y": 59
+      },
+      44,
+      [
+        10,
+        57,
+        52,
+        62
+      ],
+      1,
+      5,
+      "acquire_legend_pigment",
+      "sic_legend_recolor",
+      "The region and its example both have 3 enclosed spaces. Select the color indicated by the legend.",
+      5
+    ],
+    [
+      6,
+      {
+        "x": 23,
+        "y": 24
+      },
+      114,
+      [
+        23,
+        20,
+        59,
+        27
+      ],
+      1,
+      5,
+      "apply_legend_pigment",
+      "sic_legend_recolor",
+      "The region and its example both have 3 enclosed spaces. Apply the selected color to the matching region.",
+      5
+    ],
+    [
+      6,
+      {
+        "x": 22,
+        "y": 59
+      },
+      44,
+      [
+        19,
+        57,
+        52,
+        62
+      ],
+      1,
+      5,
+      "acquire_legend_pigment",
+      "sic_legend_recolor",
+      "The region and its example both have 5 enclosed spaces. Select the color indicated by the legend.",
+      5
+    ],
+    [
+      6,
+      {
+        "x": 28,
+        "y": 37
+      },
+      116,
+      [
+        15,
+        32,
+        42,
+        42
+      ],
+      1,
+      5,
+      "apply_legend_pigment",
+      "sic_legend_recolor",
+      "The region and its example both have 5 enclosed spaces. Apply the selected color to the matching region.",
+      5
+    ],
+    [
+      6,
+      {
+        "x": 13,
+        "y": 59
+      },
+      44,
+      [
+        10,
+        57,
+        25,
+        62
+      ],
+      1,
+      5,
+      "acquire_legend_pigment",
+      "sic_legend_recolor",
+      "The surrounding regions of the example and the field correspond. Select the color indicated by the legend.",
+      5
+    ],
+    [
+      6,
+      {
+        "x": 34,
+        "y": 27
+      },
+      1872,
+      [
+        6,
+        0,
+        63,
+        54
+      ],
+      1,
+      5,
+      "apply_legend_pigment",
+      "sic_legend_recolor",
+      "The surrounding regions of the example and the field correspond. Apply the selected color to the matching region.",
+      5
+    ],
+    [
+      6,
+      {
+        "x": 34,
+        "y": 48
+      },
+      55,
+      [
+        22,
+        41,
+        55,
+        48
+      ],
+      1,
+      5,
+      "apply_legend_pigment",
+      "sic_legend_recolor",
+      "The corresponding example shows a single color inside its pockets. Apply the selected color to the matching region.",
+      5
+    ],
+    [
+      6,
+      {
+        "x": 4,
+        "y": 59
+      },
+      44,
+      [
+        1,
+        57,
+        16,
+        62
+      ],
+      1,
+      5,
+      "acquire_legend_pigment",
+      "sic_legend_recolor",
+      "The corresponding example shows a single color inside its pockets. Select the color indicated by the legend.",
+      5
+    ],
+    [
+      6,
+      {
+        "x": 19,
+        "y": 11
+      },
+      68,
+      [
+        14,
+        6,
+        25,
+        16
+      ],
+      1,
+      5,
+      "apply_legend_pigment",
+      "sic_legend_recolor",
+      "The corresponding example shows a single color inside its pockets. Apply the selected color to the matching region.",
+      5
+    ],
+    [
+      6,
+      {
+        "x": 27,
+        "y": 8
+      },
+      22,
+      [
+        24,
+        6,
+        30,
+        10
+      ],
+      1,
+      5,
+      "apply_legend_pigment",
+      "sic_legend_recolor",
+      "The corresponding example shows a single color inside its pockets. Apply the selected color to the matching region.",
+      5
+    ],
+    [
+      6,
+      {
+        "x": 30,
+        "y": 11
+      },
+      45,
+      [
+        30,
+        8,
+        40,
+        16
+      ],
+      1,
+      5,
+      "apply_legend_pigment",
+      "sic_legend_recolor",
+      "The corresponding example shows a single color inside its pockets. Apply the selected color to the matching region.",
+      5
+    ],
+    [
+      6,
+      {
+        "x": 24,
+        "y": 16
+      },
+      61,
+      [
+        18,
+        13,
+        30,
+        20
+      ],
+      1,
+      5,
+      "apply_legend_pigment",
+      "sic_legend_recolor",
+      "The corresponding example shows a single color inside its pockets. Apply the selected color to the matching region.",
+      5
+    ],
+    [
+      6,
+      {
+        "x": 40,
+        "y": 59
+      },
+      44,
+      [
+        1,
+        57,
+        43,
+        62
+      ],
+      1,
+      5,
+      "acquire_legend_pigment",
+      "sic_legend_recolor",
+      "The corresponding example shows a single color inside its pockets. Select the color indicated by the legend.",
+      5
+    ],
+    [
+      6,
+      {
+        "x": 53,
+        "y": 23
+      },
+      29,
+      [
+        48,
+        21,
+        58,
+        25
+      ],
+      1,
+      5,
+      "apply_legend_pigment",
+      "sic_legend_recolor",
+      "The corresponding example shows a single color inside its pockets. Apply the selected color to the matching region.",
+      5
+    ],
+    [
+      6,
+      {
+        "x": 28,
+        "y": 24
+      },
+      21,
+      [
+        28,
+        22,
+        41,
+        25
+      ],
+      1,
+      5,
+      "apply_legend_pigment",
+      "sic_legend_recolor",
+      "The corresponding example shows a single color inside its pockets. Apply the selected color to the matching region.",
+      5
+    ],
+    [
+      6,
+      {
+        "x": 45,
+        "y": 24
+      },
+      23,
+      [
+        41,
+        23,
+        50,
+        26
+      ],
+      1,
+      5,
+      "apply_legend_pigment",
+      "sic_legend_recolor",
+      "The corresponding example shows a single color inside its pockets. Apply the selected color to the matching region.",
+      5
+    ],
+    [
+      6,
+      {
+        "x": 31,
+        "y": 59
+      },
+      44,
+      [
+        28,
+        57,
+        43,
+        62
+      ],
+      1,
+      5,
+      "acquire_legend_pigment",
+      "sic_legend_recolor",
+      "The corresponding example shows a single color inside its pockets. Select the color indicated by the legend.",
+      5
+    ],
+    [
+      6,
+      {
+        "x": 17,
+        "y": 35
+      },
+      77,
+      [
+        17,
+        33,
+        40,
+        41
+      ],
+      16,
+      6,
+      "apply_legend_pigment",
+      "sic_legend_recolor",
+      "The corresponding example shows a single color inside its pockets. Apply the selected color to the matching region.",
+      5
+    ]
+  ],
+  "decisions": {
+    "acquire_legend_pigment": 29,
+    "apply_legend_pigment": 48,
+    "witnessedPreview": 1
+  },
+  "usage": {
+    "sic_legend_recolor": 77,
+    "sic_test_prepared_effects": 1
+  },
+  "actions": 78,
+  "levels": 6,
+  "reason": "target_levels_completed",
+  "status": "stopped",
+  "authority": 78,
+  "solverFamilies": 185,
+  "levelStats": [
+    {
+      "level": 1,
+      "won": true,
+      "activeMs": 1907,
+      "budget": {
+        "actions": 10,
+        "activeTimeMs": 11000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=HOLE; level=1; won=true",
+        "timeBasis": "measured"
+      },
+      "actions": 5,
+      "ms": 2042,
+      "gameMs": 43,
+      "costs": {
+        "init": {
+          "ms": 759,
+          "count": 1
+        },
+        "advance": {
+          "ms": 717,
+          "count": 5
+        },
+        "resume": {
+          "ms": 437,
+          "count": 4
+        }
+      },
+      "graph": "b8f78f92d90245a9a589ea189da5dbd9c916399bf89244016cbf009ade52f9a0",
+      "deltas": 1530,
+      "acquiredRecords": 5,
+      "nodes": 467,
+      "traceEvents": 30,
+      "prefixHash": "012c8aaf2cae6c42b84cff41bc39f11d4d9a76d61fdd2817e600c406ea372ebb",
+      "scoredMs": 1944,
+      "settlementMs": 97
+    },
+    {
+      "level": 2,
+      "won": true,
+      "activeMs": 1610,
+      "budget": {
+        "actions": 11,
+        "activeTimeMs": 10000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=HOLE; level=2; won=true",
+        "timeBasis": "measured"
+      },
+      "actions": 6,
+      "ms": 1752,
+      "gameMs": 46,
+      "costs": {
+        "init": {
+          "ms": 0,
+          "count": 0
+        },
+        "advance": {
+          "ms": 946,
+          "count": 6
+        },
+        "resume": {
+          "ms": 660,
+          "count": 6
+        }
+      },
+      "graph": "aa5b250bf31d40a1683923ef2e680a4bd70a627be59b14a0bfbb818c6e976b3d",
+      "deltas": 2875,
+      "acquiredRecords": 11,
+      "nodes": 529,
+      "traceEvents": 66,
+      "prefixHash": "af732526acba237a8c1e085a9d73a9ba48e9e3a52c181a17a138a183c9f71df5",
+      "scoredMs": 1519,
+      "settlementMs": 233
+    },
+    {
+      "level": 3,
+      "won": true,
+      "activeMs": 3018,
+      "budget": {
+        "actions": 15,
+        "activeTimeMs": 15000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=HOLE; level=3; won=true",
+        "timeBasis": "measured"
+      },
+      "actions": 10,
+      "ms": 3365,
+      "gameMs": 61,
+      "costs": {
+        "init": {
+          "ms": 0,
+          "count": 0
+        },
+        "advance": {
+          "ms": 1838,
+          "count": 10
+        },
+        "resume": {
+          "ms": 1241,
+          "count": 10
+        }
+      },
+      "graph": "67aac662ef5623ca344be2f812406486c060bad77093ea6a5469345fbf0917cc",
+      "deltas": 5133,
+      "acquiredRecords": 21,
+      "nodes": 648,
+      "traceEvents": 126,
+      "prefixHash": "e8e2121889d31df93f3c3aa94e478a1d9ce39385eb36ae4c8921e739f0074c00",
+      "scoredMs": 3193,
+      "settlementMs": 172
+    },
+    {
+      "level": 4,
+      "won": true,
+      "activeMs": 3078,
+      "budget": {
+        "actions": 14,
+        "activeTimeMs": 14000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=HOLE; level=4; won=true",
+        "timeBasis": "measured"
+      },
+      "actions": 9,
+      "ms": 3338,
+      "gameMs": 56,
+      "costs": {
+        "init": {
+          "ms": 0,
+          "count": 0
+        },
+        "advance": {
+          "ms": 1901,
+          "count": 9
+        },
+        "resume": {
+          "ms": 1213,
+          "count": 9
+        }
+      },
+      "graph": "f8df570bd124a8684b4df3659695ad58b33cb2e182dfad2e8c5c3be9e1a0c65a",
+      "deltas": 7188,
+      "acquiredRecords": 30,
+      "nodes": 778,
+      "traceEvents": 128,
+      "prefixHash": "c5f15e74aa132b85e6d1fe375529a8353c37a0964457337d03e0002fe20be482",
+      "scoredMs": 3193,
+      "settlementMs": 145
+    },
+    {
+      "level": 5,
+      "won": true,
+      "activeMs": 8990,
+      "budget": {
+        "actions": 24,
+        "activeTimeMs": 29000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=HOLE; level=5; won=true",
+        "timeBasis": "measured"
+      },
+      "actions": 21,
+      "ms": 9760,
+      "gameMs": 110,
+      "costs": {
+        "init": {
+          "ms": 0,
+          "count": 0
+        },
+        "advance": {
+          "ms": 5509,
+          "count": 21
+        },
+        "resume": {
+          "ms": 3644,
+          "count": 21
+        }
+      },
+      "graph": "3fd4887002d44660eb4d21844bbc650260102a481bfa443807907ffbf8322954",
+      "deltas": 12027,
+      "acquiredRecords": 51,
+      "nodes": 1124,
+      "traceEvents": 128,
+      "prefixHash": "e75b601c864cd6f0a839cba87c9877d8587f7833ee23492f124b88e1a393c7b6",
+      "scoredMs": 9523,
+      "settlementMs": 237
+    },
+    {
+      "level": 6,
+      "won": true,
+      "activeMs": 13781,
+      "budget": {
+        "actions": 33,
+        "activeTimeMs": 33000,
+        "source": "docs/architecture/sic-v8-validation.md :: HOLE niveau 6, retrouver un contour de la couleur du fond",
+        "timeBasis": "measured"
+      },
+      "actions": 27,
+      "ms": 14772,
+      "gameMs": 130,
+      "costs": {
+        "init": {
+          "ms": 0,
+          "count": 0
+        },
+        "advance": {
+          "ms": 8947,
+          "count": 27
+        },
+        "resume": {
+          "ms": 5082,
+          "count": 27
+        }
+      },
+      "graph": "ad2276914e1b1dfea177599b12d044a1b5d3a0a897a91e3ce5dc0fe3632d830e",
+      "deltas": 18356,
+      "acquiredRecords": 78,
+      "nodes": 1676,
+      "traceEvents": 128,
+      "prefixHash": "f243570d5075a0824ceb6586edcdcefa8690a9ac50a199cff3add98642185902",
+      "scoredMs": 14506,
+      "settlementMs": 267
+    }
+  ],
+  "trace": "f243570d5075a0824ceb6586edcdcefa8690a9ac50a199cff3add98642185902",
+  "detailsPath": "native.jsonl.audit.jsonl",
+  "eventsPath": "native.jsonl.audit-events.jsonl"
+}

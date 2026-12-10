@@ -1,0 +1,26 @@
+{
+  "schema": "sic.clarity-lot-1-viewer-install.v1",
+  "game": "SB26",
+  "sourceSha": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+  "reviewSha256": "79ec60ba6788220c7307897a251b357713539e16ad2f11c85ca5a90777a0baec",
+  "proofSha256": "2a193cbe0e047abffc47ff53345bee3bb9040772e599230c71a6036f917d7f65",
+  "counts": {
+    "reason": {
+      "approved": 1,
+      "rejected": 123,
+      "pending": 0
+    },
+    "expectation": {
+      "approved": 106,
+      "rejected": 18,
+      "pending": 0
+    },
+    "result": {
+      "approved": 116,
+      "rejected": 8,
+      "pending": 0
+    }
+  },
+  "fields": 372,
+  "nativeReplay": false
+}
