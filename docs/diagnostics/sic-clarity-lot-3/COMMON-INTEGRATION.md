@@ -213,3 +213,7 @@ Les propositions de la [série 07](series-07-verification.json) ne modifient pas
 ## WEAV · série 08 après la PR #319
 
 Au contrôle de main `8ba33093`, le composeur du choix `choice-crossing-step.ts` du lot est absent. Pour le rapprochement, conserver les changements de main sur les autres producteurs et réintégrer le choix de la ligne avec sa preuve de sélection de `46096e1e`. Dans le registre des constats physiques de main, brancher le lecteur et le composeur de `sic.crossing-return.v1` sur les familles concernées en conservant les deux références et la vérification de l’image terminale. Ne pas remplacer le fichier partagé de main par celui du lot. Vérifier dans le viewer les paires A16–17, A19–20, A23–24, A75–76 et les fins A27, A79 et A199. Le clic peut recouvrir une couleur qui était conforme juste avant.
+
+## TN36 · préparations et bordures
+
+Les trois producteurs partagés de sélection ont les mêmes blobs sur main `8ba33093` et le lot avant 09. La mesure des contours demande deux anneaux disjoints entourant chacun un symbole. Le retour vérifie séparément leur permutation de couleurs et les deux intérieurs. Une pièce pleine ne suffit pas. La démonstration peut faire bouger un autre sujet. Conserver ce cas lors de la reprise SS01. Pour les programmes, reporter le producteur de 07 avec les ajouts de 09. Raccorder les mesures `sic.program-return.v1` sans écraser le routage des observations de main. Les commandes et leurs critères de sélection restent inchangés.

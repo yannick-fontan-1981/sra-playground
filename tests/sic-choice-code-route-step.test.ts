@@ -77,3 +77,55 @@ test('a missing observation, unmatched switch, blocked landing or different butt
   base({ ...run, effects: [...run.effects!, run.effects![0]!] }, launch);
   base({ ...run, hazard: { ref: ref(3), steps: [{ instruction: 1, cells: [[1, 1]] }, { instruction: 2, cells: [[1, 2]] }] } }, launch);
 });
+
+test('interior switches retain their one-based rank from the top and exact position', () => {
+  const controls = Array.from({ length: 5 }, (_, i) => [15, i * 3, 17, i * 3] as const);
+  const ctx = { ...selection, command: click(16, 6),
+    scene: { ...selection.scene, columns: [...scene.columns.slice(0, 3), controls] } };
+  const f = { ...edit, program: ['3', '3', '3', '24'], wanted: ['3', '3', '3', '31'], bit: 2, selected: [16, 6],
+    effects: [{ word: '31', ...effect }] };
+  const [, check] = read(codeRouteStepChoice(f, evidence, ctx));
+  assert.match(check, /Count 3 settings from the top at step 4.*switch at row 7, column 17 becomes active/);
+  base(f, { ...ctx, scene: { ...ctx.scene, columns: [...scene.columns.slice(0, 3), controls.reverse()] } });
+});
+
+test('an unknown all-off sequence tests the piece without claiming a pause in advance', () => {
+  const blank: CodeProgramFacts = { phase: 'measure', columns: 4, program: ['0', '0', '0', '0'], unknown: ['0'] };
+  const [why, check] = read(codeRouteStepChoice(blank, evidence, launch));
+  assert.match(why, /All 4 columns.*no active settings.*unknown.*button at row 32, column 11.*before the first edit/);
+  assert.doesNotMatch(why, /pause|band/);
+  assert.match(check, /shape after each highlighted step.*whether.*stays in place/);
+  base({ ...blank, program: ['0', '1', '0', '0'] }, launch);
+  base(blank, { ...launch, command: click(10, 30) });
+  base({ ...blank, unknown: [] }, launch);
+});
+
+test('a direct forecast uses a witnessed pause before an obstacle has been measured', () => {
+  const direct = { ...run, hazard: undefined };
+  const [why, check] = read(codeRouteStepChoice(direct, evidence, launch));
+  assert.match(why, /pause at step 3.*target/);
+  assert.doesNotMatch(why + check, /blocked|band|marked tile/);
+  base(direct, { ...launch, wait: undefined });
+});
+
+test('a relay is a provisional endpoint, not a prediction of level completion', () => {
+  const staged: CodeProgramFacts = { ...run, routeSelection: { kind: 'fewest_runs_then_edits', remainingRuns: 2, edits: 2 },
+    target: [2, 2], restart: [1, 2] };
+  const ctx: Context = { ...launch, scene: { ...scene, goal: [2, 2], restarts: [[1, 2]] } };
+  const [why, check] = read(codeRouteStepChoice(staged, evidence, ctx));
+  assert.match(why, /2 runs.*marked tile at row 13, column 15.*blocked cells.*next run/);
+  assert.match(check, /pause.*stays on the marked tile.*program stays unchanged/);
+  assert.doesNotMatch(check, /level completion/);
+  base(staged, { ...ctx, scene: { ...ctx.scene, restarts: [[1, 1]] } });
+  base(staged, ctx, evidence.filter(r => r !== ref(3)));
+  base({ ...staged, routeSelection: { kind: 'fewest_runs_then_edits', remainingRuns: 1, edits: 2 } }, ctx);
+  const adjust: CodeProgramFacts = { ...staged, phase: 'edit', program: ['0','1','0','2'], nextOn: true,
+    selected: [4, 24], column: 0, bit: 1, remainingEdits: 1, effect: run.effects![0] };
+  const editContext = { ...ctx, command: click(4, 24) };
+  const [reason, goal] = read(codeRouteStepChoice(adjust, evidence, editContext));
+  assert.match(reason, /2 runs.*target.*Step 1 requires a downward move.*marked tile/);
+  assert.match(goal, /Count 2 settings.*row 25, column 5/);
+  base({ ...adjust, bit: 2 }, editContext);
+  base({ ...adjust, remainingEdits: 2 }, editContext);
+  base({ ...adjust, nextOn: false }, editContext);
+});

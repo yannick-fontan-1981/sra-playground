@@ -1,6 +1,8 @@
+import { previewOutline } from './preview-outline.ts';
+import type { NativeRows } from '../logos-engine/v6-native-types.ts';
 import { choiceRationale } from './choice-rationale.ts';
 import { commandTerm } from './choice-input-rationale.ts';
-import { action, check, color, compareTerms, count, noun, pair, relate, sentences, site, such, termList, type Clause, type Term } from './reasoning-english.ts';
+import { action, check, color, compareTerms, count, noun, pair, reference, relate, sentences, site, such, termList, type Clause, type Term } from './reasoning-english.ts';
 import type { Experiment } from './preparation-experiments.ts';
 import type { ConfigurationMemory } from './configuration-trials.ts';
 const point = (p: readonly number[]) => site(p[0]! / 2 + 1, p[1]! / 2 + 1, 'pixel');
@@ -11,7 +13,7 @@ const requiredStance = (where: Term, purpose: Clause) => relate('so',
 
 /** The experiment is the selected source object, before the command. Each case
  * names the precondition or unresolved comparison that caused this phase. */
-export function preparedChoiceRationale(experiment: Experiment, offset: number, evidence: readonly string[], configurations?: ConfigurationMemory) {
+export function preparedChoiceRationale(experiment: Experiment, offset: number, evidence: readonly string[], configurations?: ConfigurationMemory, rows?: NativeRows) {
   const { phase, a, b } = experiment;
   const first = commandTerm(a), second = commandTerm(b);
   const base = { phase, a, b, rule: experiment.rule, refs: experiment.refs, offset };
@@ -21,6 +23,23 @@ export function preparedChoiceRationale(experiment: Experiment, offset: number, 
   if (preview) {
     const destination = point(preview.indicated), command = commandTerm(preview.command) ?? second;
     if (!command) return;
+    const outline = !offset && rows && evidence.includes(preview.before) && previewOutline(preview, rows);
+    const earlier = commandTerm(preview.witness.command);
+    if (outline && earlier && preview.command === b && evidence.includes(preview.witness.before)
+      && evidence.includes(preview.witness.after)) {
+      const actor = noun('outline', { ink: outline.ink, location: point(preview.from) });
+      const target = noun('button', { location: destination });
+      const test = check(action('move', { subject: actor, destination: { preposition: 'to', term: target } }));
+      return emit('recheck_witnessed_preview', sentences(
+        action('move', { subject: earlier, object: noun('outline'), tense: 'past',
+          destination: { preposition: 'in', term: reference('level', preview.witness.epoch) } }),
+        action('mark', { subject: noun('indicator', { modifier: 'current' }), object: target }),
+        action('use', { object: command, purpose: action('test', { object: noun('selection', { of: target }) }) })),
+        { preview: { basis: preview.basis, from: preview.from, indicated: preview.indicated, command: preview.command,
+          peers: preview.peers, witness: preview.witness, outline } }, test, evidence,
+        check(relate('while', action('move', { subject: actor, destination: { preposition: 'to', term: target } }),
+          action('stay', { subject: noun('symbol', { plural: true, of: noun('button', { modifier: 'both' }) }), manner: 'in place' }))));
+    }
     return emit('recheck_witnessed_preview', sentences(
       action('predict', { subject: noun('indicator', { modifier: 'matching' }), object: noun('arrival', { article: 'a' }), tense: 'past',
         ...(preview.basis === 'observed_in_previous_level' ? { destination: { preposition: 'in' as const, term: noun('level', { article: 'a', modifier: 'earlier' }) } } : {}) }),

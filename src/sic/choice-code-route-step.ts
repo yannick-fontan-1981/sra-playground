@@ -5,9 +5,9 @@ import { action, check, count, noun, pair, reference, relate, sentences, site, s
 
 type Context = {
   command: NativeCommand;
-  start: { at: NativePoint; scale: number };
+  start?: { at: NativePoint; scale: number };
   scene: { columns: readonly (readonly NativeBox[])[]; button_box: NativeBox; origin: NativePoint;
-    size: number; goal: NativePoint; allowed: readonly NativePoint[]; goalPose?: { hue: number } };
+    size: number; goal: NativePoint; allowed: readonly NativePoint[]; restarts?: readonly NativePoint[]; goalPose?: { hue: number } };
   wait?: { word: string; ref: string };
 };
 const natural = (x: number) => Number.isSafeInteger(x) && x >= 0;
@@ -17,6 +17,31 @@ const clicked = (box: NativeBox, { action_ref, data }: NativeCommand) => action_
   && box.every(natural) && box[0] <= box[2] && box[1] <= box[3]
   && data.x === Math.floor((box[0] + box[2]) / 2) && data.y === Math.floor((box[1] + box[3]) / 2);
 const piece = noun('piece');
+const ordinal = (bit: number, column: number) => action('count', { object: count('setting', bit + 1),
+  origin: noun('top'), location: reference('step', column + 1) });
+const ordered = (settings: readonly NativeBox[]) => settings.every((box, i) =>
+  box.every(natural) && box[1] <= box[3] && (!i || settings[i - 1]![3] < box[1]));
+
+// Every highlighted column tests the same unknown pattern. Staying in place
+// is one possible outcome until the run has actually been observed.
+function blankMeasurement(f: CodeProgramFacts, evidence: readonly string[], { command, scene }: Context) {
+  const box = scene.button_box;
+  if (f.columns < 2 || f.program.some(word => word !== '0') || f.unknown.length !== 1 || f.unknown[0] !== '0'
+    || !clicked(box, command) || !scene.columns.every(c => c.length && ordered(c)
+      && c.every(b => b[3] < box[1] && (b[2] - b[0] + 1) * (b[3] - b[1] + 1) < (box[2] - box[0] + 1) * (box[3] - box[1] + 1)))) return;
+  const button = noun('button', { modifier: 'larger', location: site(command.data.x! + 1, command.data.y! + 1) });
+  const why = sentences(
+    action('repeat', { subject: count('column', f.columns, f.columns), object: noun('pattern', { modifier: 'same',
+      with: noun('setting', { article: 'no', modifier: 'active', plural: true }) }) }),
+    action('be', { subject: noun('effect', { article: 'its' }), state: 'unknown' }),
+    action('use', { object: button, purpose: action('test', { object: noun('sequence'), destination: {
+      preposition: 'before', term: noun('edit', { modifier: 'first' }) } }) }));
+  const expected = sentences(
+    action('compare', { object: pair(noun('position', { of: piece }), noun('shape', { article: 'its' })),
+      destination: { preposition: 'after', term: noun('step', { article: 'each', modifier: 'highlighted' }) } }),
+    check(action('stay', { subject: piece, manner: 'in place', destination: { preposition: 'through', term: count('step', f.columns, f.columns) } })));
+  return choiceRationale('code.unmeasured_sequence', why, { ...f, runControl: box }, evidence, { expected });
+}
 
 // Change one switch now. The color effect belongs to the later execution.
 function colorSetting(f: CodeProgramFacts, evidence: readonly string[], { command, scene }: Context) {
@@ -27,7 +52,7 @@ function colorSetting(f: CodeProgramFacts, evidence: readonly string[], { comman
     || !selected || !point(selected) || !f.nextOn || !remainingEdits || f.routeSelection!.edits < remainingEdits
     || f.program.slice(0, column).some((word, i) => word !== wanted[i])) return;
   const settings = scene.columns[column], box = settings?.[bit];
-  if (!settings || !box || settings.length < 2 || settings.length > 24 || !clicked(box, command)
+  if (!settings || !ordered(settings) || !box || settings.length < 2 || settings.length > 24 || !clicked(box, command)
     || !same(selected, [command.data.x!, command.data.y!])) return;
   const width = settings.length, word = wanted[column], current = Number(f.program[column]);
   const matches = f.effects?.filter(e => e.word === word);
@@ -49,32 +74,37 @@ function colorSetting(f: CodeProgramFacts, evidence: readonly string[], { comman
     action('be', { subject: count('setting', width - remainingEdits, width), state: 'active', location: stage }),
     action('activate', { object: control, purpose: action(remainingEdits === 1 ? 'complete' : 'prepare',
       { object: noun('pattern', { modifier: 'measured' }), destination: { preposition: 'for', term: target } }) }));
-  const expected = check(relate('while', action('become', { subject: control, state: 'active' }),
+  const change = check(relate('while', action('become', { subject: control, state: 'active' }),
     action('stay', { subject: pair(noun('setting', { modifier: 'other', plural: true }), piece), state: 'unchanged' })), 'that');
+  const expected = bit > 0 && bit < width - 1 ? sentences(ordinal(bit, column), change) : change;
   return choiceRationale('code.prepare_measured_route', why, { ...f, settingCount: width, settingBox: box }, evidence, { expected });
 }
 
-// Reconstruct the already chosen sequence in instruction order. A missing
-// effect does not mean a pause. Only the witnessed wait can supply one.
-function timedRun(f: CodeProgramFacts, evidence: readonly string[], { command, scene, start, wait }: Context) {
-  const { hazard, effects, target } = f;
-  if (!wait?.ref || !evidence.includes(wait.ref) || !hazard?.ref || !evidence.includes(hazard.ref)
-    || !hazard.steps.length || !effects || f.goalPose || scene.goalPose || start.scale !== 1
+// Rebuild the leg chosen by programPaths from its measured effects. The
+// destination can be a relay, not necessarily the final target of the level.
+function routeStep(f: CodeProgramFacts, evidence: readonly string[], { command, scene, start, wait }: Context) {
+  const { hazard, effects, target, restart, routeSelection: route, wanted } = f;
+  if (!route || !wanted || !effects || f.goalPose || scene.goalPose || !start || start.scale !== 1
     || !point(start.at) || !target || !point(target) || !same(scene.goal, target) || !point(scene.origin)
-    || !natural(scene.size) || !scene.size || !clicked(scene.button_box, command)
-    || f.program.some((word, i) => word !== f.wanted![i]) || !f.program.includes(wait.word)
-    || effects.some(e => e.word === wait.word) || hazard.steps.some(({ instruction, cells }) =>
-      !natural(instruction) || instruction >= f.columns || !cells.length || !cells.every(point))
-    || new Set(hazard.steps.map(s => s.instruction)).size !== hazard.steps.length) return;
-  // Program timing indexes the first highlighted column at zero.
-  const blocked = hazard.steps.map(s => s.instruction).sort((a, b) => a - b);
-  if (blocked.length < 2 || blocked.some((s, i) => s !== blocked[0]! + i)) return;
-  const steps: Term[] = [], path: NativePoint[] = [], pauses: Term[] = [];
+    || !natural(scene.size) || !scene.size || !scene.allowed.some(cell => same(cell, start.at))) return;
+  const runs = route.remainingRuns;
+  if (restart ? !point(restart) || same(restart, target) || same(restart, start.at)
+    || !scene.restarts?.some(at => same(at, restart)) || !hazard || route.kind !== 'fewest_runs_then_edits'
+    || !runs || !natural(runs) || runs < 2 : route.kind !== 'fewest_edits') return;
+  const pauses = wait && wanted.includes(wait.word) ? wait : undefined;
+  if (!pauses && !restart && !(hazard && f.phase === 'edit')) return;
+  if (pauses && (!pauses.ref || !evidence.includes(pauses.ref) || effects.some(e => e.word === pauses.word))) return;
+  // Timing labels start at one, while the solver indexes columns from zero.
+  const blocked = hazard?.steps.map(s => s.instruction).sort((a, b) => a - b) ?? [];
+  if (hazard && (!hazard.ref || !evidence.includes(hazard.ref) || blocked.length < 2
+    || blocked.some((s, i) => !natural(s) || s >= f.columns || s !== blocked[0]! + i)
+    || hazard.steps.some(s => !s.cells.length || !s.cells.every(point)))) return;
+  const steps: Term[] = [], path: NativePoint[] = [], holds: Term[] = [];
   let [x, y] = start.at;
-  for (const [i, word] of f.program.entries()) {
-    if (word === wait.word) {
+  for (const [i, word] of wanted.entries()) {
+    if (word === pauses?.word) {
       steps.push(noun('pause', { article: 'a' }));
-      pauses.push(noun('pause', { location: reference('step', i + 1) }));
+      holds.push(noun('pause', { location: reference('step', i + 1) }));
     } else {
       const matches = effects.filter(e => e.word === word), effect = matches[0];
       if (matches.length !== 1 || !effect?.ref || !evidence.includes(effect.ref) || effect.hue !== undefined
@@ -86,31 +116,103 @@ function timedRun(f: CodeProgramFacts, evidence: readonly string[], { command, s
     }
     const at: NativePoint = [x, y];
     if (!scene.allowed.some(cell => same(cell, at)) ||
-      hazard.steps.some(s => s.instruction === i && s.cells.some(cell => same(cell, at)))) return;
+      hazard?.steps.some(s => s.instruction === i && s.cells.some(cell => same(cell, at)))) return;
     path.push(at);
   }
-  if (!same([x, y], target) || pauses.length === steps.length) return;
+  if (!same([x, y], restart ?? target) || holds.length === steps.length) return;
   const center = Math.floor((scene.size - 1) / 2) + 1;
-  const destination = noun('target', { location: site(scene.origin[0] + x * scene.size + center, scene.origin[1] + y * scene.size + center) });
-  const why = sentences(
-    action('match', { subject: noun('setting', { plural: true }), object: noun('route', { with: noun('edit', { modifier: 'fewest', plural: true }) }) }),
-    action('bring', { subject: pair(noun('move', { modifier: 'measured', plural: true }), termList(...pauses)), object: piece,
+  const at = (p: readonly number[]) => site(scene.origin[0] + p[0]! * scene.size + center, scene.origin[1] + p[1]! * scene.size + center);
+  const destination = restart ? noun('tile', { modifier: 'marked', location: at(restart) }) : noun('target', { location: at(target) });
+  const measured = noun('move', { modifier: 'measured', plural: true });
+  const timing = blocked.length ? [action('avoid', { subject: noun('route', { modifier: 'projected' }),
+    object: noun('cell', { modifier: 'blocked', plural: true }), origin: reference('step', blocked[0]! + 1),
+    destination: { preposition: 'through', term: reference('step', blocked.at(-1)! + 1) } })] : [];
+  const facts = { ...f, ...(pauses ? { wait: pauses } : {}), start, path, origin: scene.origin, size: scene.size };
+  if (f.phase === 'edit') {
+    const { column, bit, selected, remainingEdits, nextOn } = f;
+    if (column === undefined || bit === undefined || !natural(column) || !natural(bit) || !selected
+      || !same(selected, [command.data.x!, command.data.y!]) || typeof nextOn !== 'boolean'
+      || !remainingEdits || remainingEdits > route.edits) return;
+    const settings = scene.columns[column], box = settings?.[bit];
+    if (!box || !settings || !clicked(box, command)) return;
+    let differences = 0;
+    for (const [i, group] of scene.columns.entries()) {
+      const width = group.length, from = Number(f.program[i]), to = Number(wanted[i]);
+      if (!width || width > 24 || !ordered(group) || ![from, to].every(value => natural(value) && value < 2 ** width)) return;
+      for (const j of group.keys()) {
+        const mask = 2 ** (width - 1 - j);
+        if ((from ^ to) & mask) {
+          if (!differences && (column !== i || bit !== j || nextOn !== !!(to & mask))) return;
+          differences++;
+        }
+      }
+    }
+    if (differences !== remainingEdits || (wanted[column] === pauses?.word) !== !!f.waiting) return;
+    const stage = reference('step', column + 1);
+    const control = noun('switch', { location: site(selected[0]! + 1, selected[1]! + 1) });
+    const why = [];
+    if (!f.projected) {
+      if (scene.restarts?.some(tile => same(tile, start.at))) why.push(
+        action('begin', { subject: noun('run', { modifier: 'next' }), location: noun('tile', { modifier: 'retained', location: at(start.at) }) }));
+      if (hazard) {
+        const cells = hazard.steps[0]!.cells;
+        if (cells.length > 1 && hazard.steps.every(s => s.cells.length === cells.length
+          && cells.every(p => s.cells.filter(q => same(p, q)).length === 1))) {
+          why.push(action('cover', { subject: noun('band'), object: count('cell', cells.length), tense: 'past',
+            origin: reference('step', blocked[0]! + 1), destination: { preposition: 'through', term: reference('step', blocked.at(-1)! + 1) } }));
+          const cross = path.findIndex(p => cells.some(q => same(p, q)));
+          why.push(cross < 0 ? action('avoid', { subject: noun('route', { modifier: 'new' }), object: noun('band') })
+            : action('cross', { subject: piece, tense: 'should', object: at(path[cross]!), location: reference('step', cross + 1) }));
+        } else why.push(...timing);
+      }
+      if (restart) why.push(action('require', { subject: noun('plan'), object: count('run', runs!),
+        purpose: action('reach', { object: noun('target', { location: at(target) }) }) }));
+    }
+    const movement = steps[column]!;
+    why.push(action('require', { subject: stage, object: movement.kind === 'noun' && movement.head === 'step'
+      ? noun('move', { article: 'a', modifier: movement.modifier }) : movement,
+      purpose: action('reach', { object: destination }) }),
+      action(nextOn ? 'activate' : 'toggle', { object: control,
+        purpose: action('prepare', { object: noun('instruction', { article: 'this' }) }) }));
+    const change = nextOn ? action('become', { subject: control, state: 'active' })
+      : action('be', { subject: control, state: 'active', negative: true });
+    const expected = sentences(ordinal(bit, column), check(relate('while', change,
+      action('stay', { subject: pair(noun('setting', { modifier: 'other', plural: true }), piece), state: 'unchanged' })), 'that'));
+    return choiceRationale('code.prepare_measured_route', sentences(...why), { ...facts, settingBox: box }, evidence, { expected });
+  }
+  if (f.phase !== 'run' || !clicked(scene.button_box, command) || f.program.some((word, i) => word !== wanted[i])) return;
+  const why = sentences(restart
+    ? action('match', { subject: noun('setting', { plural: true }), object: noun('leg', { modifier: 'first', of: noun('route', { with: count('run', runs!) }) }) })
+    : action('match', { subject: noun('setting', { plural: true }), object: noun('route', { with: noun('edit', { modifier: 'fewest', plural: true }) }) }),
+    action('bring', { subject: holds.length ? termList(measured, ...holds) : measured, object: piece,
       tense: 'should', destination: { preposition: 'to', term: destination } }),
-    action('avoid', { subject: noun('route', { modifier: 'projected' }), object: noun('cell', { modifier: 'blocked', plural: true }),
-      origin: reference('step', blocked[0]! + 1), destination: { preposition: 'through', term: reference('step', blocked.at(-1)! + 1) } }));
-  const expected = sentences(action('follow', { object: piece, destination: { preposition: 'through', term: termList(...steps) } }),
-    check(relate('and', action('reach', { subject: piece, object: destination }),
+    ...timing, ...(restart ? [action('serve', { subject: destination, object: noun('origin', { of: noun('run', { modifier: 'next' }) }), tense: 'can' })] : []));
+  // Combine consecutive equal moves only after validating every landing.
+  const groups: Term[] = [];
+  for (let i = 0; i < steps.length;) {
+    const step = steps[i]!;
+    let end = i + 1;
+    while (end < steps.length && wanted[end] === wanted[i]) end++;
+    groups.push(end > i + 1 && step.kind === 'noun' ? count(step.head, end - i, undefined, step.modifier) : step);
+    i = end;
+  }
+  const expected = sentences(action('follow', { object: piece, destination: { preposition: 'through', term: termList(...groups) } }),
+    restart ? check(relate('and', action('stay', { subject: piece, destination: { preposition: 'on', term: destination } }),
+      action('stay', { subject: noun('program'), state: 'unchanged' })))
+    : check(relate('and', action('reach', { subject: piece, object: destination }),
       action('record', { subject: noun('game'), object: such('level completion') })), 'that'));
-  return choiceRationale('code.run_matching_route', why, { ...f, wait, start, path, origin: scene.origin,
-    size: scene.size, runControl: scene.button_box }, evidence, { expected });
+  return choiceRationale('code.run_matching_route', why, { ...facts, runControl: scene.button_box }, evidence, { expected });
 }
 
 export function codeRouteStepChoice(f: CodeProgramFacts, evidence: readonly string[], context: Context) {
-  if (evidence.length && evidence.every(Boolean) && !f.unknown.length && !f.restart && f.routeSelection?.kind === 'fewest_edits'
-    && natural(f.routeSelection.edits) && f.wanted?.length === f.columns && f.program.length === f.columns
-    && context.scene.columns.length === f.columns) {
-    const choice = f.phase === 'edit' ? colorSetting(f, evidence, context) : f.phase === 'run' && timedRun(f, evidence, context);
-    if (choice) return choice;
+  if (evidence.length && evidence.every(Boolean) && f.program.length === f.columns && context.scene.columns.length === f.columns) {
+    if (f.phase === 'measure') return blankMeasurement(f, evidence, context) ?? codeProgramRationale(f, evidence);
+    if (!f.unknown.length && f.routeSelection && natural(f.routeSelection.edits) && f.wanted?.length === f.columns) {
+      const color = f.phase === 'edit' && !f.restart && f.routeSelection.kind === 'fewest_edits' && colorSetting(f, evidence, context);
+      if (color) return color;
+      const choice = routeStep(f, evidence, context);
+      if (choice) return choice;
+    }
   }
   return codeProgramRationale(f, evidence);
 }

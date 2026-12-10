@@ -1,5 +1,11 @@
 # Reprise — SIC explicabilité, lot 3
 
+## 10 décembre · TN36, préparation du gel 09
+
+Dernière tête contrôlée `6b8cfd8de97ed6bc915bfbee2abf28d6ba040cfb`. Le [run WEAV 48601499493](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48601499493) est demandé sur ce SHA. Le contrôle local de continuité de son code, depuis L1, retrouve exactement les six lignes de la référence 07. Les 199 commandes incluent dix gestes en continuation au niveau 1. Contrôle de l’archive et lecture des 50 actions en cours. Les 479 propositions et les 1 252 hérités de 03–07 restent le dernier bilan éditorial.
+
+TN36, 63 tests ciblés réussis. À A50 et A98, deux bordures de même géométrie changent de couleur et les symboles intérieurs restent en place. À A66–69, compter les interrupteurs depuis le haut de la colonne avant de contrôler leur activation. A103 mesure le motif vide. A114 montre la bande sur l’arrivée prévue aux temps 3 à 6. À A115, le premier trajet rejoint un relais. A124 et A132 vérifient le maintien de la pièce avant le nouveau départ. Pour A138, vérifier la silhouette et le résultat officiel séparément. Les lectures de préparation sur les paquets 07 ne qualifient pas les nouvelles phrases. Le typecheck local global a été interrompu. **Suite immédiate** — geler TN36 seul, reprendre les 48 gestes de 07, vérifier le typecheck, les 138 commandes et les sept niveaux. La note antérieure reste 2,5/5.
+
 ## 10 décembre · Gel 08, WEAV seul
 
 Le choix a été poussé et contrôlé sur `46096e1e8c2f5f0d50e5d40bb423e426abc66020`. Le [gel demandé](replay-request.json) y ajoute la mesure physique du retour (sélection, avance, croisement et contrôle des centres avant la transition). Les 37 tests de croisement passent. L’index historique et le dossier des 58 sont inchangés. Aucun nouveau verdict avant le contrôle du rejeu.
