@@ -18,6 +18,10 @@ Le point de départ de l'observation est `61d6cd9d`. ISOS distingue la face choi
 
 Source initiale `41bb2fe5`. GIGO replace l’ouverture dans la salle mobile. EVAS précise la durée déjà observée et l’attente. SB26 lie le jeton à la séquence du modèle. Sur les séries 3 et 4, 607 Why et 278 Check de ces familles sont retenus pour scellement, en plus des marqueurs transversaux. Les neuf tests passent. G50T conserve la durée du trajet concurrent et SP80 distingue le dernier déplacement du lancement. Prochaine action : valider les prévisions temporelles et les contacts.
 
+### Série 5 · temps, danger et coût du trajet
+
+Source précédente `6348bbed`. A175 et A190–197 de TU93 séparent le prochain passage du garde et une superposition. FITE A34, A43 et A61 comparent les issues réellement ouvertes. SWCH conserve notamment les descriptions héritées si le critère de recharge manque. 544 nouveaux champs de ces producteurs proposés, 8 tests réussis. La comparaison des clics de même surface distingue les ex æquo des préférences de taille. Vérifier les mesures et les comptages.
+
 ## 10 décembre · Fin de la deuxième campagne · Lot 1 synchronisé
 
 [Résultats des 21 jeux](campaign-2/BILAN-21.md) · [Exemples anglais](campaign-2/EXEMPLES.md) · [Mesures et limites](campaign-2/CONTROLES.md) · [Passage à l’intégration commune](../sic-clarity-integration/lot-1-campaign-2.md)

@@ -66,13 +66,18 @@ function trial(f: Trial, k:string, c: Command, palette: readonly string[]): Inte
   }
   const others = t.otherInputs>1 && units(t.otherInputs,'other input')+' remain to be tested on this board';
   const tie = n ? a+' and '+b+' have each been tested '+units(n,'time')+' in this comparison' : 'neither '+a+' nor '+b+' has been tested in this comparison';
-  if (c.id===6 && k==='input.encounter_order.larger_shape' && target && peer && b) {
+  if (c.id===6 && t.criterion==='encounter_order' && target && peer && b) {
     const size = natural(target.shape.area), other = natural(peer.shape.area);
-    ensure(size>other && n===m && other>0 && depth===0 && target.command.data.x===c.data?.x && target.command.data.y===c.data?.y);
+    ensure(n===m && other>0 && depth===0 && target.command.data.x===c.data?.x && target.command.data.y===c.data?.y);
     const piece = (p: Target) => 'the '+ink(p.shape.color,palette)+' shape at '+at([p.command.data.x,p.command.data.y]);
     ensure(t.alternative==='ACTION6:'+peer.command.data.x+','+peer.command.data.y);
-    return {reason:prose(tie,'test '+piece(target)+' first because its '+units(size,'pixel')+' outnumber the '+other+' in '+piece(peer),
-      'look for a response at the click or elsewhere on the board',others)};
+    const pair=n===0?'neither shape has been tested in this comparison':'both shapes have been tested '+units(n,'time')+' in this comparison';
+    const aim='look for a response at the click or elsewhere on the board';
+    if(k==='input.encounter_order.input_order' && size===other)
+      return {reason:prose(pair,'both have '+units(size,'pixel')+', so the test order puts '+piece(target)+' before '+piece(peer),aim,others)};
+    if(k==='input.encounter_order.larger_shape' && size>other)
+      return {reason:prose(pair,'test '+piece(target)+' first because its '+units(size,'pixel')+' outnumber the '+other+' in '+piece(peer),aim,others)};
+    return;
   }
   if (c.id>4 || depth || (b && !/^ACTION[1-4]$/.test(t.alternative!))) return;
   let ranking:string;
