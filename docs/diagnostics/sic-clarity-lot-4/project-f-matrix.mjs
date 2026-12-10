@@ -176,10 +176,29 @@ for (const spec of request.games) {
   }
   for (const projection of rows.values()) {
     assert.ok(projection.locations.executed && projection.locations.acquired);
-    const { publicBefore, publicAfter, choice, ...compact } = projection;
-    // Choice facts occur once in logs, and the untouched complete choice stays in the artifact.
-    const choiceHeader = choice ? Object.fromEntries(Object.entries(choice).filter(([key]) => key !== 'facts')) : null;
-    console.log('SIC_REVIEW_ROW ' + JSON.stringify({ ...compact, choice: choiceHeader }));
+    // The artifact retains every original fact, certificate, receipt and board.
+    // Bound the log to the exact text and immediate causal facts needed for review.
+    // Large route/model objects remain traceable by original detail offset and hash.
+    const omitted = new Set(['model', 'route']);
+    const facts = projection.facts ? Object.fromEntries(Object.entries(projection.facts).filter(([key]) => !omitted.has(key))) : null;
+    const factsOmittedFromLog = projection.facts ? Object.fromEntries(Object.entries(projection.facts)
+      .filter(([key]) => omitted.has(key)).map(([key, value]) => [key, { sha256: digest(JSON.stringify(value)),
+        source: 'Untouched full choice facts in the F detail record and this projection artifact.' }])) : {};
+    const compact = {
+      game: projection.game, sourceSha: projection.sourceSha, sourceRunId: projection.sourceRunId,
+      level: projection.level, sequence: projection.sequence, localAction: projection.localAction,
+      command: projection.command, family: projection.family, strategy: projection.strategy, criterion: projection.criterion,
+      legacy: projection.legacy, composed: projection.composed,
+      facts, factsOmittedFromLog, evidence: projection.evidence,
+      capturedAt: projection.choice?.capturedAt ?? null, knownCitedEvidence: projection.knownCitedEvidence,
+      decisionRef: projection.decisionRef, acquiredStateSha256: projection.acquiredState === undefined ? null : digest(JSON.stringify(projection.acquiredState)),
+      nativeCheck: projection.receipt?.nativeCheck ?? null,
+      locations: projection.locations, fieldHashes: projection.fieldHashes,
+      beforeSha256: projection.beforeSha256, afterSha256: projection.afterSha256,
+      publicCommandSha256: projection.publicCommandSha256, sourceChoiceSha256: projection.sourceChoiceSha256,
+      projectionError: projection.projectionError
+    };
+    console.log('SIC_REVIEW_ROW ' + JSON.stringify(compact));
   }
   const data = {
     schema: 'sic.clarity-lot-4.f-field-review-source.v1', sourceSha: F, sourceRunId: request.runId,

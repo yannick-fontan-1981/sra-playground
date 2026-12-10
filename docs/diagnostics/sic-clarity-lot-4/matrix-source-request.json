@@ -110,5 +110,6 @@
       "artifactBytes": 43291191,
       "artifactSha256": "f9e1d32edd164a0e6e314f33e9761c2d41e67677b185a5087a1cb3d843fee12b"
     }
-  ]
+  ],
+  "logProjection": "v2: bounded whitelist; full native facts remain in artifact"
 }

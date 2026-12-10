@@ -310,3 +310,12 @@ Source `78666b5195d8e41e6f8d094ecdf0677781bf1d03`, run `48482958716`, 106 action
 Les « is empty » décrivent maintenant l’état avant chargement et restent compatibles avec le remplissage attendu. Quatorze sélections de recette et quatre opérations intermédiaires gardent leurs questions de plan ouvertes : valeurs disponibles, repère absent ou consommateur futur non retenu restent distingués. La note précise sa limite de vérification : les localisateurs/hash du runner sont conservés, mais les 63 hashes finaux n’ont pas été recalculés indépendamment après la panne locale.
 
 **Prochaine action exacte :** borner et corriger la perte privée « facing » de WA30, puis relire ce delta sur un reçu depuis L1. Clore AS66/LS19 après l’extraction F en lecture seule, puis terminer la remise des 21 jeux.
+
+
+## Projection F réussie, accès aux journaux à borner
+
+La projection en lecture seule a réussi : run `48485820610`, source de projection `39330396121c8d322cb6ffcaf6de0dc1632b4a01`, artefact `16372778463`, 6 875 110 octets, SHA-256 `d6a359935b6e07b197a702445d4b482e0f69929288e266a6a720bd410141e288`. La source d’exécution reste F ; aucun rejeu n’a eu lieu.
+
+Le connecteur n’a pas pu renvoyer son journal trop volumineux. Cette révision borne uniquement la sortie console : textes exacts, faits causaux, références et hashes sont conservés ; model/route et état acquis complets restent dans l’artefact avec hashes et offsets. Les faits de réserve courante, prochaine, de charge et de trajet restent imprimés. Le rendu et les vérifications des originaux sont inchangés.
+
+**Prochaine action exacte :** lire le journal borné du nouveau run, terminer les matrices AS66/LS19 et garder les deux reçus de projection distincts. Aucun score ni admission n’est déduit de la réussite technique de l’extraction.
