@@ -582,6 +582,7 @@ if (process.argv.length === 2) {
   assert.deepEqual(current, {actions:577, fields:1731, proposed:{Why:194,Check:283,Observed:2},
     totalProposed:479, keepPrewritten:1252});
   console.log('Series 03–07, one version per game', current);
+  (await import('./verify-updates.mjs')).verifyUpdates(active);
 
   const cava = json('cava-native-review-4ebc92.json');
   assert.deepEqual(cava.transferReview.map(a => a.action), [39,41,72,74,76]);

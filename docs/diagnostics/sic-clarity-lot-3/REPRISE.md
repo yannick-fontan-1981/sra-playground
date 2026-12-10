@@ -1,5 +1,15 @@
 # Reprise — SIC explicabilité, lot 3
 
+## 10 décembre · WEAV 08 relu
+
+Dernier gel poussé et vérifié `4f083bebf9cd5ca9c73bbb77d1394151b0fa826d`, [SYME et DNOI 10](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48603090383). Le [rejeu WEAV](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48601499493) porte sur `6b8cfd8de97ed6bc915bfbee2abf28d6ba040cfb`. Les [paquets et empreintes](series-08-manifest.json) proviennent de l’artefact 16431436961. Ses 235 images concordent avec 07, de même que les 199 commandes et les budgets. Les 37 tests locaux de croisement, les 130 tests et le typecheck du run passent. Les six niveaux de [continuité locale](series-08-continuity.json.gz) ont les mêmes mesures qu’en 07. Le contrôle local utilise les sources de `6b8cfd8d`, identiques en src et scripts à `d6764c3b`.
+
+La [revue ciblée](series-08-WEAV-review.json) donne **4,4/5** sur 50 gestes. Les 34 Why, 44 Check et 49 Observed proposés laissent 23 champs hérités. Le constat de A16 sépare les neuf centres conformes du niveau resté ouvert. Le choix de A17 indique les deux cases restantes et la reprise en ligne 2, colonne 1. A76 garde son Why en orange car le coût du plan entier peut être interprété comme un coût restant. À A175, expliquer encore le lien entre la teinte cliquée et le contrôle revenu. Le vert provient de la colonne à A199 et les seize centres concordent sur l’image 1.
+
+**Bilan des séries 03–08**, WEAV 08 remplace WEAV 07. Sur 597 actions et 1 791 champs, 557 propositions (207 Why, 299 Check, 51 Observed) et 1 234 hérités. Aucune admission globale. Les 58 et les dix de CAVA restent séparés.
+
+**Suite immédiate** — contrôler les artefacts [TN36 09](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48602292364) et [SYME et DNOI 10](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48603090383) sur leurs SHA respectifs. Pour chaque série, `verify-updates.mjs` vérifie les versions anglaises, reçus et images archivés. La chronologie et les paquets sont groupés et compressés. Chaque entrée de revue porte l’empreinte du résumé, des observations et des deux textes de chaque champ.
+
 ## 10 décembre · SYME et témoin DNOI, préparation de la série 10
 
 Dernière tête vérifiée `41d013f31d7f76489e1ef789cfe2f21c13f6f9bd`, [TN36 09](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48602292364). Le [run WEAV 08](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48601499493) a réussi sur `6b8cfd8de97ed6bc915bfbee2abf28d6ba040cfb`. Son artefact 16431436961 vérifié contient les 199 gestes, 235 images de retour et les neuf contrôles réussis. Les 199 paires d’empreintes publiques, les commandes, les continuations, les textes hérités et les budgets concordent avec 07. Quatre Why, aucun Check et 195 Observed diffèrent. TypeScript global et 130 tests CI réussis. Le contrôle local de continuité reproduit les six niveaux de 07. Les essais locaux de collecte WEAV et TN36 interrompus ne sont pas des sources de qualification.

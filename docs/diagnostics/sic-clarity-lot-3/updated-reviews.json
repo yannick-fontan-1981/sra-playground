@@ -1,0 +1,10 @@
+[
+  {
+    "series": "08",
+    "source": "6b8cfd8de97ed6bc915bfbee2abf28d6ba040cfb",
+    "manifestSha256": "330c721b8598269d8c42e28e6706d77461211263ec59e316d1fd383a3cec6b8b",
+    "reviewSha256": {
+      "WEAV": "36fb93f55ef90a83d45c0e6fc801c80aec0d4566702eade2bfcb95e940506cda"
+    }
+  }
+]

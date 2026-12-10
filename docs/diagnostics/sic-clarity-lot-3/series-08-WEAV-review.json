@@ -1,0 +1,1707 @@
+{
+  "game": "WEAV",
+  "series": "08",
+  "source": "6b8cfd8de97ed6bc915bfbee2abf28d6ba040cfb",
+  "run": "48601499493",
+  "artifact": "16431436961",
+  "manifestSha256": "330c721b8598269d8c42e28e6706d77461211263ec59e316d1fd383a3cec6b8b",
+  "whiteAdmissionsAdded": 0,
+  "scope": "Comparaison des champs des seules actions listées. Le paquet de chaque geste fournit le résumé, les faits du choix, le reçu et les images. Les deux versions anglaises sont dans la chronologie au même indice, à partir de 1.",
+  "proofPaths": {
+    "Why": [
+      "summary.choice.facts",
+      "summary.choice.evidence",
+      "before"
+    ],
+    "Check": [
+      "summary.choice.expected",
+      "summary.choice.facts",
+      "before"
+    ],
+    "Observed": [
+      "receipt.nativeCheck",
+      "before.frame",
+      "after.frame",
+      "after.frames",
+      "after.levelsCompleted"
+    ]
+  },
+  "rating": {
+    "overall": 4.4,
+    "dimensions": {
+      "clarity": 4,
+      "fidelity": 4.5,
+      "continuity": 4,
+      "evidence": 4.5,
+      "decisiveCoverage": 5
+    }
+  },
+  "findings": [
+    "Le centre de la ligne 3, colonne 3 devient vert à A16. Les neuf couleurs sont déjà bonnes. La colonne 1 n’a parcouru qu’une case sur trois. À A17 le contrôle cyan (21,16) est sélectionné pour reprendre à la ligne 2. La case redevient blanche et A18 vérifie le mouvement.",
+    "A19 puis A23 rétablissent les neuf couleurs sans validation. À A20 puis A24 les colonnes 2 puis 3 ont chacune trois cases à parcourir. A27 valide le niveau à la première image concordante du retour de ce geste.",
+    "Le même écart reparaît à A75–76 dans un plan avec nuancier. A79 produit la validation. Le coût total du nuancier ne dit pas combien de changements restent à faire.",
+    "À A175 le clic se fait en (4,39) et le contrôle actif apparaît en (16,39). Il reste à expliciter leur relation. A179 apporte le cyan provisoire. A180–194 traitent les trois premières colonnes. A195–199 amènent le vert de la quatrième colonne. La paire de A45 est réutilisée pour sa priorité de colonne, indépendamment de la teinte initialement cyan.",
+    "Les résultats génériques A31, A35, A39, A42 restent hors sélection. Revoir pourquoi Right est réessayé et comment le refus modifie la suite."
+  ],
+  "counts": {
+    "actions": 50,
+    "proposed": {
+      "Why": 34,
+      "Check": 44,
+      "Observed": 49
+    },
+    "orange": 23
+  },
+  "actions": {
+    "1": {
+      "proof": {
+        "file": "WEAV/native.jsonl.audit.jsonl",
+        "byteOffset": 0,
+        "bytes": 76501,
+        "summarySha256": "0c3d152d6e86c2e3ca8fd5a2aab39af0002e4701178ed0ec149f96c568a5cef1",
+        "beforeSha256": "e40653d60e1cb489b07ab1a6e9d05511dd94ef33e9ea67a10781945838a6f82c",
+        "afterSha256": "0b2b5a748f6b7792748b731abecee865f7c53bf0aa262d134bcf29aa462b940e",
+        "sourceSha": "6b8cfd8de97ed6bc915bfbee2abf28d6ba040cfb"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:af1b67ae6a394974",
+      "criterion": "crossings.prepare_distinguishing_colors",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Le test distingue la contribution de chaque axe, situe le choix et sépare la tentative de la mesure de priorité.",
+          "candidateSha256": "87d7363df7bb0a0e0131cf10cff66093041c6c828e102ed5c14b8bb7749876df",
+          "legacySha256": "52c19ee6f57e7c875c4e248dc63823fbbfc55d924dc5f4acb22bc34493e4f7ce"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "La prochaine direction doit encore prouver la sélection sur la case et la ligne de couleur indiquées.",
+          "candidateSha256": "f485c1ee9527f4d74ff19d4e7e44b045e416167bf7d3013da7b75615faa4ef92",
+          "legacySha256": "ef4d4ac561ed03ac681561589815faf94559f63d82f1f0dee91430c2029b620f"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La case, la teinte ou le contrôle visible situent le clic. La prochaine direction doit établir le mouvement.",
+          "candidateSha256": "d2a613ee35ba0c9e0d3eb945ea987e369ce29bb922e3074b7a0cb1bbd56d9e55",
+          "legacySha256": "30092af075a967cbba55ffd0d09d4953bcb50ff97dad00330b0b4f5ff7f9a8ac"
+        }
+      }
+    },
+    "2": {
+      "proof": {
+        "file": "WEAV/native.jsonl.audit.jsonl",
+        "byteOffset": 76501,
+        "bytes": 81113,
+        "summarySha256": "538e77173470bcdf044785b4cf6a0d83609d3811e61b219461a0cede7b49d6ca",
+        "beforeSha256": "0b2b5a748f6b7792748b731abecee865f7c53bf0aa262d134bcf29aa462b940e",
+        "afterSha256": "4a1cfd4104fb79af8384f9a92f1872610fc5c7f069ed219c068de983bf2f4a99",
+        "sourceSha": "6b8cfd8de97ed6bc915bfbee2abf28d6ba040cfb"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:af1b67ae6a394974",
+      "criterion": "crossings.measure_line_advance",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Le test distingue la contribution de chaque axe, situe le choix et sépare la tentative de la mesure de priorité.",
+          "candidateSha256": "d563e8e5581a42a5ed57adb96160ec2f9a87819bc8886fbbe63b1f32e7e9891d",
+          "legacySha256": "01a52ee12a600fca4f3c61e5af349d1317aeae44248abb05d3b5a8f258f610e7"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle lie la case et la teinte vérifiable au passage de la ligne. Il préserve le caractère conditionnel du croisement.",
+          "candidateSha256": "b57c1fc8769d7c21c5b2407336fcc891492ca288fd8ef503b7b4f89145943e09",
+          "legacySha256": "7ab6cf78d5671f8c2ddeea61e41377ce9cf5c091280eeeb02b01504bd9eb3ef5"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La teinte visible et sa position sont nommées. La source de la couleur est attribuée au croisement seulement si les couleurs diffèrent.",
+          "candidateSha256": "6ec64b41b23790d1f68bd655d9fa65378fb97886bb69edd90342a221ac422fdb",
+          "legacySha256": "c5718ec1463ace19b4f1841dad8ff65fd3cc04fda76e61fd808344c3d95f5a83"
+        }
+      }
+    },
+    "3": {
+      "proof": {
+        "file": "WEAV/native.jsonl.audit.jsonl",
+        "byteOffset": 157614,
+        "bytes": 91793,
+        "summarySha256": "61dc8056d53223638afb74a9e61e4494c5069e965224b009eda23212ae23f5fe",
+        "beforeSha256": "4a1cfd4104fb79af8384f9a92f1872610fc5c7f069ed219c068de983bf2f4a99",
+        "afterSha256": "c96410ffe80bb90f46925da1dc088ecb8f3797532908021246550f9d0d502c8d",
+        "sourceSha": "6b8cfd8de97ed6bc915bfbee2abf28d6ba040cfb"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:f77cfa340fd7f400",
+      "criterion": "crossings.prepare_distinguishing_colors",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Le test distingue la contribution de chaque axe, situe le choix et sépare la tentative de la mesure de priorité.",
+          "candidateSha256": "5aa67ba60ceeb4aef3da8b88321b8cc600bd8223416772276c9c8f3b45efeb37",
+          "legacySha256": "8bbe15dbbe4acc431d1fd52301b7845c656364039889c08a00ada5bab18eb393"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "La prochaine direction doit encore prouver la sélection sur la case et la ligne de couleur indiquées.",
+          "candidateSha256": "e4c07d741340d1609894f564e29ab1375f3a527da41f64e500c3db59630fe0a4",
+          "legacySha256": "6a4f6e49f1cb0b665597517d0cb7b7e7ead97dfb5b09fd3434cadae3338ef47d"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La case, la teinte ou le contrôle visible situent le clic. La prochaine direction doit établir le mouvement.",
+          "candidateSha256": "72907da2648469030606afe725c6abffa33e067f586585281f448129deb94c5f",
+          "legacySha256": "c01aa6c8d56c536bf5d6a9281f1cb65f76e4b82886dcf242978d31e6e5d11bb9"
+        }
+      }
+    },
+    "4": {
+      "proof": {
+        "file": "WEAV/native.jsonl.audit.jsonl",
+        "byteOffset": 249407,
+        "bytes": 102491,
+        "summarySha256": "a7b0915d676d56332992526e933aea33f681ad65a987a8763b9743024d891ff7",
+        "beforeSha256": "c96410ffe80bb90f46925da1dc088ecb8f3797532908021246550f9d0d502c8d",
+        "afterSha256": "c96410ffe80bb90f46925da1dc088ecb8f3797532908021246550f9d0d502c8d",
+        "sourceSha": "6b8cfd8de97ed6bc915bfbee2abf28d6ba040cfb"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:4dc5a0253d70ef39",
+      "criterion": "crossings.measure_color_owner",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Le test distingue la contribution de chaque axe, situe le choix et sépare la tentative de la mesure de priorité.",
+          "candidateSha256": "b7bf6d78c5cdeb2bacaa55c1d38faf34deabb06da8af529f7b6c54808c9aa8a9",
+          "legacySha256": "863e5821b0a8ad03421a6d13c5f72128998faf3309ba4bda8089aa686bfbdfe6"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle lie la case et la teinte vérifiable au passage de la ligne. Il préserve le caractère conditionnel du croisement.",
+          "candidateSha256": "11993e15d289e9b3a0b7cb7589dd2c7d6fe3306965900b620388b13bd06b387b",
+          "legacySha256": "f1680fa6e6c168207bf557469eecb288b962d660f8ec20ec08375aebabf88002"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "Le constat situe la colonne cyan restée en deçà de la case. La priorité demeure inconnue.",
+          "candidateSha256": "08a864bb60f099d50bb715cfec42a86e4e4dde99b7b1e6e2909568ee44bbb32e",
+          "legacySha256": "0f230373003758059967e7dc17ba7faff91af87dcea6fdb3ff39b1ec6738cf7b"
+        }
+      }
+    },
+    "5": {
+      "proof": {
+        "file": "WEAV/native.jsonl.audit.jsonl",
+        "byteOffset": 351898,
+        "bytes": 119399,
+        "summarySha256": "c97b618c64f5dee744148b6e7435fb678ad7ca8b2925fa211592fe4a90639a4e",
+        "beforeSha256": "c96410ffe80bb90f46925da1dc088ecb8f3797532908021246550f9d0d502c8d",
+        "afterSha256": "eef42da25f52b1020fff6bcc9e24425ca12634a912a09d41210e08e6f584796c",
+        "sourceSha": "6b8cfd8de97ed6bc915bfbee2abf28d6ba040cfb"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:5:frame:4dc5a0253d70ef39",
+      "criterion": "crossings.measure_color_owner",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Le test distingue la contribution de chaque axe, situe le choix et sépare la tentative de la mesure de priorité.",
+          "candidateSha256": "113a4270d4796d919fe47c9f1babf30c4408c505d968d757016865b55638c631",
+          "legacySha256": "863e5821b0a8ad03421a6d13c5f72128998faf3309ba4bda8089aa686bfbdfe6"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle lie la case et la teinte vérifiable au passage de la ligne. Il préserve le caractère conditionnel du croisement.",
+          "candidateSha256": "11993e15d289e9b3a0b7cb7589dd2c7d6fe3306965900b620388b13bd06b387b",
+          "legacySha256": "f1680fa6e6c168207bf557469eecb288b962d660f8ec20ec08375aebabf88002"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La teinte visible et sa position sont nommées. La source de la couleur est attribuée au croisement seulement si les couleurs diffèrent.",
+          "candidateSha256": "beaf10cd8a18b9dc04fbc558669b095848b052bcbedb480a8fd9a36e989e7503",
+          "legacySha256": "7e16c2210dbadc37169c80d1bf3f98496e210b6f5ba7766917264bdca03a11a8"
+        }
+      }
+    },
+    "16": {
+      "proof": {
+        "file": "WEAV/native.jsonl.audit.jsonl",
+        "byteOffset": 1947018,
+        "bytes": 177094,
+        "summarySha256": "09c934ef229c326f799e52558e32c18a7d17b2fc5f8680b696328343047fcb17",
+        "beforeSha256": "0a2c2175ab2fc5f0cd1cb8fc2926ee1d1209cbcaa4194560bd4d4883cac81a75",
+        "afterSha256": "87b469555a4f371038893475cbbccbb94b744f7d3c16d915453a18ea9bedcf33",
+        "sourceSha": "6b8cfd8de97ed6bc915bfbee2abf28d6ba040cfb"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:16:frame:f3c990e7f8484534",
+      "criterion": "crossings.reuse_line_advance",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le choix localise la case mais le lecteur doit déduire pourquoi cette direction est préférée à l’autre. Aucun gain décisif sur le motif hérité.",
+          "candidateSha256": "43859844dea4ecfdaf1c5e3782e581459ffd559f758304297bff97b0f6233fce",
+          "legacySha256": "f63b3454f98ba1c19ffa5203e968b13e784cd7d2553aa73874f2ce56cb79f5bc"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle lie la case et la teinte vérifiable au passage de la ligne. Il préserve le caractère conditionnel du croisement.",
+          "candidateSha256": "23df94e2fcc9f2d1c417b1da4c82d6170ed1efad7496e8974440567db2f2256d",
+          "legacySha256": "6ad0bc4c3163a43bf5668008e0c1ff1c666db0986260200193405df2d16855a9"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "Le résultat distingue la couleur obtenue dans la case, les neuf centres concordants et le niveau resté ouvert.",
+          "candidateSha256": "18d734b2f9e3e273145cb90ec9e39bbf38caf76687fc878a7163b044561a1a1a",
+          "legacySha256": "de0f59cb5082a43cd557e40c919f13ba957a32d08ffc71b7d79d171ba070e759"
+        }
+      }
+    },
+    "17": {
+      "proof": {
+        "file": "WEAV/native.jsonl.audit.jsonl",
+        "byteOffset": 2124112,
+        "bytes": 183332,
+        "summarySha256": "c36b22273cdc4408cff95f1edd7cb6e27cf0223bfd9ba812e107c6183e5ecb25",
+        "beforeSha256": "87b469555a4f371038893475cbbccbb94b744f7d3c16d915453a18ea9bedcf33",
+        "afterSha256": "859aa97006bf310b9cc2c4b7556b63407b32c557ef5f66cb437160a1c9f453db",
+        "sourceSha": "6b8cfd8de97ed6bc915bfbee2abf28d6ba040cfb"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:17:frame:7812d259394c81a0",
+      "criterion": "crossings.select_unfinished_contributor",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "La concordance visuelle précède le clic. La longueur restante et la prochaine case justifient la reprise de la colonne malgré le niveau encore ouvert.",
+          "candidateSha256": "e1cb1a9ae96173f453aff387895f3630e1944f8d465f3b034319fb9edd8d60b6",
+          "legacySha256": "f87c6110a777c4f601005f389ed96b6201d6d008c4bedb797b0f4083204dbc06"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "La prochaine direction doit encore prouver la sélection sur la case et la ligne de couleur indiquées.",
+          "candidateSha256": "9317153e7981c56d758ca36d3d46f0b20341998d72362b87f10c74a5c8567d09",
+          "legacySha256": "6a4f6e49f1cb0b665597517d0cb7b7e7ead97dfb5b09fd3434cadae3338ef47d"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La case, la teinte ou le contrôle visible situent le clic. La prochaine direction doit établir le mouvement.",
+          "candidateSha256": "40b4c11c122cafbccbddaeaa090f7721321cea5f82e969ea3d7d35e7f6f73101",
+          "legacySha256": "e264df3a65063a0fb7ac782646be1aadb3458179e84b54e97f1c00c217ea5179"
+        }
+      }
+    },
+    "18": {
+      "proof": {
+        "file": "WEAV/native.jsonl.audit.jsonl",
+        "byteOffset": 2307444,
+        "bytes": 193773,
+        "summarySha256": "fb2aa154c82e835b42907d5df698fddcd0c5d9f38db68934bcfcbd31b6fab6b5",
+        "beforeSha256": "859aa97006bf310b9cc2c4b7556b63407b32c557ef5f66cb437160a1c9f453db",
+        "afterSha256": "76568c414aa683d3df44f2405f21181e7b29d172a285af181adbacc962409a15",
+        "sourceSha": "6b8cfd8de97ed6bc915bfbee2abf28d6ba040cfb"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:18:frame:bc7d0fe4bb158245",
+      "criterion": "crossings.reuse_line_advance",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "La couleur et le point à atteindre situent le rôle du geste dans la suite immédiate.",
+          "candidateSha256": "b6e146d6eb0a472ee800d8f17fe76582b0e7a9db7881a91631033ede4e522df0",
+          "legacySha256": "2a53e7a5d813e53d36bd34089f08c19a6711cf7400592f6a2b5c99ad892aaabe"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle lie la case et la teinte vérifiable au passage de la ligne. Il préserve le caractère conditionnel du croisement.",
+          "candidateSha256": "83b6d2661b6717d3bcff327c2c4a9751b005d78bb09b1ac4e12979b2c8e3799f",
+          "legacySha256": "189eba8c510b859df17adeec5a9e40fb38007808b4fae31c3ab9dad8b4da4662"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La teinte visible et sa position sont nommées. La source de la couleur est attribuée au croisement seulement si les couleurs diffèrent.",
+          "candidateSha256": "799f0e9a6b1acc16b6cc06ad33fdf9ad9ab648a0365f522c042733902a6784ee",
+          "legacySha256": "9a4272c7bf766d89ae54312b31272317044197c2df8c9e760b38db5b35f62a3f"
+        }
+      }
+    },
+    "19": {
+      "proof": {
+        "file": "WEAV/native.jsonl.audit.jsonl",
+        "byteOffset": 2501217,
+        "bytes": 205140,
+        "summarySha256": "3fb176a763ffa77170797803aa26d678f60090cb334fc8c982e8671a9a1613ba",
+        "beforeSha256": "76568c414aa683d3df44f2405f21181e7b29d172a285af181adbacc962409a15",
+        "afterSha256": "d9a44898c996e57564095b1e8058145a9897ce93c04453bba6fad8d809b7b244",
+        "sourceSha": "6b8cfd8de97ed6bc915bfbee2abf28d6ba040cfb"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:19:frame:a198e0ae07ef7ca4",
+      "criterion": "crossings.reuse_measured_color_owner",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Le choix relie la commande de l’autre axe, la priorité mesurée sur une paire et la couleur demandée ici.",
+          "candidateSha256": "bc507483840d83277daf26926a2a5e34eebe090b303bf369b83b697ef3c0e2bb",
+          "legacySha256": "3c0a1df7ef3cc700cddf4a048f14e9e59fb6f8ce572a86bd76fd0ca03116bcc2"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle lie la case et la teinte vérifiable au passage de la ligne. Il préserve le caractère conditionnel du croisement.",
+          "candidateSha256": "59d9de6b6318bb121c788921d3087b14396e39aa70d97a96c0d93fcc86a52c83",
+          "legacySha256": "6a383ec73d2c37b66d6b65bebc024e8b8ca1b1021622491499d137ac9745732c"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "Le résultat distingue la couleur obtenue dans la case, les neuf centres concordants et le niveau resté ouvert.",
+          "candidateSha256": "30a5279d253153ff846db4bc22d59a22c673cd05a07a55346b9acd615e009413",
+          "legacySha256": "87c6e8a45068d81ebe82248e681acc70b0a3a6e8678135632a7b8cfb0252371d"
+        }
+      }
+    },
+    "20": {
+      "proof": {
+        "file": "WEAV/native.jsonl.audit.jsonl",
+        "byteOffset": 2706357,
+        "bytes": 203014,
+        "summarySha256": "44d4646e20d796d2849275acb780e28ca19e2742d8b907ed7c14e9435b772d7a",
+        "beforeSha256": "d9a44898c996e57564095b1e8058145a9897ce93c04453bba6fad8d809b7b244",
+        "afterSha256": "407e1c0f75ab78265e3eb8a3ba87f316f142d8a8f0efb497670dbffbb9b961d3",
+        "sourceSha": "6b8cfd8de97ed6bc915bfbee2abf28d6ba040cfb"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:20:frame:a68ce67c596dde7f",
+      "criterion": "crossings.select_unfinished_contributor",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "La concordance visuelle précède le clic. La longueur restante et la prochaine case justifient la reprise de la colonne malgré le niveau encore ouvert.",
+          "candidateSha256": "4fd8bfed65bc34e0602ce95f1a82f88af0856983ccb0877368bd498b0419a601",
+          "legacySha256": "ee95eb5ea316dde9ad782d574925beeeebd9814cc8b1933f44149a6dffccf77d"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "La prochaine direction doit encore prouver la sélection sur la case et la ligne de couleur indiquées.",
+          "candidateSha256": "c49b60232b9b4e6644850cd5d016b1b756653bbe4f33931d0d1f8c453ed8d98c",
+          "legacySha256": "a506a593d327111f0a8530326a0c700c76d342c2ae8041b3354647fb6e7dbd5a"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La case, la teinte ou le contrôle visible situent le clic. La prochaine direction doit établir le mouvement.",
+          "candidateSha256": "e3410d6ea1ca9f6b5e5ac4c5eaa7c496b442f99d7865496ea97eda1c89026142",
+          "legacySha256": "8f5e49146fdfb04116d7a3514e32f8112bd1b0491acfcabb8280e1d6f2832ec7"
+        }
+      }
+    },
+    "21": {
+      "proof": {
+        "file": "WEAV/native.jsonl.audit.jsonl",
+        "byteOffset": 2909371,
+        "bytes": 217309,
+        "summarySha256": "b0aac77819b16798e2fcf1847cbd6ab8b930894d9ec7e70be35eef9e229cbcf7",
+        "beforeSha256": "407e1c0f75ab78265e3eb8a3ba87f316f142d8a8f0efb497670dbffbb9b961d3",
+        "afterSha256": "cb20a9d1d9885e90a59b5d88f241e9415be0c4868b0fa67b0b62c8e8e9012886",
+        "sourceSha": "6b8cfd8de97ed6bc915bfbee2abf28d6ba040cfb"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:21:frame:7280fa2fda08901a",
+      "criterion": "crossings.reuse_line_advance",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "La couleur et le point à atteindre situent le rôle du geste dans la suite immédiate.",
+          "candidateSha256": "04977809592077c69c6a83b679650c220829fe916ff8a979200d25e8d9639229",
+          "legacySha256": "aec15f4f3d2e1b27837e88aeb4667dc64183c10b9df66c58fc45aca7d814ca14"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle lie la case et la teinte vérifiable au passage de la ligne. Il préserve le caractère conditionnel du croisement.",
+          "candidateSha256": "47ed6688caa4775135b2e72250e192660a0a3ac7e50edb5c9f8b249f3916737e",
+          "legacySha256": "27bad10c378a21db7e4abd3b9ab6fac04149df5526f66fdbcaf72e9056d10d3f"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La teinte visible et sa position sont nommées. La source de la couleur est attribuée au croisement seulement si les couleurs diffèrent.",
+          "candidateSha256": "2f281041eb63ae054f95fb690bf2260efc135c7f85a30d622b2822017d4c8a4b",
+          "legacySha256": "25044f9aa7c3589e1cdab61d93cacc6128206e59fa05c1e63dd705fc6453b6db"
+        }
+      }
+    },
+    "22": {
+      "proof": {
+        "file": "WEAV/native.jsonl.audit.jsonl",
+        "byteOffset": 3126680,
+        "bytes": 228312,
+        "summarySha256": "ed7f0e2965e2382fdbc706fa874652fcb7882fc912b890ed191c74c95562864b",
+        "beforeSha256": "cb20a9d1d9885e90a59b5d88f241e9415be0c4868b0fa67b0b62c8e8e9012886",
+        "afterSha256": "04ed248a6d44843411b4fd2b84978e260b0611051e7b8e073bfc21adabd444a9",
+        "sourceSha": "6b8cfd8de97ed6bc915bfbee2abf28d6ba040cfb"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:22:frame:3afc97f3d5d55cc1",
+      "criterion": "crossings.reuse_measured_color_owner",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Le choix relie la commande de l’autre axe, la priorité mesurée sur une paire et la couleur demandée ici.",
+          "candidateSha256": "2efa7ea8cd95e968ca9f40926736b53291b08880f15141410a603bd4c87063a8",
+          "legacySha256": "960b5a4f481599d47e18eb2f61633f6d7c46e79e97aa44f3038d1a84be5b1a47"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle lie la case et la teinte vérifiable au passage de la ligne. Il préserve le caractère conditionnel du croisement.",
+          "candidateSha256": "ebd408d236f44b6b2b49b6ea1949551fe4cce669628dc3a32c347b7ba723aca2",
+          "legacySha256": "982943ec4c30e67c054406312edba67b6eec74479b5ef97ddcc55e778e774385"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La teinte visible et sa position sont nommées. La source de la couleur est attribuée au croisement seulement si les couleurs diffèrent.",
+          "candidateSha256": "8d55984e8f2e577a07d2c223a3a647e4240a58ef6de2ecf919753daeca8f0643",
+          "legacySha256": "7cf7502fc0a2d6de36341aa6339ca6b4ce51924c69b0921b1f346ae03c352253"
+        }
+      }
+    },
+    "23": {
+      "proof": {
+        "file": "WEAV/native.jsonl.audit.jsonl",
+        "byteOffset": 3354992,
+        "bytes": 222446,
+        "summarySha256": "2f3dc14f683610863c356d966a2fc05ce0af9e0502789a023853af77126b2a11",
+        "beforeSha256": "04ed248a6d44843411b4fd2b84978e260b0611051e7b8e073bfc21adabd444a9",
+        "afterSha256": "82062d7354d89562e689bbfb35753aea2f26c3e856aced46770fe392eef8e6b4",
+        "sourceSha": "6b8cfd8de97ed6bc915bfbee2abf28d6ba040cfb"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:23:frame:55f6663322395081",
+      "criterion": "crossings.reuse_line_advance",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "La couleur et le point à atteindre situent le rôle du geste dans la suite immédiate.",
+          "candidateSha256": "5850bafc3f1ab17b5189bfd60161129722af1500a53f15d381e5b73348d3e793",
+          "legacySha256": "aec15f4f3d2e1b27837e88aeb4667dc64183c10b9df66c58fc45aca7d814ca14"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle lie la case et la teinte vérifiable au passage de la ligne. Il préserve le caractère conditionnel du croisement.",
+          "candidateSha256": "4c44e78b6ff82a1897f66b6941fb1fdfccff5674f93eb520587e2cc85f450979",
+          "legacySha256": "7287b387bd9c1470ffc545a5fe7f6f80d31ab1bd7d8c0ffb6f3c806b232c73da"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "Le résultat distingue la couleur obtenue dans la case, les neuf centres concordants et le niveau resté ouvert.",
+          "candidateSha256": "9c3b3bd2f59d06e91f8241d6c839bac8b69f0e64a3a0f759424f3a1a06778ddb",
+          "legacySha256": "25a0d087ed8c56b13dccd19f4d6d3f5826ca501862335a9188e7c3485bd9cd01"
+        }
+      }
+    },
+    "24": {
+      "proof": {
+        "file": "WEAV/native.jsonl.audit.jsonl",
+        "byteOffset": 3577438,
+        "bytes": 225080,
+        "summarySha256": "5a15db61690c6f2d49c5fc2074218a46d11ce1268d9199bc5a4426c6b70ba9a7",
+        "beforeSha256": "82062d7354d89562e689bbfb35753aea2f26c3e856aced46770fe392eef8e6b4",
+        "afterSha256": "ecc794d952ceb8bcf618c451a00b02fb3bdc2b0bc5573e4406241573e2802b7c",
+        "sourceSha": "6b8cfd8de97ed6bc915bfbee2abf28d6ba040cfb"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:24:frame:720957889bc11840",
+      "criterion": "crossings.select_unfinished_contributor",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "La concordance visuelle précède le clic. La longueur restante et la prochaine case justifient la reprise de la colonne malgré le niveau encore ouvert.",
+          "candidateSha256": "a9041b0eb5530c01351cb64db4db97bd76ecf2e54a43133dd99bbb863aece3ac",
+          "legacySha256": "53e788837cc2fd32563252a7e1500aa8b55b097b7e095933800fe26672dc596a"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "La prochaine direction doit encore prouver la sélection sur la case et la ligne de couleur indiquées.",
+          "candidateSha256": "1c43b09bdbb8c8e3fcfd49f734d5cb753649c0af11cfd012ea9947d911cc4ddf",
+          "legacySha256": "6b40387e38b5d38c549b5fe7553d1150344c195c00c1194d903aa6eac32b0bbf"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La case, la teinte ou le contrôle visible situent le clic. La prochaine direction doit établir le mouvement.",
+          "candidateSha256": "cc7c529ad36c8686dd073d91d067c8b2de6cebb9a16df6cd473585c79ce6648d",
+          "legacySha256": "61f1e2e440d1e7abe7207761013969866a22f058503b0080f6eaf130fe74e833"
+        }
+      }
+    },
+    "25": {
+      "proof": {
+        "file": "WEAV/native.jsonl.audit.jsonl",
+        "byteOffset": 3802518,
+        "bytes": 248828,
+        "summarySha256": "fc361398889197775cecdb65c501ca3b3d233ea86de288a2da6a41ba80b59a97",
+        "beforeSha256": "ecc794d952ceb8bcf618c451a00b02fb3bdc2b0bc5573e4406241573e2802b7c",
+        "afterSha256": "275b4966e727744ce78d6f66db9ef3d73ccc32a427c1b191abe0e1bc39a44014",
+        "sourceSha": "6b8cfd8de97ed6bc915bfbee2abf28d6ba040cfb"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:25:frame:15f82e225a3b8616",
+      "criterion": "crossings.reuse_measured_color_owner",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Le choix relie la commande de l’autre axe, la priorité mesurée sur une paire et la couleur demandée ici.",
+          "candidateSha256": "e6bc92c9a591cbd384248fe08ce3dcdd789c2c53a9664dc96c920b1d59aea97d",
+          "legacySha256": "f80b0256b2b92513022bc8f6c6fc3642ae68f9407b24f06fe3f2fcf322cf586d"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle lie la case et la teinte vérifiable au passage de la ligne. Il préserve le caractère conditionnel du croisement.",
+          "candidateSha256": "3bbf9eadfec96f980d3df8f74392f9de9bdaabe3a710e63d39e7d19bc20e3cc5",
+          "legacySha256": "d2f696847e5500fb5955703b62111027be88f94ecb40bd810882c6fb8edaa128"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La teinte visible et sa position sont nommées. La source de la couleur est attribuée au croisement seulement si les couleurs diffèrent.",
+          "candidateSha256": "e95b601d8d66297e97f8cee8840b521a230e535d82814f52aa8f1948cf35c02c",
+          "legacySha256": "aa3241aa73c7070fe6b9b0283192980b324e2fcc6ececee2de4d5b35f6a33768"
+        }
+      }
+    },
+    "26": {
+      "proof": {
+        "file": "WEAV/native.jsonl.audit.jsonl",
+        "byteOffset": 4051346,
+        "bytes": 242608,
+        "summarySha256": "fb0ec0b10b9853b2652b3b471ce9386a6023fdb634bf023bf14e8865aafe4d49",
+        "beforeSha256": "275b4966e727744ce78d6f66db9ef3d73ccc32a427c1b191abe0e1bc39a44014",
+        "afterSha256": "7cb5bf29de4b25e6030905dc90a91475c4dd5325767fe03c0fd2da3037144f56",
+        "sourceSha": "6b8cfd8de97ed6bc915bfbee2abf28d6ba040cfb"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:26:frame:d6ef0ca947cd5345",
+      "criterion": "crossings.reuse_line_advance",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "La couleur et le point à atteindre situent le rôle du geste dans la suite immédiate.",
+          "candidateSha256": "6a29a831962a3cdc8cbb67ced0cff9934c3cf3659967d33beac8cde0c61a35b0",
+          "legacySha256": "434f5ca61b36734262e5ded5f07f917db16b8fdfd54712902491689764d92e86"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle lie la case et la teinte vérifiable au passage de la ligne. Il préserve le caractère conditionnel du croisement.",
+          "candidateSha256": "f40ed6c52d7e9aaf2c7bbef9e0571570245e0ec9838d242832399f5f2efac61c",
+          "legacySha256": "2b341d3544a1218d135ef7b913af75f9cde15d0280f8158fbd44c883759457b9"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La teinte visible et sa position sont nommées. La source de la couleur est attribuée au croisement seulement si les couleurs diffèrent.",
+          "candidateSha256": "978c081b731d8425ebbadd92f94701e4fc310d354303bbb564fcaf9d21728df4",
+          "legacySha256": "389a7295d39736fae514f3673649cffb5f6d604a4feff22e1d0c59254e8c0046"
+        }
+      }
+    },
+    "27": {
+      "proof": {
+        "file": "WEAV/native.jsonl.audit.jsonl",
+        "byteOffset": 4293954,
+        "bytes": 316075,
+        "summarySha256": "f299c656c609f17b7f78c7d1c8562abdacc07abfd710920a34b42493a05eadcc",
+        "beforeSha256": "7cb5bf29de4b25e6030905dc90a91475c4dd5325767fe03c0fd2da3037144f56",
+        "afterSha256": "9743b725b65d4532e06273fa5e2ae601f82feb7f92d6350fb94d7d4649fe1593",
+        "sourceSha": "6b8cfd8de97ed6bc915bfbee2abf28d6ba040cfb"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:27:frame:798382dc48c7c2c2",
+      "criterion": "crossings.reuse_measured_color_owner",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Le choix relie la commande de l’autre axe, la priorité mesurée sur une paire et la couleur demandée ici.",
+          "candidateSha256": "7f0da7e6ee1d1377a84d1730b3c4b641f4737da6f8555b885780cd7f019b5abb",
+          "legacySha256": "f2bc033bfbc21bca57b11714a86bce73f7cccc698704b3c7dd9169e7af5d68ec"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle lie la case et la teinte vérifiable au passage de la ligne. Il préserve le caractère conditionnel du croisement.",
+          "candidateSha256": "efb9a6d28e8591fddd46591feefc8fec8e42eb8211029b76302931079c0a332a",
+          "legacySha256": "ca5f4e839d974d26b476c220a32634c1cbb3ff92ed4a0661a7382c37f3be3f8f"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La première image de retour montre le dernier croisement et la grille conforme. Le compteur officiel valide séparément le niveau.",
+          "candidateSha256": "c6e4270264610fcca399d4390fc9f4cc426a1663de47b11a05c5d3b784e4a058",
+          "legacySha256": "66c6395aaf308462ca496fea6a63c443b83142c07fef7f5a60071fc9c81395ed"
+        }
+      }
+    },
+    "28": {
+      "proof": {
+        "file": "WEAV/native.jsonl.audit.jsonl",
+        "byteOffset": 4610029,
+        "bytes": 290042,
+        "summarySha256": "6db1d2e47638e69caec7709bd33ea54046cc261fdaa115518624503d3dd360af",
+        "beforeSha256": "9743b725b65d4532e06273fa5e2ae601f82feb7f92d6350fb94d7d4649fe1593",
+        "afterSha256": "49e817e30ba2bf651c87e99c890561bbb22461cc4ca1a7145a11bbf656614b40",
+        "sourceSha": "6b8cfd8de97ed6bc915bfbee2abf28d6ba040cfb"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:28:frame:1cebb6932f31b4ac",
+      "criterion": "crossings.select_unfinished_contributor",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "La couleur et le point à atteindre situent le rôle du geste dans la suite immédiate.",
+          "candidateSha256": "27e54c62c19a6d4455741f75b21f3873ea24a85d2a92adf92aa8ed75b80ae88f",
+          "legacySha256": "5e27907e2d15b55250eaa17f4806cf0e64798f9273bc34bc5b8c82e9bc069895"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "La prochaine direction doit encore prouver la sélection sur la case et la ligne de couleur indiquées.",
+          "candidateSha256": "f485c1ee9527f4d74ff19d4e7e44b045e416167bf7d3013da7b75615faa4ef92",
+          "legacySha256": "ef4d4ac561ed03ac681561589815faf94559f63d82f1f0dee91430c2029b620f"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La case, la teinte ou le contrôle visible situent le clic. La prochaine direction doit établir le mouvement.",
+          "candidateSha256": "9c490be7bf1b6348214646959f16aa2fe8d19540614d2e6841a233d3e3c96790",
+          "legacySha256": "c01aa6c8d56c536bf5d6a9281f1cb65f76e4b82886dcf242978d31e6e5d11bb9"
+        }
+      }
+    },
+    "29": {
+      "proof": {
+        "file": "WEAV/native.jsonl.audit.jsonl",
+        "byteOffset": 4900071,
+        "bytes": 241094,
+        "summarySha256": "140430dc3143d290fe937108386c217b53a9c16fcd81e714ab6c24e612d98425",
+        "beforeSha256": "49e817e30ba2bf651c87e99c890561bbb22461cc4ca1a7145a11bbf656614b40",
+        "afterSha256": "eafaba7630ffc2b009899b39ec82751ab08eb56edc5edcec4fbc41d1863f7077",
+        "sourceSha": "6b8cfd8de97ed6bc915bfbee2abf28d6ba040cfb"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:29:frame:5a911da2abe9cb7a",
+      "criterion": "crossings.measure_line_advance",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le lien avec le vert provisoire et le choix qui évite de le conserver reste implicite.",
+          "candidateSha256": "392ac907d34f0a94cc1a990da7efd452953b82b692da82b649fe57ab4bab88bb",
+          "legacySha256": "01a52ee12a600fca4f3c61e5af349d1317aeae44248abb05d3b5a8f258f610e7"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle lie la case et la teinte vérifiable au passage de la ligne. Il préserve le caractère conditionnel du croisement.",
+          "candidateSha256": "b57c1fc8769d7c21c5b2407336fcc891492ca288fd8ef503b7b4f89145943e09",
+          "legacySha256": "7ab6cf78d5671f8c2ddeea61e41377ce9cf5c091280eeeb02b01504bd9eb3ef5"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La teinte visible et sa position sont nommées. La source de la couleur est attribuée au croisement seulement si les couleurs diffèrent.",
+          "candidateSha256": "96287431488fb6b5243d1acf9c59df64f441d6e8909f3a389b8e47ee9b61639b",
+          "legacySha256": "4fe9d3f9fb84b8a4a9045c6d7cc49c04abf6298c1ff94c92dbecb589b473a73d"
+        }
+      }
+    },
+    "44": {
+      "proof": {
+        "file": "WEAV/native.jsonl.audit.jsonl",
+        "byteOffset": 8702677,
+        "bytes": 263999,
+        "summarySha256": "33bdeff9c2ce74f526c4c37465f4030da1564a61a03e0ea909bfc4f394fd6208",
+        "beforeSha256": "6af82ec4b629612ac3b62d3f8a6cb185e2fa507afcd2b31e1063fceb03f19f18",
+        "afterSha256": "81a40ea9038a8faf59ac11489ffc525118e584a749397ca777183b9d2571c07f",
+        "sourceSha": "6b8cfd8de97ed6bc915bfbee2abf28d6ba040cfb"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:44:frame:730c3e3a89fd31a6",
+      "criterion": "crossings.select_unfinished_contributor",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le lien avec le vert provisoire et le choix qui évite de le conserver reste implicite.",
+          "candidateSha256": "cd0e92ee41323332e4f54ba3c8aa401f0cc45d87604e2a1c4533919877031365",
+          "legacySha256": "6dfaec207ef4faf8e693dffcbcd1a11c11375c7586583f67b1727f8455f3cafe"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "La prochaine direction doit encore prouver la sélection sur la case et la ligne de couleur indiquées.",
+          "candidateSha256": "e4c07d741340d1609894f564e29ab1375f3a527da41f64e500c3db59630fe0a4",
+          "legacySha256": "6a4f6e49f1cb0b665597517d0cb7b7e7ead97dfb5b09fd3434cadae3338ef47d"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La case, la teinte ou le contrôle visible situent le clic. La prochaine direction doit établir le mouvement.",
+          "candidateSha256": "72907da2648469030606afe725c6abffa33e067f586585281f448129deb94c5f",
+          "legacySha256": "c01aa6c8d56c536bf5d6a9281f1cb65f76e4b82886dcf242978d31e6e5d11bb9"
+        }
+      }
+    },
+    "45": {
+      "proof": {
+        "file": "WEAV/native.jsonl.audit.jsonl",
+        "byteOffset": 8966676,
+        "bytes": 274704,
+        "summarySha256": "08c0959078468e6694e3c395e514a2e65236553060fe22046a53fe7356688306",
+        "beforeSha256": "81a40ea9038a8faf59ac11489ffc525118e584a749397ca777183b9d2571c07f",
+        "afterSha256": "f506d3034034ece7755249a24c0712d6d12625dd02d17252bb67455e71d8869e",
+        "sourceSha": "6b8cfd8de97ed6bc915bfbee2abf28d6ba040cfb"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:45:frame:df4b8edebc891c23",
+      "criterion": "crossings.measure_color_owner",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Le test distingue la contribution de chaque axe, situe le choix et sépare la tentative de la mesure de priorité.",
+          "candidateSha256": "78a4d6d82284dd6845415700ed46947773ebc7424dad68db054d5162c6b6d442",
+          "legacySha256": "eff7caaccab8a686e93308b1725c66ce19a7565b20cc2b081f64cdca3713d32c"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle lie la case et la teinte vérifiable au passage de la ligne. Il préserve le caractère conditionnel du croisement.",
+          "candidateSha256": "114356af173425f3c1981c558ea869aeb8ab65b566f9b3499e80312b32bebb9a",
+          "legacySha256": "f1680fa6e6c168207bf557469eecb288b962d660f8ec20ec08375aebabf88002"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La teinte visible et sa position sont nommées. La source de la couleur est attribuée au croisement seulement si les couleurs diffèrent.",
+          "candidateSha256": "39a62c78c0c65a1c4fd106d1b70dd9daa8b335e3c132b4fa1ce72606ae3a1aeb",
+          "legacySha256": "7a270ed7854b552369b69c6c9ffd35f99965af1ec09578d52b4172cd6190e55f"
+        }
+      }
+    },
+    "46": {
+      "proof": {
+        "file": "WEAV/native.jsonl.audit.jsonl",
+        "byteOffset": 9241380,
+        "bytes": 277183,
+        "summarySha256": "966a9b04d3133184b632b4b6318c9cb9abcf338474eceb6ee107e88768413fa1",
+        "beforeSha256": "f506d3034034ece7755249a24c0712d6d12625dd02d17252bb67455e71d8869e",
+        "afterSha256": "e68dec32dee706b7a46b7a50b246defe423c8a946790486d398c125388cc950f",
+        "sourceSha": "6b8cfd8de97ed6bc915bfbee2abf28d6ba040cfb"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:46:frame:49a26a40b45c72dd",
+      "criterion": "crossings.reuse_measured_color_owner",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Le choix relie la commande de l’autre axe, la priorité mesurée sur une paire et la couleur demandée ici.",
+          "candidateSha256": "1acc780c226f8b02a0502db5e5164a2ea8e629249ba94bef90bd81b724301316",
+          "legacySha256": "505e004db95c1b2932eec85967de345c01f28264fd7ec51dae6b8e560fc86776"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle lie la case et la teinte vérifiable au passage de la ligne. Il préserve le caractère conditionnel du croisement.",
+          "candidateSha256": "f57dc50adc01b777218e0230324b63f69b8ee773b1abb7314e33b59d8bd97c1b",
+          "legacySha256": "4b924e51351846a48911626ba947c4cd6a1690e7b5e51c7cffd3f361541d269d"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La teinte visible et sa position sont nommées. La source de la couleur est attribuée au croisement seulement si les couleurs diffèrent.",
+          "candidateSha256": "c3c05e1b38cce8ba3b8ffc1bcf7a6c26ad161f5e403f45670f9cde4f66eb18cb",
+          "legacySha256": "9b884d21ec535d2698cd504821ed2c6dce152109366855ae60d7523d48c730f2"
+        }
+      }
+    },
+    "75": {
+      "proof": {
+        "file": "WEAV/native.jsonl.audit.jsonl",
+        "byteOffset": 17644246,
+        "bytes": 298581,
+        "summarySha256": "87a80c478296505a2f60dfc26688751fc5c0947f03fcc74cec937070f2917594",
+        "beforeSha256": "31701e2d2ad9a1b614786672df9a8f6adee3e670c1703b75fd3853a724e5ea39",
+        "afterSha256": "dbbb6bfb1d0b10cf98ce7f279ceef5d7935879c03739d2438d1266b1c711482e",
+        "sourceSha": "6b8cfd8de97ed6bc915bfbee2abf28d6ba040cfb"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:75:frame:e3df00fdb024a82c",
+      "criterion": "crossings.reuse_measured_color_owner",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Le choix relie la commande de l’autre axe, la priorité mesurée sur une paire et la couleur demandée ici.",
+          "candidateSha256": "b05489b34bb8901f017813afb8db185720f1034187427ab03e46dff10cdc0908",
+          "legacySha256": "fec0a9f52da22c9b86b811e62bca9da71b0ce6884f6196b5745cb37ac043eb52"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle lie la case et la teinte vérifiable au passage de la ligne. Il préserve le caractère conditionnel du croisement.",
+          "candidateSha256": "470e8a39a15bd63023993017b71a9d022342340c725dd428d64d509509a9a646",
+          "legacySha256": "d7e4ae58ccacdee71b782e4801dbdb1700a5286e7d9c282539049cc0b05663fa"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "Le résultat distingue la couleur obtenue dans la case, les neuf centres concordants et le niveau resté ouvert.",
+          "candidateSha256": "4a71c4dcef61b483d3b8deb539e48697194f5222fef7560a957a4badb6a4292b",
+          "legacySha256": "71d749256dda08e6860834de2af705dfdad81da7100ebd4afa63c4b6bb2e2080"
+        }
+      }
+    },
+    "76": {
+      "proof": {
+        "file": "WEAV/native.jsonl.audit.jsonl",
+        "byteOffset": 17942827,
+        "bytes": 295189,
+        "summarySha256": "3a25c1dcea0a32d76d1426bc75a7557181a4ab68828bc0c13d0eb0ccd90b0e5a",
+        "beforeSha256": "dbbb6bfb1d0b10cf98ce7f279ceef5d7935879c03739d2438d1266b1c711482e",
+        "afterSha256": "f6ce316bc424cb094b3239fc14d678fbf63fefca43371a65403860be3f03afe6",
+        "sourceSha": "6b8cfd8de97ed6bc915bfbee2abf28d6ba040cfb"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:76:frame:ca6291903cde3131",
+      "criterion": "crossings.select_compatible_swatch",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le coût annoncé est celui du plan entier. La relation entre la teinte retenue et la priorité des paires reste incomplète.",
+          "candidateSha256": "df94992fefd2bf0c065cd30c8e8f40fffcec12e7ccebcf3a9ddf0f8c177c7ccc",
+          "legacySha256": "8115e50a94d05a97f66c361fcef36d88c87774f1f2882578041f088989283136"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "La couleur est précisée, mais le numéro de la ligne ou colonne visée par le contrôle disparaît.",
+          "candidateSha256": "3de0cfb5aebbbe2358ade93ed99dc105f898a30ccbf440132dbc01ac32e70aeb",
+          "legacySha256": "7aeebb22d7acfb87d00521482aa5e90df8cfc8bd9c076c0065cba73bbe4edc84"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La case, la teinte ou le contrôle visible situent le clic. La prochaine direction doit établir le mouvement.",
+          "candidateSha256": "aabf98d152996ee7ccd64ca6960e9c3702c6a8bc3a54422446eb3e73842d92a9",
+          "legacySha256": "8a6287119c90eaa2c773dc46f54dda132c5841e81a7616df833659757b77d4f1"
+        }
+      }
+    },
+    "79": {
+      "proof": {
+        "file": "WEAV/native.jsonl.audit.jsonl",
+        "byteOffset": 18824285,
+        "bytes": 360185,
+        "summarySha256": "66b2a2d310bc270f0c04813d0e78e289952da593f3cf6ebecdfaa21572d69c99",
+        "beforeSha256": "bfff20a0681419ed792ed091fab1f45cddd3dadf1ac8ca3283a252b007670803",
+        "afterSha256": "f63445627c09c6389933489cc4cc33c84449828d8cfc5834db66f506b8dc6557",
+        "sourceSha": "6b8cfd8de97ed6bc915bfbee2abf28d6ba040cfb"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:79:frame:acfa30a18b9eb371",
+      "criterion": "crossings.reuse_line_advance",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le choix localise la case mais le lecteur doit déduire pourquoi cette direction est préférée à l’autre. Aucun gain décisif sur le motif hérité.",
+          "candidateSha256": "3fc002be537e27e42356a9a2fa319c28edcc47e8400acd23f746cacd01abe6df",
+          "legacySha256": "434f5ca61b36734262e5ded5f07f917db16b8fdfd54712902491689764d92e86"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle lie la case et la teinte vérifiable au passage de la ligne. Il préserve le caractère conditionnel du croisement.",
+          "candidateSha256": "aa7130ce121a99e0170206874c59e3f7dbfbdb149703b54632c9b9091a4ec4f5",
+          "legacySha256": "1e68b9d2524155bf3a0d613737b281b897dc7b80e5a73784748c1e5488a02f27"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La première image de retour montre le dernier croisement et la grille conforme. Le compteur officiel valide séparément le niveau.",
+          "candidateSha256": "e90ec500826c8c7fc5f4e547ba7b1b0e9227495f300e62efb084c8f98b24fa60",
+          "legacySha256": "66c6395aaf308462ca496fea6a63c443b83142c07fef7f5a60071fc9c81395ed"
+        }
+      }
+    },
+    "175": {
+      "proof": {
+        "file": "WEAV/native.jsonl.audit.jsonl",
+        "byteOffset": 47394017,
+        "bytes": 290895,
+        "summarySha256": "d849b95606aa68ea5f1d97ff0a3b6c86fb0726419a7fd3a0214f1b6d8e5b0ba1",
+        "beforeSha256": "06b723ff4b984838d3e609d4a539611ee0aafe401d43b4f59076447f9bb80c1f",
+        "afterSha256": "da7d27d1b6a47f2c3fa185e013a777f05005501a65d62ab304a38379bcae3f6a",
+        "sourceSha": "6b8cfd8de97ed6bc915bfbee2abf28d6ba040cfb"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:175:frame:3dc20dd45890acc2",
+      "criterion": "crossings.select_compatible_swatch",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le coût annoncé est celui du plan entier. La relation entre la teinte retenue et la priorité des paires reste incomplète.",
+          "candidateSha256": "a2d55c52d33fe680b63bfa97daa7624f8261dda4efcde2331969abdcaf56801c",
+          "legacySha256": "a1e341b502a8cec67797b70f8282836af612f09deecb7b916ad3eff0116964dd"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "La couleur est précisée, mais le numéro de la ligne ou colonne visée par le contrôle disparaît.",
+          "candidateSha256": "508064c64bb152c1ef6a71f73a3c08c30b516af7e0b46408064cc6ea436790a1",
+          "legacySha256": "9dc28e510be9b427ff18c33aa1beb423c8d0211c32fe989d66f2a0b53d31f67f"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Le contrôle revenu en (16,39) est mesuré mais sa relation avec le clic en (4,39) reste à expliquer.",
+          "candidateSha256": "4af8b0359f0d2bd38d696f4b23cd2a1cbafe687ad12a00773f934d303717f883",
+          "legacySha256": "46fb4fe755c25b509b7ddff342429dcd49a97838b9aefc179186b9c7c14fc126"
+        }
+      }
+    },
+    "176": {
+      "proof": {
+        "file": "WEAV/native.jsonl.audit.jsonl",
+        "byteOffset": 47684912,
+        "bytes": 287467,
+        "summarySha256": "f5b1dcb41a75e28e7d7359b9c2c870ab4f40ced58526031167202030b374cbb3",
+        "beforeSha256": "da7d27d1b6a47f2c3fa185e013a777f05005501a65d62ab304a38379bcae3f6a",
+        "afterSha256": "876772fda19be087489f76ad9288088dd357d01e2c5cda4a92e80b11b20456cf",
+        "sourceSha": "6b8cfd8de97ed6bc915bfbee2abf28d6ba040cfb"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:176:frame:19e1c446a607ceb4",
+      "criterion": "crossings.reuse_line_advance",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "La couleur et le point à atteindre situent le rôle du geste dans la suite immédiate.",
+          "candidateSha256": "ddced89c15918c1a6edf3a99cfdb5883dd9b3c46ca6e12e931feaaa7196acf83",
+          "legacySha256": "c995be9d1f7bc4e917c244692e826de7dbd0e3ea790b415e49a90d74b9da5075"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle lie la case et la teinte vérifiable au passage de la ligne. Il préserve le caractère conditionnel du croisement.",
+          "candidateSha256": "e39a66927c8cc5db899e5a86abea89e23bdec8c4c96e8a894396acc0c1f7cee1",
+          "legacySha256": "b14da0324e611988354f52d66a29867f2293e44aff045670d4072cc47b4a4f5c"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La teinte visible et sa position sont nommées. La source de la couleur est attribuée au croisement seulement si les couleurs diffèrent.",
+          "candidateSha256": "c5d09550dd4cd2345d5fd19c5eb9a7bb57f9fe37fdb2dd7b51f76bf99053b7d4",
+          "legacySha256": "ec4d43d3cc0949b8dc10693f070bfe6e49fa36871309a2ba59502be7328f67f2"
+        }
+      }
+    },
+    "177": {
+      "proof": {
+        "file": "WEAV/native.jsonl.audit.jsonl",
+        "byteOffset": 47972379,
+        "bytes": 286425,
+        "summarySha256": "53605020933a680e1c81962f0cbce3646c75aa4e601c4a2cef78e2ed69384cbc",
+        "beforeSha256": "876772fda19be087489f76ad9288088dd357d01e2c5cda4a92e80b11b20456cf",
+        "afterSha256": "43fb36b4f691843c2dce44a4d5b14106cbdae9bc76db83b523f885e71f91fece",
+        "sourceSha": "6b8cfd8de97ed6bc915bfbee2abf28d6ba040cfb"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:177:frame:b7db1352fa79c128",
+      "criterion": "crossings.reuse_line_advance",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le choix localise la case mais le lecteur doit déduire pourquoi cette direction est préférée à l’autre. Aucun gain décisif sur le motif hérité.",
+          "candidateSha256": "940b6ef8eda2de923464ab5e813c1fe590fdfad9c18eb8b90ab320f2cfb6fc63",
+          "legacySha256": "c995be9d1f7bc4e917c244692e826de7dbd0e3ea790b415e49a90d74b9da5075"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle lie la case et la teinte vérifiable au passage de la ligne. Il préserve le caractère conditionnel du croisement.",
+          "candidateSha256": "4590e57ff3b6fa21451d10ac8f7f3cf4b369b60d38fe5084a87a71f036cbaa3b",
+          "legacySha256": "29feec8a0724e1e68f62df9ed8838573c762992573b612adc147211a7eca5149"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La teinte visible et sa position sont nommées. La source de la couleur est attribuée au croisement seulement si les couleurs diffèrent.",
+          "candidateSha256": "e04272865ca129d850cd4ec57cac8b7d111cfaf6a7048729f26b128f08bb6ded",
+          "legacySha256": "2278feb017f1f8d8cb06d61d173ff63176347660b88534c155e1e2c91b68b30d"
+        }
+      }
+    },
+    "178": {
+      "proof": {
+        "file": "WEAV/native.jsonl.audit.jsonl",
+        "byteOffset": 48258804,
+        "bytes": 285575,
+        "summarySha256": "0ded5a87adb9d383a923e2a133370b3803ccc7f14c339147833a3eda7dec8e4d",
+        "beforeSha256": "43fb36b4f691843c2dce44a4d5b14106cbdae9bc76db83b523f885e71f91fece",
+        "afterSha256": "771b1e3ffd34263c3871dfec26fc56e45adfe9f4caab18a2a4c62d6b10526455",
+        "sourceSha": "6b8cfd8de97ed6bc915bfbee2abf28d6ba040cfb"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:178:frame:12c36da438ef74c9",
+      "criterion": "crossings.reuse_line_advance",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le choix localise la case mais le lecteur doit déduire pourquoi cette direction est préférée à l’autre. Aucun gain décisif sur le motif hérité.",
+          "candidateSha256": "92391c1317af863792a5f54053c6f60e37b98149cb11d3c62525ef3816a62557",
+          "legacySha256": "c995be9d1f7bc4e917c244692e826de7dbd0e3ea790b415e49a90d74b9da5075"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle lie la case et la teinte vérifiable au passage de la ligne. Il préserve le caractère conditionnel du croisement.",
+          "candidateSha256": "d7c67976d7a2bd5c68e18406e5f491398093d015f33090b2d636e53b8f932769",
+          "legacySha256": "39f54d7d517d4d9b9714e4e4914e8f8549c4e53fc1357b0e5929c8bd094a596e"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La teinte visible et sa position sont nommées. La source de la couleur est attribuée au croisement seulement si les couleurs diffèrent.",
+          "candidateSha256": "c146ea5eba3c0e14c8a67dd85e8c4ae59f0b29164002e7438fb81c9778cf3987",
+          "legacySha256": "f171409b0b2e03b6fc3fb58029436dbb9fafb6e78d4cfc4308fe90f12f985873"
+        }
+      }
+    },
+    "179": {
+      "proof": {
+        "file": "WEAV/native.jsonl.audit.jsonl",
+        "byteOffset": 48544379,
+        "bytes": 286494,
+        "summarySha256": "c8a7900a9f5c51327d37e7f504ffd513d6ff2b755c9abfbd02203c8e0a7362a1",
+        "beforeSha256": "771b1e3ffd34263c3871dfec26fc56e45adfe9f4caab18a2a4c62d6b10526455",
+        "afterSha256": "f0b81f17718c31a3e7fff8abccbd5bab0f4c1fcb830ef6122fed46278570678a",
+        "sourceSha": "6b8cfd8de97ed6bc915bfbee2abf28d6ba040cfb"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:179:frame:520f2c1a0daad8fc",
+      "criterion": "crossings.reuse_line_advance",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "La couleur et le point à atteindre situent le rôle du geste dans la suite immédiate.",
+          "candidateSha256": "8b20156e7709a41bb1a5a63fce6c0ea49bc236c7ccd266d256d299298261898b",
+          "legacySha256": "c995be9d1f7bc4e917c244692e826de7dbd0e3ea790b415e49a90d74b9da5075"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle lie la case et la teinte vérifiable au passage de la ligne. Il préserve le caractère conditionnel du croisement.",
+          "candidateSha256": "564da70620a4e557d7ea02e93007dd0a6c68af541ef045683fff895f5d6d3f73",
+          "legacySha256": "416ca65ec06c18466c3156781a0dc04b327eadc47479e9bfc619e9c5b7c47b9b"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La teinte visible et sa position sont nommées. La source de la couleur est attribuée au croisement seulement si les couleurs diffèrent.",
+          "candidateSha256": "618b05145254b6a1234c37363c8ca5c64101dc75916dcaeb15a0d0356cf88baf",
+          "legacySha256": "ce0aa60ab64b5dfc9a4c1583f901f58846c2b465b2cdc88ba74c576c8c3b75c9"
+        }
+      }
+    },
+    "180": {
+      "proof": {
+        "file": "WEAV/native.jsonl.audit.jsonl",
+        "byteOffset": 48830873,
+        "bytes": 289634,
+        "summarySha256": "8e6e345bf539b8420f5a87da4bddd5f752f3fb6793d81097606de64ae3875219",
+        "beforeSha256": "f0b81f17718c31a3e7fff8abccbd5bab0f4c1fcb830ef6122fed46278570678a",
+        "afterSha256": "65eb60b409ab8ad18e85e0099144b20e129c369b777dddc0b568e2621f097972",
+        "sourceSha": "6b8cfd8de97ed6bc915bfbee2abf28d6ba040cfb"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:180:frame:edbf05abad8bdaef",
+      "criterion": "crossings.select_compatible_swatch",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le coût annoncé est celui du plan entier. La relation entre la teinte retenue et la priorité des paires reste incomplète.",
+          "candidateSha256": "d6c720bafb09716b37ff49ac72008cf92610060a46bda3017818747122860571",
+          "legacySha256": "f0efd7d17411dc9e51104a12027512295adc21a54ffb88e4c5520d6f09d2fecb"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "La couleur est précisée, mais le numéro de la ligne ou colonne visée par le contrôle disparaît.",
+          "candidateSha256": "4427a77560f8c091deb9526d81e8f1690d661fc4f93dc33b2dadcfd16add3e33",
+          "legacySha256": "a5c2cd149ed9d12735e6cae842d67bc0c7f3ed1e515e9ca33190a054a727c768"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La case, la teinte ou le contrôle visible situent le clic. La prochaine direction doit établir le mouvement.",
+          "candidateSha256": "82ad8b895107ba711e54beb9a06a6def6fbd103a609650cee06a3508cf9f60d7",
+          "legacySha256": "617e1d4501db620f445d8c13013b686f1c7b9ead65a60f2f89d3168032894162"
+        }
+      }
+    },
+    "181": {
+      "proof": {
+        "file": "WEAV/native.jsonl.audit.jsonl",
+        "byteOffset": 49120507,
+        "bytes": 297234,
+        "summarySha256": "29541f8092d3f9597000322ead2bf90608ef277feade7b6796acfcbdd9eafa33",
+        "beforeSha256": "65eb60b409ab8ad18e85e0099144b20e129c369b777dddc0b568e2621f097972",
+        "afterSha256": "0815c0eb0589638f5d24fda274d407f929fdd5a2b5455acbbaf4fedbf17d87ac",
+        "sourceSha": "6b8cfd8de97ed6bc915bfbee2abf28d6ba040cfb"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:181:frame:bd5b25c010a5c0ca",
+      "criterion": "crossings.reuse_measured_color_owner",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Le choix relie la commande de l’autre axe, la priorité mesurée sur une paire et la couleur demandée ici.",
+          "candidateSha256": "25c3dccf9899360a6225c5c4b5618093b1d40994a993a7d786f2d40421b34042",
+          "legacySha256": "c7ec8cce26f9b43f3d308965e50358471a6ffa6cf168a4f6a1d0fbd793bd450f"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle lie la case et la teinte vérifiable au passage de la ligne. Il préserve le caractère conditionnel du croisement.",
+          "candidateSha256": "bde07e7f00c9473ad2833076b4f8df2d6c9bb660408113677be0bf97ab338d4e",
+          "legacySha256": "f1680fa6e6c168207bf557469eecb288b962d660f8ec20ec08375aebabf88002"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La teinte visible et sa position sont nommées. La source de la couleur est attribuée au croisement seulement si les couleurs diffèrent.",
+          "candidateSha256": "39dbd8fa10a331a5d3dc2ee79ec6c30c0c997507487141fd42183c535e9db126",
+          "legacySha256": "7e16c2210dbadc37169c80d1bf3f98496e210b6f5ba7766917264bdca03a11a8"
+        }
+      }
+    },
+    "182": {
+      "proof": {
+        "file": "WEAV/native.jsonl.audit.jsonl",
+        "byteOffset": 49417741,
+        "bytes": 288815,
+        "summarySha256": "867937a872d26a8aa19ca311a87803c7b50686bfee0c5302cbbcd4b1bb1689ca",
+        "beforeSha256": "0815c0eb0589638f5d24fda274d407f929fdd5a2b5455acbbaf4fedbf17d87ac",
+        "afterSha256": "9c0d6d8579cfb0387035dbcb23b85c96ad100516cb1a89b24dcdb88ff280b16e",
+        "sourceSha": "6b8cfd8de97ed6bc915bfbee2abf28d6ba040cfb"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:182:frame:0f5ef00bb865580f",
+      "criterion": "crossings.reuse_line_advance",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le choix localise la case mais le lecteur doit déduire pourquoi cette direction est préférée à l’autre. Aucun gain décisif sur le motif hérité.",
+          "candidateSha256": "e1a96f85df540b786193b5faea34609346a011f6755ec58a44c3cd4aacf59b20",
+          "legacySha256": "2a53e7a5d813e53d36bd34089f08c19a6711cf7400592f6a2b5c99ad892aaabe"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle lie la case et la teinte vérifiable au passage de la ligne. Il préserve le caractère conditionnel du croisement.",
+          "candidateSha256": "7516a89ec6cf4b4f41e315d171f5e45bd14e6e55f6be62b6665346d22198cc07",
+          "legacySha256": "189eba8c510b859df17adeec5a9e40fb38007808b4fae31c3ab9dad8b4da4662"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La teinte visible et sa position sont nommées. La source de la couleur est attribuée au croisement seulement si les couleurs diffèrent.",
+          "candidateSha256": "bf9ef12c9abc2a5b7103a3ce54be06706a52616432cfd21db3d50315f5f14c02",
+          "legacySha256": "9a4272c7bf766d89ae54312b31272317044197c2df8c9e760b38db5b35f62a3f"
+        }
+      }
+    },
+    "183": {
+      "proof": {
+        "file": "WEAV/native.jsonl.audit.jsonl",
+        "byteOffset": 49706556,
+        "bytes": 299517,
+        "summarySha256": "6fd32969a9569ce8c0fe353f1fe5f77318cc3a5ec1e95b64d2006bf8a90c5267",
+        "beforeSha256": "9c0d6d8579cfb0387035dbcb23b85c96ad100516cb1a89b24dcdb88ff280b16e",
+        "afterSha256": "d6370d235ce6a833820c215e14c6a21b7557000bd3e5c75d3b0acea146ddbc55",
+        "sourceSha": "6b8cfd8de97ed6bc915bfbee2abf28d6ba040cfb"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:183:frame:26bf160b24e50b4e",
+      "criterion": "crossings.reuse_measured_color_owner",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Le choix relie la commande de l’autre axe, la priorité mesurée sur une paire et la couleur demandée ici.",
+          "candidateSha256": "1e271ffa7ea1b1c20bda842565b577f050f434ad7e9f43ae775d61586109d8f0",
+          "legacySha256": "3c0a1df7ef3cc700cddf4a048f14e9e59fb6f8ce572a86bd76fd0ca03116bcc2"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle lie la case et la teinte vérifiable au passage de la ligne. Il préserve le caractère conditionnel du croisement.",
+          "candidateSha256": "59d9de6b6318bb121c788921d3087b14396e39aa70d97a96c0d93fcc86a52c83",
+          "legacySha256": "6a383ec73d2c37b66d6b65bebc024e8b8ca1b1021622491499d137ac9745732c"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La teinte visible et sa position sont nommées. La source de la couleur est attribuée au croisement seulement si les couleurs diffèrent.",
+          "candidateSha256": "c0f537c706f6ef229708658c3087682e9180d47bb2f8ca578ce9d00654c88a9f",
+          "legacySha256": "87c6e8a45068d81ebe82248e681acc70b0a3a6e8678135632a7b8cfb0252371d"
+        }
+      }
+    },
+    "184": {
+      "proof": {
+        "file": "WEAV/native.jsonl.audit.jsonl",
+        "byteOffset": 50006073,
+        "bytes": 300624,
+        "summarySha256": "8c681f30a1ef07ce1bd9c02f5c1bc2be8ac9e54fe57ace894799f0a3a4044d56",
+        "beforeSha256": "d6370d235ce6a833820c215e14c6a21b7557000bd3e5c75d3b0acea146ddbc55",
+        "afterSha256": "065838bbd0fbfecda2de0e87a1cc8ddc834708a62987293ff005d44d6a237162",
+        "sourceSha": "6b8cfd8de97ed6bc915bfbee2abf28d6ba040cfb"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:184:frame:a09e8ce4d089b89f",
+      "criterion": "crossings.reuse_measured_color_owner",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Le choix relie la commande de l’autre axe, la priorité mesurée sur une paire et la couleur demandée ici.",
+          "candidateSha256": "be2ff48eeca5283e997752ad3588c0a0c3cc7783687bd67212a8109e455bef1e",
+          "legacySha256": "a8f45379181c1ce70a38cbe7111271baec116073405f21acfdf8d3849b3329bb"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle lie la case et la teinte vérifiable au passage de la ligne. Il préserve le caractère conditionnel du croisement.",
+          "candidateSha256": "0c889a90e19d5b90d34dfbdb2850dc74eeb75709fc1ce50d3df72c2b7f565ede",
+          "legacySha256": "3c2dfce5a3644f40e95a68a89fbd0947b9eaa3102a19150e7fa950302b89daa1"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La teinte visible et sa position sont nommées. La source de la couleur est attribuée au croisement seulement si les couleurs diffèrent.",
+          "candidateSha256": "01faea3b3e26c8d924c18c0f30fe336b414bfc06b7d6005c71150432f6b60be2",
+          "legacySha256": "58a73053e25293e6b2f978355edd180b97c9e9e8a73399d7c8b779ad607eb9a2"
+        }
+      }
+    },
+    "185": {
+      "proof": {
+        "file": "WEAV/native.jsonl.audit.jsonl",
+        "byteOffset": 50306697,
+        "bytes": 296978,
+        "summarySha256": "329c8fdf505e083a45b2b29096c7d6bf66b09091f200774b6f640362186385d0",
+        "beforeSha256": "065838bbd0fbfecda2de0e87a1cc8ddc834708a62987293ff005d44d6a237162",
+        "afterSha256": "a1a9d225a4dd02276dc5bcaf4aa76a21efba4e0241266701b71c7ff36084df8c",
+        "sourceSha": "6b8cfd8de97ed6bc915bfbee2abf28d6ba040cfb"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:185:frame:335e263b45d89e3a",
+      "criterion": "crossings.select_compatible_swatch",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le coût annoncé est celui du plan entier. La relation entre la teinte retenue et la priorité des paires reste incomplète.",
+          "candidateSha256": "2b2a722597cd477fd5c88a7d0037cefb7a0f26c23b4aac3ef9d75b5f796b0591",
+          "legacySha256": "06a8eddef5f2e3fbd5f7b6fb428a96629cfdf47dcc829838ee64a882593bbfc9"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "La couleur est précisée, mais le numéro de la ligne ou colonne visée par le contrôle disparaît.",
+          "candidateSha256": "500fca10a183c5aceddf124e96c21a89aaeb24c40d370d6fbbdbd12bd597bd13",
+          "legacySha256": "f070897d23654d06b6fbef8edb84ec1a8c29a6fc19c21bd8dd97cc56322c89bb"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La case, la teinte ou le contrôle visible situent le clic. La prochaine direction doit établir le mouvement.",
+          "candidateSha256": "dbefa9bd6b9b0bf789a09004d7ea7825b4a62b29fefbc3e7d11a121dcc4b0f56",
+          "legacySha256": "8150c87ba2783b6a9256ddadc088764e2196c52ae40e3eebe72b9548666555a6"
+        }
+      }
+    },
+    "186": {
+      "proof": {
+        "file": "WEAV/native.jsonl.audit.jsonl",
+        "byteOffset": 50603675,
+        "bytes": 303863,
+        "summarySha256": "1661b3e2e7b303ef6e82649a1fa105cacfe24960e04d5d44576c527cacbdab7c",
+        "beforeSha256": "a1a9d225a4dd02276dc5bcaf4aa76a21efba4e0241266701b71c7ff36084df8c",
+        "afterSha256": "f43796247fac20af1028cc142cb7ea85da84831a35dcc95c721ea1577a4eb4ca",
+        "sourceSha": "6b8cfd8de97ed6bc915bfbee2abf28d6ba040cfb"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:186:frame:9b52ed2bb0955c3a",
+      "criterion": "crossings.reuse_measured_color_owner",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Le choix relie la commande de l’autre axe, la priorité mesurée sur une paire et la couleur demandée ici.",
+          "candidateSha256": "0ad145b730c97c465396c711f57dd812502a731f103313408dddc583e490e668",
+          "legacySha256": "53af971a43bf1578a4964d7d667cd3edc7355c727300648b202ff7aa52f360e5"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle lie la case et la teinte vérifiable au passage de la ligne. Il préserve le caractère conditionnel du croisement.",
+          "candidateSha256": "143585522b9156106ab8337a04437f6777d47cdd9ec3159d09b54b60053ec8bc",
+          "legacySha256": "40d0b98099dfddfb8c3acb30e14d05bd870ec4bbb58dc9f745942950fa6e0a72"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La teinte visible et sa position sont nommées. La source de la couleur est attribuée au croisement seulement si les couleurs diffèrent.",
+          "candidateSha256": "de31e9a30d77a3d64f969bcbae2b650203067ae9420e5f251b7b118ddda9730f",
+          "legacySha256": "7fd17dbc64dda18a9edea3818b0bbc5c1289aa13a953d4b9b6eb61ae8dd0d210"
+        }
+      }
+    },
+    "187": {
+      "proof": {
+        "file": "WEAV/native.jsonl.audit.jsonl",
+        "byteOffset": 50907538,
+        "bytes": 303859,
+        "summarySha256": "13b936cf1077bf4ca53b47427f80ecd440f8a4d550a312c4b2606582a23fe313",
+        "beforeSha256": "f43796247fac20af1028cc142cb7ea85da84831a35dcc95c721ea1577a4eb4ca",
+        "afterSha256": "c9177dea94ae7cf9829476434c9d5f44aafb331d03c357eca589946fc284b094",
+        "sourceSha": "6b8cfd8de97ed6bc915bfbee2abf28d6ba040cfb"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:187:frame:38e3312a3cf6f7c8",
+      "criterion": "crossings.reuse_measured_color_owner",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Le choix relie la commande de l’autre axe, la priorité mesurée sur une paire et la couleur demandée ici.",
+          "candidateSha256": "ae01e72a4e92daf2b971d0ece28152b7bc030994b151cd55cc2ffe48eba3fb76",
+          "legacySha256": "960b5a4f481599d47e18eb2f61633f6d7c46e79e97aa44f3038d1a84be5b1a47"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle lie la case et la teinte vérifiable au passage de la ligne. Il préserve le caractère conditionnel du croisement.",
+          "candidateSha256": "4a9b0c80f41c87a09bf223ccc5672a290613034bdbc955901ca8cd6cd043c425",
+          "legacySha256": "982943ec4c30e67c054406312edba67b6eec74479b5ef97ddcc55e778e774385"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La teinte visible et sa position sont nommées. La source de la couleur est attribuée au croisement seulement si les couleurs diffèrent.",
+          "candidateSha256": "54f1593f147768d2996f55b3130dd689e285017c8579f84f98c0cdb9c054932b",
+          "legacySha256": "7cf7502fc0a2d6de36341aa6339ca6b4ce51924c69b0921b1f346ae03c352253"
+        }
+      }
+    },
+    "188": {
+      "proof": {
+        "file": "WEAV/native.jsonl.audit.jsonl",
+        "byteOffset": 51211397,
+        "bytes": 304376,
+        "summarySha256": "50b57d71ab9b124017c013e5be5cb143e9ac702d205e228a38df1bb74276de1f",
+        "beforeSha256": "c9177dea94ae7cf9829476434c9d5f44aafb331d03c357eca589946fc284b094",
+        "afterSha256": "3f3a57d9946611cba6d1f169876d23242684406c6860c95b8a522802e1566fbc",
+        "sourceSha": "6b8cfd8de97ed6bc915bfbee2abf28d6ba040cfb"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:188:frame:9a01d73ac121e0fa",
+      "criterion": "crossings.reuse_measured_color_owner",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Le choix relie la commande de l’autre axe, la priorité mesurée sur une paire et la couleur demandée ici.",
+          "candidateSha256": "976ac323af010f1ae4f949b7d4a3cc348c4f9f1a649c7ee17f3ae884c6120d75",
+          "legacySha256": "4b035e962e48729d602bdb1e17c6d2fabe3a8c2a9d9133a9c2be3f4a7c88c6ff"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle lie la case et la teinte vérifiable au passage de la ligne. Il préserve le caractère conditionnel du croisement.",
+          "candidateSha256": "274787a360c8fb72b6a121ce95b5a4e70064257aacfd4c77673d8082fcfd0eed",
+          "legacySha256": "d7e4ae58ccacdee71b782e4801dbdb1700a5286e7d9c282539049cc0b05663fa"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La teinte visible et sa position sont nommées. La source de la couleur est attribuée au croisement seulement si les couleurs diffèrent.",
+          "candidateSha256": "6a7344ebbf7ed1b10a59990915db8ce31cd6300e3eb49beb4460d1ba876c83a1",
+          "legacySha256": "fdf8b74a61b26a0ba1810b5683b00fee06bdeeaa7d486265a223a8377de12b9d"
+        }
+      }
+    },
+    "189": {
+      "proof": {
+        "file": "WEAV/native.jsonl.audit.jsonl",
+        "byteOffset": 51515773,
+        "bytes": 296810,
+        "summarySha256": "4e167b54b0522cc28a8d2946c1e655b75310878e5aa30324cd6f3c06d4afe4c0",
+        "beforeSha256": "3f3a57d9946611cba6d1f169876d23242684406c6860c95b8a522802e1566fbc",
+        "afterSha256": "6e2f32c523f29ca7ea49a066dbf62148487ce44d6b817e3b8e82e34ef4ccc81a",
+        "sourceSha": "6b8cfd8de97ed6bc915bfbee2abf28d6ba040cfb"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:189:frame:fa0590f7ccadd07e",
+      "criterion": "crossings.reuse_line_advance",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le choix localise la case mais le lecteur doit déduire pourquoi cette direction est préférée à l’autre. Aucun gain décisif sur le motif hérité.",
+          "candidateSha256": "40cdf6ee709a4c55ae8259737bd60605fb8273296daa64d90388925d0f2f1f71",
+          "legacySha256": "aec15f4f3d2e1b27837e88aeb4667dc64183c10b9df66c58fc45aca7d814ca14"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle lie la case et la teinte vérifiable au passage de la ligne. Il préserve le caractère conditionnel du croisement.",
+          "candidateSha256": "81a16a53063124419c061f8fa4d61d7c68ee48980bfd84f272f477cd4e9c4738",
+          "legacySha256": "dcf436e5c0d61645ade3d3dbc21fc7a7505dc32cd1520ff5834039c8269167a0"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La teinte visible et sa position sont nommées. La source de la couleur est attribuée au croisement seulement si les couleurs diffèrent.",
+          "candidateSha256": "5c3f0b7ef3f1c5318ff22475a802fe077e75e5a5dcd4addf33c70a5461024158",
+          "legacySha256": "c122d6cd08f08207b488846478ef367401b7e554831494f9abbd45878c681484"
+        }
+      }
+    },
+    "190": {
+      "proof": {
+        "file": "WEAV/native.jsonl.audit.jsonl",
+        "byteOffset": 51812583,
+        "bytes": 300671,
+        "summarySha256": "da086660b58c71183fc0e40e3be88f49d98e0499e0578606b5fadb175c2fd64d",
+        "beforeSha256": "6e2f32c523f29ca7ea49a066dbf62148487ce44d6b817e3b8e82e34ef4ccc81a",
+        "afterSha256": "aa9e97e761e209fd907b143f522bfac7f75d713c7433bf1d3a289be6064d9d85",
+        "sourceSha": "6b8cfd8de97ed6bc915bfbee2abf28d6ba040cfb"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:190:frame:a6d008ed9c65d0ae",
+      "criterion": "crossings.select_compatible_swatch",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le coût annoncé est celui du plan entier. La relation entre la teinte retenue et la priorité des paires reste incomplète.",
+          "candidateSha256": "7bc4a1400410030ed80fb739fa0d5f7c182707270b0b971e1ad98bbf9eca65d1",
+          "legacySha256": "f37b179a8929d2075c2d24839c73b7cc904601505aece873ec5be45a2b3ba809"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "La couleur est précisée, mais le numéro de la ligne ou colonne visée par le contrôle disparaît.",
+          "candidateSha256": "bd2c7eab88ece0846a790a5e12d01425d939a081cde15589fa94cc76f8b72330",
+          "legacySha256": "7aeebb22d7acfb87d00521482aa5e90df8cfc8bd9c076c0065cba73bbe4edc84"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La case, la teinte ou le contrôle visible situent le clic. La prochaine direction doit établir le mouvement.",
+          "candidateSha256": "b9538e58a2b5054fcd49fd6e7b3e06a2dfd098bfc87159943759079663b07909",
+          "legacySha256": "8a6287119c90eaa2c773dc46f54dda132c5841e81a7616df833659757b77d4f1"
+        }
+      }
+    },
+    "191": {
+      "proof": {
+        "file": "WEAV/native.jsonl.audit.jsonl",
+        "byteOffset": 52113254,
+        "bytes": 296622,
+        "summarySha256": "51fb71013243e5994b1c4294a0cdd47eae887a30efdfb9abe4a52863152c79e9",
+        "beforeSha256": "aa9e97e761e209fd907b143f522bfac7f75d713c7433bf1d3a289be6064d9d85",
+        "afterSha256": "9baab5db4bd09bab84fc63e949f44b8924eef78feeb6ead7f2321ef0e1b623b1",
+        "sourceSha": "6b8cfd8de97ed6bc915bfbee2abf28d6ba040cfb"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:191:frame:60038add6b6c1386",
+      "criterion": "crossings.reuse_line_advance",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le choix localise la case mais le lecteur doit déduire pourquoi cette direction est préférée à l’autre. Aucun gain décisif sur le motif hérité.",
+          "candidateSha256": "f42fe4745e4e795f9ce06f014147ada99b8538e40389217315d068a9c526cdb4",
+          "legacySha256": "434f5ca61b36734262e5ded5f07f917db16b8fdfd54712902491689764d92e86"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle lie la case et la teinte vérifiable au passage de la ligne. Il préserve le caractère conditionnel du croisement.",
+          "candidateSha256": "5c56dd4be80785559e041f47158a73e2033980749ab52903c1474b88954264c8",
+          "legacySha256": "1d8166ef07cfc09c4c320513e3e558c7e4b15f55e734d0f4a54c3ad40e6b6801"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La teinte visible et sa position sont nommées. La source de la couleur est attribuée au croisement seulement si les couleurs diffèrent.",
+          "candidateSha256": "f9a372862fc5aa3e35e8c5907b5c44e5c65558987d8260c29390ce385d72f4e2",
+          "legacySha256": "3ec4572c8108384cdb92dcf6a691b3dbd2daaa4c4e93b3dde1b8ed83f69548a6"
+        }
+      }
+    },
+    "192": {
+      "proof": {
+        "file": "WEAV/native.jsonl.audit.jsonl",
+        "byteOffset": 52409876,
+        "bytes": 305773,
+        "summarySha256": "f4c337bea68a4528c6de6e4a307cb985c97630298247f575ea626dcd60f1169d",
+        "beforeSha256": "9baab5db4bd09bab84fc63e949f44b8924eef78feeb6ead7f2321ef0e1b623b1",
+        "afterSha256": "fcdb977e14ac790f473a076fe1e4da09d84cc1296f6062c95f1f866b83a160a0",
+        "sourceSha": "6b8cfd8de97ed6bc915bfbee2abf28d6ba040cfb"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:192:frame:6ccd96233b4e9639",
+      "criterion": "crossings.reuse_measured_color_owner",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Le choix relie la commande de l’autre axe, la priorité mesurée sur une paire et la couleur demandée ici.",
+          "candidateSha256": "99ea215f7e7003ed26b776033e06b94fa5cf4bd6068b8103385079371939d97f",
+          "legacySha256": "280c70b9a98110bb78b8016f6b5eca505afce85d2c84a2246739a71e08d84443"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle lie la case et la teinte vérifiable au passage de la ligne. Il préserve le caractère conditionnel du croisement.",
+          "candidateSha256": "3689cff0bbf26f02bc3b799502fe642342c26decb965dc08da2c692b9d781467",
+          "legacySha256": "cbfcbbd40b9ea9f66416b1f5c0690274b56ae3e1ed644c050e7f6e852e6d0e2b"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La teinte visible et sa position sont nommées. La source de la couleur est attribuée au croisement seulement si les couleurs diffèrent.",
+          "candidateSha256": "6ea1e1284d5078ccde2bb1823aae62a1d300345946ee9b4e9c6839ca0c21b457",
+          "legacySha256": "3b2c8a9b1c58da967272b2301d0931c3bca25aea2e7888c39c69e0ac342fe9d6"
+        }
+      }
+    },
+    "193": {
+      "proof": {
+        "file": "WEAV/native.jsonl.audit.jsonl",
+        "byteOffset": 52715649,
+        "bytes": 306417,
+        "summarySha256": "233404b7ceb6bd26c7eca9eea524145d8181d777478aec8c0a5da05526e75473",
+        "beforeSha256": "fcdb977e14ac790f473a076fe1e4da09d84cc1296f6062c95f1f866b83a160a0",
+        "afterSha256": "9008800b3d39f8bc9d728adf2d7874c91f3577f6be2add7177e1ac5233cf70b0",
+        "sourceSha": "6b8cfd8de97ed6bc915bfbee2abf28d6ba040cfb"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:193:frame:08eaf4d032dcffb0",
+      "criterion": "crossings.reuse_measured_color_owner",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Le choix relie la commande de l’autre axe, la priorité mesurée sur une paire et la couleur demandée ici.",
+          "candidateSha256": "f29b7c78a221e99b8481ce2dc676d86b01b8f122ed0d1619fe5e7e3a04952542",
+          "legacySha256": "2cc096301b5f862c4253ecacd4449b8269f46301f11e77c0b4d2fc04ba1fc7a9"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle lie la case et la teinte vérifiable au passage de la ligne. Il préserve le caractère conditionnel du croisement.",
+          "candidateSha256": "2605535d06b1df13fa0fd994b9c0f0f4ad81a3e81e14c51e88c812a574b36fee",
+          "legacySha256": "ca5f4e839d974d26b476c220a32634c1cbb3ff92ed4a0661a7382c37f3be3f8f"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La teinte visible et sa position sont nommées. La source de la couleur est attribuée au croisement seulement si les couleurs diffèrent.",
+          "candidateSha256": "782f73431c9122a5e87deaaaf1570330ea7dd1b3fc5ea5ff302f603989f2f4d4",
+          "legacySha256": "abe2ee6b6e467358260bc30bcb7009a5a11a5803c3d4de426ff983bde4fd1467"
+        }
+      }
+    },
+    "194": {
+      "proof": {
+        "file": "WEAV/native.jsonl.audit.jsonl",
+        "byteOffset": 53022066,
+        "bytes": 306962,
+        "summarySha256": "975aeb6c5528d26167378b8abf284cd6a95383054f6bfc4792ecf4fb79f17b85",
+        "beforeSha256": "9008800b3d39f8bc9d728adf2d7874c91f3577f6be2add7177e1ac5233cf70b0",
+        "afterSha256": "abb9c8f153c4f256aa58159de31de1882d945ce4648dd27e19075c0f1a3033ea",
+        "sourceSha": "6b8cfd8de97ed6bc915bfbee2abf28d6ba040cfb"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:194:frame:cf6159c88137fd84",
+      "criterion": "crossings.reuse_measured_color_owner",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Le choix relie la commande de l’autre axe, la priorité mesurée sur une paire et la couleur demandée ici.",
+          "candidateSha256": "fb43a836a035b16fcd07a2d9ee5f761eb5cd66fae781d5134a39f5724df4240e",
+          "legacySha256": "60453648904a52be172d11f595952e80e8914d33977552bc5ea81aa00efd29cc"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle lie la case et la teinte vérifiable au passage de la ligne. Il préserve le caractère conditionnel du croisement.",
+          "candidateSha256": "1a008023e68b77d5003d214ba40d2145c26ff1d2e012ca04758ab5c80eb059c7",
+          "legacySha256": "01842dd514922d6308b262780cc46545020c3fb318ab98f3a6391536c3829422"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La teinte visible et sa position sont nommées. La source de la couleur est attribuée au croisement seulement si les couleurs diffèrent.",
+          "candidateSha256": "96916812eb1378e13fee508abbef362de05eb7d645fb57fd8d11b5104dc7f21e",
+          "legacySha256": "be9c1bb85b6a60b2b65ffece69317e8bf185e24c51de7e30394202e8ccecb20b"
+        }
+      }
+    },
+    "195": {
+      "proof": {
+        "file": "WEAV/native.jsonl.audit.jsonl",
+        "byteOffset": 53329028,
+        "bytes": 303875,
+        "summarySha256": "21d8d21b29da43c07b5633cf64f6bedef9535b83a6a7d2d3bc5a9f622a19a15a",
+        "beforeSha256": "abb9c8f153c4f256aa58159de31de1882d945ce4648dd27e19075c0f1a3033ea",
+        "afterSha256": "9e7369b4c887ce04c65acea1826809f462ff726b22267728bf31aaae566eeb70",
+        "sourceSha": "6b8cfd8de97ed6bc915bfbee2abf28d6ba040cfb"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:195:frame:50f55e9debf3672c",
+      "criterion": "crossings.select_compatible_swatch",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le coût annoncé est celui du plan entier. La relation entre la teinte retenue et la priorité des paires reste incomplète.",
+          "candidateSha256": "1272ace79255794f90b5666c4da4951a07ed6718be4c9f7ed6c5cc97e340b58c",
+          "legacySha256": "70c82d5fa2f5e9bf2e756a22ad6408a8911c8852fb9a761b63f2980efb2d7190"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "La couleur est précisée, mais le numéro de la ligne ou colonne visée par le contrôle disparaît.",
+          "candidateSha256": "3de0cfb5aebbbe2358ade93ed99dc105f898a30ccbf440132dbc01ac32e70aeb",
+          "legacySha256": "e023abee216a67d2c0f6de9ef8248bfdbcf3dc04e92190ed184649e0f1f6e54e"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La case, la teinte ou le contrôle visible situent le clic. La prochaine direction doit établir le mouvement.",
+          "candidateSha256": "e9fbd7507b59a3779ce5dfc7c80b67e13d3b9055f40e7771c408577b00cc331d",
+          "legacySha256": "ebdb8a2a3f4adef09cb1453012cbdf8f56ecc14bc6f81414e5707696b4e9e243"
+        }
+      }
+    },
+    "196": {
+      "proof": {
+        "file": "WEAV/native.jsonl.audit.jsonl",
+        "byteOffset": 53632903,
+        "bytes": 308785,
+        "summarySha256": "a5e9c49763869d3c3fd65b1fc5ec97309833370dafed2152478d18cccdf2749f",
+        "beforeSha256": "9e7369b4c887ce04c65acea1826809f462ff726b22267728bf31aaae566eeb70",
+        "afterSha256": "63ad1ef6bc1f84332f700743bfc8716b030b028b450b2796850a9882684af85c",
+        "sourceSha": "6b8cfd8de97ed6bc915bfbee2abf28d6ba040cfb"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:196:frame:6bdb931030443348",
+      "criterion": "crossings.reuse_measured_color_owner",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Le choix relie la commande de l’autre axe, la priorité mesurée sur une paire et la couleur demandée ici.",
+          "candidateSha256": "8fbaec09ee50ef21732734508b67bf548a7c2aefa26261e5b2cf0f044d2cbe42",
+          "legacySha256": "f7db04b06e3fa4c66ccb3e84e08d765da268289b318872684c2e84ce12e0f91c"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle lie la case et la teinte vérifiable au passage de la ligne. Il préserve le caractère conditionnel du croisement.",
+          "candidateSha256": "bce5657dadbdcb61e5334ee259e2eda4709a1fbb49773c2f55614a57642056c9",
+          "legacySha256": "e68faef5f4a2c358cd96034159ff93598783692e83b9179ca8f7bc3ee5819457"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La teinte visible et sa position sont nommées. La source de la couleur est attribuée au croisement seulement si les couleurs diffèrent.",
+          "candidateSha256": "fbaab8d41eb22dd5715e0d3ebd8cbf9bb092557a05db30423fc9273fa23b02e9",
+          "legacySha256": "8e634e234cae259a59e898b171c130014419d2792dcf208152045b6ddc176b63"
+        }
+      }
+    },
+    "197": {
+      "proof": {
+        "file": "WEAV/native.jsonl.audit.jsonl",
+        "byteOffset": 53941688,
+        "bytes": 309509,
+        "summarySha256": "88be17a472dfffba6cb6f1650eeea30c578b94861c5b0027128debf37f2dad3b",
+        "beforeSha256": "63ad1ef6bc1f84332f700743bfc8716b030b028b450b2796850a9882684af85c",
+        "afterSha256": "93075f71600eae0c009427399ab02679f47ae5bf8eefa0556a52e368fd7beafb",
+        "sourceSha": "6b8cfd8de97ed6bc915bfbee2abf28d6ba040cfb"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:197:frame:ec4808f6befd4c2c",
+      "criterion": "crossings.reuse_measured_color_owner",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Le choix relie la commande de l’autre axe, la priorité mesurée sur une paire et la couleur demandée ici.",
+          "candidateSha256": "15690690a24c1d7efaeaac04d1aad4fcfe945a2a19cae72252dc72837b77811d",
+          "legacySha256": "62239a11abbb2d1efbd16234f0ff57c8eb4b679cd450128e2b2e0402fa1cc766"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle lie la case et la teinte vérifiable au passage de la ligne. Il préserve le caractère conditionnel du croisement.",
+          "candidateSha256": "e4cb3371fc2d5c0347489b0eb67f5360f687ab04d6aee5e4bc4074f89c1ca888",
+          "legacySha256": "869f99e4eb18082df900f2e70e1d31e18ebd59aa4e3ef6d180b31401ff46a836"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La teinte visible et sa position sont nommées. La source de la couleur est attribuée au croisement seulement si les couleurs diffèrent.",
+          "candidateSha256": "6c6ba6b6e681b2fb43291ddf8bd055b1bca34b6efe3bca0d878df25113d05e3c",
+          "legacySha256": "4c745ed63d76c7b19ecec1eb635929e53f0edfb6071bd76ab1264f641cf6eec7"
+        }
+      }
+    },
+    "198": {
+      "proof": {
+        "file": "WEAV/native.jsonl.audit.jsonl",
+        "byteOffset": 54251197,
+        "bytes": 302032,
+        "summarySha256": "e6a23a33b3a53ff0d4e70bee8f406c3ede033a5e5709693d89276f530024c73b",
+        "beforeSha256": "93075f71600eae0c009427399ab02679f47ae5bf8eefa0556a52e368fd7beafb",
+        "afterSha256": "582d7da1a74c9689fe1ca39f53a5a0f91da18f32de59fc4d8d7f4451a99a782b",
+        "sourceSha": "6b8cfd8de97ed6bc915bfbee2abf28d6ba040cfb"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:198:frame:283b29140021cec4",
+      "criterion": "crossings.reuse_line_advance",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le choix localise la case mais le lecteur doit déduire pourquoi cette direction est préférée à l’autre. Aucun gain décisif sur le motif hérité.",
+          "candidateSha256": "1f76b2a9a95fc551945dde1d39db9a63f59778381214a67afc0cb46ffaf3102e",
+          "legacySha256": "db40cc77366de79a39e9dde79e30f556143545b4515c024ddc6e666ed5328ac6"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle lie la case et la teinte vérifiable au passage de la ligne. Il préserve le caractère conditionnel du croisement.",
+          "candidateSha256": "73f8ecec65982aee5ab38d123de71ae598865bcf790df1a874ad56b8c8e2119d",
+          "legacySha256": "e0d51c9bdb0a85c8f64248af8818fb648daf8d7d14e8c4a09bf1a06bbb6ec557"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La teinte visible et sa position sont nommées. La source de la couleur est attribuée au croisement seulement si les couleurs diffèrent.",
+          "candidateSha256": "87ed0dd1843733fe2a122ac079b079a298ac8267ef9f1cfd2dadacf2ed188b6f",
+          "legacySha256": "61e620c30a1596e5274fae5657e0c89f267df8571659d7aec52194f0d640a144"
+        }
+      }
+    },
+    "199": {
+      "proof": {
+        "file": "WEAV/native.jsonl.audit.jsonl",
+        "byteOffset": 54553229,
+        "bytes": 377772,
+        "summarySha256": "38f38aad1e8ad25de20161eebcfe491dc344a470e10b6702731cd8e35238ccd0",
+        "beforeSha256": "582d7da1a74c9689fe1ca39f53a5a0f91da18f32de59fc4d8d7f4451a99a782b",
+        "afterSha256": "2456d46ecdde5958e4252eb7d957aa0cb44576a6531e74e0686a673fc0f2636e",
+        "sourceSha": "6b8cfd8de97ed6bc915bfbee2abf28d6ba040cfb"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:199:frame:b54973ee543f72d2",
+      "criterion": "crossings.reuse_measured_color_owner",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Le choix relie la commande de l’autre axe, la priorité mesurée sur une paire et la couleur demandée ici.",
+          "candidateSha256": "e83dc4a2ea2b282d3b03a153c707e7a5ea7635b12887318a20bfc4813557ae6d",
+          "legacySha256": "5c781aecbd6ca008a37b32e06922e8625a559defc77a995b53c98fe7f86b2960"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle lie la case et la teinte vérifiable au passage de la ligne. Il préserve le caractère conditionnel du croisement.",
+          "candidateSha256": "2836be5cfc6cc988075f8324f6fb53e9524a0306c954f201bb13576888c552fe",
+          "legacySha256": "8b256bdb4d5dcc9d27bf7ab024266389fa74c633c0ea9468df961e17f784d38b"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La première image de retour montre le dernier croisement et la grille conforme. Le compteur officiel valide séparément le niveau.",
+          "candidateSha256": "d28b7573f5cd11bc7b1170598e20907f8e984709f9c85cad09582f14b46f6c74",
+          "legacySha256": "7dbc0bd956eaee9b82fc89bc803f2f8bdab6b0638996179f1f7e9d0da6ebf67d"
+        }
+      }
+    }
+  }
+}
