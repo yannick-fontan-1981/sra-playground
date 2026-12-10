@@ -27,6 +27,32 @@
       "reviewSha256": "889629eff6650ecc3dadcf83bc580229924556f16795d5cebca11cd591c500b9",
       "proofSha256": "158ce3259f6921c162ff72eaab4a6bf5c849b3c129ed5d354925e100f438cae8",
       "viewerSha256": "3dfcc90e2a9518a82d236d3b979739112345b9d823a05b0c4f7f0595b5b00551"
+    },
+    {
+      "game": "SS03",
+      "actions": 491,
+      "fields": 1473,
+      "triplets": 0,
+      "counts": {
+        "reason": {
+          "approved": 130,
+          "rejected": 361,
+          "pending": 0
+        },
+        "expectation": {
+          "approved": 193,
+          "rejected": 298,
+          "pending": 0
+        },
+        "result": {
+          "approved": 0,
+          "rejected": 491,
+          "pending": 0
+        }
+      },
+      "reviewSha256": "61c6e19c7bcd2bb8f7bf63b894531cb0c52135e57b73ce8a89ab0ccb4639f2a1",
+      "proofSha256": "5f7359d669a39e459157c9fe0c677ce23926ac664756a7273d70c8fb4213fc29",
+      "viewerSha256": "c1a426f8dbbc75a10178fd197c11bb3f54dcb62c565aa0d538f72ed0a0f81d2f"
     }
   ],
   "scope": "Verified correspondence of the separate decisions, evidence locations, native texts and installed viewer data. No browser run or new admission."

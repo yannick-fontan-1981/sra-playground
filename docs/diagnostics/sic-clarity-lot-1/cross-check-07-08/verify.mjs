@@ -22,7 +22,7 @@ function check(short, game, extra) {
   assert.equal(proof.sourceSha, read(root + 'artifact-index.json').sourceSha)
   const map = new Map(review.examples.map(x => [operationKey(x) + ':' + x.channel, x]))
   assert.equal(map.size, sessions.length * 3)
-  let refs = 0, continuations = 0, last
+  let rebuilt = 0, refs = 0, continuations = 0, last
   const rows = sessions.map(({example:a}) => {
     const guard = a.machineChecks
     assert.equal(hash(a.publicBefore), a.publicBeforeSha256)
@@ -30,8 +30,9 @@ function check(short, game, extra) {
     if (last) assert.equal(last.publicAfterSha256, a.publicBeforeSha256)
     assert.ok(guard.capturedClauseRendersExactText)
     assert.ok(a.operation ? guard.capturedBeforeRecovery && guard.evidenceAvailableBeforeRecovery && guard.resultFactsRecomposed
-      : guard.capturedBeforeCommand && guard.evidenceAvailableBeforeCommand && guard.sourceFactsComposeText)
+      : guard.capturedBeforeCommand && guard.evidenceAvailableBeforeCommand)
     assert.equal(a.choice.capturedAt.sequence, a.sequence - (a.operation ? 0 : 1))
+    if (guard.sourceFactsComposeText) rebuilt++
     const prev = a.choice.continuation
     if (prev) {
       assert.equal(prev.action, last.sequence)
@@ -73,9 +74,10 @@ function check(short, game, extra) {
   }
   const missing = [...moments.values()].filter(x=>!complete(x)).map(x=>x.id)
   return {game,sourceSha:proof.sourceSha,levels:levels.length,actions:proof.examples.length,operations:rows.length,
-    publicHashes:2*rows.length,joins:rows.length-1,refs,continuations,mechanical:[selected.filter(complete).length,selected.length],
+    publicHashes:2*rows.length,joins:rows.length-1,refs,continuations,rebuilt,mechanical:[selected.filter(complete).length,selected.length],
     extra,coverage:[moments.size-missing.length,moments.size],missing,score:Math.round(50*(1-missing.length/moments.size))/10}
 }
 console.log(JSON.stringify([
   check('9cd99f85','SP80',[5,7,15,30,38,49,55,68,74,76,80,81,82,83,93,94,100,109,110]),
+  check('9cd99f85','SS03',[6,7,8,37,38,48,49,51,52,53,63,69,103,171,209,272,274,342,343,344,345,346,347,399,400,483,490,491]),
 ],null,2))

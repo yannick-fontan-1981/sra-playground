@@ -1,5 +1,9 @@
 # SIC — clarté du lot 1
 
+## Série 07 · SS03
+
+Dernier SHA vérifié et poussé `061acd6ca6b332c241431e67d4803815e4eead99`, [continuité 48601308206](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48601308206) en cours. [SS03](reviews-9cd99f85/SS03-review-9cd99f85.md), source `9cd99f85`, run 48573161532. 1 473 verdicts, 323 blancs et 1 150 orange, note 3,0/5. Les 490 raccords concordent. A343 ouvre le passage qu’A347 emprunte. L’installation locale précède le contrôle navigateur. Poursuivre avec SS04 en isolant A130, le reset, A131, A363–364 et A443.
+
 ## Contrôle protégé · 10 décembre
 
 SP80 vérifié et poussé sur `7573bac35999ab5ec5d77fbc6f54c2968c8b6e31`. Le contrôle local sur `1815b2d2` s’est interrompu au premier témoin WA30 avant le premier reçu. Aucun verdict de continuité sur cette tentative. La [demande isolée](continuity-request.json) fige les entrées du contrat. Vérifier le run du commit qui la porte. Le contrôle obligatoire est indépendant de la lecture des six jeux et de la campagne F.

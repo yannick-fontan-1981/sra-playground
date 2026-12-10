@@ -9,6 +9,7 @@
     "joins": 109,
     "refs": 3238,
     "continuations": 46,
+    "rebuilt": 110,
     "mechanical": [
       34,
       34
@@ -40,5 +41,70 @@
     ],
     "missing": [],
     "score": 5
+  },
+  {
+    "game": "SS03",
+    "sourceSha": "9cd99f85155c81c634eeffa58b0069ca8324604b",
+    "levels": 8,
+    "actions": 491,
+    "operations": 491,
+    "publicHashes": 982,
+    "joins": 490,
+    "refs": 14068,
+    "continuations": 424,
+    "rebuilt": 444,
+    "mechanical": [
+      61,
+      73
+    ],
+    "extra": [
+      6,
+      7,
+      8,
+      37,
+      38,
+      48,
+      49,
+      51,
+      52,
+      53,
+      63,
+      69,
+      103,
+      171,
+      209,
+      272,
+      274,
+      342,
+      343,
+      344,
+      345,
+      346,
+      347,
+      399,
+      400,
+      483,
+      490,
+      491
+    ],
+    "coverage": [
+      65,
+      77
+    ],
+    "missing": [
+      "SS03:L1:action:6",
+      "SS03:L1:action:7",
+      "SS03:L1:action:8",
+      "SS03:L1:action:9",
+      "SS03:L1:action:18",
+      "SS03:L1:action:23",
+      "SS03:L1:action:37",
+      "SS03:L1:action:38",
+      "SS03:L1:action:39",
+      "SS03:L1:action:40",
+      "SS03:L1:action:45",
+      "SS03:L1:action:47"
+    ],
+    "score": 4.2
   }
 ]
