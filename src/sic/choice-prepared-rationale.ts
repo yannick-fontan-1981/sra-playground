@@ -1,3 +1,4 @@
+import { cursorMarkTest, approachPush, relayFinish } from './choice-prepared-physical-step.ts';
 import { previewOutline } from './preview-outline.ts';
 import type { NativeRows } from '../logos-engine/v6-native-types.ts';
 import { choiceRationale } from './choice-rationale.ts';
@@ -71,6 +72,9 @@ export function preparedChoiceRationale(experiment: Experiment, offset: number, 
     const refs = [...evidence, contact.ref,
       ...[contact.previousEntry, contact.priorContact, contact.project.landing?.witness, contact.project.passenger?.witness,
         ...(contact.project.preparations ?? []).map(preparation => preparation.observation)].filter((ref): ref is string => !!ref)];
+    const relay = relayFinish(contact, index);
+    if (relay) return emit('relay_finish', relay.why, { ...facts, scoring: null, relay: relay.proof },
+      relay.goal, [...refs, contact.relay!.witness], relay.expected);
     const goal = check(action('reach', { subject: noun('actor'), object: target }));
     const prerequisite = (bound: typeof premise, boundary: boolean) => bound?.connectsRegions || boundary
       ? relate('so', action('divide', { subject: noun('gap'), object: count('region', 2) }),
@@ -139,6 +143,9 @@ export function preparedChoiceRationale(experiment: Experiment, offset: number, 
       decisionEvidence: plan.decisionEvidence ?? [],
       guard, previousReturn: previous };
     const refs = [...evidence, ...(plan.witnessRefs ?? []), ...(plan.decisionEvidence ?? []), ...(guard ? [guard.observation] : []), ...(previous ? [previous.observation] : [])];
+    const approach = approachPush(mechanism, index);
+    if (approach) return emit('approach_mechanism_test', approach.why, { ...facts, approach: approach.proof },
+      approach.goal, refs, approach.expected);
     const inaccessible = action('reach', { subject: noun('route', { modifier: cause.tag === 'projected_access_limit' ? 'projected' : 'earlier' }),
       object: noun('region', { modifier: 'new' }), negative: true, tense: 'past' });
     const access = plan.arrival
@@ -223,6 +230,8 @@ export function preparedChoiceRationale(experiment: Experiment, offset: number, 
   }
   const cursor = experiment.cursorTrial;
   if (cursor) {
+    const mark = cursorMarkTest(cursor, offset, a, evidence);
+    if (mark) return emit('cursor_' + cursor.stage, mark.why, { cursor }, mark.goal, evidence, mark.expected);
     const clause = cursor.stage === 'select' ? relate('so', action('mark', { subject: noun('mark', { modifier: 'distinctive' }), object: noun('piece') }),
       action('test', { subject: noun('click'), object: noun('role', { of: noun('selection') }), tense: 'can' }))
       : cursor.stage === 'verify' ? relate('so', action('change', { subject: noun('click'), object: noun('selection'), tense: 'may' }),

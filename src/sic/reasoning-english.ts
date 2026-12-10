@@ -209,7 +209,7 @@ export type Term = { kind: 'noun'; head: Noun; article?: 'the' | 'a' | 'this' | 
 
 type Action = {
   kind: 'action'; subject?: Term; verb: keyof typeof verbs; object?: Term;
-  manner?: 'in place' | 'one cell' | 'elsewhere' | 'away' | 'temporarily';
+  manner?: 'in place' | 'one cell' | 'elsewhere' | 'away' | 'temporarily' | 'clockwise' | 'counterclockwise';
   state?: 'held' | 'together' | 'open' | 'closed' | 'unclear' | 'active' | 'complete' | 'visible' | 'first' | 'empty' | 'filled' | 'unchanged' | 'occupied' | 'unknown' | 'known' | 'unmatched' | 'farther' | 'unconfirmed';
   origin?: Term;
   instrument?: Term;

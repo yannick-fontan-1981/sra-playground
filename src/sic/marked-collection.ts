@@ -1,3 +1,4 @@
+import { measureMarkedReturn } from './marked-collection-return.ts';
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import { programWorld } from '../logos-engine/v6-program-composition-access.ts';
@@ -414,6 +415,11 @@ export function createSicMarkedCollection(): NativeFamily<Proposal> {
     },
     record(before, after, command, first, second, proposal, _index, frames) {
       const local = state.epoch === before.level_epoch ? state : empty(before.level_epoch);
+      const measured = (proofIndex?: number) => {
+        if (!proposal.followUp || !local.program) return {};
+        const facts = measureMarkedReturn(proposal.followUp, local.program, before, after, first, second, frames, proofIndex);
+        return facts ? { resolutionObservation: facts } : {};
+      };
       if (before.level_epoch !== after.level_epoch || before.state !== after.state) {
         if (proposal.strategy === 'run_edited_collection') {
           for (const sample of local.samples ?? []) {
@@ -435,7 +441,7 @@ export function createSicMarkedCollection(): NativeFamily<Proposal> {
             if (returned) return { events: [], resolutionCompletion: returned.proof, reviewEvidence: returned.observed };
           } else if (choice) {
             const proof = programReturns(first, frames, local.program, choice);
-            if (proof) return { events: [], resolutionCompletion: proof,
+            if (proof) return { events: [], ...measured(proof.frameIndex), resolutionCompletion: proof,
               reviewEvidence: programEffect(choice, true, proof.frameIndex == null ? undefined : frames[proof.frameIndex], local.program, first) };
           }
         }
@@ -456,7 +462,7 @@ export function createSicMarkedCollection(): NativeFamily<Proposal> {
             { label: 'Clicked control', box: choice.region },
             ...(choice.actor ? [{ label: 'Controlled stack on the editing square', box: choice.actor }] : [])];
           const proof = observedTrackedRegions(frames, second, focus);
-          return { events: [], ...(proof ? { resolutionAnimation: proof } : {}) };
+          return { events: [], ...measured(), ...(proof ? { resolutionAnimation: proof } : {}) };
         }
         if (respondents && choice.respondentProbe && choice.actor) {
           const { origin, next } = choice.respondentProbe;
@@ -470,9 +476,9 @@ export function createSicMarkedCollection(): NativeFamily<Proposal> {
         }
         if (matched && choice.respondents?.length) {
           const proof = programReturns(first, frames ?? [], local.program, choice);
-          if (proof) return { events: [], resolutionAnimation: proof };
+          if (proof) return { events: [], ...measured(), resolutionAnimation: proof };
         }
-        return { events: [] };
+        return { events: [], ...(matched ? measured() : {}) };
       }
       const confirmed = proposal.expected !== null && matchesCollectionEdit(second, proposal.expected);
       const samples = confirmed && (local.samples?.length ?? 0) < 2 ? [

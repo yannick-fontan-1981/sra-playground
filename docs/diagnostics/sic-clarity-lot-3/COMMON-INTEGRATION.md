@@ -221,3 +221,9 @@ Les trois producteurs partagés de sélection ont les mêmes blobs sur main `8ba
 ## SYME et DNOI · écart de la PR #319
 
 Le producteur de départ est identique (blob `10c4cfbd`). Le composeur spatial de main tient déjà compte des coordonnées humaines de DNOI. La variante du lot conserve ces repères, les preuves propres à chaque couleur et les contrôles de la zone extérieure. À la reprise, conserver les autres travaux du composeur de main et contrôler dans le viewer les coordonnées affichées à partir de 1. Ainsi, les points bruts (16,30) et (44,26) de SYME A27 se lisent (17,31) et (45,27). DNOI reste un témoin extérieur aux 21 jeux et aux sommes éditoriales.
+
+## Retours et cibles · préparation 11
+
+Le producteur des essais préparés reçoit les corrections du contour (09) et de la marche de deux pièces (11). Conserver les deux témoins. L’ancienne erreur de test du contact final est reproductible sur le texte de main et sur le lot avant 11. L’assertion actualisée vérifie le dernier pas projeté et l’absence de confirmation physique du contact. Le texte en production n’a pas changé.
+
+Pour POLA, autoriser les sens de rotation dans le type de l’adverbe de manière. Le lecteur de retour refuse le passage de plusieurs pièces sur la même cible, l’occupation interrompue et la validation sans image probante. Dans STCK, le retrait de la dernière couche et le retour de la pile contrôlée peuvent relever de deux images distinctes. Porter les mesures des deux familles dans le routage des observations de main, en conservant les preuves du choix initial et des retours de la commande courante.

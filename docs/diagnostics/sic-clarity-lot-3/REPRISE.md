@@ -1,5 +1,17 @@
 # Reprise — SIC explicabilité, lot 3
 
+## 10 décembre · Préparation de la série 11
+
+Dernière tête vérifiée **`909f1d14a500af53e08f3da2e4fd7543b2fe66a7`**. Le contrôle des onze index historiques, de WEAV 08 et du dossier des 58 passe. Sur 597 gestes, les 557 propositions et 1 234 champs hérités restent le bilan vérifié. Les séries 09 et 10 ont leurs propres runs 48602292364 et 48603090383. Ne pas leur attribuer les résultats de 08.
+
+- **SS01**. Suivre les deux pièces séparément de A39 à A41 puis de A441 à A444. L’autre pièce atteint la case 114. Le sujet poursuit seul vers 147 puis 148. Le lecteur doit pouvoir distinguer le contact prévu d’un contact constaté.
+- **POLA**. Contrôler les passages transitoires à A23 et A38 et l’occupation de la cible à A40. À A38 le visiteur n’est pas la pièce sélectionnée.
+- **STCK**. Distinguer l’étiquette du bouton et l’apparition d’une instruction à A7–8. Contrôler A9–10 puis A50–52 avec le nombre de couches lisibles au départ, les prévisions, les passages encore masqués et la dernière image utile.
+
+Les 169 tests ciblés passent. Le contrat de contact terminal reproduisait sur la base un échec de texte, commun à main et au lot. Sa nouvelle assertion impose la mention du dernier pas projeté et celle du contact demeuré sans preuve. Les deux tests de ce fichier passent. Typecheck local interrompu par manque de mémoire. La qualification requiert encore le run du code figé. Notes inchangées sur les sources antérieures, SS01 1,9, POLA 2,2, STCK 3,0.
+
+**Suite immédiate** — lancer 11 sur ces trois jeux depuis L1 dès que le groupe de rejeu peut conserver la série 10. Vérifier en priorité le reset après A279 de SS01. Réutiliser les sources natives 804e4e, b6a4e4 et 7aa72b pour la comparaison.
+
 ## 10 décembre · WEAV 08 relu
 
 Dernier gel poussé et vérifié `4f083bebf9cd5ca9c73bbb77d1394151b0fa826d`, [SYME et DNOI 10](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48603090383). Le [rejeu WEAV](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48601499493) porte sur `6b8cfd8de97ed6bc915bfbee2abf28d6ba040cfb`. Les [paquets et empreintes](series-08-manifest.json) proviennent de l’artefact 16431436961. Ses 235 images concordent avec 07, de même que les 199 commandes et les budgets. Les 37 tests locaux de croisement, les 130 tests et le typecheck du run passent. Les six niveaux de [continuité locale](series-08-continuity.json.gz) ont les mêmes mesures qu’en 07. Le contrôle local utilise les sources de `6b8cfd8d`, identiques en src et scripts à `d6764c3b`.

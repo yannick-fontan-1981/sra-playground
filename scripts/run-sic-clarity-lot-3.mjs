@@ -109,7 +109,7 @@ for (const code of scheduled) {
         const packet = { ...item, facts: step.choice?.facts ?? null, choice: step.choice ?? null,
           summary: step, palette, before: row.publicBefore, after: row.publicAfter, receipt: row.receipt,
           proposal: proposal ? Object.fromEntries(['kind', 'binding', 'periodicRoute', 'periodicMoves',
-            'route', 'layout', 'steps', 'sicSituationCard', 'actions'].filter(key => proposal[key] !== undefined)
+            'route', 'contactFrontierForecast', 'mechanismForecast', 'layout', 'steps', 'sicSituationCard', 'actions'].filter(key => proposal[key] !== undefined)
             .map(key => [key, proposal[key]])) : null };
         writeFileSync(join(destination, 'action-' + row.sequence + '.json'), JSON.stringify(packet, null, 2) + '\n');
         console.log('SIC_LOT3_PACKET ' + JSON.stringify(packet));
