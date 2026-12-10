@@ -1,5 +1,12 @@
 # SIC clarté — lot 4
 
+## Correctif final GRIL — horizon du Check
+
+- Le rejeu des trois jeux sur `822f7bb7` reste vérifié. La relecture a isolé quatre Check GRIL (A57/A60/A63/A64) qui distinguaient le pas immédiat mais omettaient encore le nombre de déplacements requis pour la vue projetée.
+- Correctif strictement local au catalogue : «The projected view requires 2/3 shifts. This command tests 1 shift.» quand le nombre de déplacements est supérieur à1. Why, faits et sélection inchangés. Test contrastant deux/trois déplacements et le dernier déplacement.
+- Nouveau rejeu **GRIL seul depuis L1**, avec les quatre fichiers de tests catalogue. Aucun autre jeu n'est relancé sans modification.
+- Prochaine action exacte : vérifier ce run, puis comparer les quatre attentes modifiées et l'identité des autres champs/preuves à822. Les preuves GARE/PIPE restent attribuées à822, sans leur affecter le SHA de ce correctif.
+
 ## Dernier rejeu vérifié — source 822f7bb7
 
 - **Source native propre : `822f7bb72ed008baf0704e9d6761283b1546147c`.**

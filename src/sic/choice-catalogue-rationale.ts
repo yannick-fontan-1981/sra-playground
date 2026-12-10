@@ -209,6 +209,9 @@ export function jointCatalogueRationale(local: JointCatalogue, scene: SlottedCat
       check(relate('while', motion, action('stay', { subject: noun('shape', { modifier: 'other', plural: true }), manner: 'in place' }))),
       check(action('stay', { subject: cards(scene.palette), state: 'unchanged' })),
       ...(local.step === null ? [action('measure', { object: noun('displacement', { of: subject }) })] : []),
+      ...(projection.shifts > 1 ? [action('require', { subject: noun('view', { modifier: 'projected' }),
+        object: count('shift', projection.shifts) }),
+      action('test', { subject: noun('command', { article: 'this' }), object: count('shift', 1) })] : []),
       action('compare', { object: noun('pixel', { modifier: 'exposed', plural: true }),
         destination: { preposition: 'against', term: noun('arrangement', { modifier: 'remaining', plural: true }) } }));
     goal = action('distinguish', { object: noun('arrangement', { modifier: 'remaining', plural: true }), instrument: gesture });

@@ -1,3 +1,71 @@
+# PIPE — reprise après validation du SHA 822f7bb7
+
+## État confirmé et prochaine action
+
+- Branche : `codex/sic-clarity-lot-4`.
+- SHA source vérifié : `822f7bb72ed008baf0704e9d6761283b1546147c`.
+- Rejeu : run `48469574987`, depuis le niveau 1 ; PIPE termine 6/6 en 84 actions, sans récupération. Les 50 tests ciblés du lot (dont 18 PIPE), le typecheck et les trois replays passent.
+- Parcours : trace, préfixes de niveaux et budgets identiques à F. Les effets publics (indices 0–8) sont identiques ; le comparateur complet avec F reste faux parce que `evidence.length` (indice 9) diffère sur 43 lignes. Les tuples d’effets complets sont identiques à `6148e78e`.
+- Relecture : 84 actions, 252 champs, dans l’ordre, au nouveau SHA ; 13 triptyques visuels. Les 12 images précédentes sont identiques octet pour octet et leur jugement est repris avec cette preuve ; A13 a été inspectée pour la première fois.
+- Résultat éditorial : **Why 12 éligibles / 72 orange ; Check 83 éligibles / 1 orange ; Observed 0 éligible / 84 orange.** Aucune admission blanche de production n’a été ajoutée.
+- Note **3,3/5**, uniquement ces 84 actions au SHA indiqué. Clarté 3,5 ; fidélité 3,5 ; continuité 2,5 ; utilité des preuves 2 ; couverture mécanique décisive 4,9 (47/48, A13 manquant). La couverture mesure la présence, pas la qualité.
+- Prochaine action exacte pour PIPE : intégrer en commun le cas A50 (témoin rotation A42 distinct du soutien immédiat A49), le transfert par index des faits de retour, puis le rendu Observed radial et le cas animation A13. Utiliser les reçus présents ; aucun nouveau replay requis tant qu’aucune correction ne change ces chemins. Après correction commune, tester les cas ci-dessous, puis rejouer PIPE depuis L1 et relire les champs modifiés.
+- Prochaine action dans le lot : terminer la série 6 SERI, SKBN, SS02 avec les historiques F inchangés.
+
+## Ce qui change depuis 6148e78e
+
+Les 28 Why modifiés sont A1, A5, A11, A14, A17, A18, A20, A24, A28, A29, A35, A38, A40, A42, A46, A48, A51, A54, A57, A59, A61, A65, A67, A70, A74, A79, A81, A83. Les 84 textes Check et les 84 Observed sont identiques. Les commandes, les trois textes hérités, les plateaux avant/après, les reçus, les références de décision et les faits/preuves des choix sont identiques aux 84 lignes de 6148e78e.
+
+Les trois défauts du producteur radial sont résolus et vérifiés :
+
+1. A1/A5/A14/A28/A42/A61 : Why garde maintenant l’incertitude sur le sens et le but d’un réseau connecté.
+2. Les 22 tours intermédiaires disent que le nombre de clics part de l’orientation actuelle. Le clic en attente appartient donc à ce total.
+3. A11/A40/A59/A83 : le dernier élément est décrit par « 1 tile remains unmatched. » sans classement artificiel parmi un seul élément.
+
+Why est éligible aux A1, A2, A5, A6, A14, A15, A28, A29, A42, A43, A61, A62. Les 71 autres raisons radiales contiennent encore « the earlier action » pour un témoin ancien. A13 n’a toujours pas de Why composé.
+
+### Avant / après et preuve
+
+**PIPE L1 A1** — ancien : « The tile at row 29, column 17 opens up, right. The connected layout needs openings facing right, down here. » Nouveau : « Test a quarter turn of the tile at row 2, column 1 with Click at pixel (17, 29). … The direction of the rotation is unknown. The connected layout needs a rightward opening and a downward opening on this tile. »
+
+La phrase distingue la vraie case du plateau (ligne 2, colonne 1) du point de clic en pixels. Preuve : `choice.facts.grid=[0,1]`, `point=[16,28]`, `before=[0,1]`, `target=[1,2]`, `turn=null`, `selectedCell=3`, `unmatchedCells=[3,5,6,8]`, `scanOrder=rows_then_columns`. Le triptyque A1 confirme la position. Pourquoi/Check sont éligibles séparément ; Observed reste orange.
+
+**PIPE L4 A29 (action 2 du niveau)** — ancien : « The measured clockwise turn brings it through openings facing up, right, down on the way to that orientation. » Nouveau : « The return of action 28 confirmed a clockwise rotation, so this turn should supply an upward opening, a rightward opening, and a downward opening to this tile. … The planned orientation of this tile requires 2 clicks from the current orientation of this tile. »
+
+La tuile ligne 1, colonne 2 commence avec haut/droite/gauche ; A29 prévoit haut/droite/bas ; la cible droite/bas/gauche est atteinte par le clic suivant A30. Les faits, le témoin A28 et les plateaux A29/A30 sont inchangés. Le total de deux clics est désormais explicitement compté avant A29. Why devient éligible ; Check était déjà éligible ; Observed demeure orange.
+
+**PIPE L6 A83→A84 (actions 23→24 du niveau)** — le dernier élément est identifié ligne 5, colonne 4. A83 donne haut comme orientation intermédiaire ; A84 prévoit droite et la connexion des 25 tuiles. Le nouveau « 1 tile remains unmatched » décrit le choix sans classement inutile. Le témoin de rotation reste A61, dont le rendu commun doit encore afficher le numéro. Ces Why restent orange jusqu’à résolution de ce lien, même si le défaut propre au producteur est corrigé.
+
+## Cas communs restant ouverts
+
+- **A50 L5 (action 9 du niveau)** : la première phrase cite A49 comme retour soutenant le préfixe ; le sens horaire a été départagé par A42. `rotationProofRef` conserve A42, y compris après une rotation symétrique et le retour d’une autre famille. Le rendu commun ne doit jamais transformer cette référence en A49. Test proposé : deux références historiques distinctes, résolution par la table vérifiée observation→action, valeur absente conservée incertaine/orange. Le test de producteur préserve déjà le témoin.
+- **48 retours radiaux intermédiaires sans `receipt.nativeCheck.observationFacts`** : mêmes indices que 6148e78e, listés dans le JSON. Test commun : lot natif de trois commandes ; chaque ligne doit recevoir ses propres faits, son index, sa famille et ses références avant/après. Variante contradiction au milieu et variante complétion finale. Interdire la copie des faits du dernier retour sur une ligne précédente.
+- **Observed radial** : ni le compte de pixels ni « supported the prediction » ne rendent la rotation et l’invariance des autres tuiles. Les six fins de niveau omettent l’image gagnante mesurée. Composer seulement depuis les faits `sic.radial-return.v1` et la frame de complétion retenue ; vérifier sens opposé, symétrie, voisin modifié, preuve étrangère/future et tous les ports appariés.
+- **A12→A13→A14** : A13 est bien `sic_animation_contact`, clic natif `(20,16)`, un retour, `matched=null`, 152 pixels dans `box=[11,16,31,28]`. Le triptyque ne transforme pas ce test exploratoire en preuve d’un sens de rotation. L’agenda invoque un point au-dessus de l’écart entre deux pièces comparables ; Why et Check composés sont absents. Le premier retour radial discriminant est A14. Conserver le test exploratoire et son incertitude ; dériver la transition de ses vrais faits, pas de la réussite future.
+- La grammaire/résolution et les registres d’admission restent à l’intégration commune.
+
+## Actions exactes à ouvrir dans Playground
+
+Afficher PIPE avec l’artefact du run `48469574987`, source `822f7bb72ed008baf0704e9d6761283b1546147c`, trace `daf90fdb077f94f49d6845e5789191a2d28fb188c1e829d8aeb99cb69ab4c6d9`.
+
+| But | Action globale | Niveau / action locale |
+|---|---:|---|
+| Trouver la tuile, distinguer case et pixel, mesurer le sens | A1→A2 | L1 / 1→2 |
+| Comprendre le passage exploration → rotation | A12→A13→A14→A15 | L2 / 8 puis L3 / 1→3 |
+| Comprendre deux clics pour une orientation cible | A28→A29→A30 | L4 / 1→3 |
+| Distinguer témoin ancien et soutien immédiat | A42 puis A49→A50→A51 | L5 / 1 puis 8→10 |
+| Voir l’étape intermédiaire puis la connexion finale | A83→A84 | L6 / 23→24 |
+
+## Fichiers de preuve
+
+- `review-822f7bb7.json.gz` : jugement des 252 champs, textes exacts, faits, preuves, hashes/offsets natifs et identité avec 6148e78e.
+- Archive natif : `priority-822f7bb7.zip`, 21 441 754 octets, SHA256 `6841d0bcd8bbc555c56f62930eb631d67b5422891782e253692e6f6a5e74e73c`. `PIPE-review.json` conserve tous les plateaux.
+- Note précédente et rapport `review-6148e78e.json` restent des historiques au SHA qui leur correspond.
+
+---
+
+## Historique de travail conservé
+
 # PIPE — lot 4, reprise et preuves
 
 ## État vérifié et prochaine action

@@ -119,6 +119,22 @@ test('a measured stride checks immediate displacement without presenting the hid
   assert.deepEqual((hidden.facts.projection as any).from, [4, 8], 'The hidden model origin remains in facts, not the visible locator');
 });
 
+test('the immediate check keeps the remaining shifts explicit even when Why is hidden', () => {
+  for (const shifts of [2, 3]) {
+    const value = joint({ ...local, step: 3 }, scene, { kind: 'move', palette: 2,
+      action: { action_ref: 'ACTION4', data: {} }, box: [6, 9, 7, 10], preview: { ...preview, shifts } });
+    const check = explain(value).check;
+    assert.match(check, /moves 3 pixels toward the rightmost edge/);
+    assert.ok(check.includes('The projected view requires ' + shifts + ' shifts.'));
+    assert.match(check, /This command tests 1 shift/);
+    assert.deepEqual((value.facts.projection as any).next, [9, 9]);
+    assert.deepEqual((value.facts.projection as any).projected, [6 + 3 * shifts, 9]);
+  }
+  const final = joint({ ...local, step: 3 }, scene, { kind: 'move', palette: 2,
+    action: { action_ref: 'ACTION4', data: {} }, box: [6, 9, 7, 10], preview: { ...preview, shifts: 1 } });
+  assert.doesNotMatch(explain(final).check, /projected view requires|This command tests/);
+});
+
 test('opening unseen cards, opening identified cards and submitting are separate cases', () => {
   const select: JointCatalogueAction = { kind: 'select', palette: 2, action: { action_ref: 'ACTION6', data: { x: 7, y: 3 } },
     box: scene.controls[0]!.bbox };
