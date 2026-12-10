@@ -1,6 +1,6 @@
 # Reprendre le chantier de généralisation à partir des explications
 
-**Lot actif 03 · SS05 · prêt à commencer.** 10 décembre 2026. [Lot 02 · LP85 clos](lots/02-lp85/BILAN.md) sur les [preuves natives figées][lp], branche vérifiée au départ à `d50660a1`. [Bilan 01 · LOGI](lots/01-logi/BILAN.md).
+**Lot actif 04 · première paire candidate · prêt à commencer.** 10 décembre 2026. [Lot 03 · SS05 clos](lots/03-ss05/BILAN.md) sur les [preuves figées de la série 17][ss], tête de départ `4e4e4ed0`. [Bilan 01 · LOGI](lots/01-logi/BILAN.md) · [Bilan 02 · LP85](lots/02-lp85/BILAN.md).
 
 ## Prompt à copier dans une nouvelle conversation
 
@@ -16,13 +16,13 @@ pousse sur la branche de travail et vérifie le commit distant.
 Termine par le résultat, ses limites et le prompt suivant. Arrête-toi après ce lot.
 ```
 
-## Travail ouvert · 03 · SS05 A139–140
+## Travail ouvert · 04 · Une paire candidate, LOGI et LP85
 
-**Que savait SIC de l’effet avant le contact, et que peut-il calculer seulement après le retour ?** Dans [LP85](lots/02-lp85/BILAN.md), une prévision réfutée conduit à mesurer d’autres commandes. La nécessité d’un contact dont l’effet est encore inconnu reste à établir. Garder le lot 03 pour traiter cette question. Réserver la comparaison interjeux au lot 04.
+**Les deux décisions dépendent-elles de la même relation observable ?** La phase A est close. Pour SS05, le premier itinéraire calculé après le contact dépend de la disposition relue. La nécessité du contact est établie seulement dans le modèle local étudié. Garder ce résultat en réserve. Aucune comparaison interjeux n’a été engagée au lot 03.
 
-1. Lire la [phase A](README.md) et la partie SS05 de la [série 17 figée sur `1e48ce6c`][ss]. Extraire uniquement A139–140 et leurs preuves associées. Commencer par la décision d’A139, retour masqué. Réutiliser les reçus et paquets avant d’envisager un rejeu.
-2. Séparer but, état antérieur, accès au contact, effet attendu ou inconnu, retour et première route calculable. Repérer le fait réellement utilisé à A140. Chercher ce qui permettrait de conclure que le contact était nécessaire ou de laisser cette nécessité ouverte. Relire *Why*, *Check* et *Observed* séparément et identifier toute proposition humaine.
-3. **Arrêt** · Consigner dans `lots/03-ss05/BILAN.md` le verdict, ses références, les lacunes d’anglais et la preuve précise qui manque le cas échéant. Actualiser cette fiche pour l’unité suivante. Créer le commit, pousser sur la branche de travail, vérifier la tête distante et relire les deux documents poussés. Ne modifier ni moteur, ni admissions, ni site. Ne pas commencer le lot 04.
+1. Lire la [phase B](README.md), le [bilan LOGI](lots/01-logi/BILAN.md) et le [bilan LP85](lots/02-lp85/BILAN.md). Retenir une seule paire d’épisodes dans les fenêtres de ces deux bilans. Réutiliser les images, tickets et références qu’ils citent, dont la [revue LP85][lp]. Garder les sources figées.
+2. Comparer les deux images et les dépendances qui justifient les décisions. Pour chaque épisode, distinguer ce qui était connu avant le geste, l’obligation du plan restant, la mesure, le moment où elle devient disponible et son effet sur le premier choix suivant. Vérifier la différence graphique et relever les différences qui changent le raisonnement. Ne supposer aucun principe commun.
+3. **Arrêt** · Consigner dans `lots/04-logi-lp85/BILAN.md` les preuves, les limites et un verdict motivé de correspondance, contraste ou rejet. Si une relation est suffisamment étayée, préparer la fiche 05. Sinon, conserver le contraste ou le rejet et préparer au plus une autre paire pour 04b. Ne traiter ni cette nouvelle paire ni la variation de prémisse dans la même conversation. Actualiser `REPRISE.md`, créer le commit et le pousser sur la branche de travail, vérifier la tête distante et relire les deux documents poussés. Ne modifier ni moteur, ni admissions, ni site.
 
 ## Comment garder chaque conversation courte
 
