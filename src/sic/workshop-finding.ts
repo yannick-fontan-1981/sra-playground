@@ -5,7 +5,7 @@ import { orderedSupportSelectionMatches, type MaterialBand } from '../logos-engi
 import type { NativeBox, NativeRows } from '../logos-engine/v6-native-types.ts';
 import type { CapturedChoiceRationale } from './choice-rationale.ts';
 import type { DirectionalReturn } from './directional-return.ts';
-import type { FeedbackChoiceFacts } from './choice-feedback-trial-rationale.ts';
+import { feedbackPixel, type FeedbackChoiceFacts } from './choice-feedback-trial-rationale.ts';
 import { support, supportPixel, type SupportChoiceFacts } from './choice-ordered-support-rationale.ts';
 import { quantities, type SymbolContributionChoiceFacts } from './choice-symbol-contribution.ts';
 import { action, color, count, noun, reference, sentences, site, such, termList, type Clause } from './reasoning-english.ts';
@@ -79,9 +79,11 @@ function trialResult(r: DirectionalReturn, choice: CapturedChoiceRationale, f: F
     const kept = same(before, after);
     if (!kept && !same(after, before.filter(ink => ink !== a.value))) return;
     const tile = noun('tile', { ink: a.value });
-    const result: Clause[] = [action('fill', { subject: tile, object: noun('slot', { ...(slot ? {} : { modifier: 'first' as const }), location: site(...center(slot, y), 'pixel') }), tense: 'past' })];
+    const result: Clause[] = [action('fill', { subject: tile, object: noun('slot', { ...(slot ? {} : { modifier: 'first' as const }), location: feedbackPixel(center(slot, y)) }), tense: 'past' })];
     if (slot) result.push(action('stay', { subject: count('tile', slot, undefined, 'earlier'), manner: 'in place', tense: 'past' }));
-    result.push(kept ? action('stay', { subject: tile, destination: { preposition: 'on', term: noun('palette') }, tense: 'past' }) : action('disappear', { subject: tile, origin: noun('palette'), tense: 'past' }));
+    result.push(kept ? action('keep', { subject: noun('palette'), object: tile, tense: 'past',
+      destination: { preposition: 'for', term: noun('selection', { article: 'a', modifier: 'additional' }) } })
+      : action('disappear', { subject: tile, origin: noun('palette'), tense: 'past' }));
     if (slot) result.push(action('be', { subject: count('slot', slot + 1, a.slots), state: 'filled' }));
     return sentences(...result);
   }
@@ -95,9 +97,9 @@ function trialResult(r: DirectionalReturn, choice: CapturedChoiceRationale, f: F
   if (f.kind !== 'feedback' || r.nativeCheck?.reason !== 'measure_entry_or_feedback_return' || y === entryY
     || !same(read(boards.after, y), a.prefix) || !same(read(boards.after, entryY), xs.map(() => f.empty))
     || !Array.isArray(f.marks) || f.marks.length !== slot || !f.marks.every(mark => typeof mark === 'string' && mark.startsWith('style:'))) return;
-  return sentences(action('show', { subject: noun('row', { modifier: 'new', location: site(...center(0, y), 'pixel') }),
+  return sentences(action('show', { subject: noun('row', { modifier: 'new', location: feedbackPixel(center(0, y)) }),
     object: sequence, instrument: count('mark', slot), tense: 'past' }),
-  action('clear', { subject: noun('row', { location: site(...center(0, entryY), 'pixel') }), tense: 'past',
+  action('clear', { subject: noun('row', { location: feedbackPixel(center(0, entryY)) }), tense: 'past',
     destination: { preposition: 'for', term: noun('trial', { modifier: 'next' }) } }));
 }
 

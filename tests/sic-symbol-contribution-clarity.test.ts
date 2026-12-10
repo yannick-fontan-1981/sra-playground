@@ -88,3 +88,12 @@ test('guide and transfer comparisons each keep a separate executable Check witho
     assert.equal(result.criterion,`symbols.${row.strategy}`);
   }
 });
+
+test('the guided input is a placement trial, not a known color requirement', () => {
+  for (const n of [2, 4]) {
+    const line = why(fixture(n));
+    assert.match(line, /indicated operation needs an input/);
+    assert.match(line, /selected .* symbol at pixel .* may fill the slot of the operand at pixel/);
+    assert.doesNotMatch(line, /requires the selected/);
+  }
+});

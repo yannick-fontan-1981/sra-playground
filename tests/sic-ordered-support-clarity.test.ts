@@ -100,6 +100,14 @@ test('three public levels retain all commands and guards while each Check follow
       const after = await measureNativeObservation(step.afterPublic, ++sequence, 'ordered-support-clarity');
       const verdict = await family.after(proposal, index, observation, after, packet.frame_rows, step.afterPublic.frame_rows);
       assert.equal(verdict.matched, step.afterGuard.matched);
+      if (index === 0) {
+        assert.equal(verdict.seal_prefix, false);
+        assert.deepEqual(verdict.resolutionObservation, { schema: 'sic.support-return.v1', kind: 'selected',
+          beforeRef: observation.observation_ref, afterRef: after.observation_ref, member: proposal.transfer.member });
+        const unchanged = await family.after(proposal, index, observation, after, packet.frame_rows, packet.frame_rows);
+        assert.equal(unchanged.matched, false);
+        assert.equal(unchanged.resolutionObservation, undefined);
+      }
       await family.record(observation, after, proposal.actions[index]!, packet.frame_rows, step.afterPublic.frame_rows,
         proposal, index, step.afterPublic.frame_packet);
       packet = step.afterPublic; observation = after;

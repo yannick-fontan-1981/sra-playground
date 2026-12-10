@@ -139,7 +139,11 @@ export function createSicSupportTransfer(policy: OrderedSupportPolicy): NativeFa
           ...(after.levels_completed > before.levels_completed ? { sic_need: { id: proposal.needId, status: 'satisfied' } } : {}) };
       }
       const matched = await check(proposal, index, rows);
-      return { matched, seal_prefix: !matched || index === 1, reason: index === 0 ? 'check_transfer_selection' : 'check_ordered_transfer' };
+      // The prefix remains open on selection. Publish that measurement here,
+      // before the placement can be admitted and independently of its result.
+      return { matched, seal_prefix: !matched || index === 1, reason: index === 0 ? 'check_transfer_selection' : 'check_ordered_transfer',
+        ...(matched && index === 0 ? { resolutionObservation: { schema: 'sic.support-return.v1', kind: 'selected',
+          beforeRef: before.observation_ref, afterRef: after.observation_ref, member: proposal.transfer.member } } : {}) };
     },
     async record(before, after, _command, _old, rows, proposal, index, frames) {
       const completion = after.levels_completed > before.levels_completed
@@ -152,9 +156,9 @@ export function createSicSupportTransfer(policy: OrderedSupportPolicy): NativeFa
       });
       if (!matched && !refused.includes(proposal.key)) refused = [...refused.slice(-31), proposal.key];
       if (matched && index === 1) witnessed = { epoch: after.level_epoch, ref: after.observation_ref };
-      return { events: [], ...(matched && !completion ? { resolutionObservation: { schema: 'sic.support-return.v1',
+      return { events: [], ...(matched && index === 1 && !completion ? { resolutionObservation: { schema: 'sic.support-return.v1',
         beforeRef: before.observation_ref, afterRef: after.observation_ref, member: proposal.transfer.member,
-        kind: index === 0 ? 'selected' : 'placed', ...measured } } : {}), ...completion };
+        kind: 'placed', ...measured } } : {}), ...completion };
     },
     state: () => ({ refused, witnessed }),
     restore(state: NativeRecord) {

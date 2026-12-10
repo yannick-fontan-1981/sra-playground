@@ -4,7 +4,7 @@ import type { NativeBox, NativePoint } from '../logos-engine/v6-native-types.ts'
 import type { SymbolConsumer, SymbolStep, SymbolTransaction } from './observed-symbol-transactions.ts';
 import type { VisibleInstruction } from './visible-instruction-card.ts';
 import { choiceRationale } from './choice-rationale.ts';
-import { action, check, count, input, noun, pair, relate, sentences, site, termList, type Clause, type Term } from './reasoning-english.ts';
+import { action, check, count, input, noun, pair, relate, sentences, site, such, termList, type Clause, type Term } from './reasoning-english.ts';
 
 export interface SymbolContributionChoiceFacts {
   instruction: VisibleInstruction;
@@ -134,7 +134,8 @@ export function symbolContributionChoiceRationale(facts: SymbolContributionChoic
           location: pixel([(facts.demand.box[0]+facts.demand.box[2])/2,(facts.demand.box[1]+facts.demand.box[3])/2]) } : {}) }),
           object: noun('symbol', { article: 'this' }) })]))
         : sentences(action('mark', { subject: noun('guide'), object: symbol, location: target }),
-          action('require', { subject: noun('test'), object: noun('selection', { article: 'a' }) }));
+          action('select', { subject: such('SIC'), object: noun('symbol', { article: 'this' }), tense: 'must',
+            purpose: action('use', { object: such('it') }) }));
       expected = check(action('appear', { subject: noun('outline', { modifier: 'selection', of: symbol }), location: target }));
       break;
     case 'load_indicated_operand':
@@ -142,8 +143,8 @@ export function symbolContributionChoiceRationale(facts: SymbolContributionChoic
       clause = facts.transferred
         ? sentences(action('match', { subject: selected, object: noun('inputValue', { modifier: 'next', of: recipe }) }),
           action('be', { subject: slot, state: 'empty' }))
-        : action('require', { subject: slot, object: selected,
-          purpose: action('test', { object: noun('operation', { modifier: 'indicated' }) }) });
+        : sentences(action('need', { subject: noun('operation', { modifier: 'indicated' }), object: noun('inputValue', { article: 'a' }) }),
+          action('fill', { subject: selected, object: slot, tense: 'may' }));
       expected = sentences(check(action('appear', { subject: symbol, destination: { preposition: 'in', term: slot } })),
         check(action('disappear', { subject: outline })));
       break;

@@ -1,50 +1,71 @@
 {
-  "series": "series-27-pairings-extensions-cues",
+  "series": "series-26c-selection-and-feedback",
   "games": [
-    "CN04",
-    "S5I5",
-    "SC25"
+    "CRAF",
+    "MIND",
+    "HANO"
   ],
   "replay": true,
   "tests": [
-    "tests/sic-port-pairing-return.test.ts",
-    "tests/sic-port-pairing-clarity.test.ts",
-    "tests/sic-extension-return.test.ts",
-    "tests/sic-gauge-turn-clarity.test.ts",
-    "tests/sic-linked-cue-return.test.ts"
+    "tests/sic-symbol-contribution-phase.test.ts",
+    "tests/sic-symbol-contribution-clarity.test.ts",
+    "tests/sic-feedback-trial-clarity.test.ts",
+    "tests/sic-workshop-finding.test.ts",
+    "tests/sic-ordered-support-clarity.test.ts"
   ],
   "focus": {
-    "CN04": [
-      92,
-      93,
-      153,
-      168,
-      169,
-      170
+    "CRAF": [
+      1,
+      2,
+      5,
+      9,
+      32,
+      48,
+      91,
+      94,
+      99,
+      104,
+      106
     ],
-    "S5I5": [
-      17,
-      173,
-      194,
-      195,
-      196,
-      214,
-      218,
-      219
-    ],
-    "SC25": [
-      71,
+    "MIND": [
+      1,
+      4,
+      5,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
       72,
-      73,
-      74,
       75,
-      76,
-      77,
-      96,
-      122,
-      139,
-      152,
-      153
+      81,
+      87,
+      93
+    ],
+    "HANO": [
+      1,
+      2,
+      6,
+      8,
+      13,
+      14,
+      15,
+      16,
+      17,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      60
     ]
   }
 }

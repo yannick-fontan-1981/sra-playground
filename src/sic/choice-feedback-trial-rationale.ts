@@ -14,19 +14,20 @@ export interface FeedbackChoiceFacts {
   submissionEvidence?: FeedbackSubmissionEvidence;
   submissionControls?: readonly string[]; feedbackRuleCount?: number;
 }
-const pixel = (point: NativePoint) => site(point[0], point[1], 'pixel');
+export const feedbackPixel = ([x, y]: NativePoint) => site(x + 1, y + 1, 'pixel');
 
 /** The retained plan supplies a conditional bound, not a count observed after
  * this entry. Past submission claims require their own durable public witness. */
 export function feedbackChoiceRationale(facts: FeedbackChoiceFacts, evidence: readonly string[]) {
   if (facts.active && facts.value !== null && facts.candidates === null) return undefined;
   const command = input(Number(facts.command.replace(/^ACTION/, '')));
-  const tile = noun('tile', { ...(facts.value !== null ? { ink: facts.value } : {}), ...(facts.palettePoint ? { location: pixel(facts.palettePoint) } : {}) });
+  const tile = noun('tile', { ...(facts.value !== null ? { ink: facts.value } : {}), ...(facts.palettePoint ? { location: feedbackPixel(facts.palettePoint) } : {}) });
   const next = facts.slotPoints?.[facts.prefix.length];
-  const slot = noun('slot', { modifier: 'next', ...(next ? { location: pixel(next) } : {}) });
-  const prefix = facts.slotPoints && facts.slotPoints.length >= facts.prefix.length
-    ? termList(...facts.prefix.map((ink, index) => noun('tile', { ink, location: pixel(facts.slotPoints![index]!) })))
-    : count('tile', facts.prefix.length, undefined, 'earlier');
+  const slot = noun('slot', { modifier: 'next', ...(next ? { location: feedbackPixel(next) } : {}) });
+  const prefix = termList(...facts.prefix.map((ink, index) => {
+    const position = facts.slotPoints?.[index];
+    return noun('tile', { ink, ...(position ? { location: feedbackPixel(position) } : {}) });
+  }));
   const clauses: Clause[] = [], checks: Clause[] = [];
   let criterion: string;
   if (facts.value === null) {
@@ -59,7 +60,7 @@ export function feedbackChoiceRationale(facts: FeedbackChoiceFacts, evidence: re
     clauses.push(relate('so', action('differ', { subject: noun('outline', { of: tile }), destination: { preposition: 'from', term: noun('outline', { modifier: 'other', plural: true }) } }),
       action('reveal', { subject: command, object: noun('slot', { modifier: 'active' }), tense: 'can' })));
     const rows = facts.entryRows?.map(point => action('appear', { subject: noun('tile', { ink: facts.value! }),
-      destination: { preposition: 'in', term: noun('row', { modifier: 'visible', location: pixel(point) }) } }));
+      destination: { preposition: 'in', term: noun('row', { modifier: 'visible', location: feedbackPixel(point) }) } }));
     checks.push(check(rows?.length ? rows.slice(1).reduce<Clause>((a, b) => relate('or', a, b), rows[0]!)
       : action('appear', { subject: noun('tile', { ink: facts.value }), destination: { preposition: 'in', term: noun('row', { modifier: 'visible' }) } })));
   } else {
