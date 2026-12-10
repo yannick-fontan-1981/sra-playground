@@ -6,7 +6,7 @@ import { publicCompletionFrames } from './observed-role-completion.ts';
 import { resolveNavigationPrimitives } from './navigation-primitives.ts';
 import { sicNeedId } from './need-identity.ts';
 import { maximumCommittedActions } from './plan-step.ts';
-import { matchingEdgesChoiceRationale, matchingEdgesReturnFacts, type MatchingEdgesChoiceFacts } from './settle-matching-edges-clarity.ts';
+import { matchingEdgesChoiceRationale, matchingEdgesReturnFacts, matchingEdgesReturnRegions, type MatchingEdgesChoiceFacts } from './settle-matching-edges-clarity.ts';
 
 export const settleMatchingEdgesId = 'sic_settle_pieces_at_matching_edges';
 const directions = [[0, -1], [0, 1], [-1, 0], [1, 0]] as const;
@@ -542,10 +542,11 @@ export function createSicSettleMatchingEdges(): NativeFamily<Proposal> {
         `The ${colorName(piece.ink, after.palette ?? [])} piece moved from ${pieceLocation(before)} to ${pieceLocation(piece)}.`);
       const carried = prior?.filter((piece, i) => matchingContact(piece, grid) && pieces[i]?.x === piece.x && pieces[i]?.y === piece.y).length;
       const retained = carried && step?.expectedMode.attached !== false ? ` ${carried} earlier ${carried === 1 ? 'contact stayed' : 'contacts stayed'} in place.` : '';
-      const resolutionAnimation = moved.length ? observedTrackedRegions(frames ?? [], second, moved.slice(0, 2).flatMap(({ before, piece }) => [
+      const regions = facts ? matchingEdgesReturnRegions(facts) : moved.slice(0, 2).flatMap(({ before, piece }) => [
         { label: 'Earlier piece position', box: tileBox(grid, before) },
         { label: 'Observed piece position', box: tileBox(grid, piece) },
-      ])) : undefined;
+      ]);
+      const resolutionAnimation = regions.length ? observedTrackedRegions(frames ?? [], second, regions) : undefined;
       return { events: [], ...returnedFacts(second, true, resolutionAnimation?.frameIndex ?? null),
         reviewEvidence: [`${contacts.length} of ${pieces.length} pieces touch an edge of their own color.${retained}`, ...motions].join(' '),
         ...(resolutionAnimation ? { resolutionAnimation } : {}) };

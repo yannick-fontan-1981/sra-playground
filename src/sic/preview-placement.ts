@@ -314,7 +314,12 @@ export function createSicVerifyPreviewPlacement(family = verifyPreviewPlacementI
             placedPieces: scene.pieces.length - (local.pending?.length ?? 0) - 1,
             probeOptions: commands.filter(({ action_ref }) => !measured(action_ref) && !triedHere(action_ref)).map(command => command.action_ref),
             repeatedControl: local.tried.some(attempt => JSON.parse(attempt)[1] === action.action_ref),
-            measuredControl: local.controls[action.action_ref] ?? null };
+            measuredControl: local.controls[action.action_ref] ?? null,
+            ...(phase === 'test_preview_control' ? { skippedProbe: commands.slice(0, commands.findIndex(input => input.action_ref === action.action_ref))
+              .find(input => !measured(input.action_ref) && triedHere(input.action_ref))?.action_ref } : {}),
+            ...(phase === 'select_piece_for_partition' && local.count === 0 && local.pending !== undefined && learned
+              && same(local.controls, learned.controls) ? { retainedControls: { completedLevel: learned.completed,
+                count: Object.keys(local.controls).length, evidence: [...new Set(Object.values(local.controls).flatMap(control => control.evidence))] } } : {}) };
           clarityFacts[index] = facts;
           return { action, expected_after: series?.[index]?.pose ?? null,
           ...(binding ? { point_binding: binding } : {}),
@@ -370,8 +375,11 @@ export function createSicVerifyPreviewPlacement(family = verifyPreviewPlacementI
         transfer = { completed: after.levels_completed, controls: local.controls,
           evidence: [...local.evidence.slice(-4), after.observation_ref] };
         const proof = observeFittedPartition(local, first, animation ?? []);
+        const winningPose = proof ? previewPackingPose(animation[proof.frameIndex]!, local.scene) : null;
         return proof ? { events: [], resolutionCompletion: proof,
-          ...returnedFacts({ pose: previewPackingPose(animation[proof.frameIndex]!, local.scene), otherPiecesPreserved: true }, true, proof.frameIndex),
+          ...returnedFacts({ pose: winningPose, otherPiecesPreserved: true,
+            learnedEffect: winningPose ? measureEffect(proposal.route?.[index - 1]?.pose ?? proposal.current,
+              winningPose, [before.observation_ref, after.observation_ref]) : null }, true, proof.frameIndex),
           reviewEvidence: 'The winning animation shows the selected outline filling the last open part of the frame. The other pieces are visible in their planned positions.' }
           : { events: [], ...returnedFacts({ pose: null }, false) };
       }

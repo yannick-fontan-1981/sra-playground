@@ -26,7 +26,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   targeted:
-    name: Lot 5 CASC GMAP GLOB follow-up checks and serial native replays
+    name: Lot 5 GRAV KATA ONDE follow-up checks and serial native replays
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     defaults:
@@ -48,17 +48,17 @@ jobs:
           mkdir -p lot5-artifacts
           git rev-parse HEAD > lot5-artifacts/source.sha
           npm run typecheck 2>&1 | tee lot5-artifacts/typecheck.log
-          test_files=(tests/sic-gated-cascade-clarity.test.ts tests/sic-chart-route-continuation-explanation.test.ts tests/sic-program-origin-clarity.test.ts tests/sic-lot5-return-export.test.mjs)
+          test_files=(tests/sic-matching-edges-clarity.test.ts tests/sic-preview-placement-clarity.test.ts tests/sic-periodic-profile-explanation.test.ts tests/sic-lot5-return-export.test.mjs)
           for test_file in "${test_files[@]}"; do test -f "$test_file"; done
           node --test "${test_files[@]}" 2>&1 | tee lot5-artifacts/tests.log
       - run: node scripts/prepare-python.mjs
-      - name: Replay corrected CASC then GMAP then GLOB from L1
-        run: node scripts/check-sic-choice-rationale.mjs CASC,GMAP,GLOB auto lot5-artifacts/series-2b.jsonl 1 sic > lot5-artifacts/replay.log 2>&1
+      - name: Replay corrected GRAV then KATA then ONDE from L1
+        run: node scripts/check-sic-choice-rationale.mjs GRAV,KATA,ONDE auto lot5-artifacts/series-34-final.jsonl 1 sic > lot5-artifacts/replay.log 2>&1
       - name: Compare F public trajectories and export actual and proposed sentences
         if: always()
         run: |
-          if test -f lot5-artifacts/series-2b.jsonl; then
-            node scripts/sic-clarity-lot-5-report.mjs lot5-artifacts/series-2b.jsonl
+          if test -f lot5-artifacts/series-34-final.jsonl; then
+            node scripts/sic-clarity-lot-5-report.mjs lot5-artifacts/series-34-final.jsonl
           fi
       - name: Retain journals and exact-source evidence
         if: always()

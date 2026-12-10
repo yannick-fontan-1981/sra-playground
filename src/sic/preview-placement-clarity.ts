@@ -3,7 +3,7 @@ import type { NativeBox } from '../logos-engine/v6-native-types.ts';
 import { previewPackingTransform } from '../logos-engine/v6-preview-packing-calculus.ts';
 import type { previewPlacementChoice } from './choice-visual-rationales.ts';
 import { choiceRationale } from './choice-rationale.ts';
-import { action, check, count, input, noun, reference, relate, sentences, site, such, type Clause } from './reasoning-english.ts';
+import { action, check, count, input, noun, reference, relate, sentences, site, such, termList, type Clause } from './reasoning-english.ts';
 
 type PreviewPlacementBaseFacts = Parameters<typeof previewPlacementChoice>[0];
 export interface PreviewPlacementClarityFacts extends PreviewPlacementBaseFacts {
@@ -20,6 +20,8 @@ export interface PreviewPlacementClarityFacts extends PreviewPlacementBaseFacts 
   probeOptions: readonly string[];
   repeatedControl: boolean;
   measuredControl: Control | null;
+  skippedProbe?: string;
+  retainedControls?: { completedLevel: number; count: number; evidence: readonly string[] };
 }
 const equal = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
 const samePose = (a: Pose, b: Pose) => equal(a.anchor, b.anchor) && equal(a.mask, b.mask);
@@ -32,6 +34,16 @@ const at=(f:PreviewPlacementClarityFacts,p:Pose)=>{const box=previewClarityBound
 const command=(f:PreviewPlacementClarityFacts)=>input(Number(f.input.slice(6)));
 const outline=(f:PreviewPlacementClarityFacts,p=f.currentPose)=>noun('outline',{modifier:'selected',location:at(f,p)});
 const assigned=(f:PreviewPlacementClarityFacts)=>noun('space',{modifier:'assigned',location:at(f,f.assignedPose)});
+const cells=(p:Pose)=>p.mask.map(([row,column])=>[row+p.anchor[0],column+p.anchor[1]] as const);
+const newlyCovered=(before:Pose,after:Pose)=>{
+  const old=new Set(cells(before).map(cell=>cell.join(',')));
+  return cells(after).find(cell=>!old.has(cell.join(',')));
+};
+const cellAt=(f:PreviewPlacementClarityFacts,cell:readonly[number,number])=>noun('cell',{
+  location:site(f.offset[1]+cell[1]*f.pitch+1,f.offset[0]+cell[0]*f.pitch+1,'pixel')});
+const transformed=(f:PreviewPlacementClarityFacts)=>f.measuredControl?.kind==='transform'&&!!f.predictedPose
+  &&equal(f.currentPose.anchor,f.predictedPose.anchor)
+  &&equal(previewPackingTransform(f.currentPose.mask,f.measuredControl.transform),f.predictedPose.mask);
 
 /** Selection, control discovery and the current placement have distinct questions. */
 export function previewPlacementClarityChoice(f:PreviewPlacementClarityFacts,evidence:readonly string[]){
@@ -54,6 +66,9 @@ export function previewPlacementClarityChoice(f:PreviewPlacementClarityFacts,evi
       check(action('stay',{subject:noun('outline',{location:at(f,f.addressedPose)}),manner:'in place'})),
       check(action('remain',{subject:noun('shape',{of:noun('outline')}),state:'unchanged'})));
     if(f.phase==='select_piece_for_partition'){
+      if(f.retainedControls?.count&&f.controls===f.retainedControls.count)why.push(action('use',{
+        subject:noun('plan'),object:noun('control',{modifier:'retained',plural:true,of:reference('level',f.retainedControls.completedLevel)}),
+        purpose:action('prepare',{object:noun('layout',{modifier:'new'})})}));
       if(f.packing?.unique)why.push(action('have',{subject:noun('layout',{modifier:'observed'}),object:count('partition',1,undefined,'compatible')}));
       else if(f.packing?.selectedCost!==null&&f.packing?.selectedCost!==undefined){
         why.push(action('compare',{subject:noun('search'),object:count('partition',f.packing.costs.length,undefined,'compatible'),tense:'past'}),
@@ -62,6 +77,8 @@ export function previewPlacementClarityChoice(f:PreviewPlacementClarityFacts,evi
       }
     }
   }else if(f.phase==='test_preview_control'){
+    if(f.skippedProbe)why.push(action('test',{subject:such('SIC'),object:input(Number(f.skippedProbe.slice(6))),tense:'past',
+      destination:{preposition:'with',term:noun('arrangement',{modifier:'same'})},location:at(f,f.currentPose)}));
     if(f.repeatedControl)why.push(action('test',{subject:such('SIC'),object:command(f),tense:'past',
       destination:{preposition:'with',term:noun('arrangement',{modifier:'different'})}}));
     why.push(action('remain',{subject:noun('effect',{of:command(f)}),state:'unknown',location:at(f,f.currentPose)}),
@@ -72,19 +89,30 @@ export function previewPlacementClarityChoice(f:PreviewPlacementClarityFacts,evi
       check(action('change',{subject:command(f),object:noun('shape',{of:outline(f)})})));
   }else{
     const predicted=f.predictedPose!;
-    why.push(action('predict',{subject:noun('model'),content:action('reach',{subject:outline(f),object:at(f,predicted),instrument:command(f)})}));
+    if(transformed(f)&&f.measuredControl?.kind==='transform'){
+      const transform=f.measuredControl.transform;
+      why.push(action('predict',{subject:noun('model'),content:transform==='rotate_cw'||transform==='rotate_ccw'
+        ?action('rotate',{subject:outline(f),destination:{preposition:'by',term:count('turn',1,undefined,'quarter')},
+          instrument:noun('direction',{modifier:transform==='rotate_cw'?'clockwise':'counterclockwise'})})
+        :action('reverse',{subject:noun('order',{of:noun(transform==='reflect_rows'?'row':'column',{plural:true,of:outline(f)})})})}));
+      why.push(action('stay',{subject:noun('anchor',{of:noun('outline',{modifier:'projected'})}),manner:'in place'}));
+      expected.push(check(action('stay',{subject:noun('anchor',{of:noun('outline',{modifier:'selected'})}),manner:'in place'})));
+      const changedCell=newlyCovered(f.currentPose,predicted);
+      if(changedCell)expected.push(check(action('cover',{subject:noun('outline',{modifier:'returned'}),object:cellAt(f,changedCell)})));
+    }else why.push(action('predict',{subject:noun('model'),content:action('reach',{subject:outline(f),object:at(f,predicted),instrument:command(f)})}));
     if(f.predictedFits){
       why.push(action('fill',{subject:noun('placement',{modifier:'projected'}),object:assigned(f)}));
       if(f.remainingPieces)why.push(action('require',{subject:noun('plan'),object:count('placement',f.remainingPieces,undefined,'remaining')}));
       else why.push(action('fill',{subject:noun('placement',{modifier:'projected'}),object:noun('region',{modifier:'last',of:noun('frame')})}));
     }else why.push(action('require',{subject:noun('route'),object:count('inputValue',f.stepsLeft,undefined,'remaining')}));
     why.push(action('use',{subject:noun('route',{modifier:'shortest'}),object:noun('control',{modifier:'measured',of:command(f)})}));
-    expected.push(check(action('appear',{subject:noun('outline',{modifier:'selected'}),destination:{preposition:'at',term:at(f,predicted)}})),
-      check(action('match',{subject:noun('shape',{of:noun('outline',{modifier:'returned'})}),object:noun('shape',{modifier:'projected'})})));
+    if(!transformed(f))expected.push(check(action('appear',{subject:noun('outline',{modifier:'selected'}),destination:{preposition:'at',term:at(f,predicted)}})));
+    expected.push(check(action('match',{subject:noun('shape',{of:noun('outline',{modifier:'returned'})}),object:noun('shape',{modifier:'projected'})})));
     if(f.predictedFits)expected.push(check(action('fill',{subject:noun('outline',{modifier:'selected'}),object:assigned(f)})));
     if(f.placedPieces)expected.push(check(action('stay',{subject:noun('piece',{modifier:'placed',plural:true}),manner:'in place'})));
   }
-  return choiceRationale('preview-placement.'+f.phase+'.v2',sentences(...why),{...f},evidence,{expected:sentences(...expected)});
+  const cited=[...new Set([...evidence,...(f.measuredControl?.evidence??[]),...(f.retainedControls?.evidence??[])])];
+  return choiceRationale('preview-placement.'+f.phase+'.v2',sentences(...why),{...f},cited,{expected:sentences(...expected)});
 }
 
 export interface PreviewPlacementReturnFacts{
@@ -124,7 +152,8 @@ export function composePreviewPlacementReturn(r:PreviewPlacementReturnFacts):Cla
   }else if(r.observed==='motion'||r.observed==='unchanged'||r.observed==='completion'){
     const to=r.pose!;
     if(!equal(f.currentPose.anchor,to.anchor))clauses.push(action('move',{subject:noun('outline',{modifier:'selected'}),
-      origin:at(f,f.currentPose),destination:{preposition:'to',term:at(f,to)},tense:'past'}));
+      origin:at(f,f.currentPose),destination:{preposition:'to',term:at(f,to)},tense:'past',
+      ...(r.sameShape&&Math.abs(f.currentPose.anchor[0]-to.anchor[0])+Math.abs(f.currentPose.anchor[1]-to.anchor[1])===1?{manner:'one cell' as const}:{})}));
     if(r.sameShape)clauses.push(action('remain',{subject:noun('shape',{of:noun('outline')}),state:'unchanged',tense:'past'}));
     else if(r.learnedEffect?.kind==='transform'){
       const transform=r.learnedEffect.transform;
@@ -133,17 +162,35 @@ export function composePreviewPlacementReturn(r:PreviewPlacementReturnFacts):Cla
         instrument:noun('direction',{modifier:transform==='rotate_cw'?'clockwise':'counterclockwise'})}));
       else clauses.push(action('reverse',{subject:noun('order',{of:noun(transform==='reflect_rows'?'row':'column',{plural:true,of:noun('outline')})}),tense:'past'}));
       if(equal(f.currentPose.anchor,to.anchor))clauses.push(action('stay',{subject:noun('anchor',{of:noun('outline')}),manner:'in place',tense:'past'}));
-    }else clauses.push(action('change',{subject:noun('shape',{of:noun('outline')}),tense:'past'}));
+    }else {
+      const beforeBounds=previewClarityBounds(f,f.currentPose),afterBounds=previewClarityBounds(f,to);
+      const region=(pose:Pose,box:NativeBox,modifier:'same'|'earlier'|'returned')=>noun('region',{modifier,location:at(f,pose),
+        with:termList(count('column',(box[2]-box[0]+1)/f.pitch),count('row',(box[3]-box[1]+1)/f.pitch))});
+      clauses.push(action('change',{subject:noun('shape',{of:noun('outline')}),tense:'past',
+        ...(equal(beforeBounds,afterBounds)?{destination:{preposition:'within' as const,term:region(to,afterBounds,'same')}}
+          :{origin:region(f.currentPose,beforeBounds,'earlier'),destination:{preposition:'to' as const,term:region(to,afterBounds,'returned')}})}));
+      const changedCell=newlyCovered(f.currentPose,to);
+      if(changedCell)clauses.push(action('cover',{subject:noun('outline',{modifier:'returned'}),object:cellAt(f,changedCell)}));
+      clauses.push(action('remain',{subject:noun('transform',{modifier:'exact',of:noun('outline')}),state:'unconfirmed'}));
+      if(f.predictedPose&&samePose(to,f.predictedPose)){
+        clauses.push(action('match',{subject:noun('shape',{modifier:'returned'}),object:noun('shape',{modifier:'projected'}),tense:'past'}));
+        if(!r.fitted&&f.stepsLeft>0)clauses.push(action('continue',{subject:such('SIC'),object:noun('route',{of:noun('placement')}),tense:'can'}));
+      }
+    }
     if(r.observed==='unchanged')clauses.push(action('stay',{subject:noun('position',{of:noun('outline')}),manner:'in place',tense:'past'}));
+    if(f.phase==='move_preview_into_partition'&&f.placedPieces)clauses.push(r.otherPiecesPreserved===true
+      ?action('stay',{subject:noun('piece',{modifier:'placed',plural:true}),manner:'in place',tense:'past'})
+      :action('remain',{subject:noun('position',{of:noun('piece',{modifier:'placed',plural:true}),plural:true}),state:'unconfirmed'}));
     if(r.fitted){
       clauses.push(action('fill',{subject:noun('outline',{modifier:'selected'}),object:assigned(f)}));
-      if(r.otherPiecesPreserved&&f.placedPieces)clauses.push(action('stay',{subject:noun('piece',{modifier:'placed',plural:true}),manner:'in place',tense:'past'}));
-      if(f.remainingPieces&&r.completedLevel===null)clauses.push(action('require',{subject:noun('plan'),object:count('placement',f.remainingPieces,undefined,'remaining')}),
-        action('select',{subject:such('SIC'),object:noun('piece',{modifier:'next'}),tense:'can'}));
+      if(f.remainingPieces&&r.completedLevel===null){
+        clauses.push(action('require',{subject:noun('plan'),object:count('placement',f.remainingPieces,undefined,'remaining')}));
+        if(!f.placedPieces||r.otherPiecesPreserved===true)clauses.push(action('select',{subject:such('SIC'),object:noun('piece',{modifier:'next'}),tense:'can'}));
+      }
       else if(r.observed==='completion')clauses.push(action('fill',{subject:noun('outline',{modifier:'selected'}),object:noun('region',{modifier:'last',of:noun('frame')}),
         location:reference('frame',r.frameIndex!+1)}));
     }else if(r.learnedEffect)clauses.push(action('support',{subject:noun('return'),object:noun('control',{modifier:'measured',of:command(f)}),tense:'past'}));
-    else clauses.push(action('remain',{subject:noun('effect',{of:command(f)}),state:'unconfirmed'}));
+    else if(r.sameShape)clauses.push(action('remain',{subject:noun('effect',{of:command(f)}),state:'unconfirmed'}));
   }else if(r.observed==='unverified_completion')clauses.push(action('remain',{subject:noun('fit',{of:noun('frame')}),state:'unconfirmed'}));
   else clauses.push(action('verify',{subject:noun('return'),object:noun('outline',{modifier:'projected'}),negative:true,tense:'past'}),
     action('stop',{subject:such('SIC'),object:noun('route',{of:noun('placement')})}));
@@ -164,6 +211,7 @@ export function readPreviewPlacementReturn(value:unknown,beforeRef:string,afterR
     ||!pose(f.currentPose)||!pose(f.addressedPose)||!pose(f.assignedPose)||!cell(f.offset)||!integer(f.pitch)||f.pitch<=0
     ||!integer(f.remainingPieces)||f.remainingPieces<0||!integer(f.placedPieces)||f.placedPieces<0||!integer(f.addressedColor)||!/^ACTION[1-6]$/.test(String(f.input))
     ||!['selection','switch','motion','unchanged','contradicted','completion','unverified_completion'].includes(String(r.observed))
+    ||!(r.otherPiecesPreserved===null||typeof r.otherPiecesPreserved==='boolean')
     ||!(r.completedLevel===null||integer(r.completedLevel)&&r.completedLevel>0)||!(r.frameIndex===null||integer(r.frameIndex)&&r.frameIndex>=0))return;
   const candidate=value as PreviewPlacementReturnFacts;
   const selecting=f.phase==='select_piece_for_partition'||f.phase==='switch_to_complementary_piece';

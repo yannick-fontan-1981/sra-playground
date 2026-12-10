@@ -4,7 +4,7 @@ import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.t
 import { observedCompletionFrame, observedTrackedRegions } from './completion-evidence.ts';
 import { observedCommandLabel } from './public-command-label.ts';
 import { sicNeedId } from './need-identity.ts';
-import { periodicProfileExplanation, capturePeriodicProfileReturn } from './periodic-profile-explanation.ts';
+import { periodicProfileExplanation, capturePeriodicProfileReturn, samePeriodicProfileLayout } from './periodic-profile-explanation.ts';
 import { publicCompletionFrames } from './observed-role-completion.ts';
 
 export const periodicProfileAlignmentId = 'sic_verify_periodic_profile_alignment';
@@ -108,6 +108,37 @@ function measure(rows: NativeRows): { layout: Layout; sample: Sample } | null {
     colors: units.map(part => part.color), gauges, top, bottom };
   const sample = readSample(rows, layout);
   return sample ? { layout, sample } : null;
+}
+
+/** An empty gauge has a narrower foot than a filled gauge. Re-discovering the
+ * full layout can therefore omit a previously measured gauge. Verify its
+ * retained target marks and foot on the returned raster, then read all sums. */
+function sampleOnRetainedLayout(rows: NativeRows, layout: Layout): Sample | null {
+  const found = measure(rows);
+  if (found && samePeriodicProfileLayout(found.layout, layout)) return found.sample;
+  const head = geometricComponents(rows.slice(0, Math.floor(rows.length / 8)));
+  if (!layout.selectors.every((box, i) => head.some(part => part.rectangular && part.color === layout.colors[i] && equal(part.bbox, box)))) return null;
+  const controls = layout.buttons.map(box => head.find(part => equal(part.bbox, box)));
+  if (!controls[0] || !controls[1] || controls[0].color !== controls[1].color || layout.top !== layout.buttons[0][3] + 2) return null;
+  const background = rows[0]![0];
+  const divider = rows.findIndex((row, y) => y > rows.length / 2 && y < rows.length * 0.8
+    && row[0] !== background && row.every(value => value === row[0]));
+  if (divider !== layout.bottom) return null;
+  const gaugeBackground = rows[layout.bottom + 1]?.[0];
+  if (gaugeBackground === undefined) return null;
+  for (const gauge of layout.gauges) {
+    const [left, top, right, base] = gauge.box;
+    if (base !== gauge.base || gauge.x !== (left + right) / 2 || base - top !== gauge.height) return null;
+    const levels = rows.slice(layout.bottom + 1, base + 1).flatMap((row, i) => {
+      const ink = row[left];
+      return ink !== undefined && ink !== gaugeBackground && [left + 1, right - 1, right].every(x => row[x] === ink)
+        ? [i + layout.bottom + 1] : [];
+    });
+    const foot = rows[base]?.[gauge.x];
+    if (levels.length !== 1 || levels[0] !== top || foot === undefined || foot === gaugeBackground
+      || [gauge.x - 1, gauge.x + 1].some(x => rows[base]?.[x] !== foot)) return null;
+  }
+  return readSample(rows, layout);
 }
 
 function measuredShifts(before: Sample, after: Sample): number[] | null {
@@ -447,8 +478,7 @@ export function createSicPeriodicProfileAlignment(): NativeFamily<Proposal> {
         if (!rows.length || !Array.isArray(rows[0]) || !rows[0].length
           || rows.some(row => !Array.isArray(row) || row.length !== rows[0]!.length || row.some(value => !Number.isSafeInteger(value)))) return null;
         try {
-          const found = measure(rows);
-          return found && equal(found.layout, state.layout) ? found.sample : null;
+          return sampleOnRetainedLayout(rows, state.layout);
         } catch { return null; }
       };
       const returnedExplanation = (returned: Sample | null, frameIndex: number | null) => capturePeriodicProfileReturn({ before, after,

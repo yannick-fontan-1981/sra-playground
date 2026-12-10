@@ -6,7 +6,7 @@ import type { NativeObservation } from '../src/logos-engine/v6-native-types.ts';
 import { captureChoiceRationale } from '../src/sic/choice-rationale.ts';
 import { createSicPeriodicProfileAlignment } from '../src/sic/periodic-profile-alignment.ts';
 import { capturePeriodicProfileReturn, composePeriodicProfileReturn, periodicProfileExplanation, readPeriodicProfileReturn,
-  type PeriodicProfileLayout } from '../src/sic/periodic-profile-explanation.ts';
+  samePeriodicProfileLayout, type PeriodicProfileLayout } from '../src/sic/periodic-profile-explanation.ts';
 import { isReasoningClause, renderSentence } from '../src/sic/reasoning-english.ts';
 
 const fixture = JSON.parse(gunzipSync(readFileSync(new URL('./fixtures/sic-periodic-profile-choice-f.json.gz', import.meta.url))).toString());
@@ -93,4 +93,65 @@ test('the reader rejects forged totals, incompatible shifts and malformed sample
   assert.equal(read({ ...f, returned: { ...f.returned, profiles: [null] } }), undefined);
   assert.equal(read({ ...f, returned: null, actualShifts: null, predictionMatched: true }), undefined);
   assert.equal(read({ ...f, reverseTestedHere: true }), undefined);
+});
+
+test('layout compatibility survives property reordering and rejects changed physical landmarks', () => {
+  const reordered = JSON.parse(JSON.stringify(layout, Object.keys(layout).sort()));
+  // Reorder the nested gauge records independently without dropping fields.
+  reordered.gauges = layout.gauges.map(({ x, base, height, box }) => ({ box, height, base, x }));
+  assert.notEqual(JSON.stringify(layout), JSON.stringify(reordered));
+  assert.equal(samePeriodicProfileLayout(layout, reordered), true);
+  for (const change of [
+    (f: PeriodicProfileLayout) => { f.colors[0] = 15; },
+    (f: PeriodicProfileLayout) => { f.gauges[0]!.height++; },
+    (f: PeriodicProfileLayout) => { f.gauges[0]!.box[0]++; },
+    (f: PeriodicProfileLayout) => { f.top++; },
+    (f: PeriodicProfileLayout) => { f.selectors[0]![0]++; },
+  ]) {
+    const different = structuredClone(reordered); change(different);
+    assert.equal(samePeriodicProfileLayout(layout, different), false);
+  }
+});
+
+test('all 21 native records from 024 retain measured readings after canonical state serialization', async () => {
+  const records = JSON.parse(gunzipSync(readFileSync(new URL('./fixtures/sic-periodic-profile-02450a0b-records.json.gz', import.meta.url))).toString());
+  assert.equal(records.sourceSha, '02450a0b3317f906996c48ea1f7df912b9d814ac');
+  assert.equal(records.samples.length, 21);
+  for (const row of records.samples) {
+    const family = createSicPeriodicProfileAlignment();
+    const recorded = await family.record!(row.before, row.after, row.proposal.step.action, row.first, row.second, row.proposal, 0, row.frames) as any;
+    const returned = readPeriodicProfileReturn(recorded.resolutionObservation, row.before.observation_ref, row.after.observation_ref);
+    assert.ok(returned?.returned, `A${row.action}: measured sample must survive native record`);
+    assert.equal(returned.predictionMatched, true, `A${row.action}: public shifts must support the current step`);
+    if (row.action === 41) {
+      assert.deepEqual(returned.returned.totals, [3, 1, 10]);
+      assert.deepEqual(returned.actualShifts, [1, 0, 0]);
+      assert.equal(returned.remainingReverseUnconfirmed, true);
+    }
+    if (row.action === 24) {
+      assert.deepEqual(returned.returned.totals, [0, 5]);
+      assert.match(text(returned), /selection stayed unchanged/);
+      assert.match(text(returned), /supports the shared shift/);
+      assert.doesNotMatch(text(returned), /supports the prediction/);
+      const changed = structuredClone(row.second);
+      const [left, top] = row.proposal.local.layout.gauges[0].box;
+      changed[top][left] = changed[0][0];
+      const invalid = await createSicPeriodicProfileAlignment().record!(row.before, row.after, row.proposal.step.action,
+        row.first, changed, row.proposal, 0, []) as any;
+      assert.equal(invalid.resolutionObservation.returned, null, 'an empty gauge still needs its unchanged target geometry');
+    }
+    if (row.action === 25) {
+      assert.match(text(returned), /heights of the gauges stayed unchanged/);
+    }
+    if (row.action === 43) {
+      assert.deepEqual(returned.actualShifts, [-1, -2, -3]);
+      assert.equal(returned.reverseTestedHere, true);
+      assert.equal(returned.remainingReverseUnconfirmed, false);
+    }
+    if (row.action === 44) {
+      assert.deepEqual(returned.returned.totals, [7, 2, 3]);
+      assert.equal(returned.completedLevel, 6);
+      assert.ok(returned.frameIndex !== null);
+    }
+  }
 });

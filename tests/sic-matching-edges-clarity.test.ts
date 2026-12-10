@@ -1,15 +1,69 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { matchingEdgesChoiceRationale, matchingEdgesReturnFacts, composeMatchingEdgesReturn, readMatchingEdgesReturn,
-  type MatchingEdgesChoiceFacts } from '../src/sic/settle-matching-edges-clarity.ts';
+  matchingEdgesReturnRegions, type MatchingEdgesChoiceFacts } from '../src/sic/settle-matching-edges-clarity.ts';
 import { captureChoiceRationale } from '../src/sic/choice-rationale.ts';
 import { renderSentence } from '../src/sic/reasoning-english.ts';
 import { measureNativeObservation } from '../src/logos-engine/v6-native-observer.ts';
 import { createSicSettleMatchingEdges } from '../src/sic/settle-matching-edges.ts';
+import { readFileSync } from 'node:fs';
 
 const beforeRef = 'edge-test:epoch:6:revision:80:frame:abcd1234';
 const afterRef = 'edge-test:epoch:6:revision:81:frame:1234abcd';
 const colors = ['#FFFFFF','#CCCCCC','#999999','#666666','#333333','#000000','#E53AA3','#FF7BCC','#F93C31','#1E93FF','#88D8F1','#FFDC00','#FF851B','#921231','#4FCC30','#A356D6'];
+const preparation = JSON.parse(readFileSync(new URL('./fixtures/sic-matching-edges-preparation.json', import.meta.url), 'utf8'));
+const recorded = (action: number) => preparation.cases.find((item: { action: number }) => item.action === action);
+
+test('preparation names the future contact actor and a cleared corridor only when the measured geometry permits it', () => {
+  for (const action of [53, 64, 74, 75]) {
+    const row = recorded(action), f = row.choiceFacts as MatchingEdgesChoiceFacts;
+    const choice = matchingEdgesChoiceRationale(f, row.evidence.cited);
+    assert.equal(choice.facts.clarityFocus.index, f.nextContact!.index);
+  }
+  const row = recorded(66), f = row.choiceFacts as MatchingEdgesChoiceFacts;
+  const why = renderSentence(matchingEdgesChoiceRationale(f, row.evidence.cited).clause, colors);
+  assert.match(why, /yellow piece at pixel \(13, 49\).*clear the route of the blue piece at pixel \(9, 49\)/);
+  const result = renderSentence(composeMatchingEdgesReturn(row.returnFacts), colors);
+  assert.match(result, /movement of the yellow piece at pixel \(13, 49\) cleared the route of the blue piece at pixel \(9, 49\)/);
+  const corridor = matchingEdgesReturnRegions(f).find(region => region.label === 'Corridor for the following slide');
+  assert.deepEqual(corridor?.box, [8, 48, 55, 51]);
+  const blocked = { ...f, after: f.after.map((piece, index) => index === 3 ? f.before[3]! : piece) };
+  assert.doesNotMatch(renderSentence(matchingEdgesChoiceRationale(blocked, row.evidence.cited).clause, colors), /clear the route/);
+  const obstacle = { ...f, blockers: [{ x: 4, y: 10 }] };
+  assert.doesNotMatch(renderSentence(matchingEdgesChoiceRationale(obstacle, row.evidence.cited).clause, colors), /clear the route/);
+});
+
+test('a decisive contact and its crop survive the legacy two-motion summary', () => {
+  for (const [action, expectedColor] of [[44, 'red'], [45, 'blue'], [71, 'red'], [72, 'blue']] as const) {
+    const row = recorded(action), f = row.choiceFacts as MatchingEdgesChoiceFacts;
+    const returned = readMatchingEdgesReturn(row.returnFacts, row.returnFacts.beforeRef, row.returnFacts.afterRef);
+    assert.ok(returned);
+    const text = renderSentence(composeMatchingEdgesReturn(returned), colors);
+    assert.match(text, new RegExp(`${expectedColor} piece.*touches the ${expectedColor}`));
+    const target = f.after[f.nextContact!.index]!;
+    const x = f.grid.x + target.x * f.grid.pitch, y = f.grid.y + target.y * f.grid.pitch;
+    assert.ok(matchingEdgesReturnRegions(f).some(region => region.label === 'Observed piece position'
+      && region.box[0] === x && region.box[1] === y));
+    assert.equal((text.match(/ moved to pixel /g) ?? []).length, 3, 'both legacy movements remain before the decisive third');
+  }
+});
+
+test('released movement, physical contact and enabling attachment are distinct questions', () => {
+  for (const action of [75, 76]) {
+    const row = recorded(action), choice = matchingEdgesChoiceRationale(row.choiceFacts, row.evidence.cited);
+    assert.match(renderSentence(choice.expected!, colors), /attachment is not active/);
+    assert.match(renderSentence(composeMatchingEdgesReturn(row.returnFacts), colors), /attachment was not active/);
+  }
+  const arriving = recorded(76), why = renderSentence(matchingEdgesChoiceRationale(arriving.choiceFacts, arriving.evidence.cited).clause, colors);
+  assert.match(why, /red piece at pixel \(41, 9\) touches the red top edge/);
+  assert.match(why, /plan requires the attachment to preserve the matching contact/);
+  assert.doesNotMatch(why, /touches.*after 2 moves/);
+  const attaching = recorded(77), attachWhy = renderSentence(matchingEdgesChoiceRationale(attaching.choiceFacts, attaching.evidence.cited).clause, colors);
+  assert.doesNotMatch(attachWhy, /after 1 move/);
+  assert.match(renderSentence(composeMatchingEdgesReturn(arriving.returnFacts), colors), /SIC can enable the attachment to preserve the matching contact/);
+  const invalid = { ...arriving.returnFacts, choice: { ...arriving.choiceFacts, nextContact: { ...arriving.choiceFacts.nextContact, index: 900 } } };
+  assert.equal(readMatchingEdgesReturn(invalid, invalid.beforeRef, invalid.afterRef), undefined);
+});
 
 test('the native propose-to-record path publishes measured facts under the runtime observation contract',async()=>{
   const hues=[8,11,14,9] as const;

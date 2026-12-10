@@ -10,6 +10,14 @@ export interface PeriodicProfileLayout {
 export interface PeriodicProfileSample { profiles: number[][]; selected: number; totals: number[] }
 export interface PeriodicProfileChoiceFacts extends PeriodicChoiceFacts { readonly layout: PeriodicProfileLayout; readonly control: NativeCommand }
 const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
+/** Layouts pass through canonical serialization between commands. Property
+ * insertion order is not a change of the observed board. Retain every measured
+ * landmark, target, color and sampling boundary in the compatibility check. */
+export function samePeriodicProfileLayout(first: PeriodicProfileLayout, second: PeriodicProfileLayout): boolean {
+  const signature = (layout: PeriodicProfileLayout) => [layout.selectors, layout.buttons, layout.colors,
+    layout.gauges.map(gauge => [gauge.x, gauge.base, gauge.height, gauge.box]), layout.top, layout.bottom];
+  return same(signature(first), signature(second));
+}
 const center = ([l, t, r, b]: NativeBox) => site(Math.floor((l + r) / 2) + 1, Math.floor((t + b) / 2) + 1, 'pixel');
 const pattern = (layout: PeriodicProfileLayout, index: number) => noun('pattern', { ink: layout.colors[index], location: center(layout.selectors[index]!) });
 const button = (layout: PeriodicProfileLayout, left: boolean) => noun('button', { modifier: left ? 'leftmost' : 'rightmost', location: center(layout.buttons[left ? 0 : 1]) });
@@ -150,8 +158,12 @@ export function composePeriodicProfileReturn(f: PeriodicProfileReturn): Clause {
   const clauses: Clause[] = [];
   if (f.returned && f.actualShifts) {
     if (f.before.selected !== f.returned.selected) clauses.push(action('be', { subject: pattern(f.layout, f.returned.selected), object: noun('pattern', { modifier: 'selected' }) }));
+    else clauses.push(action('stay', { subject: noun('selection'), state: 'unchanged', tense: 'past' }));
     clauses.push(...shifts(f.layout, f.actualShifts, f.before.profiles.map(profile => profile.length), 'past'), ...gauges(f.layout, f.returned.totals));
-    if (f.predictionMatched) clauses.push(action('support', { subject: noun('return'), object: noun('prediction', { of: noun('step', { modifier: 'current' }) }) }));
+    if (same(f.before.totals, f.returned.totals)) clauses.push(action('stay', {
+      subject: noun('height', { plural: true, of: noun('gauge', { plural: true }) }), state: 'unchanged', tense: 'past' }));
+    if (f.predictionMatched) clauses.push(action('support', { subject: noun('return'), object: f.expectedShifts === null
+      ? noun('shift', { modifier: 'shared' }) : noun('prediction', { of: noun('step', { modifier: 'current' }) }) }));
     if (f.reverseTestedHere) clauses.push(action('support', { subject: noun('return'), object: noun('shift', { modifier: 'reverse', of: button(f.layout, true) }) }));
     if (f.remainingReverseUnconfirmed) clauses.push(action('remain', { subject: noun('shift', { modifier: 'reverse', of: button(f.layout, true) }), state: 'unconfirmed' }));
   } else clauses.push(action('confirm', { subject: noun('return'), object: noun('height', { of: noun('gauge', { plural: true }) }), negative: true }));

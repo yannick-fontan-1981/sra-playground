@@ -6,15 +6,17 @@ Branche `codex/sic-clarity-lot-5`, issue de main/PR318 `966661d1a2537918c5bb9be2
 
 | Série | Source et résultat vérifié | Relecture / prochaine action |
 |---|---|---|
-| MOTO, VALV, GLOB | **b60b274e7b1fc3c1fc09e63a52a676ab9ffd6e36**, run48471166084 ; 18 niveaux,193 actions exacts F ;32 tests et typage réussis. |579 champs relus avec reprise contrôlée de b458. MOTO3,9/5, VALV3,0/5, GLOB3,2/5. Corriger la portée grammaticale de6 Check GLOB lors d’un prochain gel.|
-| CASC, DICO, GMAP | **899b8ac5ebb04846ad000d3fe9f085180d71cbe1**, run48471697282 ; CASC6/95 et GMAP6/69 exacts F ;27 tests et typage réussis. |CASC/GMAP en relecture chronologique. DICO proposé pour intégration commune, sans modification active de subset-experiment.|
-| GRAV, KATA, LS20 | **9b27c536429fcab5c009e4978967ba2e03a995c0**, run48473338103 réussi ;12 niveaux/224 actions exactsF,11 tests+typage. Les retours typés étaient absents du reçu (mauvaise clé). Correction transport **efef857a2c3e5262a097c8e59e67a1f1099460f9**, run48474888179 réussi ; artefact à relire. |Relire les retours efef ; la relecture complète9b a détecté des liens causaux propres GRAV/KATA à préciser. LS20 partagé : dossier de cas/tests, sans raccord actif.|
-| ONDE, REWI, RSWP |**02450a0b3317f906996c48ea1f7df912b9d814ac**, run48474123801 réussi ; ONDE6/44 exactF,15 tests+typage. |Correction ONDE à faire : comparaison des layouts sensible à l’ordre des propriétés, qui rejette à tort certaines jauges. Aucun crédit Observed pour ces retours. REWI/RSWP restent des propositions communes.|
-| SS06, SS08, SS09 |12 paires F conservées dans ss-common-cases ;4 contrats de tests proposés. |Intégration commune avec SS07 ; aucune modification active ni hausse de note.|
-| TEQU, TR87, TRCP |Sources propres dans ce gel ; TEQU/TR87 :11 tests et typage ciblé réussis. TRCP :8 tests ciblés réussis après dernière tournure. |Lire le run déclenché par ce gel, puis relire les reçus depuisL1 avant toute note.|
-| TRIA, VC33, VOIS |VC33/VOIS sources prêtes ;11 tests et typage réussis. TRIA à préparer. |Rejeu après gel de la série et lecture des cas existants.|
+| MOTO, VALV, GLOB | MOTO/VALV **b60b274e7b1fc3c1fc09e63a52a676ab9ffd6e36**, run48471166084 ; GLOB confirmé **7f8293b2ffd15077414e98a827f1f7c50bc97ba4**, run48476838310.18 niveaux/193 actions exactsF au total. |579 champs prioritaires relus ; MOTO3,9/5, VALV3,0/5, GLOB3,2/5. La portée des6 Check GLOB est corrigée ; revoir ce delta7f.|
+| CASC, DICO, GMAP | **7f8293b2ffd15077414e98a827f1f7c50bc97ba4**, run48476838310 ; CASC6/95 et GMAP6/69 exactsF. Avec GLOB :35 tests+typage réussis. |CASC/GMAP : revues intégrales899 conservées, delta7f en relecture. Notes8992,9/5 chacune. DICO dossier commun.|
+| GRAV, KATA, LS20 | **efef857a2c3e5262a097c8e59e67a1f1099460f9**, run48474888179 ;12 niveaux/224 actions exactsF,16 tests+typage. |Tous les retours propres sont présents : GRAV17 immédiats+15 différés, KATA52+92. Relecture complète, corrections finales de contact/préparation/rotation/proof dans le présent gel ; nouveau rejeu GRAV,KATA,ONDE. LS20 dossier commun.|
+| ONDE, REWI, RSWP | **02450a0b3317f906996c48ea1f7df912b9d814ac**, run48474123801 ; ONDE6/44 exactF,15 tests+typage. |44 actions relues. Le présent gel corrige l'ordre des propriétés du layout et les jauges vides ;21 records natifs testés,7 tests. REWI/RSWP dossiers communs.|
+| SS06, SS08, SS09 |12 pairesF et4 contrats de tests conservés. |Intégration commune avecSS07 ; aucune modification active ni hausse de note.|
+| TEQU, TR87, TRCP | **5816893f05203f89f96ed6cbf6d56ae3f9e5a780**, run48475743095 ;18 niveaux/545 actions exactsF ; typage/tests réussis. |TEQU106,TR87199,TRCP240 en relecture ;102/187/186 retours propres disponibles, dont95 différésTR87. Corrections de suivi propres TEQU en préparation ; notes non relevées avant relecture.|
+| TRIA, VC33, VOIS |Sources VC33/VOIS préparées ;11 tests+typage ciblé. TRIA en finition. |Geler les trois jeux puis rejouer depuisL1 ; ancragesF déjà lus.|
 
-**Prochaine action exacte :** vérifier l’artefact efef857a (run48474888179), puis les reçus TEQU/TR87/TRCP du présent gel. Regrouper les corrections chronologiques CASC/GMAP avec la portée GLOB ; regrouper les corrections GRAV/KATA avec le retour ONDE. Conserver les preuves antérieures liées à leur SHA. Le fichier `validation-runs.json` garde l’historique des validations.
+**Prochaine action exacte :** lire le run déclenché par ce gel GRAV/KATA/ONDE ; vérifier ses18 niveaux et268 actions contreF. En parallèle, finir les deltas CASC/GMAP/GLOB sur7f, la revue TEQU/TR87/TRCP sur581 et le gel TRIA/VC33/VOIS. Aucun résultat n'est transféré à un SHA qui ne l'a pas produit.
+
+Les journaux complets restent dans les artefacts. Pour libérer l'espace local, seules les copies extraites audit-events ont été retirées ; ZIP originaux, audits d'action et reçus sont conservés.
 
 ## Prioritaires — derniers résultats et limites
 

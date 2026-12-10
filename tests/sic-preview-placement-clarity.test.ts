@@ -10,6 +10,98 @@ import { measureNativeObservation } from '../src/logos-engine/v6-native-observer
 import { executeWorkflow } from '../src/logos-engine/interpreter.ts';
 import { createSicVerifyPreviewPlacement } from '../src/sic/preview-placement.ts';
 
+const editorial = JSON.parse(readFileSync(new URL('./fixtures/sic-preview-placement-editorial.json', import.meta.url), 'utf8'));
+const recorded = (action: number) => editorial.cases.find((row: { action: number }) => row.action === action);
+
+test('Space changes orientation at a fixed anchor and names an actual newly covered cell', () => {
+  for (const [action, x, y] of [[45,18,18],[46,8,23],[75,23,8]] as const) {
+    const row = recorded(action), f = row.choiceFacts as PreviewPlacementClarityFacts;
+    const choice = previewPlacementClarityChoice(f, row.evidence.cited);
+    const why = renderSentence(choice.clause), expected = renderSentence(choice.expected!);
+    assert.match(why, /rotates by 1 quarter turn with the clockwise direction/);
+    assert.match(why, /anchor of the projected outline stays in place/);
+    assert.doesNotMatch(why, /reaches pixel/);
+    assert.match(expected, new RegExp(`covers the cell at pixel \\(${x}, ${y}\\)`));
+    assert.ok(f.measuredControl!.evidence.every(ref => choice.evidence.includes(ref)), 'the earlier control proof is cited');
+    const altered = { ...f, predictedPose: { ...f.predictedPose!, mask: f.currentPose.mask } };
+    assert.doesNotMatch(renderSentence(previewPlacementClarityChoice(altered, row.evidence.cited).clause), /rotates by/);
+  }
+});
+
+test('ambiguous shape changes preserve their measured area, distinguishing cell and uncertainty even after a fit', () => {
+  for (const [action, x, y] of [[45,18,18],[46,8,23],[75,23,8]] as const) {
+    const row = recorded(action), r = row.returnFacts;
+    assert.ok(readPreviewPlacementReturn(r, r.beforeRef, r.afterRef));
+    assert.equal(r.learnedEffect, null);
+    const text = renderSentence(composePreviewPlacementReturn(r));
+    assert.match(text, /same region with 3 columns and 3 rows/);
+    assert.match(text, new RegExp(`covers the cell at pixel \\(${x}, ${y}\\)`));
+    assert.match(text, /exact transform of the outline remains unconfirmed/);
+    assert.doesNotMatch(text, /outline rotated/);
+    assert.match(text, /returned shape matched the projected shape/);
+    if(action===45)assert.match(text,/SIC can continue the route of the placement/);
+    if (action !== 45) {
+      assert.match(text, /fills the assigned space/);
+      assert.match(text, /SIC can select the next piece/);
+    }
+  }
+});
+
+test('an occluded placed piece remains unconfirmed while the selected outline can be measured', () => {
+  const row = recorded(7), r = row.returnFacts;
+  assert.equal(r.otherPiecesPreserved, null);
+  assert.ok(readPreviewPlacementReturn(r, r.beforeRef, r.afterRef));
+  const text = renderSentence(composePreviewPlacementReturn(r));
+  assert.match(text, /moved one cell from pixel/);
+  assert.match(text, /positions of the placed pieces remain unconfirmed/);
+  assert.doesNotMatch(text, /placed pieces stayed in place/);
+  assert.equal(readPreviewPlacementReturn({ ...r, otherPiecesPreserved: 'yes' }, r.beforeRef, r.afterRef), undefined);
+});
+
+test('the real first decision names retained controls only under the existing transfer condition', async () => {
+  for (const action of [20,37,104]) {
+    const row = recorded(action), before = row.before;
+    const observation = await measureNativeObservation({ frame_rows: before.frame,
+      frame_hash: row.evidence.beforeRef.split(':frame:')[1], level: before.level, levels_completed: before.levelsCompleted,
+      available_action_refs: before.availableActionIds.map((id: number) => 'ACTION' + id), state: before.state }, action, row.sessionId);
+    const inputs = before.availableActionIds.map((id: number) => ({ action_ref: 'ACTION' + id, data: {} }));
+    const family = createSicVerifyPreviewPlacement();
+    await family.attachPrograms!({ async registerProgram(workflowId, callbacks, module) {
+      assert.ok(module);
+      return { workflowId, async run(inputs) {
+        const result = await executeWorkflow(module, workflowId, inputs, callbacks);
+        const statements = result.trace.map(item => item.statementId);
+        return { result: result.value, receipt: { workflow: workflowId, src_hash: module.source_hash, src_status: 'completed' as const,
+          executed_statements: statements, all_executed_statements: statements, instruction_quantum: 128 as const,
+          instructions: result.instructions, trace: result.trace, execution_engine: 'logos-engine.typescript' as const,
+          reference_commit: editorial.sourceSha, reference_semantic_hash: module.semantic_hash } };
+      } };
+    } });
+    const transfer = { completed: before.levelsCompleted, controls: row.state.controls, evidence: row.state.evidence };
+    family.restore!({ state: row.state, transfer });
+    const proposal = await family.propose(observation, before.frame, inputs, 300);
+    assert.ok(proposal);
+    const choice = proposal.steps![0]!.resolutionExplanation!.choice!;
+    assert.match(renderSentence(choice.clause), new RegExp(`retained controls of level ${before.levelsCompleted}`));
+    assert.equal(proposal.clarityFacts![0]!.retainedControls!.count, 5);
+    for (const control of Object.values(row.state.controls) as { evidence: string[] }[]) {
+      assert.ok(control.evidence.every(ref => choice.evidence.includes(ref)));
+    }
+    family.restore!({ state: row.state, transfer: { ...transfer, completed: before.levelsCompleted - 1 } });
+    const stale = await family.propose(observation, before.frame, inputs, 300);
+    assert.ok(stale);
+    assert.doesNotMatch(renderSentence(stale.steps![0]!.resolutionExplanation!.choice!.clause), /retained controls/);
+  }
+});
+
+test('a skipped probe is tied to the same arrangement, while a repeated probe uses a different arrangement', () => {
+  const first = recorded(3), repeated = recorded(4);
+  const choice = previewPlacementClarityChoice({ ...first.choiceFacts, skippedProbe: 'ACTION1' }, first.evidence.cited);
+  assert.match(renderSentence(choice.clause), /SIC tested Up with the same arrangement at pixel \(28, 3\)/);
+  assert.match(renderSentence(choice.clause), /Down ranks first among 4 untested controls/);
+  assert.match(renderSentence(previewPlacementClarityChoice(repeated.choiceFacts, repeated.evidence.cited).clause), /tested Up with the different arrangement/);
+});
+
 test('native propose and both recorded prefix steps retain their own measured facts and anchors',async()=>{
   const fixture=JSON.parse(readFileSync(new URL('./fixtures/sic-preview-placement-public-return.json',import.meta.url),'utf8'));
   const family=createSicVerifyPreviewPlacement();

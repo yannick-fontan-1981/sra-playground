@@ -22,14 +22,61 @@ export function matchingEdgeSide(p: MatchingEdgePiece, grid: MatchingEdgeGrid): 
 }
 const motions = (f: MatchingEdgesChoiceFacts) => f.after.flatMap((p, index) => {
   const from = f.before[index]!;
-  return p.x === from.x && p.y === from.y ? [] : [{ from, to: p }];
+  return p.x === from.x && p.y === from.y ? [] : [{ from, to: p, index }];
 });
+
+function clearedNextSlide(f: MatchingEdgesChoiceFacts) {
+  const next=f.nextContact;
+  if(!next||next.inMoves!==2)return;
+  const start=f.before[next.index]!,still=f.after[next.index]!;
+  if(start.x!==still.x||start.y!==still.y)return;
+  const [x,y]=next.point;
+  if(start.x!==x&&start.y!==y)return;
+  const between=(p:{x:number;y:number})=>start.y===y
+    ?p.y===y&&p.x>Math.min(start.x,x)&&p.x<Math.max(start.x,x)
+    :p.x===x&&p.y>Math.min(start.y,y)&&p.y<Math.max(start.y,y);
+  if(f.after.some((p,i)=>i!==next.index&&between(p)))return;
+  if(Array.isArray(f.blockers)&&f.blockers.some(p=>p&&typeof p.x==='number'&&typeof p.y==='number'&&between(p)))return;
+  const moved=motions(f).find(m=>between(m.from)&&!between(m.to));
+  return moved?{moved,recipient:start}:undefined;
+}
+
+/** Keep the legacy pair, then include the movement that answers this decision's question. */
+export function matchingEdgesObservedMotions(f: MatchingEdgesChoiceFacts) {
+  const moved = motions(f), selected = moved.slice(0, 2);
+  const decisive = moved.find(m => m.index === f.nextContact?.index)
+    ?? moved.find(m => matchingEdgeSide(m.to, f.grid) >= 0);
+  if (decisive && !selected.some(m => m.index === decisive.index)) selected.push(decisive);
+  return selected;
+}
+
+export function matchingEdgesReturnRegions(f: MatchingEdgesChoiceFacts) {
+  const box = (p: MatchingEdgePiece): [number, number, number, number] => {
+    const x = f.grid.x + p.x * f.grid.pitch, y = f.grid.y + p.y * f.grid.pitch;
+    return [x, y, x + f.grid.pitch - 1, y + f.grid.pitch - 1];
+  };
+  const regions = matchingEdgesObservedMotions(f).flatMap(m => [
+    { label: 'Earlier piece position', box: box(m.from) },
+    { label: 'Observed piece position', box: box(m.to) },
+  ]);
+  const clearance = clearedNextSlide(f);
+  if (clearance) {
+    const start = box(clearance.recipient);
+    const target = box({ x: f.nextContact!.point[0], y: f.nextContact!.point[1], ink: clearance.recipient.ink });
+    regions.push({ label: 'Corridor for the following slide', box: [
+      Math.min(start[0], target[0]), Math.min(start[1], target[1]),
+      Math.max(start[2], target[2]), Math.max(start[3], target[3]),
+    ] });
+  }
+  return regions;
+}
 
 /** Own-family addition: the shared cost/comparison clause remains unchanged. */
 export function matchingEdgesChoiceRationale(f: MatchingEdgesChoiceFacts, evidence: readonly string[]) {
   const base = edgeChoiceRationale(f, evidence), lead: Clause[] = [], expectations: Clause[] = [];
   const moved = motions(f), firstContact = moved.find(m => matchingEdgeSide(m.to, f.grid) >= 0);
-  const focus = firstContact ?? moved[0];
+  const clearance=clearedNextSlide(f);
+  const focus = moved.find(m=>m.index===f.nextContact?.index) ?? clearance?.moved ?? firstContact ?? moved[0];
   if (focus) {
     lead.push(action('predict', { subject: noun('model'), content: action('move', {
       subject: piece(f.grid, focus.from), destination: { preposition: 'to', term: at(f.grid, focus.to) },
@@ -37,12 +84,25 @@ export function matchingEdgesChoiceRationale(f: MatchingEdgesChoiceFacts, eviden
     expectations.push(check(action('appear', { subject: noun('piece', { ink: focus.to.ink }),
       destination: { preposition: 'at', term: at(f.grid, focus.to) } })));
   }
+  if(clearance)lead.push(action('clear',{subject:noun('movement',{modifier:'projected',of:piece(f.grid,clearance.moved.from)}),
+    object:noun('route',{of:piece(f.grid,clearance.recipient)}),tense:'can'}));
   if (f.nextContact) {
     const next = f.nextContact, target = { x: next.point[0], y: next.point[1], ink: next.ink };
-    lead.push(action('project', { subject: noun('plan'), content: action('touch', {
-      subject: piece(f.grid, f.before[next.index]!), object: edge(f.grid, next.side), location: at(f.grid, target),
-      destination: { preposition: 'after', term: count('move', next.inMoves) },
-    }) }));
+    const placed=f.after[next.index]!,current=f.before[next.index]!;
+    const atContact=placed.x===target.x&&placed.y===target.y&&matchingEdgeSide(placed,f.grid)===next.side;
+    if(atContact&&!f.attached){
+      lead.push(action('predict',{subject:noun('model'),content:action('touch',{subject:piece(f.grid,placed),object:edge(f.grid,next.side)})}),
+        action('require',{subject:noun('plan'),object:noun('attachment'),
+          purpose:action('preserve',{object:noun('contact',{modifier:'matching'})})}));
+    } else if (!(f.kind === 'attach' && current.x === target.x && current.y === target.y)) {
+      lead.push(f.attached ? action('project', { subject: noun('plan'), content: action('touch', {
+        subject: piece(f.grid, current), object: edge(f.grid, next.side), location: at(f.grid, target),
+        destination: { preposition: 'after', term: count('move', next.inMoves) },
+      }) }) : action('project', { subject: noun('plan'),
+        object: noun('contact', { modifier: 'held', of: piece(f.grid, current), with: edge(f.grid, next.side), location: at(f.grid, target) }),
+        destination: { preposition: 'after', term: count('move', next.inMoves) },
+      }));
+    }
   }
   expectations.push(check(action('touch', { subject: count('piece', f.afterContacts, f.total),
     object: noun('edge', { modifier: 'matching', plural: true }) })));
@@ -52,7 +112,10 @@ export function matchingEdgesChoiceRationale(f: MatchingEdgesChoiceFacts, eviden
   if (f.kind !== 'slide') expectations.push(check(action(f.attached ? 'enable' : 'release', {
     subject: noun('control', { of: noun('attachment') }), object: noun('attachment'),
   })));
-  return choiceRationale(base.criterion, sentences(...lead, base.clause), { ...f }, evidence,
+  else if(!f.attached)expectations.push(check(action('be',{subject:noun('attachment'),state:'active',negative:true})));
+  return choiceRationale(base.criterion, sentences(...lead, base.clause), { ...f,
+    clarityFocus:focus?{index:focus.index,from:focus.from,to:focus.to}:null,
+    ...(clearance?{clearedRoute:{vacated:clearance.moved.from,recipient:clearance.recipient,target:f.nextContact!.point}}:{}) }, evidence,
     { expected: sentences(...expectations) });
 }
 
@@ -89,7 +152,7 @@ export function matchingEdgesReturnFacts(choice: MatchingEdgesChoiceFacts, befor
 export function composeMatchingEdgesReturn(r: MatchingEdgesReturnFacts): Clause {
   const f = r.choice, clauses: Clause[] = [];
   if (r.observed === 'matched_positions') {
-    for (const m of motions(f).slice(0, 2)) {
+    for (const m of matchingEdgesObservedMotions(f)) {
       clauses.push(action('move', { subject: piece(f.grid, m.from), tense: 'past',
         destination: { preposition: 'to', term: at(f.grid, m.to) },
         ...(r.frameIndex === null ? {} : { location: reference('frame', r.frameIndex + 1) }) }));
@@ -99,6 +162,15 @@ export function composeMatchingEdgesReturn(r: MatchingEdgesReturnFacts): Clause 
     clauses.push(action('touch', { subject: count('piece', r.contacts!, f.total), object: noun('edge', { modifier: 'matching', plural: true }) }));
     if (r.preservedContacts) clauses.push(action('stay', { subject: count('contact', r.preservedContacts, undefined, 'earlier'), manner: 'in place', tense: 'past' }));
     if (f.kind !== 'slide') clauses.push(action(r.attachmentEnabled ? 'enable' : 'release', { subject: noun('control'), object: noun('attachment'), tense: 'past' }));
+    else if(!r.attachmentEnabled)clauses.push(action('be',{subject:noun('attachment'),state:'active',negative:true,tense:'past'}));
+    const clearance = clearedNextSlide(f);
+    if (clearance) clauses.push(action('clear', { subject: noun('movement', { of: piece(f.grid, clearance.moved.from) }),
+      object: noun('route', { of: piece(f.grid, clearance.recipient) }), tense: 'past' }));
+    const next = f.nextContact;
+    if (!r.attachmentEnabled && next && f.after[next.index]!.x === next.point[0] && f.after[next.index]!.y === next.point[1]) {
+      clauses.push(action(f.conditionalSwitch ? 'test' : 'enable', { subject: such('SIC'), object: noun('attachment'), tense: 'can',
+        purpose: action('preserve', { object: noun('contact', { modifier: 'matching' }) }) }));
+    }
     if (r.completedLevel === null && f.remaining > 1) clauses.push(action('allow', { subject: noun('position', { modifier: 'confirmed', plural: true }),
       object: noun('step', { modifier: 'next', of: noun('route', { modifier: 'planned' }) }) }));
   } else if (r.observed === 'unverified_completion') {
@@ -129,6 +201,13 @@ export function readMatchingEdgesReturn(value: unknown, beforeRef: string, after
     || !['matched_positions', 'contradicted', 'unverified_completion'].includes(String(r.observed))
     || !(r.frameIndex === null || integer(r.frameIndex)) || !(r.completedLevel === null || integer(r.completedLevel))) return;
   const candidate = value as MatchingEdgesReturnFacts;
+  if (f.nextContact !== undefined) {
+    const next = record(f.nextContact);
+    if (!next || !integer(next.index) || next.index >= f.before.length || !integer(next.side) || next.side > 3
+      || !integer(next.inMoves) || next.inMoves < 1 || next.ink !== f.before[next.index]!.ink
+      || !Array.isArray(next.point) || next.point.length !== 2 || !next.point.every(integer)
+      || next.point[0] >= Number(g.cols) || next.point[1] >= Number(g.rows)) return;
+  }
   if (r.observed === 'matched_positions') {
     if (!Array.isArray(r.positions) || !r.positions.every(isPiece) || signature(r.positions) !== signature(candidate.choice.after)
       || typeof r.attachmentEnabled !== 'boolean' || r.attachmentEnabled !== f.attached
