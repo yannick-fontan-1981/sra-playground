@@ -9,7 +9,13 @@ export interface ActorChoiceSelection {
   selectedRank: number; alternatives: readonly ActorOfferSummary[]; excluded: readonly { offer: ActorOfferSummary; reason: string }[];
   cause?: readonly string[];
 }
+type RelayMotion = { ink: number; from: ActorCell; to: ActorCell };
 export interface ActorChoiceFacts {
+  relayStep?: {
+    pieces: readonly RelayMotion[];
+    transfer?: { command: string; pieces: readonly RelayMotion[] };
+    turnLength?: number;
+  };
   kind: string; command: string; actor: number; index: number; planned: number; from: ActorCell; to?: ActorCell;
   select?: number; target?: ActorCell; goals: readonly ActorCell[]; unoccupied: readonly ActorCell[];
   actors: readonly { ink: number; cell: ActorCell }[]; directions: readonly { action: string; axis: readonly number[]; evidence: string }[];
@@ -52,7 +58,7 @@ export interface ActorChoiceFacts {
     alternatives:readonly {kind:string;score:number;control:ActorCell;routeCost:number}[];evidence:readonly string[] };
 }
 const at = (cell: ActorCell) => site(cell[0] + 1, cell[1] + 1);
-const piece = (facts: ActorChoiceFacts) => noun('piece', { ink: facts.select ?? facts.actor, modifier: 'selected' });
+const piece = (facts: ActorChoiceFacts) => noun('piece', { ink: facts.select ?? facts.actor, ...(facts.select === undefined ? { modifier: 'selected' as const } : {}) });
 const control = (cell: ActorCell) => noun('control', { modifier: 'marked', location: at(cell) });
 const destination = (cell?: ActorCell) => noun('destination', { modifier: 'marked', ...(cell ? { location: at(cell) } : {}) });
 const command = (ref: string) => input(Number(ref.replace('ACTION', '')));
@@ -93,9 +99,91 @@ function goalReason(facts: ActorChoiceFacts): Clause[] {
   return clauses;
 }
 
+const sameCell = (a: ActorCell, b: ActorCell) => a[0] === b[0] && a[1] === b[1];
+
+// A relay click reserves control. Only the next proposal can spend it.
+// For a retained prefix, use the origin of this step, not the initial roster.
+function relayReason(f: ActorChoiceFacts, evidence: readonly string[]) {
+  const step = f.relayStep;
+  if (!step || !f.relay || f.battery || f.experiment || f.revision || f.unsupported) return;
+  const held = f.relay.held;
+  const active = noun('piece', { ink: f.actor });
+  if (f.select !== undefined) {
+    const next = f.next, selected = f.select;
+    const requested = step.pieces.find(p => p.ink === selected);
+    if (f.kind !== 'select_actor_for_relay_plan' || f.command !== 'ACTION6' || selected === f.actor
+      || !next || next.actor !== selected || !requested || !sameCell(next.from, requested.from)
+      || !f.actors.some(p => p.ink === selected && sameCell(p.cell, requested.from))
+      || !f.actors.some(p => p.ink === f.actor && sameCell(p.cell, f.from))) return;
+    const target = noun('piece', { ink: selected, location: at(requested.from) });
+    const mark = noun('mark', { modifier: 'selection' });
+    const why: Clause[] = [
+      relate('but', action('be', { subject: mark, destination: { preposition: 'on', term: active } }),
+        action('need', { subject: noun('plan'), object: noun('control', { of: target }) }), 'comma'),
+      action('select', { object: noun('piece', { ink: selected }), destination: { preposition: 'before', term: command(next.command) } }),
+    ];
+    if (held?.before && !held.after && sameCell(held.control, requested.from))
+      why.push(action('release', { subject: noun('move', { modifier: 'next' }), object: control(held.control), tense: 'would' }));
+    else if (step.turnLength) why.push(action('require', { subject: noun('plan'),
+      object: count('command', step.turnLength), destination: { preposition: 'before', term: noun('switch', { modifier: 'next' }) } }));
+    const expected = check(relate('while',
+      action('move', { subject: mark, origin: active, destination: { preposition: 'to', term: target } }),
+      action('stay', { subject: count('piece', f.actors.length, f.actors.length), manner: 'in place' })));
+    return choiceRationale('actors.relay_selection', sentences(...why), { ...f }, evidence, { expected });
+  }
+  const current = step.pieces.find(p => p.ink === f.actor);
+  if (!current || !sameCell(current.from, f.from) || !f.to || !sameCell(current.to, f.to)) return;
+  const move = (p: RelayMotion) => action('move', { subject: chosen, object: noun('piece', { ink: p.ink }),
+    origin: at(p.from), destination: { preposition: 'to', term: at(p.to) }, tense: 'should' });
+  const chosen = command(f.command);
+  const future = step.transfer;
+  if (future?.pieces.length === 1) {
+    const arrival = future.pieces[0]!;
+    const imminent = f.relay.future?.remaining === 0 && future.command === f.command;
+    if (imminent && f.reflection?.landings.some(p => sameCell(p, arrival.to))) {
+      const reason: Clause[] = [];
+      if (f.reflection.visible && f.index === 0) reason.push(action('match', {
+        subject: noun('outline', { modifier: 'visible', location: at(arrival.to) }),
+        object: noun('landing', { modifier: 'projected' }) }));
+      if (f.reflection.knownCommand === f.command && f.reflection.evidence && evidence.includes(f.reflection.evidence))
+        reason.push(action('produce', { subject: chosen, object: noun('transfer', { article: 'a' }), tense: 'past',
+          destination: { preposition: 'in', term: noun('test', { article: 'a', modifier: 'earlier' }) } }));
+      reason.push(sameCell(current.from, current.to) ? relate('while', move(arrival),
+        action('stay', { subject: active, location: at(current.from) })) : move(arrival));
+      return choiceRationale('actors.relay_transfer', sentences(...reason), { ...f }, evidence);
+    }
+    if (arrival.ink === f.actor && sameCell(current.to, arrival.from) && !sameCell(current.from, current.to)) {
+      return choiceRationale('actors.relay_alignment', sentences(
+        action('require', { subject: noun('transfer', { modifier: 'planned', of: noun('piece', { ink: arrival.ink }) }),
+          object: noun('alignment', { location: at(arrival.from) }) }), move(current),
+        action('project', { subject: command(future.command), object: noun('piece', { ink: arrival.ink }),
+          destination: { preposition: 'to', term: at(arrival.to) }, tense: 'may' })), { ...f }, evidence);
+    }
+  }
+  if (sameCell(current.from, current.to)) return;
+  const goals = f.relay.goals.length ? f.relay.goals : f.goals;
+  if (goals.some(p => sameCell(p, current.to)) && goals.every(goal => step.pieces.some(p => sameCell(p.to, goal)))) {
+    return choiceRationale('actors.relay_destination', sentences(
+      action('reach', { subject: active, object: destination(current.to), origin: at(current.from), instrument: chosen, tense: 'can' }),
+      ...(goals.length > 1 ? [action('occupy', { subject: noun('piece', { plural: true }),
+        object: count('destination', goals.length, goals.length), state: 'together', tense: 'should' })] : [])), { ...f }, evidence);
+  }
+  if (held?.before && !held.after && sameCell(held.control, current.from)) {
+    const why: Clause[] = [action('leave', { subject: active, object: control(held.control),
+      destination: { preposition: 'for', term: at(current.to) }, tense: 'would' })];
+    const target = f.relay.future?.objectFrom;
+    if (target?.length === 1) why.push(action('prepare', { subject: noun('move', { article: 'this' }),
+      object: noun('contact', { with: noun('object', { location: at(target[0]!) }) }), tense: 'can' }));
+    why.push(check(action('stay', { subject: noun('support', { plural: true, modifier: 'loaded' }), state: 'active' })));
+    return choiceRationale('actors.relay_release', sentences(...why), { ...f }, evidence);
+  }
+}
+
 /** Only structured decision premises enter these clauses. An unknown mechanism
  * deliberately leaves a gap; legacy purpose/why strings are never read. */
 export function actorChoiceRationale(facts: ActorChoiceFacts, evidence: readonly string[]) {
+  const relay = relayReason(facts, evidence);
+  if (relay) return relay;
   const clauses: Clause[] = [], actor = piece(facts), chosen = command(facts.command);
   let criterion: string | undefined;
   const battery = facts.battery;

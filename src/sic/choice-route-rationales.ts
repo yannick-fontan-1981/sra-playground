@@ -145,6 +145,25 @@ export function reflectionChoiceRationale(facts: ReflectionChoiceFacts, evidence
   return choiceRationale(criterion, clause, { ...facts }, evidence);
 }
 
+// These are the measured boxes before a probe. Their upper-left pixels
+// locate the comparison without asserting which object is controlled.
+function probeExpectation(inputRef: string, boxes: unknown, coupled: boolean): Clause | undefined {
+  if (!Array.isArray(boxes) || boxes.length !== 2
+    || !boxes.every(b => Array.isArray(b) && b.length === 4 && b.every(Number.isSafeInteger)
+      && b[0] >= 0 && b[1] >= 0 && b[2] >= b[0] && b[3] >= b[1])
+    || boxes[0][0] === boxes[1][0] && boxes[0][1] === boxes[1][1]) return;
+  const at = (box: readonly number[]) => noun(coupled ? 'piece' : 'shape', { location: pixel(box) });
+  const sites = pair(at(boxes[0]), at(boxes[1]));
+  const compare = action('compare', { object: noun('position', { plural: true, of: sites }),
+    destination: { preposition: 'after', term: command(inputRef) } });
+  const moved = check(action('move', { subject: noun(coupled ? 'piece' : 'shape', { article: 'each' }) }));
+  const measure = action('compare', { object: pair(noun('direction'), noun('distance')),
+    destination: { preposition: 'for', term: noun('piece', { modifier: 'both' }) } });
+  return coupled ? sentences(compare, moved, relate('if', measure,
+    action('move', { subject: noun('piece', { modifier: 'both' }) })))
+    : sentences(compare, moved, action('measure', { object: noun('distance', { of: noun('movement', { article: 'each' }) }) }));
+}
+
 export interface CoupledChoiceFacts {
   kind: 'probe' | 'pair' | 'auxiliary' | 'pressure'; input: string; untested?: readonly string[];
   samples?: unknown; previous: unknown; projected?: unknown; route: unknown; remaining: number; retained?: boolean;
@@ -217,7 +236,8 @@ export function coupledChoiceRationale(facts: CoupledChoiceFacts, evidence: read
   }
   if (facts.kind !== 'probe') clause = relate('and', clause, action('project', { subject: noun('route', { modifier: facts.retained ? 'retained' : 'selected' }),
     object: noun('meeting'), extent: count('command', facts.remaining, undefined, 'remaining') }));
-  return choiceRationale(criterion, clause, { ...facts }, evidence);
+  const expected = facts.kind === 'probe' ? probeExpectation(facts.input, facts.previous, true) : undefined;
+  return choiceRationale(criterion, clause, { ...facts }, evidence, { expected });
 }
 
 export interface GaugeChoiceFacts {
@@ -616,7 +636,9 @@ export function framedChoiceRationale(facts: FramedChoiceFacts, evidence: readon
       : relate('so', compareTerms(count('move', needed, undefined, 'required'), 'exceeds', count('move', available, undefined, 'available')),
         action('require', { subject: noun('route', { modifier: 'complete' }), object: noun('refill') })));
   }
-  return choiceRationale(criterion, clause, { ...facts }, evidence);
+  const expected = facts.kind === 'initial' && purpose === 'control'
+    ? probeExpectation(facts.input, (facts.model as { pair?: { sites?: unknown } } | null)?.pair?.sites, false) : undefined;
+  return choiceRationale(criterion, clause, { ...facts }, evidence, { expected });
 }
 
 export { replayChoiceRationale, type ReplayChoiceFacts } from './choice-replay-rationale.ts';

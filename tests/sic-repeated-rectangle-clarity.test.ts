@@ -57,3 +57,15 @@ test('a complete local replacement, unchanged peers and remote patches need sepa
   second[3][6] = 0;
   assert.equal(observe(second),undefined,'a changed peer rules out an unchanged group');
 });
+
+test('a later arrival, not the older stationary key, restored the layout',()=>{
+  const returned = {...group,arrival:{...edge('ACTION5',7),from:'different'},inks:[1,2,1]};
+  const full = choose(returned,0,1,[1,2,3,4,5,7,8]);
+  assert.match(renderSentence(full.clause),/Space restored the earlier layout.*Space left this layout unchanged on an earlier visit/);
+  assert.match(renderSentence(full.expected!),/3 same-sized shapes/);
+  for(const candidate of [choose(returned), choose(returned,0,1,[2,3,4,5,7,8]),
+    choose({...returned,arrival:{...returned.arrival,from:source}},0,1,[1,2,3,4,5,7,8]),
+    choose({...returned,arrival:{...returned.arrival,evidence:ref(0)}},0,1,[0,1,2,3,4,5,8])])
+    assert.doesNotMatch(renderSentence(candidate.clause),/restored/);
+  assert.equal(measureInputReturn(full,before,after,command,first,first,[first]),undefined);
+});

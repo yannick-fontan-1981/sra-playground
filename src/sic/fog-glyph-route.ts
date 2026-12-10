@@ -161,6 +161,28 @@ function locateActor(rows: NativeRows, { actor, pitch }: GlyphRouteMemory): Nati
   return matches.length === 1 ? matches[0]! : null;
 }
 
+/** Read the three measurements on a single public frame. A partial gauge,
+ * ambiguous actor or truncated display cannot attest to an arrival. */
+export function measuredFogDisplay(rows: NativeRows, carry: FogGlyphCarry, hiddenInk: number) {
+  const { memory, display, oriented } = carry;
+  const { actor, pitch, reserve } = memory;
+  const [l, t, r, b] = display.box;
+  const width = rows[0]?.length;
+  if (!width || !Number.isInteger(pitch) || pitch < 1 || pitch > width || pitch > rows.length
+    || !rows.every(row => row.length === width) || actor.length !== pitch ** 2
+    || l < 0 || t < 0 || r >= width || b >= rows.length || r < l || b < t
+    || reserve.left < 0 || reserve.right > width || reserve.active === reserve.depleted
+    || !Number.isInteger(reserve.cost) || reserve.cost <= 0) return;
+  const cells = reserveCells(rows, carry);
+  if (!cells.length || cells.length !== (oriented?.dots.length ?? reserve.right - reserve.left)
+    || cells.some(ink => ink !== reserve.active && ink !== reserve.depleted)) return;
+  const pixels = cells.filter(ink => ink === reserve.active).length;
+  if (pixels % reserve.cost) return;
+  const at = locateActor(rows, memory);
+  const glyph = at && readFogDisplay(rows, carry, hiddenInk);
+  if (at && glyph) return { at, glyph, units: pixels / reserve.cost };
+}
+
 function visibleTarget(rows: NativeRows, local: FogGlyphRoute): Target | null {
   const { carry: { display, memory: { peerScale, pitch }, oriented }, at } = local;
   if (oriented) {

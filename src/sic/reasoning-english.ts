@@ -2,6 +2,8 @@ import { colorName } from './contact-discoveries.ts';
 import { publicActionLabels } from './public-command-label.ts';
 
 const nouns = {
+  corner: 'corner', levelCounter: 'level counter', estimatedDuration: 'estimated number of turns',
+  winningCondition: 'winning condition',
   coordinate: 'coordinate', marker: 'marker', midpoint: 'midpoint', averagePosition: 'average position', quarter: 'quarter',
   cursor: 'cursor', hold: 'hold', threat: 'threat', revision: 'revision', check: 'check',
   relationship: 'relationship', colorReference: 'color reference', rest: 'rest', type: 'type', reuse: 'reuse', batch: 'batch',
@@ -79,6 +81,8 @@ const nouns = {
 } as const;
 
 const verbs = {
+  flash: ['flash', 'flashes', 'flashed'], consume: ['consume','consumes','consumed'],
+  convert: ['convert','converts','converted'], favor: ['favor', 'favors', 'favored'],
   roundDown: ['round down', 'rounds down', 'rounded down'],
   be: ['be', 'is', 'was'],
   belong: ['belong to', 'belongs to', 'belonged to'],
@@ -170,7 +174,7 @@ const nounPlurals: Partial<Record<keyof typeof nouns, string>> = {
 const pluralNoun = (head: keyof typeof nouns) => nounPlurals[head] ?? nouns[head] + 's';
 
 type Noun = keyof typeof nouns;
-type Modifier = 'linked' | 'upper left' | 'upper right' | 'lower left' | 'lower right' | 'active' | 'adjacent' | 'brightest' | 'closed' | 'expected' | 'marked' | 'matching' | 'movable'
+type Modifier = 'post-click' | 'same-sized' | 'ready' | 'cooling' | 'linked' | 'upper left' | 'upper right' | 'lower left' | 'lower right' | 'active' | 'adjacent' | 'brightest' | 'closed' | 'expected' | 'marked' | 'matching' | 'movable'
   | 'nearby' | 'open' | 'paired' | 'planned' | 'repeated' | 'reserved' | 'selected' | 'visible' | 'highlighted'
   | 'both' | 'all' | 'upper-right' | 'verified' | 'earlier' | 'lost' | 'preparatory' | 'new' | 'unmeasured' | 'first' | 'projected'
   | 'available' | 'compatible' | 'connected' | 'distinctive' | 'empty' | 'filled' | 'fitted' | 'intermediate'
@@ -202,7 +206,7 @@ export type Term = { kind: 'noun'; head: Noun; article?: 'the' | 'a' | 'this' | 
     relativeTo?: { anchor: Term; dx: number; dy: number; unit: 'cell' | 'square' }; evidenceActionRef?: string }
   | { kind: 'color'; ink: number }
   | { kind: 'input'; command: number; point?: readonly [number, number] }
-  | { kind: 'reference'; unit: 'level' | 'frame' | 'action' | 'step'; index: number }
+  | { kind: 'reference'; unit: 'level' | 'frame' | 'action' | 'step' | 'panel'; index: number }
   | { kind: 'site'; column: number; row: number; unit: 'cell' | 'pixel' }
   | { kind: 'count'; count: number; total?: number; head: Noun; modifier?: Modifier; ink?: number; state?: 'active'; literal?: true; quantity?: 'no' | 'at most' }
   | { kind: 'such'; value: 'SIC' | 'it' | 'them' | 'its place' | 'the same color' | 'level completion' }
@@ -212,7 +216,7 @@ export type Term = { kind: 'noun'; head: Noun; article?: 'the' | 'a' | 'this' | 
 type Action = {
   kind: 'action'; subject?: Term; verb: keyof typeof verbs; object?: Term;
   manner?: 'in place' | 'one cell' | 'elsewhere' | 'away' | 'temporarily';
-  state?: 'held' | 'together' | 'open' | 'closed' | 'unclear' | 'active' | 'complete' | 'visible' | 'first' | 'empty' | 'filled' | 'unchanged' | 'occupied' | 'unknown' | 'known' | 'unmatched' | 'farther' | 'unconfirmed';
+  state?: 'ready' | 'cooling' | 'dark' | 'held' | 'together' | 'open' | 'closed' | 'unclear' | 'active' | 'complete' | 'visible' | 'first' | 'empty' | 'filled' | 'unchanged' | 'occupied' | 'unknown' | 'known' | 'unmatched' | 'farther' | 'unconfirmed';
   origin?: Term;
   instrument?: Term;
   location?: Term;
@@ -235,7 +239,7 @@ export const noun = (head: Noun, fields: Omit<Extract<Term, { kind: 'noun' }>, '
   ({ kind: 'noun', head, article: 'the', ...fields });
 export const input = (command: number, point?: readonly [number, number]): Term => ({ kind: 'input', command, point });
 export const color = (ink: number): Term => ({ kind: 'color', ink });
-export const reference = (unit: 'level' | 'frame' | 'action' | 'step', index: number): Term => ({ kind: 'reference', unit, index });
+export const reference = (unit: 'level' | 'frame' | 'action' | 'step' | 'panel', index: number): Term => ({ kind: 'reference', unit, index });
 export const site = (column: number, row: number, unit: 'cell' | 'pixel' = 'cell'): Term => ({ kind: 'site', column, row, unit });
 export const count = (head: Noun, count: number, total?: number, modifier?: Modifier, state?: 'active'): Extract<Term, { kind: 'count' }> =>
   ({ kind: 'count', head, count, total, modifier, state });
@@ -386,7 +390,7 @@ export function isReasoningClause(value: unknown, depth = 0, validActionEvidence
             && ['cell', 'square'].includes(String(r.unit));
         })());
       case 'input': return finite(t.command) && (t.point === undefined || Array.isArray(t.point) && t.point.length === 2 && t.point.every(finite));
-      case 'reference': return ['level', 'frame', 'action', 'step'].includes(String(t.unit)) && finite(t.index);
+      case 'reference': return ['level', 'frame', 'action', 'step', 'panel'].includes(String(t.unit)) && finite(t.index);
       case 'site': return ['cell', 'pixel'].includes(String(t.unit)) && finite(t.column) && finite(t.row);
       case 'count': return typeof t.head === 'string' && Object.hasOwn(nouns, t.head) && finite(t.count)
         && (t.ink === undefined || finite(t.ink))

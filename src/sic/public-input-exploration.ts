@@ -656,6 +656,12 @@ function repeatedInteriorMarkers(parts: ReturnType<typeof geometricComponents>, 
   return markers;
 }
 
+function consecutiveReceipts(first: string, next: string) {
+  const parse = (s: string) => /^(.*:epoch:\d+):revision:(\d+):frame:/.exec(s);
+  const a = parse(first), b = parse(next);
+  return !!a && !!b && a[1] === b[1] && Number(a[2]) + 1 === Number(b[2]);
+}
+
 function repeatedClickSites(probe: NonNullable<Proposal['repeatedProbe']>, before: NativeRows): NativeBox[] {
   const parts = geometricComponents(before);
   const selected = parts.find(part => sameBox(part.bbox, probe.target));
@@ -1617,8 +1623,17 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
       const matchingClickSites = repeatedProbe ? repeatedClickSites(repeatedProbe, rows) : [];
       // These are the receipts that opened this group in this state. They
       // need not be the four commands immediately preceding the click.
+      // Only a witnessed arrival from another board establishes a revisit.
+      // A stationary click may have intervened since then. The command graph
+      // retains the first receipt of each edge, never a synthetic action ID.
       const rectangle = repeatedProbe?.kind === 'rectangle' && !panel && stationaryCommand && matchingClickSites.length
-        ? { source, key: stationaryCommand, clicks: stationaryClicks.slice(-4), peers: matchingClickSites } : undefined;
+        ? { source, key: stationaryCommand, clicks: stationaryClicks.slice(-4), peers: matchingClickSites,
+          inks: matchingClickSites.map(([x,y]) => rows[y]![x]!),
+          arrival: Object.entries(local.transitions).flatMap(([from, edges]) => from === source ? []
+            : edges.filter(e => e.destination === source).map(e => ({ ...e, from })))
+            .find(edge => edge.evidence === ref || stationaryClicks.some(c => c.evidence === ref)
+              && consecutiveReceipts(edge.evidence, ref)) } : undefined;
+      if (rectangle?.arrival && !proof.includes(rectangle.arrival.evidence)) proof.push(rectangle.arrival.evidence);
       const comparisonChoice = inputChoice && (selected.id === 'compare_public_input' || selected.id === 'revisit_input_frontier' || selected.id === 'test_repeated_marker' || selected.id === 'test_repeated_target')
         ? inputChoiceRationale(inputChoice, frontier.depth, lastChange, candidates, proof, rectangle) : undefined;
       const repeatedTest = repeatedProbe && (repeatedProbe.kind === 'marker' ? {
@@ -2820,6 +2835,9 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
         ...(inputObservation.target ? [{ label: 'Clicked shape', box: inputObservation.target.box }] : []),
         ...(inputObservation.rectangle ? [{ label: 'Rectangle whose width changed', box: inputObservation.rectangle.before }] : []),
       ]) : undefined;
+      if (inputImage && inputObservation?.changedPixels === 0 && inputObservation.sameCommands
+        && !inputObservation.changedFrames && inputObservation.frames && !reviewEvidence)
+        reviewEvidence = 'The board and the available commands stayed the same. No change was visible in the returned frames.';
       return completion ? { ...completion, events } : { events, ...(reviewEvidence ? { reviewEvidence } : {}),
         ...(groupObservation ? { resolutionObservation: groupObservation } : {}),
         ...(inputObservation ? { resolutionObservation: inputObservation } : {}),

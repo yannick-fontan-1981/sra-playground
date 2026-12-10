@@ -1,3 +1,4 @@
+import { fogGlyphChoice } from './fog-glyph-explanation.ts';
 import { framedChoiceRationale } from './choice-route-rationales.ts';
 import { morphologyPairs, type MorphologyPair } from '../logos-engine/v6-morphology-measurements.ts';
 import { ObservedMeter } from '../logos-engine/v6-inventory-caller-context.ts';
@@ -724,11 +725,7 @@ export function createSicFramedContact(family = framedContactId): NativeFamily<P
       fogGlyph: { local, step }, needId: need.id, binding: { observation_ref: ref, level_epoch: local.epoch }, actions: [action],
       steps: [{ action, expected_after: { landing: step.band ? null : step.to, glyph: effectKnown ? projection.glyph : null },
         resolutionExplanation: { ...explainFogStep(local, step, observation.palette ?? [], !!effectKnown, projection?.refs[0]),
-          choice: framedChoiceRationale({ kind: 'fog', purpose: step.need, input: step.action, contact: !!step.effect,
-            known: { shape: !!effectKnown && step.effect === 'shape', color: !!effectKnown && step.effect === 'color', rotation: !!effectKnown && step.effect === 'rotation' },
-            current: local.glyph, target: local.target, step, model: local, reserve: local.units, distance: step.distance, index: 0,
-            revealEstimate: step.revealEstimate, band: !!step.band, rotationContacts: step.need === 'rotation' ? fogGlyphAlignmentContacts(local) ?? undefined : undefined,
-            color: local.glyph.ink, targetColor: local.target?.glyph.ink }, evidence) } }],
+          choice: fogGlyphChoice(local, step, evidence, !!effectKnown) } }],
       sicSituationCard: { strategy: selected.id, need: needs[step.need], situation: reason, mode, evidence, agenda: entries,
         triggerCard: card, focus: footprint(local.at, pitch), landing: footprint(step.to, pitch), target,
         addressedRegion: footprint(step.target, pitch), reserve: local.units, steps: step.distance,

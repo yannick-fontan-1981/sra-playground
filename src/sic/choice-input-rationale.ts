@@ -3,7 +3,7 @@ import { action, check, compareTerms, count, input, noun, pair, relate, sentence
 import type { ObservedCommandChoice } from './observed-command-frontier.ts';
 
 type Edge = { action: string; destination: string | null; evidence: string };
-export type RectangleTest = { source: string; key: Edge; clicks: Edge[]; peers: readonly (readonly [number,number,number,number])[] };
+export type RectangleTest = { source: string; arrival?: Edge & { from: string }; inks?: number[]; key: Edge; clicks: Edge[]; peers: readonly (readonly [number,number,number,number])[] };
 type Target = { marker: boolean; repeated: boolean; markerDistanceToCenter?: number; shape?: { color: number; area: number }; box?: readonly [number, number, number, number] | null };
 export function commandTerm(key: string): Term | undefined {
   const found = /^ACTION(\d+)(?::(\d+),(\d+))?$/.exec(key);
@@ -26,6 +26,15 @@ export function inputChoiceRationale(choice: ObservedCommandChoice, depth: numbe
     && group.clicks.every(edge => edge.action.startsWith('ACTION6:')) && /^ACTION[1-5]$/.test(group.key.action)
     && [group.key, ...group.clicks].every(edge => edge.destination === group.source && evidence.includes(edge.evidence))
     ? group : undefined;
+  const arrival = rectangle?.arrival;
+  const order = (s: string) => /^(.*:epoch:\d+):revision:(\d+):frame:/.exec(s);
+  const original = rectangle && order(rectangle.key.evidence);
+  const back = arrival && order(arrival.evidence);
+  const returnedBy = arrival && original && back && original[1] === back[1] && Number(original[2]) < Number(back[2])
+    && evidence.includes(arrival.evidence) && rectangle && arrival.destination === rectangle.source && arrival.from !== rectangle.source
+    ? commandTerm(arrival.action) : undefined;
+  const mixed = rectangle?.inks && rectangle.inks.length === rectangle.peers.length && target?.shape
+    && rectangle.inks.some(ink => ink !== target.shape!.color);
   const address = (term: Term) => term.kind === 'input' && term.point
     ? noun('click', { article: 'a', location: site(term.point[0]+1, term.point[1]+1, 'pixel') }) : term;
   const goal = action(depth ? 'prepare' : 'test', { object: noun('effect', { of: probe }) });
@@ -40,7 +49,13 @@ export function inputChoiceRationale(choice: ObservedCommandChoice, depth: numbe
   const location = depth ? relate('so', action('have', { subject: noun('arrangement', { modifier: 'nearest' }),
     object: noun('inputValue', { modifier: 'untested', of: probe }) }),
     action('require', { subject: noun('test', { of: probe }), object: count('step', depth, undefined, 'observed') })) : unknown;
-  const reason = rectangle && key ? relate('so', action('leave', { subject: pair(key, count('click', rectangle.clicks.length, undefined, 'earlier')),
+  const reason = rectangle && key ? relate('so', returnedBy ? sentences(
+    action('restore', { subject: returnedBy, object: noun('layout', { modifier: 'earlier' }), tense: 'past' }),
+    action('leave', { subject: key, object: noun('layout', { article: 'this' }), state: 'unchanged', tense: 'past',
+      destination: { preposition: 'on', term: noun('visit', { article: 'a', modifier: 'earlier' }) } }),
+    action('leave', { subject: count('click', rectangle.clicks.length), object: noun('layout', { article: 'this' }),
+      state: 'unchanged', tense: 'past' }))
+    : action('leave', { subject: pair(key, count('click', rectangle.clicks.length, undefined, 'earlier')),
     object: noun('board', { article: 'this', modifier: 'settled' }), state: 'unchanged', tense: 'past' }),
     action('test', { subject: such('SIC'), object: noun('shape', { modifier: 'repeated', article: 'a',
       location: probe.kind === 'input' && probe.point ? site(probe.point[0]+1, probe.point[1]+1, 'pixel') : undefined }) }), 'comma') : location;
@@ -84,11 +99,15 @@ export function inputChoiceRationale(choice: ObservedCommandChoice, depth: numbe
         compareTerms(count('pixel', target.shape!.area), 'exceeds', count('pixel', peer!.shape!.area)))
       : action('rank', { subject: noun('testOrder'), object: rectangle ? address(probe) : probe, state: 'first' });
     criterion += nearer ? '.central_mark' : larger ? '.larger_shape' : '.input_order';
-    rank = sentences(equal, tiebreak);
+    rank = larger && choice.witnessedReturns > 0 && probe.kind === 'input' && probe.point
+      ? sentences(equal, tiebreak, action('use', { subject: such('SIC'), object: noun('click', { article: 'this' }),
+        purpose: check(relate('or', action('change', { subject: shape(target, probe) }),
+          action('change', { subject: noun('region', { article: 'a', modifier: 'remote' }) }))) }))
+      : sentences(equal, tiebreak);
   }
   const expected = depth === 0 ? sentences(
     ...(rectangle && target?.shape ? [action('compare', { object: shape(target, probe),
-      destination: { preposition: 'with', term: count('shape', rectangle.peers.length, undefined, 'matching') } })] : []),
+      destination: { preposition: 'with', term: count('shape', rectangle.peers.length, undefined, mixed ? 'same-sized' : 'matching') } })] : []),
     target?.shape && probe.kind === 'input' && probe.point
       ? check(relate('or', action('change', { subject: shape(target, probe) }),
         action('change', { subject: noun('region', { article: 'a', modifier: 'different' }) })))

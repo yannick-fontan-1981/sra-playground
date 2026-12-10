@@ -59,6 +59,9 @@ export function sequenceCompositionChoice(chosen:Ranked,alternative:Ranked|undef
     ...(previous ? { matchingCommandTypes: previous } : {})},evidence,
     {goal:action('test',{object:noun('continuation',{of:command(chosen.command)})}),
       ...(previous ? { expected: sentences(
+        ...(previous.at(-1) === 'ACTION6' && chosen.command.action_ref !== 'ACTION6'
+          ? [action('compare', { object: noun('board', { modifier:'returned' }),
+            destination: { preposition:'with', term:noun('layout', { modifier:'post-click' }) } })] : []),
         check(relate('or', action('move', { subject: command(chosen.command), object: noun('piece', { article: 'a' }) }),
           action('change', { subject: noun('command', { modifier: 'available', plural: true }) }))),
         action('compare', { object: noun('animation'), destination: { preposition: 'with', term: noun('board', { modifier: 'settled' }) } })) } : {})});

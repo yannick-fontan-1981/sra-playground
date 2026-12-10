@@ -62,7 +62,25 @@ function cursorMarkTest(cursor: NonNullable<Experiment['cursorTrial']>, rows: Na
   const expected = check(action('move', { subject: line
     ? noun('line', { modifier: horizontal ? 'horizontal' : 'vertical', of: { ...count('pixel', ordered.length), ink } })
     : noun('mark', { ink }), origin: start, destination: { preposition: 'to', term: end } }));
-  return { why, expected };
+  return { why, expected, start };
+}
+
+/** A stationary accent refutes the predicted visible displacement only.
+ * It cannot rule out a hidden change of selection. Inspect the entire reply. */
+export function stationaryCursorMark(cursor: NonNullable<Experiment['cursorTrial']>, before: NativeRows,
+  after: NativeRows, frames: readonly NativeRows[]) {
+  if (!cursor?.source?.box || !cursor.target?.box || cursor.stage !== 'select' || !frames.length) return;
+  const mark = cursorMarkTest(cursor, before);
+  if (!mark || !cursor.offsets?.length) return;
+  const { source, target, offsets, ink } = cursor;
+  const matches = (rows: NativeRows) => rows.length === before.length && rows.every((row,i)=>row.length===before[i]?.length)
+    && offsets.every(([dx,dy]) => rows[source.box[1]+dy]?.[source.box[0]+dx] === ink
+      && rows[target.box[1]+dy]?.[target.box[0]+dx] === before[target.box[1]+dy]?.[target.box[0]+dx]);
+  if (!matches(after) || !frames.every(matches)) return;
+  return sentences(action('stay', { subject: noun(offsets.length > 1 ? 'line' : 'mark', { ink }),
+    destination: { preposition: 'at', term: mark.start }, tense: 'past' }),
+    action('confirm', { subject: noun('click', { location: site(cursor.point[0]+1,cursor.point[1]+1,'pixel') }),
+      object: noun('change', { article:'a', of:noun('selection') }), negative:true, tense:'past' }));
 }
 
 /** The experiment is the selected source object, before the command. Each case
@@ -82,6 +100,16 @@ export function preparedChoiceRationale(experiment: Experiment, offset: number, 
     const marker = noun('indicator', { modifier: 'current' });
     const addressed = role === 'subject' ? noun('piece', { location: point(preview.from) }) : marker;
     const witness = preview.witness;
+    const replay = preview.basis === 'observed_in_previous_level' && prior?.kind === 'input' && !prior.point
+      && command.kind === 'input' && !command.point && witness.command === preview.command
+      && witness.before && witness.after && witness.before !== witness.after
+      && witness.arrived.every((v,i)=>v===witness.indicated[i]) && witness.arrived.some((v,i)=>v!==witness.from[i])
+      ? sentences(action('show',{subject:noun('level',{article:'a',modifier:'earlier'}), tense:'past',
+          content:action('move',{subject:prior,object:noun('piece',{article:'a',modifier:'matching'}),
+            origin:point(witness.from),destination:{preposition:'to',term:point(witness.arrived)},tense:'past'})}),
+        action('mark',{subject:marker,object:destination}),
+        action('use',{subject:such('SIC'),object:command,purpose:check(action('reach',{
+          subject:noun('piece',{location:point(preview.from)}),object:destination}))})) : undefined;
     const explained = prior && role && command.kind === 'input' && command.point && prior.kind === 'input' && prior.point
       && preview.basis === 'observed_here' && witness.arrived.every((v,i) => v === witness.indicated[i])
       && (role === 'subject' ? preview.from : preview.indicated).every((v,i) => Math.floor(v/2) === command.point![i])
@@ -93,7 +121,7 @@ export function preparedChoiceRationale(experiment: Experiment, offset: number, 
         action('use', { subject: such('SIC'), object: noun('click', { article: 'a', location: site(command.point[0]+1, command.point[1]+1, 'pixel') }),
           destination: { preposition: 'on', term: addressed }, purpose: action('test', { object: noun('arrival', { modifier: 'predicted' }) }) }))
       : undefined;
-    return emit('recheck_witnessed_preview', explained ?? sentences(
+    return emit('recheck_witnessed_preview', replay ?? explained ?? sentences(
       action('predict', { subject: noun('indicator', { modifier: 'matching' }), object: noun('arrival', { article: 'a' }), tense: 'past',
         ...(preview.basis === 'observed_in_previous_level' ? { destination: { preposition: 'in' as const, term: noun('level', { article: 'a', modifier: 'earlier' }) } } : {}) }),
       action('mark', { subject: noun('indicator', { modifier: 'current' }), object: destination }),

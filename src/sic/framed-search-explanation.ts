@@ -17,26 +17,30 @@ const raster = (rows: unknown): rows is NativeRows => Array.isArray(rows) && row
   && rows.every(row => Array.isArray(row) && row.length === rows[0].length && row.every(integer));
 const contains = (outer: NativeBox, inner: NativeBox) => inner[0] >= outer[0] && inner[1] >= outer[1] && inner[2] <= outer[2] && inner[3] <= outer[3];
 
-export function framedSearchExplanation(facts: StableViewFacts, evidence: readonly string[]) {
+export function framedSearchExplanation(facts: StableViewFacts & { point?: readonly [number, number] }, evidence: readonly string[]) {
   const selected = input(Number(facts.command.slice(6))), clauses: Clause[] = [];
   clauses.push(action('match', { subject: count('window', facts.window ? 1 : 0, facts.examined), object: sample(facts) }));
   if (facts.window) {
-    clauses.push(action('test', { subject: noun('selection', { location: pixel(facts.window) }),
-      object: noun('condition', { of: noun('level') }) }));
+    const p = facts.point;
+    if (p && (facts.command !== 'ACTION6' || !integer(p[0]) || !integer(p[1])
+      || !contains(facts.window, [p[0], p[1], p[0], p[1]]))) return;
+    clauses.push(action('be', { subject: noun('corner', { modifier: 'upper left', of: noun('match') }), location: pixel(facts.window) }));
+    clauses.push(action('test', { subject: p ? noun('click', { location: site(p[0] + 1, p[1] + 1, 'pixel') }) : noun('selection', { of: noun('match') }),
+      object: noun('match', { modifier: 'exact' }), destination: { preposition: 'against', term: noun('condition', { of: noun('level') }) } }));
   } else {
     if (facts.repeat) clauses.push(relate('while', action('change', { subject: selected, object: noun('view', { modifier: 'larger' }), tense: 'past' }),
       action('remain', { subject: sample(), state: 'unchanged', tense: 'past' })));
-    else clauses.push(action('rank', { subject: selected, state: 'first', instrument: noun('order', { of: noun('test') }),
+    else clauses.push(action('rank', { subject: selected, state: 'first',
       destination: { preposition: 'among', term: count('direction', facts.options.length, undefined, 'untried') } }));
-    clauses.push(action('reveal', { subject: selected, object: noun('view', { modifier: 'new' }), tense: 'may',
-      purpose: action('find', { object: noun('match', { modifier: 'exact', of: sample() }) }) }));
+    clauses.push(action('reveal', { subject: selected, object: noun('view', { modifier: 'new', article: 'a' }), tense: 'may',
+      purpose: action('find', { object: noun('match', { modifier: 'exact', article: 'a', of: sample() }) }) }));
   }
   const misses = facts.checked.filter(view => view.matches === 0).length;
-  if (misses > 1) clauses.push(action('contain', { subject: count('view', misses, undefined, 'searched'),
-    object: noun('match', { modifier: 'exact' }), negative: true }));
+  if (misses > 1 && facts.checked.every(view => evidence.includes(view.ref)) && new Set(facts.checked.map(view => view.key)).size === facts.checked.length) clauses.push(action('contain', { subject: count('view', misses, undefined, 'searched'),
+    object: noun('match', { modifier: 'exact', article: 'a' }), tense: 'past', negative: true }));
   const expected = facts.window
-    ? check(action('record', { subject: noun('game'), object: such('level completion'),
-      destination: { preposition: 'after', term: noun('selection', { location: pixel(facts.window) }) } }))
+    ? check(action('advance', { subject: noun('levelCounter'),
+      destination: { preposition: 'after', term: noun('click', facts.point ? { location: site(facts.point[0] + 1, facts.point[1] + 1, 'pixel') } : {}) } }))
     : sentences(check(relate('while', action('change', { subject: noun('view', { modifier: 'larger' }) }),
       action('remain', { subject: sample(), state: 'unchanged' }))),
     action('compare', { object: noun('view', { modifier: 'returned' }), destination: { preposition: 'with', term: sample() },
@@ -51,6 +55,7 @@ export interface FramedSearchReturn {
   readonly kind: 'view' | 'submission'; readonly image: NativeBox; readonly reference: NativeBox;
   readonly sampleRows: NativeRows; readonly preserved: boolean; readonly changed: boolean; readonly revisited: boolean;
   readonly examined: number | null; readonly matches: readonly NativeBox[]; readonly uniqueRows: NativeRows | null;
+  readonly click?: readonly [number, number]; readonly counter?: readonly [number, number];
   readonly selected: NativeBox | null; readonly accepted: boolean; readonly completedLevel: number | null;
 }
 
@@ -71,6 +76,7 @@ export function measureFramedSearchReturn(args: { before: NativeObservation; aft
     if (!scene || !same(scene.image_box, image) || !same(scene.reference_box, framed) || scene.matches.length !== 1
       || !same(crop(first, selected), sampleRows)) return;
     return { ...base, kind: 'submission', preserved: true, changed: false, examined: scene.examined_windows,
+      click: [args.command.data.x, args.command.data.y], counter: [before.levels_completed, after.levels_completed],
       matches: [selected], uniqueRows: crop(first, selected), selected, accepted: won, completedLevel: won ? before.level_epoch : null };
   }
   if (before.level_epoch !== after.level_epoch || before.state !== after.state || before.levels_completed !== after.levels_completed
@@ -103,13 +109,22 @@ export function readFramedSearchReturn(value: unknown, beforeRef: string, afterR
   if (f.kind === 'view') {
     if (f.selected !== null || f.accepted || f.completedLevel !== null || (f.examined !== null && (!f.preserved || !f.changed))) return;
   } else if (f.kind === 'submission') {
-    if (!box(f.selected) || !f.preserved || f.matches.length !== 1 || !same(f.selected, f.matches[0]) || f.examined === null
+    if (!box(f.selected) || !Array.isArray(f.click) || f.click.length !== 2 || !f.click.every(integer)
+      || !contains(f.selected, [f.click[0], f.click[1], f.click[0], f.click[1]])
+      || !Array.isArray(f.counter) || f.counter.length !== 2 || !f.counter.every(integer)
+      || f.counter[1] !== f.counter[0] + Number(f.accepted) || !f.preserved || f.matches.length !== 1 || !same(f.selected, f.matches[0]) || f.examined === null
       || (f.accepted ? !integer(f.completedLevel) || f.completedLevel < 1 : f.completedLevel !== null)) return;
   } else return;
   return structuredClone(f);
 }
 
 export function composeFramedSearchReturn(f: FramedSearchReturn): Clause {
+  if (f.kind === 'submission' && f.click && f.counter) return sentences(
+    action('match', { subject: noun('window', { with: noun('corner', { modifier: 'upper left', location: pixel(f.selected!) }) }),
+      object: sample(), tense: 'past', destination: { preposition: 'before', term: noun('click', { location: site(f.click[0]+1, f.click[1]+1,'pixel') }) } }),
+    f.accepted ? action('advance', { subject: noun('levelCounter'), origin: reference('level', f.counter[0]),
+      destination: { preposition: 'to', term: reference('level', f.counter[1]) }, tense: 'past' })
+      : action('advance', { subject: noun('levelCounter'), tense: 'past', negative: true }));
   if (f.kind === 'submission') return sentences(action('match', { subject: noun('window', { modifier: 'selected', location: pixel(f.selected!) }),
     object: sample(), tense: 'past', destination: { preposition: 'before', term: noun('click') } }),
   f.accepted ? action('record', { subject: noun('game'), object: noun('completion', { of: reference('level', f.completedLevel!) }), tense: 'past' })
@@ -120,8 +135,8 @@ export function composeFramedSearchReturn(f: FramedSearchReturn): Clause {
   if (f.revisited) clauses.push(action('be', { subject: noun('view', { modifier: 'returned' }), object: noun('view', { modifier: 'searched' }) }));
   if (f.examined !== null) {
     clauses.push(action('match', { subject: count('window', f.matches.length, f.examined), object: sample() }));
-    if (f.matches.length === 1) clauses.push(action('test', { subject: such('SIC'), tense: 'can',
-      object: noun('selection', { of: noun('match', { modifier: 'unique', location: pixel(f.matches[0]!) }) }) }));
+    if (f.matches.length === 1) clauses.push(action('begin', { subject: noun('match', { modifier: 'unique' }),
+      location: pixel(f.matches[0]!) }));
     else if (f.matches.length > 1) clauses.push(action('remain', { subject: noun('position', { of: noun('match') }), state: 'unconfirmed' }));
   } else if (!f.preserved) clauses.push(action('preserve', { subject: noun('command', { modifier: 'tested' }), object: sample(), negative: true }));
   return sentences(...clauses);

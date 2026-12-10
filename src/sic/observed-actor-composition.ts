@@ -85,6 +85,7 @@ import {
 } from './observed-platform-relay.ts';
 import { sicNeedId } from './need-identity.ts';
 import { actorChoiceRationale, actorStopRationale, type ActorChoiceFacts, type ActorChoiceSelection, type ActorStopFacts } from './choice-actor-rationales.ts';
+import { measureRelayReturn } from './actor-relay-return.ts';
 import { withActorRouteExpectation, type ActorRouteForecast } from './choice-actor-expectation.ts';
 import { withActorRevisionRecoveryEvidence, type ActorRevisionRecoveryDetail, type RevisionReflectorObservation, type RevisionRouteSearch } from './actor-revision-recovery-evidence.ts';
 import { chooseTransport } from './compose-transport.ts';
@@ -4656,6 +4657,23 @@ function actorChoiceFacts(o: NativeObservation, offer: Offer, step: Step, index:
     const futureKind = future?.projected.length ? 'transfer' : future?.after.supports.some(cell => !future.before.supports.includes(cell)) ? 'support' : 'contact';
     const endpoints = relayLine.at(-1)?.after.actors ?? linked.after.actors;
     const actorLanding = linked.after.actors[linked.actor]!;
+    // The command recipient can stay still while a different piece is reflected.
+    // Bind both poses by the model's actor order, never by screen order.
+    const inks = h.shape?.inks;
+    if (inks && (step.relay || offer.kind === 'select_actor_for_relay_plan') &&
+      inks[linked.actor] === ink && linked.before.actors.length === inks.length && linked.after.actors.length === inks.length) {
+      const motions = (part: RelayStep) => inks.map((color, i) => ({ ink: color,
+        from: point(decodeCell(part.before.actors[i]!)), to: point(decodeCell(part.after.actors[i]!)) }));
+      const transfer = future?.projected.length && future.before.actors.length === inks.length && future.after.actors.length === inks.length
+        ? { command: future.action, pieces: motions(future).filter(item =>
+          future.projected.includes(encode(key(item.to))) && key(item.to) !== key(item.from)) } : undefined;
+      const handoff = relayLine.findIndex(part => part.actor !== linked.actor);
+      facts.relayStep = {
+        pieces: motions(linked),
+        ...(transfer?.pieces.length ? { transfer } : {}),
+        ...(step.select !== undefined && handoff > 0 ? { turnLength: handoff } : {}),
+      };
+    }
     const goals = actorDestinations(offer,h);
     const goal = endpoints.find(cell => goals.includes(decodeCell(cell)));
     const passage = field?.gates.find(gate => gate.cell === actorLanding && !relayGateClosed(gate,linked.before,field.plate));
@@ -4840,6 +4858,7 @@ function proposed(o: NativeObservation, offer: Offer, steps: (Step & { point_bin
     const why = [topology, deferredWhy, revised].filter(Boolean).join(' ');
     const facts = actorChoiceFacts(o,offer,step,index,h,scene);
     const references = [...new Set([...evidence, ...(facts.control?.evidence ?? []), ...(facts.revision?.evidence ?? []),
+      ...(facts.relayStep && facts.knownSelection && facts.select === undefined ? [facts.knownSelection] : []),
       ...(facts.exchangeTrial ? [facts.exchangeTrial.evidence] : []), ...(facts.battery?.evidence ?? []),
       ...(facts.relay?.future?.evidence ? [facts.relay.future.evidence] : []),
       ...(facts.pressure?.evidence ?? []), ...(facts.hydraulic?.supportEvidence ? [facts.hydraulic.supportEvidence] : []),
@@ -7126,10 +7145,14 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
         const colors=roster.map(actor=>color(b,actor.ink)).filter(ink=>h.transfer!.roles[ink]?.moved);
         if(colors.length>1)h.transfer.verifiedRoster={colors,observation:b.observation_ref,boundary:a.observation_ref};
       }
-      const proof = a.levels_completed > b.levels_completed ? (p.steps[index]?.coverage && h.cooperativeCoverage
+      const completion = a.levels_completed > b.levels_completed ? (p.steps[index]?.coverage && h.cooperativeCoverage
         ? occupiedCoverageFrame(h.cooperativeCoverage, frames ?? []) : undefined)
         ?? observeActorCompletion(first, frames ?? [], p, index, h, b.level_epoch !== a.level_epoch ? second : undefined)
         ?? describeUnverifiedActorArrival(first, p, index, h) : undefined;
+      const resolutionObservation = measureRelayReturn(p.steps[index]?.resolutionExplanation?.choice, h.shape,
+        b.observation_ref, a.observation_ref, { before: first, after: second, frames },
+        a.levels_completed > b.levels_completed, completion?.resolutionCompletion?.frameIndex);
+      const proof = resolutionObservation ? { ...completion, resolutionObservation } : completion;
       if(!h.shape||b.level_epoch!==a.level_epoch)return {events:[],...proof};
 
       const before=decode(first,h.shape,h), after=decode(second,h.shape,h), step=p.steps[index]!;

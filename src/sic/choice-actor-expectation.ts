@@ -80,7 +80,9 @@ export function actorRouteExpectedClause(forecast: ActorRouteForecast): Clause |
 /** Attach an independently composed channel without changing the reason's
  * producer, clause or evidence. Qualification remains a separate review. */
 export function withActorRouteExpectation(choice: ChoiceRationale | undefined, forecast: ActorRouteForecast | undefined): ChoiceRationale | undefined {
-  if (!choice || choice.invalid || choice.criterion !== 'actors.follow_required_route' || !forecast) return choice;
+  if (!choice || choice.invalid || !forecast || choice.expected
+    || choice.criterion !== 'actors.follow_required_route' && !(choice.criterion.startsWith('actors.relay_')
+      && forecast.kind === 'pose' && forecast.guard === 'relay_pose')) return choice;
   const expected = actorRouteExpectedClause(forecast);
   return expected ? choiceRationale(choice.criterion, choice.clause, { ...choice.facts, forecast }, choice.evidence,
     { ...(choice.goal ? { goal: choice.goal } : {}), expected }) : choice;

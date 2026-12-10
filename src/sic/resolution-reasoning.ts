@@ -1,3 +1,10 @@
+import { actorRelayFinding } from './actor-relay-return.ts';
+import { observedFogGlyphReturn } from './fog-glyph-explanation.ts';
+import { observedServiceOrView } from './observed-service-or-view.ts';
+import { stationaryCursorMark } from './choice-prepared-rationale.ts';
+import type { Experiment } from './preparation-experiments.ts';
+import { observeFinalInputReaction } from './completion-evidence.ts';
+import { measureComponentTranslations } from './observed-translation.ts';
 import { measuredFinding } from './measured-finding.ts';
 import type { DirectionalReturn } from './directional-return.ts';
 import type { ContactFinding } from './contact-discoveries.ts';
@@ -329,6 +336,24 @@ function observedFieldReturn(plan: NativeResolution | null, receipt: Directional
     ...(completion ? [completedLevel(receipt.fromLevel)] : []));
 }
 
+/** Keep the winning animation on the old board. Match unique full masks, never
+ * the new level, and leave the causal role of each movement open. */
+export function finalInputMovements(before: NativeRows, after: NativeRows, frames: readonly NativeRows[], level: number) {
+  const witness = observeFinalInputReaction(before, frames, { settledNext: after })?.resolutionCompletion;
+  if (!witness || witness.frameIndex == null) return;
+  const image = frames[witness.frameIndex];
+  if (!image || image.length !== before.length || !image.every((row,i)=>row.length===before[i]?.length)) return;
+  const area = before.length * (before[0]?.length ?? 0);
+  const moves = measureComponentTranslations(before, image, p => p.area > 1 && p.area * 4 < area);
+  if (!moves.length || moves.length > 3) return;
+  const position = (b: readonly number[]) => site(b[0]!+1,b[1]!+1,'pixel');
+  return sentences(action('show', { subject: reference('frame', witness.frameIndex+1),
+    object: count('movement', moves.length), tense:'past' }),
+    ...moves.map(({from,to})=>action('move', { subject:noun('shape',{ink:from.color}), origin:position(from.bbox),
+      destination:{ preposition:'to', term:position(to.bbox) }, tense:'past' })),
+    completedLevel(level), action('remain', { subject:noun('winningCondition'), state:'unknown' }));
+}
+
 export function projectResolutionReasoning(receipt: DirectionalReturn, plan: NativeResolution | null, won: boolean,
   boards?: { readonly before: NativeRows; readonly after: NativeRows; readonly frames?: readonly NativeRows[] }): ResolutionReasoning | undefined {
   const legacy = projectLegacyResolutionReasoning(receipt, plan, won, boards);
@@ -344,15 +369,25 @@ export function projectResolutionReasoning(receipt: DirectionalReturn, plan: Nat
   const inputReturn = choice.criterion.startsWith('input.') && readInputReturn(receipt.nativeCheck?.observationFacts,
     choice.capturedAt.observationRef, receipt.nativeCheck?.observationRef ?? '');
   const inputFinding = inputReturn ? composeInputReturn(inputReturn) : undefined;
+  const serviceOrView = observedServiceOrView(choice, receipt.nativeCheck?.observationFacts, receipt.nativeCheck?.observationRef ?? '', won, receipt.command, receipt.clickPosition);
+  const fogFinding = observedFogGlyphReturn(choice, boards, won ? receipt.fromLevel : undefined);
+  const relayFinding = choice.criterion.startsWith('actors.') ? actorRelayFinding(choice, receipt, won, boards) : undefined;
+  const cursor = choice.facts.cursor as Experiment['cursorTrial'];
+  const mark = !won && boards && choice.criterion === 'prepared.cursor_select' && cursor && receipt.command === 6
+    && cursor.command === 'ACTION6:' + receipt.clickPosition?.join(',')
+    ? stationaryCursorMark(cursor, boards.before, boards.after, boards.frames ?? []) : undefined;
+  const movement = won && boards?.frames && (choice.criterion.startsWith('input.') || choice.criterion.startsWith('composition.'))
+    ? finalInputMovements(boards.before, boards.after, boards.frames, receipt.fromLevel) : undefined;
+  const direct = mark ?? movement ?? serviceOrView ?? relayFinding ?? fogFinding;
   const fieldFinding = observedFieldReturn(plan, receipt, won, boards);
   const measured = measuredFinding(receipt, plan, won, boards);
-  const finding = compartment ? composeCompartmentReturn(compartment) : prepared ? composePreparedReturn(prepared)
-    : inputFinding ?? routeFinding ?? fieldFinding ?? measured ?? legacy?.finding ?? observedBoardClause(receipt, won);
+  const finding = direct ?? (compartment ? composeCompartmentReturn(compartment) : prepared ? composePreparedReturn(prepared)
+    : inputFinding ?? routeFinding ?? fieldFinding ?? measured ?? legacy?.finding ?? observedBoardClause(receipt, won));
   return {
     goal: choice.goal ?? legacy?.goal ?? choiceCommandGoal(receipt.command, receipt.clickPosition),
     why: choiceReasonClause(choice), expected: choice.expected ?? legacy?.expected,
     finding, evidenceRef: receipt.nativeCheck?.observationRef ?? choice.capturedAt.observationRef,
-    ...(compartment || prepared || inputFinding || routeFinding || fieldFinding || measured ? { findingCoversObservation: true as const } : {}),
+    ...(direct || compartment || prepared || inputFinding || routeFinding || fieldFinding || measured ? { findingCoversObservation: true as const } : {}),
     ...(legacy?.decision ? { decision: legacy.decision } : {}),
   };
 }

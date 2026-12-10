@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { preparedChoiceRationale } from '../src/sic/choice-prepared-rationale.ts';
+import { stationaryCursorMark, preparedChoiceRationale } from '../src/sic/choice-prepared-rationale.ts';
 import { captureChoiceRationale } from '../src/sic/choice-rationale.ts';
 import { resolutionSentence } from '../src/sic/resolution-language-en.ts';
 import type { Experiment } from '../src/sic/preparation-experiments.ts';
@@ -91,4 +91,14 @@ test('the clicked piece fits the board but the projected mark would lie beyond t
   for (let y = 6; y <= 8; y++) rows[y]!.fill(1, 0, 4);
   assert.deepEqual(preparedChoiceRationale(trial, 0, [ref], undefined, rows),
     preparedChoiceRationale(trial, 0, [ref]));
+});
+
+test('a stationary mark leaves the selection unresolved and transient motion defeats the claim',()=>{
+  const {rows,cursor}=example();
+  const result=stationaryCursorMark(cursor,rows,rows,[rows]);
+  assert.match(resolutionSentence(result,palette)!,/line stayed at pixel.*did not confirm a change of the selection/);
+  const moved=structuredClone(rows);
+  moved[10]![2]=0;
+  assert.equal(stationaryCursorMark(cursor,rows,rows,[moved,rows]),undefined);
+  assert.equal(stationaryCursorMark(cursor,rows,rows,[]),undefined);
 });

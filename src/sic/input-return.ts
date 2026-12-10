@@ -12,7 +12,7 @@ interface InputReturnFacts {
   readonly beforeRef: string;
   readonly afterRef: string;
   readonly command: string;
-  readonly group?: { boxes: readonly NativeBox[]; outside: number; regions: number; largest?: { box: NativeBox; pixels: number } };
+  readonly group?: { inks?: number[]; boxes: readonly NativeBox[]; outside: number; regions: number; largest?: { box: NativeBox; pixels: number } };
   readonly recheck?: ReturnType<typeof recheckResponse>;
   readonly changedPixels: number;
   readonly changedRegions: number;
@@ -83,7 +83,9 @@ export function measureInputReturn(choice: ChoiceRationale | undefined, before: 
     if (expected.length !== group.peers.length || !expected.every((p,i) => same(p.bbox, group.peers[i]!)
       && !changes(first,second,p.bbox))) return;
     const outside = measureChangedRegions(first,second,[part.bbox,...group.peers]);
-    groupFacts = { boxes: group.peers, outside: outside.totalPixels, regions: outside.regions.length,
+    const inks = expected.map(p => p.color);
+    if (group.inks && !same(group.inks, inks)) return;
+    groupFacts = { boxes: group.peers, inks, outside: outside.totalPixels, regions: outside.regions.length,
       ...(outside.regions[0] ? { largest: outside.regions[0] } : {}) };
   }
   if ((recheck || group) && (!frames.length || validFrames.length !== frames.length || changes(frames.at(-1)!, second)
@@ -126,6 +128,8 @@ export function readInputReturn(value: unknown, beforeRef: string, afterRef: str
     const [l,t,r,b] = f.target.box;
     if (new Set([f.target.box,...g.boxes].map(b => b.join(','))).size !== g.boxes.length + 1
       || g.boxes.some(([x,y,u,v]) => u-x !== r-l || v-y !== b-t)) return;
+    if (g.inks !== undefined && (!Array.isArray(g.inks) || g.inks.length !== g.boxes.length
+      || !g.inks.every(ink => Number.isSafeInteger(ink) && ink >= 0))) return;
     if (g.largest && (!box(g.largest.box) || !Number.isSafeInteger(g.largest.pixels)
       || g.largest.pixels < 1 || g.largest.pixels + g.regions - 1 > g.outside || g.largest.pixels * g.regions < g.outside)) return;
   }
@@ -146,7 +150,7 @@ export function composeInputReturn(f: InputReturnFacts): Clause | undefined {
     else if (!target.regionChanges) clauses.push(action('stay', { subject: selected, state: 'unchanged', tense: 'past',
       destination: { preposition: 'in', term: noun('frame', { modifier: 'final' }) } }));
     else return;
-    clauses.push(action('keep', { subject: count('shape',group.boxes.length,undefined,'matching'),
+    clauses.push(action('keep', { subject: count('shape',group.boxes.length,undefined,group.inks?.some(i => i !== target.ink) ? 'same-sized' : 'matching'),
       object: noun('appearance', { article: group.boxes.length === 1 ? 'its' : 'their' }), destination: { preposition: 'in', term: noun('frame', { modifier: 'final' }) }, tense: 'past' }));
     if (group.largest) {
       const [l,t,r,b] = group.largest.box;

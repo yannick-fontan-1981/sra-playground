@@ -120,12 +120,17 @@ try{
     const displayed=[];
     for(const level of levels){
       await page.locator('select.sic-resolution-level').selectOption(String(level.level));
+      const pages=page.locator('[data-sic-summary-content] select').first();
+      const ranges=await pages.count()?await pages.locator('option').count():1;
+      for(let index=0;index<ranges;index++){
+      if(ranges>1)await pages.selectOption(String(index));
       const actual=await page.evaluate(()=>[...document.querySelectorAll('[data-sic-resolution-action]')].map(row=>({
         n:Number(row.dataset.sicResolutionAction),fields:[...row.querySelectorAll('[data-sic-explanation-field]')].slice(0,3).map(s=>[
           s.dataset.sicExplanationField,s.dataset.sicExplanation,s.textContent,getComputedStyle(s).color]),
         images:row.querySelectorAll('canvas').length,links:row.querySelectorAll('.sic-resolution-evidence-link').length
       })));
       displayed.push(...actual);
+      }
     }
     const expected=table.filter(x=>x.game===game);
     writeFileSync(folder+'/'+game+'-browser.json',JSON.stringify(displayed));

@@ -30,7 +30,8 @@ const text = (result: NonNullable<ReturnType<typeof measureFramedSearchReturn>>)
 
 test('F choices 2 and 31 retain dimensions, actual search counts and separate acceptance checks', () => {
   for (const sequence of [2, 31]) {
-    const s = sample(sequence), facts = structuredClone(s.facts), choice = framedSearchExplanation(facts, s.locations.knownCitedEvidence);
+    const s = sample(sequence), facts = structuredClone(s.facts), choice = framedSearchExplanation(
+      sequence === 31 ? { ...facts, point: [11,9] } : facts, s.locations.knownCitedEvidence)!;
     assert.deepEqual(facts, s.facts);
     assert.ok(captureChoiceRationale(choice, { observationRef: s.decisionRef, sequence: sequence - 1, level: s.level, stepIndex: 0 }));
     const why = renderSentence(choice.clause), check = renderSentence(choice.expected!);
@@ -40,8 +41,9 @@ test('F choices 2 and 31 retain dimensions, actual search counts and separate ac
       assert.match(why, /Left changed the larger view while the reference sample remained unchanged/);
       assert.match(check, /whether the larger view changes while the reference sample remains unchanged/);
     } else {
-      assert.match(why, /selection at pixel \(8, 6\) tests the condition/);
-      assert.match(check, /game records level completion/);
+      assert.match(why, /upper left corner.*\(8, 6\).*click at pixel \(12, 10\)/i);
+      assert.doesNotMatch(why, /4 searched views/, 'The historical choice omitted one citation');
+      assert.match(check, /level counter advances after the click at pixel \(12, 10\)/);
     }
   }
 });
@@ -54,7 +56,7 @@ test('a new unique match connects the changed view to the next selection', () =>
   assert.deepEqual(result.uniqueRows, result.sampleRows);
   assert.ok(readFramedSearchReturn(result, before.observation_ref, after.observation_ref));
   assert.match(text(result), /1 of 1749 windows matches the reference sample/);
-  assert.match(text(result), /SIC can test the selection of the unique match at pixel \(30, 21\)/);
+  assert.match(text(result), /unique match begins at pixel \(30, 21\)/);
   assert.equal(result.accepted, false, 'Pixel equality alone does not establish game acceptance');
 });
 
@@ -87,13 +89,13 @@ test('official acceptance requires the unique pre-click pixel match and the actu
     image, reference, selected: f.window, command: { action_ref: 'ACTION6', data: { x: 11, y: 9 } } };
   const accepted = measureFramedSearchReturn(args)!;
   assert.ok(readFramedSearchReturn(accepted, beforeLast.observation_ref, args.after.observation_ref));
-  assert.match(text(accepted), /selected window at pixel \(8, 6\) matched the reference sample.*before the click/);
-  assert.match(text(accepted), /game recorded the completion of level 6/);
+  assert.match(text(accepted), /upper left corner at pixel \(8, 6\) matched the reference sample.*before the click at pixel \(12, 10\)/);
+  assert.match(text(accepted), /level counter advanced from level 5 to level 6/);
   assert.equal(measureFramedSearchReturn({ ...args, first: [] }), undefined);
   assert.equal(measureFramedSearchReturn({ ...args, command: { action_ref: 'ACTION6', data: { x: 30, y: 20 } } }), undefined);
   assert.equal(measureFramedSearchReturn({ ...args, first: board([[7, 5], [29, 20]]) }), undefined);
   const notAccepted = measureFramedSearchReturn({ ...args, after: { ...args.after, levels_completed: 5 } })!;
-  assert.equal(notAccepted.accepted, false); assert.match(text(notAccepted), /game did not advance/);
+  assert.equal(notAccepted.accepted, false); assert.match(text(notAccepted), /level counter did not advance/);
 });
 
 test('missing rasters and malformed equality certificates cannot create a matching window', () => {

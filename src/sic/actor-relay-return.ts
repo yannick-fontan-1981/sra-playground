@@ -1,0 +1,92 @@
+import type { NativeRows, NativePoint } from '../logos-engine/v6-native-types.ts';
+import type { ChoiceRationale, CapturedChoiceRationale } from './choice-rationale.ts';
+import type { DirectionalReturn } from './directional-return.ts';
+import type { ActorChoiceFacts } from './choice-actor-rationales.ts';
+import { action, count, noun, reference, sentences, site, such, type Clause } from './reasoning-english.ts';
+
+type Grid = { pitch: number; phase: NativePoint; mask: readonly number[]; floor: number };
+type Boards = { before: NativeRows; after: NativeRows; frames?: readonly NativeRows[] };
+const same = (a: NativePoint, b: NativePoint) => a[0] === b[0] && a[1] === b[1];
+const point = (p: NativePoint) => site(p[0] + 1, p[1] + 1);
+const natural = (n: unknown): n is number => Number.isSafeInteger(n) && Number(n) >= 0;
+const cell = (p: unknown): p is NativePoint => Array.isArray(p) && p.length === 2 && p.every(natural);
+
+/** A native publication is necessary even if the forecast fits the pixels.
+ * Check every body in a single image. A completion also needs the owner's
+ * pre-transition board witness, never the board of the next level. */
+export function measureRelayReturn(choice: ChoiceRationale | undefined, grid: Grid | undefined,
+  beforeRef: string, afterRef: string, boards: Boards, won: boolean, completion?: number | null) {
+  if (!choice?.criterion.startsWith('actors.relay_') || !grid || !beforeRef || !afterRef || beforeRef === afterRef
+    || !boards.frames?.length || won && !natural(completion)) return;
+  const { pitch, phase, mask, floor } = grid;
+  if (!natural(pitch) || !pitch || pitch > boards.before.length || !cell(phase) || !natural(floor)
+    || !Array.isArray(mask) || mask.length < 3 || new Set(mask).size !== mask.length || !mask.every(i => natural(i) && i < pitch * pitch)) return;
+  const f = choice.facts as unknown as ActorChoiceFacts, selecting = f.select !== undefined;
+  const pieces = f.relayStep?.pieces;
+  if (!Array.isArray(pieces) || !pieces.length || pieces.some(p => !p || !cell(p.from) || !cell(p.to) || !natural(p.ink))
+    || new Set(pieces.map(p => p.ink)).size !== pieces.length || new Set(pieces.map(p => String(p.from))).size !== pieces.length
+    || !pieces.some(p => p.ink === f.actor) || selecting && (!pieces.some(p => p.ink === f.select) || f.actor === f.select || won)) return;
+  const read = (rows: NativeRows, loc: NativePoint, ink: number) => {
+    const values = mask.map(i => rows[phase[1] + pitch * loc[1] + Math.floor(i / pitch)]?.[phase[0] + pitch * loc[0] + i % pitch]);
+    const marks = values.filter(v => v !== ink);
+    if (values.some(v => v === floor || !natural(v)) || marks.length > 1) return;
+    return marks[0] ?? null;
+  };
+  const start = boards.before, active = pieces.find(p => p.ink === f.actor)!;
+  const mark = read(start, active.from, active.ink);
+  if (mark === undefined || mark === null && (selecting || pieces.length > 1)
+    || pieces.some(p => p.ink !== f.actor && read(start, p.from, p.ink) !== null)) return;
+  const positions: { ink: number; from: NativePoint; to: NativePoint }[] = pieces.map(p => ({ ink: p.ink, from: p.from, to: selecting ? p.from : p.to }));
+  if (!selecting && positions.every(p => same(p.from, p.to))) return;
+  if (positions.some(p => !same(p.from, p.to) && read(start, p.to, p.ink) !== undefined)) return;
+  const matches = (rows: NativeRows) => rows.length === start.length && rows.every((row, y) => row.length === start[y]?.length)
+    && positions.every(p => read(rows, p.to, p.ink) === (p.ink === (f.select ?? f.actor) ? mark : null)
+      && (same(p.from, p.to) || read(rows, p.from, p.ink) === undefined));
+  const index = boards.frames.findIndex(matches);
+  if (index < 0 || (won ? index !== completion : !matches(boards.after))) return;
+  // A change elsewhere must not be summarized as a pure selection.
+  let other: NativePoint | undefined;
+  if (selecting) {
+    for (let y = 0; y < start.length && !other; y++) for (let x = 0; x < start[y]!.length; x++) {
+      if (start[y]![x] === boards.after[y]![x]) continue;
+      if (!positions.some(p => {
+        const dx = x - phase[0] - p.from[0] * pitch, dy = y - phase[1] - p.from[1] * pitch;
+        return dx >= 0 && dy >= 0 && dx < pitch && dy < pitch && mask.includes(dx + dy * pitch);
+      })) { other = [x, y]; break; }
+    }
+  }
+  return { schema: 'sic.actor-relay-return.v1', beforeRef, afterRef, command: f.command, grid: { pitch, phase, mask, floor },
+    positions, index, frames: boards.frames.length, won, mark, ...(other ? { other } : {}) };
+}
+
+export function actorRelayFinding(choice: CapturedChoiceRationale, receipt: DirectionalReturn, won: boolean, boards?: Boards): Clause | undefined {
+  const raw = receipt.nativeCheck?.observationFacts as ReturnType<typeof measureRelayReturn>;
+  if (!raw || !boards || raw.schema !== 'sic.actor-relay-return.v1' || receipt.nativeCheck?.matched !== true
+    || raw.beforeRef !== choice.capturedAt.observationRef || raw.afterRef !== receipt.nativeCheck.observationRef
+    || raw.command !== 'ACTION' + receipt.command || raw.won !== won) return;
+  const proof = measureRelayReturn(choice, raw.grid, raw.beforeRef, raw.afterRef, boards, won, raw.index);
+  if (!proof || proof.index !== raw.index || proof.frames !== raw.frames || proof.mark !== raw.mark
+    || String(proof.other) !== String(raw.other) || JSON.stringify(raw.positions) !== JSON.stringify(proof.positions)) return;
+  const f = choice.facts as unknown as ActorChoiceFacts;
+  const frame = reference('frame', proof.index + 1);
+  const clauses: Clause[] = [];
+  if (f.select !== undefined) {
+    const target = proof.positions.find(p => p.ink === f.select)!;
+    const { pitch, phase } = proof.grid, click = receipt.clickPosition;
+    if (!click || !target.from.every((n: number, i: number) => Math.floor((click[i]! - phase[i]!) / pitch) === n)) return;
+    clauses.push(action('move', { subject: noun('mark', { modifier: 'selection', ink: proof.mark ?? undefined }),
+      origin: noun('piece', { ink: f.actor }), destination: { preposition: 'to', term: noun('piece', { ink: f.select, location: point(target.from) }) },
+      tense: 'past' }));
+    clauses.push(action('stay', { subject: count('piece', proof.positions.length, proof.positions.length), manner: 'in place', tense: 'past' }));
+    if (proof.other) clauses.push(action('change', { subject: noun('board'), location: site(proof.other[0] + 1, proof.other[1] + 1, 'pixel'), tense: 'past' }));
+  } else {
+    for (const p of proof.positions) {
+      const subject = noun('piece', { ink: p.ink });
+      clauses.push(same(p.from, p.to) ? action('stay', { subject, location: point(p.from), tense: 'past' })
+        : action('show', { subject: frame, content: action('move', { subject, origin: point(p.from),
+          destination: { preposition: 'to', term: point(p.to) }, tense: 'past' }) }));
+    }
+    if (won) clauses.push(action('complete', { subject: such('SIC'), object: reference('level', receipt.fromLevel), tense: 'past' }));
+  }
+  return sentences(...clauses);
+}
