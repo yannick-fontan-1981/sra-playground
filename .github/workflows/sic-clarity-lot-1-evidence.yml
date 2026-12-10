@@ -1,0 +1,62 @@
+name: SIC lot 1 retained evidence
+on:
+  push:
+    branches: [codex/sic-clarity-lot-1]
+    paths:
+      - docs/diagnostics/sic-clarity-lot-1/retained-evidence.json
+permissions:
+  contents: read
+  actions: read
+jobs:
+  archive:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Verify the pinned archive and reconcile the table
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          dir="$RUNNER_TEMP/lot1"
+          mkdir -p "$dir/reports"
+          D=docs/diagnostics/sic-clarity-lot-1
+          python3 "$D/verify-lot.py" | diff - "$D/bilan-21.json"
+          id=$(jq -er '.browser.id | numbers' "$D/retained-evidence.json")
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$RUNNER_TEMP/viewer.zip"
+          jq -e .browser "$D/retained-evidence.json" > "$dir/browser.json"
+          python3 "$D/check-viewer-archive.py" "$dir/browser.json" "$RUNNER_TEMP/viewer.zip" "$dir/reports"
+      - name: Check the proposed return readers on the frozen frames
+        run: |
+          dir="$RUNNER_TEMP/lot1"
+          P=docs/diagnostics/sic-clarity-integration/lot-1-observed
+          npm ci > "$dir/install.log" 2>&1
+          node node_modules/typescript/bin/tsc --strict --noUncheckedIndexedAccess --noEmit --allowImportingTsExtensions --target ES2022 --module esnext --moduleResolution bundler --skipLibCheck "$P"/*.ts > "$dir/strict.log" 2>&1 || { head -30 "$dir/strict.log"; exit 1; }
+          node --test --test-concurrency=1 "$P"/*.test.mjs > "$dir/readers.log" 2>&1 || { tail -55 "$dir/readers.log"; exit 1; }
+          tail -10 "$dir/readers.log"
+      - name: Record the small machine-readable receipts for the branch
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import base64, gzip, json, os, pathlib
+          folder = pathlib.Path(os.environ['RUNNER_TEMP']) / 'lot1/reports'
+          for report in sorted(folder.glob('*/*.json')):
+              body = gzip.compress(report.read_bytes(),mtime=0)
+              if len(body) > 65536:
+                  continue
+              receipt = base64.b64encode(body).decode()
+              for i in range(0,len(receipt),3600):
+                  print('LOT1_RECEIPT', report.relative_to(folder), i, receipt[i:i+3600])
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sic-lot1-retained-evidence-${{ github.sha }}
+          path: ${{ runner.temp }}/lot1/
+          if-no-files-found: error
+          retention-days: 30
