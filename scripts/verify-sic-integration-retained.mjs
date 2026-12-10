@@ -163,9 +163,8 @@ const replacements = {
   'src/sic/resolution-reasoning.ts': ['759ee451145058fb23f7caedbce43ecedd0cdcc6fcfa6d80b41b1c8fb86f1b6f',
     '0d907b0c0455303e9ac645f834c0ad8faa6d46d2624a06ee7b4aa59f01e4be26'],
 };
-// The fourth campaign leaves the archived review files byte-identical.
-// Bind both the reviewed C3 input and the new source. Do not refresh these
-// into the historical catalogues. The native sentences are checked above.
+// Verify both revisions of the producer and reconstruct the exact original
+// catalogue below. Only source fingerprints may change.
 const fourth = {
   'src/sic/resolution-reasoning.ts': ['0d907b0c0455303e9ac645f834c0ad8faa6d46d2624a06ee7b4aa59f01e4be26',
     '0415099dc382a0ba46a81f87dcbf15c9d76665d5af82a9893ef86702cb3c1985'],
@@ -190,18 +189,14 @@ for (const [key, original] of Object.entries(originals)) {
   for (const source of JSON.parse(raw).sourceFingerprints) {
     const pair = replacements[source.path], update = fourth[source.path];
     const actual = digest(bytes(source.path));
-    if (update) {
-      assert.equal(actual, update[1], source.path + ' campaign 4 source');
-      assert.equal(update[0], pair?.[1] ?? source.sha256, source.path + ' campaign 3 source');
-      assert.equal(source.sha256, refresh && pair ? pair[0] : update[0], name);
-      checkedFourth.add(source.path);
-    }
-    if (!pair) { if (!update) assert.equal(actual, source.sha256, source.path); continue; }
-    const [from, to] = pair;
-    assert.equal(update?.[0] ?? actual, to, source.path);
-    assert.equal(source.sha256, refresh ? from : to, name);
-    previous = previous.replace(to, from);
-    current = current.replace(from, to);
+    if (pair && update) assert.equal(pair[1], update[0], source.path + ' campaign 3 source');
+    const initial = pair?.[0] ?? update?.[0] ?? source.sha256;
+    const expected = update?.[1] ?? pair?.[1] ?? source.sha256;
+    assert.equal(actual, expected, source.path + ' current producer');
+    assert.equal(source.sha256, refresh ? initial : expected, name + ' source fingerprint');
+    if (update) checkedFourth.add(source.path);
+    previous = previous.replace(expected, initial);
+    current = current.replace(initial, expected);
   }
   assert.equal(digest(previous), original, name + ' historical catalogue');
   updates.set(name, current);
