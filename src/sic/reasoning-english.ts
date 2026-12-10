@@ -204,7 +204,7 @@ export type Term = { kind: 'noun'; head: Noun; article?: 'the' | 'a' | 'this' | 
   | { kind: 'input'; command: number; point?: readonly [number, number] }
   | { kind: 'reference'; unit: 'level' | 'frame' | 'action' | 'step'; index: number }
   | { kind: 'site'; column: number; row: number; unit: 'cell' | 'pixel' }
-  | { kind: 'count'; count: number; total?: number; head: Noun; modifier?: Modifier; ink?: number; state?: 'active'; literal?: true; quantity?: 'no' | 'at most' }
+  | { kind: 'count'; count: number; total?: number; head: Noun; modifier?: Modifier; ink?: number; state?: 'active'; literal?: true; quantity?: 'no' | 'at most' | 'exactly' }
   | { kind: 'such'; value: 'SIC' | 'it' | 'them' | 'its place' | 'the same color' | 'level completion' }
   | { kind: 'list'; items: readonly Term[] }
   | { kind: 'pair'; left: Term; right: Term };
@@ -391,7 +391,8 @@ export function isReasoningClause(value: unknown, depth = 0, validActionEvidence
       case 'count': return typeof t.head === 'string' && Object.hasOwn(nouns, t.head) && finite(t.count)
         && (t.ink === undefined || finite(t.ink))
         && (t.total === undefined || finite(t.total))
-        && (t.quantity === undefined || t.quantity === 'at most' || t.quantity === 'no' && t.count === 0);
+        && (t.quantity === undefined || t.quantity === 'at most' || t.quantity === 'no' && t.count === 0
+          || t.quantity === 'exactly' && typeof t.count === 'number' && Number.isSafeInteger(t.count) && t.count >= 0 && t.total === undefined);
       case 'such': return ['SIC', 'it', 'them', 'its place', 'the same color', 'level completion'].includes(String(t.value));
       case 'pair': return term(t.left, n + 1) && term(t.right, n + 1);
       case 'list': return Array.isArray(t.items) && t.items.length > 0 && t.items.every(item => term(item, n + 1));

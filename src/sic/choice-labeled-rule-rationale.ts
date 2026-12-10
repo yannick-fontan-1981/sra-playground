@@ -67,7 +67,8 @@ function numericCondition(comparator: string, required: number, ink?: number): C
   if ((comparator === 'EQ' || comparator === 'LE') && required === 0)
     return action('contain', { subject: sequence, object: { ...count('symbol', 0), quantity: 'no', ...(ink === undefined ? {} : { ink }) } });
   const measuredCount = noun('count', { of: symbols(ink) }), requiredCount = quantity(required);
-  if (comparator === 'EQ') return compareTerms(measuredCount, 'equals', requiredCount);
+  if (comparator === 'EQ') return action('contain', { subject: sequence,
+    object: { ...count('symbol', required), quantity: 'exactly', ...(ink === undefined ? {} : { ink }) } });
   if (comparator === 'NE') return action('differ', { subject: measuredCount, destination: { preposition: 'from', term: requiredCount } });
   if (comparator === 'LT') return compareTerms(measuredCount, 'is less than', requiredCount);
   if (comparator === 'LE') return compareTerms(measuredCount, 'is at most', requiredCount);
@@ -161,12 +162,19 @@ export function labeledRuleChoiceRationale(facts: LabeledRuleChoiceFacts, eviden
   for (const selected of facts.compatible) {
     const rule = describe(selected.predicate_ref, grammar, features);
     if (!rule || (rule.truth ? facts.positiveLabel : facts.negativeLabel) !== facts.label) continue;
+    const exact = rule.evaluations.filter(({ comparator, negated, required }) =>
+      (negated ? comparator === 'NE' : comparator === 'EQ') && typeof required === 'number' && required > 0);
+    if (!exact.every(({ feature_ref, actual }) => {
+      if (feature_ref === 'LENGTH') return facts.queryValues.length === actual;
+      const ink = /^COUNT:(\d+)$/.exec(String(feature_ref));
+      return !!ink && facts.queryValues.filter(value => value === Number(ink[1])).length === actual;
+    })) continue;
     const label = noun('label', { ink: facts.label, location: site(facts.controlPoint[0] + 1, facts.controlPoint[1] + 1, 'pixel') });
     const clauses: Clause[] = [];
     if (facts.reused) clauses.push(action('stay', { subject: noun('example', { plural: true }), state: 'unchanged' }));
     clauses.push(
       action('fit', { subject: count('rule', facts.models, undefined, 'compatible'), object: count('example', facts.examples, facts.examples) }),
-      relate('when', action('select', { subject: noun('rule', { article: 'a', modifier: 'compatible' }),
+      relate('when', action('select', { subject: exact.length && facts.models === 1 ? noun('rule') : noun('rule', { article: 'a', modifier: 'compatible' }),
         object: noun('label', { ink: facts.positiveLabel }) }), rule.condition),
       ...rule.measured,
       relate('so', action('hold', { subject: noun('condition', { article: 'this' }), ...(rule.truth ? {} : { negative: true as const }) }),

@@ -1,20 +1,14 @@
 {
   "schema": "sic.clarity-lot-2-request.v1",
-  "series": "campaign-2-series-05-observe-open-prefix",
-  "baseSha": "8ba33093ab9a5df17b87dfc1e78ff1cf37d76a65",
+  "series": "campaign-3-exact-count",
+  "baseSha": "b185feeaf07d492c7539d72925ad7ee4cadd7402",
   "baselineSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
   "games": [
-    "SNAR"
+    "CATL"
   ],
   "requestedFromLevel": 1,
   "parallelWorkers": 1,
   "revision": 1,
-  "previousRuns": [
-    {
-      "game": "SNAR",
-      "runId": 48603492783,
-      "sourceSha": "b0598931d974533f90cbb2d4e8cd3d3b5aecb833"
-    }
-  ],
-  "notes": "A106 and A158 lacked an intermediate grid measurement before record(). Compare all 163 commands, budgets and returns with the earlier receipts."
+  "previousRuns": [],
+  "notes": "Verify exact symbol counts against the visible query before selecting the label. Preserve the 48 checks."
 }
