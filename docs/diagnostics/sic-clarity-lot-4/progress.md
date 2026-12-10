@@ -1,5 +1,13 @@
 # SIC clarté — lot 4
 
+## Série 2 sauvegardée — AS66, CN04, CRAF
+
+- Checkpoint source de branche avant sauvegarde : `822f7bb72ed008baf0704e9d6761283b1546147c`. Preuves natives relues : F `4f9d2632`, run `48395000648`.
+- **156 actions / 468 champs** comparés séparément ; AS66 25/161 (1,4/5), CN04 68/240 (1,7/5), CRAF 63/106 (1,5/5). Les notes et textes historiques restent distincts ; aucune de ces revues n'est présentée comme un nouveau parcours ou une lecture intégrale des trois jeux.
+- Résultat : les 468 champs restent orange. Aucun Check composé dans les cas relus. CN04 perd notamment la limite sur le contrôle direct de la forme ; CRAF confond la couleur du fond cliqué avec celle du symbole sélectionné (A2/A4/A7/A9) et omet des recettes intermédiaires.
+- Producteurs communs examinés et identités de blobs F/branche consignées. Les cas, faits, offsets, comparaisons et tests proposés sont dans `series-02/`.
+- Prochaine action exacte : vérifier le run prioritaire `48469574987` sur `822f7bb7`, puis achever la série 3 FOGW–GABA–HANO à partir de ses reçus existants. HPDL–LS19–MIND et les séries suivantes sont préparés en parallèle sans modifier les producteurs communs.
+
 ## Gel des corrections de revue — second rejeu prioritaire demandé
 
 - Dernier checkpoint documentaire : `ffd0e74831c259d5f1644843d17145c36ae899a3`.
