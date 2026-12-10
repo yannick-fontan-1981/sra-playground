@@ -57,3 +57,14 @@ Prochaine action immédiate : lire le résultat Actions de ce gel, corriger tout
 - Première tentative `48465820793` sur `d10e4bbf` : workflow refusé avant création d'un job. Le chemin de sortie utilisant le contexte runner au niveau job a été remplacé par un chemin temporaire propre au job ; le nouveau workflow est bien démarré.
 - Dernier état observé : préparation réussie, contrôles de types/contre-exemples en cours. Aucun résultat natif encore crédité.
 - Si interruption : lire ce run et ses artefacts avant de relancer. Les sources des jeux n'ont pas changé entre d10e4bbf et 5c4e6597 ; la preuve reste attachée au SHA réellement exécuté.
+
+
+## Rejeu prioritaire vérifié — 10 décembre 2026
+
+- Source exacte : `5c4e65977e91c78c68fa8b3ecca7304e4fb63659`.
+- Run : https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48465920834 ; job `148877796639`, conclusion `success`.
+- Typecheck et contre-exemples ciblés réussis. R11L : 6 niveaux / 97 actions ; UPST : 6 / 72 ; CATR : 6 / 121. Tous leurs préfixes de niveau et traces complètes correspondent à F, dans les budgets d'origine, sans récupération.
+- Les 139 raisons auparavant manquantes sont produites. Pour chaque jeu : `missingWhy=0`, `invalidChoice=0`, `untraceableEvidence=0`, `futureEvidence=0`, `foreignEvidence=0`. Cela ne vaut pas admission éditoriale : `qualified=0`, revue de 870 champs à terminer.
+- Artefact `16364047274`, `sic-clarity-lot-2-5c4e65977e91c78c68fa8b3ecca7304e4fb63659-attempt-1`, digest `sha256:bccdcab0df0479c7a7d3e8d701985442755847b2329450471e954359a8be864f`. Il contient reçus, journaux compressés, textes comparés, images avant/après dans `review.html`, manifestes et tests ; conservation annoncée jusqu'au 9 janvier 2027.
+- Limites déjà constatées : R11L conserve la dépendance grammaticale milieu/moyenne ; Observed composé générique perd des retours physiques utiles et se répète. Ces champs restent orange. Les augmentations du nombre de cadres de CATR demandent une liaison narrative explicite.
+- Prochaine action exacte : terminer les 97 / 72 / 121 lignes dans l'ordre, rendre un verdict séparé par champ lié au reçu et mettre à jour seulement ces périmètres. Les producteurs AR25 et CATL sont prêts en blobs ; attendre BP35, assembler les trois puis demander uniquement leur rejeu L1 sur un nouveau SHA.
