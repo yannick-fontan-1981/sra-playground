@@ -1,5 +1,11 @@
 # Reprise — SIC explicabilité, lot 3
 
+## Série 17 · SS01 et SS05
+
+Source rejouée [`ccbfd53b4b0bb89a143d19b712c9a47145eea5d0`](https://github.com/yannick-fontan-1981/sra-playground/commit/ccbfd53b4b0bb89a143d19b712c9a47145eea5d0), [exécution 48633893947](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48633893947), [artefact 16450288775](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48633893947/artifacts/16450288775). Les [comparaisons](series-17-review.json) lient les phrases et les positions aux [dix décisions de la série 16](series-17-before.json).
+
+Les 837 gestes et les 1 817 images correspondent aux observations de la série 16. Les deux parcours retrouvent les commandes, plafonds, traces et récupérations de F. Les deux jeux ont chacun huit niveaux. Les 29 champs retenus sur les 30 relus attendent le contrôle du registre et du rendu combinés. Les autres propositions de la série 16 restent séparées. [Lecture action par action](series-17.md).
+
 ## 10 décembre 2026 · Point de reprise après la série 16
 
 **Dernière tête distante contrôlée** `63954bc6d1b0447848db3c8bd8ede6a60436bc95`. Branche `codex/sic-clarity-lot-3`. Le [gel de la série 16](https://github.com/yannick-fontan-1981/sra-playground/commit/a6e4699b0bd7ed13505ced1e79e56fa6dedc643a) est la dernière source exécutée. Les dossiers src, scripts et tests sont identiques entre ce gel et la tête de revue. Le déclencheur temporaire a été retiré. Les workflows sont inchangés par rapport à la tête de départ `d9e32a7a`. Main reste à `8ba33093ab9a5df17b87dfc1e78ff1cf37d76a65`. Aucune fusion ni publication du site par le lot.

@@ -279,3 +279,9 @@ Pour le transport de SS05, l’identité des pièces vient de leur trajet. Deux 
 ### Résultats du gel a6e4699b
 
 Le [rapprochement 16](review-progress.json) confirme la stabilité des champs Observed et des parcours. Le pluriel anglais de TN36 a été corrigé sur deux Why qui restent incomplets. Sur SS01, conserver les réserves de A376 et des 23 marches ambiguës, dont A435–437. Les A438–440 situent indépendamment l’objet, la pièce qui le pousse et la pièce qui reste en arrière. Les 975 décisions et le reset sont distincts. Le run 48617406350 ne couvre pas les scénarios de CASC et de SC25 des autres lots. Sur les versions déjà intégrées, rapprocher le lexique et les deux points d’appel avec les producteurs existants avant le contrôle commun.
+
+## Série 17 · Contrôles partagés
+
+Le [dossier de comparaison](series-17.md) distingue une mesure de silhouette et le contrôle de la marche. Un écart entre centres peut rester dans la case. Une sélection exige deux marques échangées sans translation. Une poussée exige la forme aux deux destinations et une troisième pièce immobile. La paire de SS05 est suivie à chaque image, même quand un mobile prend la place de l’autre. Le résultat du contact est disponible à A139. Seule la décision suivante dispose de la route de treize commandes.
+
+Les deux appels de contrôle de contact partagent le même calcul avant le geste. Il requiert un contact antérieur et laisse de côté les expériences test_contact. Conserver les producteurs et le rendu de main, notamment measuredFinding. Garder le pluriel switches. Contrôler CASC A67–68, SC25 A152–153 et les deux blancs de SS01 A37. La revue de ces témoins n’autorise aucune admission supplémentaire.
