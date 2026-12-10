@@ -1,6 +1,6 @@
 {
   "archive": "validation-local-04.zip",
-  "sha256": "1f77cf13477799c9ec687a4d341dec2d405cbca8c64b8ed7a907015845a14618",
+  "sha256": "6bba1c60fa0a863807ef0c7fee6f0be867ae2d911687f3b77c8d9ff8741ebb64",
   "entries": [
     {
       "path": "pola-clarity.tap",
@@ -91,6 +91,21 @@
       "path": "validation/verification03.log",
       "bytes": 89,
       "sha256": "bde38b75dc28986c251a560840fd7871e0d215f54b48c18b2373fb5ab555de85"
+    },
+    {
+      "path": "verify04.log",
+      "bytes": 167,
+      "sha256": "c3e018a0ea2b1564f5f7d124724ba39c546e9cd1db9161539d2e5feb8ff73fe0"
+    },
+    {
+      "path": "validation/verification04.log",
+      "bytes": 178,
+      "sha256": "b0b5034fbd7bea315cf5a1201e8328f2eb195105effe48536413b141bf162de5"
+    },
+    {
+      "path": "validation/counterchecks04.json",
+      "bytes": 373,
+      "sha256": "36dc79368ce9cec6658098488a5a6c86b2909792e1410491e88f226f14169b67"
     }
   ],
   "frozenSource": "b6a4e480fb7bc05af4a810be92c9eb00b77a67b4",
