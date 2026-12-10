@@ -6,7 +6,7 @@ Branche `codex/sic-clarity-lot-1`, tête de départ vérifiée `1cbf184b1993db96
 
 | Série | Source native | Run | Résultat vérifié |
 | --- | --- | --- | --- |
-| 03 | `42e7cd34789dd5807f255b8952930dd635c1bd3d` | 48471840399 | CD82 111, DC22 630, ETAG 274. 18 niveaux, 1 015 actions. Revue en cours. |
+| 03 | `42e7cd34789dd5807f255b8952930dd635c1bd3d` | 48471840399 | CD82 111, DC22 630, ETAG 274. 18 niveaux, 1 015 actions. [3 045 verdicts contrôlés](reviews-42e7cd34/audit.json). |
 | 04 | `17ead5ea26d49f15c37a1e45d2ae9bf143feacda` | [48473060324](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48473060324) | EVAS 86, FITE 64, FUIT 190. 18 niveaux, 340 actions. TypeScript et 120 tests réussis. |
 | 05 | `1cbf184b1993db969491a811fd242a7ecadd962f` | [48474411488](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48474411488) | G50T 301, GIGO 70, HOLE 78. 19 niveaux, 449 actions. TypeScript et 122 tests réussis. |
 
@@ -14,7 +14,18 @@ Les index [04](native-17ead5ea/artifact-index.json) et [05](native-1cbf184b/arti
 
 **Série 06 demandée** par `series-06-isos-keyd-sb26-facets-inventory-slots`. Source demandée `73aa8ed06f3bfdcf2d64e071d6ae750c8faf2817`, [run 48550003121](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48550003121) en cours. Les reçus F, leurs empreintes, les notes et les 20 préfixes ont été relus. F compte 33, 153 et 124 actions. Les 18 tests locaux des trois producteurs réussissent.
 
-**Prochaine action exacte** — Finaliser les trois catalogues 03 dans le viewer du lot et vérifier le run 06 avant tout autre lancement. Lire ISOS A1→A2 et A33, KEYD de A1 à la prise puis A153, SB26 A86 et A124 dans leurs niveaux. Les anciennes consignes de reprise ci-dessous sont historiques.
+### Série 03 relue sur chaque action
+
+| Note et revue | Why blancs | Check blancs | Observed blancs | Orange |
+| --- | ---: | ---: | ---: | ---: |
+| [CD82 · 3,3/5](reviews-42e7cd34/CD82-review-42e7cd34.md) | 58 | 87 | 0 | 188 |
+| [DC22 · 1,7/5](reviews-42e7cd34/DC22-review-42e7cd34.md) | 1 | 0 | 6 | 1 883 |
+| [ETAG · 3,1/5](reviews-42e7cd34/ETAG-review-42e7cd34.md) | 5 | 226 | 0 | 591 |
+| **Total** | **64** | **313** | **6** | **2 662** |
+
+383 champs admissibles sur 3 045, aucun triplet. Les catalogues portent sur la session exacte et restent propres au viewer du lot. CD82 A88 situe le geste qui prépare la marque orange, mais le résultat perd l’effet physique. DC22 A553 et A570 ont le même Why, admis uniquement après le déplacement conjoint constaté à A569. ETAG A131 garde le Check du pas immédiat. Le Why généralise à plusieurs précédents à partir d’un témoin comparable.
+
+**Prochaine action exacte** — Vérifier dans le navigateur les 15 actions demandées par `series-03-exact-fields`, collecter le run 06 puis poursuivre les lectures 04 à 06 à partir de leurs propres preuves. Les anciennes consignes de reprise ci-dessous sont historiques.
 
 <details>
 <summary>Historique des séries 01 à 05 avant la reprise</summary>
