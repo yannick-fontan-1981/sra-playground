@@ -1,7 +1,7 @@
 {
   "repo": "yannick-fontan-1981/sra-playground",
   "branch": "codex/sic-clarity-lot-2",
-  "head": "dcbf155ee934e5bde07a7615d56f9c38d335b28f",
+  "head": "068bbb4db38d6dd4af85214b60f1545c84e6f7d2",
   "base": "966661d1a2537918c5bb9be20f980efafdabd2ef",
   "baselineF": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
   "priority": {
@@ -1996,7 +1996,25 @@
     }
   ],
   "series6": {
+    "games": [
+      "SEQN",
+      "SK48",
+      "SNAR",
+      "SS07"
+    ],
+    "status": "requested_by_next_commit",
+    "expected": {
+      "levels": 28,
+      "actions": 1106
+    }
+  },
+  "evidenceExport": {
+    "source": "068bbb4db38d6dd4af85214b60f1545c84e6f7d2",
     "status": "pending",
+    "run": 48486786372
+  },
+  "series6Failed": {
+    "status": "typecheck_failed_before_any_game",
     "games": [
       "SEQN",
       "SK48",
@@ -2008,261 +2026,56 @@
       "actions": 1106
     },
     "source": "dcbf155ee934e5bde07a7615d56f9c38d335b28f",
-    "run": 48485888455
-  },
-  "evidenceExport": {
-    "status": "requested_by_containing_commit",
-    "sources": [
-      {
-        "key": "c410",
-        "sourceSha": "c410d7e48445083be6e8b3c3903ab8e19637667c",
-        "runId": 48476486819,
-        "artifactId": 16368138820,
-        "artifactName": "sic-clarity-lot-2-c410d7e48445083be6e8b3c3903ab8e19637667c-attempt-1",
-        "artifactDigest": "sha256:db2b74fef99bf113a16daa0f10798531e2b12518185709abf834b58ff644d969",
-        "games": {
-          "COLM": {
-            "actions": [
-              1,
-              7,
-              9,
-              18,
-              20,
-              21,
-              42,
-              43,
-              73,
-              103
-            ],
-            "animations": [
-              42,
-              103
-            ]
-          }
-        },
-        "rebuildGallery": false
-      },
-      {
-        "key": "series5a",
-        "sourceSha": "98fad8daecf669d72878416491c0d373c90f23a1",
-        "runId": 48480804182,
-        "artifactId": 16370493982,
-        "artifactName": "sic-clarity-lot-2-98fad8daecf669d72878416491c0d373c90f23a1-attempt-1",
-        "artifactDigest": "sha256:09d97d9a889c6f90d428a34ef34b38fdea4cf91524c3439344d80b491a51e5b3",
-        "games": {
-          "AR25": {
-            "actions": [
-              19,
-              33,
-              79,
-              132,
-              133,
-              209,
-              210,
-              225,
-              226,
-              255
-            ],
-            "animations": []
-          },
-          "SELE": {
-            "actions": [
-              10,
-              14,
-              36,
-              37,
-              38,
-              40,
-              44,
-              47,
-              48,
-              68,
-              70,
-              82,
-              96,
-              97,
-              117
-            ],
-            "animations": [
-              14,
-              47,
-              117
-            ]
-          }
-        },
-        "rebuildGallery": false
-      },
-      {
-        "key": "d693",
-        "sourceSha": "d693e56307b373918d39644c2491a4cbe6c23afd",
-        "runId": 48482544000,
-        "artifactId": 16371366380,
-        "artifactName": "sic-clarity-lot-2-d693e56307b373918d39644c2491a4cbe6c23afd-attempt-1",
-        "artifactDigest": "sha256:5f83de94492e63ba850b1bfab3ba5eb5ac9c24657862e070b8108e1681b9a9b0",
-        "games": {
-          "COMB": {
-            "actions": [
-              1,
-              2,
-              4,
-              12,
-              13,
-              14,
-              15,
-              19,
-              20,
-              41,
-              42,
-              60,
-              64,
-              78,
-              80,
-              89,
-              90
-            ],
-            "animations": [
-              90
-            ]
-          },
-          "RE86": {
-            "actions": [
-              1,
-              4,
-              26,
-              47,
-              61,
-              407,
-              408,
-              489,
-              490,
-              560,
-              561
-            ],
-            "animations": [
-              561
-            ]
-          },
-          "RECR": {
-            "actions": [
-              1,
-              2,
-              3,
-              4,
-              5,
-              10,
-              24,
-              34,
-              56,
-              72,
-              73,
-              74,
-              75,
-              86,
-              90,
-              134
-            ],
-            "animations": [
-              3,
-              5,
-              74,
-              134
-            ]
-          },
-          "CWSE": {
-            "actions": [
-              8,
-              11,
-              39,
-              40,
-              41,
-              42,
-              49,
-              58,
-              64,
-              73,
-              80,
-              93,
-              113,
-              116,
-              132,
-              157,
-              184,
-              195
-            ],
-            "animations": [
-              195
-            ]
-          }
-        },
-        "rebuildGallery": true
-      },
-      {
-        "key": "a988",
-        "sourceSha": "a988df137c8d010bb5db96f8a6dd5ba161234eb3",
-        "runId": 48483478029,
-        "artifactId": 16371950911,
-        "artifactName": "sic-clarity-lot-2-a988df137c8d010bb5db96f8a6dd5ba161234eb3-attempt-1",
-        "artifactDigest": "sha256:3f45e5a651fa5d065512a0de8b34948c8149b4f8daa525b6bcdae6c77e8206d2",
-        "games": {
-          "CGWL": {
-            "actions": [
-              31,
-              58,
-              64,
-              105,
-              106,
-              113,
-              125,
-              128,
-              129,
-              147,
-              155,
-              167
-            ],
-            "animations": [
-              125,
-              167
-            ]
-          },
-          "MEMO": {
-            "actions": [
-              1,
-              6,
-              7,
-              11,
-              32,
-              33,
-              41,
-              42,
-              43,
-              60
-            ],
-            "animations": [
-              60
-            ]
-          },
-          "LOGI": {
-            "actions": [
-              1,
-              2,
-              7,
-              16,
-              20,
-              21,
-              26,
-              27,
-              28,
-              29,
-              30
-            ],
-            "animations": [
-              30
-            ]
-          }
-        },
-        "rebuildGallery": false
-      }
+    "run": 48485888455,
+    "job": 148944531736,
+    "errors": [
+      "choice-revealed-grid-rationale.ts: state 'unverified' rejected at lines58/116; replaced by admitted state 'unconfirmed'"
     ]
   },
-  "checkpointNote": "Parent head at save; no native source is inferred from the commit containing this checkpoint."
+  "colmCorrectionEntries": [
+    {
+      "path": "src/sic/choice-queued-group-rationale.ts",
+      "sha": "5d18afa381f901d6c9444cf5662baab64990e1a4",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "tests/sic-queued-clarity.test.ts",
+      "sha": "65f0b2ac420cbd0e70be04e2198a27b6dbe1bb92",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "tests/fixtures/sic-queued-clarity-c410.json",
+      "sha": "7646750390e84ca7ac22ed5aff0179046c169593",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/colm-corrections-c410.md",
+      "sha": "c3d7eea4f3d29c372afcb7ecabac479e9c7d9633",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/colm-corrections-c410-examples.json",
+      "sha": "093a4d1d6c2a3551f53186ce1d18ebe6b0254398",
+      "mode": "100644",
+      "type": "blob"
+    }
+  ],
+  "seleCorrectionEntries": [
+    {
+      "path": "src/sic/choice-observed-relay-rationale.ts",
+      "sha": "100061046522f93d9287a768d78a4797bf624c09",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "tests/sic-observed-relay-clarity.test.ts",
+      "sha": "dc3b5df25bb251c4007f939cdcf5191b3d241583",
+      "mode": "100644",
+      "type": "blob"
+    }
+  ]
 }

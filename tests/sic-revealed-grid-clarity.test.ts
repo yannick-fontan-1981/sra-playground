@@ -30,7 +30,7 @@ test('A163 leads with the next measured exit and does not recycle the previous u
   const { raw, why, check } = render(f);
   assert.match(why, /^The marked exit at row 2, column 15 is the next tile of the measured route\./);
   assert.match(why, /Right can reach the marked exit.*from row 2, column 14/);
-  assert.doesNotMatch(why, /unverified|missing knowledge/);
+  assert.doesNotMatch(why, /unverified|unconfirmed|missing knowledge/);
   assert.match(check, /controlled piece occupies the marked exit at row 2, column 15/);
   assert.match(check, /game completes this level/);
   assert.equal(raw.facts.unknown, 1); assert.equal(raw.facts.remainingUnknown, 0); assert.equal(raw.facts.exitNext, true);
@@ -49,7 +49,7 @@ test('a pulse names the unknown entrance and reserve without promising a reveal 
   const { raw, why, check } = render({ ...base(), branch: 'scan_before_unknown_step', command: 'ACTION5', kind: 'pulse',
     charges: 2, uncertain: true, targetKnown: false, entryKnown: false,
     remainingRoute: [{ target: [1, 4], known: false }], remainingUnknown: 1 });
-  assert.match(why, /entry of the cell at row 5, column 2 remains unverified/);
+  assert.match(why, /entry of the cell at row 5, column 2 remains unconfirmed/);
   assert.match(why, /reserve of the pulses at pixel \(56, 2\) has 2 pulses/);
   assert.match(why, /Space can reveal/);
   assert.match(check, /Check whether Space reveals/);

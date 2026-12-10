@@ -11,7 +11,7 @@ Sources relues avant préparation :
 - `src/sic/choice-actor-rationales.ts` : blob `c1580ab2c6a15b6f40577347b0bff2f1c84d5c01` ;
 - grammaire commune : blob `7a1e737e05ef60f88c4d56e7d05a99256c8df53e` ;
 - notes F : blob `b355aabbe6bff73a47438f687642bf6497ed9216`, empreinte de l’échantillon SS07 `a3fbc1b58d76c084886b26f9a307f8eb5b9491b0729f12f6a5c46e0c16294c92` ;
-- reçu F : source exacte `4f9d2632957dfafcb9752a870435ca91d6ac4bc4`, arbre mesuré `27c8a9cb42c9cf3ce60cabf6d2b2a971bfa94d062b6e56ac9c84398cbdfb3f16`, trace `c9ac62fdc3829723bf153fa08392a3c030db98d6ac09a32a0361dfeca6d34272`, 549 actions, huit niveaux depuis L1 ;
+- reçu F : source exacte `4f9d2632957dfafcb9752a870435ca91d6ac4bc4`, arbre mesuré `27c8a9cb42c9cf3ce60cabf6d2b2a971bfa94d062b6e56ac9c84398cbdfb3f16`, `eventTrace` `c9ac62fdc3829723bf153fa08392a3c030db98d6ac09a32a0361dfeca6d34272`, 549 actions, huit niveaux depuis L1 ;
 - faits capturés F A5, A221 et A416 relus dans l’extrait d’audit de l’agent chargé de la revue native.
 
 Le test conserve les positions et les horizons des trois ancrages. Son préfixe de référence, sa palette et ses champs auxiliaires sont synthétiques : il ne remplace jamais le reçu natif.
@@ -21,6 +21,12 @@ Le test conserve les positions et les horizons des trois ancrages. Son préfixe 
 ### A5 — L1, geste 5 : approcher le test de retrait
 
 Le fait contact décrit un test de retrait à une position encore éloignée. La commande présente est `Up` : orange va de [4,7] à [4,6]. La commande suivante capturée est `Left`, de [4,6] à [3,6], qui atteint la position requise. L’objet est en [3,5]. Le plan contient trois commandes, index actuel zéro : deux restent après le geste courant. Rien n’autorise à demander dès A5 si l’objet a suivi le retrait.
+
+Composé F exact, même action, avant correction :
+
+> The selected orange piece can reach the object at row 6, column 4 with the measured direction. Check whether the object at row 6, column 4 follows the withdrawal of the selected orange piece. The planned contact requires the position of the selected orange piece at row 7, column 4. The selected plan ranks first among 3 eligible options with the retained priority.
+
+Le `Check` composé F est absent. L’extrait hérité de cette action n’a pas été récupéré pendant la panne du disque ; sa comparaison littérale reste à faire dans le reçu natif.
 
 Le candidat décrit successivement la position nécessaire au test, le déplacement actuel, le prochain `Left`, puis la question du retrait ultérieur. Son `Check` vise uniquement la position orange après `Up` et la comparaison de l’objet. Il ne transforme pas la question expérimentale en effet déjà attendu maintenant.
 
@@ -37,6 +43,12 @@ Référence de décision : `sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:
 ### A416 — L8, geste 1 : sélectionner avant le déplacement d’un objet
 
 La commande actuelle sélectionne vert. Orange est en [7,2], vert en [3,3]. Le mouvement suivant est `Right`, vert [3,3] → [4,3]. Le sous-fait `relay.future` prévoit l’objet [2,3] → [3,3], avec `remaining:0`. Ce zéro est l’index du premier mouvement dans la ligne du relais : il ne signifie pas que le clic courant déplace déjà l’objet.
+
+Composé F exact, même action, avant correction :
+
+> The selected model requires the simultaneous occupancy of 2 matching destinations. The displacement of 1 movable object requires the contact of the selected green piece at row 4, column 4. The projected contact may prepare the clearance of the crossing. The next effect requires the control of the selected green piece. The selected plan ranks first among 4 eligible options with the retained priority.
+
+Le `Check` composé F est absent. Ici aussi, le texte hérité exact sera comparé dans le reçu natif ; les phrases ci-dessus ne prétendent pas le remplacer.
 
 Le candidat rend le calendrier explicite : sélection maintenant, `Right` ensuite, déplacement prédit de la pièce **et** de l’objet lors de cette commande suivante. Le `Check` actuel demande la marque de sélection sur vert et la stabilité des deux pièces sur leurs cases. Il ne demande pas encore l’arrivée de l’objet.
 

@@ -17,5 +17,11 @@
     "conclusion": "verified_18_levels_257_actions"
   },
   "notes": "Four final games of lot 2, original budgets and commands; SS07 active producer unchanged, isolated common candidate excluded from native scores. HTML evidence streamed with lossless row runs; no admissions changed.",
-  "revision": 1
+  "revision": 2,
+  "previousAttempt": {
+    "sourceSha": "dcbf155ee934e5bde07a7615d56f9c38d335b28f",
+    "runId": 48485888455,
+    "conclusion": "typecheck_failed_before_any_game",
+    "fix": "Use existing grammatical state unconfirmed for nonconfirmed entries; no shared grammar change"
+  }
 }

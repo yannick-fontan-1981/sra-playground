@@ -55,7 +55,7 @@ export function revealedGridChoiceRationale(f: RevealedGridChoiceFacts, evidence
       object: noun('approach', { of: destination }) }));
     else if (f.marker) clauses.push(action('lack', { subject: noun('landing', { of: noun('mark', { modifier: 'directional', location: at(f.marker) }) }),
       object: noun('measurement') }));
-    else if (!f.entryKnown) clauses.push(action('remain', { subject: noun('entry', { of: entrance }), state: 'unverified',
+    else if (!f.entryKnown) clauses.push(action('remain', { subject: noun('entry', { of: entrance }), state: 'unconfirmed',
       destination: { preposition: 'on', term: noun('route', { of: destination }) } }));
     else clauses.push(action('lack', { subject: noun('layout', { modifier: 'nearby', of: piece }),
       object: noun('scan', { article: 'a', modifier: 'recorded' }) }));
@@ -113,7 +113,7 @@ export function revealedGridChoiceRationale(f: RevealedGridChoiceFacts, evidence
           : sentences(check(action('remain', { subject: piece, location: at(f.marker) })),
             check(action('continue', { subject: piece, destination: { preposition: 'in', term: noun('direction', { modifier: 'indicated' }) } }))));
     } else {
-      if (f.uncertain) clauses.push(action('remain', { subject: noun('entry', { of: entrance }), state: 'unverified' }),
+      if (f.uncertain) clauses.push(action('remain', { subject: noun('entry', { of: entrance }), state: 'unconfirmed' }),
         action('test', { subject: command, object: noun('entry', { of: entrance }), purpose: action('approach', { object: destination }) }));
       else clauses.push(action('be', { subject: target, object: noun('opening', { article: 'a', modifier: 'measured' }) }),
         action(gap(f.target, f.destination) < gap(f.from, f.destination) ? 'reduce' : 'allow', {

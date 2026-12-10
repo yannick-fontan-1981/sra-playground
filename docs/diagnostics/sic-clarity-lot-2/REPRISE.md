@@ -5,7 +5,7 @@
 - Branche : `codex/sic-clarity-lot-2`, base main/PR318 `966661d1a2537918c5bb9be20f980efafdabd2ef`.
 - Dernière source native vérifiée : `a988df137c8d010bb5db96f8a6dd5ba161234eb3`, run [48483478029](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48483478029), CGWL/MEMO/LOGI : 18 niveaux /257 actions, traces et préfixes F identiques. Artefact16371950911, SHA2563f45e5a651fa5d065512a0de8b34948c8149b4f8daa525b6bcdae6c77e8206d2.
 - Cumul distinct vérifié : **18 jeux /115 niveaux /2782 actions**. RE86 et RECR sont acquis par d693, même si son export HTML a échoué après la sauvegarde complète des reçus.
-- Série en cours : source `dcbf155ee934e5bde07a7615d56f9c38d335b28f`, run [48485888455](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48485888455), **SEQN, SK48, SNAR, SS07**, depuis L1, en série, plafonds d'origine. Attendu F : 28 niveaux /1106 actions. SS07 natif inchangé ; son candidat commun isolé n'entre pas dans la note native.
+- Série SEQN/SK48/SNAR/SS07 : première tentative `dcbf155e`, run48485888455, arrêtée avant les jeux au typage SNAR. La nouvelle demande de ce commit corrige les deux états avec `unconfirmed`, déjà admis, et conserve les plafonds et l'ordre L1.
 - Notes et avis de champs sont liés à leurs sources réellement relues. Registre commun inchangé ; aucun nombre d'avis favorables ne représente des admissions blanches.
 - Main, campagne complète 109 jeux et site attendent le rapprochement des cinq lots.
 
@@ -302,3 +302,7 @@ L'export du lot écrit maintenant les sections au fil de l'eau et regroupe sans 
 ## Reconstruction des preuves sans rejeu
 
 L’erreur d693 est confirmée : `RangeError: Invalid string length` dans `Array.join` lors de la concaténation finale de la galerie. Les980actions et les reçus sont intacts. Le workflow `sic-clarity-lot-2-evidence.yml` télécharge les artefacts c410/98/d693/a988, vérifie source, actions, choix exécutés, hashes des tableaux et références antérieures, puis exporte des planches PNG des pixels natifs. Il reconstruit aussi `review.html` de d693 à partir des textes déjà composés, sans appeler le moteur ni le composeur courant. Les moments utilisent `selectDecisiveMoments` et les empreintes de clauses publiées ; les retours réfutés ne sont pas réduits au seul booléen matched. Prochaine action : lire les quatre jobs d’export et leurs artefacts, puis inspecter effectivement les planches avant tout avis visuel.
+
+## Correction du contrôle SNAR avant toute exécution de la dernière série
+
+Run48485888455, source dcbf155e : deux états `unverified` ne font pas partie de l'union grammaticale ; le modificateur du même mot existe mais ne rend pas cet état valide. Les deux états deviennent `unconfirmed` et l'attente correspondante est ajustée. Aucun changement de grammaire ni de décision. Aucun jeu de cette tentative n'a été exécuté. La nouvelle demande porte uniquement SEQN/SK48/SNAR/SS07. Prochaine action exacte : lire son résultat puis les reçus. L'export des preuves historiques est en parallèle dans le run48486786372.
