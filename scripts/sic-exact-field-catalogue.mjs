@@ -48,7 +48,7 @@ export function readFieldReviews() {
       before:reference(row.decisionRef??row.beforeRef??row.capturedAt?.observationRef??row.evidence?.beforeRef),
       after:reference(row.afterRef??row.returnedEvidenceRef??row.evidence?.afterRef),
       beforeHash:row.beforeSha256??row.proof?.beforeSha256, afterHash:row.afterSha256??row.proof?.afterSha256,
-      clauseShape:extra.shape, cited:extra.cited, reviewId:row.id??extra.id};
+      clauseShape:extra.shape, reviewedSignature:extra.signature, cited:extra.cited, reviewId:row.id??extra.id};
     if(extra.alternative && (!item.before || !item.after))return skip('unbound alternative');
     records.set(id,[...values,item]);
   }
@@ -245,6 +245,22 @@ export function readFieldReviews() {
     assert.equal(r.channel,'result');
     put(2,more,r.game,r,r.sourceSha,'observed',r.verdict==='approved' && !!r.reviewNotes,
       r.legacyText,r.composedText,{alternative:true});
+  }
+  // Reviewed field deltas bind one displayed sentence and one native decision.
+  // A shared control retains its earlier review only with the reviewed new signature.
+  const deltas=join(five,'reader-admissions.json');
+  if(existsSync(deltas)) {
+    const review=read(deltas),seen=new Set();
+    assert.equal(review.schema,'sic.lot5.reader-admissions.v1');
+    for(const r of review.entries) {
+      const key=names.find(k=>channels[k]===r.field);
+      const id=address(r.game,r.action,r.field);
+      assert.ok(key && !seen.has(id) && /^[a-f0-9]{64}$/.test(r.signature),id);
+      seen.add(id);
+      put(5,deltas,r.game,r,r.source??review.source,key,true,r.inherited,r.text,
+        {signature:r.signature,id});
+      assert.equal(records.get(id)?.[0]?.reviewedSignature,r.signature,id);
+    }
   }
   return {records,omitted,sources:Object.fromEntries(sources)};
 }

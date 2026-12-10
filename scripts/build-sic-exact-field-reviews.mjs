@@ -146,6 +146,7 @@ export function createProjection(sourceSha,directory,targets=viewerTargets) {
             }
             const signature=exactFieldDigest(option);
             if(!signature){reason='missing evidence or non-source clause';continue}
+            if(r.reviewedSignature && r.reviewedSignature!==signature){reason='changed reviewed decision';continue}
             const fields=registry[game]??={}, tokens=fields[field]??=[];
             assert.ok(!tokens[sequence-1]);
             tokens[sequence-1]=signature;

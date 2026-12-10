@@ -1,0 +1,43 @@
+name: SIC lot 5 post-merge comparison
+on:
+  push:
+    branches: [codex/sic-clarity-lot-5]
+    paths: ['.github/workflows/sic-lot5-reprojection.yml','scripts/verify-sic-lot5-reprojection.mjs','scripts/sic-exact-field-catalogue.mjs','scripts/build-sic-exact-field-reviews.mjs']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      NATIVE: '48645027465'
+      SOURCE: '7baa15902b37fdeee8e9c5ef8189b3582b82e1dd'
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: |
+          npm ci
+          node --check scripts/verify-sic-lot5-reprojection.mjs
+          node --input-type=module -e "import {readFieldReviews} from './scripts/sic-exact-field-catalogue.mjs'; const r=readFieldReviews(); console.log('REVIEWED',r.records.size)"
+          git fetch --depth=1 --no-tags origin "$SOURCE"
+          git diff --quiet "$SOURCE" HEAD -- src package.json package-lock.json
+      - name: Rebuild reviewed signatures from the merged native source
+        run: |
+          gh run download 48643419924 --pattern 'verified-*-1' -D before
+          for i in $(seq 1 72); do
+            [[ "$(gh run view "$NATIVE" --json status --jq .status)" == completed ]] && break
+            sleep 20
+          done
+          gh run download "$NATIVE" --pattern 'reader-*-1' -D native
+          node --max-old-space-size=6400 scripts/verify-sic-lot5-reprojection.mjs "$SOURCE" native before report
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sic-lot5-main-comparison-${{ github.run_attempt }}
+          path: report/
+          retention-days: 60
