@@ -267,3 +267,12 @@ Le reçu du run `48481898597` confirme 173 actions et 6 niveaux, avec les quatre
 Exemple : A70–72 nomme maintenant la pièce contrôlée blanche et le support bleu observés, au lieu de reprendre la couleur cyan initiale. À A9/A11, les directions encore non mesurées sont explicites ; le motif des coins reste insuffisamment dit et conserve l’orange. Les preuves et neuf fichiers de reprise sont dans `series-03/d2bb9230/`.
 
 **Prochaine action :** finir CN04 / WA30 / CRAF / MIND et les deux matrices communes F, puis commettre l’index consolidé et les actions Playground. La correction FOGW ne change ni le parcours ni le registre d’admission.
+
+
+## CN04 et MIND : revues finales, sauvegarde après arrêt de l’exécuteur
+
+CN04 sur `1bdb9353`, run `48479980776` : revue de 68 actions / 204 champs, **3,2/5**, 20 Why et 32 Check éligibles, aucun Observed. Les 68 lignes natives sont vérifiées par offset/hash ; les 204 textes hérités et 68 Observed sont identiques à F. A202→A203 conserve le repère actuel au lieu de l’attribuer à une sélection antérieure. Le repère « origin of footprint » et le lien « earlier action » restent à traiter en commun.
+
+MIND sur `78666b51`, run `48482958716` : revue de 32 actions / 96 champs, **3,8/5**, 31 Why et 26 Check éligibles, aucun Observed. Exactement 24 Why ajoutent « among the compared trials ». Les autres champs, faits, références, observations et 33 images sont identiques à la revue `1bdb9353` ; les décisions sont reconduites uniquement après cette preuve d’identité. Aucun nouveau défaut concret n’est apparu.
+
+L’exécuteur local est passé hors ligne après les rejeux réussis et pendant la consolidation documentaire. Les sauvegardes GitHub continuent ; aucun résultat natif n’est perdu ni relancé. **Prochaine action exacte :** terminer WA30 et CRAF à partir des journaux natifs déjà disponibles, puis les matrices AS66/LS19 si leurs données exactes sont accessibles ; conserver une limite explicite pour tout contrôle non terminé. Sauvegarder l’audit des sources et la remise consolidée sur cette branche.
