@@ -202,6 +202,29 @@ export function actorChoiceRationale(facts: ActorChoiceFacts, evidence: readonly
   const relay = relayReason(facts, facts.relayStep && facts.knownSelection && facts.select === undefined
     ? [...evidence, facts.knownSelection] : evidence);
   if (relay) return relay;
+  // A held flag in the route can refer to its initial layout. Once the
+  // original holder has moved on, explain only the measured direction and
+  // projected destination. The receipt of this step is still in the future.
+  const route = facts.relay, goal = facts.unoccupied[0], end = facts.to;
+  if (route?.held?.before && route.held.after && facts.index > 0 && facts.select === undefined
+      && !facts.relayStep && !facts.revision && !facts.contact && !facts.objectMove && !facts.reflection
+      && route.future?.kind === 'destination' && !route.swap && !route.addedSupports.length && !route.movedLoads.length
+      && facts.actors.some(a => a.ink === facts.actor && sameCell(a.cell, route.held!.control))
+      && end && !sameCell(facts.from, route.held.control) && !sameCell(end, route.held.control)
+      && goal && facts.unoccupied.length === 1 && route.goals.some(p => sameCell(p, goal))
+      && route.finalActors.some(p => sameCell(p, goal)) && route.remaining === facts.planned - facts.index
+      && facts.directions.some(d => d.action === facts.command && evidence.includes(d.evidence)
+        && d.axis[0] === end[0] - facts.from[0] && d.axis[1] === end[1] - facts.from[1])) {
+    const active = noun('piece', { ink: facts.actor });
+    return choiceRationale('actors.follow_required_route', sentences(
+      action('move', { subject: command(facts.command), object: active, origin: at(facts.from),
+        destination: { preposition: 'to', term: at(end) }, tense: 'should' }),
+      action('require', { subject: noun('route', { modifier: 'selected' }),
+        object: count('command', route.remaining, undefined, 'remaining'),
+        purpose: action('reach', { object: destination(goal) }) })),
+      { ...facts }, evidence, { expected: check(action('move', { subject: active,
+        origin: at(facts.from), destination: { preposition: 'to', term: at(end) } })) });
+  }
   // Do not change the recorded facts or evidence of unrelated route choices.
   // Their reviewed expectations are bound to the entire original certificate.
   if (facts.relayStep) {

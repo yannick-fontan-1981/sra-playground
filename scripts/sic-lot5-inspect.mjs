@@ -52,6 +52,10 @@ const selected={
  RSWP:[61,62,63,64,65,66,67,68,109,110], REWI:[1,2,3,27,28,29,30,31],
  LS20:[8,295,345,346,347,392,393], SS06:[103,104,105,405], SS08:[334,335,336],SS09:[448,449,450],
 };
+const additional = JSON.parse(readFileSync('docs/diagnostics/sic-clarity-lot-5/campagne-2-actions.json'));
+for (const [game, actions] of Object.entries(additional)) {
+  selected[game] = [...new Set([...(selected[game] ?? []), ...actions])].sort((a,b)=>a-b);
+}
 const docs=JSON.parse(readFileSync('docs/diagnostics/sic-clarity-lot-5/review-register.json'));
 const memory=new Map();
 const decisions='docs/diagnostics/sic-clarity-lot-5/reader-admissions.json';

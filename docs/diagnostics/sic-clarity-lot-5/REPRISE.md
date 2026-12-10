@@ -4,6 +4,8 @@
 
 Les mesures de la campagne précédente restent la référence avant confrontation du nouveau rejeu au panneau. Les propositions sont séparées du registre actif.
 
+Série C — SS09, SS06. Distinguer l’état au départ du plan, le retour précédent et le geste en cours. Reprendre les 21 jeux et les 11 témoins depuis L1. Actions supplémentaires dans campagne-2-actions.json.
+
 Série B — GMAP, TRIA, REWI. Conserver le dernier test immobile et distinguer le dernier choix d’un classement. Nommer la commande des trois issues possibles et le premier pixel du témoin fixe. Tester les autres utilisateurs de la grammaire.
 
 Série A — SS08, LS20, RSWP. Contrôler le retour complet après la pose, l’entrée du transfert et les stocks après sélection. Les tests de ces trois familles passent. Rejouer les producteurs sur le gel commun.
