@@ -12,7 +12,32 @@ Source rejouée **`804e4edd7e6b09ebf88bf7788dabdab68be0bf8d`**, [run 48563648553
 
 Le [prototype SS01](ss01-prepared-physical-step.patch) est réservé à l’intégration commune. Les tests du prototype ne qualifient aucun texte de ce rejeu.
 
-**Prochaine action exacte — terminer la lecture 05.** Reprendre les 29 actions SIGN, 59 SMLP et 44 SS01 de [la sélection](replay-request.json). Vérifier le témoin de préparation SIGN A270–271, les pas de mouvement SMLP A59 et les deux rôles distincts SS01 A444. Contrôler séparément le reset à A279 et le changement de direction à A308 à partir des [faits du plan](evidence-804e4e/SS01/frontier.json.gz). Aucun rejeu nécessaire pour ces opérations.
+### Lecture de la série 05 et continuité
+
+Branche `codex/sic-clarity-lot-3`. Reçus archivés au commit `dbc3c18027e3738c23b2850e74cb4ae88da330a5`. [Index des comparaisons](series-05-verification.json), vérificateur et journaux locaux au commit **`afc911cc80fd15abb6e2c1c26f87bca87fbaea25`**. La source du rejeu reste `804e4edd`. Chaque proposition renvoie au texte anglais de cette action, à son empreinte et à ses preuves. Les notes concernent uniquement les candidats relus.
+
+| Revue | Actions | Why proposés | Check proposés | Observed proposés | Hérités | Note sur 5 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| [SIGN](sign-native-review-804e4e.json) | 29 | 18 | 20 | 0 | 49 | 3,3 |
+| [SMLP](smlp-native-review-804e4e.json) | 59 | 27 | 35 | 0 | 115 | 3,1 |
+| [SS01](ss01-native-review-804e4e.json) | 44 | 0 | 1 | 2 | 129 | 1,9 |
+| Total | 132 | 45 | 56 | 2 | 293 | |
+
+- **SIGN.** A105 conserve trois déplacements jusqu’à la marque et deux emplacements remplis sur quatre. A270 change un voyant de préparation sur deux. Le compteur revient à trois sur quatre. [A271](evidence-804e4e/SIGN/action-271.json.gz) réutilise ce retour pour justifier la deuxième pression sur Space, curseur maintenu ligne 22, colonne 28. L’image 4 confirme le remplissage. Le composé Observed ne donne que la fin du niveau.
+- **SMLP.** A1 montre deux approches aux images 49 et 65. A2 égalise les longueurs à 17 pas et A3 vérifie la simultanéité. A13 compare deux formes de 47 et 16 pixels. De A5 à A27, répéter quatre fois « stayed unchanged » à chaque essai masque la suite. Les couleurs de plusieurs formes sont aussi mal nommées. À [A59](evidence-804e4e/SMLP/action-59.json.gz), les huit modèles prévoient cinq arrivées au pas 24. Les cinq couleurs approchent le récepteur à l’image 72 et quittent son voisinage à l’image 73. L’hérité seul décrit ce résultat.
+- **SS01.** A37 contrôle la couverture du point (43,31) et constate que la pièce le manque. A39 prépare une poussée ultérieure. A442 déplace le pair sur sa marque, ligne 6, colonne 5. Le marcheur suit les cases 146, 147 et 148. À A443, Observed situe le mouvement de trois pixels et retire une cible erronée. À [A444](evidence-804e4e/SS01/action-444.json.gz), le marcheur rejoint la ligne 7, colonne 17. Les deux Why lui attribuent encore la marque de l’autre pièce. L’hérité reste en orange avec cette erreur signalée.
+
+**[Reset SS01 après A279](ss01-recovery-804e4e.json), hors des 396 champs.** Le jeu autorise Undo. Pour ce blocage, la politique de SIC choisit Reset. Le Why composé ne distingue pas ces deux faits et ne situe pas le miroir. Le contrôle de présentation hors ligne retrouve le Why hérité et les validations antérieures de Check et Observed. L’image de retour est identique à celle d’avant A251, avec cinq niveaux acquis. Les retours de A278 et A307 coïncident. En [A308](evidence-804e4e/SS01/action-308.json.gz), le plan écarte la poussée vers le haut et déplace la croix vers le bas, de 158 à 180. Le [supplément](evidence-804e4e/SS01/frontier.json.gz) conserve la poussée écartée et les deux destinations du relais.
+
+TypeScript et 130 tests CI réussis. Les contrôles locaux couvrent 40 tests ciblés, 22 tests de récupération et de présentation et huit contre-épreuves sur les données. Sur les mêmes sources `src` et `scripts`, le contrôle de continuité en mode SIC seul passe sur SIGN (117 commandes en continuation sur 271, six niveaux) et SS01 (243 sur 444, huit niveaux). Le premier essai local SIGN en mode de secours est exclu. [Manifeste](validation-local-04b-05-manifest.json) et [archive des journaux locaux](validation-local-04b-05.zip). Les journaux natifs complets restent dans les deux artefacts GitHub.
+
+### Bilan sans double comptage et prochaine action
+
+En remplaçant les 33 décisions LP85 de 04 par les 34 de 04b, les séries 03 à 05 donnent **337 actions et 1 011 champs**. Les 261 propositions se répartissent en 113 Why, 146 Check et 2 Observed. Les 750 autres champs restent hérités. Ce périmètre exclut le reset autonome, CAVA 02b et le [dossier d’intégration des 58 champs](review-lot3.json). Ce dernier est inchangé et revérifié sur 44 actions. Aucun ajout au registre, aucune fusion sur main ni publication du site. Le contrôle complet de continuité reste à faire avant intégration.
+
+Depuis la racine, exécuter `node docs/diagnostics/sic-clarity-lot-3/verify-series.mjs` pour vérifier les quatre séries archivées et la présentation du reset. Le vérificateur affiche les deux passages de LP85 séparément. Le [dossier commun](COMMON-INTEGRATION.md) recense les corrections qui exigent une intervention sur les producteurs partagés.
+
+**Prochaine action exacte — SMLP L3 A32–37, sur les preuves existantes.** Ouvrir [A32](evidence-804e4e/SMLP/action-32.json.gz), les quatre clics A33–36 et [A37](evidence-804e4e/SMLP/action-37.json.gz). Dans `src/sic/shared-arrival.ts` et `src/sic/choice-shared-arrival-step.ts`, rattacher chaque clic à la porte choisie, aux positions qui doivent rester stables et au pas prévu avant le geste. Vérifier les bascules réelles et expliquer pourquoi A37 lance alors que huit des douze ordres compatibles prévoient une arrivée commune au pas 18. Tester une porte voisine, une position modifiée, une référence absente et un désaccord entre modèles. Si le producteur change, rejouer SMLP seul depuis L1 et comparer aux 59 décisions de 05. Le prototype SS01 reste séparé. La [série 06](series-06-prereview.json) réunit ensuite SS05, STCK et SU15. Contrôler d’abord leurs reçus F et les séquences SS05 A1–2, A103 et A393, STCK A1–5 et A52, SU15 A1–2, A9 et A122.
 
 ## Rejeu LP85 vérifié le 10 décembre 2026
 
@@ -51,9 +76,9 @@ Les reçus sont sauvegardés en `2ef83c157ac7da4e8eff4e9a65922a39971e9a52`. [L�
 - **LP85.** A12 doit être rattaché à A10, malgré l’essai intermédiaire A11. A61 perd temporairement une correspondance. A110 ne permet pas de réduire les douze possibilités. À A182 en L8, le jaune prévu au pixel (19,19) ne vient pas. Le gris clair contredit la permutation retenue. A183–184 mesurent deux autres contrôles et A185 retrouve une route en cinq clics. A189 permet de vérifier les trois marques jaunes. Le lien entre le refus et les deux nouveaux essais manque encore dans le composé.
 - **POLA.** À A23, la cible est occupée à l’image 2 sur 4. À A38, elle l’est à l’image 3 sur 5. Elle redevient libre dans les deux cas. À A40, l’occupation persiste des images 3 à 5. Le « stays empty » hérité mérite également une correction. La comparaison du mouvement et de l’arrêt reste nécessaire avant toute admission du résultat.
 
-### Contrôle reproductible et prochaine action
+### Contrôle historique avant 04b
 
-Depuis la racine, exécuter `node docs/diagnostics/sic-clarity-lot-3/verify-series.mjs` pour vérifier les deux index, leurs rapports, les paquets et le rendu anglais sans rejeu. Les tests négatifs refusent un texte proposé d’empreinte différente, un paquet emprunté à une autre action, un verdict altéré et un reçu tronqué. Le [dossier initial](admission-validation.json) se vérifie séparément par `node scripts/validate-sic-clarity-lot-3-admissions.mjs`. Les journaux locaux sont dans [l’archive de validation](validation-local-04.zip). Les journaux des rejeux restent dans les artefacts GitHub.
+Depuis la racine, exécuter `node docs/diagnostics/sic-clarity-lot-3/verify-series.mjs` pour vérifier les index, leurs rapports, les paquets et le rendu anglais sans rejeu. Les tests négatifs refusent un texte proposé d’empreinte différente, un paquet emprunté à une autre action, un verdict altéré et un reçu tronqué. Le [dossier initial](admission-validation.json) se vérifie séparément par `node scripts/validate-sic-clarity-lot-3-admissions.mjs`. Les journaux locaux sont dans [l’archive de validation](validation-local-04.zip). Les journaux des rejeux restent dans les artefacts GitHub.
 
 Sur les séries 03 et 04, **204 actions et 612 champs relus** donnent **63 Why et 89 Check proposés**, aucun Observed proposé et 460 champs à garder en orange. Ces 152 propositions n’ont pas été ajoutées au dossier des 58 ni au registre commun. Le périmètre CAVA 02b est séparé. Aucun déploiement ni contrôle du viewer publié sur ces SHA.
 
