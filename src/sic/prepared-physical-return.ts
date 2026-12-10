@@ -170,7 +170,7 @@ export function preparedPhysicalReturn(receipt: DirectionalReturn, choice: Captu
   boards?: Boards): Clause | undefined {
   const { nativeCheck, sessionId, fromLevel } = receipt, { observationRef, sequence, level } = choice.capturedAt;
   const after = nativeCheck?.observationRef;
-  if (!boards || !choice.expected || choice.facts.offset !== choice.capturedAt.stepIndex || !['prepared.reach_contact_stance', 'prepared.prepare_object_displacement', 'prepared.cursor_select', 'prepared.relay_finish', 'prepared.approach_mechanism_test'].includes(choice.criterion)
+  if (!boards || !choice.expected || choice.facts.offset !== choice.capturedAt.stepIndex || !['prepared.reuse_witnessed_access', 'prepared.reach_contact_stance', 'prepared.prepare_object_displacement', 'prepared.cursor_select', 'prepared.relay_finish', 'prepared.approach_mechanism_test'].includes(choice.criterion)
     || nativeCheck?.family !== 'sic_test_prepared_effects' || !after || !sessionId || receipt.restart || receipt.gameOver
     || fromLevel !== receipt.toLevel || fromLevel !== level || sequence + 1 !== receipt.sequence || !boards.before[0]?.length
     || boards.before.length !== boards.after.length || boards.before.some((row, y) => row.length !== boards.before[0]!.length
@@ -179,7 +179,7 @@ export function preparedPhysicalReturn(receipt: DirectionalReturn, choice: Captu
   const pre = /:revision:(\d+):frame:[a-f0-9]+$/.exec(observationRef), post = /:revision:(\d+):frame:([a-f0-9]+)$/.exec(after);
   if (!observationRef.startsWith(prefix) || !after.startsWith(prefix) || !pre || !post
     || Number(post[1]) !== Number(pre[1]) + 1 || nativeCheck.boardFingerprint && nativeCheck.boardFingerprint !== post[2]) return;
-  if (choice.criterion === 'prepared.reach_contact_stance' || choice.criterion === 'prepared.prepare_object_displacement')
+  if (choice.criterion === 'prepared.reuse_witnessed_access' || choice.criterion === 'prepared.reach_contact_stance' || choice.criterion === 'prepared.prepare_object_displacement')
     return !won && receipt.frameCount === 1 && boards.frames?.length === 1 && identical(boards.after, boards.frames[0]!)
       ? observedContactLeg(choice, receipt, boards.before, boards.after) : undefined;
   if (choice.criterion === 'prepared.approach_mechanism_test') return won ? undefined : approachReturn(choice, receipt, boards);

@@ -194,3 +194,45 @@ test('a bridge pattern can shift separately from fixed pieces, with ambiguous ch
   assert.match(empty, /piece with the outline moves/);
   assert.doesNotMatch(empty, /movable|stay in place/);
 });
+
+test('the approach ends at the reflection point, before any landing is tested', () => {
+  const p = route();
+  p.localRoute = { purpose: 'reach_reflection', commands: 2 };
+  p.marks = { '11,23': [2] };
+  const first = read(p, 0, '41,35');
+  assert.match(first.why, /planned route reaches row 11, column 8 in 2 moves.*Up would move.*row 12, column 8/);
+  assert.match(first.why, /test a reflection from row 11, column 8 toward the exit.*mark at row 8, column 4 should remain occupied/);
+  assert.doesNotMatch(first.check!, /reflection|exit/);
+  const last = read(p, 1, '41,35');
+  assert.match(last.why, /^Up would move.*row 11, column 8.*test a reflection/);
+  assert.doesNotMatch(last.why, /2 moves|landing/);
+  assert.doesNotMatch(read(p, 0, p.target).why, /test a reflection/);
+  p.localRoute.commands++;
+  assert.doesNotMatch(read(p, 0, '41,35').why, /test a reflection/);
+});
+
+test('the trial binds the visible landing and compares the pieces without assuming success', () => {
+  const p = route();
+  delete p.localRoute;
+  p.reflectionTrial = true;
+  p.memory.witness = earlier;
+  p.steps = [{ action: { action_ref: 'ACTION5', data: {} }, after: { actor: p.target, bodies: p.start.bodies } }];
+  const probe = read(p, 0, '41,35');
+  assert.match(probe.why, /visible mark matches the projected landing at row 11, column 8.*Space.*test the reflection from row 13, column 8/);
+  assert.match(probe.check!, /whether the piece with the outline appears at row 11, column 8.*pieces at row 8, column 4 and row 11, column 16 stay in place/);
+  p.memory.witness = 'uncited';
+  assert.equal(read(p, 0, '41,35').check, undefined);
+  p.memory.witness = earlier;
+  p.target = '20,20';
+  assert.equal(read(p, 0, '41,35').check, undefined);
+});
+
+test('a local exit route counts the entire path while the check concerns one step', () => {
+  const p = route();
+  p.target = '23,26';
+  p.localRoute!.commands = 4;
+  assert.match(read(p, 0, p.target).why, /exit at row 9, column 8 in 4 moves/);
+  const next = read(p, 1, p.target);
+  assert.match(next.why, /exit at row 9, column 8 in 3 moves.*Up would move.*row 11, column 8/);
+  assert.doesNotMatch(next.check!, /completion|exit/);
+});

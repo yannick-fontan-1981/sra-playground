@@ -8,11 +8,58 @@ import type { RelayStep } from './relay-transport-plan.ts';
 import type { CapturedChoiceRationale } from './choice-rationale.ts';
 import type { DirectionalReturn } from './directional-return.ts';
 import { commandTerm } from './choice-input-rationale.ts';
-import { action, check, count, noun, relate, sentences, site, type Clause } from './reasoning-english.ts';
+import { action, check, count, noun, relate, sentences, site, such, type Clause } from './reasoning-english.ts';
 
 const controlled = noun('piece', { modifier: 'controlled' });
 const valid = (n: unknown): n is number => typeof n === 'number' && Number.isSafeInteger(n) && n >= 0;
 const tile = (rows: NativeRows, box: NativeBox) => rows.slice(box[1], box[3] + 1).flatMap(r => r.slice(box[0], box[2] + 1));
+
+// The terminal memory records an advance after a move toward this class of
+// mark. Neither contact with it nor a second success follows from that fact.
+const precedent = () => relate('when',
+  action('complete', { subject: such('SIC'), object: noun('level', { article: 'a', modifier: 'earlier' }), tense: 'past' }),
+  action('move', { subject: controlled, tense: 'past', destination: { preposition: 'toward', term: noun('mark',
+    { article: 'a', modifier: 'matching' }) } }));
+
+// A plan can include another push after a boundary placement. Always stop
+// at the first interaction, even if its destination is not ordinary floor.
+export function scoredApproach(c: FrontierContact, index: number, expected: Clause | undefined) {
+  const { project, width, scoringObservationRef } = c;
+  const s = project.steps[index];
+  if (c.relay || !c.role || !c.actor || !scoringObservationRef || !c.priorContact || !expected || !s || s.role
+    || project.purpose !== 'reach_goal' || !valid(project.site) || !valid(width) || !width || !c.origin?.every(valid)
+    || !c.pitch?.every(v => valid(v) && v > 0) || s.op === c.transform || !/^ACTION[1-4]$/.test(s.op)) return;
+  const command = commandTerm(s.op);
+  if (!command) return;
+  const at = (n: number) => site(n % width + 1, Math.floor(n / width) + 1);
+  const mark = noun('mark', { location: at(project.site) });
+  const motion = action('move', { subject: command, object: controlled, tense: 'can',
+    destination: { preposition: 'to', term: at(s.to) } });
+  const proof = { source: contactCellBox(c, s.from), target: contactCellBox(c, s.to), actor: c.actor, walk: true };
+  const j = project.steps.findIndex((leg, k) => k > index && (leg.role || leg.op === c.transform));
+  if (j < 0) {
+    if (project.steps.at(-1)?.to !== project.site || s.from === project.site) return;
+    const final = s.to === project.site;
+    if (final !== (index === project.steps.length - 1)) return;
+    const test = action('reach', { subject: controlled, object: mark });
+    return { proof, why: sentences(precedent(), final
+      ? action('move', { subject: command, object: controlled, tense: 'can', destination: { preposition: 'onto', term: mark } })
+      : action('move', { subject: command, object: controlled, tense: 'can',
+        destination: { preposition: 'to', term: at(s.to) }, purpose: action('approach', { object: mark }) })),
+      expected: final ? check(relate('and', test, action('advance', { subject: noun('level') }))) : expected };
+  }
+  const push = project.steps[j]!, premise = c.decisionPremises?.[j];
+  if (!push.role || push.passenger || !valid(push.placed) || !premise?.oppositeStance || !premise.destinationFree
+    || premise.actor !== push.from || premise.object !== push.to || premise.objectDestination !== push.placed
+    || s.from === project.site || (s.to === push.from) !== (j === index + 1)) return;
+  const object = noun('object', { location: at(push.to) });
+  return { proof: { ...proof, stationary: contactCellBox(c, push.to), objectCell: push.to, objectRole: push.role },
+    why: sentences(precedent(), ...(push.from === s.to ? [] : [motion]), action('need', { subject: noun('push', { modifier: 'next' }),
+      object: controlled, location: at(push.from), purpose: action('move', { object,
+        destination: { preposition: 'to', term: at(push.placed) } }) })),
+    expected: check(relate('while', action('move', { subject: command, object: controlled, origin: at(s.from),
+      destination: { preposition: 'to', term: at(s.to) } }), action('stay', { subject: noun('object'), location: at(push.to) }))) };
+}
 
 // Capture the actual contact grid. No subsequent picture can inform this choice.
 export function contactLeg(c: FrontierContact, index: number, rows: NativeRows | undefined, expected?: Clause) {
@@ -34,7 +81,8 @@ export function contactLeg(c: FrontierContact, index: number, rows: NativeRows |
     const ink = pixels[Math.floor(pixels.length / 2)]!;
     if (new Set(pixels).size !== 2 || pixels.filter(v => v === ink).length !== 1) return;
     return { proof: { ...proof, single: ink },
-      why: sentences(action('show', { subject: noun('board'), object: { ...count('pixel', 1), ink }, location: at(from) }),
+      why: sentences(...(c.role && c.scoringObservationRef ? [precedent()] : []),
+        action('show', { subject: noun('board'), object: { ...count('pixel', 1), ink }, location: at(from) }),
         action('require', { subject: noun('push', { modifier: 'next' }), object: controlled, location: at(to),
           purpose: action('move', { object: noun('object', { location: at(next.to) }), destination: { preposition: 'to', term: at(next.placed) } }) })),
       expected: check(relate('while', action('reveal', { subject: cmd, object: noun('outline', { modifier: 'complete', of: controlled }), location: at(to) }),
@@ -72,7 +120,7 @@ export function contactLeg(c: FrontierContact, index: number, rows: NativeRows |
       action('use', { object: noun('cell', { article: 'this' }), purpose })) };
 }
 
-type Proof = { source: NativeBox; target: NativeBox; actor: string; single?: number; fixed?: NativeBox; destination?: NativeBox };
+type Proof = { source: NativeBox; target: NativeBox; actor: string; single?: number; walk?: boolean; stationary?: NativeBox; objectCell?: number; objectRole?: string; fixed?: NativeBox; destination?: NativeBox };
 export function observedContactLeg(choice: CapturedChoiceRationale, r: DirectionalReturn, before: NativeRows, after: NativeRows): Clause | undefined {
   const { leg, step: s, width, priorContact } = choice.facts as unknown as { leg?: Proof; step: RelayStep; width: number; priorContact: string };
   if (!leg || !priorContact || !choice.evidence.includes(priorContact) || !valid(width) || !width || !s || !valid(s.from) || !valid(s.to)
@@ -101,6 +149,18 @@ export function observedContactLeg(choice: CapturedChoiceRationale, r: Direction
     && symbolicDigest(poseFamilyKey({ ...p, palette_value: p.color })).slice(0, 24) === id);
   const actors = shapes(after, target, leg.actor);
   if (actors.length !== 1 || shapes(before, target, leg.actor).length || b.includes(actors[0]!.color)) return;
+  if (leg.walk) {
+    if (s.role || !r.nativeCheck?.matched || r.nativeCheck.reason !== 'approach_pose_confirmed'
+      || !choice.facts.scoring || !choice.evidence.includes(String(choice.facts.scoring))
+      || shapes(before, source, leg.actor).length !== 1 || a.join() !== d.join() || b.join() !== c.join()) return;
+    const reached = action('move', { subject: controlled, origin: at(s.from),
+      destination: { preposition: 'to', term: at(s.to) }, tense: 'past' });
+    if (!leg.stationary) return reached;
+    if (!good(leg.stationary) || !valid(leg.objectCell) || !leg.objectRole
+      || shapes(before, leg.stationary, leg.objectRole).length !== 1
+      || tile(before, leg.stationary).join() !== tile(after, leg.stationary).join()) return;
+    return relate('while', reached, action('stay', { subject: noun('object'), location: at(leg.objectCell), tense: 'past' }));
+  }
   if (valid(leg.single)) {
     if (s.role || r.nativeCheck?.reason !== 'measure_prepared_return' || actors[0]!.color !== leg.single
       || a[Math.floor(a.length / 2)] !== leg.single || a.filter(v => v === leg.single).length !== 1) return;

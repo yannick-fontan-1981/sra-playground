@@ -40,6 +40,25 @@ export function fieldCarryStepChoice(plan: FieldCarryPlan, index: number,
       action('compare', { object: noun('position', { plural: true, of: pieces(before.bodies) }),
         destination: { preposition: 'after', term: command }, instrument: noun('position', { article: 'their', plural: true, modifier: 'current' }) })) });
   }
+  // This test is only proposed when the unique preview agrees with the
+  // reflected landing. It is still an experiment, not a measured command.
+  if (fallback.criterion === 'carry.test_matching_reflection' && plan.reflectionTrial) {
+    if (index || plan.steps.length !== 1 || direction || memory.mirror || !memory.witness
+      || !evidence.includes(memory.witness) || !exit || after.actor !== plan.target || before.actor === after.actor
+      || before.bodies.length !== after.bodies.length || before.bodies.some((b, i) => after.bodies[i] !== b)
+      || before.bodies.includes(after.actor) || bridge || localRoute || composition) return fallback;
+    const actor = noun('piece', { with: outline });
+    const landing = noun('landing', { modifier: 'projected', location: at(plan.target) });
+    const goal = action('test', { object: noun('reflection'), origin: at(before.actor),
+      destination: { preposition: 'toward', term: noun('exit') } });
+    const why = sentences(action('match', { subject: noun('mark', { modifier: 'visible' }), object: landing }),
+      action('use', { object: command, purpose: goal }));
+    const reach = action('appear', { subject: actor, location: at(after.actor) });
+    const expected = check(before.bodies.length ? relate('while', reach, action('stay', {
+      subject: pieces(before.bodies), manner: 'in place' })) : reach);
+    return choiceRationale(fallback.criterion, why, { ...fallback.facts, grid, witness: memory.witness },
+      evidence, { goal, expected });
+  }
   // The expected return depends on this step, not on whether the route
   // already demonstrates access to a linked crossing. Keep its own proof below.
   if (fallback.criterion === 'carry.reuse_feasible_carry_route' && !bridge?.linked) {
@@ -119,6 +138,33 @@ export function fieldCarryStepChoice(plan: FieldCarryPlan, index: number,
       return choiceRationale(fallback.criterion, why,
         { ...fallback.facts, grid, direction, ...(chain ? { radius, witness: memory.witness, chain } : { solo }) },
         evidence, { goal: fallback.goal, expected });
+    }
+    // The solver can stop its local search at a takeoff square. Its path
+    // length excludes the untested command, and may exceed the issued prefix.
+    const approach = localRoute?.purpose === 'reach_reflection' && plan.target !== exit;
+    const direct = localRoute?.purpose === 'reach_exit' && plan.target === exit;
+    if (localRoute && (approach || direct) && !bridge && !composition && !plan.reflectiveRoute
+      && Number.isSafeInteger(localRoute.commands) && localRoute.commands >= plan.steps.length
+      && (plan.steps.at(-1)?.after.actor === plan.target) === (localRoute.commands === plan.steps.length)
+      && !plan.steps.slice(0, -1).some(s => s.after.actor === plan.target)
+      && before.actor !== plan.target && bodies.length <= 1) {
+      const remaining = localRoute.commands - index;
+      const target = approach ? at(plan.target) : noun('exit', { location: at(exit) });
+      const goal = action('reach', { object: target });
+      const held = Object.keys(plan.marks).filter(mark => before.bodies.includes(mark) && after.bodies.includes(mark));
+      const why: Clause[] = [];
+      if (remaining > 1) why.push(action('reach', { subject: noun('route', { modifier: 'planned' }),
+        object: target, destination: { preposition: 'in', term: count('move', remaining) } }));
+      why.push(action('move', { subject: command, object: actor, tense: 'would',
+        destination: { preposition: 'to', term: remaining === 1 ? target : at(after.actor) } }));
+      if (approach) why.push(action('test', { subject: such('SIC'), object: noun('reflection', { article: 'a' }),
+        tense: 'can', origin: at(plan.target), destination: { preposition: 'toward', term: noun('exit') } }));
+      if (bodies.length) why.push(action('carry', { subject: outline, tense: 'should',
+        object: pieces([bodies[0]!.from]), destination: { preposition: 'to', term: at(bodies[0]!.to) } }));
+      if (held.length) why.push(action('remain', { subject: noun('mark', { plural: held.length > 1 ? true : undefined,
+        location: termList(...held.map(at)) }), tense: 'should', state: 'occupied' }));
+      return choiceRationale(fallback.criterion, sentences(...why), { ...fallback.facts, grid, direction, remaining, held,
+        ...(bodies.length ? { witness: memory.witness } : {}) }, evidence, { goal, expected });
     }
     return choiceRationale(fallback.criterion, fallback.clause,
       { ...fallback.facts, grid, direction, ...(bodies.length ? { witness: memory.witness } : {}) },
