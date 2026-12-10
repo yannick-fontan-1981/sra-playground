@@ -1,5 +1,7 @@
 # Résultats physiques des trois priorités du lot 2
 
+**Après le témoin 046** — Les [rejeux natifs 17 et 18](native-verification.md) transportent les faits jusqu’au reçu. Le [lecteur isolé et les huit comparaisons](review.md) ont été contrôlés séparément. Les limites de transport décrites ci-dessous concernent les reçus historiques de 046.
+
 Les cinq gestes ont **15 alternatives Observed et aucun avis favorable** sur le reçu `046ec049d8e29055889336e6fa86f8b0a376edd1`. Pour chaque geste les deux premières alternatives donnent le même compte de pixels. La troisième indique seulement si le retour confirme ou contredit la prédiction. Le panneau choisit une seule formulation. Les répétitions de l’export ne décrivent donc pas des répétitions à l’écran.
 
 Les faits ci-dessous sont des critères de vérification. Ils ne représentent pas de nouvelles phrases émises. Les avis de Why et Check restent indépendants. Aucune modification de note ou d’admission ne découle de ce test.

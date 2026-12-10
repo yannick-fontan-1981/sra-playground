@@ -27,9 +27,10 @@ function linked(c,r,f,q) {
     if (c.matched!==true || q.selecting!==true || !same(f.marker,f.activeMarker)
       || !same(f.from,f.actual) || !same(f.predicted,f.from) || !still.every(point)
       || still.length!==q.otherGroups+1 || !distinct(still) || !still.some(p=>same(p,f.actual))) return;
+    const central = noun('piece',{modifier:'central',location:at(f.actual)});
+    const pieces = still.length===1 ? central : pair(central,count('piece',still.length-1,undefined,'other'));
     return sentences(past('become',noun('mark',{location:at(f.activeMarker)}),{state:'active'}),
-      past('stay',count('piece',still.length,still.length > 1 ? still.length : undefined,'central'),{manner:'in place'}),
-      past('remain',noun('piece',{modifier:'selected'}),{location:at(f.actual)}));
+      past('stay',pieces,{manner:'in place'}));
   }
   if (q.selecting !== false || !same(f.predicted,q.nextCenter)) return;
   if (f.kind === 'refused_pattern' && c.matched === false && f.excluded === true

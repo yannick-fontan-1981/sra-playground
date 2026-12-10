@@ -242,7 +242,9 @@ Tests proposés :
 
 ## common-observed-physical-result
 
-Jeux : R11L, UPST, CATR, AR25, BP35, CATL, CGWL, COLM, COMB, CONN, CWSE, DNOI, LOGI, M0R0, MEMO, RE86, RECR, SELE, SEQN, SK48, SNAR, SS07. Source : `null`.
+Voir le [rapprochement des cinq dossiers](rapprochement-observed.md), le [comparatif des huit actions](common-candidates/observed-priority/review.md), les contrôles [SNAR](common-candidates/snar/README.md) et [RE86](common-candidates/re86/README.md). Les trois producteurs prioritaires ont été rejoués. Les lecteurs et tests communs restent isolés.
+
+Jeux : R11L, UPST, CATR, AR25, BP35, CATL, CGWL, COLM, COMB, CONN, CWSE, DNOI, LOGI, M0R0, MEMO, RE86, RECR, SELE, SEQN, SK48, SNAR, SS07. Sources distinctes dans [le registre](review-index.json).
 
 A pixel count, generic supported-prediction clause or official completion often loses the physical effect and what it permits next.
 

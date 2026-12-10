@@ -22,7 +22,7 @@
     }
   },
   "negativeCasesRejected": 103,
-  "orderedComparisonsSha256": "08449b9d1b991ebd49fb9b14e409783bebf76587227f5e487383289e966c3c50",
+  "orderedComparisonsSha256": "569f899d7e56d913ffca604b944519646df6338f9e658c11e7c50cf5edc8cbfd",
   "examples": [
     {
       "game": "R11L",
@@ -52,7 +52,7 @@
         "26 pixels changed.",
         "The return supported the prediction after Click."
       ],
-      "candidate": "The mark at pixel (47, 53) became active. All 3 central pieces stayed in place. The selected piece remained at pixel (47, 45).",
+      "candidate": "The mark at pixel (47, 53) became active. The central piece at pixel (47, 45) and 2 other pieces stayed in place.",
       "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:43:frame:28c0ade3eee74252",
       "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:44:frame:88ba7d3121212983",
       "decisionSha256": "3a3f92bf9514e7a4590aa5b597b5b40e3e2377d7d09edbee3b3ae21a9f7a828f",

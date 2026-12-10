@@ -1,6 +1,6 @@
 {
   "schema": "sic.lot2.playground-actions.v1",
-  "preparedFromHead": "24cb204382dd0c488c9b8b882632b2e168dcea8f",
+  "preparedFromHead": "3d054e2ff4a8cf059086e526cb745acca6521e77",
   "numbering": "Action number is global to the continuous L1 session; localAction is only a cross-check within its level.",
   "uiSourceFiles": [
     "src/main.ts",
@@ -119,6 +119,11 @@
           "localAction": 2
         },
         {
+          "sequence": 44,
+          "level": 4,
+          "localAction": 3
+        },
+        {
           "sequence": 45,
           "level": 4,
           "localAction": 4
@@ -127,6 +132,11 @@
           "sequence": 46,
           "level": 4,
           "localAction": 5
+        },
+        {
+          "sequence": 49,
+          "level": 5,
+          "localAction": 2
         },
         {
           "sequence": 50,
@@ -194,7 +204,7 @@
           "localAction": 8
         }
       ],
-      "purpose": "A33/A35 : contrôle entre deux échantillons et sens réciproque. A45/A46/A50/A71/A111 : cadres nouvellement reconnus. A52–55/A74 : tous les cadres connus occupés sans avancement officiel. A105–106 : essai de ligne puis reprise encore à relier ; A121 : huit cadres et témoin final."
+      "purpose": "A33 et A35 montrent le sens des commandes du panneau. À A44–46 puis A49–50, comparer les cadres connus avant chaque clic avec la découverte du cadre suivant. A52–55 et A74 montrent l’absence de progression même quand tous les cadres connus sont occupés. A105–106 demandent encore un lien avec la reprise. À A111, le bleu et l’orange s’écartent sans permuter. A121 montre la fin."
     },
     {
       "game": "AR25",
@@ -987,6 +997,11 @@
           "localAction": 5
         },
         {
+          "sequence": 412,
+          "level": 8,
+          "localAction": 6
+        },
+        {
           "sequence": 419,
           "level": 8,
           "localAction": 13
@@ -995,6 +1010,81 @@
           "sequence": 420,
           "level": 8,
           "localAction": 14
+        },
+        {
+          "sequence": 430,
+          "level": 8,
+          "localAction": 24
+        },
+        {
+          "sequence": 448,
+          "level": 8,
+          "localAction": 42
+        },
+        {
+          "sequence": 449,
+          "level": 8,
+          "localAction": 43
+        },
+        {
+          "sequence": 450,
+          "level": 8,
+          "localAction": 44
+        },
+        {
+          "sequence": 451,
+          "level": 8,
+          "localAction": 45
+        },
+        {
+          "sequence": 452,
+          "level": 8,
+          "localAction": 46
+        },
+        {
+          "sequence": 458,
+          "level": 8,
+          "localAction": 52
+        },
+        {
+          "sequence": 459,
+          "level": 8,
+          "localAction": 53
+        },
+        {
+          "sequence": 460,
+          "level": 8,
+          "localAction": 54
+        },
+        {
+          "sequence": 461,
+          "level": 8,
+          "localAction": 55
+        },
+        {
+          "sequence": 462,
+          "level": 8,
+          "localAction": 56
+        },
+        {
+          "sequence": 463,
+          "level": 8,
+          "localAction": 57
+        },
+        {
+          "sequence": 464,
+          "level": 8,
+          "localAction": 58
+        },
+        {
+          "sequence": 465,
+          "level": 8,
+          "localAction": 59
+        },
+        {
+          "sequence": 466,
+          "level": 8,
+          "localAction": 60
         },
         {
           "sequence": 489,
@@ -1012,6 +1102,21 @@
           "localAction": 88
         },
         {
+          "sequence": 495,
+          "level": 8,
+          "localAction": 89
+        },
+        {
+          "sequence": 496,
+          "level": 8,
+          "localAction": 90
+        },
+        {
+          "sequence": 533,
+          "level": 8,
+          "localAction": 127
+        },
+        {
           "sequence": 560,
           "level": 8,
           "localAction": 154
@@ -1022,7 +1127,7 @@
           "localAction": 155
         }
       ],
-      "purpose": "A5 : ultime commande non mesurée. A33 : pourquoi tester Right plutôt que Left ? A155→163 et A201 : distinguer rapprochement et arrivée. A266 et A411 : comparer un redimensionnement utile et un détour qui reste à expliquer. A419→420 : couleur reçue différente puis révision. A560→561 : dernier mouvement puis couverture. A79/A82 : deux exclusions à des adresses différentes. A186 et A262 : regarder Q, l’image de fin conservée : le retour public R affiche déjà le niveau suivant."
+      "purpose": "A5 montre l’ultime commande non mesurée. À A33, regarder la case qui exclut Left. A79 et A82 montrent deux exclusions distinctes. A155–163 et A201 distinguent approche et arrivée. À A186 et A262, le niveau suivant est déjà affiché, consulter la dernière image de l’animation. Comparer A266 à A411–412. Le changement de taille prépare le contact magenta de A430. À A419, on voit du vert avant le cyan de A420. A448–452 préparent le passage A458–466. A494–496 préparent le jaune. À A533, vérifier la largeur de quatre pixels. A560–561 distinguent dernier mouvement et couverture."
     },
     {
       "game": "RECR",
@@ -1547,6 +1652,11 @@
           "localAction": 6
         },
         {
+          "sequence": 106,
+          "level": 5,
+          "localAction": 7
+        },
+        {
           "sequence": 110,
           "level": 5,
           "localAction": 11
@@ -1617,7 +1727,7 @@
           "localAction": 29
         }
       ],
-      "purpose": "A8–11 : dater le déplacement antérieur malgré les retours immobiles. A33→34 : refus puis détour. A104→105 : changement de route dont la cause précise reste ouverte. A123, A149 et A158–159 : passage écarté ou danger prévu. A140 : vérifier le passage actuel. A163 : arrivée."
+      "purpose": "A8–11 relient le mouvement passé au retour immobile. A33–34 montrent le refus puis le détour. À A103–106, comparer le passage supérieur qui reste occupé et celui qui vient de s’ouvrir à droite après Space. À A114–115, la cible reste la même. Vérifier les passages écartés à A123, A140, A149, A158–159, puis l’arrivée A163."
     },
     {
       "game": "SS07",

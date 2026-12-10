@@ -2,7 +2,7 @@
   "schema": "sic.clarity-lot-2-common-integration-cases.v1",
   "baseSha": "966661d1a2537918c5bb9be20f980efafdabd2ef",
   "branch": "codex/sic-clarity-lot-2",
-  "preparedFromHead": "6e0047b498234cd48652034bb1122c15336d7121",
+  "preparedFromHead": "3d054e2ff4a8cf059086e526cb745acca6521e77",
   "status": "handoff_cases_unapplied",
   "boundarySource": "producer-boundary.json",
   "boundaryScope": "106 available F receipts; absence outside that sample is not a proof of general exclusivity.",
@@ -434,14 +434,22 @@
         "logi-review.md",
         "cgwl-proof-delta-b1b076.md",
         "recr-delta-eac52f.md",
-        "r11l-proof-delta-046ec049.md"
+        "r11l-proof-delta-046ec049.md",
+        "rapprochement-observed.md",
+        "common-candidates/observed-priority/native-verification.md",
+        "common-candidates/observed-priority/review.md",
+        "common-candidates/observed-priority/candidate-review.json",
+        "common-candidates/snar/README.md",
+        "common-candidates/re86/README.md"
       ],
       "tests": [
         "Judge each Why, Check and Observed independently against the same native action's inherited text.",
         "Exclusive Observed alternatives are not concatenated; do not penalize imaginary duplicates.",
         "A supported movement guard must not certify a different experiment (SS07 A7).",
         "Negative or incomplete returns must not become confirmations.",
-        "The completed-level frame, not next-level public state, supports physical completion."
+        "The completed-level frame, not next-level public state, supports physical completion.",
+        "R11L A42–44 distinguishes contradicted placement, activation and movement. UPST A28 adds one compartment with two targets. CATR A44 / 45 / 49 scores only pre-click frames. A111 separates the two samples without swapping them.",
+        "SNAR A104 vs A114 compares two waits with distinct target histories. RE86 A411 must not anticipate the magenta pickup at A430. Distinguish green at A419 and cyan at A420."
       ]
     },
     {

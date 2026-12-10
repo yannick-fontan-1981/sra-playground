@@ -22,9 +22,9 @@
 
 | Jeu et dossier | Niveaux | Actions | Note /5 | Why | Check | Observed | Source → run |
 |---|---:|---:|---:|---:|---:|---:|---|
-| [R11L](r11l-proof-delta-046ec049.md) | 6 | 97 | 3,5 | 41 | 85 | 0 | [046ec049](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48470168870) |
-| [UPST](upst-delta-046-review.md) | 6 | 72 | 3,0¹ | 50 | 59 | 14 | [046ec049](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48470168870) |
-| [CATR](catr-review.md) | 6 | 121 | 3,3 | 38 | 106 | 0 | [046ec049](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48470168870) |
+| [R11L](r11l-proof-delta-046ec049.md) | 6 | 97 | 3,5 | 41 | 85 | 0 | [4373f85f](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48550034475) |
+| [UPST](upst-delta-046-review.md) | 6 | 72 | 3,0¹ | 50 | 59 | 14 | [4373f85f](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48550034475) |
+| [CATR](catr-review.md) | 6 | 121 | 3,3 | 38 | 106 | 0 | [cb1edcea](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48551471206) |
 | [AR25](ar25-delta-127b6c07-98fad8da.md) | 8 | 255 | 4,2 | 255 | 255 | 0 | [98fad8da](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48480804182) |
 | [BP35](bp35-delta-127-review.md) | 9 | 397 | 3,3 | 162 | 262 | 0 | [127b6c07](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48475960666) |
 | [CATL](catl-review.md) | 6 | 48 | 3,9 | 32 | 48 | 0 | [dcbcd84b](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48475070372) |
@@ -46,6 +46,8 @@
 | [SS07](ss07-review.md) | 8 | 549 | 2,5 | 2 | 340 | 0 | [a7382ae9](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48487009279) |
 | **Total** | **143** | **3 888** | | **2 407** | **3 039** | **120** | |
 
+Les retours physiques de R11L et CATR ont été vérifiés sur les sources des rejeux indiqués. Leurs notes restent liées à 046ec049, source des textes relus. La vérification du transport des faits laisse intacts les trois champs.
+
 ¹ La note UPST porte sur [5c4e6597](upst-review.md). Les trois champs modifiés ont été relus sur 046ec049 ; les 213 autres sont identiques. Les compteurs intègrent le delta, sans inventer une seconde note.
 
 ## Ce que les derniers rejeux ont permis de vérifier
@@ -54,17 +56,21 @@
 - [RE86](re86-review-6e0047b4.md) : A33 explique l’exclusion de Left, occupé en (37, 28). À A155, « prepares the assigned placement » devient « Down reduces the distance… ». La pose passe de (34, 22) à (34, 25) pour une cible en (16, 31). Les 39 Why de trajet conservent aussi l’immobilité possible des autres pièces, prouvée par 62 comparaisons. [Dix changements de forme sur bd7359e1](re86-review-bd7359e1.md) distinguent le contact prévu, le passage qui conserve la couleur et le retour à la taille finale.
 - [SK48](sk48-review-24cb2043.md) : à A172, la pointe atteint la ligne 41. Dire seulement qu’au prochain contact elle atteindra 41 ne permettait pas de comprendre la suite. Le texte dit désormais « Up should shorten the vertical support at pixel (38, 5) from pixel (38, 47) to pixel (38, 41) at the next contact. » La preuve vient de la pose projetée juste avant le contact, pas d’une observation future. À A102 les pièces restent fixes ; à A105 la bleue change de ligne.
 
-| Source finale par jeu | Tests ciblés | Parcours depuis L1 | Delta de texte face au reçu précédent |
+| Source du rejeu | Tests ciblés | Parcours depuis L1 | Delta de texte face au reçu précédent |
 |---|---:|---|---|
 | [SNAR · 65c45cd3](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48503388745) | 292 | 6 niveaux · 163 actions | 6 Why et 1 Check |
 | [RE86 · 6e0047b4](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48505029560) | 292 | 8 niveaux · 561 actions | 39 Why après les 42 du premier delta |
 | [SK48 · 24cb2043](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48506315389) | 295 | 8 niveaux · 348 actions | 137 Why et 13 Check |
-
-Les mêmes tests peuvent être exécutés dans plusieurs runs ; les nombres ne s’additionnent pas. Le delta décrit ce qui a changé, pas un nombre automatique d’avis favorables.
 | [SNAR · 8216c070](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48548855768) | 297 | 6 niveaux · 163 actions | A105 seul Why modifié |
 | [RE86 · bd7359e1](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48549146496) | 299 | 8 niveaux · 561 actions | Dix Why de forme |
+| [R11L, UPST et CATR · 4373f85f](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48550034475) | 303 | 18 niveaux · 290 actions | Textes identiques à 046. Trois comparaisons de cadres CATR à reprendre |
+| [CATR · cb1edcea](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48551471206) | 304 | 6 niveaux · 121 actions | Même texte. Les cibles de référence précèdent le clic pour les 36 retours |
+
+Les suites de tests se recoupent. Les totaux par jeu ne comptent chaque geste qu’une fois. Le [lecteur d’essai](common-candidates/observed-priority/review.md) compose 110 résultats et rejette 103 variantes incorrectes. Huit comparaisons sont commentées. Aucun de ces essais isolés n’augmente les avis au blanc.
 
 ## Priorités de l’intégration commune
+
+Le [rapprochement des dossiers des cinq lots](rapprochement-observed.md) propose de commencer par le refus de R11L A42 et de contrôler ensuite les deux actions qui le suivent.
 
 1. **Décrire l’effet physique acquis.** Le principal manque concerne Observed. À CONN A44, « SIC completed level 3 » perd la diagonale jaune de l’animation ; à CATR A111, le nombre de pixels modifiés ne décrit pas l’écartement des échantillons. Tester les alternatives séparément, sans les concaténer ni utiliser l’image du niveau suivant.
 2. **Restaurer les contrôles manquants.** [DNOI](dnoi-common-candidate.md) et [M0R0](m0r0-candidate.md) ont respectivement 59 et 210 Check absents. Leurs candidats isolés ne sont pas activés. À M0R0 A181, distinguer l’obstacle mobile de la plaque ; à DNOI A42/A59, conserver les deux transformations de couleur différentes.

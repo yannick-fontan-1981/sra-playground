@@ -7,7 +7,9 @@
 3. Vérifier **Why** sur l’image avant, **Check** sur l’effet attendu du seul geste, puis **Observed** sur le retour, y compris l’animation de fin si nécessaire. En cas de victoire, le plateau du niveau suivant ne prouve pas la position finale.
 4. Pour comparer les formulations, consulter la revue liée ou le fichier `review.html` de l’artefact du rejeu correspondant, s’il existe. Les avis du lot ne modifient pas le registre d’admission. Une proposition favorable peut donc encore être affichée en orange, sous **Prewritten explanation**. Les notes sont attachées aux sources dans [le bilan](BILAN.md).
 
-**Contrôle effectué :** 320 repères recalculés à partir des coûts par niveau des reçus et de la navigation définie dans `src/main.ts` et `src/sic/panel.ts`. Aucun essai de navigation dans un navigateur ni déploiement du site n’est revendiqué. [Repères au format JSON](playground-actions.json).
+**Contrôle effectué :** 342 repères recalculés à partir des coûts par niveau des reçus et de la navigation définie dans `src/main.ts` et `src/sic/panel.ts`. Aucun essai de navigation dans un navigateur ni déploiement du site n’est revendiqué. [Repères au format JSON](playground-actions.json).
+
+Les huit phrases d’essai des trois priorités sont dans le [comparatif anglais](common-candidates/observed-priority/candidate-review.json). Le Playground garde sa sélection actuelle tant que le lecteur commun et le registre ne sont pas intégrés.
 
 ### R11L
 
@@ -15,7 +17,7 @@ L1 A1–3 : geste sur le marqueur, sélection, puis effet lié. L4 A42–44 : re
 
 L1 **A1–3** (1–3) · L4 **A42–44** (7–9) · L4 **A52** (17) · L5 **A53** (1) · L6 **A97** (26).
 
-[Revue](r11l-proof-delta-046ec049.md) · [Rejeu 046ec049](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48470168870) · session : `?game=R11L&runThrough=6`.
+[Revue](r11l-proof-delta-046ec049.md) · [Rejeu 4373f85f](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48550034475) · [Essai Observed](common-candidates/observed-priority/review.md) · `?game=R11L&runThrough=6`.
 
 ### UPST
 
@@ -23,15 +25,15 @@ A28 : accessibilité nouvellement créée, sans annoncer une rencontre immédiat
 
 L3 **A28** (5) · L4 **A38–40** (4–6) · L5 **A50** (9) · L6 **A62** (7) · L6 **A72** (17).
 
-[Revue](upst-delta-046-review.md) · [Rejeu 046ec049](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48470168870) · session : `?game=UPST&runThrough=6`.
+[Revue](upst-delta-046-review.md) · [Rejeu 4373f85f](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48550034475) · [Essai Observed](common-candidates/observed-priority/review.md) · `?game=UPST&runThrough=6`.
 
 ### CATR
 
-A33/A35 : contrôle entre deux échantillons et sens réciproque. A45/A46/A50/A71/A111 : cadres nouvellement reconnus. A52–55/A74 : tous les cadres connus occupés sans avancement officiel. A105–106 : essai de ligne puis reprise encore à relier ; A121 : huit cadres et témoin final.
+A33 et A35 montrent le sens des commandes du panneau. À A44–46 puis A49–50, comparer les cadres connus avant chaque clic avec la découverte du cadre suivant. A52–55 et A74 montrent l’absence de progression même quand tous les cadres connus sont occupés. A105–106 demandent encore un lien avec la reprise. À A111, le bleu et l’orange s’écartent sans permuter. A121 montre la fin.
 
-L2 **A33** (1) · L2 **A35** (3) · L4 **A43** (2) · L4 **A45–46** (4–5) · L5 **A50** (3) · L5 **A52–55** (5–8) · L5 **A71** (24) · L5 **A74** (27) · L5 **A105–106** (58–59) · L5 **A111** (64) · L5 **A113** (66) · L6 **A114** (1) · L6 **A121** (8).
+L2 **A33** (1) · L2 **A35** (3) · L4 **A43–46** (2–5) · L5 **A49–50** (2–3) · L5 **A52–55** (5–8) · L5 **A71** (24) · L5 **A74** (27) · L5 **A105–106** (58–59) · L5 **A111** (64) · L5 **A113** (66) · L6 **A114** (1) · L6 **A121** (8).
 
-[Revue](catr-review.md) · [Rejeu 046ec049](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48470168870) · session : `?game=CATR&runThrough=6`.
+[Revue](catr-review.md) · [Rejeu cb1edcea](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48551471206) · [Essai Observed](common-candidates/observed-priority/review.md) · `?game=CATR&runThrough=6`.
 
 ### AR25
 
@@ -131,11 +133,11 @@ L1 **A6–7** (6–7) · L4 **A32–33** (2–3) · L5 **A41–43** (1–3) · L
 
 ### RE86
 
-A5 : ultime commande non mesurée. A33 : pourquoi tester Right plutôt que Left ? A155→163 et A201 : distinguer rapprochement et arrivée. A266 et A411 : comparer un redimensionnement utile et un détour qui reste à expliquer. A419→420 : couleur reçue différente puis révision. A560→561 : dernier mouvement puis couverture. A79/A82 : deux exclusions à des adresses différentes. A186 et A262 : regarder Q, l’image de fin conservée : le retour public R affiche déjà le niveau suivant.
+A5 montre l’ultime commande non mesurée. À A33, regarder la case qui exclut Left. A79 et A82 montrent deux exclusions distinctes. A155–163 et A201 distinguent approche et arrivée. À A186 et A262, le niveau suivant est déjà affiché, consulter la dernière image de l’animation. Comparer A266 à A411–412. Le changement de taille prépare le contact magenta de A430. À A419, on voit du vert avant le cyan de A420. A448–452 préparent le passage A458–466. A494–496 préparent le jaune. À A533, vérifier la largeur de quatre pixels. A560–561 distinguent dernier mouvement et couverture.
 
-L1 **A5–8** (5–8) · L1 **A20** (20) · L1 **A25–26** (25–26) · L2 **A33** (7) · L2 **A51** (25) · L3 **A79** (6) · L3 **A82** (9) · L4 **A140** (6) · L4 **A143** (9) · L4 **A154–155** (20–21) · L4 **A163–164** (29–30) · L4 **A179–180** (45–46) · L4 **A186** (52) · L5 **A191–192** (5–6) · L5 **A201** (15) · L5 **A214–215** (28–29) · L5 **A238** (52) · L5 **A262** (76) · L6 **A263** (1) · L6 **A266** (4) · L6 **A288** (26) · L7 **A387** (79) · L8 **A407** (1) · L8 **A411** (5) · L8 **A419–420** (13–14) · L8 **A489–490** (83–84) · L8 **A494** (88) · L8 **A560–561** (154–155).
+L1 **A5–8** (5–8) · L1 **A20** (20) · L1 **A25–26** (25–26) · L2 **A33** (7) · L2 **A51** (25) · L3 **A79** (6) · L3 **A82** (9) · L4 **A140** (6) · L4 **A143** (9) · L4 **A154–155** (20–21) · L4 **A163–164** (29–30) · L4 **A179–180** (45–46) · L4 **A186** (52) · L5 **A191–192** (5–6) · L5 **A201** (15) · L5 **A214–215** (28–29) · L5 **A238** (52) · L5 **A262** (76) · L6 **A263** (1) · L6 **A266** (4) · L6 **A288** (26) · L7 **A387** (79) · L8 **A407** (1) · L8 **A411–412** (5–6) · L8 **A419–420** (13–14) · L8 **A430** (24) · L8 **A448–452** (42–46) · L8 **A458–466** (52–60) · L8 **A489–490** (83–84) · L8 **A494–496** (88–90) · L8 **A533** (127) · L8 **A560–561** (154–155).
 
-[Revue](re86-review-6e0047b4.md) · [Rejeu 6e0047b4](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48505029560) · session : `?game=RE86&runThrough=8`.
+[Revue](re86-review-bd7359e1.md) · [Rejeu bd7359e1](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48549146496) · [Contrôle Observed](common-candidates/re86/README.md) · `?game=RE86&runThrough=8`.
 
 ### RECR
 
@@ -171,11 +173,11 @@ L1 **A1** (1) · L1 **A4–5** (4–5) · L1 **A11–13** (11–13) · L1 **A19*
 
 ### SNAR
 
-A8–11 : dater le déplacement antérieur malgré les retours immobiles. A33→34 : refus puis détour. A104→105 : changement de route dont la cause précise reste ouverte. A123, A149 et A158–159 : passage écarté ou danger prévu. A140 : vérifier le passage actuel. A163 : arrivée.
+A8–11 relient le mouvement passé au retour immobile. A33–34 montrent le refus puis le détour. À A103–106, comparer le passage supérieur qui reste occupé et celui qui vient de s’ouvrir à droite après Space. À A114–115, la cible reste la même. Vérifier les passages écartés à A123, A140, A149, A158–159, puis l’arrivée A163.
 
-L1 **A6–12** (6–12) · L1 **A16** (16) · L2 **A33–34** (17–18) · L5 **A103–105** (4–6) · L5 **A110–111** (11–12) · L5 **A114–115** (15–16) · L5 **A123** (24) · L6 **A139–140** (5–6) · L6 **A142** (8) · L6 **A144** (10) · L6 **A149** (15) · L6 **A158–159** (24–25) · L6 **A162–163** (28–29).
+L1 **A6–12** (6–12) · L1 **A16** (16) · L2 **A33–34** (17–18) · L5 **A103–106** (4–7) · L5 **A110–111** (11–12) · L5 **A114–115** (15–16) · L5 **A123** (24) · L6 **A139–140** (5–6) · L6 **A142** (8) · L6 **A144** (10) · L6 **A149** (15) · L6 **A158–159** (24–25) · L6 **A162–163** (28–29).
 
-[Revue](snar-review-65c45cd3.md) · [Rejeu 65c45cd3](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48503388745) · session : `?game=SNAR&runThrough=6`.
+[Revue](snar-review-8216c070.md) · [Rejeu 8216c070](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48548855768) · [Contrôle Observed](common-candidates/snar/README.md) · `?game=SNAR&runThrough=6`.
 
 ### SS07
 

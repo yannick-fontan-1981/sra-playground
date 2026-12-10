@@ -1,7 +1,7 @@
 {
   "schema": "sic.lot2.review-index.v1",
   "status": "lot_review_complete_common_admission_pending",
-  "assemblyParentSha": "cb1edceabd04ab5cf431d932367d3a9a02271fd6",
+  "assemblyParentSha": "3d054e2ff4a8cf059086e526cb745acca6521e77",
   "branch": "codex/sic-clarity-lot-2",
   "baseSha": "966661d1a2537918c5bb9be20f980efafdabd2ef",
   "baselineF": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",

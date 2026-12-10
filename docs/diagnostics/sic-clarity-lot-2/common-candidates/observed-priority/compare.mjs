@@ -41,6 +41,11 @@ for (const [game,n,root,source] of [['R11L',73,s17,first],['UPST',1,s17,first],[
     assert.doesNotMatch(z.english,/undefined|NaN|\[object|\bunknown\b|;|  /);
     ++agg.eligible;
     verified.push([game,x.sequence,digest([row.composed.observed,row.inherited.observed,z.english,z.proof,f])]);
+    if(f.kind==='selected') {
+      assert.doesNotMatch(z.english,/selected piece|piece became active/i);
+      assert.match(z.english,/mark at pixel .* became active\./);
+      assert.match(z.english,/central piece at pixel .* stayed in place\./);
+    }
     if(keys.includes(key))examples.push({game,level:x.level,sequence:x.sequence,criterion:row.criterion,
       inherited:row.inherited.observed,activeAlternatives:row.composed.observed,candidate:z.english,
       before:z.proof[0],after:z.proof[1],decisionSha256:row.factsSha256,returnSha256:digest(f)});
