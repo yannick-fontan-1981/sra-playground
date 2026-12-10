@@ -594,13 +594,27 @@ export function createSicProtectGravityRoute(): NativeFamily<Proposal> {
           highest: Math.min(memory.highest, landing), lowest: Math.max(memory.lowest, landing),
           seen: [...new Set([...memory.seen, gravityStateKey(next, origin, direction)])],
           denied: result.matched ? memory.denied : [...memory.denied.slice(-16), gravityAttempt(view, advance, memory)] } };
+        // Keep camera motion separate from displacement in the terrain. Count
+        // only supports seen in both views, aligned by the measured offset.
+        const supports = next.tiles.flatMap((tile,i) => {
+          const old = i + result.shift * view.width;
+          return tile === 'propagating' && view.tiles[old] === 'air' ? [i] : [];
+        });
+        const resolutionObservation = {
+          schema: 'sic.aligned-fall.v1', beforeRef: before.observation_ref, afterRef: after.observation_ref,
+          start: view.at, selected: advance.index, end: next.at, width: view.width, shift: result.shift,
+          landing: result.landing, cleared: next.tiles[advance.index - result.shift * view.width] === 'air',
+          supports, inverted: result.inverted, solidified: result.solidified, opened: result.opened,
+          spreadInstead: checked.spreadingInk !== undefined,
+          memory: result.alignedThroughMemory, animation: result.alignedThroughAnimation,
+        };
         const frontier = describeFrontier(proposal, checked);
         if (frontier && !proof) {
           const reviewEvidence = `${describeReversal(proposal, checked)} ${frontier.observed}`;
           const comparison = observedTrackedRegions(frames, second, frontier.focus);
-          return { events: [], reviewEvidence, ...(comparison ? { resolutionAnimation: comparison } : {}) };
+          return { events: [], resolutionObservation, reviewEvidence, ...(comparison ? { resolutionAnimation: comparison } : {}) };
         }
-        return { events: [], ...(checked.spreadingInk !== undefined
+        return { events: [], resolutionObservation, ...(checked.spreadingInk !== undefined
           ? { reviewEvidence: 'The center cleared and material appeared in adjacent cells without a reversal of gravity.' } : {}), ...proof };
       }
       const { local, step } = proposal, confirmed = outcome(proposal, second);

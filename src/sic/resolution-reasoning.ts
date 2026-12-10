@@ -1,3 +1,6 @@
+import { indicatorFinding } from './indicator-finding.ts';
+import { observedReception } from './reception-obligations.ts';
+import { displayPhysicalReturn } from './display-physical-return.ts';
 import { patternFinding } from './pattern-finding.ts';
 import { enhancedPhysicalResult as physicalResult } from './physical-results.ts';
 import { measuredFinding } from './measured-finding.ts';
@@ -347,9 +350,11 @@ export function projectResolutionReasoning(receipt: DirectionalReturn, plan: Nat
     choice.capturedAt.observationRef, receipt.nativeCheck?.observationRef ?? '');
   const inputFinding = inputReturn ? composeInputReturn(inputReturn) : undefined;
   const fieldFinding = observedFieldReturn(plan, receipt, won, boards);
-  const measured = measuredFinding(receipt, plan, won, boards)
+  const measured = observedReception(choice, receipt.nativeCheck ? {reason:receipt.nativeCheck.reason ?? null,matched:receipt.nativeCheck.matched ?? null} : undefined, won)
+    ?? (boards && plan?.family === receipt.nativeCheck?.family ? displayPhysicalReturn(receipt,choice,won,boards) : undefined)
+    ?? measuredFinding(receipt, plan, won, boards)
     ?? (boards && plan?.family === receipt.nativeCheck?.family ? physicalResult(receipt, choice, won, boards) : undefined);
-  const pattern = patternFinding(receipt, plan, won, boards);
+  const pattern = patternFinding(receipt, plan, won, boards) ?? indicatorFinding(receipt, plan, won, boards);
   const finding = pattern ?? (compartment ? composeCompartmentReturn(compartment) : prepared ? composePreparedReturn(prepared)
     : inputFinding ?? routeFinding ?? fieldFinding ?? measured ?? legacy?.finding ?? observedBoardClause(receipt, won));
   return {

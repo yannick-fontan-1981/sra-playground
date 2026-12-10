@@ -201,12 +201,12 @@ export function linkedGroupRouteChoice(f: LinkedGroupFacts, evidence: readonly s
   const compact = f.patterned && !pickup && !f.confirmedAt && f.anchors.length === 2
     && f.anchors.filter(p => same(p, f.anchor)).length === 1 && center.matches
     && projectedCenter(f.anchors, f.center).matches && f.remaining > 0 && !contact && f.otherGroups > 0;
-  const shortReason = compact && sentences(...revision,
+  const shortReason = compact && sentences(...(f.selecting ? revision : revision.slice(-1)),
     ...(f.selecting ? selection : mechanism),
-    projection, ...center.rounding,
-    ...(f.selecting ? [] : [check(action('follow', {
-      subject: noun('piece'), object: noun('center', { modifier: 'new' }),
-    }))]),
+    ...(f.selecting ? [action('move', { subject: marker, tense:'would',
+      destination: {preposition:'to',term:at(f.move)}, purpose: action('bring', {
+        object: center.relation, destination: {preposition:'to',term:at(f.nextCenter)}
+      }) })] : [projection]), ...center.rounding,
     action('need', { subject: noun('route'), object: count('move', f.remaining, undefined, 'additional'),
       purpose: action('reach', { object: next }) }),
     relate('and', action('fit', { subject: noun('piece', { modifier: 'complete' }), along: noun('route') }),

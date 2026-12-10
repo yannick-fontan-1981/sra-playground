@@ -26,7 +26,7 @@ export function linkedFinish(f: Readonly<Record<string,unknown>>, choice: Captur
       || !active.every((v,i)=>Math.floor((v+passive[i]!)/2)===goal[i])) return;
     return sentences(action('show',{subject:source,content:action('reach',{subject:piece,tense:'past',
       object:noun('destination',{modifier:'dotted',location:at(goal)})})}),
-      action('be',{subject:noun('center',{of:piece}),tense:'past',
+      action('be',{subject:noun('center',{article:'its'}),tense:'past',
         location:noun('midpoint',{of:count('marker',2,2)})}),done);
   }
   if (!choice.criterion.startsWith('linked_group.') || facts.selecting!==false || facts.pickupQuarters!==null
@@ -40,12 +40,14 @@ export function linkedFinish(f: Readonly<Record<string,unknown>>, choice: Captur
   if (f.kind==='contact' && same(goal,facts.nextCenter) && new Set(marks.map(([x,y])=>image[y]![x])).size===1)
     return sentences(action('show',{subject:source,content:relate('and',
       action('reach',{subject:piece,object:target,tense:'past'}),
-      action('change',{subject:noun('mark',{plural:true,of:target}),object:noun('color',{article:undefined}),tense:'past'}))}),...held,done);
+      action('change',{subject:noun('mark',{plural:true,article:'its'}),object:noun('color',{article:undefined}),tense:'past'}))}),...held,done);
   const {overlap,predicted}=f;
   if (f.kind!=='reaction' || !earlier.length || changed!==f.changed || !point(predicted) || !same(predicted,facts.nextCenter)
     || same(goal,predicted) || typeof overlap!=='number' || !Number.isSafeInteger(overlap) || overlap<1 || overlap>marks.length) return;
   return sentences(action('change',{subject:count('mark',changed),object:noun('color',{article:undefined}),tense:'past',
     location:target,destination:{preposition:'in',term:source}}),...held,
     action('cover',{subject:noun('footprint',{modifier:'projected',location:at(predicted)}),object:count('mark',overlap),tense:'would'}),
+    action('advance',{subject:noun('game'),tense:'past',destination:{preposition:'before',term:noun('alignment',{modifier:'projected'})}}),
+    action('remain',{subject:noun('contact'),state:'unconfirmed'}),
     relate('but',done,action('remain',{subject:noun('position',{modifier:'final',of:piece}),state:'unknown'}),'comma'));
 }

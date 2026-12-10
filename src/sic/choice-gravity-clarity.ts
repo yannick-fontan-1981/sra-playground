@@ -112,7 +112,9 @@ export function gravityClarityRationale(f: GravityClarityFacts, evidence: readon
   if (s.support && !f.frontier) {
     clauses.push(action('stop', { subject: noun('support', { modifier: 'projected', location: cell(s.support) }),
       object: piece, ...(s.landing ? { location: cell(s.landing) } : {}), tense: 'may' }));
-    checks.push(check(s.supportPresentBefore
+    // A projected neighbor may itself be the stop. Ask about it only once.
+    if (!s.newSupports.some(([x,y]) => x === s.support![0] && y === s.support![1]))
+      checks.push(check(s.supportPresentBefore
       ? action('remain', { subject: noun('support', { location: cell(s.support) }), state: 'visible' })
       : action('appear', { subject: noun('support', { location: cell(s.support) }) })));
   }

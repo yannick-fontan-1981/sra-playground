@@ -10,6 +10,7 @@ const rows = Array.from({length:8},(_,i)=>read('../../ss07-review-level-'+(i+1)+
 const {checks,palette} = read('../../campaign-2/ss07-comparisons.json');
 const row = n => structuredClone(rows[n-1]);
 const initial = action('test');
+const changedReason = c=>JSON.stringify(c.clause)!==JSON.stringify(initial);
 function assemble({criterion,facts,evidence,capturedAt}) {
   const base={schema:'sic.choice.v1',criterion,clause:initial,facts,evidence};
   const result=withImmediateActorObligations(base);
@@ -17,7 +18,7 @@ function assemble({criterion,facts,evidence,capturedAt}) {
   assert.equal(JSON.stringify({...result,capturedAt}),JSON.stringify(withImmediateActorObligations({...base,capturedAt})));
   return result;
 }
-const why = r => assemble(r).clause===initial ? undefined : renderSentence(assemble(r).clause,palette);
+const why = r => !changedReason(assemble(r)) ? undefined : renderSentence(assemble(r).clause,palette);
 const check = r => assemble(r).expected && renderSentence(assemble(r).expected,palette);
 const range=(a,b)=>Array.from({length:b-a+1},(_,i)=>i+a);
 
@@ -28,7 +29,7 @@ test('Exact decision sets, unchanged certified route checks and capture before t
   for (const r of rows){
     const c=assemble(r);
     assert.ok(captureChoiceRationale(c,r.capturedAt),'capture '+r.sequence);
-    if(c.clause!==initial){
+    if(changedReason(c)){
       assert.ok(isReasoningClause(c.clause));
       whys.push(r.sequence);
     }

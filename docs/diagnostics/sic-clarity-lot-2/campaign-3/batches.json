@@ -1,5 +1,25 @@
 [
   {
+    "name": "fall",
+    "games": [
+      "BP35"
+    ]
+  },
+  {
+    "name": "indicators",
+    "games": [
+      "LOGI",
+      "MEMO",
+      "R11L"
+    ]
+  },
+  {
+    "name": "receivers",
+    "games": [
+      "CWSE"
+    ]
+  },
+  {
     "name": "motifs",
     "games": [
       "M0R0",

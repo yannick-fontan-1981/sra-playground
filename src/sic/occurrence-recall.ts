@@ -139,11 +139,11 @@ function correspondenceReason(scene: Scene, chosen: Occurrence, predictions: rea
     ? 'The other supported rules that singled out a figure also chose this one.' : 'Earlier successful clicks support this rule.'}`;
 }
 
-function occurrenceFinding(proposal: Proposal, learned: State) {
+function occurrenceFinding(proposal: Proposal, learned: State): {text:string; revision?:NativeRecord} | undefined {
   const { local, scene, chosen, predictions } = proposal;
-  if (proposal.scaleTest) return 'The click advanced the sequence even though the matching figure changed size.';
-  if (proposal.rotationTest) return 'The click advanced the sequence even though the matching figure was turned.';
-  if (!local.context) return 'Clicking the only visible figure advances the opening board.';
+  if (proposal.scaleTest) return {text:'The click advanced the sequence even though the matching figure changed size.'};
+  if (proposal.rotationTest) return {text:'The click advanced the sequence even though the matching figure was turned.'};
+  if (!local.context) return {text:'Clicking the only visible figure advances the opening board.'};
   if (scene.occurrences.length < 2) return undefined;
   const rejected = predictions.find(({ key, candidates }) => !local.rules[key]?.contradicted
     && learned.rules[key]?.contradicted && (candidates.length === 1 || (local.rules[key]?.supports.length ?? 0) > 0
@@ -151,12 +151,25 @@ function occurrenceFinding(proposal: Proposal, learned: State) {
   if (rejected) {
     const conflict = rejected.candidates.length === 0 ? 'found no matching figure on this board'
       : rejected.candidates.length === 1 ? 'picked a different figure' : 'excluded this figure';
-    return `This click counts against matching ${correspondence(rejected.key)}. That rule ${conflict}.`;
+    return {text:`This click counts against matching ${correspondence(rejected.key)}. That rule ${conflict}.`,
+      revision: {key:rejected.key, kind:'excluded', candidates:rejected.candidates.length}};
   }
   const previous = occurrenceEvidence(local), next = occurrenceEvidence(learned);
   const gained = predictions.find(({ key, minimum, orientedKey, scaledFrom }) => !orientedKey && !scaledFrom
     && !previous.established(key, minimum) && next.established(key, minimum));
-  return gained ? `Matching ${correspondence(gained.key)} has now singled out the successful click on ${gained.minimum === 1 ? 'one board' : `${gained.minimum} boards`}.` : undefined;
+  return gained ? {text:`Matching ${correspondence(gained.key)} has now singled out the successful click on ${gained.minimum === 1 ? 'one board' : `${gained.minimum} boards`}.`,
+    revision: {key:gained.key, kind:'supported', candidates:gained.candidates.length,
+      count:learned.rules[gained.key]!.supports.length}} : undefined;
+}
+
+/** Only emitted from the recorder once the native matcher has verified a
+ * single indicator change. Keep the newly acquired rule separate from the
+ * choice, which was sealed on the preceding board. */
+function indicatorObservation(scene: Scene, before: NativeObservation, after: NativeObservation,
+  changed: number, ink: number, frame: number | null, revision?: NativeRecord) {
+  return {schema:'sic.indicator-observation.v1', beforeRef:before.observation_ref, afterRef:after.observation_ref,
+    boxes:scene.indicators.map(item=>item.bbox), colors:scene.indicators.map(item=>item.value),
+    changed, ink, frame, ...(revision ? {revision} : {})};
 }
 
 function occurrenceEvidence(local: State) {
@@ -383,15 +396,17 @@ export function createSicVerifyOccurrenceChoice(): NativeFamily<Proposal> {
       const { local, scene, chosen, predictions } = proposal;
       if (after.levels_completed > before.levels_completed && local.singletonStart) {
         transfer = retainOccurrenceChoice(local, scene, after);
-        let changed: number | null = null;
+        let changed: number | null = null, ink: number | undefined;
         const witness = scene.indicators.length ? observedCompletionFrame(frames,
           encloseReturnRegions(chosen.bbox, scene.indicators.map(({ bbox }) => bbox)), frame => {
             if (frame.length !== first.length || frame.some((row, y) => row.length !== first[y]?.length)) return false;
             const returned = measureOccurrenceScene(frame, before, scene.calibration, occurrenceMeasurement) as Scene | null;
             changed = returned && !local.visited.includes(returned.key) ? changedIndicator(scene, returned) : null;
+            if (returned && changed !== null) ink=returned.indicators[changed]!.value;
             return changed !== null;
           }) : undefined;
         return { events: [], ...(witness && changed !== null ? { resolutionCompletion: witness,
+          ...(ink===undefined ? {} : {resolutionObservation:indicatorObservation(scene,before,after,changed,ink,witness.frameIndex)}),
           reviewEvidence: indicatorReturn(changed) } : {}) };
       }
       if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
@@ -407,7 +422,8 @@ export function createSicVerifyOccurrenceChoice(): NativeFamily<Proposal> {
         const returned = measureOccurrenceScene(frame, after, scene.calibration, occurrenceMeasurement) as Scene | null;
         return returned?.key === next.key;
       });
-      return { events: [], ...(finding ? { reviewEvidence: finding } : {}),
+      return { events: [], ...(finding ? { reviewEvidence: finding.text } : {}),
+        resolutionObservation: indicatorObservation(scene,before,after,changed,next.indicators[changed]!.value,null,finding?.revision),
         ...(witness?.frameIndex != null ? { resolutionAnimation: { frameIndex: witness.frameIndex, bounds: witness.bounds } } : {}) };
     },
     state: () => ({ ...state, transfer }),
