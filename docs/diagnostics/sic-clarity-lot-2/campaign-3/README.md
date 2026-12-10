@@ -30,3 +30,7 @@ Le [contrôle sur 57b7b375](https://github.com/yannick-fontan-1981/sra-playgroun
 Les [temps et reçus](native-timing.json) distinguent les 22 parties retenues du temps total des douze groupes qui les ont produites. Les comparaisons retrouvent les 143 préfixes et leurs plafonds. Les traces incluent 264 séries de plusieurs gestes, totalisant 1 737 commandes, et aucune récupération. Les comparaisons portent également sur les images publiques de départ et d’arrivée, les trames, les palettes et les animations.
 
 Le [reliquat par critère](remaining.json) couvre 3 243 champs et permet une lecture suivie par action lors de la campagne suivante. Par exemple, dans SS07, le critère `actors.follow_required_route` concentre 337 Why à reprendre. Le nombre d’emplacements donne un ordre de grandeur du travail. La priorité de lecture dépend aussi de la difficulté du moment.
+
+## Résultats vérifiés
+
+Le [contrôle complet du lot](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48642399265) a réussi. Consulter le [bilan](../BILAN.md), le [rendu](../PLAYGROUND.md), les [notes et compteurs](review-index.json), les [empreintes et délais](account.json), le [rapport du navigateur](browser.json) et les [preuves du contrôle](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48642399265/artifacts/16453634552).

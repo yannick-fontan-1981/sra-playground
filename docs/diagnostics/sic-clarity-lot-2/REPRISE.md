@@ -1,8 +1,24 @@
-# SIC · Lot 2 · Campagne 3 · Vérification du registre
+# SIC · Lot 2 · Reprise après la troisième campagne
 
-Les [avis](campaign-3/admissions.json) et les [sources](campaign-3/sources.json) des 22 jeux sont prêts pour la vérification intégrale du registre et du navigateur. Le point de départ des 6 059 champs est b185feea. Vérifier le dernier run « Campaign 3 registry and Playground » avant de conclure.
+Branche `codex/sic-clarity-lot-2`. Le [registre signé](https://github.com/yannick-fontan-1981/sra-playground/commit/8e8e62bfe27d3a11ce58c4e096d0c4fb77dd167c) est celui de la PR #319 enrichi sur la branche. Le [contrôle du registre et de Playground](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48642399265) est attaché à [7576efdb](https://github.com/yannick-fontan-1981/sra-playground/commit/7576efdb6a6cf08755e43a14c8e11c0f26736b0a). Les SHA natifs sont distincts et indexés par jeu.
 
-## Point de reprise précédent
+**8 421 blancs sur 11 664 champs** (72,2 %), dont 2 362 nouveaux, et **3 243 orange**. Les 6 059 blancs de départ sont préservés. Dix-neuf d’entre eux ont une meilleure formulation, 168 autres ont changé de signature à texte identique. R11L, SEQN, MEMO et LOGI ont les trois champs blancs sur toute leur chronologie. La revue qualitative reste ouverte, y compris sur ces quatre jeux.
+
+## Documents de travail
+
+1. [Bilan et notes des 22 jeux](BILAN.md) puis [anglais comparé sur les gestes critiques](campaign-3/lecture.md).
+2. [Rendu de Playground](PLAYGROUND.md) et [résultats par jeu](campaign-3/browser.json).
+3. [Index des décisions](campaign-3/review-index.json), [archives natives](campaign-3/sources.json), [comptes et budgets](campaign-3/account.json), [coûts des rejeux](campaign-3/native-timing.json).
+4. [Avis exacts](campaign-3/admissions.json), [comparaisons et preuves](campaign-3/reviews/README.md), [emplacements orange](campaign-3/remaining.json).
+5. [Dossier pour le rapprochement des branches](campaign-3/common-integration/README.md). Les tests indépendants s’y trouvent avec les modules concernés.
+
+## Prochaine campagne
+
+Commencer par les [cas de SS07](campaign-3/ss07-cwse-final.md). Relire dans le contexte A41–43, A172, A221, A416, A445–446, A498 et A549. Expliquer la sélection, la réflexion et le maintien nécessaire sans anticiper un résultat. Poursuivre sur M0R0 et BP35 puis les retours physiques de RE86. Pour DNOI, les deux derniers Why sont à A2 et A3. Pour CATL, la prochaine acquisition utile est la variation du compteur.
+
+Réutiliser les comparaisons tant que les faits et les textes concordent. Si le producteur, la preuve ou la formulation changent, contrôler les jeux touchés depuis le niveau 1. Recalculer les signatures après revue. Respecter le budget natif. Contrôler le rendu du composant et la continuité séparément. La fusion du lot vers main, le contrôle global des 109 jeux et la publication restent à coordonner avec les cinq lots.
+
+## Historique des campagnes 1 et 2
 
 # SIC · Lot 2 · Deuxième campagne
 

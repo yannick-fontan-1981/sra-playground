@@ -1,3 +1,62 @@
+# Playground · Contrôle de la troisième campagne
+
+Le [contrôle Chromium](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48642399265) porte sur le registre de [8e8e62bf](https://github.com/yannick-fontan-1981/sra-playground/commit/8e8e62bfe27d3a11ce58c4e096d0c4fb77dd167c) avec le code de [7576efdb](https://github.com/yannick-fontan-1981/sra-playground/commit/7576efdb6a6cf08755e43a14c8e11c0f26736b0a). Les [résultats par jeu](campaign-3/browser.json) séparent la session exécutée dans la version compilée et l’affichage de toutes les actions à partir des journaux. Les [captures et le relevé détaillé](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48642399265/artifacts/16453634552) restent dans les artefacts GitHub Actions.
+
+## Session exécutée en direct
+
+Sur la version compilée de la branche, ouvrir R11L dans Playground, sélectionner SIC et lancer **Solve All** depuis le niveau 1. Ouvrir ensuite **Resolution Summary** et saisir le numéro d’action dans le niveau correspondant. La session part de zéro et termine les six niveaux en 97 gestes. Les neuf repères ci-dessous contrôlent 27 champs composés, leur couleur et leur signature.
+
+| Niveau | Actions | Ce que le lecteur peut vérifier |
+|---|---|---|
+| 1 | 3 | Le centre des marqueurs coïncide avec la cible pointillée à l’image 4. |
+| 2–3 | 15, 35 | Le contact change la nuance, le précédent reste stable. |
+| 4 | 42–44 | Le milieu calculé est encore une prévision. Le retour refuse un placement et le choix suivant exclut celui-ci. |
+| 4 | 52 | Neuf marques changent. La projection en recouvre quatre. Le niveau avance sans preuve de la position finale. |
+| 5–6 | 71, 97 | L’animation et la réussite officielle sont distinguées. |
+
+## Composant de production sur les reçus des 22 jeux
+
+Le contrôle charge dans Chromium les niveaux issus des exécutions natives, les feuilles de style du projet et le composant de production de Resolution Summary. Chaque page de la chronologie complète est parcourue. Les textes, signatures et couleurs sont comparés pour **11664 champs sur 3888 actions**. Le résultat est de **8421 blancs** en RVB (227, 225, 223) et **3243 orange** en RVB (232, 149, 56) portant le libellé « Prewritten explanation ».
+
+Le test compare les pixels de 11656 images de décision et de preuve avec la palette du reçu. Il utilise 617 sauts vers une action et réalise 43 captures ciblées. Parmi 33095 destinations de liens contrôlées dans les chronologies, 435 liens sont aussi activés. Les clics couvrent les repères ciblés et des débuts de niveau. Le contrôle vérifie le niveau, l’action et le focus. Une preuve de motif doit ouvrir son panneau et présenter les correspondances attendues.
+
+Les décomptes rendent compte de la concordance du rendu et du journal. L’évaluation de la cohérence entre les gestes figure dans les [22 notes de lecture](campaign-3/lecture.md). Le contrôle des journaux n’exécute pas une seconde session de jeu par titre. La version publiée reste la v382.
+
+## Autres passages à examiner
+
+* SS07 A7, A320, A446 et A498 pour distinguer le mouvement testé, la libération, l’obligation de maintien et la transformation attendue.
+* BP35 A237 et A242 pour distinguer supports nouveaux et changement de repère. M0R0 A198 pour séparer action de la plaque et traversée future.
+* RE86 A419, SK48 A12–13 et CWSE A39–42 pour repérer les changements inattendus, les corrections et les pertes temporaires.
+* SNAR A121–126 pour la patrouille, SELE A82 pour le signal partiellement visible, DNOI A42 puis A59 pour le motif et la fin de niveau.
+* SEQN A1–4 pour l’ordre des essais. UPST A28 et A38–41 pour la différence entre accès, croissance et rencontre.
+
+| Jeu | Actions | Blancs | Orange | Images | Liens activés |
+|---|---:|---:|---:|---:|---:|
+| BP35 | 397 | 772 | 419 | 1191 | 20 |
+| SEQN | 46 | 138 | 0 | 138 | 14 |
+| MEMO | 60 | 180 | 0 | 180 | 12 |
+| SS07 | 549 | 881 | 766 | 1647 | 79 |
+| RE86 | 561 | 1269 | 414 | 1683 | 22 |
+| COLM | 103 | 198 | 111 | 309 | 14 |
+| R11L | 97 | 291 | 0 | 291 | 22 |
+| LOGI | 30 | 90 | 0 | 90 | 12 |
+| SELE | 117 | 292 | 59 | 351 | 22 |
+| CWSE | 195 | 549 | 36 | 585 | 25 |
+| M0R0 | 210 | 171 | 459 | 630 | 14 |
+| COMB | 90 | 254 | 16 | 266 | 8 |
+| RECR | 134 | 327 | 75 | 402 | 8 |
+| CGWL | 167 | 294 | 207 | 501 | 13 |
+| DNOI | 59 | 175 | 2 | 177 | 17 |
+| SK48 | 348 | 832 | 212 | 1040 | 17 |
+| SNAR | 163 | 473 | 16 | 489 | 36 |
+| UPST | 72 | 172 | 44 | 216 | 24 |
+| AR25 | 255 | 641 | 124 | 765 | 14 |
+| CATL | 48 | 96 | 48 | 144 | 6 |
+| CATR | 121 | 209 | 154 | 363 | 24 |
+| CONN | 66 | 117 | 81 | 198 | 12 |
+
+## Historique des campagnes 1 et 2
+
 # Playground — où regarder dans les 22 jeux du lot 2
 ## Deuxième campagne · Rendu contrôlé sur la branche du lot
 
