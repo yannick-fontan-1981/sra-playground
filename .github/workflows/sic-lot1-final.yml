@@ -2,7 +2,7 @@ name: SIC lot 1 final evidence checks
 on:
   push:
     branches: [codex/sic-clarity-lot-1]
-    paths: [docs/diagnostics/sic-clarity-lot-1/campaign-2/verification.json]
+    paths: [docs/diagnostics/sic-clarity-lot-1/campaign-2/verification.json, docs/diagnostics/sic-clarity-lot-1/campaign-3/verify.json]
 permissions:
   contents: read
   actions: read
@@ -52,6 +52,9 @@ jobs:
           jq -e '.missingCatalogues == ["docs/diagnostics/sic-choice-rationale-109/review-root.json","docs/diagnostics/sic-choice-rationale-109/review-architecture-b.json"]' scripts/sic-choice-rationale-reviewed.json
           git diff --exit-code --stat -- scripts/sic-choice-rationale-reviewed.json src/sic/choice-rationale-reviewed.json || { git diff --unified=0 -- scripts/sic-choice-rationale-reviewed.json | cut -c1-150 | head -35; exit 1; }
           suite+=(tests/sic-carry-contact-return.test.ts tests/sic-choice-contact-step-check.test.ts tests/sic-choice-field-carry-step.test.ts tests/sic-choice-prepared-physical-step.test.ts tests/sic-measured-positions.test.ts tests/sic-prepared-physical-return.test.ts tests/sic-scoring-contact.test.ts)
+          if [ -f "$D/../campaign-3/verify.json" ]; then
+            suite+=(tests/sic-*-intent.test.* tests/sic-observed-relations.test.mjs tests/sic-lot1-summary.test.mjs)
+          fi
           P=docs/diagnostics/sic-clarity-integration/lot-1-observed
           node --test --test-concurrency=1 "${suite[@]}" "$P"/*-return.test.mjs "$P"/*-choice.test.mjs > "$RUNNER_TEMP/report/tests.log" 2>&1 || { tail -100 "$RUNNER_TEMP/report/tests.log"; exit 1; }
           tail -10 "$RUNNER_TEMP/report/tests.log"
@@ -61,6 +64,11 @@ jobs:
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/report"
           node scripts/verify-sic-lot1-campaign.mjs | tee "$RUNNER_TEMP/report/checks.log"
+      - name: Compare every reviewed change with the native command and previous text
+        if: always() && !cancelled() && hashFiles('docs/diagnostics/sic-clarity-lot-1/campaign-3/verify.json') != ''
+        run: |
+          set -euo pipefail
+          node scripts/sic-lot1-third.mjs verify "$RUNNER_TEMP/report/third"
       - name: Recheck protected continuity against the original tickets
         if: always() && !cancelled()
         env:
@@ -91,4 +99,42 @@ jobs:
         with:
           name: lot1-audit-${{ github.sha }}
           path: ${{ runner.temp }}/report/
+          retention-days: 90
+  reading:
+    name: Inspect both readings and recovery chronology
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        series: [1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Inspect rendered fields, colours, images and links
+        if: hashFiles('docs/diagnostics/sic-clarity-lot-1/campaign-3/verify.json') != ''
+        env:
+          PLAYWRIGHT_MODULE: ${{ runner.temp }}/browser-runtime/node_modules/playwright/index.mjs
+          SERIES: ${{ matrix.series }}
+        run: |
+          set -euo pipefail
+          dir="$RUNNER_TEMP/reading"
+          mkdir -p "$dir"
+          npm ci > "$dir/install.log" 2>&1
+          npm install --prefix "$RUNNER_TEMP/browser-runtime" --no-save --package-lock=false playwright@1.56.1 > "$dir/playwright.log" 2>&1
+          "$RUNNER_TEMP/browser-runtime/node_modules/.bin/playwright" install --with-deps chromium >> "$dir/playwright.log" 2>&1
+          jq ".requests[$((SERIES-1))]" docs/diagnostics/sic-clarity-lot-1/campaign-3/verify.json > "$dir/request.json"
+          node scripts/verify-sic-lot1-retained-viewer.mjs "$dir" "$dir/request.json"
+          jq -c '{chromium,verified,links:(.links|length),comparisonOrder,readingOrder,images,fields,summary:[.actions[]|select(.normalSummaryAvailable==false)|.sequence]}' "$dir/viewer-check.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reading-${{ matrix.series }}-${{ github.sha }}
+          path: ${{ runner.temp }}/reading/
           retention-days: 90
