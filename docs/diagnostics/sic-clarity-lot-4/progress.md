@@ -168,6 +168,20 @@ Parent `57a94cee059e66d9b3ff5651528bef8e57ebbb93`. Relecture native d6af archiv�
 
 ## Série 04 — producteurs privés HPDL/MIND sauvegardés
 
-Parent `f12a6fb95fee7a6fc53da59ca81f8b7ea83c6def`. Les blocs propres window-coverage et feedback sont extraits ; leurs anciens agrégateurs ne changent que par réexport. Les huit blobs existants ont été comparés au parent avant intégration de la remise. HPDL relie le contrôle au récepteur et distingue la couleur attendue immédiatement du réglage final (A32 cyan→rouge, A33 rouge→gris clair). MIND distingue la saisie, la soumission et le retour ; il retient un témoin d’acceptation/feedback pour expliquer une commande connue même après éviction des références récentes. Ce témoin ne décide pas de la commande. Les exemples et la provenance F sont dans `series-04-producers/` ; 46 tests locaux dans cinq fichiers passent.
+Parent `f12a6fb95fee7a6fc53da59ca81f8b7ea83c6def`. Les blocs propres window-coverage et feedback sont extraits ; leurs anciens agrégateurs ne changent que par réexport. Les sept blobs existants ont été comparés au parent avant intégration de la remise. HPDL relie le contrôle au récepteur et distingue la couleur attendue immédiatement du réglage final (A32 cyan→rouge, A33 rouge→gris clair). MIND distingue la saisie, la soumission et le retour ; il retient un témoin d’acceptation/feedback pour expliquer une commande connue même après éviction des références récentes. Ce témoin ne décide pas de la commande. Les exemples et la provenance F sont dans `series-04-producers/` ; 46 tests locaux dans cinq fichiers passent.
 
 Ces changements sont sauvegardés sans modifier la demande en attente TICT/ZIPP. Ils n’ont pas encore de reçu natif sur ce SHA. Prochaine action exacte : joindre HPDL et MIND à la correction WA30, lancer les trois jeux depuis L1 dès que la file accepte une nouvelle demande, puis relire les 18/32/70 actions annoncées. Les notes F HPDL 1,6 et MIND 2,1 restent historiques jusqu’à cette revue.
+
+
+## Série 05 — deuxième version PORT/S5I5/SC25
+
+Parent `0dd739482be1503d2db7903dcf452321416f39f7`. Les 162 actions annoncées sur e331 ont été lues dans l’ordre : PORT39, S5I5 61, SC25 62. Quatre blobs changent, exclusivement trois producteurs privés et leurs tests. PORT sépare le but de couverture et l’accès à la sortie et rappelle l’hypothèse de transfert entre marques semblables. S5I5 restaure les comparaisons de boutons et formule une seule alternative dans Check. SC25 exprime la copie du motif d’exemple sur le panneau et distingue un mouvement préparatoire de la hausse de jauge attendue au contact ultérieur (A50/A123/A140). TypeScript local et 17 tests causaux réussis. Aucun choix, caller, contrat, grammaire, rendu ou registre modifié. Le rejeu joint conserve les budgets F et repart de L1. Prochaine action exacte : vérifier les 521 actions, comparer les champs modifiés à e331 et relire les mêmes 162 actions avant toute note sur la nouvelle source.
+
+## Reçu partiel 57a94cee : CRAF/SERI vérifiés, CN04 refusé
+
+Run [48478834894](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48478834894), archive16369541323, SHA256 `43e15be9da7a9c371658baed0e5bc2c270c861badd5f916a90baaaf69df3f2f2`, 12 370 513 octets, empreinte téléchargée vérifiée. TypeScript, 39 tests et processus de rejeu réussissent, mais le verdict global est **échec**.
+
+- CRAF :6/6,106actions ; SERI :6/6,54actions. Leurs traces, effets, préfixes et budgets correspondent à F. Ces deux résultats restent utilisables sur57a94cee ; leur revue native est à terminer.
+- CN04 :1action,0/6niveau, arrêt explicite `Native retained state requires explicit JSON values`. Le témoin ajouté contient des propriétés optionnelles émises avec `undefined`. Les tests de composition seuls n’avaient pas couvert la frontière mémoire native. Aucune validation CN04 ni nouvelle note revendiquée. Prochaine action : omettre les propriétés absentes, tester la frontière native aprèsA1, puis rejouer CN04 depuisL1.
+
+Le reçu complet est conservé dans `series-02-06/native-receipt-57a94cee.json`. TICT/ZIPP f12 est en cours ; son résultat reste distinct des modifications HPDL/MIND déjà sauvegardées.

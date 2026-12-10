@@ -21,7 +21,7 @@ export function gaugeChoice(facts: GaugeFacts, evidence: readonly string[]) {
     action('increase', { subject: noun('press', { modifier: 'earlier', of: button }), object: noun('length', { of: gauge }),
       tense: 'past', destination: { preposition: 'by', term: length(facts.old.delta) } }),
     action('need', { subject: gauge, object: length(facts.targetLength - facts.beforeLength), purpose: action('reach', { object: target }) }),
-  ] : [action('share', { subject: count('control', 2), object: noun('color', { of: gauge }) }),
+  ] : [action('share', { subject: count('control', 2, undefined, facts.untested === 2 ? 'untested' : undefined), object: noun('color', { of: gauge }) }),
     facts.untested === 2 ? action('rank', { subject: button, state: 'first', instrument: noun('order', { modifier: 'positional' }),
       destination: { preposition: 'as', term: noun('control', { modifier: facts.axis === 0 ? 'rightmost' : 'lowest' }) } })
       : action('increase', { subject: noun('control', { modifier: 'other' }), object: noun('length', { of: gauge }), negative: true, tense: 'past' }),
@@ -77,8 +77,32 @@ const barAt = (facts: GaugeChoiceFacts, before: Projection, i: number) => noun('
 const markerAt = (facts: GaugeChoiceFacts, point: NativePoint) => noun('mark', { ink: facts.markerInk, location: at(point) });
 const targetAt = (point: NativePoint) => noun('target', { modifier: 'marked', location: at(point) });
 
+function targetPoints(facts: GaugeChoiceFacts): NativePoint[] {
+  const values = [facts.target, ...(Array.isArray(facts.targets) ? facts.targets : [])];
+  return values.flatMap(value => {
+    const item = record(value), point = item?.at ?? item?.target ?? value;
+    return numbers(point, 2) ? [point] : [];
+  });
+}
+
+function comparedControls(facts: GaugeChoiceFacts): Clause[] {
+  if (!Array.isArray(facts.alternatives) || !facts.alternatives.length) return [];
+  const alternatives = facts.alternatives.map(record), clauses: Clause[] = [];
+  const fits = alternatives.filter(item => item?.kind === 'fits').length;
+  const overlap = alternatives.filter(item => item?.kind === 'overlap').length;
+  const limits = alternatives.filter(item => item?.kind === 'outside_model').length;
+  if (fits) clauses.push(action('give', { subject: count('control', fits, alternatives.length, 'other'),
+    object: noun('move', { modifier: 'clear', article: 'a' }) }));
+  if (overlap) clauses.push(action('produce', { subject: count('control', overlap, undefined, 'other'),
+    object: noun('overlap', { of: noun('bar', { plural: true }) }), tense: 'would' }));
+  if (limits) clauses.push(action('move', { subject: count('control', limits, undefined, 'other'),
+    object: noun('bar', { article: 'a' }), destination: { preposition: 'outside', term: noun('limit', { modifier: 'measured', plural: true }) }, tense: 'would' }));
+  return clauses;
+}
+
 function projectedChanges(facts: GaugeChoiceFacts, before: Projection, after: Projection): Clause[] {
   const clauses: Clause[] = [];
+  const targets = targetPoints(facts);
   for (const [i, previous] of before.boxes.entries()) {
     const next = after.boxes[i];
     if (!next || same(previous, next)) continue;
@@ -91,7 +115,7 @@ function projectedChanges(facts: GaugeChoiceFacts, before: Projection, after: Pr
   before.markers.forEach((mark, i) => {
     const next = after.markers[i];
     if (next) clauses.push(check(same(mark, next) ? action('stay', { subject: markerAt(facts, mark), manner: 'in place' })
-      : action('move', { subject: markerAt(facts, mark), destination: { preposition: 'to', term: at(next) } })));
+      : action('move', { subject: markerAt(facts, mark), destination: { preposition: 'to', term: targets.some(point => same(point, next)) ? targetAt(next) : at(next) } })));
   });
   const fixed = before.boxes.filter((box, i) => after.boxes[i] && same(box, after.boxes[i]!)).length;
   if (fixed) clauses.push(check(action('remain', { subject: count('bar', fixed, undefined, 'other'), state: 'unchanged' })));
@@ -118,18 +142,37 @@ export function gaugeChoiceRationale(facts: GaugeChoiceFacts, evidence: readonly
     for (const mark of before.markers) expected.push(check(action('move', { subject: markerAt(facts, mark) })));
   } else if (facts.kind === 'reverse') {
     criterion = 'gauges.verify_reverse_effect';
-    why.push(action('extend', { subject: noun('press', { modifier: 'earlier' }), object: bar, tense: 'past' }),
-      action('test', { subject: such('SIC'), object: button, purpose: action('verify', { object: noun('movement', { modifier: 'reverse' }) }) }));
+    why.push(action('extend', { subject: noun('press', { modifier: 'earlier' }), object: bar, tense: 'past' }));
+    const shift = record(facts.pending)?.shift, mark = before.markers[0];
+    if (before.markers.length === 1 && mark && numbers(shift, 2) && (shift[0] || shift[1])) why.push(action('move', {
+      subject: noun('press', { modifier: 'earlier' }), object: markerAt(facts, [mark[0] - shift[0], mark[1] - shift[1]]),
+      destination: { preposition: 'to', term: at(mark) }, tense: 'past' }));
+    why.push(action('test', { subject: such('SIC'), object: button, purpose: action('verify', { object: noun('movement', { modifier: 'reverse' }),
+      destination: { preposition: 'for', term: noun('route', { modifier: 'later', article: 'a' }) } }) }));
     if (after) expected.push(...projectedChanges(facts, before, after));
   } else if (facts.kind === 'turning' && !facts.directionKnown && operation === 'turn') {
     criterion = 'gauges.distinguish_required_turn';
     const pivot = before.pivots[facts.selectedBody];
     why.push(action('require', { subject: noun('route', { modifier: 'modeled' }), object: noun('rotation', { of: bar, ...(pivot ? { location: at(pivot) } : {}) }) }),
+      action('be', { subject: noun('direction', { of: noun('rotation') }), state: 'unknown' }),
       action('distinguish', { subject: noun('press', { of: button }), object: pair(noun('rotation', { modifier: 'clockwise' }), noun('rotation', { modifier: 'counterclockwise' })) }));
     const opposite = projection(facts.opposite);
     if (after && opposite) {
-      const first = projectedChanges(facts, before, after), second = projectedChanges(facts, before, opposite);
-      expected.push(relate('or', sentences(...first), sentences(...second)));
+      expected.push(action('compare', { object: noun('bar', { plural: true }),
+        ...(pivot ? { destination: { preposition: 'around' as const, term: noun('center', { of: noun('rotation'), location: at(pivot) }) } } : {}) }));
+      const marker = before.markers.findIndex((_, i) => after.markers[i] && opposite.markers[i] && !same(after.markers[i]!, opposite.markers[i]!));
+      if (marker >= 0) {
+        const mark = markerAt(facts, before.markers[marker]!);
+        expected.push(check(relate('or', action('reach', { subject: mark, object: at(after.markers[marker]!) }),
+          action('reach', { subject: mark, object: at(opposite.markers[marker]!) }))));
+      } else {
+        const i = before.boxes.findIndex((_, i) => after.boxes[i] && opposite.boxes[i] && !same(after.boxes[i]!, opposite.boxes[i]!));
+        if (i >= 0) {
+          const occupies = (box: NativeBox) => action('have', { subject: barAt(facts, before, i),
+            object: pair(noun('width', { of: length(size(box)[0]) }), noun('height', { of: length(size(box)[1]) })), location: at(topLeft(box)) });
+          expected.push(check(relate('or', occupies(after.boxes[i]!), occupies(opposite.boxes[i]!))));
+        }
+      }
     }
   } else {
     criterion = facts.reopensTarget ? 'gauges.release_alignment_for_clearance' : facts.restoresTarget ? 'gauges.restore_released_alignment'
@@ -163,8 +206,12 @@ export function gaugeChoiceRationale(facts: GaugeChoiceFacts, evidence: readonly
       }
     } else if (!facts.reopensTarget && !facts.restoresTarget && !facts.receivers?.length) why.push(action('give', { subject: noun('movement', { modifier: 'projected' }),
       object: noun('clearance'), destination: { preposition: 'to', term: noun('route', { of: noun('bar', { modifier: 'marked', plural: true }) }) } }));
+    if (facts.kind === 'route') why.push(action('avoid', { subject: noun('route', { modifier: 'shortest' }), object: noun('separator') }));
     why.push(action('require', { subject: noun('route', { modifier: facts.retained ? 'retained' : 'selected' }), object: count('press', facts.remaining, undefined, 'remaining') }));
-    if (facts.kind === 'clearance' && !facts.retained) why.push(action('find', { subject: noun('search'), object: noun('route', { modifier: 'complete' }), state: 'first', tense: 'past' }));
+    if (facts.kind === 'clearance' && !facts.retained) why.push(
+      action('rank', { subject: noun('search'), object: noun('route', { plural: true }), destination: { preposition: 'by', term: noun('count', { of: noun('press', { plural: true }) }) } }),
+      action('find', { subject: noun('search'), object: noun('route', { modifier: 'complete' }), state: 'first', tense: 'past' }));
+    why.push(...comparedControls(facts));
     if (after) expected.push(...projectedChanges(facts, before, after));
   }
   if (!expected.length) return undefined;

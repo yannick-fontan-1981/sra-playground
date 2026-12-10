@@ -1,6 +1,6 @@
 import type { NativeBox, NativePoint } from '../logos-engine/v6-native-types.ts';
 import { choiceRationale } from './choice-rationale.ts';
-import { action, check, count, noun, pair, reference, sentences, site, type Clause } from './reasoning-english.ts';
+import { action, check, count, noun, pair, reference, relate, sentences, site, type Clause } from './reasoning-english.ts';
 
 type Frame = { box: NativeBox; point: NativePoint; color: number; area: number };
 type Crossing = { pair: { key: string; frames: readonly Frame[] }; from: Frame; to: Frame };
@@ -22,9 +22,11 @@ const exit = (facts: PairedPassageChoiceFacts) => noun('exit', { modifier: 'mark
 function pairing(facts: PairedPassageChoiceFacts, crossing: Crossing): Clause {
   const openings = pair(opening(crossing.from), opening(crossing.to));
   return facts.neutral
-    ? action('share', { subject: openings, object: noun('pattern', { modifier: 'internal' }) })
+    ? sentences(action('share', { subject: openings, object: noun('pattern', { modifier: 'internal' }) }),
+      action('appear', { subject: noun('pattern', { modifier: 'shared' }),
+        destination: { preposition: 'on', term: noun('indicator', { of: noun('passage'), plural: true }) } }))
     : sentences(action('share', { subject: openings, object: pair(noun('border', { ink: crossing.from.color }), noun('size', { modifier: 'same' })) }),
-      action('match', { subject: noun('color', { of: noun('mark', { modifier: 'internal', of: openings }) }),
+      action('match', { subject: noun('color', { of: noun('mark', { modifier: 'internal', plural: true }) }),
         object: noun('color', { of: moving(facts) }) }));
 }
 
@@ -48,7 +50,8 @@ export function pairedPassageChoice(facts: PairedPassageChoiceFacts, evidence: r
     check(action('change', { subject: noun('contact', { location: at(facts.switch.point) }), object: noun('pairing', { modifier: 'current' }) })));
   } else if (!facts.remainingVisits) {
     why.push(action('confirm', { subject: noun('return', { modifier: 'earlier', plural: true }), object: noun('visit', { modifier: 'required', plural: true }), tense: 'past' }),
-      action('require', { subject: noun('route', { modifier: 'shortest', of: exit(facts) }), object: count('move', facts.routeLength) }),
+      action('require', { subject: noun('route', { modifier: 'shortest' }), object: count('move', facts.routeLength),
+        purpose: action('reach', { object: exit(facts) }) }),
       action('preserve', { subject: noun('route', { modifier: 'selected' }), object: noun('connection', { modifier: 'current', plural: true }) }));
   }
   if (step.crossing) {
@@ -62,29 +65,34 @@ export function pairedPassageChoice(facts: PairedPassageChoiceFacts, evidence: r
       : check(action('transfer', { subject: noun('entry', { location: at(link.from.point) }), object: square,
         destination: { preposition: 'beyond', term: opening(link.to) } })));
   } else if (crossing) {
-    why.push(action('give', { subject: noun('floor', { modifier: 'visible' }), object: noun('access', { of: opening(crossing.from) }) }),
+    why.push(action('give', { subject: noun('floor', { modifier: 'visible' }), object: noun('access'),
+      destination: { preposition: 'to', term: opening(crossing.from) } }),
       action('require', { subject: noun('crossing', { modifier: 'next', location: at(crossing.from.point) }), object: count('move', nextCrossing + 1) }),
-      pairing(facts, crossing));
+      pairing(facts, crossing), action('suggest', { subject: noun('appearance', { modifier: 'matching' }),
+        object: noun('connection', { article: 'a' }), destination: { preposition: 'between', term: noun('opening', { plural: true }) } }));
   }
   if (facts.remainingVisits && !facts.switching) {
     why.push(action('remain', { subject: count('visit', facts.remainingVisits, undefined, 'unverified') }));
     const objective = facts.completeCoverage
-      ? sentences(action('cover', { object: noun('visit', { modifier: 'remaining', plural: true }) }), action('reach', { object: exit(facts) }))
+      ? relate('and', action('cover', { object: noun('visit', { modifier: 'remaining', plural: true }) }), action('reach', { object: exit(facts) }))
       : action('reach', { object: noun('passage', { modifier: 'unverified' }) });
     why.push(action('require', { subject: noun('route', { modifier: 'shortest', of: noun('plan', { modifier: facts.completeCoverage ? 'complete' : 'next' }) }),
       object: count('move', facts.routeLength), purpose: objective }));
   }
   if (facts.rejected.length) why.push(action('exclude', { subject: noun('route', { modifier: 'selected' }), object: count('step', facts.rejected.length, undefined, 'contradicted') }));
-  const expected: Clause[] = [check(action('reach', { subject: square, object: at(step.point),
-    ...(step.crossing ? { destination: { preposition: 'beyond' as const, term: opening(step.crossing.to) } } : {}) }))];
+  const terminal = same(step.point, facts.goal.point);
+  const expected: Clause[] = [check(terminal
+    ? action('occupy', { subject: square, object: exit(facts), destination: { preposition: 'during', term: noun('animation') } })
+    : step.crossing
+      ? action('reach', { subject: square, object: at(step.point), destination: { preposition: 'beyond', term: opening(step.crossing.to) } })
+      : action('advance', { subject: square, manner: 'one cell', destination: { preposition: 'to', term: at(step.point) } }))];
   if (facts.switch && same(step.point, facts.switch.point)) expected.push(
     action('compare', { object: noun('mark', { of: noun('opening', { plural: true }), plural: true }), purpose: action('identify', { object: noun('pairing', { modifier: 'new' }) }) }),
     check(action('remain', { subject: noun('mark', { of: noun('visit', { modifier: 'confirmed', plural: true }), plural: true }), state: 'visible' })));
   else if (step.crossing) expected.push(check(facts.completeCoverage && facts.confirmedPair
     ? action('remain', { subject: noun('indicator', { of: noun('passage'), plural: true }), state: 'unchanged' })
     : action('change', { subject: noun('indicator', { of: noun('passage'), plural: true }) })));
-  if (same(step.point, facts.goal.point)) expected.push(check(action('advance', { subject: noun('game'), object: noun('level') })),
-    action('distinguish', { object: pair(noun('arrival', { location: noun('animation') }), noun('position', { modifier: 'final', of: square })) }));
+  if (terminal) expected.push(check(action('advance', { subject: noun('game'), object: noun('level') })));
   return choiceRationale('paired-passage.visit-coverage-and-pairing-evidence.v2', sentences(...why), { ...facts }, evidence, {
     goal: facts.switching ? check(action('change', { object: noun('pairing') })) : action('reach', { subject: square, object: exit(facts) }),
     expected: sentences(...expected),

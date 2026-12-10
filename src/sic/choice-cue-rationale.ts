@@ -35,7 +35,7 @@ function purpose(facts: CueChoiceFacts): Clause {
   if (facts.kind === 'aim') return action('prepare', { object: noun('line', { modifier: 'clear', of: inset(facts) }), purpose: action('test', { object: noun('opening', { of: barrier(facts) }) }) });
   if (facts.kind === 'recover') return action('restore', { object: noun('reserve') });
   if (facts.work === 'resize') return action('prepare', { object: noun('footprint', { modifier: facts.nextSize !== null && facts.oldSize !== null && facts.nextSize > facts.oldSize ? 'wider' : 'smaller' }),
-    destination: { preposition: 'for', term: noun('route', { modifier: 'next' }) } });
+    destination: { preposition: 'for', term: facts.variant === 'remote' ? noun('alignment', { modifier: 'planned' }) : noun('route', { modifier: 'next' }) } });
   if (facts.work === 'transfer') return action('reach', { object: noun('region', { modifier: 'other' }), purpose: action('continue', { object: noun('route') }) });
   if (facts.work === 'launch') return action('test', { object: noun('opening', { of: barrier(facts) }), instrument: noun('effect', { modifier: 'remote', location: inset(facts) }) });
   return action('prepare', { object: moving(facts), purpose: action('reach', { object: placed('region', facts.landmarks.goal, 'matching') }) });
@@ -43,7 +43,8 @@ function purpose(facts: CueChoiceFacts): Clause {
 function samePattern(facts: CueChoiceFacts): Clause[] {
   const cell = panelCell(facts);
   return [facts.landmarks.sample
-    ? action('match', { subject: noun('position', { of: cell }), object: noun('position', { of: noun('mark', { of: noun('example', { modifier: 'small' }), location: at(facts.landmarks.sample) }) }) })
+    ? action('use', { subject: such('SIC'), object: noun('mark', { of: noun('example', { modifier: 'small' }), location: at(facts.landmarks.sample) }),
+      purpose: action('select', { object: cell }) })
     : action('mark', { subject: noun(facts.visible ? 'example' : 'demonstration', { modifier: facts.visible ? 'visible' : 'earlier' }), object: cell, ...(facts.visible ? {} : { tense: 'past' as const }) }),
   facts.remainingMarks === 1
     ? action('be', { subject: cell, object: noun('square', { modifier: 'last', of: noun('pattern'), with: noun('color', { modifier: 'initial' }) }) })
@@ -73,11 +74,14 @@ export function cuePreparationChoice(facts: CueChoiceFacts, evidence: readonly s
         location: noun('center', { plural: true, of: noun('edge', { plural: true, of: placed('panel', p.panel) }) }) }) }, instrument: noun('order', { of: noun('observation') }) }),
       check(action('show', { subject: noun('click', { location: p.cell ? at(p.cell) : undefined }), object: noun('demonstration'), purpose: action('prepare', { object: piece }) })));
     expected.push(action('identify', { object: noun('square', { modifier: 'changed', of: placed('panel', p.panel), plural: true }), destination: { preposition: 'during', term: noun('animation') } }),
-      check(action('remain', { subject: noun('appearance', { of: noun('square', { plural: true }) }), state: 'unchanged', destination: { preposition: 'after', term: noun('animation') } })));
+      check(action('keep', { subject: noun('square', { modifier: 'changed', of: placed('panel', p.panel), plural: true }),
+        object: noun('appearance', { modifier: 'highlighted' }), destination: { preposition: 'after', term: noun('animation') } })));
   } else if (facts.kind === 'select') {
     const example = p.example ? placed('example', p.example) : noun('example', { modifier: 'selected' });
     why.push(action('select', { subject: such('SIC'), object: example, purpose: purpose(facts) }),
       action('support', { subject: noun('return', { modifier: 'earlier' }), object: noun(facts.work === 'resize' ? 'resize' : facts.work === 'transfer' ? 'transfer' : 'effect'), tense: 'past' }));
+    if (facts.variant === 'remote' && facts.work === 'resize') why.push(action('require', { subject: noun('alignment', { modifier: 'planned' }),
+      object: noun('footprint', { modifier: 'narrow' }) }));
     if (facts.work === 'launch') why.push(action('point', { subject: piece, destination: { preposition: 'toward', term: inset(facts) } }), ...linkedAppearance(facts));
     expected.push(check(action('show', { subject: placed('panel', p.panel), object: count('mark', facts.requiredMarks, undefined, 'matching') })),
       check(action('stay', { subject: piece, manner: 'in place' })));
@@ -98,12 +102,15 @@ export function cuePreparationChoice(facts: CueChoiceFacts, evidence: readonly s
     }
     if (facts.alternateLength !== null && facts.pathLength !== null) why.push(compareTerms(count('move', facts.pathLength), facts.pathLength === facts.alternateLength ? 'equals' : 'is less than', count('move', facts.alternateLength, undefined, 'competing')),
       ...(facts.pathLength === facts.alternateLength ? [action('rank', { subject: inset(facts), state: 'first', instrument: noun('order', { of: noun('search') }) })] : []));
-    else if (p.candidateCount === 1) why.push(action('be', { subject: inset(facts), object: noun('target', { modifier: 'unique', with: noun('route', { modifier: 'reachable' }) }) }));
+    else if (p.candidateCount === 1) why.push(action('be', { subject: inset(facts), object: noun('target', { modifier: 'unique', with: noun('route', { modifier: 'reachable' }) }),
+      destination: { preposition: 'within', term: noun('move', { modifier: 'available', plural: true }) } }));
     expected.push(...landingCheck(facts));
   } else if (facts.kind === 'recover') {
     why.push(action('need', { subject: noun('route', { modifier: 'remaining' }), object: noun('reserve', { modifier: 'additional' }) }),
-      action('approach', { subject: piece, object: p.recovery ? placed('piece', p.recovery) : noun('supply'), purpose: check(action('restore', { subject: noun('contact'), object: noun('reserve') })) }));
-    expected.push(...landingCheck(facts), check(action('increase', { subject: p.gauge ? placed('gauge', p.gauge) : noun('reserve') })));
+      action('approach', { subject: piece, object: p.recovery ? placed('piece', p.recovery) : noun('supply'), purpose: check(action('restore', {
+        subject: noun('contact'), object: noun('reserve', { ...(p.gauge ? { of: placed('gauge', p.gauge) } : {}) }) })) }));
+    expected.push(...landingCheck(facts), check(action('increase', { subject: p.gauge ? placed('gauge', p.gauge) : noun('reserve'),
+      destination: { preposition: 'after', term: noun('contact', { ...(p.recovery ? { with: placed('piece', p.recovery) } : {}) }) } })));
   } else if (facts.kind === 'exit') {
     const openings = p.openings ?? [];
     why.push(action('confirm', { subject: noun('return', { modifier: 'earlier', plural: true }), object: openings.length
@@ -123,12 +130,16 @@ export function cuePreparationChoice(facts: CueChoiceFacts, evidence: readonly s
     else if (facts.beforeDistance !== null && facts.afterDistance !== null) why.push(action('reduce', { subject: noun('move', { modifier: 'projected' }), object: noun('distance', { of: placed('region', p.goal) }),
       origin: count('pixel', facts.beforeDistance), destination: { preposition: 'to', term: count('pixel', facts.afterDistance) } }));
     expected.push(...landingCheck(facts));
+    if (!facts.learnedMotion) expected.push(action('measure', { object: noun('displacement', { of: piece }) }),
+      action('compare', { object: pair(noun('position', { modifier: 'new', of: piece }), placed('region', p.goal, 'matching')) }));
     if (facts.reaches) expected.push(check(action('open', { subject: noun('contact'), object: noun('access') })));
   }
   if (finalCell && facts.work === 'resize') {
     if (facts.nextSize !== null) expected.push(check(action('have', { subject: noun('footprint', { of: piece }),
       object: pair(noun('width', { of: count('pixel', facts.nextSize) }), noun('height', { of: count('pixel', facts.nextSize) })) })));
-    expected.push(action('compare', { object: noun('heading', { of: piece }) }));
+    const direction = heading(p.nextHeading);
+    expected.push(direction ? check(action('have', { subject: piece, object: noun('heading', { of: direction }) }))
+      : action('compare', { object: noun('heading', { of: piece }) }));
   } else if (finalCell && facts.work === 'launch') expected.push(check(action('reach', { subject: noun('effect', { modifier: 'remote' }), object: inset(facts), destination: { preposition: 'during', term: noun('animation') } })),
     check(action('open', { subject: barrier(facts), destination: { preposition: 'after', term: noun('animation') } })));
   else if (finalCell && facts.work === 'transfer') expected.push(action('identify', { object: noun('position', { modifier: 'new', of: piece }) }),
