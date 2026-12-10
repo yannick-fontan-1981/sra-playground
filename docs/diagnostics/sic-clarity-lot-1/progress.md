@@ -27,7 +27,17 @@ Les index [04](native-17ead5ea/artifact-index.json) et [05](native-1cbf184b/arti
 
 **Contrôle navigateur 03 terminé.** Le [run 48550766163](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48550766163) a vérifié le viewer `e1545e657a9ec4716249ec9e7bef8017f582d6b2` sans rejeu. 15 actions, 45 textes et couleurs, 30 images comparées pixel par pixel, 12 liens, 15 ouvertures du résumé. Les [captures et le rapport](viewer-e1545e65/artifact-index.json) ont été contrôlés. La comparaison montre les deux versions, l’héritage en orange et les seuls candidats admis en blanc.
 
-**Prochaine action exacte** — Terminer la lecture chronologique 04, 05 et 06, en particulier la prise d’obstacle annoncée comme capture (FUIT A174), les deux contacts enregistrés (G50T A301) et les hauteurs d’ISOS A2–3. Installer les catalogues contrôlés et vérifier leurs actions dans le navigateur, sans rejeu.
+### Série 04 relue sur chaque action
+
+| Note et revue | Why blancs | Check blancs | Observed blancs | Orange |
+| --- | ---: | ---: | ---: | ---: |
+| [EVAS · 3,1/5](reviews-17ead5ea/EVAS-review-17ead5ea.md) | 16 | 19 | 0 | 223 |
+| [FITE · 3,2/5](reviews-17ead5ea/FITE-review-17ead5ea.md) | 12 | 34 | 0 | 146 |
+| [FUIT · 1,4/5](reviews-17ead5ea/FUIT-review-17ead5ea.md) | 0 | 0 | 0 | 570 |
+
+[81 blancs et 939 orange sur 1 020 champs](reviews-17ead5ea/audit.json). EVAS A86 distingue les 160 images du cycle et les 16 de la traversée. FITE A64 situe les deux rivaux. FUIT reste orange, avec 190 Check absents et 43 Why où le texte confond la prise d’un obstacle et une capture.
+
+**Prochaine action exacte** — Contrôler le run navigateur de la demande `series-04-exact-fields`, comparer les captures aux verdicts et conserver son rapport au SHA de rendu. Aucun rejeu natif.
 
 <details>
 <summary>Historique des séries 01 à 05 avant la reprise</summary>

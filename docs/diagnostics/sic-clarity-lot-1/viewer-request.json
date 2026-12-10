@@ -1,33 +1,35 @@
 {
   "schema": "sic.clarity-lot-1-viewer-request.v1",
-  "requestId": "series-03-exact-fields",
+  "requestId": "series-04-exact-fields",
   "scope": "Check the retained editorial decisions, both images and the four linked files per game. No native replay or site publication.",
   "actions": {
-    "CD82": [
+    "EVAS": [
       1,
-      88,
-      89,
-      90,
-      111
+      23,
+      24,
+      49,
+      50,
+      86
     ],
-    "DC22": [
+    "FITE": [
       1,
-      389,
-      502,
-      553,
-      570,
-      630
+      15,
+      44,
+      47,
+      64
     ],
-    "ETAG": [
+    "FUIT": [
       1,
-      14,
-      131,
-      274
+      159,
+      174,
+      188,
+      189,
+      190
     ]
   },
   "nativeSources": {
-    "CD82": "42e7cd34789dd5807f255b8952930dd635c1bd3d",
-    "DC22": "42e7cd34789dd5807f255b8952930dd635c1bd3d",
-    "ETAG": "42e7cd34789dd5807f255b8952930dd635c1bd3d"
+    "EVAS": "17ead5ea26d49f15c37a1e45d2ae9bf143feacda",
+    "FITE": "17ead5ea26d49f15c37a1e45d2ae9bf143feacda",
+    "FUIT": "17ead5ea26d49f15c37a1e45d2ae9bf143feacda"
   }
 }
