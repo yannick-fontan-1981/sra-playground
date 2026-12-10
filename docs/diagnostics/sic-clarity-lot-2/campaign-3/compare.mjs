@@ -128,7 +128,7 @@ for(const [game,spec] of Object.entries(retained.sources)){
   assert.deepEqual(candidate.prefixes,old.prefixes);
   assert.equal(candidate.continuous,old.continuous,game+' continuous series, gesture types and recoveries');
   const {palette,levels}=candidate,targets=new Set([...spec.targets,...(plan.examine?.[game]??[])]);
-  const total={game,source,continuous:candidate.continuous,fields:{},rebound:0,wallMs:candidate.wallMs,times:candidate.stats,
+  const total={game,source,continuous:candidate.continuous,fields:{},rebound:0,reworded:0,wallMs:candidate.wallMs,times:candidate.stats,
     prefixAndBudgetDigest:hash(JSON.stringify(candidate.prefixes)),
     commandsAndPublicBoards:hash(JSON.stringify(candidate.rows.map(r=>[r.command,r.publicPair])))};
   for(const row of candidate.rows){
@@ -177,7 +177,10 @@ for(const [game,spec] of Object.entries(retained.sources)){
           delta.push([game,field,n,pick.token]);
           if(!decisions && was)console.log('REBIND',JSON.stringify([game,n,field,pick.token]));
         }
-        if(was && pick.token!==previousToken)total.rebound++;
+        if(was && pick.token!==previousToken){
+          if(was.text===pick.text) total.rebound++;
+          else total.reworded++;
+        }
         ((registry[game]??={})[field]??=[])[n-1]=pick.token;
       }
       expected[field]=pick?{status:'composed_qualified',text:pick.text,variant:'exact-'+pick.token}
@@ -189,7 +192,8 @@ for(const [game,spec] of Object.entries(retained.sources)){
   }
   if(review){
     assert.equal(signed.size,0);
-    assert.equal(total.rebound,review.unchangedText.length);
+    assert.equal(total.rebound,review.unchangedText.length,game+' same text, new certificate');
+    assert.equal(total.reworded,review.approvals.filter(a=>a.wasWhite).length,game+' changed text, already white');
     for(const [n,field,oldToken,newToken] of review.unchangedText){
       assert.equal(original[game][field][n-1],oldToken);
       assert.equal(registry[game][field][n-1],newToken);
