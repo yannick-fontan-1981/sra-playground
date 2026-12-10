@@ -1,5 +1,9 @@
 # SIC — clarté du lot 1
 
+## Série 08 · SWCH
+
+Série 07 poussée sur `636ee4aa551baea0c8ac2106d855409b8b556140`. [SWCH](reviews-7deb0a6a/SWCH-review-7deb0a6a.md), source `7deb0a6a`, run 48574670714. 594 verdicts, 184 blancs et 410 orange, note 3,0/5. A160 vérifie le sol, A162 est refusée et A168 teste la lumière. Audit et installation du catalogue effectués, navigateur à vérifier avec les cinq autres. Reprendre THER A1–25 puis reconstituer les comptes de chaque tube de L2 à L6 jusqu’à A47.
+
 ## Série 07 · Catalogues complets
 
 Dernier palier poussé `26789f8ff1929d5db1b5450dfd11643b09380e87`. [SS04](reviews-9cd99f85/SS04-review-9cd99f85.md) clôt les [3 135 comparaisons](reviews-9cd99f85/audit.json) sur `9cd99f85`, run 48573161532. **550 blancs** dont 213 Why, 336 Check et un Observed, **2 585 orange**. Le seul triplet admis est le reset de SS04. Les 1 042 raccords des 1 045 opérations sont vérifiés. Le navigateur reste à contrôler sur un SHA commun aux six jeux. Poursuivre sur `7deb0a6a` (48574670714) avec SWCH A160 jusqu’au contact réel, puis THER et TU93.

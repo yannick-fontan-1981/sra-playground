@@ -1,0 +1,33 @@
+{
+  "sourceSha": "7deb0a6a133a1f3c46a687d790820b761a2ea9c2",
+  "runId": 48574670714,
+  "results": [
+    {
+      "game": "SWCH",
+      "actions": 198,
+      "fields": 594,
+      "triplets": 0,
+      "counts": {
+        "reason": {
+          "approved": 14,
+          "rejected": 184,
+          "pending": 0
+        },
+        "expectation": {
+          "approved": 170,
+          "rejected": 28,
+          "pending": 0
+        },
+        "result": {
+          "approved": 0,
+          "rejected": 198,
+          "pending": 0
+        }
+      },
+      "reviewSha256": "de37f3a6e383e33daf8794ffcb069fa39553cbc5d98838fe814e351609ffb3bf",
+      "proofSha256": "8670a83bff2ca1fb5b927d00da07a85cccdd1a88fcbc4f61960108f62c87b353",
+      "viewerSha256": "8a064e6ac05b62b2e33a7caae06f79bcb59c64811eb1d6fdc6add027a46405f9"
+    }
+  ],
+  "scope": "Verified correspondence of the separate decisions, evidence locations, native texts and installed viewer data. No browser run or new admission."
+}
