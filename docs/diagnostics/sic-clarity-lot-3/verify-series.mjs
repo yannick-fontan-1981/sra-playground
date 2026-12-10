@@ -7,6 +7,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { resolutionSentence, resultClauses } from '../../../src/sic/resolution-language-en.ts';
+import { explanationPresentation } from '../../../src/sic/resolution-explanation-migration.ts';
 
 const read = name => readFileSync(new URL(name, import.meta.url));
 const json = name => JSON.parse(read(name));
@@ -16,6 +17,116 @@ const channelNames = ['Why', 'Check', 'Observed'];
 const proposed = new Set(['propose', 'editorial_pass_proposed_not_admitted', 'candidate_for_common_admission']);
 const held = new Set(['hold_legacy', 'retain_legacy_orange', 'keep_prewritten']);
 const counts = () => ({ actions: 0, fields: 0, proposed: { Why: 0, Check: 0, Observed: 0 }, totalProposed: 0, keepPrewritten: 0 });
+
+function verifyMarkerAndArrival(files, prefix) {
+  const packet = (game, n) => JSON.parse(files.get(prefix + game + '/action-' + n + '.json.gz'));
+  const hues = (frame, [x, y, right, bottom]) =>
+    [...new Set(frame.slice(y, bottom + 1).flatMap(row => row.slice(x, right + 1)))].sort((a, b) => a - b);
+  const approach = packet('SIGN', 105), first = packet('SIGN', 270), last = packet('SIGN', 271);
+  const { counter, preparation } = last.proposal.sicSituationCard;
+  const markers = frame => preparation.map(box => hues(frame, box));
+  const filled = frame => counter.filter(box => String(hues(frame, box)) === '0,14').length;
+  assert.equal(approach.facts.markerChoice.moves - approach.facts.movesCompleted, 3);
+  assert.equal(approach.facts.filled, 2);
+  assert.deepEqual(approach.facts.landing, [39, 25]);
+  assert.deepEqual(markers(first.before.frame), [[2, 3], [2, 3]]);
+  assert.deepEqual(markers(first.after.frame), [[0, 10], [2, 3]]);
+  assert.deepEqual(first.after.frame, last.before.frame);
+  assert.equal(last.facts.preparation.evidence, first.receipt.nativeCheck.observationRef);
+  assert.equal(last.facts.preparation.changed, 1);
+  assert.equal(last.facts.preparationSlots, 2);
+  assert.deepEqual(last.facts.preparation.point, last.facts.at);
+  assert.equal(filled(first.before.frame), 3);
+  assert.equal(filled(first.after.frame), 3);
+  assert.deepEqual(markers(last.after.frames[0]), [[0, 10], [0, 10]]);
+  assert.equal(filled(last.after.frames[2]), 3);
+  assert.equal(filled(last.after.frames[3]), 4);
+
+  const launch = packet('SMLP', 59);
+  const { actors, receiver } = launch.facts.scene;
+  assert.deepEqual([launch.facts.orders, launch.facts.matchingOrders, launch.facts.ticks], [8, 8, [24]]);
+  assert.equal(actors.length, 5);
+  assert.deepEqual(receiver, [31, 9]);
+  assert.equal(launch.facts.scene.editRef, packet('SMLP', 58).receipt.nativeCheck.observationRef);
+  assert.equal(launch.facts.scene.launchRef, packet('SMLP', 51).receipt.nativeCheck.observationRef);
+  // Only newly present pixels count. One grid step here is three pixels.
+  const near = frame => actors.map(([ink]) => frame.some((row, y) => row.some((v, x) =>
+    v === ink && launch.before.frame[y][x] !== ink && Math.abs(x - receiver[0]) + Math.abs(y - receiver[1]) <= 3)));
+  assert.ok(!near(launch.after.frames[70]).every(Boolean));
+  assert.ok(near(launch.after.frames[71]).every(Boolean));
+  assert.ok(!near(launch.after.frames[72]).some(Boolean));
+  assert.equal(packet('SMLP', 37).candidate.Check, null);
+}
+
+function verifyRecovery(files, prefix, report, review) {
+  const payload = file => JSON.parse(files.get(prefix + 'SS01/' + file + '.json.gz'));
+  const reset = payload('reset'), packet = n => payload('action-' + n);
+  const frontier = payload('frontier');
+  const { choice, knownEvidence, before, after, resultFacts, resultClause } = reset;
+  assert.equal(reset.sourceSha, report.sourceSha);
+  assert.equal(reset.code, 'SS01');
+  assert.equal(reset.kind, 'recovery');
+  assert.equal(reset.operation, 'reset');
+  assert.equal(reset.sequence, 279);
+  assert.equal(reset.level, 6);
+  assert.equal(choice.capturedAt.sequence, reset.sequence);
+  assert.equal(choice.criterion, 'recovery.reset.transport_deadlock');
+  assert.equal(choice.capturedAt.observationRef, packet(279).receipt.nativeCheck.observationRef);
+  assert.ok(choice.evidence.every(ref => knownEvidence.includes(ref)));
+  assert.equal(choice.facts.cause.previous, packet(279).decisionRef);
+  assert.equal(choice.facts.cause.configurations, 97);
+  assert.deepEqual(choice.facts.cause.repair.remainingPushes, []);
+  assert.equal(before.canUndo, true);
+  assert.equal(choice.facts.canUndo, false);
+  assert.equal(choice.facts.canReset, true);
+  assert.deepEqual(before.frame, packet(279).after.frame);
+  assert.equal(reset.targetAction, 251);
+  assert.deepEqual(reset.targetBoard, packet(251).before.frame);
+  assert.deepEqual(after.frame, reset.targetBoard);
+  assert.deepEqual(after.frame, packet(280).before.frame);
+  assert.equal(before.levelsCompleted, 5);
+  assert.equal(after.levelsCompleted, 5);
+  assert.equal(after.level, 6);
+  assert.equal(resultFacts.targetMatched, true);
+  assert.equal(resultFacts.changedPixels, 126);
+  assert.equal(before.frame.flat().filter((x, i) => x !== after.frame[Math.floor(i / after.frame[0].length)][i % after.frame[0].length]).length, resultFacts.changedPixels);
+  assert.deepEqual(packet(278).after.frame, packet(307).after.frame);
+  assert.deepEqual(packet(279).before.frame, packet(308).before.frame);
+  assert.equal(packet(279).command.id, 1);
+  assert.equal(packet(308).command.id, 2);
+  for (const [n, row] of Object.entries(frontier)) assert.deepEqual(row.proof, packet(n).proof);
+  for (const n of [280, 308]) {
+    const facts = frontier[n].contactFrontierForecast.afterReset;
+    assert.equal(facts.excludedPush, choice.facts.cause.edge);
+    assert.equal(facts.checkpoint, packet(278).receipt.nativeCheck.boardFingerprint);
+    assert.equal(facts.alternativeLength, choice.facts.cause.repair.commands);
+  }
+  const step = packet(444).facts.step, relay = frontier[444].contactFrontierForecast.relay;
+  assert.equal(step.to, relay.local);
+  assert.equal(step.peerFrom, relay.remote);
+  assert.equal(step.peerTo, relay.remote);
+  assert.notEqual(step.to, step.peerTo);
+  const event = packet(279).summary.recoveryEvents[0];
+  assert.deepEqual(event.choice, choice);
+  assert.deepEqual(event.resultClause, resultClause);
+  const fallback = event.rationale ?? packet(279).summary.recovery;
+  const evidence = new Set(knownEvidence);
+  const channels = [['Why', 'reason', choice.clause, fallback], ['Check', 'expectation', choice.expected], ['Observed', 'result', resultClause]];
+  for (const [name, field, clause, legacy] of channels) {
+    const text = resolutionSentence(clause, before.palette, choice);
+    const args = { field, choice, clause, legacy, palette: before.palette, knownEvidence: evidence };
+    const shown = explanationPresentation(args);
+    const record = review.fields[name];
+    assert.equal(text, record.candidate);
+    assert.equal(legacy ?? null, record.legacy);
+    assert.deepEqual(shown, record.presentation);
+    assert.equal(shown.status, name === 'Why' ? 'prewritten' : 'composed_qualified');
+    if (name !== 'Why') assert.equal(shown.variant, 'recovery-f-ss01-279');
+    const missing = new Set(evidence);
+    missing.delete(choice.capturedAt.observationRef);
+    assert.notEqual(explanationPresentation({ ...args, knownEvidence: missing }).status, 'composed_qualified');
+  }
+}
 
 function verifySlotRevision(files, prefix, reading, review) {
   const packet = n => JSON.parse(files.get(prefix + 'LP85/action-' + n + '.json.gz'));
@@ -94,8 +205,8 @@ function verifySlotRevision(files, prefix, reading, review) {
   assert.deepEqual(measured[189].board.targetValues.map(([slot]) => final[slot]), [11, 11, 11]);
 }
 
-for (const series of process.argv.length > 2 ? process.argv.slice(2) : ['03', '04', '04b']) {
-  assert.match(series, /^(03|04|04b)$/);
+for (const series of process.argv.length > 2 ? process.argv.slice(2) : ['03', '04', '04b', '05']) {
+  assert.match(series, /^(03|04|04b|05)$/);
   const index = json('series-' + series + '-verification.json');
   const prefix = 'evidence-' + index.sourceSha.slice(0, 6) + '/';
   const manifest = json(prefix + 'manifest.json');
@@ -115,6 +226,19 @@ for (const series of process.argv.length > 2 ? process.argv.slice(2) : ['03', '0
   assert.equal(report.series, 'series-' + series);
   assert.equal(report.verified, true);
   assert.deepEqual(report.games.map(g => g.code).sort(), Object.keys(index.games).sort());
+  if (series === '05') {
+    assert.equal(hash(read(index.recovery.report)), index.recovery.reportSha256);
+    const recovery = json(index.recovery.report);
+    assert.equal(recovery.sourceSha, index.sourceSha);
+    assert.equal(recovery.runId, index.runId);
+    assert.equal(hash(files.get(recovery.proof)), recovery.sha256);
+    assert.equal(files.get(recovery.proof).length, recovery.bytes);
+    verifyRecovery(files, prefix, report, recovery);
+    verifyMarkerAndArrival(files, prefix);
+    const proposal = json('ss01-source-review.json').integrationOnly;
+    assert.equal(hash(read(proposal.file)), proposal.sha256);
+    assert.equal(proposal.appliedToBranch, false);
+  }
   const totals = counts();
   const records = new Map(index.actions.map(row => [row.game + '-' + row.action, row]));
   assert.equal(records.size, index.actions.length);
@@ -153,7 +277,12 @@ for (const series of process.argv.length > 2 ? process.argv.slice(2) : ['03', '0
     assert.equal(review.nativeSourceSha ?? review.sourceSha, index.sourceSha);
     assert.equal(String(review.runId ?? review.nativeRunId), String(index.runId));
     if (series === '04b') verifySlotRevision(files, prefix, reading, review);
+    if (series === '05') {
+      assert.equal(native.eventTrace, ref.eventTrace);
+      assert.equal(native.rationaleAudit.recoveryEvents, g === 'SS01' ? 1 : 0);
+    }
     const actions = review.actions ?? review.fields;
+    const expectedCandidates = [];
     for (const row of actions) {
       const n = row.globalAction ?? row.action, id = g + '-' + n;
       const entry = records.get(id);
@@ -164,6 +293,11 @@ for (const series of process.argv.length > 2 ? process.argv.slice(2) : ['03', '0
       assert.equal(packet.level, row.level);
       assert.equal(packet.decisionRef, row.decisionRef);
       assert.deepEqual(packet.proof, row.proof);
+      if (series === '05' || series === '04b') {
+        for (const key of ['command', 'criterion', 'evidence', 'capturedAt', 'continuation']) assert.deepEqual(row[key], packet[key], id + ' ' + key);
+        assert.equal(row.packet, entry.proof);
+        assert.equal(row.levelAction, n - game.counts.slice(0, row.level - 1).reduce((sum, count) => sum + count, 0));
+      }
       for (const [k, v] of Object.entries(reading[n - 1])) assert.deepEqual(packet[k], v, id + ' ' + k);
       const { summary, before, after, proof, palette } = packet;
       assert.equal(digest(summary), proof.summarySha256);
@@ -204,6 +338,8 @@ for (const series of process.argv.length > 2 ? process.argv.slice(2) : ['03', '0
         if (proposed.has(verdict)) {
           assert.ok(packet.candidate[k] && packet.evidence.length && packet.capturedAt.sequence < n);
           passed[k] = hash(packet.candidate[k]);
+          expectedCandidates.push({ game: g, level: packet.level, action: n, channel: k, sourceSha: index.sourceSha,
+            criterion: packet.criterion, textSha256: passed[k] });
         }
       }
       assert.deepEqual(passed, entry.proposedSha256, id + ' proposed text');
@@ -214,6 +350,13 @@ for (const series of process.argv.length > 2 ? process.argv.slice(2) : ['03', '0
         count.totalProposed += Object.keys(passed).length;
         count.keepPrewritten += 3 - Object.keys(passed).length;
       }
+    }
+    if (series === '04b' || series === '05') {
+      assert.equal(review.whiteAdmissionsAdded, 0);
+      const byAction = (a, b) => a.action - b.action || a.channel.localeCompare(b.channel);
+      assert.deepEqual(review.admissionCandidates.sort(byAction), expectedCandidates.sort(byAction));
+      assert.deepEqual(review.countsInReviewedScope.proposedEditorialPasses, local.proposed);
+      assert.equal(review.countsInReviewedScope.retainLegacy, local.keepPrewritten);
     }
     for (const k of Object.keys(local)) assert.deepEqual(local[k], record[k], g + ' ' + k);
   }

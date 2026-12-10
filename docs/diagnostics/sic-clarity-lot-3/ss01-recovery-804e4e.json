@@ -1,0 +1,77 @@
+{
+  "schema": "sic.clarity-recovery-review.v1",
+  "game": "SS01",
+  "level": 6,
+  "afterAction": 279,
+  "sourceSha": "804e4edd7e6b09ebf88bf7788dabdab68be0bf8d",
+  "runId": 48563648553,
+  "proof": "evidence-804e4e/SS01/reset.json.gz",
+  "frontier": "evidence-804e4e/SS01/frontier.json.gz",
+  "bytes": 192363,
+  "byteOffset": 147383132,
+  "member": "SS01/native.jsonl.audit.jsonl",
+  "sha256": "db749a4028831ed36d843458bd9410a44b4547836893bd08979bc7cb709c6cc5",
+  "fields": {
+    "Why": {
+      "legacy": "SIC reset the level to recover a movable piece that could no longer reach its destination.",
+      "candidate": "The last push left no room to push the movable piece. SIC did not find a route among 97 arrangements with the measured rules. The earlier arrangement had a predicted route. SIC resets level 6 to restore the initial arrangement because it cannot undo the last command.",
+      "presentation": {
+        "status": "prewritten",
+        "text": "SIC reset the level to recover a movable piece that could no longer reach its destination."
+      },
+      "review": "hold_legacy",
+      "reason": "La dernière poussée vers le haut déplace la pièce de la ligne 7, colonne 5 à la ligne 6, colonne 5. La pièce ne peut plus être poussée depuis la nouvelle disposition. Le modèle ne trouve aucun chemin parmi les 97 dispositions examinées. Le composé ne situe pas la pièce et la phrase sur Undo prête à confusion. Le jeu autorise Undo. La politique de SIC le réserve aux pertes de matériel imprévues et choisit donc Reset pour ce blocage. Le texte hérité reste lui-même peu précis sur la pièce.",
+      "proofPaths": [
+        "A279.facts.step",
+        "reset.before.canUndo",
+        "reset.choice.facts.canUndo",
+        "reset.choice.facts.cause",
+        "src/runtime/v6-agent.ts#canUndo",
+        "src/runtime/v6-agent.ts#retainRecoveryChoice"
+      ]
+    },
+    "Check": {
+      "legacy": null,
+      "candidate": "Check that the board matches the initial arrangement of level 6.",
+      "presentation": {
+        "status": "composed_qualified",
+        "text": "Check that the board matches the initial arrangement of level 6.",
+        "variant": "recovery-f-ss01-279"
+      },
+      "review": "preserve_existing_approval",
+      "reason": "L’entrée de L6, juste avant A251, est le repère disponible avant la remise à zéro. Vérifier cette disposition distingue une reprise de niveau de la seule annulation de A279.",
+      "proofPaths": [
+        "reset.choice.expected",
+        "reset.targetAction",
+        "reset.targetBoard",
+        "A251.before.frame"
+      ]
+    },
+    "Observed": {
+      "legacy": null,
+      "candidate": "The reset restored the initial arrangement of level 6.",
+      "presentation": {
+        "status": "composed_qualified",
+        "text": "The reset restored the initial arrangement of level 6.",
+        "variant": "recovery-f-ss01-279"
+      },
+      "review": "preserve_existing_approval",
+      "reason": "Les 126 pixels modifiés ramènent exactement à la grille de départ de L6. Les cinq niveaux crédités restent acquis. La commande A280 repart de cette même image.",
+      "proofPaths": [
+        "reset.resultFacts",
+        "reset.before.frame",
+        "reset.after.frame",
+        "reset.after.levelsCompleted",
+        "A251.before.frame",
+        "A280.before.frame"
+      ]
+    }
+  },
+  "control": "La présentation a été évaluée hors ligne avec le registre de la branche et les preuves réellement connues. Le diagnostic criterion_semantics_not_reviewed porte sur le motif. Les deux validations antérieures restent séparées. Aucun champ ajouté.",
+  "continuation": "Après le reset, la disposition de départ correspond à celle de A251. Les retours de A278 et A307 sont identiques. A308 reprend à la même position que A279. Le plan a écarté la poussée 158/ACTION1/120/136. Down déplace le marcheur de 158 à 180. Le mobile reste en 136.",
+  "excludedPush": {
+    "checkpoint": "f6f17b554ef78479",
+    "excludedPush": "158/ACTION1/120/136",
+    "alternativeLength": 53
+  }
+}
