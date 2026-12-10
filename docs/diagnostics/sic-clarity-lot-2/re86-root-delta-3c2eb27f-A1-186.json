@@ -392,13 +392,12 @@
       "review": {
         "why": {
           "verdict": "propose_white_for_reviewed_action",
-          "reason": "Les mesures des pièces encore incomplètes justifient de changer de pièce maintenant. La sélection déjà observée avec Space est conservée, sans inventer son prochain destinataire.",
+          "reason": "Les quatre directions mesurées laissent Space comme seule commande sans effet mesuré. SIC teste maintenant un changement de sélection possible ; aucun changement de sélection antérieur n’est encore affirmé.",
           "sourceFields": [
             "knownSelector",
-            "complete",
             "acquiredControls",
             "unmeasured",
-            "display"
+            "complete"
           ],
           "remainingQuestion": null
         },
@@ -2351,13 +2350,12 @@
       "review": {
         "why": {
           "verdict": "propose_white_for_reviewed_action",
-          "reason": "Les mesures des pièces encore incomplètes justifient de changer de pièce maintenant. La sélection déjà observée avec Space est conservée, sans inventer son prochain destinataire.",
+          "reason": "Les quatre directions mesurées laissent Space comme seule commande sans effet mesuré. SIC teste maintenant un changement de sélection possible ; aucun changement de sélection antérieur n’est encore affirmé.",
           "sourceFields": [
             "knownSelector",
-            "complete",
             "acquiredControls",
             "unmeasured",
-            "display"
+            "complete"
           ],
           "remainingQuestion": null
         },
@@ -5921,13 +5919,12 @@
       "review": {
         "why": {
           "verdict": "propose_white_for_reviewed_action",
-          "reason": "Les mesures des pièces encore incomplètes justifient de changer de pièce maintenant. La sélection déjà observée avec Space est conservée, sans inventer son prochain destinataire.",
+          "reason": "Les quatre directions mesurées laissent Space comme seule commande sans effet mesuré. SIC teste maintenant un changement de sélection possible ; aucun changement de sélection antérieur n’est encore affirmé.",
           "sourceFields": [
             "knownSelector",
-            "complete",
             "acquiredControls",
             "unmeasured",
-            "display"
+            "complete"
           ],
           "remainingQuestion": null
         },
@@ -10577,13 +10574,12 @@
       "review": {
         "why": {
           "verdict": "propose_white_for_reviewed_action",
-          "reason": "Les mesures des pièces encore incomplètes justifient de changer de pièce maintenant. La sélection déjà observée avec Space est conservée, sans inventer son prochain destinataire.",
+          "reason": "Les quatre directions mesurées laissent Space comme seule commande sans effet mesuré. SIC teste maintenant un changement de sélection possible ; aucun changement de sélection antérieur n’est encore affirmé.",
           "sourceFields": [
             "knownSelector",
-            "complete",
             "acquiredControls",
             "unmeasured",
-            "display"
+            "complete"
           ],
           "remainingQuestion": null
         },

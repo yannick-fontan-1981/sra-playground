@@ -1,7 +1,7 @@
 {
   "schema": "sic.lot2.review-index.v1",
-  "status": "in_progress",
-  "assemblyParentSha": "613e24d6e7282022f69b0029a8352297a895907f",
+  "status": "reviewed_sources_targeted_corrections_pending",
+  "assemblyParentSha": "72311b9a3067816e8def3394fb1112aed077ed97",
   "branch": "codex/sic-clarity-lot-2",
   "baseSha": "966661d1a2537918c5bb9be20f980efafdabd2ef",
   "baselineF": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
@@ -19,8 +19,9 @@
     "displayCounts": null
   },
   "pending": [
-    "SK48 full native review and own producer correction",
-    "SNAR movement-witness reference correction and native delta"
+    "SK48",
+    "SNAR",
+    "RE86"
   ],
   "games": [
     {
@@ -618,7 +619,7 @@
         "observed": 0
       },
       "reviewStatus": "complete_for_named_source",
-      "pendingCorrectionDelta": false,
+      "pendingCorrectionDelta": true,
       "ratingSource": "3c2eb27fe0d14d11e3a36ac82033c3293d8f9257",
       "ratingScope": "Revue complète de la source indiquée, ou base chronologique complète suivie d'un delta avec égalité vérifiée des champs repris. Voir le dossier pour l'échantillon visuel exact.",
       "fieldReviewFiles": [
@@ -767,22 +768,29 @@
         80,
         42
       ],
-      "score": null,
+      "score": 3,
       "nativeSource": "a7382ae96a4e05159326c5b18dd4a37d1b59ea7c",
       "run": 48487009279,
-      "report": "sk48-producer-review.md",
+      "report": "sk48-review-a738.md",
       "proposals": {
-        "why": null,
-        "check": null,
-        "observed": null
+        "why": 55,
+        "check": 303,
+        "observed": 1
       },
-      "reviewStatus": "pending",
+      "reviewStatus": "complete_for_named_source",
       "pendingCorrectionDelta": true,
       "ratingSource": "a7382ae96a4e05159326c5b18dd4a37d1b59ea7c",
       "ratingScope": "Revue complète de la source indiquée, ou base chronologique complète suivie d'un delta avec égalité vérifiée des champs repris. Voir le dossier pour l'échantillon visuel exact.",
       "fieldReviewFiles": [
-        "sk48-checkpoint-a738-A001-A071.json",
-        "sk48-checkpoint-a738-A072-A157.json"
+        "sk48-actions-review-a738.json",
+        "sk48-field-review-a738-L1.json",
+        "sk48-field-review-a738-L2.json",
+        "sk48-field-review-a738-L3.json",
+        "sk48-field-review-a738-L4.json",
+        "sk48-field-review-a738-L5.json",
+        "sk48-field-review-a738-L6.json",
+        "sk48-field-review-a738-L7.json",
+        "sk48-field-review-a738-L8.json"
       ],
       "nativeArtifact": {
         "run": 48487009279,
@@ -805,28 +813,28 @@
         35,
         29
       ],
-      "score": 3.3,
-      "nativeSource": "a7382ae96a4e05159326c5b18dd4a37d1b59ea7c",
-      "run": 48487009279,
-      "report": "snar-review.md",
+      "score": 3.7,
+      "nativeSource": "613e24d6e7282022f69b0029a8352297a895907f",
+      "run": 48497681757,
+      "report": "snar-review-613e24d6.md",
       "proposals": {
-        "why": 60,
-        "check": 82,
+        "why": 156,
+        "check": 162,
         "observed": 0
       },
       "reviewStatus": "complete_for_named_source",
       "pendingCorrectionDelta": true,
-      "ratingSource": "a7382ae96a4e05159326c5b18dd4a37d1b59ea7c",
+      "ratingSource": "613e24d6e7282022f69b0029a8352297a895907f",
       "ratingScope": "Revue complète de la source indiquée, ou base chronologique complète suivie d'un delta avec égalité vérifiée des champs repris. Voir le dossier pour l'échantillon visuel exact.",
       "fieldReviewFiles": [
-        "snar-field-review-a7382ae9.json"
+        "snar-field-review-613e24d6.json"
       ],
       "nativeArtifact": {
-        "run": 48487009279,
-        "job": 148948287316,
-        "artifactId": 16374130584,
-        "artifactDigest": "sha256:1e96b406a0e73f671c03045e3f517ca878cbd78105c714409e3e25e29709e954",
-        "runUrl": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48487009279"
+        "run": 48497681757,
+        "job": 148983920405,
+        "artifactId": 16377702153,
+        "artifactDigest": "sha256:d006461328e56b30f83d86944bc30bf405789e9ac55c073d5940a7d54db3ac58",
+        "runUrl": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48497681757"
       }
     },
     {

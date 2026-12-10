@@ -1437,53 +1437,53 @@
       "path": "docs/diagnostics/sic-clarity-lot-2/re86-delta-3c2eb27f-L1.json",
       "mode": "100644",
       "type": "blob",
-      "sha": "157459bd99d9df5e36d7b8d4d7226d9e40de0816",
+      "sha": "3593b3303699a683031ad289a6a24bd3df758632",
       "level": 1,
       "actions": [
         1,
         26
       ],
       "rows": 26,
-      "contentSha256": "41b07208038dfadec22860b3297d8a60f1dcb3d8ee754485035c751c721dbea9"
+      "contentSha256": "2d0971faaa8ea6c0e54d1632065ce795542f1f89ade1cf30ea1cbea286841a8d"
     },
     {
       "path": "docs/diagnostics/sic-clarity-lot-2/re86-delta-3c2eb27f-L2.json",
       "mode": "100644",
       "type": "blob",
-      "sha": "f8bb2322c7d80f0b65d654b3dedbe49c23f1bb13",
+      "sha": "23ae2b71136389b85dd7cbaad77e5ae0bcdc0e34",
       "level": 2,
       "actions": [
         27,
         73
       ],
       "rows": 47,
-      "contentSha256": "1fe022889046e32668195400442fb4e7c666503f5d18cf9feccfd710bcde92d2"
+      "contentSha256": "291112602a3fed3b7d8f381e3e69ac04306ea2a262fa7a764973035b0ed3b472"
     },
     {
       "path": "docs/diagnostics/sic-clarity-lot-2/re86-delta-3c2eb27f-L3.json",
       "mode": "100644",
       "type": "blob",
-      "sha": "d3c653d034b71d240d4cb2f7e7d2813a9d602a28",
+      "sha": "9b32e0a1b52139cda4e3caabd2c5fde2ea0db93c",
       "level": 3,
       "actions": [
         74,
         134
       ],
       "rows": 61,
-      "contentSha256": "220ef1a9a09db03b5aa24b33b66e1f0b8ec3d38d32427f1406444cbbc2e69f1b"
+      "contentSha256": "e15f6622a1af083b5e2f1727aedc39cfc32b545c5a97ab77a8e7395d61c8e010"
     },
     {
       "path": "docs/diagnostics/sic-clarity-lot-2/re86-delta-3c2eb27f-L4.json",
       "mode": "100644",
       "type": "blob",
-      "sha": "fc8e12208a718ed77df48b31ebf49d34c02990c5",
+      "sha": "1e881d90cc57a70abcc59373cee2c3d188e22b49",
       "level": 4,
       "actions": [
         135,
         186
       ],
       "rows": 52,
-      "contentSha256": "c7d4c79ce7366ec07c362bff316feb655c3d96a92eae426c1a8a97857ef84476"
+      "contentSha256": "f3085b63c0eaccdee79d7f3d5afee99fa4cce299ffaf9a0502b43632388e456b"
     },
     {
       "path": "docs/diagnostics/sic-clarity-lot-2/re86-delta-3c2eb27f-L5.json",
@@ -1804,5 +1804,15 @@
       ],
       "pngSha256": "f601fa7c9337441b6054aa3872bf4e293f1a2169b2470c1fcd0724be7c1ab1a2"
     }
-  ]
+  ],
+  "reviewAnnotationCorrection": {
+    "sequences": [
+      5,
+      31,
+      78,
+      139
+    ],
+    "kind": "review_reason_only",
+    "reason": "Première commande Space : knownSelector=false, quatre directions mesurées et Space seul non mesuré. Le commentaire de revue précédent reprenait par erreur la justification d’une réutilisation. Textes natifs, faits, verdicts et note inchangés."
+  }
 }
