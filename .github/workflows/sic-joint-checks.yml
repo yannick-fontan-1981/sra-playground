@@ -1,0 +1,34 @@
+name: SIC joint validation
+on:
+  push:
+    branches: [codex/sic-clarity-integration-109]
+    paths: ['docs/diagnostics/sic-clarity-integration/validation.json']
+permissions:
+  contents: read
+jobs:
+  contracts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Typecheck and exercise all five sets of tests
+        run: |
+          mkdir -p "$RUNNER_TEMP/results"
+          dir="$RUNNER_TEMP/results"
+          git rev-parse HEAD > "$dir/source"
+          npm ci > "$dir/setup.log" 2>&1
+          node scripts/prepare-python.mjs >> "$dir/setup.log" 2>&1
+          status=0
+          npm run typecheck > "$dir/types.log" 2>&1 || status=1
+          node --test --test-concurrency=3 $(cat docs/diagnostics/sic-clarity-integration/tests.txt) > "$dir/tests.log" 2>&1 || status=1
+          exit "$status"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sic-joint-tests-${{ github.sha }}
+          path: ${{ runner.temp }}/results/
+          retention-days: 14
