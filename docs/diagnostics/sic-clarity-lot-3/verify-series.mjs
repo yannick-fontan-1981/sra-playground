@@ -3,6 +3,7 @@
  * A changed report, packet, summary, observation, rendering or proposal fails.
  */
 import assert from 'node:assert/strict';
+import { verifyLastSeries, verifyCentersSupplement } from './verify-series-07.mjs';
 import { verifyStackFrames } from './verify-stck-frames.mjs';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
@@ -363,9 +364,10 @@ function verifyStackReplay(files, prefix, reading, series) {
   }
 }
 
-for (const series of process.argv.length > 2 ? process.argv.slice(2) : ['03', '04', '04b', '05', '05b', '05c', '05d', '06', '06b', '06c']) {
-  assert.match(series, /^(03|04|04b|05|05b|05c|05d|06|06b|06c)$/);
+for (const series of process.argv.length > 2 ? process.argv.slice(2) : ['03', '04', '04b', '05', '05b', '05c', '05d', '06', '06b', '06c', '07']) {
+  assert.match(series, /^(03|04|04b|05|05b|05c|05d|06|06b|06c|07)$/);
   const index = json('series-' + series + '-verification.json');
+  assert.equal(index.series, series);
   const prefix = 'evidence-' + index.sourceSha.slice(0, 6) + '/';
   const manifest = json(prefix + 'manifest.json');
   for (const key of ['sourceSha', 'runId', 'artifactId', 'artifactSha256']) assert.equal(String(manifest[key]), String(index[key]));
@@ -458,10 +460,16 @@ for (const series of process.argv.length > 2 ? process.argv.slice(2) : ['03', '0
     assert.equal(review.nativeSourceSha ?? review.sourceSha, index.sourceSha);
     assert.equal(String(review.runId ?? review.nativeRunId), String(index.runId));
     if (['05b', '05c', '05d'].includes(series)) verifyTiming(files, prefix, reading);
+    if (series === '07' && g === 'WEAV') {
+      const extra = read('weav-centers-e88dfd.json.gz');
+      assert.equal(hash(extra), '47da6f322c3991b6198d74d35dfb11c3f1c8e1521bcd561616744a9288acf9ba');
+      verifyCentersSupplement(JSON.parse(gunzipSync(extra)), reading, digest);
+    }
+    if (series === '07') verifyLastSeries(g, n => JSON.parse(files.get(prefix + g + '/action-' + n + '.json.gz')), reading);
     if (['06b', '06c'].includes(series)) verifyStackReplay(files, prefix, reading, series);
     if (['05c', '05d'].includes(series)) verifyTimingText(files, prefix, reading, review, series);
     if (series === '04b') verifySlotRevision(files, prefix, reading, review);
-    if (['05','05b','05c','05d','06','06b','06c'].includes(series)) {
+    if (['05','05b','05c','05d','06','06b','06c', '07'].includes(series)) {
       assert.equal(native.eventTrace, ref.eventTrace);
       assert.equal(native.rationaleAudit.recoveryEvents, g === 'SS01' ? 1 : 0);
     }
@@ -477,7 +485,7 @@ for (const series of process.argv.length > 2 ? process.argv.slice(2) : ['03', '0
       assert.equal(packet.level, row.level);
       assert.equal(packet.decisionRef, row.decisionRef);
       assert.deepEqual(packet.proof, row.proof);
-      if (['04b', '05', '05b', '05c', '05d', '06', '06b', '06c'].includes(series)) {
+      if (['04b', '05', '05b', '05c', '05d', '06', '06b', '06c', '07'].includes(series)) {
         for (const key of ['command', 'criterion', 'evidence', 'capturedAt', 'continuation']) assert.deepEqual(row[key], packet[key], id + ' ' + key);
         assert.equal(row.packet, entry.proof);
         assert.equal(row.levelAction, n - game.counts.slice(0, row.level - 1).reduce((sum, count) => sum + count, 0));
@@ -503,7 +511,7 @@ for (const series of process.argv.length > 2 ? process.argv.slice(2) : ['03', '0
         assert.equal(field.legacy, packet.legacy[k], id + ' legacy ' + k);
         assert.equal(Object.hasOwn(field, 'candidate') ? field.candidate : field.composed, packet.candidate[k], id + ' composed ' + k);
         assert.ok(field.reason && (held.has(verdict) || proposed.has(verdict)), id + ' verdict ' + k);
-        if (['05d','06b','06c'].includes(series)) {
+        if (['05d','06b','06c', '07'].includes(series)) {
           assert.equal(field.textSha256, packet.candidate[k] === null ? null : hash(packet.candidate[k]));
           assert.equal(field.legacySha256, packet.legacy[k] === null ? null : hash(packet.legacy[k]));
           if (k !== 'Observed') assert.ok(field.proofPaths.every(p => /^A\d+\./.test(p) || !/^(after|receipt|summary\.result)\b/.test(p)));
@@ -540,7 +548,7 @@ for (const series of process.argv.length > 2 ? process.argv.slice(2) : ['03', '0
         count.keepPrewritten += 3 - Object.keys(passed).length;
       }
     }
-    if (['04b', '05', '05b', '05c', '05d', '06', '06b', '06c'].includes(series)) {
+    if (['04b', '05', '05b', '05c', '05d', '06', '06b', '06c', '07'].includes(series)) {
       assert.equal(review.whiteAdmissionsAdded, 0);
       const byAction = (a, b) => a.action - b.action || a.channel.localeCompare(b.channel);
       assert.deepEqual(review.admissionCandidates.sort(byAction), expectedCandidates.sort(byAction));
@@ -552,4 +560,52 @@ for (const series of process.argv.length > 2 ? process.argv.slice(2) : ['03', '0
   assert.equal(records.size, 0);
   assert.deepEqual(totals, index.totals);
   console.log('Series', series, index.sourceSha, totals.fields, 'reviewed,', totals.totalProposed, 'proposed,', totals.keepPrewritten, 'legacy');
+}
+
+// A superseded reading is still verified above. Count one version per game
+// in the current 03–07 scope. Earlier reviews and recovery are separate.
+if (process.argv.length === 2) {
+  const active = new Map();
+  for (const series of ['03','04','04b','05','05d','06','06c','07']) {
+    const index = json('series-' + series + '-verification.json');
+    for (const [game, record] of Object.entries(index.games)) {
+      if (active.has(game)) assert.equal({LP85:'04b', SMLP:'05d'}[game], series);
+      active.set(game, record);
+    }
+  }
+  const current = counts();
+  for (const row of active.values()) {
+    for (const key of ['actions','fields','totalProposed','keepPrewritten']) current[key] += row[key];
+    for (const key of channelNames) current.proposed[key] += row.proposed[key];
+  }
+  assert.equal(active.size, 16);
+  assert.deepEqual(current, {actions:577, fields:1731, proposed:{Why:194,Check:283,Observed:2},
+    totalProposed:479, keepPrewritten:1252});
+  console.log('Series 03–07, one version per game', current);
+
+  const cava = json('cava-native-review-4ebc92.json');
+  assert.deepEqual(cava.transferReview.map(a => a.action), [39,41,72,74,76]);
+  assert.equal(cava.admissionCandidates.length, 10);
+  for (const action of cava.transferReview) {
+    const bytes = read(action.packet.path.split('/').slice(3).join('/'));
+    const decoded = gunzipSync(bytes), packet = JSON.parse(decoded);
+    assert.equal(hash(bytes), action.packet.sha256);
+    assert.equal(hash(decoded), action.packet.decodedSha256);
+    assert.equal(packet.proof.sourceSha, cava.nativeSourceSha);
+    assert.equal(action.action, packet.action);
+    assert.deepEqual(packet.proof, action.proof);
+    for (const key of ['before','after','summary']) assert.equal(digest(packet[key]), packet.proof[key+'Sha256']);
+    for (const key of channelNames) {
+      const field = action.fields[key];
+      assert.equal(field.legacy, packet.legacy[key]);
+      assert.equal(field.native4ebc92, packet.candidate[key]);
+      assert.equal(field.nativeTextSha256, hash(packet.candidate[key]));
+      const proposal = cava.admissionCandidates.find(a => a.action === packet.action && a.channel === key);
+      if (key === 'Observed') assert.equal(proposal, undefined);
+      else assert.equal(proposal.textSha256, field.nativeTextSha256);
+    }
+  }
+  const patch = json('syme-source-review.json').patch;
+  assert.equal(patch.appliedToLot, false);
+  assert.equal(hash(read(patch.path)), patch.sha256);
 }

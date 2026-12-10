@@ -1,5 +1,28 @@
 # Reprise — SIC explicabilité, lot 3
 
+## Point de reprise du 10 décembre 2026 · série 07 relue
+
+Branche `codex/sic-clarity-lot-3`. Les [reçus archivés en 650af4ed](https://github.com/yannick-fontan-1981/sra-playground/commit/650af4ed71037512e12f0ffe5c0cd199bde7675b) proviennent du [run 48583312102](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48583312102), source exacte **`e88dfd2b35ed5d66e99c2c4f568e870e10707f5e`**. Les trois jeux terminent leurs 19 niveaux en 415 gestes. Les commandes et les observations publiques sont identiques à celles de F. L’[index de lecture](series-07-verification.json) ne compte que les 98 actions sélectionnées avant le rejeu. Les identifiants d’action sont globaux dans chaque jeu.
+
+| Jeu | Gestes relus | Why proposés | Check proposés | Observed proposés | Hérités | Note ciblée sur 5 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| [SYME](syme-native-review-e88dfd.json) | 20 | 0 | 0 | 0 | 60 | 1,6 |
+| [TN36](tn36-native-review-e88dfd.json) | 48 | 7 | 3 | 0 | 134 | 2,5 |
+| [WEAV](weav-native-review-e88dfd.json) | 30 | 21 | 28 | 0 | 41 | 3,9 |
+| Total | 98 | 28 | 31 | 0 | 235 | |
+
+- **SYME.** À A27, le lecteur doit comparer la case (16,30) au bleu de (44,26). À A78, trois cases sources prédisent le bleu. Aucune des six réécritures antérieures sur le vert ne l’avait produit. Le lecteur doit savoir pourquoi le clic reste un essai. Le candidat omet les points et le Check est absent. L’image 2 établit le changement des neuf pixels de la cible avant les clignotements. Le [patch SYME](syme-field-repair.patch) reste réservé à la revue commune avec DNOI.
+- **TN36.** A55 montre l’effet du motif violet. Sur les quatorze modifications prévues en A57, six restent à A65. Le clic active le commutateur supérieur de l’instruction 6, ligne 34 colonne 60. Les Check A66–69 perdent le rang du commutateur dans la colonne. À A138, la pause au quatrième temps s’appuie sur le retour de A103. La pièce atteint la cible à l’image 7. Le Why et le Check passent séparément. Observed omet cette arrivée. Les réserves sur les sélections A50 et A98 sont documentées dans le dossier commun.
+- **WEAV.** Le premier test en A5 conserve la couleur de la ligne. Le second en A45 conserve celle de la colonne. En A199, la colonne est verte, alors que celle de A45 était cyan. SIC réutilise la priorité de la colonne. Il vérifie ainsi le vert au croisement (4,4), après le passage de la ligne cyan à A179. Les centres concordants passent de 15 à 16 sur la première image. La fin officielle reste une observation distincte.
+
+**Bilan dédoublonné des séries 03 à 07.** Retenir LP85 04b, SMLP 05d et STCK 06c. Sur 16 jeux et 577 décisions relues, les 1 731 champs se répartissent en **479 propositions** (194 Why, 283 Check, 2 Observed) et **1 252 hérités**. CAVA 02b, les revues antérieures, le reset autonome et les [58 propositions LF52, AMZE et KA59](review-lot3.json) sont hors de ce total. Les 21 jeux du lot ont désormais des preuves natives et des revues de portée variable. Aucune admission globale ajoutée. Aucune fusion sur main ni publication.
+
+Depuis la racine, lancer `node docs/diagnostics/sic-clarity-lot-3/verify-series.mjs` puis `node scripts/validate-sic-clarity-lot-3-admissions.mjs`. Le premier vérifie les onze index, les images décisives, le bilan dédoublonné, les dix propositions de CAVA et l’empreinte du patch SYME. Le second vérifie le dossier séparé des 58. Le contrôle local de continuité WEAV passe. La campagne complète de continuité et la lecture dans le viewer intégré restent à l’intégration commune.
+
+### Prochaine action exacte · WEAV L1 A16 → A17
+
+Partir du [complément de preuve A16–17, A19–20, A23–24, A27, A75–76 et A79](weav-centers-e88dfd.json.gz). Dès A16, les neuf centres correspondent aux couleurs de référence mais le jeu reste au niveau 1. A17 sélectionne la première colonne dont deux cases restent à parcourir. Faire comprendre pourquoi SIC poursuit la colonne malgré les neuf couleurs conformes. Contrôler dans `src/sic/crossing-rows.ts` le nombre de centres et la progression de la colonne avant la sélection. Dans `src/sic/choice-crossing-step.ts`, ne composer la nouvelle raison que si ces deux faits sont disponibles et que le niveau reste ouvert. Comparer A20 et A24, puis le témoin A76 du niveau 3. Tester une cible de couleur différente, une colonne terminée et une preuve absente. Après modification, rejouer WEAV seul depuis L1 et comparer aux 199 gestes du gel 07. Les mentions de « prochaine action » plus bas décrivent les étapes antérieures.
+
 ## Reçus vérifiés de la série 07
 
 Le [run 48583312102](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48583312102) a réussi sur `e88dfd2b35ed5d66e99c2c4f568e870e10707f5e`. [Manifeste](evidence-e88dfd/manifest.json) de l’artefact 16422333347, SHA-256 `a498293211e3288f126007bd374f8eeb9bab5704af526cd8dea2b8036bbb6a1b`. Les neuf contrôles passent sur chacun des trois jeux. Les 415 gestes des 19 niveaux se déroulent depuis L1, dans les budgets, sans récupération. Les commandes, les observations publiques avant et après chaque geste, les 806 images de retour, les textes hérités et les continuations concordent avec F.

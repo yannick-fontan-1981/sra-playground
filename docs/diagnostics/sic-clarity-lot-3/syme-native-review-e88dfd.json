@@ -1,0 +1,2669 @@
+{
+  "schema": "sic.clarity-lot-native-editorial-review.v1",
+  "lot": 3,
+  "series": "07",
+  "game": "SYME",
+  "reviewDate": "2026-12-10",
+  "branch": "codex/sic-clarity-lot-3",
+  "sourceSha": "e88dfd2b35ed5d66e99c2c4f568e870e10707f5e",
+  "nativeRunId": 48583312102,
+  "reviewStatus": "native_fields_reviewed_no_admission",
+  "whiteAdmissionsAdded": 0,
+  "scope": {
+    "globalActions": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      30,
+      31,
+      32,
+      70,
+      71,
+      72,
+      77,
+      78
+    ],
+    "fields": 60,
+    "description": "Lecture ciblée de 20 décisions dans une chronologie de 78 gestes sur 6 niveaux. Les notes ne portent que sur cette sélection.",
+    "images": "Comparaison du plateau précédant chaque geste retenu et de son retour. Les repères d’image des constats sont indexés à partir de 1."
+  },
+  "runtimeVerified": {
+    "code": "SYME",
+    "sourceSha": "e88dfd2b35ed5d66e99c2c4f568e870e10707f5e",
+    "startedAt": "2026-12-10T15:42:25.599Z",
+    "finishedAt": "2026-12-10T15:43:00.905Z",
+    "role": "requested_series",
+    "processExit": 0,
+    "errors": [],
+    "verified": true,
+    "levels": 6,
+    "actions": 78,
+    "counts": [
+      9,
+      12,
+      15,
+      8,
+      14,
+      20
+    ],
+    "audit": {
+      "actions": 78,
+      "unavailable": 0,
+      "missingWhy": 0,
+      "restatedPlan": 0,
+      "missingChoice": 0,
+      "invalidChoice": 0,
+      "untraceableEvidence": 0,
+      "futureEvidence": 0,
+      "foreignEvidence": 0,
+      "unreviewed": 78,
+      "qualified": 0,
+      "gaps": 78,
+      "operations": 78,
+      "recoveryEvents": 0,
+      "recoveryGaps": 0,
+      "timelineActions": 78,
+      "coverageComplete": true,
+      "levelCoverage": [
+        {
+          "level": 1,
+          "actions": 9,
+          "timeline": 9,
+          "completedAt": 9
+        },
+        {
+          "level": 2,
+          "actions": 12,
+          "timeline": 12,
+          "completedAt": 21
+        },
+        {
+          "level": 3,
+          "actions": 15,
+          "timeline": 15,
+          "completedAt": 36
+        },
+        {
+          "level": 4,
+          "actions": 8,
+          "timeline": 8,
+          "completedAt": 44
+        },
+        {
+          "level": 5,
+          "actions": 14,
+          "timeline": 14,
+          "completedAt": 58
+        },
+        {
+          "level": 6,
+          "actions": 20,
+          "timeline": 20,
+          "completedAt": 78
+        }
+      ]
+    },
+    "comparison": {
+      "referenceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "referenceTrace": "fa06e863b485f5697beb26da591eadedc4886cfb9ee6215532b6a3fcdf35c45a",
+      "actualTrace": "fa06e863b485f5697beb26da591eadedc4886cfb9ee6215532b6a3fcdf35c45a",
+      "checks": {
+        "completed": true,
+        "actions": true,
+        "counts": true,
+        "trajectory": true,
+        "recoveries": true,
+        "budgets": true,
+        "withinBudgets": true,
+        "source": true,
+        "timeline": true
+      }
+    },
+    "receipt": "SYME/native.jsonl",
+    "reading": "SYME/chronological-reading.jsonl",
+    "candidateFields": {
+      "Why": 78,
+      "Check": 0,
+      "Observed": 78
+    },
+    "missingWhyActions": []
+  },
+  "countsInReviewedScope": {
+    "actions": 20,
+    "reviewedFields": 60,
+    "proposedEditorialPasses": {
+      "Why": 0,
+      "Check": 0,
+      "Observed": 0
+    },
+    "retainLegacy": 60
+  },
+  "scopedRating": {
+    "overall": 1.6,
+    "outOf": 5,
+    "dimensions": {
+      "clarity": 1.5,
+      "fidelity": 2.5,
+      "continuity": 2,
+      "evidence": 2,
+      "decisiveCoverage": 0
+    },
+    "scope": "Lecture de 20 actions des niveaux 1, 3 et 6 sur le rejeu 07. Les Why composés ajoutent souvent le départage mais retirent les coordonnées et emploient des tournures anglaises incorrectes. Certains confondent les effets connus au début du plan avec la couleur de l’étape courante. Les 20 Check sont absents et les retours composés perdent le changement local. Les couples de coordonnées sont les ancres de cellules en base zéro."
+  },
+  "verified": {
+    "chronology": 78,
+    "coordinates": "Les faits natifs utilisent des indices à partir de zéro. Les avis précisent la convention des positions. Les noms de couleurs sont confrontés à la palette du jeu.",
+    "decisiveCoverage": {
+      "method": "scripts/sic-explainability-rating.mjs selectDecisiveMoments sur la chronologie complète, restreint aux décisions relues",
+      "actions": [
+        1,
+        3,
+        22,
+        78
+      ],
+      "missing": [
+        1,
+        3,
+        22,
+        78
+      ],
+      "numerator": 0,
+      "denominator": 4,
+      "score": 0
+    },
+    "rubric": "docs/diagnostics/sic-choice-rationale-109/explainability-rubric.md",
+    "chronologicalLinks": 77,
+    "summaryAndImageHashes": 234,
+    "rerenderedFields": 60,
+    "seriesAdmissionChanged": false,
+    "missingChecks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      78
+    ],
+    "referenceComparison": {
+      "actions": 78,
+      "totalFrames": 215,
+      "diffFacts": [],
+      "diffEvidence": [],
+      "diffChecks": [],
+      "diffLegacy": [],
+      "diffContinuation": []
+    }
+  },
+  "chronologicalFindings": [
+    {
+      "actions": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "finding": "Au départ, les neuf corrections sont à égalité. La première source bleue (53,33) justifie de tester la case jaune en (5,33). A5 doit expliquer pourquoi le rouge prend le relais. La source (23,3) est restée intacte."
+    },
+    {
+      "actions": [
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28
+      ],
+      "finding": "Le plan pris en A25 utilise deux retours jaune vers rouge. A26 demande précisément du rouge. A27 demande du bleu. Le rouge reçu en (16,22) valide le geste précédent, tandis que (44,26) prédit le bleu en (16,30). A28 passe à une case cyan."
+    },
+    {
+      "actions": [
+        30,
+        31,
+        32
+      ],
+      "finding": "Sur les cinq changements du jaune connus de A30, un donne de l’orange et aucun ne donne du vert. Le succès de A30 ne suffit donc pas à considérer le vert comme acquis pour A31."
+    },
+    {
+      "actions": [
+        70,
+        71,
+        72
+      ],
+      "finding": "Trois changements de l’orange sont retenus au départ du plan. L’un donne du bleu et aucun ne donne du rouge. Les trois sources concordantes de A71 prédisent le rouge sans établir à elles seules que le clic le produira."
+    },
+    {
+      "actions": [
+        77,
+        78
+      ],
+      "finding": "A77 part de l’orange, A78 du vert. Aucun des six retours sur vert ne donne le bleu. Les trois autres coins prédisent pourtant le bleu. À l’image 2 les neuf pixels de la case sont bleus. Les flashes généraux aux images 3, 6 et 9 sont postérieurs à ce contrôle."
+    }
+  ],
+  "actions": [
+    {
+      "level": 1,
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 7,
+          "y": 35
+        }
+      },
+      "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:a8e7722fbd6f8241",
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:a8e7722fbd6f8241"
+      ],
+      "capturedAt": {
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:a8e7722fbd6f8241",
+        "sequence": 0,
+        "level": 1,
+        "stepIndex": 0
+      },
+      "continuation": null,
+      "proof": {
+        "file": "SYME/native.jsonl.audit.jsonl",
+        "byteOffset": 0,
+        "bytes": 88475,
+        "summarySha256": "b4c6d8fac89b6747c34edcdf3c499ab97757ec59e2dd6a315b334941c02c2452",
+        "beforeSha256": "6e25f6b56910329f3ed12ff9ecaf7bc3f568e6d39d16f265cf4834866f3b893d",
+        "afterSha256": "38b235f3970e6fcdab3c1d9c161825b407c1111e9ad4d1979c03aa9a48dd37a5",
+        "sourceSha": "e88dfd2b35ed5d66e99c2c4f568e870e10707f5e"
+      },
+      "globalAction": 1,
+      "levelAction": 1,
+      "packet": "evidence-e88dfd/SYME/action-1.json.gz",
+      "nativeCheck": {
+        "family": "sic_field_repair",
+        "matched": true,
+        "reason": "local_correspondence_restored",
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:22b0e18f8bbcf334",
+        "boardFingerprint": "22b0e18f8bbcf334",
+        "recoveryNeed": {
+          "id": "sic-need:ce77dbd2f0a6f2bc383d1fc448d6cb22e75bd4ae62892c02393e371659f9a9fe",
+          "status": "satisfied"
+        }
+      },
+      "publicChecks": {
+        "frames": 2,
+        "advanced": false
+      },
+      "fields": {
+        "Why": {
+          "legacy": "The supported patterns agree that the cell at (5, 33) should be blue. The corresponding cell at (53, 33) has that color. This click tests whether the cell can change in place.",
+          "candidate": "1 retained model agrees the blue color at the selected cell. The yellow color differs the blue color. 1 corresponding cell shows the blue color. 9 eligible repairs have the equal support. The column-then-row order ranks the selected repair first among 9 eligible repairs. Check whether the click restores the correspondence in place.",
+          "legacySha256": "afdd2baeaf543f442571a9f2aaae5c0e7418dba7b2bd06a9dfba9ec27cba3836",
+          "textSha256": "72317131399bcbec7647ab5577b7d9249f79e24dda0d7234a83d3e71304b8d6d",
+          "review": "hold_legacy",
+          "reason": "Le tri par colonne puis ligne explique le départage des neuf possibilités. Mais « agrees the blue color » et « differs the blue color » sont maladroits et le composé perd les deux cellules, la jaune (5,33) et la bleue (53,33).",
+          "proofPaths": [
+            "facts.point",
+            "facts.before",
+            "facts.expected",
+            "facts.sources",
+            "facts.candidates",
+            "facts.support",
+            "facts.fits",
+            "facts.effectKnown",
+            "facts.priorRewrites",
+            "facts.unchangedSources",
+            "before.frame",
+            "choice.evidence",
+            "choice.clause"
+          ]
+        },
+        "Check": {
+          "legacy": "Check that the cell changes from yellow to blue and the rest of the pattern stays unchanged.",
+          "candidate": null,
+          "legacySha256": "1ecb4d917c750e2c1009e958d3e1b080047dbc00e943739ec317dc8ccbee6eab",
+          "textSha256": null,
+          "review": "hold_legacy",
+          "reason": "Check composé absent. Le clic en (7,35) vise la case ancrée en (5,33). Vérifier le passage du jaune au bleu sans modifier le reste du motif.",
+          "proofPaths": [
+            "command.data",
+            "facts.point",
+            "facts.modelInputs.fields",
+            "facts.before",
+            "facts.expected",
+            "facts.sources",
+            "before.frame",
+            "summary.expected"
+          ]
+        },
+        "Observed": {
+          "legacy": "The selected cell at (5, 33) turned blue as predicted. The rest of the pattern stayed unchanged. The area outside the pattern also changed.",
+          "candidate": "28 pixels changed. The return supported the prediction after Click.",
+          "legacySha256": "fa8c2014182ffecd716bfcd3c13542c122784e899443afe1e7a80e2f03c3e751",
+          "textSha256": "f2c87641c8d5972fd755b0a1929e1740a708a014ed232b50b87e033b402e20f9",
+          "review": "hold_legacy",
+          "reason": "Les 28 pixels changés ne disent pas que la case en (5,33) devient entièrement bleue à l’image 2. Sur ces pixels, 25 appartiennent à la case et trois sont hors motif. Les autres cases restent intactes.",
+          "proofPaths": [
+            "facts.point",
+            "facts.before",
+            "facts.expected",
+            "facts.modelInputs.fields",
+            "before.frame",
+            "after.frames",
+            "after.frame",
+            "receipt.frameCount",
+            "summary.result"
+          ]
+        }
+      }
+    },
+    {
+      "level": 1,
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 13,
+          "y": 23
+        }
+      },
+      "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:22b0e18f8bbcf334",
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:22b0e18f8bbcf334"
+      ],
+      "capturedAt": {
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:22b0e18f8bbcf334",
+        "sequence": 1,
+        "level": 1,
+        "stepIndex": 0
+      },
+      "continuation": null,
+      "proof": {
+        "file": "SYME/native.jsonl.audit.jsonl",
+        "byteOffset": 88475,
+        "bytes": 143616,
+        "summarySha256": "7bedc86fb0ce2ece2df6ebb3263166a8302eec109fa867ff747f42e24a9f935d",
+        "beforeSha256": "38b235f3970e6fcdab3c1d9c161825b407c1111e9ad4d1979c03aa9a48dd37a5",
+        "afterSha256": "c88dfdd830fa956e2fd6b7df6599cf3816e1e85c50e7dfb61589cf45d1863368",
+        "sourceSha": "e88dfd2b35ed5d66e99c2c4f568e870e10707f5e"
+      },
+      "globalAction": 2,
+      "levelAction": 2,
+      "packet": "evidence-e88dfd/SYME/action-2.json.gz",
+      "nativeCheck": {
+        "family": "sic_field_repair",
+        "matched": true,
+        "reason": "local_correspondence_restored",
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:c3a4f5719a73eaa2",
+        "boardFingerprint": "c3a4f5719a73eaa2",
+        "recoveryNeed": {
+          "id": "sic-need:97831c94e4e596df89cc3c2bda26dfa99b010eb53dfec2fd04160091dabedced",
+          "status": "satisfied"
+        }
+      },
+      "publicChecks": {
+        "frames": 2,
+        "advanced": false
+      },
+      "fields": {
+        "Why": {
+          "legacy": "The supported patterns agree that the cell at (11, 21) should be blue. The corresponding cell at (47, 21) has that color. This click tests whether the cell can change in place.",
+          "candidate": "1 retained model agrees the blue color at the selected cell. The yellow color differs the blue color. 1 corresponding cell shows the blue color. 8 eligible repairs have the equal support. The column-then-row order ranks the selected repair first among 8 eligible repairs. Check whether the click restores the correspondence in place.",
+          "legacySha256": "1df77dc9caae9051e2e15a1b687e5b698a42e45e483edd35b1ce5a976c432d16",
+          "textSha256": "fab01692bccda24a878129cd69bb1eb9a5ba2e70c8c7c53711a5c83ec4741ba8",
+          "review": "hold_legacy",
+          "reason": "Après A1, un seul retour jaune vers bleu figure dans la décision. Le nouvel essai oppose (11,21) à (47,21). Le décompte des huit possibilités ne situe aucune des deux cases.",
+          "proofPaths": [
+            "facts.point",
+            "facts.before",
+            "facts.expected",
+            "facts.sources",
+            "facts.candidates",
+            "facts.support",
+            "facts.fits",
+            "facts.effectKnown",
+            "facts.priorRewrites",
+            "facts.unchangedSources",
+            "before.frame",
+            "choice.evidence",
+            "choice.clause",
+            "A1.after.frame"
+          ]
+        },
+        "Check": {
+          "legacy": "Check that the cell changes from yellow to blue and the rest of the pattern stays unchanged.",
+          "candidate": null,
+          "legacySha256": "1ecb4d917c750e2c1009e958d3e1b080047dbc00e943739ec317dc8ccbee6eab",
+          "textSha256": null,
+          "review": "hold_legacy",
+          "reason": "Check composé absent. Le clic en (13,23) vise la case ancrée en (11,21). Vérifier le passage du jaune au bleu sans modifier le reste du motif.",
+          "proofPaths": [
+            "command.data",
+            "facts.point",
+            "facts.modelInputs.fields",
+            "facts.before",
+            "facts.expected",
+            "facts.sources",
+            "before.frame",
+            "summary.expected"
+          ]
+        },
+        "Observed": {
+          "legacy": "The selected cell at (11, 21) turned blue as predicted. The rest of the pattern stayed unchanged. The area outside the pattern also changed.",
+          "candidate": "28 pixels changed. The return supported the prediction after Click.",
+          "legacySha256": "fe9d7b86834964279fc06977e3ac8187c0ed6909a0b0206f4b583be7b8d4281a",
+          "textSha256": "f2c87641c8d5972fd755b0a1929e1740a708a014ed232b50b87e033b402e20f9",
+          "review": "hold_legacy",
+          "reason": "Les 28 pixels changés ne disent pas que la case en (11,21) devient entièrement bleue à l’image 2. Sur ces pixels, 25 appartiennent à la case et trois sont hors motif. Les autres cases restent intactes.",
+          "proofPaths": [
+            "facts.point",
+            "facts.before",
+            "facts.expected",
+            "facts.modelInputs.fields",
+            "before.frame",
+            "after.frames",
+            "after.frame",
+            "receipt.frameCount",
+            "summary.result"
+          ]
+        }
+      }
+    },
+    {
+      "level": 1,
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 13,
+          "y": 35
+        }
+      },
+      "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:c3a4f5719a73eaa2",
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:22b0e18f8bbcf334"
+      ],
+      "capturedAt": {
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:c3a4f5719a73eaa2",
+        "sequence": 2,
+        "level": 1,
+        "stepIndex": 1
+      },
+      "continuation": {
+        "action": 2,
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:c3a4f5719a73eaa2",
+        "matched": true,
+        "reason": "local_correspondence_restored",
+        "guard": "current_repair_target_bound"
+      },
+      "proof": {
+        "file": "SYME/native.jsonl.audit.jsonl",
+        "byteOffset": 232091,
+        "bytes": 147171,
+        "summarySha256": "74f6be47c7ba5626ca5b62a29abb1fa989dc87b0a21d240085ce8db040195c6a",
+        "beforeSha256": "c88dfdd830fa956e2fd6b7df6599cf3816e1e85c50e7dfb61589cf45d1863368",
+        "afterSha256": "9daa3e0eb645b08fb40b6cbde3510f2180433cfb1b981adccb9f5ba09ddc2673",
+        "sourceSha": "e88dfd2b35ed5d66e99c2c4f568e870e10707f5e"
+      },
+      "globalAction": 3,
+      "levelAction": 3,
+      "packet": "evidence-e88dfd/SYME/action-3.json.gz",
+      "nativeCheck": {
+        "family": "sic_field_repair",
+        "matched": true,
+        "reason": "local_correspondence_restored",
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:558e80b9cd7ede94",
+        "boardFingerprint": "558e80b9cd7ede94",
+        "recoveryNeed": {
+          "id": "sic-need:97831c94e4e596df89cc3c2bda26dfa99b010eb53dfec2fd04160091dabedced",
+          "status": "satisfied"
+        }
+      },
+      "publicChecks": {
+        "frames": 2,
+        "advanced": false
+      },
+      "fields": {
+        "Why": {
+          "legacy": "The supported patterns agree that the cell at (11, 33) should be blue. The corresponding cell at (47, 33) has that color. An earlier click showed that a cell could change in place.",
+          "candidate": "The return of action 2 supported the prediction. 1 retained model agrees the blue color at the selected cell. The yellow color differs the blue color. 1 corresponding cell shows the blue color. 7 eligible repairs have the equal support. The column-then-row order ranks the selected repair first among 7 eligible repairs. Check whether the click restores the correspondence in place. The next prediction uses the unchanged source without the edited cell.",
+          "legacySha256": "6239a423dc3c2c0895a1d59daef614738ff75dd99377b98efa0bb72cbe7114e5",
+          "textSha256": "28ed864149ff122726e005919f72fae69d4c015503f7252220d9c7e049895fb5",
+          "review": "hold_legacy",
+          "reason": "Le retour de A2 est cité mais son effet reste abstrait. La source (47,33) n’a pas été réécrite. Pour prévoir le bleu en (11,33), il faut pouvoir la retrouver.",
+          "proofPaths": [
+            "facts.point",
+            "facts.before",
+            "facts.expected",
+            "facts.sources",
+            "facts.candidates",
+            "facts.support",
+            "facts.fits",
+            "facts.effectKnown",
+            "facts.priorRewrites",
+            "facts.unchangedSources",
+            "before.frame",
+            "choice.evidence",
+            "choice.clause",
+            "continuation.guard",
+            "continuation.matched",
+            "proposal.route",
+            "A2.after.frame"
+          ]
+        },
+        "Check": {
+          "legacy": "Check that the cell changes from yellow to blue and the rest of the pattern stays unchanged.",
+          "candidate": null,
+          "legacySha256": "1ecb4d917c750e2c1009e958d3e1b080047dbc00e943739ec317dc8ccbee6eab",
+          "textSha256": null,
+          "review": "hold_legacy",
+          "reason": "Check composé absent. Le clic en (13,35) vise la case ancrée en (11,33). Vérifier le passage du jaune au bleu sans modifier le reste du motif.",
+          "proofPaths": [
+            "command.data",
+            "facts.point",
+            "facts.modelInputs.fields",
+            "facts.before",
+            "facts.expected",
+            "facts.sources",
+            "before.frame",
+            "summary.expected"
+          ]
+        },
+        "Observed": {
+          "legacy": "The selected cell at (11, 33) turned blue as predicted. The rest of the pattern stayed unchanged. The area outside the pattern also changed.",
+          "candidate": "28 pixels changed. The return supported the prediction after Click.",
+          "legacySha256": "e354f8db2a498c6a9c81909c40a620064306a0a43482f92c0b968ea4acaf6c9e",
+          "textSha256": "f2c87641c8d5972fd755b0a1929e1740a708a014ed232b50b87e033b402e20f9",
+          "review": "hold_legacy",
+          "reason": "Les 28 pixels changés ne disent pas que la case en (11,33) devient entièrement bleue à l’image 2. Sur ces pixels, 25 appartiennent à la case et trois sont hors motif. Les autres cases restent intactes.",
+          "proofPaths": [
+            "facts.point",
+            "facts.before",
+            "facts.expected",
+            "facts.modelInputs.fields",
+            "before.frame",
+            "after.frames",
+            "after.frame",
+            "receipt.frameCount",
+            "summary.result"
+          ]
+        }
+      }
+    },
+    {
+      "level": 1,
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 19,
+          "y": 53
+        }
+      },
+      "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:558e80b9cd7ede94",
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:22b0e18f8bbcf334"
+      ],
+      "capturedAt": {
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:558e80b9cd7ede94",
+        "sequence": 3,
+        "level": 1,
+        "stepIndex": 2
+      },
+      "continuation": {
+        "action": 3,
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:558e80b9cd7ede94",
+        "matched": true,
+        "reason": "local_correspondence_restored",
+        "guard": "current_repair_target_bound"
+      },
+      "proof": {
+        "file": "SYME/native.jsonl.audit.jsonl",
+        "byteOffset": 379262,
+        "bytes": 148418,
+        "summarySha256": "9ca212521df7a46466f8df39ae4292cad5e3546b350a05622191b8010e5fd64c",
+        "beforeSha256": "9daa3e0eb645b08fb40b6cbde3510f2180433cfb1b981adccb9f5ba09ddc2673",
+        "afterSha256": "9ff03228ba6ee25172fc1a494d433cbe4ed82ab30d783b1738c65929edf806da",
+        "sourceSha": "e88dfd2b35ed5d66e99c2c4f568e870e10707f5e"
+      },
+      "globalAction": 4,
+      "levelAction": 4,
+      "packet": "evidence-e88dfd/SYME/action-4.json.gz",
+      "nativeCheck": {
+        "family": "sic_field_repair",
+        "matched": true,
+        "reason": "local_correspondence_restored",
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:5:frame:20d6ee16aad53568",
+        "boardFingerprint": "20d6ee16aad53568",
+        "recoveryNeed": {
+          "id": "sic-need:97831c94e4e596df89cc3c2bda26dfa99b010eb53dfec2fd04160091dabedced",
+          "status": "satisfied"
+        }
+      },
+      "publicChecks": {
+        "frames": 2,
+        "advanced": false
+      },
+      "fields": {
+        "Why": {
+          "legacy": "The supported patterns agree that the cell at (17, 51) should be blue. The corresponding cell at (41, 51) has that color. An earlier click showed that a cell could change in place.",
+          "candidate": "The return of action 3 supported the prediction. 1 retained model agrees the blue color at the selected cell. The yellow color differs the blue color. 1 corresponding cell shows the blue color. 6 eligible repairs have the equal support. The column-then-row order ranks the selected repair first among 6 eligible repairs. Check whether the click restores the correspondence in place. The next prediction uses the unchanged source without the edited cell.",
+          "legacySha256": "a02d5e37aa97228fba214f59cafb30e6478eea7be8cc6402a7192705d71b3f93",
+          "textSha256": "e08c97b0202df6b29eaa82f4ba232316228b80b15fd54f72f1d695749eed02c2",
+          "review": "hold_legacy",
+          "reason": "La confirmation de A3 autorise le clic suivant. Parmi six réparations, les cases (17,51) et (41,51) sont les repères qui manquent au texte composé.",
+          "proofPaths": [
+            "facts.point",
+            "facts.before",
+            "facts.expected",
+            "facts.sources",
+            "facts.candidates",
+            "facts.support",
+            "facts.fits",
+            "facts.effectKnown",
+            "facts.priorRewrites",
+            "facts.unchangedSources",
+            "before.frame",
+            "choice.evidence",
+            "choice.clause",
+            "continuation.guard",
+            "continuation.matched",
+            "proposal.route",
+            "A3.after.frame"
+          ]
+        },
+        "Check": {
+          "legacy": "Check that the cell changes from yellow to blue and the rest of the pattern stays unchanged.",
+          "candidate": null,
+          "legacySha256": "1ecb4d917c750e2c1009e958d3e1b080047dbc00e943739ec317dc8ccbee6eab",
+          "textSha256": null,
+          "review": "hold_legacy",
+          "reason": "Check composé absent. Le clic en (19,53) vise la case ancrée en (17,51). Vérifier le passage du jaune au bleu sans modifier le reste du motif.",
+          "proofPaths": [
+            "command.data",
+            "facts.point",
+            "facts.modelInputs.fields",
+            "facts.before",
+            "facts.expected",
+            "facts.sources",
+            "before.frame",
+            "summary.expected"
+          ]
+        },
+        "Observed": {
+          "legacy": "The selected cell at (17, 51) turned blue as predicted. The rest of the pattern stayed unchanged. The area outside the pattern also changed.",
+          "candidate": "28 pixels changed. The return supported the prediction after Click.",
+          "legacySha256": "32cb63e2f784e5a16553b49df1b3ea387d3117c32b0aba39b09609d23adfdb3a",
+          "textSha256": "f2c87641c8d5972fd755b0a1929e1740a708a014ed232b50b87e033b402e20f9",
+          "review": "hold_legacy",
+          "reason": "Les 28 pixels changés ne disent pas que la case en (17,51) devient entièrement bleue à l’image 2. Sur ces pixels, 25 appartiennent à la case et trois sont hors motif. Les autres cases restent intactes.",
+          "proofPaths": [
+            "facts.point",
+            "facts.before",
+            "facts.expected",
+            "facts.modelInputs.fields",
+            "before.frame",
+            "after.frames",
+            "after.frame",
+            "receipt.frameCount",
+            "summary.result"
+          ]
+        }
+      }
+    },
+    {
+      "level": 1,
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 37,
+          "y": 5
+        }
+      },
+      "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:5:frame:20d6ee16aad53568",
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:22b0e18f8bbcf334"
+      ],
+      "capturedAt": {
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:5:frame:20d6ee16aad53568",
+        "sequence": 4,
+        "level": 1,
+        "stepIndex": 3
+      },
+      "continuation": {
+        "action": 4,
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:5:frame:20d6ee16aad53568",
+        "matched": true,
+        "reason": "local_correspondence_restored",
+        "guard": "current_repair_target_bound"
+      },
+      "proof": {
+        "file": "SYME/native.jsonl.audit.jsonl",
+        "byteOffset": 527680,
+        "bytes": 149638,
+        "summarySha256": "c47cad61b949620036c69775ea4f3e147d7ad9cf6e945761ee3d8845f8b8b1ee",
+        "beforeSha256": "9ff03228ba6ee25172fc1a494d433cbe4ed82ab30d783b1738c65929edf806da",
+        "afterSha256": "140ec5a372b4af8e004858dd2cb9600750d5d18638f0973f869928bbed39e321",
+        "sourceSha": "e88dfd2b35ed5d66e99c2c4f568e870e10707f5e"
+      },
+      "globalAction": 5,
+      "levelAction": 5,
+      "packet": "evidence-e88dfd/SYME/action-5.json.gz",
+      "nativeCheck": {
+        "family": "sic_field_repair",
+        "matched": true,
+        "reason": "local_correspondence_restored",
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:6:frame:68a48b79f28f6a2c",
+        "boardFingerprint": "68a48b79f28f6a2c",
+        "recoveryNeed": {
+          "id": "sic-need:97831c94e4e596df89cc3c2bda26dfa99b010eb53dfec2fd04160091dabedced",
+          "status": "satisfied"
+        }
+      },
+      "publicChecks": {
+        "frames": 2,
+        "advanced": false
+      },
+      "fields": {
+        "Why": {
+          "legacy": "The supported patterns agree that the cell at (35, 3) should be red. The corresponding cell at (23, 3) has that color. An earlier click showed that a cell could change in place.",
+          "candidate": "The return of action 4 supported the prediction. 1 retained model agrees the red color at the selected cell. The yellow color differs the red color. 1 corresponding cell shows the red color. 5 eligible repairs have the equal support. The column-then-row order ranks the selected repair first among 5 eligible repairs. Check whether the click restores the correspondence in place. The next prediction uses the unchanged source without the edited cell.",
+          "legacySha256": "85591eb299c4ca77267f09b19ad331fb04bb42f60deaeb9d68c5af5a2501714b",
+          "textSha256": "478d663b5a159db5029a1abb6056fb9c32e75321417bf39d616ebf3afe89ac33",
+          "review": "hold_legacy",
+          "reason": "Le changement de couleur attendue est essentiel. A4 confirme le bleu, mais (23,3) indique le rouge pour (35,3). Le composé nomme le rouge sans situer cette nouvelle correspondance.",
+          "proofPaths": [
+            "facts.point",
+            "facts.before",
+            "facts.expected",
+            "facts.sources",
+            "facts.candidates",
+            "facts.support",
+            "facts.fits",
+            "facts.effectKnown",
+            "facts.priorRewrites",
+            "facts.unchangedSources",
+            "before.frame",
+            "choice.evidence",
+            "choice.clause",
+            "continuation.guard",
+            "continuation.matched",
+            "proposal.route",
+            "A4.after.frame"
+          ]
+        },
+        "Check": {
+          "legacy": "Check that the cell changes from yellow to red and the rest of the pattern stays unchanged.",
+          "candidate": null,
+          "legacySha256": "9bd2cda7c98a4ced09eec43a02b8aafdab7247b21a481836f88665b420e85c33",
+          "textSha256": null,
+          "review": "hold_legacy",
+          "reason": "Check composé absent. Le clic en (37,5) vise la case ancrée en (35,3). Vérifier le passage du jaune au rouge sans modifier le reste du motif.",
+          "proofPaths": [
+            "command.data",
+            "facts.point",
+            "facts.modelInputs.fields",
+            "facts.before",
+            "facts.expected",
+            "facts.sources",
+            "before.frame",
+            "summary.expected"
+          ]
+        },
+        "Observed": {
+          "legacy": "The selected cell at (35, 3) turned red as predicted. The rest of the pattern stayed unchanged. The area outside the pattern also changed.",
+          "candidate": "28 pixels changed. The return supported the prediction after Click.",
+          "legacySha256": "83730412cc3d625a3d294db7c5358756870bfd3c6cc61856783f7e7053b784db",
+          "textSha256": "f2c87641c8d5972fd755b0a1929e1740a708a014ed232b50b87e033b402e20f9",
+          "review": "hold_legacy",
+          "reason": "Les 28 pixels changés ne disent pas que la case en (35,3) devient entièrement rouge à l’image 2. Sur ces pixels, 25 appartiennent à la case et trois sont hors motif. Les autres cases restent intactes.",
+          "proofPaths": [
+            "facts.point",
+            "facts.before",
+            "facts.expected",
+            "facts.modelInputs.fields",
+            "before.frame",
+            "after.frames",
+            "after.frame",
+            "receipt.frameCount",
+            "summary.result"
+          ]
+        }
+      }
+    },
+    {
+      "level": 3,
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 9,
+          "y": 15
+        }
+      },
+      "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:22:frame:9b3ff5fb772ab006",
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:22:frame:9b3ff5fb772ab006"
+      ],
+      "capturedAt": {
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:22:frame:9b3ff5fb772ab006",
+        "sequence": 21,
+        "level": 3,
+        "stepIndex": 0
+      },
+      "continuation": null,
+      "proof": {
+        "file": "SYME/native.jsonl.audit.jsonl",
+        "byteOffset": 3630694,
+        "bytes": 293864,
+        "summarySha256": "4efa7511f5b31d6eb78fc5e3e37f551469e7fdca072b37bb5abfd951df572f27",
+        "beforeSha256": "ed1b3af814b54585b4fb79c1da37216e73f83fb4e99aafae28583117809e7601",
+        "afterSha256": "d44cf12602b70d2e99d4f040075ed8daee8afbe28f3309d1b57b120af304ec35",
+        "sourceSha": "e88dfd2b35ed5d66e99c2c4f568e870e10707f5e"
+      },
+      "globalAction": 22,
+      "levelAction": 1,
+      "packet": "evidence-e88dfd/SYME/action-22.json.gz",
+      "nativeCheck": {
+        "family": "sic_field_repair",
+        "matched": true,
+        "reason": "local_correspondence_restored",
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:23:frame:4d00738c1a75685e",
+        "boardFingerprint": "4d00738c1a75685e",
+        "recoveryNeed": {
+          "id": "sic-need:ed870c2cda53c9f29dbf72a698aaed3aa1d71ba196d54cd2c9ec4b72d5d0c134",
+          "status": "satisfied"
+        }
+      },
+      "publicChecks": {
+        "frames": 2,
+        "advanced": false
+      },
+      "fields": {
+        "Why": {
+          "legacy": "The supported patterns agree that the cell at (8, 14) should be red. The corresponding cell at (52, 42) has that color. This click tests whether the cell can change in place.",
+          "candidate": "1 retained model agrees the red color at the selected cell. The yellow color differs the red color. 1 corresponding cell shows the red color. 15 eligible repairs have the equal support. The column-then-row order ranks the selected repair first among 15 eligible repairs. Check whether the click restores the correspondence in place.",
+          "legacySha256": "2a3b79099dcf3d12c0cef242cb0e76d0e5e5b72ca4be0dd966f6a38acc53be55",
+          "textSha256": "c252f6539967df143c23d912784fcf8902fc173a429592f54d9f9153ecd57e5b",
+          "review": "hold_legacy",
+          "reason": "Le niveau commence avec quinze réparations possibles et aucune mesure de changement du jaune. Le tri est indiqué mais le lecteur perd le parallèle entre (8,14) et (52,42).",
+          "proofPaths": [
+            "facts.point",
+            "facts.before",
+            "facts.expected",
+            "facts.sources",
+            "facts.candidates",
+            "facts.support",
+            "facts.fits",
+            "facts.effectKnown",
+            "facts.priorRewrites",
+            "facts.unchangedSources",
+            "before.frame",
+            "choice.evidence",
+            "choice.clause"
+          ]
+        },
+        "Check": {
+          "legacy": "Check that the cell changes from yellow to red and the rest of the pattern stays unchanged.",
+          "candidate": null,
+          "legacySha256": "9bd2cda7c98a4ced09eec43a02b8aafdab7247b21a481836f88665b420e85c33",
+          "textSha256": null,
+          "review": "hold_legacy",
+          "reason": "Check composé absent. Le clic en (9,15) vise la case ancrée en (8,14). Vérifier le passage du jaune au rouge sans modifier le reste du motif.",
+          "proofPaths": [
+            "command.data",
+            "facts.point",
+            "facts.modelInputs.fields",
+            "facts.before",
+            "facts.expected",
+            "facts.sources",
+            "before.frame",
+            "summary.expected"
+          ]
+        },
+        "Observed": {
+          "legacy": "The selected cell at (8, 14) turned red as predicted. The rest of the pattern stayed unchanged. The area outside the pattern also changed.",
+          "candidate": "12 pixels changed. The return supported the prediction after Click.",
+          "legacySha256": "6cbefa83fdebcc7a010d549a7f6227dd3e63eabbacad4c3caec2e1f6a4009a46",
+          "textSha256": "70c04712e93ea6edafafe2938693ffcea623abd9422dc510d304169a8219818d",
+          "review": "hold_legacy",
+          "reason": "Les 12 pixels changés ne disent pas que la case en (8,14) devient entièrement rouge à l’image 2. Sur ces pixels, 9 appartiennent à la case et trois sont hors motif. Les autres cases restent intactes.",
+          "proofPaths": [
+            "facts.point",
+            "facts.before",
+            "facts.expected",
+            "facts.modelInputs.fields",
+            "before.frame",
+            "after.frames",
+            "after.frame",
+            "receipt.frameCount",
+            "summary.result"
+          ]
+        }
+      }
+    },
+    {
+      "level": 3,
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 13,
+          "y": 23
+        }
+      },
+      "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:23:frame:4d00738c1a75685e",
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:23:frame:4d00738c1a75685e"
+      ],
+      "capturedAt": {
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:23:frame:4d00738c1a75685e",
+        "sequence": 22,
+        "level": 3,
+        "stepIndex": 0
+      },
+      "continuation": null,
+      "proof": {
+        "file": "SYME/native.jsonl.audit.jsonl",
+        "byteOffset": 3924558,
+        "bytes": 213521,
+        "summarySha256": "14aa20d3e19d217c10a13f17fc2dc6dba696f4cee0d1e67350eff6863d90a486",
+        "beforeSha256": "d44cf12602b70d2e99d4f040075ed8daee8afbe28f3309d1b57b120af304ec35",
+        "afterSha256": "b6515cea1ce16f5379f00d63a993a0a88bde99e17e144e154a285faf9b6258dd",
+        "sourceSha": "e88dfd2b35ed5d66e99c2c4f568e870e10707f5e"
+      },
+      "globalAction": 23,
+      "levelAction": 2,
+      "packet": "evidence-e88dfd/SYME/action-23.json.gz",
+      "nativeCheck": {
+        "family": "sic_field_repair",
+        "matched": true,
+        "reason": "local_correspondence_restored",
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:24:frame:bbef121c9be0d366",
+        "boardFingerprint": "bbef121c9be0d366",
+        "recoveryNeed": {
+          "id": "sic-need:4a77e371467a60b3bd91d15e6e2fd4a12001518675776471119cbd1bc63bf98c",
+          "status": "satisfied"
+        }
+      },
+      "publicChecks": {
+        "frames": 2,
+        "advanced": false
+      },
+      "fields": {
+        "Why": {
+          "legacy": "The supported patterns agree that the cell at (12, 22) should be red. The corresponding cell at (48, 34) has that color. This click tests whether the cell can change in place.",
+          "candidate": "1 retained model agrees the red color at the selected cell. The yellow color differs the red color. 1 corresponding cell shows the red color. 14 eligible repairs have the equal support. The column-then-row order ranks the selected repair first among 14 eligible repairs. Check whether the click restores the correspondence in place.",
+          "legacySha256": "adf852241712e21ecce2e400dcd293efe5631a6d113d5bbc6ba8f4ffa2d099a6",
+          "textSha256": "c4e05e90aff737c32801a2f8462258a4864f3dd2925f0d98ba8ee6f0cf59b3d2",
+          "review": "hold_legacy",
+          "reason": "Le premier jaune a donné du rouge en A22. Une seule mesure est disponible. L’hérité situe ce deuxième essai en (12,22) face au rouge de (48,34).",
+          "proofPaths": [
+            "facts.point",
+            "facts.before",
+            "facts.expected",
+            "facts.sources",
+            "facts.candidates",
+            "facts.support",
+            "facts.fits",
+            "facts.effectKnown",
+            "facts.priorRewrites",
+            "facts.unchangedSources",
+            "before.frame",
+            "choice.evidence",
+            "choice.clause",
+            "A22.after.frame"
+          ]
+        },
+        "Check": {
+          "legacy": "Check that the cell changes from yellow to red and the rest of the pattern stays unchanged.",
+          "candidate": null,
+          "legacySha256": "9bd2cda7c98a4ced09eec43a02b8aafdab7247b21a481836f88665b420e85c33",
+          "textSha256": null,
+          "review": "hold_legacy",
+          "reason": "Check composé absent. Le clic en (13,23) vise la case ancrée en (12,22). Vérifier le passage du jaune au rouge sans modifier le reste du motif.",
+          "proofPaths": [
+            "command.data",
+            "facts.point",
+            "facts.modelInputs.fields",
+            "facts.before",
+            "facts.expected",
+            "facts.sources",
+            "before.frame",
+            "summary.expected"
+          ]
+        },
+        "Observed": {
+          "legacy": "The selected cell at (12, 22) turned red as predicted. The rest of the pattern stayed unchanged. The area outside the pattern also changed.",
+          "candidate": "12 pixels changed. The return supported the prediction after Click.",
+          "legacySha256": "70d628568a058ac1436ca89d9de8aafa9d789d16dc37540e3c719b65683ab41c",
+          "textSha256": "70c04712e93ea6edafafe2938693ffcea623abd9422dc510d304169a8219818d",
+          "review": "hold_legacy",
+          "reason": "Les 12 pixels changés ne disent pas que la case en (12,22) devient entièrement rouge à l’image 2. Sur ces pixels, 9 appartiennent à la case et trois sont hors motif. Les autres cases restent intactes.",
+          "proofPaths": [
+            "facts.point",
+            "facts.before",
+            "facts.expected",
+            "facts.modelInputs.fields",
+            "before.frame",
+            "after.frames",
+            "after.frame",
+            "receipt.frameCount",
+            "summary.result"
+          ]
+        }
+      }
+    },
+    {
+      "level": 3,
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 13,
+          "y": 27
+        }
+      },
+      "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:24:frame:bbef121c9be0d366",
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:24:frame:bbef121c9be0d366"
+      ],
+      "capturedAt": {
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:24:frame:bbef121c9be0d366",
+        "sequence": 23,
+        "level": 3,
+        "stepIndex": 0
+      },
+      "continuation": null,
+      "proof": {
+        "file": "SYME/native.jsonl.audit.jsonl",
+        "byteOffset": 4138079,
+        "bytes": 218283,
+        "summarySha256": "80bd81580b1b71fdb371a7f8a81e0bd396847e8cf6e6b4ed1f16d940c0ec82bc",
+        "beforeSha256": "b6515cea1ce16f5379f00d63a993a0a88bde99e17e144e154a285faf9b6258dd",
+        "afterSha256": "1f8eb0a9a9c2e63b15f0f8470833e1ef372c750fde9e6fda2799a6bc84e559ba",
+        "sourceSha": "e88dfd2b35ed5d66e99c2c4f568e870e10707f5e"
+      },
+      "globalAction": 24,
+      "levelAction": 3,
+      "packet": "evidence-e88dfd/SYME/action-24.json.gz",
+      "nativeCheck": {
+        "family": "sic_field_repair",
+        "matched": true,
+        "reason": "local_correspondence_restored",
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:25:frame:c1f85032ca0c2f94",
+        "boardFingerprint": "c1f85032ca0c2f94",
+        "recoveryNeed": {
+          "id": "sic-need:6e914504a9ab9815e8ed342ec44488f42850d689e51597a06a2ee9f8d0c997be",
+          "status": "satisfied"
+        }
+      },
+      "publicChecks": {
+        "frames": 2,
+        "advanced": false
+      },
+      "fields": {
+        "Why": {
+          "legacy": "The supported patterns agree that the cell at (12, 26) should be red. The corresponding cell at (48, 30) has that color. This click tests whether the cell can change in place.",
+          "candidate": "1 retained model agrees the red color at the selected cell. The cyan color differs the red color. 1 corresponding cell shows the red color. 13 eligible repairs have the equal support. The column-then-row order ranks the selected repair first among 13 eligible repairs. Check whether the click restores the correspondence in place.",
+          "legacySha256": "ddb7365440cc7c4c4dc296d35b37b905d57bf7f9d88f260d277f6ede5436b551",
+          "textSha256": "71480053a1fe1a5b22dad16dc0b73eab2393778a5310354d19cc3339ecfb408a",
+          "review": "hold_legacy",
+          "reason": "Les deux essais sur jaune ne démontrent pas l’effet sur cyan. Ce nouvel essai compare (12,26) à (48,30), deux coordonnées omises dans le composé.",
+          "proofPaths": [
+            "facts.point",
+            "facts.before",
+            "facts.expected",
+            "facts.sources",
+            "facts.candidates",
+            "facts.support",
+            "facts.fits",
+            "facts.effectKnown",
+            "facts.priorRewrites",
+            "facts.unchangedSources",
+            "before.frame",
+            "choice.evidence",
+            "choice.clause"
+          ]
+        },
+        "Check": {
+          "legacy": "Check that the cell changes from cyan to red and the rest of the pattern stays unchanged.",
+          "candidate": null,
+          "legacySha256": "9d5f2812535f62ab5240c834eee62788edcbf6dbbd2b2ecf38e13820d7ddb434",
+          "textSha256": null,
+          "review": "hold_legacy",
+          "reason": "Check composé absent. Le clic en (13,27) vise la case ancrée en (12,26). Vérifier le passage du cyan au rouge sans modifier le reste du motif.",
+          "proofPaths": [
+            "command.data",
+            "facts.point",
+            "facts.modelInputs.fields",
+            "facts.before",
+            "facts.expected",
+            "facts.sources",
+            "before.frame",
+            "summary.expected"
+          ]
+        },
+        "Observed": {
+          "legacy": "The selected cell at (12, 26) turned red as predicted. The rest of the pattern stayed unchanged. The area outside the pattern also changed.",
+          "candidate": "12 pixels changed. The return supported the prediction after Click.",
+          "legacySha256": "e6b01a3879ad0e018da347973bb7c01f7c0d90010f3c9379b639bfc8d23a28fd",
+          "textSha256": "70c04712e93ea6edafafe2938693ffcea623abd9422dc510d304169a8219818d",
+          "review": "hold_legacy",
+          "reason": "Les 12 pixels changés ne disent pas que la case en (12,26) devient entièrement rouge à l’image 2. Sur ces pixels, 9 appartiennent à la case et trois sont hors motif. Les autres cases restent intactes.",
+          "proofPaths": [
+            "facts.point",
+            "facts.before",
+            "facts.expected",
+            "facts.modelInputs.fields",
+            "before.frame",
+            "after.frames",
+            "after.frame",
+            "receipt.frameCount",
+            "summary.result"
+          ]
+        }
+      }
+    },
+    {
+      "level": 3,
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 17,
+          "y": 7
+        }
+      },
+      "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:25:frame:c1f85032ca0c2f94",
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:25:frame:c1f85032ca0c2f94",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:23:frame:4d00738c1a75685e",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:24:frame:bbef121c9be0d366"
+      ],
+      "capturedAt": {
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:25:frame:c1f85032ca0c2f94",
+        "sequence": 24,
+        "level": 3,
+        "stepIndex": 0
+      },
+      "continuation": null,
+      "proof": {
+        "file": "SYME/native.jsonl.audit.jsonl",
+        "byteOffset": 4356362,
+        "bytes": 242751,
+        "summarySha256": "da4365c3872188311d1acd9232d307b911b1d0e9981f97f8cecc2ee3cac16317",
+        "beforeSha256": "1f8eb0a9a9c2e63b15f0f8470833e1ef372c750fde9e6fda2799a6bc84e559ba",
+        "afterSha256": "22074ddfa9a29577a5ae3a55c14e9de3da92b722d7385bd7e03b59822e23f703",
+        "sourceSha": "e88dfd2b35ed5d66e99c2c4f568e870e10707f5e"
+      },
+      "globalAction": 25,
+      "levelAction": 4,
+      "packet": "evidence-e88dfd/SYME/action-25.json.gz",
+      "nativeCheck": {
+        "family": "sic_field_repair",
+        "matched": true,
+        "reason": "local_correspondence_restored",
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:26:frame:f3899919e955e199",
+        "boardFingerprint": "f3899919e955e199",
+        "recoveryNeed": {
+          "id": "sic-need:2ba197ebc3985b43b916ce08a59fea89a7e751a19f20d059df10b3ab78c4a97e",
+          "status": "satisfied"
+        }
+      },
+      "publicChecks": {
+        "frames": 2,
+        "advanced": false
+      },
+      "fields": {
+        "Why": {
+          "legacy": "The supported patterns agree that the cell at (16, 6) should be orange. The corresponding cell at (44, 50) has that color. This click tests whether the cell can change in place.",
+          "candidate": "1 retained model agrees the orange color at the selected cell. The yellow color differs the orange color. 1 corresponding cell shows the orange color. 12 eligible repairs have the equal support. The column-then-row order ranks the selected repair first among 12 eligible repairs. Check whether the click restores the correspondence in place.",
+          "legacySha256": "33b33a9847fe9f11c4ae07153f0afcf258f9029b5dce02cb1770add8fcb5559f",
+          "textSha256": "0de2b32d4eb4845a067fe4caf90f0f07b03ab84ef5daf943cb05f85f375b377b",
+          "review": "hold_legacy",
+          "reason": "Deux clics sur jaune avaient donné du rouge. La cellule (44,50) prévoit cette fois de l’orange pour (16,6). Le décompte des douze possibilités ne remplace pas ces repères.",
+          "proofPaths": [
+            "facts.point",
+            "facts.before",
+            "facts.expected",
+            "facts.sources",
+            "facts.candidates",
+            "facts.support",
+            "facts.fits",
+            "facts.effectKnown",
+            "facts.priorRewrites",
+            "facts.unchangedSources",
+            "before.frame",
+            "choice.evidence",
+            "choice.clause"
+          ]
+        },
+        "Check": {
+          "legacy": "Check that the cell changes from yellow to orange and the rest of the pattern stays unchanged.",
+          "candidate": null,
+          "legacySha256": "2382a9ca3b5f87fea20f5a7aa55937a4014e279e3c4af6e8dbf365f82832ee7d",
+          "textSha256": null,
+          "review": "hold_legacy",
+          "reason": "Check composé absent. Le clic en (17,7) vise la case ancrée en (16,6). Vérifier le passage du jaune à l’orange sans modifier le reste du motif.",
+          "proofPaths": [
+            "command.data",
+            "facts.point",
+            "facts.modelInputs.fields",
+            "facts.before",
+            "facts.expected",
+            "facts.sources",
+            "before.frame",
+            "summary.expected"
+          ]
+        },
+        "Observed": {
+          "legacy": "The selected cell at (16, 6) turned orange as predicted. The rest of the pattern stayed unchanged. The area outside the pattern also changed.",
+          "candidate": "12 pixels changed. The return supported the prediction after Click.",
+          "legacySha256": "4cbf1c247377ce9202e09a9486f6b07d111028da31d9af6b4a32f7ddf9989955",
+          "textSha256": "70c04712e93ea6edafafe2938693ffcea623abd9422dc510d304169a8219818d",
+          "review": "hold_legacy",
+          "reason": "Les 12 pixels changés ne disent pas que la case en (16,6) devient entièrement orange à l’image 2. Sur ces pixels, 9 appartiennent à la case et trois sont hors motif. Les autres cases restent intactes.",
+          "proofPaths": [
+            "facts.point",
+            "facts.before",
+            "facts.expected",
+            "facts.modelInputs.fields",
+            "before.frame",
+            "after.frames",
+            "after.frame",
+            "receipt.frameCount",
+            "summary.result"
+          ]
+        }
+      }
+    },
+    {
+      "level": 3,
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 17,
+          "y": 23
+        }
+      },
+      "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:26:frame:f3899919e955e199",
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:25:frame:c1f85032ca0c2f94",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:23:frame:4d00738c1a75685e",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:24:frame:bbef121c9be0d366"
+      ],
+      "capturedAt": {
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:26:frame:f3899919e955e199",
+        "sequence": 25,
+        "level": 3,
+        "stepIndex": 1
+      },
+      "continuation": {
+        "action": 25,
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:26:frame:f3899919e955e199",
+        "matched": true,
+        "reason": "local_correspondence_restored",
+        "guard": "current_repair_target_bound"
+      },
+      "proof": {
+        "file": "SYME/native.jsonl.audit.jsonl",
+        "byteOffset": 4599113,
+        "bytes": 246293,
+        "summarySha256": "b468bed749c7b7fdd54873efd796ed4a88bb3d28256f21cd35044cc08341c554",
+        "beforeSha256": "22074ddfa9a29577a5ae3a55c14e9de3da92b722d7385bd7e03b59822e23f703",
+        "afterSha256": "fbb858d17a15947730a2fb5c7924fea28ce942be06cb456856f0a36dbc61e6e3",
+        "sourceSha": "e88dfd2b35ed5d66e99c2c4f568e870e10707f5e"
+      },
+      "globalAction": 26,
+      "levelAction": 5,
+      "packet": "evidence-e88dfd/SYME/action-26.json.gz",
+      "nativeCheck": {
+        "family": "sic_field_repair",
+        "matched": true,
+        "reason": "local_correspondence_restored",
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:27:frame:e2ab68a790773fee",
+        "boardFingerprint": "e2ab68a790773fee",
+        "recoveryNeed": {
+          "id": "sic-need:2ba197ebc3985b43b916ce08a59fea89a7e751a19f20d059df10b3ab78c4a97e",
+          "status": "satisfied"
+        }
+      },
+      "publicChecks": {
+        "frames": 2,
+        "advanced": false
+      },
+      "fields": {
+        "Why": {
+          "legacy": "The supported patterns agree that the cell at (16, 22) should be red. The corresponding cell at (44, 34) has that color. An earlier click showed that a cell could change in place.",
+          "candidate": "The return of action 25 supported the prediction. 1 retained model agrees the red color at the selected cell. The yellow color differs the red color. 1 corresponding cell shows the red color. 11 eligible repairs have the equal support. The column-then-row order ranks the selected repair first among 11 eligible repairs. Check whether the click restores the correspondence in place. The next prediction uses the unchanged source without the edited cell.",
+          "legacySha256": "7f8cbb0bdc8511a43807fb9e6bbd233a157c8526c9217a035d05cb1dfe37f7f0",
+          "textSha256": "276ec712184a17dfab4ab55f4340b8ec0b7385b92065d7a61b099c80f5952258",
+          "review": "hold_legacy",
+          "reason": "Le texte garde le statut d’essai du début de la série en A25. Les deux retours jaune vers rouge existent pourtant déjà pour cette couleur. Le lecteur perd aussi la source (44,34) et la cible (16,22).",
+          "proofPaths": [
+            "facts.point",
+            "facts.before",
+            "facts.expected",
+            "facts.sources",
+            "facts.candidates",
+            "facts.support",
+            "facts.fits",
+            "facts.effectKnown",
+            "facts.priorRewrites",
+            "facts.unchangedSources",
+            "before.frame",
+            "choice.evidence",
+            "choice.clause",
+            "continuation.guard",
+            "continuation.matched",
+            "proposal.route",
+            "A25.after.frame"
+          ]
+        },
+        "Check": {
+          "legacy": "Check that the cell changes from yellow to red and the rest of the pattern stays unchanged.",
+          "candidate": null,
+          "legacySha256": "9bd2cda7c98a4ced09eec43a02b8aafdab7247b21a481836f88665b420e85c33",
+          "textSha256": null,
+          "review": "hold_legacy",
+          "reason": "Check composé absent. Le clic en (17,23) vise la case ancrée en (16,22). Vérifier le passage du jaune au rouge sans modifier le reste du motif.",
+          "proofPaths": [
+            "command.data",
+            "facts.point",
+            "facts.modelInputs.fields",
+            "facts.before",
+            "facts.expected",
+            "facts.sources",
+            "before.frame",
+            "summary.expected"
+          ]
+        },
+        "Observed": {
+          "legacy": "The selected cell at (16, 22) turned red as predicted. The rest of the pattern stayed unchanged. The area outside the pattern also changed.",
+          "candidate": "12 pixels changed. The return supported the prediction after Click.",
+          "legacySha256": "65220a3afa7af3913d93a7082c7bb061e9562963f8c6eefe38b40f9a05acdfec",
+          "textSha256": "70c04712e93ea6edafafe2938693ffcea623abd9422dc510d304169a8219818d",
+          "review": "hold_legacy",
+          "reason": "Les 12 pixels changés ne disent pas que la case en (16,22) devient entièrement rouge à l’image 2. Sur ces pixels, 9 appartiennent à la case et trois sont hors motif. Les autres cases restent intactes.",
+          "proofPaths": [
+            "facts.point",
+            "facts.before",
+            "facts.expected",
+            "facts.modelInputs.fields",
+            "before.frame",
+            "after.frames",
+            "after.frame",
+            "receipt.frameCount",
+            "summary.result"
+          ]
+        }
+      }
+    },
+    {
+      "level": 3,
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 17,
+          "y": 31
+        }
+      },
+      "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:27:frame:e2ab68a790773fee",
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:25:frame:c1f85032ca0c2f94",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:23:frame:4d00738c1a75685e",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:24:frame:bbef121c9be0d366"
+      ],
+      "capturedAt": {
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:27:frame:e2ab68a790773fee",
+        "sequence": 26,
+        "level": 3,
+        "stepIndex": 2
+      },
+      "continuation": {
+        "action": 26,
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:27:frame:e2ab68a790773fee",
+        "matched": true,
+        "reason": "local_correspondence_restored",
+        "guard": "current_repair_target_bound"
+      },
+      "proof": {
+        "file": "SYME/native.jsonl.audit.jsonl",
+        "byteOffset": 4845406,
+        "bytes": 248527,
+        "summarySha256": "789075b4f5399392bab1e0dfd2bc69cccc3cf9c6e4ce5b21bc3e2ad4aabe211b",
+        "beforeSha256": "fbb858d17a15947730a2fb5c7924fea28ce942be06cb456856f0a36dbc61e6e3",
+        "afterSha256": "d62549ac1382981df80be039afc5c1d35ae5b3bd95524699c9d272a683ced206",
+        "sourceSha": "e88dfd2b35ed5d66e99c2c4f568e870e10707f5e"
+      },
+      "globalAction": 27,
+      "levelAction": 6,
+      "packet": "evidence-e88dfd/SYME/action-27.json.gz",
+      "nativeCheck": {
+        "family": "sic_field_repair",
+        "matched": true,
+        "reason": "local_correspondence_restored",
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:28:frame:2c7e008585c3f74c",
+        "boardFingerprint": "2c7e008585c3f74c",
+        "recoveryNeed": {
+          "id": "sic-need:2ba197ebc3985b43b916ce08a59fea89a7e751a19f20d059df10b3ab78c4a97e",
+          "status": "satisfied"
+        }
+      },
+      "publicChecks": {
+        "frames": 2,
+        "advanced": false
+      },
+      "fields": {
+        "Why": {
+          "legacy": "The supported patterns agree that the cell at (16, 30) should be blue. The corresponding cell at (44, 26) has that color. An earlier click showed that a cell could change in place.",
+          "candidate": "The return of action 26 supported the prediction. 1 retained model agrees the blue color at the selected cell. The yellow color differs the blue color. 1 corresponding cell shows the blue color. 10 eligible repairs have the equal support. The column-then-row order ranks the selected repair first among 10 eligible repairs. Check whether the click restores the correspondence in place. The next prediction uses the unchanged source without the edited cell.",
+          "legacySha256": "2178fee00eff4b250a4d9cd62c23cf0690778957f6afd3b0c89fd5b699328019",
+          "textSha256": "2e5bc72f75023fb88b5ea55dfa836cfb5c8dd1aade1cccc09bd45b0a0e3ec250",
+          "review": "hold_legacy",
+          "reason": "Le retour de A26 confirme le rouge en (16,22). Le bleu prévu en (16,30) vient de la case intacte (44,26). Ni ce lien ni le fait que les deux mesures du plan ne donnaient que du rouge ne sont nommés.",
+          "proofPaths": [
+            "facts.point",
+            "facts.before",
+            "facts.expected",
+            "facts.sources",
+            "facts.candidates",
+            "facts.support",
+            "facts.fits",
+            "facts.effectKnown",
+            "facts.priorRewrites",
+            "facts.unchangedSources",
+            "before.frame",
+            "choice.evidence",
+            "choice.clause",
+            "continuation.guard",
+            "continuation.matched",
+            "proposal.route",
+            "A26.after.frame"
+          ]
+        },
+        "Check": {
+          "legacy": "Check that the cell changes from yellow to blue and the rest of the pattern stays unchanged.",
+          "candidate": null,
+          "legacySha256": "1ecb4d917c750e2c1009e958d3e1b080047dbc00e943739ec317dc8ccbee6eab",
+          "textSha256": null,
+          "review": "hold_legacy",
+          "reason": "Check composé absent. Le clic en (17,31) vise la case ancrée en (16,30). Vérifier le passage du jaune au bleu sans modifier le reste du motif.",
+          "proofPaths": [
+            "command.data",
+            "facts.point",
+            "facts.modelInputs.fields",
+            "facts.before",
+            "facts.expected",
+            "facts.sources",
+            "before.frame",
+            "summary.expected"
+          ]
+        },
+        "Observed": {
+          "legacy": "The selected cell at (16, 30) turned blue as predicted. The rest of the pattern stayed unchanged. The area outside the pattern also changed.",
+          "candidate": "12 pixels changed. The return supported the prediction after Click.",
+          "legacySha256": "f10dfa19ebb9fdeeae109175851a48fc5388ba9f65a16754d6e284ed4452985e",
+          "textSha256": "70c04712e93ea6edafafe2938693ffcea623abd9422dc510d304169a8219818d",
+          "review": "hold_legacy",
+          "reason": "Les 12 pixels changés ne disent pas que la case en (16,30) devient entièrement bleue à l’image 2. Sur ces pixels, 9 appartiennent à la case et trois sont hors motif. Les autres cases restent intactes.",
+          "proofPaths": [
+            "facts.point",
+            "facts.before",
+            "facts.expected",
+            "facts.modelInputs.fields",
+            "before.frame",
+            "after.frames",
+            "after.frame",
+            "receipt.frameCount",
+            "summary.result"
+          ]
+        }
+      }
+    },
+    {
+      "level": 3,
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 21,
+          "y": 35
+        }
+      },
+      "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:28:frame:2c7e008585c3f74c",
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:28:frame:2c7e008585c3f74c",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:25:frame:c1f85032ca0c2f94"
+      ],
+      "capturedAt": {
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:28:frame:2c7e008585c3f74c",
+        "sequence": 27,
+        "level": 3,
+        "stepIndex": 0
+      },
+      "continuation": null,
+      "proof": {
+        "file": "SYME/native.jsonl.audit.jsonl",
+        "byteOffset": 5093933,
+        "bytes": 244141,
+        "summarySha256": "fa4dcd3446323b9503445a3c3a971dca712fcd8aeea7a795b082d5b6687e38a5",
+        "beforeSha256": "d62549ac1382981df80be039afc5c1d35ae5b3bd95524699c9d272a683ced206",
+        "afterSha256": "ca4076d2279e392e16c72af9a2d65da12f91ca597a4fff87d67491aa508b62ea",
+        "sourceSha": "e88dfd2b35ed5d66e99c2c4f568e870e10707f5e"
+      },
+      "globalAction": 28,
+      "levelAction": 7,
+      "packet": "evidence-e88dfd/SYME/action-28.json.gz",
+      "nativeCheck": {
+        "family": "sic_field_repair",
+        "matched": true,
+        "reason": "local_correspondence_restored",
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:29:frame:c40cb9619e4acee8",
+        "boardFingerprint": "c40cb9619e4acee8",
+        "recoveryNeed": {
+          "id": "sic-need:7d9ed4348d09373675076c593469d2c0a73a567e9a6be2bb6546e385eac9dd34",
+          "status": "satisfied"
+        }
+      },
+      "publicChecks": {
+        "frames": 2,
+        "advanced": false
+      },
+      "fields": {
+        "Why": {
+          "legacy": "The supported patterns agree that the cell at (20, 34) should be blue. The corresponding cell at (40, 22) has that color. This click tests whether the cell can change in place.",
+          "candidate": "1 retained model agrees the blue color at the selected cell. The cyan color differs the blue color. 1 corresponding cell shows the blue color. 9 eligible repairs have the equal support. The column-then-row order ranks the selected repair first among 9 eligible repairs. Check whether the click restores the correspondence in place.",
+          "legacySha256": "9fc2bb779388791e698a51f41397cbc4aaea71a2da310d353078eaeeb8be208a",
+          "textSha256": "797d618347b4cc5e771c671d6930383250ae6c557d4d8399d16138ef2d3b3948",
+          "review": "hold_legacy",
+          "reason": "Le point de départ redevient cyan. Un seul clic sur cyan avait produit du rouge. Il faut maintenant essayer le bleu de (40,22) en (20,34), deux repères que le composé retire.",
+          "proofPaths": [
+            "facts.point",
+            "facts.before",
+            "facts.expected",
+            "facts.sources",
+            "facts.candidates",
+            "facts.support",
+            "facts.fits",
+            "facts.effectKnown",
+            "facts.priorRewrites",
+            "facts.unchangedSources",
+            "before.frame",
+            "choice.evidence",
+            "choice.clause"
+          ]
+        },
+        "Check": {
+          "legacy": "Check that the cell changes from cyan to blue and the rest of the pattern stays unchanged.",
+          "candidate": null,
+          "legacySha256": "a11b364235a7b7f350f9780034262e601b118e67b85ea9e610a979fa66eeda9c",
+          "textSha256": null,
+          "review": "hold_legacy",
+          "reason": "Check composé absent. Le clic en (21,35) vise la case ancrée en (20,34). Vérifier le passage du cyan au bleu sans modifier le reste du motif.",
+          "proofPaths": [
+            "command.data",
+            "facts.point",
+            "facts.modelInputs.fields",
+            "facts.before",
+            "facts.expected",
+            "facts.sources",
+            "before.frame",
+            "summary.expected"
+          ]
+        },
+        "Observed": {
+          "legacy": "The selected cell at (20, 34) turned blue as predicted. The rest of the pattern stayed unchanged. The area outside the pattern also changed.",
+          "candidate": "12 pixels changed. The return supported the prediction after Click.",
+          "legacySha256": "5b59aa98eef9612a66cd271a25e2ca754cb43e14cd1aa6867c6589350fa44d01",
+          "textSha256": "70c04712e93ea6edafafe2938693ffcea623abd9422dc510d304169a8219818d",
+          "review": "hold_legacy",
+          "reason": "Les 12 pixels changés ne disent pas que la case en (20,34) devient entièrement bleue à l’image 2. Sur ces pixels, 9 appartiennent à la case et trois sont hors motif. Les autres cases restent intactes.",
+          "proofPaths": [
+            "facts.point",
+            "facts.before",
+            "facts.expected",
+            "facts.modelInputs.fields",
+            "before.frame",
+            "after.frames",
+            "after.frame",
+            "receipt.frameCount",
+            "summary.result"
+          ]
+        }
+      }
+    },
+    {
+      "level": 3,
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 33,
+          "y": 15
+        }
+      },
+      "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:30:frame:d6ef959c2ff4e43b",
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:30:frame:d6ef959c2ff4e43b",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:23:frame:4d00738c1a75685e",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:24:frame:bbef121c9be0d366",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:26:frame:f3899919e955e199",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:27:frame:e2ab68a790773fee",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:28:frame:2c7e008585c3f74c"
+      ],
+      "capturedAt": {
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:30:frame:d6ef959c2ff4e43b",
+        "sequence": 29,
+        "level": 3,
+        "stepIndex": 0
+      },
+      "continuation": null,
+      "proof": {
+        "file": "SYME/native.jsonl.audit.jsonl",
+        "byteOffset": 5586458,
+        "bytes": 262444,
+        "summarySha256": "90ebfd47d2a2d69d03ec4e5a8d8b89e1713dae4a170e52d77a2f78f3fe81086f",
+        "beforeSha256": "5d56dc958fe3e09fd5820bc61d106ae95241627bafb86f76064fcaf564284a44",
+        "afterSha256": "7fba42e5cc7124fe865ca1f903bec6b4f3bf775865591d92ec26b0e4d60b8af0",
+        "sourceSha": "e88dfd2b35ed5d66e99c2c4f568e870e10707f5e"
+      },
+      "globalAction": 30,
+      "levelAction": 9,
+      "packet": "evidence-e88dfd/SYME/action-30.json.gz",
+      "nativeCheck": {
+        "family": "sic_field_repair",
+        "matched": true,
+        "reason": "local_correspondence_restored",
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:31:frame:5cac08dda2264d3e",
+        "boardFingerprint": "5cac08dda2264d3e",
+        "recoveryNeed": {
+          "id": "sic-need:d777e82be6e0b106f9e2740f54aa866c047e45db7c3d72fcbee16f243a561a0e",
+          "status": "satisfied"
+        }
+      },
+      "publicChecks": {
+        "frames": 2,
+        "advanced": false
+      },
+      "fields": {
+        "Why": {
+          "legacy": "The supported patterns agree that the cell at (32, 14) should be orange. The corresponding cell at (28, 42) has that color. An earlier click showed that a cell could change in place.",
+          "candidate": "1 retained model agrees the orange color at the selected cell. The yellow color differs the orange color. 1 corresponding cell shows the orange color. 7 eligible repairs have the equal support. The column-then-row order ranks the selected repair first among 7 eligible repairs. 5 independent returns supported the local cell rewrite.",
+          "legacySha256": "4083c6b5363d645ed1cd69e39fd33bea884343a002146716545f49e30e2b0b64",
+          "textSha256": "9e66243668aef32872a0040775e3f2536269c9850d1617854cfd73a9a5a77971",
+          "review": "hold_legacy",
+          "reason": "Sur les cinq retours cités pour le jaune, un seul a produit de l’orange. La source (28,42) indique cette couleur pour (32,14). Le nombre global de retours ne dit pas quelle mesure est pertinente.",
+          "proofPaths": [
+            "facts.point",
+            "facts.before",
+            "facts.expected",
+            "facts.sources",
+            "facts.candidates",
+            "facts.support",
+            "facts.fits",
+            "facts.effectKnown",
+            "facts.priorRewrites",
+            "facts.unchangedSources",
+            "before.frame",
+            "choice.evidence",
+            "choice.clause"
+          ]
+        },
+        "Check": {
+          "legacy": "Check that the cell changes from yellow to orange and the rest of the pattern stays unchanged.",
+          "candidate": null,
+          "legacySha256": "2382a9ca3b5f87fea20f5a7aa55937a4014e279e3c4af6e8dbf365f82832ee7d",
+          "textSha256": null,
+          "review": "hold_legacy",
+          "reason": "Check composé absent. Le clic en (33,15) vise la case ancrée en (32,14). Vérifier le passage du jaune à l’orange sans modifier le reste du motif.",
+          "proofPaths": [
+            "command.data",
+            "facts.point",
+            "facts.modelInputs.fields",
+            "facts.before",
+            "facts.expected",
+            "facts.sources",
+            "before.frame",
+            "summary.expected"
+          ]
+        },
+        "Observed": {
+          "legacy": "The selected cell at (32, 14) turned orange as predicted. The rest of the pattern stayed unchanged. The area outside the pattern also changed.",
+          "candidate": "12 pixels changed. The return supported the prediction after Click.",
+          "legacySha256": "6c45da01a6eb8561244f740ba1233417e43b101e8725feff1c81ac4a6b6fc49e",
+          "textSha256": "70c04712e93ea6edafafe2938693ffcea623abd9422dc510d304169a8219818d",
+          "review": "hold_legacy",
+          "reason": "Les 12 pixels changés ne disent pas que la case en (32,14) devient entièrement orange à l’image 2. Sur ces pixels, 9 appartiennent à la case et trois sont hors motif. Les autres cases restent intactes.",
+          "proofPaths": [
+            "facts.point",
+            "facts.before",
+            "facts.expected",
+            "facts.modelInputs.fields",
+            "before.frame",
+            "after.frames",
+            "after.frame",
+            "receipt.frameCount",
+            "summary.result"
+          ]
+        }
+      }
+    },
+    {
+      "level": 3,
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 37,
+          "y": 23
+        }
+      },
+      "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:31:frame:5cac08dda2264d3e",
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:30:frame:d6ef959c2ff4e43b",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:23:frame:4d00738c1a75685e",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:24:frame:bbef121c9be0d366",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:26:frame:f3899919e955e199",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:27:frame:e2ab68a790773fee",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:28:frame:2c7e008585c3f74c"
+      ],
+      "capturedAt": {
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:31:frame:5cac08dda2264d3e",
+        "sequence": 30,
+        "level": 3,
+        "stepIndex": 1
+      },
+      "continuation": {
+        "action": 30,
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:31:frame:5cac08dda2264d3e",
+        "matched": true,
+        "reason": "local_correspondence_restored",
+        "guard": "current_repair_target_bound"
+      },
+      "proof": {
+        "file": "SYME/native.jsonl.audit.jsonl",
+        "byteOffset": 5848902,
+        "bytes": 266130,
+        "summarySha256": "892600b09cafb655616a126cafe84ce5beaf26b467c0361339ea0292d7eaa3ce",
+        "beforeSha256": "7fba42e5cc7124fe865ca1f903bec6b4f3bf775865591d92ec26b0e4d60b8af0",
+        "afterSha256": "f1f1a1cc9f430ab555216c5e85806c4058301a6dd2946f7df8a5314de80b0b3f",
+        "sourceSha": "e88dfd2b35ed5d66e99c2c4f568e870e10707f5e"
+      },
+      "globalAction": 31,
+      "levelAction": 10,
+      "packet": "evidence-e88dfd/SYME/action-31.json.gz",
+      "nativeCheck": {
+        "family": "sic_field_repair",
+        "matched": true,
+        "reason": "local_correspondence_restored",
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:32:frame:430110c962037260",
+        "boardFingerprint": "430110c962037260",
+        "recoveryNeed": {
+          "id": "sic-need:d777e82be6e0b106f9e2740f54aa866c047e45db7c3d72fcbee16f243a561a0e",
+          "status": "satisfied"
+        }
+      },
+      "publicChecks": {
+        "frames": 2,
+        "advanced": false
+      },
+      "fields": {
+        "Why": {
+          "legacy": "The supported patterns agree that the cell at (36, 22) should be green. The corresponding cell at (24, 34) has that color. An earlier click showed that a cell could change in place.",
+          "candidate": "The return of action 30 supported the prediction. 1 retained model agrees the green color at the selected cell. The yellow color differs the green color. 1 corresponding cell shows the green color. 6 eligible repairs have the equal support. The column-then-row order ranks the selected repair first among 6 eligible repairs. 5 independent returns supported the local cell rewrite. The next prediction uses the unchanged source without the edited cell.",
+          "legacySha256": "73a295dc663f0273c569660b2fe96cd99d645aabedf26556e7aec92e6a7d6d54",
+          "textSha256": "f2682b93ffcf4831115d8b27082826e50718a4048a932dfe21946290a1cce2d6",
+          "review": "hold_legacy",
+          "reason": "Le retour de A30 porte sur l’orange. Le composé cite cinq mesures sans signaler qu’aucune ne donne le vert de (24,34). Le lecteur pourrait croire l’effet acquis pour (36,22).",
+          "proofPaths": [
+            "facts.point",
+            "facts.before",
+            "facts.expected",
+            "facts.sources",
+            "facts.candidates",
+            "facts.support",
+            "facts.fits",
+            "facts.effectKnown",
+            "facts.priorRewrites",
+            "facts.unchangedSources",
+            "before.frame",
+            "choice.evidence",
+            "choice.clause",
+            "continuation.guard",
+            "continuation.matched",
+            "proposal.route",
+            "A30.after.frame"
+          ]
+        },
+        "Check": {
+          "legacy": "Check that the cell changes from yellow to green and the rest of the pattern stays unchanged.",
+          "candidate": null,
+          "legacySha256": "974557482b8bb2f965b4585c769b4cba96b0b307e48d99746203816cf8b54773",
+          "textSha256": null,
+          "review": "hold_legacy",
+          "reason": "Check composé absent. Le clic en (37,23) vise la case ancrée en (36,22). Vérifier le passage du jaune au vert sans modifier le reste du motif.",
+          "proofPaths": [
+            "command.data",
+            "facts.point",
+            "facts.modelInputs.fields",
+            "facts.before",
+            "facts.expected",
+            "facts.sources",
+            "before.frame",
+            "summary.expected"
+          ]
+        },
+        "Observed": {
+          "legacy": "The selected cell at (36, 22) turned green as predicted. The rest of the pattern stayed unchanged. The area outside the pattern also changed.",
+          "candidate": "12 pixels changed. The return supported the prediction after Click.",
+          "legacySha256": "2c54f2647794555c8493ca8fb146cf7dce3bf06d4155f98f34be8aea309698d9",
+          "textSha256": "70c04712e93ea6edafafe2938693ffcea623abd9422dc510d304169a8219818d",
+          "review": "hold_legacy",
+          "reason": "Les 12 pixels changés ne disent pas que la case en (36,22) devient entièrement verte à l’image 2. Sur ces pixels, 9 appartiennent à la case et trois sont hors motif. Les autres cases restent intactes.",
+          "proofPaths": [
+            "facts.point",
+            "facts.before",
+            "facts.expected",
+            "facts.modelInputs.fields",
+            "before.frame",
+            "after.frames",
+            "after.frame",
+            "receipt.frameCount",
+            "summary.result"
+          ]
+        }
+      }
+    },
+    {
+      "level": 3,
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 41,
+          "y": 27
+        }
+      },
+      "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:32:frame:430110c962037260",
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:32:frame:430110c962037260",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:25:frame:c1f85032ca0c2f94",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:29:frame:c40cb9619e4acee8",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:30:frame:d6ef959c2ff4e43b"
+      ],
+      "capturedAt": {
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:32:frame:430110c962037260",
+        "sequence": 31,
+        "level": 3,
+        "stepIndex": 0
+      },
+      "continuation": null,
+      "proof": {
+        "file": "SYME/native.jsonl.audit.jsonl",
+        "byteOffset": 6115032,
+        "bytes": 274676,
+        "summarySha256": "cbc60b55409e1b1a0b5442f88a282174f561a3def00f40e15434445d6fe7b904",
+        "beforeSha256": "f1f1a1cc9f430ab555216c5e85806c4058301a6dd2946f7df8a5314de80b0b3f",
+        "afterSha256": "4d4124a706759d013f6b166f53a36a920fbb1d59bd63b0ed35c3c9bcc517c0ff",
+        "sourceSha": "e88dfd2b35ed5d66e99c2c4f568e870e10707f5e"
+      },
+      "globalAction": 32,
+      "levelAction": 11,
+      "packet": "evidence-e88dfd/SYME/action-32.json.gz",
+      "nativeCheck": {
+        "family": "sic_field_repair",
+        "matched": true,
+        "reason": "local_correspondence_restored",
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:33:frame:65d2e26e0b480fa9",
+        "boardFingerprint": "65d2e26e0b480fa9",
+        "recoveryNeed": {
+          "id": "sic-need:220748fb165fea6439a2ee2e706eca2e3f2467be51b0d5a5de9b42b6b5be438e",
+          "status": "satisfied"
+        }
+      },
+      "publicChecks": {
+        "frames": 2,
+        "advanced": false
+      },
+      "fields": {
+        "Why": {
+          "legacy": "The supported patterns agree that the cell at (40, 26) should be red. The corresponding cell at (20, 30) has that color. An earlier click showed that a cell could change in place.",
+          "candidate": "1 retained model agrees the red color at the selected cell. The cyan color differs the red color. 1 corresponding cell shows the red color. 5 eligible repairs have the equal support. The column-then-row order ranks the selected repair first among 5 eligible repairs. 3 independent returns supported the local cell rewrite.",
+          "legacySha256": "b505c9567745363ae02f2e48883c886970c5b6fae37bd267834ec4b0bdc471ff",
+          "textSha256": "fcb876d284c5dac70a007dd7b9af5fd9816425b9e8549fc888d3674abf1552cf",
+          "review": "hold_legacy",
+          "reason": "Sur les trois retours partant du cyan, un seul donne le rouge. Le texte ne précise ni cette différence ni la correspondance entre (40,26) et (20,30).",
+          "proofPaths": [
+            "facts.point",
+            "facts.before",
+            "facts.expected",
+            "facts.sources",
+            "facts.candidates",
+            "facts.support",
+            "facts.fits",
+            "facts.effectKnown",
+            "facts.priorRewrites",
+            "facts.unchangedSources",
+            "before.frame",
+            "choice.evidence",
+            "choice.clause"
+          ]
+        },
+        "Check": {
+          "legacy": "Check that the cell changes from cyan to red and the rest of the pattern stays unchanged.",
+          "candidate": null,
+          "legacySha256": "9d5f2812535f62ab5240c834eee62788edcbf6dbbd2b2ecf38e13820d7ddb434",
+          "textSha256": null,
+          "review": "hold_legacy",
+          "reason": "Check composé absent. Le clic en (41,27) vise la case ancrée en (40,26). Vérifier le passage du cyan au rouge sans modifier le reste du motif.",
+          "proofPaths": [
+            "command.data",
+            "facts.point",
+            "facts.modelInputs.fields",
+            "facts.before",
+            "facts.expected",
+            "facts.sources",
+            "before.frame",
+            "summary.expected"
+          ]
+        },
+        "Observed": {
+          "legacy": "The selected cell at (40, 26) turned red as predicted. The rest of the pattern stayed unchanged. The area outside the pattern also changed.",
+          "candidate": "12 pixels changed. The return supported the prediction after Click.",
+          "legacySha256": "fce24a99361bf42b8f1aaa00879854dc32c587e7b04286bf960c13fec5c2050b",
+          "textSha256": "70c04712e93ea6edafafe2938693ffcea623abd9422dc510d304169a8219818d",
+          "review": "hold_legacy",
+          "reason": "Les 12 pixels changés ne disent pas que la case en (40,26) devient entièrement rouge à l’image 2. Sur ces pixels, 9 appartiennent à la case et trois sont hors motif. Les autres cases restent intactes.",
+          "proofPaths": [
+            "facts.point",
+            "facts.before",
+            "facts.expected",
+            "facts.modelInputs.fields",
+            "before.frame",
+            "after.frames",
+            "after.frame",
+            "receipt.frameCount",
+            "summary.result"
+          ]
+        }
+      }
+    },
+    {
+      "level": 6,
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 33,
+          "y": 11
+        }
+      },
+      "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:70:frame:749bec74d05bb03e",
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:70:frame:749bec74d05bb03e",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:64:frame:d8569b4adf1eadf5",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:68:frame:735b73b442a84f3d",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:69:frame:81ffc542bb03201a"
+      ],
+      "capturedAt": {
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:70:frame:749bec74d05bb03e",
+        "sequence": 69,
+        "level": 6,
+        "stepIndex": 0
+      },
+      "continuation": null,
+      "proof": {
+        "file": "SYME/native.jsonl.audit.jsonl",
+        "byteOffset": 16203608,
+        "bytes": 265256,
+        "summarySha256": "626f9903f45adc3b5af1c94530e8d8e018e852803399a0d39c735304027d1154",
+        "beforeSha256": "d267f258d47ab2bf946543449ff5aa16883e075bbbba2838a6e6a7178c71afb2",
+        "afterSha256": "ec3570279fb2d15a4b9c31fda402525125165a689ed36fcc4bfe073d48752fd2",
+        "sourceSha": "e88dfd2b35ed5d66e99c2c4f568e870e10707f5e"
+      },
+      "globalAction": 70,
+      "levelAction": 12,
+      "packet": "evidence-e88dfd/SYME/action-70.json.gz",
+      "nativeCheck": {
+        "family": "sic_field_repair",
+        "matched": true,
+        "reason": "local_correspondence_restored",
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:71:frame:b1999ad59ec82483",
+        "boardFingerprint": "b1999ad59ec82483",
+        "recoveryNeed": {
+          "id": "sic-need:3e1da2228b86a72e571e30f10e2d9d83bcf23273f2bf104061a74b53dfca5fea",
+          "status": "satisfied"
+        }
+      },
+      "publicChecks": {
+        "frames": 2,
+        "advanced": false
+      },
+      "fields": {
+        "Why": {
+          "legacy": "The supported patterns agree that the cell at (32, 10) should be blue. The corresponding cells include (28, 10) and (28, 46), which have that color. An earlier click showed that a cell could change in place.",
+          "candidate": "3 retained models agree the blue color at the selected cell. The orange color differs the blue color. 3 corresponding cells show the blue color. 9 eligible repairs have the equal support. The column-then-row order ranks the selected repair first among 9 eligible repairs. 3 independent returns supported the local cell rewrite.",
+          "legacySha256": "39bef291d4d1265c0cb0d8653b60cb365c1a719af162b415594e22b4ecc7670b",
+          "textSha256": "319646172dfe508c6f20bf17825c50aa0c5c44b273fafec69c143885552eeb2c",
+          "review": "hold_legacy",
+          "reason": "Le composé compte les trois sources bleues sans en situer une seule. Le lecteur perd notamment (28,10) et (28,46) pour la cible (32,10). Sur les trois mesures de l’orange une seule donne du bleu.",
+          "proofPaths": [
+            "facts.point",
+            "facts.before",
+            "facts.expected",
+            "facts.sources",
+            "facts.candidates",
+            "facts.support",
+            "facts.fits",
+            "facts.effectKnown",
+            "facts.priorRewrites",
+            "facts.unchangedSources",
+            "before.frame",
+            "choice.evidence",
+            "choice.clause"
+          ]
+        },
+        "Check": {
+          "legacy": "Check that the cell changes from orange to blue and the rest of the pattern stays unchanged.",
+          "candidate": null,
+          "legacySha256": "8f8774cad39da28b2a398fdebbe5ab715dce0d0d33d0885857205bd973ace5bb",
+          "textSha256": null,
+          "review": "hold_legacy",
+          "reason": "Check composé absent. Le clic en (33,11) vise la case ancrée en (32,10). Vérifier le passage de l’orange au bleu sans modifier le reste du motif.",
+          "proofPaths": [
+            "command.data",
+            "facts.point",
+            "facts.modelInputs.fields",
+            "facts.before",
+            "facts.expected",
+            "facts.sources",
+            "before.frame",
+            "summary.expected"
+          ]
+        },
+        "Observed": {
+          "legacy": "The selected cell at (32, 10) turned blue as predicted. The rest of the pattern stayed unchanged. The area outside the pattern also changed.",
+          "candidate": "12 pixels changed. The return supported the prediction after Click.",
+          "legacySha256": "5a623c11d96d4343d93e37981bda88cfdf2d66464a6ae1507d4c454a17071a72",
+          "textSha256": "70c04712e93ea6edafafe2938693ffcea623abd9422dc510d304169a8219818d",
+          "review": "hold_legacy",
+          "reason": "Les 12 pixels changés ne disent pas que la case en (32,10) devient entièrement bleue à l’image 2. Sur ces pixels, 9 appartiennent à la case et trois sont hors motif. Les autres cases restent intactes.",
+          "proofPaths": [
+            "facts.point",
+            "facts.before",
+            "facts.expected",
+            "facts.modelInputs.fields",
+            "before.frame",
+            "after.frames",
+            "after.frame",
+            "receipt.frameCount",
+            "summary.result"
+          ]
+        }
+      }
+    },
+    {
+      "level": 6,
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 33,
+          "y": 31
+        }
+      },
+      "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:71:frame:b1999ad59ec82483",
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:70:frame:749bec74d05bb03e",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:64:frame:d8569b4adf1eadf5",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:68:frame:735b73b442a84f3d",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:69:frame:81ffc542bb03201a"
+      ],
+      "capturedAt": {
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:71:frame:b1999ad59ec82483",
+        "sequence": 70,
+        "level": 6,
+        "stepIndex": 1
+      },
+      "continuation": {
+        "action": 70,
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:71:frame:b1999ad59ec82483",
+        "matched": true,
+        "reason": "local_correspondence_restored",
+        "guard": "current_repair_target_bound"
+      },
+      "proof": {
+        "file": "SYME/native.jsonl.audit.jsonl",
+        "byteOffset": 16468864,
+        "bytes": 267272,
+        "summarySha256": "dd85ddc8dc97b233da6300084de35abc942db3f80c8074b065e8acec58242843",
+        "beforeSha256": "ec3570279fb2d15a4b9c31fda402525125165a689ed36fcc4bfe073d48752fd2",
+        "afterSha256": "cb20eeb8b1a8a882ec4251b33a46a3314634e4655cf985ddbfdf42f8e6006f03",
+        "sourceSha": "e88dfd2b35ed5d66e99c2c4f568e870e10707f5e"
+      },
+      "globalAction": 71,
+      "levelAction": 13,
+      "packet": "evidence-e88dfd/SYME/action-71.json.gz",
+      "nativeCheck": {
+        "family": "sic_field_repair",
+        "matched": true,
+        "reason": "local_correspondence_restored",
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:72:frame:dc5d3dc61eabb4fe",
+        "boardFingerprint": "dc5d3dc61eabb4fe",
+        "recoveryNeed": {
+          "id": "sic-need:3e1da2228b86a72e571e30f10e2d9d83bcf23273f2bf104061a74b53dfca5fea",
+          "status": "satisfied"
+        }
+      },
+      "publicChecks": {
+        "frames": 2,
+        "advanced": false
+      },
+      "fields": {
+        "Why": {
+          "legacy": "The supported patterns agree that the cell at (32, 30) should be red. The corresponding cells include (28, 26) and (32, 26), which have that color. An earlier click showed that a cell could change in place.",
+          "candidate": "The return of action 70 supported the prediction. 3 retained models agree the red color at the selected cell. The orange color differs the red color. 3 corresponding cells show the red color. 8 eligible repairs have the equal support. The column-then-row order ranks the selected repair first among 8 eligible repairs. 3 independent returns supported the local cell rewrite. The next prediction uses the unchanged source without the edited cell.",
+          "legacySha256": "e2d7a0d2ec05162923282057fb28d5ab10179be381287d0c331550d60cba391f",
+          "textSha256": "116ff2602a511ce9a2e0c2cf3a1f62567bda29dbc9b3168007eb323883aa7912",
+          "review": "hold_legacy",
+          "reason": "A70 confirme du bleu. Les trois retours retenus lors du choix initial donnent cyan, vert et bleu. Aucun ne donne le rouge attendu en (32,30). Le composé ne précise ni cette limite ni les repères (28,26), (32,26) et (28,30).",
+          "proofPaths": [
+            "facts.point",
+            "facts.before",
+            "facts.expected",
+            "facts.sources",
+            "facts.candidates",
+            "facts.support",
+            "facts.fits",
+            "facts.effectKnown",
+            "facts.priorRewrites",
+            "facts.unchangedSources",
+            "before.frame",
+            "choice.evidence",
+            "choice.clause",
+            "continuation.guard",
+            "continuation.matched",
+            "proposal.route",
+            "A70.after.frame"
+          ]
+        },
+        "Check": {
+          "legacy": "Check that the cell changes from orange to red and the rest of the pattern stays unchanged.",
+          "candidate": null,
+          "legacySha256": "5cef3991238eeea436f97513f405016cc2aab90536ccb4f6ad9cd15fde6a5c89",
+          "textSha256": null,
+          "review": "hold_legacy",
+          "reason": "Check composé absent. Le clic en (33,31) vise la case ancrée en (32,30). Vérifier le passage de l’orange au rouge sans modifier le reste du motif.",
+          "proofPaths": [
+            "command.data",
+            "facts.point",
+            "facts.modelInputs.fields",
+            "facts.before",
+            "facts.expected",
+            "facts.sources",
+            "before.frame",
+            "summary.expected"
+          ]
+        },
+        "Observed": {
+          "legacy": "The selected cell at (32, 30) turned red as predicted. The rest of the pattern stayed unchanged. The area outside the pattern also changed.",
+          "candidate": "12 pixels changed. The return supported the prediction after Click.",
+          "legacySha256": "29ce106b2981ba0522ad9570ee673fcfbfe57073cb6da437fe4016e93c4855f5",
+          "textSha256": "70c04712e93ea6edafafe2938693ffcea623abd9422dc510d304169a8219818d",
+          "review": "hold_legacy",
+          "reason": "Les 12 pixels changés ne disent pas que la case en (32,30) devient entièrement rouge à l’image 2. Sur ces pixels, 9 appartiennent à la case et trois sont hors motif. Les autres cases restent intactes.",
+          "proofPaths": [
+            "facts.point",
+            "facts.before",
+            "facts.expected",
+            "facts.modelInputs.fields",
+            "before.frame",
+            "after.frames",
+            "after.frame",
+            "receipt.frameCount",
+            "summary.result"
+          ]
+        }
+      }
+    },
+    {
+      "level": 6,
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 37,
+          "y": 7
+        }
+      },
+      "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:72:frame:dc5d3dc61eabb4fe",
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:70:frame:749bec74d05bb03e",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:64:frame:d8569b4adf1eadf5",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:68:frame:735b73b442a84f3d",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:69:frame:81ffc542bb03201a"
+      ],
+      "capturedAt": {
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:72:frame:dc5d3dc61eabb4fe",
+        "sequence": 71,
+        "level": 6,
+        "stepIndex": 2
+      },
+      "continuation": {
+        "action": 71,
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:72:frame:dc5d3dc61eabb4fe",
+        "matched": true,
+        "reason": "local_correspondence_restored",
+        "guard": "current_repair_target_bound"
+      },
+      "proof": {
+        "file": "SYME/native.jsonl.audit.jsonl",
+        "byteOffset": 16736136,
+        "bytes": 267371,
+        "summarySha256": "8c898160ee2a3b9a6e2411f5bd1f4e84c832812e41ef9274542f75afe8ba4a93",
+        "beforeSha256": "cb20eeb8b1a8a882ec4251b33a46a3314634e4655cf985ddbfdf42f8e6006f03",
+        "afterSha256": "2e36a316106a1a4faf6f15049b7930f0a574856a52ce02ee7a9aa12b9db2854e",
+        "sourceSha": "e88dfd2b35ed5d66e99c2c4f568e870e10707f5e"
+      },
+      "globalAction": 72,
+      "levelAction": 14,
+      "packet": "evidence-e88dfd/SYME/action-72.json.gz",
+      "nativeCheck": {
+        "family": "sic_field_repair",
+        "matched": true,
+        "reason": "local_correspondence_restored",
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:73:frame:2d55a752df400290",
+        "boardFingerprint": "2d55a752df400290",
+        "recoveryNeed": {
+          "id": "sic-need:3e1da2228b86a72e571e30f10e2d9d83bcf23273f2bf104061a74b53dfca5fea",
+          "status": "satisfied"
+        }
+      },
+      "publicChecks": {
+        "frames": 2,
+        "advanced": false
+      },
+      "fields": {
+        "Why": {
+          "legacy": "The supported patterns agree that the cell at (36, 6) should be blue. The corresponding cells include (24, 6) and (24, 50), which have that color. An earlier click showed that a cell could change in place.",
+          "candidate": "The return of action 71 supported the prediction. 3 retained models agree the blue color at the selected cell. The orange color differs the blue color. 3 corresponding cells show the blue color. 7 eligible repairs have the equal support. The column-then-row order ranks the selected repair first among 7 eligible repairs. 3 independent returns supported the local cell rewrite. The next prediction uses the unchanged source without the edited cell.",
+          "legacySha256": "039363b4937add8988bc5310ad82fa4004df03b6522b733c965f80145b025cea",
+          "textSha256": "f42188180587ccc251d888ec50617b83dbd46ff7c0c4401cb994f756f5558180",
+          "review": "hold_legacy",
+          "reason": "La confirmation du rouge en A71 ne prédit pas la couleur suivante. Les trois sources bleues (24,6), (24,50) et (36,50) n’ont pas été réécrites. La mention d’une source inchangée au singulier ne les situe pas.",
+          "proofPaths": [
+            "facts.point",
+            "facts.before",
+            "facts.expected",
+            "facts.sources",
+            "facts.candidates",
+            "facts.support",
+            "facts.fits",
+            "facts.effectKnown",
+            "facts.priorRewrites",
+            "facts.unchangedSources",
+            "before.frame",
+            "choice.evidence",
+            "choice.clause",
+            "continuation.guard",
+            "continuation.matched",
+            "proposal.route",
+            "A71.after.frame"
+          ]
+        },
+        "Check": {
+          "legacy": "Check that the cell changes from orange to blue and the rest of the pattern stays unchanged.",
+          "candidate": null,
+          "legacySha256": "8f8774cad39da28b2a398fdebbe5ab715dce0d0d33d0885857205bd973ace5bb",
+          "textSha256": null,
+          "review": "hold_legacy",
+          "reason": "Check composé absent. Le clic en (37,7) vise la case ancrée en (36,6). Vérifier le passage de l’orange au bleu sans modifier le reste du motif.",
+          "proofPaths": [
+            "command.data",
+            "facts.point",
+            "facts.modelInputs.fields",
+            "facts.before",
+            "facts.expected",
+            "facts.sources",
+            "before.frame",
+            "summary.expected"
+          ]
+        },
+        "Observed": {
+          "legacy": "The selected cell at (36, 6) turned blue as predicted. The rest of the pattern stayed unchanged. The area outside the pattern also changed.",
+          "candidate": "12 pixels changed. The return supported the prediction after Click.",
+          "legacySha256": "08cf286c1d17406ee1932e2b67f80cc2de63a9739b2287aadf06462490ad12ed",
+          "textSha256": "70c04712e93ea6edafafe2938693ffcea623abd9422dc510d304169a8219818d",
+          "review": "hold_legacy",
+          "reason": "Les 12 pixels changés ne disent pas que la case en (36,6) devient entièrement bleue à l’image 2. Sur ces pixels, 9 appartiennent à la case et trois sont hors motif. Les autres cases restent intactes.",
+          "proofPaths": [
+            "facts.point",
+            "facts.before",
+            "facts.expected",
+            "facts.modelInputs.fields",
+            "before.frame",
+            "after.frames",
+            "after.frame",
+            "receipt.frameCount",
+            "summary.result"
+          ]
+        }
+      }
+    },
+    {
+      "level": 6,
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 53,
+          "y": 11
+        }
+      },
+      "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:77:frame:cdd21e78daeae85b",
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:77:frame:cdd21e78daeae85b",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:64:frame:d8569b4adf1eadf5",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:68:frame:735b73b442a84f3d",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:69:frame:81ffc542bb03201a",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:71:frame:b1999ad59ec82483",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:72:frame:dc5d3dc61eabb4fe",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:73:frame:2d55a752df400290",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:76:frame:f6b8c4bed6423da9"
+      ],
+      "capturedAt": {
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:77:frame:cdd21e78daeae85b",
+        "sequence": 76,
+        "level": 6,
+        "stepIndex": 0
+      },
+      "continuation": null,
+      "proof": {
+        "file": "SYME/native.jsonl.audit.jsonl",
+        "byteOffset": 18021317,
+        "bytes": 263321,
+        "summarySha256": "a5a00a2aea94c3530f392cc583c64c8102f04b0b8d47086d30ac3a609e453f0a",
+        "beforeSha256": "330a9ba50dadd8b1b61451a5596d496c7bdaea1f9f164990f9dc71f05608d453",
+        "afterSha256": "e3e932af8511167bacd51fbf02e5d9b8457d9d6a253249bae33acc798ef232d3",
+        "sourceSha": "e88dfd2b35ed5d66e99c2c4f568e870e10707f5e"
+      },
+      "globalAction": 77,
+      "levelAction": 19,
+      "packet": "evidence-e88dfd/SYME/action-77.json.gz",
+      "nativeCheck": {
+        "family": "sic_field_repair",
+        "matched": true,
+        "reason": "local_correspondence_restored",
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:78:frame:5e441cad51c2b8f2",
+        "boardFingerprint": "5e441cad51c2b8f2",
+        "recoveryNeed": {
+          "id": "sic-need:5b1beee368490db5ce828284bb39aba11155802c3a6bd344c45a6fc8205d95db",
+          "status": "satisfied"
+        }
+      },
+      "publicChecks": {
+        "frames": 2,
+        "advanced": false
+      },
+      "fields": {
+        "Why": {
+          "legacy": "The supported patterns agree that the cell at (52, 10) should be cyan. The corresponding cells include (8, 10) and (8, 46), which have that color. An earlier click showed that a cell could change in place.",
+          "candidate": "3 retained models agree the cyan color at the selected cell. The orange color differs the cyan color. 3 corresponding cells show the cyan color. 2 eligible repairs have the equal support. The column-then-row order ranks the selected repair first among 2 eligible repairs. 7 independent returns supported the local cell rewrite.",
+          "legacySha256": "d7b31ad8e20a07e71707730c4a6e3894014f90f286f8307cfba2709c68632a59",
+          "textSha256": "febc73de033caef707b5f7e1a599301891eac4003746db4d40333b40b9179b2e",
+          "review": "hold_legacy",
+          "reason": "Les deux possibilités ont le même appui. Le tri explique la priorité mais le candidat ne localise ni (52,10) ni les sources cyan. Deux des sept retours sur orange correspondent effectivement au cyan.",
+          "proofPaths": [
+            "facts.point",
+            "facts.before",
+            "facts.expected",
+            "facts.sources",
+            "facts.candidates",
+            "facts.support",
+            "facts.fits",
+            "facts.effectKnown",
+            "facts.priorRewrites",
+            "facts.unchangedSources",
+            "before.frame",
+            "choice.evidence",
+            "choice.clause"
+          ]
+        },
+        "Check": {
+          "legacy": "Check that the cell changes from orange to cyan and the rest of the pattern stays unchanged.",
+          "candidate": null,
+          "legacySha256": "c1f0cb7f921bccd4b589ae67965a783b268a07a9e5e07c287f97314010927e5e",
+          "textSha256": null,
+          "review": "hold_legacy",
+          "reason": "Check composé absent. Le clic en (53,11) vise la case ancrée en (52,10). Vérifier le passage de l’orange au cyan sans modifier le reste du motif.",
+          "proofPaths": [
+            "command.data",
+            "facts.point",
+            "facts.modelInputs.fields",
+            "facts.before",
+            "facts.expected",
+            "facts.sources",
+            "before.frame",
+            "summary.expected"
+          ]
+        },
+        "Observed": {
+          "legacy": "The selected cell at (52, 10) turned cyan as predicted. The rest of the pattern stayed unchanged. The area outside the pattern also changed.",
+          "candidate": "12 pixels changed. The return supported the prediction after Click.",
+          "legacySha256": "e70fa0658a1dafa66158fb37b92431c74f32721be153a0ce114caa639a00a47a",
+          "textSha256": "70c04712e93ea6edafafe2938693ffcea623abd9422dc510d304169a8219818d",
+          "review": "hold_legacy",
+          "reason": "Les 12 pixels changés ne disent pas que la case en (52,10) devient entièrement cyan à l’image 2. Sur ces pixels, 9 appartiennent à la case et trois sont hors motif. Les autres cases restent intactes.",
+          "proofPaths": [
+            "facts.point",
+            "facts.before",
+            "facts.expected",
+            "facts.modelInputs.fields",
+            "before.frame",
+            "after.frames",
+            "after.frame",
+            "receipt.frameCount",
+            "summary.result"
+          ]
+        }
+      }
+    },
+    {
+      "level": 6,
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 53,
+          "y": 35
+        }
+      },
+      "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:78:frame:5e441cad51c2b8f2",
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:78:frame:5e441cad51c2b8f2",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:60:frame:cd225c3fbbd6693a",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:61:frame:ab1521d68fa78512",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:63:frame:390e45f9a7626b95",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:66:frame:1779096a17b727f1",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:75:frame:8139683f39560317",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:77:frame:cdd21e78daeae85b"
+      ],
+      "capturedAt": {
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:78:frame:5e441cad51c2b8f2",
+        "sequence": 77,
+        "level": 6,
+        "stepIndex": 0
+      },
+      "continuation": null,
+      "proof": {
+        "file": "SYME/native.jsonl.audit.jsonl",
+        "byteOffset": 18284638,
+        "bytes": 345713,
+        "summarySha256": "97cca4c5120c5c0dd135c8dee070ef9af70d75b3f5a737467574c32c30c5cb04",
+        "beforeSha256": "e3e932af8511167bacd51fbf02e5d9b8457d9d6a253249bae33acc798ef232d3",
+        "afterSha256": "64006b2280c29da64400fde5b2dd9b40c262372c0c53719d927358e3a09a5b18",
+        "sourceSha": "e88dfd2b35ed5d66e99c2c4f568e870e10707f5e"
+      },
+      "globalAction": 78,
+      "levelAction": 20,
+      "packet": "evidence-e88dfd/SYME/action-78.json.gz",
+      "nativeCheck": {
+        "family": "sic_field_repair",
+        "matched": null,
+        "reason": "official_boundary",
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:79:frame:6ad3281886b0e56c",
+        "boardFingerprint": "6ad3281886b0e56c"
+      },
+      "publicChecks": {
+        "frames": 11,
+        "advanced": true
+      },
+      "fields": {
+        "Why": {
+          "legacy": "The supported patterns agree that the cell at (52, 34) should be blue. The corresponding cells include (8, 22) and (52, 22), which have that color. This click tests whether the cell can change in place.",
+          "candidate": "3 retained models agree the blue color at the selected cell. The green color differs the blue color. 3 corresponding cells show the blue color. Check whether the click restores the correspondence in place.",
+          "legacySha256": "ab09540ea4d9b91de1d4ef76b1f314bdaf471a21cff7a0f60de6c858acf89d6f",
+          "textSha256": "fc3e4ebb4074e6e0e234fa475c89a66c7b9e3e115e97a62d1ae07e4a0eba1801",
+          "review": "hold_legacy",
+          "reason": "Les trois repères bleus (8,22), (52,22) et (8,34) prédisent la couleur en (52,34). Les six mesures sur vert ont donné cinq fois le cyan et une fois l’orange. L’essai reste justifié mais le candidat ne donne ni cette raison ni les points à comparer.",
+          "proofPaths": [
+            "facts.point",
+            "facts.before",
+            "facts.expected",
+            "facts.sources",
+            "facts.candidates",
+            "facts.support",
+            "facts.fits",
+            "facts.effectKnown",
+            "facts.priorRewrites",
+            "facts.unchangedSources",
+            "before.frame",
+            "choice.evidence",
+            "choice.clause"
+          ]
+        },
+        "Check": {
+          "legacy": "Check that the cell changes from green to blue and the rest of the pattern stays unchanged.",
+          "candidate": null,
+          "legacySha256": "0e41256b178012b53f2c2ffb61a0477fe1d3a40da4a19a491d13d302a70af5a8",
+          "textSha256": null,
+          "review": "hold_legacy",
+          "reason": "Check composé absent. Le clic en (53,35) vise la case ancrée en (52,34). Vérifier le passage du vert au bleu sans modifier le reste du motif.",
+          "proofPaths": [
+            "command.data",
+            "facts.point",
+            "facts.modelInputs.fields",
+            "facts.before",
+            "facts.expected",
+            "facts.sources",
+            "before.frame",
+            "summary.expected"
+          ]
+        },
+        "Observed": {
+          "legacy": "The selected cell changed to the value predicted by the pattern. The other cells in the field stayed unchanged. The game recorded another completed level.",
+          "candidate": "SIC completed level 6.",
+          "legacySha256": "428cad1a7a3e8b84e7c1675a30342dc06661682e52ea1bc0776f6ad5c98c3672",
+          "textSha256": "162168713c795be2bb3cd6ce0cffb38b64d5741527d4523b2186a9683db03956",
+          "review": "hold_legacy",
+          "reason": "La victoire seule omet le bleu en (52,34). À l’image 2, neuf pixels de la cible et trois pixels hors motif changent. Aucun autre pixel du motif ne change à cet instant. Les images 3, 6 et 9 montrent le clignotement général. Il faut dater la stabilité.",
+          "proofPaths": [
+            "facts.point",
+            "facts.before",
+            "facts.expected",
+            "facts.modelInputs.fields",
+            "before.frame",
+            "after.frames",
+            "after.frame",
+            "receipt.frameCount",
+            "summary.result"
+          ]
+        }
+      }
+    }
+  ],
+  "admissionCandidates": [],
+  "nextAction": "Sur une branche commune, confronter les décisions de SYME et de DNOI. Vérifier le départage en A1, le lien de A26 à A27, la couleur réellement documentée en A31 et A71 et le clignotement de A78. Rejouer les deux jeux depuis L1 avant de qualifier une formulation modifiée."
+}

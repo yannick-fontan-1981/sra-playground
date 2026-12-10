@@ -1,0 +1,851 @@
+{
+  "schema": "sic.clarity-series-verification.v1",
+  "lot": 3,
+  "series": "07",
+  "sourceSha": "e88dfd2b35ed5d66e99c2c4f568e870e10707f5e",
+  "runId": 48583312102,
+  "artifactId": 16422333347,
+  "artifactSha256": "a498293211e3288f126007bd374f8eeb9bab5704af526cd8dea2b8036bbb6a1b",
+  "status": "Vérification des propositions éditoriales, sans modification du registre commun.",
+  "legend": "Chaque clé de proposedSha256 désigne un champ proposé. Sa valeur est le SHA-256 du texte anglais composé exact en UTF-8. Les champs absents de cet objet restent hérités. Les preuves sont relatives au dossier du lot. Chaque paquet conserve les deux textes et les ancrages du journal natif.",
+  "checks": [
+    "Identité du run, de la source, du jeu, du niveau et du geste.",
+    "Empreintes des paquets, des observations et du résumé, correspondance avec les tranches originales et la chronologie.",
+    "Les champs ont été recomposés et rattachés à la phrase héritée de la même action, avec ses images, les faits conservés et les verdicts éditoriaux. Le SHA du texte ne vaut pas admission.",
+    "Chaque chemin de preuve a été résolu sur le paquet de sa décision ou une décision antérieure du même jeu."
+  ],
+  "totals": {
+    "actions": 98,
+    "fields": 294,
+    "proposed": {
+      "Why": 28,
+      "Check": 31,
+      "Observed": 0
+    },
+    "totalProposed": 59,
+    "keepPrewritten": 235
+  },
+  "games": {
+    "SYME": {
+      "actions": 20,
+      "fields": 60,
+      "proposed": {
+        "Why": 0,
+        "Check": 0,
+        "Observed": 0
+      },
+      "totalProposed": 0,
+      "keepPrewritten": 60,
+      "report": "syme-native-review-e88dfd.json",
+      "reportSha256": "4394feb46d5e4a86169f78e35f94d63eb5d4aa1492d99db42db6ffae558da26d"
+    },
+    "TN36": {
+      "actions": 48,
+      "fields": 144,
+      "proposed": {
+        "Why": 7,
+        "Check": 3,
+        "Observed": 0
+      },
+      "totalProposed": 10,
+      "keepPrewritten": 134,
+      "report": "tn36-native-review-e88dfd.json",
+      "reportSha256": "6330cc76d53fe2cb4904a91bb04a6b2fe8d6bbd14b1dd3c9da17feee88df951a"
+    },
+    "WEAV": {
+      "actions": 30,
+      "fields": 90,
+      "proposed": {
+        "Why": 21,
+        "Check": 28,
+        "Observed": 0
+      },
+      "totalProposed": 49,
+      "keepPrewritten": 41,
+      "report": "weav-native-review-e88dfd.json",
+      "reportSha256": "c1fd0bd519dd03a4c26aa8e13585e8560e2ec8afcfea6c9e3920ba7e260dc300"
+    }
+  },
+  "actions": [
+    {
+      "game": "SYME",
+      "level": 1,
+      "action": 1,
+      "proposedSha256": {},
+      "proof": "evidence-e88dfd/SYME/action-1.json.gz"
+    },
+    {
+      "game": "SYME",
+      "level": 1,
+      "action": 2,
+      "proposedSha256": {},
+      "proof": "evidence-e88dfd/SYME/action-2.json.gz"
+    },
+    {
+      "game": "SYME",
+      "level": 1,
+      "action": 3,
+      "proposedSha256": {},
+      "proof": "evidence-e88dfd/SYME/action-3.json.gz"
+    },
+    {
+      "game": "SYME",
+      "level": 1,
+      "action": 4,
+      "proposedSha256": {},
+      "proof": "evidence-e88dfd/SYME/action-4.json.gz"
+    },
+    {
+      "game": "SYME",
+      "level": 1,
+      "action": 5,
+      "proposedSha256": {},
+      "proof": "evidence-e88dfd/SYME/action-5.json.gz"
+    },
+    {
+      "game": "SYME",
+      "level": 3,
+      "action": 22,
+      "proposedSha256": {},
+      "proof": "evidence-e88dfd/SYME/action-22.json.gz"
+    },
+    {
+      "game": "SYME",
+      "level": 3,
+      "action": 23,
+      "proposedSha256": {},
+      "proof": "evidence-e88dfd/SYME/action-23.json.gz"
+    },
+    {
+      "game": "SYME",
+      "level": 3,
+      "action": 24,
+      "proposedSha256": {},
+      "proof": "evidence-e88dfd/SYME/action-24.json.gz"
+    },
+    {
+      "game": "SYME",
+      "level": 3,
+      "action": 25,
+      "proposedSha256": {},
+      "proof": "evidence-e88dfd/SYME/action-25.json.gz"
+    },
+    {
+      "game": "SYME",
+      "level": 3,
+      "action": 26,
+      "proposedSha256": {},
+      "proof": "evidence-e88dfd/SYME/action-26.json.gz"
+    },
+    {
+      "game": "SYME",
+      "level": 3,
+      "action": 27,
+      "proposedSha256": {},
+      "proof": "evidence-e88dfd/SYME/action-27.json.gz"
+    },
+    {
+      "game": "SYME",
+      "level": 3,
+      "action": 28,
+      "proposedSha256": {},
+      "proof": "evidence-e88dfd/SYME/action-28.json.gz"
+    },
+    {
+      "game": "SYME",
+      "level": 3,
+      "action": 30,
+      "proposedSha256": {},
+      "proof": "evidence-e88dfd/SYME/action-30.json.gz"
+    },
+    {
+      "game": "SYME",
+      "level": 3,
+      "action": 31,
+      "proposedSha256": {},
+      "proof": "evidence-e88dfd/SYME/action-31.json.gz"
+    },
+    {
+      "game": "SYME",
+      "level": 3,
+      "action": 32,
+      "proposedSha256": {},
+      "proof": "evidence-e88dfd/SYME/action-32.json.gz"
+    },
+    {
+      "game": "SYME",
+      "level": 6,
+      "action": 70,
+      "proposedSha256": {},
+      "proof": "evidence-e88dfd/SYME/action-70.json.gz"
+    },
+    {
+      "game": "SYME",
+      "level": 6,
+      "action": 71,
+      "proposedSha256": {},
+      "proof": "evidence-e88dfd/SYME/action-71.json.gz"
+    },
+    {
+      "game": "SYME",
+      "level": 6,
+      "action": 72,
+      "proposedSha256": {},
+      "proof": "evidence-e88dfd/SYME/action-72.json.gz"
+    },
+    {
+      "game": "SYME",
+      "level": 6,
+      "action": 77,
+      "proposedSha256": {},
+      "proof": "evidence-e88dfd/SYME/action-77.json.gz"
+    },
+    {
+      "game": "SYME",
+      "level": 6,
+      "action": 78,
+      "proposedSha256": {},
+      "proof": "evidence-e88dfd/SYME/action-78.json.gz"
+    },
+    {
+      "game": "TN36",
+      "level": 1,
+      "action": 1,
+      "proposedSha256": {},
+      "proof": "evidence-e88dfd/TN36/action-1.json.gz"
+    },
+    {
+      "game": "TN36",
+      "level": 1,
+      "action": 2,
+      "proposedSha256": {},
+      "proof": "evidence-e88dfd/TN36/action-2.json.gz"
+    },
+    {
+      "game": "TN36",
+      "level": 1,
+      "action": 3,
+      "proposedSha256": {},
+      "proof": "evidence-e88dfd/TN36/action-3.json.gz"
+    },
+    {
+      "game": "TN36",
+      "level": 1,
+      "action": 4,
+      "proposedSha256": {},
+      "proof": "evidence-e88dfd/TN36/action-4.json.gz"
+    },
+    {
+      "game": "TN36",
+      "level": 1,
+      "action": 5,
+      "proposedSha256": {},
+      "proof": "evidence-e88dfd/TN36/action-5.json.gz"
+    },
+    {
+      "game": "TN36",
+      "level": 1,
+      "action": 6,
+      "proposedSha256": {},
+      "proof": "evidence-e88dfd/TN36/action-6.json.gz"
+    },
+    {
+      "game": "TN36",
+      "level": 1,
+      "action": 7,
+      "proposedSha256": {},
+      "proof": "evidence-e88dfd/TN36/action-7.json.gz"
+    },
+    {
+      "game": "TN36",
+      "level": 1,
+      "action": 8,
+      "proposedSha256": {},
+      "proof": "evidence-e88dfd/TN36/action-8.json.gz"
+    },
+    {
+      "game": "TN36",
+      "level": 5,
+      "action": 50,
+      "proposedSha256": {},
+      "proof": "evidence-e88dfd/TN36/action-50.json.gz"
+    },
+    {
+      "game": "TN36",
+      "level": 5,
+      "action": 51,
+      "proposedSha256": {},
+      "proof": "evidence-e88dfd/TN36/action-51.json.gz"
+    },
+    {
+      "game": "TN36",
+      "level": 5,
+      "action": 52,
+      "proposedSha256": {},
+      "proof": "evidence-e88dfd/TN36/action-52.json.gz"
+    },
+    {
+      "game": "TN36",
+      "level": 5,
+      "action": 53,
+      "proposedSha256": {},
+      "proof": "evidence-e88dfd/TN36/action-53.json.gz"
+    },
+    {
+      "game": "TN36",
+      "level": 5,
+      "action": 54,
+      "proposedSha256": {},
+      "proof": "evidence-e88dfd/TN36/action-54.json.gz"
+    },
+    {
+      "game": "TN36",
+      "level": 5,
+      "action": 55,
+      "proposedSha256": {},
+      "proof": "evidence-e88dfd/TN36/action-55.json.gz"
+    },
+    {
+      "game": "TN36",
+      "level": 5,
+      "action": 56,
+      "proposedSha256": {},
+      "proof": "evidence-e88dfd/TN36/action-56.json.gz"
+    },
+    {
+      "game": "TN36",
+      "level": 5,
+      "action": 57,
+      "proposedSha256": {},
+      "proof": "evidence-e88dfd/TN36/action-57.json.gz"
+    },
+    {
+      "game": "TN36",
+      "level": 5,
+      "action": 58,
+      "proposedSha256": {},
+      "proof": "evidence-e88dfd/TN36/action-58.json.gz"
+    },
+    {
+      "game": "TN36",
+      "level": 5,
+      "action": 59,
+      "proposedSha256": {},
+      "proof": "evidence-e88dfd/TN36/action-59.json.gz"
+    },
+    {
+      "game": "TN36",
+      "level": 5,
+      "action": 60,
+      "proposedSha256": {},
+      "proof": "evidence-e88dfd/TN36/action-60.json.gz"
+    },
+    {
+      "game": "TN36",
+      "level": 5,
+      "action": 61,
+      "proposedSha256": {},
+      "proof": "evidence-e88dfd/TN36/action-61.json.gz"
+    },
+    {
+      "game": "TN36",
+      "level": 5,
+      "action": 62,
+      "proposedSha256": {},
+      "proof": "evidence-e88dfd/TN36/action-62.json.gz"
+    },
+    {
+      "game": "TN36",
+      "level": 5,
+      "action": 63,
+      "proposedSha256": {},
+      "proof": "evidence-e88dfd/TN36/action-63.json.gz"
+    },
+    {
+      "game": "TN36",
+      "level": 5,
+      "action": 64,
+      "proposedSha256": {},
+      "proof": "evidence-e88dfd/TN36/action-64.json.gz"
+    },
+    {
+      "game": "TN36",
+      "level": 5,
+      "action": 65,
+      "proposedSha256": {
+        "Why": "79882fd7d55bfaeb7a04168372273ffb26551a3b595b02e0f1a8160e72c9b04c",
+        "Check": "58bd2fed06014b5d542499068158eda85a775e2ba6c18e6c165a99db5013a97c"
+      },
+      "proof": "evidence-e88dfd/TN36/action-65.json.gz"
+    },
+    {
+      "game": "TN36",
+      "level": 5,
+      "action": 66,
+      "proposedSha256": {
+        "Why": "a5c19a61dbbba9522a3ec5aa79c7d064c36c1b4012dec5fd9390d26bc3bd4108"
+      },
+      "proof": "evidence-e88dfd/TN36/action-66.json.gz"
+    },
+    {
+      "game": "TN36",
+      "level": 5,
+      "action": 67,
+      "proposedSha256": {
+        "Why": "626e543b177d0efbc75cf2bb6ad0310bd19dc59b247bb3c0f81f44f025ec33b0"
+      },
+      "proof": "evidence-e88dfd/TN36/action-67.json.gz"
+    },
+    {
+      "game": "TN36",
+      "level": 5,
+      "action": 68,
+      "proposedSha256": {
+        "Why": "741fe7e98a86b6e841f04ecd831025318a9059528d597bd869c9343d2b070531"
+      },
+      "proof": "evidence-e88dfd/TN36/action-68.json.gz"
+    },
+    {
+      "game": "TN36",
+      "level": 5,
+      "action": 69,
+      "proposedSha256": {
+        "Why": "e7ef742902ef9c46745e91f8fb6a328c64bfc6e9bb77332f24f4c4f2bdebdbff"
+      },
+      "proof": "evidence-e88dfd/TN36/action-69.json.gz"
+    },
+    {
+      "game": "TN36",
+      "level": 5,
+      "action": 70,
+      "proposedSha256": {
+        "Why": "6fd9d5ec6b23be14b913eea240c6b3c87364d6ec9ffaf7fe0b14c829662ad487",
+        "Check": "1f56b7b70a84ad92719798fdecfe36c348c56f41a851fa1ade2f733488856dda"
+      },
+      "proof": "evidence-e88dfd/TN36/action-70.json.gz"
+    },
+    {
+      "game": "TN36",
+      "level": 5,
+      "action": 71,
+      "proposedSha256": {},
+      "proof": "evidence-e88dfd/TN36/action-71.json.gz"
+    },
+    {
+      "game": "TN36",
+      "level": 7,
+      "action": 98,
+      "proposedSha256": {},
+      "proof": "evidence-e88dfd/TN36/action-98.json.gz"
+    },
+    {
+      "game": "TN36",
+      "level": 7,
+      "action": 99,
+      "proposedSha256": {},
+      "proof": "evidence-e88dfd/TN36/action-99.json.gz"
+    },
+    {
+      "game": "TN36",
+      "level": 7,
+      "action": 100,
+      "proposedSha256": {},
+      "proof": "evidence-e88dfd/TN36/action-100.json.gz"
+    },
+    {
+      "game": "TN36",
+      "level": 7,
+      "action": 101,
+      "proposedSha256": {},
+      "proof": "evidence-e88dfd/TN36/action-101.json.gz"
+    },
+    {
+      "game": "TN36",
+      "level": 7,
+      "action": 102,
+      "proposedSha256": {},
+      "proof": "evidence-e88dfd/TN36/action-102.json.gz"
+    },
+    {
+      "game": "TN36",
+      "level": 7,
+      "action": 103,
+      "proposedSha256": {},
+      "proof": "evidence-e88dfd/TN36/action-103.json.gz"
+    },
+    {
+      "game": "TN36",
+      "level": 7,
+      "action": 104,
+      "proposedSha256": {},
+      "proof": "evidence-e88dfd/TN36/action-104.json.gz"
+    },
+    {
+      "game": "TN36",
+      "level": 7,
+      "action": 114,
+      "proposedSha256": {},
+      "proof": "evidence-e88dfd/TN36/action-114.json.gz"
+    },
+    {
+      "game": "TN36",
+      "level": 7,
+      "action": 115,
+      "proposedSha256": {},
+      "proof": "evidence-e88dfd/TN36/action-115.json.gz"
+    },
+    {
+      "game": "TN36",
+      "level": 7,
+      "action": 124,
+      "proposedSha256": {},
+      "proof": "evidence-e88dfd/TN36/action-124.json.gz"
+    },
+    {
+      "game": "TN36",
+      "level": 7,
+      "action": 125,
+      "proposedSha256": {},
+      "proof": "evidence-e88dfd/TN36/action-125.json.gz"
+    },
+    {
+      "game": "TN36",
+      "level": 7,
+      "action": 132,
+      "proposedSha256": {},
+      "proof": "evidence-e88dfd/TN36/action-132.json.gz"
+    },
+    {
+      "game": "TN36",
+      "level": 7,
+      "action": 133,
+      "proposedSha256": {},
+      "proof": "evidence-e88dfd/TN36/action-133.json.gz"
+    },
+    {
+      "game": "TN36",
+      "level": 7,
+      "action": 134,
+      "proposedSha256": {},
+      "proof": "evidence-e88dfd/TN36/action-134.json.gz"
+    },
+    {
+      "game": "TN36",
+      "level": 7,
+      "action": 135,
+      "proposedSha256": {},
+      "proof": "evidence-e88dfd/TN36/action-135.json.gz"
+    },
+    {
+      "game": "TN36",
+      "level": 7,
+      "action": 136,
+      "proposedSha256": {},
+      "proof": "evidence-e88dfd/TN36/action-136.json.gz"
+    },
+    {
+      "game": "TN36",
+      "level": 7,
+      "action": 137,
+      "proposedSha256": {},
+      "proof": "evidence-e88dfd/TN36/action-137.json.gz"
+    },
+    {
+      "game": "TN36",
+      "level": 7,
+      "action": 138,
+      "proposedSha256": {
+        "Why": "f1b431eddf0787d3082d3e3987377fc11995482d3aa920f448c08357fe4903e0",
+        "Check": "c1269bc28290f0a075579eefc3dc8a7a1dc303d40609e4efebb9d44fa7d42781"
+      },
+      "proof": "evidence-e88dfd/TN36/action-138.json.gz"
+    },
+    {
+      "game": "WEAV",
+      "level": 1,
+      "action": 1,
+      "proposedSha256": {
+        "Why": "87d7363df7bb0a0e0131cf10cff66093041c6c828e102ed5c14b8bb7749876df",
+        "Check": "f485c1ee9527f4d74ff19d4e7e44b045e416167bf7d3013da7b75615faa4ef92"
+      },
+      "proof": "evidence-e88dfd/WEAV/action-1.json.gz"
+    },
+    {
+      "game": "WEAV",
+      "level": 1,
+      "action": 2,
+      "proposedSha256": {
+        "Why": "d563e8e5581a42a5ed57adb96160ec2f9a87819bc8886fbbe63b1f32e7e9891d",
+        "Check": "b57c1fc8769d7c21c5b2407336fcc891492ca288fd8ef503b7b4f89145943e09"
+      },
+      "proof": "evidence-e88dfd/WEAV/action-2.json.gz"
+    },
+    {
+      "game": "WEAV",
+      "level": 1,
+      "action": 3,
+      "proposedSha256": {
+        "Why": "5aa67ba60ceeb4aef3da8b88321b8cc600bd8223416772276c9c8f3b45efeb37",
+        "Check": "e4c07d741340d1609894f564e29ab1375f3a527da41f64e500c3db59630fe0a4"
+      },
+      "proof": "evidence-e88dfd/WEAV/action-3.json.gz"
+    },
+    {
+      "game": "WEAV",
+      "level": 1,
+      "action": 4,
+      "proposedSha256": {
+        "Why": "b7bf6d78c5cdeb2bacaa55c1d38faf34deabb06da8af529f7b6c54808c9aa8a9",
+        "Check": "11993e15d289e9b3a0b7cb7589dd2c7d6fe3306965900b620388b13bd06b387b"
+      },
+      "proof": "evidence-e88dfd/WEAV/action-4.json.gz"
+    },
+    {
+      "game": "WEAV",
+      "level": 1,
+      "action": 5,
+      "proposedSha256": {
+        "Why": "113a4270d4796d919fe47c9f1babf30c4408c505d968d757016865b55638c631",
+        "Check": "11993e15d289e9b3a0b7cb7589dd2c7d6fe3306965900b620388b13bd06b387b"
+      },
+      "proof": "evidence-e88dfd/WEAV/action-5.json.gz"
+    },
+    {
+      "game": "WEAV",
+      "level": 1,
+      "action": 18,
+      "proposedSha256": {
+        "Why": "b6e146d6eb0a472ee800d8f17fe76582b0e7a9db7881a91631033ede4e522df0",
+        "Check": "83b6d2661b6717d3bcff327c2c4a9751b005d78bb09b1ac4e12979b2c8e3799f"
+      },
+      "proof": "evidence-e88dfd/WEAV/action-18.json.gz"
+    },
+    {
+      "game": "WEAV",
+      "level": 1,
+      "action": 19,
+      "proposedSha256": {
+        "Why": "bc507483840d83277daf26926a2a5e34eebe090b303bf369b83b697ef3c0e2bb",
+        "Check": "59d9de6b6318bb121c788921d3087b14396e39aa70d97a96c0d93fcc86a52c83"
+      },
+      "proof": "evidence-e88dfd/WEAV/action-19.json.gz"
+    },
+    {
+      "game": "WEAV",
+      "level": 1,
+      "action": 20,
+      "proposedSha256": {
+        "Check": "c49b60232b9b4e6644850cd5d016b1b756653bbe4f33931d0d1f8c453ed8d98c"
+      },
+      "proof": "evidence-e88dfd/WEAV/action-20.json.gz"
+    },
+    {
+      "game": "WEAV",
+      "level": 1,
+      "action": 21,
+      "proposedSha256": {
+        "Why": "04977809592077c69c6a83b679650c220829fe916ff8a979200d25e8d9639229",
+        "Check": "47ed6688caa4775135b2e72250e192660a0a3ac7e50edb5c9f8b249f3916737e"
+      },
+      "proof": "evidence-e88dfd/WEAV/action-21.json.gz"
+    },
+    {
+      "game": "WEAV",
+      "level": 1,
+      "action": 22,
+      "proposedSha256": {
+        "Why": "2efa7ea8cd95e968ca9f40926736b53291b08880f15141410a603bd4c87063a8",
+        "Check": "ebd408d236f44b6b2b49b6ea1949551fe4cce669628dc3a32c347b7ba723aca2"
+      },
+      "proof": "evidence-e88dfd/WEAV/action-22.json.gz"
+    },
+    {
+      "game": "WEAV",
+      "level": 1,
+      "action": 23,
+      "proposedSha256": {
+        "Why": "5850bafc3f1ab17b5189bfd60161129722af1500a53f15d381e5b73348d3e793",
+        "Check": "4c44e78b6ff82a1897f66b6941fb1fdfccff5674f93eb520587e2cc85f450979"
+      },
+      "proof": "evidence-e88dfd/WEAV/action-23.json.gz"
+    },
+    {
+      "game": "WEAV",
+      "level": 1,
+      "action": 24,
+      "proposedSha256": {
+        "Check": "1c43b09bdbb8c8e3fcfd49f734d5cb753649c0af11cfd012ea9947d911cc4ddf"
+      },
+      "proof": "evidence-e88dfd/WEAV/action-24.json.gz"
+    },
+    {
+      "game": "WEAV",
+      "level": 1,
+      "action": 25,
+      "proposedSha256": {
+        "Why": "e6bc92c9a591cbd384248fe08ce3dcdd789c2c53a9664dc96c920b1d59aea97d",
+        "Check": "3bbf9eadfec96f980d3df8f74392f9de9bdaabe3a710e63d39e7d19bc20e3cc5"
+      },
+      "proof": "evidence-e88dfd/WEAV/action-25.json.gz"
+    },
+    {
+      "game": "WEAV",
+      "level": 1,
+      "action": 26,
+      "proposedSha256": {
+        "Why": "6a29a831962a3cdc8cbb67ced0cff9934c3cf3659967d33beac8cde0c61a35b0",
+        "Check": "f40ed6c52d7e9aaf2c7bbef9e0571570245e0ec9838d242832399f5f2efac61c"
+      },
+      "proof": "evidence-e88dfd/WEAV/action-26.json.gz"
+    },
+    {
+      "game": "WEAV",
+      "level": 1,
+      "action": 27,
+      "proposedSha256": {
+        "Why": "7f0da7e6ee1d1377a84d1730b3c4b641f4737da6f8555b885780cd7f019b5abb",
+        "Check": "efb9a6d28e8591fddd46591feefc8fec8e42eb8211029b76302931079c0a332a"
+      },
+      "proof": "evidence-e88dfd/WEAV/action-27.json.gz"
+    },
+    {
+      "game": "WEAV",
+      "level": 2,
+      "action": 28,
+      "proposedSha256": {
+        "Why": "27e54c62c19a6d4455741f75b21f3873ea24a85d2a92adf92aa8ed75b80ae88f",
+        "Check": "f485c1ee9527f4d74ff19d4e7e44b045e416167bf7d3013da7b75615faa4ef92"
+      },
+      "proof": "evidence-e88dfd/WEAV/action-28.json.gz"
+    },
+    {
+      "game": "WEAV",
+      "level": 2,
+      "action": 29,
+      "proposedSha256": {
+        "Check": "b57c1fc8769d7c21c5b2407336fcc891492ca288fd8ef503b7b4f89145943e09"
+      },
+      "proof": "evidence-e88dfd/WEAV/action-29.json.gz"
+    },
+    {
+      "game": "WEAV",
+      "level": 2,
+      "action": 44,
+      "proposedSha256": {
+        "Check": "e4c07d741340d1609894f564e29ab1375f3a527da41f64e500c3db59630fe0a4"
+      },
+      "proof": "evidence-e88dfd/WEAV/action-44.json.gz"
+    },
+    {
+      "game": "WEAV",
+      "level": 2,
+      "action": 45,
+      "proposedSha256": {
+        "Why": "78a4d6d82284dd6845415700ed46947773ebc7424dad68db054d5162c6b6d442",
+        "Check": "114356af173425f3c1981c558ea869aeb8ab65b566f9b3499e80312b32bebb9a"
+      },
+      "proof": "evidence-e88dfd/WEAV/action-45.json.gz"
+    },
+    {
+      "game": "WEAV",
+      "level": 2,
+      "action": 46,
+      "proposedSha256": {
+        "Why": "1acc780c226f8b02a0502db5e5164a2ea8e629249ba94bef90bd81b724301316",
+        "Check": "f57dc50adc01b777218e0230324b63f69b8ee773b1abb7314e33b59d8bd97c1b"
+      },
+      "proof": "evidence-e88dfd/WEAV/action-46.json.gz"
+    },
+    {
+      "game": "WEAV",
+      "level": 6,
+      "action": 175,
+      "proposedSha256": {},
+      "proof": "evidence-e88dfd/WEAV/action-175.json.gz"
+    },
+    {
+      "game": "WEAV",
+      "level": 6,
+      "action": 176,
+      "proposedSha256": {
+        "Why": "ddced89c15918c1a6edf3a99cfdb5883dd9b3c46ca6e12e931feaaa7196acf83",
+        "Check": "e39a66927c8cc5db899e5a86abea89e23bdec8c4c96e8a894396acc0c1f7cee1"
+      },
+      "proof": "evidence-e88dfd/WEAV/action-176.json.gz"
+    },
+    {
+      "game": "WEAV",
+      "level": 6,
+      "action": 177,
+      "proposedSha256": {
+        "Check": "4590e57ff3b6fa21451d10ac8f7f3cf4b369b60d38fe5084a87a71f036cbaa3b"
+      },
+      "proof": "evidence-e88dfd/WEAV/action-177.json.gz"
+    },
+    {
+      "game": "WEAV",
+      "level": 6,
+      "action": 178,
+      "proposedSha256": {
+        "Check": "d7c67976d7a2bd5c68e18406e5f491398093d015f33090b2d636e53b8f932769"
+      },
+      "proof": "evidence-e88dfd/WEAV/action-178.json.gz"
+    },
+    {
+      "game": "WEAV",
+      "level": 6,
+      "action": 179,
+      "proposedSha256": {
+        "Why": "8b20156e7709a41bb1a5a63fce6c0ea49bc236c7ccd266d256d299298261898b",
+        "Check": "564da70620a4e557d7ea02e93007dd0a6c68af541ef045683fff895f5d6d3f73"
+      },
+      "proof": "evidence-e88dfd/WEAV/action-179.json.gz"
+    },
+    {
+      "game": "WEAV",
+      "level": 6,
+      "action": 195,
+      "proposedSha256": {},
+      "proof": "evidence-e88dfd/WEAV/action-195.json.gz"
+    },
+    {
+      "game": "WEAV",
+      "level": 6,
+      "action": 196,
+      "proposedSha256": {
+        "Why": "8fbaec09ee50ef21732734508b67bf548a7c2aefa26261e5b2cf0f044d2cbe42",
+        "Check": "bce5657dadbdcb61e5334ee259e2eda4709a1fbb49773c2f55614a57642056c9"
+      },
+      "proof": "evidence-e88dfd/WEAV/action-196.json.gz"
+    },
+    {
+      "game": "WEAV",
+      "level": 6,
+      "action": 197,
+      "proposedSha256": {
+        "Why": "15690690a24c1d7efaeaac04d1aad4fcfe945a2a19cae72252dc72837b77811d",
+        "Check": "e4cb3371fc2d5c0347489b0eb67f5360f687ab04d6aee5e4bc4074f89c1ca888"
+      },
+      "proof": "evidence-e88dfd/WEAV/action-197.json.gz"
+    },
+    {
+      "game": "WEAV",
+      "level": 6,
+      "action": 198,
+      "proposedSha256": {
+        "Check": "73f8ecec65982aee5ab38d123de71ae598865bcf790df1a874ad56b8c8e2119d"
+      },
+      "proof": "evidence-e88dfd/WEAV/action-198.json.gz"
+    },
+    {
+      "game": "WEAV",
+      "level": 6,
+      "action": 199,
+      "proposedSha256": {
+        "Why": "e83dc4a2ea2b282d3b03a153c707e7a5ea7635b12887318a20bfc4813557ae6d",
+        "Check": "2836be5cfc6cc988075f8324f6fb53e9524a0306c954f201bb13576888c552fe"
+      },
+      "proof": "evidence-e88dfd/WEAV/action-199.json.gz"
+    }
+  ]
+}
