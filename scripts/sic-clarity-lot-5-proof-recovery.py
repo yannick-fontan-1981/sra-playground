@@ -9,7 +9,8 @@ import math
 import re
 import sys
 
-FOLLOWUP = "--final-followup" in sys.argv
+RELAY_ONLY = "--relay-only" in sys.argv
+FOLLOWUP = "--final-followup" in sys.argv or RELAY_ONLY
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
@@ -79,7 +80,7 @@ def compare(old, new, game):
     assert not changed["publicFramesPalette"] and not changed["command"], result
     return result
 
-comparisons = [compare("db100", "current", "VC33"), compare("b60", "current", "VALV")] if FOLLOWUP else [
+comparisons = [] if RELAY_ONLY else ([compare("db100", "current", "VC33"), compare("b60", "current", "VALV")] if FOLLOWUP else [
     compare("efef", "2d56", "KATA"),
     compare("7f82", "2d56", "CASC"),
     compare("2d56", "current", "GMAP"),
@@ -87,7 +88,7 @@ comparisons = [compare("db100", "current", "VC33"), compare("b60", "current", "V
     compare("9b66", "72ce", "TRIA"),
     compare("9b66", "current", "VC33"),
     compare("9b66", "current", "VOIS"),
-]
+])
 (OUTPUT / "proof-comparison.json").write_text(json.dumps(comparisons, indent=2) + "\n")
 
 def locate(crop, board):
@@ -126,7 +127,7 @@ def verify_crops(key, game):
     print("LOT5_PROOF_CROPS " + json.dumps({"game": game, "sourceSha": obj["sourceSha"], "actions": len(details), "unlocated": missing}))
     return result
 
-for key, game in ([("current", "VC33"), ("current", "VALV")] if FOLLOWUP else [("current", "VC33"), ("current", "VOIS"), ("72ce", "TRIA"), ("2d56", "KATA")]):
+for key, game in ([] if RELAY_ONLY else ([("current", "VC33"), ("current", "VALV")] if FOLLOWUP else [("current", "VC33"), ("current", "VOIS"), ("72ce", "TRIA"), ("2d56", "KATA")])):
     verify_crops(key, game)
 
 try:
@@ -222,6 +223,8 @@ followup_sheets = [
     ("current", "VALV", [13,14,18,21,25,26], "valv-followup-part2.png"),
     ("current", "VALV", [33,41,42,56,57], "valv-followup-part3.png"),
 ]
+if RELAY_ONLY:
+    followup_sheets = [("current", "VALV", [44,46,48], "valv-final-incoming-relay.png")]
 for key, game, ids, name in (followup_sheets if FOLLOWUP else [
     ("8c28", "TEQU", [1,2,3,4,5,6,7,8], "tequ-stages-8c289c99.png"),
     ("8c28", "TEQU", [27,28,41,50,51,106], "tequ-supports-8c289c99.png"),

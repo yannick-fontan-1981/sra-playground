@@ -103,3 +103,10 @@ Le correctif du présent commit ajoute deux alias locaux et leurs gardes d'exist
 Le run48493607838, job148970313031, passe le typage mais s'arrête à29/31tests, avant tout natif. La fixture du test de reprise plaçait sa preuve de calibration dans le futur ; son rejet était correct. Une regex du test du relais entrant traversait la phrase suivante sur la source. Seul le fichier de test est corrigé dans ce commit, avec des références chronologiques et une assertion limitée à la bonne phrase.
 
 Prochaine action exacte : vérifier les31tests puis le premier rejeu VC33/VALV de ce correctif. La source de production reste celle447ef ; le résultat natif devra garder le SHA du nouveau run qui l'exécute effectivement. Les deux arrêts antérieurs n'attestent aucun parcours.
+
+
+## Rejeu final 8c8add9f — réussite vérifiée
+
+Le run48494141710, job148972083739, réussit : typage et31/31tests ; VC33 7niveaux/192actions, VALV6niveaux/57actions. Les neuf comparaisons par jeu avec F sont vraies. Les249commandes et frames publiques sont inchangées. Les498ancres brutes ont été rehashées ; les249crops retrouvent leurs pixels publics. Le détail est dans [final-followup-native-8c8add9f.json](final-followup-native-8c8add9f.json).
+
+Prochaine action exacte : terminer les verdicts éditoriaux sur8c8add9f, extraire A44/A46/A48 de VALV depuis cet artefact pour vérifier le relais entrant et ses contrôleurs protégés, puis figer le registre et le guide. L'extraction rouvre des preuves existantes ; aucun nouveau jeu n'est lancé.
