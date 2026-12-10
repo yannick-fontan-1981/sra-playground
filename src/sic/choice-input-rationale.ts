@@ -25,11 +25,22 @@ export function inputChoiceRationale(choice: ObservedCommandChoice, depth: numbe
   const unknown = action('be', { subject: noun('effect', { of: target?.shape && probe.kind === 'input' ? input(probe.command) : probe,
       ...(target?.shape ? { location: shape(target, probe) } : {}) }), state: 'unknown',
     destination: { preposition: 'in', term: noun('arrangement', { article: 'this' }) } });
+  // At an untested locus the comparison orders probes. It supplies no
+  // evidence that the selected shape is a card, or that a click will work.
+  const directProbe = choice.criterion === 'encounter_order' && !choice.witnessedReturns
+    && !choice.alternativeReturns && evidence.length && probe.kind === 'input';
+  const question = directProbe && target?.shape && probe.command === 6 && probe.point
+    ? check(relate('or', action('change', { subject: input(6), object: shape(target, probe), tense: 'can' }),
+        action('affect', { object: noun('region', { article: 'a', modifier: 'different' }) })))
+    : directProbe && [1, 2, 3, 4].includes(probe.command)
+      ? check(action('move', { subject: probe, object: noun('shape', { modifier: 'visible', article: 'a' }),
+        destination: { preposition: 'in', term: noun('arrangement', { article: 'this' }) } }))
+      : unknown;
   // Use the observation's arrangement only for a direct probe. A route is a
   // preparation for the nearest *known* arrangement with an untested input.
   const location = depth ? relate('so', action('have', { subject: noun('arrangement', { modifier: 'nearest' }),
     object: noun('inputValue', { modifier: 'untested', of: probe }) }),
-    action('require', { subject: noun('test', { of: probe }), object: count('step', depth, undefined, 'observed') })) : unknown;
+    action('require', { subject: noun('test', { of: probe }), object: count('step', depth, undefined, 'observed') })) : question;
   let rank: Clause;
   let criterion = 'input.' + choice.criterion;
   if (choice.criterion === 'only') {

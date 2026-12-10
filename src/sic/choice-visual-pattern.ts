@@ -11,6 +11,7 @@ export interface VisualPatternLaw {
 }
 export interface VisualPatternChoiceFacts {
   options: number; missing: number; relation?: string;
+  exclusions?: readonly { rank: number; dimension: 'color' | 'shape'; layer?: number; reference: number }[];
   orbit?: { ink: number; period: number; difference: number };
   laws?: { color_laws?: VisualPatternLaw[]; geometry_laws?: VisualPatternLaw[]; layers?: { palette_value: number; laws: VisualPatternLaw[] }[] };
   optionBoxes?: readonly NativeBox[]; click?: NativePoint;
@@ -186,6 +187,23 @@ export function visualPatternChoiceRationale(facts: VisualPatternChoiceFacts, ev
   if (ranks && clauses.length) {
     const position = noun('position', { rankFromLeft: ranks.gap, location: pixel(facts.target) });
     const selected = noun('option', { rankFromLeft: ranks.selected, location: pixel(facts.option) });
+    // Each mismatch refers to the retained law, not to every conceivable
+    // pattern. Do not assign a reason to an option with incomplete evidence.
+    const conflicts = new Map<string, { dimension: 'color' | 'shape'; layer?: number; reference: number; ranks: number[] }>();
+    for (const item of facts.exclusions ?? []) {
+      if (!Number.isInteger(item.rank) || item.rank < 1 || item.rank > facts.options || item.rank === ranks.selected
+        || !Number.isInteger(item.reference) || item.reference === ranks.gap || !facts.cards[item.reference-1]) continue;
+      const key = JSON.stringify([item.dimension, item.layer, item.reference]);
+      const group = conflicts.get(key) ?? { ...item, ranks: [] };
+      group.ranks.push(item.rank);
+      conflicts.set(key, group);
+    }
+    for (const group of conflicts.values()) {
+      const options = group.ranks.map(rank => noun('option', { rankFromLeft: rank }));
+      const feature = noun(group.dimension, { ink: group.layer, of: noun('card', { rankFromLeft: group.reference }) });
+      clauses.push(action('match', { subject: options.length === 1 ? options[0] : termList(...options),
+        object: feature, negative: true }));
+    }
     clauses.push(relate('so', action('fit', { subject: count('option', 1, facts.options), object: noun('pattern'),
       destination: { preposition: 'at', term: position } }), action('select', { object: selected }), 'comma'));
   } else clauses.push(action('fit',{subject:count('card',1,facts.options),object:noun('pattern',{modifier:'measured'}),destination:{preposition:'at',term:pixel(facts.target)}}));

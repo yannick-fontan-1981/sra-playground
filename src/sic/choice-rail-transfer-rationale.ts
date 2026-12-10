@@ -169,8 +169,29 @@ export function railTransferChoice(facts: RailChoiceFacts, evidence: readonly st
       const pickup = continuation.nextTransfers[0]!;
       routeClauses.push(action('bring', { subject: noun('move', { modifier: 'next' }), object: noun('load'),
         origin: position(grid, pickup.source), destination: { preposition: 'to', term: position(grid, pickup.destination) }, tense: 'should' }));
-    } else routeClauses.push(...transferClauses(grid, continuation.nextTransfers ?? [], 'next'));
-    if (preparedReception) routeClauses.push(...transferClauses(grid, [preparedReception.effect], preparedReception.afterMoves));
+    } else if (continuation.nextTransfers?.length) {
+      // A forecast for the *following* shift. Name the arm and receiver of every
+      // independent pick-up, but state its horizon only once. A chain still
+      // needs its intermediate arms, as does any load that exposes a slot.
+      const events = continuation.nextTransfers;
+      if (events.every(event => !event.exposes && !event.fills) && transferPaths(events).length === events.length) {
+        routeClauses.push(action('use', { subject: noun('move', { modifier: 'next' }), tense: 'should',
+          object: noun('transferArm', { plural: true, location: termList(...events.map(e => position(grid, e.arm))) }),
+          purpose: action('fill', { object: noun('position', { modifier: 'receiving', plural: true,
+            location: termList(...events.map(e => position(grid, e.destination))) }) }) }));
+      } else routeClauses.push(...transferClauses(grid, events, 'next'));
+    }
+    if (preparedReception) {
+      const { effect: reception, afterMoves } = preparedReception;
+      // The alignment has just named the arm. Keep its exact source, timing
+      // and receiver, without naming the same arm twice.
+      if (!reception.exposes) routeClauses.push(action('move', {
+        afterMoves: { moves: afterMoves, anchor: noun('shift', { article: 'this' }) },
+        subject: noun('load'), tense: 'should',
+        origin: position(grid, reception.source), destination: { preposition: 'to', term: receiverAt(grid, reception) },
+      }));
+      else routeClauses.push(...transferClauses(grid, [reception], afterMoves));
+    }
     if (continuation.terminalEffect && (continuation.moves.length > 1 || !continuation.nextTransfers?.length)
       && !(preparedReception?.afterMoves === continuation.moves.length && sameTransfer(preparedReception.effect, continuation.terminalEffect))) {
       routeClauses.push(...transferClauses(grid, [continuation.terminalEffect], continuation.moves.length));
@@ -209,4 +230,3 @@ export function railTransferChoice(facts: RailChoiceFacts, evidence: readonly st
     expected,
   });
 }
-

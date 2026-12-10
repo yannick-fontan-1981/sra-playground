@@ -5,6 +5,7 @@ import { preparedContactCheck } from './choice-contact-step-check.ts';
 import { choiceRationale } from './choice-rationale.ts';
 import { commandTerm } from './choice-input-rationale.ts';
 import { action, check, color, compareTerms, count, noun, pair, relate, sentences, site, such, termList, type Clause, type Term } from './reasoning-english.ts';
+import type { previousPreviewContrast } from './witnessed-preview-transfer.ts';
 import type { Experiment } from './preparation-experiments.ts';
 import type { ConfigurationMemory } from './configuration-trials.ts';
 const point = (p: readonly number[]) => site(p[0]! / 2 + 1, p[1]! / 2 + 1, 'pixel');
@@ -15,7 +16,8 @@ const requiredStance = (where: Term, purpose: Clause) => relate('so',
 
 /** The experiment is the selected source object, before the command. Each case
  * names the precondition or unresolved comparison that caused this phase. */
-export function preparedChoiceRationale(experiment: Experiment, offset: number, evidence: readonly string[], configurations?: ConfigurationMemory, rows?: NativeRows) {
+export function preparedChoiceRationale(experiment: Experiment, offset: number, evidence: readonly string[], configurations?: ConfigurationMemory, rows?: NativeRows,
+  contrast?: ReturnType<typeof previousPreviewContrast>) {
   const { phase, a, b } = experiment;
   const first = commandTerm(a), second = commandTerm(b);
   const base = { phase, a, b, rule: experiment.rule, refs: experiment.refs, offset };
@@ -28,15 +30,23 @@ export function preparedChoiceRationale(experiment: Experiment, offset: number, 
     const earlier = commandTerm(preview.witness.command);
     const supported = earlier && Array.isArray(preview.witness.arrived) && preview.witness.arrived.length===2
       && preview.witness.arrived.every(Number.isFinite) && preview.witness.before && preview.witness.after && preview.witness.before !== preview.witness.after;
+    const retry = contrast && contrast.current === preview.key && contrast.after === preview.before
+      && evidence.includes(contrast.after) ? contrast : undefined;
+    const alternate = retry && pair(
+      noun('piece', { location: point(preview.from) }),
+      noun('indicator', { location: destination }));
     return emit('recheck_witnessed_preview', sentences(
       ...(supported ? [action('produce', { subject: earlier, object: noun('arrival', { article:'a' }),
         destination:{preposition:'at',term:point(preview.witness.arrived)}, tense:'past' })] : []),
       action('predict', { subject: noun('indicator', { modifier: 'matching' }), object: noun('arrival', { article: 'a' }), tense: 'past',
         ...(preview.basis === 'observed_in_previous_level' ? { destination: { preposition: 'in' as const, term: noun('level', { article: 'a', modifier: 'earlier' }) } } : {}) }),
       action('mark', { subject: noun('indicator', { modifier: 'current' }), object: destination }),
-      action('test', { subject: command, object: noun('rule', { modifier: 'observed' }),
-        destination: { preposition: 'at', term: noun('arrangement', { modifier: 'current' }) }, tense: 'can' })),
-      { preview: { basis: preview.basis, from: preview.from, indicated: preview.indicated, command: preview.command, peers: preview.peers, witness: preview.witness } },
+      ...(alternate ? [
+        action('contradict', { subject: noun('return', { modifier: 'last' }), object: noun('prediction', { modifier: 'earlier' }), tense: 'past' }),
+        action('test', { subject: command, object: noun('pairing', { modifier: 'untried', article: 'a', of: alternate }), tense: 'can' }),
+      ] : [action('test', { object: command, purpose: check(action('cover', {
+        subject: noun('piece', { location: point(preview.from) }), object: noun('mark', { modifier: 'current' }) })) })])),
+      { ...(retry ? { contrast: retry } : {}), preview: { basis: preview.basis, from: preview.from, indicated: preview.indicated, command: preview.command, peers: preview.peers, witness: preview.witness } },
       check(action('reach', { subject: noun('piece'), object: destination })), [...evidence, preview.witness.before, preview.witness.after],
       check(preview.peers.length ? relate('while',
         action('cover', { subject: noun('piece', { location: point(preview.from) }), object: destination }),
@@ -84,6 +94,23 @@ export function preparedChoiceRationale(experiment: Experiment, offset: number, 
           : action('have', { subject: noun('candidate', { plural: true, modifier: 'compared' }), object: noun('support', { modifier: 'measured' }), negative: true }),
           action('minimize', { subject: noun('choice'), object: noun('length', { of: noun('route') }),
             destination: { preposition: 'among', term: noun('candidate', { plural: true, modifier: contact.project.selection.knownSupport ? 'supported' : 'unverified' }) } })] : [];
+    if (step.role && step.placed !== undefined && !step.passenger && !step.boundary && premise?.oppositeStance
+      && premise.destinationFree && !premise.connectsRegions && contact.project.purpose === 'test_contact'
+      && contact.project.selection?.criterion === 'shortest_contact'
+      && contact.project.selection.compared.filter(candidate => candidate.purpose === 'test_contact').length === 1
+      && step.from !== step.to && step.to !== step.placed && step.placed !== step.from) {
+      const current = atCell(step.from, contact.width), free = atCell(step.placed, contact.width);
+      return emit('prepare_object_displacement', sentences(
+        prerequisite(premise, false),
+        action('have', { subject: noun('object', { modifier: 'movable', location: landing }),
+          object: noun('landing', { modifier: 'free' }),
+          destination: { preposition: 'beyond', term: noun('position', { modifier: 'current' }) } }),
+        action('use', { object: count('contact', 1, undefined, 'reachable'), origin: current,
+          purpose: check(action('move', { subject: noun('object'), destination: { preposition: 'to', term: free } })) })),
+        facts, goal, refs, contactCheck ?? sentences(check(action('reach', {
+          subject: noun('object', { modifier: 'movable', location: landing }), object: free })),
+          check(action('reach', { subject: noun('piece', { modifier: 'controlled', location: current }), object: landing }))));
+    }
     if (step.role && step.placed !== undefined) return emit(step.boundary ? 'prepare_boundary_support' : 'prepare_object_displacement',
       sentences(step.passenger && !step.boundary
         ? action('distinguish', { subject: noun('test'), object: noun('motion', { of: noun('object') }),
@@ -271,6 +298,23 @@ export function preparedChoiceRationale(experiment: Experiment, offset: number, 
     const witness = terminal.witness, control = commandTerm(terminal.op) ?? noun('command');
     const unknown = 'basis' in witness && witness.basis !== 'positioned_preparation';
     const positioned = 'basis' in witness && witness.basis === 'positioned_preparation';
+    // The previous endpoint was projected from a measured stroke. The
+    // official boundary certifies progress, not a visible final contact.
+    if (!('basis' in witness) && terminal.distance === 1 && terminal.to.every((v,i)=>v===terminal.goal[i])
+      && terminal.site.every((v,i)=>v===terminal.goal[i]) && witness.before && witness.after
+      && witness.before !== witness.after && terminal.from.some((v,i)=>v!==terminal.to[i])) {
+      const destination = noun('mark', { modifier: 'matching', location: point(terminal.site) });
+      const actor = noun('piece', { modifier: 'controlled', location: point(terminal.from) });
+      return emit('test_terminal_contact', sentences(
+        relate('when', action('complete', { subject: such('SIC'), object: noun('level', { modifier:'earlier', article:'a' }), tense: 'past' }),
+          action('match', { subject: noun('destination', { modifier:'projected' }), object: noun('mark', { location: point(witness.at) }), tense:'past' })),
+        action('move', { subject: control, object: actor, tense: 'should', destination: { preposition: 'to', term: destination } }),
+        check(action('complete', { subject: noun('contact'), object: noun('level', { article: 'this' }) }))),
+        { terminal }, check(action('complete', { subject: noun('contact'), object: noun('level') })),
+        [...new Set([...evidence, witness.before, witness.after])],
+        sentences(check(action('reach', { subject: noun('piece', { modifier: 'controlled' }), object: destination })),
+          check(action('complete', { subject: such('SIC'), object: noun('level') }))));
+    }
     return emit(unknown ? 'probe_distinctive_contact' : positioned ? 'recheck_positioned_effect' : 'test_terminal_contact', sentences(
       unknown ? action('have', { subject: noun('mark', { modifier: 'distinctive', location: point(terminal.goal) }), object: noun('effect', { modifier: 'unmeasured' }) })
       : positioned ? action('produce', { subject: control, object: noun('effect', { modifier: 'measured' }), tense: 'past',

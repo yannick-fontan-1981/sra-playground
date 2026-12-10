@@ -12,7 +12,7 @@ import { sicObservedTransportDeadlock } from '../logos-engine/v6-native-types.ts
 import {rememberRelayControl} from './relay-control.ts';
 import { contactCellBox, proposeRelayContact, observeStrandedTransport, newContactMemory, proposeFrontierContact, recordFrontierContact, inheritFrontierContacts, observeRegionArrival, observeContactDisplacement } from './contact-frontier.ts';
 import { continuePreparedControlGroup, coveragePlanGroup, evidencedPlanGroup, recurrentExperimentGroup, transferredPreviewGroup, hasExperimentOpportunity, isUnwitnessedDirectionalPreparation, mayPursueWitnessedEffect, requiresPreviewRevalidation, witnessedObjective } from './experiment-arbitration.ts';
-import {acceptPreviewCarry,carryPreviewBindings,compareUnobservedPreview,newPreviewLearning,observePreviewBindings,observeWinningPreviewArrival,observeWinningPreviewReaction,showRefutedPreview,visualLayout} from './witnessed-preview-transfer.ts';
+import {previousPreviewContrast,acceptPreviewCarry,carryPreviewBindings,compareUnobservedPreview,newPreviewLearning,observePreviewBindings,observeWinningPreviewArrival,observeWinningPreviewReaction,showRefutedPreview,visualLayout} from './witnessed-preview-transfer.ts';
 import {repeatedFrameCommand} from './inverse-frame-experiment.ts';
 import {offerCursorTrial,newCursorMemory,measuredReturnSelection} from './marked-cursor-selection.ts';
 import {observeLandmarks,observeLandmarkAccess,proposeLandmark,refreshedSelection} from './paired-landmark-placement.ts';
@@ -1009,7 +1009,8 @@ export function createPreparedEffects(informationPreference?: InformationPrefere
       const revision = mechanismRevision(m.lastMechanismRefutation, experiment.mechanism, ref)
         ?? (experiment.contactProject || experiment.mechanism ? walkingRevision(m.lastWalkInterruption, ref) : undefined);
       const explainStep = (index: number, explanation: Record<string, unknown> | null) => {
-        const choice = selectorChoice(preparedChoiceRationale(experiment, index, evidence, m.configurations, rows), rows, ref);
+        const choice = selectorChoice(preparedChoiceRationale(experiment, index, evidence, m.configurations, rows,
+          experiment.witnessedPreview ? previousPreviewContrast(m.previewLearning, o, experiment.witnessedPreview) : undefined), rows, ref);
         const detail: Record<string, unknown> = { ...explanation, ...(choice ? { choice } : {}) };
         return index === 0 && revision && !detail.revision ? { ...detail, revision } : detail;
       };

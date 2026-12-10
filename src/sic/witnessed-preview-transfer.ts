@@ -469,6 +469,23 @@ function calibrateVisibleReadings(
     }
   }
 }
+/** Read the same exclusion ledger as visibleReadings. A single rejection
+ * is attributable to the previous request only with exactly one recorded
+ * context for that binding. Never infer a new association from a retry alone. */
+export function previousPreviewContrast(learned: PreviewLearning | undefined, o: NativeObservation, next?: ReadOffer) {
+  if (!learned || !next || next.before !== o.observation_ref || next.epoch !== o.level_epoch
+    || learned.seen[contextKey(next.key, next.from, next.indicated)] !== undefined) return;
+  const entries = Object.keys(learned.seen);
+  for (const [key, prior] of Object.entries(learned.bindings)) {
+    if (key === next.key || learned.rejected[key] !== 1 || prior.gesture.op !== next.gesture.op
+      || prior.gesture.point !== next.gesture.point) continue;
+    const context = contextKey(key, next.from, next.indicated);
+    if (learned.seen[context] !== o.revision || entries.some(id => id !== context && id.startsWith('[' + JSON.stringify(key) + ','))) continue;
+    const actor = prior.actor !== next.actor, mark = prior.indicator !== next.indicator;
+    if (actor || mark) return { actor, mark, previous: key, current: next.key, after: o.observation_ref };
+  }
+}
+
 export function offerWitnessedPreview(
   learned: PreviewLearning,
   o: NativeObservation,

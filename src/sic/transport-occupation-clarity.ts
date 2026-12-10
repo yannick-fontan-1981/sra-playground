@@ -58,7 +58,9 @@ export function explainTransportOccupation(base: ChoiceRationale, leg: Leg, mark
   const why: Clause[] = push
     ? [action('push', { subject: noun('piece', { modifier: 'controlled', location: at(stance) }),
       object: block(from), destination, tense: 'should' })]
-    : [action('reach', { subject: actor, object: noun('square', { location: at(stance),
+    : [...(movesToPush > 1 ? [action('move', { subject: actor, origin: at(before[0]), tense: 'should',
+      destination: { preposition: 'to', term: at(predicted[0]) } })] : []),
+      action('reach', { subject: actor, object: noun('square', { location: at(stance),
       relativeTo: { anchor: block(from), dx: stance[0] - from[0], dy: stance[1] - from[1], unit: 'square' } }), tense: 'must',
       purpose: action('push', { object: noun('block', { article: 'this' }), destination }) }),
       action('require', { subject: noun('approach', { article: 'this' }), object: count('move', movesToPush) })];
@@ -78,8 +80,14 @@ export function explainTransportOccupation(base: ChoiceRationale, leg: Leg, mark
   const fixed = before[1].length - Number(push);
   const still = action('stay', { subject: noun('block', {
     ...(push ? { modifier: 'other' as const } : {}), ...(fixed > 1 ? { plural: true as const } : {}) }), manner: 'in place' });
+  // A planned deposit is a question about joint occupation. Completion
+  // cannot establish it if the returned image is already the next board.
+  const fillsLast = push && has(marks, to) && filled(marks, before[1]) < marks.length
+    && filled(marks, predicted[1]) === marks.length;
   const expected = push ? sentences(check(relate('and', arrival,
-    action('move', { subject: block(from), destination })), 'that'), ...(fixed ? [check(still, 'that')] : []))
+    action('move', { subject: block(from), destination })), 'that'), ...(fixed ? [check(still, 'that')] : []),
+    ...(fillsLast ? [check(action('be', { subject: marks.length === 1 ? mark(to) : count('mark', marks.length, marks.length),
+      state: 'occupied', destination: { preposition: 'after', term: noun('push') } }))] : []))
     : check(relate('and', arrival, still), 'that');
   const routeLengthValid = minimum || learnedAccess && shortest === null;
   const reason = routed && routeLengthValid && !base.facts.vacates && !base.facts.onlyStart ? sentences(...why) : base.clause;
