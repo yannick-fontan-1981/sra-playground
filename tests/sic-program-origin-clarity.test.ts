@@ -86,3 +86,22 @@ test('a later target witness does not imply that the first instruction was locat
   assert.match(text, /did not identify.*during the first instruction/);
   assert.match(text, /piece reached/);
 });
+test('a partial run preserves uncertainty about the settled position before comparing effects', () => {
+  const text = renderSentence(composeProgramOriginReturn({ ...returned(), completedLevel: null }));
+  assert.match(text, /did not identify the unique position of the piece on the settled board/);
+  assert.doesNotMatch(text, /final position.*did not match|piece reached/);
+  assert.match(text, /can compare.*possible effects/);
+  const located = renderSentence(composeProgramOriginReturn({ ...returned(), completedLevel: null, settledPosition: [10, 5] }));
+  assert.match(located, /final position at pixel \(11, 6\) did not match/);
+  assert.doesNotMatch(located, /did not identify the unique position/);
+});
+test('a measurement run does not call retained instruction effects unmeasured', () => {
+  const f = facts(); delete f.probe;
+  f.strategy = 'measure_fixed_program_trace'; f.placed = true;
+  const unknown = renderSentence(programOriginExplanation(f, [beforeRef]).clause);
+  assert.match(unknown, /effect of step 1 is unknown/);
+  f.ruleCounts = [{ symbol: 'a', count: 1 }];
+  const retained = renderSentence(programOriginExplanation(f, [beforeRef]).clause);
+  assert.doesNotMatch(retained, /unmeasured|unknown/);
+  assert.match(retained, /uses Space.*measure.*after each highlighted instruction/);
+});

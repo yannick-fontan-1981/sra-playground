@@ -22,6 +22,7 @@ const displayed = (total: number) => count('instruction', total, undefined, 'dis
  * eventual success is used to reconstruct the choice. */
 export function programOriginExplanation(facts: ProgramOriginFacts, evidence: readonly string[]) {
   const start = node(facts.origin), destination = target(facts.target), clauses: Clause[] = [];
+  const unknown = facts.word.findIndex(symbol => !facts.ruleCounts.some(rule => rule.symbol === symbol && rule.count > 0));
   let criterion: string;
   if (facts.placed) clauses.push(action('occupy', { subject: piece(), object: start }));
   if (facts.strategy.includes('compatible_origin')) {
@@ -45,26 +46,27 @@ export function programOriginExplanation(facts: ProgramOriginFacts, evidence: re
     if (support !== undefined) clauses.push(action('support', { subject: count('variant', support, undefined, 'modeled'), object: start }));
   } else if (facts.novel) {
     criterion = 'origin.isolate_new_instruction';
-    clauses.push(action('need', { subject: count('symbol', 1, undefined, 'unmeasured'), object: noun('effect', { modifier: 'observed' }) }));
+    if (unknown >= 0) clauses.push(action('be', { subject: noun('effect', { of: reference('step', unknown + 1) }), state: 'unknown' }));
     clauses.push(action('minimize', { subject: noun('placement', { location: pixel(facts.origin) }),
       object: noun('count', { of: count('node', facts.novel.movement, undefined, 'other') }),
       destination: { preposition: 'among', term: count('origin', facts.novel.alternatives.length, undefined, 'modeled') } }));
-    clauses.push(action('support', { subject: count('hypothesis', facts.novel.support), object: noun('route', { of: destination }) }));
+    clauses.push(action('predict', { subject: count('hypothesis', facts.novel.support),
+      content: action('reach', { subject: piece(), object: destination, origin: pixel(facts.origin) }) }));
   } else if (facts.probe) {
     criterion = 'origin.central_measurement_site';
-    clauses.push(action('contain', { subject: noun('band', { modifier: 'widest', of: noun('node', { modifier: 'intermediate', plural: true }) }),
-      object: count('node', facts.probe.width) }));
-    clauses.push(action('rank', { subject: start, state: 'first', destination: { preposition: 'among',
-      term: count('node', facts.probe.candidates.length, undefined, 'untried') } }));
     clauses.push(action('be', { subject: noun('placement', { location: pixel(facts.origin) }),
       object: noun('candidate', { modifier: 'nearest' }), destination: { preposition: 'to', term: noun('center', { of: noun('band') }) } }));
+    clauses.push(action('contain', { subject: noun('band', { modifier: 'widest', of: noun('node', { modifier: 'intermediate', plural: true }) }),
+      object: count('node', facts.probe.width) }));
     clauses.push(action('reveal', { subject: noun('placement', { location: pixel(facts.origin) }),
       object: noun('effect', { of: noun('instruction', { modifier: 'displayed', plural: true }) }), tense: 'can' }));
     clauses.push(action('have', { subject: start, object: noun('trial', { modifier: 'earlier', article: 'no' }) }));
   } else {
     criterion = 'origin.confirmed_measurement_start';
-    clauses.push(action('need', { subject: noun('instruction', { modifier: 'unmeasured', plural: true }), object: noun('effect', { modifier: 'observed' }) }));
-    clauses.push(action('reveal', { subject: noun('run', { modifier: 'next' }), object: noun('effect', { of: noun('instruction', { modifier: 'highlighted' }) }), tense: 'can' }));
+    if (unknown >= 0) clauses.push(action('be', { subject: noun('effect', { of: reference('step', unknown + 1) }), state: 'unknown' }));
+    clauses.push(action('use', { subject: such('SIC'), object: input(facts.launch),
+      purpose: action('measure', { object: noun('position', { of: piece() }),
+        destination: { preposition: 'after', term: noun('instruction', { article: 'each', modifier: 'highlighted' }) } }) }));
   }
   if (facts.placed) clauses.push(action('stay', { subject: displayed(facts.instructions), state: 'unchanged' }));
   const expected = facts.placed
@@ -202,7 +204,9 @@ export function composeProgramOriginReturn(f: ProgramOriginReturn): Clause {
         content: action('occupy', { subject: piece(), object: node(f.settledPosition) }), tense: 'past' }));
       if (!same(f.settledPosition, f.target)) clauses.push(action('match', { subject: noun('position', { modifier: 'final', location: pixel(f.settledPosition) }),
         object: target(f.target), negative: true, tense: 'past' }));
-    }
+    } else if (f.completedLevel === null) clauses.push(action('identify', { subject: noun('return'),
+      object: noun('position', { modifier: 'unique', of: piece() }),
+      destination: { preposition: 'on', term: noun('board', { modifier: 'settled' }) }, negative: true, tense: 'past' }));
     if (f.destinationWitness) clauses.push(relate('while', action('reach', { subject: piece(), object: target(f.target), tense: 'past' }),
       action('be', { subject: noun('instruction', { modifier: 'last' }), state: 'active', tense: 'past' })));
     else if (f.completedLevel !== null) clauses.push(action('confirm', { subject: noun('animation'), object: noun('arrival', { of: target(f.target) }), negative: true, tense: 'past' }));

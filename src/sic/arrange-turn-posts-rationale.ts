@@ -1,6 +1,6 @@
 import type { NativeBox, NativePoint } from '../logos-engine/v6-native-types.ts';
 import { choiceRationale } from './choice-rationale.ts';
-import { action, check, count, input, noun, reference, relate, sentences, site, such, termList, type Clause } from './reasoning-english.ts';
+import { action, check, count, input, noun, pair, reference, relate, sentences, site, such, termList, type Clause } from './reasoning-english.ts';
 
 /** Captured by the search branch which selected the layout. */
 export interface TurnPostLayoutProof {
@@ -10,7 +10,27 @@ export interface TurnPostLayoutProof {
   placementCost: number;
   searchComplete: boolean;
 }
+export interface TurnPostLaunchModel {
+  completed: number;
+  pitch: number;
+  actorMask: readonly NativePoint[];
+  ref: string;
+}
+
+/** Explanation mirror of the existing producer's reuse guard, never a control gate. */
+export function turnPostReuseFacts(known: TurnPostLaunchModel | null,
+  current: { pitch: number; actorMask: readonly NativePoint[] }, completed: number): TurnPostLaunchModel | null {
+  if (!known || known.completed !== completed || known.pitch !== current.pitch
+    || known.actorMask.length !== current.actorMask.length
+    || !known.actorMask.every(([x, y]) => current.actorMask.some(([a, b]) => a === x && b === y))) return null;
+  return { completed: known.completed, pitch: known.pitch, actorMask: known.actorMask.map(([x, y]) => [x, y]), ref: known.ref };
+}
+
 export interface TurnPostChoiceFacts {
+  pitch: number;
+  actorMask: readonly NativePoint[];
+  completedLevels: number;
+  reusedLaunch?: TurnPostLaunchModel | null;
   kind: 'observe' | 'select' | 'place' | 'launch';
   command: number;
   point: NativePoint | null;
@@ -40,17 +60,25 @@ const moving = (facts: TurnPostChoiceFacts, located = false) => noun('piece', {
 const post = (facts: TurnPostChoiceFacts, index = facts.index!, point = facts.posts[index]!.point) => noun('piece', {
   modifier: 'movable', ink: facts.posts[index]!.color, location: pixel(point),
 });
-const allPosts = (facts: TurnPostChoiceFacts) => termList(...facts.posts.map((_, index) => post(facts, index)));
 
 function projectedTurn(facts: TurnPostChoiceFacts): Clause {
   const step = facts.proof?.route.find(step => step.index === facts.index);
   const rotation = count('turn', facts.posts[facts.index!]!.quarters, undefined, 'quarter');
   const location = pixel(facts.layout![facts.index!]!);
   if (!step) return action('require', { subject: noun('route', { modifier: 'planned' }), object: rotation, location });
-  return action('predict', { subject: noun('model'), content: action('redirect', {
+  const route = facts.proof!.route, ordinal = route.findIndex(candidate => candidate.index === facts.index);
+  const preceding = route[ordinal - 1];
+  return sentences(action('predict', { subject: noun('model'), content: action('redirect', {
     subject: rotation, object: moving(facts), origin: heading(step.incoming),
     destination: { preposition: 'to', term: heading(step.outgoing) }, location,
-  }) });
+  }) }),
+  preceding ? action('follow', { subject: noun('turn', { article: 'this' }),
+    object: noun('turn', { location: pixel(preceding.point) }), along: noun('route', { modifier: 'planned' }) })
+    : action('be', { subject: noun('turn', { article: 'this' }), object: noun('turn', {
+      modifier: 'first', of: noun('route', { modifier: 'planned' }),
+    }) }),
+  ...(ordinal === route.length - 1 ? [action('lead', { subject: noun('turn', { article: 'this' }),
+    destination: { preposition: 'toward', term: opening(facts) } })] : []));
 }
 
 export function turnPostChoiceRationale(facts: TurnPostChoiceFacts, evidence: readonly string[]) {
@@ -63,9 +91,11 @@ export function turnPostChoiceRationale(facts: TurnPostChoiceFacts, evidence: re
       object: noun('movement', { of: moving(facts) }), destination: { preposition: 'toward', term: opening(facts) },
     }) }));
     expected = sentences(check(action('leave', { subject: moving(facts), object: pixel(facts.start) })),
-      check(action('redirect', { subject: allPosts(facts), object: moving(facts) })));
+      ...facts.posts.map((_, index) => check(action('redirect', { subject: post(facts, index), object: moving(facts) }))));
   } else if (facts.kind === 'select') {
-    why = sentences(projectedTurn(facts),
+    why = sentences(...(facts.selected === null ? [action('prepare', { subject: such('SIC'),
+      object: count('placement', facts.misplaced.length, facts.misplaced.length > 1 ? facts.misplaced.length : undefined),
+      destination: { preposition: 'before', term: noun('launch') } })] : []), projectedTurn(facts),
       relate('so', action('select', { object: post(facts) }),
         action('move', { subject: such('SIC'), object: such('it'), tense: 'can',
           destination: { preposition: 'to', term: pixel(facts.layout![facts.index!]!) } })));
@@ -89,6 +119,13 @@ export function turnPostChoiceRationale(facts: TurnPostChoiceFacts, evidence: re
     expected = sentences(check(action('follow', { subject: moving(facts), object: noun('turn', { modifier: 'planned', plural: true }) })),
       check(action('enter', { subject: moving(facts), object: opening(facts), destination: { preposition: 'with', term: heading(facts.exitHeading) } })));
   }
+  const reuse = turnPostReuseFacts(facts.reusedLaunch ?? null, facts, facts.completedLevels);
+  if (reuse && facts.kind !== 'observe') why = sentences(
+    action('test', { subject: noun('launch', { modifier: 'successful', location: reference('level', reuse.completed) }),
+      object: pair(noun('shape', { modifier: 'same' }), noun('spacing', { modifier: 'same', of: noun('grid') })), tense: 'past' }),
+    action('prepare', { subject: such('SIC'), object: noun('turn', { modifier: 'planned', plural: true }), tense: 'can',
+      destination: { preposition: 'without', term: noun('test', { modifier: 'new', article: 'a', of: noun('launch') }) } }),
+    why);
   return choiceRationale('turn_posts.' + facts.kind, why, { ...facts }, evidence, { goal, expected });
 }
 
@@ -117,9 +154,9 @@ export function composeTurnPostReturn(result: TurnPostReturnFacts): Clause {
     clauses.push(action('appear', { subject: count('mark', result.selectionMarks, undefined, 'selection'), tense: 'past',
       destination: { preposition: 'around', term: post(facts) } }));
     if (result.otherPostsUnchanged) clauses.push(action('stay', { subject: noun('piece', { modifier: 'movable', plural: true }), manner: 'in place', tense: 'past' }));
-    clauses.push(action('allow', { subject: noun('selection', { modifier: 'confirmed' }), object: noun('repositioning', {
-      of: post(facts), location: pixel(facts.layout![facts.index!]!),
-    }) }));
+    clauses.push(action('move', { subject: such('SIC'), object: noun('piece', {
+      modifier: 'selected', ink: facts.posts[facts.index!]!.color,
+    }), tense: 'can', destination: { preposition: 'to', term: pixel(facts.layout![facts.index!]!) } }));
   } else if (result.observed === 'placement') {
     clauses.push(action('move', { subject: post(facts), tense: 'past', destination: { preposition: 'to', term: pixel(facts.point!) } }));
     if (result.otherPostsUnchanged) clauses.push(action('stay', { subject: termList(...facts.posts.flatMap((_, index) => index === facts.index ? [] : [post(facts, index)])), manner: 'in place', tense: 'past' }));
@@ -165,7 +202,9 @@ export function readTurnPostReturn(value: unknown, beforeRef: string, afterRef: 
     || !earlier || !later || earlier[1] !== later[1] || Number(later[2]) < Number(earlier[2])
     || Number(later[2]) > Number(earlier[2]) + 1 || Number(later[3]) <= Number(earlier[3])
     || !facts || typeof facts !== 'object' || !['observe', 'select', 'place', 'launch'].includes(facts.kind)
-    || !point(facts.start) || !integer(facts.marker) || !integer(facts.heading) || facts.heading > 3
+    || !point(facts.start) || !integer(facts.pitch, 1) || !integer(facts.completedLevels)
+    || !Array.isArray(facts.actorMask) || !facts.actorMask.length || !facts.actorMask.every(signedPoint)
+    || !integer(facts.marker) || !integer(facts.heading) || facts.heading > 3
     || !integer(facts.exitHeading) || facts.exitHeading > 3
     || !Array.isArray(facts.exit) || facts.exit.length !== 4 || !facts.exit.every(n => integer(n))
     || facts.exit[0] > facts.exit[2] || facts.exit[1] > facts.exit[3]

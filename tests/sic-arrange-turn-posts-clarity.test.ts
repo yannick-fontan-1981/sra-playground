@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { planTurnPostLayout, measureTurnPostReturn } from '../src/sic/arrange-turn-posts.ts';
-import { turnPostChoiceRationale, composeTurnPostReturn, readTurnPostReturn, type TurnPostChoiceFacts, type TurnPostLayoutProof, type TurnPostReturnFacts } from '../src/sic/arrange-turn-posts-rationale.ts';
+import { planTurnPostLayout, measureTurnPostReturn, turnPostReturnAnimation } from '../src/sic/arrange-turn-posts.ts';
+import { turnPostChoiceRationale, turnPostReuseFacts, composeTurnPostReturn, readTurnPostReturn, type TurnPostChoiceFacts, type TurnPostLayoutProof, type TurnPostReturnFacts } from '../src/sic/arrange-turn-posts-rationale.ts';
 import { captureChoiceRationale } from '../src/sic/choice-rationale.ts';
 import { isReasoningClause, renderSentence } from '../src/sic/reasoning-english.ts';
 
@@ -21,7 +21,8 @@ function choice(kind: TurnPostChoiceFacts['kind'], shift = 0): TurnPostChoiceFac
   let proof: TurnPostLayoutProof | null = null;
   const layout = planTurnPostLayout(world, rows(), world.posts, [], undefined,
     found => { proof = { ...found, beforeRef }; });
-  return { kind, command: kind === 'observe' || kind === 'launch' ? 5 : 6, point: kind === 'place' ? layout![0]! : world.posts[0]!.point,
+  return { pitch: world.pitch, actorMask: world.actorMask, completedLevels: 0,
+    kind, command: kind === 'observe' || kind === 'launch' ? 5 : 6, point: kind === 'place' ? layout![0]! : world.posts[0]!.point,
     start: world.start, heading: world.heading, marker: world.marker, exit: world.exit, exitHeading: world.exitHeading,
     observedLaunch: kind !== 'observe', selected: kind === 'place' ? 0 : null, index: 0,
     posts: world.posts, layout, proof, misplaced: [0] };
@@ -53,10 +54,10 @@ test('selection, placement and launch retain different questions and the visible
   const placing = turnPostChoiceRationale(choice('place'), [beforeRef]);
   const launching = turnPostChoiceRationale(choice('launch'), [beforeRef]);
   assert.match(renderSentence(selecting.expected!), /selection marks/);
-  assert.match(renderSentence(placing.expected!), /appear at pixel \(11, 15\)/);
-  assert.match(renderSentence(placing.expected!), /stay in place/);
+  assert.match(renderSentence(placing.expected!), /appears at pixel \(11, 15\)/);
+  assert.match(renderSentence(placing.expected!), /stays in place/);
   assert.match(renderSentence(launching.clause), /room for the moving piece/);
-  assert.match(renderSentence(launching.expected!), /enter the opening.*downward heading/);
+  assert.match(renderSentence(launching.expected!), /enters the opening.*downward heading/);
 });
 
 function proposal(facts: TurnPostChoiceFacts) {
@@ -64,7 +65,8 @@ function proposal(facts: TurnPostChoiceFacts) {
   return {
     status: 'proposed', kind: 'sic_arrange_turn_posts', actions: [{ action_ref: 'ACTION5', data: {} }], needId: 'test',
     local: { epoch: 1, scene: world, refs: [], observedLaunch: false, selected: null, layout: null, rejected: [] },
-    choice: { action: { action_ref: 'ACTION5', data: {} }, kind: facts.kind }, choiceFacts: facts,
+    choice: { action: { action_ref: facts.command === 5 ? 'ACTION5' : 'ACTION6', data: {} }, kind: facts.kind,
+      ...(facts.kind === 'select' || facts.kind === 'place' ? { index: facts.index!, point: facts.point!, layout: facts.layout! } : {}) }, choiceFacts: facts,
   } as Parameters<typeof measureTurnPostReturn>[0];
 }
 
@@ -158,4 +160,80 @@ test('return reader does not promote an inconsistent placement count or an unsup
   assert.equal(readTurnPostReturn({ ...valid, positions: [[14, 14], [22, 6]] }, beforeRef, afterRef), undefined);
   assert.equal(readTurnPostReturn({ ...valid, positions: [[10, 14], [26, 6]], remainingPlacements: 1 }, beforeRef, afterRef), undefined);
   assert.equal(readTurnPostReturn({ ...valid, observed: 'selection', choice: choice('select'), selectionMarks: 2 }, beforeRef, afterRef), undefined);
+});
+
+test('the first new-level decision explains launch reuse only for the actually matching silhouette and pitch', () => {
+  const facts = choice('select');
+  const earlier = 'moto-test:epoch:1:revision:6:frame:abcd1234';
+  const known = { completed: 1, pitch: facts.pitch, actorMask: facts.actorMask, ref: earlier };
+  const current = { ...facts, completedLevels: 1, reusedLaunch: turnPostReuseFacts(known, facts, 1) };
+  const currentRef = 'moto-test:epoch:2:revision:7:frame:1234abcd';
+  const rendered = (value: TurnPostChoiceFacts) => renderSentence(turnPostChoiceRationale(value, [currentRef, earlier]).clause);
+  assert.ok(captureChoiceRationale(turnPostChoiceRationale(current, [currentRef, earlier]), {
+    observationRef: currentRef, sequence: 6, level: 2, stepIndex: 0,
+  }));
+  assert.match(rendered(current), /successful launch at level 1 tested the same shape and the same spacing of the grid/);
+  assert.match(rendered(current), /without a new test of the launch/);
+  assert.doesNotMatch(rendered({ ...current, reusedLaunch: null }), /successful launch at level/);
+  assert.equal(turnPostReuseFacts(known, { ...facts, pitch: facts.pitch + 1 }, 1), null);
+  assert.doesNotMatch(rendered({ ...current, pitch: facts.pitch + 1 }), /successful launch at level/);
+  assert.equal(turnPostReuseFacts(known, { ...facts, actorMask: [[1, 0]] }, 1), null);
+  assert.doesNotMatch(rendered({ ...current, actorMask: [[1, 0]] }), /successful launch at level/);
+  assert.equal(turnPostReuseFacts(known, facts, 2), null);
+  assert.doesNotMatch(rendered({ ...current, completedLevels: 2 }), /successful launch at level/);
+});
+
+test('the described turn follows the captured trajectory order, independently of placement order', () => {
+  const facts = choice('select');
+  facts.proof = { ...facts.proof!, route: [
+    { index: 1, point: [22, 6], from: [26, 10], incoming: 2, to: [22, 2], outgoing: 0 },
+    facts.proof!.route[0]!,
+  ] };
+  const text = renderSentence(turnPostChoiceRationale(facts, [beforeRef]).clause);
+  assert.match(text, /prepares 1 placement before the launch/);
+  assert.match(text, /This turn follows the turn at pixel \(23, 7\) along the planned route/);
+  assert.match(text, /This turn leads toward the opening/);
+  assert.doesNotMatch(text, /This turn is the first turn/);
+});
+
+test('selection and placement proof crops cover the post instead of the untouched vehicle', () => {
+  const first = rows(), selected = rows();
+  first[14]![14] = 4; first[6]![22] = 2; first[10]![6] = 6;
+  for (let y = 0; y < first.length; y++) selected[y] = first[y]!.slice();
+  for (const x of [11, 17]) for (const y of [11, 17]) selected[y]![x] = 6;
+  const selecting = proposal(choice('select'));
+  const result = measureTurnPostReturn(selecting, first, selected, [], beforeRef, afterRef, null);
+  assert.equal(result.observed, 'selection');
+  const proof = turnPostReturnAnimation(selecting, first, selected, result)!;
+  assert.equal(proof.frameIndex, null);
+  assert.deepEqual(proof.bounds, [11, 11, 17, 17]);
+  assert.match(proof.focus![0]!.label, /Selection marks/);
+  const after = rows(); after[14]![10] = 4; after[6]![22] = 2; after[10]![6] = 6;
+  const placing = proposal(choice('place'));
+  placing.local.selected = 0;
+  const placed = measureTurnPostReturn(placing, selected, after, [], beforeRef, afterRef, null);
+  assert.equal(placed.observed, 'placement');
+  const changed = turnPostReturnAnimation(placing, selected, after, placed)!;
+  assert.deepEqual(changed.bounds, [7, 11, 17, 17]);
+  assert.equal(changed.focus?.length, 2);
+  assert.equal(turnPostReturnAnimation(proposal(choice('launch')), first, after,
+    { ...placed, observed: 'opening_entry', completedLevel: 1, frameIndex: 3 }), undefined);
+});
+
+test('a transient motion proof contains both measured positions on the selected animation frame', () => {
+  const first = rows(), second = rows(), moved = rows();
+  first[10]![6] = 6; second[10]![6] = 6; moved[10]![10] = 6;
+  const probing = proposal(choice('observe'));
+  const result = measureTurnPostReturn(probing, first, second, [first, moved, second], beforeRef, afterRef, null);
+  const proof = turnPostReturnAnimation(probing, first, second, result)!;
+  assert.equal(proof.frameIndex, 1);
+  assert.deepEqual(proof.bounds, [6, 10, 10, 10]);
+  assert.equal(proof.focus?.length, 2);
+});
+
+test('the initial launch asks separately which post redirects the piece', () => {
+  const text = renderSentence(turnPostChoiceRationale(choice('observe'), [beforeRef]).expected!);
+  assert.equal(text.match(/Check whether/g)?.length, 3);
+  assert.match(text, /piece at pixel \(15, 15\) redirects/);
+  assert.match(text, /piece at pixel \(23, 7\) redirects/);
 });

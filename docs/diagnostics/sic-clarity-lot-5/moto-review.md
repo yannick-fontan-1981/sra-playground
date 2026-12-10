@@ -35,6 +35,7 @@ La recherche utilise les silhouettes publiques, le pas du plateau, la direction 
 
 - Ajout d'un certificat `turn_posts.observe/select/place/launch` avec Why et Check composés par la grammaire commune.
 - Capture du trajet du candidat réellement retenu dans la recherche : poteau, position, point et direction d'entrée, point et direction de sortie. Ce témoin est conservé avec son observation source pendant les placements successifs.
+- Première décision de chaque nouveau niveau : reprise explicite du lancement réussi au niveau précédent uniquement quand `known.completed`, le pas du plateau et la silhouette concordent. La phrase n'est pas répétée aux gestes suivants. Les conditions du comportement et l'apprentissage existants restent inchangés.
 - Conservation des positions visibles, des positions prévues, des placements restants, de la sélection et de l'ouverture. Aucune phrase ne lit le retour futur pour expliquer le choix.
 - Mesures de retour `sic.turn-post-return.v1` : marques de sélection, position réellement retrouvée, immobilité des autres poteaux, placements restant à faire, mouvement temporaire confirmé ou simple changement au départ, entrée dans l'ouverture ou simple arrangement au lancement.
 - Composeur local `composeTurnPostReturn` fourni pour la future intégration commune. Il distingue explicitement une animation de déplacement d'une modification locale qui ne prouve pas le déplacement.
@@ -95,8 +96,22 @@ Ne pas changer ce fichier dans le lot 5. Le point commun doit aussi décider de 
 6. Un placement intermédiaire ne déclenche pas la même conclusion que le dernier placement.
 7. Le lecteur de retour refuse les champs incomplets, les indices invalides, les cadres non finis et un déplacement nul ou sans retour.
 8. Une position ou un nombre de placements incohérents ne peut pas prouver que le lancement est prêt ; deux marques de sélection ne suffisent pas.
+9. La première décision d'un nouveau niveau explique la réutilisation du lancement ; un autre pas, une autre silhouette ou un autre compteur de niveaux supprime cette phrase, et la preuve du niveau précédent reste liée au certificat.
 
 Les tests de lecture du résultat refusent une observation initiale étrangère, un autre retour et un ordre de révision inversé. Le test du certificat vérifie qu'un état mutable ultérieur ne réécrit pas les faits préalables.
+
+## Retour de la première revue chronologique, source aaba4cd8
+
+Le reçu natif intermédiaire `aaba4cd8c5c9c4702faa8ff8f590f45b7850e6e5`, run `48466501535`, a permis la lecture de **57 actions et 171 champs**, avec comparaison à l'héritage et au résultat local proposé. Les constats suivants motivent une correction ultérieure ; ils ne sont pas crédités à ce SHA :
+
+- A7 prépare le poteau orange avant le rouge, alors que le trajet modèle commence par le rouge : l'ordre de préparation diffère de l'ordre des virages. A14 prépare même le dernier virage du trajet en premier. Le certificat conservait déjà cet ordre exact dans `proof.route`, mais la phrase ne l'utilisait pas. La correction nomme maintenant le virage précédent, le premier virage ou la liaison finale vers l'ouverture, et rappelle la préparation avant lancement.
+- Les premières décisions A7/A14/A23/A34/A45 ne rendaient pas explicite la réutilisation du lancement. La correction suivante énonce le niveau réussi et les conditions de même silhouette et de même pas.
+- Les preuves affichées des sélections et placements (par exemple A2/A3/A7/A9/A14/A45) étaient des crops 5×5 étiquetés **Moving sprite**, représentant la pièce immobile. Le producteur fournit maintenant un `resolutionAnimation` sur les marques de sélection ou les positions source/destination du poteau. Le lancement initial conserve les deux positions de la silhouette sur sa vraie image transitoire.
+- Le texte de résultat proposé pour la sélection répétait deux fois « at pixel » avec des fonctions différentes. Il indique maintenant directement que SIC peut déplacer la pièce sélectionnée vers sa destination.
+- L'attente initiale vérifie séparément chaque poteau possible, sans demander implicitement que les deux réorientent la pièce ensemble.
+- Le doublon des résultats dans le fichier `pairs` a été localisé **dans l'export de revue**, qui concaténait les candidats de résultat. Il ne prouve pas un doublon dans le viewer. Le coordinateur corrige l'export ; aucune modification de rendu commun n'est effectuée ici.
+
+Les tests propres au lot incluent maintenant l'ordre du trajet distinct de l'ordre de placement, les crops de preuve et les deux positions d'un mouvement temporaire. Les 12 premiers tests de cette extension ont réussi dans un montage local isolé, avant l'ajout du treizième test sur les questions séparées. Le gel final doit exécuter l'ensemble et rejouer la source finale depuis L1.
 
 ## Validation encore nécessaire
 

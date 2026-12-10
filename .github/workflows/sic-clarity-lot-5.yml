@@ -19,6 +19,9 @@ jobs:
     name: Lot 5 tests and three serial native replays
     runs-on: ubuntu-24.04
     timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
     env:
       SIC_REPLAY_REFERENCES: docs/architecture/sic-replay-reference-levels-20261126.json
     steps:

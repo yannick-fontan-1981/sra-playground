@@ -4,7 +4,7 @@ import { createReadStream, readFileSync, writeFileSync } from 'node:fs';
 import { createInterface } from 'node:readline';
 import { createHash } from 'node:crypto';
 import { resolutionSentence, resultClauses } from '../src/sic/resolution-language-en.ts';
-import { renderSentence, sentences } from '../src/sic/reasoning-english.ts';
+import { renderSentence } from '../src/sic/reasoning-english.ts';
 import { readTurnPostReturn, composeTurnPostReturn } from '../src/sic/arrange-turn-posts-rationale.ts';
 import { readFieldIsolationReturn, composeFieldIsolationReturn } from '../src/sic/field-isolation-clarity.ts';
 import { readProgramOriginReturn, composeProgramOriginReturn } from '../src/sic/program-origin-explanation.ts';
@@ -47,6 +47,10 @@ for await (const line of createInterface({ input: createReadStream(path + '.audi
   const beforeRef = choice?.capturedAt?.observationRef ?? row.decisionRef;
   const afterRef = row.receipt?.nativeCheck?.observationRef;
   const returned = row.receipt?.nativeCheck?.observationFacts;
+  // resultClauses are alternatives, not consecutive sentences. The panel picks
+  // one qualified presentation (or retains the inherited text). Keep each
+  // candidate separately so this export cannot manufacture duplicated prose.
+  const observedCandidates = [...new Set(resultClauses(step).map(render).filter(Boolean))];
   let candidateReturn = null, candidateSchema = null;
   for (const [read, compose] of [[readTurnPostReturn, composeTurnPostReturn],
     [readFieldIsolationReturn, composeFieldIsolationReturn], [readProgramOriginReturn, composeProgramOriginReturn]]) {
@@ -58,7 +62,8 @@ for await (const line of createInterface({ input: createReadStream(path + '.audi
     criterion: choice?.criterion ?? null,
     inherited: { why: step.rationale ?? null, check: step.expected ?? null, observed: step.result ?? null },
     composed: { why: render(step.reasoning?.why), check: render(step.reasoning?.expected),
-      observed: render(sentences(...resultClauses(step).filter(Boolean))) },
+      observed: observedCandidates[0] ?? null },
+    observedCandidates,
     proposedObserved: candidateReturn, proposedSchema: candidateSchema,
     evidence: { beforeRef, afterRef, cited: choice?.evidence ?? [], file: path + '.audit.jsonl', offset, bytes: lineBytes,
       sha256: createHash('sha256').update(line + '\n').digest('hex') },

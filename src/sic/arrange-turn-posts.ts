@@ -1,14 +1,14 @@
 import { geometricComponents, ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
-import type { NativeBox, NativeCommand, NativeExecution, NativeFamily, NativePoint, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
+import type { NativeBox, NativeCommand, NativeExecution, NativeFamily, NativePoint, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows, NativeReturnAnimation } from '../logos-engine/v6-native-types.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
-import { observedCompletionFrame } from './completion-evidence.ts';
+import { observedCompletionFrame, observedSettledRegions } from './completion-evidence.ts';
 import { chooseLanding, landingModule } from './highlighted-route-card.ts';
 import { navigationPrimitives, resolveNavigationPrimitives } from './navigation-primitives.ts';
 import { sicNeedId } from './need-identity.ts';
 import { observedMechanicsGroup } from './strategy-agenda.ts';
 import { returningTranslation } from './observed-animation.ts';
 import { boardPixelLocation } from './public-command-label.ts';
-import { turnPostChoiceRationale, type TurnPostChoiceFacts, type TurnPostLayoutProof, type TurnPostReturnFacts } from './arrange-turn-posts-rationale.ts';
+import { turnPostChoiceRationale, turnPostReuseFacts, type TurnPostChoiceFacts, type TurnPostLayoutProof, type TurnPostReturnFacts } from './arrange-turn-posts-rationale.ts';
 
 export const arrangeTurnPostsId = 'sic_arrange_turn_posts';
 export const learnTurnPostsId = 'sic_redirect_observed_autonomous_motion';
@@ -349,6 +349,8 @@ export function createSicArrangeTurnPosts(family = arrangeTurnPostsId): NativeFa
       const choice = choose(local, rows, posts, ref, execution);
       if (!choice) return null;
       const choiceFacts: TurnPostChoiceFacts = {
+        pitch: scene.pitch, actorMask: scene.actorMask, completedLevels: observation.levels_completed,
+        reusedLaunch: turnPostReuseFacts(!prior ? reusable : null, scene, observation.levels_completed),
         kind: choice.kind, command: Number(choice.action.action_ref.slice(6)), point: choice.point ?? null,
         start: scene.start, heading: scene.heading, marker: scene.marker, exit: scene.exit, exitHeading: scene.exitHeading,
         observedLaunch: local.observedLaunch, selected: local.selected, index: choice.index ?? null,
@@ -420,8 +422,10 @@ export function createSicArrangeTurnPosts(family = arrangeTurnPostsId): NativeFa
       const resolutionObservation = measureTurnPostReturn(proposal, first, second, frames,
         before.observation_ref, after.observation_ref,
         after.levels_completed > before.levels_completed ? before.levels_completed + 1 : null, completion?.resolutionCompletion);
+      const resolutionAnimation = turnPostReturnAnimation(proposal, first, second, resolutionObservation);
       if (before.level_epoch !== after.level_epoch || before.state !== after.state) return {
         ...(completion ?? { events: [] }), resolutionObservation: { ...resolutionObservation },
+        ...(resolutionAnimation ? { resolutionAnimation } : {}),
       };
       const { local, choice } = proposal, confirmed = checked(proposal, first, second);
       const observedLaunch = local.observedLaunch || choice.kind === 'observe' && frames.length > 2
@@ -437,7 +441,7 @@ export function createSicArrangeTurnPosts(family = arrangeTurnPostsId): NativeFa
         : confirmed && choice.kind === 'select' ? 'The selection marks appeared around the addressed post.'
           : observedLaunch && !local.observedLaunch ? 'The animation shows a change involving the moving piece at its starting position.' : null;
       return { ...(completion ?? { events: [], ...(reviewEvidence ? { reviewEvidence } : {}) }),
-        resolutionObservation: { ...resolutionObservation } };
+        resolutionObservation: { ...resolutionObservation }, ...(resolutionAnimation ? { resolutionAnimation } : {}) };
     },
     state: () => ({ state, known }),
     restore(value: NativeRecord) {
@@ -520,4 +524,29 @@ export function measureTurnPostReturn(proposal: Proposal, first: NativeRows, sec
       .filter(([x, y]) => second[y]?.[x] === scene.marker).length;
   }
   return result;
+}
+
+/** Show the measured object, not the stationary vehicle during a post edit. */
+export function turnPostReturnAnimation(proposal: Proposal, first: NativeRows, second: NativeRows,
+  result: TurnPostReturnFacts): NativeReturnAnimation | undefined {
+  const { local, choice } = proposal, { scene } = local;
+  if (result.observed === 'selection' && choice.point) return observedSettledRegions(first, second, [
+    { label: 'Selection marks around the addressed piece', box: box(choice.point, scene.pitch - 1) },
+  ]);
+  if (result.observed === 'placement' && choice.point && choice.index !== undefined) return observedSettledRegions(first, second, [
+    { label: 'Previous position of the selected piece', box: box(proposal.choiceFacts.posts[choice.index]!.point, scene.pitch - 1) },
+    { label: 'Confirmed placement of the selected piece', box: box(choice.point, scene.pitch - 1) },
+  ]);
+  if ((result.observed === 'returned_translation' || result.observed === 'origin_changed') && result.frameIndex !== null) {
+    const radius = Math.max(...scene.actorMask.flatMap(point => point.map(Math.abs)));
+    const origin = box(scene.start, radius);
+    if (result.observed === 'returned_translation' && result.displacement) {
+      const target: NativePoint = [scene.start[0] + result.displacement[0], scene.start[1] + result.displacement[1]];
+      const destination = box(target, radius);
+      return { frameIndex: result.frameIndex, bounds: encloseReturnRegions(origin, [destination]),
+        focus: [{ label: 'Starting position', box: origin }, { label: 'Same silhouette during the launch', box: destination }] };
+    }
+    return { frameIndex: result.frameIndex, bounds: origin, focus: [{ label: 'Changed starting position; movement unconfirmed', box: origin }] };
+  }
+  return undefined;
 }
