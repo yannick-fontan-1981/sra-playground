@@ -75,6 +75,10 @@ Les [23 raisons expérimentales](../sic-clarity-integration/lot-1-observed/COMPA
 
 Le [test de la grammaire de main](../sic-clarity-integration/lot-1-observed/grammar-8ba33093.json) sur les clauses de 07 et 08 retrouve 4 217 textes identiques, dont 774 blancs. Les 268 autres champs manquent de candidat sur les deux rendus. Ce résultat ne qualifie ni la capture d’une décision sur la source commune ni son admission.
 
+## Reproduction finale sur GitHub
+
+Le [run 48611445109](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48611445109) sur `df610e5e5844fa9cef8b34b81963b615deee89fe` a reproduit le tableau, la vérification des deux modes, les 44 tests des producteurs expérimentaux et la comparaison de grammaire. Le contrôle TypeScript strict a réussi. Le SHA-256 de l’[archive de reproduction](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48611445109/artifacts/16437021302) est `e5ebd14ec337de55c801b0dceb190a7508a63ac434345b28e01ff9ad4022b7c3`. Les deux fichiers de preuve du viewer, les deux comparaisons expérimentales et le relevé de grammaire correspondent octet par octet aux fichiers de la branche. Ce run utilise la capture Chromium existante.
+
 ## Reproduire les contrôles hors moteur
 
 Depuis la racine du dépôt avec Node 24 et Python 3, ces commandes lisent les archives sans lancer de jeu.

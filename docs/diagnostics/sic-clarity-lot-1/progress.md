@@ -1,5 +1,19 @@
 # SIC — clarté du lot 1
 
+## Lot 1 clôturé sur la branche de revue · 10 décembre 2026
+
+Le [bilan détaillé des 21 jeux](BILAN-21.md) et les [preuves de continuité](continuity-061acd6c/README.md) sont enregistrés sur `89c136bce8230101a8caafcc958ef86a4aa9955f`, vérifié sur GitHub. La dernière modification de synthèse ne change ni les sources de contrôle ni les catalogues. **136 niveaux, 3 886 commandes et un reset, 11 661 verdicts.** Les 1 970 blancs comprennent 523 Why, 1 430 Check et 17 Observed. Les 9 691 champs restants conservent l’hérité. REGN garde sa note provisoire.
+
+| Contrôle | Source et run | Ce que la preuve établit |
+| --- | --- | --- |
+| Série 07 | `9cd99f85` · [48573161532](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48573161532) | 3 135 champs, 550 blancs, 2 585 orange. Le reset est le seul Observed admis de 07 et 08. |
+| Série 08 | `7deb0a6a` · [48574670714](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48574670714) | 1 350 champs, 224 blancs, 1 126 orange. |
+| Deux modes du viewer | `f0ab69c0` · [48604129231](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48604129231) | [4 485 champs et 2 990 images par mode](viewer-f0ab69c0/artifact-index.json). 24 liens et 62 opérations ciblées. Le panneau secondaire revient à la comparaison sur la page qui contient le reset. |
+| Continuité | `061acd6c` · [48601308206](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48601308206) | 27 témoins, 175 niveaux et 8 551 commandes. Les tickets de SS03 et SS04 concordent avec les reçus. |
+| Reproduction des archives | `df610e5e5844fa9cef8b34b81963b615deee89fe` · [48611445109](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48611445109) | TypeScript strict et 44 tests réussis. [Les deux catalogues expérimentaux](../sic-clarity-integration/lot-1-observed/COMPARAISONS.md), les deux reçus du viewer et la comparaison de grammaire sont identiques aux fichiers du dépôt. |
+
+**Reprise pour l’intégration commune.** `main` revérifié sur `8ba33093ab9a5df17b87dfc1e78ff1cf37d76a65`. Suivre la [fiche de rapprochement](../sic-clarity-integration/lot-1-series-07-08.md). Sur une branche d’intégration autorisée, commencer par séparer l’identité du reset de celle d’A130 avant l’insertion au catalogue commun. Tester explicitement A130, reset, A131. Réconcilier les 53 écarts antérieurs et les 771 propositions sur commande, avec le reset à part. Les 156 retours et les 23 raisons expérimentales nécessitent leurs propres captures après raccordement. Aucun transfert d’admission, aucune fusion ni publication dans le lot.
+
 ## 10 décembre · Contrat de continuité réussi
 
 Tête vérifiée `df610e5e5844fa9cef8b34b81963b615deee89fe`. Le [run 48601308206](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48601308206) sur `061acd6ca6b332c241431e67d4803815e4eead99` a réussi. Les [26 fichiers de tickets vérifiés](continuity-061acd6c/README.md) couvrent 27 témoins, 175 niveaux, 8 551 commandes et 4 945 continuations. Les parcours de SS03 et SS04, leurs séries et le reset après A130 concordent avec `9cd99f85`. Le moteur de résolution reste inchangé.
