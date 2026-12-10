@@ -14,7 +14,7 @@ function saved(file: string) {
 }
 const packets = (n: number) => saved('action-' + n);
 const forecasts = saved('frontier');
-function example(n: number, unresolved = false) {
+function example(n: number) {
   const p = packets(n);
   const { receipt, facts, proposal, capturedAt, continuation, completed, palette } = p;
   const { phase, a, b, refs } = facts;
@@ -65,8 +65,7 @@ function example(n: number, unresolved = false) {
   const rendered = projectResolutionReasoning(receipt, plan, completed, boards)!;
   const show = (c: any) => resolutionSentence(c, palette, choice)!;
   const read = () => preparedPhysicalReturn(receipt, choice, completed, boards);
-  if (unresolved) assert.equal(read(), undefined);
-  else {
+  {
     assert.ok(rendered.findingCoversObservation);
     assert.deepEqual(rendered.finding, read());
   }
@@ -94,8 +93,14 @@ test('the current walk, first push, later placement and predicted access stay di
   part.boards.after[14][32] ^= 1;
   assert.equal(part.read(), undefined);
   assert.match(example(40).observed, /rightward movement covered 3 pixels/);
-  // The native walk check disagreed with the mechanism trial. Keep the prior finding.
-  const last = example(41, true);
+  // Distinguish the observational walk guard from the independently matched silhouettes.
+  const last = example(41);
+  assert.match(last.observed, /37, 15.5.*within the planned cell at pixel \(36.5, 16\).*stayed at pixel \(33.5, 15.5\)/);
+  last.choice.facts.step.to[0] -= 6;
+  assert.equal(last.read(), undefined, 'the same center cannot establish an arrival one cell away');
+  const unsupported = example(41);
+  delete unsupported.receipt.nativeCheck.experimentVerdict;
+  assert.equal(unsupported.read(), undefined);
   assert.equal(last.receipt.nativeCheck.matched, false);
   assert.match(last.check, /whether Down brings the center of the controlled piece into the planned cell at pixel \(36.5, 16\).*stays at pixel \(33.5, 15.5\)/);
   assert.doesNotMatch(last.check, /contact|push|37, 15.5|Left/);

@@ -43,7 +43,7 @@ function approachReturn(choice: CapturedChoiceRationale, r: DirectionalReturn, {
   const step = choice.facts.step as LayoutStep;
   const point = (p: unknown): p is XY => Array.isArray(p) && p.length === 2 && p.every(natural);
   if (!proof?.actor || !proof.part || proof.actor === proof.part || !point(proof.pitch) || !proof.pitch.every(Boolean)
-    || !(r.nativeCheck?.matched === true && ['walk_confirmed', 'approach_pose_confirmed'].includes(r.nativeCheck.reason)
+    || !(r.nativeCheck?.matched === true && ['walk_confirmed', 'approach_pose_confirmed'].includes(r.nativeCheck.reason ?? '')
       || r.nativeCheck?.reason === 'walk_observation_changed' && r.nativeCheck.experimentVerdict === 'supported' && proof.steps === 1)
     || step?.stage !== 'move'
     || step.op !== 'ACTION' + r.command || !point(step.p) || !point(step.to) || !point(step.c) || !point(step.placed)
