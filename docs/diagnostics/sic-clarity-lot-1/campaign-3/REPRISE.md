@@ -11,3 +11,7 @@ Repartir des [preuves de la campagne 2](../campaign-2/CONTROLES.md) et de la [co
 - SS04 A129–132. Le résumé écarte la page entière dès qu’une récupération n’est pas adressable. Distinguer la commande, son reset et la suivante.
 
 Prochaine action : recomposer les intentions depuis les seuls faits disponibles avant la commande et les observations depuis les retours archivés. Comparer aux textes hérités opération par opération, puis figer les décisions. Réexaminer les sept séries dans l’ordre. Vérifier les deux lectures, le résumé, le registre et la continuité. Synchroniser depuis main uniquement à la fin.
+
+### Série 1 · première passe
+
+Contrôles et marqueurs `bc5abc3b`. Résumé et reset `68bb3633` (A129–132 relues dans Chromium sur les données de campagne 2). Les essais de panneau et l’appui à distance ont 503 Why et 535 Check proposés pour DC22 après comparaison. Les 5 tests de déplacement à distance et les 3 tests de comparaison passent. Vérifier les retours, les exclusions et les sceaux sur les 21 sessions avant de compter ces gains.

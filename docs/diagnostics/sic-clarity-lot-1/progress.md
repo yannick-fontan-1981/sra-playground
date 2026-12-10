@@ -1,5 +1,11 @@
 # SIC — clarté du lot 1
 
+[Campagne 3](campaign-3/REPRISE.md)
+
+### Série 1 · première passe
+
+Contrôles et marqueurs `bc5abc3b`. Résumé et reset `68bb3633` (A129–132 relues dans Chromium sur les données de campagne 2). Les essais de panneau et l’appui à distance ont 503 Why et 535 Check proposés pour DC22 après comparaison. Les 5 tests de déplacement à distance et les 3 tests de comparaison passent. Vérifier les retours, les exclusions et les sceaux sur les 21 sessions avant de compter ces gains.
+
 ## 10 décembre · Fin de la deuxième campagne · Lot 1 synchronisé
 
 [Résultats des 21 jeux](campaign-2/BILAN-21.md) · [Exemples anglais](campaign-2/EXEMPLES.md) · [Mesures et limites](campaign-2/CONTROLES.md) · [Passage à l’intégration commune](../sic-clarity-integration/lot-1-campaign-2.md)
