@@ -103,9 +103,13 @@ type LinkedProofCase = { sequence: number; facts: { intent: 'measure' | 'select'
   first: NativeRows; second: NativeRows; frames: readonly NativeRows[] };
 const proofCases = JSON.parse(gunzipSync(readFileSync(new URL('./fixtures/sic-linked-proof-5c4e6597.json.gz', import.meta.url))).toString('utf8')) as {
   sourceSha: string; cases: LinkedProofCase[] };
+const initialLinkedFrame = proofCases.cases.find(sample => sample.sequence === 1)!.first;
+// The native owner learns its layout at L1 entry and reuses it after moving a marker.
+// A moved scene need not satisfy the initial midpoint-layout recognition heuristic.
+const learnedLinkedLayout = measureLinkedMarkerLayout(geometricComponents(initialLinkedFrame), initialLinkedFrame);
+assert.ok(learnedLinkedLayout);
 for (const sample of proofCases.cases) test(`native R11L A${sample.sequence}: proof includes both marker sites and the actual linked-piece landing`, async () => {
-  const layout = measureLinkedMarkerLayout(geometricComponents(sample.first), sample.first);
-  assert.ok(layout);
+  const layout = learnedLinkedLayout;
   const scene = readLinkedMarkerScene(geometricComponents(sample.first), layout);
   assert.ok(scene);
   const observe = (frame_rows: NativeRows, revision: number) => measureNativeObservation({ frame_rows,

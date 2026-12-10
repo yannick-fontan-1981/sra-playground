@@ -11,5 +11,12 @@
   "requestedFromLevel": 1,
   "parallelWorkers": 1,
   "reviewedSourceSha": "5c4e65977e91c78c68fa8b3ecca7304e4fb63659",
-  "notes": "R11L and CATR retain physical comparison images; CATR explains newly detected frames and unaccepted full occupancy; UPST corrects access-vs-contact and equal-size companions. No admission inferred."
+  "notes": "R11L and CATR retain physical comparison images; CATR explains newly detected frames and unaccepted full occupancy; UPST corrects access-vs-contact and equal-size companions. No admission inferred.",
+  "revision": 2,
+  "previousRun": {
+    "sourceSha": "69ece9b7f3bf0309eddf44dac12a13871a714ebb",
+    "runId": 48469148801,
+    "conclusion": "failed_before_replay",
+    "reason": "A2 proof test must reuse the A1 learned layout; corrected test passed locally"
+  }
 }

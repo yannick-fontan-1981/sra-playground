@@ -3,8 +3,8 @@
 ## Point de reprise
 - Branche : `codex/sic-clarity-lot-2`.
 - Base imposée et vérifiée sur GitHub : `966661d1a2537918c5bb9be20f980efafdabd2ef` (main, PR #318).
-- Stade : producteurs R11L, UPST et CATR ajoutés ; contrôle ciblé configuré. Aucun rejeu de cette source encore reçu au moment de ce gel.
-- SHA de code évalué : aucun nouveau rejeu à ce stade. F reste F (`4f9d2632957dfafcb9752a870435ca91d6ac4bc4`, run `48395000648`).
+- Stade : 6 jeux rejoués avec succès, 41 niveaux et 990 actions conformes à F. Revue complète des trois priorités effectuée ; nouvelle correction de leurs preuves et de trois champs UPST en cours de validation.
+- Sources évaluées : priorités `5c4e65977e91c78c68fa8b3ecca7304e4fb63659` ; AR25/BP35/CATL `874aeb063c4f63bbbe7b9abf35fe207809b4cccb`. Les notes F restent liées à `4f9d2632957dfafcb9752a870435ca91d6ac4bc4`.
 - Intégration main, campagne complète et publication : différées jusqu'au rapprochement des cinq lots, conformément à la demande.
 
 ## Preuves réutilisées avant tout rejeu
@@ -99,3 +99,14 @@ Les 97 actions R11L, 72 UPST et 121 CATR de `5c4e6597` ont maintenant été lues
 La demande ci-jointe rejoue les trois jeux depuis L1 sur le nouveau commit, sans changer les plafonds. Prochaine action exacte : attendre ce run ciblé, lire ses reçus puis contrôler uniquement les phrases et preuves modifiées en conservant les comparaisons des 870 champs déjà relus.
 
 La série AR25/BP35/CATL reste liée à `874aeb063c4f63bbbe7b9abf35fe207809b4cccb`, run `48468246045`. Les lignes de résultat reçues attestent déjà AR25 (255 actions, 8 niveaux) et BP35 (397, 9), toutes traces/prefixes F identiques et zéro certificat invalide ou preuve future/intraçable. Attendre la conclusion et CATL avant de déclarer la série complète.
+
+
+## Reprise après la série 2 vérifiée et les avis prioritaires
+
+- Série AR25/BP35/CATL **réussie** : source `874aeb063c4f63bbbe7b9abf35fe207809b4cccb`, run `48468246045`, job `148885648545`, artefact `16365410739`. 23 niveaux / 700 actions ; traces et tous les préfixes identiques à F ; aucun certificat invalide ou témoin futur, étranger ou introuvable. Digest de l'artefact : `sha256:dadf4354d5b25f871bea8834a4610f5f84ddf20b56d3bef7096aaa62011f70c0`.
+- Revue UPST source `5c4e6597` : 72 actions / 216 champs, note provisoire **3,0/5** ; propositions Why48, Check58, Observed14, aucune admission. Voir `upst-review.md` et `upst-actions-review.json`.
+- Revue CATR source `5c4e6597` : 121 actions / 363 champs, note provisoire **2,7/5** ; les verdicts distinguent avis textuel, preuve visuelle et admission. Voir `catr-review.md` et `catr-field-review-5c4e659.json`.
+- Le complément `69ece9b7f3bf0309eddf44dac12a13871a714ebb`, run `48469148801`, a passé le typecheck mais échoué **avant tout rejeu** sur le test R11L A2 : reconnaissance initiale relancée à tort après déplacement. Le test corrigé reprend le layout acquis en A1, comme la mémoire native. Les neuf tests R11L passent localement sur les sources exactes et les fixtures natives.
+- Le présent changement de demande relance seulement R11L, UPST, CATR avec cette correction de test. Ne pas attribuer à69ece9b7 un succès natif qu'il n'a pas produit.
+
+Prochaine action exacte : lire la nouvelle exécution prioritaire, revoir A28 Check et A38/A39 Why UPST, le lien entre cadres CATR et les images R11L/CATR ; publier la revue R11L5c. Poursuivre la revue des 700 champs d'action de la série2 (2100 champs) ; ensuite intégrer la petite série CGWL/COLM/COMB/CONN. CGWL est préparé en blobs avec cinq contre-exemples, non encore rejoué.
