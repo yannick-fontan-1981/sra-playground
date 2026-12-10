@@ -1,0 +1,142 @@
+{
+  "schema": "sic.clarity-lot-1-artifact.v1",
+  "sourceSha": "73aa8ed06f3bfdcf2d64e071d6ae750c8faf2817",
+  "runId": 48550003121,
+  "artifactId": 16407258497,
+  "archiveSha256": "5b4814a89ba687ca8f3bf49a715dec84082f6b2c12168f565dec47495f324a79",
+  "nativeVerified": true,
+  "levels": 20,
+  "actions": 310,
+  "eventTracesMatchF": true,
+  "resets": 0,
+  "undos": 0,
+  "editorialApproval": false,
+  "rawLogs": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48550003121/artifacts/16407258497",
+  "files": [
+    {
+      "path": "ISOS-comparisons.pending.json.gz",
+      "sha256": "2694ef4e3c24196c18dd273a605fabacd3a54839ab3fa0389dd6089399e3ede6",
+      "bytes": 18113
+    },
+    {
+      "path": "ISOS-reading.json.gz",
+      "sha256": "d4790b64702d2b52a4e35426a178eab7f084099a9f2dff5a1dd9471aa08f03e5",
+      "bytes": 24207
+    },
+    {
+      "path": "ISOS-receipt.json",
+      "sha256": "efcfd669636d354b096bd1e6ac1068643e3762fa0d4a86a8c6ce4555625d2af7",
+      "bytes": 18213
+    },
+    {
+      "path": "ISOS-route-comparison.json",
+      "sha256": "380869d682ac701d677e0669ab0f6eb2126d2112328ff638eaf0a8e0ca742227",
+      "bytes": 5256
+    },
+    {
+      "path": "ISOS-source-proof.json.gz",
+      "sha256": "247d39f3e5119180e3fa399a8030dca0ae6a7ea87da50f005717c90fc6578d34",
+      "bytes": 170779
+    },
+    {
+      "path": "KEYD-comparisons.pending.json.gz",
+      "sha256": "285739b2af4d3e7e6103b4daf1000826da45af6c80b14bf1a73b418025263544",
+      "bytes": 77337
+    },
+    {
+      "path": "KEYD-reading.json.gz",
+      "sha256": "6ac96ac861b1a4dd0f3049726b0266826fac9738102d60380bf7c8cc613c4df7",
+      "bytes": 36670
+    },
+    {
+      "path": "KEYD-receipt.json",
+      "sha256": "a921eda06a74579d5906d2ff8c0ebb5f2bd54f2e0fe7f14b560d624223a51a12",
+      "bytes": 46898
+    },
+    {
+      "path": "KEYD-route-comparison.json",
+      "sha256": "f24735b5a99fd9076103f85c3d63e1a279a22d1f9f6d12cc20c129b60819d445",
+      "bytes": 5266
+    },
+    {
+      "path": "KEYD-source-proof.json.gz",
+      "sha256": "feca8cc1359c9e4a25371143944e6fb4ab52765f288b713b60807e0b929b1725",
+      "bytes": 527546
+    },
+    {
+      "path": "SB26-comparisons.pending.json.gz",
+      "sha256": "6b1c8f48e3f593db27e231f255c06d06e9737b62d742a45a8a1da9e9903716f4",
+      "bytes": 53487
+    },
+    {
+      "path": "SB26-reading.json.gz",
+      "sha256": "141743b14384aa89760510331bca5e1677ac34ab136c86de194355a1aa2fbcc2",
+      "bytes": 25279
+    },
+    {
+      "path": "SB26-receipt.json",
+      "sha256": "961654ff532a6125ccbfc746053eaea2ab1aa109b8398e9ad8be8e20d7556d29",
+      "bytes": 44125
+    },
+    {
+      "path": "SB26-route-comparison.json",
+      "sha256": "0813269377405df8dd8dec355e0f7ef9f0ba024ca5319387148ae9405b2f96bf",
+      "bytes": 5649
+    },
+    {
+      "path": "SB26-source-proof.json.gz",
+      "sha256": "246b021cfab21608d164b728bf9975b8956c940b7eac4e5cbf8d734eed6d3fb8",
+      "bytes": 767634
+    },
+    {
+      "path": "code-validation.json",
+      "sha256": "b42e6c5d9842765e8db70152e1a987293c5c0fc13a1d663d015dfd8fda218823",
+      "bytes": 292
+    },
+    {
+      "path": "execution.json",
+      "sha256": "f332edcf7431f61456cbdad7855008ec7907dcc843ff325865c978891caf99a5",
+      "bytes": 307
+    },
+    {
+      "path": "independent-verification.json",
+      "sha256": "21bba20e6d025306eebc35365c3b2b8f765aa77766164d893ec278eee443c312",
+      "bytes": 1652
+    },
+    {
+      "path": "manifest.json",
+      "sha256": "a0e188c2c1d1f10db63ad7475ca11a59251cca9f139b4b1258a6f9591f8f7f78",
+      "bytes": 12412
+    },
+    {
+      "path": "route-comparison.json",
+      "sha256": "b8b04ba3cf18b9141a72b8288d05707bb98bc6dc190be9ae73a57ec23f568fdf",
+      "bytes": 18276
+    },
+    {
+      "path": "source-sha.txt",
+      "sha256": "6d41f0903989ca649d300be6342a44731d8536e7c2e0f8f6696a667cb7fde093",
+      "bytes": 41
+    },
+    {
+      "path": "viewer/isos.json.gz",
+      "sha256": "adf73fa57b1b2a6b8ec21f206c19710d9c7eec5934a8fee8b231702d444093c9",
+      "bytes": 116373
+    },
+    {
+      "path": "viewer/keyd.json.gz",
+      "sha256": "5af200d73617e48e909641d8d5b7e1b346cd508694f802e200d64492a7941bbc",
+      "bytes": 219788
+    },
+    {
+      "path": "viewer/manifest.json",
+      "sha256": "f03c8587f0552e3e3bf69797d5842bd8270fb104971e096d3cc0993b2bd8fdcd",
+      "bytes": 777
+    },
+    {
+      "path": "viewer/sb26.json.gz",
+      "sha256": "9a783b1372503601f1114ca9c0bc3421f90d38b2e6e64d4e35b39e6675fb9c93",
+      "bytes": 167641
+    }
+  ]
+}

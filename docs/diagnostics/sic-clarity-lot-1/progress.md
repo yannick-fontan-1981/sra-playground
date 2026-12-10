@@ -12,7 +12,7 @@ Branche `codex/sic-clarity-lot-1`, tête de départ vérifiée `1cbf184b1993db96
 
 Les index [04](native-17ead5ea/artifact-index.json) et [05](native-1cbf184b/artifact-index.json) identifient les preuves, les archives et les journaux. Les deux ZIP correspondent aux empreintes GitHub. Le contrôle indépendant de 04 et 05 compare les 37 préfixes, les budgets, les six traces publiques et les six traces d’événements aux fichiers F. Zéro reset ou undo. Les 2 367 références aux lignes de détail, d’exécution et de retour sont vérifiées aux offsets indiqués. Aucun rejeu nécessaire. Les 2 367 champs restent en attente éditoriale à ce stade.
 
-**Série 06 demandée** par `series-06-isos-keyd-sb26-facets-inventory-slots`. Source demandée `73aa8ed06f3bfdcf2d64e071d6ae750c8faf2817`, [run 48550003121](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48550003121) en cours. Les reçus F, leurs empreintes, les notes et les 20 préfixes ont été relus. F compte 33, 153 et 124 actions. Les 18 tests locaux des trois producteurs réussissent.
+**Série 06 vérifiée** pour `series-06-isos-keyd-sb26-facets-inventory-slots`. Source vérifiée `73aa8ed06f3bfdcf2d64e071d6ae750c8faf2817`, [run 48550003121](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48550003121) terminé. Les reçus F, leurs empreintes, les notes et les 20 préfixes ont été relus. ISOS 33, KEYD 153, SB26 124. Les 20 préfixes, les budgets, les trois traces et les trois eventTrace concordent avec F. Aucune récupération. TypeScript et 122 tests réussis. Les [preuves](native-73aa8ed0/artifact-index.json) et le [contrôle indépendant](native-73aa8ed0/independent-verification.json) couvrent les 930 lignes référencées dans les fichiers natifs.
 
 ### Série 03 relue sur chaque action
 
@@ -25,7 +25,7 @@ Les index [04](native-17ead5ea/artifact-index.json) et [05](native-1cbf184b/arti
 
 383 champs admissibles sur 3 045, aucun triplet. Les catalogues portent sur la session exacte et restent propres au viewer du lot. CD82 A88 situe le geste qui prépare la marque orange, mais le résultat perd l’effet physique. DC22 A553 et A570 ont le même Why, admis uniquement après le déplacement conjoint constaté à A569. ETAG A131 garde le Check du pas immédiat. Le Why généralise à plusieurs précédents à partir d’un témoin comparable.
 
-**Prochaine action exacte** — Vérifier dans le navigateur les 15 actions demandées par `series-03-exact-fields`, collecter le run 06 puis poursuivre les lectures 04 à 06 à partir de leurs propres preuves. Les anciennes consignes de reprise ci-dessous sont historiques.
+**Prochaine action exacte** — Vérifier dans le navigateur les 15 actions demandées par `series-03-exact-fields` sur `e1545e657a9ec4716249ec9e7bef8017f582d6b2` (run 48550766163), puis poursuivre les lectures 04 à 06 à partir de leurs propres preuves. Les anciennes consignes de reprise ci-dessous sont historiques.
 
 <details>
 <summary>Historique des séries 01 à 05 avant la reprise</summary>

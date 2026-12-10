@@ -1,0 +1,2861 @@
+{
+  "code": "SB26",
+  "sourceIdentitySchema": "sic.measured-source-identity.v2",
+  "sourceSha": "73aa8ed06f3bfdcf2d64e071d6ae750c8faf2817",
+  "checkoutDirty": false,
+  "sourceDirty": false,
+  "sourceTreeFingerprint": "ea16adb0b411848c34942e94eca31154b77bc37cd9291fac8c28aeba908224f4",
+  "frozenSourceTreeFingerprint": "ea16adb0b411848c34942e94eca31154b77bc37cd9291fac8c28aeba908224f4",
+  "instrumentationSha": "73aa8ed06f3bfdcf2d64e071d6ae750c8faf2817",
+  "startLevel": 1,
+  "target": 8,
+  "mode": "sic",
+  "parallelWorkers": 1,
+  "wallMs": 60617,
+  "rationaleAudit": {
+    "actions": 124,
+    "unavailable": 0,
+    "missingWhy": 0,
+    "restatedPlan": 0,
+    "missingChoice": 0,
+    "invalidChoice": 0,
+    "untraceableEvidence": 0,
+    "futureEvidence": 0,
+    "foreignEvidence": 0,
+    "unreviewed": 124,
+    "qualified": 0,
+    "gaps": 124,
+    "operations": 124,
+    "recoveryEvents": 0,
+    "recoveryGaps": 0,
+    "timelineActions": 124,
+    "coverageComplete": true,
+    "levelCoverage": [
+      {
+        "level": 1,
+        "actions": 9,
+        "timeline": 9,
+        "completedAt": 9
+      },
+      {
+        "level": 2,
+        "actions": 15,
+        "timeline": 15,
+        "completedAt": 24
+      },
+      {
+        "level": 3,
+        "actions": 15,
+        "timeline": 15,
+        "completedAt": 39
+      },
+      {
+        "level": 4,
+        "actions": 15,
+        "timeline": 15,
+        "completedAt": 54
+      },
+      {
+        "level": 5,
+        "actions": 17,
+        "timeline": 17,
+        "completedAt": 71
+      },
+      {
+        "level": 6,
+        "actions": 19,
+        "timeline": 19,
+        "completedAt": 90
+      },
+      {
+        "level": 7,
+        "actions": 17,
+        "timeline": 17,
+        "completedAt": 107
+      },
+      {
+        "level": 8,
+        "actions": 17,
+        "timeline": 17,
+        "completedAt": 124
+      }
+    ]
+  },
+  "eventTrace": "e926963b82a309d7062f53bc8af655282b5eced4b66ca38c38a117a55bea703a",
+  "auditMs": 1232,
+  "recoveries": {
+    "reset": 0,
+    "undo": 0
+  },
+  "resumes": 123,
+  "gaps": {
+    "continued": {
+      "count": 0,
+      "median": null
+    },
+    "boundary": {
+      "count": 123,
+      "median": 413
+    }
+  },
+  "series": [],
+  "pathKinds": [],
+  "effects": [
+    [
+      6,
+      {
+        "x": 35,
+        "y": 58
+      },
+      20,
+      [
+        33,
+        56,
+        38,
+        61
+      ],
+      1,
+      0,
+      "P05",
+      "sic_verify_matching_slot_transfers",
+      "Select a token that fits an empty slot",
+      1
+    ],
+    [
+      6,
+      {
+        "x": 22,
+        "y": 29
+      },
+      53,
+      [
+        21,
+        28,
+        63,
+        61
+      ],
+      7,
+      0,
+      "P05",
+      "sic_verify_matching_slot_transfers",
+      "Put the selected token into its matching slot",
+      2
+    ],
+    [
+      6,
+      {
+        "x": 19,
+        "y": 58
+      },
+      20,
+      [
+        17,
+        56,
+        22,
+        61
+      ],
+      1,
+      0,
+      "P02",
+      "sic_verify_matching_slot_transfers",
+      "Select a token that fits an empty slot",
+      3
+    ],
+    [
+      6,
+      {
+        "x": 28,
+        "y": 29
+      },
+      53,
+      [
+        17,
+        28,
+        62,
+        61
+      ],
+      7,
+      0,
+      "P02",
+      "sic_verify_matching_slot_transfers",
+      "Put the selected token into its matching slot",
+      4
+    ],
+    [
+      6,
+      {
+        "x": 43,
+        "y": 58
+      },
+      20,
+      [
+        41,
+        56,
+        46,
+        61
+      ],
+      1,
+      0,
+      "P02",
+      "sic_verify_matching_slot_transfers",
+      "Select a token that fits an empty slot",
+      4
+    ],
+    [
+      6,
+      {
+        "x": 34,
+        "y": 29
+      },
+      53,
+      [
+        33,
+        28,
+        61,
+        61
+      ],
+      7,
+      0,
+      "P02",
+      "sic_verify_matching_slot_transfers",
+      "Put the selected token into its matching slot",
+      4
+    ],
+    [
+      6,
+      {
+        "x": 27,
+        "y": 58
+      },
+      20,
+      [
+        25,
+        56,
+        30,
+        61
+      ],
+      1,
+      0,
+      "P02",
+      "sic_verify_matching_slot_transfers",
+      "Select a token that fits an empty slot",
+      4
+    ],
+    [
+      6,
+      {
+        "x": 40,
+        "y": 29
+      },
+      53,
+      [
+        25,
+        28,
+        60,
+        61
+      ],
+      7,
+      0,
+      "P02",
+      "sic_verify_matching_slot_transfers",
+      "Put the selected token into its matching slot",
+      4
+    ],
+    [
+      5,
+      null,
+      752,
+      [
+        7,
+        0,
+        63,
+        60
+      ],
+      118,
+      1,
+      "P05",
+      "sic_verify_matching_slot_transfers",
+      "Submit the filled sequence",
+      4
+    ],
+    [
+      6,
+      {
+        "x": 31,
+        "y": 58
+      },
+      20,
+      [
+        29,
+        56,
+        34,
+        61
+      ],
+      1,
+      1,
+      "P05",
+      "sic_verify_matching_slot_transfers",
+      "Select a token that fits an empty slot",
+      1
+    ],
+    [
+      6,
+      {
+        "x": 22,
+        "y": 22
+      },
+      53,
+      [
+        21,
+        21,
+        63,
+        61
+      ],
+      7,
+      1,
+      "P05",
+      "sic_verify_matching_slot_transfers",
+      "Put the selected token into its matching slot",
+      2
+    ],
+    [
+      6,
+      {
+        "x": 17,
+        "y": 58
+      },
+      20,
+      [
+        15,
+        56,
+        20,
+        61
+      ],
+      1,
+      1,
+      "P02",
+      "sic_verify_matching_slot_transfers",
+      "Select a token that fits an empty slot",
+      3
+    ],
+    [
+      6,
+      {
+        "x": 28,
+        "y": 22
+      },
+      53,
+      [
+        15,
+        21,
+        62,
+        61
+      ],
+      7,
+      1,
+      "P02",
+      "sic_verify_matching_slot_transfers",
+      "Put the selected token into its matching slot",
+      4
+    ],
+    [
+      6,
+      {
+        "x": 10,
+        "y": 58
+      },
+      20,
+      [
+        8,
+        56,
+        13,
+        61
+      ],
+      1,
+      1,
+      "P02",
+      "sic_verify_matching_slot_transfers",
+      "Select a token that fits an empty slot",
+      4
+    ],
+    [
+      6,
+      {
+        "x": 22,
+        "y": 36
+      },
+      53,
+      [
+        8,
+        35,
+        61,
+        61
+      ],
+      7,
+      1,
+      "P02",
+      "sic_verify_matching_slot_transfers",
+      "Put the selected token into its matching slot",
+      4
+    ],
+    [
+      6,
+      {
+        "x": 45,
+        "y": 58
+      },
+      20,
+      [
+        43,
+        56,
+        48,
+        61
+      ],
+      1,
+      1,
+      "P02",
+      "sic_verify_matching_slot_transfers",
+      "Select a token that fits an empty slot",
+      4
+    ],
+    [
+      6,
+      {
+        "x": 28,
+        "y": 36
+      },
+      53,
+      [
+        27,
+        35,
+        60,
+        61
+      ],
+      7,
+      1,
+      "P02",
+      "sic_verify_matching_slot_transfers",
+      "Put the selected token into its matching slot",
+      4
+    ],
+    [
+      6,
+      {
+        "x": 24,
+        "y": 58
+      },
+      20,
+      [
+        22,
+        56,
+        27,
+        61
+      ],
+      1,
+      1,
+      "P02",
+      "sic_verify_matching_slot_transfers",
+      "Select a token that fits an empty slot",
+      4
+    ],
+    [
+      6,
+      {
+        "x": 34,
+        "y": 36
+      },
+      53,
+      [
+        22,
+        35,
+        59,
+        61
+      ],
+      7,
+      1,
+      "P02",
+      "sic_verify_matching_slot_transfers",
+      "Put the selected token into its matching slot",
+      4
+    ],
+    [
+      6,
+      {
+        "x": 52,
+        "y": 58
+      },
+      20,
+      [
+        50,
+        56,
+        55,
+        61
+      ],
+      1,
+      1,
+      "P02",
+      "sic_verify_matching_slot_transfers",
+      "Select a token that fits an empty slot",
+      4
+    ],
+    [
+      6,
+      {
+        "x": 40,
+        "y": 36
+      },
+      53,
+      [
+        39,
+        35,
+        58,
+        61
+      ],
+      7,
+      1,
+      "P02",
+      "sic_verify_matching_slot_transfers",
+      "Put the selected token into its matching slot",
+      4
+    ],
+    [
+      6,
+      {
+        "x": 38,
+        "y": 58
+      },
+      20,
+      [
+        36,
+        56,
+        41,
+        61
+      ],
+      1,
+      1,
+      "P02",
+      "sic_verify_matching_slot_transfers",
+      "Select a token that fits an empty slot",
+      4
+    ],
+    [
+      6,
+      {
+        "x": 40,
+        "y": 22
+      },
+      53,
+      [
+        36,
+        21,
+        57,
+        61
+      ],
+      7,
+      1,
+      "P02",
+      "sic_verify_matching_slot_transfers",
+      "Put the selected token into its matching slot",
+      4
+    ],
+    [
+      5,
+      null,
+      769,
+      [
+        8,
+        1,
+        63,
+        60
+      ],
+      227,
+      2,
+      "P05",
+      "sic_verify_matching_slot_transfers",
+      "Submit the filled sequence",
+      4
+    ],
+    [
+      6,
+      {
+        "x": 52,
+        "y": 58
+      },
+      20,
+      [
+        50,
+        56,
+        55,
+        61
+      ],
+      1,
+      2,
+      "P05",
+      "sic_verify_matching_slot_transfers",
+      "Select a token that fits an empty slot",
+      1
+    ],
+    [
+      6,
+      {
+        "x": 19,
+        "y": 23
+      },
+      53,
+      [
+        18,
+        22,
+        63,
+        61
+      ],
+      7,
+      2,
+      "P05",
+      "sic_verify_matching_slot_transfers",
+      "Put the selected token into its matching slot",
+      2
+    ],
+    [
+      6,
+      {
+        "x": 17,
+        "y": 58
+      },
+      20,
+      [
+        15,
+        56,
+        20,
+        61
+      ],
+      1,
+      2,
+      "P02",
+      "sic_verify_matching_slot_transfers",
+      "Select a token that fits an empty slot",
+      3
+    ],
+    [
+      6,
+      {
+        "x": 19,
+        "y": 35
+      },
+      53,
+      [
+        15,
+        34,
+        62,
+        61
+      ],
+      7,
+      2,
+      "P02",
+      "sic_verify_matching_slot_transfers",
+      "Put the selected token into its matching slot",
+      4
+    ],
+    [
+      6,
+      {
+        "x": 24,
+        "y": 58
+      },
+      20,
+      [
+        22,
+        56,
+        27,
+        61
+      ],
+      1,
+      2,
+      "P02",
+      "sic_verify_matching_slot_transfers",
+      "Select a token that fits an empty slot",
+      4
+    ],
+    [
+      6,
+      {
+        "x": 25,
+        "y": 35
+      },
+      53,
+      [
+        22,
+        34,
+        61,
+        61
+      ],
+      7,
+      2,
+      "P02",
+      "sic_verify_matching_slot_transfers",
+      "Put the selected token into its matching slot",
+      4
+    ],
+    [
+      6,
+      {
+        "x": 31,
+        "y": 58
+      },
+      20,
+      [
+        29,
+        56,
+        34,
+        61
+      ],
+      1,
+      2,
+      "P02",
+      "sic_verify_matching_slot_transfers",
+      "Select a token that fits an empty slot",
+      4
+    ],
+    [
+      6,
+      {
+        "x": 31,
+        "y": 23
+      },
+      53,
+      [
+        29,
+        22,
+        60,
+        61
+      ],
+      7,
+      2,
+      "P02",
+      "sic_verify_matching_slot_transfers",
+      "Put the selected token into its matching slot",
+      4
+    ],
+    [
+      6,
+      {
+        "x": 45,
+        "y": 58
+      },
+      20,
+      [
+        43,
+        56,
+        48,
+        61
+      ],
+      1,
+      2,
+      "P02",
+      "sic_verify_matching_slot_transfers",
+      "Select a token that fits an empty slot",
+      4
+    ],
+    [
+      6,
+      {
+        "x": 37,
+        "y": 35
+      },
+      53,
+      [
+        36,
+        34,
+        59,
+        61
+      ],
+      7,
+      2,
+      "P02",
+      "sic_verify_matching_slot_transfers",
+      "Put the selected token into its matching slot",
+      4
+    ],
+    [
+      6,
+      {
+        "x": 38,
+        "y": 58
+      },
+      20,
+      [
+        36,
+        56,
+        41,
+        61
+      ],
+      1,
+      2,
+      "P02",
+      "sic_verify_matching_slot_transfers",
+      "Select a token that fits an empty slot",
+      4
+    ],
+    [
+      6,
+      {
+        "x": 43,
+        "y": 35
+      },
+      53,
+      [
+        36,
+        34,
+        58,
+        61
+      ],
+      7,
+      2,
+      "P02",
+      "sic_verify_matching_slot_transfers",
+      "Put the selected token into its matching slot",
+      4
+    ],
+    [
+      6,
+      {
+        "x": 10,
+        "y": 58
+      },
+      20,
+      [
+        8,
+        56,
+        13,
+        61
+      ],
+      1,
+      2,
+      "P02",
+      "sic_verify_matching_slot_transfers",
+      "Select a token that fits an empty slot",
+      4
+    ],
+    [
+      6,
+      {
+        "x": 43,
+        "y": 23
+      },
+      53,
+      [
+        8,
+        22,
+        57,
+        61
+      ],
+      7,
+      2,
+      "P02",
+      "sic_verify_matching_slot_transfers",
+      "Put the selected token into its matching slot",
+      4
+    ],
+    [
+      5,
+      null,
+      673,
+      [
+        8,
+        1,
+        63,
+        60
+      ],
+      264,
+      3,
+      "P05",
+      "sic_verify_matching_slot_transfers",
+      "Submit the filled sequence",
+      4
+    ],
+    [
+      6,
+      {
+        "x": 10,
+        "y": 58
+      },
+      20,
+      [
+        8,
+        56,
+        13,
+        61
+      ],
+      1,
+      3,
+      "P05",
+      "sic_verify_matching_slot_transfers",
+      "Select a token that fits an empty slot",
+      1
+    ],
+    [
+      6,
+      {
+        "x": 19,
+        "y": 22
+      },
+      53,
+      [
+        8,
+        21,
+        63,
+        61
+      ],
+      7,
+      3,
+      "P05",
+      "sic_verify_matching_slot_transfers",
+      "Put the selected token into its matching slot",
+      2
+    ],
+    [
+      6,
+      {
+        "x": 31,
+        "y": 58
+      },
+      20,
+      [
+        29,
+        56,
+        34,
+        61
+      ],
+      1,
+      3,
+      "P02",
+      "sic_verify_matching_slot_transfers",
+      "Select a token that fits an empty slot",
+      3
+    ],
+    [
+      6,
+      {
+        "x": 25,
+        "y": 22
+      },
+      53,
+      [
+        24,
+        21,
+        62,
+        61
+      ],
+      7,
+      3,
+      "P02",
+      "sic_verify_matching_slot_transfers",
+      "Put the selected token into its matching slot",
+      4
+    ],
+    [
+      6,
+      {
+        "x": 52,
+        "y": 58
+      },
+      20,
+      [
+        50,
+        56,
+        55,
+        61
+      ],
+      1,
+      3,
+      "P05",
+      "sic_verify_matching_slot_transfers",
+      "Select the token that links the secondary sequence",
+      4
+    ],
+    [
+      6,
+      {
+        "x": 31,
+        "y": 22
+      },
+      53,
+      [
+        30,
+        21,
+        61,
+        61
+      ],
+      7,
+      3,
+      "P05",
+      "sic_verify_matching_slot_transfers",
+      "Place the link where its expanded sequence fits the reference",
+      4
+    ],
+    [
+      6,
+      {
+        "x": 45,
+        "y": 58
+      },
+      20,
+      [
+        43,
+        56,
+        48,
+        61
+      ],
+      1,
+      3,
+      "P02",
+      "sic_verify_matching_slot_transfers",
+      "Select a token that fits an empty slot",
+      4
+    ],
+    [
+      6,
+      {
+        "x": 31,
+        "y": 36
+      },
+      53,
+      [
+        30,
+        35,
+        60,
+        61
+      ],
+      7,
+      3,
+      "P02",
+      "sic_verify_matching_slot_transfers",
+      "Put the selected token into its matching slot",
+      4
+    ],
+    [
+      6,
+      {
+        "x": 17,
+        "y": 58
+      },
+      20,
+      [
+        15,
+        56,
+        20,
+        61
+      ],
+      1,
+      3,
+      "P02",
+      "sic_verify_matching_slot_transfers",
+      "Select a token that fits an empty slot",
+      4
+    ],
+    [
+      6,
+      {
+        "x": 37,
+        "y": 36
+      },
+      53,
+      [
+        15,
+        35,
+        59,
+        61
+      ],
+      7,
+      3,
+      "P02",
+      "sic_verify_matching_slot_transfers",
+      "Put the selected token into its matching slot",
+      4
+    ],
+    [
+      6,
+      {
+        "x": 24,
+        "y": 58
+      },
+      20,
+      [
+        22,
+        56,
+        27,
+        61
+      ],
+      1,
+      3,
+      "P02",
+      "sic_verify_matching_slot_transfers",
+      "Select a token that fits an empty slot",
+      4
+    ],
+    [
+      6,
+      {
+        "x": 37,
+        "y": 22
+      },
+      53,
+      [
+        22,
+        21,
+        58,
+        61
+      ],
+      7,
+      3,
+      "P02",
+      "sic_verify_matching_slot_transfers",
+      "Put the selected token into its matching slot",
+      4
+    ],
+    [
+      6,
+      {
+        "x": 38,
+        "y": 58
+      },
+      20,
+      [
+        36,
+        56,
+        41,
+        61
+      ],
+      1,
+      3,
+      "P02",
+      "sic_verify_matching_slot_transfers",
+      "Select a token that fits an empty slot",
+      4
+    ],
+    [
+      6,
+      {
+        "x": 43,
+        "y": 22
+      },
+      53,
+      [
+        36,
+        21,
+        57,
+        61
+      ],
+      7,
+      3,
+      "P02",
+      "sic_verify_matching_slot_transfers",
+      "Put the selected token into its matching slot",
+      4
+    ],
+    [
+      5,
+      null,
+      575,
+      [
+        0,
+        0,
+        63,
+        60
+      ],
+      227,
+      4,
+      "P05",
+      "sic_verify_matching_slot_transfers",
+      "Submit the filled sequence",
+      4
+    ],
+    [
+      6,
+      {
+        "x": 13,
+        "y": 58
+      },
+      20,
+      [
+        11,
+        56,
+        16,
+        61
+      ],
+      1,
+      4,
+      "P05",
+      "sic_verify_matching_slot_transfers",
+      "Select a token that fits an empty slot",
+      1
+    ],
+    [
+      6,
+      {
+        "x": 19,
+        "y": 22
+      },
+      53,
+      [
+        11,
+        21,
+        63,
+        61
+      ],
+      7,
+      4,
+      "P05",
+      "sic_verify_matching_slot_transfers",
+      "Put the selected token into its matching slot",
+      2
+    ],
+    [
+      6,
+      {
+        "x": 48,
+        "y": 58
+      },
+      20,
+      [
+        46,
+        56,
+        51,
+        61
+      ],
+      1,
+      4,
+      "P05",
+      "sic_verify_matching_slot_transfers",
+      "Select the token that links the secondary sequence",
+      3
+    ],
+    [
+      6,
+      {
+        "x": 25,
+        "y": 22
+      },
+      53,
+      [
+        24,
+        21,
+        62,
+        61
+      ],
+      7,
+      4,
+      "P05",
+      "sic_verify_matching_slot_transfers",
+      "Place the link where its expanded sequence fits the reference",
+      4
+    ],
+    [
+      6,
+      {
+        "x": 41,
+        "y": 58
+      },
+      20,
+      [
+        39,
+        56,
+        44,
+        61
+      ],
+      1,
+      4,
+      "P02",
+      "sic_verify_matching_slot_transfers",
+      "Select a token that fits an empty slot",
+      4
+    ],
+    [
+      6,
+      {
+        "x": 25,
+        "y": 36
+      },
+      53,
+      [
+        24,
+        35,
+        61,
+        61
+      ],
+      7,
+      4,
+      "P02",
+      "sic_verify_matching_slot_transfers",
+      "Put the selected token into its matching slot",
+      4
+    ],
+    [
+      6,
+      {
+        "x": 20,
+        "y": 58
+      },
+      20,
+      [
+        18,
+        56,
+        23,
+        61
+      ],
+      1,
+      4,
+      "P02",
+      "sic_verify_matching_slot_transfers",
+      "Select a token that fits an empty slot",
+      4
+    ],
+    [
+      6,
+      {
+        "x": 31,
+        "y": 36
+      },
+      53,
+      [
+        18,
+        35,
+        60,
+        61
+      ],
+      7,
+      4,
+      "P02",
+      "sic_verify_matching_slot_transfers",
+      "Put the selected token into its matching slot",
+      4
+    ],
+    [
+      6,
+      {
+        "x": 27,
+        "y": 58
+      },
+      20,
+      [
+        25,
+        56,
+        30,
+        61
+      ],
+      1,
+      4,
+      "P02",
+      "sic_verify_matching_slot_transfers",
+      "Select a token that fits an empty slot",
+      4
+    ],
+    [
+      6,
+      {
+        "x": 37,
+        "y": 36
+      },
+      53,
+      [
+        25,
+        35,
+        59,
+        61
+      ],
+      7,
+      4,
+      "P02",
+      "sic_verify_matching_slot_transfers",
+      "Put the selected token into its matching slot",
+      4
+    ],
+    [
+      6,
+      {
+        "x": 55,
+        "y": 58
+      },
+      20,
+      [
+        53,
+        56,
+        58,
+        61
+      ],
+      1,
+      4,
+      "P02",
+      "sic_verify_matching_slot_transfers",
+      "Select the token that links the secondary sequence",
+      4
+    ],
+    [
+      6,
+      {
+        "x": 31,
+        "y": 22
+      },
+      53,
+      [
+        30,
+        21,
+        58,
+        61
+      ],
+      7,
+      4,
+      "P02",
+      "sic_verify_matching_slot_transfers",
+      "Place the link where its expanded sequence fits the reference",
+      4
+    ],
+    [
+      6,
+      {
+        "x": 34,
+        "y": 58
+      },
+      20,
+      [
+        32,
+        56,
+        37,
+        61
+      ],
+      1,
+      4,
+      "P02",
+      "sic_verify_matching_slot_transfers",
+      "Select a token that fits an empty slot",
+      4
+    ],
+    [
+      6,
+      {
+        "x": 37,
+        "y": 22
+      },
+      53,
+      [
+        32,
+        21,
+        57,
+        61
+      ],
+      7,
+      4,
+      "P02",
+      "sic_verify_matching_slot_transfers",
+      "Put the selected token into its matching slot",
+      4
+    ],
+    [
+      6,
+      {
+        "x": 6,
+        "y": 58
+      },
+      20,
+      [
+        4,
+        56,
+        9,
+        61
+      ],
+      1,
+      4,
+      "P02",
+      "sic_verify_matching_slot_transfers",
+      "Select a token that fits an empty slot",
+      4
+    ],
+    [
+      6,
+      {
+        "x": 43,
+        "y": 22
+      },
+      53,
+      [
+        4,
+        21,
+        56,
+        61
+      ],
+      7,
+      4,
+      "P02",
+      "sic_verify_matching_slot_transfers",
+      "Put the selected token into its matching slot",
+      4
+    ],
+    [
+      5,
+      null,
+      792,
+      [
+        1,
+        1,
+        63,
+        60
+      ],
+      312,
+      5,
+      "P05",
+      "sic_verify_matching_slot_transfers",
+      "Submit the filled sequence",
+      4
+    ],
+    [
+      6,
+      {
+        "x": 52,
+        "y": 58
+      },
+      20,
+      [
+        50,
+        56,
+        55,
+        61
+      ],
+      1,
+      5,
+      "P05",
+      "sic_verify_matching_slot_transfers",
+      "Select the token that links the secondary sequence",
+      1
+    ],
+    [
+      6,
+      {
+        "x": 12,
+        "y": 22
+      },
+      53,
+      [
+        11,
+        21,
+        63,
+        61
+      ],
+      7,
+      5,
+      "P05",
+      "sic_verify_matching_slot_transfers",
+      "Place the link where its expanded sequence fits the reference",
+      2
+    ],
+    [
+      6,
+      {
+        "x": 3,
+        "y": 58
+      },
+      20,
+      [
+        1,
+        56,
+        6,
+        61
+      ],
+      1,
+      5,
+      "P05",
+      "sic_verify_matching_slot_transfers",
+      "Select a token that fits an empty slot",
+      3
+    ],
+    [
+      6,
+      {
+        "x": 18,
+        "y": 36
+      },
+      53,
+      [
+        1,
+        35,
+        62,
+        61
+      ],
+      7,
+      5,
+      "P05",
+      "sic_verify_matching_slot_transfers",
+      "Put the selected token into its matching slot",
+      4
+    ],
+    [
+      6,
+      {
+        "x": 24,
+        "y": 58
+      },
+      20,
+      [
+        22,
+        56,
+        27,
+        61
+      ],
+      1,
+      5,
+      "P02",
+      "sic_verify_matching_slot_transfers",
+      "Select a token that fits an empty slot",
+      4
+    ],
+    [
+      6,
+      {
+        "x": 24,
+        "y": 36
+      },
+      53,
+      [
+        22,
+        35,
+        61,
+        61
+      ],
+      7,
+      5,
+      "P02",
+      "sic_verify_matching_slot_transfers",
+      "Put the selected token into its matching slot",
+      4
+    ],
+    [
+      6,
+      {
+        "x": 59,
+        "y": 58
+      },
+      20,
+      [
+        57,
+        56,
+        62,
+        61
+      ],
+      1,
+      5,
+      "P02",
+      "sic_verify_matching_slot_transfers",
+      "Select the token that links the secondary sequence",
+      4
+    ],
+    [
+      6,
+      {
+        "x": 18,
+        "y": 22
+      },
+      53,
+      [
+        17,
+        21,
+        62,
+        61
+      ],
+      7,
+      5,
+      "P02",
+      "sic_verify_matching_slot_transfers",
+      "Place the link where its expanded sequence fits the reference",
+      4
+    ],
+    [
+      6,
+      {
+        "x": 17,
+        "y": 58
+      },
+      20,
+      [
+        15,
+        56,
+        20,
+        61
+      ],
+      1,
+      5,
+      "P02",
+      "sic_verify_matching_slot_transfers",
+      "Select a token that fits an empty slot",
+      4
+    ],
+    [
+      6,
+      {
+        "x": 44,
+        "y": 36
+      },
+      53,
+      [
+        15,
+        35,
+        59,
+        61
+      ],
+      7,
+      5,
+      "P02",
+      "sic_verify_matching_slot_transfers",
+      "Put the selected token into its matching slot",
+      4
+    ],
+    [
+      6,
+      {
+        "x": 38,
+        "y": 58
+      },
+      20,
+      [
+        36,
+        56,
+        41,
+        61
+      ],
+      1,
+      5,
+      "P02",
+      "sic_verify_matching_slot_transfers",
+      "Select a token that fits an empty slot",
+      4
+    ],
+    [
+      6,
+      {
+        "x": 50,
+        "y": 36
+      },
+      53,
+      [
+        36,
+        35,
+        58,
+        61
+      ],
+      7,
+      5,
+      "P02",
+      "sic_verify_matching_slot_transfers",
+      "Put the selected token into its matching slot",
+      4
+    ],
+    [
+      6,
+      {
+        "x": 45,
+        "y": 58
+      },
+      20,
+      [
+        43,
+        56,
+        48,
+        61
+      ],
+      1,
+      5,
+      "P02",
+      "sic_verify_matching_slot_transfers",
+      "Select the token that links the secondary sequence",
+      4
+    ],
+    [
+      6,
+      {
+        "x": 24,
+        "y": 22
+      },
+      53,
+      [
+        23,
+        21,
+        57,
+        61
+      ],
+      7,
+      5,
+      "P02",
+      "sic_verify_matching_slot_transfers",
+      "Place the link where its expanded sequence fits the reference",
+      4
+    ],
+    [
+      6,
+      {
+        "x": 10,
+        "y": 58
+      },
+      20,
+      [
+        8,
+        56,
+        13,
+        61
+      ],
+      1,
+      5,
+      "P02",
+      "sic_verify_matching_slot_transfers",
+      "Select a token that fits an empty slot",
+      4
+    ],
+    [
+      6,
+      {
+        "x": 44,
+        "y": 22
+      },
+      53,
+      [
+        8,
+        21,
+        56,
+        61
+      ],
+      7,
+      5,
+      "P02",
+      "sic_verify_matching_slot_transfers",
+      "Put the selected token into its matching slot",
+      4
+    ],
+    [
+      6,
+      {
+        "x": 31,
+        "y": 58
+      },
+      20,
+      [
+        29,
+        56,
+        34,
+        61
+      ],
+      1,
+      5,
+      "P02",
+      "sic_verify_matching_slot_transfers",
+      "Select a token that fits an empty slot",
+      4
+    ],
+    [
+      6,
+      {
+        "x": 50,
+        "y": 22
+      },
+      53,
+      [
+        29,
+        21,
+        55,
+        61
+      ],
+      7,
+      5,
+      "P02",
+      "sic_verify_matching_slot_transfers",
+      "Put the selected token into its matching slot",
+      4
+    ],
+    [
+      5,
+      null,
+      1065,
+      [
+        0,
+        0,
+        63,
+        60
+      ],
+      328,
+      6,
+      "P05",
+      "sic_verify_matching_slot_transfers",
+      "Submit the filled sequence",
+      4
+    ],
+    [
+      6,
+      {
+        "x": 6,
+        "y": 58
+      },
+      20,
+      [
+        4,
+        56,
+        9,
+        61
+      ],
+      1,
+      6,
+      "P05",
+      "sic_verify_matching_slot_transfers",
+      "Select a token that fits an empty slot",
+      1
+    ],
+    [
+      6,
+      {
+        "x": 25,
+        "y": 16
+      },
+      53,
+      [
+        4,
+        15,
+        63,
+        61
+      ],
+      7,
+      6,
+      "P05",
+      "sic_verify_matching_slot_transfers",
+      "Put the selected token into its matching slot",
+      2
+    ],
+    [
+      6,
+      {
+        "x": 55,
+        "y": 58
+      },
+      20,
+      [
+        53,
+        56,
+        58,
+        61
+      ],
+      1,
+      6,
+      "P05",
+      "sic_verify_matching_slot_transfers",
+      "Select the token that links the secondary sequence",
+      3
+    ],
+    [
+      6,
+      {
+        "x": 31,
+        "y": 16
+      },
+      53,
+      [
+        30,
+        15,
+        62,
+        61
+      ],
+      7,
+      6,
+      "P05",
+      "sic_verify_matching_slot_transfers",
+      "Place the link where its expanded sequence fits the reference",
+      4
+    ],
+    [
+      6,
+      {
+        "x": 13,
+        "y": 58
+      },
+      20,
+      [
+        11,
+        56,
+        16,
+        61
+      ],
+      1,
+      6,
+      "P02",
+      "sic_verify_matching_slot_transfers",
+      "Select a token that fits an empty slot",
+      4
+    ],
+    [
+      6,
+      {
+        "x": 25,
+        "y": 29
+      },
+      53,
+      [
+        11,
+        28,
+        61,
+        61
+      ],
+      7,
+      6,
+      "P02",
+      "sic_verify_matching_slot_transfers",
+      "Put the selected token into its matching slot",
+      4
+    ],
+    [
+      6,
+      {
+        "x": 48,
+        "y": 58
+      },
+      20,
+      [
+        46,
+        56,
+        51,
+        61
+      ],
+      1,
+      6,
+      "P02",
+      "sic_verify_matching_slot_transfers",
+      "Select the token that links the secondary sequence",
+      4
+    ],
+    [
+      6,
+      {
+        "x": 31,
+        "y": 29
+      },
+      53,
+      [
+        30,
+        28,
+        60,
+        61
+      ],
+      7,
+      6,
+      "P02",
+      "sic_verify_matching_slot_transfers",
+      "Place the link where its expanded sequence fits the reference",
+      4
+    ],
+    [
+      6,
+      {
+        "x": 27,
+        "y": 58
+      },
+      20,
+      [
+        25,
+        56,
+        30,
+        61
+      ],
+      1,
+      6,
+      "P02",
+      "sic_verify_matching_slot_transfers",
+      "Select a token that fits an empty slot",
+      4
+    ],
+    [
+      6,
+      {
+        "x": 25,
+        "y": 42
+      },
+      53,
+      [
+        24,
+        41,
+        59,
+        61
+      ],
+      7,
+      6,
+      "P02",
+      "sic_verify_matching_slot_transfers",
+      "Put the selected token into its matching slot",
+      4
+    ],
+    [
+      6,
+      {
+        "x": 41,
+        "y": 58
+      },
+      20,
+      [
+        39,
+        56,
+        44,
+        61
+      ],
+      1,
+      6,
+      "P02",
+      "sic_verify_matching_slot_transfers",
+      "Select a token that fits an empty slot",
+      4
+    ],
+    [
+      6,
+      {
+        "x": 37,
+        "y": 42
+      },
+      53,
+      [
+        36,
+        41,
+        58,
+        61
+      ],
+      7,
+      6,
+      "P02",
+      "sic_verify_matching_slot_transfers",
+      "Put the selected token into its matching slot",
+      4
+    ],
+    [
+      6,
+      {
+        "x": 34,
+        "y": 58
+      },
+      20,
+      [
+        32,
+        56,
+        37,
+        61
+      ],
+      1,
+      6,
+      "P02",
+      "sic_verify_matching_slot_transfers",
+      "Select a token that fits an empty slot",
+      4
+    ],
+    [
+      6,
+      {
+        "x": 37,
+        "y": 29
+      },
+      53,
+      [
+        32,
+        28,
+        57,
+        61
+      ],
+      7,
+      6,
+      "P02",
+      "sic_verify_matching_slot_transfers",
+      "Put the selected token into its matching slot",
+      4
+    ],
+    [
+      6,
+      {
+        "x": 20,
+        "y": 58
+      },
+      20,
+      [
+        18,
+        56,
+        23,
+        61
+      ],
+      1,
+      6,
+      "P02",
+      "sic_verify_matching_slot_transfers",
+      "Select a token that fits an empty slot",
+      4
+    ],
+    [
+      6,
+      {
+        "x": 37,
+        "y": 16
+      },
+      53,
+      [
+        18,
+        15,
+        56,
+        61
+      ],
+      7,
+      6,
+      "P02",
+      "sic_verify_matching_slot_transfers",
+      "Put the selected token into its matching slot",
+      4
+    ],
+    [
+      5,
+      null,
+      1137,
+      [
+        5,
+        0,
+        63,
+        60
+      ],
+      264,
+      7,
+      "P05",
+      "sic_verify_matching_slot_transfers",
+      "Submit the filled sequence",
+      4
+    ],
+    [
+      6,
+      {
+        "x": 27,
+        "y": 58
+      },
+      20,
+      [
+        25,
+        56,
+        30,
+        61
+      ],
+      1,
+      7,
+      "P05",
+      "sic_verify_matching_slot_transfers",
+      "Select a token that fits an empty slot",
+      1
+    ],
+    [
+      6,
+      {
+        "x": 22,
+        "y": 26
+      },
+      53,
+      [
+        21,
+        25,
+        63,
+        61
+      ],
+      7,
+      7,
+      "P05",
+      "sic_verify_matching_slot_transfers",
+      "Put the selected token into its matching slot",
+      2
+    ],
+    [
+      6,
+      {
+        "x": 13,
+        "y": 58
+      },
+      20,
+      [
+        11,
+        56,
+        16,
+        61
+      ],
+      1,
+      7,
+      "P02",
+      "sic_verify_matching_slot_transfers",
+      "Select a token that fits an empty slot",
+      3
+    ],
+    [
+      6,
+      {
+        "x": 28,
+        "y": 26
+      },
+      53,
+      [
+        11,
+        25,
+        62,
+        61
+      ],
+      7,
+      7,
+      "P02",
+      "sic_verify_matching_slot_transfers",
+      "Put the selected token into its matching slot",
+      4
+    ],
+    [
+      6,
+      {
+        "x": 20,
+        "y": 58
+      },
+      20,
+      [
+        18,
+        56,
+        23,
+        61
+      ],
+      1,
+      7,
+      "P02",
+      "sic_verify_matching_slot_transfers",
+      "Select a token that fits an empty slot",
+      4
+    ],
+    [
+      6,
+      {
+        "x": 34,
+        "y": 26
+      },
+      53,
+      [
+        18,
+        25,
+        61,
+        61
+      ],
+      7,
+      7,
+      "P02",
+      "sic_verify_matching_slot_transfers",
+      "Put the selected token into its matching slot",
+      4
+    ],
+    [
+      6,
+      {
+        "x": 55,
+        "y": 58
+      },
+      20,
+      [
+        53,
+        56,
+        58,
+        61
+      ],
+      1,
+      7,
+      "P05",
+      "sic_verify_matching_slot_transfers",
+      "Select the token that links the secondary sequence",
+      4
+    ],
+    [
+      6,
+      {
+        "x": 40,
+        "y": 26
+      },
+      53,
+      [
+        39,
+        25,
+        60,
+        61
+      ],
+      7,
+      7,
+      "P05",
+      "sic_verify_matching_slot_transfers",
+      "Place the link where its expanded sequence fits the reference",
+      4
+    ],
+    [
+      6,
+      {
+        "x": 34,
+        "y": 58
+      },
+      20,
+      [
+        32,
+        56,
+        37,
+        61
+      ],
+      1,
+      7,
+      "P02",
+      "sic_verify_matching_slot_transfers",
+      "Select a token that fits an empty slot",
+      4
+    ],
+    [
+      6,
+      {
+        "x": 22,
+        "y": 40
+      },
+      53,
+      [
+        21,
+        39,
+        59,
+        61
+      ],
+      7,
+      7,
+      "P02",
+      "sic_verify_matching_slot_transfers",
+      "Put the selected token into its matching slot",
+      4
+    ],
+    [
+      6,
+      {
+        "x": 41,
+        "y": 58
+      },
+      20,
+      [
+        39,
+        56,
+        44,
+        61
+      ],
+      1,
+      7,
+      "P02",
+      "sic_verify_matching_slot_transfers",
+      "Select a token that fits an empty slot",
+      4
+    ],
+    [
+      6,
+      {
+        "x": 28,
+        "y": 40
+      },
+      53,
+      [
+        27,
+        39,
+        58,
+        61
+      ],
+      7,
+      7,
+      "P02",
+      "sic_verify_matching_slot_transfers",
+      "Put the selected token into its matching slot",
+      4
+    ],
+    [
+      6,
+      {
+        "x": 6,
+        "y": 58
+      },
+      20,
+      [
+        4,
+        56,
+        9,
+        61
+      ],
+      1,
+      7,
+      "P02",
+      "sic_verify_matching_slot_transfers",
+      "Select a token that fits an empty slot",
+      4
+    ],
+    [
+      6,
+      {
+        "x": 34,
+        "y": 40
+      },
+      53,
+      [
+        4,
+        39,
+        57,
+        61
+      ],
+      7,
+      7,
+      "P02",
+      "sic_verify_matching_slot_transfers",
+      "Put the selected token into its matching slot",
+      4
+    ],
+    [
+      6,
+      {
+        "x": 48,
+        "y": 58
+      },
+      20,
+      [
+        46,
+        56,
+        51,
+        61
+      ],
+      1,
+      7,
+      "P02",
+      "sic_verify_matching_slot_transfers",
+      "Select the token that links the secondary sequence",
+      4
+    ],
+    [
+      6,
+      {
+        "x": 40,
+        "y": 40
+      },
+      53,
+      [
+        39,
+        39,
+        56,
+        61
+      ],
+      7,
+      7,
+      "P02",
+      "sic_verify_matching_slot_transfers",
+      "Place the link where its expanded sequence fits the reference",
+      4
+    ],
+    [
+      5,
+      null,
+      446,
+      [
+        10,
+        0,
+        55,
+        53
+      ],
+      372,
+      8,
+      "P05",
+      "sic_verify_matching_slot_transfers",
+      "Submit the filled sequence",
+      4
+    ]
+  ],
+  "decisions": {
+    "P05": 34,
+    "P02": 90
+  },
+  "usage": {
+    "sic_verify_matching_slot_transfers": 124
+  },
+  "actions": 124,
+  "levels": 8,
+  "reason": "target_levels_completed",
+  "status": "stopped",
+  "authority": 124,
+  "solverFamilies": 185,
+  "levelStats": [
+    {
+      "level": 1,
+      "won": true,
+      "activeMs": 3473,
+      "budget": {
+        "actions": 80,
+        "activeTimeMs": 90000,
+        "source": "no_level_reference"
+      },
+      "actions": 9,
+      "ms": 3863,
+      "gameMs": 301,
+      "costs": {
+        "init": {
+          "ms": 820,
+          "count": 1
+        },
+        "advance": {
+          "ms": 1667,
+          "count": 9
+        },
+        "resume": {
+          "ms": 835,
+          "count": 8
+        }
+      },
+      "graph": "e0f0c88f4c8a0c85f461734af4d27148d9263860071ef311badccb0414f99915",
+      "deltas": 2431,
+      "acquiredRecords": 9,
+      "nodes": 512,
+      "traceEvents": 54,
+      "prefixHash": "f8a01c6e6c57dab7a60bd01309dfbef6df4743c5de8c9869ed4ea2dfa4cdb326",
+      "scoredMs": 3642,
+      "settlementMs": 220
+    },
+    {
+      "level": 2,
+      "won": true,
+      "activeMs": 4920,
+      "budget": {
+        "actions": 80,
+        "activeTimeMs": 90000,
+        "source": "no_level_reference"
+      },
+      "actions": 15,
+      "ms": 5753,
+      "gameMs": 495,
+      "costs": {
+        "init": {
+          "ms": 0,
+          "count": 0
+        },
+        "advance": {
+          "ms": 3078,
+          "count": 15
+        },
+        "resume": {
+          "ms": 1602,
+          "count": 15
+        }
+      },
+      "graph": "59823dab0ec7a216eeeca87174a990a18672303c74f0768a2a775d09ce6d3f85",
+      "deltas": 5824,
+      "acquiredRecords": 24,
+      "nodes": 696,
+      "traceEvents": 128,
+      "prefixHash": "6936f8d27b9ebbb066c67bb5c333ae4f66f7fca624596128466c68789916cbb6",
+      "scoredMs": 5396,
+      "settlementMs": 357
+    },
+    {
+      "level": 3,
+      "won": true,
+      "activeMs": 5601,
+      "budget": {
+        "actions": 80,
+        "activeTimeMs": 90000,
+        "source": "no_level_reference"
+      },
+      "actions": 15,
+      "ms": 6758,
+      "gameMs": 564,
+      "costs": {
+        "init": {
+          "ms": 0,
+          "count": 0
+        },
+        "advance": {
+          "ms": 3715,
+          "count": 15
+        },
+        "resume": {
+          "ms": 1635,
+          "count": 15
+        }
+      },
+      "graph": "cd977481456a12f2a501d61c411aaf0e4b0173cd0bc9a9d764427092b25e39e0",
+      "deltas": 9227,
+      "acquiredRecords": 39,
+      "nodes": 890,
+      "traceEvents": 128,
+      "prefixHash": "65841875e0ff120228107112652f05c342e553f2e2a9d921dd5041ed0f87111a",
+      "scoredMs": 6216,
+      "settlementMs": 542
+    },
+    {
+      "level": 4,
+      "won": true,
+      "activeMs": 5867,
+      "budget": {
+        "actions": 80,
+        "activeTimeMs": 90000,
+        "source": "no_level_reference"
+      },
+      "actions": 15,
+      "ms": 7001,
+      "gameMs": 494,
+      "costs": {
+        "init": {
+          "ms": 0,
+          "count": 0
+        },
+        "advance": {
+          "ms": 3759,
+          "count": 15
+        },
+        "resume": {
+          "ms": 1901,
+          "count": 15
+        }
+      },
+      "graph": "36c846a7405bd6f56a44556f6c4e6c223043b7ed34876fbc32d5b9b8d3608449",
+      "deltas": 12638,
+      "acquiredRecords": 54,
+      "nodes": 1092,
+      "traceEvents": 128,
+      "prefixHash": "14dd5cc328147b2b0bdf13b2d7ee26d419c590cb847d28403d883b5bc6db8dbe",
+      "scoredMs": 6608,
+      "settlementMs": 393
+    },
+    {
+      "level": 5,
+      "won": true,
+      "activeMs": 7050,
+      "budget": {
+        "actions": 80,
+        "activeTimeMs": 90000,
+        "source": "no_level_reference"
+      },
+      "actions": 17,
+      "ms": 8317,
+      "gameMs": 621,
+      "costs": {
+        "init": {
+          "ms": 0,
+          "count": 0
+        },
+        "advance": {
+          "ms": 4788,
+          "count": 17
+        },
+        "resume": {
+          "ms": 2012,
+          "count": 17
+        }
+      },
+      "graph": "fb215605125671a6e7054eb55a2c512e757a53d30f9280f33dbec67280200a27",
+      "deltas": 16501,
+      "acquiredRecords": 71,
+      "nodes": 1318,
+      "traceEvents": 128,
+      "prefixHash": "2b4fbd9abf98a36cb76087f2381110c7ce59f9879525a5503aa22a1b3f2d868a",
+      "scoredMs": 7825,
+      "settlementMs": 492
+    },
+    {
+      "level": 6,
+      "won": true,
+      "activeMs": 8797,
+      "budget": {
+        "actions": 80,
+        "activeTimeMs": 90000,
+        "source": "no_level_reference"
+      },
+      "actions": 19,
+      "ms": 10240,
+      "gameMs": 712,
+      "costs": {
+        "init": {
+          "ms": 0,
+          "count": 0
+        },
+        "advance": {
+          "ms": 6121,
+          "count": 19
+        },
+        "resume": {
+          "ms": 2355,
+          "count": 19
+        }
+      },
+      "graph": "dabcdaaeb23c687daa91c44858c00a39c23bc8b1f14d9b7e5de7e9f8511b43d7",
+      "deltas": 20853,
+      "acquiredRecords": 90,
+      "nodes": 1605,
+      "traceEvents": 128,
+      "prefixHash": "31b4c82dc34aedbf0375c4fdfdc8ecc3c5d2ef6159627a8428216a561576a4fa",
+      "scoredMs": 9706,
+      "settlementMs": 534
+    },
+    {
+      "level": 7,
+      "won": true,
+      "activeMs": 7303,
+      "budget": {
+        "actions": 22,
+        "activeTimeMs": 17000,
+        "source": "docs/architecture/sic-v8-validation.md :: SB26 niveau 7, départager les programmes qui produisent le même mot",
+        "timeBasis": "measured"
+      },
+      "actions": 17,
+      "ms": 8635,
+      "gameMs": 549,
+      "costs": {
+        "init": {
+          "ms": 0,
+          "count": 0
+        },
+        "advance": {
+          "ms": 5066,
+          "count": 17
+        },
+        "resume": {
+          "ms": 2022,
+          "count": 17
+        }
+      },
+      "graph": "05ef85bd5b2a333bea46d4f9a26a7a9c63cf5a85d1274ad323132e3e825a30b6",
+      "deltas": 24727,
+      "acquiredRecords": 107,
+      "nodes": 1842,
+      "traceEvents": 128,
+      "prefixHash": "6a2de5ca3ff5cefa0dbe6444703d01e829e6c66af13a6a527ef9c88f413df6d4",
+      "scoredMs": 8168,
+      "settlementMs": 466
+    },
+    {
+      "level": 8,
+      "won": true,
+      "activeMs": 7980,
+      "budget": {
+        "actions": 22,
+        "activeTimeMs": 17000,
+        "source": "docs/architecture/sic-v8-validation.md :: SB26 niveau 8, fermer deux appels pour produire la répétition",
+        "timeBasis": "measured"
+      },
+      "actions": 17,
+      "ms": 9314,
+      "gameMs": 715,
+      "costs": {
+        "init": {
+          "ms": 0,
+          "count": 0
+        },
+        "advance": {
+          "ms": 5508,
+          "count": 17
+        },
+        "resume": {
+          "ms": 2162,
+          "count": 17
+        }
+      },
+      "graph": "6fe145a34e2607589e3289a00a43229ca08002c7409925fea1688eff5f4b5d27",
+      "deltas": 28605,
+      "acquiredRecords": 124,
+      "nodes": 2083,
+      "traceEvents": 128,
+      "prefixHash": "f3277035290297a66c05ed209b7b84e743dc9c06ef151bb27ff3dd5c058dfe8c",
+      "scoredMs": 8722,
+      "settlementMs": 591
+    }
+  ],
+  "trace": "f3277035290297a66c05ed209b7b84e743dc9c06ef151bb27ff3dd5c058dfe8c",
+  "detailsPath": "native.jsonl.audit.jsonl",
+  "eventsPath": "native.jsonl.audit-events.jsonl"
+}
