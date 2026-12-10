@@ -199,6 +199,14 @@ for game,result in merged['games'].items():
     assert sha256(rebuilt).hexdigest()==result['hash'],game
 assert sorted(mergedChanges)==[('GABA',346,0),('GABA',347,0)]
 print('21 merged matrices reconstructed from 3882 new audit hashes. Two orange texts changed, no changed admission.')
+
+syncCont=json.loads((here/'merged/continuity.json').read_text())
+assert syncCont['source']==merged['source']
+assert syncCont['checks']==syncCont['success']==30
+assert syncCont['byGame']==protected['byGame']
+assert all(t['conclusion']=='success' for t in syncCont['timings'])
+assert source['main']==merged['main']
+print('Post-merge continuity agrees on all 175 protected levels.')
 import os
 if os.environ.get('GITHUB_STEP_SUMMARY'):
     import subprocess

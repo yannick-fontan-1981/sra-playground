@@ -130,5 +130,18 @@
     "tests/sic-measured-positions.test.ts": "57594a0f37ca2fd4f0c29ae67291cb251d685949",
     "tests/sic-choice-prepared-physical-step.test.ts": "88488f4309298daa99214e874755e1857df7e46c",
     "scripts/sic-choice-rationale-reviewed.json": "c58ab0f0b1bafbaf5d7d8705f67afdcc49c40754"
+  },
+  "lastCheck": {
+    "main": "1e48ce6c03513fe87ef14be3f751fe5031a7fd01",
+    "head": "b10f06b67d228cfdaaf2e6401e581325e412f556",
+    "ahead": 49,
+    "behind": 0,
+    "at": "2026-12-10 21:15:41 UTC"
+  },
+  "validation": {
+    "replays": 48644056113,
+    "matrices": 48646471578,
+    "continuity": 48644056455,
+    "source": "fd9dba0f098b5098c097f22a7dc8438ed3ffcbc2"
   }
 }

@@ -41,3 +41,11 @@ Les 11 646 champs hérités, les critères de choix, les références préalable
 A346 et A347 disposent du couple de vues de L5 A241/2 et A242/3. Le rappel du résultat de Up en (55, 44) est désormais explicite. À A346, le geste doit éprouver le nouvel indicateur en (55, 9). La formulation reste répétitive et le repère suivi en (55, 14) n’est pas encore nommé dans le Why. À A347, l’échec de A346 exige d’expliquer pourquoi l’essai se répète. Le texte ne le fait pas. Les deux raisons restent orange. Les contrôles qui omettent les autres pièces fixes restent sur l’hérité. Ces deux triplets ont été vérifiés sur matrice, en dehors des 310 ouvertures du visualiseur.
 
 Le [reçu condensé](replays.json) conserve les empreintes SHA-256 par jeu, les deux changements et toutes les visites. Les fichiers `refs-a.json`, `refs-b.json` et `refs-c.json` stockent pour chaque jeu les empreintes des lignes du nouveau journal, à raison de 64 caractères hexadécimaux par geste. Le [vérificateur](../verify.py) les substitue aux empreintes antérieures, applique les deux changements et recalcule les 21 SHA-256. Le changement d’un identifiant de session ne devient donc pas un changement de raisonnement.
+
+## Continuité après synchronisation
+
+Le [contrôle sur le commit de fusion](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48644056455/job/149517747181) valide 30 tâches sur 30. La [comparaison des 175 lignes](continuity.json) donne les mêmes 27 jeux, 8 551 commandes et 4 945 poursuites que les deux campagnes précédentes. Les tâches d’acteurs SS08 et SS09 sont vérifiées séparément.
+
+La fenêtre du premier au dernier journal de continuité est de 25 min 55,347 s, avec neuf tâches au pic. Les 28 tâches de rejeu totalisent 1 h 32 min 41,160 s, préparation et archivage compris, avec huit simultanées au pic. Le cumul des 30 tâches est de 1 h 42 min 25,812 s. Les temps d’attente antérieurs à chaque première ligne ne sont pas imputés au jeu. Les temps des neuf groupes éditoriaux sont rapportés séparément ci-dessus.
+
+Le [contrôle indépendant](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48646471578) a reconstruit les 21 matrices de la fusion et vérifié leurs SHA-256. Le [vérificateur de remise](../verify.py) vérifie aussi que le détail de continuité sur ce commit est identique à celui enregistré avant la fusion.

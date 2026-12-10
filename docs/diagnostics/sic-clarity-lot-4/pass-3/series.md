@@ -51,3 +51,7 @@ La seule différence dans les sources du moteur entre le contrôle de continuit�
 - Sur les onze groupes éditoriaux qui alimentent les comparaisons, les reçus s’étendent sur 39 min 01,666 s, avec un pic de 6 groupes et 32 min 31,312 s cumulées entre début et fin des séries. Ces fenêtres comprennent les tests et les gestes répétés. Les 21 parcours uniques totalisent 1 088,061 s actives. Ils proviennent de quatre sources, contrôlées et comptées séparément.
 - Pour la continuité, les horodatages de la première à la dernière ligne des 30 tâches donnent 37 min 02,312 s de temps mural, avec un pic de 7. Les 28 tâches de rejeu, y compris les deux tâches d’acteurs, représentent ensemble 1 h 31 min 11,289 s de jobs, préparation et archivage inclus. Le cumul des 30 tâches est de 1 h 38 min 07,251 s. Les fenêtres ne comprennent pas l’attente précédant la première ligne.
 - Le contrôle complémentaire du rendu se termine le 10 décembre à 20 h 40 min 05 s UTC. Les temps du visualiseur, des reprises et de la continuité ne sont pas imputés au budget actif d’un niveau.
+
+## Reprise après la PR #320
+
+La référence finale est la [campagne sur la fusion](merged/README.md). Les neuf groupes et la continuité ont été relancés sur `fd9dba0f098b5098c097f22a7dc8438ed3ffcbc2`. Les nombres ci-dessus restent ceux des étapes antérieures. Ils ne sont pas additionnés aux résultats après synchronisation.

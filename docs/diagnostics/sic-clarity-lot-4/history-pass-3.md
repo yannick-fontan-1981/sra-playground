@@ -1,3 +1,19 @@
+# Journal de la troisième campagne
+
+La [remise actuelle](progress.md) remplace les états ci-dessous. La fusion de la PR #320 est intervenue pendant les derniers contrôles. Les indications concernant une synchronisation sans changement sont antérieures à cette fusion.
+
+# SIC · lot 4 · état de reprise
+
+**Après fusion de la PR #320.** [Les neuf groupes sur la source combinée](pass-3/merged/README.md) ont réussi. Les 3 882 gestes et 310 ouvertures distinctes concordent. GABA L6 A346/1 et A347/2 gagnent le rappel de Up, mais la seconde tentative reste inexpliquée. Les deux raisons restent orange. Vérifier les 21 matrices reconstruites et le rapprochement final de continuité sur `fd9dba0f098b5098c097f22a7dc8438ed3ffcbc2`.
+
+**Mise à jour de main · PR #320.** La tête distante a avancé de quatre commits au dernier contrôle. L’état de synchronisation ci-dessous est historique. Intégration de `1e48ce6c03513fe87ef14be3f751fe5031a7fd01` sur `dfe180317f5005bf891e5ac0a1ce306610aceac9`. Quatre fichiers communs rapprochés, tous les autres fichiers de main repris par leur empreinte Git, y compris les registres. Recontrôler les 21 parcours et la continuité sur cette source combinée. Les résultats éditoriaux restent attachés à leurs sources précédentes jusqu’à cette comparaison.
+
+[**Bilan de la troisième campagne**](pass-3/README.md) · [Lecture des 21 jeux](pass-3/review.md) · [310 gestes dans Playground](pass-3/playground.md) · [Avant et après](pass-3/examples.md) · [Remise commune](common-integration.md) · [Journal](history-pass-3.md)
+
+Branche `codex/sic-clarity-lot-4`. Départ `685968d0f89d2753d7ec3e2fede91eea2971ed3a`. Les 21 jeux ont été rejoués depuis L1, soit 136 niveaux et 3 882 commandes. Sur 11 646 champs, la revue propose 2 736 Why, 3 642 Check et 2 889 Observed. Le total passe de 7 032 à **9 267** (79,57 %). Il reste 2 379 champs orange. La projection privée 382 en admet 4 727. Dans les builds contrôlés, 222 champs sont blancs sur les 930 ouverts une fois chacun. Le registre de production n’a pas changé.
+
+
+
 # SIC · lot 4 · état de reprise
 
 **Bilan de campagne.** [21 jeux, 136 niveaux et 3 882 commandes](pass-3/README.md). Les deux vérifications de `6b36d4bb` ont réussi. Le rapprochement des reçus retrouve exactement les 175 niveaux, y compris les commandes en poursuite. Contrôler les dernières têtes distantes et préparer la remise des producteurs partagés.
