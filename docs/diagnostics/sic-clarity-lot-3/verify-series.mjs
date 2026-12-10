@@ -17,8 +17,85 @@ const proposed = new Set(['propose', 'editorial_pass_proposed_not_admitted', 'ca
 const held = new Set(['hold_legacy', 'retain_legacy_orange', 'keep_prewritten']);
 const counts = () => ({ actions: 0, fields: 0, proposed: { Why: 0, Check: 0, Observed: 0 }, totalProposed: 0, keepPrewritten: 0 });
 
-for (const series of process.argv.length > 2 ? process.argv.slice(2) : ['03', '04']) {
-  assert.match(series, /^(03|04)$/);
+function verifySlotRevision(files, prefix, reading, review) {
+  const packet = n => JSON.parse(files.get(prefix + 'LP85/action-' + n + '.json.gz'));
+  const measured = JSON.parse(files.get(prefix + 'LP85/measurements.json.gz'));
+  const previous = gunzipSync(read('evidence-b6a4e4/LP85/chronological-reading.jsonl.gz')).toString().trim().split('\n').map(JSON.parse);
+  const changed = { Why: [], Check: [], Observed: [] };
+  assert.equal(reading.length, previous.length);
+  for (const [i, current] of reading.entries()) {
+    const prior = previous[i];
+    for (const k of ['level', 'command', 'legacy', 'evidence', 'capturedAt', 'decisionRef', 'continuation']) assert.deepEqual(current[k], prior[k]);
+    for (const k of ['beforeSha256', 'afterSha256']) assert.equal(current.proof[k], prior.proof[k]);
+    for (const k of channelNames) if (current.candidate[k] !== prior.candidate[k]) changed[k].push(i + 1);
+  }
+  assert.deepEqual(changed, review.verified.changedCandidatesAgainstSeries04);
+  assert.deepEqual(changed.Why, [12, 82, 183, 184, 185]);
+  assert.deepEqual(changed.Observed, []);
+  for (const n of [61, 182, 189]) assert.deepEqual(packet(n).candidate, previous[n - 1].candidate);
+  const ref = n => packet(n).receipt.nativeCheck.observationRef;
+  const control = n => packet(n).facts.control;
+  const model = (n, tested) => measured[n].models[JSON.stringify(control(tested))];
+  function colors(n, frame) {
+    const { positions, size } = measured[n].board;
+    return positions.map(([x, y]) => {
+      const value = frame[y][x];
+      for (let dx = 0; dx < size; dx++) for (let dy = 0; dy < size; dy++) assert.equal(frame[y + dy][x + dx], value);
+      return value;
+    });
+  }
+  for (const [n, source] of Object.entries(measured)) assert.deepEqual(source.proof, packet(n).proof);
+  assert.deepEqual(control(10), control(12));
+  assert.notDeepEqual(control(11), control(12));
+  assert.equal(packet(12).facts.modelRef, ref(10));
+  assert.equal(model(12, 10).permutations.length, 2);
+  assert.equal(model(13, 12).permutations.length, 1);
+  const failed = packet(182), before = colors(182, failed.before.frame), actual = colors(182, failed.after.frames[0]);
+  const options = model(182, 182).permutations;
+  assert.equal(options.length, 1);
+  const projected = options[0].map(i => before[i]);
+  assert.deepEqual(projected, failed.proposal.route[failed.capturedAt.stepIndex].prediction);
+  const firstMismatch = projected.findIndex((v, i) => v !== actual[i]);
+  assert.ok(firstMismatch >= 0);
+  assert.deepEqual(failed.facts.projection.focus.point, measured[182].board.positions[firstMismatch]);
+  assert.equal(failed.receipt.nativeCheck.matched, false);
+  assert.equal(failed.facts.revision, undefined);
+  for (const n of [183, 184, 185]) {
+    const { facts, evidence, proposal } = packet(n), r = facts.revision;
+    assert.equal(r.layout, measured[182].layout);
+    assert.equal(r.layout, measured[n].layout);
+    assert.deepEqual(r.control, control(182));
+    assert.deepEqual(r.point, failed.facts.projection.focus.point);
+    assert.deepEqual([r.predicted, r.observed], [projected[firstMismatch], actual[firstMismatch]]);
+    assert.deepEqual([r.predicted, r.observed], [11, 1]);
+    assert.equal(r.remaining, 0);
+    assert.equal(model(n, 182).permutations.length, 0);
+    assert.equal(model(n, 182).evidence, ref(182));
+    assert.equal(r.returnRef, ref(182));
+    assert.ok(evidence.includes(r.returnRef));
+    assert.equal(measured[n].routeSupported, n === 185);
+    assert.deepEqual(r.path, n === 185 ? proposal.route.map(l => l.control) : []);
+    assert.equal(r.measurements.length, n - 183);
+    for (const [index, m] of r.measurements.entries()) {
+      const k = 183 + index, source = model(n, k), trial = packet(k);
+      assert.deepEqual(m, { control: control(k), returnRef: ref(k) });
+      assert.ok(evidence.includes(m.returnRef));
+      assert.equal(source.evidence, ref(k));
+      assert.equal(source.permutations.length, 1);
+      const prior = colors(k, trial.before.frame);
+      assert.deepEqual(source.permutations[0].map(i => prior[i]), colors(k, trial.after.frames[0]));
+      if (n === 185) assert.ok(r.path.some(c => digest(c) === digest(m.control)));
+    }
+  }
+  assert.equal(packet(185).facts.routeLength, 5);
+  assert.equal(packet(185).facts.compared.filter(o => o.clicks === 5).length, 2);
+  assert.equal(packet(186).facts.revision, undefined);
+  const final = colors(189, packet(189).after.frames[0]);
+  assert.deepEqual(measured[189].board.targetValues.map(([slot]) => final[slot]), [11, 11, 11]);
+}
+
+for (const series of process.argv.length > 2 ? process.argv.slice(2) : ['03', '04', '04b']) {
+  assert.match(series, /^(03|04|04b)$/);
   const index = json('series-' + series + '-verification.json');
   const prefix = 'evidence-' + index.sourceSha.slice(0, 6) + '/';
   const manifest = json(prefix + 'manifest.json');
@@ -75,6 +152,7 @@ for (const series of process.argv.length > 2 ? process.argv.slice(2) : ['03', '0
     assert.equal(review.game, g);
     assert.equal(review.nativeSourceSha ?? review.sourceSha, index.sourceSha);
     assert.equal(String(review.runId ?? review.nativeRunId), String(index.runId));
+    if (series === '04b') verifySlotRevision(files, prefix, reading, review);
     const actions = review.actions ?? review.fields;
     for (const row of actions) {
       const n = row.globalAction ?? row.action, id = g + '-' + n;
@@ -107,7 +185,7 @@ for (const series of process.argv.length > 2 ? process.argv.slice(2) : ['03', '0
         assert.equal(field.legacy, packet.legacy[k], id + ' legacy ' + k);
         assert.equal(Object.hasOwn(field, 'candidate') ? field.candidate : field.composed, packet.candidate[k], id + ' composed ' + k);
         assert.ok(field.reason && (held.has(verdict) || proposed.has(verdict)), id + ' verdict ' + k);
-        if (series === '04') {
+        if (series !== '03') {
           assert.ok(field.proofPaths.length);
           for (const path of field.proofPaths) {
             const parts = path.replace(/\[(\d+)\]/g, '.$1').split('.');

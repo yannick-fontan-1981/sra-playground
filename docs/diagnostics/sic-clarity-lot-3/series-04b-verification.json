@@ -1,0 +1,355 @@
+{
+  "schema": "sic.clarity-series-verification.v1",
+  "lot": 3,
+  "series": "04b",
+  "sourceSha": "26a616e971b3258216a4489f9d7b485e8073df65",
+  "runId": 48562912677,
+  "artifactId": 16414120510,
+  "artifactSha256": "1e857fb022d0ebd698cef70efa0b0dfb0ecf05a0c9c46036ce9d1247f44b15f9",
+  "status": "Vérification des propositions éditoriales, sans modification du registre commun.",
+  "legend": "Chaque clé de proposedSha256 désigne un champ proposé. Sa valeur est le SHA-256 du texte anglais composé exact en UTF-8. Les champs absents de cet objet restent hérités. Les preuves sont relatives au dossier du lot. Chaque paquet conserve les deux textes et les ancrages du journal natif.",
+  "checks": [
+    "Identité du run, de la source, du jeu, du niveau et du geste.",
+    "Empreintes des paquets, des observations et du résumé, correspondance avec les tranches originales et la chronologie.",
+    "Les champs ont été recomposés et rattachés à la phrase héritée de la même action, avec ses images, les faits conservés et les verdicts éditoriaux. Le SHA du texte ne vaut pas admission.",
+    "Chaque chemin de preuve a été résolu sur le paquet de sa décision ou une décision antérieure du même jeu."
+  ],
+  "totals": {
+    "actions": 34,
+    "fields": 102,
+    "proposed": {
+      "Why": 20,
+      "Check": 23,
+      "Observed": 0
+    },
+    "totalProposed": 43,
+    "keepPrewritten": 59
+  },
+  "games": {
+    "LP85": {
+      "actions": 34,
+      "fields": 102,
+      "proposed": {
+        "Why": 20,
+        "Check": 23,
+        "Observed": 0
+      },
+      "totalProposed": 43,
+      "keepPrewritten": 59,
+      "report": "lp85-native-review-26a616.json",
+      "reportSha256": "fd7b3a09dcf8e716d8ea554323bffbd1732fff3356d77330f12066dbc4047d73"
+    }
+  },
+  "actions": [
+    {
+      "game": "LP85",
+      "level": 1,
+      "action": 1,
+      "proposedSha256": {
+        "Why": "8c8bd38237114e94fe50a39f8ac158efdc7353e6a43a4b0288dcf09462e5f232",
+        "Check": "7f7ed123104010eac16b1ee943f123d4936ff126dd464fdaafa8e722d9dc5493"
+      },
+      "proof": "evidence-26a616/LP85/action-1.json.gz"
+    },
+    {
+      "game": "LP85",
+      "level": 1,
+      "action": 2,
+      "proposedSha256": {
+        "Why": "aa90618f1b4f6624f2b64788b83a9f465dbe9559a9500f819ad8a65f396d8a24",
+        "Check": "97234c6ea791665758c274dc6370566cc1a1246948ce05884b84448a7e1ec41a"
+      },
+      "proof": "evidence-26a616/LP85/action-2.json.gz"
+    },
+    {
+      "game": "LP85",
+      "level": 1,
+      "action": 3,
+      "proposedSha256": {
+        "Why": "b76a3a7949d4538b625aed6bb85422c88df7ebcad45c881edf40a9cd643ba2b8",
+        "Check": "9815525030230b9cecf323d4cdd9de1fd52b144a908e4d82c9169e7bf204a0b9"
+      },
+      "proof": "evidence-26a616/LP85/action-3.json.gz"
+    },
+    {
+      "game": "LP85",
+      "level": 1,
+      "action": 4,
+      "proposedSha256": {
+        "Why": "7cdae5836624b4bf546290a9236af85c63043f0c02cfa03629a011f7e63df28a",
+        "Check": "28e8e9c66790b0c9dda11b9baa4393855c4eb0f63806824037e7792f42d25c7f"
+      },
+      "proof": "evidence-26a616/LP85/action-4.json.gz"
+    },
+    {
+      "game": "LP85",
+      "level": 1,
+      "action": 5,
+      "proposedSha256": {
+        "Why": "8896ca6b64ea3fe0de62e981136cada82585e32ce85ed228139811bb48f2a0e5",
+        "Check": "a7a7a2ad9c6f84cbf07ccb1a6cce2847b3bc632797bb221cc58f2749de5f2edc"
+      },
+      "proof": "evidence-26a616/LP85/action-5.json.gz"
+    },
+    {
+      "game": "LP85",
+      "level": 2,
+      "action": 10,
+      "proposedSha256": {
+        "Why": "96064bcec1ee6aa7a93b58667e1c04527325b356dda709f8662d90018cb2e7c0",
+        "Check": "a562d0238f74cea29367205ae5312bed8f7c718cffb090de9cc6ed6f01e764d2"
+      },
+      "proof": "evidence-26a616/LP85/action-10.json.gz"
+    },
+    {
+      "game": "LP85",
+      "level": 2,
+      "action": 11,
+      "proposedSha256": {
+        "Why": "ce5aa6efc82b7ae659e673b2e71e0c560f36cbd4be40db44bfe25f32fea860ae"
+      },
+      "proof": "evidence-26a616/LP85/action-11.json.gz"
+    },
+    {
+      "game": "LP85",
+      "level": 2,
+      "action": 12,
+      "proposedSha256": {
+        "Why": "6bbcc9abf62c0973f2d67ba6a454f9d0f4d4411377f7e4c079a15057c0227b78"
+      },
+      "proof": "evidence-26a616/LP85/action-12.json.gz"
+    },
+    {
+      "game": "LP85",
+      "level": 2,
+      "action": 13,
+      "proposedSha256": {
+        "Check": "f53525f80554dfce8e5cb36a38240211ebdc69e45024fcd7750b2f7775f16550"
+      },
+      "proof": "evidence-26a616/LP85/action-13.json.gz"
+    },
+    {
+      "game": "LP85",
+      "level": 2,
+      "action": 19,
+      "proposedSha256": {
+        "Check": "5c2cc7b1248a8f0ae15658b87a11a44b8ca987210f2255d5453d5a2de6e24f0d"
+      },
+      "proof": "evidence-26a616/LP85/action-19.json.gz"
+    },
+    {
+      "game": "LP85",
+      "level": 4,
+      "action": 44,
+      "proposedSha256": {
+        "Why": "ccf69793bb523b0fe15f331c6d2d070d7fffb2ef5987669595b26e13009e9e60",
+        "Check": "492f6200762880cde6f817e13b7d26b426d782327fd9f752e918e8c8d137398b"
+      },
+      "proof": "evidence-26a616/LP85/action-44.json.gz"
+    },
+    {
+      "game": "LP85",
+      "level": 4,
+      "action": 45,
+      "proposedSha256": {
+        "Why": "5c9b31ee64ce436f177524436f9af893190f836ceb5b0e45c5b62fe7ad559e3b"
+      },
+      "proof": "evidence-26a616/LP85/action-45.json.gz"
+    },
+    {
+      "game": "LP85",
+      "level": 4,
+      "action": 46,
+      "proposedSha256": {
+        "Check": "b30aed8e4b2508e751ee3ce70a4e8f7274f9fd4375a559931aa3012bd15508ff"
+      },
+      "proof": "evidence-26a616/LP85/action-46.json.gz"
+    },
+    {
+      "game": "LP85",
+      "level": 5,
+      "action": 60,
+      "proposedSha256": {
+        "Why": "b58511cb3984af7369152df6ed52230c611fb994c6454ba1ac18f9843cc6be10",
+        "Check": "ae62faa1f30d18c7043995bdaf397d1c461d20ec45f5473dc5baf432c7c00e3c"
+      },
+      "proof": "evidence-26a616/LP85/action-60.json.gz"
+    },
+    {
+      "game": "LP85",
+      "level": 5,
+      "action": 61,
+      "proposedSha256": {
+        "Why": "680e4a7bcc68910f6cacf22196d058196b06e07b7fe9a464c826a7f72496d5e0",
+        "Check": "50f99def00c9db1cc2f0c59952aa3517959da106fbeef5f430a098aee31f91b7"
+      },
+      "proof": "evidence-26a616/LP85/action-61.json.gz"
+    },
+    {
+      "game": "LP85",
+      "level": 5,
+      "action": 62,
+      "proposedSha256": {
+        "Why": "03691584dcce67d93fce67c94815af5700e21393f3928dd16ee1a1af2305173a",
+        "Check": "cbce2e146d79e418975d285369a5f185ad3f6dfd58dd0e23538753e430ba6c99"
+      },
+      "proof": "evidence-26a616/LP85/action-62.json.gz"
+    },
+    {
+      "game": "LP85",
+      "level": 6,
+      "action": 82,
+      "proposedSha256": {
+        "Check": "4df76f2a78f43ac489217fcd6b6dea0ec846233cd8fc8b862c2c42f908c5eb38"
+      },
+      "proof": "evidence-26a616/LP85/action-82.json.gz"
+    },
+    {
+      "game": "LP85",
+      "level": 7,
+      "action": 98,
+      "proposedSha256": {
+        "Check": "789c3bf4ae88cbcb2178c74e4bea49cedc5adbcc805cb670deb633e2a482ff00"
+      },
+      "proof": "evidence-26a616/LP85/action-98.json.gz"
+    },
+    {
+      "game": "LP85",
+      "level": 8,
+      "action": 108,
+      "proposedSha256": {},
+      "proof": "evidence-26a616/LP85/action-108.json.gz"
+    },
+    {
+      "game": "LP85",
+      "level": 8,
+      "action": 109,
+      "proposedSha256": {},
+      "proof": "evidence-26a616/LP85/action-109.json.gz"
+    },
+    {
+      "game": "LP85",
+      "level": 8,
+      "action": 110,
+      "proposedSha256": {},
+      "proof": "evidence-26a616/LP85/action-110.json.gz"
+    },
+    {
+      "game": "LP85",
+      "level": 8,
+      "action": 111,
+      "proposedSha256": {},
+      "proof": "evidence-26a616/LP85/action-111.json.gz"
+    },
+    {
+      "game": "LP85",
+      "level": 8,
+      "action": 178,
+      "proposedSha256": {
+        "Check": "e607334f36f495fa276fa5769ab52f7b2a76cd44f6aea3b81f5b5cb68792762e"
+      },
+      "proof": "evidence-26a616/LP85/action-178.json.gz"
+    },
+    {
+      "game": "LP85",
+      "level": 8,
+      "action": 179,
+      "proposedSha256": {},
+      "proof": "evidence-26a616/LP85/action-179.json.gz"
+    },
+    {
+      "game": "LP85",
+      "level": 8,
+      "action": 180,
+      "proposedSha256": {
+        "Why": "61c436390469240615bbfd9a2e20d806079e2ef043e70ae3baa8cf6377aa3c25"
+      },
+      "proof": "evidence-26a616/LP85/action-180.json.gz"
+    },
+    {
+      "game": "LP85",
+      "level": 8,
+      "action": 181,
+      "proposedSha256": {
+        "Check": "3275b60fff4ee0a9611c9683fceb1e15cb4be05e1432eda41a45f6869df03189"
+      },
+      "proof": "evidence-26a616/LP85/action-181.json.gz"
+    },
+    {
+      "game": "LP85",
+      "level": 8,
+      "action": 182,
+      "proposedSha256": {
+        "Check": "2db5c495bbc1c104b2fe6078e02f356800d5bb1cee4c44a4d4f6ef8c83fe447d"
+      },
+      "proof": "evidence-26a616/LP85/action-182.json.gz"
+    },
+    {
+      "game": "LP85",
+      "level": 8,
+      "action": 183,
+      "proposedSha256": {
+        "Why": "207a9588885df3ffca31ddb3313033092899afbc20bf9120ab43fe1d7a6bf06a"
+      },
+      "proof": "evidence-26a616/LP85/action-183.json.gz"
+    },
+    {
+      "game": "LP85",
+      "level": 8,
+      "action": 184,
+      "proposedSha256": {
+        "Why": "cf0cfe443ca5bb49080b5bbb57e351ac20438b00cec855015357a6c14a8cb593"
+      },
+      "proof": "evidence-26a616/LP85/action-184.json.gz"
+    },
+    {
+      "game": "LP85",
+      "level": 8,
+      "action": 185,
+      "proposedSha256": {
+        "Why": "98b67be581fc4fb75ea0a33d482cb5a0edacc7bb91253a47f5b24b7baa9f2915",
+        "Check": "cdffff1f01c2798968cab6c8c54484180a775b69d64dd5c9e81e8b53124aa271"
+      },
+      "proof": "evidence-26a616/LP85/action-185.json.gz"
+    },
+    {
+      "game": "LP85",
+      "level": 8,
+      "action": 186,
+      "proposedSha256": {
+        "Why": "2a9e28c2015aa5f81efd9335df32d201fb4e04d4d24e4ffed903e11acd5d2774",
+        "Check": "11b569b1a8d13f05254e751ef7ff9a4bfc590a4a3ebccb65f7ac29c066671faf"
+      },
+      "proof": "evidence-26a616/LP85/action-186.json.gz"
+    },
+    {
+      "game": "LP85",
+      "level": 8,
+      "action": 187,
+      "proposedSha256": {
+        "Check": "7e0f95cbd2bdc17f981a4a7e06e5f7f0535dd1b625b1323690c932636d04aecf"
+      },
+      "proof": "evidence-26a616/LP85/action-187.json.gz"
+    },
+    {
+      "game": "LP85",
+      "level": 8,
+      "action": 188,
+      "proposedSha256": {
+        "Why": "0309671887526436ee662456aec0cac535629a9d998db2e1add957457d911f18",
+        "Check": "f3c03f02f2b20fdc3d7f617d1f5507dba561930a9e9c470ea5a1e71cdd11746d"
+      },
+      "proof": "evidence-26a616/LP85/action-188.json.gz"
+    },
+    {
+      "game": "LP85",
+      "level": 8,
+      "action": 189,
+      "proposedSha256": {
+        "Why": "b5a6a81c1eded077b88e9b2efa79775eea459b23336bf3502fbdbad6fbd2599e",
+        "Check": "10116ae0114462d5ed5bd79a55c3d16cd29d2a8327181ef6ac074e6f175e4e3b"
+      },
+      "proof": "evidence-26a616/LP85/action-189.json.gz"
+    }
+  ]
+}
