@@ -1,0 +1,1232 @@
+{
+  "code": "THER",
+  "sourceIdentitySchema": "sic.measured-source-identity.v2",
+  "sourceSha": "7deb0a6a133a1f3c46a687d790820b761a2ea9c2",
+  "checkoutDirty": false,
+  "sourceDirty": false,
+  "sourceTreeFingerprint": "5abff8f1a1ae34d1790f965ccfe11f227d440aaae027eeac2c530857dbe3e52f",
+  "frozenSourceTreeFingerprint": "5abff8f1a1ae34d1790f965ccfe11f227d440aaae027eeac2c530857dbe3e52f",
+  "instrumentationSha": "7deb0a6a133a1f3c46a687d790820b761a2ea9c2",
+  "startLevel": 1,
+  "target": 6,
+  "mode": "sic",
+  "parallelWorkers": 1,
+  "wallMs": 21755,
+  "rationaleAudit": {
+    "actions": 47,
+    "unavailable": 0,
+    "missingWhy": 0,
+    "restatedPlan": 0,
+    "missingChoice": 0,
+    "invalidChoice": 0,
+    "untraceableEvidence": 0,
+    "futureEvidence": 0,
+    "foreignEvidence": 0,
+    "unreviewed": 47,
+    "qualified": 0,
+    "gaps": 47,
+    "operations": 47,
+    "recoveryEvents": 0,
+    "recoveryGaps": 0,
+    "timelineActions": 47,
+    "coverageComplete": true,
+    "levelCoverage": [
+      {
+        "level": 1,
+        "actions": 25,
+        "timeline": 25,
+        "completedAt": 25
+      },
+      {
+        "level": 2,
+        "actions": 3,
+        "timeline": 3,
+        "completedAt": 28
+      },
+      {
+        "level": 3,
+        "actions": 4,
+        "timeline": 4,
+        "completedAt": 32
+      },
+      {
+        "level": 4,
+        "actions": 4,
+        "timeline": 4,
+        "completedAt": 36
+      },
+      {
+        "level": 5,
+        "actions": 5,
+        "timeline": 5,
+        "completedAt": 41
+      },
+      {
+        "level": 6,
+        "actions": 6,
+        "timeline": 6,
+        "completedAt": 47
+      }
+    ]
+  },
+  "eventTrace": "b7d9e6272136ecbe03fe4b8ca1dd9356891dbf2a1e1b7f895c61c9f6d46f0eb5",
+  "auditMs": 404,
+  "recoveries": {
+    "reset": 0,
+    "undo": 0
+  },
+  "resumes": 46,
+  "gaps": {
+    "continued": {
+      "count": 0,
+      "median": null
+    },
+    "boundary": {
+      "count": 46,
+      "median": 472
+    }
+  },
+  "series": [],
+  "pathKinds": [],
+  "effects": [
+    [
+      1,
+      null,
+      12,
+      [
+        15,
+        15,
+        26,
+        26
+      ],
+      1,
+      0,
+      null,
+      "sic_cavity_access",
+      null,
+      null
+    ],
+    [
+      2,
+      null,
+      24,
+      [
+        15,
+        15,
+        26,
+        40
+      ],
+      1,
+      0,
+      null,
+      "sic_cavity_access",
+      null,
+      null
+    ],
+    [
+      3,
+      null,
+      0,
+      null,
+      1,
+      0,
+      null,
+      "sic_cavity_access",
+      null,
+      null
+    ],
+    [
+      4,
+      null,
+      24,
+      [
+        15,
+        29,
+        40,
+        40
+      ],
+      1,
+      0,
+      null,
+      "sic_cavity_access",
+      null,
+      null
+    ],
+    [
+      1,
+      null,
+      24,
+      [
+        29,
+        15,
+        40,
+        40
+      ],
+      1,
+      0,
+      "compare_public_input",
+      "sic_public_input_exploration",
+      "Test an available command on this board",
+      1
+    ],
+    [
+      3,
+      null,
+      24,
+      [
+        15,
+        15,
+        40,
+        26
+      ],
+      1,
+      0,
+      "compare_public_input",
+      "sic_public_input_exploration",
+      "The last direction changed the board. Test another input before trying its opposite.",
+      2
+    ],
+    [
+      2,
+      null,
+      24,
+      [
+        15,
+        15,
+        26,
+        40
+      ],
+      1,
+      0,
+      "compare_public_input",
+      "sic_public_input_exploration",
+      "The last direction changed the board. Test another input before trying its opposite.",
+      2
+    ],
+    [
+      4,
+      null,
+      24,
+      [
+        15,
+        29,
+        40,
+        40
+      ],
+      1,
+      0,
+      "compare_public_input",
+      "sic_public_input_exploration",
+      "The last direction changed the board. Test another input before trying its opposite.",
+      2
+    ],
+    [
+      5,
+      null,
+      63,
+      [
+        11,
+        9,
+        37,
+        51
+      ],
+      1,
+      0,
+      "compare_public_input",
+      "sic_public_input_exploration",
+      "The last direction changed the board. Test another input before trying its opposite.",
+      2
+    ],
+    [
+      6,
+      {
+        "x": 28,
+        "y": 35
+      },
+      42,
+      [
+        11,
+        9,
+        36,
+        45
+      ],
+      1,
+      0,
+      "compare_public_input",
+      "sic_public_input_exploration",
+      "Test an available command on this board",
+      1
+    ],
+    [
+      6,
+      {
+        "x": 18,
+        "y": 21
+      },
+      135,
+      [
+        9,
+        11,
+        40,
+        51
+      ],
+      1,
+      0,
+      "compare_public_input",
+      "sic_public_input_exploration",
+      "Test an available command on this board",
+      1
+    ],
+    [
+      6,
+      {
+        "x": 32,
+        "y": 21
+      },
+      108,
+      [
+        11,
+        9,
+        40,
+        45
+      ],
+      1,
+      0,
+      "compare_public_input",
+      "sic_public_input_exploration",
+      "Test an available command on this board",
+      1
+    ],
+    [
+      6,
+      {
+        "x": 46,
+        "y": 21
+      },
+      131,
+      [
+        7,
+        11,
+        54,
+        51
+      ],
+      1,
+      0,
+      "compare_public_input",
+      "sic_public_input_exploration",
+      "Test an available command on this board",
+      1
+    ],
+    [
+      6,
+      {
+        "x": 17,
+        "y": 49
+      },
+      131,
+      [
+        7,
+        11,
+        54,
+        54
+      ],
+      1,
+      0,
+      "compare_public_input",
+      "sic_public_input_exploration",
+      "Test an available command on this board",
+      1
+    ],
+    [
+      6,
+      {
+        "x": 31,
+        "y": 49
+      },
+      129,
+      [
+        11,
+        9,
+        40,
+        54
+      ],
+      1,
+      0,
+      "compare_public_input",
+      "sic_public_input_exploration",
+      "Test an available command on this board",
+      1
+    ],
+    [
+      6,
+      {
+        "x": 45,
+        "y": 49
+      },
+      135,
+      [
+        9,
+        11,
+        54,
+        54
+      ],
+      1,
+      0,
+      "compare_public_input",
+      "sic_public_input_exploration",
+      "Test an available command on this board",
+      1
+    ],
+    [
+      6,
+      {
+        "x": 21,
+        "y": 32
+      },
+      85,
+      [
+        11,
+        11,
+        54,
+        54
+      ],
+      1,
+      0,
+      "compare_public_input",
+      "sic_public_input_exploration",
+      "Test an available command on this board",
+      1
+    ],
+    [
+      6,
+      {
+        "x": 35,
+        "y": 32
+      },
+      87,
+      [
+        11,
+        9,
+        40,
+        51
+      ],
+      1,
+      0,
+      "compare_public_input",
+      "sic_public_input_exploration",
+      "Test an available command on this board",
+      1
+    ],
+    [
+      6,
+      {
+        "x": 49,
+        "y": 32
+      },
+      89,
+      [
+        7,
+        11,
+        54,
+        51
+      ],
+      1,
+      0,
+      "compare_public_input",
+      "sic_public_input_exploration",
+      "Test an available command on this board",
+      1
+    ],
+    [
+      6,
+      {
+        "x": 19,
+        "y": 32
+      },
+      62,
+      [
+        15,
+        11,
+        54,
+        45
+      ],
+      1,
+      0,
+      "compare_public_input",
+      "sic_public_input_exploration",
+      "Test an available command on this board",
+      1
+    ],
+    [
+      6,
+      {
+        "x": 33,
+        "y": 32
+      },
+      66,
+      [
+        11,
+        9,
+        40,
+        45
+      ],
+      1,
+      0,
+      "compare_public_input",
+      "sic_public_input_exploration",
+      "Test an available command on this board",
+      1
+    ],
+    [
+      6,
+      {
+        "x": 47,
+        "y": 32
+      },
+      64,
+      [
+        11,
+        11,
+        54,
+        45
+      ],
+      1,
+      0,
+      "compare_public_input",
+      "sic_public_input_exploration",
+      "Test an available command on this board",
+      1
+    ],
+    [
+      6,
+      {
+        "x": 16,
+        "y": 35
+      },
+      64,
+      [
+        11,
+        11,
+        54,
+        45
+      ],
+      1,
+      0,
+      "compare_public_input",
+      "sic_public_input_exploration",
+      "Test an available command on this board",
+      1
+    ],
+    [
+      6,
+      {
+        "x": 30,
+        "y": 35
+      },
+      66,
+      [
+        11,
+        9,
+        40,
+        45
+      ],
+      1,
+      0,
+      "compare_public_input",
+      "sic_public_input_exploration",
+      "Test an available command on this board",
+      1
+    ],
+    [
+      6,
+      {
+        "x": 25,
+        "y": 35
+      },
+      338,
+      [
+        3,
+        7,
+        51,
+        62
+      ],
+      4,
+      1,
+      "compare_public_input",
+      "sic_public_input_exploration",
+      "Test an available command on this board",
+      1
+    ],
+    [
+      6,
+      {
+        "x": 35,
+        "y": 49
+      },
+      161,
+      [
+        11,
+        7,
+        40,
+        54
+      ],
+      1,
+      1,
+      "realize_measured_prefix_quota",
+      "sic_satisfy_observed_prefix_quotas",
+      "Set a tube to the length required by the visible row and column counts",
+      5
+    ],
+    [
+      6,
+      {
+        "x": 35,
+        "y": 35
+      },
+      53,
+      [
+        9,
+        9,
+        40,
+        54
+      ],
+      1,
+      1,
+      "realize_measured_prefix_quota",
+      "sic_satisfy_observed_prefix_quotas",
+      "Set a tube to the length required by the visible row and column counts",
+      6
+    ],
+    [
+      6,
+      {
+        "x": 49,
+        "y": 49
+      },
+      1341,
+      [
+        7,
+        7,
+        56,
+        62
+      ],
+      4,
+      2,
+      "realize_measured_prefix_quota",
+      "sic_satisfy_observed_prefix_quotas",
+      "Set a tube to the length required by the visible row and column counts",
+      6
+    ],
+    [
+      6,
+      {
+        "x": 20,
+        "y": 19
+      },
+      33,
+      [
+        16,
+        15,
+        23,
+        22
+      ],
+      1,
+      2,
+      "realize_measured_prefix_quota",
+      "sic_satisfy_observed_prefix_quotas",
+      "Set a tube to the length required by the visible row and column counts",
+      5
+    ],
+    [
+      6,
+      {
+        "x": 20,
+        "y": 39
+      },
+      105,
+      [
+        16,
+        7,
+        32,
+        42
+      ],
+      1,
+      2,
+      "realize_measured_prefix_quota",
+      "sic_satisfy_observed_prefix_quotas",
+      "Set a tube to the length required by the visible row and column counts",
+      6
+    ],
+    [
+      6,
+      {
+        "x": 30,
+        "y": 49
+      },
+      149,
+      [
+        8,
+        7,
+        41,
+        52
+      ],
+      1,
+      2,
+      "realize_measured_prefix_quota",
+      "sic_satisfy_observed_prefix_quotas",
+      "Set a tube to the length required by the visible row and column counts",
+      6
+    ],
+    [
+      6,
+      {
+        "x": 50,
+        "y": 29
+      },
+      693,
+      [
+        8,
+        7,
+        53,
+        62
+      ],
+      4,
+      3,
+      "realize_measured_prefix_quota",
+      "sic_satisfy_observed_prefix_quotas",
+      "Set a tube to the length required by the visible row and column counts",
+      6
+    ],
+    [
+      6,
+      {
+        "x": 30,
+        "y": 29
+      },
+      93,
+      [
+        10,
+        11,
+        33,
+        32
+      ],
+      1,
+      3,
+      "realize_measured_prefix_quota",
+      "sic_satisfy_observed_prefix_quotas",
+      "Set a tube to the length required by the visible row and column counts",
+      5
+    ],
+    [
+      6,
+      {
+        "x": 20,
+        "y": 39
+      },
+      51,
+      [
+        16,
+        7,
+        33,
+        42
+      ],
+      1,
+      3,
+      "realize_measured_prefix_quota",
+      "sic_satisfy_observed_prefix_quotas",
+      "Set a tube to the length required by the visible row and column counts",
+      6
+    ],
+    [
+      6,
+      {
+        "x": 50,
+        "y": 19
+      },
+      75,
+      [
+        8,
+        15,
+        53,
+        42
+      ],
+      1,
+      3,
+      "realize_measured_prefix_quota",
+      "sic_satisfy_observed_prefix_quotas",
+      "Set a tube to the length required by the visible row and column counts",
+      6
+    ],
+    [
+      6,
+      {
+        "x": 50,
+        "y": 39
+      },
+      1122,
+      [
+        6,
+        5,
+        54,
+        62
+      ],
+      4,
+      4,
+      "realize_measured_prefix_quota",
+      "sic_satisfy_observed_prefix_quotas",
+      "Set a tube to the length required by the visible row and column counts",
+      6
+    ],
+    [
+      6,
+      {
+        "x": 19,
+        "y": 26
+      },
+      47,
+      [
+        16,
+        9,
+        27,
+        28
+      ],
+      1,
+      4,
+      "realize_measured_prefix_quota",
+      "sic_satisfy_observed_prefix_quotas",
+      "Set a tube to the length required by the visible row and column counts",
+      5
+    ],
+    [
+      6,
+      {
+        "x": 35,
+        "y": 18
+      },
+      39,
+      [
+        8,
+        15,
+        37,
+        28
+      ],
+      1,
+      4,
+      "realize_measured_prefix_quota",
+      "sic_satisfy_observed_prefix_quotas",
+      "Set a tube to the length required by the visible row and column counts",
+      6
+    ],
+    [
+      6,
+      {
+        "x": 27,
+        "y": 34
+      },
+      59,
+      [
+        8,
+        7,
+        37,
+        36
+      ],
+      1,
+      4,
+      "realize_measured_prefix_quota",
+      "sic_satisfy_observed_prefix_quotas",
+      "Set a tube to the length required by the visible row and column counts",
+      6
+    ],
+    [
+      6,
+      {
+        "x": 43,
+        "y": 50
+      },
+      57,
+      [
+        12,
+        5,
+        45,
+        52
+      ],
+      1,
+      4,
+      "realize_measured_prefix_quota",
+      "sic_satisfy_observed_prefix_quotas",
+      "Set a tube to the length required by the visible row and column counts",
+      6
+    ],
+    [
+      6,
+      {
+        "x": 51,
+        "y": 42
+      },
+      595,
+      [
+        6,
+        5,
+        52,
+        62
+      ],
+      4,
+      5,
+      "realize_measured_prefix_quota",
+      "sic_satisfy_observed_prefix_quotas",
+      "Set a tube to the length required by the visible row and column counts",
+      6
+    ],
+    [
+      6,
+      {
+        "x": 19,
+        "y": 42
+      },
+      31,
+      [
+        16,
+        9,
+        21,
+        44
+      ],
+      1,
+      5,
+      "realize_measured_prefix_quota",
+      "sic_satisfy_observed_prefix_quotas",
+      "Set a tube to the length required by the visible row and column counts",
+      5
+    ],
+    [
+      6,
+      {
+        "x": 27,
+        "y": 42
+      },
+      33,
+      [
+        16,
+        39,
+        29,
+        44
+      ],
+      1,
+      5,
+      "realize_measured_prefix_quota",
+      "sic_satisfy_observed_prefix_quotas",
+      "Set a tube to the length required by the visible row and column counts",
+      6
+    ],
+    [
+      6,
+      {
+        "x": 27,
+        "y": 26
+      },
+      51,
+      [
+        24,
+        9,
+        36,
+        44
+      ],
+      1,
+      5,
+      "realize_measured_prefix_quota",
+      "sic_satisfy_observed_prefix_quotas",
+      "Set a tube to the length required by the visible row and column counts",
+      6
+    ],
+    [
+      6,
+      {
+        "x": 35,
+        "y": 50
+      },
+      41,
+      [
+        12,
+        7,
+        37,
+        52
+      ],
+      1,
+      5,
+      "realize_measured_prefix_quota",
+      "sic_satisfy_observed_prefix_quotas",
+      "Set a tube to the length required by the visible row and column counts",
+      6
+    ],
+    [
+      6,
+      {
+        "x": 51,
+        "y": 26
+      },
+      53,
+      [
+        8,
+        17,
+        53,
+        52
+      ],
+      1,
+      5,
+      "realize_measured_prefix_quota",
+      "sic_satisfy_observed_prefix_quotas",
+      "Set a tube to the length required by the visible row and column counts",
+      6
+    ],
+    [
+      6,
+      {
+        "x": 51,
+        "y": 42
+      },
+      93,
+      [
+        6,
+        5,
+        53,
+        62
+      ],
+      3,
+      6,
+      "realize_measured_prefix_quota",
+      "sic_satisfy_observed_prefix_quotas",
+      "Set a tube to the length required by the visible row and column counts",
+      6
+    ]
+  ],
+  "decisions": {
+    "learn_slide_control": 4,
+    "compare_public_input": 21,
+    "realize_measured_prefix_quota": 22
+  },
+  "usage": {
+    "sic_cavity_access": 4,
+    "sic_public_input_exploration": 21,
+    "sic_satisfy_observed_prefix_quotas": 22
+  },
+  "actions": 47,
+  "levels": 6,
+  "reason": "target_levels_completed",
+  "status": "stopped",
+  "authority": 47,
+  "solverFamilies": 185,
+  "levelStats": [
+    {
+      "level": 1,
+      "won": true,
+      "activeMs": 13441,
+      "budget": {
+        "actions": 80,
+        "activeTimeMs": 90000,
+        "source": "no_level_reference"
+      },
+      "actions": 25,
+      "ms": 14074,
+      "gameMs": 112,
+      "costs": {
+        "init": {
+          "ms": 1194,
+          "count": 1
+        },
+        "advance": {
+          "ms": 4778,
+          "count": 25
+        },
+        "resume": {
+          "ms": 7545,
+          "count": 24
+        }
+      },
+      "graph": "ffb15da5254228b7d2905fe8b9ddf62efe78388da6d01c44c1e8e695d4025410",
+      "deltas": 6036,
+      "acquiredRecords": 25,
+      "nodes": 701,
+      "traceEvents": 128,
+      "prefixHash": "4a30b3d9ed344cc3e67c989728a733fd88729729c63f4ea7b9ee46587d14eb49",
+      "scoredMs": 13856,
+      "settlementMs": 218
+    },
+    {
+      "level": 2,
+      "won": true,
+      "activeMs": 785,
+      "budget": {
+        "actions": 80,
+        "activeTimeMs": 90000,
+        "source": "no_level_reference"
+      },
+      "actions": 3,
+      "ms": 891,
+      "gameMs": 16,
+      "costs": {
+        "init": {
+          "ms": 0,
+          "count": 0
+        },
+        "advance": {
+          "ms": 577,
+          "count": 3
+        },
+        "resume": {
+          "ms": 222,
+          "count": 3
+        }
+      },
+      "graph": "0c3a5fc74d10cd815f88cebc238f3db116adcc2ed62503d1fb10a3f377cc6a1e",
+      "deltas": 6719,
+      "acquiredRecords": 28,
+      "nodes": 743,
+      "traceEvents": 128,
+      "prefixHash": "8e20f712c41eb306130762b22743a40b00a0380e37a4f72af26e7ac0c2869d42",
+      "scoredMs": 721,
+      "settlementMs": 170
+    },
+    {
+      "level": 3,
+      "won": true,
+      "activeMs": 1077,
+      "budget": {
+        "actions": 80,
+        "activeTimeMs": 90000,
+        "source": "no_level_reference"
+      },
+      "actions": 4,
+      "ms": 1205,
+      "gameMs": 22,
+      "costs": {
+        "init": {
+          "ms": 0,
+          "count": 0
+        },
+        "advance": {
+          "ms": 820,
+          "count": 4
+        },
+        "resume": {
+          "ms": 277,
+          "count": 4
+        }
+      },
+      "graph": "431a2817af247ffb808cf1544ae8e040d45a0aebb18edf162b8f96b57e601c0d",
+      "deltas": 7626,
+      "acquiredRecords": 32,
+      "nodes": 795,
+      "traceEvents": 128,
+      "prefixHash": "b5950ff4c0afb7a6775062134a8b91b2cff4b6120ed0dcb277c73b640a06c0fc",
+      "scoredMs": 1019,
+      "settlementMs": 186
+    },
+    {
+      "level": 4,
+      "won": true,
+      "activeMs": 1141,
+      "budget": {
+        "actions": 80,
+        "activeTimeMs": 90000,
+        "source": "no_level_reference"
+      },
+      "actions": 4,
+      "ms": 1269,
+      "gameMs": 22,
+      "costs": {
+        "init": {
+          "ms": 0,
+          "count": 0
+        },
+        "advance": {
+          "ms": 877,
+          "count": 4
+        },
+        "resume": {
+          "ms": 285,
+          "count": 4
+        }
+      },
+      "graph": "e4ec0de28a73e8d164620d6618a4347869669dc14a3a4c9ab0fc393dd510b24f",
+      "deltas": 8533,
+      "acquiredRecords": 36,
+      "nodes": 847,
+      "traceEvents": 128,
+      "prefixHash": "3f39b4bf8bba8c110e298964e850d557c725a201e5033c47af8b6a2e3571218a",
+      "scoredMs": 1061,
+      "settlementMs": 208
+    },
+    {
+      "level": 5,
+      "won": true,
+      "activeMs": 1547,
+      "budget": {
+        "actions": 80,
+        "activeTimeMs": 90000,
+        "source": "no_level_reference"
+      },
+      "actions": 5,
+      "ms": 1725,
+      "gameMs": 26,
+      "costs": {
+        "init": {
+          "ms": 0,
+          "count": 0
+        },
+        "advance": {
+          "ms": 1240,
+          "count": 5
+        },
+        "resume": {
+          "ms": 341,
+          "count": 5
+        }
+      },
+      "graph": "27c866bb4fc938d53f72b9f86ff785f2fd20d9008704e275fd96b5a995f8cd2b",
+      "deltas": 9665,
+      "acquiredRecords": 41,
+      "nodes": 910,
+      "traceEvents": 128,
+      "prefixHash": "efc200a4019775e7049d78f834094f3fbf6fdf642a0830e5b17d815f2211b968",
+      "scoredMs": 1552,
+      "settlementMs": 173
+    },
+    {
+      "level": 6,
+      "won": true,
+      "activeMs": 1735,
+      "budget": {
+        "actions": 80,
+        "activeTimeMs": 90000,
+        "source": "no_level_reference"
+      },
+      "actions": 6,
+      "ms": 1939,
+      "gameMs": 27,
+      "costs": {
+        "init": {
+          "ms": 0,
+          "count": 0
+        },
+        "advance": {
+          "ms": 1376,
+          "count": 6
+        },
+        "resume": {
+          "ms": 403,
+          "count": 6
+        }
+      },
+      "graph": "53a7e35ab3370ef02607af2e87aa9798a8f8c193e868df7c6ba2721c642cefeb",
+      "deltas": 11023,
+      "acquiredRecords": 47,
+      "nodes": 985,
+      "traceEvents": 128,
+      "prefixHash": "66111506c0d9f385cd78a979aed9b75cdb85dfaab7ea09bdcf334143af74cd16",
+      "scoredMs": 1771,
+      "settlementMs": 169
+    }
+  ],
+  "trace": "66111506c0d9f385cd78a979aed9b75cdb85dfaab7ea09bdcf334143af74cd16",
+  "detailsPath": "native.jsonl.audit.jsonl",
+  "eventsPath": "native.jsonl.audit-events.jsonl"
+}

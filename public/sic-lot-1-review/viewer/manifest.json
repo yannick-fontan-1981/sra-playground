@@ -494,6 +494,32 @@
       },
       "fields": 594,
       "nativeReplay": false
+    },
+    {
+      "schema": "sic.clarity-lot-1-viewer-install.v1",
+      "game": "THER",
+      "sourceSha": "7deb0a6a133a1f3c46a687d790820b761a2ea9c2",
+      "reviewSha256": "38df1b3d3a089574a0129ffe862209653f9222f0d4ab2ada8a88a8b86a286cac",
+      "proofSha256": "c4b8b05a5a138be4b468de83b94e7b1990918f823b263b96f0b05a39b2dfa3c6",
+      "counts": {
+        "reason": {
+          "approved": 0,
+          "rejected": 47,
+          "pending": 0
+        },
+        "expectation": {
+          "approved": 17,
+          "rejected": 30,
+          "pending": 0
+        },
+        "result": {
+          "approved": 0,
+          "rejected": 47,
+          "pending": 0
+        }
+      },
+      "fields": 141,
+      "nativeReplay": false
     }
   ]
 }

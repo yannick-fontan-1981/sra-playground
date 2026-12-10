@@ -223,5 +223,48 @@
     ],
     "missing": [],
     "score": 5
+  },
+  {
+    "game": "THER",
+    "sourceSha": "7deb0a6a133a1f3c46a687d790820b761a2ea9c2",
+    "levels": 6,
+    "actions": 47,
+    "operations": 47,
+    "publicHashes": 94,
+    "joins": 46,
+    "refs": 1297,
+    "continuations": 0,
+    "rebuilt": 26,
+    "mechanical": [
+      16,
+      16
+    ],
+    "extra": [
+      9,
+      10,
+      11,
+      17,
+      18,
+      19,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      32,
+      36,
+      41,
+      42,
+      45,
+      46,
+      47
+    ],
+    "coverage": [
+      24,
+      24
+    ],
+    "missing": [],
+    "score": 5
   }
 ]

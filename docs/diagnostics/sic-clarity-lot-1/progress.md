@@ -1,5 +1,9 @@
 # SIC — clarté du lot 1
 
+## Série 08 · THER
+
+SWCH poussé sur `a8f10898aeaa7a2ee36fa2b7536f4ceacfbd5b57`. [THER](reviews-7deb0a6a/THER-review-7deb0a6a.md), source `7deb0a6a`, run 48574670714. 141 verdicts, 17 Check blancs et 124 orange, note 2,8/5. Les 22 éditions de L2–6 ont une solution unique et des comptes remesurés sur la première image. La disparition de ces informations dans Observed reste ouverte. Suivre TU93 jusqu’à A205 en distinguant la position prévue de chaque mobile de celle qui peut réellement être relue.
+
 ## Série 08 · SWCH
 
 Série 07 poussée sur `636ee4aa551baea0c8ac2106d855409b8b556140`. [SWCH](reviews-7deb0a6a/SWCH-review-7deb0a6a.md), source `7deb0a6a`, run 48574670714. 594 verdicts, 184 blancs et 410 orange, note 3,0/5. A160 vérifie le sol, A162 est refusée et A168 teste la lumière. Audit et installation du catalogue effectués, navigateur à vérifier avec les cinq autres. Reprendre THER A1–25 puis reconstituer les comptes de chaque tube de L2 à L6 jusqu’à A47.

@@ -27,6 +27,32 @@
       "reviewSha256": "de37f3a6e383e33daf8794ffcb069fa39553cbc5d98838fe814e351609ffb3bf",
       "proofSha256": "8670a83bff2ca1fb5b927d00da07a85cccdd1a88fcbc4f61960108f62c87b353",
       "viewerSha256": "8a064e6ac05b62b2e33a7caae06f79bcb59c64811eb1d6fdc6add027a46405f9"
+    },
+    {
+      "game": "THER",
+      "actions": 47,
+      "fields": 141,
+      "triplets": 0,
+      "counts": {
+        "reason": {
+          "approved": 0,
+          "rejected": 47,
+          "pending": 0
+        },
+        "expectation": {
+          "approved": 17,
+          "rejected": 30,
+          "pending": 0
+        },
+        "result": {
+          "approved": 0,
+          "rejected": 47,
+          "pending": 0
+        }
+      },
+      "reviewSha256": "38df1b3d3a089574a0129ffe862209653f9222f0d4ab2ada8a88a8b86a286cac",
+      "proofSha256": "c4b8b05a5a138be4b468de83b94e7b1990918f823b263b96f0b05a39b2dfa3c6",
+      "viewerSha256": "351125a621ae27d2a30ba2cd3b81dda4311f8c67ed39e9bca397e05a780f929b"
     }
   ],
   "scope": "Verified correspondence of the separate decisions, evidence locations, native texts and installed viewer data. No browser run or new admission."
