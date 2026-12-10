@@ -1,74 +1,8 @@
 [
   {
-    "name": "c4-1",
+    "name": "c4-pair",
     "games": [
       "SS07"
-    ]
-  },
-  {
-    "name": "c4-2",
-    "games": [
-      "BP35"
-    ]
-  },
-  {
-    "name": "c4-3",
-    "games": [
-      "M0R0",
-      "SK48"
-    ]
-  },
-  {
-    "name": "c4-4",
-    "games": [
-      "RE86"
-    ]
-  },
-  {
-    "name": "c4-5",
-    "games": [
-      "AR25",
-      "CGWL",
-      "DNOI"
-    ]
-  },
-  {
-    "name": "c4-6",
-    "games": [
-      "CWSE",
-      "UPST",
-      "CATL"
-    ]
-  },
-  {
-    "name": "c4-7",
-    "games": [
-      "SNAR",
-      "COMB",
-      "COLM"
-    ]
-  },
-  {
-    "name": "c4-8",
-    "games": [
-      "RECR",
-      "SELE"
-    ]
-  },
-  {
-    "name": "c4-9",
-    "games": [
-      "CATR",
-      "CONN",
-      "SEQN"
-    ]
-  },
-  {
-    "name": "c4-10",
-    "games": [
-      "R11L",
-      "LOGI",
-      "MEMO"
     ]
   }
 ]

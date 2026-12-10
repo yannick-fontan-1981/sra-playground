@@ -83,6 +83,38 @@ export function observedPair(c:CapturedChoiceRationale,r:DirectionalReturn,won:b
   const ps=m.pieces as {ink:number;cell:Cell}[];
   if(!ps.every(p=>p && Number.isSafeInteger(p.ink) && p.ink>=0 && valid(p.cell)
     && f.actors.some(a=>a.ink===p.ink)) || ps[0]!.ink===ps[1]!.ink || eq(ps[0]!.cell,ps[1]!.cell))return;
+  if(!won && g.reason==='actor_outcome_observed' && m.kind==='relay_pair'
+    && f.routeLeg && (f.relay?.held || f.reflection) && f.select===undefined && f.to && valid(f.to)
+    && f.command==='ACTION'+r.command && valid(f.from) && !eq(f.from,f.to) && Array.isArray(m.prior) && m.prior.length===2
+    && Array.isArray(m.gates) && m.gates.length<=3){
+    const prior=m.prior as typeof ps;
+    if(!prior.every(p=>p && valid(p.cell) && ps.some(a=>a.ink===p.ink))
+      || prior[0]!.ink===prior[1]!.ink || eq(prior[0]!.cell,prior[1]!.cell))return;
+    const active=ps.find(p=>p.ink===f.actor), other=ps.find(p=>p.ink!==f.actor);
+    if(!active || !other || !eq(active.cell,f.to) || !prior.some(p=>p.ink===f.actor&&eq(p.cell,f.from))
+      || !prior.some(p=>p.ink===other.ink&&eq(p.cell,other.cell)))return;
+    const held=f.relay?.held;
+    const anchor=held?.before && held.after && valid(held.control) && eq(held.control,other.cell);
+    const partner=anchor?action('hold',{subject:piece(other.ink),object:noun('control',{location:at(other.cell)}),tense:'past'})
+      :action('stay',{subject:piece(other.ink),location:at(other.cell),tense:'past'});
+    const motion=action('move',{subject:input(Number(f.command.slice(6))),object:piece(active.ink),
+      origin:at(f.from),destination:to(at(active.cell)),tense:'past'});
+    const clauses:Clause[]=[relate('while',motion,partner)];
+    const shift=m.shift as {from:Cell;to:Cell}|undefined;
+    if(shift){
+      if(!valid(shift.from)|| !valid(shift.to) || eq(shift.from,shift.to)
+        || ps.some(p=>eq(p.cell,shift.to)) || !f.relay?.movedLoads.some(p=>eq(p,shift.to)))return;
+      clauses.push(action('appear',{subject:noun('pattern',{location:at(shift.from)}),tense:'past',location:at(shift.to)}));
+    }else if(f.relay?.movedLoads.length)return;
+    if(!m.gates.length && shift)clauses.push(action('remain',{subject:noun('access',{of:noun('passage')}),state:'unconfirmed'}));
+    for(const gate of m.gates){
+      if(!gate || !valid(gate.cell) || typeof gate.before!=='boolean'||typeof gate.after!=='boolean')return;
+      const subject=noun('passage',{location:at(gate.cell)});
+      clauses.push(gate.before===gate.after?action('stay',{subject,tense:'past',state:gate.after?'open':'closed'})
+        :action(gate.after?'open':'close',{subject,tense:'past'}));
+    }
+    return sentences(...clauses);
+  }
   if(!won && g.reason==='actor_outcome_observed' && m.kind==='stationary_selection' && f.select!==undefined
     && f.actor!==f.select && f.command==='ACTION6' && m.target===f.select && m.source===f.actor
     && ps.every(p=>f.actors.some(a=>p.ink===a.ink&&valid(a.cell)&&eq(p.cell,a.cell)))){

@@ -6524,6 +6524,26 @@ function observedHeldPassage(observation: NativeObservation, step: Step, offer: 
       actorCellFocus(shape, held.site, 'Passage after the command')] };
 }
 
+// Measure visible pieces and gate glyphs on the two public boards. Agreement
+// with the plan cannot establish an open gate under an obscuring piece.
+function readRelayPair(step:RelayStep, before:Scene, after:Scene, field:RelayField, beforeRef:string, afterRef:string) {
+  const pieces=after.actors.map(p=>({ink:p.ink,cell:point(p.cell)}));
+  const prior=before.actors.map(p=>({ink:p.ink,cell:point(p.cell)}));
+  const gates=field.gates.flatMap(g=>{
+    const cell=decodeCell(g.cell), old=before.tiles.get(cell)?.gate, now=after.tiles.get(cell)?.gate;
+    return old && now ? [{cell:point(cell),before:old.open,after:now.open}] : [];
+  });
+  const start=step.before.loads.filter(x=>!step.after.loads.includes(x)).map(decodeCell);
+  const end=step.after.loads.filter(x=>!step.before.loads.includes(x)).map(decodeCell);
+  const from=start[0],to=end[0];
+  const tile=from && before.tiles.get(from);
+  const shift=from && to && start.length===1 && end.length===1 && tile && portable(tile)
+    && tileKey(after.tiles.get(from))!==tileKey(tile) && tileKey(before.tiles.get(to))!==tileKey(tile)
+    && tileKey(after.tiles.get(to))===tileKey(tile) && !after.actors.some(p=>p.cell===to)
+    ? {from:point(from),to:point(to)} : undefined;
+  return {kind:'relay_pair',beforeRef,afterRef,pieces,prior,gates,...(shift?{shift}:{})};
+}
+
 function observedPassagesAfterLoadShift(step: Step, before: Scene, after: Scene, h: History): CompositionReturn | undefined {
   const transfer = step.relay ?? step.platform;
   const prior = transfer?.before.loads, projected = transfer?.after.loads;
@@ -7135,13 +7155,16 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
         ? { ink: step.actor, from: point(prior.active.cell), to: point(scene.active.cell) } : undefined;
       const observed = interruption ? changedApproachResult : selection ?? (p.offer.kind === 'calibrate_actor_action'
         && prior && scene && prior.active.ink === step.actor ? describeCalibrationReturn(a, prior.active, scene.active) : undefined);
+      const pairReading = !boundary && matched && step.relay && prior && scene
+        && prior.actors.length===2 && scene.actors.length===2 && h.relayField
+        ? readRelayPair(step.relay,prior,scene,h.relayField,b.observation_ref,a.observation_ref) : undefined;
       const handover = selection && selected && prior && scene && scene.active.marker != null
         && prior.active.marker != null && prior.active.ink !== scene.active.ink && prior.actors.length===2
         && scene.actors.length===2 && prior.actors.every(p=>scene.actors.some(q=>p.ink===q.ink && p.cell===q.cell))
         ? {kind:'stationary_selection',beforeRef:b.observation_ref,afterRef:a.observation_ref,
           source:prior.active.ink,target:scene.active.ink,pieces:scene.actors.map(p=>({ink:p.ink,cell:point(p.cell)}))} : undefined;
       return {matched,seal_prefix:sealed,...(observed?{observed}:{}), ...(actorMotion ? { actorMotion } : {}),
-        ...(handover?{resolutionObservation:handover}:{}),
+        ...(handover || pairReading ? {resolutionObservation:handover ?? pairReading}:{}),
         reason:boundary?'official_boundary':matched && step.supportAccess && p.offer.access
         ? 'reserved_support_formed' : matched && p.offer.access?.crossing && step.to === p.offer.target
           ? 'reserved_access_reached' : matched?'actor_outcome_observed':'actor_outcome_contradicted'};
@@ -7154,13 +7177,15 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
         const colors=roster.map(actor=>color(b,actor.ink)).filter(ink=>h.transfer!.roles[ink]?.moved);
         if(colors.length>1)h.transfer.verifiedRoster={colors,observation:b.observation_ref,boundary:a.observation_ref};
       }
-      const proof = a.levels_completed > b.levels_completed ? (p.steps[index]?.coverage && h.cooperativeCoverage
+      const witness = a.levels_completed > b.levels_completed ? (p.steps[index]?.coverage && h.cooperativeCoverage
         ? occupiedCoverageFrame(h.cooperativeCoverage, frames ?? []) : undefined)
         ?? observeActorCompletion(first, frames ?? [], p, index, h, b.level_epoch !== a.level_epoch ? second : undefined)
         ?? describeUnverifiedActorArrival(first, p, index, h) : undefined;
-      if(b.level_epoch!==a.level_epoch && proof && 'resolutionObservation' in proof && proof.resolutionObservation) {
-        return {events:[],...proof,resolutionObservation:{...proof.resolutionObservation,beforeRef:b.observation_ref,afterRef:a.observation_ref}};
-      }
+      // A terminal victory can leave the epoch unchanged. Bind its actual
+      // animation witness as well, without changing the learning path.
+      const proof = witness && 'resolutionObservation' in witness && witness.resolutionObservation
+        ? {...witness,resolutionObservation:{...witness.resolutionObservation,beforeRef:b.observation_ref,afterRef:a.observation_ref}}
+        : witness;
       if(!h.shape||b.level_epoch!==a.level_epoch)return {events:[],...proof};
 
       const before=decode(first,h.shape,h), after=decode(second,h.shape,h), step=p.steps[index]!;

@@ -90,6 +90,9 @@ export function immediateActorCheck(f: Facts, evidence: readonly string[]): Clau
   const loading=loadingStep(f,evidence);
   // On the initial step a passage may also change. A retained prefix only
   // checks the pose, the holder and (at contact) the displaced load.
+  if(loading && !f.index && loading.remaining>0 && f.routeLeg?.gates.length===1 && f.routeLeg.gates[0]?.open)
+    return sentences(movement,check(action('hold',{subject:loading.holder,object:loading.control})),
+      check(action('open',{subject:noun('passage',{location:at(f.routeLeg.gates[0].cell)})})));
   if (loading && f.index>0 && loading.remaining>0)
     return sentences(movement,check(action('hold',{subject:loading.holder,object:loading.control})));
   if (!relay || !future || future.remaining!==0 || future.command!==f.command || !same(f.to,future.target)) return;
@@ -318,8 +321,8 @@ export function routeLegReason(f:Facts,evidence:readonly string[]):Clause|undefi
     if(future.kind==='transfer' && mirror && valid(mirror) && !same(future.at,future.target)){
       const alignment=action('reach',{subject:actor,object:at(future.at),tense:'must',
         purpose:action('align',{destination:{preposition:'with',term:noun('reflector',{location:at(mirror)})}})});
-      const jump=action('move',{subject:command(future.command),object:actor,tense:'may',destination:to(at(future.target))});
-      return same(f.to,future.at)?sentences(move,jump):sentences(alignment,move);
+      return same(f.to,future.at)?sentences(move,action('redirect',{subject:noun('reflector',{location:at(mirror)}),
+        object:actor,instrument:command(future.command),destination:to(at(future.target)),tense:'may'})):sentences(alignment,move);
     }
     if(future.kind==='contact' && future.objectFrom?.length===1 && future.objectTo?.length===1 && same(leg.end,goal)){
       const origin=future.objectFrom[0]!, end=future.objectTo[0]!;
@@ -327,17 +330,21 @@ export function routeLegReason(f:Facts,evidence:readonly string[]):Clause|undefi
         || !displacement(f,evidence,future.command,future.at,future.target))return;
       const contact=action('move',{subject:command(future.command),object:noun('load',{location:at(origin)}),
         tense:'would',destination:to(at(end))});
-      if(future.remaining===1)return sentences(move,contact,action('reach',{subject:actor,object:marked(goal),tense:'must',
-        destination:{preposition:'in',term:count('move',leg.moves-1,undefined,'additional')}}));
+      if(future.remaining===1)return sentences(move,action('reach',{subject:actor,object:marked(goal),tense:'must',
+        destination:{preposition:'in',term:count('move',leg.moves-1,undefined,'additional')}}),contact);
     }
   }
   if(same(leg.end,goal) && leg.moves>2 && !same(goal,f.to)){
     const arrival=action('reach',{subject:actor,object:marked(goal),tense:'can',
       destination:{preposition:'in',term:count('move',leg.moves-1,undefined,'additional')}});
     const next=f.next;
-    return next?.to && next.actor===ink && same(next.from,f.to) && displacement(f,evidence,next.command,next.from,next.to)
-      ? sentences(move,action('move',{subject:command(next.command),tense:'would',object:actor,destination:to(at(next.to))}),arrival)
-      : sentences(move,arrival);
+    const nextStep=next?.to && next.actor===ink && same(next.from,f.to) && displacement(f,evidence,next.command,next.from,next.to)
+      ? action('move',{subject:command(next.command),tense:'would',object:actor,destination:to(at(next.to))}) : undefined;
+    if(future?.kind==='transfer' && leg.event)return;
+    const partner=pose.actors.find(a=>a.ink!==ink);
+    if(partner && f.goals.some(g=>same(g,partner.from)) && !same(partner.from,goal))
+      return sentences(move,arrival,action('stay',{subject:piece(partner.ink),tense:'must',destination:{preposition:'on',term:marked(partner.from)}}));
+    return nextStep ? sentences(move,arrival,nextStep) : sentences(move,arrival);
   }
 }
 

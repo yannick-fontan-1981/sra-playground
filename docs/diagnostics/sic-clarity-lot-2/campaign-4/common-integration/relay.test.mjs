@@ -32,3 +32,18 @@ test('An official boundary alone does not establish simultaneous occupation',()=
   assert.match(renderSentence(read(m)),/frame 2/i);
   for(const bad of [{frame:2},{pieces:actors},{afterRef:beforeRef},{pieces:[actors[1],actors[1]]}])assert.equal(read({...m,...bad}),undefined);
 });
+
+test('A hidden opening and a shifted partner are not observations of a held passage',()=>{
+  const beforeRef='r:epoch:first', afterRef='r:epoch:second';
+  const f={actors,actor:4,from:[1,5],to:[2,5],command:'ACTION4',routeLeg:{actor:4},
+    relay:{held:{before:true,after:true,control:[7,6]},movedLoads:[]}};
+  const c={criterion:'actors.preserve_conditional_access',facts:f,capturedAt:{observationRef:beforeRef,sequence:1,level:1},evidence:[beforeRef]};
+  const m={kind:'relay_pair',beforeRef,afterRef,pieces:[actors[1],{ink:4,cell:[2,5]}],prior:actors,gates:[]};
+  const read=facts=>observedPair(c,{sessionId:'r',command:4,sequence:2,fromLevel:1,nativeCheck:{
+    matched:true,reason:'actor_outcome_observed',observationRef:afterRef,observationFacts:facts}},false,1);
+  assert.doesNotMatch(renderSentence(read(m)),/passage|opened/);
+  assert.match(renderSentence(read({...m,gates:[{cell:[4,6],before:true,after:false}]})),/closed/);
+  assert.equal(read({...m,prior:[actors[0],{ink:2,cell:[5,6]}]}),undefined);
+  assert.equal(read({...m,afterRef:'other'}),undefined);
+  assert.equal(read({...m,shift:{from:[5,5],to:[7,6]}}),undefined);
+});
