@@ -121,6 +121,12 @@
       "path": "viewer/manifest.json",
       "sha256": "3b551103e3654001909c36a453dd4f278ab5be28d7d6cdcfdee722e60ff305da",
       "bytes": 637
+    },
+    {
+      "path": "independent-verification.json",
+      "sha256": "736fe3e1fff3a14e492fc1cfacfc8a1bea7718aeb9dd5e74dba392979f434231",
+      "bytes": 1657
     }
-  ]
+  ],
+  "rawLogs": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48471840399/artifacts/16366822585"
 }

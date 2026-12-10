@@ -1,0 +1,330 @@
+{
+  "schema": "sic.clarity-lot-1-browser-review.v1",
+  "viewerSha": "49dd3340dac1a24565da13f7fb03a1ed76d7a9c4",
+  "nativeReplay": false,
+  "fields": 51,
+  "images": 34,
+  "actions": [
+    {
+      "game": "EVAS",
+      "sequence": 1,
+      "level": 1,
+      "nativeSourceSha": "17ead5ea26d49f15c37a1e45d2ae9bf143feacda",
+      "screenshot": "EVAS-A1.png",
+      "normalSummaryAvailable": true,
+      "fields": {
+        "reason": "approved",
+        "expectation": "approved",
+        "result": "rejected"
+      }
+    },
+    {
+      "game": "EVAS",
+      "sequence": 23,
+      "level": 4,
+      "nativeSourceSha": "17ead5ea26d49f15c37a1e45d2ae9bf143feacda",
+      "screenshot": "EVAS-A23.png",
+      "normalSummaryAvailable": true,
+      "fields": {
+        "reason": "rejected",
+        "expectation": "rejected",
+        "result": "rejected"
+      }
+    },
+    {
+      "game": "EVAS",
+      "sequence": 24,
+      "level": 4,
+      "nativeSourceSha": "17ead5ea26d49f15c37a1e45d2ae9bf143feacda",
+      "screenshot": "EVAS-A24.png",
+      "normalSummaryAvailable": true,
+      "fields": {
+        "reason": "rejected",
+        "expectation": "approved",
+        "result": "rejected"
+      }
+    },
+    {
+      "game": "EVAS",
+      "sequence": 49,
+      "level": 5,
+      "nativeSourceSha": "17ead5ea26d49f15c37a1e45d2ae9bf143feacda",
+      "screenshot": "EVAS-A49.png",
+      "normalSummaryAvailable": true,
+      "fields": {
+        "reason": "rejected",
+        "expectation": "rejected",
+        "result": "rejected"
+      }
+    },
+    {
+      "game": "EVAS",
+      "sequence": 50,
+      "level": 5,
+      "nativeSourceSha": "17ead5ea26d49f15c37a1e45d2ae9bf143feacda",
+      "screenshot": "EVAS-A50.png",
+      "normalSummaryAvailable": true,
+      "fields": {
+        "reason": "rejected",
+        "expectation": "approved",
+        "result": "rejected"
+      }
+    },
+    {
+      "game": "EVAS",
+      "sequence": 86,
+      "level": 6,
+      "nativeSourceSha": "17ead5ea26d49f15c37a1e45d2ae9bf143feacda",
+      "screenshot": "EVAS-A86.png",
+      "normalSummaryAvailable": true,
+      "fields": {
+        "reason": "approved",
+        "expectation": "rejected",
+        "result": "rejected"
+      }
+    },
+    {
+      "game": "FITE",
+      "sequence": 1,
+      "level": 1,
+      "nativeSourceSha": "17ead5ea26d49f15c37a1e45d2ae9bf143feacda",
+      "screenshot": "FITE-A1.png",
+      "normalSummaryAvailable": true,
+      "fields": {
+        "reason": "rejected",
+        "expectation": "rejected",
+        "result": "rejected"
+      }
+    },
+    {
+      "game": "FITE",
+      "sequence": 15,
+      "level": 2,
+      "nativeSourceSha": "17ead5ea26d49f15c37a1e45d2ae9bf143feacda",
+      "screenshot": "FITE-A15.png",
+      "normalSummaryAvailable": true,
+      "fields": {
+        "reason": "rejected",
+        "expectation": "rejected",
+        "result": "rejected"
+      }
+    },
+    {
+      "game": "FITE",
+      "sequence": 44,
+      "level": 4,
+      "nativeSourceSha": "17ead5ea26d49f15c37a1e45d2ae9bf143feacda",
+      "screenshot": "FITE-A44.png",
+      "normalSummaryAvailable": true,
+      "fields": {
+        "reason": "rejected",
+        "expectation": "approved",
+        "result": "rejected"
+      }
+    },
+    {
+      "game": "FITE",
+      "sequence": 47,
+      "level": 4,
+      "nativeSourceSha": "17ead5ea26d49f15c37a1e45d2ae9bf143feacda",
+      "screenshot": "FITE-A47.png",
+      "normalSummaryAvailable": true,
+      "fields": {
+        "reason": "approved",
+        "expectation": "approved",
+        "result": "rejected"
+      }
+    },
+    {
+      "game": "FITE",
+      "sequence": 64,
+      "level": 6,
+      "nativeSourceSha": "17ead5ea26d49f15c37a1e45d2ae9bf143feacda",
+      "screenshot": "FITE-A64.png",
+      "normalSummaryAvailable": true,
+      "fields": {
+        "reason": "approved",
+        "expectation": "approved",
+        "result": "rejected"
+      }
+    },
+    {
+      "game": "FUIT",
+      "sequence": 1,
+      "level": 1,
+      "nativeSourceSha": "17ead5ea26d49f15c37a1e45d2ae9bf143feacda",
+      "screenshot": "FUIT-A1.png",
+      "normalSummaryAvailable": true,
+      "fields": {
+        "reason": "rejected",
+        "expectation": "rejected",
+        "result": "rejected"
+      }
+    },
+    {
+      "game": "FUIT",
+      "sequence": 159,
+      "level": 5,
+      "nativeSourceSha": "17ead5ea26d49f15c37a1e45d2ae9bf143feacda",
+      "screenshot": "FUIT-A159.png",
+      "normalSummaryAvailable": true,
+      "fields": {
+        "reason": "rejected",
+        "expectation": "rejected",
+        "result": "rejected"
+      }
+    },
+    {
+      "game": "FUIT",
+      "sequence": 174,
+      "level": 6,
+      "nativeSourceSha": "17ead5ea26d49f15c37a1e45d2ae9bf143feacda",
+      "screenshot": "FUIT-A174.png",
+      "normalSummaryAvailable": true,
+      "fields": {
+        "reason": "rejected",
+        "expectation": "rejected",
+        "result": "rejected"
+      }
+    },
+    {
+      "game": "FUIT",
+      "sequence": 188,
+      "level": 6,
+      "nativeSourceSha": "17ead5ea26d49f15c37a1e45d2ae9bf143feacda",
+      "screenshot": "FUIT-A188.png",
+      "normalSummaryAvailable": true,
+      "fields": {
+        "reason": "rejected",
+        "expectation": "rejected",
+        "result": "rejected"
+      }
+    },
+    {
+      "game": "FUIT",
+      "sequence": 189,
+      "level": 6,
+      "nativeSourceSha": "17ead5ea26d49f15c37a1e45d2ae9bf143feacda",
+      "screenshot": "FUIT-A189.png",
+      "normalSummaryAvailable": true,
+      "fields": {
+        "reason": "rejected",
+        "expectation": "rejected",
+        "result": "rejected"
+      }
+    },
+    {
+      "game": "FUIT",
+      "sequence": 190,
+      "level": 6,
+      "nativeSourceSha": "17ead5ea26d49f15c37a1e45d2ae9bf143feacda",
+      "screenshot": "FUIT-A190.png",
+      "normalSummaryAvailable": true,
+      "fields": {
+        "reason": "rejected",
+        "expectation": "rejected",
+        "result": "rejected"
+      }
+    }
+  ],
+  "links": [
+    {
+      "game": "EVAS",
+      "name": "proof",
+      "file": "EVAS-source-proof.json.gz",
+      "encoding": "gzip",
+      "storedSha256": "ce3c76c161cbc4a81fa19d895bb131d2eb885197a5504f8d612c9cd4de629d65",
+      "receivedSha256": "e8c953af3ac2273f55f219be22c2a060510cb73a979f3da32064baf9572d32e1"
+    },
+    {
+      "game": "EVAS",
+      "name": "comparisons",
+      "file": "EVAS-editorial.json",
+      "encoding": "identity",
+      "storedSha256": "a9858f35ac0a2ae28de53ff942e180814eaae151adfa9605a83aded1d3549c2f",
+      "receivedSha256": "a9858f35ac0a2ae28de53ff942e180814eaae151adfa9605a83aded1d3549c2f"
+    },
+    {
+      "game": "EVAS",
+      "name": "receipt",
+      "file": "EVAS-receipt.json",
+      "encoding": "identity",
+      "storedSha256": "2d8067660cb74000faaa72bf6e8ce5524303ec33292a308c9e42c2bfc1bf6cbd",
+      "receivedSha256": "2d8067660cb74000faaa72bf6e8ce5524303ec33292a308c9e42c2bfc1bf6cbd"
+    },
+    {
+      "game": "EVAS",
+      "name": "route",
+      "file": "EVAS-route-comparison.json",
+      "encoding": "identity",
+      "storedSha256": "fc40c983b0e6ce4fb3ed97d078933b9f36aeab6dae005f5d1028a021d867520a",
+      "receivedSha256": "fc40c983b0e6ce4fb3ed97d078933b9f36aeab6dae005f5d1028a021d867520a"
+    },
+    {
+      "game": "FITE",
+      "name": "proof",
+      "file": "FITE-source-proof.json.gz",
+      "encoding": "gzip",
+      "storedSha256": "112a23f2cdd93028b114f6229ffb4b14662dcd57a356216543645e07b82ab30f",
+      "receivedSha256": "e91e0120df328552e2134d7e5678f0d77e95a5e15349a693cb06a20413a43056"
+    },
+    {
+      "game": "FITE",
+      "name": "comparisons",
+      "file": "FITE-editorial.json",
+      "encoding": "identity",
+      "storedSha256": "13abd94f2f14734e851c4e9c4fd25e0936db4fe18f7105bd504b5a647c8ba807",
+      "receivedSha256": "13abd94f2f14734e851c4e9c4fd25e0936db4fe18f7105bd504b5a647c8ba807"
+    },
+    {
+      "game": "FITE",
+      "name": "receipt",
+      "file": "FITE-receipt.json",
+      "encoding": "identity",
+      "storedSha256": "d6afc72c032064333a09f15725df3b4e5a63f8e9d82840a6a33073631bd90bfb",
+      "receivedSha256": "d6afc72c032064333a09f15725df3b4e5a63f8e9d82840a6a33073631bd90bfb"
+    },
+    {
+      "game": "FITE",
+      "name": "route",
+      "file": "FITE-route-comparison.json",
+      "encoding": "identity",
+      "storedSha256": "6f6f6251d5e31b00ae727242fa05bc7f396f541e923be4d1c513a0e422a9553f",
+      "receivedSha256": "6f6f6251d5e31b00ae727242fa05bc7f396f541e923be4d1c513a0e422a9553f"
+    },
+    {
+      "game": "FUIT",
+      "name": "proof",
+      "file": "FUIT-source-proof.json.gz",
+      "encoding": "gzip",
+      "storedSha256": "0673b96d8c03f5578ac28bbeaff472070ec56811b0fcc09f7ed8776fcb2f9f60",
+      "receivedSha256": "7718705930edff974fb1a8277a05c96e9edb70f52191fff0d9b06000659a4fd1"
+    },
+    {
+      "game": "FUIT",
+      "name": "comparisons",
+      "file": "FUIT-editorial.json",
+      "encoding": "identity",
+      "storedSha256": "a91e87852305c6ce9661256dfaf9c7ac5aaf8265e329915a817acf4ded09a760",
+      "receivedSha256": "a91e87852305c6ce9661256dfaf9c7ac5aaf8265e329915a817acf4ded09a760"
+    },
+    {
+      "game": "FUIT",
+      "name": "receipt",
+      "file": "FUIT-receipt.json",
+      "encoding": "identity",
+      "storedSha256": "4621840916ee9457f9433d834878fd40d3ad8c8caa2be9149961d29ad41229c6",
+      "receivedSha256": "4621840916ee9457f9433d834878fd40d3ad8c8caa2be9149961d29ad41229c6"
+    },
+    {
+      "game": "FUIT",
+      "name": "route",
+      "file": "FUIT-route-comparison.json",
+      "encoding": "identity",
+      "storedSha256": "4e85cc94e9cdf1277897dc88b14a950ff2558b9a520e6341a7a192d9e9771107",
+      "receivedSha256": "4e85cc94e9cdf1277897dc88b14a950ff2558b9a520e6341a7a192d9e9771107"
+    }
+  ],
+  "errors": [],
+  "verified": true
+}

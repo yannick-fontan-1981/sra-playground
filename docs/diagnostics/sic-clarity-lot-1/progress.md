@@ -2,7 +2,7 @@
 
 ## Reprise du 10 décembre 2026
 
-Branche `codex/sic-clarity-lot-1`, tête de départ vérifiée `1cbf184b1993db969491a811fd242a7ecadd962f`. Référence F `4f9d2632957dfafcb9752a870435ca91d6ac4bc4`. Les sources des reçus restent distinctes.
+Branche `codex/sic-clarity-lot-1`, tête de reprise vérifiée `2970dd2b71ed13e90cc41b329c9404150cc1e11f` (descend de `1cbf184b`). Référence F `4f9d2632957dfafcb9752a870435ca91d6ac4bc4`. Les sources des reçus restent distinctes.
 
 | Série | Source native | Run | Résultat vérifié |
 | --- | --- | --- | --- |
@@ -10,7 +10,7 @@ Branche `codex/sic-clarity-lot-1`, tête de départ vérifiée `1cbf184b1993db96
 | 04 | `17ead5ea26d49f15c37a1e45d2ae9bf143feacda` | [48473060324](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48473060324) | EVAS 86, FITE 64, FUIT 190. 18 niveaux, 340 actions. TypeScript et 120 tests réussis. |
 | 05 | `1cbf184b1993db969491a811fd242a7ecadd962f` | [48474411488](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48474411488) | G50T 301, GIGO 70, HOLE 78. 19 niveaux, 449 actions. TypeScript et 122 tests réussis. |
 
-Les index [04](native-17ead5ea/artifact-index.json) et [05](native-1cbf184b/artifact-index.json) identifient les preuves, les archives et les journaux. Les deux ZIP correspondent aux empreintes GitHub. Le contrôle indépendant de 04 et 05 compare les 37 préfixes, les budgets, les six traces publiques et les six traces d’événements aux fichiers F. Zéro reset ou undo. Les 2 367 références aux lignes de détail, d’exécution et de retour sont vérifiées aux offsets indiqués. Aucun rejeu nécessaire. Les 2 367 champs restent en attente éditoriale à ce stade.
+Les index [04](native-17ead5ea/artifact-index.json) et [05](native-1cbf184b/artifact-index.json) identifient les preuves, les archives et les journaux. Les deux ZIP correspondent aux empreintes GitHub. Le contrôle indépendant de 04 et 05 compare les 37 préfixes, les budgets, les six traces publiques et les six traces d’événements aux fichiers F. Zéro reset ou undo. Les 2 367 références aux lignes de détail, d’exécution et de retour sont vérifiées aux offsets indiqués. Aucun rejeu nécessaire. Les verdicts éditoriaux des séries 04 et 05 figurent plus bas.
 
 **Série 06 vérifiée** pour `series-06-isos-keyd-sb26-facets-inventory-slots`. Source vérifiée `73aa8ed06f3bfdcf2d64e071d6ae750c8faf2817`, [run 48550003121](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48550003121) terminé. Les reçus F, leurs empreintes, les notes et les 20 préfixes ont été relus. ISOS 33, KEYD 153, SB26 124. Les 20 préfixes, les budgets, les trois traces et les trois eventTrace concordent avec F. Aucune récupération. TypeScript et 122 tests réussis. Les [preuves](native-73aa8ed0/artifact-index.json) et le [contrôle indépendant](native-73aa8ed0/independent-verification.json) couvrent les 930 lignes référencées dans les fichiers natifs.
 
@@ -37,7 +37,7 @@ Les index [04](native-17ead5ea/artifact-index.json) et [05](native-1cbf184b/arti
 
 [81 blancs et 939 orange sur 1 020 champs](reviews-17ead5ea/audit.json). EVAS A86 distingue les 160 images du cycle et les 16 de la traversée. FITE A64 situe les deux rivaux. FUIT reste orange, avec 190 Check absents et 43 Why où le texte confond la prise d’un obstacle et une capture.
 
-Le viewer 04 est demandé sur `49dd3340dac1a24565da13f7fb03a1ed76d7a9c4` ([run 48551957075](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48551957075)).
+**Contrôle navigateur 04 terminé.** Le [run 48551957075](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48551957075) sur `49dd3340dac1a24565da13f7fb03a1ed76d7a9c4` a vérifié 17 actions, 51 champs, 34 images, 12 liens et 17 ouvertures du résumé. [Captures et empreintes](viewer-49dd3340/artifact-index.json).
 
 ### Série 05 relue sur chaque action
 
@@ -49,7 +49,15 @@ Le viewer 04 est demandé sur `49dd3340dac1a24565da13f7fb03a1ed76d7a9c4` ([run 4
 
 [259 blancs et 1 088 orange sur 1 347 champs](reviews-1cbf184b/audit.json). G50T A301 confond les deux pièces enregistrées qui doivent tenir deux contacts distincts. GIGO A27 perd le lien avec les deux refus de Down. HOLE A43 permet de vérifier la bonne région, mais le Why situe mal le bord coupé.
 
-**Prochaine action exacte** — Contrôler le run navigateur de la demande `series-05-exact-fields`, comparer les captures aux verdicts et conserver son rapport au SHA de rendu. Aucun rejeu natif.
+**Contrôle navigateur 05 terminé.** Le [run 48552100556](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48552100556) sur `2970dd2b71ed13e90cc41b329c9404150cc1e11f` a vérifié 17 actions, 51 champs, 34 images, 12 liens et 17 ouvertures du résumé. [Captures et empreintes](viewer-2970dd2b/artifact-index.json).
+
+### Contre-vérification du 10 décembre
+
+Les quatre archives natives 03 à 06 ont été téléchargées de nouveau et comparées aux empreintes GitHub. Les contrôles de reçus ont retrouvé 75 niveaux, 2 114 actions et 6 342 emplacements de preuve, tous conformes. Le [rapport 03](native-42e7cd34/independent-verification.json) complète les rapports 04 à 06. Pour les neuf jeux des séries 03 à 05, le nouvel audit des textes, des preuves et des données installées reproduit les trois rapports existants à l’octet près. Aucun rejeu.
+
+Pour 04 et 05, les 102 verdicts du navigateur ont été rapprochés des demandes et des données de chaque SHA de rendu. Les 24 fichiers liés concordent avec les empreintes du transport et du dépôt. Les 68 cadrages avant/après des PNG coïncident pixel par pixel avec les matrices publiques agrandies six fois. Les index donnent les coordonnées de chaque cadrage. La comparaison du lot présente les candidats admis en blanc, les refusés en gris et le texte hérité en orange. L’ouverture du résumé commun ne signifie pas que les admissions du lot y sont intégrées.
+
+**Prochaine action exacte** — Terminer les 99 comparaisons ISOS, les 459 de KEYD et les 372 de SB26 sur `73aa8ed0`, installer les trois catalogues et contrôler leur rendu sans rejeu natif.
 
 <details>
 <summary>Historique des séries 01 à 05 avant la reprise</summary>
