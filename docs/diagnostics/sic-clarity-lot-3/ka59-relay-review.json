@@ -6,7 +6,7 @@
   "nativeSourceSha": "51b3e647199084b91c6d11f389c343887aaac0ab",
   "nativeRunId": 48466033980,
   "candidateSourceSha": "150118b7dbe828c7945341929228fd9991abbf41",
-  "candidateReplayStatus": "pending fresh native run from level 1 at document creation",
+  "candidateReplayStatus": "Verified native 150118: 7/7,311 actions, exact F trace, budgets respected; see ka59-native-review-150118.json. Editorial holds remain per channel.",
   "scope": {
     "exactNativeTextActions": [
       1,
@@ -3134,5 +3134,347 @@
       "purpose": "Obstacle detour, free passage, actual opening consumer, and final fitting."
     }
   ],
-  "nextAction": "Read the new native receipt at150118 from level1, compare trace/prefix hashes and budget with51b3/F, then compare actual newly emitted Why and Check for all11 actions with these candidate strings. Review Observed separately and keep inherited orange wherever it still loses physical detail. No main merge, publication, full campaign or registry edit in this slice."
+  "nextAction": "Read the new native receipt at150118 from level1, compare trace/prefix hashes and budget with51b3/F, then compare actual newly emitted Why and Check for all11 actions with these candidate strings. Review Observed separately and keep inherited orange wherever it still loses physical detail. No main merge, publication, full campaign or registry edit in this slice.",
+  "nativeFollowup": {
+    "sourceSha": "150118b7dbe828c7945341929228fd9991abbf41",
+    "runId": "48469925609",
+    "review": "ka59-native-review-150118.json",
+    "admissionCandidates": "ka59-admission-candidates-150118.json",
+    "scopedScore": {
+      "score": 2.2,
+      "maxScore": 5,
+      "sourceSha": "150118b7dbe828c7945341929228fd9991abbf41",
+      "status": "provisional_scoped_editorial_review",
+      "scope": {
+        "game": "KA59",
+        "levels": [
+          7
+        ],
+        "actions": {
+          "from": 205,
+          "to": 311,
+          "count": 107
+        },
+        "channels": [
+          "Why",
+          "Check",
+          "Observed"
+        ],
+        "reading": "Every L7 candidate and inherited field was read chronologically. All eleven modified action pairs were inspected visually. This is not a complete-game or all-frame visual review."
+      },
+      "rubric": {
+        "path": "docs/diagnostics/sic-choice-rationale-109/explainability-rubric.md",
+        "readAtSha": "966661d1a2537918c5bb9be20f980efafdabd2ef",
+        "blobSha": "66cab3708f9a0d1b17eeb8a39517089c6029d61b",
+        "weights": "equal",
+        "legacyExcluded": true
+      },
+      "dimensions": {
+        "clarity": {
+          "score": 2,
+          "reason": "The two fitting detours and nine future-contact approaches are now located and connected to a goal, but most L7 clauses still use unnamed pieces/contacts; repeated long timing clauses and to may transfer impede the reading.",
+          "anchors": [
+            220,
+            230,
+            237,
+            239,
+            258,
+            288,
+            289,
+            298
+          ]
+        },
+        "fidelity": {
+          "score": 3,
+          "reason": "The new dependencies are reconstructed from the actual retained prefix and all 11 native moves match it. Common clauses at A235–237 and A252–256 still attribute automatic transport to the selected actor when a different carrier or the cargo is the recipient.",
+          "anchors": [
+            220,
+            237,
+            251,
+            256,
+            288,
+            289
+          ]
+        },
+        "continuity": {
+          "score": 2,
+          "reason": "The reader can now relate the front relocation to the cargo goal, and see why the fitting detour occurs now. The intervening selection/preparation, generic contacts and anonymous results still require inference; A218/219/224 resume a distance-to-own-opening explanation inside the future-front approach.",
+          "anchors": [
+            218,
+            219,
+            220,
+            224,
+            230,
+            231,
+            233,
+            234,
+            237,
+            251,
+            256,
+            285,
+            288,
+            296,
+            309,
+            311
+          ]
+        },
+        "evidence": {
+          "score": 3,
+          "reason": "All choices cite prior source facts and native proofs are locatable. The 11 new dependencies expose the concrete retained consumer; physical Observed and most immediate Checks still lose useful verification facts. A reference or matched flag alone is not credited as a physical explanation.",
+          "anchors": [
+            220,
+            223,
+            229,
+            237,
+            251,
+            256,
+            285,
+            288,
+            289,
+            311
+          ]
+        },
+        "decisiveCoverage": {
+          "score": 0.9,
+          "numerator": 3,
+          "denominator": 17,
+          "formula": "round(5 * 3 / 17, 1)",
+          "reason": "Standard selectDecisiveMoments applied only to all 107 L7 action clauses: entry/completion and first criterion+clause-shape occurrence. Three have candidate Why/Check/Observed plus retained facts and prior evidence. This measures available candidate content, not semantic approval.",
+          "moments": [
+            {
+              "id": "KA59:L7:action:205",
+              "level": 7,
+              "sequence": 205,
+              "kind": "action",
+              "reasons": [
+                "first_observed_decision_variant",
+                "level_entry"
+              ],
+              "hasDynamicTriplet": false,
+              "sourceChoiceRetained": true,
+              "priorEvidenceLinked": true,
+              "allChannelsQualified": false
+            },
+            {
+              "id": "KA59:L7:action:206",
+              "level": 7,
+              "sequence": 206,
+              "kind": "action",
+              "reasons": [
+                "first_observed_decision_variant"
+              ],
+              "hasDynamicTriplet": false,
+              "sourceChoiceRetained": true,
+              "priorEvidenceLinked": true,
+              "allChannelsQualified": false
+            },
+            {
+              "id": "KA59:L7:action:211",
+              "level": 7,
+              "sequence": 211,
+              "kind": "action",
+              "reasons": [
+                "first_observed_decision_variant"
+              ],
+              "hasDynamicTriplet": false,
+              "sourceChoiceRetained": true,
+              "priorEvidenceLinked": true,
+              "allChannelsQualified": false
+            },
+            {
+              "id": "KA59:L7:action:212",
+              "level": 7,
+              "sequence": 212,
+              "kind": "action",
+              "reasons": [
+                "first_observed_decision_variant"
+              ],
+              "hasDynamicTriplet": false,
+              "sourceChoiceRetained": true,
+              "priorEvidenceLinked": true,
+              "allChannelsQualified": false
+            },
+            {
+              "id": "KA59:L7:action:217",
+              "level": 7,
+              "sequence": 217,
+              "kind": "action",
+              "reasons": [
+                "first_observed_decision_variant"
+              ],
+              "hasDynamicTriplet": false,
+              "sourceChoiceRetained": true,
+              "priorEvidenceLinked": true,
+              "allChannelsQualified": false
+            },
+            {
+              "id": "KA59:L7:action:218",
+              "level": 7,
+              "sequence": 218,
+              "kind": "action",
+              "reasons": [
+                "first_observed_decision_variant"
+              ],
+              "hasDynamicTriplet": false,
+              "sourceChoiceRetained": true,
+              "priorEvidenceLinked": true,
+              "allChannelsQualified": false
+            },
+            {
+              "id": "KA59:L7:action:220",
+              "level": 7,
+              "sequence": 220,
+              "kind": "action",
+              "reasons": [
+                "first_observed_decision_variant"
+              ],
+              "hasDynamicTriplet": true,
+              "sourceChoiceRetained": true,
+              "priorEvidenceLinked": true,
+              "allChannelsQualified": false
+            },
+            {
+              "id": "KA59:L7:action:239",
+              "level": 7,
+              "sequence": 239,
+              "kind": "action",
+              "reasons": [
+                "first_observed_decision_variant"
+              ],
+              "hasDynamicTriplet": false,
+              "sourceChoiceRetained": true,
+              "priorEvidenceLinked": true,
+              "allChannelsQualified": false
+            },
+            {
+              "id": "KA59:L7:action:251",
+              "level": 7,
+              "sequence": 251,
+              "kind": "action",
+              "reasons": [
+                "first_observed_decision_variant"
+              ],
+              "hasDynamicTriplet": false,
+              "sourceChoiceRetained": true,
+              "priorEvidenceLinked": true,
+              "allChannelsQualified": false
+            },
+            {
+              "id": "KA59:L7:action:285",
+              "level": 7,
+              "sequence": 285,
+              "kind": "action",
+              "reasons": [
+                "first_observed_decision_variant"
+              ],
+              "hasDynamicTriplet": false,
+              "sourceChoiceRetained": true,
+              "priorEvidenceLinked": true,
+              "allChannelsQualified": false
+            },
+            {
+              "id": "KA59:L7:action:286",
+              "level": 7,
+              "sequence": 286,
+              "kind": "action",
+              "reasons": [
+                "first_observed_decision_variant"
+              ],
+              "hasDynamicTriplet": false,
+              "sourceChoiceRetained": true,
+              "priorEvidenceLinked": true,
+              "allChannelsQualified": false
+            },
+            {
+              "id": "KA59:L7:action:288",
+              "level": 7,
+              "sequence": 288,
+              "kind": "action",
+              "reasons": [
+                "first_observed_decision_variant"
+              ],
+              "hasDynamicTriplet": true,
+              "sourceChoiceRetained": true,
+              "priorEvidenceLinked": true,
+              "allChannelsQualified": false
+            },
+            {
+              "id": "KA59:L7:action:289",
+              "level": 7,
+              "sequence": 289,
+              "kind": "action",
+              "reasons": [
+                "first_observed_decision_variant"
+              ],
+              "hasDynamicTriplet": true,
+              "sourceChoiceRetained": true,
+              "priorEvidenceLinked": true,
+              "allChannelsQualified": false
+            },
+            {
+              "id": "KA59:L7:action:295",
+              "level": 7,
+              "sequence": 295,
+              "kind": "action",
+              "reasons": [
+                "first_observed_decision_variant"
+              ],
+              "hasDynamicTriplet": false,
+              "sourceChoiceRetained": true,
+              "priorEvidenceLinked": true,
+              "allChannelsQualified": false
+            },
+            {
+              "id": "KA59:L7:action:298",
+              "level": 7,
+              "sequence": 298,
+              "kind": "action",
+              "reasons": [
+                "first_observed_decision_variant"
+              ],
+              "hasDynamicTriplet": false,
+              "sourceChoiceRetained": true,
+              "priorEvidenceLinked": true,
+              "allChannelsQualified": false
+            },
+            {
+              "id": "KA59:L7:action:309",
+              "level": 7,
+              "sequence": 309,
+              "kind": "action",
+              "reasons": [
+                "first_observed_decision_variant"
+              ],
+              "hasDynamicTriplet": false,
+              "sourceChoiceRetained": true,
+              "priorEvidenceLinked": true,
+              "allChannelsQualified": false
+            },
+            {
+              "id": "KA59:L7:action:311",
+              "level": 7,
+              "sequence": 311,
+              "kind": "action",
+              "reasons": [
+                "first_observed_decision_variant",
+                "level_completion"
+              ],
+              "hasDynamicTriplet": false,
+              "sourceChoiceRetained": true,
+              "priorEvidenceLinked": true,
+              "allChannelsQualified": false
+            }
+          ]
+        }
+      },
+      "reviewedTextSha256": "48175e84781fab8ec232a3b06f90180f890c168b014dc6b5b44dbc99edac7da2",
+      "historical": {
+        "score": 2.1,
+        "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+        "scope": "3 sampled actions out of 311",
+        "changed": false,
+        "comparison": "Different scopes: do not report a whole-game 0.1-point gain."
+      }
+    }
+  }
 }
