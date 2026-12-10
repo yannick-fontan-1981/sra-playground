@@ -7,6 +7,7 @@ import { commandTerm } from './choice-input-rationale.ts';
 import { measureSlideBoundarySample } from './slide-boundary.ts';
 
 type Board = JointSlide['board'];
+type Patrol = JointSlide['world']['patrols'][number];
 type Pieces = JointSlide['world']['pieces'];
 type Boards = { before: NativeRows; after: NativeRows; frames?: readonly NativeRows[] };
 const criterion = 'cavity-access.joint-stop-and-obstacle-phase.v1';
@@ -32,6 +33,27 @@ function solid(board: Board, rows: NativeRows, cell: NativePoint, ink: number) {
   }
   return true;
 }
+// The central ink by itself gives no heading. Require the whole footprint
+// and the contrasting marker at the correct extreme on the same frame.
+function visiblePatrol(board: Board, rows: NativeRows, p: Patrol) {
+  if (!p || !Number.isSafeInteger(p.side) || p.side < 3 || p.side > Math.min(board.width, board.height)
+    || p.side % 2 !== 1 || p.markerInk === p.ink || ![p.ink,p.markerInk].every(Number.isSafeInteger)
+    || ![p.direction,p.at].every(v => Array.isArray(v) && v.length === 2 && v.every(Number.isSafeInteger))
+    || Math.abs(p.direction[0]) + Math.abs(p.direction[1]) !== 1) return false;
+  const r = (p.side - 1) / 2;
+  for (let y = -r; y <= r; y++) for (let x = -r; x <= r; x++) {
+    const marker = x === r * p.direction[0] && y === r * p.direction[1];
+    const cell: NativePoint = [p.at[0] + x, p.at[1] + y];
+    if (cell[0] < 0 || cell[1] < 0 || cell[0] >= board.width || cell[1] >= board.height
+      || !solid(board, rows, cell, marker ? p.markerInk : p.ink)) return false;
+  }
+  return true;
+}
+function obstaclePose({ at: position, direction: [x,y] }: Patrol, past = false) {
+  const heading = noun('heading', { modifier: x > 0 ? 'rightward' : x < 0 ? 'leftward' : y > 0 ? 'downward' : 'upward', article: 'a' });
+  return action('have', { subject: noun('obstacle'), object: pair(noun('center', { location: at(position), article: 'its' }), heading),
+    tense: past ? 'past' : 'present' });
+}
 function samples(board: Board, rows: NativeRows, from: Pieces, to: Pieces) {
   return [...from, ...to].map(p => sample(board, rows, p.at));
 }
@@ -48,9 +70,18 @@ export function explainSlide(base: ChoiceRationale, local: JointSlide, step: Joi
   if (step.temporarilyVacatesSeat) why.push(action('leave', {
     subject: noun('piece', { modifier: 'placed' }), object: opening(colored.at), manner: 'temporarily',
     tense: 'would', purpose: action('allow', { object: noun('approach', { of: noun('piece', { modifier: 'other' }) }) }) }));
-  if (!base.facts.moved && base.facts.phaseChanges) why.push(relate('while',
-    action('stay', { subject: open ? noun('piece', { modifier: 'both' }) : noun('piece'), manner: 'in place', tense: 'should' }),
-    action('change', { subject: noun('obstacle'), object: noun(world.patrols.some((p,i) => !equal(p.at,step.next.patrols[i]!.at)) ? 'position' : 'heading', { article: 'its' }), tense: 'may' })));
+  if (base.facts.phaseChanges) world.patrols.forEach((p,i) => {
+    const next = step.next.patrols[i];
+    if (!next || (equal(p.at,next.at) && equal(p.direction,next.direction))) return;
+    const obstacle = visiblePatrol(board,rows,p) ? noun('obstacle', { location: at(p.at) }) : noun('obstacle', { modifier: 'modeled' });
+    const phase = equal(p.direction,next.direction) ? action('move', { subject: obstacle, tense: 'should',
+      destination: { preposition: 'to', term: at(next.at) } })
+      : action('reverse', { subject: obstacle, tense: 'should', object: noun('direction', { article: 'its' }) });
+    why.push(!base.facts.moved ? relate('while',
+      action('stay', { subject: open ? noun('piece', { modifier: 'both' }) : noun('piece'), manner: 'in place', tense: 'should' }), phase)
+      : action('predict', { subject: noun('model'), object: noun(equal(p.direction,next.direction) ? 'movement' : 'turn', { of: obstacle }),
+          destination: { preposition: 'before', term: noun('slide') } }));
+  });
   if (step.crossedSeam) {
     const ref = base.facts.seamEvidence;
     const crossing = noun('crossing', { of: noun('border') });
@@ -73,21 +104,26 @@ export function explainSlide(base: ChoiceRationale, local: JointSlide, step: Joi
   else if (!open) why.push(action('stop', { subject: noun('piece'), destination: { preposition: 'in', term: opening(colored.at) }, tense: 'should' }));
 
   world.pieces.forEach(({ at: from, ink }, i) => {
-    const to = step.next.pieces[i]!.at;
+    const { at: to, ink: finalInk } = step.next.pieces[i]!;
     const actor = noun('piece', { location: at(from), ink, contrast: true });
     if (initial[i] !== ink) {
-      why.unshift(action('predict', { subject: noun('model'), object: noun('piece', { article: 'a', ink, contrast: true, location: at(from) }) }));
+      why.unshift(relate('but',
+        action('predict', { subject: noun('model'), object: noun('piece', { article: 'a', ink, contrast: true, location: at(from) }) }),
+        action('show', { subject: noun('center', { of: noun('cell', { article: 'this' }) }),
+          object: { kind: 'color', ink: initial[i]!, contrast: true } }), 'comma'));
       expected.unshift(action('compare', { object: center(from),
         destination: { preposition: 'with', term: noun('color', { modifier: 'expected' }) } }));
+    }
+    if (!equal(from,to) && initial[i + world.pieces.length] === finalInk) {
+      expected.push(check(action('change', { subject: center(to), destination: { preposition: 'during', term: noun('animation') } })));
     }
     expected.push(check(equal(from, to) && initial[i] === ink ? action('stay', { subject: actor, manner: 'in place' }) :
       action('stop', { subject: initial[i] === ink ? actor : noun('piece', { ink, contrast: true }),
         destination: { preposition: 'at', term: at(to) } })));
+    if (ink !== finalInk) expected.push(check(action('show', { subject: center(to),
+      object: { kind: 'color', ink: finalInk, contrast: true } })));
   });
-  for (const { at: position, direction: [x,y] } of step.next.patrols) {
-    const heading = noun('heading', { modifier: x > 0 ? 'rightward' : x < 0 ? 'leftward' : y > 0 ? 'downward' : 'upward', article: 'a' });
-    expected.push(check(action('have', { subject: noun('obstacle', { location: at(position) }), object: heading })));
-  }
+  for (const patrol of step.next.patrols) expected.push(check(obstaclePose(patrol)));
   if (step.goal === 'contact' && step.reachedSlot) expected.push(check(action('show', {
     subject: noun('animation'), object: noun('contact', { with: opening(colored.at) }) })));
   return choiceRationale(criterion, sentences(...why), { ...base.facts, initial, input: step.input, direction: step.direction },
@@ -147,7 +183,7 @@ export function slideFinding(receipt: DirectionalReturn, choice: CapturedChoiceR
     const current = start[i] === p.ink, present = end[i + from.length] === target.ink;
     const initialTarget = start[i + from.length] === target.ink;
     if (!current) reports.push(action('match', { subject: first, negative: true, tense: 'past',
-      object: noun('color', { modifier: 'expected' }), destination: { preposition: 'before', term: commandTerm(String(f.input))! } }));
+      object: { kind: 'color', ink: p.ink, contrast: true }, destination: { preposition: 'before', term: commandTerm(String(f.input))! } }));
     if (moved && initialTarget && present) {
       const frames = boards.frames;
       if (!frames?.length || (f.frameCount != null && frames.length !== f.frameCount) || frames.some(frame => sample(board, frame, target.at) !== target.ink)) return;
@@ -155,8 +191,13 @@ export function slideFinding(receipt: DirectionalReturn, choice: CapturedChoiceR
         destination: { preposition: 'before', term: commandTerm(String(f.input))! } }),
         action('remain', { subject: such('it'), state: 'unchanged', tense: 'past',
           destination: { preposition: 'during', term: noun('animation') } }));
-    } else if (!present) reports.push(action('match', { subject: last, object: noun('color', { modifier: 'predicted' }),
-      tense: 'past', negative: true, destination: { preposition: 'after', term: commandTerm(String(f.input))! } }));
+    } else if (!present) {
+      if (current && solid(board, boards.before, p.at, p.ink)) reports.push(
+        action('match', { subject: noun('square', { ink: p.ink, contrast: true, location: at(p.at) }),
+          object: noun('prediction'), tense: 'past', destination: { preposition: 'before', term: commandTerm(String(f.input))! } }));
+      reports.push(action('match', { subject: last, object: { kind: 'color', ink: target.ink, contrast: true },
+        tense: 'past', negative: true, destination: { preposition: 'after', term: commandTerm(String(f.input))! } }));
+    }
     else if (current && solid(board, boards.before, p.at, p.ink) && solid(board, boards.after, target.at, target.ink)) {
       const patch = noun('square', { ink: p.ink, contrast: true, location: at(p.at) });
       if (!moved && p.ink === target.ink) reports.push(action('match', { subject: patch, object: noun('prediction'), tense: 'past' }));
@@ -167,13 +208,19 @@ export function slideFinding(receipt: DirectionalReturn, choice: CapturedChoiceR
     }
     if (q.crossesSeam) {
       const crossing = boundary(board, from, i, [q.direction[0],q.direction[1]], boards);
-      reports.push(crossing ? action('move', { subject: noun('piece', { ink: p.ink, contrast: true }),
+      const actor = noun('piece', { ink: p.ink, contrast: true, ...(from.length > 1 ? { location: at(p.at) } : {}) });
+      reports.push(crossing ? action('move', { subject: actor,
         origin: noun('edge', { location: at(crossing.departure) }),
         destination: { preposition: 'to', term: noun('edge', { modifier: 'opposite', location: at(crossing.arrival) }) }, tense: 'past' })
-        : action('remain', { subject: noun('crossing', { of: noun('border') }), state: 'unconfirmed', tense: 'past' }));
+        : action('remain', { subject: noun('crossing', { of: from.length > 1 ? actor : noun('border') }), state: 'unconfirmed', tense: 'past' }));
     }
   }
   if (!reports.length) return;
+  const patrols = (q.projected as JointSlide['world']).patrols;
+  if (Array.isArray(patrols)) for (const patrol of patrols) {
+    if (visiblePatrol(board, boards.after, patrol)) reports.push(obstaclePose(patrol, true));
+    else if (c.matched) return;
+  }
   if (!c.matched) reports.push(relate('so',
     action('contradict', { subject: noun('board'), object: noun('prediction'), tense: 'past' }),
     action('end', { subject: such('SIC'), object: noun('route', { article: 'this' }), tense: 'past' }), 'comma'));

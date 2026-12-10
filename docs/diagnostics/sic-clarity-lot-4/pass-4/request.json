@@ -1,0 +1,28 @@
+{
+  "series": "42",
+  "groups": [
+    [
+      "AS66",
+      "LS19"
+    ],
+    [
+      "LS20"
+    ]
+  ],
+  "tests": [
+    "tests/sic-carry-contact-return.test.ts",
+    "tests/sic-choice-contact-step-check.test.ts",
+    "tests/sic-choice-field-carry-step.test.ts",
+    "tests/sic-choice-prepared-physical-step.test.ts",
+    "tests/sic-measured-positions.test.ts",
+    "tests/sic-prepared-physical-return.test.ts",
+    "tests/sic-scoring-contact.test.ts",
+    "tests/sic-choice-prepared-rationale.test.ts",
+    "tests/sic-selector-evidence.test.ts",
+    "tests/sic-lot4-groups.test.ts",
+    "tests/sic-framed-step-clarity.test.ts",
+    "tests/sic-slide-projection-clarity.test.ts",
+    "tests/sic-lot4-rotation-pass4.test.ts",
+    "tests/sic-lot4-actors-pass4.test.ts"
+  ]
+}

@@ -695,6 +695,11 @@ export function createSicFramedContact(family = framedContactId): NativeFamily<P
     if (!local || !step) return null;
     const { pitch } = local.carry.memory;
     const projection = fogGlyphPrediction(local, step);
+    // Evidence for the forecast is also needed on approach, before
+    // the first command whose landing could turn the glyph.
+    const turnSource = step.need === 'rotation'
+      ? local.carry.rotationWitness ?? (local.carry.oriented ? undefined : local.carry.rotation.evidence)
+      : undefined;
     const evidence: [string, ...string[]] = [ref, ...new Set([...local.refs, ...(projection?.refs ?? [])].filter(previous => previous !== ref))];
     const effectKnown = projection && (step.effect !== 'rotation' || step.rotationConfidence === 1);
     const probe = !!step.band || !!step.effect && step.effect !== 'charge' && step.effect !== 'transport' && !effectKnown;
@@ -728,7 +733,8 @@ export function createSicFramedContact(family = framedContactId): NativeFamily<P
             known: { shape: !!effectKnown && step.effect === 'shape', color: !!effectKnown && step.effect === 'color', rotation: !!effectKnown && step.effect === 'rotation' },
             current: local.glyph, target: local.target, step, model: local, reserve: local.units, distance: step.distance, index: 0,
             revealEstimate: step.revealEstimate, band: !!step.band, rotationContacts: step.need === 'rotation' ? fogGlyphAlignmentContacts(local) ?? undefined : undefined,
-            color: local.glyph.ink, targetColor: local.target?.glyph.ink }, evidence) } }],
+            color: local.glyph.ink, targetColor: local.target?.glyph.ink },
+            turnSource && !evidence.includes(turnSource) ? [...evidence, turnSource] : evidence) } }],
       sicSituationCard: { strategy: selected.id, need: needs[step.need], situation: reason, mode, evidence, agenda: entries,
         triggerCard: card, focus: footprint(local.at, pitch), landing: footprint(step.to, pitch), target,
         addressedRegion: footprint(step.target, pitch), reserve: local.units, steps: step.distance,
