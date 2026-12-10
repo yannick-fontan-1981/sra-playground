@@ -1,0 +1,6102 @@
+[
+  {
+    "action": 5,
+    "sourceSha": "d693e56307b373918d39644c2491a4cbe6c23afd",
+    "before": {
+      "game": "RE86",
+      "sourceSha": "d693e56307b373918d39644c2491a4cbe6c23afd",
+      "sequence": 5,
+      "level": 1,
+      "command": {
+        "id": 5
+      },
+      "family": "sic_verify_marker_placement",
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:5:frame:335af69e78600545",
+      "criterion": "marker_placement.test_selector",
+      "capturedAt": {
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:5:frame:335af69e78600545",
+        "sequence": 4,
+        "level": 1,
+        "stepIndex": 0
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:5:frame:335af69e78600545",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:963cbb4b93ed4e85",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:4f601efbd51a3b6c",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:f1a140180b091241"
+      ],
+      "facts": {
+        "mode": "cycle",
+        "command": "ACTION5",
+        "active": 0,
+        "cursor": [
+          36,
+          45
+        ],
+        "knownSelector": false,
+        "complete": false,
+        "oppositeUnmeasured": false,
+        "from": [
+          36,
+          45
+        ],
+        "acquiredControls": [
+          [
+            "ACTION1",
+            [
+              0,
+              -3
+            ]
+          ],
+          [
+            "ACTION2",
+            [
+              0,
+              3
+            ]
+          ],
+          [
+            "ACTION3",
+            [
+              -3,
+              0
+            ]
+          ],
+          [
+            "ACTION4",
+            [
+              3,
+              0
+            ]
+          ]
+        ],
+        "unmeasured": [
+          "ACTION5"
+        ],
+        "display": {
+          "highlightInk": 0,
+          "pieceInk": 9
+        }
+      },
+      "factsSha256": "74c7ae5ff053d0bc61b95131acaec7eb92f04ee5ec9c48aa16a9d107c0c5fff3",
+      "composed": {
+        "why": "The selected route requires the selection of the different piece. Space lacks the measured displacement. Check whether Space changes the selection.",
+        "check": "Identify the piece with the highlight after Space. Check whether the pieces stay in place.",
+        "observed": [
+          "2 pixels changed.",
+          "2 pixels changed."
+        ]
+      },
+      "observedCandidatePolicy": "Exclusive alternatives; Playground selects one admitted candidate or keeps the inherited text. These strings are never concatenated by the native viewer.",
+      "inherited": {
+        "why": "The directional controls are measured. Space is the first available command without a measured displacement, so SIC tests whether it selects another piece.",
+        "check": "Check which piece receives the selection highlight before trying its movement controls.",
+        "observed": "The highlight moved from row 46, column 37 to row 28, column 22. SIC uses that observation to check which piece responds."
+      },
+      "check": {
+        "matched": null,
+        "reason": "compare_frozen_joint_supports"
+      },
+      "audit": {
+        "status": "gap",
+        "qualified": false,
+        "reasons": [
+          "criterion_semantics_not_reviewed"
+        ],
+        "plan": "The controlled piece covers the assigned marks.",
+        "why": "The selected route requires the selection of the different piece. Space lacks the measured displacement. Check whether Space changes the selection.",
+        "criterion": "marker_placement.test_selector",
+        "review": null,
+        "unavailable": false,
+        "missingWhy": false,
+        "restatedPlan": false,
+        "missingChoice": false,
+        "invalidChoice": false,
+        "untraceableEvidence": false,
+        "futureEvidence": false,
+        "foreignEvidence": false,
+        "unreviewed": true
+      },
+      "proof": {
+        "beforeSha256": "335af69e786005450bf96f5164ab78bd40a7749abacb25eb14578258d23cbddd",
+        "afterSha256": "ca60ee4bc1525a32b052f891f920812ba441d68065a851ff8096ee414ca5cb99",
+        "beforeLevel": 1,
+        "afterLevel": 1,
+        "acquired": true,
+        "caption": "Selected piece or focus marker",
+        "cropBeforeShape": [
+          14,
+          14
+        ],
+        "cropAfterShape": [
+          14,
+          14
+        ]
+      },
+      "admission": "unchanged_pending_independent_field_review"
+    },
+    "proposedPreview": {
+      "a": 5,
+      "why": "The earlier tests measured movement with Up, Down, Left, and Right. Space is an unmeasured command. Space can test the change of the selection. Check whether Space changes the selection.",
+      "check": "Identify the piece with the highlight after Space. Check whether the pieces stay in place."
+    },
+    "previewScope": "Composer-only JavaScript preview; 64×64 visible bounds from exported public boards; A7 offsets from A6/A7 cursors; clipping count1 is a stated positive-boundary test, not the native count. Await CI and new native SHA."
+  },
+  {
+    "action": 6,
+    "sourceSha": "d693e56307b373918d39644c2491a4cbe6c23afd",
+    "before": {
+      "game": "RE86",
+      "sourceSha": "d693e56307b373918d39644c2491a4cbe6c23afd",
+      "sequence": 6,
+      "level": 1,
+      "command": {
+        "id": 1
+      },
+      "family": "sic_verify_marker_placement",
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:6:frame:ca60ee4bc1525a32",
+      "criterion": "marker_placement.distinguish_following_pixels",
+      "capturedAt": {
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:6:frame:ca60ee4bc1525a32",
+        "sequence": 5,
+        "level": 1,
+        "stepIndex": 0
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:6:frame:ca60ee4bc1525a32",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:963cbb4b93ed4e85",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:4f601efbd51a3b6c",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:f1a140180b091241",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:5:frame:335af69e78600545"
+      ],
+      "facts": {
+        "mode": "acquire",
+        "command": "ACTION1",
+        "active": null,
+        "cursor": [
+          21,
+          27
+        ],
+        "knownSelector": false,
+        "complete": false,
+        "acquisitionProjection": [
+          21,
+          24
+        ],
+        "oppositeUnmeasured": false,
+        "acquiredControls": [
+          [
+            "ACTION1",
+            [
+              0,
+              -3
+            ]
+          ],
+          [
+            "ACTION2",
+            [
+              0,
+              3
+            ]
+          ],
+          [
+            "ACTION3",
+            [
+              -3,
+              0
+            ]
+          ],
+          [
+            "ACTION4",
+            [
+              3,
+              0
+            ]
+          ]
+        ],
+        "unmeasured": [],
+        "acquisitionCandidates": [
+          {
+            "input": "ACTION1",
+            "point": [
+              21,
+              24
+            ],
+            "rank": 3,
+            "risk": 0,
+            "independent": false,
+            "backgroundMatching": false
+          },
+          {
+            "input": "ACTION2",
+            "point": [
+              21,
+              30
+            ],
+            "rank": 3,
+            "risk": 0,
+            "independent": false,
+            "backgroundMatching": false
+          },
+          {
+            "input": "ACTION3",
+            "point": [
+              18,
+              27
+            ],
+            "rank": 3,
+            "risk": 0,
+            "independent": false,
+            "backgroundMatching": false
+          },
+          {
+            "input": "ACTION4",
+            "point": [
+              24,
+              27
+            ],
+            "rank": 3,
+            "risk": 0,
+            "independent": false,
+            "backgroundMatching": false
+          }
+        ],
+        "display": {
+          "highlightInk": 0,
+          "pieceInk": null
+        }
+      },
+      "factsSha256": "e4b58b5a15e0acc66413805278a216d428f685e24f8c5ae8c874e6a1dc9ba7a4",
+      "composed": {
+        "why": "Up should move the white highlighted pixel at pixel (22, 28) to pixel (22, 25). The test can distinguish the following pixels. The selected test minimizes the score of the risk of the contact and the overlap among 4 compared commands.",
+        "check": "Check whether the white highlighted pixel at pixel (22, 28) reaches pixel (22, 25). Compare the position of the white highlighted pixel at pixel (22, 28) and the positions of the adjacent pieces after Up. Identify the following pixels of the highlight.",
+        "observed": [
+          "53 pixels changed.",
+          "53 pixels changed."
+        ]
+      },
+      "observedCandidatePolicy": "Exclusive alternatives; Playground selects one admitted candidate or keeps the inherited text. These strings are never concatenated by the native viewer.",
+      "inherited": {
+        "why": "An earlier test measured how Up moves the highlight. From here it should reach row 25, column 22, where SIC can compare which pixels follow it.",
+        "check": "Compare the highlight and the adjacent pieces before and after the input.",
+        "observed": "The highlight moved from row 28, column 22 to row 25, column 22. SIC uses that observation to check which piece responds."
+      },
+      "check": {
+        "matched": null,
+        "reason": "compare_frozen_joint_supports"
+      },
+      "audit": {
+        "status": "gap",
+        "qualified": false,
+        "reasons": [
+          "criterion_semantics_not_reviewed"
+        ],
+        "plan": "The controlled piece covers the assigned marks.",
+        "why": "Up should move the white highlighted pixel at pixel (22, 28) to pixel (22, 25). The test can distinguish the following pixels. The selected test minimizes the score of the risk of the contact and the overlap among 4 compared commands.",
+        "criterion": "marker_placement.distinguish_following_pixels",
+        "review": null,
+        "unavailable": false,
+        "missingWhy": false,
+        "restatedPlan": false,
+        "missingChoice": false,
+        "invalidChoice": false,
+        "untraceableEvidence": false,
+        "futureEvidence": false,
+        "foreignEvidence": false,
+        "unreviewed": true
+      },
+      "proof": {
+        "beforeSha256": "ca60ee4bc1525a32b052f891f920812ba441d68065a851ff8096ee414ca5cb99",
+        "afterSha256": "99f45f9bb942d802cc92aeee1cf2c41129d28582e69a99b36a5fe635424af883",
+        "beforeLevel": 1,
+        "afterLevel": 1,
+        "acquired": true,
+        "caption": "Selected piece or focus marker",
+        "cropBeforeShape": [
+          1,
+          1
+        ],
+        "cropAfterShape": [
+          1,
+          1
+        ]
+      },
+      "admission": "unchanged_pending_independent_field_review"
+    },
+    "proposedPreview": {
+      "a": 6,
+      "why": "The earlier measurements support the predicted movement with Up. Up should move the white highlighted pixel at pixel (22, 28) to pixel (22, 25). The movement tests the relationship of the highlight and the adjacent pixels. The scores of Up, Down, Left, and Right tie. Up ranks first among Up, Down, Left, and Right with the order of measurement.",
+      "check": "Check whether the white highlighted pixel at pixel (22, 28) reaches pixel (22, 25). Compare the position of the white highlighted pixel at pixel (22, 28) and the positions of the adjacent pieces after Up. Check whether the adjacent pixels move with the highlight."
+    },
+    "previewScope": "Composer-only JavaScript preview; 64×64 visible bounds from exported public boards; A7 offsets from A6/A7 cursors; clipping count1 is a stated positive-boundary test, not the native count. Await CI and new native SHA."
+  },
+  {
+    "action": 7,
+    "sourceSha": "d693e56307b373918d39644c2491a4cbe6c23afd",
+    "before": {
+      "game": "RE86",
+      "sourceSha": "d693e56307b373918d39644c2491a4cbe6c23afd",
+      "sequence": 7,
+      "level": 1,
+      "command": {
+        "id": 3
+      },
+      "family": "sic_verify_marker_placement",
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:7:frame:99f45f9bb942d802",
+      "criterion": "marker_placement.distinguish_following_pixels",
+      "capturedAt": {
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:7:frame:99f45f9bb942d802",
+        "sequence": 6,
+        "level": 1,
+        "stepIndex": 0
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:7:frame:99f45f9bb942d802",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:4f601efbd51a3b6c",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:f1a140180b091241",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:5:frame:335af69e78600545",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:6:frame:ca60ee4bc1525a32"
+      ],
+      "facts": {
+        "mode": "acquire",
+        "command": "ACTION3",
+        "active": null,
+        "cursor": [
+          21,
+          24
+        ],
+        "knownSelector": false,
+        "complete": false,
+        "acquisitionProjection": [
+          18,
+          24
+        ],
+        "oppositeUnmeasured": false,
+        "acquiredControls": [
+          [
+            "ACTION1",
+            [
+              0,
+              -3
+            ]
+          ],
+          [
+            "ACTION2",
+            [
+              0,
+              3
+            ]
+          ],
+          [
+            "ACTION3",
+            [
+              -3,
+              0
+            ]
+          ],
+          [
+            "ACTION4",
+            [
+              3,
+              0
+            ]
+          ]
+        ],
+        "unmeasured": [],
+        "acquisitionCandidates": [
+          {
+            "input": "ACTION3",
+            "point": [
+              18,
+              24
+            ],
+            "rank": 1,
+            "risk": 0,
+            "independent": true,
+            "backgroundMatching": false
+          },
+          {
+            "input": "ACTION4",
+            "point": [
+              24,
+              24
+            ],
+            "rank": 1,
+            "risk": 0,
+            "independent": true,
+            "backgroundMatching": false
+          },
+          {
+            "input": "ACTION1",
+            "point": [
+              21,
+              21
+            ],
+            "rank": 3,
+            "risk": 0,
+            "independent": false,
+            "backgroundMatching": false
+          },
+          {
+            "input": "ACTION2",
+            "point": [
+              21,
+              27
+            ],
+            "rank": 3,
+            "risk": 0,
+            "independent": false,
+            "backgroundMatching": false
+          }
+        ],
+        "display": {
+          "highlightInk": 0,
+          "pieceInk": null
+        }
+      },
+      "factsSha256": "9ba41e8ad9a7e6d5e4867d9fd1177cf8c73ea4d043b3f4cd8fe12f5c1061aa40",
+      "composed": {
+        "why": "Left should move the white highlighted pixel at pixel (22, 25) to pixel (19, 25). The test can distinguish the following pixels. The selected test minimizes the score of the risk of the contact and the overlap among 4 compared commands.",
+        "check": "Check whether the white highlighted pixel at pixel (22, 25) reaches pixel (19, 25). Compare the position of the white highlighted pixel at pixel (22, 25) and the positions of the adjacent pieces after Left. Identify the following pixels of the highlight.",
+        "observed": [
+          "52 pixels changed.",
+          "52 pixels changed."
+        ]
+      },
+      "observedCandidatePolicy": "Exclusive alternatives; Playground selects one admitted candidate or keeps the inherited text. These strings are never concatenated by the native viewer.",
+      "inherited": {
+        "why": "An earlier test measured how Left moves the highlight. From here it should reach row 25, column 19, where SIC can compare which pixels follow it.",
+        "check": "Compare the highlight and the adjacent pieces before and after the input.",
+        "observed": "The highlight moved from row 25, column 22 to row 25, column 19. SIC uses that observation to check which piece responds."
+      },
+      "check": {
+        "matched": null,
+        "reason": "compare_frozen_joint_supports"
+      },
+      "audit": {
+        "status": "gap",
+        "qualified": false,
+        "reasons": [
+          "criterion_semantics_not_reviewed"
+        ],
+        "plan": "The controlled piece covers the assigned marks.",
+        "why": "Left should move the white highlighted pixel at pixel (22, 25) to pixel (19, 25). The test can distinguish the following pixels. The selected test minimizes the score of the risk of the contact and the overlap among 4 compared commands.",
+        "criterion": "marker_placement.distinguish_following_pixels",
+        "review": null,
+        "unavailable": false,
+        "missingWhy": false,
+        "restatedPlan": false,
+        "missingChoice": false,
+        "invalidChoice": false,
+        "untraceableEvidence": false,
+        "futureEvidence": false,
+        "foreignEvidence": false,
+        "unreviewed": true
+      },
+      "proof": {
+        "beforeSha256": "99f45f9bb942d802cc92aeee1cf2c41129d28582e69a99b36a5fe635424af883",
+        "afterSha256": "6b1333b805591872cbf82fde0d25bde38ec674ff29523e7f41766bec132ca0de",
+        "beforeLevel": 1,
+        "afterLevel": 1,
+        "acquired": true,
+        "caption": "Selected piece or focus marker",
+        "cropBeforeShape": [
+          1,
+          1
+        ],
+        "cropAfterShape": [
+          1,
+          1
+        ]
+      },
+      "admission": "unchanged_pending_independent_field_review"
+    },
+    "proposedPreview": {
+      "a": 7,
+      "why": "The earlier measurements support the predicted movement with Left. Left should move the white highlighted pixel at pixel (22, 25) to pixel (19, 25). The movement tests the relationship of the highlight and the adjacent pixels. The selected test has the lowest score. The selected test compares horizontal movement with the earlier measurement of vertical movement. Left ranks first among Left and Right with the order of measurement.",
+      "check": "Check whether the white highlighted pixel at pixel (22, 25) reaches pixel (19, 25). Compare the position of the white highlighted pixel at pixel (22, 25) and the positions of the adjacent pieces after Left. Check whether the adjacent pixels move with the highlight."
+    },
+    "previewScope": "Composer-only JavaScript preview; 64×64 visible bounds from exported public boards; A7 offsets from A6/A7 cursors; clipping count1 is a stated positive-boundary test, not the native count. Await CI and new native SHA."
+  },
+  {
+    "action": 8,
+    "sourceSha": "d693e56307b373918d39644c2491a4cbe6c23afd",
+    "before": {
+      "game": "RE86",
+      "sourceSha": "d693e56307b373918d39644c2491a4cbe6c23afd",
+      "sequence": 8,
+      "level": 1,
+      "command": {
+        "id": 5
+      },
+      "family": "sic_verify_marker_placement",
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:8:frame:6b1333b805591872",
+      "criterion": "marker_placement.reuse_selector",
+      "capturedAt": {
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:8:frame:6b1333b805591872",
+        "sequence": 7,
+        "level": 1,
+        "stepIndex": 0
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:8:frame:6b1333b805591872",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:7:frame:99f45f9bb942d802",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:4f601efbd51a3b6c",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:5:frame:335af69e78600545",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:6:frame:ca60ee4bc1525a32"
+      ],
+      "facts": {
+        "mode": "cycle",
+        "command": "ACTION5",
+        "active": 1,
+        "cursor": [
+          18,
+          24
+        ],
+        "knownSelector": true,
+        "complete": false,
+        "oppositeUnmeasured": false,
+        "from": [
+          18,
+          24
+        ],
+        "acquiredControls": [
+          [
+            "ACTION1",
+            [
+              0,
+              -3
+            ]
+          ],
+          [
+            "ACTION2",
+            [
+              0,
+              3
+            ]
+          ],
+          [
+            "ACTION3",
+            [
+              -3,
+              0
+            ]
+          ],
+          [
+            "ACTION4",
+            [
+              3,
+              0
+            ]
+          ]
+        ],
+        "unmeasured": [],
+        "display": {
+          "highlightInk": 0,
+          "pieceInk": 11
+        }
+      },
+      "factsSha256": "15294aa5cd5356c1e0977ae8e501152ee73d17f1d30f57b02f50b3827d553a11",
+      "composed": {
+        "why": "The selected route requires the selection of the different piece. The earlier return confirmed the change of the selection with Space. Check whether Space changes the selection.",
+        "check": "Identify the piece with the highlight after Space. Check whether the pieces stay in place.",
+        "observed": [
+          "3 pixels changed.",
+          "3 pixels changed."
+        ]
+      },
+      "observedCandidatePolicy": "Exclusive alternatives; Playground selects one admitted candidate or keeps the inherited text. These strings are never concatenated by the native viewer.",
+      "inherited": {
+        "why": "The route needs control of a different piece. An earlier test associated this input with a change of selection.",
+        "check": "Check which piece receives the selection highlight before trying its movement controls.",
+        "observed": "The highlight moved from row 25, column 19 to row 46, column 37. SIC uses that observation to check which piece responds."
+      },
+      "check": {
+        "matched": null,
+        "reason": "compare_frozen_joint_supports"
+      },
+      "audit": {
+        "status": "gap",
+        "qualified": false,
+        "reasons": [
+          "criterion_semantics_not_reviewed"
+        ],
+        "plan": "The controlled piece covers the assigned marks.",
+        "why": "The selected route requires the selection of the different piece. The earlier return confirmed the change of the selection with Space. Check whether Space changes the selection.",
+        "criterion": "marker_placement.reuse_selector",
+        "review": null,
+        "unavailable": false,
+        "missingWhy": false,
+        "restatedPlan": false,
+        "missingChoice": false,
+        "invalidChoice": false,
+        "untraceableEvidence": false,
+        "futureEvidence": false,
+        "foreignEvidence": false,
+        "unreviewed": true
+      },
+      "proof": {
+        "beforeSha256": "6b1333b805591872cbf82fde0d25bde38ec674ff29523e7f41766bec132ca0de",
+        "afterSha256": "b43545371d5bc48f9ed856012b23de8d42ba48cd4a16494386ab06cd1d5b0c44",
+        "beforeLevel": 1,
+        "afterLevel": 1,
+        "acquired": true,
+        "caption": "Selected piece or focus marker",
+        "cropBeforeShape": [
+          12,
+          12
+        ],
+        "cropAfterShape": [
+          12,
+          12
+        ]
+      },
+      "admission": "unchanged_pending_independent_field_review"
+    },
+    "proposedPreview": {
+      "a": 8,
+      "why": "The measurements of the pieces are not complete. Use Space to identify a different piece. The earlier return confirmed the change of the selection with Space. Check whether Space changes the selection.",
+      "check": "Identify the piece with the highlight after Space. Check whether the pieces stay in place."
+    },
+    "previewScope": "Composer-only JavaScript preview; 64×64 visible bounds from exported public boards; A7 offsets from A6/A7 cursors; clipping count1 is a stated positive-boundary test, not the native count. Await CI and new native SHA."
+  },
+  {
+    "action": 20,
+    "sourceSha": "d693e56307b373918d39644c2491a4cbe6c23afd",
+    "before": {
+      "game": "RE86",
+      "sourceSha": "d693e56307b373918d39644c2491a4cbe6c23afd",
+      "sequence": 20,
+      "level": 1,
+      "command": {
+        "id": 5
+      },
+      "family": "sic_verify_marker_placement",
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:20:frame:6fe9ce068330d8ad",
+      "criterion": "marker_placement.reuse_selector",
+      "capturedAt": {
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:20:frame:6fe9ce068330d8ad",
+        "sequence": 19,
+        "level": 1,
+        "stepIndex": 0
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:20:frame:6fe9ce068330d8ad",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:7:frame:99f45f9bb942d802",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:4f601efbd51a3b6c",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:8:frame:6b1333b805591872",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:5:frame:335af69e78600545",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:9:frame:b43545371d5bc48f"
+      ],
+      "facts": {
+        "mode": "cycle",
+        "command": "ACTION5",
+        "active": 0,
+        "cursor": [
+          48,
+          24
+        ],
+        "knownSelector": true,
+        "complete": true,
+        "oppositeUnmeasured": false,
+        "placement": {
+          "pose": [
+            48,
+            24
+          ],
+          "markers": 4,
+          "ink": 9
+        },
+        "from": [
+          48,
+          24
+        ],
+        "acquiredControls": [
+          [
+            "ACTION1",
+            [
+              0,
+              -3
+            ]
+          ],
+          [
+            "ACTION2",
+            [
+              0,
+              3
+            ]
+          ],
+          [
+            "ACTION3",
+            [
+              -3,
+              0
+            ]
+          ],
+          [
+            "ACTION4",
+            [
+              3,
+              0
+            ]
+          ]
+        ],
+        "unmeasured": [],
+        "assignment": {
+          "ink": 9,
+          "sites": [
+            [
+              48,
+              16
+            ],
+            [
+              53,
+              24
+            ],
+            [
+              48,
+              35
+            ],
+            [
+              40,
+              24
+            ]
+          ]
+        },
+        "display": {
+          "highlightInk": 0,
+          "pieceInk": 9
+        }
+      },
+      "factsSha256": "386fadad4221140ea1bb0ed6718dfe0e10a6914a441470203d0cf72d15fc2ac9",
+      "composed": {
+        "why": "The selected route requires the selection of the different piece. The earlier return confirmed the change of the selection with Space. Check whether Space changes the selection.",
+        "check": "Identify the piece with the highlight after Space. Check whether the pieces stay in place.",
+        "observed": [
+          "3 pixels changed.",
+          "3 pixels changed."
+        ]
+      },
+      "observedCandidatePolicy": "Exclusive alternatives; Playground selects one admitted candidate or keeps the inherited text. These strings are never concatenated by the native viewer.",
+      "inherited": {
+        "why": "The route needs control of a different piece. An earlier test associated this input with a change of selection.",
+        "check": "Check which piece receives the selection highlight before trying its movement controls.",
+        "observed": "The highlight moved from row 25, column 49 to row 25, column 19. SIC uses that observation to check which piece responds."
+      },
+      "check": {
+        "matched": null,
+        "reason": "compare_frozen_joint_supports"
+      },
+      "audit": {
+        "status": "gap",
+        "qualified": false,
+        "reasons": [
+          "criterion_semantics_not_reviewed"
+        ],
+        "plan": "The controlled piece covers the assigned marks.",
+        "why": "The selected route requires the selection of the different piece. The earlier return confirmed the change of the selection with Space. Check whether Space changes the selection.",
+        "criterion": "marker_placement.reuse_selector",
+        "review": null,
+        "unavailable": false,
+        "missingWhy": false,
+        "restatedPlan": false,
+        "missingChoice": false,
+        "invalidChoice": false,
+        "untraceableEvidence": false,
+        "futureEvidence": false,
+        "foreignEvidence": false,
+        "unreviewed": true
+      },
+      "proof": {
+        "beforeSha256": "6fe9ce068330d8ad584821016d5bff7387af151c7c2ab232e7362e381439bf9a",
+        "afterSha256": "bcaafa79ba06df938d65fde9b0f956a6e81732476ccd98e12ef2f74a6ef9e85e",
+        "beforeLevel": 1,
+        "afterLevel": 1,
+        "acquired": true,
+        "caption": "Selected piece or focus marker",
+        "cropBeforeShape": [
+          14,
+          14
+        ],
+        "cropAfterShape": [
+          14,
+          14
+        ]
+      },
+      "admission": "unchanged_pending_independent_field_review"
+    },
+    "proposedPreview": {
+      "a": 20,
+      "why": "The selected blue piece at pixel (49, 25) covers 4 blue assigned marks. Use Space to select a different piece. The earlier return confirmed the change of the selection with Space. Check whether Space changes the selection.",
+      "check": "Identify the piece with the highlight after Space. Check whether the pieces stay in place."
+    },
+    "previewScope": "Composer-only JavaScript preview; 64×64 visible bounds from exported public boards; A7 offsets from A6/A7 cursors; clipping count1 is a stated positive-boundary test, not the native count. Await CI and new native SHA."
+  },
+  {
+    "action": 25,
+    "sourceSha": "d693e56307b373918d39644c2491a4cbe6c23afd",
+    "before": {
+      "game": "RE86",
+      "sourceSha": "d693e56307b373918d39644c2491a4cbe6c23afd",
+      "sequence": 25,
+      "level": 1,
+      "command": {
+        "id": 1
+      },
+      "family": "sic_verify_marker_placement",
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:25:frame:86943fe5f25f36a7",
+      "criterion": "marker_placement.follow_assigned_fit",
+      "capturedAt": {
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:25:frame:86943fe5f25f36a7",
+        "sequence": 24,
+        "level": 1,
+        "stepIndex": 0
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:25:frame:86943fe5f25f36a7",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:7:frame:99f45f9bb942d802",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:4f601efbd51a3b6c",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:8:frame:6b1333b805591872",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:5:frame:335af69e78600545",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:21:frame:bcaafa79ba06df93"
+      ],
+      "facts": {
+        "mode": "move",
+        "command": "ACTION1",
+        "active": 1,
+        "cursor": [
+          18,
+          12
+        ],
+        "knownSelector": false,
+        "complete": true,
+        "oppositeUnmeasured": false,
+        "placement": {
+          "pose": [
+            15,
+            9
+          ],
+          "markers": 4,
+          "ink": 11
+        },
+        "from": [
+          18,
+          12
+        ],
+        "next": [
+          18,
+          9
+        ],
+        "acquiredControls": [
+          [
+            "ACTION1",
+            [
+              0,
+              -3
+            ]
+          ],
+          [
+            "ACTION2",
+            [
+              0,
+              3
+            ]
+          ],
+          [
+            "ACTION3",
+            [
+              -3,
+              0
+            ]
+          ],
+          [
+            "ACTION4",
+            [
+              3,
+              0
+            ]
+          ]
+        ],
+        "unmeasured": [],
+        "assignment": {
+          "ink": 11,
+          "sites": [
+            [
+              15,
+              17
+            ],
+            [
+              24,
+              9
+            ],
+            [
+              6,
+              9
+            ],
+            [
+              15,
+              3
+            ]
+          ]
+        },
+        "reducingCommands": [
+          "ACTION1",
+          "ACTION3"
+        ],
+        "display": {
+          "highlightInk": 0,
+          "pieceInk": 11
+        }
+      },
+      "factsSha256": "fa4ac5adb3f901e95b1a3fc4507722632ce82eef13dcb618ef06053f6c700150",
+      "composed": {
+        "why": "Up should move the selected yellow piece at pixel (19, 13) to pixel (19, 10). The assigned placement at pixel (16, 10) can cover 4 yellow assigned marks. The projected move prepares the assigned placement at pixel (16, 10). Up ranks first among 2 compatible commands with the order of the measurement.",
+        "check": "Check whether the selected yellow piece at pixel (19, 13) reaches pixel (19, 10) and the other pieces stay in place.",
+        "observed": [
+          "50 pixels changed.",
+          "50 pixels changed.",
+          "The return supported the prediction after Up."
+        ]
+      },
+      "observedCandidatePolicy": "Exclusive alternatives; Playground selects one admitted candidate or keeps the inherited text. These strings are never concatenated by the native viewer.",
+      "inherited": {
+        "why": "This move reduces the gap to a placement covering 4 yellow markers. The other pieces can stay where they are. Up is the first measured command that moves this piece closer to its assigned placement.",
+        "check": "The selected piece should move 3 pixels up while the other pieces stay in place. Part of the projected outline extends beyond the observed play area.",
+        "observed": "The selected piece moved 3 pixels up and the other tracked pieces fit their previous positions. Its returned outline matches a placement covering 1 of 4 assigned yellow markers."
+      },
+      "check": {
+        "matched": true,
+        "reason": "compare_frozen_joint_supports"
+      },
+      "audit": {
+        "status": "gap",
+        "qualified": false,
+        "reasons": [
+          "criterion_semantics_not_reviewed"
+        ],
+        "plan": "The controlled piece covers the assigned marks.",
+        "why": "Up should move the selected yellow piece at pixel (19, 13) to pixel (19, 10). The assigned placement at pixel (16, 10) can cover 4 yellow assigned marks. The projected move prepares the assigned placement at pixel (16, 10). Up ranks first among 2 compatible commands with the order of the measurement.",
+        "criterion": "marker_placement.follow_assigned_fit",
+        "review": null,
+        "unavailable": false,
+        "missingWhy": false,
+        "restatedPlan": false,
+        "missingChoice": false,
+        "invalidChoice": false,
+        "untraceableEvidence": false,
+        "futureEvidence": false,
+        "foreignEvidence": false,
+        "unreviewed": true
+      },
+      "proof": {
+        "beforeSha256": "86943fe5f25f36a7493e461446b2319cfa748d9d5eb9b1ea1a70b100906bfe5b",
+        "afterSha256": "92927423d4b60f9e393993efde56af6ad8f04aa5dc0b8367a97df071a80f55a9",
+        "beforeLevel": 1,
+        "afterLevel": 1,
+        "acquired": true,
+        "caption": "Selected piece or focus marker",
+        "cropBeforeShape": [
+          12,
+          12
+        ],
+        "cropAfterShape": [
+          12,
+          12
+        ]
+      },
+      "admission": "unchanged_pending_independent_field_review"
+    },
+    "proposedPreview": {
+      "a": 25,
+      "why": "Up should move the selected yellow piece at pixel (19, 13) to pixel (19, 10). The assigned placement at pixel (16, 10) can cover 4 yellow assigned marks. Up reduces the distance of the selected yellow piece at pixel (19, 13) to the assigned placement at pixel (16, 10). Up and Left reduce the distance to the assigned placement. Up ranks first among Up and Left with the order of measurement.",
+      "check": "Check whether the selected yellow piece at pixel (19, 13) reaches pixel (19, 10) and the other pieces stay in place. The projected outline extends beyond the visible board. Compare the visible outline."
+    },
+    "previewScope": "Composer-only JavaScript preview; 64×64 visible bounds from exported public boards; A7 offsets from A6/A7 cursors; clipping count1 is a stated positive-boundary test, not the native count. Await CI and new native SHA."
+  },
+  {
+    "action": 143,
+    "sourceSha": "d693e56307b373918d39644c2491a4cbe6c23afd",
+    "before": {
+      "game": "RE86",
+      "sourceSha": "d693e56307b373918d39644c2491a4cbe6c23afd",
+      "sequence": 143,
+      "level": 4,
+      "command": {
+        "id": 1
+      },
+      "family": "sic_verify_marker_placement",
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:143:frame:92921de0f94cd877",
+      "criterion": "marker_placement.approach_color_source",
+      "capturedAt": {
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:143:frame:92921de0f94cd877",
+        "sequence": 142,
+        "level": 4,
+        "stepIndex": 0
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:143:frame:92921de0f94cd877",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:136:frame:630e7ad0cef739fe",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:141:frame:25277568469decc1",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:142:frame:22aea139a72539dd",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:139:frame:97a52379eecdc09c"
+      ],
+      "facts": {
+        "mode": "move",
+        "command": "ACTION1",
+        "active": 0,
+        "cursor": [
+          54,
+          36
+        ],
+        "knownSelector": false,
+        "complete": true,
+        "oppositeUnmeasured": false,
+        "source": [
+          28,
+          4,
+          33,
+          9
+        ],
+        "placement": {
+          "pose": [
+            15,
+            30
+          ],
+          "markers": 3,
+          "ink": 12
+        },
+        "from": [
+          54,
+          36
+        ],
+        "next": [
+          54,
+          33
+        ],
+        "acquiredControls": [
+          [
+            "ACTION1",
+            [
+              0,
+              -3
+            ]
+          ],
+          [
+            "ACTION2",
+            [
+              0,
+              3
+            ]
+          ],
+          [
+            "ACTION3",
+            [
+              -3,
+              0
+            ]
+          ],
+          [
+            "ACTION4",
+            [
+              3,
+              0
+            ]
+          ]
+        ],
+        "unmeasured": [],
+        "assignment": {
+          "ink": 12,
+          "sites": [
+            [
+              27,
+              30
+            ],
+            [
+              15,
+              18
+            ],
+            [
+              15,
+              43
+            ]
+          ]
+        },
+        "routeCommands": 21,
+        "routeStarts": [
+          "ACTION1",
+          "ACTION2",
+          "ACTION3",
+          "ACTION4"
+        ],
+        "display": {
+          "highlightInk": 0,
+          "pieceInk": 6
+        }
+      },
+      "factsSha256": "6fd72c5f07a604b599f81ed504b5965cd6b1b7879efcaab598c43d20c472740f",
+      "composed": {
+        "why": "Up should move the selected magenta piece at pixel (55, 37) to pixel (55, 34). The assigned placement at pixel (16, 31) can cover 3 orange assigned marks. The assigned placement at pixel (16, 31) requires orange. The projected move approaches the candidate source at pixel (32, 8). The selected route requires 21 commands.",
+        "check": "Check whether the selected magenta piece at pixel (55, 37) reaches pixel (55, 34) and the other pieces stay in place.",
+        "observed": [
+          "52 pixels changed.",
+          "52 pixels changed.",
+          "The return supported the prediction after Up."
+        ]
+      },
+      "observedCandidatePolicy": "Exclusive alternatives; Playground selects one admitted candidate or keeps the inherited text. These strings are never concatenated by the native viewer.",
+      "inherited": {
+        "why": "The piece needs the right color for 3 orange markers. This move follows the route to a possible source at row 8, column 32. The shortest route the model found fits the assigned markers in 21 commands.",
+        "check": "The selected piece should move 3 pixels up while the other pieces stay in place.",
+        "observed": "The selected piece moved 3 pixels up and the other tracked pieces fit their previous positions."
+      },
+      "check": {
+        "matched": true,
+        "reason": "compare_frozen_joint_supports"
+      },
+      "audit": {
+        "status": "gap",
+        "qualified": false,
+        "reasons": [
+          "criterion_semantics_not_reviewed"
+        ],
+        "plan": "The controlled piece covers the assigned marks.",
+        "why": "Up should move the selected magenta piece at pixel (55, 37) to pixel (55, 34). The assigned placement at pixel (16, 31) can cover 3 orange assigned marks. The assigned placement at pixel (16, 31) requires orange. The projected move approaches the candidate source at pixel (32, 8). The selected route requires 21 commands.",
+        "criterion": "marker_placement.approach_color_source",
+        "review": null,
+        "unavailable": false,
+        "missingWhy": false,
+        "restatedPlan": false,
+        "missingChoice": false,
+        "invalidChoice": false,
+        "untraceableEvidence": false,
+        "futureEvidence": false,
+        "foreignEvidence": false,
+        "unreviewed": true
+      },
+      "proof": {
+        "beforeSha256": "92921de0f94cd87724b508aeca7656bb47b8e6ea5e5ea2f25db652caf9407f84",
+        "afterSha256": "65d04148f54eb09b56b256189213a6a8d70b265f8ae5a35025023ad558e6b30b",
+        "beforeLevel": 4,
+        "afterLevel": 4,
+        "acquired": true,
+        "caption": "Other measured piece",
+        "cropBeforeShape": [
+          11,
+          11
+        ],
+        "cropAfterShape": [
+          11,
+          11
+        ]
+      },
+      "admission": "unchanged_pending_independent_field_review"
+    },
+    "proposedPreview": {
+      "a": 143,
+      "why": "Up should move the selected magenta piece at pixel (55, 37) to pixel (55, 34). The assigned placement at pixel (16, 31) can cover 3 orange assigned marks. The assigned placement at pixel (16, 31) requires orange. The projected move approaches the candidate source at pixel (32, 8). The selected route requires 21 commands. The selected route is the shortest route within the model.",
+      "check": "Check whether the selected magenta piece at pixel (55, 37) reaches pixel (55, 34) and the other pieces stay in place."
+    },
+    "previewScope": "Composer-only JavaScript preview; 64×64 visible bounds from exported public boards; A7 offsets from A6/A7 cursors; clipping count1 is a stated positive-boundary test, not the native count. Await CI and new native SHA."
+  },
+  {
+    "action": 263,
+    "sourceSha": "d693e56307b373918d39644c2491a4cbe6c23afd",
+    "before": {
+      "game": "RE86",
+      "sourceSha": "d693e56307b373918d39644c2491a4cbe6c23afd",
+      "sequence": 263,
+      "level": 6,
+      "command": {
+        "id": 1
+      },
+      "family": "sic_verify_marker_placement",
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:263:frame:1b37fca415ef7124",
+      "criterion": "marker_stop.approach_next_contact",
+      "capturedAt": {
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:263:frame:1b37fca415ef7124",
+        "sequence": 262,
+        "level": 6,
+        "stepIndex": 0
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:263:frame:1b37fca415ef7124",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:196:frame:009d81b264a452b9",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:189:frame:13b27c5724a3fa06",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:197:frame:17fac99556082310",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:191:frame:13b27c5724a3fa06",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:240:frame:d289ce31526d2c95",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:258:frame:1d06b422e2bd2330",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:235:frame:a2888c008066ffb0"
+      ],
+      "facts": {
+        "selecting": false,
+        "beforeCovered": false,
+        "beforeMarkers": 4,
+        "incomingCovered": false,
+        "effect": null,
+        "knownEffect": false,
+        "color": 11,
+        "nextColor": 11,
+        "finalColor": 11,
+        "markers": 4,
+        "remainingMoves": 19,
+        "contactIn": 4,
+        "nextContact": "shape",
+        "finalCovered": true,
+        "retained": false,
+        "routeStarts": [
+          "ACTION1",
+          "ACTION2",
+          "ACTION3",
+          "ACTION4"
+        ],
+        "before": {
+          "pieces": [
+            {
+              "color": 9,
+              "shape": {
+                "kind": "cross",
+                "horizontal": [
+                  36,
+                  15,
+                  60
+                ],
+                "vertical": [
+                  3,
+                  48,
+                  27
+                ]
+              },
+              "markers": [
+                [
+                  12,
+                  27
+                ],
+                [
+                  12,
+                  6
+                ],
+                [
+                  30,
+                  9
+                ],
+                [
+                  9,
+                  9
+                ]
+              ]
+            },
+            {
+              "color": 11,
+              "shape": {
+                "kind": "frame",
+                "box": [
+                  6,
+                  39,
+                  24,
+                  57
+                ]
+              },
+              "markers": [
+                [
+                  54,
+                  30
+                ],
+                [
+                  45,
+                  57
+                ],
+                [
+                  45,
+                  30
+                ],
+                [
+                  54,
+                  57
+                ]
+              ]
+            }
+          ],
+          "active": 1
+        },
+        "expected": {
+          "pieces": [
+            {
+              "color": 9,
+              "shape": {
+                "kind": "cross",
+                "horizontal": [
+                  36,
+                  15,
+                  60
+                ],
+                "vertical": [
+                  3,
+                  48,
+                  27
+                ]
+              },
+              "markers": [
+                [
+                  12,
+                  27
+                ],
+                [
+                  12,
+                  6
+                ],
+                [
+                  30,
+                  9
+                ],
+                [
+                  9,
+                  9
+                ]
+              ]
+            },
+            {
+              "color": 11,
+              "shape": {
+                "kind": "frame",
+                "box": [
+                  6,
+                  36,
+                  24,
+                  54
+                ]
+              },
+              "markers": [
+                [
+                  54,
+                  30
+                ],
+                [
+                  45,
+                  57
+                ],
+                [
+                  45,
+                  30
+                ],
+                [
+                  54,
+                  57
+                ]
+              ]
+            }
+          ],
+          "active": 1
+        },
+        "final": {
+          "color": 11,
+          "shape": {
+            "kind": "frame",
+            "box": [
+              45,
+              30,
+              54,
+              57
+            ]
+          },
+          "markers": [
+            [
+              54,
+              30
+            ],
+            [
+              45,
+              57
+            ],
+            [
+              45,
+              30
+            ],
+            [
+              54,
+              57
+            ]
+          ]
+        },
+        "display": {
+          "command": "ACTION1",
+          "before": {
+            "pieces": [
+              {
+                "color": 9,
+                "shape": {
+                  "kind": "cross",
+                  "horizontal": [
+                    36,
+                    15,
+                    60
+                  ],
+                  "vertical": [
+                    3,
+                    48,
+                    27
+                  ]
+                },
+                "markers": [
+                  [
+                    12,
+                    27
+                  ],
+                  [
+                    12,
+                    6
+                  ],
+                  [
+                    30,
+                    9
+                  ],
+                  [
+                    9,
+                    9
+                  ]
+                ]
+              },
+              {
+                "color": 11,
+                "shape": {
+                  "kind": "frame",
+                  "box": [
+                    6,
+                    39,
+                    24,
+                    57
+                  ]
+                },
+                "markers": [
+                  [
+                    54,
+                    30
+                  ],
+                  [
+                    45,
+                    57
+                  ],
+                  [
+                    45,
+                    30
+                  ],
+                  [
+                    54,
+                    57
+                  ]
+                ]
+              }
+            ],
+            "active": 1
+          },
+          "expected": {
+            "pieces": [
+              {
+                "color": 9,
+                "shape": {
+                  "kind": "cross",
+                  "horizontal": [
+                    36,
+                    15,
+                    60
+                  ],
+                  "vertical": [
+                    3,
+                    48,
+                    27
+                  ]
+                },
+                "markers": [
+                  [
+                    12,
+                    27
+                  ],
+                  [
+                    12,
+                    6
+                  ],
+                  [
+                    30,
+                    9
+                  ],
+                  [
+                    9,
+                    9
+                  ]
+                ]
+              },
+              {
+                "color": 11,
+                "shape": {
+                  "kind": "frame",
+                  "box": [
+                    6,
+                    36,
+                    24,
+                    54
+                  ]
+                },
+                "markers": [
+                  [
+                    54,
+                    30
+                  ],
+                  [
+                    45,
+                    57
+                  ],
+                  [
+                    45,
+                    30
+                  ],
+                  [
+                    54,
+                    57
+                  ]
+                ]
+              }
+            ],
+            "active": 1
+          },
+          "final": {
+            "color": 11,
+            "shape": {
+              "kind": "frame",
+              "box": [
+                45,
+                30,
+                54,
+                57
+              ]
+            },
+            "markers": [
+              [
+                54,
+                30
+              ],
+              [
+                45,
+                57
+              ],
+              [
+                45,
+                30
+              ],
+              [
+                54,
+                57
+              ]
+            ]
+          },
+          "nextContactPiece": {
+            "color": 11,
+            "shape": {
+              "kind": "frame",
+              "box": [
+                12,
+                30,
+                27,
+                51
+              ]
+            },
+            "markers": [
+              [
+                54,
+                30
+              ],
+              [
+                45,
+                57
+              ],
+              [
+                45,
+                30
+              ],
+              [
+                54,
+                57
+              ]
+            ]
+          }
+        }
+      },
+      "factsSha256": "475b464ad2ea66e2ab71357f3a15d1f88bbd92f9e3f16b6242be9c52092add59",
+      "composed": {
+        "why": "The selected route prepares the projected placement of the yellow outline at pixel (51, 45) to cover 4 yellow assigned marks. Up should move the yellow outline at pixel (16, 49) to pixel (16, 46). The projected route can reach a contact at pixel (21, 42) over 4 moves to change the shape of the selected piece. The remaining route requires 19 moves. The remaining route begins with Up. The search compared 4 initial commands. The search found the selected route first.",
+        "check": "Check whether the center of the selected outline is at pixel (16, 46). Check whether the color of the selected outline is yellow. Check whether the selected outline has the width of 19 pixels and the selected outline has the height of 19 pixels. Check whether the other pieces stay in place.",
+        "observed": [
+          "82 pixels changed.",
+          "82 pixels changed.",
+          "The return supported the prediction after Up."
+        ]
+      },
+      "observedCandidatePolicy": "Exclusive alternatives; Playground selects one admitted candidate or keeps the inherited text. These strings are never concatenated by the native viewer.",
+      "inherited": {
+        "why": "The planned approach reaches the shape-changing contact in 4 moves. That contact prepares the fit over 4 markers. The shortest route the model found fits the assigned markers in 19 commands.",
+        "check": "The selected outline should move 3 pixels up. The other pieces should stay in place.",
+        "observed": "The outline moved 3 pixels up and the other shapes kept their positions."
+      },
+      "check": {
+        "matched": true,
+        "reason": "observed_shape_and_marker_pose"
+      },
+      "audit": {
+        "status": "gap",
+        "qualified": false,
+        "reasons": [
+          "criterion_semantics_not_reviewed"
+        ],
+        "plan": "The pieces cover the assigned marks.",
+        "why": "The selected route prepares the projected placement of the yellow outline at pixel (51, 45) to cover 4 yellow assigned marks. Up should move the yellow outline at pixel (16, 49) to pixel (16, 46). The projected route can reach a contact at pixel (21, 42) over 4 moves to change the shape of the selected piece. The remaining route requires 19 moves. The remaining route begins with Up. The search compared 4 initial commands. The search found the selected route first.",
+        "criterion": "marker_stop.approach_next_contact",
+        "review": null,
+        "unavailable": false,
+        "missingWhy": false,
+        "restatedPlan": false,
+        "missingChoice": false,
+        "invalidChoice": false,
+        "untraceableEvidence": false,
+        "futureEvidence": false,
+        "foreignEvidence": false,
+        "unreviewed": true
+      },
+      "proof": {
+        "beforeSha256": "1b37fca415ef7124c81e46529982ce2d3b4e701c2d4d431d7290a9030937f4a0",
+        "afterSha256": "bb69d63fe87a796de78e8a2e458a69d475c38d1d787f1a59b30087f0b44e4432",
+        "beforeLevel": 6,
+        "afterLevel": 6,
+        "acquired": true,
+        "caption": "Selected piece or focus marker",
+        "cropBeforeShape": [
+          19,
+          19
+        ],
+        "cropAfterShape": [
+          19,
+          19
+        ]
+      },
+      "admission": "unchanged_pending_independent_field_review"
+    },
+    "proposedPreview": {
+      "a": 263,
+      "why": "The selected route prepares the projected placement of the yellow outline at pixel (51, 45) to cover 4 yellow assigned marks. Up should move the yellow outline at pixel (16, 49) to pixel (16, 46). The projected route can reach a contact over 4 moves to change the shape of the selected piece. The next contact can leave the center of the selected piece at pixel (21, 42). The remaining route requires 19 moves. The remaining route begins with Up. The search compared 4 initial commands. The selected route is the shortest route within the model.",
+      "check": "Check whether the center of the selected outline is at pixel (16, 46). Check whether the color of the selected outline is yellow. Check whether the selected outline has a width of 19 pixels and the selected outline has a height of 19 pixels. Check whether the other pieces stay in place."
+    },
+    "previewScope": "Composer-only JavaScript preview; 64×64 visible bounds from exported public boards; A7 offsets from A6/A7 cursors; clipping count1 is a stated positive-boundary test, not the native count. Await CI and new native SHA."
+  },
+  {
+    "action": 266,
+    "sourceSha": "d693e56307b373918d39644c2491a4cbe6c23afd",
+    "before": {
+      "game": "RE86",
+      "sourceSha": "d693e56307b373918d39644c2491a4cbe6c23afd",
+      "sequence": 266,
+      "level": 6,
+      "command": {
+        "id": 4
+      },
+      "family": "sic_verify_marker_placement",
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:266:frame:8184c6f3b1a0e0f5",
+      "criterion": "marker_stop.contact_shape_on_selected_route",
+      "capturedAt": {
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:266:frame:8184c6f3b1a0e0f5",
+        "sequence": 265,
+        "level": 6,
+        "stepIndex": 0
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:266:frame:8184c6f3b1a0e0f5",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:197:frame:17fac99556082310",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:258:frame:1d06b422e2bd2330",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:235:frame:a2888c008066ffb0",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:264:frame:bb69d63fe87a796d",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:265:frame:fbe624c7f98f3839"
+      ],
+      "facts": {
+        "selecting": false,
+        "beforeCovered": false,
+        "beforeMarkers": 4,
+        "incomingCovered": false,
+        "effect": "shape",
+        "knownEffect": false,
+        "color": 11,
+        "nextColor": 11,
+        "finalColor": 11,
+        "markers": 4,
+        "remainingMoves": 16,
+        "contactIn": 3,
+        "nextContact": "shape",
+        "finalCovered": true,
+        "retained": true,
+        "routeStarts": [],
+        "before": {
+          "active": 1,
+          "pieces": [
+            {
+              "color": 9,
+              "markers": [
+                [
+                  12,
+                  27
+                ],
+                [
+                  12,
+                  6
+                ],
+                [
+                  30,
+                  9
+                ],
+                [
+                  9,
+                  9
+                ]
+              ],
+              "shape": {
+                "horizontal": [
+                  36,
+                  15,
+                  60
+                ],
+                "kind": "cross",
+                "vertical": [
+                  3,
+                  48,
+                  27
+                ]
+              }
+            },
+            {
+              "color": 11,
+              "markers": [
+                [
+                  54,
+                  30
+                ],
+                [
+                  45,
+                  57
+                ],
+                [
+                  45,
+                  30
+                ],
+                [
+                  54,
+                  57
+                ]
+              ],
+              "shape": {
+                "box": [
+                  9,
+                  33,
+                  27,
+                  51
+                ],
+                "kind": "frame"
+              }
+            }
+          ]
+        },
+        "expected": {
+          "active": 1,
+          "pieces": [
+            {
+              "color": 9,
+              "markers": [
+                [
+                  12,
+                  27
+                ],
+                [
+                  12,
+                  6
+                ],
+                [
+                  30,
+                  9
+                ],
+                [
+                  9,
+                  9
+                ]
+              ],
+              "shape": {
+                "horizontal": [
+                  36,
+                  15,
+                  60
+                ],
+                "kind": "cross",
+                "vertical": [
+                  3,
+                  48,
+                  27
+                ]
+              }
+            },
+            {
+              "color": 11,
+              "markers": [
+                [
+                  54,
+                  30
+                ],
+                [
+                  45,
+                  57
+                ],
+                [
+                  45,
+                  30
+                ],
+                [
+                  54,
+                  57
+                ]
+              ],
+              "shape": {
+                "box": [
+                  12,
+                  30,
+                  27,
+                  51
+                ],
+                "kind": "frame"
+              }
+            }
+          ]
+        },
+        "final": {
+          "color": 11,
+          "markers": [
+            [
+              54,
+              30
+            ],
+            [
+              45,
+              57
+            ],
+            [
+              45,
+              30
+            ],
+            [
+              54,
+              57
+            ]
+          ],
+          "shape": {
+            "box": [
+              45,
+              30,
+              54,
+              57
+            ],
+            "kind": "frame"
+          }
+        },
+        "display": {
+          "command": "ACTION4",
+          "before": {
+            "active": 1,
+            "pieces": [
+              {
+                "color": 9,
+                "markers": [
+                  [
+                    12,
+                    27
+                  ],
+                  [
+                    12,
+                    6
+                  ],
+                  [
+                    30,
+                    9
+                  ],
+                  [
+                    9,
+                    9
+                  ]
+                ],
+                "shape": {
+                  "horizontal": [
+                    36,
+                    15,
+                    60
+                  ],
+                  "kind": "cross",
+                  "vertical": [
+                    3,
+                    48,
+                    27
+                  ]
+                }
+              },
+              {
+                "color": 11,
+                "markers": [
+                  [
+                    54,
+                    30
+                  ],
+                  [
+                    45,
+                    57
+                  ],
+                  [
+                    45,
+                    30
+                  ],
+                  [
+                    54,
+                    57
+                  ]
+                ],
+                "shape": {
+                  "box": [
+                    9,
+                    33,
+                    27,
+                    51
+                  ],
+                  "kind": "frame"
+                }
+              }
+            ]
+          },
+          "expected": {
+            "active": 1,
+            "pieces": [
+              {
+                "color": 9,
+                "markers": [
+                  [
+                    12,
+                    27
+                  ],
+                  [
+                    12,
+                    6
+                  ],
+                  [
+                    30,
+                    9
+                  ],
+                  [
+                    9,
+                    9
+                  ]
+                ],
+                "shape": {
+                  "horizontal": [
+                    36,
+                    15,
+                    60
+                  ],
+                  "kind": "cross",
+                  "vertical": [
+                    3,
+                    48,
+                    27
+                  ]
+                }
+              },
+              {
+                "color": 11,
+                "markers": [
+                  [
+                    54,
+                    30
+                  ],
+                  [
+                    45,
+                    57
+                  ],
+                  [
+                    45,
+                    30
+                  ],
+                  [
+                    54,
+                    57
+                  ]
+                ],
+                "shape": {
+                  "box": [
+                    12,
+                    30,
+                    27,
+                    51
+                  ],
+                  "kind": "frame"
+                }
+              }
+            ]
+          },
+          "final": {
+            "color": 11,
+            "markers": [
+              [
+                54,
+                30
+              ],
+              [
+                45,
+                57
+              ],
+              [
+                45,
+                30
+              ],
+              [
+                54,
+                57
+              ]
+            ],
+            "shape": {
+              "box": [
+                45,
+                30,
+                54,
+                57
+              ],
+              "kind": "frame"
+            }
+          },
+          "nextContactPiece": {
+            "color": 11,
+            "markers": [
+              [
+                54,
+                30
+              ],
+              [
+                45,
+                57
+              ],
+              [
+                45,
+                30
+              ],
+              [
+                54,
+                57
+              ]
+            ],
+            "shape": {
+              "box": [
+                15,
+                33,
+                27,
+                57
+              ],
+              "kind": "frame"
+            }
+          }
+        }
+      },
+      "factsSha256": "c3bbfba7b40da1e715740dfc13167d0708148c05529cdeb9ced72616f2c4a48b",
+      "composed": {
+        "why": "The selected route prepares the projected placement of the yellow outline at pixel (51, 45) to cover 4 yellow assigned marks. The untested contact may change the shape of the yellow outline at pixel (19, 43) to the yellow outline at pixel (21, 42). The projected route can reach a contact at pixel (22, 46) over 3 moves to change the shape of the selected piece. The remaining route requires 16 moves. The remaining route begins with Right.",
+        "check": "Check whether the center of the selected outline is at pixel (21, 42). Check whether the color of the selected outline is yellow. Check whether the selected outline has the width of 16 pixels and the selected outline has the height of 22 pixels. Check whether the other pieces stay in place.",
+        "observed": [
+          "76 pixels changed.",
+          "76 pixels changed.",
+          "The return supported the prediction after Right."
+        ]
+      },
+      "observedCandidatePolicy": "Exclusive alternatives; Playground selects one admitted candidate or keeps the inherited text. These strings are never concatenated by the native viewer.",
+      "inherited": {
+        "why": "This contact tests the shape change needed for the planned outline at board position (50, 44). That placement is projected to cover 4 markers.",
+        "check": "Look for the outline at board position (20, 41), measuring 16 × 22 pixels. The other pieces should stay in place.",
+        "observed": "The projected outline changed from 19 × 19 pixels to 16 × 22 pixels. The piece reached board position (20, 41) and the other shapes kept their positions. Covering the assigned markers still requires the later placement."
+      },
+      "check": {
+        "matched": true,
+        "reason": "observed_shape_and_marker_pose"
+      },
+      "audit": {
+        "status": "gap",
+        "qualified": false,
+        "reasons": [
+          "criterion_semantics_not_reviewed"
+        ],
+        "plan": "The pieces cover the assigned marks.",
+        "why": "The selected route prepares the projected placement of the yellow outline at pixel (51, 45) to cover 4 yellow assigned marks. The untested contact may change the shape of the yellow outline at pixel (19, 43) to the yellow outline at pixel (21, 42). The projected route can reach a contact at pixel (22, 46) over 3 moves to change the shape of the selected piece. The remaining route requires 16 moves. The remaining route begins with Right.",
+        "criterion": "marker_stop.contact_shape_on_selected_route",
+        "review": null,
+        "unavailable": false,
+        "missingWhy": false,
+        "restatedPlan": false,
+        "missingChoice": false,
+        "invalidChoice": false,
+        "untraceableEvidence": false,
+        "futureEvidence": false,
+        "foreignEvidence": false,
+        "unreviewed": true
+      },
+      "proof": {
+        "beforeSha256": "8184c6f3b1a0e0f5fb0305cc808af8e553b7274c392f39696ba223c7e9195b4f",
+        "afterSha256": "ab6b3925195b1faf3f9b76f29434ff1f9fe06c5261751fd56d492fdb8f5f63c8",
+        "beforeLevel": 6,
+        "afterLevel": 6,
+        "acquired": true,
+        "caption": "Observed comparison",
+        "cropBeforeShape": [
+          46,
+          28
+        ],
+        "cropAfterShape": [
+          46,
+          28
+        ]
+      },
+      "admission": "unchanged_pending_independent_field_review"
+    },
+    "proposedPreview": {
+      "a": 266,
+      "why": "The selected route prepares the projected placement of the yellow outline at pixel (51, 45) to cover 4 yellow assigned marks. The untested contact may change the width of the selected outline from 19 pixels to 16 pixels. The final placement requires a width of 10 pixels. The untested contact may change the height of the selected outline from 19 pixels to 22 pixels. The final placement requires a height of 28 pixels. The projected route can reach a contact over 3 moves to change the shape of the selected piece. The next contact can leave the center of the selected piece at pixel (22, 46). The remaining route requires 16 moves. The remaining route begins with Right.",
+      "check": "Check whether the center of the selected outline is at pixel (21, 42). Check whether the color of the selected outline is yellow. Check whether the selected outline has a width of 16 pixels and the selected outline has a height of 22 pixels. Check whether the other pieces stay in place."
+    },
+    "previewScope": "Composer-only JavaScript preview; 64×64 visible bounds from exported public boards; A7 offsets from A6/A7 cursors; clipping count1 is a stated positive-boundary test, not the native count. Await CI and new native SHA."
+  },
+  {
+    "action": 288,
+    "sourceSha": "d693e56307b373918d39644c2491a4cbe6c23afd",
+    "before": {
+      "game": "RE86",
+      "sourceSha": "d693e56307b373918d39644c2491a4cbe6c23afd",
+      "sequence": 288,
+      "level": 6,
+      "command": {
+        "id": 3
+      },
+      "family": "sic_verify_marker_placement",
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:288:frame:300499b221a7d87d",
+      "criterion": "marker_stop.contact_shape_on_selected_route",
+      "capturedAt": {
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:288:frame:300499b221a7d87d",
+        "sequence": 287,
+        "level": 6,
+        "stepIndex": 0
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:288:frame:300499b221a7d87d",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:283:frame:ed5a9041092a3f59",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:284:frame:07d3089c766eba99",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:285:frame:52a37fdcc89710b5",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:286:frame:f99f195d1e13afba",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:287:frame:2ede480e89620d91",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:279:frame:a0e917e96740533f",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:269:frame:d1ad3d0959e91a34"
+      ],
+      "facts": {
+        "selecting": false,
+        "beforeCovered": false,
+        "beforeMarkers": 4,
+        "incomingCovered": false,
+        "effect": "shape",
+        "knownEffect": false,
+        "color": 9,
+        "nextColor": 9,
+        "finalColor": 9,
+        "markers": 4,
+        "remainingMoves": 21,
+        "contactIn": 2,
+        "nextContact": "shape",
+        "finalCovered": true,
+        "retained": true,
+        "routeStarts": [],
+        "before": {
+          "active": 0,
+          "pieces": [
+            {
+              "color": 9,
+              "markers": [
+                [
+                  12,
+                  27
+                ],
+                [
+                  12,
+                  6
+                ],
+                [
+                  30,
+                  9
+                ],
+                [
+                  9,
+                  9
+                ]
+              ],
+              "shape": {
+                "horizontal": [
+                  36,
+                  30,
+                  60
+                ],
+                "kind": "cross",
+                "vertical": [
+                  18,
+                  48,
+                  42
+                ]
+              }
+            },
+            {
+              "color": 11,
+              "markers": [
+                [
+                  54,
+                  30
+                ],
+                [
+                  45,
+                  57
+                ],
+                [
+                  45,
+                  30
+                ],
+                [
+                  54,
+                  57
+                ]
+              ],
+              "shape": {
+                "box": [
+                  45,
+                  30,
+                  54,
+                  57
+                ],
+                "kind": "frame"
+              }
+            }
+          ]
+        },
+        "expected": {
+          "active": 0,
+          "pieces": [
+            {
+              "color": 9,
+              "markers": [
+                [
+                  12,
+                  27
+                ],
+                [
+                  12,
+                  6
+                ],
+                [
+                  30,
+                  9
+                ],
+                [
+                  9,
+                  9
+                ]
+              ],
+              "shape": {
+                "horizontal": [
+                  36,
+                  30,
+                  60
+                ],
+                "kind": "cross",
+                "vertical": [
+                  18,
+                  45,
+                  42
+                ]
+              }
+            },
+            {
+              "color": 11,
+              "markers": [
+                [
+                  54,
+                  30
+                ],
+                [
+                  45,
+                  57
+                ],
+                [
+                  45,
+                  30
+                ],
+                [
+                  54,
+                  57
+                ]
+              ],
+              "shape": {
+                "box": [
+                  45,
+                  30,
+                  54,
+                  57
+                ],
+                "kind": "frame"
+              }
+            }
+          ]
+        },
+        "final": {
+          "color": 9,
+          "markers": [
+            [
+              12,
+              27
+            ],
+            [
+              12,
+              6
+            ],
+            [
+              30,
+              9
+            ],
+            [
+              9,
+              9
+            ]
+          ],
+          "shape": {
+            "horizontal": [
+              6,
+              9,
+              30
+            ],
+            "kind": "cross",
+            "vertical": [
+              3,
+              12,
+              27
+            ]
+          }
+        },
+        "display": {
+          "command": "ACTION3",
+          "before": {
+            "active": 0,
+            "pieces": [
+              {
+                "color": 9,
+                "markers": [
+                  [
+                    12,
+                    27
+                  ],
+                  [
+                    12,
+                    6
+                  ],
+                  [
+                    30,
+                    9
+                  ],
+                  [
+                    9,
+                    9
+                  ]
+                ],
+                "shape": {
+                  "horizontal": [
+                    36,
+                    30,
+                    60
+                  ],
+                  "kind": "cross",
+                  "vertical": [
+                    18,
+                    48,
+                    42
+                  ]
+                }
+              },
+              {
+                "color": 11,
+                "markers": [
+                  [
+                    54,
+                    30
+                  ],
+                  [
+                    45,
+                    57
+                  ],
+                  [
+                    45,
+                    30
+                  ],
+                  [
+                    54,
+                    57
+                  ]
+                ],
+                "shape": {
+                  "box": [
+                    45,
+                    30,
+                    54,
+                    57
+                  ],
+                  "kind": "frame"
+                }
+              }
+            ]
+          },
+          "expected": {
+            "active": 0,
+            "pieces": [
+              {
+                "color": 9,
+                "markers": [
+                  [
+                    12,
+                    27
+                  ],
+                  [
+                    12,
+                    6
+                  ],
+                  [
+                    30,
+                    9
+                  ],
+                  [
+                    9,
+                    9
+                  ]
+                ],
+                "shape": {
+                  "horizontal": [
+                    36,
+                    30,
+                    60
+                  ],
+                  "kind": "cross",
+                  "vertical": [
+                    18,
+                    45,
+                    42
+                  ]
+                }
+              },
+              {
+                "color": 11,
+                "markers": [
+                  [
+                    54,
+                    30
+                  ],
+                  [
+                    45,
+                    57
+                  ],
+                  [
+                    45,
+                    30
+                  ],
+                  [
+                    54,
+                    57
+                  ]
+                ],
+                "shape": {
+                  "box": [
+                    45,
+                    30,
+                    54,
+                    57
+                  ],
+                  "kind": "frame"
+                }
+              }
+            ]
+          },
+          "final": {
+            "color": 9,
+            "markers": [
+              [
+                12,
+                27
+              ],
+              [
+                12,
+                6
+              ],
+              [
+                30,
+                9
+              ],
+              [
+                9,
+                9
+              ]
+            ],
+            "shape": {
+              "horizontal": [
+                6,
+                9,
+                30
+              ],
+              "kind": "cross",
+              "vertical": [
+                3,
+                12,
+                27
+              ]
+            }
+          },
+          "nextContactPiece": {
+            "color": 9,
+            "markers": [
+              [
+                12,
+                27
+              ],
+              [
+                12,
+                6
+              ],
+              [
+                30,
+                9
+              ],
+              [
+                9,
+                9
+              ]
+            ],
+            "shape": {
+              "horizontal": [
+                36,
+                30,
+                60
+              ],
+              "kind": "cross",
+              "vertical": [
+                18,
+                42,
+                42
+              ]
+            }
+          }
+        }
+      },
+      "factsSha256": "2c90102933238265ae79cd59b3d5389854d7ec8401edad397ec990ef21814e95",
+      "composed": {
+        "why": "The selected route prepares the projected placement of the blue shape with the horizontal line and the vertical line at pixel (19, 16) to cover 4 blue assigned marks. The untested contact may change the shape of the blue shape with the horizontal line and the vertical line at pixel (49, 31) to the blue shape with the horizontal line and the vertical line at pixel (49, 31). The projected route can reach a contact at pixel (49, 31) over 2 moves to change the shape of the selected piece. The remaining route requires 21 moves. The remaining route begins with Left.",
+        "check": "Check whether the color of the selected shape is blue. Check whether the horizontal line extends from pixel (37, 31) to pixel (61, 31). Check whether the vertical line extends from pixel (46, 19) to pixel (46, 43). Check whether the other pieces stay in place.",
+        "observed": [
+          "36 pixels changed.",
+          "36 pixels changed.",
+          "The return supported the prediction after Left."
+        ]
+      },
+      "observedCandidatePolicy": "Exclusive alternatives; Playground selects one admitted candidate or keeps the inherited text. These strings are never concatenated by the native viewer.",
+      "inherited": {
+        "why": "This contact tests the shape change needed for the planned cross at board position (18, 15). That placement is projected to cover 4 markers.",
+        "check": "Look for the cross at board position (48, 30), measuring 25 × 25 pixels. The other pieces should stay in place.",
+        "observed": "The returned outline matches the contact forecast. The piece reached board position (48, 30) and the other shapes kept their positions. Covering the assigned markers still requires the later placement."
+      },
+      "check": {
+        "matched": true,
+        "reason": "observed_shape_and_marker_pose"
+      },
+      "audit": {
+        "status": "gap",
+        "qualified": false,
+        "reasons": [
+          "criterion_semantics_not_reviewed"
+        ],
+        "plan": "The pieces cover the assigned marks.",
+        "why": "The selected route prepares the projected placement of the blue shape with the horizontal line and the vertical line at pixel (19, 16) to cover 4 blue assigned marks. The untested contact may change the shape of the blue shape with the horizontal line and the vertical line at pixel (49, 31) to the blue shape with the horizontal line and the vertical line at pixel (49, 31). The projected route can reach a contact at pixel (49, 31) over 2 moves to change the shape of the selected piece. The remaining route requires 21 moves. The remaining route begins with Left.",
+        "criterion": "marker_stop.contact_shape_on_selected_route",
+        "review": null,
+        "unavailable": false,
+        "missingWhy": false,
+        "restatedPlan": false,
+        "missingChoice": false,
+        "invalidChoice": false,
+        "untraceableEvidence": false,
+        "futureEvidence": false,
+        "foreignEvidence": false,
+        "unreviewed": true
+      },
+      "proof": {
+        "beforeSha256": "300499b221a7d87dbeda8a62dc3dcc6dadcd1c3a8f6e8185d6f4b5f161f3a1c8",
+        "afterSha256": "4c0e36d5c61c37a38094aa68046fbd9f69e0aa4d5c3f1de1c7075af36fab4df2",
+        "beforeLevel": 6,
+        "afterLevel": 6,
+        "acquired": true,
+        "caption": "Observed comparison",
+        "cropBeforeShape": [
+          52,
+          37
+        ],
+        "cropAfterShape": [
+          52,
+          37
+        ]
+      },
+      "admission": "unchanged_pending_independent_field_review"
+    },
+    "proposedPreview": {
+      "a": 288,
+      "why": "The selected route prepares the projected placement of the blue shape with the horizontal line and the vertical line at pixel (19, 16) to cover 4 blue assigned marks. The untested contact may change the projected endpoints of the vertical line from pixel (49, 19) and pixel (49, 43) to pixel (46, 19) and pixel (46, 43). The vertical line of the final shape extends from pixel (13, 4) to pixel (13, 28). The projected route can reach a contact over 2 moves to change the shape of the selected piece. The next contact can leave the center of the selected piece at pixel (49, 31). The remaining route requires 21 moves. The remaining route begins with Left.",
+      "check": "Check whether the color of the selected shape is blue. Check whether the horizontal line extends from pixel (37, 31) to pixel (61, 31). Check whether the vertical line extends from pixel (46, 19) to pixel (46, 43). Check whether the other pieces stay in place."
+    },
+    "previewScope": "Composer-only JavaScript preview; 64×64 visible bounds from exported public boards; A7 offsets from A6/A7 cursors; clipping count1 is a stated positive-boundary test, not the native count. Await CI and new native SHA."
+  },
+  {
+    "action": 387,
+    "sourceSha": "d693e56307b373918d39644c2491a4cbe6c23afd",
+    "before": {
+      "game": "RE86",
+      "sourceSha": "d693e56307b373918d39644c2491a4cbe6c23afd",
+      "sequence": 387,
+      "level": 7,
+      "command": {
+        "id": 3
+      },
+      "family": "sic_verify_marker_placement",
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:387:frame:ce7d9e563815d3c1",
+      "criterion": "marker_stop.approach_next_contact",
+      "capturedAt": {
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:387:frame:ce7d9e563815d3c1",
+        "sequence": 386,
+        "level": 7,
+        "stepIndex": 8
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:379:frame:07c69a02b8ecbc1f",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:374:frame:0e9c1752aded0ff1",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:375:frame:f23f39edf4520f86",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:376:frame:ef0d070bb84926e9",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:377:frame:c164f66468ace142",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:378:frame:e8e9ea85428f2cd2",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:319:frame:e233682440597c89",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:361:frame:c656eaa03ece9089",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:355:frame:43f27dcb7a1fb953",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:327:frame:48d08a85c6dcf3a9",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:324:frame:24fce147fca855ed",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:356:frame:70946f522389ee8d"
+      ],
+      "facts": {
+        "selecting": false,
+        "beforeCovered": false,
+        "beforeMarkers": 4,
+        "incomingCovered": false,
+        "effect": null,
+        "knownEffect": false,
+        "color": 7,
+        "nextColor": 7,
+        "finalColor": 8,
+        "markers": 4,
+        "remainingMoves": 20,
+        "contactIn": 8,
+        "nextContact": "shape",
+        "requiredColorContactIn": 17,
+        "finalCovered": true,
+        "retained": true,
+        "routeStarts": [],
+        "before": {
+          "active": 2,
+          "pieces": [
+            {
+              "color": 11,
+              "markers": [
+                [
+                  51,
+                  48
+                ],
+                [
+                  39,
+                  48
+                ],
+                [
+                  45,
+                  30
+                ]
+              ],
+              "shape": {
+                "horizontal": [
+                  36,
+                  48,
+                  54
+                ],
+                "kind": "cross",
+                "vertical": [
+                  30,
+                  45,
+                  48
+                ]
+              },
+              "targetColor": 11
+            },
+            {
+              "color": 9,
+              "markers": [
+                [
+                  57,
+                  18
+                ],
+                [
+                  39,
+                  24
+                ]
+              ],
+              "shape": {
+                "box": [
+                  39,
+                  18,
+                  57,
+                  24
+                ],
+                "kind": "frame"
+              },
+              "targetColor": 9
+            },
+            {
+              "color": 7,
+              "markers": [
+                [
+                  9,
+                  27
+                ],
+                [
+                  3,
+                  15
+                ],
+                [
+                  36,
+                  15
+                ],
+                [
+                  9,
+                  9
+                ]
+              ],
+              "shape": {
+                "horizontal": [
+                  0,
+                  36,
+                  36
+                ],
+                "kind": "cross",
+                "vertical": [
+                  27,
+                  9,
+                  45
+                ]
+              },
+              "targetColor": 8
+            }
+          ]
+        },
+        "expected": {
+          "active": 2,
+          "pieces": [
+            {
+              "color": 11,
+              "markers": [
+                [
+                  51,
+                  48
+                ],
+                [
+                  39,
+                  48
+                ],
+                [
+                  45,
+                  30
+                ]
+              ],
+              "shape": {
+                "horizontal": [
+                  36,
+                  48,
+                  54
+                ],
+                "kind": "cross",
+                "vertical": [
+                  30,
+                  45,
+                  48
+                ]
+              },
+              "targetColor": 11
+            },
+            {
+              "color": 9,
+              "markers": [
+                [
+                  57,
+                  18
+                ],
+                [
+                  39,
+                  24
+                ]
+              ],
+              "shape": {
+                "box": [
+                  39,
+                  18,
+                  57,
+                  24
+                ],
+                "kind": "frame"
+              },
+              "targetColor": 9
+            },
+            {
+              "color": 7,
+              "markers": [
+                [
+                  9,
+                  27
+                ],
+                [
+                  3,
+                  15
+                ],
+                [
+                  36,
+                  15
+                ],
+                [
+                  9,
+                  9
+                ]
+              ],
+              "shape": {
+                "horizontal": [
+                  -3,
+                  36,
+                  33
+                ],
+                "kind": "cross",
+                "vertical": [
+                  27,
+                  6,
+                  45
+                ]
+              },
+              "targetColor": 8
+            }
+          ]
+        },
+        "final": {
+          "color": 8,
+          "markers": [
+            [
+              9,
+              27
+            ],
+            [
+              3,
+              15
+            ],
+            [
+              36,
+              15
+            ],
+            [
+              9,
+              9
+            ]
+          ],
+          "shape": {
+            "horizontal": [
+              0,
+              15,
+              36
+            ],
+            "kind": "cross",
+            "vertical": [
+              9,
+              9,
+              27
+            ]
+          },
+          "targetColor": 8
+        },
+        "display": {
+          "command": "ACTION3",
+          "before": {
+            "active": 2,
+            "pieces": [
+              {
+                "color": 11,
+                "markers": [
+                  [
+                    51,
+                    48
+                  ],
+                  [
+                    39,
+                    48
+                  ],
+                  [
+                    45,
+                    30
+                  ]
+                ],
+                "shape": {
+                  "horizontal": [
+                    36,
+                    48,
+                    54
+                  ],
+                  "kind": "cross",
+                  "vertical": [
+                    30,
+                    45,
+                    48
+                  ]
+                },
+                "targetColor": 11
+              },
+              {
+                "color": 9,
+                "markers": [
+                  [
+                    57,
+                    18
+                  ],
+                  [
+                    39,
+                    24
+                  ]
+                ],
+                "shape": {
+                  "box": [
+                    39,
+                    18,
+                    57,
+                    24
+                  ],
+                  "kind": "frame"
+                },
+                "targetColor": 9
+              },
+              {
+                "color": 7,
+                "markers": [
+                  [
+                    9,
+                    27
+                  ],
+                  [
+                    3,
+                    15
+                  ],
+                  [
+                    36,
+                    15
+                  ],
+                  [
+                    9,
+                    9
+                  ]
+                ],
+                "shape": {
+                  "horizontal": [
+                    0,
+                    36,
+                    36
+                  ],
+                  "kind": "cross",
+                  "vertical": [
+                    27,
+                    9,
+                    45
+                  ]
+                },
+                "targetColor": 8
+              }
+            ]
+          },
+          "expected": {
+            "active": 2,
+            "pieces": [
+              {
+                "color": 11,
+                "markers": [
+                  [
+                    51,
+                    48
+                  ],
+                  [
+                    39,
+                    48
+                  ],
+                  [
+                    45,
+                    30
+                  ]
+                ],
+                "shape": {
+                  "horizontal": [
+                    36,
+                    48,
+                    54
+                  ],
+                  "kind": "cross",
+                  "vertical": [
+                    30,
+                    45,
+                    48
+                  ]
+                },
+                "targetColor": 11
+              },
+              {
+                "color": 9,
+                "markers": [
+                  [
+                    57,
+                    18
+                  ],
+                  [
+                    39,
+                    24
+                  ]
+                ],
+                "shape": {
+                  "box": [
+                    39,
+                    18,
+                    57,
+                    24
+                  ],
+                  "kind": "frame"
+                },
+                "targetColor": 9
+              },
+              {
+                "color": 7,
+                "markers": [
+                  [
+                    9,
+                    27
+                  ],
+                  [
+                    3,
+                    15
+                  ],
+                  [
+                    36,
+                    15
+                  ],
+                  [
+                    9,
+                    9
+                  ]
+                ],
+                "shape": {
+                  "horizontal": [
+                    -3,
+                    36,
+                    33
+                  ],
+                  "kind": "cross",
+                  "vertical": [
+                    27,
+                    6,
+                    45
+                  ]
+                },
+                "targetColor": 8
+              }
+            ]
+          },
+          "final": {
+            "color": 8,
+            "markers": [
+              [
+                9,
+                27
+              ],
+              [
+                3,
+                15
+              ],
+              [
+                36,
+                15
+              ],
+              [
+                9,
+                9
+              ]
+            ],
+            "shape": {
+              "horizontal": [
+                0,
+                15,
+                36
+              ],
+              "kind": "cross",
+              "vertical": [
+                9,
+                9,
+                27
+              ]
+            },
+            "targetColor": 8
+          },
+          "nextContactPiece": {
+            "color": 7,
+            "markers": [
+              [
+                9,
+                27
+              ],
+              [
+                3,
+                15
+              ],
+              [
+                36,
+                15
+              ],
+              [
+                9,
+                9
+              ]
+            ],
+            "shape": {
+              "horizontal": [
+                -6,
+                27,
+                30
+              ],
+              "kind": "cross",
+              "vertical": [
+                21,
+                3,
+                39
+              ]
+            },
+            "targetColor": 8
+          }
+        }
+      },
+      "factsSha256": "6d95718c1971726e466be6426f533f0a0a34d442a5cd9d7efba41325b350fa73",
+      "composed": {
+        "why": "The return of action 386 supported the prediction. The selected route prepares the projected placement of the red shape with the horizontal line and the vertical line at pixel (19, 19) to cover 4 red assigned marks. Left should move the pink shape with the horizontal line and the vertical line at pixel (19, 37) to pixel (16, 37). The projected route can reach a contact at pixel (13, 31) over 8 moves to change the shape of the selected piece. The projected route can reach a contact over 17 moves to change the color of the selected piece to red. The remaining route requires 20 moves. The remaining route begins with Left.",
+        "check": "Check whether the color of the selected shape is pink. Check whether the horizontal line extends from pixel (-2, 37) to pixel (34, 37). Check whether the vertical line extends from pixel (7, 28) to pixel (7, 46). Check whether the other pieces stay in place.",
+        "observed": [
+          "41 pixels changed.",
+          "41 pixels changed.",
+          "The return supported the prediction after Left."
+        ]
+      },
+      "observedCandidatePolicy": "Exclusive alternatives; Playground selects one admitted candidate or keeps the inherited text. These strings are never concatenated by the native viewer.",
+      "inherited": {
+        "why": "The planned approach reaches the shape-changing contact in 8 moves. That contact prepares the fit over 4 markers.",
+        "check": "The selected cross should move 3 pixels left. The other pieces should stay in place.",
+        "observed": "The cross moved 3 pixels left and the other shapes kept their positions."
+      },
+      "check": {
+        "matched": true,
+        "reason": "observed_shape_and_marker_pose"
+      },
+      "audit": {
+        "status": "gap",
+        "qualified": false,
+        "reasons": [
+          "criterion_semantics_not_reviewed"
+        ],
+        "plan": "The pieces cover the assigned marks.",
+        "why": "The return of action 386 supported the prediction. The selected route prepares the projected placement of the red shape with the horizontal line and the vertical line at pixel (19, 19) to cover 4 red assigned marks. Left should move the pink shape with the horizontal line and the vertical line at pixel (19, 37) to pixel (16, 37). The projected route can reach a contact at pixel (13, 31) over 8 moves to change the shape of the selected piece. The projected route can reach a contact over 17 moves to change the color of the selected piece to red. The remaining route requires 20 moves. The remaining route begins with Left.",
+        "criterion": "marker_stop.approach_next_contact",
+        "review": null,
+        "unavailable": false,
+        "missingWhy": false,
+        "restatedPlan": false,
+        "missingChoice": false,
+        "invalidChoice": false,
+        "untraceableEvidence": false,
+        "futureEvidence": false,
+        "foreignEvidence": false,
+        "unreviewed": true
+      },
+      "proof": {
+        "beforeSha256": "ce7d9e563815d3c1d9e2e6afc52cb6eb1cd4419533b49f2fc7df6206da00ce1c",
+        "afterSha256": "674a3000a46423991b835b61b43d4107dda40254a426a60d8844d5a8bb55cb0a",
+        "beforeLevel": 7,
+        "afterLevel": 7,
+        "acquired": true,
+        "caption": "Selected piece or focus marker",
+        "cropBeforeShape": [
+          19,
+          10
+        ],
+        "cropAfterShape": [
+          19,
+          10
+        ]
+      },
+      "admission": "unchanged_pending_independent_field_review"
+    },
+    "proposedPreview": {
+      "a": 387,
+      "why": "The selected route prepares the projected placement of the red shape with the horizontal line and the vertical line at pixel (19, 19) to cover 4 red assigned marks. Left should move the pink shape with the horizontal line and the vertical line at pixel (19, 37) to pixel (16, 37). The projected route can reach a contact over 8 moves to change the shape of the selected piece. The next contact can leave the center of the selected piece at pixel (13, 31). The projected route can reach a contact over 17 moves to change the color of the selected piece to red. The remaining route requires 20 moves. The remaining route begins with Left.",
+      "check": "The projected outline extends beyond the visible board. Check whether the color of the selected shape is pink. Check whether the horizontal line of the visible outline extends from pixel (1, 37) to pixel (34, 37). Check whether the vertical line of the visible outline extends from pixel (7, 28) to pixel (7, 46). Check whether the other pieces stay in place."
+    },
+    "previewScope": "Composer-only JavaScript preview; 64×64 visible bounds from exported public boards; A7 offsets from A6/A7 cursors; clipping count1 is a stated positive-boundary test, not the native count. Await CI and new native SHA."
+  },
+  {
+    "action": 407,
+    "sourceSha": "d693e56307b373918d39644c2491a4cbe6c23afd",
+    "before": {
+      "game": "RE86",
+      "sourceSha": "d693e56307b373918d39644c2491a4cbe6c23afd",
+      "sequence": 407,
+      "level": 8,
+      "command": {
+        "id": 3
+      },
+      "family": "sic_verify_marker_placement",
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:407:frame:bdf6db49f8bf3ec1",
+      "criterion": "marker_stop.approach_next_contact",
+      "capturedAt": {
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:407:frame:bdf6db49f8bf3ec1",
+        "sequence": 406,
+        "level": 8,
+        "stepIndex": 0
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:407:frame:bdf6db49f8bf3ec1",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:401:frame:e6655fca3d8135cd",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:402:frame:8263b686754304eb",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:403:frame:776e6816688c76d4",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:404:frame:29cc27315d3e7850",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:405:frame:8c49a9518439d21c",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:406:frame:d4a9f651a643347b"
+      ],
+      "facts": {
+        "selecting": false,
+        "beforeCovered": false,
+        "beforeMarkers": 4,
+        "incomingCovered": false,
+        "effect": null,
+        "knownEffect": false,
+        "color": 12,
+        "nextColor": 12,
+        "finalColor": 6,
+        "markers": 4,
+        "remainingMoves": 75,
+        "contactIn": 4,
+        "nextContact": "shape",
+        "requiredColorContactIn": 24,
+        "finalCovered": true,
+        "retained": false,
+        "routeStarts": [
+          "ACTION1",
+          "ACTION2",
+          "ACTION3",
+          "ACTION4"
+        ],
+        "assignment": {
+          "cost": 154,
+          "routeStarts": [
+            "ACTION1",
+            "ACTION2",
+            "ACTION3",
+            "ACTION4"
+          ],
+          "alternatives": [
+            {
+              "colors": [
+                6,
+                11
+              ],
+              "cost": 157
+            }
+          ]
+        },
+        "before": {
+          "pieces": [
+            {
+              "color": 10,
+              "shape": {
+                "kind": "frame",
+                "box": [
+                  48,
+                  39,
+                  60,
+                  51
+                ]
+              },
+              "markers": [
+                [
+                  9,
+                  39
+                ],
+                [
+                  15,
+                  39
+                ],
+                [
+                  9,
+                  57
+                ],
+                [
+                  15,
+                  57
+                ]
+              ],
+              "targetColor": 11
+            },
+            {
+              "color": 12,
+              "shape": {
+                "kind": "frame",
+                "box": [
+                  45,
+                  42,
+                  57,
+                  54
+                ]
+              },
+              "markers": [
+                [
+                  21,
+                  54
+                ],
+                [
+                  6,
+                  54
+                ],
+                [
+                  21,
+                  45
+                ],
+                [
+                  6,
+                  45
+                ]
+              ],
+              "targetColor": 6
+            }
+          ],
+          "active": 1
+        },
+        "expected": {
+          "pieces": [
+            {
+              "color": 10,
+              "shape": {
+                "kind": "frame",
+                "box": [
+                  48,
+                  39,
+                  60,
+                  51
+                ]
+              },
+              "markers": [
+                [
+                  9,
+                  39
+                ],
+                [
+                  15,
+                  39
+                ],
+                [
+                  9,
+                  57
+                ],
+                [
+                  15,
+                  57
+                ]
+              ],
+              "targetColor": 11
+            },
+            {
+              "color": 12,
+              "shape": {
+                "kind": "frame",
+                "box": [
+                  42,
+                  42,
+                  54,
+                  54
+                ]
+              },
+              "markers": [
+                [
+                  21,
+                  54
+                ],
+                [
+                  6,
+                  54
+                ],
+                [
+                  21,
+                  45
+                ],
+                [
+                  6,
+                  45
+                ]
+              ],
+              "targetColor": 6
+            }
+          ],
+          "active": 1
+        },
+        "final": {
+          "color": 6,
+          "shape": {
+            "kind": "frame",
+            "box": [
+              6,
+              45,
+              21,
+              54
+            ]
+          },
+          "markers": [
+            [
+              21,
+              54
+            ],
+            [
+              6,
+              54
+            ],
+            [
+              21,
+              45
+            ],
+            [
+              6,
+              45
+            ]
+          ],
+          "targetColor": 6
+        },
+        "display": {
+          "command": "ACTION3",
+          "before": {
+            "pieces": [
+              {
+                "color": 10,
+                "shape": {
+                  "kind": "frame",
+                  "box": [
+                    48,
+                    39,
+                    60,
+                    51
+                  ]
+                },
+                "markers": [
+                  [
+                    9,
+                    39
+                  ],
+                  [
+                    15,
+                    39
+                  ],
+                  [
+                    9,
+                    57
+                  ],
+                  [
+                    15,
+                    57
+                  ]
+                ],
+                "targetColor": 11
+              },
+              {
+                "color": 12,
+                "shape": {
+                  "kind": "frame",
+                  "box": [
+                    45,
+                    42,
+                    57,
+                    54
+                  ]
+                },
+                "markers": [
+                  [
+                    21,
+                    54
+                  ],
+                  [
+                    6,
+                    54
+                  ],
+                  [
+                    21,
+                    45
+                  ],
+                  [
+                    6,
+                    45
+                  ]
+                ],
+                "targetColor": 6
+              }
+            ],
+            "active": 1
+          },
+          "expected": {
+            "pieces": [
+              {
+                "color": 10,
+                "shape": {
+                  "kind": "frame",
+                  "box": [
+                    48,
+                    39,
+                    60,
+                    51
+                  ]
+                },
+                "markers": [
+                  [
+                    9,
+                    39
+                  ],
+                  [
+                    15,
+                    39
+                  ],
+                  [
+                    9,
+                    57
+                  ],
+                  [
+                    15,
+                    57
+                  ]
+                ],
+                "targetColor": 11
+              },
+              {
+                "color": 12,
+                "shape": {
+                  "kind": "frame",
+                  "box": [
+                    42,
+                    42,
+                    54,
+                    54
+                  ]
+                },
+                "markers": [
+                  [
+                    21,
+                    54
+                  ],
+                  [
+                    6,
+                    54
+                  ],
+                  [
+                    21,
+                    45
+                  ],
+                  [
+                    6,
+                    45
+                  ]
+                ],
+                "targetColor": 6
+              }
+            ],
+            "active": 1
+          },
+          "final": {
+            "color": 6,
+            "shape": {
+              "kind": "frame",
+              "box": [
+                6,
+                45,
+                21,
+                54
+              ]
+            },
+            "markers": [
+              [
+                21,
+                54
+              ],
+              [
+                6,
+                54
+              ],
+              [
+                21,
+                45
+              ],
+              [
+                6,
+                45
+              ]
+            ],
+            "targetColor": 6
+          },
+          "nextContactPiece": {
+            "color": 12,
+            "shape": {
+              "kind": "frame",
+              "box": [
+                33,
+                45,
+                48,
+                54
+              ]
+            },
+            "markers": [
+              [
+                21,
+                54
+              ],
+              [
+                6,
+                54
+              ],
+              [
+                21,
+                45
+              ],
+              [
+                6,
+                45
+              ]
+            ],
+            "targetColor": 6
+          }
+        }
+      },
+      "factsSha256": "c0d70348eabc30fc75d3023023425247fe498f70eca9fbaf0206e4361bc77522",
+      "composed": {
+        "why": "The selected route prepares the projected placement of the magenta outline at pixel (15, 51) to cover 4 magenta assigned marks. Left should move the orange outline at pixel (52, 49) to pixel (49, 49). The projected route can reach a contact at pixel (42, 51) over 4 moves to change the shape of the selected piece. The projected route can reach a contact over 24 moves to change the color of the selected piece to magenta. The remaining route requires 75 moves. The remaining route begins with Left. The selected assignment of all pieces requires 154 modeled moves. The lowest cost of the competing assignments is 157 modeled moves. The search compared 4 initial commands. The search found the selected route first.",
+        "check": "Check whether the center of the selected outline is at pixel (49, 49). Check whether the color of the selected outline is orange. Check whether the selected outline has the width of 13 pixels and the selected outline has the height of 13 pixels. Check whether the other pieces stay in place.",
+        "observed": [
+          "58 pixels changed.",
+          "58 pixels changed.",
+          "The return supported the prediction after Left."
+        ]
+      },
+      "observedCandidatePolicy": "Exclusive alternatives; Playground selects one admitted candidate or keeps the inherited text. These strings are never concatenated by the native viewer.",
+      "inherited": {
+        "why": "The planned approach reaches the shape-changing contact in 4 moves. That contact prepares the fit over 4 markers. The selected assignment covers the marker groups with 154 modeled moves across all pieces. The shortest route the model found fits the assigned markers in 75 commands.",
+        "check": "The selected outline should move 3 pixels left. The other pieces should stay in place.",
+        "observed": "The outline moved 3 pixels left and the other shapes kept their positions."
+      },
+      "check": {
+        "matched": true,
+        "reason": "observed_shape_and_marker_pose"
+      },
+      "audit": {
+        "status": "gap",
+        "qualified": false,
+        "reasons": [
+          "criterion_semantics_not_reviewed"
+        ],
+        "plan": "The pieces cover the assigned marks.",
+        "why": "The selected route prepares the projected placement of the magenta outline at pixel (15, 51) to cover 4 magenta assigned marks. Left should move the orange outline at pixel (52, 49) to pixel (49, 49). The projected route can reach a contact at pixel (42, 51) over 4 moves to change the shape of the selected piece. The projected route can reach a contact over 24 moves to change the color of the selected piece to magenta. The remaining route requires 75 moves. The remaining route begins with Left. The selected assignment of all pieces requires 154 modeled moves. The lowest cost of the competing assignments is 157 modeled moves. The search compared 4 initial commands. The search found the selected route first.",
+        "criterion": "marker_stop.approach_next_contact",
+        "review": null,
+        "unavailable": false,
+        "missingWhy": false,
+        "restatedPlan": false,
+        "missingChoice": false,
+        "invalidChoice": false,
+        "untraceableEvidence": false,
+        "futureEvidence": false,
+        "foreignEvidence": false,
+        "unreviewed": true
+      },
+      "proof": {
+        "beforeSha256": "bdf6db49f8bf3ec1bd58a4d7b1ca057e924100d42fc9fdd08eb58ae729c8f106",
+        "afterSha256": "6786971609bfc3c1181946bd1f2fb599cf585347888c905460aaccaa8da5563d",
+        "beforeLevel": 8,
+        "afterLevel": 8,
+        "acquired": true,
+        "caption": "Selected piece or focus marker",
+        "cropBeforeShape": [
+          13,
+          13
+        ],
+        "cropAfterShape": [
+          13,
+          13
+        ]
+      },
+      "admission": "unchanged_pending_independent_field_review"
+    },
+    "proposedPreview": {
+      "a": 407,
+      "why": "The selected route prepares the projected placement of the magenta outline at pixel (15, 51) to cover 4 magenta assigned marks. Left should move the orange outline at pixel (52, 49) to pixel (49, 49). The projected route can reach a contact over 4 moves to change the shape of the selected piece. The next contact can leave the center of the selected piece at pixel (42, 51). The projected route can reach a contact over 24 moves to change the color of the selected piece to magenta. The remaining route requires 75 moves. The remaining route begins with Left. The selected assignment of all pieces requires 154 modeled moves. The lowest cost of the competing assignments is 157 modeled moves. The search compared 4 initial commands. The selected route is the shortest route within the model.",
+      "check": "Check whether the center of the selected outline is at pixel (49, 49). Check whether the color of the selected outline is orange. Check whether the selected outline has a width of 13 pixels and the selected outline has a height of 13 pixels. Check whether the other pieces stay in place."
+    },
+    "previewScope": "Composer-only JavaScript preview; 64×64 visible bounds from exported public boards; A7 offsets from A6/A7 cursors; clipping count1 is a stated positive-boundary test, not the native count. Await CI and new native SHA."
+  },
+  {
+    "action": 419,
+    "sourceSha": "d693e56307b373918d39644c2491a4cbe6c23afd",
+    "before": {
+      "game": "RE86",
+      "sourceSha": "d693e56307b373918d39644c2491a4cbe6c23afd",
+      "sequence": 419,
+      "level": 8,
+      "command": {
+        "id": 1
+      },
+      "family": "sic_verify_marker_placement",
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:419:frame:a061f093d668ef71",
+      "criterion": "marker_stop.contact_color_on_selected_route",
+      "capturedAt": {
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:419:frame:a061f093d668ef71",
+        "sequence": 418,
+        "level": 8,
+        "stepIndex": 0
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:419:frame:a061f093d668ef71",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:414:frame:8744c0c7cbae5539",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:415:frame:f428a12fa9c72008",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:416:frame:3bc65a0ac5ba38ca",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:417:frame:a3b6b37e48b4b3ec",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:418:frame:61a420ae52d3a703",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:413:frame:b358fe3510d4cd00"
+      ],
+      "facts": {
+        "selecting": false,
+        "beforeCovered": false,
+        "beforeMarkers": 4,
+        "incomingCovered": false,
+        "effect": "material",
+        "knownEffect": false,
+        "color": 12,
+        "nextColor": 10,
+        "finalColor": 6,
+        "markers": 4,
+        "remainingMoves": 63,
+        "contactIn": 2,
+        "nextContact": "material",
+        "requiredColorContactIn": 12,
+        "finalCovered": true,
+        "retained": true,
+        "routeStarts": [],
+        "before": {
+          "active": 1,
+          "pieces": [
+            {
+              "color": 10,
+              "markers": [
+                [
+                  9,
+                  39
+                ],
+                [
+                  15,
+                  39
+                ],
+                [
+                  9,
+                  57
+                ],
+                [
+                  15,
+                  57
+                ]
+              ],
+              "shape": {
+                "box": [
+                  48,
+                  39,
+                  60,
+                  51
+                ],
+                "kind": "frame"
+              },
+              "targetColor": 11
+            },
+            {
+              "color": 12,
+              "markers": [
+                [
+                  21,
+                  54
+                ],
+                [
+                  6,
+                  54
+                ],
+                [
+                  21,
+                  45
+                ],
+                [
+                  6,
+                  45
+                ]
+              ],
+              "shape": {
+                "box": [
+                  30,
+                  33,
+                  51,
+                  36
+                ],
+                "kind": "frame"
+              },
+              "targetColor": 6
+            }
+          ]
+        },
+        "expected": {
+          "active": 1,
+          "pieces": [
+            {
+              "color": 10,
+              "markers": [
+                [
+                  9,
+                  39
+                ],
+                [
+                  15,
+                  39
+                ],
+                [
+                  9,
+                  57
+                ],
+                [
+                  15,
+                  57
+                ]
+              ],
+              "shape": {
+                "box": [
+                  48,
+                  39,
+                  60,
+                  51
+                ],
+                "kind": "frame"
+              },
+              "targetColor": 11
+            },
+            {
+              "color": 10,
+              "markers": [
+                [
+                  21,
+                  54
+                ],
+                [
+                  6,
+                  54
+                ],
+                [
+                  21,
+                  45
+                ],
+                [
+                  6,
+                  45
+                ]
+              ],
+              "shape": {
+                "box": [
+                  30,
+                  30,
+                  51,
+                  33
+                ],
+                "kind": "frame"
+              },
+              "targetColor": 6
+            }
+          ]
+        },
+        "final": {
+          "color": 6,
+          "markers": [
+            [
+              21,
+              54
+            ],
+            [
+              6,
+              54
+            ],
+            [
+              21,
+              45
+            ],
+            [
+              6,
+              45
+            ]
+          ],
+          "shape": {
+            "box": [
+              6,
+              45,
+              21,
+              54
+            ],
+            "kind": "frame"
+          },
+          "targetColor": 6
+        },
+        "display": {
+          "command": "ACTION1",
+          "before": {
+            "active": 1,
+            "pieces": [
+              {
+                "color": 10,
+                "markers": [
+                  [
+                    9,
+                    39
+                  ],
+                  [
+                    15,
+                    39
+                  ],
+                  [
+                    9,
+                    57
+                  ],
+                  [
+                    15,
+                    57
+                  ]
+                ],
+                "shape": {
+                  "box": [
+                    48,
+                    39,
+                    60,
+                    51
+                  ],
+                  "kind": "frame"
+                },
+                "targetColor": 11
+              },
+              {
+                "color": 12,
+                "markers": [
+                  [
+                    21,
+                    54
+                  ],
+                  [
+                    6,
+                    54
+                  ],
+                  [
+                    21,
+                    45
+                  ],
+                  [
+                    6,
+                    45
+                  ]
+                ],
+                "shape": {
+                  "box": [
+                    30,
+                    33,
+                    51,
+                    36
+                  ],
+                  "kind": "frame"
+                },
+                "targetColor": 6
+              }
+            ]
+          },
+          "expected": {
+            "active": 1,
+            "pieces": [
+              {
+                "color": 10,
+                "markers": [
+                  [
+                    9,
+                    39
+                  ],
+                  [
+                    15,
+                    39
+                  ],
+                  [
+                    9,
+                    57
+                  ],
+                  [
+                    15,
+                    57
+                  ]
+                ],
+                "shape": {
+                  "box": [
+                    48,
+                    39,
+                    60,
+                    51
+                  ],
+                  "kind": "frame"
+                },
+                "targetColor": 11
+              },
+              {
+                "color": 10,
+                "markers": [
+                  [
+                    21,
+                    54
+                  ],
+                  [
+                    6,
+                    54
+                  ],
+                  [
+                    21,
+                    45
+                  ],
+                  [
+                    6,
+                    45
+                  ]
+                ],
+                "shape": {
+                  "box": [
+                    30,
+                    30,
+                    51,
+                    33
+                  ],
+                  "kind": "frame"
+                },
+                "targetColor": 6
+              }
+            ]
+          },
+          "final": {
+            "color": 6,
+            "markers": [
+              [
+                21,
+                54
+              ],
+              [
+                6,
+                54
+              ],
+              [
+                21,
+                45
+              ],
+              [
+                6,
+                45
+              ]
+            ],
+            "shape": {
+              "box": [
+                6,
+                45,
+                21,
+                54
+              ],
+              "kind": "frame"
+            },
+            "targetColor": 6
+          },
+          "nextContactPiece": {
+            "color": 8,
+            "markers": [
+              [
+                21,
+                54
+              ],
+              [
+                6,
+                54
+              ],
+              [
+                21,
+                45
+              ],
+              [
+                6,
+                45
+              ]
+            ],
+            "shape": {
+              "box": [
+                30,
+                27,
+                51,
+                30
+              ],
+              "kind": "frame"
+            },
+            "targetColor": 6
+          }
+        }
+      },
+      "factsSha256": "94550fdabbf8a483133aa2843b926b0bc3ebe83463f5ba26b6c03b5048509640",
+      "composed": {
+        "why": "The selected route prepares the projected placement of the magenta outline at pixel (15, 51) to cover 4 magenta assigned marks. The untested contact may change the color of the orange outline at pixel (42, 36) from orange to cyan. The projected route can reach a contact at pixel (42, 30) over 2 moves to change the color of the selected piece. The projected route can reach a contact over 12 moves to change the color of the selected piece to magenta. The remaining route requires 63 moves. The remaining route begins with Up.",
+        "check": "Check whether the center of the selected outline is at pixel (42, 33). Check whether the color of the selected outline is cyan. Check whether the selected outline has the width of 22 pixels and the selected outline has the height of 4 pixels. Check whether the other pieces stay in place.",
+        "observed": [
+          "73 pixels changed.",
+          "73 pixels changed.",
+          "The return contradicted the prediction after Up."
+        ]
+      },
+      "observedCandidatePolicy": "Exclusive alternatives; Playground selects one admitted candidate or keeps the inherited text. These strings are never concatenated by the native viewer.",
+      "inherited": {
+        "why": "The route passes through this contact before the piece can acquire the magenta needed by its 4 markers.",
+        "check": "Check the piece at board position (41, 32) and look for cyan after contact.",
+        "observed": "The returned positions, outline or selection differ from the projection. SIC stops the route and checks the new arrangement. The return identifies which source supplied the color, while the contour matches the projection."
+      },
+      "check": {
+        "matched": false,
+        "reason": "shape_or_marker_pose_changed"
+      },
+      "audit": {
+        "status": "gap",
+        "qualified": false,
+        "reasons": [
+          "criterion_semantics_not_reviewed"
+        ],
+        "plan": "The pieces cover the assigned marks.",
+        "why": "The selected route prepares the projected placement of the magenta outline at pixel (15, 51) to cover 4 magenta assigned marks. The untested contact may change the color of the orange outline at pixel (42, 36) from orange to cyan. The projected route can reach a contact at pixel (42, 30) over 2 moves to change the color of the selected piece. The projected route can reach a contact over 12 moves to change the color of the selected piece to magenta. The remaining route requires 63 moves. The remaining route begins with Up.",
+        "criterion": "marker_stop.contact_color_on_selected_route",
+        "review": null,
+        "unavailable": false,
+        "missingWhy": false,
+        "restatedPlan": false,
+        "missingChoice": false,
+        "invalidChoice": false,
+        "untraceableEvidence": false,
+        "futureEvidence": false,
+        "foreignEvidence": false,
+        "unreviewed": true
+      },
+      "proof": {
+        "beforeSha256": "a061f093d668ef711ba6e5adc4651ae2da41ae5a9d6cec2a6629e8abcb0e08cc",
+        "afterSha256": "4baaaf19d794c1544262f1a16d9b1186c8c9e52b1c25312b3a0f2dbe1199487e",
+        "beforeLevel": 8,
+        "afterLevel": 8,
+        "acquired": true,
+        "caption": "Selected piece or focus marker",
+        "cropBeforeShape": [
+          11,
+          2
+        ],
+        "cropAfterShape": [
+          11,
+          2
+        ]
+      },
+      "admission": "unchanged_pending_independent_field_review"
+    },
+    "proposedPreview": {
+      "a": 419,
+      "why": "The selected route prepares the projected placement of the magenta outline at pixel (15, 51) to cover 4 magenta assigned marks. The untested contact may change the color of the orange outline at pixel (42, 36) from orange to cyan. The projected route can reach a contact over 2 moves to change the color of the selected piece to red. The next contact can leave the center of the selected piece at pixel (42, 30). The projected route can reach a contact over 12 moves to change the color of the selected piece to magenta. The remaining route requires 63 moves. The remaining route begins with Up.",
+      "check": "Check whether the center of the selected outline is at pixel (42, 33). Check whether the color of the selected outline is cyan. Check whether the selected outline has a width of 22 pixels and the selected outline has a height of 4 pixels. Check whether the other pieces stay in place."
+    },
+    "previewScope": "Composer-only JavaScript preview; 64×64 visible bounds from exported public boards; A7 offsets from A6/A7 cursors; clipping count1 is a stated positive-boundary test, not the native count. Await CI and new native SHA."
+  },
+  {
+    "action": 420,
+    "sourceSha": "d693e56307b373918d39644c2491a4cbe6c23afd",
+    "before": {
+      "game": "RE86",
+      "sourceSha": "d693e56307b373918d39644c2491a4cbe6c23afd",
+      "sequence": 420,
+      "level": 8,
+      "command": {
+        "id": 1
+      },
+      "family": "sic_verify_marker_placement",
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:420:frame:4baaaf19d794c154",
+      "criterion": "marker_stop.contact_color_on_selected_route",
+      "capturedAt": {
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:420:frame:4baaaf19d794c154",
+        "sequence": 419,
+        "level": 8,
+        "stepIndex": 0
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:420:frame:4baaaf19d794c154",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:415:frame:f428a12fa9c72008",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:416:frame:3bc65a0ac5ba38ca",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:417:frame:a3b6b37e48b4b3ec",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:418:frame:61a420ae52d3a703",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:419:frame:a061f093d668ef71",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:413:frame:b358fe3510d4cd00"
+      ],
+      "facts": {
+        "selecting": false,
+        "beforeCovered": false,
+        "beforeMarkers": 4,
+        "incomingCovered": false,
+        "effect": "material",
+        "knownEffect": false,
+        "color": 14,
+        "nextColor": 10,
+        "finalColor": 6,
+        "markers": 4,
+        "remainingMoves": 62,
+        "contactIn": 2,
+        "nextContact": "material",
+        "requiredColorContactIn": 11,
+        "finalCovered": true,
+        "retained": false,
+        "routeStarts": [
+          "ACTION1",
+          "ACTION2",
+          "ACTION3",
+          "ACTION4"
+        ],
+        "before": {
+          "active": 1,
+          "pieces": [
+            {
+              "color": 10,
+              "markers": [
+                [
+                  9,
+                  39
+                ],
+                [
+                  15,
+                  39
+                ],
+                [
+                  9,
+                  57
+                ],
+                [
+                  15,
+                  57
+                ]
+              ],
+              "shape": {
+                "box": [
+                  48,
+                  39,
+                  60,
+                  51
+                ],
+                "kind": "frame"
+              },
+              "targetColor": 11
+            },
+            {
+              "color": 14,
+              "markers": [
+                [
+                  21,
+                  54
+                ],
+                [
+                  6,
+                  54
+                ],
+                [
+                  21,
+                  45
+                ],
+                [
+                  6,
+                  45
+                ]
+              ],
+              "shape": {
+                "box": [
+                  30,
+                  30,
+                  51,
+                  33
+                ],
+                "kind": "frame"
+              },
+              "targetColor": 6
+            }
+          ]
+        },
+        "expected": {
+          "active": 1,
+          "pieces": [
+            {
+              "color": 10,
+              "markers": [
+                [
+                  9,
+                  39
+                ],
+                [
+                  15,
+                  39
+                ],
+                [
+                  9,
+                  57
+                ],
+                [
+                  15,
+                  57
+                ]
+              ],
+              "shape": {
+                "box": [
+                  48,
+                  39,
+                  60,
+                  51
+                ],
+                "kind": "frame"
+              },
+              "targetColor": 11
+            },
+            {
+              "color": 10,
+              "markers": [
+                [
+                  21,
+                  54
+                ],
+                [
+                  6,
+                  54
+                ],
+                [
+                  21,
+                  45
+                ],
+                [
+                  6,
+                  45
+                ]
+              ],
+              "shape": {
+                "kind": "frame",
+                "box": [
+                  30,
+                  27,
+                  51,
+                  30
+                ]
+              },
+              "targetColor": 6
+            }
+          ]
+        },
+        "final": {
+          "color": 6,
+          "markers": [
+            [
+              21,
+              54
+            ],
+            [
+              6,
+              54
+            ],
+            [
+              21,
+              45
+            ],
+            [
+              6,
+              45
+            ]
+          ],
+          "shape": {
+            "kind": "frame",
+            "box": [
+              6,
+              45,
+              21,
+              54
+            ]
+          },
+          "targetColor": 6
+        },
+        "display": {
+          "command": "ACTION1",
+          "before": {
+            "active": 1,
+            "pieces": [
+              {
+                "color": 10,
+                "markers": [
+                  [
+                    9,
+                    39
+                  ],
+                  [
+                    15,
+                    39
+                  ],
+                  [
+                    9,
+                    57
+                  ],
+                  [
+                    15,
+                    57
+                  ]
+                ],
+                "shape": {
+                  "box": [
+                    48,
+                    39,
+                    60,
+                    51
+                  ],
+                  "kind": "frame"
+                },
+                "targetColor": 11
+              },
+              {
+                "color": 14,
+                "markers": [
+                  [
+                    21,
+                    54
+                  ],
+                  [
+                    6,
+                    54
+                  ],
+                  [
+                    21,
+                    45
+                  ],
+                  [
+                    6,
+                    45
+                  ]
+                ],
+                "shape": {
+                  "box": [
+                    30,
+                    30,
+                    51,
+                    33
+                  ],
+                  "kind": "frame"
+                },
+                "targetColor": 6
+              }
+            ]
+          },
+          "expected": {
+            "active": 1,
+            "pieces": [
+              {
+                "color": 10,
+                "markers": [
+                  [
+                    9,
+                    39
+                  ],
+                  [
+                    15,
+                    39
+                  ],
+                  [
+                    9,
+                    57
+                  ],
+                  [
+                    15,
+                    57
+                  ]
+                ],
+                "shape": {
+                  "box": [
+                    48,
+                    39,
+                    60,
+                    51
+                  ],
+                  "kind": "frame"
+                },
+                "targetColor": 11
+              },
+              {
+                "color": 10,
+                "markers": [
+                  [
+                    21,
+                    54
+                  ],
+                  [
+                    6,
+                    54
+                  ],
+                  [
+                    21,
+                    45
+                  ],
+                  [
+                    6,
+                    45
+                  ]
+                ],
+                "shape": {
+                  "kind": "frame",
+                  "box": [
+                    30,
+                    27,
+                    51,
+                    30
+                  ]
+                },
+                "targetColor": 6
+              }
+            ]
+          },
+          "final": {
+            "color": 6,
+            "markers": [
+              [
+                21,
+                54
+              ],
+              [
+                6,
+                54
+              ],
+              [
+                21,
+                45
+              ],
+              [
+                6,
+                45
+              ]
+            ],
+            "shape": {
+              "kind": "frame",
+              "box": [
+                6,
+                45,
+                21,
+                54
+              ]
+            },
+            "targetColor": 6
+          },
+          "nextContactPiece": {
+            "color": 12,
+            "markers": [
+              [
+                21,
+                54
+              ],
+              [
+                6,
+                54
+              ],
+              [
+                21,
+                45
+              ],
+              [
+                6,
+                45
+              ]
+            ],
+            "shape": {
+              "kind": "frame",
+              "box": [
+                30,
+                24,
+                51,
+                27
+              ]
+            },
+            "targetColor": 6
+          }
+        }
+      },
+      "factsSha256": "40f0d781720cd10caaa8478d1ab07909927274447ec615d5d4fd005cf76bdc99",
+      "composed": {
+        "why": "The selected route prepares the projected placement of the magenta outline at pixel (15, 51) to cover 4 magenta assigned marks. The untested contact may change the color of the green outline at pixel (42, 33) from green to cyan. The projected route can reach a contact at pixel (42, 27) over 2 moves to change the color of the selected piece. The projected route can reach a contact over 11 moves to change the color of the selected piece to magenta. The remaining route requires 62 moves. The remaining route begins with Up. The search compared 4 initial commands. The search found the selected route first.",
+        "check": "Check whether the center of the selected outline is at pixel (42, 30). Check whether the color of the selected outline is cyan. Check whether the selected outline has the width of 22 pixels and the selected outline has the height of 4 pixels. Check whether the other pieces stay in place.",
+        "observed": [
+          "75 pixels changed.",
+          "75 pixels changed.",
+          "The return supported the prediction after Up."
+        ]
+      },
+      "observedCandidatePolicy": "Exclusive alternatives; Playground selects one admitted candidate or keeps the inherited text. These strings are never concatenated by the native viewer.",
+      "inherited": {
+        "why": "The route passes through this contact before the piece can acquire the magenta needed by its 4 markers. The shortest route the model found fits the assigned markers in 62 commands.",
+        "check": "Check the piece at board position (41, 29) and look for cyan after contact.",
+        "observed": "Contact changed the piece from green to cyan. The piece reached board position (41, 29) and the other shapes kept their positions."
+      },
+      "check": {
+        "matched": true,
+        "reason": "observed_shape_and_marker_pose"
+      },
+      "audit": {
+        "status": "gap",
+        "qualified": false,
+        "reasons": [
+          "criterion_semantics_not_reviewed"
+        ],
+        "plan": "The pieces cover the assigned marks.",
+        "why": "The selected route prepares the projected placement of the magenta outline at pixel (15, 51) to cover 4 magenta assigned marks. The untested contact may change the color of the green outline at pixel (42, 33) from green to cyan. The projected route can reach a contact at pixel (42, 27) over 2 moves to change the color of the selected piece. The projected route can reach a contact over 11 moves to change the color of the selected piece to magenta. The remaining route requires 62 moves. The remaining route begins with Up. The search compared 4 initial commands. The search found the selected route first.",
+        "criterion": "marker_stop.contact_color_on_selected_route",
+        "review": null,
+        "unavailable": false,
+        "missingWhy": false,
+        "restatedPlan": false,
+        "missingChoice": false,
+        "invalidChoice": false,
+        "untraceableEvidence": false,
+        "futureEvidence": false,
+        "foreignEvidence": false,
+        "unreviewed": true
+      },
+      "proof": {
+        "beforeSha256": "4baaaf19d794c1544262f1a16d9b1186c8c9e52b1c25312b3a0f2dbe1199487e",
+        "afterSha256": "b2b4f5a7598fdf1c666707df9bc214b1c0bc56bb96e6cffd76de9433db4bab96",
+        "beforeLevel": 8,
+        "afterLevel": 8,
+        "acquired": true,
+        "caption": "Selected piece or focus marker",
+        "cropBeforeShape": [
+          11,
+          2
+        ],
+        "cropAfterShape": [
+          11,
+          2
+        ]
+      },
+      "admission": "unchanged_pending_independent_field_review"
+    },
+    "proposedPreview": {
+      "a": 420,
+      "why": "The returned color was green. The expected color was cyan. The search used the returned color to revise the route. The selected route prepares the projected placement of the magenta outline at pixel (15, 51) to cover 4 magenta assigned marks. The untested contact may change the color of the green outline at pixel (42, 33) from green to cyan. The projected route can reach a contact over 2 moves to change the color of the selected piece to orange. The next contact can leave the center of the selected piece at pixel (42, 27). The projected route can reach a contact over 11 moves to change the color of the selected piece to magenta. The remaining route requires 62 moves. The remaining route begins with Up. The search compared 4 initial commands. The selected route is the shortest route within the model.",
+      "check": "Check whether the center of the selected outline is at pixel (42, 30). Check whether the color of the selected outline is cyan. Check whether the selected outline has a width of 22 pixels and the selected outline has a height of 4 pixels. Check whether the other pieces stay in place."
+    },
+    "previewScope": "Composer-only JavaScript preview; 64×64 visible bounds from exported public boards; A7 offsets from A6/A7 cursors; clipping count1 is a stated positive-boundary test, not the native count. Await CI and new native SHA."
+  },
+  {
+    "action": 489,
+    "sourceSha": "d693e56307b373918d39644c2491a4cbe6c23afd",
+    "before": {
+      "game": "RE86",
+      "sourceSha": "d693e56307b373918d39644c2491a4cbe6c23afd",
+      "sequence": 489,
+      "level": 8,
+      "command": {
+        "id": 1
+      },
+      "family": "sic_verify_marker_placement",
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:489:frame:752349385be818df",
+      "criterion": "marker_stop.contact_color_on_selected_route",
+      "capturedAt": {
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:489:frame:752349385be818df",
+        "sequence": 488,
+        "level": 8,
+        "stepIndex": 3
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:486:frame:75c7e6c8eb846c3a",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:481:frame:544fef7af5c37842",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:482:frame:dad43c490baa9b46",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:483:frame:eb3b571bb5a1912d",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:484:frame:94f5adf2e6a2b1ce",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:485:frame:36aa3bf4c5ae9642",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:453:frame:cf2514ca34e09011",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:474:frame:409509780f73312c",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:421:frame:b2b4f5a7598fdf1c",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:422:frame:5a15efa4a1dcac29",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:431:frame:b15ca91d1181a185"
+      ],
+      "facts": {
+        "selecting": false,
+        "beforeCovered": false,
+        "beforeMarkers": 4,
+        "incomingCovered": false,
+        "effect": "material",
+        "knownEffect": true,
+        "color": 14,
+        "nextColor": 10,
+        "finalColor": 11,
+        "markers": 4,
+        "remainingMoves": 73,
+        "contactIn": 6,
+        "nextContact": "shape",
+        "requiredColorContactIn": 20,
+        "finalCovered": true,
+        "retained": true,
+        "routeStarts": [],
+        "before": {
+          "active": 0,
+          "pieces": [
+            {
+              "color": 14,
+              "markers": [
+                [
+                  9,
+                  39
+                ],
+                [
+                  15,
+                  39
+                ],
+                [
+                  9,
+                  57
+                ],
+                [
+                  15,
+                  57
+                ]
+              ],
+              "shape": {
+                "box": [
+                  48,
+                  21,
+                  60,
+                  33
+                ],
+                "kind": "frame"
+              },
+              "targetColor": 11
+            },
+            {
+              "color": 6,
+              "markers": [
+                [
+                  21,
+                  54
+                ],
+                [
+                  6,
+                  54
+                ],
+                [
+                  21,
+                  45
+                ],
+                [
+                  6,
+                  45
+                ]
+              ],
+              "shape": {
+                "box": [
+                  6,
+                  45,
+                  21,
+                  54
+                ],
+                "kind": "frame"
+              },
+              "targetColor": 6
+            }
+          ]
+        },
+        "expected": {
+          "active": 0,
+          "pieces": [
+            {
+              "color": 10,
+              "markers": [
+                [
+                  9,
+                  39
+                ],
+                [
+                  15,
+                  39
+                ],
+                [
+                  9,
+                  57
+                ],
+                [
+                  15,
+                  57
+                ]
+              ],
+              "shape": {
+                "box": [
+                  48,
+                  18,
+                  60,
+                  30
+                ],
+                "kind": "frame"
+              },
+              "targetColor": 11
+            },
+            {
+              "color": 6,
+              "markers": [
+                [
+                  21,
+                  54
+                ],
+                [
+                  6,
+                  54
+                ],
+                [
+                  21,
+                  45
+                ],
+                [
+                  6,
+                  45
+                ]
+              ],
+              "shape": {
+                "box": [
+                  6,
+                  45,
+                  21,
+                  54
+                ],
+                "kind": "frame"
+              },
+              "targetColor": 6
+            }
+          ]
+        },
+        "final": {
+          "color": 11,
+          "markers": [
+            [
+              9,
+              39
+            ],
+            [
+              15,
+              39
+            ],
+            [
+              9,
+              57
+            ],
+            [
+              15,
+              57
+            ]
+          ],
+          "shape": {
+            "box": [
+              9,
+              39,
+              15,
+              57
+            ],
+            "kind": "frame"
+          },
+          "targetColor": 11
+        },
+        "display": {
+          "command": "ACTION1",
+          "before": {
+            "active": 0,
+            "pieces": [
+              {
+                "color": 14,
+                "markers": [
+                  [
+                    9,
+                    39
+                  ],
+                  [
+                    15,
+                    39
+                  ],
+                  [
+                    9,
+                    57
+                  ],
+                  [
+                    15,
+                    57
+                  ]
+                ],
+                "shape": {
+                  "box": [
+                    48,
+                    21,
+                    60,
+                    33
+                  ],
+                  "kind": "frame"
+                },
+                "targetColor": 11
+              },
+              {
+                "color": 6,
+                "markers": [
+                  [
+                    21,
+                    54
+                  ],
+                  [
+                    6,
+                    54
+                  ],
+                  [
+                    21,
+                    45
+                  ],
+                  [
+                    6,
+                    45
+                  ]
+                ],
+                "shape": {
+                  "box": [
+                    6,
+                    45,
+                    21,
+                    54
+                  ],
+                  "kind": "frame"
+                },
+                "targetColor": 6
+              }
+            ]
+          },
+          "expected": {
+            "active": 0,
+            "pieces": [
+              {
+                "color": 10,
+                "markers": [
+                  [
+                    9,
+                    39
+                  ],
+                  [
+                    15,
+                    39
+                  ],
+                  [
+                    9,
+                    57
+                  ],
+                  [
+                    15,
+                    57
+                  ]
+                ],
+                "shape": {
+                  "box": [
+                    48,
+                    18,
+                    60,
+                    30
+                  ],
+                  "kind": "frame"
+                },
+                "targetColor": 11
+              },
+              {
+                "color": 6,
+                "markers": [
+                  [
+                    21,
+                    54
+                  ],
+                  [
+                    6,
+                    54
+                  ],
+                  [
+                    21,
+                    45
+                  ],
+                  [
+                    6,
+                    45
+                  ]
+                ],
+                "shape": {
+                  "box": [
+                    6,
+                    45,
+                    21,
+                    54
+                  ],
+                  "kind": "frame"
+                },
+                "targetColor": 6
+              }
+            ]
+          },
+          "final": {
+            "color": 11,
+            "markers": [
+              [
+                9,
+                39
+              ],
+              [
+                15,
+                39
+              ],
+              [
+                9,
+                57
+              ],
+              [
+                15,
+                57
+              ]
+            ],
+            "shape": {
+              "box": [
+                9,
+                39,
+                15,
+                57
+              ],
+              "kind": "frame"
+            },
+            "targetColor": 11
+          },
+          "nextContactPiece": {
+            "color": 10,
+            "markers": [
+              [
+                9,
+                39
+              ],
+              [
+                15,
+                39
+              ],
+              [
+                9,
+                57
+              ],
+              [
+                15,
+                57
+              ]
+            ],
+            "shape": {
+              "box": [
+                45,
+                6,
+                60,
+                15
+              ],
+              "kind": "frame"
+            },
+            "targetColor": 11
+          }
+        }
+      },
+      "factsSha256": "89f2560c3693e60b6068f4652a54ce049c278f761a40ff6bd4b8f0e29a4ea498",
+      "composed": {
+        "why": "The return of action 488 supported the prediction. The selected route prepares the projected placement of the yellow outline at pixel (13, 49) to cover 4 yellow assigned marks. The measured contact can change the color of the green outline at pixel (55, 28) from green to cyan. The projected route can reach a contact at pixel (54, 12) over 6 moves to change the shape of the selected piece. The projected route can reach a contact over 20 moves to change the color of the selected piece to yellow. The remaining route requires 73 moves. The remaining route begins with Up.",
+        "check": "Check whether the center of the selected outline is at pixel (55, 25). Check whether the color of the selected outline is cyan. Check whether the selected outline has the width of 13 pixels and the selected outline has the height of 13 pixels. Check whether the other pieces stay in place.",
+        "observed": [
+          "74 pixels changed.",
+          "74 pixels changed.",
+          "The return supported the prediction after Up."
+        ]
+      },
+      "observedCandidatePolicy": "Exclusive alternatives; Playground selects one admitted candidate or keeps the inherited text. These strings are never concatenated by the native viewer.",
+      "inherited": {
+        "why": "The route passes through this contact before the piece can acquire the yellow needed by its 4 markers.",
+        "check": "Check the piece at board position (54, 24) and look for cyan after contact.",
+        "observed": "Contact changed the piece from green to cyan. The piece reached board position (54, 24) and the other shapes kept their positions."
+      },
+      "check": {
+        "matched": true,
+        "reason": "observed_shape_and_marker_pose"
+      },
+      "audit": {
+        "status": "gap",
+        "qualified": false,
+        "reasons": [
+          "criterion_semantics_not_reviewed"
+        ],
+        "plan": "The pieces cover the assigned marks.",
+        "why": "The return of action 488 supported the prediction. The selected route prepares the projected placement of the yellow outline at pixel (13, 49) to cover 4 yellow assigned marks. The measured contact can change the color of the green outline at pixel (55, 28) from green to cyan. The projected route can reach a contact at pixel (54, 12) over 6 moves to change the shape of the selected piece. The projected route can reach a contact over 20 moves to change the color of the selected piece to yellow. The remaining route requires 73 moves. The remaining route begins with Up.",
+        "criterion": "marker_stop.contact_color_on_selected_route",
+        "review": null,
+        "unavailable": false,
+        "missingWhy": false,
+        "restatedPlan": false,
+        "missingChoice": false,
+        "invalidChoice": false,
+        "untraceableEvidence": false,
+        "futureEvidence": false,
+        "foreignEvidence": false,
+        "unreviewed": true
+      },
+      "proof": {
+        "beforeSha256": "752349385be818df508e3e9925d7e31927d3d992489fd018369dc03036c480fc",
+        "afterSha256": "4aa146f270fd6e4f14662011c5ee5235c3c7cd4cc445685baa9f9607e2f572f0",
+        "beforeLevel": 8,
+        "afterLevel": 8,
+        "acquired": true,
+        "caption": "Selected piece or focus marker",
+        "cropBeforeShape": [
+          13,
+          13
+        ],
+        "cropAfterShape": [
+          13,
+          13
+        ]
+      },
+      "admission": "unchanged_pending_independent_field_review"
+    },
+    "proposedPreview": {
+      "a": 489,
+      "why": "The selected route prepares the projected placement of the yellow outline at pixel (13, 49) to cover 4 yellow assigned marks. The measured contact can change the color of the green outline at pixel (55, 28) from green to cyan. The projected route can reach a contact over 6 moves to change the shape of the selected piece. The next contact can leave the center of the selected piece at pixel (54, 12). The projected route can reach a contact over 20 moves to change the color of the selected piece to yellow. The remaining route requires 73 moves. The remaining route begins with Up.",
+      "check": "Check whether the center of the selected outline is at pixel (55, 25). Check whether the color of the selected outline is cyan. Check whether the selected outline has a width of 13 pixels and the selected outline has a height of 13 pixels. Check whether the other pieces stay in place."
+    },
+    "previewScope": "Composer-only JavaScript preview; 64×64 visible bounds from exported public boards; A7 offsets from A6/A7 cursors; clipping count1 is a stated positive-boundary test, not the native count. Await CI and new native SHA."
+  },
+  {
+    "action": 560,
+    "sourceSha": "d693e56307b373918d39644c2491a4cbe6c23afd",
+    "before": {
+      "game": "RE86",
+      "sourceSha": "d693e56307b373918d39644c2491a4cbe6c23afd",
+      "sequence": 560,
+      "level": 8,
+      "command": {
+        "id": 3
+      },
+      "family": "sic_verify_marker_placement",
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:560:frame:a901821a4fe67212",
+      "criterion": "marker_stop.follow_route_to_assigned_fit",
+      "capturedAt": {
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:560:frame:a901821a4fe67212",
+        "sequence": 559,
+        "level": 8,
+        "stepIndex": 3
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:557:frame:6cb088a83054978f",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:552:frame:70322ac45f48f4b0",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:553:frame:bf982b50e9b901fd",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:554:frame:0b2e38b1755e4465",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:555:frame:f27438031f91f015",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:556:frame:6abf30e2b968f6ca",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:534:frame:bd795b78d4ab4bc0",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:497:frame:77df74115f46c556",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:490:frame:4aa146f270fd6e4f",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:509:frame:cf3781ff3f2de1c7",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:422:frame:5a15efa4a1dcac29",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:486:frame:75c7e6c8eb846c3a",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:431:frame:b15ca91d1181a185",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:502:frame:5e8f1ca0e33b5a93"
+      ],
+      "facts": {
+        "selecting": false,
+        "beforeCovered": false,
+        "beforeMarkers": 4,
+        "incomingCovered": false,
+        "effect": null,
+        "knownEffect": false,
+        "color": 11,
+        "nextColor": 11,
+        "finalColor": 11,
+        "markers": 4,
+        "remainingMoves": 2,
+        "finalCovered": true,
+        "retained": true,
+        "routeStarts": [],
+        "before": {
+          "active": 0,
+          "pieces": [
+            {
+              "color": 11,
+              "markers": [
+                [
+                  9,
+                  39
+                ],
+                [
+                  15,
+                  39
+                ],
+                [
+                  9,
+                  57
+                ],
+                [
+                  15,
+                  57
+                ]
+              ],
+              "shape": {
+                "box": [
+                  15,
+                  39,
+                  21,
+                  57
+                ],
+                "kind": "frame"
+              },
+              "targetColor": 11
+            },
+            {
+              "color": 6,
+              "markers": [
+                [
+                  21,
+                  54
+                ],
+                [
+                  6,
+                  54
+                ],
+                [
+                  21,
+                  45
+                ],
+                [
+                  6,
+                  45
+                ]
+              ],
+              "shape": {
+                "box": [
+                  6,
+                  45,
+                  21,
+                  54
+                ],
+                "kind": "frame"
+              },
+              "targetColor": 6
+            }
+          ]
+        },
+        "expected": {
+          "active": 0,
+          "pieces": [
+            {
+              "color": 11,
+              "markers": [
+                [
+                  9,
+                  39
+                ],
+                [
+                  15,
+                  39
+                ],
+                [
+                  9,
+                  57
+                ],
+                [
+                  15,
+                  57
+                ]
+              ],
+              "shape": {
+                "box": [
+                  12,
+                  39,
+                  18,
+                  57
+                ],
+                "kind": "frame"
+              },
+              "targetColor": 11
+            },
+            {
+              "color": 6,
+              "markers": [
+                [
+                  21,
+                  54
+                ],
+                [
+                  6,
+                  54
+                ],
+                [
+                  21,
+                  45
+                ],
+                [
+                  6,
+                  45
+                ]
+              ],
+              "shape": {
+                "box": [
+                  6,
+                  45,
+                  21,
+                  54
+                ],
+                "kind": "frame"
+              },
+              "targetColor": 6
+            }
+          ]
+        },
+        "final": {
+          "color": 11,
+          "markers": [
+            [
+              9,
+              39
+            ],
+            [
+              15,
+              39
+            ],
+            [
+              9,
+              57
+            ],
+            [
+              15,
+              57
+            ]
+          ],
+          "shape": {
+            "box": [
+              9,
+              39,
+              15,
+              57
+            ],
+            "kind": "frame"
+          },
+          "targetColor": 11
+        },
+        "display": {
+          "command": "ACTION3",
+          "before": {
+            "active": 0,
+            "pieces": [
+              {
+                "color": 11,
+                "markers": [
+                  [
+                    9,
+                    39
+                  ],
+                  [
+                    15,
+                    39
+                  ],
+                  [
+                    9,
+                    57
+                  ],
+                  [
+                    15,
+                    57
+                  ]
+                ],
+                "shape": {
+                  "box": [
+                    15,
+                    39,
+                    21,
+                    57
+                  ],
+                  "kind": "frame"
+                },
+                "targetColor": 11
+              },
+              {
+                "color": 6,
+                "markers": [
+                  [
+                    21,
+                    54
+                  ],
+                  [
+                    6,
+                    54
+                  ],
+                  [
+                    21,
+                    45
+                  ],
+                  [
+                    6,
+                    45
+                  ]
+                ],
+                "shape": {
+                  "box": [
+                    6,
+                    45,
+                    21,
+                    54
+                  ],
+                  "kind": "frame"
+                },
+                "targetColor": 6
+              }
+            ]
+          },
+          "expected": {
+            "active": 0,
+            "pieces": [
+              {
+                "color": 11,
+                "markers": [
+                  [
+                    9,
+                    39
+                  ],
+                  [
+                    15,
+                    39
+                  ],
+                  [
+                    9,
+                    57
+                  ],
+                  [
+                    15,
+                    57
+                  ]
+                ],
+                "shape": {
+                  "box": [
+                    12,
+                    39,
+                    18,
+                    57
+                  ],
+                  "kind": "frame"
+                },
+                "targetColor": 11
+              },
+              {
+                "color": 6,
+                "markers": [
+                  [
+                    21,
+                    54
+                  ],
+                  [
+                    6,
+                    54
+                  ],
+                  [
+                    21,
+                    45
+                  ],
+                  [
+                    6,
+                    45
+                  ]
+                ],
+                "shape": {
+                  "box": [
+                    6,
+                    45,
+                    21,
+                    54
+                  ],
+                  "kind": "frame"
+                },
+                "targetColor": 6
+              }
+            ]
+          },
+          "final": {
+            "color": 11,
+            "markers": [
+              [
+                9,
+                39
+              ],
+              [
+                15,
+                39
+              ],
+              [
+                9,
+                57
+              ],
+              [
+                15,
+                57
+              ]
+            ],
+            "shape": {
+              "box": [
+                9,
+                39,
+                15,
+                57
+              ],
+              "kind": "frame"
+            },
+            "targetColor": 11
+          },
+          "nextContactPiece": null
+        }
+      },
+      "factsSha256": "c295441f83d0cc53aa926442d8524c29571ddde272e65d1e861b1159e1e7fd98",
+      "composed": {
+        "why": "The return of action 559 supported the prediction. The selected route prepares the projected placement of the yellow outline at pixel (13, 49) to cover 4 yellow assigned marks. Left should move the yellow outline at pixel (19, 49) to pixel (16, 49). The remaining route requires 2 moves. The remaining route begins with Left.",
+        "check": "Check whether the center of the selected outline is at pixel (16, 49). Check whether the color of the selected outline is yellow. Check whether the selected outline has the width of 7 pixels and the selected outline has the height of 19 pixels. Check whether the other pieces stay in place.",
+        "observed": [
+          "65 pixels changed.",
+          "65 pixels changed.",
+          "The return supported the prediction after Left."
+        ]
+      },
+      "observedCandidatePolicy": "Exclusive alternatives; Playground selects one admitted candidate or keeps the inherited text. These strings are never concatenated by the native viewer.",
+      "inherited": {
+        "why": "The yellow outline needs 2 moves on this route to cover its 4 markers. The other pieces can stay where they are.",
+        "check": "The selected outline should move 3 pixels left. The other pieces should stay in place.",
+        "observed": "The outline moved 3 pixels left and the other shapes kept their positions."
+      },
+      "check": {
+        "matched": true,
+        "reason": "observed_shape_and_marker_pose"
+      },
+      "audit": {
+        "status": "gap",
+        "qualified": false,
+        "reasons": [
+          "criterion_semantics_not_reviewed"
+        ],
+        "plan": "The pieces cover the assigned marks.",
+        "why": "The return of action 559 supported the prediction. The selected route prepares the projected placement of the yellow outline at pixel (13, 49) to cover 4 yellow assigned marks. Left should move the yellow outline at pixel (19, 49) to pixel (16, 49). The remaining route requires 2 moves. The remaining route begins with Left.",
+        "criterion": "marker_stop.follow_route_to_assigned_fit",
+        "review": null,
+        "unavailable": false,
+        "missingWhy": false,
+        "restatedPlan": false,
+        "missingChoice": false,
+        "invalidChoice": false,
+        "untraceableEvidence": false,
+        "futureEvidence": false,
+        "foreignEvidence": false,
+        "unreviewed": true
+      },
+      "proof": {
+        "beforeSha256": "a901821a4fe67212c2e2b79ff4ac4aac590c8e23f6ed9ae3869e977977e56ea8",
+        "afterSha256": "da55f836d90f97c1a14bb85b3b2a5ee237c3bee580c79726a94db6116b4ca09a",
+        "beforeLevel": 8,
+        "afterLevel": 8,
+        "acquired": true,
+        "caption": "Selected piece or focus marker",
+        "cropBeforeShape": [
+          7,
+          19
+        ],
+        "cropAfterShape": [
+          7,
+          19
+        ]
+      },
+      "admission": "unchanged_pending_independent_field_review"
+    },
+    "proposedPreview": {
+      "a": 560,
+      "why": "The selected route prepares the projected placement of the yellow outline at pixel (13, 49) to cover 4 yellow assigned marks. Left should move the yellow outline at pixel (19, 49) to pixel (16, 49). The remaining route requires 2 moves. The remaining route begins with Left.",
+      "check": "Check whether the center of the selected outline is at pixel (16, 49). Check whether the color of the selected outline is yellow. Check whether the selected outline has a width of 7 pixels and the selected outline has a height of 19 pixels. Check whether the other pieces stay in place."
+    },
+    "previewScope": "Composer-only JavaScript preview; 64×64 visible bounds from exported public boards; A7 offsets from A6/A7 cursors; clipping count1 is a stated positive-boundary test, not the native count. Await CI and new native SHA."
+  },
+  {
+    "action": 561,
+    "sourceSha": "d693e56307b373918d39644c2491a4cbe6c23afd",
+    "before": {
+      "game": "RE86",
+      "sourceSha": "d693e56307b373918d39644c2491a4cbe6c23afd",
+      "sequence": 561,
+      "level": 8,
+      "command": {
+        "id": 3
+      },
+      "family": "sic_verify_marker_placement",
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:561:frame:da55f836d90f97c1",
+      "criterion": "marker_stop.follow_route_to_assigned_fit",
+      "capturedAt": {
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:561:frame:da55f836d90f97c1",
+        "sequence": 560,
+        "level": 8,
+        "stepIndex": 4
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:557:frame:6cb088a83054978f",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:552:frame:70322ac45f48f4b0",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:553:frame:bf982b50e9b901fd",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:554:frame:0b2e38b1755e4465",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:555:frame:f27438031f91f015",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:556:frame:6abf30e2b968f6ca",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:534:frame:bd795b78d4ab4bc0",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:497:frame:77df74115f46c556",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:490:frame:4aa146f270fd6e4f",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:509:frame:cf3781ff3f2de1c7",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:422:frame:5a15efa4a1dcac29",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:486:frame:75c7e6c8eb846c3a",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:431:frame:b15ca91d1181a185",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:502:frame:5e8f1ca0e33b5a93"
+      ],
+      "facts": {
+        "selecting": false,
+        "beforeCovered": false,
+        "beforeMarkers": 4,
+        "incomingCovered": true,
+        "effect": null,
+        "knownEffect": false,
+        "color": 11,
+        "nextColor": 11,
+        "finalColor": 11,
+        "markers": 4,
+        "remainingMoves": 1,
+        "finalCovered": true,
+        "retained": true,
+        "routeStarts": [],
+        "before": {
+          "active": 0,
+          "pieces": [
+            {
+              "color": 11,
+              "markers": [
+                [
+                  9,
+                  39
+                ],
+                [
+                  15,
+                  39
+                ],
+                [
+                  9,
+                  57
+                ],
+                [
+                  15,
+                  57
+                ]
+              ],
+              "shape": {
+                "box": [
+                  12,
+                  39,
+                  18,
+                  57
+                ],
+                "kind": "frame"
+              },
+              "targetColor": 11
+            },
+            {
+              "color": 6,
+              "markers": [
+                [
+                  21,
+                  54
+                ],
+                [
+                  6,
+                  54
+                ],
+                [
+                  21,
+                  45
+                ],
+                [
+                  6,
+                  45
+                ]
+              ],
+              "shape": {
+                "box": [
+                  6,
+                  45,
+                  21,
+                  54
+                ],
+                "kind": "frame"
+              },
+              "targetColor": 6
+            }
+          ]
+        },
+        "expected": {
+          "active": 0,
+          "pieces": [
+            {
+              "color": 11,
+              "markers": [
+                [
+                  9,
+                  39
+                ],
+                [
+                  15,
+                  39
+                ],
+                [
+                  9,
+                  57
+                ],
+                [
+                  15,
+                  57
+                ]
+              ],
+              "shape": {
+                "box": [
+                  9,
+                  39,
+                  15,
+                  57
+                ],
+                "kind": "frame"
+              },
+              "targetColor": 11
+            },
+            {
+              "color": 6,
+              "markers": [
+                [
+                  21,
+                  54
+                ],
+                [
+                  6,
+                  54
+                ],
+                [
+                  21,
+                  45
+                ],
+                [
+                  6,
+                  45
+                ]
+              ],
+              "shape": {
+                "box": [
+                  6,
+                  45,
+                  21,
+                  54
+                ],
+                "kind": "frame"
+              },
+              "targetColor": 6
+            }
+          ]
+        },
+        "final": {
+          "color": 11,
+          "markers": [
+            [
+              9,
+              39
+            ],
+            [
+              15,
+              39
+            ],
+            [
+              9,
+              57
+            ],
+            [
+              15,
+              57
+            ]
+          ],
+          "shape": {
+            "box": [
+              9,
+              39,
+              15,
+              57
+            ],
+            "kind": "frame"
+          },
+          "targetColor": 11
+        },
+        "display": {
+          "command": "ACTION3",
+          "before": {
+            "active": 0,
+            "pieces": [
+              {
+                "color": 11,
+                "markers": [
+                  [
+                    9,
+                    39
+                  ],
+                  [
+                    15,
+                    39
+                  ],
+                  [
+                    9,
+                    57
+                  ],
+                  [
+                    15,
+                    57
+                  ]
+                ],
+                "shape": {
+                  "box": [
+                    12,
+                    39,
+                    18,
+                    57
+                  ],
+                  "kind": "frame"
+                },
+                "targetColor": 11
+              },
+              {
+                "color": 6,
+                "markers": [
+                  [
+                    21,
+                    54
+                  ],
+                  [
+                    6,
+                    54
+                  ],
+                  [
+                    21,
+                    45
+                  ],
+                  [
+                    6,
+                    45
+                  ]
+                ],
+                "shape": {
+                  "box": [
+                    6,
+                    45,
+                    21,
+                    54
+                  ],
+                  "kind": "frame"
+                },
+                "targetColor": 6
+              }
+            ]
+          },
+          "expected": {
+            "active": 0,
+            "pieces": [
+              {
+                "color": 11,
+                "markers": [
+                  [
+                    9,
+                    39
+                  ],
+                  [
+                    15,
+                    39
+                  ],
+                  [
+                    9,
+                    57
+                  ],
+                  [
+                    15,
+                    57
+                  ]
+                ],
+                "shape": {
+                  "box": [
+                    9,
+                    39,
+                    15,
+                    57
+                  ],
+                  "kind": "frame"
+                },
+                "targetColor": 11
+              },
+              {
+                "color": 6,
+                "markers": [
+                  [
+                    21,
+                    54
+                  ],
+                  [
+                    6,
+                    54
+                  ],
+                  [
+                    21,
+                    45
+                  ],
+                  [
+                    6,
+                    45
+                  ]
+                ],
+                "shape": {
+                  "box": [
+                    6,
+                    45,
+                    21,
+                    54
+                  ],
+                  "kind": "frame"
+                },
+                "targetColor": 6
+              }
+            ]
+          },
+          "final": {
+            "color": 11,
+            "markers": [
+              [
+                9,
+                39
+              ],
+              [
+                15,
+                39
+              ],
+              [
+                9,
+                57
+              ],
+              [
+                15,
+                57
+              ]
+            ],
+            "shape": {
+              "box": [
+                9,
+                39,
+                15,
+                57
+              ],
+              "kind": "frame"
+            },
+            "targetColor": 11
+          },
+          "nextContactPiece": null
+        }
+      },
+      "factsSha256": "5dd2333b56821c48aa7251e65238375b5da9fa94ab9e281e432e478f3de66ace",
+      "composed": {
+        "why": "The return of action 560 supported the prediction. The selected route prepares the projected placement of the yellow outline at pixel (13, 49) to cover 4 yellow assigned marks. Left should move the yellow outline at pixel (16, 49) to pixel (13, 49). The remaining route requires 1 move. The remaining route begins with Left.",
+        "check": "Check whether the center of the selected outline is at pixel (13, 49). Check whether the color of the selected outline is yellow. Check whether the selected outline has the width of 7 pixels and the selected outline has the height of 19 pixels. Check whether the other pieces stay in place. Check whether the yellow outline at pixel (13, 49) covers the yellow mark at pixel (10, 40), the yellow mark at pixel (16, 40), the yellow mark at pixel (10, 58), and the yellow mark at pixel (16, 58).",
+        "observed": [
+          "SIC completed level 8.",
+          "SIC completed level 8."
+        ]
+      },
+      "observedCandidatePolicy": "Exclusive alternatives; Playground selects one admitted candidate or keeps the inherited text. These strings are never concatenated by the native viewer.",
+      "inherited": {
+        "why": "The yellow outline needs 1 move on this route to cover its 4 markers. The other pieces can stay where they are.",
+        "check": "The selected outline should move 3 pixels left. The other pieces should stay in place.",
+        "observed": "The animation shows the final outlines covering their assigned markers in the required colors. The game recorded another completed level."
+      },
+      "check": null,
+      "audit": {
+        "status": "gap",
+        "qualified": false,
+        "reasons": [
+          "criterion_semantics_not_reviewed"
+        ],
+        "plan": "The pieces cover the assigned marks.",
+        "why": "The return of action 560 supported the prediction. The selected route prepares the projected placement of the yellow outline at pixel (13, 49) to cover 4 yellow assigned marks. Left should move the yellow outline at pixel (16, 49) to pixel (13, 49). The remaining route requires 1 move. The remaining route begins with Left.",
+        "criterion": "marker_stop.follow_route_to_assigned_fit",
+        "review": null,
+        "unavailable": false,
+        "missingWhy": false,
+        "restatedPlan": false,
+        "missingChoice": false,
+        "invalidChoice": false,
+        "untraceableEvidence": false,
+        "futureEvidence": false,
+        "foreignEvidence": false,
+        "unreviewed": true
+      },
+      "proof": {
+        "beforeSha256": "da55f836d90f97c1a14bb85b3b2a5ee237c3bee580c79726a94db6116b4ca09a",
+        "afterSha256": "367163eaa6155ca635636603faf9822f81eb119a43949228d8505a27d04c9457",
+        "beforeLevel": 8,
+        "afterLevel": 8,
+        "acquired": true,
+        "caption": "Completion animation",
+        "cropBeforeShape": [
+          57,
+          57
+        ],
+        "cropAfterShape": [
+          57,
+          57
+        ]
+      },
+      "admission": "unchanged_pending_independent_field_review"
+    },
+    "proposedPreview": {
+      "a": 561,
+      "why": "The selected route prepares the projected placement of the yellow outline at pixel (13, 49) to cover 4 yellow assigned marks. Left should move the yellow outline at pixel (16, 49) to pixel (13, 49). The remaining route requires 1 move. The remaining route begins with Left.",
+      "check": "Check whether the center of the selected outline is at pixel (13, 49). Check whether the color of the selected outline is yellow. Check whether the selected outline has a width of 7 pixels and the selected outline has a height of 19 pixels. Check whether the other pieces stay in place. Check whether the yellow outline at pixel (13, 49) covers the yellow mark at pixel (10, 40), the yellow mark at pixel (16, 40), the yellow mark at pixel (10, 58), and the yellow mark at pixel (16, 58)."
+    },
+    "previewScope": "Composer-only JavaScript preview; 64×64 visible bounds from exported public boards; A7 offsets from A6/A7 cursors; clipping count1 is a stated positive-boundary test, not the native count. Await CI and new native SHA."
+  }
+]

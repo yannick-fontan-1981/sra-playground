@@ -1,18 +1,18 @@
 {
   "schema": "sic.clarity-lot-2-request.v1",
-  "series": "series-9-all-symbol-strips-evidence",
+  "series": "series-10-marker-choice-and-physical-proof",
   "baseSha": "966661d1a2537918c5bb9be20f980efafdabd2ef",
   "baselineSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
   "games": [
-    "SEQN"
+    "RE86"
   ],
   "requestedFromLevel": 1,
   "parallelWorkers": 1,
   "revision": 1,
   "previousRun": {
-    "sourceSha": "a7382ae96a4e05159326c5b18dd4a37d1b59ea7c",
-    "runId": 48487009279,
-    "conclusion": "native_verified_visual_gap_seen_at_reset_actions_22_30"
+    "sourceSha": "d693e56307b373918d39644c2491a4cbe6c23afd",
+    "runId": 48482544000,
+    "conclusion": "native_verified_561_actions_complete_text_and_selected_image_review"
   },
-  "notes": "Own prefix producer only: show all observed strips in both decision focus and acquired comparison. Captured wording, facts, commands and budgets unchanged. Six prefix causal tests then the complete L1-to-L6 SEQN trajectory; inspect actual returned images before final rating."
+  "notes": "Own marker family only: explain acquisition and tie breaks, contact versus projected center, shape changes, out-of-view predictions and actual cyan-green revision; preserve native return witnesses and include distant targets. Full typecheck and 23 marker clarity plus six layer tests, then RE86 L1-L8 with original budgets and F prefixes."
 }

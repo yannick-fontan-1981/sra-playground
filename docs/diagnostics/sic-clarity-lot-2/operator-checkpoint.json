@@ -1,7 +1,7 @@
 {
   "repo": "yannick-fontan-1981/sra-playground",
   "branch": "codex/sic-clarity-lot-2",
-  "head": "76ec39e61cd4121142c79996ad64c32f02d5e346",
+  "head": "875fbe9755675ae372e2156ec613d1b999084fe2",
   "base": "966661d1a2537918c5bb9be20f980efafdabd2ef",
   "baselineF": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
   "priority": {
@@ -674,13 +674,19 @@
   ],
   "series4": {
     "source": "b2094b937aa7d163b4b596fdf704271511840e4f",
-    "status": "requested",
+    "status": "verified",
     "games": [
       "CWSE",
       "DNOI",
       "LOGI",
       "M0R0"
-    ]
+    ],
+    "run": 48477801292,
+    "job": 148917567623,
+    "artifact": 16369423354,
+    "digest": "sha256:a292aae87e86704cdc8255d491e22c56a3752cb9b407c46fc4428a6c907d27bf",
+    "levels": 24,
+    "actions": 494
   },
   "connCorrectionEntries": [
     {
@@ -3513,7 +3519,7 @@
     }
   ],
   "series9": {
-    "status": "verified_pending_visual_delta",
+    "status": "verified_and_visually_reviewed",
     "games": [
       "SEQN"
     ],
@@ -3678,11 +3684,31 @@
   ],
   "evidenceExport4": {
     "source": "76ec39e61cd4121142c79996ad64c32f02d5e346",
-    "status": "in_progress",
-    "run": 48491658971
+    "status": "success",
+    "run": 48491658971,
+    "job": 148963778478,
+    "artifact": {
+      "id": 16375267203,
+      "name": "sic-lot2-evidence-series9-76ec39e61cd4121142c79996ad64c32f02d5e346-attempt-1",
+      "size_in_bytes": 64740,
+      "url": "https://api.github.com/repos/yannick-fontan-1981/sra-playground/actions/artifacts/16375267203",
+      "archive_download_url": "https://api.github.com/repos/yannick-fontan-1981/sra-playground/actions/artifacts/16375267203/zip",
+      "expired": false,
+      "created_at": "2026-12-10T06:59:13Z",
+      "expires_at": "2027-01-09T06:59:13Z",
+      "updated_at": "2026-12-10T06:59:13Z",
+      "digest": "sha256:f22aaddea7782ddc6b6643fef472640ca6b33e13122053751278ce84f4600ae6",
+      "workflow_run": {
+        "id": 48491658971,
+        "repository_id": 1431480970,
+        "head_repository_id": 1431480970,
+        "head_branch": "codex/sic-clarity-lot-2",
+        "head_sha": "76ec39e61cd4121142c79996ad64c32f02d5e346"
+      }
+    }
   },
   "evidenceExport5": {
-    "status": "requested",
+    "status": "success",
     "games": [
       "SS07"
     ],
@@ -3692,6 +3718,133 @@
       368,
       498
     ],
-    "nativeSource": "a7382ae96a4e05159326c5b18dd4a37d1b59ea7c"
+    "nativeSource": "a7382ae96a4e05159326c5b18dd4a37d1b59ea7c",
+    "source": "875fbe9755675ae372e2156ec613d1b999084fe2",
+    "run": 48491795324,
+    "job": 148964244603,
+    "artifacts": [
+      {
+        "id": 16375121529,
+        "name": "sic-lot2-evidence-ss07extra-875fbe9755675ae372e2156ec613d1b999084fe2-attempt-1",
+        "digest": "sha256:394075c5d70a9218388f7ad628cdc7fe174a3e4b53f7a596f2c8789e265f5712"
+      }
+    ]
+  },
+  "seqnFinalEntries": [
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/seqn-field-review-dd6b4115.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b975f893f4b22131a99280245d4d6a8b7cb61cad"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/seqn-review.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "54adb4dbfac3272ad7d82db45fdafa13d7e4b882"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/seqn-dd6-SEQN-A1-8.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b23cd152e851e832b37f535ba3f02d1579ae83a0"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/seqn-dd6-SEQN-A11-22.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "920b2f46bc68526d2cc53107b3e60709bc0991f7"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/seqn-dd6-SEQN-A23-30.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "10340b8052f12e1afbae9dd01a01ea815fd52edb"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/seqn-dd6-SEQN-A31-46.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "483cf6b05e016b60cf1ca707e1b4360e3367afd2"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/seqn-dd6-SEQN-A22-animation-0.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "891e5c3554177e6d88a9305f1413dcc17633f2af"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/seqn-dd6-SEQN-A30-animation-0.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bf3fa89435d118542444ce9cb142288993b835d1"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/seqn-dd6-SEQN-A46-animation-0.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7eb62e1fa2b9a29365726394803cb417898c240c"
+    }
+  ],
+  "re86CorrectionEntries": [
+    {
+      "path": "src/sic/choice-marker-placement-rationale.ts",
+      "sha": "94e026640891987f96db0953008502ec83b6ad26",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "src/sic/marker-coverage.ts",
+      "sha": "b7b6ede3b13f4f34d9ef155009359566b3ad4ccf",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "src/sic/marker-stop-planning.ts",
+      "sha": "9229456284584fcb90527e1269f1b2744ced0d68",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "src/sic/marker-proof-focus.ts",
+      "sha": "5dd96015b24f012d78c975302d679a20f9ceed63",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "tests/sic-marker-placement-clarity.test.ts",
+      "sha": "5690b208f46717665002df9fbaee3350862c70da",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "tests/fixtures/sic-marker-clarity-d693.json",
+      "sha": "e275ed38aaf674470337cf7bb04fb79a6d45322f",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/re86-corrections-d693.md",
+      "sha": "36a8a1acd74c1bb22350387131f741a7edc702a6",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/re86-corrections-d693-examples.json",
+      "sha": "65dfc227273ea9c81d076ef84609d54fff82676b",
+      "mode": "100644",
+      "type": "blob"
+    }
+  ],
+  "series10": {
+    "status": "requested",
+    "games": [
+      "RE86"
+    ],
+    "expected": {
+      "levels": 8,
+      "actions": 561
+    },
+    "previousSource": "d693e56307b373918d39644c2491a4cbe6c23afd"
   }
 }

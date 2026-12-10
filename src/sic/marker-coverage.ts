@@ -1,5 +1,6 @@
 import { markerChoiceRationale, type MarkerChoiceFacts } from './choice-structure-rationales.ts';
 import { markerPlacementChoice } from './choice-marker-placement-rationale.ts';
+import { markerBoardFocus, markerReturnComparison } from './marker-proof-focus.ts';
 import {
   acquireConstellation, constellationAgreement, constellationBodyPixels, constellationCursorAt, constellationFocus,
   constellationJointGoal, constellationMaterial, constellationMechanicalPoseOptions, constellationMinus, constellationOutside,
@@ -369,6 +370,8 @@ export function createSicVerifyMarkerPlacement(): NativeFamily<Proposal> {
         if (model.materialRegions) {
           const next = nextMarkerMaterialMove(measured, keys, dismissed);
           if (next?.kind === 'cycle' && measured.selector && keys.includes(measured.selector)) {
+            // The material planner cycles only after this piece fits its assigned color and pose.
+            placement = explainPlacement(measured.poses[active]!, measured.bodies[active]!.color, active);
             step = { action: command(measured.selector), cursor, mode: 'cycle', poses: measured.poses, expected_after: null };
           } else if (next?.kind === 'move') {
             const poses = [...measured.poses];
@@ -448,6 +451,7 @@ export function createSicVerifyMarkerPlacement(): NativeFamily<Proposal> {
       return { status: 'proposed', kind: verifyMarkerPlacementId, actions,
         steps: steps.map((leg, index) => {
           const explanation = { ...explainMarkerStep(leg, active, placement, colorSource, measured.selector === leg.action.action_ref, focusColor, evidence),
+            boardFocus: markerBoardFocus(rows),
             choice: markerPlacementChoice({ mode: leg.mode, command: leg.action.action_ref, active, cursor: leg.cursor,
               knownSelector: measured.selector === leg.action.action_ref, complete: measured.complete, acquisitionProjection: leg.acquisition_focus_projection,
               oppositeUnmeasured: !!leg.oppositeUnmeasured, contact: leg.materialContact ? { expected: leg.materialContact.expected, color: leg.materialContact.region.color, box: leg.materialContact.region.box } : undefined,
@@ -456,7 +460,10 @@ export function createSicVerifyMarkerPlacement(): NativeFamily<Proposal> {
               acquiredControls: [...measured.motion], unmeasured: keys.filter(key => !measured.motion.has(key) && key !== measured.selector
                 && !measured.tried.has(JSON.stringify([key, leg.cursor]))), assignment: placement?.assignment, acquisitionCandidates: leg.acquisitionCandidates,
               ...choiceComparisons[index] }, { highlightInk: model.focus_color,
-              pieceInk: active === null ? null : measured.bodies[active]!.color }, evidence) };
+              pieceInk: active === null ? null : measured.bodies[active]!.color,
+              ...(leg.unobserved_support_pixels === undefined ? {} : { unobservedSupportPixels: leg.unobserved_support_pixels }),
+              ...(leg.acquisition_focus_projection ? { backgroundInk: model.background,
+                acquisitionOffsets: measured.samples.map(sample => constellationMinus(sample.focus, measured.samples[0]!.focus)) } : {}) }, evidence) };
           const compared = comparisons[index];
           return { ...leg, ...(placement ? { markerAssignment: placement.assignment } : {}), resolutionExplanation: compared ? { ...explanation, why: `${explanation.why} ${compared.why}`,
             ...(compared.alternatives.length ? { alternatives: compared.alternatives } : {}) } : explanation };
@@ -519,9 +526,9 @@ export function createSicVerifyMarkerPlacement(): NativeFamily<Proposal> {
         const local = index > 0 && stopMemory?.epoch === before.level_epoch ? stopMemory : proposal.stopMemory;
         const step = proposal.stopSteps[index]!;
         stopMemory = observeStopPlacement(local, step, second, after.observation_ref);
-        const comparison = stopMemory.scene === step.expected
+        const comparison = (stopMemory.scene === step.expected
           ? observeStopSelection(local.scene, step.expected, second, frames) ?? observeStopShapeContact(local.scene, step, second, frames)
-          : undefined;
+          : undefined) ?? markerReturnComparison(first, second, frames);
         return { events: [], ...(stopMemory.layout.contactReturns !== local.layout.contactReturns
           ? { reviewEvidence: 'The return identifies which source supplied the color, while the contour matches the projection.' } : {}),
           ...(comparison ? { resolutionAnimation: comparison } : {}), ...proof };
@@ -544,7 +551,8 @@ export function createSicVerifyMarkerPlacement(): NativeFamily<Proposal> {
       measured.events = [];
       snapshot = measured.state();
       count = proposal.count + index + 1;
-      return { events: [], ...(fit ? { resolutionAnimation: fit } : {}), ...proof };
+      const comparison = fit ?? markerReturnComparison(first, second, frames);
+      return { events: [], ...(comparison ? { resolutionAnimation: comparison } : {}), ...proof };
     },
     state: () => ({ snapshot, count, dismissedContacts, ...(stopMemory ? { stopMemory } : {}) }),
     restore(value) {

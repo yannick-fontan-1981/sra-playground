@@ -2,19 +2,21 @@
 
 ## Point de reprise actif
 
-- Branche `codex/sic-clarity-lot-2`, base main/PR318 `966661d1a2537918c5bb9be20f980efafdabd2ef`. Parent publié `dd6b411537fe4ed755e428055e78fee84f6d0b5d`.
-- **22jeux /143niveaux /3888actions distinctes** vérifiés contreF, trace complète et chaque préfixe de niveau. Sources natives distinctes, aucune campagne unique deHEAD.
-- Série9 **SEQN** vérifiée sur `dd6b411537fe4ed755e428055e78fee84f6d0b5d`, [run48491114876](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48491114876), artefact16375105930, digest`sha256:38b0d1bb3d73b6adcefbbc6b5924ed84728428cda93c3a83bf280d3888c16975`. Typage et tests réussis ;46actions et6préfixes exacts. Les138textes/46faits/commandes/hérités restent identiques àa738. Nouveau cadrage encore à ouvrir.
-- CGWL source`b1b076c9b4acbc7933f5737bfeaee02f15d1b74f` : revue finale **3,6/5**,107Why/149Check/0Observedfavorables. Les8paires corrigées sont ouvertes ;12paires et17frames inspectées,501textes/faits inchangés depuis98. Voir cgwl-proof-delta-b1b076.{md,json}.
-- Revues finales déjà déposées : COMB d6933,7/5, LOGI a9884,0/5, RECR eac52f3,7/5, CWSE d6933,9/5, MEMO a9883,8/5. Registre commun inchangé ; favorable ne signifie pas blanc admis.
-- RE86 :561triplets d693 lus ; correctifs propres en préparation (premier testSpace, acquisition, contacts/projections, positions hors champ et images). SNAR : revue en cours et lien attente→mouvement de l'obstacle à corriger après lecture complète. SS07/SK48 en revue. DeltasCOLM/SELE en attente.
+- Branche : `codex/sic-clarity-lot-2`, base main/PR318 `966661d1a2537918c5bb9be20f980efafdabd2ef`. Parent publié avant cette série : `875fbe9755675ae372e2156ec613d1b999084fe2`.
+- **22 jeux, 143 niveaux et 3 888 actions distinctes** ont un parcours natif vérifié contre F et chaque préfixe de niveau. Cumul de sources identifiées, aucune campagne unique de HEAD.
+- **SEQN terminé à 3,9/5**, source `dd6b411537fe4ed755e428055e78fee84f6d0b5d`, run 48491114876. 46 actions, 138 champs lus, 16 paires inspectées sur la source corrigée. 42 Why et 42 Check favorables, 46 Observed orange. Le cadrage A22 passe de 8 × 9 à 45 × 45 pixels et montre le reset. Registre commun inchangé.
+- **CGWL terminé à 3,6/5**, source `b1b076c9b4acbc7933f5737bfeaee02f15d1b74f`, run 48488819982. 167 actions, huit preuves corrigées, 501 textes inchangés. 107 Why et 149 Check favorables ; 167 Observed orange.
+- COMB d693 : 3,7/5 ; LOGI a988 : 4,0/5 ; RECR eac52f : 3,7/5 ; CWSE d693 : 3,9/5 ; MEMO a988 : 3,8/5. Les notes portent sur les sources et périmètres indiqués dans chaque revue.
+- **RE86 : correction propre publiée dans ce commit, rejeu demandé.** Les 561 triplets d693 ont été lus. Le premier test Space, l'ordre des acquisitions, le contact et le centre projeté, les transformations, les positions hors champ et le retour cyan→vert sont distingués. Les nouveaux résultats restent à mesurer.
+- SS07 : export complémentaire terminé, run 48491795324, job 148964244603, artefact 16375121529, digest 394075c5d70a9218388f7ad628cdc7fe174a3e4b53f7a596f2c8789e265f5712. A347/A367/A368/A498 et animations A347/A498 attendent la clôture de revue.
+- SNAR : 163 triplets lus ; correction du lien attente→mouvement de l'obstacle en préparation. SK48 et SS07 restent en lecture. Deltas COLM et SELE à terminer.
 
 ## Prochaine action exacte
 
-1. Lire l'export4 run48491658971 (commit76ec39e6), uniquementSEQN source`dd6b411537fe4ed755e428055e78fee84f6d0b5d`. Ouvrir les16paires et les animations A22/A30/A46, puis finaliser les138verdicts et la note liée àceSHA.
-2. Lire l'export5 du présent commit : SS07 a738, A347/A367/A368/A498 et animationsA347/A498. Vérifier l'identité sélectionnée/réfléchie et la portée de l'ancien appuiA25 sans rejouer. Puis publier les corrections propres RE86 et SNAR àréception ; rejouer uniquement les jeux concernés depuisL1, unworker, budgets inchangés. Les rejoueurs actuellement connus sont terminés.
-3. Finir les revues SS07/SK48 et deltasCOLM/SELE, sans rejouer ce qui a déjà des preuves suffisantes.
-4. Consolider22notes,11664verdicts, cascommuns avec tests proposés et actions exactesPlayground. Main, registre commun, campagne109jeux et publication attendent les cinq lots.
+1. Lire le run RE86 déclenché par ce commit : typage, 23 tests de placement et six de couches, puis 561 actions depuis L1. Comparer la trace et les préfixes [26,47,61,52,76,46,98,155]. Ne pas créditer le correctif avant ce reçu.
+2. Après réussite, exporter les témoins A5–8, A20, A25–26, A140, A143, A164, A263–266, A288, A387, A407, A419–420, A489–490 et A560–561. Lire le delta par rapport aux 561 triplets d693 déjà relus.
+3. Publier le correctif propre SNAR lorsqu'il est prêt et rejouer SNAR seul. Terminer SK48/SS07 et les deltas COLM/SELE à partir de leurs preuves existantes.
+4. Consolider 22 notes, 11 664 verdicts, les cas communs et leurs tests proposés, puis les actions exactes Playground. Main, registre commun, campagne des 109 jeux et site attendent le rapprochement des cinq lots.
 
 ## Preuves réutilisées avant tout rejeu
 Les trois reçus de `docs/diagnostics/sic-choice-rationale-109/candidate-f-native-receipts/{R11L,UPST,CATR}.json` et les revues F existantes ont été relus.
