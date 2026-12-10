@@ -1,5 +1,11 @@
 # Reprise — SIC explicabilité, lot 3
 
+## 10 décembre · Gel 08, WEAV seul
+
+Le choix a été poussé et contrôlé sur `46096e1e8c2f5f0d50e5d40bb423e426abc66020`. Le [gel demandé](replay-request.json) y ajoute la mesure physique du retour (sélection, avance, croisement et contrôle des centres avant la transition). Les 37 tests de croisement passent. L’index historique et le dossier des 58 sont inchangés. Aucun nouveau verdict avant le contrôle du rejeu.
+
+**Suite immédiate** — identifier le run de ce gel, comparer les 199 gestes aux six niveaux de 07 (27, 28, 24, 40, 40, 40), contrôler les images, les budgets, la continuité et les trois champs des 50 actions demandées. A16 et A75 doivent constater que le niveau reste ouvert. A27, A79 et A199 exigent une image complète antérieure au changement de scène et une validation officielle distincte.
+
 ## 10 décembre · WEAV, avant le gel 08
 
 La tête distante contrôlée est `d9e32a7af5ecb0883775a8f0a93e83a3ff96a7e6`. La PR #319 a porté main à `8ba33093ab9a5df17b87dfc1e78ff1cf37d76a65`. L’intégration a son propre périmètre. Le lot ne modifie aucun registre.

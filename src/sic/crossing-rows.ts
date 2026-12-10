@@ -9,6 +9,7 @@ import { maximumCommittedActions } from './plan-step.ts';
 import { firstSceneChange, observedCompletionFrame } from './completion-evidence.ts';
 import { boardPixelLocation, observedCommandLabel } from './public-command-label.ts';
 import type { AgendaEntry } from './strategy-agenda.ts';
+import { readCrossingReturn, type CrossingReturn } from './crossing-return.ts';
 import { crossingStepChoice } from './choice-crossing-step.ts';
 
 export const crossingRowsId = 'sic_crossing_rows';
@@ -498,12 +499,38 @@ export function createSicVerifyCrossingRows(family = verifyCrossingRowsId, trans
             control.key === step.controller.key && control.color === step.controller.color);
       return { admitted, reason: admitted ? 'crossing_inputs_bound' : 'crossing_inputs_changed' };
     },
-    after(proposal, index, before, after, first, second) {
-      if (after.levels_completed > before.levels_completed) return { matched: true, seal_prefix: true, reason: 'official_boundary',
-        sic_need: { id: proposal.needId, status: 'satisfied' } };
+    after(proposal, index, before, after, first, second, frames = []) {
       const choice = proposal.route?.[index] ?? proposal.choice;
-      const result = returnAssessment(proposal.local, choice, first, second);
-      return { matched: result === 'selection' ? null : result === 'advanced',
+      const { layout, pattern } = proposal.local;
+      const { controller, cell, interaction } = choice;
+      const complete = after.levels_completed > before.levels_completed;
+      // On a boundary the settled board can already belong to the next level.
+      // Use only the same pre-transition witness as the native completion check.
+      const frameIndex = complete ? observeCompletedPattern(layout, first, frames)?.resolutionCompletion.frameIndex : null;
+      const rows = complete ? frameIndex == null ? undefined : frames[frameIndex] : second;
+      const result = rows ? returnAssessment(proposal.local, choice, first, rows) : 'refuted';
+      let resolutionObservation: CrossingReturn | undefined;
+      if (rows && result !== 'refuted' && (complete ? result === 'advanced'
+        : before.state === after.state && before.level_epoch === after.level_epoch && after.state === 'NOT_FINISHED')) {
+        const prior = painted(first, layout, cell), visible = painted(rows, layout, cell);
+        const control = result === 'selection' && pattern ? crossedPrefixMeasureControls(rows, layout)
+          ?.find(item => item.key === controller.key && item.color === controller.color)?.point : undefined;
+        if (prior !== undefined && visible !== undefined) {
+          const facts: CrossingReturn = {
+            schema: 'sic.crossing-return.v1', beforeRef: before.observation_ref, afterRef: after.observation_ref,
+            kind: result, axis: controller.axis, cell, ink: controller.color, target: layout.reference.values[cell[1]]![cell[0]]!,
+            ...(interaction ? { peerInk: interaction.peer.color } : {}), ...(control ? { control } : {}),
+            prior, visible, changed: !equal(crossedPrefixSlot(first, layout, cell), crossedPrefixSlot(rows, layout, cell)),
+            matches: matchingSquares(layout, rows), total: layout.shape[0] * layout.shape[1],
+            ...(frameIndex != null ? { completion: { frameIndex, level: before.level_epoch } } : {}),
+          };
+          resolutionObservation = readCrossingReturn(facts, facts.beforeRef, facts.afterRef);
+        }
+      }
+      const measured = resolutionObservation ? { resolutionObservation } : {};
+      if (complete) return { matched: true, seal_prefix: true, reason: 'official_boundary', ...measured,
+        sic_need: { id: proposal.needId, status: 'satisfied' } };
+      return { matched: result === 'selection' ? null : result === 'advanced', ...measured,
         seal_prefix: result !== 'advanced' || index + 1 === proposal.actions.length, reason: `prefix_${result}`,
         observed: describeCrossingReturn(proposal.local, choice, first, second, result) };
     },
