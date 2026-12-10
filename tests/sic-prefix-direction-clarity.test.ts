@@ -24,6 +24,12 @@ test('a route snapshot does not prove the original control is still occupied', (
   assert.match(renderSentence(r.clause), /row 2, column 4 to row 1, column 4.*5 remaining commands.*row 1, column 8/);
   assert.doesNotMatch(renderSentence(r.clause), /occupied|control/);
   assert.match(renderSentence(r.expected!), /row 2, column 4 to row 1, column 4/);
+  const pieces=[{ink:4,from:f.from,to:f.to!},{ink:6,from:[5,5] as const,to:[5,5] as const}];
+  const live={...f,relayStep:{pieces},relay:{...f.relay!,goals:[...f.goals,[5,5] as const]}};
+  const continued=actorChoiceRationale(live,['up'])!;
+  assert.equal(continued.criterion,r.criterion);
+  assert.match(renderSentence(continued.expected!),/stays at row 6, column 6/);
+  assert.notEqual(actorChoiceRationale({...live,relayStep:{pieces:pieces.slice(1)}},['up'])?.criterion,r.criterion);
   assert.notEqual(actorChoiceRationale(f,[])?.criterion,r.criterion);
   assert.notEqual(actorChoiceRationale({...f,to:[4,1]},['up'])?.criterion,r.criterion);
 });
