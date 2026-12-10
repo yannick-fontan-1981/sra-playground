@@ -4,7 +4,7 @@
 
 Point de départ `a3adb7ff`, main `1e48ce6c` déjà ancêtre. L’[archive de référence](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48658732686/artifacts/16462736649) de `8bbf37e6` correspond au SHA-256 publié `c530cd07c8d03e7793d73c05107d477206f06e7dd4e95e15738339c9be387dd1`. Préserver les 400 + 491 admissions, les commandes et les images des 16 niveaux.
 
-SS01 A374–377. L’échange précède une marche interrompue. A375 laisse un seul pixel de la couleur de la pièce dans la case attendue. La silhouette complète réapparaît à A376. À A377 la case de destination change de motif. Son rôle pour le transfert reste à vérifier. Pour SS05, comparer les deux types de repères et les appuis avant de qualifier les ouvertures et les 73 contrôles absents de L7–L8. Rejouer depuis L1, revoir chaque champ, puis actualiser la branche depuis main et vérifier le registre et la continuité.
+SS01 A374–377. L’échange précède une marche interrompue. A375 laisse un seul pixel de la couleur de la pièce dans la case attendue. La silhouette complète réapparaît à A376. À A377 la case de destination change de motif. Son rôle pour le transfert reste à vérifier. Pour SS05, comparer les deux types de repères et les appuis avant de qualifier les ouvertures et les 73 contrôles absents de L7–L8. Corrections des appuis `6d9e16d3`, des transferts et retours partiels `280cd116`. Lancer la revue native depuis L1 en phase `review`, comparer chaque champ, puis actualiser la branche depuis main et vérifier le registre et la continuité.
 
 ## Série 18 · Terminée · SS01 et SS05
 

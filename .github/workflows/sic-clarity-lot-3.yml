@@ -11,6 +11,8 @@ on:
       - 'docs/diagnostics/sic-clarity-lot-3/verify-17-integration.mjs'
       - 'docs/diagnostics/sic-clarity-lot-3/series-18-review.json'
       - 'docs/diagnostics/sic-clarity-lot-3/verify-18-integration.mjs'
+      - 'docs/diagnostics/sic-clarity-lot-3/series-19-review.json'
+      - 'docs/diagnostics/sic-clarity-lot-3/audit-18.mjs'
       - 'src/sic/contact-leg.ts'
   workflow_dispatch:
 permissions:
@@ -19,7 +21,35 @@ concurrency:
   group: sic-clarity-lot-3-${{ github.ref }}
   cancel-in-progress: false
 jobs:
+  request:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      mode: ${{ steps.config.outputs.mode }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          sparse-checkout: docs/diagnostics/sic-clarity-lot-3/replay-request.json
+          sparse-checkout-cone-mode: false
+      - id: config
+        run: |
+          node <<'NODE' >> "$GITHUB_OUTPUT"
+          const { series, phase } = require('./docs/diagnostics/sic-clarity-lot-3/replay-request.json');
+          if (series === 'series-19') {
+            if (!['review', 'strict'].includes(phase)) throw Error('Unrecognized phase');
+            if (process.env.GITHUB_EVENT_NAME === 'pull_request' && phase !== 'strict')
+              throw Error('Finish the independent field review before integration');
+          }
+          console.log('mode=' + (series === 'series-19' ? phase : 'historical'));
+          NODE
+  continuity:
+    needs: request
+    # Pull requests already run the continuity workflow on their own.
+    if: needs.request.outputs.mode == 'strict' && github.event_name != 'pull_request'
+    uses: ./.github/workflows/sic-continuity.yml
   priority-review:
+    needs: request
     name: Lot 3 producer tests and chronological evidence
     runs-on: ubuntu-24.04
     timeout-minutes: 45
@@ -40,6 +70,9 @@ jobs:
           node --test tests/sic-measured-positions.test.ts tests/sic-prepared-physical-return.test.ts tests/sic-choice-prepared-physical-step.test.ts tests/sic-choice-contact-step-check.test.ts tests/sic-choice-field-carry-step.test.ts tests/sic-carry-contact-return.test.ts tests/sic-scoring-contact.test.ts |& tee "$RUNNER_TEMP/sic-clarity-lot-3/validation/physical-tests.log"
           node --test tests/sic-choice-linked-opening-rationale.test.ts tests/sic-choice-basic-link-rationale.test.ts tests/sic-choice-support-link-rationale.test.ts tests/sic-visible-reduction-clarity.test.ts tests/sic-contact-prefix-causality.test.ts tests/sic-periodic-relay-dependency.test.ts tests/sic-choice-route-rationales.test.ts tests/sic-plate-link.test.ts tests/sic-choice-indicated-jump-rationale.test.ts tests/sic-highlighted-transfer-clarity.test.ts tests/sic-layered-fit-action-rationale.test.ts tests/sic-choice-relay-link-rationale.test.ts tests/sic-invited-capture-clarity.test.ts tests/sic-pattern-step-rationale.test.ts tests/sic-material-assembly-clarity.test.ts tests/sic-material-route-patrol.test.ts |& tee "$RUNNER_TEMP/sic-clarity-lot-3/validation/producer-tests.log"
           node --test tests/sic-series18*.test.ts |& tee "$RUNNER_TEMP/sic-clarity-lot-3/validation/series-18-tests.log"
+          if [ "${{ needs.request.outputs.mode }}" != historical ]; then
+            node --test tests/sic-series19*.test.ts |& tee "$RUNNER_TEMP/sic-clarity-lot-3/validation/series-19-tests.log"
+          fi
           node scripts/validate-sic-clarity-lot-3-admissions.mjs "$RUNNER_TEMP/sic-clarity-lot-3/validation/admission-validation.json" |& tee "$RUNNER_TEMP/sic-clarity-lot-3/validation/admission-validation.log"
       - name: Prepare the game backends
         run: node scripts/prepare-python.mjs
@@ -48,13 +81,28 @@ jobs:
         run: |
           series=$(node -p 'require("./docs/diagnostics/sic-clarity-lot-3/replay-request.json").series')
           args=()
-          if [ "$series" = series-18 ]; then
+          if [ "$series" = series-19 ]; then
+            if [ "${{ needs.request.outputs.mode }}" = strict ]; then
+              echo "verification=19" >> "$GITHUB_OUTPUT"
+            fi
+          elif [ "$series" = series-18 ]; then
             echo "verification=18" >> "$GITHUB_OUTPUT"
           elif [ "$GITHUB_EVENT_NAME" = "pull_request" ]; then
             args+=(--contact-witnesses)
             echo "verification=17" >> "$GITHUB_OUTPUT"
           fi
           node scripts/run-sic-clarity-lot-3.mjs "$RUNNER_TEMP/sic-clarity-lot-3" "${args[@]}"
+      - name: Export the reader comparison separately from all native journals
+        if: needs.request.outputs.mode != 'historical'
+        run: |
+          cd "$RUNNER_TEMP/sic-clarity-lot-3"
+          node <<'NODE'
+          const read = path => JSON.parse(require('fs').readFileSync(path, 'utf8'));
+          const log = (label,value) => console.log('S19_'+label+' '+JSON.stringify(value));
+          const report = read('report.json');
+          log('REPORT',report);
+          log('COVERAGE',read('series-19-coverage.json'));
+          NODE
       - name: Reconcile the exact catalogue and open the selected decisions in Chromium
         if: steps.replay.outputs.verification != ''
         env:
@@ -65,11 +113,15 @@ jobs:
           node scripts/build-sic-choice-rationale-registry.mjs > "$dir/validation/historical.log"
           git diff --exit-code --stat -- scripts/sic-choice-rationale-reviewed.json src/sic/choice-rationale-reviewed.json
           node scripts/verify-sic-integration-retained.mjs
-          node "docs/diagnostics/sic-clarity-lot-3/verify-$SERIES-integration.mjs" "$dir"
+          if [ "$SERIES" = 17 ]; then
+            node docs/diagnostics/sic-clarity-lot-3/verify-17-integration.mjs "$dir"
+          else
+            node docs/diagnostics/sic-clarity-lot-3/verify-18-integration.mjs "$dir"
+          fi
           npm install --prefix "$RUNNER_TEMP/sic-browser" --no-save --package-lock=false playwright@1.56.1
           "$RUNNER_TEMP/sic-browser/node_modules/.bin/playwright" install chromium
           node scripts/verify-sic-joint-viewer.mjs "$dir/projection" "$dir/viewer" --physical
-          if [ "$SERIES" = 18 ]; then
+          if [ "$SERIES" != 17 ]; then
             node docs/diagnostics/sic-clarity-lot-3/verify-18-integration.mjs "$dir" --check-browser
           fi
       - name: Preserve exact native receipts, summaries and public observations

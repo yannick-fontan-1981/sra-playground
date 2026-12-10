@@ -12,6 +12,7 @@ import { resolutionSentence, resultClauses } from '../src/sic/resolution-languag
 
 const requestPath = 'docs/diagnostics/sic-clarity-lot-3/replay-request.json';
 const request = JSON.parse(readFileSync(requestPath, 'utf8'));
+const quiet = ['series-17', 'series-18', 'series-19'].includes(request.series);
 const allowed = ['PRTL', 'KA59', 'LF52', 'AMZE', 'CAVA', 'CLRS', 'DAME', 'ELAS', 'LIFE', 'LKEY', 'LP85', 'POLA', 'SIGN', 'SMLP', 'SS01', 'SS05', 'STCK', 'SU15', 'SYME', 'TN36', 'WEAV'];
 assert.ok(Array.isArray(request.games) && request.games.length && request.games.length <= 3);
 assert.equal(new Set(request.games).size, request.games.length);
@@ -105,7 +106,7 @@ for (const code of scheduled) {
       };
       reading.push(item);
       appendFileSync(join(destination, 'chronological-reading.jsonl'), JSON.stringify(item) + '\n');
-      if (!['series-17','series-18'].includes(request.series)) console.log('SIC_LOT3_READING ' + JSON.stringify(item));
+      if (!quiet) console.log('SIC_LOT3_READING ' + JSON.stringify(item));
       if (selected.has(row.sequence)) {
         const proposal = row.availableDecision?.proposal;
         const packet = { ...item, facts: step.choice?.facts ?? null, choice: step.choice ?? null,
@@ -114,7 +115,7 @@ for (const code of scheduled) {
             'route', 'contactFrontierForecast', 'mechanismForecast', 'layout', 'steps', 'sicSituationCard', 'actions'].filter(key => proposal[key] !== undefined)
             .map(key => [key, proposal[key]])) : null };
         writeFileSync(join(destination, 'action-' + row.sequence + '.json'), JSON.stringify(packet, null, 2) + '\n');
-        if (!['series-17','series-18'].includes(request.series)) console.log('SIC_LOT3_PACKET ' + JSON.stringify(packet));
+        if (!quiet) console.log('SIC_LOT3_PACKET ' + JSON.stringify(packet));
       }
     }
     assert.equal(reading.length, native.actions, code + ': full chronological reading export');
@@ -137,10 +138,12 @@ for (const code of scheduled) {
 report.finishedAt = new Date().toISOString();
 report.verified = !failed;
 save();
-if (!failed && ['series-17','series-18'].includes(request.series)) {
-  const { verify } = await import('../docs/diagnostics/sic-clarity-lot-3/verify-17.mjs');
-  verify(output,report);
-  if (request.series === 'series-18') execFileSync(process.execPath,
+if (!failed && quiet) {
+  if (request.series !== 'series-19') {
+    const { verify } = await import('../docs/diagnostics/sic-clarity-lot-3/verify-17.mjs');
+    verify(output,report);
+  }
+  if (request.series !== 'series-17') execFileSync(process.execPath,
     ['docs/diagnostics/sic-clarity-lot-3/audit-18.mjs',output], { stdio:'inherit' });
 } else console.log('SIC_LOT3_REPORT ' + JSON.stringify(report));
 process.exitCode = failed ? 1 : 0;

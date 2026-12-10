@@ -20,12 +20,18 @@ const games = ['SS01', 'SS05'];
 const fields = { Why: 'reason', Check: 'expectation', Observed: 'result' };
 const counts = { SS01: [36,32,42,79,61,116,37,41], SS05: [36,65,51,87,31,26,59,38] };
 const previous = local('series-17-review.json');
-const current = local('series-18-review.json');
+const rounds = [[...previous.decisions, { ...previous.witness, approved: ['Check', 'Observed'] }],
+  local('series-18-review.json').decisions];
+assert.ok(['series-18', 'series-19'].includes(request.series));
+const revision = request.series === 'series-19';
+if (revision) {
+  assert.equal(request.phase, 'strict');
+  rounds.push(local('series-19-review.json').decisions);
+}
 const address = (game, sequence) => game + '-' + sequence;
 const sampleId = sample => address(sample.game, sample.sequence);
 const targets = { SS01: [37,41,56,376,434,438,439,440], SS05: [90,139,140] };
 const reviewed = new Map();
-assert.equal(request.series, 'series-18');
 assert.equal(source.series, request.series);
 assert.equal(source.verified, true);
 assert.equal(source.sourceSha, execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim());
@@ -35,7 +41,7 @@ for (const game of games) {
   assert.ok(request.priorityActions[game].length);
   targets[game] = [...new Set([...targets[game], ...request.priorityActions[game]])].sort((a,b) => a-b);
 }
-for (const rows of [[...previous.decisions, { ...previous.witness, approved: ['Check', 'Observed'] }], current.decisions]) {
+for (const rows of rounds) {
   const seen = new Set();
   for (const row of rows) {
     const key = address(row.game, row.action);
@@ -49,6 +55,14 @@ for (const rows of [[...previous.decisions, { ...previous.witness, approved: ['C
   }
 }
 assert.ok(reviewed.get('SS01-376').approved.includes('Why'), 'missing reviewed Why at SS01 A376');
+if (revision) {
+  for (const [game, critical] of Object.entries({ SS01: [374,375,376,377], SS05: [359,388,390] }))
+    for (const action of critical) assert.ok(targets[game].includes(action), game + action + ' browser witness');
+  for (const [game, minimum] of [['SS01',400],['SS05',491]]) {
+    const inherited = rounds[1].filter(r=>r.game===game).reduce((sum,r)=>sum+r.approved.length,0);
+    assert.equal(inherited, minimum);
+  }
+}
 const ids = games.flatMap(game => targets[game].map(n => address(game,n)));
 const samplesFile = file('field-review-viewer.json');
 if (process.argv[3] === '--check-browser') checkBrowser();
@@ -59,7 +73,14 @@ else project();
 // after-image. Require the native transition and an explicit editorial reserve.
 function expectedImages(sample) {
   const { step } = sample;
-  assert.ok(step.decisionBoard?.rows && step.proof?.before, sampleId(sample));
+  assert.ok(step.decisionBoard?.rows, sampleId(sample));
+  // A fully unchanged observation can have only the board at decision time.
+  // Require the byte-equivalent return and keep all three labels reserved.
+  if (revision && !step.proof) {
+    assert.ok(!step.completed && Object.values(sample.expected).every(p=>p.status==='prewritten'), sampleId(sample));
+    return 1;
+  }
+  assert.ok(step.proof?.before, sampleId(sample));
   if (step.proof.after) return 3;
   assert.ok(step.completed && step.proof.projectedMove && step.proof.after === null, sampleId(sample));
   assert.equal(sample.expected.result.status, 'prewritten');
@@ -73,7 +94,7 @@ function project() {
   const data = createProjection(source.sourceSha, projection, {
     ...targets, SS01: [...new Set([...targets.SS01, ...controls])],
   });
-  const transitions = new Set();
+  const transitions = new Set(), unchanged = new Set();
   for (const game of source.games) {
     const code = game.code;
     assert.equal(game.verified, true);
@@ -87,6 +108,9 @@ function project() {
       if (row.summary.completed && row.receipt.toLevel === row.receipt.fromLevel + 1
         && row.publicAfter.frames.length === 1 && row.publicAfter.levelsCompleted > row.publicBefore.levelsCompleted)
         transitions.add(address(code, row.sequence));
+      if (revision && !row.summary.proof && row.publicBefore && row.publicAfter &&
+          JSON.stringify(row.publicBefore) === JSON.stringify(row.publicAfter))
+        unchanged.add(address(code, row.sequence));
       data.ingest(row);
     }
     assert.equal(sequence, game.actions);
@@ -119,6 +143,10 @@ function project() {
     }
   }
   assert.equal(approved, proofs.size, 'unexpected exact approvals');
+  for (const game of games) {
+    assert.deepEqual(result.summaries[game].matched, result.summaries[game].qualified,
+      game + ' colour must come from a retained exact approval');
+  }
   const projected = read(samplesFile), all = projected.cases;
   const selected = all.filter(sample => ids.includes(sampleId(sample)));
   assert.deepEqual(selected.map(sampleId), ids);
@@ -130,8 +158,13 @@ function project() {
   }
   for (const sample of selected) {
     const key = sampleId(sample), row = reviewed.get(key);
+    if (expectedImages(sample) === 1) assert.ok(unchanged.has(key), key + ' missing unchanged observation');
     if (expectedImages(sample) === 2) assert.ok(transitions.has(key), key + ' missing transition');
-    if (!row) continue;
+    if (!row) {
+      for (const field of Object.values(fields))
+        assert.equal(sample.expected[field].status, 'prewritten', key + '/' + field);
+      continue;
+    }
     for (const [label, field] of Object.entries(fields)) {
       const expected = sample.expected[field], admitted = row.approved.includes(label);
       assert.equal(expected.status, admitted ? 'composed_qualified' : 'prewritten', key + '/' + field);
@@ -143,7 +176,7 @@ function project() {
   // The browser compares against the full catalogue installed for all games.
   copyFileSync(file('field-reviews.json'), file('partial-field-reviews.json'));
   copyFileSync(registry, file('field-reviews.json'));
-  console.log('S18_MATCHES', JSON.stringify({ approved, targets: selected.length, summaries: result.summaries }));
+  console.log(revision ? 'S19_MATCHES' : 'S18_MATCHES', JSON.stringify({ approved, targets: selected.length, summaries: result.summaries }));
 }
 
 function checkBrowser() {
@@ -163,6 +196,6 @@ function checkBrowser() {
     assert.deepEqual(Object.keys(entry.fields), Object.values(fields));
     assert.ok(entry.links.length && entry.links.every(l => l.target > 0 && l.targetLevel > 0));
   }
-  console.log('S18_VIEWER', JSON.stringify({ source: viewer.git, actions: viewer.cases.length,
+  console.log(revision ? 'S19_VIEWER' : 'S18_VIEWER', JSON.stringify({ source: viewer.git, actions: viewer.cases.length,
     fields: viewer.fields, colors: viewer.colors, images: viewer.images, links: viewer.links }));
 }

@@ -8,11 +8,14 @@ import { createHash } from 'node:crypto';
 import { readAuditJournal } from '../../../scripts/sic-choice-rationale-audit.mjs';
 import { choiceClauseShapeSha256 } from '../../../scripts/sic-choice-rationale-review.mjs';
 import { selectDecisiveMoments } from '../../../scripts/sic-explainability-rating.mjs';
+import { exactFieldDigest } from '../../../src/sic/resolution-explanation-migration.ts';
 import { resolutionSentence, resultClauses } from '../../../src/sic/resolution-language-en.ts';
 
 const root = process.argv[2], read = path => JSON.parse(readFileSync(join(root,path)));
 const report = read('report.json'), source = report.sourceSha;
-assert.ok(report.verified && report.series === 'series-18');
+assert.ok(report.verified && ['series-18','series-19'].includes(report.series));
+const series = report.series.slice('series-'.length);
+const revision = series === '19';
 assert.deepEqual(report.games.map(g=>g.code),['SS01','SS05']);
 const hash = v => createHash('sha256').update(v).digest('hex'), digest = v=>hash(JSON.stringify(v));
 const key = e => (e.kind==='recovery' ? e.operation+':' : '')+e.sequence;
@@ -21,10 +24,23 @@ const short = ref => ref?.slice(ref.indexOf(':epoch:'));
 const local = path => readFileSync(new URL(path,import.meta.url));
 const manifest=JSON.parse(local('series-16-manifest.json'));
 const fields={Why:'reason',Check:'expectation',Observed:'result'}, coverage={};
+// The two native readings were extracted from artifact 16462736649, run 48658732686.
+// Keep the original observations as an independent physical reference.
+const previousSource='8bbf37e60bc959c34d9433043b51d4a667c27c72';
+const baseline=revision ? gunzipSync(local('series-18-readings.json.gz')) : null;
+if(baseline)assert.equal(hash(baseline),'5618e49218c291bfe28ca5386c7351fb96e03bc99462300e0212615defc1c6d3');
+const priorReadings=baseline && JSON.parse(baseline);
+const previous=revision ? JSON.parse(local('series-18-review.json')).decisions : [];
+const delta={source,previousSource,wordingReference:baseline?'series-18':'series-16',games:{}};
 for(const {code:game,actions,verified,comparison} of report.games) {
   const name='series-16-'+game+'-timeline.json.gz', bytes=local(name);
   assert.equal(hash(bytes),manifest.files.find(f=>f.path===name).sha256);
-  const {reading:prior}=JSON.parse(gunzipSync(bytes));
+  const {reading:original}=JSON.parse(gunzipSync(bytes));
+  const prior=priorReadings?.[game] ?? original;
+  assert.equal(prior.length,original.length);
+  const approved=new Map(previous.filter(r=>r.game===game).map(r=>[r.action,r]));
+  const changes=delta.games[game]={legacy:[],candidate:[],reviewAgain:[],unchangedApprovals:0};
+  const retained=new Set(),levels=new Map();
   const native=read(game+'/native.jsonl');
   assert.ok(verified && Object.values(comparison.checks).every(Boolean));
   assert.ok(native.sourceSha===source && !native.sourceDirty && native.startLevel===1 && native.levels===8);
@@ -57,12 +73,31 @@ for(const {code:game,actions,verified,comparison} of report.games) {
     if(a.kind!=='action') continue;
     const r=reading[n-1], orig=prior[n-1], step=a.summary;
     assert.equal(n,decisions.length+1);
-    for(const field of ['level','command','action','completed','legacy'])assert.deepEqual(r[field],orig[field],game+n+field);
+    for(const field of ['level','command','action','completed']) {
+      assert.deepEqual(r[field],orig[field],game+n+field);
+      assert.deepEqual(r[field],original[n-1][field],game+n+field);
+    }
+    if(revision) {
+      if(baseline)assert.equal(orig.proof.sourceSha,previousSource);
+      assert.equal(r.proof.sourceSha,source);
+      assert.deepEqual(r.legacy,{Why:step.rationale??null,Check:step.expected??null,Observed:step.result??null});
+      levels.set(n,r.level);
+      if(step.choice && step.decisionBoard) retained.add(step.choice.capturedAt.observationRef);
+      if(step.reasoning?.evidenceRef) retained.add(step.reasoning.evidenceRef);
+      for(const recovered of step.recoveryEvents??[])
+        if(recovered.choice && recovered.board) retained.add(recovered.choice.capturedAt.observationRef);
+      for(const proof of [...step.evidence??[],...step.recoveryEvents?.flatMap(e=>e.evidence??[])??[]])
+        if(proof.observationRef && levels.get(proof.beforeAction??proof.action)===proof.level)
+          retained.add(proof.observationRef);
+    } else assert.deepEqual(r.legacy,orig.legacy);
+    const legacyChanged=Object.keys(fields).filter(label=>r.legacy[label]!==orig.legacy[label]);
+    if(legacyChanged.length)changes.legacy.push({action:n,fields:legacyChanged});
     assert.equal(r.proof.byteOffset,offset);
     assert.equal(r.proof.bytes,length);
     for(const [label,v] of [['beforeSha256',a.publicBefore],['afterSha256',a.publicAfter]]) {
       assert.equal(digest(v),r.proof[label]);
       assert.equal(r.proof[label],orig.proof[label]);
+      assert.equal(r.proof[label],original[n-1].proof[label]);
     }
     assert.equal(digest(step),r.proof.summarySha256);
     assert.equal(a.audit?.why??null,texts.Why);
@@ -86,9 +121,21 @@ for(const {code:game,actions,verified,comparison} of report.games) {
       row.text[label]=value;
       if(texts[label]!==orig.candidate[label])row.changed.push(label);
       if(!value||!available||value===r.legacy[label]||(field==='result'&&!resultReady)) continue;
+      const input={gameCode:game,field,choice,clause,legacy:r.legacy[label],palette:a.publicBefore.palette,
+        returnedRef:returned,knownEvidence:retained};
+      const exact=revision ? exactFieldDigest(input) : null;
+      if(revision && !exact)continue;
       row.sha256[label]=hash(value);
       row.signatures[label]=hash(JSON.stringify(['exact-field.v1',game,field,choice,clause,value,r.legacy[label]??null,
         field==='result'?returned:null],(_,v)=>typeof v==='string'&&v.startsWith(id+':epoch:')?v.slice(id.length):v));
+      if(revision) assert.equal(exact,row.signatures[label],game+n+label);
+    }
+    if(row.changed.length)changes.candidate.push({action:n,fields:row.changed});
+    const earlier=approved.get(n);
+    for(const label of earlier?.approved??[]) {
+      if(earlier.signatures[label]===row.signatures[label])changes.unchangedApprovals++;
+      else changes.reviewAgain.push({action:n,label,wordingChanged:earlier.text[label]!==row.text[label],
+        legacyChanged:legacyChanged.includes(label),eligible:!!row.signatures[label]});
     }
     decisions.push(row);
   }
@@ -99,9 +146,16 @@ for(const {code:game,actions,verified,comparison} of report.games) {
   const moments=selectDecisiveMoments(rows,Array.from({length:native.levels},(_,i)=>({level:i+1,status:'won'})));
   const missing=moments.filter(m=>!m.hasDynamicTriplet||!m.sourceChoiceRetained||!m.priorEvidenceLinked);
   const complete=moments.length-missing.length;
-  coverage[game]={series:'18',source,complete,total:moments.length,score:Math.round(50*complete/moments.length)/10,
+  coverage[game]={series,source,complete,total:moments.length,score:Math.round(50*complete/moments.length)/10,
     moments:moments.map(m=>m.id),missing:missing.map(m=>({id:m.id,triplet:m.hasDynamicTriplet,facts:m.sourceChoiceRetained,prior:m.priorEvidenceLinked}))};
   writeFileSync(join(root,game+'-fields.json'),JSON.stringify(decisions));
   console.log(game,actions,frames,complete,moments.length,coverage[game].score);
+  if(revision) {
+    assert.equal(changes.unchangedApprovals+changes.reviewAgain.length,game==='SS01'?400:491);
+    console.log('S19_DELTA',game,JSON.stringify({legacy:changes.legacy,wordingReference:delta.wordingReference,
+      changedActions:changes.candidate.length,reviewAgain:changes.reviewAgain.length,
+      unchangedApprovals:changes.unchangedApprovals}));
+  }
 }
-writeFileSync(join(root,'series-18-coverage.json'),JSON.stringify(coverage,null,2)+'\n');
+if(revision)writeFileSync(join(root,'series-19-delta.json'),JSON.stringify(delta,null,2)+'\n');
+writeFileSync(join(root,report.series+'-coverage.json'),JSON.stringify(coverage,null,2)+'\n');
