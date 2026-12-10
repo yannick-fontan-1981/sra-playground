@@ -42,7 +42,9 @@ export function windowCoverageChoice(facts: WindowCoverageFacts, evidence: reado
     if (edit.remainingAfter !== undefined) clauses.push(edit.remainingAfter === 0
       ? action('reach', { subject: noun('change', { modifier: 'next' }), object: noun('setting', { modifier: 'planned' }), tense: 'should' })
       : action('require', { subject: noun('setting', { modifier: 'planned' }), object: count('change', edit.remainingAfter, undefined, 'remaining'),
-        destination: { preposition: 'after', term: command } }));
+        destination: { preposition: 'after', term: command },
+        ...(edit.field === 'second_field' && edit.expected !== edit.desired && edit.desired !== null
+          ? { purpose: action('reach', { object: value(edit.desired) }) } : {}) }));
     if (edit.reused) clauses.push(action('support', { subject: noun('return', { modifier: 'earlier' }),
       object: noun('effect', { of: noun('control', { modifier: 'selected' }) }), tense: 'past' }));
     checks.push(check(action('change', { subject: setting, origin: value(edit.current), destination: { preposition: 'to', term: value(edit.expected) } })));

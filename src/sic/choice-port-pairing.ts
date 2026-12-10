@@ -159,9 +159,11 @@ export function portPairingChoiceRationale(facts: PortPairingChoiceFacts, eviden
     clause = sentences(...(facts.control.revealedBySelection ? [] : [action('border', { subject: cell, object: piece })]),
       action('test', { subject: command(facts.input, facts.point), object: cell }),
       check(action('change', { subject: noun('cell', { article: 'this' }),
-      object: pair(noun('shape', { of: piece }), noun('connection', { plural: true, of: noun('piece', { article: 'this' }) })),
-      purpose: action('prepare', { object: noun('pairing', { article: 'a', modifier: 'different' }) }) })));
-    expected = sentences(action('compare', { object: pair(noun('shape', { of: piece }), noun('connection', { plural: true, of: piece })) }), check(otherPositions()));
+        object: noun('shape', { of: piece }) })),
+      action('allow', { subject: noun('shape', { modifier: 'different', article: 'a' }),
+        object: noun('pairing', { article: 'a', modifier: 'new', of: noun('connection', { plural: true }) }), tense: 'may' }));
+    expected = sentences(action('compare', { object: pair(noun('shape', { of: piece }),
+      noun('connection', { plural: true, article: 'its' })) }), check(otherPositions()));
   } else if (facts.strategy === 'reveal_piece_connectors') {
     criterion = facts.goal ? 'ports.select_displaced_piece' : 'ports.reveal_unmeasured_connections';
     if (!current || !facts.point) return undefined;
