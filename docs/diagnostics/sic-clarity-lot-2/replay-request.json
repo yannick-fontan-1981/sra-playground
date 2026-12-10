@@ -1,31 +1,19 @@
 {
   "schema": "sic.clarity-lot-2-request.v1",
-  "series": "campaign-2-series-03-grid-outline-reflection",
+  "series": "campaign-2-series-04-grouped-paint",
   "baseSha": "8ba33093ab9a5df17b87dfc1e78ff1cf37d76a65",
   "baselineSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
   "games": [
-    "SNAR",
-    "RE86",
-    "AR25"
+    "R11L"
   ],
   "requestedFromLevel": 1,
   "parallelWorkers": 1,
   "revision": 1,
   "previousRuns": [
     {
-      "game": "SNAR",
-      "sourceSha": "fb3ba5155ed0f95a2fd41c57be6899fd77dc68c5",
-      "runId": 48573613590
-    },
-    {
-      "game": "RE86",
-      "sourceSha": "fb3ba5155ed0f95a2fd41c57be6899fd77dc68c5",
-      "runId": 48573613590
-    },
-    {
-      "game": "AR25",
-      "sourceSha": "fb3ba5155ed0f95a2fd41c57be6899fd77dc68c5",
-      "runId": 48573613590
+      "game": "R11L",
+      "sourceSha": "11e9a7be13ab3a55491920873054c519ef4bf556",
+      "runId": 48603060246
     }
   ],
   "notes": "Capture and verify the changed evidence and wording. Match all F prefixes, original budgets, commands and public frames from L1. Registry changes follow the comparison."

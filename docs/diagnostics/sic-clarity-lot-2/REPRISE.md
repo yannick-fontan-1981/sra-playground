@@ -4,9 +4,9 @@ La [PR 319](https://github.com/yannick-fontan-1981/sra-playground/pull/319) a li
 
 **Rejeu 1 validé** · [48601497854](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48601497854) sur `b0f70823`, artefact 16430039607. Typage, 305 tests, 290 actions et 18 niveaux depuis L1, aucun écart de parcours. La [revue CATR](campaign-2/catr.md) inclut le nouvel essai de fenêtre d’UPST. Conserver A50 Why en réexaminant la projection de la pièce qui quitte temporairement le cadre. [Croissance](campaign-2/upst.md) et [réparations](campaign-2/rewrite.md) restent des propositions avant installation.
 
-**Rejeu suivant** · R11L après correction du contrôle des quarts de couleur, puis MEMO et SEQN. Vérifier les reçus avant de relancer. Le premier rejeu local de CATR s’est arrêté à 86 commandes, le rejeu GitHub complet fait foi.
+**Rejeu 2 validé** · [48603060246](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48603060246) sur `11e9a7be`, artefact 16432706171. Typage et 306 tests, 18 niveaux, 203 actions. Les [42 résultats de SEQN](campaign-2/seqn.md) et les 60 contrôles de MEMO concordent avec les reçus. Le Check de R11L A2 doit être réadmis séparément. La version locale de SEQN arrêtée à A42 est remplacée par le reçu GitHub complet.
 
-**Référence initiale** · 503 champs admis sur 870. Reprendre les 92 champs orange de R11L, 92 d’UPST et 183 de CATR à partir des lots de rejeu 12, 21 et 24. Préserver les Observed déjà intégrés et vérifier les trois signatures après une modification de la décision capturée. Ni publication ni campagne de 109 jeux sur cette branche.
+**En cours** · Confronter les [33 résultats physiques](campaign-2/physical.md) au [rejeu 3](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48603492783) sur `b0598931`. Réserver RE86 A419. Le rejeu 4 ne concerne que R11L, où la lecture des quarts a été regroupée par résultat et couleur. Les [92 contrôles de SS07](campaign-2/ss07.md) et la variante de CATL dans [les sept autres revues](campaign-2/next-1.md) restent isolés pour intégration commune. Aucun de ces avis ne modifie encore la couleur du texte. Ne pas rejouer les 109 jeux ni publier sur cette branche.
 
 ---
 

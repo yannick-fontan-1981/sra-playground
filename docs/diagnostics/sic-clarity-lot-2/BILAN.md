@@ -2,7 +2,9 @@
 
 La [PR 319](https://github.com/yannick-fontan-1981/sra-playground/pull/319) a livré la v382. La branche du lot a avancé de `e0069cdb` à `8ba33093` sans réécriture. Le registre de `68e774ac` et le rapport de [48573613590](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48573613590) sur `fb3ba515` ont les empreintes publiées. Le [décompte reproductible](campaign-2/baseline.mjs) donne [5 676 admissions et 5 988 champs en attente](campaign-2/baseline.json) sur les 11 664 champs. Les notes du premier passage restent attachées à leur propre source.
 
-**Série 1** · 503 champs admis sur 870. Reprendre les 92 champs orange de R11L, 92 d’UPST et 183 de CATR à partir des lots de rejeu 12, 21 et 24. Préserver les Observed déjà intégrés et vérifier les trois signatures après une modification de la décision capturée. Ni publication ni campagne de 109 jeux sur cette branche.
+**Rejeu 2 validé** · [48603060246](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48603060246) sur `11e9a7be`, artefact 16432706171. Typage et 306 tests, 18 niveaux, 203 actions. Les [42 résultats de SEQN](campaign-2/seqn.md) et les 60 contrôles de MEMO concordent avec les reçus. Le Check de R11L A2 doit être réadmis séparément. La version locale de SEQN arrêtée à A42 est remplacée par le reçu GitHub complet.
+
+**En cours** · Confronter les [33 résultats physiques](campaign-2/physical.md) au [rejeu 3](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48603492783) sur `b0598931`. Réserver RE86 A419. Le rejeu 4 ne concerne que R11L, où la lecture des quarts a été regroupée par résultat et couleur. Les [92 contrôles de SS07](campaign-2/ss07.md) et la variante de CATL dans [les sept autres revues](campaign-2/next-1.md) restent isolés pour intégration commune. Aucun de ces avis ne modifie encore la couleur du texte. Ne pas rejouer les 109 jeux ni publier sur cette branche.
 
 ---
 

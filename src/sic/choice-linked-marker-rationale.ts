@@ -119,7 +119,6 @@ export function linkedGroupRouteChoice(f: LinkedGroupFacts, evidence: readonly s
     location: at(f.destination) }) : destination;
   const contact = same(f.nextCenter, f.destination);
   const supplied = f.pickupQuarters?.filter((ink, i) => ink !== f.color && ink !== f.beforeQuarters?.[i]) ?? [];
-  const kept = f.beforeQuarters?.filter(ink => ink !== f.color) ?? [];
   const rejected = f.lastRejected;
   const revision: Clause[] = rejected ? [action('confirm', {
     subject: noun('return', { modifier: 'earlier', evidenceActionRef: rejected.observationRef }),
@@ -159,18 +158,30 @@ export function linkedGroupRouteChoice(f: LinkedGroupFacts, evidence: readonly s
     : action('have', { subject: noun('route'), object: count('move', f.remaining, undefined, 'remaining'),
       destination: { preposition: 'before', term: noun('contact', { with: next }) } });
   const colorGoal: Clause[] = pickup && supplied.length ? [
-    action('have', { subject: next, object: colors(supplied) }),
+    ...(contact && !f.selecting ? [] : [action('have', { subject: next, object: colors(supplied) })]),
     action('require', { subject: noun('pattern', { of: destination }), object: colors(supplied) }),
   ] : [];
-  // A source can paint just one or two quarters. Only describe a transfer
-  // at the projected contact, never during a preceding selection or approach.
-  const quarters = ['upper left', 'upper right', 'lower left', 'lower right'] as const;
-  if (!f.selecting && contact && f.pickupQuarters?.length === 4 && f.beforeQuarters?.length === 4) {
-    f.pickupQuarters.forEach((ink, i) => {
-      if (ink !== f.color && ink !== f.beforeQuarters![i]) colorGoal.push(action('become', {
-        subject: noun('quarter', { modifier: quarters[i], of: noun('piece') }), object: color(ink), tense: 'should',
-      }));
-    });
+  // Group by outcome and ink. A source can paint one quarter while leaving
+  // an already painted neighbor intact, even if both finish the same color.
+  const paintChecks: Clause[] = [];
+  if (!f.selecting && contact && supplied.length && f.pickupQuarters?.length === 4 && f.beforeQuarters?.length === 4) {
+    const quarters = ['upper left', 'upper right', 'lower left', 'lower right'] as const;
+    for (const changed of [true, false]) {
+      const groups = new Map<number, ReturnType<typeof noun>[]>();
+      f.pickupQuarters.forEach((ink, i) => {
+        const before = f.beforeQuarters![i]!;
+        const after = ink === f.color ? before : ink;
+        if ((before !== after) !== changed) return;
+        const parts = groups.get(after) ?? [];
+        parts.push(noun('quarter', { modifier: quarters[i]! }));
+        groups.set(after, parts);
+      });
+      for (const [ink, parts] of groups) {
+        const subject = parts.length === 1 ? parts[0]! : termList(...parts);
+        if (changed) colorGoal.push(action('become', { subject, object: color(ink), tense: 'should' }));
+        paintChecks.push(check(action(changed ? 'become' : 'remain', { subject, object: color(ink) })));
+      }
+    }
   }
   const preserve = f.earlierContacts.map(point => action('stay', {
     subject: noun('contact', { modifier: 'earlier', location: at(point) }), state: 'unchanged',
@@ -178,20 +189,10 @@ export function linkedGroupRouteChoice(f: LinkedGroupFacts, evidence: readonly s
   const expected = f.selecting ? check(relate('and', action('become', { subject: marker, state: 'active' }),
     action('stay', { subject: noun('piece', { plural: true }), manner: 'in place' }))) : sentences(
     check(action('reach', { subject: piece, object: noun('center', { modifier: 'projected', location: at(f.nextCenter) }) })),
-    ...(contact && pickup && supplied.length ? [check(action('include', {
-      subject: noun('pattern', { of: piece }), object: colors(supplied),
-    })), ...(kept.length ? [check(action('keep', { subject: piece, object: colors(kept) }))] : [])] : []),
+    ...paintChecks,
     ...(contact && !pickup ? [check(action('change', { subject: noun('color', { of: noun('mark', {
       plural: true, of: destination,
     }) }) }))] : []),
-    ...(contact && pickup && supplied.length && f.beforeQuarters?.length === 4 && f.pickupQuarters?.length === 4
-      ? f.beforeQuarters.flatMap((ink,i) => {
-        const added = f.pickupQuarters![i]!;
-        const part = noun('quarter', { modifier: quarters[i], of: noun('piece') });
-        return added === f.color || added === ink
-          ? [check(action('stay', { subject: part, state: 'unchanged' }))]
-          : [check(action('become', { subject: part, object: color(added) }))];
-      }) : []),
     ...preserve.map(clause => check(clause)),
   );
   return choiceRationale('linked_group.' + (f.selecting ? 'select_for_next_move'

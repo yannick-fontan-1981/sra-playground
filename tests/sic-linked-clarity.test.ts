@@ -58,11 +58,11 @@ test('selection is stated before its next movement and its Check never promises 
 
 test('a source contact checks supplied and retained colors, while an approach does not claim acquisition', () => {
   const contact = render(linkedGroupRouteChoice(base, evidence));
-  assert.match(contact.check, /includes green/);
-  assert.match(contact.check, /keeps red/);
+  assert.match(contact.check, /upper left quarter and the lower left quarter become green/);
+  assert.match(contact.check, /upper right quarter and the lower right quarter remain red/);
   assert.match(contact.check, /earlier contact at pixel \(26, 28\).*unchanged/);
   const approach = render(linkedGroupRouteChoice({ ...base, nextCenter: [9, 11], remaining: 1 }, evidence));
-  assert.doesNotMatch(approach.check, /includes green|keeps red/);
+  assert.doesNotMatch(approach.check, /green|red quarter|remain red/);
   assert.match(approach.why, /1 remaining move/);
   assert.equal(approach.captured.facts.remaining, 1);
 });
@@ -72,7 +72,7 @@ test('a completed earlier contact is preserved separately from the new target re
     pickupQuarters: null }, evidence));
   assert.match(final.check, /color of the marks of the marked destination at pixel \(21, 23\) changes/);
   assert.match(final.check, /earlier contact at pixel \(26, 28\).*unchanged/);
-  assert.doesNotMatch(final.check, /includes green/);
+  assert.doesNotMatch(final.check, /upper left quarter and the lower left quarter become green/);
 });
 
 test('a refusal links the new choice to the excluded placement without turning it into a successful measurement', () => {
@@ -200,6 +200,9 @@ test('only a consistent projection names the contributing points and rounds a fr
 
 test('the measured pickup and its forecast distinguish painted and retained quarters', () => {
   const { check } = render(linkedGroupRouteChoice(base, evidence));
-  assert.match(check, /upper left quarter of the piece becomes green/);
-  assert.match(check, /lower right quarter of the piece stays unchanged/);
+  assert.equal((check.match(/Check whether/g) ?? []).length, 4);
+  const mixed = render(linkedGroupRouteChoice({ ...base, beforeQuarters: [0, 2, 2, 1] }, evidence)).check;
+  assert.match(mixed, /upper left quarter becomes green/);
+  assert.match(mixed, /upper right quarter and the lower left quarter remain green/);
+  assert.match(mixed, /lower right quarter remains red/);
 });
