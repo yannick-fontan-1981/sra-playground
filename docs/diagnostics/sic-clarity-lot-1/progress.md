@@ -1,5 +1,9 @@
 # SIC — clarté du lot 1
 
+## 10 décembre · Synchronisation effective avec main à la tête de la PR #320
+
+Fusion poussée `80644ee0341241730cc8dc10547b9ae8d7b54271`, zéro commit de retard sur `1e48ce6c03513fe87ef14be3f751fe5031a7fd01`. Le [contrôle 48645699240](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48645699240) a réussi la comparaison des 21 catalogues et les 217 revalidations exactes. FT09, SPOR, ESCT et les cinq resets communs sont également vérifiés. L’étape de reconstruction a échoué sur l’option ajoutée `--require-all`. Le manifeste de main déclare déjà deux catalogues G manquants, `review-root.json` et `review-architecture-b.json`. Conserver cette liste exacte et vérifier la reproduction des deux registres générés octet par octet. Relancer le typage, les tests des deux lots, le rapprochement des preuves et les tickets scellés sans relancer le solveur.
+
 ## 10 décembre · Prise en compte de la PR #320 pendant le contrôle final
 
 La [vérification sur `ebba9420`](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48643549045) a réussi avec 248 tests. Elle a reproduit 2 999 choix et les 1 498 mesures dédiées. La tête de main a ensuite été revérifiée. Les quatre commits de la PR #320 sur SS01 et SS05 l’ont portée à `1e48ce6c03513fe87ef14be3f751fe5031a7fd01`.

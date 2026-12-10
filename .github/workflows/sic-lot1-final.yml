@@ -46,8 +46,11 @@ jobs:
           test "$(jq -r '.registryBlob' "$D/verification.json")" = "$(git rev-parse HEAD:src/sic/exact-field-reviews.json)"
           mapfile -t suite < <(jq -r '.unitTests[]' "$D/series.json")
           node scripts/verify-sic-integration-retained.mjs
-          node scripts/build-sic-choice-rationale-registry.mjs --require-all > "$RUNNER_TEMP/report/registry.log"
-          git diff --exit-code --stat -- scripts/sic-choice-rationale-reviewed.json src/sic/choice-rationale-reviewed.json
+          # The historical registry explicitly lists two missing delegated catalogues.
+          # Require the exact same omissions and the exact same generated output.
+          node scripts/build-sic-choice-rationale-registry.mjs > "$RUNNER_TEMP/report/registry.log"
+          jq -e '.missingCatalogues == ["docs/diagnostics/sic-choice-rationale-109/review-root.json","docs/diagnostics/sic-choice-rationale-109/review-architecture-b.json"]' scripts/sic-choice-rationale-reviewed.json
+          git diff --exit-code --stat -- scripts/sic-choice-rationale-reviewed.json src/sic/choice-rationale-reviewed.json || { git diff --unified=0 -- scripts/sic-choice-rationale-reviewed.json | cut -c1-150 | head -35; exit 1; }
           suite+=(tests/sic-carry-contact-return.test.ts tests/sic-choice-contact-step-check.test.ts tests/sic-choice-field-carry-step.test.ts tests/sic-choice-prepared-physical-step.test.ts tests/sic-measured-positions.test.ts tests/sic-prepared-physical-return.test.ts tests/sic-scoring-contact.test.ts)
           P=docs/diagnostics/sic-clarity-integration/lot-1-observed
           node --test --test-concurrency=1 "${suite[@]}" "$P"/*-return.test.mjs "$P"/*-choice.test.mjs > "$RUNNER_TEMP/report/tests.log" 2>&1 || { tail -100 "$RUNNER_TEMP/report/tests.log"; exit 1; }
@@ -59,6 +62,7 @@ jobs:
           mkdir -p "$RUNNER_TEMP/report"
           node scripts/verify-sic-lot1-campaign.mjs | tee "$RUNNER_TEMP/report/checks.log"
       - name: Recheck protected continuity against the original tickets
+        if: always() && !cancelled()
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
