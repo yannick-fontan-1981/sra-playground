@@ -1,6 +1,6 @@
 import { choiceRationale } from './choice-rationale.ts';
 import type { DeliveryChoiceFacts as BaseFacts } from './choice-delivery-rationales.ts';
-import { action, check, compareTerms, count, input, noun, pair, relate, sentences, site, termList, type Clause, type Term } from './reasoning-english.ts';
+import { action, check, compareTerms, count, input, noun, pair, relate, sentences, site, such, termList, type Clause, type Term } from './reasoning-english.ts';
 type Cell=readonly [number,number];
 export type DeliveryChoiceFacts=BaseFacts & { currentPartInk?:number; partExpectation?:'projected'|'unchanged'; withdrawnContact?:Cell;
   routeParts?: readonly { site: Cell; ink: number|null }[];
@@ -70,11 +70,11 @@ function revisionClauses(f:DeliveryChoiceFacts,evidence:readonly string[]):Claus
     ||expected.some(([cell,border],i)=>!same(cell,actual[i]![0])||border===actual[i]![1]))return [fallback];
   const observedPart=(cell:Cell,border:number|null):Term=>noun('piece',{
     article:border===null?'no':'a',location:at(cell),...(border===null?{}:{with:noun('border',{ink:border})})});
-  return [action('contradict',{subject:returned,object:noun('placement',{modifier:'projected'}),tense:'past'}),
-    ...expected.flatMap(([cell,border],i)=>[
-      action('expect',{subject:noun('route',{modifier:'earlier'}),object:observedPart(cell,border),tense:'past'}),
-      action('show',{subject:returned,object:observedPart(cell,actual[i]![1]),tense:'past'}),
-    ])];
+  // Link each expectation directly to its witnessed contradiction. Only the
+  // actual side of the comparison cites the return.
+  return expected.map(([cell,border],i)=>relate('but',
+    action('expect',{subject:noun('route',{modifier:'earlier'}),object:observedPart(cell,border),tense:'past'}),
+    action('show',{subject:returned,object:observedPart(cell,actual[i]![1]),tense:'past'}),'comma'));
 }
 const turnsInPlace=(f:DeliveryChoiceFacts)=>!!f.prediction&&same(f.pose,f.prediction.pose)&&!same(f.face,f.prediction.face);
 function attachmentApproach(f:DeliveryChoiceFacts,position:Cell,part:Cell):Clause {
@@ -126,8 +126,8 @@ function deliveryExpected(f:DeliveryChoiceFacts):Clause {
         subject:noun('carrier',{modifier:'other',...(peer?{location:at(peer.carrier)}:{})}),
         object:noun('contact',{modifier:peer?'open':'predicted',location:at(site)}),
         ...(!peer&&f.interceptApproach!.forecastTurns===1?{destination:{preposition:'on' as const,term:noun('turn',{modifier:'current'})}}:{})})),
-      check(action('stay',{subject:noun('carrier',{modifier:'controlled'}),location:at(f.pose)})),
-      check(action('keep',{subject:carrier,object:noun('orientation',{modifier:direction(f.face)})})));
+      check(relate('and',action('stay',{subject:noun('carrier',{modifier:'controlled'}),location:at(f.pose)}),
+        action('keep',{subject:such('it'),object:noun('orientation',{modifier:direction(f.face)})}))));
   }
   if(f.intercept) {
     clauses.push(check(action('leave',{subject:noun('carrier',{modifier:'other'}),object:target('contact',f.goal)})));
@@ -256,15 +256,17 @@ export function deliveryChoiceRationale(f:DeliveryChoiceFacts,evidence:readonly 
       else clauses.push(action('deliver',{object:part,destination:{preposition:'to',term:target('receiver',route.receiver)}}));
       clauses.push(action('require',{subject:noun('route',{modifier:'selected'}),object:count('command',route.actions-f.index,undefined,'remaining')}));
       if(f.index===0) {
-        clauses.push(action('find',{subject:noun('model'),object:count('route',route.count,undefined,'complete'),tense:'past'}));
-        if(route.count>1)clauses.push(action('minimize',{subject:noun('selection'),object:noun('count',{of:noun('command',{plural:true})})}));
+        clauses.push(route.count>1
+          ? action('need',{subject:noun('route',{article:'this'}),object:noun('command',{modifier:'fewest',plural:true}),
+            destination:{preposition:'among',term:count('route',route.count,undefined,'complete')}})
+          : action('find',{subject:noun('model'),object:count('route',route.count,undefined,'complete'),tense:'past'}));
         // Only compare the complete shortlist for the same load. This
         // explains the current ranking, not why a prior option vanished.
         if(f.held&&route.count>1&&route.count===route.alternatives.length+1
           &&route.alternatives.every(other=>same(other.part,route.part)&&!same(other.receiver,route.receiver)
             &&other.actions>route.actions)) {
           for(const other of route.alternatives) clauses.push(action('need',{
-            subject:noun('carrier',{modifier:'controlled'}),tense:'would',object:count('command',other.actions),
+            subject:such('SIC'),tense:'would',object:count('command',other.actions),
             purpose:action('deliver',{object:noun('piece',{modifier:'same'}),
               destination:{preposition:'to',term:target('receiver',other.receiver)}})}));
         }
@@ -278,14 +280,14 @@ export function deliveryChoiceRationale(f:DeliveryChoiceFacts,evidence:readonly 
         && !same(f.prediction.pose,f.prediction.cargo) && !same(f.pose,f.prediction.pose)
         && f.held[0]-f.pose[0]===f.prediction.cargo[0]-f.prediction.pose[0]
         && f.held[1]-f.pose[1]===f.prediction.cargo[1]-f.prediction.pose[1]) {
-        const landing=target('site',f.prediction.pose);
+        const landing=at(f.prediction.pose);
         // The load can enter the square the carrier is about to vacate.
         // Requiring both landing sites to be empty now would be incorrect.
         const follows=same(f.prediction.cargo,f.pose);
         const advance=action('move',{subject:noun('carrier'),destination:{preposition:'to',term:at(f.prediction.pose)},tense:'should'});
         const load=action('move',{subject:noun('piece',{modifier:'held'}),destination:{preposition:'to',term:at(f.prediction.cargo)},tense:'can'});
-        clauses.push(follows ? relate('so',advance,load,'comma') : action('require',{subject:noun('move',{modifier:'next'}),
-          object:noun('clearance',{of:pair(landing,target('site',f.prediction.cargo))})}));
+        clauses.push(follows ? relate('so',advance,load,'comma') : action('need',{subject:noun('move',{modifier:'next'}),
+          object:noun('space',{article:undefined,location:pair(landing,at(f.prediction.cargo))})}));
       }
     }
   }else if(f.transfer){
@@ -306,9 +308,9 @@ export function deliveryChoiceRationale(f:DeliveryChoiceFacts,evidence:readonly 
         destination:{preposition:'for',term:pair(noun('carrier',{modifier:'controlled'}),part)}}));
     } else {
       clauses.push(attachmentApproach(f,route.contact,route.part));
-      clauses.push(action('be',{subject:noun('destination',{of:part}),object:landing}));
+      clauses.push(action('be',{subject:noun('destination',{modifier:'planned'}),object:landing}));
     }
-    if(route.handoff) clauses.push(action('allow',{subject:noun('placement',{location:at(route.landing)}),object:noun('carrier',{modifier:'other'}),
+    if(route.handoff) clauses.push(action('allow',{subject:noun('placement',route.receivingContact?{location:at(route.landing)}:{article:'this'}),object:noun('carrier',{modifier:'other'}),
       // This is the receiving contact selected by the sector route, not an
       // observed carrier position. Its use stays conditional on future pickup.
       // The border and position above describe the current piece, not
@@ -317,9 +319,9 @@ export function deliveryChoiceRationale(f:DeliveryChoiceFacts,evidence:readonly 
         ...(route.receivingContact?{origin:at(route.receivingContact)}:{})}),tense:'may'}));
     if(f.route) clauses.push(action('require',{subject:noun('leg',{modifier:'current'}),object:count('move',f.route.remaining,undefined,'remaining')}));
     if(route.count>1&&f.index===0) {
-      clauses.push(action('require',{subject:noun('route',{modifier:'selected'}),object:count('command',route.moves),
+      clauses.push(action('use',{subject:noun('route',{article:'this'}),object:count('command',route.moves),
         destination:{preposition:'for',term:noun('movement',{article:undefined})}}));
-      clauses.push(action('minimize',{subject:noun('route',{modifier:'selected'}),object:noun('count',{of:noun('command',{plural:true})}),
+      clauses.push(action('need',{subject:such('it'),object:noun('command',{modifier:'fewest',plural:true}),
         destination:{preposition:'among',term:count('route',route.count,undefined,'compared')}}));
     }
   }else if(f.wait){
@@ -349,13 +351,14 @@ export function deliveryChoiceRationale(f:DeliveryChoiceFacts,evidence:readonly 
       clauses.push(action('maximize',{subject:noun('landing',{modifier:'selected'}),object:noun('distance',{of:noun('receiver',{plural:true})}),
         destination:{preposition:'among',term:count('option',wait.room.alternatives.length+1,undefined,'eligible')}}));
       clauses.push(action('leave',{subject:noun('landing',{modifier:'selected'}),object:count('cell',wait.room.distance),destination:{preposition:'before',term:noun('receiver',{modifier:'nearest'})}}));
-    }else if(wait.moves)clauses.push(action('allow',{subject:noun('square',{modifier:'free'}),object:noun('clearance',{of:noun('delivery')})}));
+    }
     if(f.prediction&&!wait.moves&&same(f.pose,f.prediction.pose)) {
       clauses.push(action('stay',{subject:noun('carrier',{modifier:'controlled'}),location:at(f.pose),
         instrument:noun('orientation',{modifier:direction(f.prediction.face)}),
         purpose:check(action('move',{subject:wait.reserved.length?waitingPart(f):noun('piece',{article:'a',modifier:'pending'})}))}));
     } else if(f.prediction) clauses.push(action('move',{subject:noun('carrier',{modifier:'controlled',location:at(f.pose)}),
-      destination:{preposition:'to',term:target('landing',f.prediction.pose)},purpose:action('allow',{object:noun('clearance',{of:noun('delivery',{of:noun('carrier',{modifier:'other'})})})})}));
+      destination:{preposition:'to',term:target('landing',f.prediction.pose)},purpose:action('leave',{object:noun('space',{article:undefined}),
+        destination:{preposition:'for',term:noun('carrier',{modifier:'other'})}})}));
     const remaining=action('need',{subject:count('receiver',f.pending.length,undefined,'unfilled'),object:noun('piece',{modifier:'resting',plural:true,article:undefined}),
       ...(f.index>0?{tense:'past' as const}:{})});
     clauses.push(f.index>0?action('show',{subject:noun('observation',{modifier:'earlier'}),content:remaining,tense:'past'}):remaining);

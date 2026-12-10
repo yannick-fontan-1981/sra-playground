@@ -9,3 +9,5 @@ AS66 A1–4. Comparer les masques complets et uniques entre deux retours à l’
 Le contrôle natif local a détecté une référence hors portée et un champ absent à A1. Corrigés avant le gel de campagne. Les trois premiers niveaux retrouvent leurs 29 commandes.
 
 SS02, SKBN et SC25, puis GABA et TICT. Comparer les approches, les retours et les marques avec les mêmes critères. Requalifier A347 seulement si la différence est visible.
+
+WA30, GARE puis GRIL et SERI. Test local des quatre variantes. À confirmer sur les retours natifs, y compris les fragments visibles de GRIL.

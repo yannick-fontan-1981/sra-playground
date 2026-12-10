@@ -70,7 +70,9 @@ export function inputChoiceRationale(choice: ObservedCommandChoice, depth: numbe
       : larger && alternate ? relate('because', action('rank', { subject: shape(target, probe, true),
           destination: { preposition: 'before', term: shape(peer!, alternate) } }),
         compareTerms(count('pixel', target.shape!.area), 'exceeds', count('pixel', peer!.shape!.area)))
-      : action('rank', { subject: noun('testOrder'), object: probe, state: 'first' });
+      : action('rank', { subject: noun('testOrder'), object: probe, state: 'first',
+          ...(directProbe && alternate && choice.witnessedReturns === choice.alternativeReturns
+            ? { purpose: action('resolve', { object: noun('tie') }) } : {}) });
     criterion += nearer ? '.central_mark' : larger ? '.larger_shape' : '.input_order';
     rank = sentences(equal, tiebreak);
   }

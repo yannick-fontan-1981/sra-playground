@@ -89,6 +89,19 @@ function transferClauses(grid: Grid, trace: readonly RailTransferEffect[], timin
 const sameTransfer = (a: RailTransferEffect, b: RailTransferEffect) => a.load === b.load && a.fills === b.fills && a.exposes === b.exposes
   && (['source', 'arm', 'destination'] as const).every(part => a[part].row === b[part].row && a[part].col === b[part].col);
 
+// A shape code is not an identity. Carry a projected load across one
+// intervening train shift only when the very same bay feeds the next arm.
+// A transient receipt (forwarded by a later wave) cannot establish this.
+function retainedBay(train: Train, pickups: readonly RailTransferEffect[], shift: Move, drop: RailTransferEffect) {
+  const bay = drop.source.col - shift.col - 1;
+  if (drop.source.row !== train.row || train.bays?.[bay]?.box !== drop.load) return;
+  const source = train.col + bay + 1;
+  const entries = pickups.filter(e => e.destination.row === train.row && e.destination.col === source);
+  if (entries.length !== 1 || entries[0]!.load !== drop.load
+    || pickups.some(e => e.source.row === train.row && e.source.col === source)) return;
+  return entries[0];
+}
+
 function movement(grid: Grid, before: Train, after: Train, command?: Term) {
   return action('move', { subject: command, object: trainAt(grid, before),
     destination: { preposition: 'to', term: trainCenter(grid, after) },
@@ -162,8 +175,15 @@ export function railTransferChoice(facts: RailChoiceFacts, evidence: readonly st
       object: count('move', continuation.moves.length, undefined, 'remaining'),
       purpose: action(continuation.purpose === 'fill' ? 'fill' : 'expose', { object: noun('slot') }) }));
     if (!preparedReception) {
-      routeClauses.push(movement(grid, continuation.nextBefore, continuation.nextAfter,
-        noun('move', { modifier: 'next' })));
+      const following = continuation.moves[0], drops = continuation.nextTransfers;
+      const pickup = following.train === move.train && drops?.length === 1
+        ? retainedBay(after, trace, following, drops[0]!) : undefined;
+      const next = noun('move', { modifier: 'next' });
+      routeClauses.push(pickup ? action('shift', { subject: next, tense: 'should',
+        object: trainAt(grid, continuation.nextBefore), destination: { preposition: 'to', term: trainCenter(grid, continuation.nextAfter) },
+        purpose: action('bring', { object: noun('load', { location: position(grid, pickup.destination) }),
+          destination: { preposition: 'to', term: position(grid, drops![0]!.source) } }) })
+        : movement(grid, continuation.nextBefore, continuation.nextAfter, next));
       routeClauses.push(...transferClauses(grid, continuation.nextTransfers ?? [], 'next'));
     } else if (continuation.nextTransfers?.length === 1) {
       const pickup = continuation.nextTransfers[0]!;
@@ -177,17 +197,24 @@ export function railTransferChoice(facts: RailChoiceFacts, evidence: readonly st
       if (events.every(event => !event.exposes && !event.fills) && transferPaths(events).length === events.length) {
         routeClauses.push(action('use', { subject: noun('move', { modifier: 'next' }), tense: 'should',
           object: noun('transferArm', { plural: true, location: termList(...events.map(e => position(grid, e.arm))) }),
-          purpose: action('fill', { object: noun('position', { modifier: 'receiving', plural: true,
-            location: termList(...events.map(e => position(grid, e.destination))) }) }) }));
+          purpose: action('bring', { object: noun('load', { plural: true, location: termList(...events.map(e => position(grid, e.source))) }),
+            destination: { preposition: 'to', term: termList(...events.map(e => position(grid, e.destination))) } }) }));
       } else routeClauses.push(...transferClauses(grid, events, 'next'));
     }
     if (preparedReception) {
       const { effect: reception, afterMoves } = preparedReception;
+      const [pickupShift, deliveryShift] = continuation.moves;
+      const pickups = continuation.nextTransfers ?? [];
+      const linked = afterMoves === 2 && deliveryShift && pickupShift?.train === deliveryShift.train
+        ? retainedBay(continuation.nextAfter, pickups, deliveryShift, reception) : undefined;
+      // Only the first listed destination can be called the first load, and
+      // only when all of those destinations are independent single pickups.
+      const identifiable = linked && linked === pickups[0] && transferPaths(pickups).length === pickups.length;
       // The alignment has just named the arm. Keep its exact source, timing
       // and receiver, without naming the same arm twice.
       if (!reception.exposes) routeClauses.push(action('move', {
         afterMoves: { moves: afterMoves, anchor: noun('shift', { article: 'this' }) },
-        subject: noun('load'), tense: 'should',
+        subject: noun('load', identifiable ? { modifier: pickups.length > 1 ? 'first' : 'same' } : {}), tense: 'should',
         origin: position(grid, reception.source), destination: { preposition: 'to', term: receiverAt(grid, reception) },
       }));
       else routeClauses.push(...transferClauses(grid, [reception], afterMoves));
@@ -198,7 +225,7 @@ export function railTransferChoice(facts: RailChoiceFacts, evidence: readonly st
     }
   }
   const why = sentences(selectedBecause, shift,
-    ...(trace.length > 1 ? [action('predict', { subject: noun('model'), object: count('transfer', prediction.transfers),
+    ...(trace.length > 1 && trace.length !== transferPaths(trace).length ? [action('predict', { subject: noun('model'), object: count('transfer', prediction.transfers),
       destination: { preposition: 'after', term: noun('shift', { modifier: 'current' }) } })] : []),
     ...transferClauses(grid, trace),
     ...(emptied ? [action('be', { subject: noun('train', { location: trainCenter(grid, after) }), state: 'empty', tense: 'should' })] : []),

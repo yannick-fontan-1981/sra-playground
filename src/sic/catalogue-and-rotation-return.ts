@@ -12,7 +12,7 @@ const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b)
 const point = (v: unknown): v is NativePoint => Array.isArray(v) && v.length === 2
   && v.every(n => Number.isInteger(n) && n >= 0 && n < 64);
 const pixel = ([x, y]: NativePoint) => site(x + 1, y + 1, 'pixel');
-type Subject = { palette: number; origin: NativePoint; options: { above: number; card: number }[] };
+type Subject = { palette: number; origin: NativePoint; scale?: number; options: { above: number; card: number }[] };
 
 /** An official level boundary records a click, not a mark on an unseen card.
  * Read the last display from the submission board, never from the next level. */
@@ -30,10 +30,30 @@ export function catalogueSubmission(r: DirectionalReturn, choice: CapturedChoice
     || f.submittedCard !== q.card || f.palette !== q.palette || !same(pos,scene.cards[q.card]?.point)
     || !same(q.action,f.command) || !same(f.command,{ action_ref:'ACTION6', data:{ x:pos[0], y:pos[1] } })
     || !Array.isArray(prior) || !same(f.beforeCandidates,prior.map(({palette,origin,options})=>({palette,origin,options})))) return;
-  const options = prior.find(p=>p.palette === q.palette)?.options;
+  const owner = prior.find(p=>p.palette === q.palette);
+  const options = owner?.options;
   if (options?.length !== 1 || options[0]!.card !== q.card) return;
   const card = noun('card', { rankFromLeft:q.card+1, ink:q.palette, contrast:true, location:pixel(pos) });
-  return sentences(action('select', { subject:such('SIC'), object:card, tense:'past' }),
+  // The old display may show only part of a shape. The retained placement
+  // must still cover every public pixel of that colour, at its stored scale.
+  // Neither the next board nor the level counter supplies an outline.
+  const display = choice.facts.display as { field?: unknown; visible?: { palette:number; pixels: NativePoint[] }[] } | undefined;
+  const visible = display?.visible?.find(v=>v.palette===q.palette)?.pixels;
+  const scale = owner?.scale, anchors:Clause[] = [];
+  if (owner && point(owner.origin) && scale && Number.isSafeInteger(scale) && scale > 0
+    && same(display?.field,scene.field) && Array.isArray(visible) && visible.length && visible.every(point)) {
+    const [l,t,right,bottom] = scene.field, actual:NativePoint[] = [];
+    for (let y=t+1; y<bottom; y++) for (let x=l+1; x<right; x++)
+      if (before[y]?.[x]===q.palette) actual.push([x,y]);
+    const mask = new Set(scene.cards[q.card]!.mask.map(([x,y])=>x+','+y));
+    if (same(actual,visible) && visible.every(([x,y])=>mask.has(
+      Math.floor((x-owner.origin[0])/scale)+','+Math.floor((y-owner.origin[1])/scale)))) {
+      const ends = visible.length===1 ? pixel(visible[0]!) : pair(pixel(visible[0]!),pixel(visible.at(-1)!));
+      anchors.push(action('match',{subject:noun('card',{modifier:'selected'}),tense:'past',
+        object:noun('pixel',{ink:q.palette,contrast:true,modifier:'visible',...(visible.length>1?{plural:true}:{}),location:ends})}));
+    }
+  }
+  return sentences(action('select', { subject:such('SIC'), object:card, tense:'past' }), ...anchors,
     action('complete', { subject:such('SIC'), object:reference('level', r.fromLevel), tense:'past' }));
 }
 
