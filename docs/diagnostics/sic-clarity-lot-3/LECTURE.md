@@ -38,7 +38,7 @@ Les valeurs publiques sont comptées à partir de 1. Un couple de pixels indique
 
 Le programme vide fournit une pause. La bande empêche ensuite l’arrivée prévue. Le relais conservé au geste 124 déplace le départ du prochain essai. La trajectoire suivante prévoit de traverser à l’étape 2, avant l’apparition de la bande à l’étape 3.
 
-[Verdicts et empreintes](series-13-TN36-review.json) · [Chronologie](series-13-TN36-timeline.json.gz) · [Exécution e3ecfceb](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48609832821)
+[Verdicts et empreintes](series-16-TN36-review.json) · [Chronologie](series-16-TN36-timeline.json.gz) · [Exécution a6e4699b](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48617406350)
 
 ## SYME · Une couleur attendue est-elle déjà un effet connu ?
 
@@ -66,10 +66,15 @@ Le centre attendu de la case et la position mesurée de la pièce sont deux rep�
 | L2 A41 · Observed | The controlled piece moved from column 36.5, row 13 to column 37, row 15.5. Its measured center is within the planned cell centered at column 36.5, row 16. | 27 pixels changed. The return supported the prediction after Down. | Orange |
 | L2 A56 · Check | Check whether the controlled piece reaches the cell centered at column 21.5, row 43 and the part stays in its current cell. | Check whether Left brings the center of the controlled piece into the planned cell at pixel (21.5, 43) while the movable piece stays at pixel (21.5, 39.5). | Proposé |
 | L2 A56 · Observed | The controlled piece moved 3 pixels left to column 22.5, row 43. Its measured center is within the planned cell centered at column 21.5, row 43. | 38 pixels changed. The return supported the prediction after Left. | Orange |
+| L8 A434 · Check | Look for the selection to move to row 9, column 16 while both pieces stay in place. | Check whether the selection moves from row 15, column 14 to row 9, column 16 while both pieces stay in place. | Proposé |
+| L8 A435 · Check | Check that the controlled piece reaches row 10, column 16 and the object stays in place for this step. | Check whether Down moves the controlled piece from row 9, column 16 to row 10, column 16 and no other piece moves. | Orange |
+| L8 A438 · Check | Check the controlled piece at row 9, column 14 and the moved object at row 8, column 14. | Check whether Up moves the object at row 9, column 14 to row 8, column 14 and the controlled piece reaches row 9, column 14. Check whether the piece at row 15, column 14 stays in place. | Proposé |
+| L8 A439 · Check | Check the controlled piece at row 8, column 14 and the moved object at row 7, column 14. | Check whether Up moves the object at row 8, column 14 to row 7, column 14 and the controlled piece reaches row 8, column 14. Check whether the piece at row 15, column 14 stays in place. | Proposé |
+| L8 A440 · Check | Check the controlled piece at row 7, column 14 and the moved object at row 6, column 14. | Check whether Up moves the object at row 7, column 14 to row 6, column 14 and the controlled piece reaches row 7, column 14. Check whether the piece at row 15, column 14 stays in place. | Proposé |
 
-Le déplacement mesuré à A56 place le centre en (22.5,43), dans la case centrée en (21.5,43). Le nombre de pixels modifiés ne restitue ni cette position ni la distinction entre le centre de la pièce et celui de la case.
+Le déplacement mesuré à A56 place le centre en (22.5,43), dans la case centrée en (21.5,43). Le nombre de pixels modifiés ne restitue ni cette position ni la distinction entre le centre de la pièce et celui de la case. À A434, la sélection change de pièce. A435 laisse indécis le rôle de l’objet. De A438 à A440, suivre en colonne 14 l’objet qui avance, la pièce contrôlée qui prend sa place et la pièce qui reste en ligne 15.
 
-[Verdicts et empreintes](series-14-SS01-review.json) · [Chronologie](series-14-SS01-timeline.json.gz) · [Exécution 1249f740](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48612403068)
+[Verdicts et empreintes](series-16-SS01-review.json) · [Chronologie](series-16-SS01-timeline.json.gz) · [Exécution a6e4699b](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48617406350)
 
 ## POLA · Quelle pièce traverse la cible et laquelle y reste ?
 
@@ -122,14 +127,15 @@ Repérer le contact en ligne 7, puis observer ce qui reste visible sur les deux 
 
 | Geste et champ | Hérité | Composé | Décision de lecture |
 | --- | --- | --- | --- |
+| L2 A90 · Check | Check the outlined piece at row 12, column 15 and the moved piece at row 10, column 13. | Check whether the piece with the outline moves from row 13, column 15 to row 12, column 15. Check whether the movable piece at row 11, column 13 reaches row 10, column 13. Check whether the movable piece at row 12, column 13 reaches row 11, column 13. | Proposé |
 | L3 A139 · Why | Earlier moves put these two pieces in contact range. This step tests whether combining them has a joint effect. | The return of action 138 supported the prediction. SIC found no route to the exit. Up would move the outline to row 9, column 16. Up may bring 2 pieces into contact at row 7, column 15 and row 7, column 16. The effect of this contact remains unknown. | Proposé |
 | L3 A139 · Observed | After contact, the two pieces were no longer visible as separate pieces in the tested arrangement. | The piece with the outline reached row 9, column 16. The pattern moved from row 8, column 16 to row 7, column 16. The matching patterns touched in frame 3 at row 7, column 15 and row 7, column 16. Both patterns disappeared from these cells by frame 8. | Proposé |
 | L3 A140 · Why | The measured local movements give the outlined piece a route to the exit. SIC found 13 commands to reach this objective. | The measured model found the route of 13 commands to the destination at pixel (15, 21). The projected landing has the measured support. | Orange |
-| L3 A140 · Check | Check that the outlined piece reaches row 8, column 16 and the movable pieces keep their positions. | Aucune phrase | Orange |
+| L3 A140 · Check | Check that the outlined piece reaches row 8, column 16 and the movable pieces keep their positions. | Check whether the piece with the outline moves from row 9, column 16 to row 8, column 16. | Proposé |
 
-Le retour date le contact et la disparition des motifs. Le trajet suivant passe par les cases libérées. Un trajet devenu possible dans cet essai ne démontre pas une règle générale de disparition.
+À A90 deux motifs se déplacent en chaîne même si une seule nouvelle case est occupée. À A139 le retour date le contact et la disparition des motifs. Le trajet suivant passe par les cases libérées. Le modèle de A140 ne suit plus de pièce mobile à garder en place. Un trajet devenu possible dans cet essai ne démontre pas une règle générale de disparition.
 
-[Verdicts et empreintes](series-12-SS05-review.json) · [Chronologie](series-12-SS05-timeline.json.gz) · [Exécution 004bbcd6](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48608730316)
+[Verdicts et empreintes](series-16-SS05-review.json) · [Chronologie](series-16-SS05-timeline.json.gz) · [Exécution a6e4699b](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48617406350)
 
 ## SMLP · Comment départager deux essais ?
 

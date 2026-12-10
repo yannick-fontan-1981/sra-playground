@@ -106,11 +106,11 @@
     "missing": []
   },
   "SS01": {
-    "series": "14",
-    "source": "1249f74029d292a097deafbcc928b8224fb77ed6",
-    "complete": 16,
+    "series": "16",
+    "source": "a6e4699b0bd7ed13505ced1e79e56fa6dedc643a",
+    "complete": 47,
     "total": 82,
-    "score": 1,
+    "score": 2.9,
     "moments": [
       "SS01:L1:action:1",
       "SS01:L1:action:2",
@@ -287,18 +287,6 @@
         "prior": true
       },
       {
-        "id": "SS01:L3:action:70",
-        "triplet": false,
-        "facts": true,
-        "prior": true
-      },
-      {
-        "id": "SS01:L3:action:74",
-        "triplet": false,
-        "facts": true,
-        "prior": true
-      },
-      {
         "id": "SS01:L3:action:75",
         "triplet": false,
         "facts": true,
@@ -311,49 +299,7 @@
         "prior": true
       },
       {
-        "id": "SS01:L3:action:77",
-        "triplet": false,
-        "facts": true,
-        "prior": true
-      },
-      {
         "id": "SS01:L3:action:78",
-        "triplet": false,
-        "facts": true,
-        "prior": true
-      },
-      {
-        "id": "SS01:L3:action:79",
-        "triplet": false,
-        "facts": true,
-        "prior": true
-      },
-      {
-        "id": "SS01:L3:action:81",
-        "triplet": false,
-        "facts": true,
-        "prior": true
-      },
-      {
-        "id": "SS01:L3:action:89",
-        "triplet": false,
-        "facts": true,
-        "prior": true
-      },
-      {
-        "id": "SS01:L3:action:91",
-        "triplet": false,
-        "facts": true,
-        "prior": true
-      },
-      {
-        "id": "SS01:L3:action:95",
-        "triplet": false,
-        "facts": true,
-        "prior": true
-      },
-      {
-        "id": "SS01:L3:action:98",
         "triplet": false,
         "facts": true,
         "prior": true
@@ -365,37 +311,7 @@
         "prior": true
       },
       {
-        "id": "SS01:L4:action:111",
-        "triplet": false,
-        "facts": true,
-        "prior": true
-      },
-      {
-        "id": "SS01:L4:action:113",
-        "triplet": false,
-        "facts": true,
-        "prior": true
-      },
-      {
-        "id": "SS01:L4:action:118",
-        "triplet": false,
-        "facts": true,
-        "prior": true
-      },
-      {
         "id": "SS01:L4:action:121",
-        "triplet": false,
-        "facts": true,
-        "prior": true
-      },
-      {
-        "id": "SS01:L4:action:122",
-        "triplet": false,
-        "facts": true,
-        "prior": true
-      },
-      {
-        "id": "SS01:L4:action:160",
         "triplet": false,
         "facts": true,
         "prior": true
@@ -431,79 +347,7 @@
         "prior": true
       },
       {
-        "id": "SS01:L5:action:217",
-        "triplet": false,
-        "facts": true,
-        "prior": true
-      },
-      {
-        "id": "SS01:L5:action:218",
-        "triplet": false,
-        "facts": true,
-        "prior": true
-      },
-      {
-        "id": "SS01:L5:action:219",
-        "triplet": false,
-        "facts": true,
-        "prior": true
-      },
-      {
-        "id": "SS01:L5:action:222",
-        "triplet": false,
-        "facts": true,
-        "prior": true
-      },
-      {
-        "id": "SS01:L5:action:229",
-        "triplet": false,
-        "facts": true,
-        "prior": true
-      },
-      {
-        "id": "SS01:L5:action:237",
-        "triplet": false,
-        "facts": true,
-        "prior": true
-      },
-      {
-        "id": "SS01:L5:action:238",
-        "triplet": false,
-        "facts": true,
-        "prior": true
-      },
-      {
-        "id": "SS01:L6:action:263",
-        "triplet": false,
-        "facts": true,
-        "prior": true
-      },
-      {
-        "id": "SS01:L6:action:272",
-        "triplet": false,
-        "facts": true,
-        "prior": true
-      },
-      {
-        "id": "SS01:L6:action:301",
-        "triplet": false,
-        "facts": true,
-        "prior": true
-      },
-      {
-        "id": "SS01:L6:action:318",
-        "triplet": false,
-        "facts": true,
-        "prior": true
-      },
-      {
         "id": "SS01:L6:action:364",
-        "triplet": false,
-        "facts": true,
-        "prior": true
-      },
-      {
-        "id": "SS01:L7:action:375",
         "triplet": false,
         "facts": true,
         "prior": true
@@ -516,24 +360,6 @@
       },
       {
         "id": "SS01:L7:action:399",
-        "triplet": false,
-        "facts": true,
-        "prior": true
-      },
-      {
-        "id": "SS01:L8:action:404",
-        "triplet": false,
-        "facts": true,
-        "prior": true
-      },
-      {
-        "id": "SS01:L8:action:406",
-        "triplet": false,
-        "facts": true,
-        "prior": true
-      },
-      {
-        "id": "SS01:L8:action:407",
         "triplet": false,
         "facts": true,
         "prior": true
@@ -569,19 +395,7 @@
         "prior": true
       },
       {
-        "id": "SS01:L6:action:251",
-        "triplet": false,
-        "facts": true,
-        "prior": true
-      },
-      {
         "id": "SS01:L6:action:366",
-        "triplet": false,
-        "facts": true,
-        "prior": true
-      },
-      {
-        "id": "SS01:L7:action:367",
         "triplet": false,
         "facts": true,
         "prior": true
@@ -595,11 +409,11 @@
     ]
   },
   "SS05": {
-    "series": "12",
-    "source": "004bbcd68f1dcdadb6d32a19713e1028d70c7b19",
-    "complete": 8,
+    "series": "16",
+    "source": "a6e4699b0bd7ed13505ced1e79e56fa6dedc643a",
+    "complete": 19,
     "total": 30,
-    "score": 1.3,
+    "score": 3.2,
     "moments": [
       "SS05:L1:action:1",
       "SS05:L1:action:2",
@@ -652,19 +466,7 @@
         "prior": true
       },
       {
-        "id": "SS05:L1:action:19",
-        "triplet": false,
-        "facts": true,
-        "prior": true
-      },
-      {
         "id": "SS05:L1:action:32",
-        "triplet": false,
-        "facts": true,
-        "prior": true
-      },
-      {
-        "id": "SS05:L2:action:37",
         "triplet": false,
         "facts": true,
         "prior": true
@@ -707,60 +509,6 @@
       },
       {
         "id": "SS05:L7:action:312",
-        "triplet": false,
-        "facts": true,
-        "prior": true
-      },
-      {
-        "id": "SS05:L1:action:36",
-        "triplet": false,
-        "facts": true,
-        "prior": true
-      },
-      {
-        "id": "SS05:L2:action:101",
-        "triplet": false,
-        "facts": true,
-        "prior": true
-      },
-      {
-        "id": "SS05:L3:action:152",
-        "triplet": false,
-        "facts": true,
-        "prior": true
-      },
-      {
-        "id": "SS05:L4:action:153",
-        "triplet": false,
-        "facts": true,
-        "prior": true
-      },
-      {
-        "id": "SS05:L5:action:240",
-        "triplet": false,
-        "facts": true,
-        "prior": true
-      },
-      {
-        "id": "SS05:L5:action:270",
-        "triplet": false,
-        "facts": true,
-        "prior": true
-      },
-      {
-        "id": "SS05:L6:action:271",
-        "triplet": false,
-        "facts": true,
-        "prior": true
-      },
-      {
-        "id": "SS05:L6:action:296",
-        "triplet": false,
-        "facts": true,
-        "prior": true
-      },
-      {
-        "id": "SS05:L7:action:355",
         "triplet": false,
         "facts": true,
         "prior": true
@@ -967,11 +715,11 @@
     "missing": []
   },
   "TN36": {
-    "series": "13",
-    "source": "e3ecfceb95a5eed06def446f3023a67901b7178a",
-    "complete": 27,
+    "series": "16",
+    "source": "a6e4699b0bd7ed13505ced1e79e56fa6dedc643a",
+    "complete": 45,
     "total": 53,
-    "score": 2.5,
+    "score": 4.2,
     "moments": [
       "TN36:L1:action:1",
       "TN36:L1:action:2",
@@ -1035,85 +783,7 @@
         "prior": true
       },
       {
-        "id": "TN36:L1:action:2",
-        "triplet": false,
-        "facts": true,
-        "prior": true
-      },
-      {
-        "id": "TN36:L1:action:4",
-        "triplet": false,
-        "facts": true,
-        "prior": true
-      },
-      {
         "id": "TN36:L1:action:8",
-        "triplet": false,
-        "facts": true,
-        "prior": true
-      },
-      {
-        "id": "TN36:L2:action:9",
-        "triplet": false,
-        "facts": true,
-        "prior": true
-      },
-      {
-        "id": "TN36:L2:action:10",
-        "triplet": false,
-        "facts": true,
-        "prior": true
-      },
-      {
-        "id": "TN36:L2:action:11",
-        "triplet": false,
-        "facts": true,
-        "prior": true
-      },
-      {
-        "id": "TN36:L2:action:13",
-        "triplet": false,
-        "facts": true,
-        "prior": true
-      },
-      {
-        "id": "TN36:L3:action:25",
-        "triplet": false,
-        "facts": true,
-        "prior": true
-      },
-      {
-        "id": "TN36:L3:action:28",
-        "triplet": false,
-        "facts": true,
-        "prior": true
-      },
-      {
-        "id": "TN36:L4:action:37",
-        "triplet": false,
-        "facts": true,
-        "prior": true
-      },
-      {
-        "id": "TN36:L4:action:39",
-        "triplet": false,
-        "facts": true,
-        "prior": true
-      },
-      {
-        "id": "TN36:L5:action:56",
-        "triplet": false,
-        "facts": true,
-        "prior": true
-      },
-      {
-        "id": "TN36:L5:action:58",
-        "triplet": false,
-        "facts": true,
-        "prior": true
-      },
-      {
-        "id": "TN36:L5:action:64",
         "triplet": false,
         "facts": true,
         "prior": true
@@ -1125,31 +795,7 @@
         "prior": true
       },
       {
-        "id": "TN36:L6:action:77",
-        "triplet": false,
-        "facts": true,
-        "prior": true
-      },
-      {
-        "id": "TN36:L6:action:79",
-        "triplet": false,
-        "facts": true,
-        "prior": true
-      },
-      {
-        "id": "TN36:L6:action:81",
-        "triplet": false,
-        "facts": true,
-        "prior": true
-      },
-      {
         "id": "TN36:L6:action:85",
-        "triplet": false,
-        "facts": true,
-        "prior": true
-      },
-      {
-        "id": "TN36:L6:action:86",
         "triplet": false,
         "facts": true,
         "prior": true
@@ -1162,12 +808,6 @@
       },
       {
         "id": "TN36:L3:action:33",
-        "triplet": false,
-        "facts": true,
-        "prior": true
-      },
-      {
-        "id": "TN36:L4:action:34",
         "triplet": false,
         "facts": true,
         "prior": true

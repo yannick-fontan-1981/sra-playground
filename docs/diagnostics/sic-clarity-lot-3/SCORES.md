@@ -20,12 +20,12 @@ Le [barème](../sic-choice-rationale-109/explainability-rubric.md) donne le mêm
 | [PRTL](prtl-native-review-ff9333.json) | `ff9333` | A8–25 | 3,0 | 4,0 | 2,0 | 3,0 | 5,0 | **3,4** |
 | [SIGN](sign-native-review-804e4e.json) | `804e4e` | 29 gestes | 3,5 | 3,5 | 3,0 | 3,0 | 3,4 | **3,3** |
 | [SMLP](series-14-SMLP-review.json) | `1249f740` | 59 gestes, 27/27 moments | 4,0 | 4,5 | 4,0 | 4,5 | 5,0 | **4,4** |
-| [SS01](series-14-SS01-review.json) | `1249f740` | 50 gestes, 16/82 moments | 2,9 | 3,4 | 2,7 | 3,3 | 1,0 | **2,7** |
-| [SS05](series-12-SS05-review.json) | `004bbcd6` | 55 gestes, 8/30 moments | 3,7 | 3,8 | 3,0 | 3,5 | 1,3 | **3,1** |
+| [SS01](series-16-SS01-review.json) | `a6e4699b` | 444 gestes, 47/82 moments | 3,0 | 3,5 | 2,5 | 3,6 | 2,9 | **3,1** |
+| [SS05](series-16-SS05-review.json) | `a6e4699b` | 393 gestes, 19/30 moments | 3,1 | 3,2 | 2,5 | 3,0 | 3,2 | **3,0** |
 | [STCK](series-11-STCK-review.json) | `0d2bc0fc` | 52 gestes, 20/30 moments | 3,5 | 4,0 | 3,0 | 3,5 | 3,3 | **3,5** |
 | [SU15](series-15-SU15-review.json) | `e8319a47` | 122 gestes, 49/49 moments | 3,0 | 3,3 | 2,7 | 3,0 | 5,0 | **3,4** |
 | [SYME](series-13-SYME-review.json) | `e3ecfceb` | 78 gestes, 29/29 moments | 4,2 | 4,7 | 4,3 | 4,8 | 5,0 | **4,6** |
-| [TN36](series-13-TN36-review.json) | `e3ecfceb` | 48 gestes, 27/53 moments | 3,8 | 4,2 | 3,8 | 4,2 | 2,5 | **3,7** |
+| [TN36](series-16-TN36-review.json) | `a6e4699b` | 138 gestes, 45/53 moments | 3,5 | 4,1 | 3,3 | 3,9 | 4,2 | **3,8** |
 | [WEAV](series-08-WEAV-review.json) | `6b8cfd8d` | 50 gestes, 38/38 moments | 4,0 | 4,5 | 4,0 | 4,5 | 5,0 | **4,4** |
 
 ## Limites et vérification

@@ -1,5 +1,25 @@
 # Reprise — SIC explicabilité, lot 3
 
+## 10 décembre · Revue des 975 gestes de la série 16
+
+Dernière tête contrôlée `30b58b3f450bcba95b38da1e63cef1925c74672c`. La [série 16](series-16-manifest.json) a été jouée sur `a6e4699b0bd7ed13505ced1e79e56fa6dedc643a`, [run 48617406350](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48617406350), artefact 16439995666. Les 23 niveaux depuis L1, 975 commandes, 2 173 images de retour et le reset de SS01 correspondent à la référence. Durées murales des trois rejeux cumulées, 205,463 s avec un seul jeu à la fois. TypeScript global et les 130 tests du run passent, comme les 125 tests locaux. Les deux essais TypeScript locaux de l’assemblage complet ont été interrompus par manque de mémoire.
+
+| Revue intégrale | Note sur 5 | Gestes | Why | Check | Observed | Orange |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| [TN36](series-16-TN36-review.json) | 3,8 | 138 | 28 | 130 | 108 | 148 |
+| [SS05](series-16-SS05-review.json) | 3,0 | 393 | 11 | 286 | 12 | 870 |
+| [SS01](series-16-SS01-review.json) | 3,1 | 444 | 16 | 281 | 11 | 1 024 |
+
+**À gestes constants**, les 577 gestes de 03–07 passent de 479 à 910 propositions. Sur ces gestes, 235 Why, 432 Check et 243 Observed sont proposés, 821 champs restent hérités. Sur les 748 gestes de 03–15, le gain de la série 16 est de 47 Check. Les 822 gestes ajoutés à la revue apportent 662 propositions supplémentaires. Voir le [rapprochement par champ](review-progress.json), reproductible avec `node docs/diagnostics/sic-clarity-lot-3/review-progress.mjs`.
+
+**Sur le périmètre élargi 03–16**, le contrôle complet `verify-series.mjs` confirme 1 570 gestes, 4 710 champs, 323 Why, 1 141 Check et 399 Observed proposés, soit 1 863 propositions et 2 847 champs hérités. Les 58 propositions initiales et les dix de CAVA sont séparées. La qualification collective reste ouverte et aucun champ du registre commun n’a changé.
+
+Les 604 nouveaux Check ont été confrontés aux faits du choix et aux images avec [ce contrôle](verify-checks-16.py). Les 84 de TN36 et les 236 de SS05 sont proposés. Sur SS01, 260 des 284 sont proposés. À A376 le repère central ne permet plus d’identifier toute la pièce. Dans 23 autres contrôles, la formule sur les autres pièces laisse l’objet à surveiller ambigu. Les deux pluriels corrigés de TN36 A128–129 ne suffisent pas à faire passer les Why. Les 975 Observed sont textuellement identiques aux séries précédentes respectives. La hausse de 74 propositions Observed depuis la série 15 provient de la revue élargie.
+
+Voir [les neuf exemples commentés](LECTURE.md), [les 21 notes](SCORES.md) et [les mesures de temps](PERFORMANCE.md). Les plafonds sont respectés. L’écart de durée avec F pour SS01 et la variabilité des runners ne permettent pas d’affirmer une vitesse inchangée. La portée de SS01 et SS05 est désormais le jeu entier. Les notes précédentes étaient ciblées.
+
+**Suite immédiate** — clore la vérification du [run de continuité 48617406236](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48617406236) sur le même gel. Puis rattacher les constats physiques de SS01 A41, A56 et A438–440 à l’identité de chaque pièce. Pour SS05 partir du déplacement en chaîne de A90 et relier la disparition à A139 au trajet de A140. Ne pas remplacer les résultats par les photos finales seules.
+
 ## 10 décembre · Gel de 16 et comparaison à gestes constants
 
 Dernière source vérifiée `a6e4699b0bd7ed13505ced1e79e56fa6dedc643a`. Les 125 tests ciblés locaux ont réussi. Le [run de lecture 48617406350](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48617406350) a passé TypeScript et les tests préalables sur ce SHA. Le [run de continuité 48617406236](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48617406236) porte sur le même SHA. Attendre le rapprochement de chaque run avant d’en tirer des conclusions.

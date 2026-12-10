@@ -69,5 +69,15 @@
     "reviewSha256": {
       "SU15": "182cc4fc9770d846a171f7fc7de6fd64416661716a561960954a853430ac7a05"
     }
+  },
+  {
+    "series": "16",
+    "source": "a6e4699b0bd7ed13505ced1e79e56fa6dedc643a",
+    "manifestSha256": "c4bb431a95e6475ef0c60c5993f7fe8cff2d4c4e28491f14a7e582f5607c2fc5",
+    "reviewSha256": {
+      "SS05": "45cc4b4f29182ced5e0f935c4f3a9e96698b41869208e2666507ca988dc45af4",
+      "SS01": "5782e66e63ab1ab5c2ca7e3c7cf23738927f8194b1816d7712fe4d9f7fed7b33",
+      "TN36": "970e3006f66647a49b0a1c178b7175df23dab54608896b2b06615b98316de2c5"
+    }
   }
 ]
