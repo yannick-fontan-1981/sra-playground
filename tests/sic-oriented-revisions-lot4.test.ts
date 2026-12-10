@@ -126,3 +126,31 @@ test('a stationary watch retains the predicted direction and remaining wait budg
   f.wait.moves=true;f.prediction.pose=[10,13];delete f.wait.constraint;
   assert.match(why(f),/moves to the landing at row 14, column 11/);
 });
+
+test('projected guard sites name each border, while absence of a part does not imply a vacant cell',()=>{
+  const f=trial('parts',4,4);delete f.revision;
+  f.partExpectation='projected';
+  f.routeParts=[{site:[2,4],ink:0},{site:[6,3],ink:null}];
+  const text=renderSentence(deliveryChoiceRationale(f,[current]).expected!,['#ffffff']);
+  assert.match(text,/piece at row 5, column 3 has a white border.*no piece occupies the site at row 4, column 7/);
+  assert.doesNotMatch(text,/empty|projected borders/);
+  f.withdrawnContact=[3,5];assert.doesNotMatch(expected(f),/site at row 4, column 7/);
+  delete f.withdrawnContact;delete f.routeParts;assert.match(expected(f),/projected borders/);
+});
+test('a remote part retained over a receiver is not proof of a present attachment',()=>{
+  const f=trial('parts',4,4);delete f.revision;delete f.interceptApproach;
+  f.command='ACTION5';f.intent='release';f.pose=[1,10];f.held=[4,9];
+  f.delivery={part:f.held,receiver:f.held,approach:null,actions:1,count:1,alternatives:[]};
+  assert.match(why(f),/carrier at row 11, column 2.*attachment of the piece at row 10, column 5 remains unconfirmed.*Space tests the detachment/);
+  assert.doesNotMatch(why(f)+expected(f),/held cargo|after the detachment/i);
+  f.pose=[3,9];assert.match(why(f),/after the detachment/);
+});
+
+test('only compare a complete set of other destinations for the same load',()=>{
+  const f=trial('parts',4,4);delete f.revision;delete f.interceptApproach;
+  f.held=[10,13];f.delivery={part:f.held,receiver:[11,3],approach:null,actions:24,count:3,
+    alternatives:[{part:f.held,receiver:[14,3],approach:null,actions:27},{part:f.held,receiver:[14,2],approach:null,actions:28}]};
+  assert.match(why(f),/24 remaining commands.*would need 27 commands to deliver the same piece to the receiver at row 4, column 15.*would need 28 commands.*receiver at row 3, column 15/);
+  f.delivery.count=4;assert.doesNotMatch(why(f),/27 commands/);
+  f.delivery.count=3;f.delivery.alternatives[0]!.part=[2,10];assert.doesNotMatch(why(f),/28 commands/);
+});

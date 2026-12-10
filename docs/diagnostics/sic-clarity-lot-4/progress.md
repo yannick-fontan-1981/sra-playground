@@ -34,3 +34,9 @@ Branche `codex/sic-clarity-lot-4` issue de la PR #318 `966661d1`. [Index](review
 [Premier passage](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48558635527) sur `f304b755e6915636d358b07d5baf6ad636a49b73`. Les 110 tests passent. TypeScript a refusé l’association de plusieurs demandes de FOGW, car le type inféré de la liste excluait la liaison logique. Aucun rejeu ni résultat éditorial crédité. Le nouveau gel précise le type Clause et ajoute les tests d’attente et de portage. Prochaine action — vérifier le nouveau reçu depuis L1 et les coordonnées de la reprise WA30 A88–95, les 54 attentes et le Check du premier mouvement chargé A4.
 
 Le [rejeu 15b](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48559107195) est rattaché à `e09ef02afc05fd5d1d4b2817136d5da0c77a8ef0`. En parallèle, la série 16 restaure les 12 tests privés CN04 masqués par une collision de noms en série 12 et place les 3 tests PORT inchangés dans un fichier distinct. Les 18 tests des deux fichiers passent en local. Prochaine action — rapprocher les deux reçus, vérifier notamment la cellule exclusive de CN04 A93 et son coin supérieur gauche au milieu du chevauchement.
+
+## Série 15 vérifiée
+
+[Reçu et preuves](series-15/README.md) au SHA `e09ef02afc05fd5d1d4b2817136d5da0c77a8ef0`. 112 tests, 1 038 gestes et 23 niveaux depuis L1. Trace, effets, préfixes et budgets identiques à F. S5I5 A219 situe le bras bleu mobile et WA30 A380 signale la dernière attente. Les notes restent celles des matrices sauvegardées jusqu’à clôture des nouvelles lectures.
+
+**Prochaine action** — lire le reçu de CN04 sur `ff6c10c2c608c22e34ee54207ff3cfa46998e1a8`. Puis vérifier en série 17 le porteur distant WA30 A81, le bord attendu à A558 et les coûts de 24, 27 et 28 commandes à A487. Le premier geste retenu reste identique.

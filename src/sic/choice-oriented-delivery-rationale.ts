@@ -3,6 +3,7 @@ import type { DeliveryChoiceFacts as BaseFacts } from './choice-delivery-rationa
 import { action, check, compareTerms, count, input, noun, pair, relate, sentences, site, termList, type Clause, type Term } from './reasoning-english.ts';
 type Cell=readonly [number,number];
 export type DeliveryChoiceFacts=BaseFacts & { currentPartInk?:number; partExpectation?:'projected'|'unchanged'; withdrawnContact?:Cell;
+  routeParts?: readonly { site: Cell; ink: number|null }[];
   revisionDetail?: { kind: 'rest_check'; site: Cell } | { kind: 'unconfirmed_carrier' | 'unexpected_border' };
   transfer?:NonNullable<BaseFacts['transfer']> & { receivingContact?:Cell } };
 const at=(cell:Cell)=>site(cell[0]+1,cell[1]+1);
@@ -110,6 +111,10 @@ function waitingOnContact(f:DeliveryChoiceFacts) {
     && f.wait?.moves===false && !!step && (step.forecastTurns??0)>0 && same(step.stance,f.pose)
     && !!f.goal && same([f.pose[0]+f.face[0],f.pose[1]+f.face[1]],f.goal);
 }
+function distantRelease(f:DeliveryChoiceFacts) {
+  return f.intent==='release'&&!!f.held&&!!f.delivery&&same(f.held,f.delivery.receiver)
+    && Math.abs(f.held[0]-f.pose[0])+Math.abs(f.held[1]-f.pose[1])>1;
+}
 function deliveryExpected(f:DeliveryChoiceFacts):Clause {
   const carrier=noun('carrier',{modifier:'controlled',location:at(f.pose)}),clauses:Clause[]=[];
   if(f.rendezvous || waitingOnContact(f)) {
@@ -134,7 +139,13 @@ function deliveryExpected(f:DeliveryChoiceFacts):Clause {
     clauses.push(check(action('follow',{subject:noun('piece',{modifier:'facing'}),object:carrier,destination:{preposition:'on',term:noun('move',{modifier:'next'})}})));
   } else if(f.intent==='release') {
     const destination=f.transfer?.landing??f.delivery?.receiver??f.goal;
-    if(destination){clauses.push(check(action('stay',{subject:locatedPart(f,destination),location:at(destination),destination:{preposition:'after',term:noun('detachment')}})));
+    if(distantRelease(f)) {
+      // The retained delivery can span intervening observations made
+      // by another family. It is not evidence of a current attachment.
+      const part=locatedPart(f,f.held!);
+      clauses.push(check(action('stay',{subject:part,destination:{preposition:'on',term:target('receiver',f.held!)}})));
+      clauses.push(check(action('have',{subject:part,object:noun('appearance',{modifier:'resting'})})));
+    } else if(destination){clauses.push(check(action('stay',{subject:locatedPart(f,destination),location:at(destination),destination:{preposition:'after',term:noun('detachment')}})));
       clauses.push(check(action('have',{subject:locatedPart(f,destination),object:noun('appearance',{modifier:'resting'})})));}
     clauses.push(check(action('stay',{subject:carrier,location:at(f.pose)})));
     clauses.push(check(action('have',{subject:carrier,object:noun('orientation',{modifier:direction(f.face)})})));
@@ -162,7 +173,13 @@ function deliveryExpected(f:DeliveryChoiceFacts):Clause {
   // The generic walk flag must not simultaneously demand those parts stay still.
   if(!f.wait) {
     if(f.withdrawnContact) clauses.push(check(action('have',{subject:target('piece',f.withdrawnContact),object:noun('appearance',{modifier:'resting'})})));
-    else if(f.partExpectation==='projected') clauses.push(check(action('match',{subject:noun('piece',{modifier:'tracked',plural:true}),object:pair(noun('position',{modifier:'projected',plural:true}),noun('border',{modifier:'projected',plural:true}))})));
+    else if(f.partExpectation==='projected'&&f.routeParts?.length) {
+      for(const {site,ink} of f.routeParts) {
+        clauses.push(check(ink===null
+          ?action('occupy',{subject:noun('piece',{article:'no'}),object:target('site',site)})
+          :action('have',{subject:target('piece',site),object:noun('border',{article:'a',ink})})));
+      }
+    } else if(f.partExpectation==='projected') clauses.push(check(action('match',{subject:noun('piece',{modifier:'tracked',plural:true}),object:pair(noun('position',{modifier:'projected',plural:true}),noun('border',{modifier:'projected',plural:true}))})));
     else if(f.partExpectation==='unchanged') clauses.push(check(action('preserve',{subject:noun('piece',{modifier:'other',plural:true}),object:pair(noun('position',{plural:true}),noun('border',{plural:true}))})));
   }
   if(f.interceptApproach?.forecastTurns===1&&f.goal) clauses.push(check(action('appear',{subject:noun('carrier',{modifier:'other'}),location:at(f.goal),destination:{preposition:'on',term:noun('turn',{modifier:'current'})}})));
@@ -223,8 +240,15 @@ export function deliveryChoiceRationale(f:DeliveryChoiceFacts,evidence:readonly 
     const route=f.delivery; criterion=f.intent==='release'?'delivery.verify_resting_receiver':'delivery.fewest_complete_commands';
     const part=locatedPart(f,f.held??route.part);
     if(f.intent==='release'){
-      clauses.push(action('occupy',{subject:held,object:target('receiver',route.receiver)}));
-      clauses.push(check(action('stay',{subject:part,location:at(route.receiver),destination:{preposition:'after',term:noun('detachment')}})));
+      if(distantRelease(f)) {
+        clauses.push(action('occupy',{subject:part,object:target('receiver',route.receiver)}));
+        clauses.push(action('stay',{subject:controlled(f),manner:'in place',tense:'should'}));
+        clauses.push(action('remain',{subject:noun('attachment',{of:part}),state:'unconfirmed'}));
+        clauses.push(action('test',{subject:chosen,object:noun('detachment',{of:part})}));
+      } else {
+        clauses.push(action('occupy',{subject:held,object:target('receiver',route.receiver)}));
+        clauses.push(check(action('stay',{subject:part,location:at(route.receiver),destination:{preposition:'after',term:noun('detachment')}})));
+      }
       clauses.push(check(action('have',{subject:part,object:noun('appearance',{modifier:'resting'})})));
     }else{
       if(f.intent==='attach') clauses.push(action('test',{subject:chosen,object:noun('attachment',{of:part}),purpose:action('deliver',{object:part,destination:{preposition:'to',term:target('receiver',route.receiver)}})}));
@@ -234,6 +258,16 @@ export function deliveryChoiceRationale(f:DeliveryChoiceFacts,evidence:readonly 
       if(f.index===0) {
         clauses.push(action('find',{subject:noun('model'),object:count('route',route.count,undefined,'complete'),tense:'past'}));
         if(route.count>1)clauses.push(action('minimize',{subject:noun('selection'),object:noun('count',{of:noun('command',{plural:true})})}));
+        // Only compare the complete shortlist for the same load. This
+        // explains the current ranking, not why a prior option vanished.
+        if(f.held&&route.count>1&&route.count===route.alternatives.length+1
+          &&route.alternatives.every(other=>same(other.part,route.part)&&!same(other.receiver,route.receiver)
+            &&other.actions>route.actions)) {
+          for(const other of route.alternatives) clauses.push(action('need',{
+            subject:noun('carrier',{modifier:'controlled'}),tense:'would',object:count('command',other.actions),
+            purpose:action('deliver',{object:noun('piece',{modifier:'same'}),
+              destination:{preposition:'to',term:target('receiver',other.receiver)}})}));
+        }
         const tied=route.alternatives.find(other=>other.actions===route.actions);
         if(tied)clauses.push(action('resolve',{subject:tied.part.some((v,i)=>v!==route.part[i])||tied.receiver.some((v,i)=>v!==route.receiver[i])
           ?noun('boardOrder'):noun('order',{of:noun('orientation',{plural:true})}),object:noun('tie')}));

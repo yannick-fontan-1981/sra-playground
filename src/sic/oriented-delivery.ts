@@ -1683,7 +1683,14 @@ export function createSicVerifyOrientedDelivery(family = verifyOrientedDeliveryI
           const choice=deliveryChoiceRationale({command:action.action_ref,intent:step.intent,index,pose:origin.pose,face:origin.face,
             ...(currentPartInk===undefined?{}:{currentPartInk}),
             ...(walkStep?.withdrawnContact?{withdrawnContact:walkStep.withdrawnContact}
-              :walkStep&&peerGuard?.protectedCells.some(site=>Object.hasOwn(walkStep.after.boxes,key(site)))?{partExpectation:'projected' as const}
+              :walkStep&&peerGuard?.protectedCells.some(site=>Object.hasOwn(walkStep.after.boxes,key(site)))?{
+                partExpectation:'projected' as const,
+                // Capture exactly the sites checked by the peer guard,
+                // before input. Target and final front cell can coincide.
+                routeParts:peerGuard.protectedCells
+                  .filter((site,i,cells)=>cells.findIndex(other=>same(other,site))===i)
+                  .map(site=>({site,ink:walkStep.after.boxes[key(site)]??null})),
+              }
                 :walkStep&&!peerGuard&&Object.keys(walkStep.after.boxes).length>Number(!!walkStep.cargoAfter)?{partExpectation:'unchanged' as const}:{}),
             held:walkStep?.cargoBefore??local.held,targets:geometry.targets,pending:geometry.targets.filter(cell=>origin.boxes[key(cell)]!==geometry.rest_shell),
             ...(step.target?{goal:step.target}:{}),...(motion?{prediction:motion}:{}),measured:!!known,knownInteraction,invitation:invited,
