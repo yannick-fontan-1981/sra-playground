@@ -1,5 +1,48 @@
 # Reprise — SIC explicabilité, lot 3
 
+## Point vérifié du 10 décembre 2026
+
+Branche `codex/sic-clarity-lot-3`. La série 03 a été exécutée sur **`ff933315143588f9bc1b4aeaa82186ba5986479e`**, run [48476898139](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48476898139), tentative 1. Les commits de documentation qui suivent ne portent pas les résultats de ce rejeu.
+
+**CAVA 02b est déjà relu.** La [revue](cava-native-review-4ebc92.json) de `4ebc92f7b5eae6224257e79c839f13c9114fb75d` a été recoupée avec les cinq paquets A39, A41, A72, A74 et A76, les 15 paires de textes et les empreintes des images et résumés. Cinq Why et cinq Check sont proposés. Les cinq Observed restent hérités. A72 garde le risque de disparition du support. A74 vérifie la collecte encore incertaine, A76 réemploie le transfert observé. Les sauts ordinaires A73 et A75 restent à traiter dans le producteur commun. Note provisoire sur ces cinq transferts uniquement, **3,9/5**.
+
+### Série 03 depuis L1
+
+[Rapport](evidence-ff9333/report.json) et [manifeste](evidence-ff9333/manifest.json) de l’artefact `16368876387`, SHA-256 `aeb919deaf16de742ee5ddbdec7870aedc4a02c9e94f84cacbd0cfdc86163e70`. Les quatre reçus ont été comparés à F. Même nombre de gestes par niveau, mêmes traces, zéro récupération, budgets identiques et respectés. Sur les **580 actions des 24 niveaux**, les 1 740 champs ont été recomposés et comparés à l’export, les empreintes des résumés et des observations avant/après vérifiées aux offsets natifs. Ce contrôle mécanique reste distinct de la lecture éditoriale. TypeScript global et 130 tests CI réussis. Les journaux restent dans les artefacts.
+
+| Jeu | Niveaux | Actions | Candidats Why / Check / Observed | Why absents |
+| --- | ---: | ---: | ---: | ---: |
+| PRTL témoin | 6 | 108 | 50 / 50 / 108 | 58 |
+| DAME | 6 | 65 | 65 / 61 / 65 | 0 |
+| ELAS | 6 | 268 | 268 / 195 / 268 | 0 |
+| LIFE | 6 | 139 | 139 / 89 / 139 | 0 |
+
+Les chronologies complètes et les paquets ciblés sont conservés sous `evidence-ff9333/`. A105 d’ELAS et 30 paquets LIFE absents du choix initial ont été reconstruits à partir des lignes natives, sans nouveau rejeu. Le manifeste les distingue. Les propositions restent séparées du registre global. Le dossier LF52/AMZE/KA59 conserve exactement 58 champs, 74 hérités sur 44 actions sous registre explicite de test.
+
+- [DAME](dame-native-review-ff9333.json) L1 A1–7 et L6 A64–65. A1 ignore encore les offres. A2 teste celle de gauche. A3 peut alors prévoir les trois captures. A5 ne dit pas que le clic précédent a révélé l’arrivée. Aux deux fins, vérifier l’animation avant la transition de plateau.
+- [ELAS](elas-native-review-ff9333.json) L5 A92–105 et L6 A268. Le stationnement de l’orange précède la couverture en A105. L’arrivée du bleu au-dessus de l’orange demande un contrôle visuel spécifique.
+- [PRTL](prtl-native-review-ff9333.json) L2 A8–25. Les témoins A13 et A20 subsistent. À A25 le lecteur doit encore deviner que le personnage se trouve désormais à droite de la sortie.
+
+- [LIFE](life-native-review-ff9333.json) Les quinze chaînes sélection → combinaison → ouverture ont été relues sur six niveaux. A29–30 et A47–48 exigent encore d’expliquer pourquoi le clic permet de reconnaître davantage de pièces.
+
+### Verdicts éditoriaux de la série 03
+
+[L’index vérifié](series-03-verification.json) lie les quatre rapports à leurs empreintes, aux paquets et aux textes. Les 81 propositions restent hors registre. Aucun nouveau blanc activé.
+
+| Jeu | Actions relues | Why proposés | Check proposés | Observed proposés | Hérités |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| DAME | 9 | 3 | 9 | 0 | 15 |
+| ELAS | 15 | 1 | 14 | 0 | 30 |
+| LIFE | 45 | 19 | 15 | 0 | 101 |
+| PRTL | 18 | 8 | 12 | 0 | 34 |
+| Total | 87 | 31 | 50 | 0 | 180 |
+
+**Prochaine action exacte** — Terminer la série 04 sur les producteurs propres de LKEY, LP85 et POLA. Geler les trois sources ensemble, vérifier le rejeu depuis L1 et relire en priorité LKEY A1–8/A15/A119, LP85 A1/A12/A61/A110/A185/A189 et POLA A1–2/A39–40. Les reçus et [les neuf comparaisons F](series-04-prereview.json) ont été lus. Ne modifier ni l’admission globale, ni la grammaire commune.
+
+## Historique des paliers précédents
+
+Les indications de suite ci-dessous sont datées de leur palier. Le point en tête prévaut.
+
 ## État vérifié et branche
 
 Branche `codex/sic-clarity-lot-3`, base main `966661d1a2537918c5bb9be20f980efafdabd2ef` (PR #318). Dernière source publiée : **`86c99cef217e1076358c89f5e5a08c2ba1d5256f`**. Ce document est un point de reprise documentaire après les deux rejeux ci-dessous ; son propre commit n’est pas une nouvelle source rejouée.

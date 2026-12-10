@@ -1,0 +1,487 @@
+{
+  "schema": "sic.clarity-lot-replay.v1",
+  "lot": 3,
+  "series": "series-03",
+  "sourceSha": "ff933315143588f9bc1b4aeaa82186ba5986479e",
+  "requestedGames": [
+    "DAME",
+    "ELAS",
+    "LIFE"
+  ],
+  "witnessGames": [
+    "PRTL"
+  ],
+  "sourceTreeFingerprint": "b944c68678535c13d68fd0648a8412bbc8034c82d10926210d6c061f682a7a68",
+  "runId": "48476898139",
+  "attempt": 1,
+  "games": [
+    {
+      "code": "PRTL",
+      "sourceSha": "ff933315143588f9bc1b4aeaa82186ba5986479e",
+      "startedAt": "2026-12-10T05:07:51.469Z",
+      "finishedAt": "2026-12-10T05:08:49.698Z",
+      "role": "modified_priority_witness",
+      "processExit": 0,
+      "errors": [],
+      "verified": true,
+      "levels": 6,
+      "actions": 108,
+      "counts": [
+        6,
+        19,
+        13,
+        15,
+        21,
+        34
+      ],
+      "audit": {
+        "actions": 108,
+        "unavailable": 58,
+        "missingWhy": 58,
+        "restatedPlan": 0,
+        "missingChoice": 58,
+        "invalidChoice": 0,
+        "untraceableEvidence": 0,
+        "futureEvidence": 0,
+        "foreignEvidence": 0,
+        "unreviewed": 108,
+        "qualified": 0,
+        "gaps": 108,
+        "operations": 108,
+        "recoveryEvents": 0,
+        "recoveryGaps": 0,
+        "timelineActions": 108,
+        "coverageComplete": true,
+        "levelCoverage": [
+          {
+            "level": 1,
+            "actions": 6,
+            "timeline": 6,
+            "completedAt": 6
+          },
+          {
+            "level": 2,
+            "actions": 19,
+            "timeline": 19,
+            "completedAt": 25
+          },
+          {
+            "level": 3,
+            "actions": 13,
+            "timeline": 13,
+            "completedAt": 38
+          },
+          {
+            "level": 4,
+            "actions": 15,
+            "timeline": 15,
+            "completedAt": 53
+          },
+          {
+            "level": 5,
+            "actions": 21,
+            "timeline": 21,
+            "completedAt": 74
+          },
+          {
+            "level": 6,
+            "actions": 34,
+            "timeline": 34,
+            "completedAt": 108
+          }
+        ]
+      },
+      "comparison": {
+        "referenceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+        "referenceTrace": "471de06c8cf7d194607e2215f6fa4cd79a875489175e2b2da61dfbd439d0bf55",
+        "actualTrace": "471de06c8cf7d194607e2215f6fa4cd79a875489175e2b2da61dfbd439d0bf55",
+        "checks": {
+          "completed": true,
+          "actions": true,
+          "counts": true,
+          "trajectory": true,
+          "recoveries": true,
+          "budgets": true,
+          "withinBudgets": true,
+          "source": true,
+          "timeline": true
+        }
+      },
+      "receipt": "PRTL/native.jsonl",
+      "reading": "PRTL/chronological-reading.jsonl",
+      "candidateFields": {
+        "Why": 50,
+        "Check": 50,
+        "Observed": 108
+      },
+      "missingWhyActions": [
+        28,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        76,
+        82,
+        83,
+        84,
+        85,
+        90,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        101,
+        102,
+        103
+      ]
+    },
+    {
+      "code": "DAME",
+      "sourceSha": "ff933315143588f9bc1b4aeaa82186ba5986479e",
+      "startedAt": "2026-12-10T05:08:49.699Z",
+      "finishedAt": "2026-12-10T05:09:19.041Z",
+      "role": "requested_series",
+      "processExit": 0,
+      "errors": [],
+      "verified": true,
+      "levels": 6,
+      "actions": 65,
+      "counts": [
+        7,
+        11,
+        12,
+        10,
+        11,
+        14
+      ],
+      "audit": {
+        "actions": 65,
+        "unavailable": 0,
+        "missingWhy": 0,
+        "restatedPlan": 0,
+        "missingChoice": 0,
+        "invalidChoice": 0,
+        "untraceableEvidence": 0,
+        "futureEvidence": 0,
+        "foreignEvidence": 0,
+        "unreviewed": 65,
+        "qualified": 0,
+        "gaps": 65,
+        "operations": 65,
+        "recoveryEvents": 0,
+        "recoveryGaps": 0,
+        "timelineActions": 65,
+        "coverageComplete": true,
+        "levelCoverage": [
+          {
+            "level": 1,
+            "actions": 7,
+            "timeline": 7,
+            "completedAt": 7
+          },
+          {
+            "level": 2,
+            "actions": 11,
+            "timeline": 11,
+            "completedAt": 18
+          },
+          {
+            "level": 3,
+            "actions": 12,
+            "timeline": 12,
+            "completedAt": 30
+          },
+          {
+            "level": 4,
+            "actions": 10,
+            "timeline": 10,
+            "completedAt": 40
+          },
+          {
+            "level": 5,
+            "actions": 11,
+            "timeline": 11,
+            "completedAt": 51
+          },
+          {
+            "level": 6,
+            "actions": 14,
+            "timeline": 14,
+            "completedAt": 65
+          }
+        ]
+      },
+      "comparison": {
+        "referenceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+        "referenceTrace": "d256314cd4cc2950e999bc9204ea6e35e5eacca329b6f80e70ed069c3cad3156",
+        "actualTrace": "d256314cd4cc2950e999bc9204ea6e35e5eacca329b6f80e70ed069c3cad3156",
+        "checks": {
+          "completed": true,
+          "actions": true,
+          "counts": true,
+          "trajectory": true,
+          "recoveries": true,
+          "budgets": true,
+          "withinBudgets": true,
+          "source": true,
+          "timeline": true
+        }
+      },
+      "receipt": "DAME/native.jsonl",
+      "reading": "DAME/chronological-reading.jsonl",
+      "candidateFields": {
+        "Why": 65,
+        "Check": 61,
+        "Observed": 65
+      },
+      "missingWhyActions": []
+    },
+    {
+      "code": "ELAS",
+      "sourceSha": "ff933315143588f9bc1b4aeaa82186ba5986479e",
+      "startedAt": "2026-12-10T05:09:19.042Z",
+      "finishedAt": "2026-12-10T05:11:25.702Z",
+      "role": "requested_series",
+      "processExit": 0,
+      "errors": [],
+      "verified": true,
+      "levels": 6,
+      "actions": 268,
+      "counts": [
+        2,
+        9,
+        22,
+        46,
+        82,
+        107
+      ],
+      "audit": {
+        "actions": 268,
+        "unavailable": 0,
+        "missingWhy": 0,
+        "restatedPlan": 0,
+        "missingChoice": 0,
+        "invalidChoice": 0,
+        "untraceableEvidence": 0,
+        "futureEvidence": 0,
+        "foreignEvidence": 0,
+        "unreviewed": 268,
+        "qualified": 0,
+        "gaps": 268,
+        "operations": 268,
+        "recoveryEvents": 0,
+        "recoveryGaps": 0,
+        "timelineActions": 268,
+        "coverageComplete": true,
+        "levelCoverage": [
+          {
+            "level": 1,
+            "actions": 2,
+            "timeline": 2,
+            "completedAt": 2
+          },
+          {
+            "level": 2,
+            "actions": 9,
+            "timeline": 9,
+            "completedAt": 11
+          },
+          {
+            "level": 3,
+            "actions": 22,
+            "timeline": 22,
+            "completedAt": 33
+          },
+          {
+            "level": 4,
+            "actions": 46,
+            "timeline": 46,
+            "completedAt": 79
+          },
+          {
+            "level": 5,
+            "actions": 82,
+            "timeline": 82,
+            "completedAt": 161
+          },
+          {
+            "level": 6,
+            "actions": 107,
+            "timeline": 107,
+            "completedAt": 268
+          }
+        ]
+      },
+      "comparison": {
+        "referenceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+        "referenceTrace": "60f1961c0557e740671c286ea1fac6f4c1ffb8f48e41cdaa71d9737fd0303782",
+        "actualTrace": "60f1961c0557e740671c286ea1fac6f4c1ffb8f48e41cdaa71d9737fd0303782",
+        "checks": {
+          "completed": true,
+          "actions": true,
+          "counts": true,
+          "trajectory": true,
+          "recoveries": true,
+          "budgets": true,
+          "withinBudgets": true,
+          "source": true,
+          "timeline": true
+        }
+      },
+      "receipt": "ELAS/native.jsonl",
+      "reading": "ELAS/chronological-reading.jsonl",
+      "candidateFields": {
+        "Why": 268,
+        "Check": 195,
+        "Observed": 268
+      },
+      "missingWhyActions": []
+    },
+    {
+      "code": "LIFE",
+      "sourceSha": "ff933315143588f9bc1b4aeaa82186ba5986479e",
+      "startedAt": "2026-12-10T05:11:25.702Z",
+      "finishedAt": "2026-12-10T05:12:38.959Z",
+      "role": "requested_series",
+      "processExit": 0,
+      "errors": [],
+      "verified": true,
+      "levels": 6,
+      "actions": 139,
+      "counts": [
+        14,
+        14,
+        18,
+        27,
+        33,
+        33
+      ],
+      "audit": {
+        "actions": 139,
+        "unavailable": 0,
+        "missingWhy": 0,
+        "restatedPlan": 0,
+        "missingChoice": 0,
+        "invalidChoice": 0,
+        "untraceableEvidence": 0,
+        "futureEvidence": 0,
+        "foreignEvidence": 0,
+        "unreviewed": 139,
+        "qualified": 0,
+        "gaps": 139,
+        "operations": 139,
+        "recoveryEvents": 0,
+        "recoveryGaps": 0,
+        "timelineActions": 139,
+        "coverageComplete": true,
+        "levelCoverage": [
+          {
+            "level": 1,
+            "actions": 14,
+            "timeline": 14,
+            "completedAt": 14
+          },
+          {
+            "level": 2,
+            "actions": 14,
+            "timeline": 14,
+            "completedAt": 28
+          },
+          {
+            "level": 3,
+            "actions": 18,
+            "timeline": 18,
+            "completedAt": 46
+          },
+          {
+            "level": 4,
+            "actions": 27,
+            "timeline": 27,
+            "completedAt": 73
+          },
+          {
+            "level": 5,
+            "actions": 33,
+            "timeline": 33,
+            "completedAt": 106
+          },
+          {
+            "level": 6,
+            "actions": 33,
+            "timeline": 33,
+            "completedAt": 139
+          }
+        ]
+      },
+      "comparison": {
+        "referenceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+        "referenceTrace": "f6d4ec9344d935799f55cf0744e3bed192b78145afe8b6847aaac6b4eb7db477",
+        "actualTrace": "f6d4ec9344d935799f55cf0744e3bed192b78145afe8b6847aaac6b4eb7db477",
+        "checks": {
+          "completed": true,
+          "actions": true,
+          "counts": true,
+          "trajectory": true,
+          "recoveries": true,
+          "budgets": true,
+          "withinBudgets": true,
+          "source": true,
+          "timeline": true
+        }
+      },
+      "receipt": "LIFE/native.jsonl",
+      "reading": "LIFE/chronological-reading.jsonl",
+      "candidateFields": {
+        "Why": 139,
+        "Check": 89,
+        "Observed": 139
+      },
+      "missingWhyActions": []
+    }
+  ],
+  "startedAt": "2026-12-10T05:07:51.469Z",
+  "admission": "No new field is admitted by this mechanical run.",
+  "ratings": "Historical ratings are unchanged.",
+  "finishedAt": "2026-12-10T05:12:38.960Z",
+  "verified": true
+}
