@@ -16,9 +16,13 @@ Les 22 jeux ont un reçu depuis L1 et une revue sur source identifiée : 143 niv
 - [SNAR](snar-motion-evidence-fix.md) : garder la date du déplacement malgré les retours immobiles. A123 distingue le passage écarté (ligne 7, colonne 14) du détour (ligne 8, colonne 13). Vérifier aussi A8/A10/A12/A16 et A149/A158–159. À A140, le Check du dernier pas vise le passage actuel, pas des cases suivantes inexistantes. A105 reste en réserve : aucune ancienne cible d’attente retenue.
 - [RE86](re86-progress-and-exclusion-correction.md) : citer le filtre qui a réellement écarté la commande opposée à A33 et dire que la distance diminue à A155 (27→24 calculé dans le dossier), sans prêter au plan une règle gloutonne. Les détours de forme tels qu’A411 restent à qualifier.
 
+## Série 12 — résultat vérifié
+
+[Run 48503388745](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48503388745), job 149003055093, [rapport](series12-65c45cd3-report.json), ZIP 16381079353, empreinte vérifiée `sha256:7747445886a365b42ceee4d80f22dde23ed165dadfd387706745c446afee9371`. Typage et **292 tests réussis**. SK48 8/348, SNAR 6/163 et RE86 8/561 : 22 niveaux, 1 072 actions, tous les préfixes et traces F identiques, aucune raison absente ni preuve future, étrangère ou introuvable. A33 de RE86 cite désormais la cible occupée de Left au pixel (37, 28). Le delta RE86 porte sur 42 Why, 3 ajouts de faits, aucune modification des autres textes ou des plateaux. Les notes précédentes restent attachées à leurs sources.
+
 ## Prochaine action exacte
 
-[Run 48503388745](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48503388745), job 149003055093 : typage et tests ciblés réussis. Récupérer l’artefact de la série 12 **SK48 → SNAR → RE86**. Vérifier les 22 préfixes F et 1 072 actions en partant de L1. Vérifier le SHA-256 du ZIP ; comparer ses review-rows et journaux aux trois sources ci-dessus. Aucun résultat de la série 12 n’est encore crédité. Les notes et avis précédents restent attachés à leurs reçus. 
+Terminer le contrôle champ par champ du ZIP de 65c45cd3 contre les trois dossiers précédents. Commencer par SK48 A12→13 et A261→262, SNAR A8/A10/A123/A140, RE86 A33/A155/A163/A201. Actualiser les lignes correspondantes dans review-index.json, les liens du guide et les scores du seul périmètre relu. Aucun autre rejeu prévu.
 
 ## Contrôles et remise commune
 
