@@ -1,0 +1,824 @@
+{
+  "schema": "sic.clarity-series-verification.v1",
+  "lot": 3,
+  "series": "06",
+  "sourceSha": "8618ee8cb0427c2986d7b9effb312e741e1f1416",
+  "runId": 48573279281,
+  "artifactId": 16417154389,
+  "artifactSha256": "ce65225d1f044ddaae86b0e9fcfde7bb6ab500db7ca9a4dd45b64e54eb79a8fe",
+  "status": "Échec global de 06. Seuls les reçus conformes de SS05 et SU15 sont comptés. Les 52 actions de STCK sont réservées à un autre rejeu.",
+  "legend": "Chaque clé de proposedSha256 désigne un champ proposé. Sa valeur est le SHA-256 du texte anglais composé exact en UTF-8. Les champs absents de cet objet restent hérités. Les preuves sont relatives au dossier du lot. Chaque paquet conserve les deux textes et les ancrages du journal natif.",
+  "checks": [
+    "Identité du run, de la source, du jeu, du niveau et du geste.",
+    "Empreintes des paquets, des observations et du résumé, correspondance avec les tranches originales et la chronologie.",
+    "Les champs ont été recomposés et rattachés à la phrase héritée de la même action, avec ses images, les faits conservés et les verdicts éditoriaux. Le SHA du texte ne vaut pas admission.",
+    "Chaque chemin de preuve a été résolu sur le paquet de sa décision ou une décision antérieure du même jeu."
+  ],
+  "totals": {
+    "actions": 90,
+    "fields": 270,
+    "proposed": {
+      "Why": 15,
+      "Check": 56,
+      "Observed": 0
+    },
+    "totalProposed": 71,
+    "keepPrewritten": 199
+  },
+  "games": {
+    "SS05": {
+      "actions": 55,
+      "fields": 165,
+      "proposed": {
+        "Why": 8,
+        "Check": 46,
+        "Observed": 0
+      },
+      "totalProposed": 54,
+      "keepPrewritten": 111,
+      "report": "ss05-native-review-8618ee.json",
+      "reportSha256": "70bc20e2e4f50314c057d7630caefa4d67d807571029ede451132c484194e6f6"
+    },
+    "SU15": {
+      "actions": 35,
+      "fields": 105,
+      "proposed": {
+        "Why": 7,
+        "Check": 10,
+        "Observed": 0
+      },
+      "totalProposed": 17,
+      "keepPrewritten": 88,
+      "report": "su15-native-review-8618ee.json",
+      "reportSha256": "f67824bb97f0ad3be3e4eb65decd8eaeb3787e2a1f1b727884c695e1ad27cec5"
+    }
+  },
+  "actions": [
+    {
+      "game": "SS05",
+      "level": 1,
+      "action": 1,
+      "proposedSha256": {
+        "Why": "0017ff8fa04d3ed8860091e1b47871514cc49f914129727032f767e9627cad48",
+        "Check": "2e59704e29acb3ade93f9321a66970e57355b2468d08c02d900ebe622819f22c"
+      },
+      "proof": "evidence-8618ee/SS05/action-1.json.gz"
+    },
+    {
+      "game": "SS05",
+      "level": 1,
+      "action": 2,
+      "proposedSha256": {
+        "Check": "52e79f7dd84e1522efc48374f628e3ef52e50db7adf7ca01908ff8a226cfc9ea"
+      },
+      "proof": "evidence-8618ee/SS05/action-2.json.gz"
+    },
+    {
+      "game": "SS05",
+      "level": 1,
+      "action": 3,
+      "proposedSha256": {
+        "Why": "0d3710f3a66d954a8602b5a1b48b98ded6df9217b8f655ab54fc65f4b3f16e35",
+        "Check": "96a241f93690808c9458732554cb95fa7ace20ea8483779e1929b5f979473bbc"
+      },
+      "proof": "evidence-8618ee/SS05/action-3.json.gz"
+    },
+    {
+      "game": "SS05",
+      "level": 1,
+      "action": 4,
+      "proposedSha256": {},
+      "proof": "evidence-8618ee/SS05/action-4.json.gz"
+    },
+    {
+      "game": "SS05",
+      "level": 3,
+      "action": 102,
+      "proposedSha256": {
+        "Why": "9db55422de03829f631ea12566bc7aa68da3059db7edfa06e5ade4d57caff4ca",
+        "Check": "749dee781856e555c0a83f859b983db77c47b4008e1ac746f30b4976282409b6"
+      },
+      "proof": "evidence-8618ee/SS05/action-102.json.gz"
+    },
+    {
+      "game": "SS05",
+      "level": 3,
+      "action": 103,
+      "proposedSha256": {
+        "Check": "55189af272d99237b1cf8734b8692f921e47f52a30fe64fae92fa3c1dbd315da"
+      },
+      "proof": "evidence-8618ee/SS05/action-103.json.gz"
+    },
+    {
+      "game": "SS05",
+      "level": 3,
+      "action": 104,
+      "proposedSha256": {
+        "Check": "60ff7bcfd0e082fbdb48814151fdcd2e2be49c97a1d4eec995394a577d20aa83"
+      },
+      "proof": "evidence-8618ee/SS05/action-104.json.gz"
+    },
+    {
+      "game": "SS05",
+      "level": 3,
+      "action": 105,
+      "proposedSha256": {
+        "Check": "facb27f21f9bb05e9d19555bb3af5595812ee1b5538c09839b9eaa61fdd212ef"
+      },
+      "proof": "evidence-8618ee/SS05/action-105.json.gz"
+    },
+    {
+      "game": "SS05",
+      "level": 3,
+      "action": 106,
+      "proposedSha256": {
+        "Check": "28f83f519ade5b08d5bbea09a7a4575290097a5d70e0d3cc3039ce487bb740e3"
+      },
+      "proof": "evidence-8618ee/SS05/action-106.json.gz"
+    },
+    {
+      "game": "SS05",
+      "level": 3,
+      "action": 107,
+      "proposedSha256": {
+        "Check": "ef09ec553ae41a36df3c818ff1632655e9ea0f668c93c275f177749cd777c6e7"
+      },
+      "proof": "evidence-8618ee/SS05/action-107.json.gz"
+    },
+    {
+      "game": "SS05",
+      "level": 3,
+      "action": 108,
+      "proposedSha256": {
+        "Check": "db0f584cdb6eb13bca173537136f8ba6a784458a3887211eebadd0533ae4d89e"
+      },
+      "proof": "evidence-8618ee/SS05/action-108.json.gz"
+    },
+    {
+      "game": "SS05",
+      "level": 3,
+      "action": 109,
+      "proposedSha256": {
+        "Check": "3d73c3e56e2b6fcb7bf253b84776c036d72c69c6e9533465c8864abb248830b2"
+      },
+      "proof": "evidence-8618ee/SS05/action-109.json.gz"
+    },
+    {
+      "game": "SS05",
+      "level": 3,
+      "action": 110,
+      "proposedSha256": {
+        "Check": "68e4614dbbd3bcc8afdba14b2fca9b81a46d2fcbacce2dd2d4b76f2a3ce48d1b"
+      },
+      "proof": "evidence-8618ee/SS05/action-110.json.gz"
+    },
+    {
+      "game": "SS05",
+      "level": 3,
+      "action": 111,
+      "proposedSha256": {
+        "Check": "23d2bc1da88e184b6ceb801b4664b8f93c9a15a4a77bf3cc4f034eda1f70aa31"
+      },
+      "proof": "evidence-8618ee/SS05/action-111.json.gz"
+    },
+    {
+      "game": "SS05",
+      "level": 3,
+      "action": 112,
+      "proposedSha256": {
+        "Check": "9363dbc5bb0a6ddcb193f178df295c5f05d73f5d6a4df659e2844b4569154384"
+      },
+      "proof": "evidence-8618ee/SS05/action-112.json.gz"
+    },
+    {
+      "game": "SS05",
+      "level": 3,
+      "action": 113,
+      "proposedSha256": {
+        "Check": "50bc55f3968dbfe6f9e14987a1eef189a0917424bbe4ef7c71c33bdb86062e9d"
+      },
+      "proof": "evidence-8618ee/SS05/action-113.json.gz"
+    },
+    {
+      "game": "SS05",
+      "level": 3,
+      "action": 114,
+      "proposedSha256": {
+        "Check": "4b43208a38850a1329841fd2e9f0097d98e0ff9adb9181a674db0261211bb4b9"
+      },
+      "proof": "evidence-8618ee/SS05/action-114.json.gz"
+    },
+    {
+      "game": "SS05",
+      "level": 3,
+      "action": 115,
+      "proposedSha256": {
+        "Check": "0bf4cec7096de4b94d62bbc1d39b82b8a678ce74d5146d3802952518ca801a4d"
+      },
+      "proof": "evidence-8618ee/SS05/action-115.json.gz"
+    },
+    {
+      "game": "SS05",
+      "level": 3,
+      "action": 116,
+      "proposedSha256": {
+        "Check": "e438cfbc78548b94df841044ff42f8dacd8b4d5544818516028a69266da6e545"
+      },
+      "proof": "evidence-8618ee/SS05/action-116.json.gz"
+    },
+    {
+      "game": "SS05",
+      "level": 3,
+      "action": 117,
+      "proposedSha256": {
+        "Check": "662efdf159f299662a45b13f557cd52d6c044739553d2b594121f1f6161d62b5"
+      },
+      "proof": "evidence-8618ee/SS05/action-117.json.gz"
+    },
+    {
+      "game": "SS05",
+      "level": 3,
+      "action": 118,
+      "proposedSha256": {
+        "Check": "8c9c8f5226ca8081f2d987ae083bdac01acc3753fd06d85b83f1e8b9806fa09b"
+      },
+      "proof": "evidence-8618ee/SS05/action-118.json.gz"
+    },
+    {
+      "game": "SS05",
+      "level": 3,
+      "action": 119,
+      "proposedSha256": {
+        "Check": "a12effccfb28b169628b2a65521394a2f39e58dd3f1144495c9f9679eb61a9bd"
+      },
+      "proof": "evidence-8618ee/SS05/action-119.json.gz"
+    },
+    {
+      "game": "SS05",
+      "level": 3,
+      "action": 120,
+      "proposedSha256": {
+        "Check": "198eba138c70917e68ff6503ea01535ac4784e1a06a522ec9162262b008992c0"
+      },
+      "proof": "evidence-8618ee/SS05/action-120.json.gz"
+    },
+    {
+      "game": "SS05",
+      "level": 3,
+      "action": 121,
+      "proposedSha256": {
+        "Check": "6a6c8888b7f818817ddf79f7a37d460e22e0ad50ed1612e93fe1d197980604bf"
+      },
+      "proof": "evidence-8618ee/SS05/action-121.json.gz"
+    },
+    {
+      "game": "SS05",
+      "level": 3,
+      "action": 122,
+      "proposedSha256": {
+        "Check": "7273bd818c2f8c90791def8fef08cbd3eb1ec0447911d71c9ea440c762019f86"
+      },
+      "proof": "evidence-8618ee/SS05/action-122.json.gz"
+    },
+    {
+      "game": "SS05",
+      "level": 3,
+      "action": 123,
+      "proposedSha256": {
+        "Check": "6e6bcad604b9004c56c7f8475d49d176d3ef5d42c4da866c4185db8f18f0d7ed"
+      },
+      "proof": "evidence-8618ee/SS05/action-123.json.gz"
+    },
+    {
+      "game": "SS05",
+      "level": 3,
+      "action": 124,
+      "proposedSha256": {
+        "Check": "28fbfd65fb24c46da76b9a43e20900eb7edac4f5318dd0ad731f449461765210"
+      },
+      "proof": "evidence-8618ee/SS05/action-124.json.gz"
+    },
+    {
+      "game": "SS05",
+      "level": 3,
+      "action": 125,
+      "proposedSha256": {
+        "Check": "2d7dafdde465bd50d1ed84c24bd90342623021f8f792c629755fc1e76ad19952"
+      },
+      "proof": "evidence-8618ee/SS05/action-125.json.gz"
+    },
+    {
+      "game": "SS05",
+      "level": 3,
+      "action": 126,
+      "proposedSha256": {
+        "Check": "e1ac3c277b9e39c0702f5b74af432ba3ae01509cbf4eef8d4d6b33428b8fc892"
+      },
+      "proof": "evidence-8618ee/SS05/action-126.json.gz"
+    },
+    {
+      "game": "SS05",
+      "level": 3,
+      "action": 127,
+      "proposedSha256": {
+        "Check": "2e97d00e6e58a3eabebf45bcd04fed03029dcf0e0b448c1cb8f37be1179b234d"
+      },
+      "proof": "evidence-8618ee/SS05/action-127.json.gz"
+    },
+    {
+      "game": "SS05",
+      "level": 3,
+      "action": 128,
+      "proposedSha256": {
+        "Check": "25b47e2cd7f3ed8ebdfa12a66eb0f5a070f4543585fb0415fa6335e72e52b00f"
+      },
+      "proof": "evidence-8618ee/SS05/action-128.json.gz"
+    },
+    {
+      "game": "SS05",
+      "level": 3,
+      "action": 129,
+      "proposedSha256": {
+        "Check": "2798f5d289d1405761ec66dd4b685607fd2e7ac1535d8e7cef944ccc7546a6c7"
+      },
+      "proof": "evidence-8618ee/SS05/action-129.json.gz"
+    },
+    {
+      "game": "SS05",
+      "level": 3,
+      "action": 130,
+      "proposedSha256": {
+        "Check": "19982d7ef8b5fdd78d94927b8813d2cb3e7b6e948fd19acb1cd68fcf432870a7"
+      },
+      "proof": "evidence-8618ee/SS05/action-130.json.gz"
+    },
+    {
+      "game": "SS05",
+      "level": 3,
+      "action": 131,
+      "proposedSha256": {
+        "Check": "a9022d1c5a8689e392e81078ef73eaacaaac21dfde896555f8f933efe8fc742e"
+      },
+      "proof": "evidence-8618ee/SS05/action-131.json.gz"
+    },
+    {
+      "game": "SS05",
+      "level": 3,
+      "action": 132,
+      "proposedSha256": {
+        "Check": "f2d8cb57a1194c288ff2e519eb214dc02b6f177cc0e3654b77b095d1a5c1413a"
+      },
+      "proof": "evidence-8618ee/SS05/action-132.json.gz"
+    },
+    {
+      "game": "SS05",
+      "level": 3,
+      "action": 133,
+      "proposedSha256": {
+        "Check": "578b088861136b2fdb7b59cd1491fb53f3175003239198cceb55bf67a9675589"
+      },
+      "proof": "evidence-8618ee/SS05/action-133.json.gz"
+    },
+    {
+      "game": "SS05",
+      "level": 3,
+      "action": 134,
+      "proposedSha256": {
+        "Check": "9a3a9dc841ba9fdc5c49cd64eee1a02f72c470195d862e386e7870ef57b7c3d0"
+      },
+      "proof": "evidence-8618ee/SS05/action-134.json.gz"
+    },
+    {
+      "game": "SS05",
+      "level": 3,
+      "action": 135,
+      "proposedSha256": {
+        "Check": "1e18845e0019f4239f84648841fb51b10cd1cec2229500cb7ec0f093ef812e92"
+      },
+      "proof": "evidence-8618ee/SS05/action-135.json.gz"
+    },
+    {
+      "game": "SS05",
+      "level": 3,
+      "action": 136,
+      "proposedSha256": {
+        "Check": "5558cdf6e16c78abef0b0e1c356f7f9db1a0835f378d7fca6f0584314a4fbe5f"
+      },
+      "proof": "evidence-8618ee/SS05/action-136.json.gz"
+    },
+    {
+      "game": "SS05",
+      "level": 3,
+      "action": 137,
+      "proposedSha256": {
+        "Check": "7a20d973c58711528249d627b85a5bb25a3287aedea927dadf93b218af454e8b"
+      },
+      "proof": "evidence-8618ee/SS05/action-137.json.gz"
+    },
+    {
+      "game": "SS05",
+      "level": 3,
+      "action": 138,
+      "proposedSha256": {
+        "Check": "5eb6608cc04487e837d1c74a815485b00a62975d606c96ea2eff4104bd559c63"
+      },
+      "proof": "evidence-8618ee/SS05/action-138.json.gz"
+    },
+    {
+      "game": "SS05",
+      "level": 3,
+      "action": 139,
+      "proposedSha256": {
+        "Why": "332755a4e78875d7b084ec0508c16bdc273b2cd32ca3a6ebba46ab6a6113c06b",
+        "Check": "db0618b60f8cac10187ad1039f7002231a4b65a9a94a91a04b3bc5b6acfffd21"
+      },
+      "proof": "evidence-8618ee/SS05/action-139.json.gz"
+    },
+    {
+      "game": "SS05",
+      "level": 3,
+      "action": 140,
+      "proposedSha256": {},
+      "proof": "evidence-8618ee/SS05/action-140.json.gz"
+    },
+    {
+      "game": "SS05",
+      "level": 3,
+      "action": 141,
+      "proposedSha256": {},
+      "proof": "evidence-8618ee/SS05/action-141.json.gz"
+    },
+    {
+      "game": "SS05",
+      "level": 3,
+      "action": 142,
+      "proposedSha256": {},
+      "proof": "evidence-8618ee/SS05/action-142.json.gz"
+    },
+    {
+      "game": "SS05",
+      "level": 3,
+      "action": 143,
+      "proposedSha256": {},
+      "proof": "evidence-8618ee/SS05/action-143.json.gz"
+    },
+    {
+      "game": "SS05",
+      "level": 8,
+      "action": 356,
+      "proposedSha256": {
+        "Check": "86652e0c138963e7ef786efd6ce3ca517c73cd773b06396a17fddf71165b34be"
+      },
+      "proof": "evidence-8618ee/SS05/action-356.json.gz"
+    },
+    {
+      "game": "SS05",
+      "level": 8,
+      "action": 357,
+      "proposedSha256": {
+        "Check": "492cfcd8326eff61c955204629873a657e7d1bd958772c11b0208c14c0f1c17f"
+      },
+      "proof": "evidence-8618ee/SS05/action-357.json.gz"
+    },
+    {
+      "game": "SS05",
+      "level": 8,
+      "action": 387,
+      "proposedSha256": {},
+      "proof": "evidence-8618ee/SS05/action-387.json.gz"
+    },
+    {
+      "game": "SS05",
+      "level": 8,
+      "action": 388,
+      "proposedSha256": {},
+      "proof": "evidence-8618ee/SS05/action-388.json.gz"
+    },
+    {
+      "game": "SS05",
+      "level": 8,
+      "action": 389,
+      "proposedSha256": {
+        "Why": "39eb8ac2bd86e8d11db22f5e94c8a05fc15440611ec9d231af6ff24a62392113",
+        "Check": "55371b354d52cac4baf3ade270e4bac73c93a835e205d0e40dc7141ec0c1f267"
+      },
+      "proof": "evidence-8618ee/SS05/action-389.json.gz"
+    },
+    {
+      "game": "SS05",
+      "level": 8,
+      "action": 390,
+      "proposedSha256": {},
+      "proof": "evidence-8618ee/SS05/action-390.json.gz"
+    },
+    {
+      "game": "SS05",
+      "level": 8,
+      "action": 391,
+      "proposedSha256": {
+        "Why": "8ccaa2062e69cc9846100527f431fe0e1b9e2a77fad9d6b28a09b508c3e02433",
+        "Check": "4c255584c15f816b9e33055b32c417b3500e2c39cce6734e2fac24ecaff281a5"
+      },
+      "proof": "evidence-8618ee/SS05/action-391.json.gz"
+    },
+    {
+      "game": "SS05",
+      "level": 8,
+      "action": 392,
+      "proposedSha256": {
+        "Why": "9698d3c5bd0aab90d7bfadf30a0eab5aaab030389869c0790b65dab95878dc1c",
+        "Check": "0e862b82e02ea295d453047c1fa48e084675e56e6662ac1da14e1817fb05f0b3"
+      },
+      "proof": "evidence-8618ee/SS05/action-392.json.gz"
+    },
+    {
+      "game": "SS05",
+      "level": 8,
+      "action": 393,
+      "proposedSha256": {
+        "Why": "e161c56c04ac88b972683426f2625888a18cb7a2c252d06fde6c6964722f289f"
+      },
+      "proof": "evidence-8618ee/SS05/action-393.json.gz"
+    },
+    {
+      "game": "SU15",
+      "level": 1,
+      "action": 1,
+      "proposedSha256": {
+        "Why": "ebb179a710651e4b2e0b62e70e96682f0c3a8751a3cde1896d863a768b670619",
+        "Check": "77b6683e913682fc401f67a943ea893d089da5fee760011eac998963d0f7d361"
+      },
+      "proof": "evidence-8618ee/SU15/action-1.json.gz"
+    },
+    {
+      "game": "SU15",
+      "level": 1,
+      "action": 2,
+      "proposedSha256": {
+        "Why": "38c77117ae1b21d6723799cb121a9dc4d8fd78bb1bc31d1a1d6910f908a4df9f",
+        "Check": "c19e6669178064c734ab20105e27ddbc21f4a03b6fd8d7aabf7e63a6ea35dc3f"
+      },
+      "proof": "evidence-8618ee/SU15/action-2.json.gz"
+    },
+    {
+      "game": "SU15",
+      "level": 1,
+      "action": 3,
+      "proposedSha256": {
+        "Why": "fae9a2d3d4d0cb8c7c9e633f7c714550350713010ad23793a6bc6211706b2617",
+        "Check": "0e30f230637927dfb199c01f294ee0baa96934b67162d93a84dfd2d13fd3dc64"
+      },
+      "proof": "evidence-8618ee/SU15/action-3.json.gz"
+    },
+    {
+      "game": "SU15",
+      "level": 1,
+      "action": 4,
+      "proposedSha256": {
+        "Why": "0f4731bd6a30635870347bd1665af81be238118a2adf4a3bdbfc500e29e9f454",
+        "Check": "91e8100df97d5d5b94546ed3f7d82388caa7a5747db51d2becb1f652ad73c2f7"
+      },
+      "proof": "evidence-8618ee/SU15/action-4.json.gz"
+    },
+    {
+      "game": "SU15",
+      "level": 1,
+      "action": 5,
+      "proposedSha256": {
+        "Why": "2bc63c5b5f5bee1b160914c23e20b4b6247329d2e6c04be259e9de69374a0d13",
+        "Check": "a857a8b254397912c3b5021a71f9183bd14ca23e6e78b4cd1ed3513df1a57378"
+      },
+      "proof": "evidence-8618ee/SU15/action-5.json.gz"
+    },
+    {
+      "game": "SU15",
+      "level": 1,
+      "action": 6,
+      "proposedSha256": {
+        "Why": "7559750e10a2a8c5f33c05fc9e60facb445332c74309c6e73373fcfa91ee8cff",
+        "Check": "3c350aa5f65f54e46c17774d8f3feceb9d568f9b32866da39de78795d43063fa"
+      },
+      "proof": "evidence-8618ee/SU15/action-6.json.gz"
+    },
+    {
+      "game": "SU15",
+      "level": 1,
+      "action": 7,
+      "proposedSha256": {
+        "Check": "0f6656dd778ef0ac533bb9ef40f4b487c62b495379acfc9a9e0826af735843bb"
+      },
+      "proof": "evidence-8618ee/SU15/action-7.json.gz"
+    },
+    {
+      "game": "SU15",
+      "level": 2,
+      "action": 8,
+      "proposedSha256": {},
+      "proof": "evidence-8618ee/SU15/action-8.json.gz"
+    },
+    {
+      "game": "SU15",
+      "level": 2,
+      "action": 9,
+      "proposedSha256": {
+        "Check": "8fa1d137932b39a9bd5d015c3cb6de1ba1a2a3750971a0113680710e558901bb"
+      },
+      "proof": "evidence-8618ee/SU15/action-9.json.gz"
+    },
+    {
+      "game": "SU15",
+      "level": 2,
+      "action": 10,
+      "proposedSha256": {},
+      "proof": "evidence-8618ee/SU15/action-10.json.gz"
+    },
+    {
+      "game": "SU15",
+      "level": 2,
+      "action": 11,
+      "proposedSha256": {},
+      "proof": "evidence-8618ee/SU15/action-11.json.gz"
+    },
+    {
+      "game": "SU15",
+      "level": 2,
+      "action": 12,
+      "proposedSha256": {},
+      "proof": "evidence-8618ee/SU15/action-12.json.gz"
+    },
+    {
+      "game": "SU15",
+      "level": 2,
+      "action": 13,
+      "proposedSha256": {},
+      "proof": "evidence-8618ee/SU15/action-13.json.gz"
+    },
+    {
+      "game": "SU15",
+      "level": 2,
+      "action": 14,
+      "proposedSha256": {
+        "Check": "eaf560b5ff3a36ec852e4afe44de4dbc0172b39734b8831cbb98f06efda19090"
+      },
+      "proof": "evidence-8618ee/SU15/action-14.json.gz"
+    },
+    {
+      "game": "SU15",
+      "level": 2,
+      "action": 15,
+      "proposedSha256": {
+        "Why": "bd2785f4d1af2db23c81b63f3a632497ca7e5d8e86d294444f759d73cd889fcf",
+        "Check": "b54f4fb383c60c2791e0e9e065cfbffba994d7e3d6658e0d5939234edafc97b6"
+      },
+      "proof": "evidence-8618ee/SU15/action-15.json.gz"
+    },
+    {
+      "game": "SU15",
+      "level": 2,
+      "action": 16,
+      "proposedSha256": {},
+      "proof": "evidence-8618ee/SU15/action-16.json.gz"
+    },
+    {
+      "game": "SU15",
+      "level": 2,
+      "action": 17,
+      "proposedSha256": {},
+      "proof": "evidence-8618ee/SU15/action-17.json.gz"
+    },
+    {
+      "game": "SU15",
+      "level": 2,
+      "action": 18,
+      "proposedSha256": {},
+      "proof": "evidence-8618ee/SU15/action-18.json.gz"
+    },
+    {
+      "game": "SU15",
+      "level": 2,
+      "action": 19,
+      "proposedSha256": {},
+      "proof": "evidence-8618ee/SU15/action-19.json.gz"
+    },
+    {
+      "game": "SU15",
+      "level": 2,
+      "action": 20,
+      "proposedSha256": {},
+      "proof": "evidence-8618ee/SU15/action-20.json.gz"
+    },
+    {
+      "game": "SU15",
+      "level": 2,
+      "action": 21,
+      "proposedSha256": {},
+      "proof": "evidence-8618ee/SU15/action-21.json.gz"
+    },
+    {
+      "game": "SU15",
+      "level": 2,
+      "action": 22,
+      "proposedSha256": {},
+      "proof": "evidence-8618ee/SU15/action-22.json.gz"
+    },
+    {
+      "game": "SU15",
+      "level": 9,
+      "action": 110,
+      "proposedSha256": {},
+      "proof": "evidence-8618ee/SU15/action-110.json.gz"
+    },
+    {
+      "game": "SU15",
+      "level": 9,
+      "action": 111,
+      "proposedSha256": {},
+      "proof": "evidence-8618ee/SU15/action-111.json.gz"
+    },
+    {
+      "game": "SU15",
+      "level": 9,
+      "action": 112,
+      "proposedSha256": {},
+      "proof": "evidence-8618ee/SU15/action-112.json.gz"
+    },
+    {
+      "game": "SU15",
+      "level": 9,
+      "action": 113,
+      "proposedSha256": {},
+      "proof": "evidence-8618ee/SU15/action-113.json.gz"
+    },
+    {
+      "game": "SU15",
+      "level": 9,
+      "action": 114,
+      "proposedSha256": {},
+      "proof": "evidence-8618ee/SU15/action-114.json.gz"
+    },
+    {
+      "game": "SU15",
+      "level": 9,
+      "action": 115,
+      "proposedSha256": {},
+      "proof": "evidence-8618ee/SU15/action-115.json.gz"
+    },
+    {
+      "game": "SU15",
+      "level": 9,
+      "action": 116,
+      "proposedSha256": {},
+      "proof": "evidence-8618ee/SU15/action-116.json.gz"
+    },
+    {
+      "game": "SU15",
+      "level": 9,
+      "action": 117,
+      "proposedSha256": {},
+      "proof": "evidence-8618ee/SU15/action-117.json.gz"
+    },
+    {
+      "game": "SU15",
+      "level": 9,
+      "action": 118,
+      "proposedSha256": {},
+      "proof": "evidence-8618ee/SU15/action-118.json.gz"
+    },
+    {
+      "game": "SU15",
+      "level": 9,
+      "action": 119,
+      "proposedSha256": {},
+      "proof": "evidence-8618ee/SU15/action-119.json.gz"
+    },
+    {
+      "game": "SU15",
+      "level": 9,
+      "action": 120,
+      "proposedSha256": {},
+      "proof": "evidence-8618ee/SU15/action-120.json.gz"
+    },
+    {
+      "game": "SU15",
+      "level": 9,
+      "action": 121,
+      "proposedSha256": {},
+      "proof": "evidence-8618ee/SU15/action-121.json.gz"
+    },
+    {
+      "game": "SU15",
+      "level": 9,
+      "action": 122,
+      "proposedSha256": {},
+      "proof": "evidence-8618ee/SU15/action-122.json.gz"
+    }
+  ],
+  "excluded": [
+    {
+      "code": "STCK",
+      "reason": "Native state requires explicit JSON values Start a new reasoning session to continue.",
+      "actions": 7,
+      "levels": 1
+    }
+  ]
+}

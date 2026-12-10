@@ -281,8 +281,33 @@ function verifyTiming(files, prefix, reading) {
   assert.deepEqual(changes, [33,34,35,36,37,39,40,41,42,43,46,47,48,49,52,53,54,55,56,57,58]);
 }
 
-for (const series of process.argv.length > 2 ? process.argv.slice(2) : ['03', '04', '04b', '05', '05b']) {
-  assert.match(series, /^(03|04|04b|05|05b)$/);
+function verifyTimingText(files, prefix, reading, review, series) {
+  const previous = gunzipSync(read('evidence-4d1632/SMLP/chronological-reading.jsonl.gz')).toString().trim().split('\n').map(JSON.parse);
+  const changes = [];
+  for (const [i, row] of reading.entries()) {
+    const n = i + 1;
+    const prior = previous[i];
+    const packet = JSON.parse(files.get(prefix + 'SMLP/action-' + n + '.json.gz'));
+    const earlier = JSON.parse(gunzipSync(read('evidence-4d1632/SMLP/action-' + n + '.json.gz')));
+    assert.deepEqual(packet.facts, earlier.facts);
+    for (const k of ['Check', 'Observed']) assert.equal(row.candidate[k], prior.candidate[k]);
+    if (row.criterion !== 'shared-arrival.prepare-timing') {
+      assert.equal(row.candidate.Why, prior.candidate.Why);
+      continue;
+    }
+    changes.push(n);
+    const goal = resolutionSentence(packet.choice.goal, packet.palette, packet.choice);
+    assert.ok(goal);
+    assert.ok(row.candidate.Why !== prior.candidate.Why);
+    const verdict = review.actions.find(a => a.globalAction === n).fields.Why.review;
+    assert.ok(row.candidate.Why.endsWith(goal + ' ' + goal));
+    assert.equal(verdict, 'hold_legacy');
+  }
+  assert.deepEqual(changes, [33,34,35,36,39,40,41,42,43,46,47,48,49,52,53,54,55,56,57,58]);
+}
+
+for (const series of process.argv.length > 2 ? process.argv.slice(2) : ['03', '04', '04b', '05', '05b', '05c', '06']) {
+  assert.match(series, /^(03|04|04b|05|05b|05c|06)$/);
   const index = json('series-' + series + '-verification.json');
   const prefix = 'evidence-' + index.sourceSha.slice(0, 6) + '/';
   const manifest = json(prefix + 'manifest.json');
@@ -300,8 +325,31 @@ for (const series of process.argv.length > 2 ? process.argv.slice(2) : ['03', '0
   const report = JSON.parse(files.get(prefix + 'report.json'));
   assert.equal(report.sourceSha, index.sourceSha);
   assert.equal(report.series, 'series-' + series);
-  assert.equal(report.verified, true);
-  assert.deepEqual(report.games.map(g => g.code).sort(), Object.keys(index.games).sort());
+  // Keep the failed receipt as evidence. Only the two complete runs may
+  // contribute decisions. A retry has its own source, report and index.
+  assert.equal(report.verified, series !== '06');
+  const accepted = report.games.filter(game => game.verified);
+  if (series === '06') {
+    assert.equal(index.sourceSha, '8618ee8cb0427c2986d7b9effb312e741e1f1416');
+    assert.equal(String(report.runId), '48573279281');
+    assert.deepEqual(accepted.map(g => g.code), ['SS05', 'SU15']);
+    const rejected = report.games.filter(g => !g.verified);
+    assert.deepEqual(rejected.map(g => g.code), ['STCK']);
+    const failed = JSON.parse(files.get(prefix + rejected[0].receipt + '.gz'));
+    assert.equal(failed.sourceSha, index.sourceSha);
+    assert.equal(failed.status, 'error');
+    assert.match(failed.message, /^Native state requires explicit JSON values/);
+    assert.deepEqual(failed.levelStats.map(l => [l.actions, l.won]), [[3, true], [4, false]]);
+    assert.deepEqual(manifest.excluded, [{ code: 'STCK', reason: failed.message, actions: 7, levels: 1 }]);
+    assert.deepEqual(index.excluded, manifest.excluded);
+    const last = JSON.parse(files.get(prefix + 'STCK/action-7.json.gz'));
+    assert.equal(last.action, 7);
+    assert.deepEqual(last.command, { id: 6, data: { x: 46, y: 56 } });
+    assert.deepEqual(last.candidate, { Why: null, Check: null, Observed: null });
+  } else {
+    assert.equal(accepted.length, report.games.length);
+  }
+  assert.deepEqual(accepted.map(g => g.code).sort(), Object.keys(index.games).sort());
   if (series === '05') {
     assert.equal(hash(read(index.recovery.report)), index.recovery.reportSha256);
     const recovery = json(index.recovery.report);
@@ -318,7 +366,7 @@ for (const series of process.argv.length > 2 ? process.argv.slice(2) : ['03', '0
   const totals = counts();
   const records = new Map(index.actions.map(row => [row.game + '-' + row.action, row]));
   assert.equal(records.size, index.actions.length);
-  for (const game of report.games) {
+  for (const game of accepted) {
     const g = game.code, record = index.games[g], local = counts();
     const ref = json('../sic-choice-rationale-109/candidate-f-native-receipts/' + g + '.json');
     const native = JSON.parse(files.get(prefix + game.receipt + '.gz'));
@@ -352,9 +400,10 @@ for (const series of process.argv.length > 2 ? process.argv.slice(2) : ['03', '0
     assert.equal(review.game, g);
     assert.equal(review.nativeSourceSha ?? review.sourceSha, index.sourceSha);
     assert.equal(String(review.runId ?? review.nativeRunId), String(index.runId));
-    if (series === '05b') verifyTiming(files, prefix, reading);
+    if (['05b', '05c'].includes(series)) verifyTiming(files, prefix, reading);
+    if (series === '05c') verifyTimingText(files, prefix, reading, review, series);
     if (series === '04b') verifySlotRevision(files, prefix, reading, review);
-    if (['05','05b','06'].includes(series)) {
+    if (['05','05b','05c','06'].includes(series)) {
       assert.equal(native.eventTrace, ref.eventTrace);
       assert.equal(native.rationaleAudit.recoveryEvents, g === 'SS01' ? 1 : 0);
     }
@@ -370,7 +419,7 @@ for (const series of process.argv.length > 2 ? process.argv.slice(2) : ['03', '0
       assert.equal(packet.level, row.level);
       assert.equal(packet.decisionRef, row.decisionRef);
       assert.deepEqual(packet.proof, row.proof);
-      if (['04b', '05', '05b', '06'].includes(series)) {
+      if (['04b', '05', '05b', '05c', '06'].includes(series)) {
         for (const key of ['command', 'criterion', 'evidence', 'capturedAt', 'continuation']) assert.deepEqual(row[key], packet[key], id + ' ' + key);
         assert.equal(row.packet, entry.proof);
         assert.equal(row.levelAction, n - game.counts.slice(0, row.level - 1).reduce((sum, count) => sum + count, 0));
@@ -428,7 +477,7 @@ for (const series of process.argv.length > 2 ? process.argv.slice(2) : ['03', '0
         count.keepPrewritten += 3 - Object.keys(passed).length;
       }
     }
-    if (['04b', '05', '05b', '06'].includes(series)) {
+    if (['04b', '05', '05b', '05c', '06'].includes(series)) {
       assert.equal(review.whiteAdmissionsAdded, 0);
       const byAction = (a, b) => a.action - b.action || a.channel.localeCompare(b.channel);
       assert.deepEqual(review.admissionCandidates.sort(byAction), expectedCandidates.sort(byAction));
