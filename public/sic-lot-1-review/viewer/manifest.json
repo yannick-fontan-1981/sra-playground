@@ -442,6 +442,32 @@
       },
       "fields": 1473,
       "nativeReplay": false
+    },
+    {
+      "schema": "sic.clarity-lot-1-viewer-install.v1",
+      "game": "SS04",
+      "sourceSha": "9cd99f85155c81c634eeffa58b0069ca8324604b",
+      "reviewSha256": "ba5ba4492f087abcf450a4ff0fe4ea7ecc8303c9a76a219626fffcf7ff18e4a2",
+      "proofSha256": "e981d8464de597d5edc0c03a7ddf031ba0598ec2760f517f34f67a277c7e2396",
+      "counts": {
+        "reason": {
+          "approved": 30,
+          "rejected": 414,
+          "pending": 0
+        },
+        "expectation": {
+          "approved": 59,
+          "rejected": 385,
+          "pending": 0
+        },
+        "result": {
+          "approved": 1,
+          "rejected": 443,
+          "pending": 0
+        }
+      },
+      "fields": 1332,
+      "nativeReplay": false
     }
   ]
 }

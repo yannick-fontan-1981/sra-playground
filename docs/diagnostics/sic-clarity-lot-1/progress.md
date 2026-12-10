@@ -1,5 +1,9 @@
 # SIC — clarté du lot 1
 
+## Série 07 · Catalogues complets
+
+Dernier palier poussé `26789f8ff1929d5db1b5450dfd11643b09380e87`. [SS04](reviews-9cd99f85/SS04-review-9cd99f85.md) clôt les [3 135 comparaisons](reviews-9cd99f85/audit.json) sur `9cd99f85`, run 48573161532. **550 blancs** dont 213 Why, 336 Check et un Observed, **2 585 orange**. Le seul triplet admis est le reset de SS04. Les 1 042 raccords des 1 045 opérations sont vérifiés. Le navigateur reste à contrôler sur un SHA commun aux six jeux. Poursuivre sur `7deb0a6a` (48574670714) avec SWCH A160 jusqu’au contact réel, puis THER et TU93.
+
 ## Série 07 · SS03
 
 Dernier SHA vérifié et poussé `061acd6ca6b332c241431e67d4803815e4eead99`, [continuité 48601308206](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48601308206) en cours. [SS03](reviews-9cd99f85/SS03-review-9cd99f85.md), source `9cd99f85`, run 48573161532. 1 473 verdicts, 323 blancs et 1 150 orange, note 3,0/5. Les 490 raccords concordent. A343 ouvre le passage qu’A347 emprunte. L’installation locale précède le contrôle navigateur. Poursuivre avec SS04 en isolant A130, le reset, A131, A363–364 et A443.

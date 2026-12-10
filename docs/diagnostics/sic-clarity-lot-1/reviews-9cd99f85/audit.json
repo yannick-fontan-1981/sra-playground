@@ -53,6 +53,34 @@
       "reviewSha256": "61c6e19c7bcd2bb8f7bf63b894531cb0c52135e57b73ce8a89ab0ccb4639f2a1",
       "proofSha256": "5f7359d669a39e459157c9fe0c677ce23926ac664756a7273d70c8fb4213fc29",
       "viewerSha256": "c1a426f8dbbc75a10178fd197c11bb3f54dcb62c565aa0d538f72ed0a0f81d2f"
+    },
+    {
+      "game": "SS04",
+      "actions": 443,
+      "fields": 1332,
+      "triplets": 1,
+      "counts": {
+        "reason": {
+          "approved": 30,
+          "rejected": 414,
+          "pending": 0
+        },
+        "expectation": {
+          "approved": 59,
+          "rejected": 385,
+          "pending": 0
+        },
+        "result": {
+          "approved": 1,
+          "rejected": 443,
+          "pending": 0
+        }
+      },
+      "operations": 444,
+      "recoveries": 1,
+      "reviewSha256": "ba5ba4492f087abcf450a4ff0fe4ea7ecc8303c9a76a219626fffcf7ff18e4a2",
+      "proofSha256": "e981d8464de597d5edc0c03a7ddf031ba0598ec2760f517f34f67a277c7e2396",
+      "viewerSha256": "18547c2493d142b9831d0ed2c6a64c9602bb2a41ddf42100851866d916ef73f1"
     }
   ],
   "scope": "Verified correspondence of the separate decisions, evidence locations, native texts and installed viewer data. No browser run or new admission."

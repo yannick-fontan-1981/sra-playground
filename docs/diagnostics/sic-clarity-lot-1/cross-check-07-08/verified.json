@@ -106,5 +106,72 @@
       "SS03:L1:action:47"
     ],
     "score": 4.2
+  },
+  {
+    "game": "SS04",
+    "sourceSha": "9cd99f85155c81c634eeffa58b0069ca8324604b",
+    "levels": 8,
+    "actions": 443,
+    "operations": 444,
+    "publicHashes": 886,
+    "joins": 443,
+    "refs": 19614,
+    "continuations": 374,
+    "rebuilt": 377,
+    "mechanical": [
+      50,
+      63
+    ],
+    "extra": [
+      6,
+      10,
+      49,
+      95,
+      96,
+      103,
+      106,
+      108,
+      119,
+      120,
+      129,
+      130,
+      131,
+      142,
+      166,
+      243,
+      269,
+      314,
+      341,
+      361,
+      363,
+      364,
+      365,
+      389,
+      406,
+      431,
+      438,
+      442,
+      443
+    ],
+    "coverage": [
+      62,
+      75
+    ],
+    "missing": [
+      "SS04:L1:action:6",
+      "SS04:L1:action:7",
+      "SS04:L1:action:10",
+      "SS04:L1:action:12",
+      "SS04:L1:action:13",
+      "SS04:L1:action:37",
+      "SS04:L1:action:39",
+      "SS04:L1:action:46",
+      "SS04:L1:action:48",
+      "SS04:L1:action:49",
+      "SS04:L1:action:50",
+      "SS04:L1:action:51",
+      "SS04:L4:action:124"
+    ],
+    "score": 4.1
   }
 ]

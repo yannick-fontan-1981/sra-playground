@@ -10,6 +10,7 @@ type Field = 'reason' | 'expectation' | 'result';
 type Verdict = 'pending' | 'approved' | 'rejected';
 interface Comparison { readonly id: string; readonly legacy: string | null; readonly candidate: string | null; readonly verdict: Verdict; readonly reviewNotes: string; }
 interface ReviewAction {
+  readonly coordinateGuide?: string;
   readonly sequence: number; readonly level: number; readonly fields: Readonly<Record<Field, Comparison>>;
   readonly before: readonly (readonly number[])[]; readonly after: readonly (readonly number[])[];
   readonly facts: unknown; readonly evidence: readonly string[]; readonly locations: unknown;
@@ -72,6 +73,7 @@ function compare(action: RetainedGame['actions'][number]): void {
   const heading = document.createElement('h2');
   heading.textContent = active!.code + ' · Level ' + action.level + ' · Action ' + action.sequence + (command ? ' · ' + command : '');
   content.append(heading);
+  if (action.coordinateGuide) content.append(paragraph(action.coordinateGuide));
   const showFields = (record: ReviewAction) => { for (const field of fields) {
     const value = record.fields[field], section = document.createElement('section'), title = document.createElement('h3');
     title.textContent = names[field]; section.append(title);
