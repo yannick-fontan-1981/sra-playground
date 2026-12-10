@@ -17,7 +17,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 50
     env:
-      OUTPUT_DIRECTORY: ${{ runner.temp }}/sic-clarity-lot-4
+      OUTPUT_DIRECTORY: /tmp/sic-clarity-lot-4
     steps:
       - uses: actions/checkout@v4
         with:
