@@ -139,7 +139,7 @@ const games = Object.fromEntries(['FT09', 'SPOR', 'ESCT'].map(code => [code, che
 const resets = checkResets();
 assert.deepEqual(Object.values(games).map(item => [item.fields, item.orange]), [[225, 0], [363, 59], [354, 125]]);
 
-// Only the two pinned source replacements may differ from the active 966661d1 catalogues.
+// Only the pinned source replacements may differ from the active 966661d1 catalogues.
 // Reversing them must reconstruct the original catalogue byte for byte, including all refusals.
 const originals = {
   ft09: '6a4f29968b740c39bf77ef48c5cdb0cee3575a53368f92ef2e6ccb021469408a',
@@ -148,10 +148,16 @@ const originals = {
   recovery: '8371e5d31c16cf5d9fc65895a3c871009833835b76e16410a382be40fdc9829b',
 };
 const replacements = {
+  'src/sic/resolution-summary.ts': ['0572bb558ede291f260e01960cc9d97d2208a609c426eb0c49e9a5b0b8b8abda',
+    '6cc2303813273a78eb773d8f77accb1854857cefac585fa5f8745470597aae36'],
+  'src/sic/test-prepared-effects.ts': ['47916289047d55f711db61230981d331c2746f053b2e38a6164a1e8024f15e4d',
+    'd0338660b922df8e4e3ebabb92fafaa298b14643e50427c95a5498ef24848ce5'],
+  'src/sic/choice-prepared-rationale.ts': ['c8260c8c86a1ac81aa9be94d51a45bbcf48f93bdfa46a5a05a9847dd0c4a6890',
+    '6a641d3cf9197d6e250a4ad3d7ee381873fd0438c4a08e1dccf43297287244ec'],
   'src/sic/reasoning-english.ts': ['d1ae779ed704c324268a309e13a117192d8f587323f2a1ced5c785c56c26f2e7',
-    'a7d42b9a3abdaa1d02d496996f9aae8db6a6df97108aa82b5c4b0b976e59736c'],
+    'c05c6bd7c687ee537e979a9d7802d045890a809f38f5c6edf537c6add9174e1d'],
   'src/sic/resolution-reasoning.ts': ['759ee451145058fb23f7caedbce43ecedd0cdcc6fcfa6d80b41b1c8fb86f1b6f',
-    '6b49215ce80e0f9014954c0e8bbe104ec8601441debc9a92b66f7bcc49584b82'],
+    '380b1767a13433d6390527d2aaeea6203e2a38f4077198c36ca547d46b5772de'],
 };
 const refresh = process.argv.includes('--refresh'), updates = new Map();
 for (const [key, original] of Object.entries(originals)) {

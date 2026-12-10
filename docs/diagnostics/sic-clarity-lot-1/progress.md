@@ -1,5 +1,13 @@
 # SIC — clarté du lot 1
 
+## 10 décembre · Prise en compte de la PR #320 pendant le contrôle final
+
+La [vérification sur `ebba9420`](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48643549045) a réussi avec 248 tests. Elle a reproduit 2 999 choix et les 1 498 mesures dédiées. La tête de main a ensuite été revérifiée. Les quatre commits de la PR #320 sur SS01 et SS05 l’ont portée à `1e48ce6c03513fe87ef14be3f751fe5031a7fd01`.
+
+Fusion de main dans le lot, premier parent `ebba94205f71afc85153a5861ab63b07c4c0ce96`. Le catalogue conserve la séparation du reset et les décisions de la série 17 du lot 3. La grammaire associe le pluriel de switch à stripe et aux références de lignes, colonnes et cases d’inventaire. Les deux conflits dans `resolution-reasoning.ts` portent sur les imports et le choix de l’observation. La mesure locale reste liée à ses deux références, puis les lecteurs de contact et de préparation de la PR #320 gardent leur priorité sur le retour général. La révision des quatre empreintes des sources du registre G garde les catalogues d’origine reconstructibles.
+
+Le premier contrôle a retrouvé 926 des 1 143 signatures exactes sur les nouveaux reçus. Le digest contient le choix entier. Le Why revu de DC22 A570 et 216 Check d’ETAG liés à des raisons différentes exigent une seconde signature. Les paires exactes ont été recalculées uniquement pour ces champs précédemment admis et toujours blancs, avec maintien du registre de main. Le test de synchronisation doit confirmer les 1 143 correspondances, la révocation si l’ancienne signature est supprimée et les refus sur faits ou textes altérés.
+
 ## 10 décembre · Campagne 2 · Bilan et synchronisation de main vers le lot 1
 
 [Tableau avant et après des 21 jeux](campaign-2/BILAN-21.md) · [Exemples](campaign-2/EXEMPLES.md) · [Sources et contrôles figés](campaign-2/verification.json) · [Intégration](../sic-clarity-integration/lot-1-campaign-2.md)

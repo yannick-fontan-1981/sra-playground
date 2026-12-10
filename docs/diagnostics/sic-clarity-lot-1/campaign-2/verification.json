@@ -1,79 +1,17 @@
 {
   "schema": "sic.lot-1.final-verification.v1",
-  "request": 1,
-  "main": "8ba33093ab9a5df17b87dfc1e78ff1cf37d76a65",
-  "preparedOn": "609734d38b26dbdcd470d89094f761b6a70ca855",
-  "sync": "e1a28c5e91de7e326e92ffeef737b044d81cc7cb",
-  "registryBlob": "0f456c92fd526d04357e19d4fa4b804fcba61984",
+  "request": 2,
+  "main": "1e48ce6c03513fe87ef14be3f751fe5031a7fd01",
+  "preparedOn": "ebba94205f71afc85153a5861ab63b07c4c0ce96",
+  "sync": "Merge commit that introduced request 2, parents in order",
+  "registryBlob": "8f7a4e72e6d6deb206d36f8b0cda4262fe6a446d",
   "branches": {
-    "codex/sic-clarity-lot-1": "609734d38b26dbdcd470d89094f761b6a70ca855",
-    "codex/sic-clarity-lot-2": "69941fbe6266ae9d5a2f31cbde801676fe15a2ba",
-    "codex/sic-clarity-lot-3": "56452b6fe0c7ea15c71497c0ac756c7b3a5910a7",
-    "codex/sic-clarity-lot-4": "7478138f2982176d478f6eb3f3468525b45c17a1",
-    "codex/sic-clarity-lot-5": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
+    "codex/sic-clarity-lot-1": "ebba94205f71afc85153a5861ab63b07c4c0ce96",
+    "codex/sic-clarity-lot-2": "ee25188fd76ad129dad35f9a6eaae93462fd54e6",
+    "codex/sic-clarity-lot-3": "7136f673d68dd7293cc7c9e0d07d1c1aa489fa66",
+    "codex/sic-clarity-lot-4": "fd9dba0f098b5098c097f22a7dc8438ed3ffcbc2",
+    "codex/sic-clarity-lot-5": "9de51c1d471b8c0039d1faf4896a30b86dd625c3"
   },
-  "inputs": [
-    {
-      "path": "src/sic/reasoning-english.ts",
-      "main": "af90d476cff6666b8bff6f1338cbbafe87acfa25",
-      "lot": "2eafa862de03968d1441d96a09d1ca5d3765f2e1",
-      "identical": false
-    },
-    {
-      "path": "src/sic/resolution-language-en.ts",
-      "main": "cda2875e64f54a20cafb0459259bf1b9740d034d",
-      "lot": "cda2875e64f54a20cafb0459259bf1b9740d034d",
-      "identical": true
-    },
-    {
-      "path": "src/sic/exact-field-reviews.json",
-      "main": "0f456c92fd526d04357e19d4fa4b804fcba61984",
-      "lot": "0f456c92fd526d04357e19d4fa4b804fcba61984",
-      "identical": true
-    },
-    {
-      "path": "src/sic/choice-rationale-reviewed.json",
-      "main": "8c92978c36e471ad7cb8d97183d55a7b8bf97b0b",
-      "lot": "8c92978c36e471ad7cb8d97183d55a7b8bf97b0b",
-      "identical": true
-    },
-    {
-      "path": "scripts/sic-exact-field-catalogue.mjs",
-      "main": "3c219a03feb6ff67a5179c1ca2736e3c3c54b58c",
-      "lot": "87020eccd61e2cf1751313c6ad762a19668ef48b",
-      "identical": false
-    },
-    {
-      "path": "src/sic/resolution-reasoning.ts",
-      "main": "4da93a0f2e6ff25a55c98d77f1f326ccafae7a97",
-      "lot": "2ebab4ac3741914bf216308d865fd2f57a7d6c83",
-      "identical": false
-    },
-    {
-      "path": "src/sic/choice-route-rationales.ts",
-      "main": "42fa8f107bda0f653da1e3c59d455a54f0a8281b",
-      "lot": "04181ca6e7d52510b0be60d3ca6449b88a1f3f3e",
-      "identical": false
-    },
-    {
-      "path": "src/sic/resolution-summary.ts",
-      "main": "c03bb4695fbcf12f437159e519f7eab72a99a030",
-      "lot": "45328f2d53de59a4ec31bac43bab34d17db509ab",
-      "identical": false
-    },
-    {
-      "path": "scripts/verify-sic-continuity.mjs",
-      "main": "338d92b302a589b64336c0e4da2cb8ccf29ecce3",
-      "lot": "338d92b302a589b64336c0e4da2cb8ccf29ecce3",
-      "identical": true
-    },
-    {
-      "path": "src/sic/choice-rationale.ts",
-      "main": "60b20ae35f347924df86a4ef1ba631b1bd26f981",
-      "lot": "60b20ae35f347924df86a4ef1ba631b1bd26f981",
-      "identical": true
-    }
-  ],
   "continuity": {
     "sourceSha": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
     "referenceSha": "fb143164f3880149b0d3ea4199ee79388dba969f",
@@ -148,5 +86,76 @@
       "digest": "sha256:e65b6a4be803bf4f0201dd516f6b70a8978170edfffe57caddf8d95e01b5a76c",
       "name": "lot1-browser-e52876338b479c57ea5c6043e15df6b2644c8687"
     }
+  ],
+  "previousControl": {
+    "sha": "ebba94205f71afc85153a5861ab63b07c4c0ce96",
+    "run": 48643549045,
+    "priorMain": "8ba33093ab9a5df17b87dfc1e78ff1cf37d76a65"
+  },
+  "inputsBefore320": [
+    {
+      "path": "src/sic/reasoning-english.ts",
+      "main": "af90d476cff6666b8bff6f1338cbbafe87acfa25",
+      "lot": "2eafa862de03968d1441d96a09d1ca5d3765f2e1",
+      "identical": false
+    },
+    {
+      "path": "src/sic/resolution-language-en.ts",
+      "main": "cda2875e64f54a20cafb0459259bf1b9740d034d",
+      "lot": "cda2875e64f54a20cafb0459259bf1b9740d034d",
+      "identical": true
+    },
+    {
+      "path": "src/sic/exact-field-reviews.json",
+      "main": "0f456c92fd526d04357e19d4fa4b804fcba61984",
+      "lot": "0f456c92fd526d04357e19d4fa4b804fcba61984",
+      "identical": true
+    },
+    {
+      "path": "src/sic/choice-rationale-reviewed.json",
+      "main": "8c92978c36e471ad7cb8d97183d55a7b8bf97b0b",
+      "lot": "8c92978c36e471ad7cb8d97183d55a7b8bf97b0b",
+      "identical": true
+    },
+    {
+      "path": "scripts/sic-exact-field-catalogue.mjs",
+      "main": "3c219a03feb6ff67a5179c1ca2736e3c3c54b58c",
+      "lot": "87020eccd61e2cf1751313c6ad762a19668ef48b",
+      "identical": false
+    },
+    {
+      "path": "src/sic/resolution-reasoning.ts",
+      "main": "4da93a0f2e6ff25a55c98d77f1f326ccafae7a97",
+      "lot": "2ebab4ac3741914bf216308d865fd2f57a7d6c83",
+      "identical": false
+    },
+    {
+      "path": "src/sic/choice-route-rationales.ts",
+      "main": "42fa8f107bda0f653da1e3c59d455a54f0a8281b",
+      "lot": "04181ca6e7d52510b0be60d3ca6449b88a1f3f3e",
+      "identical": false
+    },
+    {
+      "path": "src/sic/resolution-summary.ts",
+      "main": "c03bb4695fbcf12f437159e519f7eab72a99a030",
+      "lot": "45328f2d53de59a4ec31bac43bab34d17db509ab",
+      "identical": false
+    },
+    {
+      "path": "scripts/verify-sic-continuity.mjs",
+      "main": "338d92b302a589b64336c0e4da2cb8ccf29ecce3",
+      "lot": "338d92b302a589b64336c0e4da2cb8ccf29ecce3",
+      "identical": true
+    },
+    {
+      "path": "src/sic/choice-rationale.ts",
+      "main": "60b20ae35f347924df86a4ef1ba631b1bd26f981",
+      "lot": "60b20ae35f347924df86a4ef1ba631b1bd26f981",
+      "identical": true
+    }
+  ],
+  "parents": [
+    "ebba94205f71afc85153a5861ab63b07c4c0ce96",
+    "1e48ce6c03513fe87ef14be3f751fe5031a7fd01"
   ]
 }

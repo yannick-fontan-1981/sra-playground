@@ -19,11 +19,11 @@
     },
     {
       "path": "src/sic/reasoning-english.ts",
-      "sha256": "a7d42b9a3abdaa1d02d496996f9aae8db6a6df97108aa82b5c4b0b976e59736c"
+      "sha256": "c05c6bd7c687ee537e979a9d7802d045890a809f38f5c6edf537c6add9174e1d"
     },
     {
       "path": "src/sic/resolution-reasoning.ts",
-      "sha256": "6b49215ce80e0f9014954c0e8bbe104ec8601441debc9a92b66f7bcc49584b82"
+      "sha256": "380b1767a13433d6390527d2aaeea6203e2a38f4077198c36ca547d46b5772de"
     },
     {
       "path": "src/sic/resolution-language-en.ts",
@@ -47,7 +47,7 @@
     },
     {
       "path": "src/sic/choice-prepared-rationale.ts",
-      "sha256": "c8260c8c86a1ac81aa9be94d51a45bbcf48f93bdfa46a5a05a9847dd0c4a6890"
+      "sha256": "6a641d3cf9197d6e250a4ad3d7ee381873fd0438c4a08e1dccf43297287244ec"
     },
     {
       "path": "src/sic/configuration-trial-explanation.ts",
@@ -55,7 +55,7 @@
     },
     {
       "path": "src/sic/test-prepared-effects.ts",
-      "sha256": "47916289047d55f711db61230981d331c2746f053b2e38a6164a1e8024f15e4d"
+      "sha256": "d0338660b922df8e4e3ebabb92fafaa298b14643e50427c95a5498ef24848ce5"
     },
     {
       "path": "src/sic/public-input-exploration.ts",

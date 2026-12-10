@@ -1,4 +1,6 @@
 import { measureChoiceReturn, type ObservedBoards } from './measure-choice-return.ts';
+import { observedCarryContact } from './carry-contact-return.ts';
+import { preparedPhysicalReturn } from './prepared-physical-return.ts';
 import { measuredFinding } from './measured-finding.ts';
 import type { DirectionalReturn } from './directional-return.ts';
 import type { ContactFinding } from './contact-discoveries.ts';
@@ -348,7 +350,8 @@ export function projectResolutionReasoning(receipt: DirectionalReturn, plan: Nat
   const inputFinding = inputReturn ? composeInputReturn(inputReturn) : undefined;
   const fieldFinding = observedFieldReturn(plan, receipt, won, boards);
   const physical = plan?.family === receipt.nativeCheck?.family ? measureChoiceReturn(receipt, choice, won, boards) : undefined;
-  const measured = physical?.clause ?? measuredFinding(receipt, plan, won, boards);
+  const measured = physical?.clause ?? preparedPhysicalReturn(receipt, choice, won, boards)
+    ?? observedCarryContact(choice, receipt, won, boards) ?? measuredFinding(receipt, plan, won, boards);
   // A stationary preview is a statement about the settled board. Keep the
   // intervening animation separate from the measured position of the piece.
   const preview = prepared && prepared.schema === 'sic.preview-return.v1' && prepared.status === 'contradicted' &&

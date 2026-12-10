@@ -1008,7 +1008,7 @@ export function createPreparedEffects(informationPreference?: InformationPrefere
       const revision = mechanismRevision(m.lastMechanismRefutation, experiment.mechanism, ref)
         ?? (experiment.contactProject || experiment.mechanism ? walkingRevision(m.lastWalkInterruption, ref) : undefined);
       const explainStep = (index: number, explanation: Record<string, unknown> | null) => {
-        const choice = preparedChoiceRationale(experiment, index, evidence, m.configurations);
+        const choice = preparedChoiceRationale(experiment, index, evidence, m.configurations, rows);
         const detail: Record<string, unknown> = { ...explanation, ...(choice ? { choice } : {}) };
         return index === 0 && revision && !detail.revision ? { ...detail, revision } : detail;
       };

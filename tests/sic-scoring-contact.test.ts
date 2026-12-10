@@ -40,7 +40,7 @@ test('two measured moves can set up an untested contact without an earlier score
     { action_ref: 'ACTION4', data: {} }, near.rows, nextLevel.rows, [nextLevel.rows], []);
   const lastBoard = returned?.resolutionCompletion;
   assert.equal(lastBoard?.frameIndex, null);
-  assert.match(returned?.reviewEvidence ?? '', /contact itself remains unverified/);
+  assert.match(returned?.reviewEvidence ?? '', /one projected move from the visible mark.*The contact remains unverified in the return\.$/);
   assert.ok(lastBoard && 'projectedMove' in lastBoard);
   assert.deepEqual(lastBoard.projectedMove, {
     label: 'Projected move onto the mark', from: [5, 3], to: [7, 3],

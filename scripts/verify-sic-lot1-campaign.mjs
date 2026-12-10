@@ -7,7 +7,7 @@ import { applyExactReview } from './install-sic-clarity-lot-1-viewer.mjs';
 import { decisiveCoverage } from './sic-lot1-coverage.mjs';
 import { measureChoiceReturn } from '../src/sic/measure-choice-return.ts';
 import { resolutionSentence } from '../src/sic/resolution-language-en.ts';
-import { exactFieldPresentation } from '../src/sic/resolution-explanation-migration.ts';
+import { exactFieldDigest, exactFieldPresentation } from '../src/sic/resolution-explanation-migration.ts';
 import { familyComposer } from './sic-clarity-lot-1-evidence.mjs';
 import { lot1CommandReviews } from './sic-exact-field-catalogue.mjs';
 import { captureChoiceRationale, choiceReasonClause } from '../src/sic/choice-rationale.ts';
@@ -19,6 +19,8 @@ const pub='public/sic-lot-1-review/campaign-2/';
 const read=p=>JSON.parse(p.endsWith('.gz')?gunzipSync(readFileSync(p)):readFileSync(p));
 const digest=p=>hash(readFileSync(p));
 const registry=read('src/sic/exact-field-reviews.json');
+const linked=read('src/sic/exact-field-revalidations.json');
+const verifiedLinks=new Set();
 const reports=new Map();
 const channels=['reason','expectation','result'];
 const keys=['reasonClause','expectedClause','resultClause'];
@@ -105,7 +107,7 @@ for(const [index,game] of games.entries()) {
   const measured=count(x=>x.measured);
   const admitted=count(x=>x.measured&&white.has(x.id));
   const listed=channels.map(c=>(registry[game]?.[c]??[]).filter(Boolean).length);
-  const matched=[0,0,0], overlap=[0,0,0];
+  const matched=[0,0,0], overlap=[0,0,0], renewed=[0,0,0];
   let rebuilt=0, choices=0, prior;
   const checked=new Set();
   const extra=[];
@@ -159,11 +161,26 @@ for(const [index,game] of games.entries()) {
       }
       const known=new Set([choice.capturedAt.observationRef,...choice.evidence,choice.continuation?.observationRef].filter(Boolean));
       for(const [i,field] of channels.entries()){
-        const check=exactFieldPresentation({field,gameCode:game,choice,clause:e[keys[i]],palette:e.palette,
+        const input={field,gameCode:game,choice,clause:e[keys[i]],palette:e.palette,
           legacy:e.legacy[field],knownEvidence:field==='result'?new Set([...known,ref]):known,
-          returnedRef:field==='result'?ref:undefined},registry);
+          returnedRef:field==='result'?ref:undefined};
+        const check=exactFieldPresentation(input,registry);
         if(check){
           assert.equal(check.text,e.phrases[field]);
+          const token=registry[game][field][choice.capturedAt.sequence];
+          const digest=exactFieldDigest(input);
+          if(token!==digest){
+            assert.equal(linked[token],digest);
+            assert.equal(check.variant,'exact-'+digest);
+            const id=operationKey(e)+'/'+field;
+            assert.ok(white.has(id) && rows.find(x=>x.id===id).previous.verdict==='approved');
+            assert.equal(exactFieldPresentation({...input,legacy:input.legacy+' changed'},registry),undefined);
+            assert.equal(exactFieldPresentation({...input,knownEvidence:new Set()},registry),undefined);
+            assert.equal(exactFieldPresentation(input,{}),undefined);
+            assert.equal(exactFieldPresentation({...input,choice:{...choice,facts:{...choice.facts,altered:true}}},registry),undefined);
+            renewed[i]++;
+            verifiedLinks.add(token);
+          }
           matched[i]++; checked.add(operationKey(e)+'/'+field);
           if(white.has(operationKey(e)+'/'+field))overlap[i]++;
         }
@@ -171,12 +188,16 @@ for(const [index,game] of games.entries()) {
     }
     prior=e;
   }
+  assert.deepEqual(matched,listed,game+' existing exact fields preserved');
+  assert.deepEqual(matched,overlap,game+' review agreement');
   assert.equal(rebuilt,measured);
   assert.equal(checked.size,matched.reduce((x,y)=>x+y,0));
   const byField=channels.map(c=>({channel:c,retained:count(x=>x.id.endsWith('/'+c)&&x.previous.verdict==='approved'&&white.has(x.id)),
     added:count(x=>x.id.endsWith('/'+c)&&x.previous.verdict!=='approved'&&white.has(x.id)),
     withdrawn:count(x=>x.id.endsWith('/'+c)&&x.previous.verdict==='approved'&&!white.has(x.id))}));
-  console.log('AUDIT '+JSON.stringify({game,kept,changed,measured,admitted,rebuilt,listed,matched,overlap,choices,byField,extra}));
+  console.log('AUDIT '+JSON.stringify({game,kept,changed,measured,admitted,rebuilt,listed,matched,renewed,overlap,choices,byField,extra}));
 }
 assert.equal(resetCount,1);
+assert.equal(verifiedLinks.size,217);
+assert.deepEqual([...verifiedLinks].sort(),Object.keys(linked).sort());
 console.log('Verified the 21 final catalogues, their native inputs, both viewer modes and the independent recovery.');

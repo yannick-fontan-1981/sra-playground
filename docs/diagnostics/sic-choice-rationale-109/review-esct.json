@@ -19,11 +19,11 @@
     },
     {
       "path": "src/sic/reasoning-english.ts",
-      "sha256": "a7d42b9a3abdaa1d02d496996f9aae8db6a6df97108aa82b5c4b0b976e59736c"
+      "sha256": "c05c6bd7c687ee537e979a9d7802d045890a809f38f5c6edf537c6add9174e1d"
     },
     {
       "path": "src/sic/resolution-reasoning.ts",
-      "sha256": "6b49215ce80e0f9014954c0e8bbe104ec8601441debc9a92b66f7bcc49584b82"
+      "sha256": "380b1767a13433d6390527d2aaeea6203e2a38f4077198c36ca547d46b5772de"
     },
     {
       "path": "src/sic/resolution-language-en.ts",

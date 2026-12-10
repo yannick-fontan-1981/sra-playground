@@ -88,7 +88,7 @@ function bound(row,step,r,field) {
   }
 }
 
-export function createProjection(sourceSha,directory) {
+export function createProjection(sourceSha,directory,targets=viewerTargets) {
   const catalogue=readFieldReviews(), registry={}, proof=[], rejected=[], seen=new Map(), summaries={}, cases=[];
   const totals={actions:0,reviewedAddresses:catalogue.records.size,qualified:empty(),historical:empty(),
     exactMatches:empty(),additional:empty(),unavailable:empty(),prewritten:empty(),rejections:{}};
@@ -172,11 +172,11 @@ export function createProjection(sourceSha,directory) {
       else if(expected[field]?.status==='prewritten')totals.prewritten[field]++;
       else totals.unavailable[field]++;
     }
-    if(Object.hasOwn(viewerTargets,game)) {
+    if(Object.hasOwn(targets,game)) {
       if(!memory.levels.has(row.level))memory.levels.set(row.level,[]);
       memory.levels.get(row.level).push(step);
       memory.palette=palette;
-      if(viewerTargets[game].includes(sequence))cases.push({game,level:row.level,sequence,palette,step,
+      if(targets[game].includes(sequence))cases.push({game,level:row.level,sequence,palette,step,
         knownEvidence:[...memory.known],expected});
     }
   }

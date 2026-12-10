@@ -45,6 +45,10 @@ jobs:
           python3 "$D/../verify-lot.py" | diff - "$D/../bilan-21.json"
           test "$(jq -r '.registryBlob' "$D/verification.json")" = "$(git rev-parse HEAD:src/sic/exact-field-reviews.json)"
           mapfile -t suite < <(jq -r '.unitTests[]' "$D/series.json")
+          node scripts/verify-sic-integration-retained.mjs
+          node scripts/build-sic-choice-rationale-registry.mjs --require-all > "$RUNNER_TEMP/report/registry.log"
+          git diff --exit-code --stat -- scripts/sic-choice-rationale-reviewed.json src/sic/choice-rationale-reviewed.json
+          suite+=(tests/sic-carry-contact-return.test.ts tests/sic-choice-contact-step-check.test.ts tests/sic-choice-field-carry-step.test.ts tests/sic-choice-prepared-physical-step.test.ts tests/sic-measured-positions.test.ts tests/sic-prepared-physical-return.test.ts tests/sic-scoring-contact.test.ts)
           P=docs/diagnostics/sic-clarity-integration/lot-1-observed
           node --test --test-concurrency=1 "${suite[@]}" "$P"/*-return.test.mjs "$P"/*-choice.test.mjs > "$RUNNER_TEMP/report/tests.log" 2>&1 || { tail -100 "$RUNNER_TEMP/report/tests.log"; exit 1; }
           tail -10 "$RUNNER_TEMP/report/tests.log"
