@@ -378,6 +378,8 @@ export function createSicObservedLinePlacement(): NativeFamily<Proposal> {
       if (next && matched) {
         const [columns, rows] = next.field.geometry.shape;
         return { matched: true, seal_prefix: true, reason: 'field_completed_and_another_field_visible',
+          resolutionObservation:{schema:'sic.mark-and-reply.v1',beforeRef:before.observation_ref,
+            afterRef:after.observation_ref,placed:proposal.point,next:next.field.geometry.origin,shape:[columns,rows],vacant:true},
           observed: `The mark appeared at ${cellLocation(proposal.point)}. A separate ${rows} × ${columns} grid has free squares. SIC will check whether the same mark roles apply there.` };
       }
       return { matched, seal_prefix: true,

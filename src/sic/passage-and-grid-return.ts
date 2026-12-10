@@ -2,7 +2,7 @@ import type { NativePoint, NativeRows, NativeBox } from '../logos-engine/v6-nati
 import { visualInterior } from '../logos-engine/v6-visual-sequences.ts';
 import type { CapturedChoiceRationale } from './choice-rationale.ts';
 import type { DirectionalReturn } from './directional-return.ts';
-import { action, noun, pair, reference, sentences, site, such, termList, type Clause } from './reasoning-english.ts';
+import { action, count, check, noun, pair, reference, sentences, site, such, termList, type Clause } from './reasoning-english.ts';
 
 type Boards = { before: NativeRows; after: NativeRows; frames?: readonly NativeRows[] };
 const same = (a: unknown,b: unknown) => JSON.stringify(a)===JSON.stringify(b);
@@ -44,14 +44,14 @@ export function passageFinding(r: DirectionalReturn,q: CapturedChoiceRationale,w
   if(f.indicatorsConfirmed!==true||typeof f.indicatorsChanged!=='boolean'||!point(crossing.from.point)||!point(crossing.to.point))return;
   const result:Clause[]=[
     action('enter',{subject:square,object:at(crossing.from.point),tense:'past'}),
-    action('appear',{subject:such('it'),destination:{preposition:'beyond',term:at(crossing.to.point)},location:pixel(landing),tense:'past'}),
+    action('reach',{subject:such('it'),object:f.pairingChanged ? noun('tile',{modifier:'marked',location:pixel(landing)}) : pixel(landing),
+      destination:{preposition:'beyond',term:at(crossing.to.point)},tense:'past'}),
   ];
   if(f.pairingChanged===true){
     if(typeof f.newPair!=='string'||!/^\d+,\d+\/\d+,\d+$/.test(f.newPair)||!same((q.facts.switch as {point: NativePoint})?.point,landing))return;
     const [a,d]=f.newPair.split('/').map(s=>s.split(',').map(Number));
     if(!point(a)||!point(d)||same(a,d)||(q.facts.pairs as {key:string}[]).some(p=>p.key===f.newPair))return;
-    result.push(action('reach',{subject:square,object:noun('tile',{modifier:'marked',location:pixel(landing)}),tense:'past'}),
-      action('share',{subject:pair(at(a),at(d)),object:noun('mark',{modifier:'same'})}));
+    result.push(action('share',{subject:pair(at(a),at(d)),object:noun('mark',{modifier:'same'})}));
   } else if(f.newPair!==null)return;
   if(q.facts.neutral)result.push(f.indicatorsChanged ? action('change',{subject:noun('indicator',{plural:true}),tense:'past'})
     : action('stay',{subject:noun('indicator',{plural:true}),state:'unchanged',tense:'past'}));
@@ -68,7 +68,7 @@ export function filledCard(r:DirectionalReturn,q:CapturedChoiceRationale,won:boo
     ||same(visualInterior(b.before,target),visualInterior(board,target))||!same(visualInterior(b.before,option),visualInterior(board,target)))return;
   return sentences(action('fill',{subject:noun('card',{modifier:'selected',location:pixel(middle(option))}),object:noun('space',{modifier:'empty',location:pixel(middle(target))}),tense:'past'}),
     action('stay',{subject:noun('card',{modifier:'other',plural:true}),state:'unchanged',tense:'past'}),
-    ...(won?[completed(r.fromLevel)]:[]));
+    ...(won && typeof f.frameIndex==='number'?[action('show',{subject:reference('frame',f.frameIndex+1),object:noun('placement'),tense:'past'}),completed(r.fromLevel)]:[]));
 }
 
 export function lineFinding(r:DirectionalReturn,q:CapturedChoiceRationale,won:boolean,b:Boards):Clause|undefined {
@@ -76,10 +76,23 @@ export function lineFinding(r:DirectionalReturn,q:CapturedChoiceRationale,won:bo
   if(!c||!f||f.schema!=='sic.mark-and-reply.v1'||f.beforeRef!==q.capturedAt.observationRef||f.afterRef!==c.observationRef
     ||!q.criterion.startsWith('lines.')||r.command!==6||c.matched!==true||!same(q.facts.clickPoint,r.clickPosition)
     ||!point(f.placed)||!same((q.facts.selected as {point:NativePoint}).point,f.placed))return;
-  const own=action('appear',{subject:noun('mark',{modifier:'controlled'}),location:cell(f.placed),tense:'past'});
+  const inks=(q.facts.markRoles as {colors?:Record<string,string>}|undefined)?.colors;
+  function distinct(role:string) {
+    if (!inks?.empty||!inks[role])return {};
+    const rest=inks[role]!.split(',').filter(x=>!inks.empty!.split(',').includes(x));
+    return rest.length===1&&/^\d+$/.test(rest[0]!) ? {ink:Number(rest[0]),contrast:true as const}: {};
+  }
+  const own=action('appear',{subject:noun('mark',{modifier:'controlled',...distinct('own')}),location:cell(f.placed),tense:'past'});
   if(!won) {
+    if (point(f.next) && point(f.shape) && f.shape.every(n=>n>0) && f.vacant===true && !same(f.next,q.facts.gridOrigin)
+      && c.reason==='field_completed_and_another_field_visible') {
+      const grid=noun('grid',{modifier:'separate',location:pixel(f.next)});
+      return sentences(own,action('have',{subject:grid,object:pair(count('row',f.shape[1]),count('column',f.shape[0]))}),
+        action('have',{subject:such('it'),object:noun('square',{modifier:'free',plural:true})}),
+        check(action('use',{subject:noun('grid',{modifier:'new'}),object:noun('mark',{modifier:'same',plural:true})})));
+    }
     if(f.next || !point(f.reply)||same(f.placed,f.reply)||f.frameIndex!=null)return;
-    return sentences(own,action('appear',{subject:noun('reply'),location:cell(f.reply),tense:'past'}));
+    return sentences(own,action('appear',{subject:noun('reply',distinct('other')),location:cell(f.reply),tense:'past'}));
   }
   const line=f.line;
   if(!Array.isArray(line)||line.length<2||!line.every(point)||!same(line,q.facts.lineCells)||!line.some(p=>same(p,f.placed))

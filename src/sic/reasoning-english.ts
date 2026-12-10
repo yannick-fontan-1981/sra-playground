@@ -1,8 +1,13 @@
 import { colorName } from './contact-discoveries.ts';
 import { publicActionLabels } from './public-command-label.ts';
 
-// With an explicit contrast request, separate saturated blues from nearby
-// turquoise swatches. Other entries keep their existing palette vocabulary.
+function rankWord(n: number): string {
+  const small = ['','first','second','third','fourth','fifth','sixth','seventh','eighth','ninth','tenth'];
+  if (small[n]) return small[n]!;
+  const form = new Intl.PluralRules('en',{type:'ordinal'}).select(n);
+  return n + (form==='one'?'st':form==='two'?'nd':form==='few'?'rd':'th');
+}
+// Distinguish blue from cyan only for terms requesting that contrast.
 function distinctInk(ink: number, palette: readonly string[], contrast?: boolean) {
   const name = colorName(ink,palette);
   if (!contrast || name !== 'cyan') return name;
@@ -11,7 +16,7 @@ function distinctInk(ink: number, palette: readonly string[], contrast?: boolean
   return b > g && g > r && (b-g)/(b-r) > 0.5 ? 'blue' : name;
 }
 const nouns = {
-  background: 'background', train: 'train', rail: 'rail', railCell: 'rail cell', transferArm: 'transfer arm',
+  palette: 'palette', background: 'background', train: 'train', rail: 'rail', railCell: 'rail cell', transferArm: 'transfer arm',
   rear: 'rear', interior: 'interior', corner: 'corner',
   coordinate: 'coordinate', marker: 'marker', midpoint: 'midpoint', averagePosition: 'average position', quarter: 'quarter',
   cursor: 'cursor', hold: 'hold', threat: 'threat', revision: 'revision', check: 'check',
@@ -90,6 +95,7 @@ const nouns = {
 } as const;
 
 const verbs = {
+  accept: ['accept','accepts','accepted'],
   roundDown: ['round down', 'rounds down', 'rounded down'],
   be: ['be', 'is', 'was'],
   belong: ['belong to', 'belongs to', 'belonged to'],
@@ -282,9 +288,9 @@ export function renderTerm(value: Term, palette: readonly string[] = []): string
     case 'noun': {
       const ink = value.ink !== undefined && palette[value.ink] ? distinctInk(value.ink, palette, value.contrast) : undefined;
       const quantifier = value.modifier === 'both' || value.modifier === 'all';
-      const earlyModifier = quantifier || value.modifier === 'brightest' || value.modifier === 'selected'
+      const earlyModifier = quantifier || (value.contrast && ['visible','controlled','leftmost','rightmost'].includes(value.modifier??'')) || value.modifier === 'brightest' || value.modifier === 'selected'
         || value.modifier === 'larger' || value.modifier === 'smaller' || value.modifier === 'largest' || value.modifier === 'smallest';
-      const body = [earlyModifier ? value.modifier : undefined, ink, earlyModifier ? undefined : value.modifier,
+      const body = [value.rankFromLeft && rankWord(value.rankFromLeft), earlyModifier ? value.modifier : undefined, ink, earlyModifier ? undefined : value.modifier,
         value.plural || quantifier ? pluralNoun(value.head) : nouns[value.head]].filter(Boolean).join(' ');
       const article = value.article === 'a' && /^[aeiou]/i.test(body) && !/^unique\b/i.test(body) ? 'an' : value.article;
       const relative = value.relativeTo;
@@ -297,7 +303,7 @@ export function renderTerm(value: Term, palette: readonly string[] = []): string
           : !relative.dy ? (Math.abs(relative.dx) === 1 ? 'directly ' : '') + axis(relative.dx, horizontal)
             : axis(relative.dy, vertical) + ' and ' + axis(relative.dx, horizontal)) + ' ' + renderTerm(relative.anchor, palette);
       })();
-      return [quantifier ? undefined : article, body, value.rankFromLeft && (value.rankFromLeft + ' from the left'), value.of && `of ${renderTerm(value.of, palette)}`, value.with && `with ${renderTerm(value.with, palette)}`, value.containing && `containing ${renderTerm(value.containing, palette)}`, value.location && 'at ' + renderTerm(value.location, palette), position].filter(Boolean).join(' ');
+      return [quantifier ? undefined : article, body, value.rankFromLeft && 'from the left', value.of && `of ${renderTerm(value.of, palette)}`, value.with && `with ${renderTerm(value.with, palette)}`, value.containing && `containing ${renderTerm(value.containing, palette)}`, value.location && 'at ' + renderTerm(value.location, palette), position].filter(Boolean).join(' ');
     }
   }
 }
