@@ -258,3 +258,12 @@ Dernier gel de code : `78666b5195d8e41e6f8d094ecdf0677781bf1d03`. Le run `484829
 Les 17 jeux privés ont désormais leurs reçus natifs : 2 734 actions et 105 niveaux, répartis sur leurs SHAs respectifs. Cela ne constitue pas une campagne commune de 17 jeux sur un SHA unique. Pour GARE et PIPE, `sameEffects=false` reste conservé dans les reçus bruts : les différences sont les compteurs de preuves à l’index 9, contrôlés séparément des effets physiques. Le run global `57a94cee` reste en échec à cause de CN04 ; seul le résultat individuel réussi de SERI est retenu sur ce SHA. CN04 a ensuite réussi sur `1bdb9353`.
 
 **Prochaine action exacte :** terminer les matrices natives CN04, FOGW, WA30, CRAF et MIND sur leurs dernières sources ; formaliser les 252 champs AS66/LS19 déjà bornés à leurs 84 actions F ; publier l’index des 21 revues, les ancres Playground et le dossier commun. Aucun nouveau rejeu n’est requis sans défaut concret. Le registre d’admission, main et le site restent hors de cette remise.
+
+
+## FOGW : revue finale sur d2bb9230
+
+Le reçu du run `48481898597` confirme 173 actions et 6 niveaux, avec les quatre comparaisons F égales. La revue conserve sa portée de 47 actions : **3,6/5**, 33 Why et 41 Check éligibles, aucun Observed. Les 94 observations publiques avant/après sont identiques à la source `745d9eb4` sur ces 47 actions ; les 30 Why et 3 Check modifiés ont été relus séparément.
+
+Exemple : A70–72 nomme maintenant la pièce contrôlée blanche et le support bleu observés, au lieu de reprendre la couleur cyan initiale. À A9/A11, les directions encore non mesurées sont explicites ; le motif des coins reste insuffisamment dit et conserve l’orange. Les preuves et neuf fichiers de reprise sont dans `series-03/d2bb9230/`.
+
+**Prochaine action :** finir CN04 / WA30 / CRAF / MIND et les deux matrices communes F, puis commettre l’index consolidé et les actions Playground. La correction FOGW ne change ni le parcours ni le registre d’admission.
