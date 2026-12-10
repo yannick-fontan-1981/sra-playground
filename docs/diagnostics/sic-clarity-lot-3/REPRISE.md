@@ -1,5 +1,13 @@
 # Reprise — SIC explicabilité, lot 3
 
+## 10 décembre · Préparation de la série 14
+
+Dernière tête contrôlée `c4f195dc4618161781c85771ceb1670715172253`. Les contrôles des séries 03–13 et les deux audits de réécriture confirment les 1 007 propositions, 1 234 champs hérités et les 392 images de chaque paire de rejeux. Notes antérieures conservées pour POLA 2,8, SS01 2,8 et SMLP 4,2 jusqu’aux nouveaux reçus.
+
+Les 133 tests ciblés de l’assemblage 14 et le contrôle TypeScript des sept modules modifiés passent. La vérification TypeScript complète locale a été interrompue par la limite mémoire. Vérifier celle du run. Un essai négatif de POLA A23 avec l’image du passage retirée a mis en défaut la première version. Les déplacements discontinus excluent désormais le constat de vacance. Les retours de SS01 doivent séparer les changements des masques, du repère et des cases. Les Why de SMLP doivent préciser les deux réponses possibles et le départage de l’essai.
+
+**Suite immédiate** — comparer depuis L1 les 40 actions de POLA, les 59 de SMLP et les 444 de SS01 avec le reset compté séparément. Relire SS01 A41, A56 et A444. Vérifier A23, A38 et A40 de POLA, A5–31 de SMLP. La continuité en cours porte sur les sources 12.
+
 ## 10 décembre · Revues 12 et 13
 
 Dernier gel vérifié `e3ecfceb95a5eed06def446f3023a67901b7178a`. Le [run 13](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48609832821) et le [run 12](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48608730316) réussissent chacun TypeScript, 130 tests, le registre initial et les neuf contrôles des parcours F. Les 82 tests locaux de chaque série portent sur deux sélections différentes. Les observations publiques des jeux déjà archivés, les commandes, les continuations et les textes hérités concordent. Les artefacts contiennent l’audit intégral, les dossiers de revue les extraits et les chronologies comprimées.

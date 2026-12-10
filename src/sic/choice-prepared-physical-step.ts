@@ -1,5 +1,6 @@
 import { commandTerm } from './choice-input-rationale.ts';
 import { action, check, count, noun, relate, sentences, site, type Clause } from './reasoning-english.ts';
+import { cellMatches } from './calibrate-spatial-controls.ts';
 import { same, type XY } from './access-terrain.ts';
 import type { CursorTrial } from './marked-cursor-selection.ts';
 import type { MechanismTrial } from './reconfigure-local-mechanism.ts';
@@ -74,9 +75,17 @@ export function approachPush(t: MechanismTrial, index: number) {
   ];
   if (tied.length > 1) why.push(action('resolve', { subject: noun('order', { modifier: 'search' }),
     object: noun('tie'), destination: { preposition: 'among', term: count('route', tied.length) } }));
+  // A final approach is tested against the cell, not exact equality with
+  // its center. A turn may shift the measured center of the moving piece.
+  const destination = center(step.to);
+  const move = turns === 1 && p.pitch?.length === 2 && p.pitch.every(v => natural(v) && v > 0)
+    && !cellMatches(step.p, step.to, p.pitch)
+    ? action('bring', { subject: command, object: noun('center', { of: actor }),
+      destination: { preposition: 'into', term: noun('cell', { modifier: 'planned', location: destination }) } })
+    : action('reach', { subject: actor, object: noun('cell', { location: destination }) });
   return { why: sentences(...why), proof: { steps: turns, selected: p.key, read, actor: p.p, part: p.c, pitch: p.pitch },
     goal: action('reach', { object: center(push.p) }),
-    expected: check(relate('while', action('reach', { subject: actor, object: noun('cell', { location: center(step.to) }) }),
+    expected: check(relate('while', move,
       action('stay', { subject: noun('piece', { modifier: 'movable' }), location: center(step.c) }))) };
 }
 
@@ -133,6 +142,7 @@ export function relayFinish(contact: FrontierContact, index: number) {
   const from = transfer ? step.peerFrom : step.from, to = transfer ? step.peerTo : step.to;
   const fixed = transfer ? step.from : step.peerFrom;
   return { why, goal, proof: { local, remote, landing, tail, transfer, from, to, fixed,
+    ...(!transfer && to === local ? { landingBox: contactCellBox(contact, landing) } : {}),
     sourceBox: contactCellBox(contact, from), targetBox: contactCellBox(contact, to), fixedBox: contactCellBox(contact, fixed) },
     expected: check(relate('while', action(transfer ? 'reach' : 'stay', { subject: peer,
       ...(transfer ? { object: cell(remote) } : { location: cell(remote) }) }),

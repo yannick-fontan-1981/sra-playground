@@ -96,6 +96,17 @@ test('the current walking step is independent of the opening command, later push
   assert.deepEqual((original.choice.facts.nextTest as { placed: number[] }).placed, [10, 13]);
 });
 
+test('only a last approach with measured cell dimensions tests entry of the center before a push', () => {
+  const t = mechanism(), read = (i: number) => explain({ phase: 'reconfigureMechanism', mechanism: t }, i).check;
+  assert.doesNotMatch(read(1), /center of/);
+  t.plan.pitch = [2, 4];
+  assert.doesNotMatch(read(0), /center of/);
+  assert.match(read(1), /whether Right brings the center.*planned cell at pixel \(4, 7\).*stays at pixel \(5, 7.5\)/);
+  assert.doesNotMatch(read(1), /push|contact|confirmed/);
+  t.plan.pitch = [0, 4];
+  assert.doesNotMatch(read(1), /center of/);
+});
+
 test('a broken chain, a different model or an unproven tie cannot justify the approach wording', () => {
   const t = mechanism();
   t.plan.steps[2]!.p = [4, 12];

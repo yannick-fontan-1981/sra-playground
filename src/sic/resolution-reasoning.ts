@@ -3,7 +3,7 @@ import { observedSharedArrivalReturn } from './shared-arrival-return.ts';
 import { observedInputPatternReturn } from './input-pattern-return.ts';
 import { observedMaterialReturn } from './material-return.ts';
 import { observedMarkedReturn } from './marked-collection-return.ts';
-import { readPoleTurnReturn, composePoleTurnReturn } from './pole-turn-return.ts';
+import { observedPoleAdjustment, readPoleTurnReturn, composePoleTurnReturn } from './pole-turn-return.ts';
 import { fieldRepairReturn } from './field-repair-return.ts';
 import { observedCodeReturn } from './code-route-return.ts';
 import { composeCrossingReturn, readCrossingReturn } from './crossing-return.ts';
@@ -369,8 +369,13 @@ export function projectResolutionReasoning(receipt: DirectionalReturn, plan: Nat
   const pole = choice.criterion.startsWith('poles.') && receipt.nativeCheck?.family === plan?.family
     && receipt.nativeCheck?.matched === true && readPoleTurnReturn(receipt.nativeCheck.observationFacts,
       choice.capturedAt.observationRef, receipt.nativeCheck.observationRef ?? '');
-  const poleFinding = pole && pole.end === boards?.frames?.length && (won
-    ? pole.completion?.level === receipt.fromLevel : !pole.completion) ? composePoleTurnReturn(pole) : undefined;
+  const adjustment = !won && choice.criterion.startsWith('poles.') && receipt.nativeCheck?.family === plan?.family
+    && receipt.nativeCheck?.matched === true && receipt.nativeCheck.reason === 'expected_orientation_and_motion_confirmed'
+    && receipt.sequence === choice.capturedAt.sequence + 1 && receipt.fromLevel === receipt.toLevel && boards?.frames
+    && observedPoleAdjustment(receipt.nativeCheck.observationFacts, choice.capturedAt.observationRef,
+      receipt.nativeCheck.observationRef ?? '', boards.frames.length, receipt.command === 6);
+  const poleFinding = adjustment || (pole && pole.end === boards?.frames?.length && (won
+    ? pole.completion?.level === receipt.fromLevel : !pole.completion) ? composePoleTurnReturn(pole) : undefined);
   const fieldFinding = observedFieldReturn(plan, receipt, won, boards) ?? fieldRepairReturn(receipt, choice, won, boards);
   const measured = compartment ? composeCompartmentReturn(compartment)
     : preparedFinding ?? inputFinding ?? routeFinding ?? markedFinding ?? carryFinding ?? materialFinding ?? codeFinding ?? arrivalFinding ?? crossingFinding ?? poleFinding ?? fieldFinding;

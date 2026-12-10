@@ -70,7 +70,7 @@ function example(n: number, unresolved = false) {
     assert.ok(rendered.findingCoversObservation);
     assert.deepEqual(rendered.finding, read());
   }
-  return { receipt, boards, choice, read, why: show(rendered.why), check: show(rendered.expected), observed: show(rendered.finding) };
+  return { receipt, boards, choice, read, show, why: show(rendered.why), check: show(rendered.expected), observed: show(rendered.finding) };
 }
 
 test('a selection swaps the two accent pixels, without claiming the next command moves either piece', () => {
@@ -95,7 +95,10 @@ test('the current walk, first push, later placement and predicted access stay di
   assert.equal(part.read(), undefined);
   assert.match(example(40).observed, /rightward movement covered 3 pixels/);
   // The native walk check disagreed with the mechanism trial. Keep the prior finding.
-  assert.equal(example(41, true).receipt.nativeCheck.matched, false);
+  const last = example(41, true);
+  assert.equal(last.receipt.nativeCheck.matched, false);
+  assert.match(last.check, /whether Down brings the center of the controlled piece into the planned cell at pixel \(36.5, 16\).*stays at pixel \(33.5, 15.5\)/);
+  assert.doesNotMatch(last.check, /contact|push|37, 15.5|Left/);
 });
 
 test('the final stance precedes the transfer and cannot establish the later arrival', () => {
@@ -113,7 +116,11 @@ test('a transfer parks the other piece, then the controlled piece walks to its o
   assert.match(walk.observed, /to row 7, column 16.*other piece stayed at row 6, column 5/);
   assert.match(arrival.check, /other piece stays at row 6, column 5.*controlled piece reaches row 7, column 17/);
   assert.match(arrival.observed, /to row 7, column 17.*other piece stayed at row 6, column 5/);
-  assert.match(arrival.observed, /kept its outline.*rightward movement covered 3 pixels.*7 pixels changed.*completed level 8.*did not confirm the exact rule/);
+  assert.match(arrival.observed, /kept its orange outline.*rightward movement covered 3 pixels/);
+  assert.match(arrival.observed, /7 pixels changed outside the initial outline and the final outline/);
+  assert.match(arrival.observed, /white mark moved from pixel \(47, 19\) to pixel \(50, 19\)/);
+  assert.match(arrival.observed, /5 of 7 changes were outside both cells of the controlled piece.*row 15, column 14/);
+  assert.match(arrival.observed, /completed level 8.*did not confirm the exact rule/);
   for (const step of [transfer, walk, arrival]) {
     assert.ok(step.choice.evidence.includes(forecasts[442].contactFrontierForecast.relay.cargo));
     assert.ok(!step.choice.evidence.includes(packets(442).facts.scoring));
@@ -133,4 +140,37 @@ test('wrong departure, missing stationary piece, absent frame and stale receipt 
   const old = example(443);
   old.receipt.nativeCheck.observationRef = old.choice.capturedAt.observationRef;
   assert.equal(old.read(), undefined);
+});
+
+test('the final mask excludes empty corners, and a different accent cannot be reported as a translation', () => {
+  const altered = example(444);
+  const { after, frames } = altered.boards;
+  after[17][44] = 9; // Inside the old bounding rectangle but outside its orange mask.
+  frames.at(-1)[17][44] = 9;
+  const changed = altered.show(altered.read());
+  assert.match(changed, /8 pixels changed outside.*5 of 8 changes were outside/);
+  assert.doesNotMatch(changed, /mark moved/);
+  const mismatch = example(444);
+  mismatch.boards.after[18][49] = 9;
+  mismatch.boards.frames.at(-1)[18][49] = 9;
+  const different = mismatch.show(mismatch.read());
+  assert.match(different, /5 of 7 changes were outside/);
+  assert.doesNotMatch(different, /mark moved/);
+  const recolored = example(444);
+  recolored.boards.before[18][46] = 9;
+  recolored.boards.after[18][49] = 9;
+  recolored.boards.frames.at(-1)[18][49] = 9;
+  assert.match(recolored.show(recolored.read()), /blue mark moved/);
+});
+
+test('an extra change elsewhere rules out a single cell, and a matching intermediate frame is insufficient', () => {
+  const altered = example(444);
+  altered.boards.after[0][0] ^= 1;
+  altered.boards.frames.at(-1)[0][0] = altered.boards.after[0][0];
+  const changed = altered.show(altered.read());
+  assert.match(changed, /8 pixels changed outside.*white mark moved.*6 of 8 changes were outside/);
+  assert.doesNotMatch(changed, /row 15, column 14/);
+  const stale = example(444);
+  stale.boards.frames.push(stale.boards.before);
+  assert.equal(stale.read(), undefined);
 });

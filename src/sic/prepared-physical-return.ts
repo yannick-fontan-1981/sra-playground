@@ -11,7 +11,7 @@ import { same, type XY } from './access-terrain.ts';
 import type { LayoutStep } from './reachable-preview-configurations.ts';
 import type { approachPush, relayFinish } from './choice-prepared-physical-step.ts';
 import { firstSceneChange } from './completion-evidence.ts';
-import { action, count, noun, reference, sentences, site, such, type Clause } from './reasoning-english.ts';
+import { action, count, noun, pair, reference, sentences, site, such, type Clause } from './reasoning-english.ts';
 
 type Relay = NonNullable<ReturnType<typeof relayFinish>>['proof'];
 type Boards = { before: NativeRows; after: NativeRows; frames?: readonly NativeRows[] };
@@ -73,6 +73,27 @@ function approachReturn(choice: CapturedChoiceRationale, r: DirectionalReturn, {
   return sentences(...clauses);
 }
 
+// Once the shape has been matched, an accent can only be attributed to
+// that same translation if its old and new pixels account for every other
+// change in the two cells. Identity of color alone is insufficient.
+function movingAccent(before: NativeRows, after: NativeRows, source: NativeBox, target: NativeBox,
+  body: number, dx: number, dy: number) {
+  const [l, t, r, b] = source;
+  const adjacent = (rows: NativeRows, x: number, y: number) =>
+    [rows[y]?.[x - 1], rows[y]?.[x + 1], rows[y - 1]?.[x], rows[y + 1]?.[x]].includes(body);
+  const hits = (rows: NativeRows, box: NativeBox, ink: number) =>
+    cropReturn(rows, box, 1).flat().filter(v => v === ink).length;
+  for (let y = t; y <= b; y++) for (let x = l; x <= r; x++) {
+    const u = x + dx, v = y + dy, ink = before[y]![x]!;
+    if (ink === body || after[y]![x] === ink || !inside([u, v, u, v], target)
+      || after[v]![u] !== ink || before[v]![u] === ink || !adjacent(before, x, y) || !adjacent(after, u, v)) continue;
+    if (hits(before, source, ink) !== 1 || hits(after, target, ink) !== 1
+      || hits(before, target, ink) || hits(after, source, ink)) continue;
+    return action('move', { subject: noun('mark', { ink }), tense: 'past', origin: site(x + 1, y + 1, 'pixel'),
+      destination: { preposition: 'to', term: site(u + 1, v + 1, 'pixel') } });
+  }
+}
+
 /** Read the returned outlines, not just success or the predicted pair of goals. */
 function relayReturn(data: Relay, width: unknown, r: DirectionalReturn, won: boolean, { before, after, frames }: Boards) {
   if (!data || typeof data !== 'object' || !('tail' in data) || !natural(width) || !width) return;
@@ -83,8 +104,9 @@ function relayReturn(data: Relay, width: unknown, r: DirectionalReturn, won: boo
       : tail[0].from !== from || tail[0].to !== to || tail[0].peerFrom !== fixed || tail[0].peerTo !== fixed)
     || [sourceBox, targetBox, fixedBox].some(b => !Array.isArray(b) || b.length !== 4 || !b.every(natural)
       || b[0] > b[2] || b[1] > b[3] || b[3] >= before.length || b[2] >= before[0]!.length)) return;
+  const last = frames?.at(-1);
   if (won && (transfer || to !== data.local || fixed !== data.remote || r.nativeCheck?.reason !== 'official_boundary'
-    || firstSceneChange(before, [after]) >= 0 || !frames?.some(frame => identical(frame, after)))) return;
+    || firstSceneChange(before, [after]) >= 0 || !last || !identical(last, after))) return;
   if (!won && (transfer ? r.nativeCheck?.experimentVerdict !== 'supported' : r.nativeCheck?.matched !== true)) return;
   const stationary = cropReturn(before, fixedBox, 1);
   if (!identical(stationary, cropReturn(after, fixedBox, 1))) return;
@@ -112,11 +134,29 @@ function relayReturn(data: Relay, width: unknown, r: DirectionalReturn, won: boo
     const dx = motion.to.bbox[0] - motion.from.bbox[0], dy = motion.to.bbox[1] - motion.from.bbox[1];
     if ((dx === 0) === (dy === 0)) return;
     const modifier = dx ? dx > 0 ? 'rightward' : 'leftward' : dy > 0 ? 'downward' : 'upward';
-    const extra = measureChangedRegions(before, after, [motion.from.bbox, motion.to.bbox]).totalPixels;
-    clauses.push(action('keep', { subject: noun('piece', { modifier: 'controlled' }), object: noun('outline', { article: 'its' }), tense: 'past' }),
+    // The source color is absent from the destination before the move
+    // and from the source afterwards. Both masks therefore changed in full.
+    // A bounding rectangle would also hide changes in their empty corners.
+    const extra = measureChangedRegions(before, after).totalPixels - motion.from.area - motion.to.area;
+    const outside = measureChangedRegions(before, after, [sourceBox, targetBox]);
+    const actor = noun('piece', { modifier: 'controlled' });
+    clauses.push(action('keep', { subject: actor, object: noun('outline', { article: 'its', ink: motion.from.color }), tense: 'past' }),
       action('cover', { subject: noun('movement', { modifier }), object: count('pixel', Math.abs(dx || dy)), tense: 'past' }));
-    if (extra) clauses.push(action('change', { subject: count('pixel', extra), tense: 'past',
-      destination: { preposition: 'outside', term: noun('position', { modifier: 'both', of: noun('piece', { modifier: 'controlled' }) }) } }));
+    if (extra) {
+      clauses.push(action('change', { subject: count('pixel', extra), tense: 'past',
+        destination: { preposition: 'outside', term: pair(noun('outline', { modifier: 'initial' }), noun('outline', { modifier: 'final' })) } }));
+      const accent = extra - outside.totalPixels === 2
+        && movingAccent(before, after, sourceBox, targetBox, motion.from.color, dx, dy);
+      if (accent) clauses.push(accent);
+      clauses.push(action('be', { subject: count('change', outside.totalPixels, extra), tense: 'past',
+        destination: { preposition: 'outside', term: noun('cell', { modifier: 'both', of: actor }) } }));
+      const box = 'landingBox' in data ? data.landingBox : undefined;
+      if (outside.totalPixels && box && natural(data.landing) && box.length === 4 && box.every(natural)
+        && box[2] < before[0]!.length && box[3] < before.length && outside.regions.every(v => inside(v.box, box))) {
+        clauses.push(action('appear', { subject: noun('change', { article: 'these', plural: true }),
+          location: cell(data.landing), tense: 'past' }));
+      }
+    }
     clauses.push(action('complete', { subject: such('SIC'), object: reference('level', r.fromLevel), tense: 'past' }),
       action('confirm', { subject: noun('result', { article: 'this' }), object: noun('rule', { modifier: 'exact' }), negative: true, tense: 'past' }));
   }

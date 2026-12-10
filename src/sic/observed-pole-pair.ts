@@ -1,9 +1,9 @@
-import { projectedPoleChoice } from './choice-pole-orientation-clarity.ts';
+import { projectedPoleChoice, networkEndpointChoice } from './choice-pole-orientation-clarity.ts';
 import { polePairRationale, coupledNetworkRationale, type CoupledNetworkFacts } from './choice-structure-rationales.ts';
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import type { NativeBoardFocus, NativeBox, NativeCommand, NativeExecution, NativeFamily, NativeObservation, NativePoint, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
-import { readPoleTurnReturn, type PoleTurnEvidence } from './pole-turn-return.ts';
+import { observedPoleAdjustment, readPoleTurnReturn, type PoleTurnEvidence } from './pole-turn-return.ts';
 import { observedCompletionFrame, firstSceneChange } from './completion-evidence.ts';
 import { sicNeedId } from './need-identity.ts';
 import { coupledPiecesKey, settleCoupledPieces, type CoupledPiece as Piece } from './coupled-piece-settling.ts';
@@ -200,7 +200,7 @@ function pairExplanation(local: Local, evidence: string[]) {
 // be inferred from the settled board, or sustained contact from a score.
 function poleTurnObservation(proposal: Proposal, before: NativeObservation, after: NativeObservation,
   first: NativeRows, second: NativeRows, frames: readonly NativeRows[]) {
-  if (!isNetworkProposal(proposal) || proposal.step.probe || proposal.step.action.action_ref === 'ACTION6'
+  if (!isNetworkProposal(proposal) || proposal.step.probe
     || !frames.length || firstSceneChange(first, frames) !== -1) return {};
   const { network: { layout }, step } = proposal;
   const complete = after.levels_completed > before.levels_completed;
@@ -214,7 +214,7 @@ function poleTurnObservation(proposal: Proposal, before: NativeObservation, afte
     scenes.push(readPieces(frame, layout));
   }
   const frameIndex = scenes.findIndex(scene => scene.some(p => samePoint(p.point, layout.goal)));
-  if (frameIndex < 0 || (!complete && !goalPresent(second))) return {};
+  if (complete ? frameIndex < 0 : !goalPresent(second)) return {};
   if (before.level_epoch === after.level_epoch
     && coupledPiecesKey(readPieces(second, layout)) !== coupledPiecesKey(scenes.at(-1)!)) return {};
   const facts: PoleTurnEvidence = {
@@ -222,6 +222,13 @@ function poleTurnObservation(proposal: Proposal, before: NativeObservation, afte
     goal: layout.goal, focus: step.focus, before: readPieces(first, layout), frames: scenes, expected: step.expected,
     ...(complete ? { completion: { level: before.level_epoch, frameIndex } } : {}),
   };
+  const selecting = step.action.action_ref === 'ACTION6';
+  if (!complete && frameIndex < 0) {
+    const adjustment = { ...facts, selecting, schema: 'sic.pole-adjustment.v1' };
+    return observedPoleAdjustment(adjustment, facts.beforeRef, facts.afterRef, frames.length, selecting)
+      ? { resolutionObservation: adjustment } : {};
+  }
+  if (selecting) return {};
   return readPoleTurnReturn(facts, facts.beforeRef, facts.afterRef) ? { resolutionObservation: facts } : {};
 }
 
@@ -366,6 +373,8 @@ async function proposeCoupledNetwork(
   const explanation = {
     choice: (routeBasis === 'continuation' ? projectedPoleChoice({ pieces, step, next: follow[0],
       arrangement: network.continuation?.arrangement, goal: layout.goal, grid: layout.grid, turns, remaining }, evidence) : undefined)
+      ?? networkEndpointChoice({ basis: routeBasis, pieces, step, arrangement: network.continuation?.arrangement, layout, turns, remaining,
+        length: direct?.length, alternatives: direct?.otherFirstSteps.length ?? 0 }, evidence)
       ?? coupledNetworkRationale({ basis: routeBasis, selecting, probe: !!step.probe, focus, length: direct?.length,
         alternatives: direct?.otherFirstSteps.length ?? 0, remaining, pieces, expected, turns, projections: step.probe }, evidence),
     why: `${routeReason} ${selecting ? `Select the piece at ${cell(focus)} so its marked faces can be turned.`

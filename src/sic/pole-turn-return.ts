@@ -99,3 +99,65 @@ export function composePoleTurnReturn(f: NonNullable<ReturnType<typeof readPoleT
   if (f.completion) clauses.push(action('complete', { subject: such('SIC'), object: reference('level', f.completion.level), tense: 'past' }));
   return sentences(...clauses);
 }
+
+type Adjustment = Omit<PoleTurnEvidence, 'schema' | 'completion'> & {
+  schema: 'sic.pole-adjustment.v1';
+  selecting: boolean;
+};
+
+/** Keep a non-scoring selection or turn separate from a target visit. Every
+ * image must show the goal unoccupied and the final pose must be checked. */
+export function observedPoleAdjustment(value: unknown, beforeRef: string, afterRef: string, frames: number, click: boolean) {
+  const f = value as Adjustment;
+  if (!f || f.schema !== 'sic.pole-adjustment.v1' || f.selecting !== click || f.beforeRef !== beforeRef
+    || f.afterRef !== afterRef || !beforeRef || !afterRef || beforeRef === afterRef || !point(f.focus) || !point(f.goal)
+    || !Array.isArray(f.before) || f.before.length < 3 || f.before.length > 6 || !Array.isArray(f.frames)
+    || !frames || f.frames.length !== frames || !valid(f.expected, f.before.length)
+    || !f.frames.every(ps => valid(ps, f.before.length) && !ps.some(p => same(p.point, f.goal)))
+    || !f.before.every(p => p && point(p.point) && !same(p.point, f.goal) && typeof p.selected === 'boolean')
+    || f.before.filter(p => p.selected).length > 1) return;
+  const actor = f.before.find(p => same(p.point, f.focus));
+  if (!actor || actor.selected === click) return;
+  const final = f.frames.at(-1)!;
+  if (coupledPiecesKey(final) !== coupledPiecesKey(f.expected)) return;
+  const oriented = f.before.map(p => ({ ...p, selected: p === actor }));
+  if (!valid(oriented, f.before.length)) return;
+  if (click) {
+    if (!f.frames.every(ps => coupledPiecesKey(ps) === coupledPiecesKey(oriented))) return;
+    return sentences(action('appear', { subject: noun('mark', { modifier: 'selection' }), tense: 'past',
+      destination: { preposition: 'on', term: noun('piece', { location: at(f.focus) }) } }),
+      action('keep', { subject: noun('piece', { modifier: 'all' }), tense: 'past', object:
+        pair(noun('position', { plural: true, article: 'their' }), noun('orientation', { plural: true, article: 'their' })) }));
+  }
+  const turn = f.frames[0]!.find(p => p.selected)!;
+  const delta = (turn.direction - actor.direction + 4) % 4;
+  if (frames < 2 || (delta !== 1 && delta !== 3) || coupledPiecesKey(f.frames[0]!) !== coupledPiecesKey(
+    oriented.map(p => p.selected ? { ...p, direction: turn.direction } : p))) return;
+  // Along a shared axis, equal unselected pieces cannot overtake one
+  // another. A missing intermediate image may hide a visit to the mark.
+  const sorted = (scene: Piece[]) => [...scene].sort((a, b) => {
+    const axis = a.direction % 2 ? 0 : 1, fixed = axis === 0 ? 1 : 0;
+    return Number(a.selected) - Number(b.selected) || a.direction - b.direction
+      || a.point[fixed] - b.point[fixed] || a.point[axis] - b.point[axis];
+  });
+  let previous = sorted(f.frames[0]!);
+  for (const frame of f.frames.slice(1)) {
+    const current = sorted(frame);
+    if (current.some((p, i) => {
+      const b = previous[i]!, axis = b.direction % 2 ? 0 : 1, fixed = axis === 0 ? 1 : 0;
+      return b.selected !== p.selected || b.direction !== p.direction || p.point[fixed] !== b.point[fixed]
+        || Math.abs(p.point[axis] - b.point[axis]) > 1;
+    })) return;
+    previous = current;
+  }
+  const newCells = final.filter(p => !f.before.some(b => same(b.point, p.point))).map(p => p.point);
+  return sentences(action('rotate', { subject: noun('piece', { modifier: 'selected', location: at(f.focus) }),
+    manner: delta === 1 ? 'clockwise' : 'counterclockwise', tense: 'past',
+    destination: { preposition: 'by', term: noun('turn', { article: 'a', modifier: 'quarter' }) } }),
+    newCells.length ? action('occupy', { subject: newCells.length === 1 ? noun('piece', { article: 'a' }) : noun('piece', { plural: true }),
+      object: count('cell', newCells.length, undefined, 'new'), location: termList(...newCells.map(at)), tense: 'past' })
+      : action('be', { subject: noun('cell', { plural: true, modifier: 'occupied' }), state: 'unchanged', tense: 'past',
+        destination: { preposition: 'on', term: noun('board', { modifier: 'settled' }) } }),
+    action('be', { subject: noun('cell', { modifier: 'marked', location: at(f.goal) }), state: 'empty', tense: 'past',
+      destination: { preposition: 'in', term: count('frame', frames, frames, 'observed') } }));
+}

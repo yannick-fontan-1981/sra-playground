@@ -249,3 +249,7 @@ Le complément temporel du composeur borne les essais cités par une continuatio
 ## Revues 12 et 13
 
 Le repère temporel résout les 16 réserves de la première revue de SYME. Refaire le contrôle des 392 images avec le script de réparation et l’argument 13. Les comptes sont bornés au début du plan dans les 32 continuations des deux jeux. Les seules preuves indépendantes demeurent celles dont le retour est déjà établi au moment du choix. Pour les essais de clic, la même exigence d’explication locale ou distante vaut pour toutes les teintes. La revue [SMLP 12](series-12-SMLP-review.json) maintient en orange 18 Why de plus pour ce motif. Les revues demeurent des propositions sans effet sur le registre global.
+
+## Série 14 · Projections et retours
+
+Un état prédit sur le plateau stabilisé laisse ouverte l’occupation intermédiaire. Le choix peut citer un franchissement prévu à partir de deux positions sur le même axe. L’Observed ne peut lui attribuer une durée qu’après lecture des images. Un saut de deux cases invalide l’hypothèse de vacance continue. Préserver le témoin négatif de POLA A23. Pour les clics de comparaison, indiquer ce qui peut répondre sous le clic et ce qui peut changer ailleurs, indépendamment du départage par la taille ou l’ordre de test.
