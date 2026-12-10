@@ -153,6 +153,13 @@ test('the measured trial and the two possible next landings are different eviden
   assert.doesNotMatch(renderSentence(programOriginExplanation(swapped, [afterRef, beforeRef]).clause), /measurements/);
   const revised = { ...choice, previousTrial: { ...choice.previousTrial!, samples: { d: [[0, 1] as const] } } };
   assert.doesNotMatch(renderSentence(programOriginExplanation(revised, [afterRef, beforeRef]).clause), /measurements/);
+  const receipt = 'program-test:epoch:1:revision:3:frame:12345678';
+  const confirmed = { ...choice, placed: true, strategy: 'run_from_compatible_origin',
+    comparison: { ...choice.comparison!, measuredBy: afterRef } };
+  const reason = (refs: string[]) => renderSentence(programOriginExplanation(confirmed, refs).clause);
+  assert.match(reason([receipt, beforeRef, afterRef]), /Space.*all 4 measured instructions/);
+  assert.doesNotMatch(reason([receipt, afterRef]), /measured instructions/);
+  assert.doesNotMatch(reason([receipt, beforeRef]), /measured instructions/);
   const pending = { ...choice, placed: true, previousTrial: undefined, strategy: 'run_from_compatible_origin' };
   const check = renderSentence(programOriginExplanation(pending, [afterRef]).expected!);
   assert.match(check, /first landing.*\(5, 6\).*\(11, 6\).*step 4/);
@@ -188,6 +195,6 @@ test('the next run carries an unresolved comparison, without claiming a new symb
   const f: ProgramOriginFacts = { ...facts(), strategy: 'measure_fixed_program_trace', probe: undefined, placed: true,
     ruleCounts: [{symbol:'a',count:1}], comparison: { compatible: [1,2] } };
   const why = renderSentence(programOriginExplanation(f, [beforeRef]).clause);
-  assert.match(why, /2 possible origins.*uses Space to test these rules on this board/);
+  assert.match(why, /2 possible origins.*uses Space to measure.*each highlighted instruction/);
   assert.doesNotMatch(why, /unknown|stop|block|orange|repeat/);
 });

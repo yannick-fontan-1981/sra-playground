@@ -363,8 +363,9 @@ export function createSicProgramOrigin(family = programOriginId): NativeFamily<P
         ? { compatible: [], stationaryPrefix: novel.stationaryPrefix }
         : (probe || origin !== null) && evaluated ? evaluated : undefined);
       const trial = local.lastTrial;
-      const previousTrial = !local.pending && (origin !== null || effect) && trial?.afterRef === ref
-        && evidence.includes(trial.beforeRef) ? trial : undefined;
+      const previousTrial = trial && evidence.includes(trial.beforeRef) && evidence.includes(trial.afterRef)
+        && ((!local.pending && (origin !== null || effect) && trial.afterRef === ref)
+          || (local.pending?.solving && comparison?.measuredBy === trial.afterRef)) ? trial : undefined;
       const rationaleFacts: ProgramOriginFacts = { strategy, origin: center(layout.nodes[node]!), target: center(layout.nodes[target]!),
         instructions: layout.word.length, placed: !!local.pending, word: layout.word,
         nodes: layout.nodes.map(center), instructionBoxes: layout.boxes.map(box), launch: Number(run.action_ref.slice(6)),
@@ -443,7 +444,12 @@ export function createSicProgramOrigin(family = programOriginId): NativeFamily<P
       const evidence = [...local.evidence.slice(-4), after.observation_ref];
       if (!local.pending) {
         const color = placed(proposal, second);
-        state = { ...local, evidence, pending: color === null ? null : { node, color, solving, ...(proposal.comparison ? { comparison: proposal.comparison } : {}),
+        // Keep the ID of the trial used at selection. The placement is a new
+        // observation, not a fresh measurement of the program.
+        const previous = local.lastTrial;
+        const comparison = proposal.comparison && solving && previous?.afterRef === before.observation_ref
+          ? { ...proposal.comparison, measuredBy: previous.afterRef } : proposal.comparison;
+        state = { ...local, evidence, pending: color === null ? null : { node, color, solving, ...(comparison ? { comparison } : {}),
           ...(effect ? { effect } : {}), ...(neighbor ? { neighbor } : {}) }, stopped: color === null };
         if (color !== null) {
           const proof = observedTrackedRegions(frames, second, [{ label: 'Selected starting node', box: box(layout.nodes[node]!) },

@@ -1,4 +1,11 @@
 # SIC — lot 5 — reprise du 10 décembre 2026
+## GLOB — deux trajectoires contrôlées séparément
+
+Source `6205e3fdc2777d63a7606c65b07d57c0fd33988e`, [run 48574455340 réussi](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48574455340), artefact `16419477573`. Typage et 39 tests réussis. [Six niveaux et 79 actions conformes à F](glob-6205e3fd-comparison.json), 759 images et 199 références contrôlées. Les [dix décisions](glob-6205e3fd-starts.json) ont été recomposées et reliées aux retours. Chaque boucle revient à son propre premier nœud au bout de dix mouvements. A7 laisse deux origines théoriques, A8 ne fournit que quatre mesures. Aucun changement de couleur.
+
+A3 passe de « 1 untested node satisfies all rules. » à « SIC uses all 12 measurements from action 2 to identify the unique origin at pixel (32, 13). » Les deux arrivées possibles et la convergence suivent. À A4, la nouvelle phrase perd la précision « 12 measured instructions » de l’héritage. À A8 elle laisse la méthode de mesure au seul Check. Conserver les deux Why en orange sur cette source.
+
+**Prochaine action** — vérifier la conservation des bornes d’A2 en A4 et le rapprochement surlignage/position en A8 sur le rejeu de la correction. Reprendre ensuite le registre et le dossier commun.
 ## GLOB — premier rejeu et contrôle de la preuve
 
 Source `29f96be971dcd480aff0e9183222455b0c8afd5b`, [run 48573595489](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48573595489), artefact `16417917469`. Typage et 38 tests réussis. Les neuf contrôles natifs retrouvent F depuis L1, six niveaux et 79 gestes (4, 2, 4, 2, 19, 48). **Le job s’est terminé en échec** au contrôle supplémentaire. Le vérificateur confondait une différence de sérialisation et une différence de décision. Après vérification de la liaison de la référence au numéro de la dernière action, les [79 couples et les 759 images](glob-29f96be9-comparison.json) concordent hors ligne. Le contrôle impose les mêmes bornes et les mêmes mesures. Il retrouve A2→A3 et A8→A9.

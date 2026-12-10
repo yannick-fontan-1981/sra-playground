@@ -10,6 +10,7 @@ export interface StartComparison {
   readonly path?: readonly (readonly number[])[];
   readonly loops?: readonly (readonly number[])[];
   readonly stationaryPrefix?: number;
+  readonly measuredBy?: string;
 }
 export interface ProgramTrial {
   readonly beforeRef: string;
@@ -41,7 +42,8 @@ const instructionShapes = (total: number) => noun('shape', { plural: true, of: d
 // frames. A projection, or the next command's outcome, cannot supply this link.
 function trialEvidence(f: ProgramOriginFacts, refs: readonly string[]) {
   const t = f.previousTrial;
-  if (!t || t.afterRef !== refs[0] || t.beforeRef === t.afterRef || !refs.includes(t.beforeRef)
+  if (!t || t.afterRef !== (f.placed ? f.comparison?.measuredBy : refs[0])
+    || !refs.includes(t.afterRef) || t.beforeRef === t.afterRef || !refs.includes(t.beforeRef)
     || !f.attempted.includes(t.origin) || !t.moves.length || t.moves.length > f.instructions
     || !same(t.moves[0]!.from, f.nodes[t.origin])) return;
   const offsets = new Map<string, number>();
@@ -89,9 +91,12 @@ function probeReason(f: ProgramOriginFacts): Clause[] {
 function compatibleReason(f: ProgramOriginFacts, trial?: ProgramTrial): Clause[] {
   const why: Clause[] = [], path = f.comparison?.path, first = path?.[0];
   const step = (i: number) => reference('step', i);
-  if (f.placed) return [action('use', { subject: such('SIC'), object: input(f.launch),
-    purpose: action('test', { object: noun('route', { modifier: 'predicted' }),
-      destination: { preposition: 'to', term: target(f.target) } }) })];
+  if (f.placed) return [
+    action('use', { subject: such('SIC'), object: input(f.launch), purpose: action('test', { object: noun('route', { modifier: 'predicted' }) }) }),
+    action('reach', { subject: piece(), object: target(f.target), tense: 'should',
+      destination: { preposition: 'after', term: count('instruction', f.instructions, f.instructions,
+        trial?.moves.length === f.instructions ? 'measured' : 'displayed') } }),
+  ];
   if (trial && trial.moves.length === f.instructions) {
     const move = trial.moves[0]!, last = trial.moves.at(-1)!;
     const previous = noun('trial', { evidenceActionRef: trial.afterRef });
@@ -191,9 +196,6 @@ export function programOriginExplanation(facts: ProgramOriginFacts, evidence: re
     if (isolated) clauses.push(action('use', { subject: such('SIC'), object: input(facts.launch),
       purpose: action('test', { object: noun('move', { modifier: 'predicted' }),
         destination: { preposition: 'to', term: destination } }) }));
-    else if (unknown < 0 && remaining > 1) clauses.push(action('use', { subject: such('SIC'), object: input(facts.launch),
-      purpose: action('test', { object: noun('rule', { article: 'these', plural: true }),
-        destination: { preposition: 'on', term: noun('board', { article: 'this' }) } }) }));
     else clauses.push(action('use', { subject: such('SIC'), object: input(facts.launch),
       purpose: action('measure', { object: noun('position', { of: piece() }),
         destination: { preposition: 'after', term: noun('instruction', { article: 'each', modifier: 'highlighted' }) } }) }));
