@@ -109,3 +109,10 @@ Comparer chaque Why, Check et Observed à son propre texte hérité. Une composi
 
 ## Suite du lot
 Après GRIL/GARE/PIPE : AS66, CN04, CRAF, FOGW, GABA, HANO, HPDL, LS19, MIND, PORT, S5I5, SC25, SERI, SKBN, SS02, TICT, WA30, ZIPP, par séries de trois. L'inventaire des notes et preuves existantes conserve leur source et leur périmètre.
+
+
+## Série 05 — producteurs privés isolés, prochain gel
+
+Base de travail : `61c664cc1248b981755469f9c9808ab1b8383882`. PORT, S5I5, SC25 : modules dédiés branchés ; aucune modification de grammaire, de rendu ou de sélection des commandes. Les 12 tests causaux et le contrôle TypeScript ciblé local ont réussi. La requête de ce commit lance les trois jeux depuis le niveau 1 ; résultat natif encore à établir sur le SHA du présent commit. PORT conserve séparément position dans l’animation et position finale, en attente du branchement Observed commun. S5I5 localise les jauges et borne la dernière croissance à la cible. SC25 relie l’exemple au panneau et garde le tir comme test.
+
+**Prochaine action exacte :** relever le SHA de ce commit et son run `SIC clarity lot 4`, vérifier les 521 actions contre F et relire Why/Check/Observed séparément avant toute admission ou réévaluation des notes. Les notes F restent liées à leurs 162 actions relues.

@@ -1,0 +1,172 @@
+import type { NativeBox, NativePoint } from '../logos-engine/v6-native-types.ts';
+import { choiceRationale } from './choice-rationale.ts';
+import { action, check, count, noun, pair, relate, sentences, site, such, termList, type Clause, type Term } from './reasoning-english.ts';
+
+const at = ([x, y]: readonly number[]) => site(x! + 1, y! + 1, 'pixel');
+const same = (a: readonly number[], b: readonly number[]) => a.length === b.length && a.every((value, i) => value === b[i]);
+const size = ([l, t, r, b]: NativeBox) => [r - l + 1, b - t + 1] as const;
+const topLeft = (box: NativeBox): NativePoint => [box[0], box[1]];
+const length = (value: number) => count('pixel', value);
+type GaugeFacts = { axis: 0 | 1; color: number; goal: NativePoint; button: NativePoint; origin: NativeBox;
+  beforeLength: number; targetLength: number; expectedLength: number | null;
+  old?: { delta: number; evidence: string }; untested: number; alternatives: { delta: number; evidence: string }[] };
+
+/** The selected button, gauge and target come from the observed gauge; the
+ * clamped next length is the value used by the producer's actual step. */
+export function gaugeChoice(facts: GaugeFacts, evidence: readonly string[]) {
+  const gauge = noun('gauge', { ink: facts.color, location: at(topLeft(facts.origin)) });
+  const button = noun('control', { ink: facts.color, location: at(facts.button) });
+  const target = noun('mark', { location: at(facts.goal) });
+  const why: Clause[] = facts.old ? [
+    action('increase', { subject: noun('press', { modifier: 'earlier', of: button }), object: noun('length', { of: gauge }),
+      tense: 'past', destination: { preposition: 'by', term: length(facts.old.delta) } }),
+    action('need', { subject: gauge, object: length(facts.targetLength - facts.beforeLength), purpose: action('reach', { object: target }) }),
+  ] : [action('share', { subject: count('control', 2), object: noun('color', { of: gauge }) }),
+    facts.untested === 2 ? action('rank', { subject: button, state: 'first', instrument: noun('order', { modifier: 'positional' }),
+      destination: { preposition: 'as', term: noun('control', { modifier: facts.axis === 0 ? 'rightmost' : 'lowest' }) } })
+      : action('increase', { subject: noun('control', { modifier: 'other' }), object: noun('length', { of: gauge }), negative: true, tense: 'past' }),
+    action('test', { subject: such('SIC'), object: button, purpose: action('identify', { object: noun('control', { of: gauge }) }) })];
+  const expected = facts.expectedLength === null
+    ? check(action('extend', { subject: button, object: gauge }))
+    : check(action('increase', { subject: noun('length', { of: gauge }), origin: length(facts.beforeLength),
+      destination: { preposition: 'to', term: length(facts.expectedLength) } }));
+  return choiceRationale('gauge.' + (facts.old ? 'reuse_positive_increment' : facts.untested === 2 ? 'compare_matching_controls' : 'test_remaining_control'),
+    sentences(...why), facts, [...evidence, ...facts.alternatives.map(item => item.evidence)], {
+      goal: action('reach', { subject: gauge, object: target }),
+      expected: sentences(expected, check(action('keep', { subject: noun('gauge', { modifier: 'other', plural: true }), object: noun('length', { modifier: 'same' }) }))),
+    });
+}
+
+export interface GaugeChoiceFacts {
+  kind: 'measure' | 'reverse' | 'route' | 'clearance' | 'turning'; ineffective?: number | null; pending?: unknown;
+  before: unknown; expected: unknown; measured?: unknown; controls?: unknown; lengths?: readonly number[];
+  move?: unknown; route: unknown; remaining: number; retained?: boolean; blocked: readonly string[];
+  operation?: string; directionKnown?: boolean; hypothesis?: number; opposite?: unknown; receivers?: readonly number[];
+  reopensTarget?: boolean; restoresTarget?: boolean; target?: unknown; targets?: unknown; alternatives?: unknown;
+  projectionModel?: unknown; projectionState?: unknown;
+  selectedBody: number; selectedControl: NativePoint; companionControl?: NativePoint; colors: readonly number[];
+  markerInk?: number;
+  markerDependency?: {
+    before: NativePoint; after: NativePoint; target: NativePoint; without: NativePoint;
+    requiredShift: NativePoint; suppliedShift: NativePoint;
+    omission: 'misaligned' | 'divider' | 'field' | 'length' | 'overlap' | 'obstacle' | 'marker_support'; blockedAfter?: number;
+    conditional?: boolean; operation?: 'extend' | 'retract' | 'turn';
+  };
+}
+type Projection = { boxes: NativeBox[]; markers: NativePoint[]; pivots: (NativePoint | null)[] };
+const record = (value: unknown): Record<string, unknown> | undefined => value && typeof value === 'object' && !Array.isArray(value) ? value as Record<string, unknown> : undefined;
+function numbers(value: unknown, n: 2): value is NativePoint;
+function numbers(value: unknown, n: 4): value is NativeBox;
+function numbers(value: unknown, n: number): boolean { return Array.isArray(value) && value.length === n && value.every(Number.isFinite); }
+function projection(value: unknown): Projection | undefined {
+  const item = record(value);
+  if (!item) return;
+  const parts = Array.isArray(item.parts) ? item.parts.map(record) : undefined;
+  const boxes = parts ? parts.map(part => part?.box) : item.boxes ?? item.bodies;
+  if (!Array.isArray(boxes) || !boxes.length || !boxes.every(box => numbers(box, 4))) return;
+  const markers = Array.isArray(item.markers) ? item.markers : [item.marker];
+  return { boxes, markers: markers.filter(mark => numbers(mark, 2)),
+    pivots: boxes.map((_, i) => { const pivot = parts?.[i]?.pivot; return numbers(pivot, 2) ? pivot : null; }) };
+}
+function selectedOperation(facts: GaugeChoiceFacts): 'extend' | 'retract' | 'turn' | undefined {
+  const move = record(facts.move), operation = facts.operation ?? move?.operation;
+  if (operation === 'extend' || operation === 'retract' || operation === 'turn') return operation;
+  return move?.delta === 1 ? 'extend' : move?.delta === -1 || facts.kind === 'reverse' ? 'retract' : undefined;
+}
+const barAt = (facts: GaugeChoiceFacts, before: Projection, i: number) => noun('bar', { ink: facts.colors[i], location: at(topLeft(before.boxes[i]!)) });
+const markerAt = (facts: GaugeChoiceFacts, point: NativePoint) => noun('mark', { ink: facts.markerInk, location: at(point) });
+const targetAt = (point: NativePoint) => noun('target', { modifier: 'marked', location: at(point) });
+
+function projectedChanges(facts: GaugeChoiceFacts, before: Projection, after: Projection): Clause[] {
+  const clauses: Clause[] = [];
+  for (const [i, previous] of before.boxes.entries()) {
+    const next = after.boxes[i];
+    if (!next || same(previous, next)) continue;
+    const priorSize = size(previous), nextSize = size(next), bar = barAt(facts, before, i);
+    if (!same(priorSize, nextSize)) clauses.push(check(action('have', { subject: bar,
+      object: pair(noun('width', { of: length(nextSize[0]) }), noun('height', { of: length(nextSize[1]) })),
+      location: at(topLeft(next)) })));
+    else clauses.push(check(action('move', { subject: bar, destination: { preposition: 'to', term: at(topLeft(next)) } })));
+  }
+  before.markers.forEach((mark, i) => {
+    const next = after.markers[i];
+    if (next) clauses.push(check(same(mark, next) ? action('stay', { subject: markerAt(facts, mark), manner: 'in place' })
+      : action('move', { subject: markerAt(facts, mark), destination: { preposition: 'to', term: at(next) } })));
+  });
+  const fixed = before.boxes.filter((box, i) => after.boxes[i] && same(box, after.boxes[i]!)).length;
+  if (fixed) clauses.push(check(action('remain', { subject: count('bar', fixed, undefined, 'other'), state: 'unchanged' })));
+  return clauses;
+}
+
+/** Dedicated to the measured and projected gauge producers. It names the
+ * controlled bars and preserves uncertainty about an unmeasured rotation. */
+export function gaugeChoiceRationale(facts: GaugeChoiceFacts, evidence: readonly string[]) {
+  const before = projection(facts.before), after = projection(facts.expected);
+  if (!before || !before.boxes[facts.selectedBody]) return undefined;
+  const bar = barAt(facts, before, facts.selectedBody);
+  const button = noun('control', { ink: facts.colors[facts.selectedBody], location: at(facts.selectedControl) });
+  const operation = selectedOperation(facts);
+  const why: Clause[] = [], expected: Clause[] = [];
+  let criterion: string;
+  if (facts.kind === 'measure') {
+    criterion = facts.ineffective === null ? 'gauges.first_color_matched_control' : 'gauges.other_control_after_no_effect';
+    why.push(action('match', { subject: count('control', 2), object: noun('color', { of: bar }) }));
+    if (facts.ineffective === null) why.push(action('rank', { subject: button, state: 'first', instrument: noun('order', { of: noun('observation') }) }));
+    else why.push(action('change', { subject: noun('press', { modifier: 'earlier' }), object: pair(noun('bar', { plural: true }), noun('mark')), tense: 'past', negative: true }));
+    why.push(action('test', { subject: such('SIC'), object: button, purpose: action('identify', { object: noun('bar', { modifier: 'affected', plural: true }) }) }));
+    expected.push(check(action('extend', { subject: button, object: bar })), action('compare', { object: noun('position', { of: noun('bar', { modifier: 'other', plural: true }), plural: true }) }));
+    for (const mark of before.markers) expected.push(check(action('move', { subject: markerAt(facts, mark) })));
+  } else if (facts.kind === 'reverse') {
+    criterion = 'gauges.verify_reverse_effect';
+    why.push(action('extend', { subject: noun('press', { modifier: 'earlier' }), object: bar, tense: 'past' }),
+      action('test', { subject: such('SIC'), object: button, purpose: action('verify', { object: noun('movement', { modifier: 'reverse' }) }) }));
+    if (after) expected.push(...projectedChanges(facts, before, after));
+  } else if (facts.kind === 'turning' && !facts.directionKnown && operation === 'turn') {
+    criterion = 'gauges.distinguish_required_turn';
+    const pivot = before.pivots[facts.selectedBody];
+    why.push(action('require', { subject: noun('route', { modifier: 'modeled' }), object: noun('rotation', { of: bar, ...(pivot ? { location: at(pivot) } : {}) }) }),
+      action('distinguish', { subject: noun('press', { of: button }), object: pair(noun('rotation', { modifier: 'clockwise' }), noun('rotation', { modifier: 'counterclockwise' })) }));
+    const opposite = projection(facts.opposite);
+    if (after && opposite) {
+      const first = projectedChanges(facts, before, after), second = projectedChanges(facts, before, opposite);
+      expected.push(relate('or', sentences(...first), sentences(...second)));
+    }
+  } else {
+    criterion = facts.reopensTarget ? 'gauges.release_alignment_for_clearance' : facts.restoresTarget ? 'gauges.restore_released_alignment'
+      : facts.receivers?.length ? 'gauges.preserve_shared_clearance' : facts.target ? 'gauges.advance_marker_on_clear_route' : 'gauges.clear_obstructing_bars';
+    const receivers = facts.receivers?.length ? facts.receivers : [facts.selectedBody];
+    const bars = receivers.filter(i => before.boxes[i]).map(i => barAt(facts, before, i));
+    if (operation) why.push(action(operation === 'turn' ? 'rotate' : operation === 'extend' ? 'extend' : 'shorten', {
+      subject: button, object: bars.length === 1 ? bars[0]! : termList(...bars), tense: 'can',
+      ...(operation === 'turn' && before.pivots[facts.selectedBody] ? { destination: { preposition: 'around' as const, term: at(before.pivots[facts.selectedBody]!) } } : {}) }));
+    if (facts.reopensTarget) why.push(action('release', { subject: noun('press', { modifier: 'current' }), object: noun('alignment', { modifier: 'earlier' }), manner: 'temporarily',
+      purpose: action('give', { object: noun('clearance'), destination: { preposition: 'to', term: noun('assembly', { modifier: 'other' }) } }) }));
+    else if (facts.restoresTarget) why.push(action('restore', { subject: noun('press', { modifier: 'current' }), object: noun('alignment', { modifier: 'earlier' }),
+      destination: { preposition: 'after', term: noun('clearance', { of: noun('assembly', { modifier: 'other' }) }) } }));
+    else if (facts.receivers?.length) why.push(action('preserve', { subject: noun('movement', { modifier: 'projected' }), object: noun('clearance', { of: count('bar', facts.receivers.length) }) }));
+    const dependency = facts.markerDependency;
+    if (dependency) {
+      const mark = markerAt(facts, dependency.before);
+      why.push(action('require', { subject: noun('alignment'), object: noun('arrival', { of: mark, location: at(dependency.target) }) }));
+      if (!same(dependency.before, dependency.after)) why.push(action('move', { subject: noun('press', { modifier: 'current' }), object: mark,
+        destination: { preposition: 'to', term: at(dependency.after) }, tense: dependency.conditional ? 'may' : 'can' }));
+      if (dependency.operation === 'turn') why.push(action('change', { subject: noun('rotation'), object: noun('direction', { of: noun('extension', { modifier: 'later' }) }) }));
+      const omitted = action('issue', { subject: such('SIC'), object: noun('press', { modifier: 'current' }), negative: true });
+      if (dependency.omission === 'misaligned') why.push(relate('if', action('leave', { subject: noun('route', { modifier: 'retained' }), object: mark,
+        location: at(dependency.without), tense: 'would' }), omitted));
+      else {
+        const obstruction = dependency.omission === 'divider' ? noun('separator') : dependency.omission === 'length' ? noun('limit', { of: noun('length') })
+          : dependency.omission === 'field' ? noun('border', { of: noun('field') }) : dependency.omission === 'overlap' ? noun('overlap', { of: noun('bar', { plural: true }) })
+            : dependency.omission === 'marker_support' ? noun('support', { modifier: 'missing', of: mark }) : noun('obstacle');
+        why.push(relate('if', action('block', { subject: obstruction, object: noun('route', { of: targetAt(dependency.target) }), tense: 'would',
+          destination: { preposition: 'after', term: count('press', dependency.blockedAfter ?? 0) } }), omitted));
+      }
+    } else if (!facts.reopensTarget && !facts.restoresTarget && !facts.receivers?.length) why.push(action('give', { subject: noun('movement', { modifier: 'projected' }),
+      object: noun('clearance'), destination: { preposition: 'to', term: noun('route', { of: noun('bar', { modifier: 'marked', plural: true }) }) } }));
+    why.push(action('require', { subject: noun('route', { modifier: facts.retained ? 'retained' : 'selected' }), object: count('press', facts.remaining, undefined, 'remaining') }));
+    if (facts.kind === 'clearance' && !facts.retained) why.push(action('find', { subject: noun('search'), object: noun('route', { modifier: 'complete' }), state: 'first', tense: 'past' }));
+    if (after) expected.push(...projectedChanges(facts, before, after));
+  }
+  if (!expected.length) return undefined;
+  return choiceRationale(criterion, sentences(...why), { ...facts }, evidence, { expected: sentences(...expected) });
+}

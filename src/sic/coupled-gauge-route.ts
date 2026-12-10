@@ -1,4 +1,4 @@
-import { gaugeChoiceRationale, type GaugeChoiceFacts } from './choice-route-rationales.ts';
+import { gaugeChoiceRationale, type GaugeChoiceFacts } from './choice-gauge-rationale.ts';
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import type { NativeBoardFocus, NativeBox, NativeCommand, NativeEntity, NativeExecution, NativeFamily, NativeObservation, NativePoint, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
@@ -559,6 +559,7 @@ export function createSicCoupledGaugeRoute(): NativeFamily<GaugeProposal> {
       steps.push({ action, point_binding: point, expected_after: probe ? null : projectTurningPose(layout, next),
         resolutionExplanation: {
           choice: gaugeChoiceRationale({ kind: 'turning', before: projectTurningPose(layout, pose), expected: projectTurningPose(layout, next),
+            selectedBody: move.body, selectedControl: button.at, colors: layout.segments.map(segment => segment.ink), markerInk: layout.markerInk,
             move, operation: move.operation, directionKnown: current.direction !== null, hypothesis,
             opposite: probe ? projectTurningPose(layout, moveTurningPose(pose, move, hypothesis === 1 ? -1 : 1)) : undefined,
             receivers: move.receivers, route, remaining: route.length - turns.length, retained: !!current.route.length, blocked: current.blocked,
@@ -685,6 +686,7 @@ export function createSicCoupledGaugeRoute(): NativeFamily<GaugeProposal> {
       binding: { observation_ref: ref, level_epoch: epoch },
       steps: [{ action, point_binding: witness, expected_after: expected, resolutionExplanation: {
         choice: gaugeChoiceRationale({ kind: 'clearance', before: geometry, expected, move, route, remaining: route.length,
+          selectedBody: move.body, selectedControl: button.point, colors: layout.bodies.map(body => body.ink), markerInk: layout.markerInk,
           retained: !!current.route.length, blocked: current.blocked, lengths: current.lengths, receivers: move.receivers,
           reopensTarget: !!reopensTarget, restoresTarget: !!restoresTarget, target, targets: layout.targets, alternatives: otherPresses,
           projectionModel: layout, projectionState: current.lengths,
@@ -784,6 +786,8 @@ export function createSicCoupledGaugeRoute(): NativeFamily<GaugeProposal> {
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         steps: [{ action, point_binding: witness, expected_after: step.expected, resolutionExplanation: {
           choice: gaugeChoiceRationale({ kind: step.kind, ineffective: memory.ineffective, pending: memory.pending, before: layout,
+            selectedBody: step.index, selectedControl: button.point, companionControl: companion.point,
+            colors: scene.controls.map(control => control.color), markerInk: scene.markerColor,
             expected: step.expected, measured: memory.measured, controls: scene.controls, lengths: memory.lengths, move: step.move,
             route: memory.route, remaining: memory.route.length, blocked: memory.blocked, target: scene.target,
             projectionModel: { base: scene.base, target: scene.target, field: scene.field, divider: scene.divider }, projectionState: memory.lengths,
@@ -962,3 +966,4 @@ export function createSicCoupledGaugeRoute(): NativeFamily<GaugeProposal> {
     },
   };
 }
+
