@@ -1,5 +1,9 @@
 # SIC — clarté du lot 1
 
+## 10 décembre · Campagne 2 · Prises, support et masques
+
+Le [rejeu de préparation et contact](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48631980656) est lancé sur `5fc2bedb`. Pour la série suivante, le choix de prise distingue les objets des cibles, la commande de déplacement localise le support, et les retours vérifient le masque et le nombre de cellules dans l’ouverture avant de décrire une insertion partielle. À contrôler sur FUIT, DC22, REGN et KLOT, depuis L1. Aucun blanc issu de ces changements avant comparaison.
+
 ## 10 décembre · Campagne 2 · Gel des deux premières séries
 
 Sur `0ec1a27a`, [typage, 17 tests du catalogue et 73 tests des lecteurs et choix](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48631292452) réussis. La matrice distingue la préparation et les contacts sur deux runners. Chaque série rejoue son parcours depuis L1. Les écarts avec la première campagne sont liés à la commande, aux images, à la clause et aux preuves. Les 1 495 opérations de ces six jeux sont à vérifier avant tout changement de couleur.

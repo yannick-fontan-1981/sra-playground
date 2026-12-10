@@ -1,3 +1,5 @@
+import { trackedReturn } from './tracked-return.ts';
+import { locatedPieceReturn } from './located-piece-return.ts';
 import { physicalReturn, type Board } from './physical-returns/index.ts';
 import type { DirectionalReturn } from './directional-return.ts';
 import type { CapturedChoiceRationale } from './choice-rationale.ts';
@@ -38,7 +40,10 @@ export function measureChoiceReturn(receipt: DirectionalReturn, choice: Captured
     ? { start: { ...start, frame: prior.board }, end: start } : undefined;
   const point = receipt.clickPosition;
   const result = physicalReturn(choice, { id: receipt.command, ...(point && { data: { x: point[0], y: point[1] } }) },
-    start, end, earlier);
+    start, end, earlier) ?? (!won && end.state === 'NOT_FINISHED'
+    ? trackedReturn(choice, receipt.command, start.frame, end.frame)
+      ?? locatedPieceReturn(choice, receipt.command, start.frame, end.frame)
+    : undefined);
   if (!result) return;
   return { clause: result.clause, facts: { measured: result.facts, decisionRef: source.observationRef,
     returnRef: returned, ...(earlier && prior && choice.criterion.startsWith('material-route.')

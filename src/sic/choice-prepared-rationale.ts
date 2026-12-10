@@ -274,19 +274,32 @@ export function preparedChoiceRationale(experiment: Experiment, offset: number, 
   if (transfer) {
     const step = transfer.plan.steps[transfer.index + offset];
     if (!step) return;
-    const preparation = step.stage === 'prepare' || step.stage === 'approach';
-    const alignment = action('predict', { subject: noun('arrangement', { of: pair(noun('site', { location: point(transfer.plan.entry) }),
-      noun('site', { location: point(transfer.plan.exit) })) }), object: point(step.to) });
-    const reason = step.stage === 'use' ? relate('so', action('match', { subject: noun('arrival'), object: noun('prediction'), tense: 'past' }),
-      action('require', { subject: noun('access', { modifier: 'new' }), object: noun('test', { article: 'a' }) }))
-      : preparation ? relate('so', action('require', { subject: noun('transfer', { modifier: 'projected' }),
-        object: step.stage === 'prepare' ? noun('arrangement', { modifier: 'prepared' }) : noun('actor', { location: point(transfer.plan.entry) }) }),
-        action('prepare', { subject: noun('step', { modifier: 'next' }), object: noun('test', { of: noun('arrival') }) }))
-      : relate('so', alignment, action('require', { subject: noun('arrival'), object: noun('test', { article: 'a' }) }));
+    // Configurable transfers retain native upper-left positions. Unlike the
+    // preview centres above, these are not doubled coordinates.
+    const at = ([x, y]: readonly [number, number]) => site(x + 1, y + 1, 'pixel');
+    const actor = noun('piece', { modifier: 'tracked' });
+    const from = noun('site', { location: at(transfer.plan.entry) });
+    const to = noun('site', { modifier: 'matching', location: at(transfer.plan.exit) });
+    const transferTest = noun('transfer', { article: 'a', modifier: 'possible' });
+    const movement = action('move', { subject: actor, origin: at(step.from),
+      destination: { preposition: 'to', term: at(step.to) } });
+    const reason = step.stage === 'use'
+      ? relate('so', action('match', { subject: noun('arrival'), object: noun('prediction'), tense: 'past' }),
+        action('test', { subject: noun('step', { article: 'this' }), object: noun('access', { location: at(step.to) }) }))
+      : step.stage === 'approach'
+        ? action('move', { subject: such('SIC'), object: actor, tense: 'can', destination: { preposition: 'toward', term: from },
+            purpose: action('test', { object: transferTest, destination: { preposition: 'to', term: to } }) })
+        : step.stage === 'prepare'
+          ? action('prepare', { subject: noun('command', { article: 'this' }), object: noun('arrangement', { of: pair(from, to) }),
+            purpose: action('test', { object: transferTest }) })
+          : action('test', { subject: noun('command', { article: 'this' }), object: transferTest,
+            origin: from, destination: { preposition: 'to', term: to } });
     return emit('transfer_' + step.stage, reason,
       { step, entry: transfer.plan.entry, exit: transfer.plan.exit, index: transfer.index + offset,
         priority: transfer.plan.priority, alternatives: transfer.plan.alternatives },
-      check(action('reach', { subject: noun('actor'), object: point(step.to) })));
+      action('test', { object: transferTest }), evidence,
+      check(step.from[0] === step.to[0] && step.from[1] === step.to[1]
+        ? action('stay', { subject: actor, location: at(step.from) }) : movement));
   }
   const territory = experiment.territorial;
   if (territory) {
