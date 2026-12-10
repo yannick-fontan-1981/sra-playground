@@ -236,3 +236,13 @@ test('a local exit route counts the entire path while the check concerns one ste
   assert.match(next.why, /exit at row 9, column 8 in 3 moves.*Up would move.*row 11, column 8/);
   assert.doesNotMatch(next.check!, /completion|exit/);
 });
+
+test('a repeated direction shortens a direct approach only when it reduces the distance', () => {
+  const p = route();
+  p.steps.push({ action: up, after: { actor:'23,29', bodies:p.start.bodies } });
+  p.target = '23,26';
+  p.localRoute!.commands = 4;
+  assert.match(read(p, 1, p.target).why, /Use Up to approach the exit at row 9, column 8 through row 11, column 8/);
+  p.target = '23,41';
+  assert.doesNotMatch(read(p, 1, p.target).why, /approach/);
+});

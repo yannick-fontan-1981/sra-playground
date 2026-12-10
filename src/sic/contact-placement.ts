@@ -37,11 +37,14 @@ export function contactPlacement(c: FrontierContact, index: number, refs: readon
   if (s.boundary) {
     if (p.destinationOnFloor) return;
     const pre = p.supportPrerequisite, land = project.landing;
-    if (pre && (pre.at !== dest || pre.role !== s.role || !pre.observation || !refs.includes(pre.observation))) return;
-    if (land && valid(land.arrival) && refs.includes(land.witness) && land.pivot === dest
+    if (pre && (pre.at !== dest || pre.role !== s.role || pre.observation && !refs.includes(pre.observation))) return;
+    // A walking plan may cite only the current board. A future step onto the
+    // gap establishes the need for support, never its efficacy.
+    const plannedEntry = refs.includes(c.ref) && project.steps.slice(index + 1).some(leg => leg.to === dest && !leg.role);
+    if (land && pre?.observation && valid(land.arrival) && refs.includes(land.witness) && land.pivot === dest
       && pre?.enables.includes('mechanism_placement')) proof.goal = 'alignment';
-    else if (land && refs.includes(land.witness) && land.arrival === dest && pre?.enables.includes('transport_arrival')) proof.goal = 'arrival';
-    else if (pre?.enables.includes('subject_entry')) proof.goal = 'entry';
+    else if (land && pre?.observation && refs.includes(land.witness) && land.arrival === dest && pre?.enables.includes('transport_arrival')) proof.goal = 'arrival';
+    else if (pre?.enables.includes('subject_entry') && (pre.observation || plannedEntry)) proof.goal = 'entry';
     else if (p.connectsRegions && project.purpose === 'test_support') proof.goal = 'support';
     else return;
     const cell = noun('cell', { location: at(dest) });

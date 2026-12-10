@@ -95,6 +95,7 @@ export function bridgeChoice(plan: FieldCarryPlan, index: number, details: Param
   if (movements.length) compare.push(check(movements.reduce((a, b) => relate('and', a, b))));
   const why: Clause[] = [];
   let goal: Clause;
+  let crossing: { slot: number; at: string; offset: number } | undefined;
   if (probe) {
     goal = affected.length ? action('test', { object: noun('access', { article: undefined }),
       destination: { preposition: 'through', term: group('passage', affected) } })
@@ -105,7 +106,9 @@ export function bridgeChoice(plan: FieldCarryPlan, index: number, details: Param
     else if (toTest.includes(after.actor)) why.push(action('move', { subject: command, tense: 'can', object: actor,
       destination: { preposition: 'onto', term: group('mark', [after.actor]) } }));
     else return;
-    why.push(action('use', { object: noun('placement', { article: 'this' }), purpose: goal }));
+    const required = controls.filter(k => held.includes(k));
+    const use = action('use', { object: noun('placement', { article: 'this' }), purpose: goal });
+    why.push(required.length ? relate('while', use, hold(required)) : use);
     compare.push(check(relate('or', action('open', { subject: affected.length ? group('passage', affected) : noun('passage', { article: 'a' }) }),
       action('appear', { subject: noun('support', { article: 'a', modifier: 'new' }) }))));
   } else if (reflected) {
@@ -121,14 +124,30 @@ export function bridgeChoice(plan: FieldCarryPlan, index: number, details: Param
     if (carried.length && carried.every(s => s.kind === carried[0]!.kind))
       why.push(action('carry', { subject: noun('outline'), tense: 'should', object: group(carried[0]!.kind, carried.map(s => s.from)),
         destination: { preposition: 'to', term: sites(carried.map(s => s.to)) } }));
-    if (supportShift) why.push(action('move', { subject: group('support', [supportShift.from]), tense: 'should',
-      destination: { preposition: 'to', term: at(supportShift.to) } }));
-    why.push(action('remain', { subject: count('command', remaining), purpose: goal }));
+    if (supportShift) {
+      // projectBridge preserves the order of existing supports. Follow the
+      // same one only inside the already chosen prefix, up to its first use.
+      const slot = before.supports.indexOf(supportShift.from);
+      for (let i = index + 1; i < plan.steps.length; i++) {
+        const future = plan.steps[i]!.after;
+        if (!bridgePose(future) || !coherent(future) || !future.supports[slot]) break;
+        if (future.actor === future.supports[slot]) {
+          crossing = { slot, at: future.actor, offset: i-index };
+          break;
+        }
+      }
+      why.push(action('move', { subject: group('support', [supportShift.from]), tense: 'should',
+        destination: { preposition: 'to', term: at(supportShift.to) } }));
+    }
+    if (crossing) {
+      why.push(action('need', { subject: actor, object: noun('support', { article: 'this' }),
+        location: at(crossing.at), purpose: action('cross', { object: noun('gap') }) }));
+    } else why.push(action('remain', { subject: count('command', remaining), purpose: goal }));
   }
   if (passage) why.push(relate('while', action('stay', { subject: group('passage', [passage.at]), state: 'open', tense: 'should' }),
     hold(passage.marks)));
   if (held.length) compare.push(check(hold(held)));
   const reader = { profile, body, support, mobile, mirror, controls: {}, tried: [] };
   return choiceRationale(criterion, sentences(...why), { ...fallback.facts, grid, reader, direction, supportRef, witness,
-    remaining, held, affected, passage: passage?.marks, shifts }, evidence, { goal, expected: sentences(...compare) });
+    remaining, held, affected, crossing, passage: passage?.marks, shifts }, evidence, { goal, expected: sentences(...compare) });
 }

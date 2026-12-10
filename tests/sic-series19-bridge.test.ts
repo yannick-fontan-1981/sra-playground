@@ -48,3 +48,27 @@ test('a reflected landing uses a passage only with evidence for the holder and t
   p.memory.mirror!.ref = 'uncited';
   assert.equal(read(p, false).expected, undefined);
 });
+
+test('a combined test identifies the mark which must stay occupied', () => {
+  const p = plan();
+  p.bridge!.controls = ['1,7','10,10'];
+  assert.match(renderSentence(read(p).clause), /test access.*while the mark at row 3, column 1 remains occupied/);
+});
+
+test('the crossing names a future use of the same support only inside the selected prefix', () => {
+  const p = plan();
+  p.start = { actor: '7,10', bodies: [], hazards: [], supports: ['10,10','16,16'] };
+  p.bridge = { key: 'pass', linked: false, commands: 3 };
+  p.target='13,7';
+  p.steps = [
+    { action: { action_ref:'ACTION1', data:{} }, after: { actor:'7,7', bodies:[], hazards:[], supports:['10,7','16,16'] } },
+    { action: { action_ref:'ACTION4', data:{} }, after: { actor:'10,7', bodies:[], hazards:[], supports:['10,7','16,16'] } }
+  ];
+  const why = () => renderSentence(fieldCarryStepChoice(p, 0,
+    { ...details, movedSupport:true, supportAt:'10,7' }, '13,7', 3).clause);
+  assert.match(why(), /needs this support at row 3, column 4/);
+  p.steps[1]!.after.actor = '16,16';
+  assert.doesNotMatch(why(), /needs this support/);
+  p.steps.pop();
+  assert.doesNotMatch(why(), /needs this support/);
+});

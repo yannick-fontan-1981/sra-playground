@@ -41,6 +41,7 @@ for(const {code:game,actions,verified,comparison} of report.games) {
   const approved=new Map(previous.filter(r=>r.game===game).map(r=>[r.action,r]));
   const changes=delta.games[game]={legacy:[],candidate:[],reviewAgain:[],unchangedApprovals:0};
   const retained=new Set(),levels=new Map();
+  let negativeControls=0;
   const native=read(game+'/native.jsonl');
   assert.ok(verified && Object.values(comparison.checks).every(Boolean));
   assert.ok(native.sourceSha===source && !native.sourceDirty && native.startLevel===1 && native.levels===8);
@@ -128,7 +129,13 @@ for(const {code:game,actions,verified,comparison} of report.games) {
       row.sha256[label]=hash(value);
       row.signatures[label]=hash(JSON.stringify(['exact-field.v1',game,field,choice,clause,value,r.legacy[label]??null,
         field==='result'?returned:null],(_,v)=>typeof v==='string'&&v.startsWith(id+':epoch:')?v.slice(id.length):v));
-      if(revision) assert.equal(exact,row.signatures[label],game+n+label);
+      if (revision) {
+        assert.equal(exact,row.signatures[label],game+n+label);
+        const deprived=new Set(retained);
+        assert.ok(deprived.delete(field==='result'?returned:pre.observationRef));
+        assert.equal(exactFieldDigest({...input,knownEvidence:deprived}),undefined,game+n+label);
+        negativeControls++;
+      }
     }
     if(row.changed.length)changes.candidate.push({action:n,fields:row.changed});
     const earlier=approved.get(n);
@@ -148,9 +155,26 @@ for(const {code:game,actions,verified,comparison} of report.games) {
   const complete=moments.length-missing.length;
   coverage[game]={series,source,complete,total:moments.length,score:Math.round(50*complete/moments.length)/10,
     moments:moments.map(m=>m.id),missing:missing.map(m=>({id:m.id,triplet:m.hasDynamicTriplet,facts:m.sourceChoiceRetained,prior:m.priorEvidenceLinked}))};
+  // A new clause shape can introduce an extra decisive moment. Also retain
+  // the previous denominator so improved wording cannot hide a lost witness.
+  if (revision) {
+    const fixed=JSON.parse(local('series-18-coverage.json'))[game];
+    const byId = new Map(rows.map(row => {
+      const [moment] = selectDecisiveMoments([row], []);
+      return [moment.id, moment];
+    }));
+    const absent=fixed.moments.filter(id => {
+      const current=byId.get(id);
+      assert.ok(current, id);
+      return !current.hasDynamicTriplet || !current.sourceChoiceRetained || !current.priorEvidenceLinked;
+    });
+    coverage[game].series18Panel={before:fixed.complete,after:fixed.total-absent.length,total:fixed.total,
+      missing:absent,lost:absent.filter(id=>!fixed.missing.some(m=>m.id===id))};
+  }
   writeFileSync(join(root,game+'-fields.json'),JSON.stringify(decisions));
   console.log(game,actions,frames,complete,moments.length,coverage[game].score);
   if(revision) {
+    changes.negativeControls=negativeControls;
     assert.equal(changes.unchangedApprovals+changes.reviewAgain.length,game==='SS01'?400:491);
     console.log('S19_DELTA',game,JSON.stringify({legacy:changes.legacy,wordingReference:delta.wordingReference,
       changedActions:changes.candidate.length,reviewAgain:changes.reviewAgain.length,

@@ -158,10 +158,21 @@ export function fieldCarryStepChoice(plan: FieldCarryPlan, index: number,
       const goal = action('reach', { object: target });
       const held = Object.keys(plan.marks).filter(mark => before.bodies.includes(mark) && after.bodies.includes(mark));
       const why: Clause[] = [];
-      if (remaining > 1) why.push(action('reach', { subject: noun('route', { modifier: 'planned' }),
-        object: target, destination: { preposition: 'in', term: count('move', remaining) } }));
-      why.push(action('move', { subject: command, object: actor, tense: 'would',
-        destination: { preposition: 'to', term: remaining === 1 ? target : at(after.actor) } }));
+      // Only shorten a repeated direction inside the prefix when it
+      // actually reduces distance. A detour is not progress in a straight line.
+      const [x,y] = point(plan.target);
+      const distance = (cell: string) => Math.abs(point(cell)[0]-x) + Math.abs(point(cell)[1]-y);
+      const closer = direct && index > 0 && index + 1 < plan.steps.length && !held.length
+        && plan.steps[index-1]!.action.action_ref === input.action_ref && distance(after.actor) < distance(before.actor);
+      if (closer) {
+        why.push(action('use', { object: command, purpose: action('approach', {
+          object: target, destination: { preposition: 'through', term: at(after.actor) } }) }));
+      } else {
+        if (remaining > 1) why.push(action('reach', { subject: noun('route', { modifier: 'planned' }),
+          object: target, destination: { preposition: 'in', term: count('move', remaining) } }));
+        why.push(action('move', { subject: command, object: actor, tense: 'would',
+          destination: { preposition: 'to', term: remaining === 1 ? target : at(after.actor) } }));
+      }
       if (approach) why.push(action('test', { subject: such('SIC'), object: noun('reflection', { article: 'a' }),
         tense: 'can', origin: at(plan.target), destination: { preposition: 'toward', term: noun('exit') } }));
       if (bodies.length) why.push(action('carry', { subject: outline, tense: 'should',
