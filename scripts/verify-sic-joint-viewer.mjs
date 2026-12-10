@@ -104,6 +104,26 @@ try {
           const targetLevel=payload.levels.find(l=>l.timeline.some(s=>s.action===target))?.level;
           assert.ok(targetLevel,'missing link destination '+label);
           await row.locator('button.sic-resolution-evidence-link').nth(i).evaluate(el=>el.click());
+          if (label.startsWith('View pattern proof')) {
+            assert.equal(target,n,label);
+            const proof=await row.evaluate((row,level)=>{
+              const focus=document.activeElement;
+              const panel=row.querySelector('[data-sic-phase="'+level+':'+row.dataset.sicResolutionAction+':correspondences"]');
+              const observation=row.querySelector('[data-sic-phase="'+level+':'+row.dataset.sicResolutionAction+':observation"]');
+              return {focused:focus===panel,open:panel?.open,visible:panel?.checkVisibility(),
+                action:Number(focus.closest('[data-sic-resolution-action]')?.dataset.sicResolutionAction),
+                level:Number(document.querySelector('select.sic-resolution-level').value),
+                rows:panel?.querySelectorAll('.sic-correspondence-table tbody tr').length,
+                observationOpen:observation ? observation.open : null};
+            },level);
+            const rows=step.choice.facts.correspondences.length;
+            assert.ok(rows>0);
+            assert.deepEqual(proof,{focused:true,open:true,visible:true,action:target,level:targetLevel,rows,
+              observationOpen:proof.observationOpen===null?null:true},label);
+            result.links++;v.links.push({label,target,targetLevel,proof});
+            await open(level,n);
+            continue;
+          }
           const found=await page.evaluate(()=>[Number(document.activeElement.dataset.sicResolutionAction),
             Number(document.querySelector('select.sic-resolution-level').value)]);
           assert.deepEqual(found,[target,targetLevel],label);
@@ -118,6 +138,8 @@ try {
   }
   assert.ok(result.images>0 && result.links>0 && result.colors.prewritten>0 && result.colors.composed_qualified>0);
   assert.deepEqual(result.errors,[]);
+  assert.deepEqual(result.cases.filter(v=>v.game==='FT09' && v.links.some(link=>link.proof))
+    .map(v=>v.action).sort((a,b)=>a-b),[63,64,75]);
   assert.equal(result.fields,3*cases.length);
   result.verified=true;
 } finally {

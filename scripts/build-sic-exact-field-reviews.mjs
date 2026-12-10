@@ -213,7 +213,11 @@ async function main([parts,dir,attempt,sourceSha]) {
   assert.ok(report.games.every(g=>g.comparison.trajectoryUnchanged && g.candidate.sourceSha===sourceSha),
     'Project only verified candidate trajectories from the same common source');
   const entries=artifactEntries(parts), projection=createProjection(sourceSha,dir);
-  for(const [lot,selection] of Object.entries(report.selectedArtifacts)) {
+  // Object enumeration puts "10" before "01". Follow the same numeric lot
+  // order as the frozen inventory so all three projections agree byte for byte.
+  const selected=Object.entries(report.selectedArtifacts).sort(([a],[b])=>Number(a)-Number(b));
+  assert.deepEqual(selected.map(([label])=>label),Array.from({length:26},(_,i)=>String(i+1).padStart(2,'0')));
+  for(const [lot,selection] of selected) {
     const dirName=entries.get(selection.candidate);
     assert.ok(dirName,lot+' selected candidate archive');
     const root=join(parts,dirName);
