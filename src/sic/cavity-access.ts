@@ -688,6 +688,8 @@ export function createSicCavityAccess(): NativeFamily<Proposal> {
             : 'The return differs from the predicted resting positions or obstacle phase. SIC ended this route to reassess the board.' } : {}),
           ...(scored ? { sic_need: { id: proposal.needId, status: 'satisfied' } } : {}) };
       }
+      const sample = !scored && proposal.measuresDirection && before.level_epoch === after.level_epoch
+        ? controlSample(proposal.actions[_index]!.action_ref, before.observation_ref, after.observation_ref, { before:first, after:second }) : undefined;
       const boxes = proposal.expectedStop && state.body ? bodyOutsideMask(second, state.body, state.motion) : [];
       const matched = scored ? null : proposal.expectedFrame ? after.frame_hash === proposal.expectedFrame
         : proposal.expectedStop && boxes.length === 1
@@ -695,8 +697,7 @@ export function createSicCavityAccess(): NativeFamily<Proposal> {
       return { matched, seal_prefix: true, reason: scored ? 'official_boundary'
         : matched === false ? proposal.expectedFrame ? 'observed_board_differs_from_replayed_transition'
           : 'observed_return_contradicts_timing_forecast' : 'observe_slide_and_stop',
-        ...(!scored && proposal.measuresDirection && before.level_epoch === after.level_epoch
-          ? { resolutionObservation: controlSample(command.action_ref, before.observation_ref, after.observation_ref, { before:first, after:second }) } : {}),
+        ...(sample ? { resolutionObservation: sample } : {}),
         ...(!scored && matched === true ? { observed: proposal.expectedFrame ? 'The board returned to the observed arrangement selected for the next comparison.'
           : 'The moving piece stopped at the projected square.' } : {}),
         ...(scored ? { sic_need: { id: proposal.needId, status: 'satisfied' } } : {}) };

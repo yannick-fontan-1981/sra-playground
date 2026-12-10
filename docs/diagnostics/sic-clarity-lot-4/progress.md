@@ -5,3 +5,5 @@
 GitHub confirme 680e12b8bd7ae9f01057701201ded572c361b705, 64 commits devant main 1e48ce6c03513fe87ef14be3f751fe5031a7fd01, zéro derrière. Aucun changement du registre commun.
 
 AS66 A1–4. Comparer les masques complets et uniques entre deux retours à l’arrêt. A1 ne donne pas de paire, A2 en donne deux et A3 une seule. La position d’un centre est en pixels, origine 1. Le test de direction est ordonné avant le retour. La commande ne prouve ni contrôle direct ni traversée. Tests de glissade et contrôle 9/9. Prochaine étape, mesurer les changements sur le rejeu commun et contrôler les sorties occupées, A91–110, A126–127, A147–153. Les décisions, notes et couleurs restent celles de la passe 4 jusqu’à vérification des journaux.
+
+Le contrôle natif local a détecté une référence hors portée et un champ absent à A1. Corrigés avant le gel de campagne. Les trois premiers niveaux retrouvent leurs 29 commandes.
