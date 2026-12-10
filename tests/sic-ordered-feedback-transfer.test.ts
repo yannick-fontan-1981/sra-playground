@@ -11,6 +11,7 @@ import { standalonePlanningGroups } from '../src/sic/standalone-families.ts';
 import { planningGroupsWithExperiments } from '../src/sic/experiment-selection-groups.ts';
 import { observedPressureRecoveryGroup } from '../src/sic/public-input-exploration.ts';
 import { preparedEffectsId } from '../src/sic/test-prepared-effects.ts';
+import { renderSentence } from '../src/sic/reasoning-english.ts';
 
 type Transfer = 'compatible' | 'ambiguous' | 'changed_shape' | 'missing_submission';
 
@@ -108,6 +109,17 @@ async function start(variant: boolean, transfer: Transfer = 'compatible') {
       assert.deepEqual(rationale.facts.prefix, proposal.choice.prefix);
       assert.equal(rationale.facts.slots, proposal.local.layout.count);
       assert.equal(rationale.facts.command, ticket.actionRef);
+      const witness = proposal.local.submissionEvidence;
+      if (rationale.facts.knownSubmission && witness) {
+        assert.deepEqual(rationale.facts.submissionEvidence, witness);
+        assert.ok(rationale.evidence.includes(witness.beforeRef));
+        assert.ok(rationale.evidence.includes(witness.afterRef));
+        assert.notEqual(witness.beforeRef, proposal.binding.observation_ref);
+        assert.notEqual(witness.afterRef, proposal.binding.observation_ref);
+        const words = renderSentence(rationale.clause);
+        assert.match(words, witness.outcome === 'accepted' ? /completed the earlier level/ : /produced the positional feedback/);
+        if (witness.outcome === 'accepted') assert.doesNotMatch(words, /produced.*feedback/);
+      }
       assert.ok(rationale.evidence.every((ref: string) => {
         const revision = Number(/:revision:(\d+):/.exec(ref)?.[1]);
         return revision <= Number(/:revision:(\d+):/.exec(proposal.binding.observation_ref)?.[1]);
@@ -130,6 +142,9 @@ for (const variant of [false, true]) test('native ordered entry reuses its first
     assert.equal(proof.submit, run.room.submit);
     assert.equal(proof.completed, 1);
     assert.ok(proof.proof.length >= 4, 'The method was acquired from actual L1 entries and official submission');
+    assert.equal(proof.submissionEvidence.outcome, 'accepted');
+    assert.equal(proof.submissionEvidence.command, run.room.submit);
+    assert.equal(proof.submissionEvidence.values.length, 3);
     assert.ok(run.calls.filter(call => call.completed === 0 && [observedMechanicsGroup, observedPressureRecoveryGroup].includes(call.group)).every(call => !call.proposed),
       'No unlearned entry gets priority in the reuse group');
     assert.equal(run.result.snapshot.proposal?.kind, verifyOrderedFeedbackId);

@@ -65,7 +65,8 @@ test('submission retains the distinction between a sole possible control and obs
   const facts = { command: 'ACTION5', value: null, slots: 4, prefix: [1, 2, 3, 1], candidates: null,
     active: true, knownSubmission: false };
   const trial = feedbackChoiceRationale(facts, [current]);
-  const reused = feedbackChoiceRationale({ ...facts, knownSubmission: true }, evidence);
+  const reused = feedbackChoiceRationale({ ...facts, knownSubmission: true,
+    submissionEvidence: { command: 'ACTION5', beforeRef: earlier, afterRef: current, values: facts.prefix, outcome: 'feedback' } }, evidence);
   assert.match(sentence(trial), /unaddressed command.*can test the submission/);
   assert.doesNotMatch(sentence(trial), /produced/);
   assert.match(sentence(reused), /produced the positional feedback/);
@@ -81,7 +82,9 @@ test('feedback entry distinguishes an outline cue, consensus, a compared trial a
   const continued = feedbackChoiceRationale({ ...facts, active: true, candidates: 12, prefix: [2], worstResidual: 4, continuedPlan: true }, evidence);
   assert.match(sentence(cue), /outline.*differs/);
   assert.match(sentence(unique), /1 answer fits/);
-  assert.match(sentence(compared), /4 answers among 21 tested trials/);
+  assert.match(sentence(compared), /at most 4 remaining answers if the positional feedback contradicts the complete trial after the submission/);
+  assert.match(sentence(compared), /among 21 compared trials/);
+  assert.doesNotMatch(sentence(compared), /tested trials/);
   assert.match(sentence(continued), /prefix of 1 tile matches/);
   assert.doesNotMatch(sentence(continued), /21 tested trials/);
   assert.equal(continued.criterion, 'feedback.preserve_trial');

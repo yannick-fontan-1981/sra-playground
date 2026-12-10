@@ -11,28 +11,7 @@ const field = (head: Parameters<typeof noun>[0], modifier?: NonNullable<Paramete
 const num = (head: Parameters<typeof count>[0], n: number, modifier?: Parameters<typeof count>[3]) => count(head, n, undefined, modifier);
 const required = (requirement: Clause, enabled: Clause) => relate('so', requirement, enabled);
 
-export function windowCoverageChoice(facts: {
-  units: number; captures: number; paints: number; cost: number; eligibleCosts: readonly number[];
-  edit: null | { field: string; current: number | null; desired: number | null; expected: number | null; reused: boolean };
-  linked: boolean;
-}, evidence: readonly string[]) {
-  const coverage = action('predict', { subject: field('model'), object: pair(num('capture', facts.captures), num('change', facts.paints)),
-    destination: { preposition: 'for', term: all('piece', facts.units) } });
-  const ranking = action('minimize', { subject: field('arrangement', 'selected'), object: field('cost'),
-    extent: num('command', facts.cost), destination: { preposition: 'among', term: num('arrangement', facts.eligibleCosts.length, 'compatible') } });
-  const edit = facts.edit;
-  const requirement = !edit ? action('match', { subject: field('setting', 'observed'), object: field('arrangement', 'modeled') })
-    : edit.field === 'capacity' && edit.desired !== null
-      ? action('require', { subject: field('arrangement', 'modeled'), object: num('slot', edit.desired),
-          location: field('receiver', 'selected') })
-      : action('require', { subject: field('arrangement', 'modeled'), object: noun(edit.field === 'filter' ? 'filter' : 'setting',
-          { ...(edit.desired === null ? {} : { ink: edit.desired }), of: field('receiver', 'selected') }) });
-  const enable = edit ? action('prepare', { subject: field('command'), object: field('arrangement', 'modeled'), tense: 'can' })
-    : check(action('cover', { subject: field('arrangement', 'selected'), object: all('piece', facts.units) }));
-  return choiceRationale('window-coverage.covering-configuration.v1',
-    and(coverage, ranking, required(requirement, enable), ...(edit?.reused ? [action('support', {
-      subject: field('return', 'earlier'), object: noun('effect', { of: field('control', 'selected') }), tense: 'past' })] : [])), facts, evidence);
-}
+export { windowCoverageChoice } from './choice-window-coverage-rationale.ts';
 
 export function legendRecolorChoice(facts: {
   relation: 'shell' | 'surround' | 'pocket'; pockets: number | null; partialTopology: boolean;

@@ -164,3 +164,10 @@ Les revues chronologiques PORT/S5I5/SC25 sur `e331b3a0` ont repéré des correct
 ## Deuxième version privée TICT/ZIPP — demande ciblée
 
 Parent `57a94cee059e66d9b3ff5651528bef8e57ebbb93`. Relecture native d6af archivée dans series-07 ; TICT A6 explique désormais le dernier départage entre deux coins, ZIPP retrouve sa progression et le point de départ du nouveau lien. Détails, exemples et preuves dans `series-07/corrections-v2.md` et `series07-v2-examples.json`. TypeScript et 15 tests locaux réussis. La demande rejoue seulement TICT et ZIPP depuis L1 ; WA30 reste sur sa source d6af en attendant la fin de sa revue et ses corrections de transfert. Prochaine action : vérifier le reçu des 159 actions, puis qualifier séparément les champs modifiés. Les notes ne sont pas relevées avant ce contrôle.
+
+
+## Série 04 — producteurs privés HPDL/MIND sauvegardés
+
+Parent `f12a6fb95fee7a6fc53da59ca81f8b7ea83c6def`. Les blocs propres window-coverage et feedback sont extraits ; leurs anciens agrégateurs ne changent que par réexport. Les huit blobs existants ont été comparés au parent avant intégration de la remise. HPDL relie le contrôle au récepteur et distingue la couleur attendue immédiatement du réglage final (A32 cyan→rouge, A33 rouge→gris clair). MIND distingue la saisie, la soumission et le retour ; il retient un témoin d’acceptation/feedback pour expliquer une commande connue même après éviction des références récentes. Ce témoin ne décide pas de la commande. Les exemples et la provenance F sont dans `series-04-producers/` ; 46 tests locaux dans cinq fichiers passent.
+
+Ces changements sont sauvegardés sans modifier la demande en attente TICT/ZIPP. Ils n’ont pas encore de reçu natif sur ce SHA. Prochaine action exacte : joindre HPDL et MIND à la correction WA30, lancer les trois jeux depuis L1 dès que la file accepte une nouvelle demande, puis relire les 18/32/70 actions annoncées. Les notes F HPDL 1,6 et MIND 2,1 restent historiques jusqu’à cette revue.
