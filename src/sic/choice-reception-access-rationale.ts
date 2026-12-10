@@ -51,7 +51,14 @@ export function supportChoiceRationale(f:SupportChoiceFacts,evidence:readonly st
           destination: { preposition: 'to', term: noun('support', { modifier: 'unserved', ink: f.activeColor, location: px(f.target) }) } }));
         if (f.from && f.to && f.from[0] === f.to[0] && f.from[1] === f.to[1]) clauses.push(action('stay', {
           subject: controlled, location: px(f.to), purpose: action('change', { object: noun('timing', { of: noun('arrival') }) }) }));
-        clauses.push(action('occupy', { subject: controlled, object: noun('support'), tense: 'should', purpose: check(pendingChange) }));
+        // A long approach cannot yet establish occupancy or settle a request.
+        if (!f.projectedOrigin && f.from && f.to && f.distance! > 1
+          && (f.from[0] !== f.to[0] || f.from[1] !== f.to[1])
+          && (f.to[0] !== f.target[0] || f.to[1] !== f.target[1])) {
+          clauses.push(action('move', { subject: controlled, tense: 'should',
+            destination: { preposition: 'to', term: px(f.to) }, purpose: action('approach', { object: noun('support') }) }));
+          clauses.push(relate('when',check(pendingChange),action('occupy',{subject:noun('piece'),object:noun('support')})));
+        } else clauses.push(action('occupy', { subject: controlled, object: noun('support'), tense: 'should', purpose: check(pendingChange) }));
       }
     } else {
       // Sparse captures do not establish the locations of the outstanding requests.
@@ -152,4 +159,3 @@ export function supportChoiceRationale(f:SupportChoiceFacts,evidence:readonly st
     subject: noun('change', { modifier: 'earlier', of: noun('request', { location: px([box[0], box[1]]) }) }), state: 'visible' })));
   return choiceRationale(criterion,sentences(...clauses),{...f},evidence, { ...(checks.length ? { expected: sentences(...checks) } : {}) });
 }
-

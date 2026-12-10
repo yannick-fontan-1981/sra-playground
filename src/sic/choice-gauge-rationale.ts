@@ -295,7 +295,8 @@ export function gaugeChoiceRationale(facts: GaugeChoiceFacts, evidence: readonly
     if (dependency) {
       const mark = markerAt(facts, dependency.before);
       why.push(action('require', { subject: noun('alignment'), object: mark, purpose: action('reach', { object: targetAt(dependency.target) }) }));
-      if (!same(dependency.before, dependency.after)) why.push(action('move', { subject: noun('press', { modifier: 'current' }), object: mark,
+      if (!same(dependency.before, dependency.after)) why.push(action('move', { subject: noun('press', { modifier: 'current' }),
+        object: noun('mark', { article: 'this', ink: facts.markerInk }),
         destination: { preposition: 'to', term: at(dependency.after) }, tense: dependency.conditional ? 'may' : 'can' }));
       if (dependency.operation === 'turn') {
         // A retained route can include a prefix that has already run. A turn

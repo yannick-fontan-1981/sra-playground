@@ -170,8 +170,8 @@ export function symbolContributionChoiceRationale(facts: SymbolContributionChoic
           destination: { preposition: 'without', term: noun('operation', { article: 'a', modifier: 'additional' }) } }))
         : sentences(action('match', { subject: selected, object: request }),
           action('test', { subject: input(6, facts.target), object: noun('delivery', { of: noun('symbol', { article: 'this' }) }) }));
-      expected = sentences(check(action('fill', { subject: symbol, object: request })),
-        check(action('disappear', { subject: outline })), check(action('advance', { subject: noun('game') })));
+      expected = sentences(check(relate('and', action('fill', { subject: symbol, object: request }),
+        action('disappear', { subject: outline }))), check(action('advance', { subject: noun('game') })));
       break;
   }
   return choiceRationale(`symbols.${facts.instruction}`, clause, { ...facts }, evidence, { goal, expected });
