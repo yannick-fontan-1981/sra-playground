@@ -1,4 +1,5 @@
 import { markerChoiceRationale, type MarkerChoiceFacts } from './choice-structure-rationales.ts';
+import { markerPlacementChoice } from './choice-marker-placement-rationale.ts';
 import {
   acquireConstellation, constellationAgreement, constellationBodyPixels, constellationCursorAt, constellationFocus,
   constellationJointGoal, constellationMaterial, constellationMechanicalPoseOptions, constellationMinus, constellationOutside,
@@ -447,14 +448,15 @@ export function createSicVerifyMarkerPlacement(): NativeFamily<Proposal> {
       return { status: 'proposed', kind: verifyMarkerPlacementId, actions,
         steps: steps.map((leg, index) => {
           const explanation = { ...explainMarkerStep(leg, active, placement, colorSource, measured.selector === leg.action.action_ref, focusColor, evidence),
-            choice: markerChoiceRationale({ mode: leg.mode, command: leg.action.action_ref, active, cursor: leg.cursor,
+            choice: markerPlacementChoice({ mode: leg.mode, command: leg.action.action_ref, active, cursor: leg.cursor,
               knownSelector: measured.selector === leg.action.action_ref, complete: measured.complete, acquisitionProjection: leg.acquisition_focus_projection,
               oppositeUnmeasured: !!leg.oppositeUnmeasured, contact: leg.materialContact ? { expected: leg.materialContact.expected, color: leg.materialContact.region.color, box: leg.materialContact.region.box } : undefined,
               source: colorSource, placement: placement ? { pose: placement.pose, markers: placement.markers, ink: placement.assignment.ink } : undefined,
               from: active === null ? undefined : leg.poses?.[active] ?? leg.cursor, next: active === null ? undefined : leg.expected_after?.[active],
               acquiredControls: [...measured.motion], unmeasured: keys.filter(key => !measured.motion.has(key) && key !== measured.selector
                 && !measured.tried.has(JSON.stringify([key, leg.cursor]))), assignment: placement?.assignment, acquisitionCandidates: leg.acquisitionCandidates,
-              ...choiceComparisons[index] }, evidence) };
+              ...choiceComparisons[index] }, { highlightInk: model.focus_color,
+              pieceInk: active === null ? null : measured.bodies[active]!.color }, evidence) };
           const compared = comparisons[index];
           return { ...leg, ...(placement ? { markerAssignment: placement.assignment } : {}), resolutionExplanation: compared ? { ...explanation, why: `${explanation.why} ${compared.why}`,
             ...(compared.alternatives.length ? { alternatives: compared.alternatives } : {}) } : explanation };

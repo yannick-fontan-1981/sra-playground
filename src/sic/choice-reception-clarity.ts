@@ -3,7 +3,7 @@ import type { ExposureBoard, ExposureState } from './coupled-exposure.ts';
 import { exposurePoint, exposureBearings } from './coupled-exposure.ts';
 import { receptionChoiceRationale, type ReceptionChoiceFacts } from './choice-delivery-rationales.ts';
 import { choiceRationale } from './choice-rationale.ts';
-import { action, check, color, count, input, noun, pair, sentences, site, type Clause, type Term } from './reasoning-english.ts';
+import { action, check, color, count, input, noun, sentences, site, type Clause, type Term } from './reasoning-english.ts';
 
 type ColoredSite = { readonly pos: NativePoint; readonly color: number };
 export interface ReceptionDisplayFacts {
@@ -50,18 +50,17 @@ export function receptionClarityChoice(f: ReceptionChoiceFacts, evidence: readon
   if (f.exposure) {
     const e = f.exposure;
     why.push(action('contain', { subject: count('receiver', e.filledBefore, e.total),
-      object: noun('piece', { modifier: 'matching', plural: true }) }));
+      object: noun('piece', { modifier: 'matching', plural: e.filledBefore !== 1 }) }));
     if (e.continuedFrom) why.push({ kind: 'link', relation: 'so',
       lead: action('confirm', { subject: noun('return', { modifier: 'earlier', evidenceActionRef: e.continuedFrom }),
         object: noun('arrangement', { modifier: 'projected' }), tense: 'past' }),
       follow: action('keep', { subject: { kind: 'such', value: 'SIC' }, object: noun('route', { modifier: 'selected' }) }) });
     for (const pos of e.lostMatches) why.push(action('remove', { subject: noun('step', { modifier: 'projected' }),
       object: noun('match', { location: at(pos) }), tense: 'would', ...(e.restoresAll ? { manner: 'temporarily' as const } : {}) }));
-    if (e.lostMatches.length && e.restoresAll) why.push(action('restore', { subject: noun('route', { modifier: 'retained' }),
-      object: count('match', e.total, e.total), tense: 'should' }));
-    for (const pos of e.newMatches) why.push(action('match', { subject: noun('piece', { location: at(pos) }),
-      object: pair(noun('position', { of: noun('receiver', { location: at(pos) }) }),
-        noun('color', { of: noun('receiver', { location: at(pos) }) })), tense: 'should' }));
+    if (e.lostMatches.length && e.restoresAll) why.push(action('fill', { subject: noun('route', { modifier: 'retained' }),
+      object: count('receiver', e.total, e.total), tense: 'should' }));
+    for (const pos of e.newMatches) why.push(action('contain', { subject: noun('receiver', { location: at(pos) }),
+      object: noun('piece', { modifier: 'matching' }), tense: 'should' }));
     if (e.next) why.push(action('produce', { subject: noun('route', { modifier: 'retained' }),
       object: { kind: 'list', items: e.next.matches.map(pos => noun('match', { article: 'a', location: at(pos) })) },
       destination: { preposition: 'after', term: count('command', e.next.after, undefined, 'additional') }, tense: 'should' }));
@@ -104,7 +103,7 @@ export function receptionClarityChoice(f: ReceptionChoiceFacts, evidence: readon
       object: noun('route', { modifier: 'remaining' }), tense: 'can', negative: true,
       destination: { preposition: 'without', term: command } }));
     expected.push(check(action('contain', { subject: count('receiver', e.filledAfter, e.total),
-      object: noun('piece', { modifier: 'matching', plural: true }) })));
+      object: noun('piece', { modifier: 'matching', plural: e.filledAfter !== 1 }) })));
     if (e.filledAfter === e.total) expected.push(check(action('complete', { subject: noun('game'), object: noun('level', { article: 'this' }) })));
   } else {
     why.push(base.clause);
@@ -127,7 +126,7 @@ export function receptionClarityChoice(f: ReceptionChoiceFacts, evidence: readon
     const landing = display.expectedActor ?? (f.direction && ['route', 'trial'].includes(f.kind)
       ? [f.actor[0] + f.direction[0], f.actor[1] + f.direction[1]] as NativePoint : undefined);
     if (landing) {
-      why.push(action('require', { subject: noun('route', { of: noun('receiver', { plural: true }) }),
+      if (!same(f.actor, landing)) why.push(action('require', { subject: noun('route', { of: noun('receiver', { plural: true }) }),
         object: noun('position', { modifier: 'next', location: at(landing) }) }));
       expected.push(check(same(f.actor, landing) ? action('stay', { subject: noun('cursor'), manner: 'in place' })
         : action('reach', { subject: noun('cursor'), object: at(landing) })));

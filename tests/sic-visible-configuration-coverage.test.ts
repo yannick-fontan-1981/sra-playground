@@ -61,6 +61,13 @@ test('recalibrate the ordered values of a complete catalogue after its palette c
   assert.equal(reason.facts.fromSwatch, 1);
   assert.equal(reason.facts.toSwatch, 2);
   assert.equal((reason.facts.controls as { swatches: unknown[] }[])[0]!.swatches.length, 2);
+  const focus = probe.steps![0]!.resolutionExplanation!.boardFocus!;
+  assert.equal(focus.length, 4);
+  assert.deepEqual(focus[0]!.box, probe.current.factors[probe.choice.factor]!.box);
+  assert.deepEqual(focus[2]!.box, probe.choice.target.box);
+  const context = focus[3]!.box;
+  assert.ok(context[0] <= 2 && context[1] <= 3 && context[2] >= 34 && context[3] >= 25,
+    'the first four decision focuses contain controls, swatches and the destination catalogue');
 
   const second = board(probe.choice.expected, [initial]);
   const after = await observe(second, 2);

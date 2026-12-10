@@ -23,6 +23,7 @@ export interface VisibleConfigurationChoiceFacts {
   readonly to: number;
   readonly cycle: readonly number[];
   readonly known: boolean;
+  readonly cycleSupport: { readonly values: readonly number[]; readonly input: string; readonly ref: string } | null;
   readonly current: readonly number[];
   readonly expected: readonly number[];
   readonly target: readonly number[];
@@ -50,6 +51,9 @@ export function visibleConfigurationChoiceRationale(facts: VisibleConfigurationC
     || facts.current[facts.factor] !== facts.from || selected.active !== facts.from
     || facts.expected[facts.factor] !== facts.to || facts.from === facts.to
     || facts.expected.some((value, index) => index !== facts.factor && value !== facts.current[index])) return;
+  if (facts.known !== (facts.cycleSupport !== null)
+    || (facts.cycleSupport && (key(facts.cycleSupport.values) !== key(facts.cycle)
+      || !evidence.includes(facts.cycleSupport.ref)))) return;
   const fromIndex = selected.values.indexOf(facts.from), toIndex = selected.values.indexOf(facts.to);
   if (fromIndex < 0 || toIndex !== (fromIndex + 1) % selected.values.length
     || selected.swatches.length !== selected.values.length
@@ -84,9 +88,8 @@ export function visibleConfigurationChoiceRationale(facts: VisibleConfigurationC
     object: noun('route', { modifier: 'selected' }), state: 'first', destination: { preposition: 'among', term: count('route', facts.ties, undefined, 'shortest') },
   }));
   clauses.push(facts.known
-    ? action('support', { subject: noun('return', { modifier: 'earlier', plural: true }),
-      object: noun('cycle', { of: count('swatch', facts.cycle.length) }), tense: 'past',
-      destination: { preposition: 'for', term: control } })
+    ? action('match', { subject: noun('sequence', { modifier: 'swatch', of: control }),
+      object: noun('sequence', { article: 'a', modifier: 'recorded', of: count('swatch', facts.cycle.length) }) })
     : action('remain', { subject: noun('cycle', { of: count('swatch', facts.cycle.length) }), state: 'unconfirmed',
       destination: { preposition: 'for', term: control } }),
     action('change', { subject: control, origin: swatch(fromIndex), destination: { preposition: 'to', term: swatch(toIndex) },

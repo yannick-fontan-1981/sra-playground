@@ -17,6 +17,7 @@ function facts(current = [10, 4, 14], expected = [4, 4, 14], target = expected, 
     box: [2 + (index % 9) * 6, 40 + Math.floor(index / 9) * 5, 6 + (index % 9) * 6, 42 + Math.floor(index / 9) * 5] as const }));
   return {
     visited: 26, total: 27, distance, ties: 1, factor, from: current[factor]!, to: expected[factor]!, cycle: valueSets[factor]!, known: true,
+    cycleSupport: { values: valueSets[factor]!, input: 'ACTION6', ref: priorRef },
     current, expected, target, cards, visitedKeys: cards.filter(card => signature(card.values) !== signature(target)).map(card => signature(card.values)),
     controls: valueSets.map((values, index) => ({ values, active: current[index]!, box: [13 + 14 * index, 16, 21 + 14 * index, 24] as const,
       swatches: values.map((value, slot) => ({ value, box: [14 + 14 * index + slot * 3, 28, 15 + 14 * index + slot * 3, 29] as const })) })),
@@ -36,7 +37,7 @@ test('the final listed configuration distinguishes 26 visited from 1 remaining a
   assert.match(why, /26 of 27 cards have a recorded visit\. 1 unvisited card remains\./);
   assert.match(why, /planned route requires 1 click to reach the unvisited card at pixel/);
   assert.match(why, /fewest clicks among the compared routes/);
-  assert.match(why, /cycle of 3 swatches.*first control at pixel \(18, 21\)/);
+  assert.match(why, /swatch sequence of the first control at pixel \(18, 21\) matches a recorded sequence of 3 swatches/);
   assert.match(why, /from the last swatch at pixel \(21, 29\) to the first swatch at pixel \(15, 29\)/);
   assert.match(check, /other controls should keep the current values/);
   assert.match(check, /card at pixel.*becomes active/);
@@ -61,7 +62,7 @@ test('changing the actual selected factor changes the control address while reta
 
 test('an unverified cycle remains an experiment even when the shortest planned route is one click', () => {
   const base = facts([4, 4, 11], [9, 4, 11]);
-  const { raw, why, check } = render({ ...base, visited: 1, visitedKeys: ['4,4,11'], known: false, ties: 3 });
+  const { raw, why, check } = render({ ...base, visited: 1, visitedKeys: ['4,4,11'], known: false, cycleSupport: null, ties: 3 });
   assert.equal(raw.criterion, 'catalogue_detail.test_new_factor_cycle');
   assert.match(why, /1 of 27 cards has a recorded visit\. 26 unvisited cards remain/);
   assert.match(why, /rightward order of the controls ranks the selected route first among 3 shortest routes/);
@@ -100,4 +101,22 @@ test('the ordered legend and selected tuple are immutable decision-time witnesse
   assert.deepEqual(raw.facts.cycle, [4, 9, 10]);
   assert.deepEqual(raw.facts.expected, [4, 4, 14]);
   assert.equal(renderSentence(raw.clause, palette), why);
+});
+
+test('a matching palette from a different control or level does not become a claimed test of this control', () => {
+  const base = facts();
+  const oldRef = 'catalogue-clarity:epoch:1:revision:3:frame:abcdef03';
+  const support = { values: [...base.cycle], input: 'ACTION1', ref: oldRef };
+  const raw = visibleConfigurationChoiceRationale({ ...base, cycleSupport: support }, [currentRef, oldRef]);
+  assert.ok(raw);
+  const why = renderSentence(raw.clause, palette);
+  assert.match(why, /swatch sequence of the first control.*matches a recorded sequence of 3 swatches/);
+  assert.doesNotMatch(why, /returns supported.*for the first control|verified.*first control|tested.*first control/);
+  assert.deepEqual(raw.facts.cycleSupport, support);
+  assert.ok(raw.evidence.includes(oldRef));
+  assert.equal(visibleConfigurationChoiceRationale({ ...base, cycleSupport: support }, [currentRef]), undefined);
+  assert.equal(visibleConfigurationChoiceRationale({ ...base, cycleSupport: { ...support, values: [4, 9] } }, [currentRef, oldRef]), undefined);
+  assert.equal(visibleConfigurationChoiceRationale({ ...base, cycleSupport: null }, [currentRef]), undefined);
+  support.values.reverse();
+  assert.deepEqual((raw.facts.cycleSupport as typeof support).values, [4, 9, 10]);
 });

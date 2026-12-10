@@ -3,16 +3,16 @@
 ## Point de reprise
 - Branche : `codex/sic-clarity-lot-2`.
 - Base imposée et vérifiée sur GitHub : `966661d1a2537918c5bb9be20f980efafdabd2ef` (main, PR #318).
-- Stade : 14 jeux vérifiés, 89 niveaux et 1 910 actions conformes à F. Priorités corrigées sur 046ec049 ; AR25/BP35 sur 127b6c07 ; CATL sur dcbcd84b ; série 3 sur c410d7e4 ; série 4 sur b2094b93. Les notes restent liées aux seuls textes et preuves relus.
+- Stade : 16 jeux vérifiés, 101 niveaux et 2 087 actions conformes à F. Priorités corrigées sur 046ec049 ; AR25/BP35 sur 127b6c07 ; CATL sur dcbcd84b ; série 3 sur c410d7e4 ; série 4 sur b2094b93. Les notes restent liées aux seuls textes et preuves relus.
 - Sources évaluées : priorités initiales `5c4e65977e91c78c68fa8b3ecca7304e4fb63659`, complément natif `046ec049d8e29055889336e6fa86f8b0a376edd1` ; AR25/BP35/CATL `874aeb063c4f63bbbe7b9abf35fe207809b4cccb`. Les notes F restent liées à `4f9d2632957dfafcb9752a870435ca91d6ac4bc4`.
 - Intégration main, campagne complète et publication : différées jusqu'au rapprochement des cinq lots, conformément à la demande.
 
 ## Prochaine action à cette tête
 
-1. Lire le run demandé par ce commit pour AR25/CGWL/MEMO/SELE depuis L1. AR25 et CGWL sont des corrections de clarté/proof après leurs revues ; MEMO et SELE sont les deux prochains jeux propres prêts. Les budgets et décisions restent inchangés.
-2. Revoir les seuls deltas AR25 par rapport à 127 et CGWL par rapport à c410 ; puis relire MEMO et SELE avec leurs preuves natives. Leurs notes antérieures ne sont pas attribuées à cette nouvelle source.
-3. Finir les revues COLM/COMB sur c410, CWSE/LOGI/M0R0 sur b209. CONN5eeb et DNOIb209 sont terminés. Conserver les candidats DNOI/M0R0 hors du score natif.
-4. Publier RE86/RECR puis SEQN/SK48/SNAR/SS07 par petites séries avec les tests propres. Recueillir la correction de provenance COMB sans modifier la stratégie.
+1. Lire le run demandé par ce commit pour COMB, RE86, RECR et CWSE depuis L1, en série et avec les budgets habituels. COMB/CWSE sont des corrections issues des lectures complètes c410/b209 ; RE86/RECR sont de nouveaux producteurs propres.
+2. Comparer les deltas COMB/CWSE à leurs reçus déjà relus. Relire RE86 (561 actions attendues) et RECR (134) intégralement, sans créditer leurs exemples préparatoires avant le natif.
+3. Terminer le delta AR25 127→98 et CGWL c410→98 ; relire MEMO/SELE sur 98. Le run 48480804182 est terminé avec succès ; les quatre parcours sont identiques à F.
+4. Terminer COLM sur c410 et LOGI/M0R0 sur b209. Publier ensuite SEQN/SK48/SNAR/SS07 avec leurs tests. Les candidats des producteurs communs DNOI/M0R0/SS07 restent isolés.
 
 Les sections ci-dessous conservent l'historique ; cette section et le dernier reçu priment pour la reprise.
 
@@ -249,3 +249,16 @@ M0R0 : neuf tests, typage ciblé. Le candidat distingue une collision avec un ob
 Le prochain reçu peut porter de 14 à 16 le nombre de jeux vérifiés. Ne pas l'annoncer avant sa fin ni remplacer les preuves historiques par son SHA.
 
 BP35 : delta 874→127 terminé, 327 champs modifiés relus et 864 champs identiques réutilisés. Note **3,3/5 sur 127** ; propositions favorables Why 162, Check 262, Observed 0. Les 44 Check répétitifs sont inclus dans les 135 Check conservés orange. Voir `bp35-delta-127-review.md`. AR25 : delta 874→127 terminé sur 255 actions, note **3,8/5 sur 127**, Why 233 et Check 244 favorables, Observed 0. Les corrections préparées après 127 attendent leur propre reçu. Le registre commun n'est pas modifié.
+
+## Reçu de série 5a — source 98fad8da
+
+Source `98fad8daecf669d72878416491c0d373c90f23a1`, run `48480804182`, artefact `16370493982`, SHA256 `09d97d9a889c6f90d428a34ef34b38fdea4cf91524c3439344d80b491a51e5b3`. Typage complet et tests réussis. AR25 8/255, CGWL 6/167, MEMO 6/60, SELE 6/117 : 26 niveaux et 599 actions vérifiés, toutes traces complètes et préfixes conformes à F, zéro récupération et zéro défaut de preuve de l’audit structurel. Ce résultat ne vaut pas admission éditoriale. Rapport : [series5a-98-report.json](series5a-98-report.json).
+
+## Revues complètes et corrections avant série 5b
+
+- COMB c410 : 90 actions, 270 champs, 24 décisions visuelles inspectées (22 couples de retour disponibles). Note 3,4/5 ; propositions Why77, Check86, Observed5. [comb-review.md](comb-review.md) et détail par champ. Le correctif propre précise la provenance d’une suite de couleurs déjà connue et inclut la carte cible dans les quatre foyers de décision ; huit tests passent.
+- CWSE b209 : 195 actions, 585 champs, vingt couples de preuves ; note 3,4/5, propositions Why101, Check118, Observed0. [cwse-review.md](cwse-review.md). Correction propre : ne plus exiger une position suivante pour un curseur stationnaire ; distinguer remplir tous les récepteurs de restaurer des correspondances passées ; nommer une fois le nouveau récepteur. Onze tests passent ; le typage local a été interrompu par la mémoire, contrôle complet exigé en CI.
+- RE86 : neuf contre-exemples nouveaux et six tests existants passent ; typage ciblé réussi. L’arrivée cyan, l’évolution de la forme et l’arrivée jaune sont distinguées avec leurs délais réels, notamment A489. Référence F 8 niveaux/561 actions. Aucune note native avant lecture.
+- RECR : neuf tests et typage ciblé réussis. Deux pièces restantes au prochain palier ne sont plus confondues avec une seule après le dernier duel. Référence F 6 niveaux/134 actions. Aucune note native avant lecture.
+
+La prochaine action exacte est le contrôle du run portant ce commit et des quatre fichiers `native.jsonl`, suivi des revues ci-dessus. Aucun changement au registre partagé, à main ou au site.

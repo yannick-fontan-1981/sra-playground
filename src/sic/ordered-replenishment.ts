@@ -9,6 +9,7 @@ import { chooseLanding, landingModule } from './highlighted-route-card.ts';
 import { sicNeedId } from './need-identity.ts';
 import { compileStrategyGraph, resolveStrategyGraph } from './strategy-agenda.ts';
 import { replenishmentChoiceRationale } from './choice-progress-rationales.ts';
+import { replenishmentClarityContext, replenishmentClarityRationale } from './choice-replenishment-clarity.ts';
 
 export const orderedReplenishmentId = 'sic_ordered_replenishment';
 export const learnOrderedReplenishmentId = 'sic_prepare_ordered_encounters';
@@ -184,12 +185,16 @@ export function createSicOrderedReplenishment(family = orderedReplenishmentId, t
           ? ` The next encounter should show ${orderedColors(forecast.enemy, colors.opposing)} opposite.` : ''}`,
         ...(local.evidence.length ? { primaryEvidence: local.evidence.at(-1) } : {}),
       };
-      const choice = replenishmentChoiceRationale({ engage, known: !!local.interactionRef, final: move.projected_context === null,
+      const choiceFacts = { engage, known: !!local.interactionRef, final: move.projected_context === null,
         selectedInk: selectedColor ?? null, selectedType: move.type, quota: current.quota, own: current.queue, enemy: current.enemy,
         forecast, cost: best.cost, survivors: best.survivors, offers: offers.length,
         candidates: plans.map(plan => ({ cost: plan.cost, survivors: plan.survivors, type: plan.steps[0]!.type, kind: plan.steps[0]!.kind })),
         buttons: buttons.length, trace: best.trace, followingTypes: followingRecruits, hypotheses, remaining: Math.min(remaining, 32 - local.count),
-      }, evidence);
+      };
+      // Only this dedicated family changes its explanation; learned preparation keeps its existing producer.
+      const choice = family === orderedReplenishmentId
+        ? replenishmentClarityRationale({ ...choiceFacts, clarity: replenishmentClarityContext(scene as Parameters<typeof replenishmentClarityContext>[0], best, finalEncounter?.types) }, evidence)
+        : replenishmentChoiceRationale(choiceFacts, evidence);
       return { status: 'proposed', kind: family, actions, order: scene.order, prediction: move.projected_context, needId: need.id, local,
         ...(finalEncounter ? { finalEncounter } : {}),
         ...(decision ? { engage, sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
@@ -271,3 +276,5 @@ export function createSicOrderedReplenishment(family = orderedReplenishmentId, t
     },
   };
 }
+
+

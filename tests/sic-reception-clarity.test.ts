@@ -91,9 +91,30 @@ test('a temporary loss names its receiver and the delayed restoration site', () 
   const raw = receptionClarityChoice(f, [ref]);
   const why = renderSentence(raw.clause, palette);
   assert.match(why, /would remove the match at row 7, column 6 temporarily/);
-  assert.match(why, /should restore all 4 matches/);
+  assert.match(why, /should fill all 4 receivers/);
+  assert.doesNotMatch(why, /restore all 4 matches/);
   assert.match(why, /match at row 7, column 6 after 2 additional commands/);
   assert.match(why, /cursor at row 6, column 6 should reach row 5, column 6/);
+});
+
+test('a beam rotation with a stationary cursor does not invent a next cursor position', () => {
+  const raw = receptionClarityChoice({ command: 'ACTION6', actor: [2, 3],
+    target: { pos: [4, 3], color: 15 }, receiver: { pos: [6, 3], color: 14 },
+    kind: 'orient', measured: false, direction: [1, 0], distance: 2,
+    bearing: [2, 0], dial: { point: [61, 55], vector: [6, 0] }, score: 2, alternatives: [] }, [ref],
+  { expectedActor: [2, 3], expectedPiece: { pos: [5, 3], color: 14 }, controlPoint: [61, 55] });
+  assert.doesNotMatch(renderSentence(raw.clause, palette), /requires the next position/);
+  assert.match(renderSentence(raw.expected!, palette), /cursor stays in place/);
+  assert.match(renderSentence(raw.expected!, palette), /purple piece at row 4, column 5 reaches row 4, column 6/);
+});
+
+test('a receiver being filled is named once and a single occupied receiver contains one matching piece', () => {
+  const raw = receptionClarityChoice({ ...finalFacts,
+    exposure: { ...finalFacts.exposure!, filledBefore: 1, filledAfter: 2 } }, [ref], display);
+  const why = renderSentence(raw.clause, palette);
+  assert.match(why, /1 of 8 receivers contains the matching piece\./);
+  assert.match(why, /receiver at row 4, column 14 should contain the matching piece/);
+  assert.doesNotMatch(why, /should match the position of the receiver/);
 });
 
 test('first-step comparison retains the fixed later commands and the actual target location', () => {

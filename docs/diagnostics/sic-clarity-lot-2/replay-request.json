@@ -1,21 +1,21 @@
 {
   "schema": "sic.clarity-lot-2-request.v1",
-  "series": "series-5a-corrections-and-memo-sele",
+  "series": "series-5b-re86-recr-and-reviewed-corrections",
   "baseSha": "966661d1a2537918c5bb9be20f980efafdabd2ef",
   "baselineSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
   "games": [
-    "AR25",
-    "CGWL",
-    "MEMO",
-    "SELE"
+    "COMB",
+    "RE86",
+    "RECR",
+    "CWSE"
   ],
   "requestedFromLevel": 1,
   "parallelWorkers": 1,
   "previousRun": {
-    "sourceSha": "5eeb12dabd49817bff985fd83e68c9c0cc46605a",
-    "runId": 48479635078,
-    "conclusion": "verified_6_levels_66_actions"
+    "sourceSha": "98fad8daecf669d72878416491c0d373c90f23a1",
+    "runId": 48480804182,
+    "conclusion": "verified_26_levels_599_actions"
   },
-  "notes": "AR25 and CGWL source-only clarity/proof corrections, MEMO and SELE first native family reviews. Compare source-specific deltas and full F traces; no shared producer wiring.",
+  "notes": "COMB/CWSE own-family corrections after full review; RE86 and RECR first native replay. Preserve choices and budgets; shared producer candidates stay isolated.",
   "revision": 1
 }

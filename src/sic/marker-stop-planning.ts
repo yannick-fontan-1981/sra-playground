@@ -1,4 +1,4 @@
-import { stopMarkerRationale } from './choice-structure-rationales.ts';
+import { markerStopChoice } from './choice-marker-placement-rationale.ts';
 import type { NativeBox, NativeExecution, NativeObservation, NativeProgramHandle, NativeProposal, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import type { Point } from '../logos-engine/v6-point-set.ts';
@@ -215,14 +215,17 @@ export async function proposeStopPlacement(observation: NativeObservation, rows:
       const requiredColorContact = next.color !== final.color ? nextPlanMilestone(route, i + 1,
         future => !!future.effect?.startsWith('material:') && future.expected.pieces[before.active]?.color === final.color) : null;
       const explanation = { ...explainStopStep(before, step, route, i, observation.palette ?? [], evidence),
-        choice: stopMarkerRationale({ selecting: before.active !== step.expected.active, beforeCovered: coversStopMarkers(from), beforeMarkers: from.markers.length,
+        choice: markerStopChoice({ selecting: before.active !== step.expected.active, beforeCovered: coversStopMarkers(from), beforeMarkers: from.markers.length,
           incomingCovered: coversStopMarkers(step.expected.pieces[step.expected.active]!), effect: step.effect?.startsWith('material:') ? 'material' : step.effect ? 'shape' : null,
           knownEffect: !!effectKey(step) && local!.confirmed.includes(effectKey(step)!), color: from.color, nextColor: next.color, finalColor: final.color,
           markers: final.markers.length, remainingMoves: route.length - i, contactIn: contact ? contact.moves + 1 : undefined,
           nextContact: contact ? contact.step.effect?.startsWith('material:') ? 'material' : 'shape' : undefined,
           requiredColorContactIn: requiredColorContact ? requiredColorContact.moves + 1 : undefined,
           finalCovered: coversStopMarkers(final), retained: !!(retained?.epoch === epoch && retained.route.length) || i > 0, routeStarts: i === 0 ? routeStarts : [],
-          assignment: i === 0 ? assignmentComparison : undefined, before, expected: step.expected, final }, [...new Set([...evidence, ...Object.values(local!.confirmedRefs ?? {})])]) };
+          assignment: i === 0 ? assignmentComparison : undefined, before, expected: step.expected, final },
+        { command: step.action, before, expected: step.expected, final,
+          nextContactPiece: contact?.step.expected.pieces[before.active] ?? null },
+        [...new Set([...evidence, ...Object.values(local!.confirmedRefs ?? {})])]) };
       return { action: actions[i]!, expected_after: step.expected, resolutionExplanation: i === 0 && (compared || assignment)
         ? { ...explanation, why: [explanation.why, assignment?.why, compared?.why].filter(Boolean).join(' '),
           ...(alternatives.length ? { alternatives } : {}) } : explanation };

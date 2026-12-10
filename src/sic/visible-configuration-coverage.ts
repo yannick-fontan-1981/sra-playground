@@ -149,7 +149,8 @@ function confirmsClosingVisit(scene: Catalogue, choice: Choice, rows: NativeRows
   return scene.cards.every(card => hasBorder(rows, card.box, card === choice.target ? active.border : visitedBorder));
 }
 
-function explainCatalogueChoice(scene: Catalogue, choice: Choice, known: boolean, evidence: readonly string[]) {
+function explainCatalogueChoice(scene: Catalogue, choice: Choice, cycleSupport: FactorEvidence | null, evidence: readonly string[]) {
+  const known = cycleSupport !== null;
   const factor = scene.factors[choice.factor]!;
   const from = factor.values.indexOf(factor.active) + 1;
   const to = factor.values.indexOf(choice.expected[choice.factor]!) + 1;
@@ -161,7 +162,7 @@ function explainCatalogueChoice(scene: Catalogue, choice: Choice, known: boolean
     ties: choice.nearestCards, factor: choice.factor, from: factor.active, to: choice.expected[choice.factor]!, cycle: factor.values,
     known, current: scene.current, expected: choice.expected, target: choice.target.values };
   return {
-    choice: visibleConfigurationChoiceRationale({ ...facts, controls: scene.factors, cards: scene.cards,
+    choice: visibleConfigurationChoiceRationale({ ...facts, cycleSupport, controls: scene.factors, cards: scene.cards,
       visitedKeys: scene.visited }, evidence) ?? catalogueRecallRationale(facts, evidence),
     boardFocus: catalogueFocus(scene, choice),
     why: `${scene.visited.length} of ${scene.cards.length} cards are marked as visited, leaving ${unseen}. ${distance}${known ? '' : ' This control’s cycle has yet to be verified here.'}`,
@@ -171,10 +172,13 @@ function explainCatalogueChoice(scene: Catalogue, choice: Choice, known: boolean
 }
 
 function catalogueFocus(scene: Catalogue, choice: Choice) {
+  const selected = scene.factors[choice.factor]!;
+  const context = [...scene.factors.map(factor => factor.box), ...scene.cards.map(card => card.box)];
   return [
-    ...scene.factors.map((factor, index) => ({ label: index === choice.factor ? 'Selected control' : 'Other control', box: factor.box })),
-    ...scene.factors[choice.factor]!.swatches.map(swatch => ({ label: 'Displayed cycle swatch', box: swatch.box })),
-    ...scene.cards.map(card => ({ label: key(card.values) === key(choice.target.values) ? 'Unvisited target card' : 'Catalogue card', box: card.box })),
+    { label: 'Selected control', box: selected.box },
+    { label: 'Displayed cycle swatches', box: encloseReturnRegions(selected.swatches[0]!.box, selected.swatches.map(swatch => swatch.box)) },
+    { label: 'Unvisited target card', box: choice.target.box },
+    { label: 'Controls and catalogue', box: encloseReturnRegions(selected.box, context) },
   ];
 }
 
@@ -241,9 +245,10 @@ export function projectRecalledCatalogue(transfer: CatalogueAcquisition, observa
   if (!choice) return null;
   const factor = scene.factors[choice.factor]!;
   const proof = [...new Set([...witness.factors, ...transfer.learned?.factors ?? []].map(item => item.ref))];
-  const novelty = ![...witness.factors, ...transfer.learned?.factors ?? []].some(known => key(known.values) === key(factor.values));
+  const cycleSupport = [...witness.factors, ...transfer.learned?.factors ?? []].find(known => key(known.values) === key(factor.values)) ?? null;
+  const novelty = cycleSupport === null;
   return { scene, choice, border: witness.visitedBorder, box: factor.box, point: center(factor.box), evidence: [...proof, witness.boundary],
-    novelty, explanation: explainCatalogueChoice(scene, choice, !novelty, [observation.observation_ref, ...proof, witness.boundary]) };
+    novelty, explanation: explainCatalogueChoice(scene, choice, cycleSupport, [observation.observation_ref, ...proof, witness.boundary]) };
 }
 
 export function checkRecalledCatalogue({ scene, choice, border }: NonNullable<ReturnType<typeof projectRecalledCatalogue>>,
@@ -282,7 +287,8 @@ export function createSicVisibleConfigurationCoverage(): NativeFamily<Proposal> 
       const factor = current.factors[choice.factor]!;
       const learnedHere = learned?.epoch === observation.level_epoch ? learned.factors : [];
       const observations = [...transferable, ...learnedHere];
-      const known = observations.some(entry => key(entry.values) === key(factor.values));
+      const cycleSupport = observations.find(entry => key(entry.values) === key(factor.values)) ?? null;
+      const known = cycleSupport !== null;
       const strategy = known ? 'cover_next_configuration' : 'test_visible_factor_cycle', label = visibleConfigurationStrategies[strategy];
       const ref = observation.observation_ref, parent = 'G_official_completion';
       const support = transferable.length >= 2 ? observations : [...clickEvidence, ...observations];
@@ -296,7 +302,7 @@ export function createSicVisibleConfigurationCoverage(): NativeFamily<Proposal> 
       const id = `configuration-coverage:${need.id}`;
       return { status: 'proposed', kind: visibleConfigurationCoverageId, actions, choice, current, needId: need.id,
         steps: [{ action, point_binding: pointBinding, expected_after: choice.expected,
-          resolutionExplanation: { ...explainCatalogueChoice(current, choice, known, evidence), evidence } }],
+          resolutionExplanation: { ...explainCatalogueChoice(current, choice, cycleSupport, evidence), evidence } }],
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         sicSituationCard: { strategy, need: 'Visit the remaining configurations shown in the catalogue',
           situation: label, mode: known ? 'solving' : 'exploration', agenda: [], evidence, factor: factor.box,
