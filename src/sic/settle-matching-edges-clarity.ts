@@ -206,7 +206,7 @@ export function readMatchingEdgesReturn(value: unknown, beforeRef: string, after
     if (!next || !integer(next.index) || next.index >= f.before.length || !integer(next.side) || next.side > 3
       || !integer(next.inMoves) || next.inMoves < 1 || next.ink !== f.before[next.index]!.ink
       || !Array.isArray(next.point) || next.point.length !== 2 || !next.point.every(integer)
-      || next.point[0] >= Number(g.cols) || next.point[1] >= Number(g.rows)) return;
+      || next.point[0]! >= Number(g.cols) || next.point[1]! >= Number(g.rows)) return;
   }
   if (r.observed === 'matched_positions') {
     if (!Array.isArray(r.positions) || !r.positions.every(isPiece) || signature(r.positions) !== signature(candidate.choice.after)
