@@ -1515,6 +1515,96 @@
         "images": 5,
         "manifest": "proof-recovery-final-followup-8c8add9f.json"
       }
+    },
+    {
+      "sourceSha": "d323f0ff0994394f952bd898262b1dfb336c31d5",
+      "runId": 48551127381,
+      "jobId": 149168119081,
+      "artifactId": 16406548846,
+      "archiveSha256": "13dc55a5829b2e7a5117e6f3714c55481f9e8b49db47ed4ec20d87f9329c8611",
+      "tests": {
+        "tests": 42,
+        "pass": 42,
+        "fail": 0
+      },
+      "typecheck": true,
+      "comparisons": [
+        {
+          "code": "VALV",
+          "sourceSha": "d323f0ff0994394f952bd898262b1dfb336c31d5",
+          "referenceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+          "checks": {
+            "source": true,
+            "cleanSource": true,
+            "fromL1": true,
+            "completed": true,
+            "actions": true,
+            "publicEffects": true,
+            "levelPrefixes": true,
+            "budgets": true,
+            "auditComplete": true
+          },
+          "levels": 6,
+          "actions": 57,
+          "levelActions": [
+            10,
+            8,
+            8,
+            3,
+            13,
+            15
+          ],
+          "missingWhy": 0,
+          "invalidChoice": 0,
+          "futureEvidence": 0,
+          "foreignEvidence": 0,
+          "untraceableEvidence": 0,
+          "sourceTreeFingerprint": "f6c404cc5e8ce67d651ad3e3bad138c0343cb39ea32d54d2eee0891aec21a075",
+          "trace": "3679e26e7b98a7acd4abd3f322750cad1dc5acec61550673ee1fc829ae1da50a",
+          "verified": true
+        },
+        {
+          "code": "VOIS",
+          "sourceSha": "d323f0ff0994394f952bd898262b1dfb336c31d5",
+          "referenceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+          "checks": {
+            "source": true,
+            "cleanSource": true,
+            "fromL1": true,
+            "completed": true,
+            "actions": true,
+            "publicEffects": true,
+            "levelPrefixes": true,
+            "budgets": true,
+            "auditComplete": true
+          },
+          "levels": 6,
+          "actions": 196,
+          "levelActions": [
+            14,
+            18,
+            34,
+            23,
+            36,
+            71
+          ],
+          "missingWhy": 0,
+          "invalidChoice": 0,
+          "futureEvidence": 0,
+          "foreignEvidence": 0,
+          "untraceableEvidence": 0,
+          "sourceTreeFingerprint": "f6c404cc5e8ce67d651ad3e3bad138c0343cb39ea32d54d2eee0891aec21a075",
+          "trace": "8324e6a9e34907ce62fe0b49a7ec8453fddd36705ad9309f756dedd3f3aff4bd",
+          "verified": true
+        }
+      ],
+      "proofRecovery": {
+        "rawAnchorsVerified": 506,
+        "comparedActions": 253,
+        "locatedCrops": 253,
+        "images": 5,
+        "manifest": "proof-recovery-concise-d323f0ff.json"
+      }
     }
   ],
   "typeFailuresBeforeReplay": [
@@ -1607,6 +1697,22 @@
       "nativeReplayed": false,
       "sourceArtifactId": 16377020557,
       "manifest": "valv-relay-proof-supplement-8c8add9f.json"
+    }
+  ],
+  "archiveChecks": [
+    {
+      "sourceSha": "68a64ab573207edd0e4016ad9f6c90d37caa9c70",
+      "runId": 48551562829,
+      "jobId": 149170092166,
+      "tests": {
+        "tests": 44,
+        "pass": 44,
+        "fail": 0
+      },
+      "typecheck": true,
+      "nativeActions": 0,
+      "localArchiveAudit": "archive-return-audit-d323f0ff.json",
+      "archiveSourceSha": "d323f0ff0994394f952bd898262b1dfb336c31d5"
     }
   ]
 }
