@@ -3,7 +3,8 @@ import test from 'node:test';
 import type { NativePoint } from '../src/logos-engine/v6-native-types.ts';
 import { captureChoiceRationale } from '../src/sic/choice-rationale.ts';
 import { isReasoningClause, renderSentence } from '../src/sic/reasoning-english.ts';
-import { gatedCascadeChoice, cascadeIntentFromStep, measureCascadeReturn, readCascadeReturn, composeCascadeReturn,
+import { cascadeRelayBasis } from '../src/sic/gated-cascade.ts';
+import { gatedCascadeChoice, cascadeIntentFromStep, measureCascadeReturn, readCascadeReturn, composeCascadeReturn, cascadeSelectionTransfer,
   type CascadeIntent } from '../src/sic/gated-cascade-clarity.ts';
 
 const beforeRef = 'cascade:epoch:1:revision:0:frame:0123456789abcdef';
@@ -128,4 +129,88 @@ test('foreign, incomplete and malformed receipts stay unavailable', () => {
   assert.equal(measureCascadeReturn(base, layout, board(), ragged, beforeRef, afterRef, false), undefined);
   const nonfinite = board(); nonfinite[4]![4] = NaN;
   assert.equal(measureCascadeReturn(base, layout, board(), nonfinite, beforeRef, afterRef, false), undefined);
+});
+
+test('covered-link approach keeps the measured incoming edge and distinguishes its unobserved continuation', () => {
+  const intent: CascadeIntent = { ...base, kind: 'contact', goal: { kind: 'contact', at: guard },
+    covered: { at: guard, incoming: next, next: [6, 10] }, routeLength: 2 };
+  const choice = gatedCascadeChoice(intent, {}, [beforeRef]);
+  const why = renderSentence(choice.clause);
+  assert.match(why, /connection at pixel \(3, 7\) points into the square at pixel \(3, 11\)/);
+  assert.match(why, /may cover a connection/);
+  assert.match(why, /may point toward pixel \(7, 11\)/);
+  assert.match(why, /planned approach uses 2 commands/);
+  const reveal = gatedCascadeChoice({ ...intent, kind: 'expose_link', start: guard, next, routeLength: 1 }, {}, [beforeRef]);
+  assert.match(renderSentence(reveal.expected!), /cursor reaches pixel \(3, 7\)/);
+  assert.match(renderSentence(reveal.expected!), /connection at pixel \(3, 11\) points toward pixel \(7, 11\)/);
+  assert.doesNotMatch(renderSentence(reveal.clause), /cursor covers the connection/);
+});
+
+test('launch cites the actual reveal and keeps relay placement; a foreign reveal is not established', () => {
+  const intent: CascadeIntent = { ...advance, revealed: { at: branch[0]!, next: branch[1]!, ref: beforeRef },
+    preparedRelay: { at: guard, incoming: [start], outgoing: [next], shared: false } };
+  const choice = gatedCascadeChoice(intent, {}, [beforeRef]);
+  const why = renderSentence(choice.clause);
+  assert.match(why, /earlier move revealed the connection at pixel \(11, 3\)/);
+  assert.match(why, /points toward pixel \(15, 3\)/);
+  assert.match(why, /relay at pixel \(3, 11\) would carry the arrival from pixel \(3, 3\) to pixel \(3, 7\)/);
+  const foreign = gatedCascadeChoice({ ...intent, revealed: { ...intent.revealed!, ref: 'unbound' } }, {}, [beforeRef]);
+  assert.doesNotMatch(renderSentence(foreign.clause), /earlier move revealed/);
+});
+
+test('the shared relay retains only measured outgoing branches and the straight plan retains its junction neighbor', () => {
+  const shared = cascadeRelayBasis({ pitch: 4, setup: { preparation: { reveal: null, setup: {
+    gap: next, route: [start, next, guard, [6, 6]], guards: [], sharedJunctions: [next], forceJunction: true } },
+    tiles: [{ at: start, direction: [0, 1] }, { at: next, junction: true }, { at: guard, direction: [0, 1] },
+      { at: [6, 6], direction: [1, 0] }, { at: [6, 10], direction: [1, 0] }] } });
+  assert.deepEqual(shared, { at: next, incoming: [start], outgoing: [guard, [6, 6]], shared: true });
+  const choice = gatedCascadeChoice({ ...base, kind: 'relay', goal: { kind: 'relay', at: next }, preparedRelay: shared }, {}, [beforeRef]);
+  assert.match(renderSentence(choice.clause), /both branches through the connection at pixel \(3, 11\) and the connection at pixel \(7, 7\)/);
+  const single = cascadeRelayBasis({ pitch: 4, setup: { preparation: { reveal: null, setup: {
+    gap: next, route: [start, next, guard], guards: [] } }, tiles: [{ at: start, junction: true }, { at: next }, { at: guard, direction: [0, 1] }] } });
+  assert.deepEqual(single, { at: next, incoming: [start], outgoing: [guard], shared: false });
+});
+
+test('contact transfers selection while leaving the prior piece on its guard; movement cannot pass as selection', () => {
+  const first = board(), second = board(), inactive = [7, 7, 7, 7, 0, 7, 7, 7, 7];
+  draw(first, next, inactive); draw(second, start, inactive); draw(second, next, cursor);
+  const intent: CascadeIntent = { ...base, kind: 'contact', goal: { kind: 'contact', at: next }, guards: [start], contactGuard: start };
+  const facts = measureCascadeReturn(intent, layout, first, second, beforeRef, afterRef, true); assert.ok(facts);
+  assert.deepEqual(cascadeSelectionTransfer(facts), { from: start, to: next });
+  assert.equal(cascadeSelectionTransfer({ ...facts, intent: { ...intent, start: guard } }), undefined);
+  const actual = text(facts);
+  assert.match(actual, /selection transferred to the piece at pixel \(3, 7\)/);
+  assert.match(actual, /pieces stayed in place/);
+  assert.match(actual, /earlier piece stayed at the guard at pixel \(3, 3\)/);
+  assert.doesNotMatch(actual, /occupies the piece/);
+  draw(second, start, Array<number>(9).fill(0));
+  const moved = text(measureCascadeReturn(intent, layout, first, second, beforeRef, afterRef, true));
+  assert.match(moved, /transfer of the selection remains unconfirmed/);
+  assert.doesNotMatch(moved, /pieces stayed|selection transferred/);
+});
+
+test('clearing a route reports departure only when the actual former square loses its piece', () => {
+  const first = board(), second = board(); draw(second, start, tile(2)); draw(second, next, cursor);
+  const intent: CascadeIntent = { ...base, kind: 'clear_route', goal: { kind: 'clear_route', at: next }, branch: [start, ...branch] };
+  const actual = text(measureCascadeReturn(intent, layout, first, second, beforeRef, afterRef, true));
+  assert.match(actual, /cursor left the planned route at pixel \(3, 3\)/);
+  assert.doesNotMatch(actual, /occupies the route/);
+  draw(second, start, [7, 7, 7, 7, 0, 7, 7, 7, 7]);
+  const blocked = text(measureCascadeReturn(intent, layout, first, second, beforeRef, afterRef, true));
+  assert.match(blocked, /clearance of the planned route remains unconfirmed/);
+  assert.doesNotMatch(blocked, /left the planned route/);
+});
+
+test('partial winning frames retain the active target that lost its outline and leave the group rule unresolved', () => {
+  const first = board(), second = board(); draw(first, receivers[0]!, tile(2)); draw(second, receivers[0]!, Array<number>(9).fill(0));
+  const intent: CascadeIntent = { ...advance, targets: [{ at: receivers[0]!, state: 'activated' }, { at: receivers[1]!, state: 'standing' }] };
+  const actual = text(measureCascadeReturn(intent, layout, first, second, beforeRef, afterRef, true, { level: 4, frameIndex: 2 }));
+  assert.match(actual, /target at pixel \(19, 3\) showed the active appearance before the command/);
+  assert.match(actual, /target at pixel \(19, 3\) lost its outline/);
+  assert.doesNotMatch(actual, /activation of the target at pixel \(19, 3\) remains unconfirmed/);
+  assert.match(actual, /exact condition of the completion of the group remains unconfirmed/);
+  assert.doesNotMatch(actual, /target at pixel \(23, 3\) showed/);
+  draw(second, receivers[0]!, tile(2)); draw(second, receivers[1]!, tile(2));
+  const all = text(measureCascadeReturn(intent, layout, first, second, beforeRef, afterRef, true, { level: 4, frameIndex: 2 }));
+  assert.doesNotMatch(all, /exact condition.*unconfirmed/);
 });

@@ -12,6 +12,7 @@ import { publicCompletionFrames } from './observed-role-completion.ts';
 import { regionChanged } from './observed-click-regions.ts';
 import { describeMeasuredPatch, measureChangedRegions, previewChangedRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import { chartRouteExplanation, measureChartCompletion, measureChartRoomChange, measureChartSlotGain } from './chart-route-explanation.ts';
+import { measureChartSlotConsumption, measureChartUnchangedRoom, measureChartRegisteredView } from './chart-route-continuation-explanation.ts';
 
 export const chartRouteId = 'sic_chart_route';
 export const learnChartRouteId = 'sic_follow_observed_links';
@@ -391,7 +392,8 @@ export function createSicChartRoute(family = chartRouteId): NativeFamily<Proposa
       const open = reset ? [] : [...basis.open], visited = reset ? [] : [...basis.visited];
       const gained = to.filter(value => !from.includes(value));
       const located = positions.length === 1 ? chart.nodes.find(candidate => same(candidate.center, positions[0]!)) : null;
-      let opening: { color: number; animation?: NativeReturnAnimation; side: string } | undefined;
+      let opening: { color: number; animation?: NativeReturnAnimation; side: string; edge: ChartEdge; bounds: NativeBox;
+        beforeFrameIndex: number | null } | undefined;
       if (positions.length === 1) {
         const point = positions[0]!;
         if (located?.inside != null && gained.includes(located.inside)) visited.push(chartPointKey(point));
@@ -403,7 +405,7 @@ export function createSicChartRoute(family = chartRouteId): NativeFamily<Proposa
             const { index, bounds } = link.admission, [dx, dy] = link.edge.delta;
             const side = dx > 0 ? 'right' : dx < 0 ? 'left' : dy > 0 ? 'bottom' : 'top';
             const comparison = observedTrackedRegions(frames.slice(index), second, [{ label: `Cleared ${side} boundary`, box: bounds }]);
-            opening = { color, side, ...(comparison ? { animation: {
+            opening = { color, side, edge: link.edge, bounds, beforeFrameIndex: index ? index - 1 : null, ...(comparison ? { animation: {
               ...comparison, frameIndex: comparison.frameIndex + index,
               ...(index ? { beforeFrameIndex: index - 1 } : {}),
             } } : {}) };
@@ -469,7 +471,16 @@ export function createSicChartRoute(family = chartRouteId): NativeFamily<Proposa
       const resolutionAnimation = opening?.animation
         ? { ...opening.animation, ...(acquiredMark ? { supportingObservationRef: acquiredMark } : {}) }
         : registration?.animation ?? comparedRoom;
-      return { events: [], reviewEvidence: observed,
+      const resolutionObservation = opening ? measureChartSlotConsumption({ before, after, input: command.action_ref,
+        first, second, frames, sourceChart: local.chart, returnedChart: chart, ink: opening.color, edge: opening.edge,
+        bounds: opening.bounds, beforeFrameIndex: opening.beforeFrameIndex, frameIndex: opening.animation?.frameIndex ?? null,
+        ...(acquiredMark ? { acquiredMarkRef: acquiredMark } : {}), recordedOpen: state.open })
+        : registration && fragment ? measureChartRegisteredView({ before, after, input: command.action_ref, first, second,
+          sourceChart: local.chart, returnedChart: chart, earlierCandidates: plausible, previousOpen: local.open, returnedOpen: state.open,
+          previousVisits: local.visited, returnedVisits: state.visited })
+          : !reviewEvidence && !changed ? measureChartUnchangedRoom({ before, after, input: command.action_ref, first, second,
+            fieldBottom: chart.field_bottom, previousRooms: local.positions, attemptedRooms: edges.map(edge => edge.to), possibleRooms: positions }) : undefined;
+      return { events: [], reviewEvidence: observed, ...(resolutionObservation ? { resolutionObservation } : {}),
         ...(opening || registration ? { resolutionFinding: { verdict: 'supported', observed } as const }
           : !reviewEvidence ? { resolutionFinding: { verdict: 'undecided', observed } as const } : {}),
         ...(resolutionAnimation ? { resolutionAnimation } : {}) };

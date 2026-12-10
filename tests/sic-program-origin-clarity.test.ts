@@ -109,7 +109,10 @@ test('unchanged instruction shapes do not claim that their highlighting colors s
   const f: ProgramOriginReturn = { ...returned(), phase: 'placement', completedLevel: null, moves: [],
     placement: { color: 6, confirmed: true, instructionsUnchanged: true, otherNodesUnchanged: true } };
   const text = renderSentence(composeProgramOriginReturn(f));
-  assert.match(text, /shapes of 3 displayed instructions and the other nodes stayed unchanged/);
-  assert.doesNotMatch(text, /3 displayed instructions stayed unchanged/);
-  assert.match(renderSentence(programOriginExplanation(facts(), [beforeRef]).expected!), /shapes of 3 displayed instructions/);
+  assert.match(text, /shapes of 3 displayed instructions stayed unchanged\. The other nodes stayed unchanged/);
+  assert.doesNotMatch(text, /shapes of .*instructions and/);
+  assert.doesNotMatch(text, /(?:^|\. )(?:The )?3 displayed instructions stayed unchanged/);
+  const expected = renderSentence(programOriginExplanation(facts(), [beforeRef]).expected!);
+  assert.match(expected, /shapes of 3 displayed instructions stay unchanged\. Check that the other nodes stay unchanged/);
+  assert.doesNotMatch(expected, /shapes of .*instructions and/);
 });

@@ -8,6 +8,7 @@ type GoalKind = 'guard' | 'relay' | 'clear_route' | 'expose_link' | 'focus' | 'c
 type Kind = GoalKind | 'approach' | 'launch' | 'continue';
 export type CascadeConnection = { kind: 'guard' | 'relay'; incoming: readonly NativePoint[];
   outgoing: NativePoint | null; junction: NativePoint | null };
+export type CascadeRelay = { at: NativePoint; incoming: readonly NativePoint[]; outgoing: readonly NativePoint[]; shared: boolean };
 export type CascadeIntent = {
   kind: Kind; command: number; start: NativePoint; next: NativePoint;
   goal: { kind: GoalKind; at: NativePoint } | null; junction: NativePoint;
@@ -15,7 +16,10 @@ export type CascadeIntent = {
   guards: readonly NativePoint[]; forcedJunction: boolean;
   targets: readonly { at: NativePoint; state: TargetState }[];
   connection: CascadeConnection | null;
-  covered: { at: NativePoint; next: NativePoint | null } | null;
+  covered: { at: NativePoint; next: NativePoint | null; incoming?: NativePoint | null; exitOutsideRoute?: boolean } | null;
+  preparedRelay?: CascadeRelay | null;
+  contactGuard?: NativePoint | null;
+  revealed?: { at: NativePoint; next: NativePoint; ref: string } | null;
   prior: { ref: string; branch: readonly NativePoint[]; other: readonly NativePoint[] } | null;
 };
 type Roles = { focus: number; source: number; target: number; tip: number };
@@ -35,6 +39,26 @@ const goalName = (kind: GoalKind) => kind === 'guard' || kind === 'relay' ? kind
 const use = (intent: CascadeIntent, purpose: Clause) => action('use', { subject: such('SIC'), object: input(intent.command), purpose });
 const activationCheck = (points: readonly { at: NativePoint }[]) => check(action('show', { subject: targets(points),
   object: noun('appearance', { modifier: 'active' }) }));
+const approachLength = (intent: CascadeIntent): Clause[] => intent.routeLength ? [action('use', {
+  subject: noun('approach', { modifier: 'planned' }), object: count('command', intent.routeLength) })] : [];
+const coveredBasis = (intent: CascadeIntent): Clause[] => intent.covered ? [
+  ...(intent.covered.incoming ? [action('point', { subject: named('connection', intent.covered.incoming),
+    destination: { preposition: 'into', term: named('square', intent.covered.at) } })] : []),
+  action('cover', { subject: named('piece', intent.covered.at), object: noun('connection', { article: 'a' }), tense: 'may' }),
+  ...(intent.covered.next ? [action('point', { subject: noun('connection', { modifier: 'possible', location: at(intent.covered.at) }),
+    tense: 'may', destination: { preposition: 'toward', term: intent.targets.some(target => same(target.at, intent.covered!.next!))
+      ? named('target', intent.covered.next) : at(intent.covered.next) },
+    ...(!intent.targets.some(target => same(target.at, intent.covered!.next!)) ? { purpose: action('continue', {
+      object: noun('route'), destination: { preposition: 'toward', term: targets(intent.targets) } }) } : {}) })] : [])] : [];
+const relayBasis = (relay: CascadeRelay): Clause[] => relay.shared ? [action('occupy', {
+  subject: named('relay', relay.at), object: named('junction', relay.at), tense: 'would' }),
+  action('reach', { subject: noun('arrival'), tense: 'may', object: noun('branch', { modifier: relay.outgoing.length === 2 ? 'both' : 'connected', plural: true }),
+    ...(relay.outgoing.length ? { destination: { preposition: 'through', term: list(relay.outgoing.map(point => named('connection', point))) } } : {}) })]
+  : relay.incoming.length === 1 && relay.outgoing.length === 1 ? [action('carry', {
+    subject: named('relay', relay.at), object: noun('arrival'), origin: at(relay.incoming[0]!),
+    destination: { preposition: 'to', term: at(relay.outgoing[0]!) }, tense: 'would' })]
+  : [action('carry', { subject: named('relay', relay.at), object: noun('arrival'), tense: 'would',
+    destination: { preposition: 'through', term: named('gap', relay.at) } })];
 
 /** Called by the producer before execution, with the same plan and measured
  * squares that selected this command. Return pixels cannot enter this choice. */
@@ -43,18 +67,27 @@ export function gatedCascadeChoice(intent: CascadeIntent, facts: Readonly<Record
   const cursor = noun('cursor');
   let why: Clause, expected: Clause;
   if (kind === 'focus' || kind === 'contact') {
-    const piece = goal ? named('piece', goal.at) : noun('piece', { modifier: 'other' });
-    why = sentences(action('need', { subject: noun('preparation', { modifier: 'planned' }), object: noun('control', { of: piece }) }),
-      use(intent, action(kind === 'focus' ? 'test' : 'prepare', { object: noun('transfer', { of: noun('control'), location: piece }) })));
+    const piece = goal ? noun('piece', { with: noun('outline', { article: 'a' }), location: at(goal.at) }) : noun('piece', { modifier: 'other' });
+    why = sentences(...coveredBasis(intent), action('need', { subject: noun('preparation', { modifier: 'planned' }), object: noun('control', { of: piece }) }),
+      ...(kind === 'contact' ? approachLength(intent) : []),
+      use(intent, kind === 'focus' || goal && same(goal.at, intent.next)
+        ? action('test', { object: noun('transfer', { of: noun('selection'), location: piece }) })
+        : action('approach', { object: piece, purpose: action('prepare', { object: noun('transfer', { of: noun('selection') }) }) })),
+      ...(intent.contactGuard ? [action('keep', { subject: noun('transfer'), tense: 'would', object: noun('piece', { modifier: 'current' }),
+        location: named('guard', intent.contactGuard) })] : []));
     expected = kind === 'focus' || goal && same(goal.at, intent.next)
       ? sentences(check(action('transfer', { subject: noun('selection'), destination: { preposition: 'to', term: piece } })),
         check(action('stay', { subject: noun('piece', { plural: true }), manner: 'in place' }), 'that'))
       : check(action('reach', { subject: cursor, object: at(intent.next) }), 'that');
   } else if (kind === 'expose_link' && intent.covered) {
     const link = named('connection', intent.covered.at);
-    why = sentences(action('cover', { subject: cursor, object: link }), use(intent, action('reveal', { object: noun('direction', { of: link }) })));
-    expected = intent.covered.next ? check(action('point', { subject: link, destination: { preposition: 'toward', term: at(intent.covered.next) } }))
-      : check(action('reveal', { subject: noun('departure'), object: noun('direction', { of: link }) }));
+    why = sentences(...coveredBasis(intent), ...approachLength(intent), use(intent, action('move', { object: cursor,
+      destination: { preposition: 'to', term: at(intent.next) }, purpose: action('test', { object: noun('direction', { of: link }) }) })),
+      ...(intent.covered.exitOutsideRoute ? [action('be', { subject: noun('landing', { location: at(intent.next) }),
+        destination: { preposition: 'outside', term: noun('route', { modifier: 'planned' }) } })] : []));
+    expected = sentences(check(action('reach', { subject: cursor, object: at(intent.next) }), 'that'),
+      intent.covered.next ? check(action('point', { subject: link, destination: { preposition: 'toward', term: at(intent.covered.next) } }))
+        : check(action('reveal', { subject: noun('departure'), object: noun('direction', { of: link }) })));
   } else if ((kind === 'guard' || kind === 'approach') && goal) {
     const guard = named('guard', goal.at);
     const basis: Clause[] = [];
@@ -65,8 +98,7 @@ export function gatedCascadeChoice(intent: CascadeIntent, facts: Readonly<Record
     else if (intent.competingLength !== null) basis.push(action('meet', { subject: count('branch', 2, undefined, 'incoming'),
       location: named('junction', intent.junction) }), compareTerms(count('connection', intent.competingLength, undefined, 'competing'),
       'is less than', count('connection', intent.branch.length, undefined, 'required')));
-    why = sentences(...basis, ...(intent.routeLength ? [action('use', { subject: noun('approach', { modifier: 'planned' }),
-      object: count('command', intent.routeLength) })] : []), use(intent, action('approach', { object: guard })),
+    why = sentences(...basis, ...approachLength(intent), use(intent, action('approach', { object: guard })),
       action('hold', { subject: noun('occupancy', { modifier: 'planned', location: guard }), tense: 'may',
         object: noun('arrival', { modifier: 'competing' }), ...(connection?.junction || intent.competingLength !== null
           ? { location: named('junction', connection?.junction ?? intent.junction) } : {}),
@@ -74,36 +106,46 @@ export function gatedCascadeChoice(intent: CascadeIntent, facts: Readonly<Record
     expected = check(action('reach', { subject: cursor, object: at(intent.next) }), 'that');
   } else if (kind === 'relay' && goal) {
     const relay = named('relay', goal.at);
-    why = sentences(connection?.incoming[0] && connection.outgoing
+    why = sentences(...(intent.preparedRelay ? relayBasis(intent.preparedRelay) : [connection?.incoming[0] && connection.outgoing
       ? action('carry', { subject: relay, object: noun('arrival'), origin: at(connection.incoming[0]),
         destination: { preposition: 'to', term: at(connection.outgoing) }, tense: 'would' })
-      : action('occupy', { subject: relay, object: named(intent.forcedJunction ? 'junction' : 'gap', goal.at), tense: 'would' }),
+      : action('occupy', { subject: relay, object: named(intent.forcedJunction ? 'junction' : 'gap', goal.at), tense: 'would' })]), ...approachLength(intent),
       use(intent, action('move', { object: cursor, destination: { preposition: 'toward', term: at(goal.at) } })),
       action('test', { object: noun('route', { modifier: 'prepared' }), destination: { preposition: 'toward', term: targets(intent.targets) } }));
     expected = check(action('reach', { subject: cursor, object: at(intent.next) }), 'that');
   } else if (kind === 'clear_route' && goal) {
-    why = sentences(action('occupy', { subject: cursor, object: noun('route', { modifier: 'required' }) }),
-      use(intent, action('free', { object: noun('route', { modifier: 'planned' }), purpose: action('reach', { object: targets(intent.targets) }) })));
+    why = sentences(action('occupy', { subject: cursor, object: noun('route', { modifier: 'required', location: at(intent.start) }) }),
+      ...approachLength(intent), use(intent, action('move', { object: cursor, destination: { preposition: 'to', term: at(intent.next) },
+        purpose: action('free', { object: noun('route', { modifier: 'planned' }), purpose: action('reach', { object: targets(intent.targets) }) }) })));
     expected = check(action('reach', { subject: cursor, object: at(intent.next) }), 'that');
   } else {
     const pending = intent.targets.filter(target => target.state !== 'activated');
     const current = intent.targets.filter(target => target.state === 'activated');
     const prior: Clause[] = [];
+    if (intent.revealed && evidence.includes(intent.revealed.ref)) prior.push(action('reveal', { subject: noun('move', { modifier: 'earlier' }),
+      object: named('connection', intent.revealed.at), tense: 'past' }), action('point', {
+      subject: named('connection', intent.revealed.at), destination: { preposition: 'toward', term: at(intent.revealed.next) } }),
+      action('reach', { subject: noun('route', { modifier: 'measured' }), object: targets(intent.targets) }));
     if (intent.prior?.branch.length) prior.push(action('change', { subject: noun('advance', { modifier: 'earlier' }),
       object: count('square', intent.prior.branch.length), destination: { preposition: 'on', term: noun('branch', { modifier: 'planned' }) }, tense: 'past' }),
       action('include', { subject: noun('square', { modifier: 'changed', plural: true }), object: list(intent.prior.branch.slice(0, 2).map(point => named('square', point))) }));
-    if (intent.prior?.other.length) prior.push(action('change', { subject: list(intent.prior.other.map(point => named('square', point))), tense: 'past',
-      destination: { preposition: 'outside', term: noun('branch', { modifier: 'planned' }) } }));
+    if (intent.prior?.other.length) prior.push(action('change', { subject: noun('appearance', { of: count('square', intent.prior.other.length) }), tense: 'past',
+      destination: { preposition: 'outside', term: noun('branch', { modifier: 'planned' }) } }),
+      action('include', { subject: noun('square', { modifier: 'changed', plural: true }),
+        object: list(intent.prior.other.slice(0, 3).map(point => named('square', point))) }));
     if (current.length) prior.push(action('show', { subject: targets(current), object: noun('appearance', { modifier: 'active' }) }));
     if (intent.competingLength !== null && intent.guards.some(guard => same(guard, intent.start))) prior.push(
+      compareTerms(count('connection', intent.competingLength, undefined, 'competing'), 'is less than', count('connection', intent.branch.length, undefined, 'required')),
       action('occupy', { subject: cursor, object: named('guard', intent.start) }),
       check(action('hold', { subject: noun('occupancy'), object: noun('arrival', { modifier: 'earlier' }), location: named('junction', intent.junction) })));
-    why = sentences(...prior, ...(intent.guards.length ? [action('keep', { object: list(intent.guards.map(point => named('guard', point))), manner: 'in place' })] : []),
+    why = sentences(...prior, ...(intent.preparedRelay ? relayBasis(intent.preparedRelay) : []),
+      ...(intent.guards.length ? [action('keep', { object: list(intent.guards.map(point => named('guard', point))), manner: 'in place' })] : []),
       use(intent, pending.length ? action('test', { object: noun('activation', { of: targets(pending) }),
         destination: { preposition: 'through', term: noun('route', { modifier: 'prepared' }) } })
         : action('test', { object: noun('completion'), destination: { preposition: 'after', term: noun('activation', { modifier: 'observed' }) } })));
-    expected = pending.length ? sentences(activationCheck(pending), check(action('change', { subject: noun('square', { modifier: 'next' }),
-      location: noun('route', { modifier: 'planned' }) })))
+    expected = pending.length ? sentences(...(intent.competingLength !== null ? [action('compare', { object: noun('arrival', {
+      plural: true, location: named('junction', intent.junction) }) })] : []), activationCheck(pending),
+      check(action('change', { subject: noun('square', { modifier: 'next' }), destination: { preposition: 'on', term: noun('route', { modifier: 'planned' }) } })))
       : check(action('confirm', { subject: noun('advance', { modifier: 'next' }), object: noun('completion') }));
   }
   return choiceRationale('gated-cascade.located-preparation.' + kind, why, { ...facts, cascadeIntent: intent }, evidence,
@@ -128,7 +170,15 @@ function readIntent(value: unknown): CascadeIntent | undefined {
   if (v.connection !== null && (!object(v.connection) || !['guard', 'relay'].includes(v.connection.kind)
     || !points(v.connection.incoming) || v.connection.outgoing !== null && !point(v.connection.outgoing)
     || v.connection.junction !== null && !point(v.connection.junction))) return undefined;
-  if (v.covered !== null && (!object(v.covered) || !point(v.covered.at) || v.covered.next !== null && !point(v.covered.next))) return undefined;
+  if (v.covered !== null && (!object(v.covered) || !point(v.covered.at) || v.covered.next !== null && !point(v.covered.next)
+    || v.covered.incoming !== undefined && v.covered.incoming !== null && !point(v.covered.incoming)
+    || v.covered.exitOutsideRoute !== undefined && typeof v.covered.exitOutsideRoute !== 'boolean')) return undefined;
+  if (v.preparedRelay !== undefined && v.preparedRelay !== null && (!object(v.preparedRelay) || !point(v.preparedRelay.at)
+    || !points(v.preparedRelay.incoming) || !points(v.preparedRelay.outgoing) || typeof v.preparedRelay.shared !== 'boolean')) return undefined;
+  if (v.contactGuard !== undefined && v.contactGuard !== null && (!point(v.contactGuard)
+    || !v.guards.some((guard: NativePoint) => same(guard, v.contactGuard)))) return undefined;
+  if (v.revealed !== undefined && v.revealed !== null && (!object(v.revealed) || !point(v.revealed.at) || !point(v.revealed.next)
+    || typeof v.revealed.ref !== 'string' || !v.revealed.ref)) return undefined;
   if (v.prior !== null && (!object(v.prior) || typeof v.prior.ref !== 'string' || !v.prior.ref
     || !points(v.prior.branch) || !points(v.prior.other))) return undefined;
   return v as CascadeIntent;
@@ -190,6 +240,19 @@ export function readCascadeReturn(value: unknown, beforeRef: string, afterRef: s
   return v as CascadeReturn;
 }
 
+/** Both stationary pieces must be visible in the same before/after comparison. */
+export function cascadeSelectionTransfer(facts: CascadeReturn): { from: NativePoint; to: NativePoint } | undefined {
+  const { intent, samples } = facts;
+  if (facts.completion || !facts.matched || !(intent.kind === 'focus'
+    || intent.kind === 'contact' && intent.goal && same(intent.goal.at, intent.next))) return undefined;
+  const before = samples.filter(sample => outlined(sample.before) && sample.before[0] === facts.cursorColor);
+  const after = samples.filter(sample => outlined(sample.after) && sample.after[0] === facts.cursorColor);
+  if (before.length !== 1 || after.length !== 1 || !same(before[0]!.at, intent.start) || same(before[0]!.at, after[0]!.at)) return undefined;
+  const stationary = samples.every(sample => sample.before.every((ink, index) => ink === sample.after[index])
+    || outlined(sample.before) && outlined(sample.after) && sample.before[4] === sample.after[4]);
+  return stationary ? { from: before[0]!.at, to: after[0]!.at } : undefined;
+}
+
 export function composeCascadeReturn(facts: CascadeReturn): Clause {
   const { intent, samples, roles, completion } = facts;
   const sampleAt = (point: NativePoint) => samples.find(sample => same(point, sample.at));
@@ -200,15 +263,16 @@ export function composeCascadeReturn(facts: CascadeReturn): Clause {
   if (completion) clauses.push(action('complete', { subject: such('SIC'), object: reference('level', completion.level), tense: 'past' }));
   if (!samples.length) return sentences(...clauses, action('remain', { subject: noun('response', { of: targets(intent.targets) }), state: 'unconfirmed' }));
   if (!completion && !['launch', 'continue'].includes(intent.kind)) {
-    if (intent.kind === 'focus') {
-      const stationary = samples.every(sample => !changed(sample) || outlined(sample.before) && outlined(sample.after)
-        && sample.before[4] === sample.after[4]);
-      if (!facts.matched || !cursor || same(cursor, intent.start) || !stationary) return action('remain', {
+    if (intent.kind === 'focus' || intent.kind === 'contact' && intent.goal && same(intent.goal.at, intent.next)) {
+      const transfer = cascadeSelectionTransfer(facts);
+      if (!transfer) return action('remain', {
         subject: noun('transfer', { of: noun('selection') }), state: 'unconfirmed' });
-      return sentences(action('transfer', { subject: noun('selection'), destination: { preposition: 'to', term: named('piece', cursor) }, tense: 'past' }),
+      return sentences(action('transfer', { subject: noun('selection'), destination: { preposition: 'to', term: named('piece', transfer.to) }, tense: 'past' }),
         action('stay', { subject: noun('piece', { plural: true }), manner: 'in place', tense: 'past' }),
-        intent.goal && !same(cursor, intent.goal.at) ? action('remain', { subject: noun('control', { of: named('piece', intent.goal.at) }), state: 'unconfirmed' })
-          : action('test', { object: noun('movement', { of: named('piece', cursor) }) }));
+        ...(intent.contactGuard && same(intent.start, intent.contactGuard) ? [action('stay', { subject: noun('piece', { modifier: 'earlier' }),
+          location: named('guard', intent.contactGuard), tense: 'past' })] : []),
+        intent.goal && !same(transfer.to, intent.goal.at) ? action('remain', { subject: noun('control', { of: named('piece', intent.goal.at) }), state: 'unconfirmed' })
+          : action('test', { object: noun('movement', { of: named('piece', transfer.to) }) }));
     }
     if (!facts.matched || !cursor || !same(cursor, intent.next)) return sentences(
       ...(cursor ? [action('be', { subject: noun('cursor'), location: at(cursor) })] : []),
@@ -228,6 +292,13 @@ export function composeCascadeReturn(facts: CascadeReturn): Clause {
           subject: noun('direction', { modifier: 'exposed', location: at(intent.covered.at) }), object: noun('connection', { modifier: 'planned' }), tense: 'past' })
           : action('remain', { subject: noun('connection', { modifier: 'planned' }), state: 'unconfirmed' }));
       }
+    } else if (intent.kind === 'clear_route') {
+      const old = sampleAt(intent.start);
+      if (intent.branch.some(point => same(point, intent.start)) && !intent.branch.some(point => same(point, cursor))
+        && old && !outlined(old.after)) clauses.push(action('leave', { subject: noun('cursor'),
+        object: noun('route', { modifier: 'planned', location: at(intent.start) }), tense: 'past' }),
+        action('remain', { subject: noun('effect', { of: noun('clearance') }), state: 'unconfirmed' }));
+      else clauses.push(action('remain', { subject: noun('clearance', { of: noun('route', { modifier: 'planned' }) }), state: 'unconfirmed' }));
     } else if (intent.goal) {
       if (same(cursor, intent.goal.at)) clauses.push(action('occupy', { subject: noun('cursor'), object: named(goalName(intent.goal.kind), intent.goal.at) }),
         action('remain', { subject: noun('effect', { of: noun('occupancy') }), state: 'unconfirmed' }));
@@ -244,8 +315,10 @@ export function composeCascadeReturn(facts: CascadeReturn): Clause {
   const otherChanges = branchChanges.length ? [] : junction && changed(junction) ? [junction] : samples.filter(sample =>
     sample.before[4] !== sample.after[4] && !intent.targets.some(target => same(sample.at, target.at)));
   if (otherChanges.length) clauses.push(action('change', {
-    subject: junction && otherChanges[0] === junction ? named('junction', junction.at)
-      : list(otherChanges.slice(0, 3).map(sample => named('square', sample.at))), object: noun('appearance'), tense: 'past' }),
+    subject: junction && otherChanges[0] === junction ? noun('appearance', { of: named('junction', junction.at) })
+      : count('center', otherChanges.length), tense: 'past', destination: { preposition: 'outside', term: noun('branch', { modifier: 'planned' }) } }),
+    ...(junction && otherChanges[0] === junction ? [] : [action('include', { subject: noun('square', { modifier: 'changed', plural: true }),
+      object: list(otherChanges.slice(0, 3).map(sample => named('square', sample.at))) })]),
     action('stay', { subject: noun('branch', { modifier: 'planned' }), state: 'unchanged', tense: 'past' }));
   const pending: { at: NativePoint }[] = [];
   for (const target of intent.targets) {
@@ -256,10 +329,18 @@ export function composeCascadeReturn(facts: CascadeReturn): Clause {
       object: noun('appearance', { modifier: 'active' }), tense: 'past' }));
     else {
       pending.push(target);
-      if (changed(sample)) clauses.push(action('change', { subject: named('target', target.at), object: noun('appearance'), tense: 'past' }));
-      clauses.push(action('remain', { subject: noun('activation', { of: named('target', target.at) }), state: 'unconfirmed' }));
+      if (before === 'activated' && sample.after.every(ink => ink === sample.after[0])) clauses.push(
+        action('show', { subject: named('target', target.at), object: noun('appearance', { modifier: 'active' }), tense: 'past',
+          destination: { preposition: 'before', term: noun('command') } }),
+        action('lose', { subject: named('target', target.at), object: noun('outline', { article: 'its' }), tense: 'past' }));
+      else {
+        if (changed(sample)) clauses.push(action('change', { subject: noun('appearance', { of: named('target', target.at) }), tense: 'past' }));
+        clauses.push(action('remain', { subject: noun('activation', { of: named('target', target.at) }), state: 'unconfirmed' }));
+      }
     }
   }
+  if (completion && intent.targets.length > 1 && pending.length) clauses.push(action('remain', {
+    subject: noun('condition', { modifier: 'exact', of: noun('completion', { of: noun('group') }) }), state: 'unconfirmed' }));
   if (!completion) {
     if (facts.matched && (branchChanges.length || otherChanges.length) && pending.length) clauses.push(action('test', { subject: such('SIC'), tense: 'can',
       object: noun('activation', { of: targets(pending) }), instrument: noun('advance', { modifier: 'next' }) }));

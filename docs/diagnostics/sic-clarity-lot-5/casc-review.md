@@ -1,3 +1,13 @@
+# CASC — current resume pointer
+
+The native source **899b8ac5ebb04846ad000d3fe9f085180d71cbe1** has now been replayed from L1 and all **95 actions / 285 fields** have been read chronologically. The result, same-action comparisons, separate proposed Observed judgments, audit proofs, limited score and next exact action are in [casc-899-review.md](casc-899-review.md) and [casc-899-review.json](casc-899-review.json).
+
+Verified: six levels, 95 actions and the complete F path unchanged. Editorial eligibility at that SHA: Why 20/95, Check 91/95, rendered Observed 0/95; separate proposed Observed 78/95. Actual dynamic score 2.9/5; hypothetical result-candidate score 3.6/5; neither credits the unreplayed follow-up. Current follow-up source blobs are listed in that review and await the coordinator's new branch SHA, full gates and serial CASC replay.
+
+The following note is the preserved initial source preparation, before the native source899 review. Its historical F anchors remain useful; its earlier “pending replay” status is superseded by the current review above.
+
+---
+
 # CASC — lot 5, source review before the second series
 
 Status: **source prepared; native replay and candidate field admission pending**. Branch destination: `codex/sic-clarity-lot-5`. Base inspected: main `966661d1a2537918c5bb9be20f980efafdabd2ef`; isolated working base `1f0a540`. The final branch commit SHA is to be recorded by the series coordinator after applying the blobs. No merge, publication, or admission registry change belongs to this preparation.

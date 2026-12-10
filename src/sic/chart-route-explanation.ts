@@ -3,6 +3,7 @@ import type { NativeBox, NativeObservation, NativeRows } from '../logos-engine/v
 import { measureChangedRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import { choiceRationale } from './choice-rationale.ts';
 import type { ChartChoiceFacts } from './choice-progress-rationales.ts';
+import { readChartContinuationReturn, composeChartContinuationReturn, type ChartContinuationReturn } from './chart-route-continuation-explanation.ts';
 import { action, check, color, compareTerms, count, input, noun, reference, relate, sentences, site, such, termList,
   type Clause } from './reasoning-english.ts';
 
@@ -34,7 +35,13 @@ export function chartRouteExplanation(facts: ChartRouteChoiceFacts, evidence: re
       ? noun('room', { modifier: facts.positionKnowledge, location: pixel(facts.positions[0]!) })
       : count('room', facts.positions.length, undefined, 'possible');
     if (facts.positions.length > 1) why.push(action('agree', { subject: origin, destination: { preposition: 'on', term: selected } }));
-    why.push(facts.landingOptions === facts.positions.length
+    if (facts.positions.length > 1 && facts.landingOptions < facts.positions.length) {
+      for (const branch of facts.routes) if (branch[0]) why.push(branch.length === 1 && same(branch[0].to, facts.target)
+        ? action('reach', { subject: noun('move', { modifier: 'current' }), object: target, tense: 'can',
+          origin: noun('room', { modifier: 'possible', location: pixel(branch[0].from) }) })
+        : action('begin', { subject: selected, object: noun('route', { modifier: 'shortest', of: count('move', branch.length) }),
+          origin: noun('room', { modifier: 'possible', location: pixel(branch[0].from) }), destination: { preposition: 'toward', term: target } }));
+    } else why.push(facts.landingOptions === facts.positions.length
       ? action('predict', { subject: noun('map'), content: action('reach', { subject: selected, object: target, origin, tense: 'would' }) })
       : action('begin', { subject: selected, object: route, origin, destination: { preposition: 'toward', term: target } }));
     why.push(action('match', { subject: target, object: noun('mark', { modifier: 'initial' }) }));
@@ -89,7 +96,7 @@ export interface ChartCompletion extends ReturnBase {
   readonly finishingOrigins: readonly ChartPoint[]; readonly possibleOrigins: readonly ChartPoint[];
   readonly alternatingViews: boolean; readonly landingConfirmed: false;
 }
-export type ChartRouteReturn = ChartSlotGain | ChartUnlocatedRoom | ChartCompletion;
+export type ChartRouteReturn = ChartSlotGain | ChartUnlocatedRoom | ChartCompletion | ChartContinuationReturn;
 const base = (before: NativeObservation, after: NativeObservation, input: string) => ({
   schema: 'sic.chart-route-return.v1' as const, beforeRef: before.observation_ref, afterRef: after.observation_ref, input,
 });
@@ -171,6 +178,8 @@ export function measureChartCompletion(args: { before: NativeObservation; after:
 export function readChartRouteReturn(value: unknown, beforeRef: string, afterRef: string): ChartRouteReturn | undefined {
   if (!value || typeof value !== 'object') return;
   const f = value as ChartRouteReturn;
+  if (f.kind === 'slot_consumption' || f.kind === 'unchanged_room' || f.kind === 'registered_chart')
+    return readChartContinuationReturn(f, beforeRef, afterRef);
   if (f.schema !== 'sic.chart-route-return.v1' || f.beforeRef !== beforeRef || f.afterRef !== afterRef
     || !/^ACTION[1-4]$/.test(f.input)) return;
   if (f.kind === 'completion') {
@@ -198,6 +207,8 @@ export function readChartRouteReturn(value: unknown, beforeRef: string, afterRef
 }
 
 export function composeChartRouteReturn(facts: ChartRouteReturn): Clause {
+  if (facts.kind === 'slot_consumption' || facts.kind === 'unchanged_room' || facts.kind === 'registered_chart')
+    return composeChartContinuationReturn(facts);
   if (facts.kind === 'slot_gain') {
     const namedSlots = termList(...facts.slots.map(slot => noun('slot', { location: pixel([
       Math.floor((slot.box[0] + slot.box[2]) / 2), Math.floor((slot.box[1] + slot.box[3]) / 2)]) })));
@@ -221,11 +232,16 @@ export function composeChartRouteReturn(facts: ChartRouteReturn): Clause {
       destination: { preposition: 'for', term: noun('route', { modifier: 'next' }) } }));
   }
   const target = mark(facts.target, facts.targetInk);
-  return sentences(action('predict', { subject: noun('map'), tense: 'past', content: action('reach', {
+  return sentences(...(facts.finishingOrigins.length < facts.possibleOrigins.length ? [action('predict', { subject: noun('map'),
+    object: noun('arrival', { location: target }), origin: count('room', facts.finishingOrigins.length, facts.possibleOrigins.length, 'possible'), tense: 'past' })] : []),
+  action('predict', { subject: noun('map'), tense: 'past', content: action('reach', {
     subject: command(facts.input), object: target, origin: rooms(facts.finishingOrigins), tense: 'would' }) }),
   action('record', { subject: noun('game'), object: noun('completion', { of: reference('level', facts.completedLevel) }), tense: 'past' }),
   action('suggest', { subject: noun('advance', { modifier: 'official' }), content: action('complete', {
     subject: noun('arrival', { location: target }), object: reference('level', facts.completedLevel), tense: 'can' }) }),
+  ...(facts.finishingOrigins.length < facts.possibleOrigins.length ? [relate('if',
+    action('support', { subject: noun('advance', { modifier: 'official' }), object: noun('origin', { modifier: 'inferred', location: rooms(facts.finishingOrigins) }) }),
+    action('produce', { subject: noun('arrival', { location: target }), object: noun('advance', { modifier: 'official' }), tense: 'past' }))] : []),
   ...(facts.alternatingViews ? [action('show', { subject: noun('animation', { modifier: 'returned' }), object: count('view', 2, undefined, 'alternating'), tense: 'past' })] : []),
   action('confirm', { subject: noun('return'), object: noun('landing', { location: target }), negative: true }));
 }

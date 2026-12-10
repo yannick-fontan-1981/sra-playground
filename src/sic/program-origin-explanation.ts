@@ -75,7 +75,8 @@ export function programOriginExplanation(facts: ProgramOriginFacts, evidence: re
         ...(facts.strategy.includes('compatible_origin') || facts.repeat || facts.neighbor
           ? [check(action('reach', { subject: piece(), object: destination }))] : []))
     : sentences(check(action('appear', { subject: piece(), location: pixel(facts.origin) }), 'that'),
-        check(action('stay', { subject: pair(instructionShapes(facts.instructions), noun('node', { modifier: 'other', plural: true })), state: 'unchanged' }), 'that'));
+        check(action('stay', { subject: instructionShapes(facts.instructions), state: 'unchanged' }), 'that'),
+        check(action('stay', { subject: noun('node', { modifier: 'other', plural: true }), state: 'unchanged' }), 'that'));
   return choiceRationale(criterion, sentences(...clauses), { ...facts }, evidence, { expected });
 }
 
@@ -186,8 +187,10 @@ export function composeProgramOriginReturn(f: ProgramOriginReturn): Clause {
     const p = f.placement!;
     clauses.push(p.confirmed ? action('appear', { subject: noun('piece', { ink: p.color! }), location: pixel(f.origin), tense: 'past' })
       : action('confirm', { subject: noun('return'), object: noun('placement', { location: pixel(f.origin) }), tense: 'past', negative: true }));
-    if (p.instructionsUnchanged && p.otherNodesUnchanged) clauses.push(action('stay', {
-      subject: pair(instructionShapes(f.instructions), noun('node', { modifier: 'other', plural: true })), state: 'unchanged', tense: 'past' }));
+    if (p.instructionsUnchanged) clauses.push(action('stay', {
+      subject: instructionShapes(f.instructions), state: 'unchanged', tense: 'past' }));
+    if (p.otherNodesUnchanged) clauses.push(action('stay', {
+      subject: noun('node', { modifier: 'other', plural: true }), state: 'unchanged', tense: 'past' }));
     if (p.confirmed) clauses.push(action('allow', { subject: noun('placement', { modifier: 'confirmed' }),
       object: noun('run', { of: noun('program', { modifier: 'displayed' }) }), instrument: input(f.launch) }));
   } else {
