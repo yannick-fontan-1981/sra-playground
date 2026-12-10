@@ -373,3 +373,12 @@ La revue finale de cette source est maintenant commise : 70 actions / 210 champs
 A596 reste orange sur ce SHA car la relation « directly in front » disponible n’est pas encore dite. Son correctif privé et la variante de formulation « in front of » sont la seule modification encore préparée. La nouvelle note ne sera pas transmise à une source ultérieure sans revue du delta.
 
 **Prochaine action exacte :** appliquer ce delta module/test, passer les mêmes tests et le rejeu WA30 depuis L1, puis fermer la remise. Pour la relecture suivante du lot après ce palier : GABA L1 A15–47, à partir du reçu `745d9eb4` (les 14 premières actions seules ont été relues) ; ne pas relancer d’abord le jeu. Le rapprochement commun garde GRIL L6 A40–43 comme premier cas.
+
+
+## Dernier delta privé WA30 : relation devant et retour de réfutation
+
+La source de départ est `1d433334430e6531bba4949b8f08673cb2d48821`, revue sur 70 actions. Le producteur privé dit maintenant « in front of » seulement lorsque la position, l'orientation et la cellule cible établissent la relation. A558 et A559 reprennent les tuples [cellule, bord] conservés par SIC et la référence du retour qui contredit l'attente. A570 reste sans détail inventé : ses scalaires 4/4 sont des codes de bord et ne fournissent pas la cellule absente.
+
+Le module et ses tests seuls changent ; le demandeur, la recherche, les commandes et la grammaire restent identiques. Les 19 tests privés prévus incluent la fidélité des tuples, la présence de la preuve, les cas incomplets et la conservation JSON native. Les archives 1d433334 sont corrigées uniquement pour classer ces faits comme disponibles ou absents ; leurs verdicts restent liés à cette ancienne source.
+
+**Prochaine action exacte :** attendre les contrôles TypeScript/tests et le rejeu WA30 depuis L1 déclenchés par ce commit ; relever son SHA et son run. Relire le delta natif des mêmes 70 actions, vérifier l'identité des champs conservés, puis fixer la remise. Aucun autre jeu n'est relancé.

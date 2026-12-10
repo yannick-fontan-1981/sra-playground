@@ -87,7 +87,7 @@ test('release Why retains the resting condition and Check preserves the actual f
 
 test('interception retains both locations and the timed turn is linked to the predicted arrival',()=>{
   const route=sample(587);
-  assert.match(text(route),/facing contact with the other carrier at row 12, column 4/);
+  assert.match(text(route),/contact with the other carrier at row 12, column 4/);
   assert.match(text(route),/must have the downward orientation at row 11, column 4/);
   route.facts.goal=[1,2];assert.match(text(route),/contact of the other carrier at row 3, column 2/);
   const timed=sample(595);
@@ -156,11 +156,11 @@ test('a single coupling witness does not become a fabricated witnessed movement'
 test('transferred attachment keeps the already-facing condition only when pose and face prove it',()=>{
   for(const sequence of [553,563]){
     const row=sample(sequence),before=structuredClone(row),why=text(row);
-    assert.match(why,/occupies the facing contact of the controlled carrier/);
+    assert.match(why,/is in front of the controlled carrier/);
     assert.match(why,/Space tests the attachment/);
     assert.deepEqual(row,before);
     row.facts.face=[1,0];
-    assert.doesNotMatch(text(row),/occupies the facing contact/);
+    assert.doesNotMatch(text(row),/is in front of/);
     assert.match(text(row),/Space tests the attachment/);
   }
 });
@@ -173,7 +173,7 @@ test('interception facing belongs to the planned stance, not the current travell
     const required:[number,number]=[row.facts.goal![0]-stance[0],row.facts.goal![1]-stance[1]];
     row.facts.face=[-required[1],required[0]];
     assert.ok(text(row).includes(expected));
-    assert.match(text(row),/prepare the facing contact with the other carrier/);
+    assert.match(text(row),/prepare the contact with the other carrier/);
     row.facts.goal=stance;
     assert.doesNotMatch(text(row),/must have the .* orientation/);
   }
@@ -214,4 +214,68 @@ test('the extra selected contact remains explicit native JSON and changes no com
   assert.doesNotThrow(()=>retainNativeJson(choice(absent)));
   const invalid={...choice(absent),facts:{...absent.facts,transfer:{...absent.facts.transfer!,receivingContact:undefined}}};
   assert.throws(()=>retainNativeJson(invalid),/explicit JSON values/);
+});
+
+test('carrier contact names the verified front relation and keeps the uncertain removal test',()=>{
+  const row=sample(596),before=structuredClone(row),why=text(row);
+  assert.deepEqual(row.facts.pose,[4,6]);assert.deepEqual(row.facts.face,[0,-1]);assert.deepEqual(row.facts.goal,[4,5]);
+  assert.match(why,/The other carrier at row 6, column 5 is in front of the controlled carrier at row 7, column 5/);
+  assert.match(why,/Check whether Space clears the route of the delivery/);
+  assert.doesNotMatch(why,/facing contact|disappeared|was removed/);
+  assert.deepEqual(row,before);assert.doesNotThrow(()=>retainNativeJson(choice(row)));
+  const expected=text(row,'expected');
+  row.facts.face=[1,0];
+  assert.doesNotMatch(text(row),/is in front of/);
+  assert.match(text(row),/occupies the contact at row 6, column 5/);
+  assert.match(text(row,'expected'),/rightward orientation/);
+  row.facts.face=before.facts.face;assert.equal(text(row,'expected'),expected);
+  delete row.facts.goal;assert.doesNotMatch(text(row),/is in front of|undefined|NaN/);
+});
+
+test('part refutations render only retained cell and border tuples from the already received return',()=>{
+  for(const sequence of [558,559]){
+    const row=sample(sequence),before=structuredClone(row),revision=row.facts.revision!;
+    assert.equal(revision.cause,'parts');assert.ok(row.evidence.includes(revision.observationRef));
+    assert.deepEqual(revision.expected,sequence===558?[[[11,3],3]]:[[[12,3],null]]);
+    assert.deepEqual(revision.actual,sequence===558?[[[11,3],5]]:[[[12,3],5]]);
+    const why=text(row),c=choice(row);
+    assert.match(why,/earlier route expected/);
+    assert.match(why,/return of the earlier action showed/);
+    assert.match(why,sequence===558?/expected a piece with the .* border at row 4, column 12/:/expected no piece at row 4, column 13/);
+    assert.match(why,sequence===558?/showed a piece with the .* border at row 4, column 12/:/showed a piece with the .* border at row 4, column 13/);
+    assert.doesNotMatch(why,/empty receiver|will show|will contradict/);
+    assert.ok(JSON.stringify(c.clause).includes('"evidenceActionRef":"'+revision.observationRef+'"'));
+    const captured=captureChoiceRationale(c,row.capturedAt,row.continuation??undefined)!;
+    assert.ok(captured);assert.equal(revision.observationRef,row.capturedAt.observationRef);
+    assert.ok(renderSentence(captured.clause,row.palette).includes('return of action '+row.capturedAt.sequence+' showed'));
+    assert.doesNotThrow(()=>retainNativeJson(c));assert.doesNotThrow(()=>retainNativeJson(captured));
+    assert.deepEqual(c.facts,row.facts);assert.deepEqual(c.evidence,[...new Set(row.evidence)]);assert.deepEqual(row,before);
+    const changed=sample(sequence);changed.facts.revision!.actual=[[(sequence===558?[11,3]:[12,3]),null]];
+    if(sequence===558)assert.match(text(changed),/showed no piece at row 4, column 12/);
+    else assert.doesNotMatch(text(changed),/earlier route expected|showed no piece/);
+  }
+});
+
+test('refutation tuple boundaries do not invent an absent cell, empty receiver or historical action',()=>{
+  const scalar=sample(570);
+  assert.equal(scalar.facts.revision!.expected,4);assert.equal(scalar.facts.revision!.actual,4);
+  assert.match(text(scalar),/earlier return contradicted the projected placement/);
+  assert.doesNotMatch(text(scalar),/earlier route expected|return of the earlier action showed/);
+  for(const invalid of [undefined,4,[],[[[11,3]]],[[[11,3],null],[[11,3],5]],[[[11,-1],3]]] as unknown[]){
+    const row=sample(558);
+    if(invalid===undefined)delete row.facts.revision!.expected;else row.facts.revision!.expected=invalid;
+    assert.match(text(row),/earlier return contradicted the projected placement/);
+    assert.doesNotMatch(text(row),/earlier route expected|return of the earlier action showed/);
+    assert.doesNotThrow(()=>retainNativeJson(choice(row)));
+  }
+  const otherCell=sample(558);otherCell.facts.revision!.actual=[[[12,3],5]];
+  assert.doesNotMatch(text(otherCell),/earlier route expected|return of the earlier action showed/);
+  const missingProof=sample(558),ref=missingProof.facts.revision!.observationRef;
+  missingProof.evidence=missingProof.evidence.filter(item=>item!==ref);
+  assert.doesNotMatch(text(missingProof),/earlier route expected|return of the earlier action showed/);
+  const historical=sample(558),earlier=historical.evidence.find(item=>item!==historical.capturedAt.observationRef)!;
+  assert.ok(earlier);historical.facts.revision!.observationRef=earlier;
+  const captured=captureChoiceRationale(choice(historical),historical.capturedAt,historical.continuation??undefined)!;
+  assert.ok(captured);assert.ok(JSON.stringify(captured.clause).includes('"evidenceActionRef":"'+earlier+'"'));
+  assert.doesNotMatch(renderSentence(captured.clause,historical.palette),new RegExp('return of action '+historical.capturedAt.sequence+' showed'));
 });

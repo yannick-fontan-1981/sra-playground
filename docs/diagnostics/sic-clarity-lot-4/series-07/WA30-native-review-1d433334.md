@@ -76,11 +76,12 @@ Final : “The controlled carrier must have the downward orientation at row 11, 
 | Actions globales | Lacune conservée | Propriété |
 | --- | --- | --- |
 | 548–549 | Préparation, repère en pixels et témoin historique insuffisants | Préparation et rendu communs |
-| 558–559, 570 | “projected placement” n’identifie pas la condition réfutée | Attentes exactes du garde absentes des faits du choix ; ne pas les reconstruire depuis le retour |
+| 558–559 | “projected placement” perd les cellules et bords réellement retenus | **Privé, faits disponibles** dans revision.expected et revision.actual |
+| 570 | “projected placement” ne localise pas la condition réfutée | Les seules valeurs scalaires de bord expected=4 et actual=4 ne suffisent pas à identifier cette condition |
 | 596 | “occupies the contact” perd “directly in front” | **Privé, faits disponibles** : pose [4,6] + face [0,-1] = goal [4,5] |
 | 612–613 | Positions et compte correctement datés comme antérieurs, mais données externes actuelles absentes ; vrai témoin A610 non numéroté | Retour revalidé à retenir et rang historique à rendre |
 
-À A557, le bord 5 observé contredit le bord 3 attendu en ligne 4, colonne 12 ; A558 comporte une pièce inattendue en ligne 4, colonne 13. Ces constats d’audit ne doivent pas être transformés artificiellement en faits que le choix aurait retenus.
+La relecture des huit Why corrige une classification initiale trop large : **A558 retient réellement** revision.expected=[[[11,3],3]] et revision.actual=[[[11,3],5]], soit le bord attendu 3 puis le bord observé 5 à la ligne 4, colonne 12. **A559 retient réellement** expected=[[[12,3],null]] et actual=[[[12,3],5]], soit l’absence de pièce attendue puis une pièce au bord 5 à la ligne 4, colonne 13. Leur rendu peut être corrigé dans le producteur privé. Les attentes du Check projeté courant restent un problème distinct. À A570, les scalaires expected=4 et actual=4 proviennent du bord de repos et du bord observé (describeWalkDivergence, ligne 323), pas de comptes. La cellule withdrawnContact et le rôle de cette attente ne sont pas retenus dans sa révision ; ces deux valeurs égales ne permettent pas de reconstruire la condition de repos contradictoire.
 
 Les **23 Check orange** restent les deux préparations et les 21 contrôles projetés insuffisamment localisés. Les **68 Observed orange** restent indépendants : leurs descriptions génériques perdent des résultats physiques utiles. À A613, la victoire officielle ne remplace pas la nouvelle pièce au repos en ligne 6, colonne 8, les 9 pièces visiblement au repos sur 13 et la question du critère complet de victoire.
 
@@ -102,4 +103,4 @@ Sélectionner WA30 et la session associée au source `1d433334`.
 
 ## Reprise exacte
 
-Archiver cette revue sur la branche dédiée avec **A596 encore orange sur 1d433334**. Préparer ensuite l’ultime correction privée autorisée de la relation devant et de sa tournure naturelle, avec tests causaux, sans modifier l’appelant ni la recherche. Ne pas reconstruire les conditions réfutées A558–559 ou les positions externes A612–613. Root seul commet et demande le dernier rejeu WA30 depuis le niveau 1 ; aucun autre jeu n’est relancé.
+Archiver cette revue sur la branche dédiée avec **A596 encore orange sur 1d433334**. Préparer ensuite l’ultime correction privée autorisée de la relation devant et de sa tournure naturelle, avec tests causaux, sans modifier l’appelant ni la recherche. Rendre aussi les tuples de réfutation réellement retenus à A558–559 ; ne pas reconstruire la condition absente à A570 ni les positions externes A612–613. Root seul commet et demande le dernier rejeu WA30 depuis le niveau 1 ; aucun autre jeu n’est relancé.

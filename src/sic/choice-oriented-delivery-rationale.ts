@@ -11,6 +11,39 @@ const direction=([x,y]:Cell)=>x>0?'rightward' as const:x<0?'leftward' as const:y
 const locatedPart=(f:DeliveryChoiceFacts,p:Cell)=>noun('piece',{location:at(p),...(f.currentPartInk===undefined?{}:{with:noun('border',{ink:f.currentPartInk})})});
 const same=(a:Cell,b:Cell)=>a[0]===b[0]&&a[1]===b[1];
 const controlled=(f:DeliveryChoiceFacts)=>noun('carrier',{modifier:'controlled',location:at(f.pose)});
+const inFrontOf=(subject:Term,carrier:Term):Clause=>action('be',{subject,
+  destination:{preposition:'in',term:{kind:'noun',head:'front',of:carrier}}});
+type PartRevision=readonly [Cell,number|null];
+function partRevisions(value:unknown):readonly PartRevision[]|undefined {
+  if(!Array.isArray(value)||!value.length)return;
+  if(!value.every(item=>Array.isArray(item)&&item.length===2&&Array.isArray(item[0])&&item[0].length===2
+    &&item[0].every((n:unknown)=>typeof n==='number'&&Number.isSafeInteger(n)&&n>=0)
+    &&(item[1]===null||typeof item[1]==='number'&&Number.isSafeInteger(item[1])&&item[1]>=0)))return;
+  const cells=value.map(item=>item[0].join(','));
+  return new Set(cells).size===cells.length?value as unknown as readonly PartRevision[]:undefined;
+}
+function revisionClauses(f:DeliveryChoiceFacts,evidence:readonly string[]):Clause[] {
+  const revision=f.revision!;
+  const fallback=action('contradict',{subject:noun('return',{modifier:'earlier'}),object:noun(
+    revision.cause==='facing'?'orientation':revision.cause==='cargo'?'attachment':revision.cause==='parts'?'placement':'landing',
+    {modifier:'projected'}),tense:'past'});
+  if(revision.cause!=='parts'||!evidence.includes(revision.observationRef))return [fallback];
+  const expected=partRevisions(revision.expected),actual=partRevisions(revision.actual);
+  // describeWalkDivergence retains [cell, border] pairs for the same changed
+  // cells. A null border means no part at that cell, not an empty receiver.
+  // Scalar revisions (including the unlocated 4/4 resting check) lack this
+  // shape; never reconstruct their missing cell or condition.
+  if(!expected||!actual||expected.length!==actual.length
+    ||expected.some(([cell,border],i)=>!same(cell,actual[i]![0])||border===actual[i]![1]))return [fallback];
+  const returned=noun('return',{of:noun('action',{modifier:'earlier',evidenceActionRef:revision.observationRef})});
+  const observedPart=(cell:Cell,border:number|null):Term=>noun('piece',{
+    article:border===null?'no':'a',location:at(cell),...(border===null?{}:{with:noun('border',{ink:border})})});
+  return [action('contradict',{subject:returned,object:noun('placement',{modifier:'projected'}),tense:'past'}),
+    ...expected.flatMap(([cell,border],i)=>[
+      action('expect',{subject:noun('route',{modifier:'earlier'}),object:observedPart(cell,border),tense:'past'}),
+      action('show',{subject:returned,object:observedPart(cell,actual[i]![1]),tense:'past'}),
+    ])];
+}
 const turnsInPlace=(f:DeliveryChoiceFacts)=>!!f.prediction&&same(f.pose,f.prediction.pose)&&!same(f.face,f.prediction.face);
 function attachmentApproach(f:DeliveryChoiceFacts,position:Cell,part:Cell):Clause {
   const carrier=controlled(f),piece=locatedPart(f,part),test=noun('test',{article:'a',of:noun('attachment',{article:undefined})});
@@ -18,7 +51,7 @@ function attachmentApproach(f:DeliveryChoiceFacts,position:Cell,part:Cell):Claus
     return action('rotate',{subject:carrier,manner:'in place',destination:{preposition:'toward',term:piece},
       purpose:action('prepare',{object:test})});
   if(same(f.pose,position)&&same([f.pose[0]+f.face[0],f.pose[1]+f.face[1]],part))
-    return action('occupy',{subject:piece,object:noun('contact',{modifier:'facing',of:carrier})});
+    return inFrontOf(piece,carrier);
   return action('approach',{subject:carrier,object:target('position',position),
     purpose:action('align',{object:noun('orientation'),destination:{preposition:'toward',term:piece},
       purpose:action('prepare',{object:test})})});
@@ -92,7 +125,7 @@ export function deliveryChoiceRationale(f:DeliveryChoiceFacts,evidence:readonly 
     if(contactFace&&Math.abs(contactFace[0])+Math.abs(contactFace[1])===1) {
       clauses.push(action('have',{subject:noun('carrier',{modifier:'controlled'}),tense:'must',
         object:noun('orientation',{modifier:direction(contactFace)}),location:at(stance),
-        purpose:action('prepare',{object:noun('contact',{modifier:'facing',
+        purpose:action('prepare',{object:noun('contact',{
           with:noun('carrier',{modifier:'other'}),location:at(f.goal!)})})}));
     }else clauses.push(action('require',{subject:noun('contact',{of:noun('carrier',{modifier:'other'}),...(f.goal?{location:at(f.goal)}:{})}),object:noun('alignment',{location:at(stance)})}));
     if(f.interceptApproach.forecastTurns!==undefined)clauses.push(action('predict',{subject:noun('return',{modifier:'earlier',plural:true}),
@@ -103,7 +136,9 @@ export function deliveryChoiceRationale(f:DeliveryChoiceFacts,evidence:readonly 
     clauses.push(check(action('clear',{subject:noun('contact'),object:noun('route',{of:noun('delivery')})})));
   }else if(f.intercept){
     criterion='delivery.test_interfering_carrier';
-    clauses.push(action('occupy',{subject:noun('carrier',{modifier:'other'}),object:target('contact',f.goal)}));
+    if(f.goal&&same([f.pose[0]+f.face[0],f.pose[1]+f.face[1]],f.goal))
+      clauses.push(inFrontOf(noun('carrier',{modifier:'other',location:at(f.goal)}),controlled(f)));
+    else clauses.push(action('occupy',{subject:noun('carrier',{modifier:'other'}),object:target('contact',f.goal)}));
     clauses.push(check(action('clear',{subject:chosen,object:noun('route',{of:noun('delivery')})})));
   }else if(f.selection?.mode==='free_space'){
     criterion='delivery.reposition_after_contact_trials';
@@ -141,7 +176,7 @@ export function deliveryChoiceRationale(f:DeliveryChoiceFacts,evidence:readonly 
     }
     else if(f.intent==='attach') {
       if(same([f.pose[0]+f.face[0],f.pose[1]+f.face[1]],route.part))
-        clauses.push(action('occupy',{subject:part,object:noun('contact',{modifier:'facing',of:controlled(f)})}));
+        clauses.push(inFrontOf(part,controlled(f)));
       clauses.push(action('test',{subject:chosen,object:noun('attachment',{of:part}),purpose:action('carry',{object:part,destination:{preposition:'to',term:landing}})}));
     }
     else if(f.held) {
@@ -216,9 +251,7 @@ export function deliveryChoiceRationale(f:DeliveryChoiceFacts,evidence:readonly 
     if(f.measured)clauses.push(action('move',{subject:chosen,object:noun('carrier'),tense:'past'}));
   }
   if(f.ownTransport&&f.held)clauses.unshift(action('follow',{subject:held,object:noun('carrier'),tense:'past'}));
-  if(f.revision)clauses.unshift(action('contradict',{subject:noun('return',{modifier:'earlier'}),object:noun(
-    f.revision.cause==='facing'?'orientation':f.revision.cause==='cargo'?'attachment':f.revision.cause==='parts'?'placement':'landing',
-    {modifier:'projected'}),tense:'past'}));
+  if(f.revision)clauses.unshift(...revisionClauses(f,evidence));
   return choiceRationale(criterion,sentences(...clauses),{...f},evidence,{expected:deliveryExpected(f)});
 }
 
