@@ -2,12 +2,14 @@
 
 Branche : `codex/sic-clarity-lot-4`. Base main / PR #318 : `966661d1a2537918c5bb9be20f980efafdabd2ef`.
 
-## Point vérifié du 10 décembre, série 08
+## Reprise après la série 09
 
-[Source et preuves](series-08/README.md) au SHA `16bdfeec90922c1fd5196987584369201e865e00`. GABA et MIND ont terminé leurs douze niveaux en 540 actions. Quatre comparaisons avec F concordent pour chacun. Les 52 tests passent. En GABA A30, la destination seule est remplacée par le lien entre la tuile à gauche du pion et sa future case de dépôt. Les notes antérieures restent datées jusqu'à consolidation.
+Source vérifiée `10fd60d6b8b65ddd8c83035bea7b7991acaba6b0`. [Série 09](series-09/README.md) avec 63 tests, trois rejeux depuis L1, 561 actions et 16 niveaux identiques à F. A357 de GABA cite le changement d'une seule tuile à A356 avant de recalculer la livraison. HANO situe les pièces de la paire centrale. HPDL conserve en orange les couleurs que le rendu confond.
 
-**Série 09 soumise** — rattacher le retour partiel GABA A356 au nouveau plan d'A357, vérifier HANO A13–16 et A51–52 et HPDL A39–45, rejouer les trois depuis L1. **Prochaine action** — lire les trois reçus et vérifier les jonctions A356–357, A51–52 et A44–45 sur le SHA du push. Le regroupement des réponses de MIND A13 et A37 suivra.
+[Revue MIND 08](series-08/MIND-full-16bdfeec.md) sur 93/93, 4,1/5 et 91/93/0 champs candidats. [Reçu 08](series-08/README.md) et matrices historiques HANO, HPDL sous série 09. L'index du palier précédent n'est pas encore consolidé.
 
+**Prochaine action** — expliquer les deux rotations supplémentaires en GABA A281 et A319, l'union des réponses sous plusieurs règles en MIND A13 et A37, et le contact de la pièce suivante sur les supports temporaires de HANO. Relire les trois rejeux L1 sur la source de série 10.
+ 
 ## État historique du palier précédent
 
 **Dernier code vérifié : `d34b1d497de7a9d7ef388d6a1b864c5b6aaaa1da`.** Les notes et les reçus des autres jeux gardent leurs sources individuelles dans [review-index.json](review-index.json). Le [bilan de remise](delivery.md) contient les exemples avant/après, les preuves, les limites et les artefacts. L'[historique complet](history-20261210.md) conserve les points de sauvegarde des séries.
