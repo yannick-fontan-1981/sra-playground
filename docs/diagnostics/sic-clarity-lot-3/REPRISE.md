@@ -16,6 +16,17 @@ La fusion reprend les 117 fichiers de la PR. Le contenu Git du commit intégré 
 
 Du premier démarrage à la fin de la réconciliation, la continuité a pris 1 042,70 s. Les étapes de rejeu des 26 cohortes cumulent 2 759,22 s avec un pic de 8. En incluant les deux campagnes supplémentaires et leurs vérifications, le cumul atteint 3 216,12 s avec un pic de 9. Les dix rejeux stricts cumulent 1 412,81 s avec un pic de 5 sur 523,66 s de temps mural. Aucun contrôle de la PR n’a dû être relancé à la reprise.
 
+### Contrôles après fusion sur `1e48ce6c`
+
+Les deux exécutions automatiques de `main` ont réussi sur le SHA intégré. Les 28 artefacts de continuité portent ce SHA. Les 175 lignes de la [réconciliation finale](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48643494123/job/149514046810) sont identiques à celles de la PR sur toutes les colonnes, y compris les effets physiques, les gestes en continuation et les longueurs de série. SS01 retrouve 36, 32, 42, 79, 61, 116, 37 et 41 gestes. SS05 retrouve 36, 65, 51, 87, 31, 26, 59 et 38 gestes.
+
+| Exécution sur `main` | Résultat | Temps mural | Rejeux cumulés | Pic simultané |
+| --- | --- | ---: | ---: | ---: |
+| [Continuité 48643494123](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48643494123) | 30 tâches sur 30, avec les campagnes SS08 et SS09 | 1 383,39 s | 3 207,35 s | 10 |
+| [Budgets d’origine 48643494162](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48643494162) | 11 tâches sur 11, mêmes nombres de niveaux et de commandes par jeu | 858,60 s | 1 565,60 s | 5 |
+
+Pour les seules 26 cohortes, les étapes de rejeu cumulent 2 797,24 s avec un pic de 8. Les temps muraux vont du début du premier journal à la fin du dernier contrôle. Les cumuls couvrent les étapes de rejeu, hors installation et transfert des artefacts.
+
 ### Où lire les preuves
 
 Dans **Resolution Summary**, choisir le niveau, saisir le numéro global sans la lettre A dans **Action number**, puis cliquer sur **Go to action**. Ouvrir les renvois de la chronologie pour retrouver l’image ou l’action citée. [Comparaisons et preuves de la version intégrée](https://github.com/yannick-fontan-1981/sra-playground/blob/1e48ce6c03513fe87ef14be3f751fe5031a7fd01/docs/diagnostics/sic-clarity-lot-3/series-17.md).
