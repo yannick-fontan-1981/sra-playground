@@ -13,6 +13,8 @@ const { chromium } = await import(process.env.PLAYWRIGHT_MODULE ? pathToFileURL(
 const output = resolve(process.argv[2]); mkdirSync(output, { recursive: true });
 const request = JSON.parse(readFileSync(process.argv[3] ?? 'docs/diagnostics/sic-clarity-lot-1/viewer-request.json', 'utf8'));
 assert.equal(request.schema, 'sic.clarity-lot-1-viewer-request.v1');
+const subpath = request.campaign === 2 ? '/campaign-2' : '';
+const campaign = request.campaign === 2 ? '&campaign=2' : '';
 const viewerSha = execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
 const log = openSync(join(output, 'vite.log'), 'w');
 // Repeated development loads retain hundreds of transformed modules per
@@ -47,10 +49,10 @@ function verifyInstallation(game, data) {
   };
   const captured = readArchive('viewer/' + game.toLowerCase() + '.json.gz');
   const proof = readArchive(game + '-source-proof.json.gz');
-  const review = JSON.parse(readFileSync(join('public/sic-lot-1-review', data.artifacts.comparisons)));
+  const review = JSON.parse(readFileSync(join('public/sic-lot-1-review'+subpath, data.artifacts.comparisons)));
   for (const name of ['proof', 'receipt', 'route']) {
     const file = data.artifacts[name];
-    assert.equal(digest(readFileSync(join('public/sic-lot-1-review', file))),
+    assert.equal(digest(readFileSync(join('public/sic-lot-1-review'+subpath, file))),
       index.files.find(row => row.path === file)?.sha256, game + ' frozen ' + name);
   }
   const expected = applyExactReview(captured, proof, review);
@@ -81,12 +83,12 @@ async function verifyOrder(page, game, data, mode) {
     return Buffer.from(value.slice(1) + 'ff', 'hex');
   });
   const links = [['Open frozen source', 'https://github.com/yannick-fontan-1981/sra-playground/tree/' + data.sourceSha],
-    ...Object.entries(data.artifacts).map(([name, file]) => [name, origin + '/sic-lot-1-review/' + file])];
+    ...Object.entries(data.artifacts).map(([name, file]) => [name, origin + '/sic-lot-1-review'+subpath+'/' + file])];
   const chunkSize = 60;
   let level, previous;
   for (let start = 0; start < data.actions.length; start += chunkSize) {
     const chunk = data.actions.slice(start, start + chunkSize);
-    await page.goto(origin + '/sic-lot-1-review.html?game=' + game + '&action=' + (start + 1) + (reading ? '&view=reading' : ''));
+    await page.goto(origin + '/sic-lot-1-review.html?game=' + game + '&action=' + (start + 1) + (reading ? '&view=reading' : '') + campaign);
     await page.waitForSelector('#lot-' + mode + '[aria-pressed="true"]');
     const rows = await page.evaluate(async ({ length, mode }) => {
       const el = selector => document.querySelector(selector);
@@ -199,7 +201,7 @@ try {
   const page = await browser.newPage({ viewport: { width: 1440, height: 1100 } });
   page.on('pageerror', error => report.errors.push(error.message));
   for (const [game, sequences] of Object.entries(request.actions)) {
-    const data = JSON.parse(gunzipSync(readFileSync('public/sic-lot-1-review/viewer/' + game.toLowerCase() + '.json.gz')));
+    const data = JSON.parse(gunzipSync(readFileSync('public/sic-lot-1-review'+subpath+'/viewer/' + game.toLowerCase() + '.json.gz')));
     assert.equal(data.sourceSha, request.nativeSources[game]);
     if (request.checkComparisonOrder === true) {
       verifyInstallation(game, data);
@@ -211,10 +213,10 @@ try {
       report.readingOrder.push(await verifyOrder(page, game, data, 'reading'));
     }
     for (const [name, file] of Object.entries(data.artifacts)) {
-      const response = await page.request.get(origin + '/sic-lot-1-review/' + file, { headers: { 'Accept-Encoding': 'identity' } });
+      const response = await page.request.get(origin + '/sic-lot-1-review'+subpath+'/' + file, { headers: { 'Accept-Encoding': 'identity' } });
       assert.equal(response.status(), 200, game + ' ' + name + ' link');
       const body = await response.body();
-      const stored = readFileSync('public/sic-lot-1-review/' + file);
+      const stored = readFileSync('public/sic-lot-1-review'+subpath+'/' + file);
       const encoding = response.headers()['content-encoding'] ?? 'identity';
       assert.ok(encoding === 'identity' || encoding === 'gzip', 'The artifact encoding must be explicit and supported');
       // Playwright decodes HTTP Content-Encoding before exposing response.body().
@@ -226,7 +228,7 @@ try {
     }
     for (const sequence of sequences) {
       const action = data.actions.find(row => row.sequence === sequence); assert.ok(action);
-      await page.goto(origin + '/sic-lot-1-review.html?game=' + game + '&action=' + sequence);
+      await page.goto(origin + '/sic-lot-1-review.html?game=' + game + '&action=' + sequence + campaign);
       await page.waitForFunction(() => document.querySelector('#lot-status')?.textContent.includes('retained actions'));
       assert.match(await page.locator('#lot-status').textContent(), new RegExp(data.sourceSha.slice(0, 8)));
       const observed = await page.locator('#lot-content > section').evaluateAll(sections => sections.map(section => ({

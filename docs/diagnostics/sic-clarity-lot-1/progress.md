@@ -1,5 +1,11 @@
 # SIC — clarté du lot 1
 
+## 10 décembre · Campagne 2 · Revue des six premiers jeux
+
+Les décisions de la [première vague](campaign-2/decisions-01.json) sur `5fc2bedb` proposent 1 308 blancs au lieu de 774, dont 307 Observed sur 1 495 opérations. Le reset est explicitement revu après A130, avant A131, sur l’image cible d’entrée du niveau. Chaque réutilisation d’un verdict de campagne 1 vérifie le même texte, la même clause et les mêmes faits. Les entrées nouvelles sont limitées aux identifiants relus dans le catalogue scellé, sans décision du moteur fondée sur ces numéros. L’installation dans le viewer séparé exige un contrôle des deux modes. Accès au second jeu de catalogues par `?campaign=2`.
+
+Sur `195f23c1`, [les quinze autres jeux](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48634467602) et [la continuité](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48634467558) sont en cours. Aucune intégration dans le registre commun.
+
 ## 10 décembre · Campagne 2 · Gel des quinze jeux suivants
 
 [Contrôle 48633888549](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48633888549) réussi sur `fb143164` avec typage, 17 tests du catalogue et 99 tests ciblés. Arbre source `0e4fec94f0f38f90c0e9ddc1a05431ed0c66063c` repris pour le contrôle de continuité et six nouvelles séries de deux ou trois jeux. DC22, dont la durée historique dépasse celle des autres jeux, est isolé avec REGN. Pas de relance des six premiers parcours. [Comparaisons SS03 et SS04](campaign-2/SS03-SS04.md) liées à leur source, registre commun inchangé.

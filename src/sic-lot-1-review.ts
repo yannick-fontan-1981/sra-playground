@@ -27,7 +27,8 @@ interface RetainedGame {
 const fields: readonly Field[] = ['reason', 'expectation', 'result'];
 const names: Record<Field, string> = { reason: 'Why', expectation: 'Check', result: 'Observed' };
 const allowed = ['KLOT','GORI','REGN','CD82','DC22','ETAG','EVAS','FITE','FUIT','G50T','GIGO','HOLE','ISOS','KEYD','SB26','SP80','SS03','SS04','SWCH','THER','TU93'];
-const dataRoot = '/sic-lot-1-review/';
+const secondCampaign = new URL(location.href).searchParams.get('campaign') === '2';
+const dataRoot = '/sic-lot-1-review/' + (secondCampaign ? 'campaign-2/' : '');
 const app = document.querySelector<HTMLDivElement>('#app')!;
 app.innerHTML = '<main class="g-review-wrap"><header class="g-review-header"><a class="brand" href="/">SRA Playground</a></header>'
   + '<section class="g-review-intro"><p class="eyebrow">Lot 1 · retained native sessions</p><h1>Read each choice in order</h1>'
@@ -53,6 +54,7 @@ function actionUrl(game: string, action: number): string {
   const url = new URL('/sic-lot-1-review.html', location.origin);
   url.searchParams.set('game', game); url.searchParams.set('action', String(action));
   if (reading) url.searchParams.set('view', 'reading');
+  if (secondCampaign) url.searchParams.set('campaign', '2');
   return url.pathname + url.search;
 }
 function link(label: string, href: string): HTMLAnchorElement {
