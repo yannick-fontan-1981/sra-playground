@@ -1,0 +1,419 @@
+{
+  "schema": "sic.clarity-native-review-extract.v1",
+  "game": "LIFE",
+  "runId": 48476898139,
+  "sourceSha": "ff933315143588f9bc1b4aeaa82186ba5986479e",
+  "artifactId": 16368876387,
+  "auditMember": "LIFE/native.jsonl.audit.jsonl",
+  "readingMember": "LIFE/chronological-reading.jsonl",
+  "method": "Projection identique à scripts/run-sic-clarity-lot-3.mjs du SHA figé. Chaque action provient de la tranche byteOffset + bytes du journal original. Le résumé, les deux observations, les trois champs hérités et les trois rendus composés ont été vérifiés sur cette tranche. Pour les actions déjà exportées, les octets JSON sont identiques. Les autres paquets sont reconstruits sans rejeu.",
+  "packets": [
+    {
+      "action": 1,
+      "nativePacket": true,
+      "path": "action-1.json.gz",
+      "jsonSha256": "05d8883810b7bafd7c95748d57bf97021ed6145a75ee9ac1f47a603e371d7445",
+      "byteOffset": 0,
+      "bytes": 116155,
+      "sourceSliceSha256": "c151c5d88969ee30f7ada8399f15bf4c9f76104aae9fea6716a8cbe7e6ce7f15"
+    },
+    {
+      "action": 2,
+      "nativePacket": true,
+      "path": "action-2.json.gz",
+      "jsonSha256": "4b2c90fbc279bd916b7f468685ed24b3e965496f855a119e804769106d5afa45",
+      "byteOffset": 116155,
+      "bytes": 183572,
+      "sourceSliceSha256": "2861f3667c44e721d579d0fc988d8be4db3091c0d5ef254b6ce95fb891578afe"
+    },
+    {
+      "action": 3,
+      "nativePacket": true,
+      "path": "action-3.json.gz",
+      "jsonSha256": "ca80629d26a2007844acea212f8a4b6c9a68af9a376231899663efc298788b20",
+      "byteOffset": 299727,
+      "bytes": 229693,
+      "sourceSliceSha256": "4c8e0a807a086afa48b8ed565705f88af7dc0db1b9d8816a0ce1a785200cb98a"
+    },
+    {
+      "action": 8,
+      "nativePacket": true,
+      "path": "action-8.json.gz",
+      "jsonSha256": "d069ab79c0aa2254d8731d3099e9f1d5dfb7228dbcd9f15962fa9da99c3c69ca",
+      "byteOffset": 1277094,
+      "bytes": 201755,
+      "sourceSliceSha256": "6c1c7175a93069a1cf27b097535b0c188b52e028882785a174410bcd45352a46"
+    },
+    {
+      "action": 9,
+      "nativePacket": true,
+      "path": "action-9.json.gz",
+      "jsonSha256": "35f2bada67d00be7d97e178eafe5e6379bab1217cccdae8843b40c220c0d8371",
+      "byteOffset": 1478849,
+      "bytes": 246234,
+      "sourceSliceSha256": "1d66fb36afa963ada663e884d1023be1880f156cdca0474ec4f527be337fdc95"
+    },
+    {
+      "action": 10,
+      "nativePacket": true,
+      "path": "action-10.json.gz",
+      "jsonSha256": "76e704cd2422c93e1fc0b781143cb7c0de5556f8b9aa674124832a3c25a05417",
+      "byteOffset": 1725083,
+      "bytes": 293317,
+      "sourceSliceSha256": "ea7de74e730fa654d6076dd9c9bad4fe3810e73081e343e6416c4b370350c05c"
+    },
+    {
+      "action": 15,
+      "nativePacket": true,
+      "path": "action-15.json.gz",
+      "jsonSha256": "7b90cdcd721d1c3a0c98ebb83acac9064811dbfc3c043faa59e7985df1c0633c",
+      "byteOffset": 3074507,
+      "bytes": 313130,
+      "sourceSliceSha256": "b60828bb4b2914e7137fffe5be185add34c4b75ed3ed04f55302f19fc3642199"
+    },
+    {
+      "action": 16,
+      "nativePacket": true,
+      "path": "action-16.json.gz",
+      "jsonSha256": "db0dd8d1d671523e775a26a55e17c830b0d14abaa4e434a02b3c2c6509833661",
+      "byteOffset": 3387637,
+      "bytes": 297255,
+      "sourceSliceSha256": "bee93ddfd3a2e3ceba986999518206cfe959152c8367d91417b7eafd4d8fbb9b"
+    },
+    {
+      "action": 17,
+      "nativePacket": true,
+      "path": "action-17.json.gz",
+      "jsonSha256": "347ea533e3a638c9450b000ca8df989dc9257bd5628625b61aa06e67d891aa12",
+      "byteOffset": 3684892,
+      "bytes": 342490,
+      "sourceSliceSha256": "1964463c9d2d707e7359d14f82dcd9511c27613102db320be316d40eb76a7349"
+    },
+    {
+      "action": 22,
+      "nativePacket": true,
+      "path": "action-22.json.gz",
+      "jsonSha256": "d505e3c6e0666463bff388cb9edd224e164cb803107ff25056a13c56e98edff1",
+      "byteOffset": 5271213,
+      "bytes": 295108,
+      "sourceSliceSha256": "86976a65ff6ff8cb6131f4cd25f15a7b12b862969e221804ff2c0a3cc747c580"
+    },
+    {
+      "action": 23,
+      "nativePacket": true,
+      "path": "action-23.json.gz",
+      "jsonSha256": "c38374d1ca8726aa24a7088d809b60ddc7ae67f3cc03ee323517fdd4e387a378",
+      "byteOffset": 5566321,
+      "bytes": 332557,
+      "sourceSliceSha256": "25092252e0e329f466773e9ee86e1742db7c181704e54feb4beb31c393450680"
+    },
+    {
+      "action": 24,
+      "nativePacket": true,
+      "path": "action-24.json.gz",
+      "jsonSha256": "47e20f8ca1bbf2f356392795e465ed4a9dc1e64c94fbfd1972292f306cbcc729",
+      "byteOffset": 5898878,
+      "bytes": 370540,
+      "sourceSliceSha256": "7db72bd89b3aa3a3501fb3e4a44518c93061510277fec3aa2b4e9126a4a95df1"
+    },
+    {
+      "action": 29,
+      "nativePacket": false,
+      "path": "action-29.json.gz",
+      "jsonSha256": "c0506ecdade8a6cacb96a58f6b5e209018ca642e835ab4db65d05c8d944f57c0",
+      "byteOffset": 7623737,
+      "bytes": 346230,
+      "sourceSliceSha256": "fa35ce45b296f2493c303a6bfc2cd5e5421d9fc3f6dccdadf05807e9f0abfad1"
+    },
+    {
+      "action": 30,
+      "nativePacket": false,
+      "path": "action-30.json.gz",
+      "jsonSha256": "6ef00304e90ce1ceb94ed893ef930c60887c2e36d2e773386ce694ab48839c1c",
+      "byteOffset": 7969967,
+      "bytes": 334065,
+      "sourceSliceSha256": "3c9a0bb2bb0f5e38ee263afdabf33bf2dcc53298710209b7e4f4fc2e07124049"
+    },
+    {
+      "action": 31,
+      "nativePacket": false,
+      "path": "action-31.json.gz",
+      "jsonSha256": "f80feaa3e6aa0fd2be07ecaaa169b87d4e14f25bdf7b977c10d0a28c981049e7",
+      "byteOffset": 8304032,
+      "bytes": 369958,
+      "sourceSliceSha256": "c417c8f4d5b2ceb4b53923e04bc8920433e277343df100d363103d77b87e031c"
+    },
+    {
+      "action": 39,
+      "nativePacket": false,
+      "path": "action-39.json.gz",
+      "jsonSha256": "2e3db36179b460ded7ddaf8a86295d0af7864aaf6c068453037861d4706f763b",
+      "byteOffset": 11177920,
+      "bytes": 307526,
+      "sourceSliceSha256": "2ba16e368a926ffc7b2712e7d9d1f9e8dc7a59f9ca2c776b1d8f3af3934c6112"
+    },
+    {
+      "action": 40,
+      "nativePacket": false,
+      "path": "action-40.json.gz",
+      "jsonSha256": "5181cde139f150b2a8a5e096ccf59ba9dfe9ac4b7189a2a2a8d9de29de77b14d",
+      "byteOffset": 11485446,
+      "bytes": 342845,
+      "sourceSliceSha256": "8880b6225c394994e0304c4ecf249b03197d18f7570c2d5993540304c3744daa"
+    },
+    {
+      "action": 41,
+      "nativePacket": false,
+      "path": "action-41.json.gz",
+      "jsonSha256": "cb72f8b9e59d95ecdb0c165a126d65fc22648b4908e2613ecc82be7870bfe1ed",
+      "byteOffset": 11828291,
+      "bytes": 381407,
+      "sourceSliceSha256": "0ca4fdae37fc431ffcf67f5aca3cca2e7d5dd2aa8403476ed0ded96e20c580ad"
+    },
+    {
+      "action": 47,
+      "nativePacket": false,
+      "path": "action-47.json.gz",
+      "jsonSha256": "2ccb2e652348b4f0b2240415545609519dc952f8a33b7673f27bb356c26731b8",
+      "byteOffset": 14004948,
+      "bytes": 367807,
+      "sourceSliceSha256": "cc0f8bcd8190a9dbaecfacadbd2691515ad46268bb2e68ee710a7c5b2dcdd596"
+    },
+    {
+      "action": 48,
+      "nativePacket": false,
+      "path": "action-48.json.gz",
+      "jsonSha256": "0d332aff1f715749dba5548df3c94bc0d9fc6923710947b0495f2269347ec231",
+      "byteOffset": 14372755,
+      "bytes": 349593,
+      "sourceSliceSha256": "22137de13587f213b1d01c9feed4bea074b4903377922a55b1c1eea504dbbe99"
+    },
+    {
+      "action": 49,
+      "nativePacket": false,
+      "path": "action-49.json.gz",
+      "jsonSha256": "96c7e2d0426674b042dcbcddc64d3adbdbdd6aa6e88c1c7470b7111d9b4dda33",
+      "byteOffset": 14722348,
+      "bytes": 385215,
+      "sourceSliceSha256": "f233536bc2a24cec1c3f2a601426aaceab00186652157fd2bfacba84ca4fb380"
+    },
+    {
+      "action": 54,
+      "nativePacket": false,
+      "path": "action-54.json.gz",
+      "jsonSha256": "c7d8b609ea20602a5243c5867fa25c3dcfed870e099ac96017e1402ddbf84472",
+      "byteOffset": 16365393,
+      "bytes": 313223,
+      "sourceSliceSha256": "efc17775ddcd7177186eeabfa4525230dba18a5c72d90d6969a62ece1dc54851"
+    },
+    {
+      "action": 55,
+      "nativePacket": false,
+      "path": "action-55.json.gz",
+      "jsonSha256": "70fd1be07c570345f31eff17f57d0f8c659cb06ed9cda56ed03f769b4ea3d674",
+      "byteOffset": 16678616,
+      "bytes": 344908,
+      "sourceSliceSha256": "6f3a46c36d768dabe52300a2aedd4364fddb2df0baffa65721b574167d924da5"
+    },
+    {
+      "action": 56,
+      "nativePacket": false,
+      "path": "action-56.json.gz",
+      "jsonSha256": "ac0695d533f669dc769133b3ecbaf0dd17c6d33fb753f9eda14c4439a77043de",
+      "byteOffset": 17023524,
+      "bytes": 382605,
+      "sourceSliceSha256": "a6761c97ee7d6c7ad6f22d595dd0bb0b8d42a635f96894e134e3308157d302db"
+    },
+    {
+      "action": 64,
+      "nativePacket": false,
+      "path": "action-64.json.gz",
+      "jsonSha256": "a2e0211ce5a81aa950fe421a5bc3a9001e0571a2750e61c2174339198f15e4b6",
+      "byteOffset": 19938965,
+      "bytes": 304166,
+      "sourceSliceSha256": "ca9d59a6580ff46c0dc02d1ef5c0b0f2790c313865ef991616eced193663ce67"
+    },
+    {
+      "action": 65,
+      "nativePacket": false,
+      "path": "action-65.json.gz",
+      "jsonSha256": "a97d9e09c534a95052374b1ac81de857ad30b0e887444b20c8abe7c349cf371e",
+      "byteOffset": 20243131,
+      "bytes": 340695,
+      "sourceSliceSha256": "76a5e294b337d1d9afe3185cce2902728fe44e150d754859496b8f81c816ae5c"
+    },
+    {
+      "action": 66,
+      "nativePacket": false,
+      "path": "action-66.json.gz",
+      "jsonSha256": "98eb301efabf157f7cf3e546aecdd27777ca3f03f1fd6c2c5275ce6358298add",
+      "byteOffset": 20583826,
+      "bytes": 381272,
+      "sourceSliceSha256": "46aa730e41b97c41b0e5ab24fbb8b07cd7066b0611283b43ed81e5c26ef4d3a7"
+    },
+    {
+      "action": 75,
+      "nativePacket": false,
+      "path": "action-75.json.gz",
+      "jsonSha256": "c524d80396ba9610f6abb4a9287250f9e86c421c538d98ccccd583816b79d480",
+      "byteOffset": 24004667,
+      "bytes": 317736,
+      "sourceSliceSha256": "4a447471d02f9f1fb6d7e2bd40fc22d73fd60adbbea18ac4a0c2affe4ceabccc"
+    },
+    {
+      "action": 76,
+      "nativePacket": false,
+      "path": "action-76.json.gz",
+      "jsonSha256": "25d8660d51661c555203d4f1e8d436b86a28f434e9511a6a79eb987f7a73934a",
+      "byteOffset": 24322403,
+      "bytes": 337077,
+      "sourceSliceSha256": "a5b991d339dffcac4482c1831f01c1f65d13b022c343cb194c283799eee7aadc"
+    },
+    {
+      "action": 77,
+      "nativePacket": false,
+      "path": "action-77.json.gz",
+      "jsonSha256": "81e26c49bbbfe1ad3fea4015a9e8b45a2a72836ee0a088ae800504e34afc804e",
+      "byteOffset": 24659480,
+      "bytes": 383589,
+      "sourceSliceSha256": "140f824be0965021d347d27ca8ef439764e676e699aa8d575e52647774c01abc"
+    },
+    {
+      "action": 86,
+      "nativePacket": false,
+      "path": "action-86.json.gz",
+      "jsonSha256": "b9b426cda3242c014bdd4c782f55a1e24c3655246135e92224979d60e4c5a7ca",
+      "byteOffset": 27936338,
+      "bytes": 328317,
+      "sourceSliceSha256": "ed5c1330a8464094d3ac2e71f7d56119d5d4176c40d9619664f6990aba8e7551"
+    },
+    {
+      "action": 87,
+      "nativePacket": false,
+      "path": "action-87.json.gz",
+      "jsonSha256": "98e4a6007c2141d744ceda557309ee3ae5dd8df3f12630f8b2de379cc0eab52c",
+      "byteOffset": 28264655,
+      "bytes": 343812,
+      "sourceSliceSha256": "a5630432b7017fe637b1e42258dc3d4982e4c3da9315c1bc08c6dae703703db9"
+    },
+    {
+      "action": 88,
+      "nativePacket": false,
+      "path": "action-88.json.gz",
+      "jsonSha256": "9c5e0437cffe2b3c9f65fc9e6cedac43a9fd7ac3f354f3c8a348e974ce5a733e",
+      "byteOffset": 28608467,
+      "bytes": 385277,
+      "sourceSliceSha256": "7704d944becc237664d0b5b33021a7712b9bb39623d0442844fa8aca9751ca11"
+    },
+    {
+      "action": 97,
+      "nativePacket": false,
+      "path": "action-97.json.gz",
+      "jsonSha256": "6d9d5eb2820b26c7a59f2a83ec4127e84297111c8bcd56d487ed45e38fed62e0",
+      "byteOffset": 31879589,
+      "bytes": 332928,
+      "sourceSliceSha256": "542db066b1a64a4e46937af759932a2ef7288e6b5f1e4d3e2abd8ec17a32f7bb"
+    },
+    {
+      "action": 98,
+      "nativePacket": false,
+      "path": "action-98.json.gz",
+      "jsonSha256": "a577e29432c47361c8f2a8917c76b4dadbaa734f33f42c66935082ccb43901b7",
+      "byteOffset": 32212517,
+      "bytes": 348717,
+      "sourceSliceSha256": "94da9e7f3cee4399ba4ff9b8ce47e98a46eaad98e551f2389593e01cf8a4e834"
+    },
+    {
+      "action": 99,
+      "nativePacket": false,
+      "path": "action-99.json.gz",
+      "jsonSha256": "39788b05a9333aff87b85c21502f4b725a569bef0edff980fbf50ab6bbd07833",
+      "byteOffset": 32561234,
+      "bytes": 388394,
+      "sourceSliceSha256": "573d4df9c4ab28a727f46a9ee1bcd94b7d88989f46a5b5bb0d06e0be4de780bc"
+    },
+    {
+      "action": 108,
+      "nativePacket": false,
+      "path": "action-108.json.gz",
+      "jsonSha256": "1de7542abc5954c96c47295d0c5435b69c2d9d52e8d11cbba436f5226c8a6beb",
+      "byteOffset": 36032038,
+      "bytes": 316679,
+      "sourceSliceSha256": "ad69f7337d0bf5d2e872950b252c1b74152c1894f9b28b2b13db784cabf7a5bf"
+    },
+    {
+      "action": 109,
+      "nativePacket": false,
+      "path": "action-109.json.gz",
+      "jsonSha256": "cdbb7cbd646c6a75c5a4f088db4cad0cdf75c83a283c1dff1dcab2500d6f0f05",
+      "byteOffset": 36348717,
+      "bytes": 335155,
+      "sourceSliceSha256": "5d00edad04e540f154ac726a70e9805c87ab5e894203f727278da94d71d442b5"
+    },
+    {
+      "action": 110,
+      "nativePacket": false,
+      "path": "action-110.json.gz",
+      "jsonSha256": "40f4c2e07039445275954ed46d5f5cc89a69c900a24d6793f5d82d29be7c1b0b",
+      "byteOffset": 36683872,
+      "bytes": 382503,
+      "sourceSliceSha256": "04647096200803c50db2945312ffe39eec33c990ee7f7c5907a2f7ec1dc27daa"
+    },
+    {
+      "action": 120,
+      "nativePacket": false,
+      "path": "action-120.json.gz",
+      "jsonSha256": "22794bdd9fe193900766cbb673181133789f93925d58b0cdfe75737671d7b6f0",
+      "byteOffset": 40368187,
+      "bytes": 328402,
+      "sourceSliceSha256": "7b5af2b6c5f0efcc9c8e379dbe631e4c52ee7d8f3557943d94356c6969da8831"
+    },
+    {
+      "action": 121,
+      "nativePacket": false,
+      "path": "action-121.json.gz",
+      "jsonSha256": "6558cb6d7b04202eaa02d79d5119b5482ed34965c4570e8e927bc7baffa9faab",
+      "byteOffset": 40696589,
+      "bytes": 343394,
+      "sourceSliceSha256": "a2be793745ee37169316e1fce2c3321e155b55901eb61984f53df081a24f704b"
+    },
+    {
+      "action": 122,
+      "nativePacket": false,
+      "path": "action-122.json.gz",
+      "jsonSha256": "3cd7b4b0913cfd108228d795155e8e8c5e966cd048604dbfc6b8a00825bde5ee",
+      "byteOffset": 41039983,
+      "bytes": 384800,
+      "sourceSliceSha256": "78e871b8666b0c64d91e8b2b0d18f3c8d4cf405a0de25649134d299580d84156"
+    },
+    {
+      "action": 130,
+      "nativePacket": true,
+      "path": "action-130.json.gz",
+      "jsonSha256": "cc6007165a5e928a9775ddc7e1ca9fa97b3ed23736552d5c77a3010804ac3a58",
+      "byteOffset": 43951676,
+      "bytes": 335623,
+      "sourceSliceSha256": "9d1087f24b9bafdf22dee12d97813ac0811f256d39be6f532df6f8806d24966c"
+    },
+    {
+      "action": 131,
+      "nativePacket": true,
+      "path": "action-131.json.gz",
+      "jsonSha256": "7c9c20e03d200fc18a8f337abf844240019460c6232233b1a95e5c2c73e100fa",
+      "byteOffset": 44287299,
+      "bytes": 352735,
+      "sourceSliceSha256": "f7d7e8b31452b84d23d39c360cb871b3a47d3e77b6146a19a226f4b27099f269"
+    },
+    {
+      "action": 132,
+      "nativePacket": true,
+      "path": "action-132.json.gz",
+      "jsonSha256": "35b0019fea03027d8319e2f29e6b640d71f4773e078ebe93a1454f1a73012987",
+      "byteOffset": 44640034,
+      "bytes": 391185,
+      "sourceSliceSha256": "d31ecea0da789d5e342e97b8afe61f0f36d64acb965e74e839f232cc160c2aa0"
+    }
+  ],
+  "auditSha256": "8ed4b8e98306f3f9841e149884b8d3690f49d8e77ade399c43f253293e8946eb",
+  "readingSha256": "53d5700dc068ee9c024600dd8d77db464ed8fedda4a51f31b48e8eac6558be98"
+}

@@ -1,0 +1,1025 @@
+{
+  "schema": "sic.lot1.scoped-quality-review.v1",
+  "sourceSha": "475de557a0086129a9bf0c3bd9283dd24c66c830",
+  "runId": 48466663429,
+  "game": "KLOT",
+  "date": "2026-12-10",
+  "score": 3.1,
+  "axes": {
+    "clarity": {
+      "score": 2.5,
+      "reason": "The new Why/Check identify current and next positions and the vacancy beneficiary, but 76 Why fields omit the terminal opening link; 26 Why/Check fields misname a visible color. Long repeated coordinate phrases also slow a newcomer.",
+      "anchors": [
+        1,
+        8,
+        15,
+        31,
+        53,
+        55,
+        68,
+        82
+      ]
+    },
+    "fidelity": {
+      "score": 3.0,
+      "reason": "All 74 dependency witnesses, 20 continuation poses and 100 captured source reconstructions are grounded before the command. Final target masks match the opening and selection remains conditional. Palette 6/9 names contradict the displayed pieces; generic Observed does not preserve the learned control or physical scope.",
+      "anchors": [
+        2,
+        7,
+        25,
+        53,
+        57,
+        68,
+        76,
+        91,
+        99,
+        100
+      ]
+    },
+    "continuity": {
+      "score": 2.0,
+      "reason": "The vacancy-to-next-piece relationship is now readable, and continuous moves acknowledge the preceding native return. The route purpose is withheld until final approach, all 12 probes lose their acquired map reduction, and A62/A80/A99 hide partial insertion. A21→22 and A23→24 force the reader to infer why a test detour is undone.",
+      "anchors": [
+        1,
+        6,
+        15,
+        21,
+        22,
+        23,
+        24,
+        31,
+        62,
+        80,
+        99
+      ]
+    },
+    "evidence": {
+      "score": 3.0,
+      "reason": "Complete scene/route/variants, pre-action evidence, raw-byte offsets/hashes and returned frames make the decisions auditable. Geometry and 300 raw record hashes check out. Yet every Observed drops a useful inherited region, learning result, full-mask return or completion witness; proof exists but the sentence does not carry its meaning.",
+      "anchors": [
+        1,
+        2,
+        7,
+        14,
+        41,
+        62,
+        63,
+        80,
+        81,
+        99,
+        100
+      ]
+    },
+    "decisiveCoverage": {
+      "score": 5.0,
+      "reason": "Candidate availability is 20/20 mechanically selected moments and 39/39 after 19 chronological additions; each has all three composed candidates, retained choice facts and prior linked evidence. This is explicitly not semantic field approval.",
+      "numerator": 39,
+      "denominator": 39
+    }
+  },
+  "formula": "round((clarity + fidelity + continuity + evidence + decisiveCoverage) / 5, 1)",
+  "rubric": "../../sic-choice-rationale-109/explainability-rubric.md",
+  "scope": {
+    "levels": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "actions": 100,
+    "fields": 300,
+    "actionsReviewed": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79,
+      80,
+      81,
+      82,
+      83,
+      84,
+      85,
+      86,
+      87,
+      88,
+      89,
+      90,
+      91,
+      92,
+      93,
+      94,
+      95,
+      96,
+      97,
+      98,
+      99,
+      100
+    ],
+    "fullChronologicalTextReview": true,
+    "visualBeforeAfterActions": 100,
+    "terminalAnimationFramesReviewed": 42,
+    "claimsOutsideReviewedSource": false
+  },
+  "candidateAvailability": {
+    "mechanical": [
+      {
+        "id": "KLOT:L1:action:1",
+        "level": 1,
+        "sequence": 1,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant",
+          "level_entry"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "KLOT:L1:action:2",
+        "level": 1,
+        "sequence": 2,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "KLOT:L1:action:5",
+        "level": 1,
+        "sequence": 5,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "KLOT:L1:action:6",
+        "level": 1,
+        "sequence": 6,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "KLOT:L1:action:12",
+        "level": 1,
+        "sequence": 12,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "KLOT:L1:action:13",
+        "level": 1,
+        "sequence": 13,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "KLOT:L1:action:14",
+        "level": 1,
+        "sequence": 14,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant",
+          "level_completion"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "KLOT:L2:action:16",
+        "level": 2,
+        "sequence": 16,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "KLOT:L3:action:32",
+        "level": 3,
+        "sequence": 32,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "KLOT:L3:action:36",
+        "level": 3,
+        "sequence": 36,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "KLOT:L2:action:15",
+        "level": 2,
+        "sequence": 15,
+        "kind": "action",
+        "reasons": [
+          "level_entry"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "KLOT:L2:action:30",
+        "level": 2,
+        "sequence": 30,
+        "kind": "action",
+        "reasons": [
+          "level_completion"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "KLOT:L3:action:31",
+        "level": 3,
+        "sequence": 31,
+        "kind": "action",
+        "reasons": [
+          "level_entry"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "KLOT:L3:action:47",
+        "level": 3,
+        "sequence": 47,
+        "kind": "action",
+        "reasons": [
+          "level_completion"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "KLOT:L4:action:48",
+        "level": 4,
+        "sequence": 48,
+        "kind": "action",
+        "reasons": [
+          "level_entry"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "KLOT:L4:action:63",
+        "level": 4,
+        "sequence": 63,
+        "kind": "action",
+        "reasons": [
+          "level_completion"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "KLOT:L5:action:64",
+        "level": 5,
+        "sequence": 64,
+        "kind": "action",
+        "reasons": [
+          "level_entry"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "KLOT:L5:action:81",
+        "level": 5,
+        "sequence": 81,
+        "kind": "action",
+        "reasons": [
+          "level_completion"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "KLOT:L6:action:82",
+        "level": 6,
+        "sequence": 82,
+        "kind": "action",
+        "reasons": [
+          "level_entry"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "KLOT:L6:action:100",
+        "level": 6,
+        "sequence": 100,
+        "kind": "action",
+        "reasons": [
+          "level_completion"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      }
+    ],
+    "mechanicalCount": 20,
+    "chronologicalAdditions": [
+      8,
+      9,
+      21,
+      22,
+      23,
+      24,
+      53,
+      54,
+      55,
+      56,
+      57,
+      62,
+      66,
+      67,
+      68,
+      69,
+      80,
+      83,
+      99
+    ],
+    "augmented": [
+      {
+        "id": "KLOT:L1:action:1",
+        "level": 1,
+        "sequence": 1,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant",
+          "level_entry"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "KLOT:L1:action:2",
+        "level": 1,
+        "sequence": 2,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "KLOT:L1:action:5",
+        "level": 1,
+        "sequence": 5,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "KLOT:L1:action:6",
+        "level": 1,
+        "sequence": 6,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "KLOT:L1:action:8",
+        "level": 1,
+        "sequence": 8,
+        "kind": "action",
+        "reasons": [
+          "chronological_editorial_decisive_case"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "KLOT:L1:action:9",
+        "level": 1,
+        "sequence": 9,
+        "kind": "action",
+        "reasons": [
+          "chronological_editorial_decisive_case"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "KLOT:L1:action:12",
+        "level": 1,
+        "sequence": 12,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "KLOT:L1:action:13",
+        "level": 1,
+        "sequence": 13,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "KLOT:L1:action:14",
+        "level": 1,
+        "sequence": 14,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant",
+          "level_completion"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "KLOT:L2:action:15",
+        "level": 2,
+        "sequence": 15,
+        "kind": "action",
+        "reasons": [
+          "level_entry"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "KLOT:L2:action:16",
+        "level": 2,
+        "sequence": 16,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "KLOT:L2:action:21",
+        "level": 2,
+        "sequence": 21,
+        "kind": "action",
+        "reasons": [
+          "chronological_editorial_decisive_case"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "KLOT:L2:action:22",
+        "level": 2,
+        "sequence": 22,
+        "kind": "action",
+        "reasons": [
+          "chronological_editorial_decisive_case"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "KLOT:L2:action:23",
+        "level": 2,
+        "sequence": 23,
+        "kind": "action",
+        "reasons": [
+          "chronological_editorial_decisive_case"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "KLOT:L2:action:24",
+        "level": 2,
+        "sequence": 24,
+        "kind": "action",
+        "reasons": [
+          "chronological_editorial_decisive_case"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "KLOT:L2:action:30",
+        "level": 2,
+        "sequence": 30,
+        "kind": "action",
+        "reasons": [
+          "level_completion"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "KLOT:L3:action:31",
+        "level": 3,
+        "sequence": 31,
+        "kind": "action",
+        "reasons": [
+          "level_entry"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "KLOT:L3:action:32",
+        "level": 3,
+        "sequence": 32,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "KLOT:L3:action:36",
+        "level": 3,
+        "sequence": 36,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "KLOT:L3:action:47",
+        "level": 3,
+        "sequence": 47,
+        "kind": "action",
+        "reasons": [
+          "level_completion"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "KLOT:L4:action:48",
+        "level": 4,
+        "sequence": 48,
+        "kind": "action",
+        "reasons": [
+          "level_entry"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "KLOT:L4:action:53",
+        "level": 4,
+        "sequence": 53,
+        "kind": "action",
+        "reasons": [
+          "chronological_editorial_decisive_case"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "KLOT:L4:action:54",
+        "level": 4,
+        "sequence": 54,
+        "kind": "action",
+        "reasons": [
+          "chronological_editorial_decisive_case"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "KLOT:L4:action:55",
+        "level": 4,
+        "sequence": 55,
+        "kind": "action",
+        "reasons": [
+          "chronological_editorial_decisive_case"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "KLOT:L4:action:56",
+        "level": 4,
+        "sequence": 56,
+        "kind": "action",
+        "reasons": [
+          "chronological_editorial_decisive_case"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "KLOT:L4:action:57",
+        "level": 4,
+        "sequence": 57,
+        "kind": "action",
+        "reasons": [
+          "chronological_editorial_decisive_case"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "KLOT:L4:action:62",
+        "level": 4,
+        "sequence": 62,
+        "kind": "action",
+        "reasons": [
+          "chronological_editorial_decisive_case"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "KLOT:L4:action:63",
+        "level": 4,
+        "sequence": 63,
+        "kind": "action",
+        "reasons": [
+          "level_completion"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "KLOT:L5:action:64",
+        "level": 5,
+        "sequence": 64,
+        "kind": "action",
+        "reasons": [
+          "level_entry"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "KLOT:L5:action:66",
+        "level": 5,
+        "sequence": 66,
+        "kind": "action",
+        "reasons": [
+          "chronological_editorial_decisive_case"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "KLOT:L5:action:67",
+        "level": 5,
+        "sequence": 67,
+        "kind": "action",
+        "reasons": [
+          "chronological_editorial_decisive_case"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "KLOT:L5:action:68",
+        "level": 5,
+        "sequence": 68,
+        "kind": "action",
+        "reasons": [
+          "chronological_editorial_decisive_case"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "KLOT:L5:action:69",
+        "level": 5,
+        "sequence": 69,
+        "kind": "action",
+        "reasons": [
+          "chronological_editorial_decisive_case"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "KLOT:L5:action:80",
+        "level": 5,
+        "sequence": 80,
+        "kind": "action",
+        "reasons": [
+          "chronological_editorial_decisive_case"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "KLOT:L5:action:81",
+        "level": 5,
+        "sequence": 81,
+        "kind": "action",
+        "reasons": [
+          "level_completion"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "KLOT:L6:action:82",
+        "level": 6,
+        "sequence": 82,
+        "kind": "action",
+        "reasons": [
+          "level_entry"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "KLOT:L6:action:83",
+        "level": 6,
+        "sequence": 83,
+        "kind": "action",
+        "reasons": [
+          "chronological_editorial_decisive_case"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "KLOT:L6:action:99",
+        "level": 6,
+        "sequence": 99,
+        "kind": "action",
+        "reasons": [
+          "chronological_editorial_decisive_case"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "KLOT:L6:action:100",
+        "level": 6,
+        "sequence": 100,
+        "kind": "action",
+        "reasons": [
+          "level_completion"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      }
+    ],
+    "augmentedCount": 39,
+    "complete": 39,
+    "score": 5,
+    "scope": "Candidate availability only; not an editorial admission. Choice-clause shape uses the repository rating selector. The chronological review adds color, trial-detour and partial-insertion cases."
+  },
+  "fieldJudgments": {
+    "reason": {
+      "rejected": 76,
+      "approved": 24
+    },
+    "expectation": {
+      "approved": 89,
+      "rejected": 11
+    },
+    "result": {
+      "rejected": 100
+    }
+  },
+  "catalog": "KLOT-field-review.json",
+  "chronology": "KLOT-chronological-review.md",
+  "evidenceChecks": "KLOT-review-evidence-checks.json",
+  "limitations": [
+    "This score applies only to source 475de557a0086129a9bf0c3bd9283dd24c66c830 and these 100 native actions.",
+    "It does not qualify a later terminal-goal correction or all producer variants; new actual wording requires new review.",
+    "The F score of 0.4/5 used 2/100 sampled operations; it is preserved as historical and is not a like-for-like whole-game comparison.",
+    "No production admission registry, main branch, complete campaign or site publication is changed by this review."
+  ]
+}

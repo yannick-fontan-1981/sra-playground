@@ -1,0 +1,842 @@
+{
+  "schema": "sic.lot5.vc33-vois.f-review-plan.v1",
+  "scope": "Four existing F excerpts per game, read in action order. No full chronology claim, no native replay, no new admission or score. Actual new-source fields and full chronology await the serial native receipt.",
+  "reviewedSourceBase": "b458cf9af5346b6952867536f338bfaabe653128",
+  "branch": "codex/sic-clarity-lot-5",
+  "games": [
+    {
+      "code": "VC33",
+      "receipt": {
+        "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+        "run": 48395000648,
+        "levels": 7,
+        "actions": 192,
+        "levelActions": [
+          5,
+          9,
+          23,
+          21,
+          65,
+          20,
+          49
+        ]
+      },
+      "historicalScore": {
+        "value": 1.7,
+        "reviewedSamples": 3,
+        "unchanged": true
+      },
+      "FDecisivePresence": {
+        "numerator": 0,
+        "denominator": 24,
+        "score": 0,
+        "scope": "Presence of composed reason, expectation and result plus retained source facts and prior evidence at mechanically identified moments; not semantic qualification."
+      },
+      "reviewedSampleIds": [
+        "VC33:L1:action:1",
+        "VC33:L3:action:16",
+        "VC33:L7:action:144",
+        "VC33:L7:action:192"
+      ],
+      "samples": [
+        {
+          "id": "VC33:L1:action:1",
+          "level": 1,
+          "action": 1,
+          "command": {
+            "id": 6,
+            "data": {
+              "x": 61,
+              "y": 25
+            }
+          },
+          "textsF": {
+            "reason": "The selected control connects 2 regions so check whether the selected control transfers the material between 2 regions.",
+            "expectation": null,
+            "result": "265 pixels changed."
+          },
+          "sourceFactsF": {
+            "kind": "probe",
+            "known": false,
+            "before": [
+              32,
+              12
+            ],
+            "projected": null,
+            "targets": [
+              {
+                "band": 1,
+                "amount": 24
+              }
+            ],
+            "routeLength": 0,
+            "measuredLimits": [],
+            "markerCount": 1
+          },
+          "proofLocators": {
+            "detail": {
+              "artifact": "choice-rationale-lot-18-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "72a14b5df901b1b53108f6ed062c7604b2391d99af17d7ed44783419c8f9b3ca",
+              "member": "candidate.jsonl.audit.jsonl",
+              "offset": 89532987,
+              "bytes": 65203,
+              "sha256": "bf5cde3ba38009c8042c6339d3efa509baddb525839d0b5905b0ad9df9b51d5b"
+            },
+            "executed": {
+              "artifact": "choice-rationale-lot-18-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "72a14b5df901b1b53108f6ed062c7604b2391d99af17d7ed44783419c8f9b3ca",
+              "member": "candidate.jsonl.audit-events.jsonl",
+              "offset": 175648395,
+              "bytes": 47090,
+              "sha256": "376298e5214f01f7bdbc65097ec1a852ba7175c4ef5a9ca16dd0baefdef4f9bb"
+            },
+            "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:fdde551e3fd269f6",
+            "sourceChoiceSha256": "3a7296fb4e8dd91ed9043648da0e7d616bf82ca9eb2687e0ff62210a601c1eef",
+            "knownCitedEvidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:fdde551e3fd269f6"
+            ],
+            "citedEvidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:fdde551e3fd269f6"
+            ],
+            "beforeSha256": "ef2fb2f70416f1db7a16b79f281b184ba09dcb4b3f7b1829559d3bfa02972a7a",
+            "publicCommandSha256": "94505197ee5a727239ed2e81794355119591b6366d338c705681267f1858b737",
+            "acquired": {
+              "artifact": "choice-rationale-lot-18-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "72a14b5df901b1b53108f6ed062c7604b2391d99af17d7ed44783419c8f9b3ca",
+              "member": "candidate.jsonl.audit-events.jsonl",
+              "offset": 175695485,
+              "bytes": 6315,
+              "sha256": "e94a6e51dcb1f6dfd84e34bdd4aaefb53068cc329647ae207fb2cc1704e1558f"
+            }
+          },
+          "nextReviewQuestion": "Identify the two actual bands connected by the exploratory control. Its direction is unknown before the click. Check both returned filled lengths and marker visibility; do not credit 265 changed pixels as a transfer.",
+          "inheritedComparison": "Use the next complete native pair export; these sampled F records do not contain every inherited field. No per-field white admission is made from this preparation."
+        },
+        {
+          "id": "VC33:L3:action:16",
+          "level": 3,
+          "action": 16,
+          "command": {
+            "id": 6,
+            "data": {
+              "x": 46,
+              "y": 56
+            }
+          },
+          "textsF": {
+            "reason": "The return of action 15 supported the prediction. The reference requires 16 fills at the selected region and the reference requires 18 fills at the selected region and the reference requires 10 fills at the selected region and the search found the shortest route over 22 transfers and 34 projected mismatches are less than 38 observed mismatches.",
+            "expectation": null,
+            "result": "51 pixels changed. The return supported the prediction after Click."
+          },
+          "sourceFactsF": {
+            "kind": "transfer",
+            "known": true,
+            "before": [
+              4,
+              2,
+              4,
+              8,
+              26
+            ],
+            "projected": [
+              4,
+              2,
+              4,
+              10,
+              24
+            ],
+            "targets": [
+              {
+                "band": 0,
+                "amount": 16
+              },
+              {
+                "band": 3,
+                "amount": 18
+              },
+              {
+                "band": 4,
+                "amount": 10
+              }
+            ],
+            "routeLength": 22,
+            "measuredLimits": [],
+            "markerCount": 3
+          },
+          "proofLocators": {
+            "detail": {
+              "artifact": "choice-rationale-lot-18-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "72a14b5df901b1b53108f6ed062c7604b2391d99af17d7ed44783419c8f9b3ca",
+              "member": "candidate.jsonl.audit.jsonl",
+              "offset": 91231813,
+              "bytes": 184453,
+              "sha256": "4d2ed4bd730b2af2620fac11a7dd020d5c0fc311770c789f3910e680da2dab74"
+            },
+            "executed": {
+              "artifact": "choice-rationale-lot-18-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "72a14b5df901b1b53108f6ed062c7604b2391d99af17d7ed44783419c8f9b3ca",
+              "member": "candidate.jsonl.audit-events.jsonl",
+              "offset": 177130074,
+              "bytes": 138115,
+              "sha256": "98136fe61facaef4d3d00681e27675d74da73d06ff80205c575dabdf37b0cf78"
+            },
+            "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:16:frame:3363f99af21c1b2c",
+            "sourceChoiceSha256": "04c938ddd2ba7c90c9fcf2a778fb934d711540aca1ae6ebc34da2434c04f1695",
+            "knownCitedEvidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:15:frame:91cf3ab6f9997483",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:12:frame:07fab36408f3b856",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:13:frame:1fa5e9e004b0840b",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:14:frame:810fc62c945dfd49",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:16:frame:3363f99af21c1b2c"
+            ],
+            "citedEvidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:15:frame:91cf3ab6f9997483",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:12:frame:07fab36408f3b856",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:13:frame:1fa5e9e004b0840b",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:14:frame:810fc62c945dfd49",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:16:frame:3363f99af21c1b2c"
+            ],
+            "beforeSha256": "40d6d14ad9a1901b49473a143450cfd9036b7061c0357e594cc1be8b2656fdf6",
+            "publicCommandSha256": "18278221c22a55d534a58cbb301157ee46ef58029ac2a8cae8855f7d8d4900aa",
+            "acquired": {
+              "artifact": "choice-rationale-lot-18-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "72a14b5df901b1b53108f6ed062c7604b2391d99af17d7ed44783419c8f9b3ca",
+              "member": "candidate.jsonl.audit-events.jsonl",
+              "offset": 177268189,
+              "bytes": 32625,
+              "sha256": "8f7f2526a54881d87972eaeacc109ebb2c56d2355935da7f245e774f9543220e"
+            }
+          },
+          "nextReviewQuestion": "Locate the donor losing 26→24 and recipient gaining 8→10, retain targets band1=16, band4=18, band5=10 and route22. Check actual transfer and all marker/reference pairs before authorizing the remaining route.",
+          "inheritedComparison": "Use the next complete native pair export; these sampled F records do not contain every inherited field. No per-field white admission is made from this preparation."
+        },
+        {
+          "id": "VC33:L7:action:144",
+          "level": 7,
+          "action": 144,
+          "command": {
+            "id": 6,
+            "data": {
+              "x": 24,
+              "y": 9
+            }
+          },
+          "textsF": {
+            "reason": "The reference requires 6 fills at the selected region and the reference requires 30 fills at the selected region and the search found the shortest route over 49 transfers and 22 projected mismatches are less than 24 observed mismatches.",
+            "expectation": null,
+            "result": "60 pixels changed. The return supported the prediction after Click."
+          },
+          "sourceFactsF": {
+            "kind": "transfer",
+            "known": true,
+            "before": [
+              20,
+              8,
+              8,
+              6,
+              10
+            ],
+            "projected": [
+              18,
+              8,
+              10,
+              6,
+              10
+            ],
+            "targets": [
+              {
+                "band": 1,
+                "amount": 6
+              },
+              {
+                "band": 2,
+                "amount": 30
+              }
+            ],
+            "routeLength": 49,
+            "measuredLimits": [],
+            "markerCount": 3
+          },
+          "proofLocators": {
+            "detail": {
+              "artifact": "choice-rationale-lot-18-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "72a14b5df901b1b53108f6ed062c7604b2391d99af17d7ed44783419c8f9b3ca",
+              "member": "candidate.jsonl.audit.jsonl",
+              "offset": 129567490,
+              "bytes": 278106,
+              "sha256": "03feed3ba71e4b94e4cb3ad1914c1aa4eae4c894806776b5c90b3e8482aa4657"
+            },
+            "executed": {
+              "artifact": "choice-rationale-lot-18-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "72a14b5df901b1b53108f6ed062c7604b2391d99af17d7ed44783419c8f9b3ca",
+              "member": "candidate.jsonl.audit-events.jsonl",
+              "offset": 214442336,
+              "bytes": 195010,
+              "sha256": "e47209403577aa39e25d3c3b232c39c8c0f481c8ddebba45159dd0b94781c0b8"
+            },
+            "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:144:frame:d39c5034f8ac58ef",
+            "sourceChoiceSha256": "fb0f5f2c02854fe79489d76e1612356fc4fa997146fb611470d93d7cf2eb984d",
+            "knownCitedEvidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:144:frame:d39c5034f8ac58ef",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:141:frame:bc26f136ba870ab5",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:142:frame:4ffbe9937a1c73d3",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:143:frame:c8f7be121501ebda"
+            ],
+            "citedEvidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:144:frame:d39c5034f8ac58ef",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:141:frame:bc26f136ba870ab5",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:142:frame:4ffbe9937a1c73d3",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:143:frame:c8f7be121501ebda"
+            ],
+            "beforeSha256": "0ffe8c4da0509ccda69bb069158e2da64341040952ba4e984c0611bf2c7b4135",
+            "publicCommandSha256": "c0a5522b003d142bf68deb308377316fb9add40db33899386b17997acbc5a64b",
+            "acquired": {
+              "artifact": "choice-rationale-lot-18-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "72a14b5df901b1b53108f6ed062c7604b2391d99af17d7ed44783419c8f9b3ca",
+              "member": "candidate.jsonl.audit-events.jsonl",
+              "offset": 214637346,
+              "bytes": 82179,
+              "sha256": "a560e57faf2099d67ca6f865d40f3cb45af4c49f8975c054c89166c3a9add0a7"
+            }
+          },
+          "nextReviewQuestion": "Level entry: locate the immediate 2-unit transfer from band1 to band3 ([20,8,8,6,10]→[18,8,10,6,10]); retain distinct targets band2=6 and band3=30 and the 49-transfer plan. Follow marker compartment changes before accepting later changed target assignments.",
+          "inheritedComparison": "Use the next complete native pair export; these sampled F records do not contain every inherited field. No per-field white admission is made from this preparation."
+        },
+        {
+          "id": "VC33:L7:action:192",
+          "level": 7,
+          "action": 192,
+          "command": {
+            "id": 6,
+            "data": {
+              "x": 42,
+              "y": 9
+            }
+          },
+          "textsF": {
+            "reason": "The return of action 191 supported the prediction. The reference requires 10 fills at the selected region and the reference requires 18 fills at the selected region and the reference requires 18 fills at the selected region and the search found the shortest route over 1 transfer and 0 projected mismatches are less than 4 observed mismatches.",
+            "expectation": null,
+            "result": "SIC completed level 7."
+          },
+          "sourceFactsF": {
+            "kind": "transfer",
+            "known": true,
+            "before": [
+              0,
+              18,
+              12,
+              16,
+              6
+            ],
+            "projected": [
+              0,
+              18,
+              10,
+              18,
+              6
+            ],
+            "targets": [
+              {
+                "band": 2,
+                "amount": 10
+              },
+              {
+                "band": 3,
+                "amount": 18
+              },
+              {
+                "band": 1,
+                "amount": 18
+              }
+            ],
+            "routeLength": 1,
+            "measuredLimits": [],
+            "markerCount": 3
+          },
+          "proofLocators": {
+            "detail": {
+              "artifact": "choice-rationale-lot-18-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "72a14b5df901b1b53108f6ed062c7604b2391d99af17d7ed44783419c8f9b3ca",
+              "member": "candidate.jsonl.audit.jsonl",
+              "offset": 145024035,
+              "bytes": 278993,
+              "sha256": "23cbd5e6a066b44cb2cef755e38b83b14aac88c7fb4f6597767c6b58005c0193"
+            },
+            "executed": {
+              "artifact": "choice-rationale-lot-18-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "72a14b5df901b1b53108f6ed062c7604b2391d99af17d7ed44783419c8f9b3ca",
+              "member": "candidate.jsonl.audit-events.jsonl",
+              "offset": 229914309,
+              "bytes": 186735,
+              "sha256": "7dc9e54d1daf11261122ac41512f9171e4aac415f93d65d9aaec6197ed519fd1"
+            },
+            "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:192:frame:173d4099e0c67ff6",
+            "sourceChoiceSha256": "9724546281aaef3c1adfe917458c0e8f036d56701188ab24512e127686cefae6",
+            "knownCitedEvidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:183:frame:4ff51b79abd741ae",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:179:frame:8108dcd682602ed3",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:180:frame:1d8bb34efb801552",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:181:frame:7175869a016e1d76",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:182:frame:9b1b9fc74ba3cd54",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:192:frame:173d4099e0c67ff6"
+            ],
+            "citedEvidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:183:frame:4ff51b79abd741ae",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:179:frame:8108dcd682602ed3",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:180:frame:1d8bb34efb801552",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:181:frame:7175869a016e1d76",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:182:frame:9b1b9fc74ba3cd54",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:192:frame:173d4099e0c67ff6"
+            ],
+            "beforeSha256": "f49d91d74b9ca49564923e0b505c43c08a5c3549b1c8147b9fac74531e84cffb",
+            "publicCommandSha256": "ce5b510c539d2a82e6147efbbb1e24759596eb4e5705cb05507657c291c63d85",
+            "acquired": {
+              "artifact": "choice-rationale-lot-18-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "72a14b5df901b1b53108f6ed062c7604b2391d99af17d7ed44783419c8f9b3ca",
+              "member": "candidate.jsonl.audit-events.jsonl",
+              "offset": 230101044,
+              "bytes": 77287,
+              "sha256": "0a94ec2fec7ff2c96d9721875890b54d691e5a785cc11ce18a79c2402d7201bb"
+            }
+          },
+          "nextReviewQuestion": "Verify [0,18,12,16,6]→[0,18,10,18,6], targets band3=10, band4=18, band2=18. All three actual moving markers and their fixed references must agree in one old-level witness; the official count alone is insufficient.",
+          "inheritedComparison": "Use the next complete native pair export; these sampled F records do not contain every inherited field. No per-field white admission is made from this preparation."
+        }
+      ]
+    },
+    {
+      "code": "VOIS",
+      "receipt": {
+        "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+        "run": 48395000648,
+        "levels": 6,
+        "actions": 196,
+        "levelActions": [
+          14,
+          18,
+          34,
+          23,
+          36,
+          71
+        ]
+      },
+      "historicalScore": {
+        "value": 2.0,
+        "reviewedSamples": 3,
+        "unchanged": true
+      },
+      "FDecisivePresence": {
+        "numerator": 0,
+        "denominator": 21,
+        "score": 0,
+        "scope": "Presence of composed reason, expectation and result plus retained source facts and prior evidence at mechanically identified moments; not semantic qualification."
+      },
+      "reviewedSampleIds": [
+        "VOIS:L1:action:1",
+        "VOIS:L6:action:126",
+        "VOIS:L6:action:152",
+        "VOIS:L6:action:196"
+      ],
+      "samples": [
+        {
+          "id": "VOIS:L1:action:1",
+          "level": 1,
+          "action": 1,
+          "command": {
+            "id": 6,
+            "data": {
+              "x": 15,
+              "y": 23
+            }
+          },
+          "textsF": {
+            "reason": "The piece at row 6, column 4 does not occupy the reference slot and the selected piece minimizes the distance of the empty slot among 2 unplaced pieces over 3 cells.",
+            "expectation": null,
+            "result": "1 pixel changed. The return supported the prediction after Click."
+          },
+          "sourceFactsF": {
+            "phase": "select",
+            "cell": [
+              5,
+              3
+            ],
+            "slot": null,
+            "expected": null,
+            "ordered": false,
+            "order": null,
+            "retainsSlot": false,
+            "support": false,
+            "inquiry": false,
+            "changedNeighbors": 0,
+            "controls": 0,
+            "available": 4,
+            "emptySlots": 2,
+            "active": false,
+            "distances": [
+              3,
+              3
+            ],
+            "selectedDistance": 3,
+            "constrained": false
+          },
+          "proofLocators": {
+            "detail": {
+              "artifact": "choice-rationale-lot-07-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "0052d42992b9fac1e974da4931636c75b16a5a662b50adee401baaede6801281",
+              "member": "candidate.jsonl.audit.jsonl",
+              "offset": 192607559,
+              "bytes": 68814,
+              "sha256": "c239efe3090182c6baff19933ecf5da206d1627da4b8a03cff33003c3251f320"
+            },
+            "executed": {
+              "artifact": "choice-rationale-lot-07-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "0052d42992b9fac1e974da4931636c75b16a5a662b50adee401baaede6801281",
+              "member": "candidate.jsonl.audit-events.jsonl",
+              "offset": 380403921,
+              "bytes": 49340,
+              "sha256": "4e3b7ff78bc6be0013f9ba6c86c01e15fa1e2cdfde971463db453b584ad9bb70"
+            },
+            "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:d1bacc3cc20afcc8",
+            "sourceChoiceSha256": "1af66cc6b861b2161e315076ed849962e52acf8b54b84221ceaf5744fb275756",
+            "knownCitedEvidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:d1bacc3cc20afcc8"
+            ],
+            "citedEvidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:d1bacc3cc20afcc8"
+            ],
+            "beforeSha256": "de90cb46e6696351e93afa081233226fb0859db6f4ec3863795b6354e4ed9ba6",
+            "publicCommandSha256": "3a77593f9357edf327c8d6672e0ac604054d298d49a746fb365e825505221265",
+            "acquired": {
+              "artifact": "choice-rationale-lot-07-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "0052d42992b9fac1e974da4931636c75b16a5a662b50adee401baaede6801281",
+              "member": "candidate.jsonl.audit-events.jsonl",
+              "offset": 380453261,
+              "bytes": 7021,
+              "sha256": "01717de73ec82b0f74052a328aaf3840b24e7f8fdd4a22580ba28e52f8918dc4"
+            }
+          },
+          "nextReviewQuestion": "Click selects row6,column4. Both unplaced candidates are distance3; explain the actual tie rule. Check the selection mark and fixed piece positions before inferring any movement.",
+          "inheritedComparison": "Use the next complete native pair export; these sampled F records do not contain every inherited field. No per-field white admission is made from this preparation."
+        },
+        {
+          "id": "VOIS:L6:action:126",
+          "level": 6,
+          "action": 126,
+          "command": {
+            "id": 6,
+            "data": {
+              "x": 39,
+              "y": 3
+            }
+          },
+          "textsF": {
+            "reason": "The selected movement opens the slot to move the remaining piece and the measured control can reach the empty slot at row 4, column 10.",
+            "expectation": null,
+            "result": "1 pixel changed. The return supported the prediction after Click."
+          },
+          "sourceFactsF": {
+            "phase": "select",
+            "cell": [
+              0,
+              9
+            ],
+            "slot": [
+              3,
+              9
+            ],
+            "expected": null,
+            "ordered": true,
+            "order": "move_vacancy",
+            "retainsSlot": false,
+            "support": false,
+            "inquiry": false,
+            "changedNeighbors": 0,
+            "controls": 4,
+            "available": 4,
+            "emptySlots": 9,
+            "active": false,
+            "distances": [
+              7,
+              3,
+              5,
+              4,
+              8,
+              5,
+              3,
+              4,
+              10
+            ],
+            "selectedDistance": 3,
+            "constrained": false
+          },
+          "proofLocators": {
+            "detail": {
+              "artifact": "choice-rationale-lot-07-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "0052d42992b9fac1e974da4931636c75b16a5a662b50adee401baaede6801281",
+              "member": "candidate.jsonl.audit.jsonl",
+              "offset": 221902472,
+              "bytes": 304778,
+              "sha256": "e70893584f83273a8973448dff8f00c52ba9e3c109d7a52434ffeeaa56cbe739"
+            },
+            "executed": {
+              "artifact": "choice-rationale-lot-07-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "0052d42992b9fac1e974da4931636c75b16a5a662b50adee401baaede6801281",
+              "member": "candidate.jsonl.audit-events.jsonl",
+              "offset": 408703771,
+              "bytes": 219212,
+              "sha256": "21504abda623140821b6b3b868d04f424b1cd8168807fe661ddc91839ac29169"
+            },
+            "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:126:frame:079f2dae79b72fd9",
+            "sourceChoiceSha256": "4820815d39cdbd094d5d4acaec0679a070bc82a75aad7fa00dc48a316ff7eb76",
+            "knownCitedEvidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:126:frame:079f2dae79b72fd9",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:123:frame:63d04bebb9e73fe7",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:124:frame:e4e9defe7701ad12",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:125:frame:fa6306738db08d0a",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:56:frame:326e82b4ac9358b9",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:62:frame:0dc6391691dc842b",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:66:frame:7dd4ca4100a4b83f",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:51:frame:2fef7d324241158e",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:47:frame:f53908b59a7bb680",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:117:frame:09ba56664c3f6f9c"
+            ],
+            "citedEvidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:126:frame:079f2dae79b72fd9",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:123:frame:63d04bebb9e73fe7",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:124:frame:e4e9defe7701ad12",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:125:frame:fa6306738db08d0a",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:56:frame:326e82b4ac9358b9",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:62:frame:0dc6391691dc842b",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:66:frame:7dd4ca4100a4b83f",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:51:frame:2fef7d324241158e",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:47:frame:f53908b59a7bb680",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:117:frame:09ba56664c3f6f9c"
+            ],
+            "beforeSha256": "2b9076f1914c692d1e4e4e369b1e902bb6ab6c5c613916a810354e048d13f0fd",
+            "publicCommandSha256": "47c475fcfe0fd2d49c04a5bec4469b6333a8274886ad8b84d575b4a2a2ab0ee0",
+            "acquired": {
+              "artifact": "choice-rationale-lot-07-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "0052d42992b9fac1e974da4931636c75b16a5a662b50adee401baaede6801281",
+              "member": "candidate.jsonl.audit-events.jsonl",
+              "offset": 408922983,
+              "bytes": 90287,
+              "sha256": "ae1197126d5c4d53591b5212a1bbdb900ab32d665909b0f9b4bf12779e37c7a2"
+            }
+          },
+          "nextReviewQuestion": "Click/select at row1,column10 precedes the move toward row4,column10. A one-pixel mark must not be described as freeing the vacancy already. Retain the selected vacancy-moving order and exact next planned command if available.",
+          "inheritedComparison": "Use the next complete native pair export; these sampled F records do not contain every inherited field. No per-field white admission is made from this preparation."
+        },
+        {
+          "id": "VOIS:L6:action:152",
+          "level": 6,
+          "action": 152,
+          "command": {
+            "id": 4
+          },
+          "textsF": {
+            "reason": "The return of action 151 supported the prediction. The selected order preserves the access to 4 remaining slots and the measured control can reach the empty slot at row 6, column 11 and the earlier return changed 2 neighbors.",
+            "expectation": null,
+            "result": "36 pixels changed. The return supported the prediction after Right."
+          },
+          "sourceFactsF": {
+            "phase": "move",
+            "cell": [
+              5,
+              9
+            ],
+            "slot": [
+              5,
+              10
+            ],
+            "expected": [
+              5,
+              10
+            ],
+            "ordered": true,
+            "order": null,
+            "retainsSlot": false,
+            "support": false,
+            "inquiry": false,
+            "changedNeighbors": 2,
+            "controls": 4,
+            "available": 4,
+            "emptySlots": 4,
+            "active": true,
+            "distances": [
+              8,
+              9,
+              6,
+              11
+            ],
+            "selectedDistance": 1,
+            "constrained": false
+          },
+          "proofLocators": {
+            "detail": {
+              "artifact": "choice-rationale-lot-07-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "0052d42992b9fac1e974da4931636c75b16a5a662b50adee401baaede6801281",
+              "member": "candidate.jsonl.audit.jsonl",
+              "offset": 228963554,
+              "bytes": 271322,
+              "sha256": "29636fc5b7f331d20e62e6c8060c03e95fe9a274382366974b1d93cf08bf48e2"
+            },
+            "executed": {
+              "artifact": "choice-rationale-lot-07-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "0052d42992b9fac1e974da4931636c75b16a5a662b50adee401baaede6801281",
+              "member": "candidate.jsonl.audit-events.jsonl",
+              "offset": 415734024,
+              "bytes": 175233,
+              "sha256": "e2fa8e117d481e0cc2b20f2f9b99e8ea06ab7048bc234470d32fc4b4a84ca147"
+            },
+            "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:152:frame:f5bad416148a2404",
+            "sourceChoiceSha256": "e99196de866b4b5335f678504c6e1954fa3289c803c6c33fbcec034ad1338fe4",
+            "knownCitedEvidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:151:frame:40a4fd5880ff5f90",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:147:frame:19f93fbe2444d497",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:148:frame:b73f2502bdbe26c8",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:149:frame:3486e2f91d385677",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:150:frame:be78e469dd607315",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:56:frame:326e82b4ac9358b9",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:62:frame:0dc6391691dc842b",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:66:frame:7dd4ca4100a4b83f",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:51:frame:2fef7d324241158e",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:47:frame:f53908b59a7bb680",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:117:frame:09ba56664c3f6f9c",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:152:frame:f5bad416148a2404"
+            ],
+            "citedEvidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:151:frame:40a4fd5880ff5f90",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:147:frame:19f93fbe2444d497",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:148:frame:b73f2502bdbe26c8",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:149:frame:3486e2f91d385677",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:150:frame:be78e469dd607315",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:56:frame:326e82b4ac9358b9",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:62:frame:0dc6391691dc842b",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:66:frame:7dd4ca4100a4b83f",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:51:frame:2fef7d324241158e",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:47:frame:f53908b59a7bb680",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:117:frame:09ba56664c3f6f9c",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:152:frame:f5bad416148a2404"
+            ],
+            "beforeSha256": "485f978a98e2dbc71929fdeea838378a9b8ab63eb93d4a54b8b55ae6b93d9783",
+            "publicCommandSha256": "fe94ccbd074bb18b213f513152e3e3d0503e3746292df1d92bdd30aa4aaaee76",
+            "acquired": {
+              "artifact": "choice-rationale-lot-07-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "0052d42992b9fac1e974da4931636c75b16a5a662b50adee401baaede6801281",
+              "member": "candidate.jsonl.audit-events.jsonl",
+              "offset": 415909257,
+              "bytes": 93339,
+              "sha256": "34edbdd9ddf719c32b9e9fc1919e7becca4951e54fa13496f12777b58da496e8"
+            }
+          },
+          "nextReviewQuestion": "Separate the blue piece moving row6,column10→row6,column11 from two stationary neighbors changing orange→blue at row5,column10 and brown→green at row6,column12. The earlier neighbor-color fact needs its actual prior evidence reference; compare returned colors with the reference before remaining placements.",
+          "inheritedComparison": "Use the next complete native pair export; these sampled F records do not contain every inherited field. No per-field white admission is made from this preparation."
+        },
+        {
+          "id": "VOIS:L6:action:196",
+          "level": 6,
+          "action": 196,
+          "command": {
+            "id": 4
+          },
+          "textsF": {
+            "reason": "The return of action 195 supported the prediction. The selected order preserves the access to 1 remaining slot and the measured control can reach the empty slot at row 5, column 10 and the earlier return changed 5 neighbors.",
+            "expectation": null,
+            "result": "SIC completed level 6."
+          },
+          "sourceFactsF": {
+            "phase": "move",
+            "cell": [
+              4,
+              8
+            ],
+            "slot": [
+              4,
+              9
+            ],
+            "expected": [
+              4,
+              9
+            ],
+            "ordered": true,
+            "order": null,
+            "retainsSlot": false,
+            "support": false,
+            "inquiry": false,
+            "changedNeighbors": 5,
+            "controls": 4,
+            "available": 4,
+            "emptySlots": 1,
+            "active": true,
+            "distances": [
+              11
+            ],
+            "selectedDistance": 1,
+            "constrained": false
+          },
+          "proofLocators": {
+            "detail": {
+              "artifact": "choice-rationale-lot-07-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "0052d42992b9fac1e974da4931636c75b16a5a662b50adee401baaede6801281",
+              "member": "candidate.jsonl.audit.jsonl",
+              "offset": 241335680,
+              "bytes": 349938,
+              "sha256": "5394b6d47d6c26a330431690db12e221c12921a11ebe2076b5ad13acfa11ceba"
+            },
+            "executed": {
+              "artifact": "choice-rationale-lot-07-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "0052d42992b9fac1e974da4931636c75b16a5a662b50adee401baaede6801281",
+              "member": "candidate.jsonl.audit-events.jsonl",
+              "offset": 428146289,
+              "bytes": 248664,
+              "sha256": "e2e81120a1a28eb895ee1dcdf0e368fc754335b03a5e2fd2c5e53354e9177452"
+            },
+            "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:196:frame:5a9ab2143ef4c123",
+            "sourceChoiceSha256": "61bc502cb1b29658175c8bc6a7e1ba3f7eb27dc938ea7d35b3eac45958787d62",
+            "knownCitedEvidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:185:frame:3053f80f6e4acc26",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:181:frame:0c3df9aca81e7e91",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:182:frame:0d7496548c647fad",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:183:frame:a406292b6ed498c3",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:184:frame:d16e6f1dd3eb9ab0",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:56:frame:326e82b4ac9358b9",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:62:frame:0dc6391691dc842b",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:66:frame:7dd4ca4100a4b83f",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:51:frame:2fef7d324241158e",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:47:frame:f53908b59a7bb680",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:117:frame:09ba56664c3f6f9c",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:196:frame:5a9ab2143ef4c123"
+            ],
+            "citedEvidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:185:frame:3053f80f6e4acc26",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:181:frame:0c3df9aca81e7e91",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:182:frame:0d7496548c647fad",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:183:frame:a406292b6ed498c3",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:184:frame:d16e6f1dd3eb9ab0",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:56:frame:326e82b4ac9358b9",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:62:frame:0dc6391691dc842b",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:66:frame:7dd4ca4100a4b83f",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:51:frame:2fef7d324241158e",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:47:frame:f53908b59a7bb680",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:117:frame:09ba56664c3f6f9c",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:196:frame:5a9ab2143ef4c123"
+            ],
+            "beforeSha256": "669640ea3b701af64f2e61affbc4eb2d172c7d8ce646ce8c80f52bfddd3a5258",
+            "publicCommandSha256": "fe94ccbd074bb18b213f513152e3e3d0503e3746292df1d92bdd30aa4aaaee76",
+            "acquired": {
+              "artifact": "choice-rationale-lot-07-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "0052d42992b9fac1e974da4931636c75b16a5a662b50adee401baaede6801281",
+              "member": "candidate.jsonl.audit-events.jsonl",
+              "offset": 428394953,
+              "bytes": 95728,
+              "sha256": "dc7a3764a5e05a9b93e94be993a6a8c4c3844e80a8e38ca1388140069a37a51e"
+            }
+          },
+          "nextReviewQuestion": "Verify the final piece moves row5,column9→row5,column10 and every reference position has its required color in the same witness. Last-slot occupancy cannot substitute for the complete color match.",
+          "inheritedComparison": "Use the next complete native pair export; these sampled F records do not contain every inherited field. No per-field white admission is made from this preparation."
+        }
+      ]
+    }
+  ],
+  "nextExactAction": "Freeze VC33/VOIS with TRIA on the lot branch; record SHA; run full gates and L1 serial replay. Join later acquired observations by exact beforeRef/afterRef into a separate deferredObserved field with its acquisition locator. Then read every action in order, independently compare Why/Check/current Observed and separate proposed/deferred candidates against inherited text, and verify final animation/crop witnesses."
+}

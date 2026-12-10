@@ -1,0 +1,3288 @@
+{
+  "scope": "Preparatory source review; not a native receipt of this branch",
+  "examples": [
+    {
+      "id": "EVAS:L1:action:1",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "scope": "Recomposition from retained F facts with explicit planner-derived facts; pending new native replay. No editorial approval.",
+      "legacy": {
+        "reason": "The route to this stopping tile has the least visible exposure among the routes found that get closer to the exit. 6 tiles remain from there.",
+        "expectation": "Check whether the controlled piece reaches the stopping tile at row 23, column 35 as the lighting changes.",
+        "result": "The striped piece moved from row 43, column 11 to row 23, column 35."
+      },
+      "oldComposed": {
+        "reason": "The selected destination reduces the distance of the exit and the selected route minimizes the distance among 122 compared routes and the selected route has 0 exposed pixels.",
+        "expectation": null,
+        "result": "210 pixels changed. The return supported the prediction after Click."
+      },
+      "newComposed": {
+        "reason": "The selected route has 0 exposed pixels. The search compares the visible exposure before the remaining distance. The search minimizes the remaining distance among the compared routes with the same exposure. 6 tiles remain between the selected tile at pixel (35, 23) and the exit at pixel (51, 15).",
+        "expectation": "Check whether the controlled piece at pixel (11, 43) reaches the selected tile at pixel (35, 23) while the light changes."
+      },
+      "facts": {
+        "kind": "ranked",
+        "lit": 0,
+        "toward": 6,
+        "routeLength": 11,
+        "samples": 0,
+        "period": null,
+        "compared": [
+          {
+            "lit": 0,
+            "toward": 6,
+            "length": 11
+          },
+          {
+            "lit": 0,
+            "toward": 7,
+            "length": 10
+          },
+          {
+            "lit": 0,
+            "toward": 7,
+            "length": 10
+          },
+          {
+            "lit": 0,
+            "toward": 8,
+            "length": 9
+          },
+          {
+            "lit": 0,
+            "toward": 8,
+            "length": 9
+          },
+          {
+            "lit": 0,
+            "toward": 8,
+            "length": 11
+          },
+          {
+            "lit": 0,
+            "toward": 9,
+            "length": 8
+          },
+          {
+            "lit": 0,
+            "toward": 9,
+            "length": 8
+          },
+          {
+            "lit": 0,
+            "toward": 9,
+            "length": 10
+          },
+          {
+            "lit": 0,
+            "toward": 9,
+            "length": 12
+          },
+          {
+            "lit": 0,
+            "toward": 9,
+            "length": 16
+          },
+          {
+            "lit": 0,
+            "toward": 10,
+            "length": 7
+          },
+          {
+            "lit": 0,
+            "toward": 10,
+            "length": 7
+          },
+          {
+            "lit": 0,
+            "toward": 10,
+            "length": 9
+          },
+          {
+            "lit": 0,
+            "toward": 10,
+            "length": 11
+          },
+          {
+            "lit": 0,
+            "toward": 10,
+            "length": 13
+          },
+          {
+            "lit": 0,
+            "toward": 10,
+            "length": 15
+          },
+          {
+            "lit": 0,
+            "toward": 10,
+            "length": 17
+          },
+          {
+            "lit": 0,
+            "toward": 11,
+            "length": 6
+          },
+          {
+            "lit": 0,
+            "toward": 11,
+            "length": 6
+          },
+          {
+            "lit": 0,
+            "toward": 11,
+            "length": 6
+          },
+          {
+            "lit": 0,
+            "toward": 11,
+            "length": 8
+          },
+          {
+            "lit": 0,
+            "toward": 11,
+            "length": 10
+          },
+          {
+            "lit": 0,
+            "toward": 11,
+            "length": 12
+          },
+          {
+            "lit": 0,
+            "toward": 11,
+            "length": 14
+          },
+          {
+            "lit": 0,
+            "toward": 11,
+            "length": 16
+          },
+          {
+            "lit": 0,
+            "toward": 12,
+            "length": 5
+          },
+          {
+            "lit": 0,
+            "toward": 12,
+            "length": 5
+          },
+          {
+            "lit": 0,
+            "toward": 12,
+            "length": 5
+          },
+          {
+            "lit": 0,
+            "toward": 12,
+            "length": 5
+          },
+          {
+            "lit": 0,
+            "toward": 12,
+            "length": 9
+          },
+          {
+            "lit": 0,
+            "toward": 12,
+            "length": 11
+          },
+          {
+            "lit": 0,
+            "toward": 12,
+            "length": 13
+          },
+          {
+            "lit": 0,
+            "toward": 12,
+            "length": 15
+          },
+          {
+            "lit": 0,
+            "toward": 13,
+            "length": 4
+          },
+          {
+            "lit": 0,
+            "toward": 13,
+            "length": 4
+          },
+          {
+            "lit": 0,
+            "toward": 13,
+            "length": 4
+          },
+          {
+            "lit": 0,
+            "toward": 13,
+            "length": 4
+          },
+          {
+            "lit": 0,
+            "toward": 13,
+            "length": 4
+          },
+          {
+            "lit": 0,
+            "toward": 13,
+            "length": 10
+          },
+          {
+            "lit": 0,
+            "toward": 13,
+            "length": 12
+          },
+          {
+            "lit": 0,
+            "toward": 13,
+            "length": 14
+          },
+          {
+            "lit": 0,
+            "toward": 14,
+            "length": 3
+          },
+          {
+            "lit": 0,
+            "toward": 14,
+            "length": 3
+          },
+          {
+            "lit": 0,
+            "toward": 14,
+            "length": 3
+          },
+          {
+            "lit": 0,
+            "toward": 14,
+            "length": 3
+          },
+          {
+            "lit": 0,
+            "toward": 14,
+            "length": 5
+          },
+          {
+            "lit": 0,
+            "toward": 14,
+            "length": 5
+          },
+          {
+            "lit": 0,
+            "toward": 14,
+            "length": 5
+          },
+          {
+            "lit": 0,
+            "toward": 14,
+            "length": 9
+          },
+          {
+            "lit": 0,
+            "toward": 14,
+            "length": 11
+          },
+          {
+            "lit": 0,
+            "toward": 14,
+            "length": 13
+          },
+          {
+            "lit": 0,
+            "toward": 15,
+            "length": 2
+          },
+          {
+            "lit": 0,
+            "toward": 15,
+            "length": 2
+          },
+          {
+            "lit": 0,
+            "toward": 15,
+            "length": 2
+          },
+          {
+            "lit": 0,
+            "toward": 15,
+            "length": 4
+          },
+          {
+            "lit": 0,
+            "toward": 15,
+            "length": 4
+          },
+          {
+            "lit": 0,
+            "toward": 15,
+            "length": 6
+          },
+          {
+            "lit": 0,
+            "toward": 15,
+            "length": 6
+          },
+          {
+            "lit": 0,
+            "toward": 15,
+            "length": 6
+          },
+          {
+            "lit": 0,
+            "toward": 15,
+            "length": 8
+          },
+          {
+            "lit": 0,
+            "toward": 15,
+            "length": 10
+          },
+          {
+            "lit": 0,
+            "toward": 15,
+            "length": 12
+          },
+          {
+            "lit": 0,
+            "toward": 16,
+            "length": 1
+          },
+          {
+            "lit": 0,
+            "toward": 16,
+            "length": 1
+          },
+          {
+            "lit": 0,
+            "toward": 16,
+            "length": 3
+          },
+          {
+            "lit": 0,
+            "toward": 16,
+            "length": 3
+          },
+          {
+            "lit": 0,
+            "toward": 16,
+            "length": 5
+          },
+          {
+            "lit": 0,
+            "toward": 16,
+            "length": 7
+          },
+          {
+            "lit": 0,
+            "toward": 16,
+            "length": 7
+          },
+          {
+            "lit": 0,
+            "toward": 16,
+            "length": 9
+          },
+          {
+            "lit": 0,
+            "toward": 16,
+            "length": 11
+          },
+          {
+            "lit": 2,
+            "toward": 4,
+            "length": 13
+          },
+          {
+            "lit": 2,
+            "toward": 5,
+            "length": 12
+          },
+          {
+            "lit": 2,
+            "toward": 5,
+            "length": 14
+          },
+          {
+            "lit": 2,
+            "toward": 6,
+            "length": 15
+          },
+          {
+            "lit": 4,
+            "toward": 6,
+            "length": 11
+          },
+          {
+            "lit": 14,
+            "toward": 5,
+            "length": 12
+          },
+          {
+            "lit": 14,
+            "toward": 6,
+            "length": 11
+          },
+          {
+            "lit": 15,
+            "toward": 7,
+            "length": 12
+          },
+          {
+            "lit": 16,
+            "toward": 1,
+            "length": 18
+          },
+          {
+            "lit": 16,
+            "toward": 2,
+            "length": 15
+          },
+          {
+            "lit": 16,
+            "toward": 2,
+            "length": 17
+          },
+          {
+            "lit": 16,
+            "toward": 2,
+            "length": 19
+          },
+          {
+            "lit": 16,
+            "toward": 3,
+            "length": 14
+          },
+          {
+            "lit": 16,
+            "toward": 3,
+            "length": 16
+          },
+          {
+            "lit": 16,
+            "toward": 3,
+            "length": 20
+          },
+          {
+            "lit": 16,
+            "toward": 4,
+            "length": 13
+          },
+          {
+            "lit": 16,
+            "toward": 4,
+            "length": 15
+          },
+          {
+            "lit": 16,
+            "toward": 5,
+            "length": 12
+          },
+          {
+            "lit": 16,
+            "toward": 5,
+            "length": 14
+          },
+          {
+            "lit": 16,
+            "toward": 5,
+            "length": 14
+          },
+          {
+            "lit": 16,
+            "toward": 6,
+            "length": 13
+          },
+          {
+            "lit": 16,
+            "toward": 6,
+            "length": 15
+          },
+          {
+            "lit": 16,
+            "toward": 6,
+            "length": 15
+          },
+          {
+            "lit": 16,
+            "toward": 7,
+            "length": 16
+          },
+          {
+            "lit": 16,
+            "toward": 7,
+            "length": 16
+          },
+          {
+            "lit": 16,
+            "toward": 8,
+            "length": 17
+          },
+          {
+            "lit": 16,
+            "toward": 8,
+            "length": 17
+          },
+          {
+            "lit": 16,
+            "toward": 9,
+            "length": 18
+          },
+          {
+            "lit": 16,
+            "toward": 9,
+            "length": 18
+          },
+          {
+            "lit": 16,
+            "toward": 10,
+            "length": 19
+          },
+          {
+            "lit": 22,
+            "toward": 0,
+            "length": 17
+          },
+          {
+            "lit": 22,
+            "toward": 1,
+            "length": 16
+          },
+          {
+            "lit": 22,
+            "toward": 1,
+            "length": 18
+          },
+          {
+            "lit": 22,
+            "toward": 2,
+            "length": 19
+          },
+          {
+            "lit": 24,
+            "toward": 4,
+            "length": 13
+          },
+          {
+            "lit": 30,
+            "toward": 4,
+            "length": 13
+          },
+          {
+            "lit": 30,
+            "toward": 5,
+            "length": 12
+          },
+          {
+            "lit": 34,
+            "toward": 3,
+            "length": 14
+          },
+          {
+            "lit": 34,
+            "toward": 4,
+            "length": 15
+          },
+          {
+            "lit": 34,
+            "toward": 5,
+            "length": 16
+          },
+          {
+            "lit": 38,
+            "toward": 3,
+            "length": 14
+          },
+          {
+            "lit": 46,
+            "toward": 4,
+            "length": 13
+          },
+          {
+            "lit": 54,
+            "toward": 2,
+            "length": 15
+          },
+          {
+            "lit": 58,
+            "toward": 1,
+            "length": 16
+          },
+          {
+            "lit": 58,
+            "toward": 2,
+            "length": 17
+          },
+          {
+            "lit": 58,
+            "toward": 3,
+            "length": 18
+          },
+          {
+            "lit": 62,
+            "toward": 3,
+            "length": 14
+          },
+          {
+            "lit": 67,
+            "toward": 2,
+            "length": 15
+          },
+          {
+            "lit": 67,
+            "toward": 3,
+            "length": 16
+          },
+          {
+            "lit": 67,
+            "toward": 4,
+            "length": 17
+          }
+        ],
+        "failedSites": [],
+        "exposedSites": [],
+        "interrupted": false,
+        "scene": {
+          "actor": [
+            10,
+            42
+          ],
+          "goal": [
+            50,
+            14
+          ],
+          "stripe": [
+            0,
+            5
+          ],
+          "tiles": [
+            {
+              "point": [
+                6,
+                6
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                10,
+                6
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                14,
+                6
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                18,
+                6
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                22,
+                6
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                26,
+                6
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                34,
+                6
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                38,
+                6
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                42,
+                6
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                46,
+                6
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                50,
+                6
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                54,
+                6
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                6,
+                10
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                10,
+                10
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                14,
+                10
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                18,
+                10
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                22,
+                10
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                26,
+                10
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                34,
+                10
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                38,
+                10
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                42,
+                10
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                46,
+                10
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                50,
+                10
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                54,
+                10
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                6,
+                14
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                10,
+                14
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                14,
+                14
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                18,
+                14
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                22,
+                14
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                26,
+                14
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                34,
+                14
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                38,
+                14
+              ],
+              "lit": 4
+            },
+            {
+              "point": [
+                42,
+                14
+              ],
+              "lit": 5
+            },
+            {
+              "point": [
+                46,
+                14
+              ],
+              "lit": 4
+            },
+            {
+              "point": [
+                50,
+                14
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                54,
+                14
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                6,
+                18
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                10,
+                18
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                22,
+                18
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                26,
+                18
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                34,
+                18
+              ],
+              "lit": 2
+            },
+            {
+              "point": [
+                38,
+                18
+              ],
+              "lit": 16
+            },
+            {
+              "point": [
+                42,
+                18
+              ],
+              "lit": 16
+            },
+            {
+              "point": [
+                46,
+                18
+              ],
+              "lit": 16
+            },
+            {
+              "point": [
+                50,
+                18
+              ],
+              "lit": 6
+            },
+            {
+              "point": [
+                54,
+                18
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                6,
+                22
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                10,
+                22
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                22,
+                22
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                26,
+                22
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                34,
+                22
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                38,
+                22
+              ],
+              "lit": 10
+            },
+            {
+              "point": [
+                42,
+                22
+              ],
+              "lit": 16
+            },
+            {
+              "point": [
+                46,
+                22
+              ],
+              "lit": 14
+            },
+            {
+              "point": [
+                50,
+                22
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                54,
+                22
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                6,
+                26
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                10,
+                26
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                14,
+                26
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                18,
+                26
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                22,
+                26
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                26,
+                26
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                30,
+                26
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                34,
+                26
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                38,
+                26
+              ],
+              "lit": 4
+            },
+            {
+              "point": [
+                42,
+                26
+              ],
+              "lit": 16
+            },
+            {
+              "point": [
+                46,
+                26
+              ],
+              "lit": 8
+            },
+            {
+              "point": [
+                50,
+                26
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                54,
+                26
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                6,
+                30
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                10,
+                30
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                14,
+                30
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                18,
+                30
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                22,
+                30
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                26,
+                30
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                30,
+                30
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                34,
+                30
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                38,
+                30
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                42,
+                30
+              ],
+              "lit": 14
+            },
+            {
+              "point": [
+                46,
+                30
+              ],
+              "lit": 2
+            },
+            {
+              "point": [
+                50,
+                30
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                54,
+                30
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                6,
+                34
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                10,
+                34
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                14,
+                34
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                18,
+                34
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                22,
+                34
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                26,
+                34
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                34,
+                34
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                38,
+                34
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                42,
+                34
+              ],
+              "lit": 1
+            },
+            {
+              "point": [
+                46,
+                34
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                50,
+                34
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                54,
+                34
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                6,
+                38
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                10,
+                38
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                14,
+                38
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                18,
+                38
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                22,
+                38
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                26,
+                38
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                34,
+                38
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                38,
+                38
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                50,
+                38
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                54,
+                38
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                6,
+                42
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                10,
+                42
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                14,
+                42
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                18,
+                42
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                22,
+                42
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                26,
+                42
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                34,
+                42
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                38,
+                42
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                50,
+                42
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                54,
+                42
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                6,
+                46
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                10,
+                46
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                14,
+                46
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                18,
+                46
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                22,
+                46
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                26,
+                46
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                34,
+                46
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                38,
+                46
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                42,
+                46
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                46,
+                46
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                50,
+                46
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                54,
+                46
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                6,
+                50
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                10,
+                50
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                14,
+                50
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                18,
+                50
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                22,
+                50
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                26,
+                50
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                34,
+                50
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                38,
+                50
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                42,
+                50
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                46,
+                50
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                50,
+                50
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                54,
+                50
+              ],
+              "lit": 0
+            }
+          ],
+          "walls": 4,
+          "light": 1,
+          "litBox": [
+            37,
+            16,
+            51,
+            34
+          ]
+        },
+        "timing": null,
+        "route": [
+          [
+            14,
+            42
+          ],
+          [
+            18,
+            42
+          ],
+          [
+            22,
+            42
+          ],
+          [
+            26,
+            42
+          ],
+          [
+            26,
+            38
+          ],
+          [
+            26,
+            34
+          ],
+          [
+            26,
+            30
+          ],
+          [
+            30,
+            30
+          ],
+          [
+            34,
+            30
+          ],
+          [
+            34,
+            26
+          ],
+          [
+            34,
+            22
+          ]
+        ],
+        "origin": [
+          10,
+          42
+        ],
+        "target": [
+          34,
+          22
+        ],
+        "goal": [
+          50,
+          14
+        ],
+        "transitFrames": 44
+      },
+      "locations": {
+        "detail": {
+          "artifact": "choice-rationale-lot-13-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "c1f59bc758387c0475aecda57cde9d2449b9045ebfb30cd1a7a026aa617c195c",
+          "member": "candidate.jsonl.audit.jsonl",
+          "offset": 173567962,
+          "bytes": 484127,
+          "sha256": "4df74695fa53d7b6391e8394921286ac0867ffedc7cd6d8dc49d0eba2ff07069"
+        },
+        "executed": {
+          "artifact": "choice-rationale-lot-13-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "c1f59bc758387c0475aecda57cde9d2449b9045ebfb30cd1a7a026aa617c195c",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 345019096,
+          "bytes": 448077,
+          "sha256": "439e3ebfd93184c3ec2352984689eb057424fac2415a36b7b7df4a78c8ad305e"
+        },
+        "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:ceac639fe38e32de",
+        "sourceChoiceSha256": "c0e5903dbf9e3c751d76df24e6529a8c729735cb7265d11a38290be96c2a7154",
+        "knownCitedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:ceac639fe38e32de"
+        ],
+        "citedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:ceac639fe38e32de"
+        ],
+        "beforeSha256": "15333f41677391f96ae6e3253a20e01223cf74d5ac5974233ec715a1d419577c",
+        "publicCommandSha256": "c75b8d7539237c1c9b776ada12aa490dbc811ce82d8e24d58f34c0935fe92c53",
+        "acquired": {
+          "artifact": "choice-rationale-lot-13-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "c1f59bc758387c0475aecda57cde9d2449b9045ebfb30cd1a7a026aa617c195c",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 345467173,
+          "bytes": 15437,
+          "sha256": "4f7f7128d1f5ac31b2468e07a25515df454d935ddce678a414b9a2011c295417"
+        }
+      }
+    },
+    {
+      "id": "EVAS:L6:action:86",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "scope": "Recomposition from retained F facts with explicit planner-derived facts; pending new native replay. No editorial approval.",
+      "legacy": {
+        "reason": "The measured 160-frame pattern predicts that each tile on this route to row 7, column 55 will be clear when the piece reaches it.",
+        "expectation": "Check whether the controlled piece reaches the striped exit at row 7, column 55 as the lighting changes.",
+        "result": "The horizontal stripes of the controlled piece take the place of the vertical exit stripes in the winning animation. The game recorded another completed level."
+      },
+      "oldComposed": {
+        "reason": "The crossing uses the safe window because the measured cycle predicts the clear tile during the projected arrival over 160 frames.",
+        "expectation": null,
+        "result": "SIC completed level 6."
+      },
+      "newComposed": {
+        "reason": "The measured exposure repeats every 160 frames. The crossing uses the safe window because the measured cycle predicts that the controlled piece at pixel (39, 7) avoids the light and the patrol along the selected route over 16 frames. The planned crossing may reach the selected exit at pixel (55, 7) after 16 frames.",
+        "expectation": "Check whether the controlled piece at pixel (39, 7) reaches the selected exit at pixel (55, 7) while the light changes."
+      },
+      "facts": {
+        "kind": "timed_route",
+        "lit": 0,
+        "toward": 0,
+        "routeLength": 4,
+        "samples": 160,
+        "period": 160,
+        "compared": [],
+        "failedSites": [
+          [
+            6,
+            50
+          ],
+          [
+            22,
+            42
+          ]
+        ],
+        "exposedSites": [
+          "6,6",
+          "10,6",
+          "14,6",
+          "38,6",
+          "42,6",
+          "6,10",
+          "10,10",
+          "38,10",
+          "42,10",
+          "54,10",
+          "6,14",
+          "10,14",
+          "22,14",
+          "26,14",
+          "30,14",
+          "38,14",
+          "42,14",
+          "46,14",
+          "54,14",
+          "6,18",
+          "10,18",
+          "22,18",
+          "26,18",
+          "30,18",
+          "34,18",
+          "38,18",
+          "42,18",
+          "46,18",
+          "50,18",
+          "54,18",
+          "6,22",
+          "10,22",
+          "14,22",
+          "18,22",
+          "22,22",
+          "26,22",
+          "30,22",
+          "34,22",
+          "38,22",
+          "54,22",
+          "6,26",
+          "10,26",
+          "14,26",
+          "18,26",
+          "38,26",
+          "42,26",
+          "46,26",
+          "50,26",
+          "54,26",
+          "6,30",
+          "10,30",
+          "34,30",
+          "38,30",
+          "42,30",
+          "46,30",
+          "50,30",
+          "54,30",
+          "6,34",
+          "10,34",
+          "22,34",
+          "26,34",
+          "30,34",
+          "34,34",
+          "38,34",
+          "42,34",
+          "46,34",
+          "50,34",
+          "54,34",
+          "6,38",
+          "26,38",
+          "30,38",
+          "34,38",
+          "46,38",
+          "50,38",
+          "54,38",
+          "6,42",
+          "18,42",
+          "30,42",
+          "34,42",
+          "46,42",
+          "50,42",
+          "54,42",
+          "6,46",
+          "10,46",
+          "14,46",
+          "18,46",
+          "22,46",
+          "26,46",
+          "30,46",
+          "34,46",
+          "46,46",
+          "50,46",
+          "10,50",
+          "14,50",
+          "18,50",
+          "22,50",
+          "26,50",
+          "30,50",
+          "34,50",
+          "38,50",
+          "42,50",
+          "46,50",
+          "50,50",
+          "54,50",
+          "46,6",
+          "50,6",
+          "54,6",
+          "46,10",
+          "50,10",
+          "50,14",
+          "14,30",
+          "18,30",
+          "14,34",
+          "18,34",
+          "18,38",
+          "22,38",
+          "6,50"
+        ],
+        "interrupted": true,
+        "scene": {
+          "actor": [
+            38,
+            6
+          ],
+          "goal": [
+            54,
+            6
+          ],
+          "stripe": [
+            0,
+            5
+          ],
+          "tiles": [
+            {
+              "point": [
+                6,
+                6
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                10,
+                6
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                14,
+                6
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                18,
+                6
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                22,
+                6
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                26,
+                6
+              ],
+              "lit": 1
+            },
+            {
+              "point": [
+                30,
+                6
+              ],
+              "lit": 14
+            },
+            {
+              "point": [
+                38,
+                6
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                42,
+                6
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                46,
+                6
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                50,
+                6
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                54,
+                6
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                6,
+                10
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                10,
+                10
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                22,
+                10
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                26,
+                10
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                30,
+                10
+              ],
+              "lit": 2
+            },
+            {
+              "point": [
+                38,
+                10
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                42,
+                10
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                46,
+                10
+              ],
+              "lit": 1
+            },
+            {
+              "point": [
+                50,
+                10
+              ],
+              "lit": 14
+            },
+            {
+              "point": [
+                54,
+                10
+              ],
+              "lit": 16
+            },
+            {
+              "point": [
+                6,
+                14
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                10,
+                14
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                22,
+                14
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                26,
+                14
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                30,
+                14
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                38,
+                14
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                42,
+                14
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                46,
+                14
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                50,
+                14
+              ],
+              "lit": 2
+            },
+            {
+              "point": [
+                54,
+                14
+              ],
+              "lit": 8
+            },
+            {
+              "point": [
+                6,
+                18
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                10,
+                18
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                22,
+                18
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                26,
+                18
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                30,
+                18
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                34,
+                18
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                38,
+                18
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                42,
+                18
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                46,
+                18
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                50,
+                18
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                54,
+                18
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                6,
+                22
+              ],
+              "lit": 1
+            },
+            {
+              "point": [
+                10,
+                22
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                14,
+                22
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                18,
+                22
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                22,
+                22
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                26,
+                22
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                30,
+                22
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                34,
+                22
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                38,
+                22
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                54,
+                22
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                6,
+                26
+              ],
+              "lit": 16
+            },
+            {
+              "point": [
+                10,
+                26
+              ],
+              "lit": 8
+            },
+            {
+              "point": [
+                14,
+                26
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                18,
+                26
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                34,
+                26
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                38,
+                26
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                42,
+                26
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                46,
+                26
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                50,
+                26
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                54,
+                26
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                6,
+                30
+              ],
+              "lit": 16
+            },
+            {
+              "point": [
+                10,
+                30
+              ],
+              "lit": 4
+            },
+            {
+              "point": [
+                14,
+                30
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                18,
+                30
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                34,
+                30
+              ],
+              "lit": 1
+            },
+            {
+              "point": [
+                38,
+                30
+              ],
+              "lit": 4
+            },
+            {
+              "point": [
+                42,
+                30
+              ],
+              "lit": 4
+            },
+            {
+              "point": [
+                46,
+                30
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                50,
+                30
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                54,
+                30
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                6,
+                34
+              ],
+              "lit": 16
+            },
+            {
+              "point": [
+                10,
+                34
+              ],
+              "lit": 1
+            },
+            {
+              "point": [
+                14,
+                34
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                18,
+                34
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                22,
+                34
+              ],
+              "lit": 11
+            },
+            {
+              "point": [
+                26,
+                34
+              ],
+              "lit": 16
+            },
+            {
+              "point": [
+                30,
+                34
+              ],
+              "lit": 16
+            },
+            {
+              "point": [
+                34,
+                34
+              ],
+              "lit": 16
+            },
+            {
+              "point": [
+                38,
+                34
+              ],
+              "lit": 16
+            },
+            {
+              "point": [
+                42,
+                34
+              ],
+              "lit": 9
+            },
+            {
+              "point": [
+                46,
+                34
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                50,
+                34
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                54,
+                34
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                6,
+                38
+              ],
+              "lit": 15
+            },
+            {
+              "point": [
+                18,
+                38
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                22,
+                38
+              ],
+              "lit": 1
+            },
+            {
+              "point": [
+                26,
+                38
+              ],
+              "lit": 6
+            },
+            {
+              "point": [
+                30,
+                38
+              ],
+              "lit": 13
+            },
+            {
+              "point": [
+                34,
+                38
+              ],
+              "lit": 16
+            },
+            {
+              "point": [
+                46,
+                38
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                50,
+                38
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                54,
+                38
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                6,
+                42
+              ],
+              "lit": 4
+            },
+            {
+              "point": [
+                18,
+                42
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                22,
+                42
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                26,
+                42
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                30,
+                42
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                34,
+                42
+              ],
+              "lit": 4
+            },
+            {
+              "point": [
+                46,
+                42
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                50,
+                42
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                54,
+                42
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                6,
+                46
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                10,
+                46
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                14,
+                46
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                18,
+                46
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                22,
+                46
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                26,
+                46
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                30,
+                46
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                34,
+                46
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                46,
+                46
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                50,
+                46
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                54,
+                46
+              ],
+              "lit": 7
+            },
+            {
+              "point": [
+                6,
+                50
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                10,
+                50
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                14,
+                50
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                18,
+                50
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                22,
+                50
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                26,
+                50
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                30,
+                50
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                34,
+                50
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                38,
+                50
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                42,
+                50
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                46,
+                50
+              ],
+              "lit": 0
+            },
+            {
+              "point": [
+                50,
+                50
+              ],
+              "lit": 1
+            },
+            {
+              "point": [
+                54,
+                50
+              ],
+              "lit": 16
+            }
+          ],
+          "walls": 4,
+          "light": 1,
+          "litBox": [
+            22,
+            32,
+            44,
+            43
+          ],
+          "guards": {
+            "ink": 12,
+            "boxes": [
+              [
+                26,
+                7,
+                28,
+                9
+              ],
+              [
+                46,
+                11,
+                48,
+                13
+              ],
+              [
+                19,
+                35,
+                21,
+                37
+              ],
+              [
+                7,
+                44,
+                9,
+                46
+              ],
+              [
+                55,
+                44,
+                57,
+                46
+              ]
+            ]
+          }
+        },
+        "timing": {
+          "elapsed": 276,
+          "period": 160,
+          "samples": [
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAwAMAAAAAADDADwAAAAAA8P9/AAAAAADw//8dAMAAAPj//x8AwA8A8P//HQDA/wfwfwAAAMD/3/EAAIADwP//AQAAwAHA/98BAADAAcD/BwAA/P8AwP8AAAD4/wDAPwAAAPj/AMAHAAAA+H8AwAEAAADwfwDAAwAAAPA/AIADAAAA8D8AwAcAAADgHwDABwAAAOAfAMAHAAAA4B8AwA8AAADADwDADwAAOMAPAMADAAA4wAcAwAMAADjABwDAAwAAEMAHAMADAAA4gAMAwAMAADiAAwDAAwAAPAABAMADAAA8gAMAwAMAADyAAwDAAwAAPoADAMADAAA+AAAAAAEAAD8AAAAAAAAAPwAAAAAAAAA/AAAAAAAAgD8AAAAAAACAPwAAAAAAAMA/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAwAMAAAAAADDADwAAAAAA8P9/AAAAAADw//8dAMAAAPj//x8AwA8A8P//HQDA/wfwfwAAAMD/3/EAAIADwP//AQAAwAHA/98BAADAAcD/BwAA/P8AwP8AAAD4/wDAPwAAAPj/AMAHAAAA+H8AwAEAAADwfwDAAwAAAPA/AIADAAAA8D8AwAcAAADgHwDABwAAAOAfAMAHAAAA4B8AwA8AAADADwDADwAAOMAPAMADAAA4wAcAwAMAADjABwDAAwAAEMAHAMADAAA4gAMAwAMAADiAAwDAAwAAPAABAMADAAA8gAMAwAMAADyAAwDAAwAAPoADAMADAAA+AAAAAAEAAD8AAAAAAAAAPwAAAAAAAAA/AAAAAAAAgD8AAAAAAACAPwAAAAAAAMA/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwAEAAAAAAHjABwAAAAAA+P8/AAAAAAD4//8OAMABAPz//w8AwA8A+P//DgDA/wP4fwGAA8D/7/gBAYABwP//CAAAwAHA/+8AAALAAMD/AwAA/P8AwH8AAAD8/wDAHwAAAPx/AMADAAAA+H8AwAEAAAD4PwCAAwAAAPA/AIADAAAA8B8AwAcAAADwHwDABwAAAOAfAMAHAAAA4A8AwA8AAADgDwDADwAAAMAHAMADAAA4wAcAwAMAADjABwDAAwAAOIADAMADAAAQgAMAwAMAADgAAQDAAwAAOIADAMADAAA8gAMAwAMAADyAAwDAAwAAPAAAAMADAAA+AAAAAAEAAD4AAAAAAAAAPwAAAAAAAAA/AAAAAAAAAD8AAAAAAACAPwAAAAAAAIA/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwAEAAAAAAHjABwAAAAAA+P8/AAAAAAD4//8OAMABAPz//w8AwA8A+P//DgDA/wP4fwGAA8D/7/gBAYABwP//CAAAwAHA/+8AAALAAMD/AwAA/P8AwH8AAAD8/wDAHwAAAPx/AMADAAAA+H8AwAEAAAD4PwCAAwAAAPA/AIADAAAA8B8AwAcAAADwHwDABwAAAOAfAMAHAAAA4A8AwA8AAADgDwDADwAAAMAHAMADAAA4wAcAwAMAADjABwDAAwAAOIADAMADAAAQgAMAwAMAADgAAQDAAwAAOIADAMADAAA8gAMAwAMAADyAAwDAAwAAPAAAAMADAAA+AAAAAAEAAD4AAAAAAAAAPwAAAAAAAAA/AAAAAAAAAD8AAAAAAACAPwAAAAAAAIA/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwAAAAAAAAHzAAwAAAAAA/P8fAAAAAAD8/38HAMABAP7//wcAwA8A/P9/hwPA/wH8fwGAAcD/d/wDAYABwP9/HAAAwADA/3cAAALAAMD/AQAA/v8AwD8AAAD8fwDADwAAAPx/AMADAAAA+D8AQAEAAAD4PwCAAwAAAPAfAIADAAAA8B8AwAcAAADwHwDABwAAAOAPAMAHAAAA4A8AwA8AAADABwDADwAAAMAHAMADAAAAwAcAwAMAADiAAwDAAwAAOIADAMADAAA4AAEAwAMAABCAAwDAAwAAOIADAMADAAA4gAMAwAMAADwAAADAAwAAPAAAAMADAAA8AAAAAAEAAD4AAAAAAAAAPgAAAAAAAAA/AAAAAAAAAD8AAAAAAAAAPwAAAAAAAIB/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwAAAAAAAAHzAAwAAAAAA/P8fAAAAAAD8/38HAMABAP7//wcAwA8A/P9/hwPA/wH8fwGAAcD/d/wDAYABwP9/HAAAwADA/3cAAALAAMD/AQAA/v8AwD8AAAD8fwDADwAAAPx/AMADAAAA+D8AQAEAAAD4PwCAAwAAAPAfAIADAAAA8B8AwAcAAADwHwDABwAAAOAPAMAHAAAA4A8AwA8AAADABwDADwAAAMAHAMADAAAAwAcAwAMAADiAAwDAAwAAOIADAMADAAA4AAEAwAMAABCAAwDAAwAAOIADAMADAAA4gAMAwAMAADwAAADAAwAAPAAAAMADAAA8AAAAAAEAAD4AAAAAAAAAPgAAAAAAAAA/AAAAAAAAAD8AAAAAAAAAPwAAAAAAAIB/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAH7AAQAAAAAA/v8PAABAAAD+/78DAMADAP///wMDwB8A/v+/AwHA/wD+/wGAAcD/O/4HAIAAwP8/fgAAgADA/zsGAALAAMD/AAAA/H8AwB8AAAD8fwDABwAAAPg/AMADAAAA+D8AAAEAAADwHwCAAwAAAPAfAIADAAAA8B8AwAcAAADgDwDABwAAAOAPAMAHAAAAwAcAwA8AAADABwDADwAAAMAHAMADAAAAgAMAwAMAAACAAwDAAwAAOAABAMADAAA4gAMAwAMAADiAAwDAAwAAEIADAMADAAA4AAAAwAMAADgAAADAAwAAPAAAAMADAAA8AAAAAAEAADwAAAAAAAAAPgAAAAAAAAA+AAAAAAAAAD8AAAAAAAAAPwAAAAAAAAB/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAH7AAQAAAAAA/v8PAABAAAD+/78DAMADAP///wMDwB8A/v+/AwHA/wD+/wGAAcD/O/4HAIAAwP8/fgAAgADA/zsGAALAAMD/AAAA/H8AwB8AAAD8fwDABwAAAPg/AMADAAAA+D8AAAEAAADwHwCAAwAAAPAfAIADAAAA8B8AwAcAAADgDwDABwAAAOAPAMAHAAAAwAcAwA8AAADABwDADwAAAMAHAMADAAAAgAMAwAMAAACAAwDAAwAAOAABAMADAAA4gAMAwAMAADiAAwDAAwAAEIADAMADAAA4AAAAwAMAADgAAADAAwAAPAAAAMADAAA8AAAAAAEAADwAAAAAAAAAPgAAAAAAAAA+AAAAAAAAAD8AAAAAAAAAPwAAAAAAAAB/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADAAAAAAAAAH/AAAAAAAAA//8HAABAAAD//98BA8ADgP///wEBwA8A///fAQHAfwD//wCAAMD/Hf8PAIAAwP8f/wEAgADA/x0fAABAAMB/AAAA/H8AwA8AAAD4PwDAAwAAAPg/AMADAAAA8B8AAAEAAADwHwCAAwAAAPAfAIADAAAA4A8AwAcAAADgDwDABwAAAMAHAMAHAAAAwAcAwA8AAADABwDADwAAAIADAMADAAAAgAMAwAMAAAAAAQDAAwAAAIADAMADAAA4gAMAwAMAADiAAwDAAwAAOAAAAMADAAAQAAAAwAMAADgAAADAAwAAOAAAAMADAAA8AAAAAAEAADwAAAAAAAAAPAAAAAAAAAA+AAAAAAAAAD4AAAAAAAAAPwAAAAAAAAB/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADAAAAAAAAAH/AAAAAAAAA//8HAABAAAD//98BA8ADgP///wEBwA8A///fAQHAfwD//wCAAMD/Hf8PAIAAwP8f/wEAgADA/x0fAABAAMB/AAAA/H8AwA8AAAD4PwDAAwAAAPg/AMADAAAA8B8AAAEAAADwHwCAAwAAAPAfAIADAAAA4A8AwAcAAADgDwDABwAAAMAHAMAHAAAAwAcAwA8AAADABwDADwAAAIADAMADAAAAgAMAwAMAAAAAAQDAAwAAAIADAMADAAA4gAMAwAMAADiAAwDAAwAAOAAAAMADAAAQAAAAwAMAADgAAADAAwAAOAAAAMADAAA8AAAAAAEAADwAAAAAAAAAPAAAAAAAAAA+AAAAAAAAAD4AAAAAAAAAPwAAAAAAAAB/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIADAAAAAAAAgH9AAAAAAACA//8DAAIAAID//+8AAcABwP///wABwAeA///vAADAP4D//wCAAMD/jv8fAIAAwP+P/wMAAADA/45/AABAAMA/AAAA+D8AwAcAAAD4PwDAAwAAAPAfAIADAAAA8B8AAAEAAADwHwCAAwAAAOAPAIADAAAA4A8AwAcAAADABwDABwAAAMAHAMAHAAAAwAcAwA8AAACAAwDADwAAAIADAMADAAAAAAEAwAMAAACAAwDAAwAAAIADAMADAAAAgAMAwAMAADgAAADAAwAAOAAAAMADAAA4AAAAwAMAABAAAADAAwAAOAAAAMADAAA4AAAAAAEAADwAAAAAAAAAPAAAAAAAAAA8AAAAAAAAAD4AAAAAAAAAfgAAAAAAAAB/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIADAAAAAAAAgH9AAAAAAACA//8DAAIAAID//+8AAcABwP///wABwAeA///vAADAP4D//wCAAMD/jv8fAIAAwP+P/wMAAADA/45/AABAAMA/AAAA+D8AwAcAAAD4PwDAAwAAAPAfAIADAAAA8B8AAAEAAADwHwCAAwAAAOAPAIADAAAA4A8AwAcAAADABwDABwAAAMAHAMAHAAAAwAcAwA8AAACAAwDADwAAAIADAMADAAAAAAEAwAMAAACAAwDAAwAAAIADAMADAAAAgAMAwAMAADgAAADAAwAAOAAAAMADAAA4AAAAwAMAABAAAADAAwAAOAAAAMADAAA4AAAAAAEAADwAAAAAAAAAPAAAAAAAAAA8AAAAAAAAAD4AAAAAAAAAfgAAAAAAAAB/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMAHAAAAAAAAwP8AAAACAADA//8BAAAAAMD//3cAAMAAwP//fwAAwAPA//93AADAH8D//wGAAMB/x/8/AAAAwP/H/w8AAADAf8f/AQAAAMAfAAAA+D8AwAMAAADwHwDAAwAAAPAfAIADAAAA8B8AAAEAAADgDwCAAwAAAOAPAIADAAAAwAcAwAcAAADABwDABwAAAMAHAMAHAAAAgAMAwA8AAACAAwDADwAAAAABAMADAAAAgAMAwAMAAACAAwDAAwAAAIADAMADAAAAAAAAwAMAAAAAAADAAwAAOAAAAMADAAA4AAAAwAMAADgAAADAAwAAEAAAAMADAAA4AAAAAAEAADgAAAAAAAAAPAAAAAAAAAA8AAAAAAAAADwAAAAAAAAAfgAAAAAAAAB+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMAHAAAAAAAAwP8AAAACAADA//8BAAAAAMD//3cAAMAAwP//fwAAwAPA//93AADAH8D//wGAAMB/x/8/AAAAwP/H/w8AAADAf8f/AQAAAMAfAAAA+D8AwAMAAADwHwDAAwAAAPAfAIADAAAA8B8AAAEAAADgDwCAAwAAAOAPAIADAAAAwAcAwAcAAADABwDABwAAAMAHAMAHAAAAgAMAwA8AAACAAwDADwAAAAABAMADAAAAgAMAwAMAAACAAwDAAwAAAIADAMADAAAAAAAAwAMAAAAAAADAAwAAOAAAAMADAAA4AAAAwAMAADgAAADAAwAAEAAAAMADAAA4AAAAAAEAADgAAAAAAAAAPAAAAAAAAAA8AAAAAAAAADwAAAAAAAAAfgAAAAAAAAB+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAMAPAAAAAAAAwP8AAAAAAADA//8AAAAAAMD//zsAAEAAwP//PwAAwAHA//87AADAD+D//wAAAMC/4/8fAAAAwP/j/wcAAADAv+P/AAAAAMAPAAAA8B8AwAMAAADwHwDAAwAAAPAfAIADAAAA4A8AAAEAAADgDwCAAwAAAMAHAIADAAAAwAcAwAcAAADABwDABwAAAIADAMAHAAAAgAMAwA8AAAAAAQDADwAAAIADAMADAAAAgAMAwAMAAACAAwDAAwAAAAAAAMADAAAAAAAAwAMAAAAAAADAAwAAAAAAAMADAAA4AAAAwAMAADgAAADAAwAAOAAAAMADAAAQAAAAAAEAADgAAAAAAAAAOAAAAAAAAAA8AAAAAAAAADwAAAAAAAAAfAAAAAAAAAB+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAMAPAAAAAAAAwP8AAAAAAADA//8AAAAAAMD//zsAAEAAwP//PwAAwAHA//87AADAD+D//wAAAMC/4/8fAAAAwP/j/wcAAADAv+P/AAAAAMAPAAAA8B8AwAMAAADwHwDAAwAAAPAfAIADAAAA4A8AAAEAAADgDwCAAwAAAMAHAIADAAAAwAcAwAcAAADABwDABwAAAIADAMAHAAAAgAMAwA8AAAAAAQDADwAAAIADAMADAAAAgAMAwAMAAACAAwDAAwAAAAAAAMADAAAAAAAAwAMAAAAAAADAAwAAAAAAAMADAAA4AAAAwAMAADgAAADAAwAAOAAAAMADAAAQAAAAAAEAADgAAAAAAAAAOAAAAAAAAAA8AAAAAAAAADwAAAAAAAAAfAAAAAAAAAB+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADAAAAAAAAAAMAPAAAAAAAAwP8AAAAAAADA/38AAAAAAMD//x0AAAAAwP//HwAAwADA//8dAADAB/D/fwAAAMDf8f8PAAAAwP/x/wMAAADA3/F/AAAAAMAHAAAA8B8AwAMAAADwHwCAAwAAAOAPAIADAAAA4A8AAAEAAADABwCAAwAAAMAHAIADAAAAwAcAwAcAAACAAwDABwAAAIADAMAHAAAAAAEAwA8AAACAAwDADwAAAIADAMADAAAAgAMAwAMAAAAAAADAAwAAAAAAAMADAAAAAAAAwAMAAAAAAADAAwAAAAAAAMADAAAAAAAAwAMAADgAAADAAwAAOAAAAMADAAA4AAAAAAEAABAAAAAAAAAAOAAAAAAAAAA4AAAAAAAAAHwAAAAAAAAAfAAAAAAAAAB8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADAAAAAAAAAAMAPAAAAAAAAwP8AAAAAAADA/38AAAAAAMD//x0AAAAAwP//HwAAwADA//8dAADAB/D/fwAAAMDf8f8PAAAAwP/x/wMAAADA3/F/AAAAAMAHAAAA8B8AwAMAAADwHwCAAwAAAOAPAIADAAAA4A8AAAEAAADABwCAAwAAAMAHAIADAAAAwAcAwAcAAACAAwDABwAAAIADAMAHAAAAAAEAwA8AAACAAwDADwAAAIADAMADAAAAgAMAwAMAAAAAAADAAwAAAAAAAMADAAAAAAAAwAMAAAAAAADAAwAAAAAAAMADAAAAAAAAwAMAADgAAADAAwAAOAAAAMADAAA4AAAAAAEAABAAAAAAAAAAOAAAAAAAAAA4AAAAAAAAAHwAAAAAAAAAfAAAAAAAAAB8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADAAQAAAAAAAMAfAAAAAAAAwP8AAAAAAADA/z8AAAAAAMD//w4AAAAAwP//DwAAQADA//8OAADAA/j/PwAAAMDv+P8HAAAAwP/4/wEAAADA7/g/AAAAAMADCAAA8B8AwAMAAADgDwCAAwAAAOAPAIADAAAAwAcAAAEAAADABwCAAwAAAMAHAIADAAAAgAMAwAcAAACAAwDABwAAAAABAMAHAAAAgAMAwA8AAACAAwDADwAAAIADAMADAAAAAAAAwAMAAAAAAADAAwAAAAAAAMADAAAAAAAAwAMAAAAAAADAAwAAAAAAAMADAAAAAAAAwAMAAAAAAADAAwAAOAAAAMADAAA4AAAAAAEAADgAAAAAAAAAEAAAAAAAAAA4AAAAAAAAADgAAAAAAAAAfAAAAAAAAAB8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADAAQAAAAAAAMAfAAAAAAAAwP8AAAAAAADA/z8AAAAAAMD//w4AAAAAwP//DwAAQADA//8OAADAA/j/PwAAAMDv+P8HAAAAwP/4/wEAAADA7/g/AAAAAMADCAAA8B8AwAMAAADgDwCAAwAAAOAPAIADAAAAwAcAAAEAAADABwCAAwAAAMAHAIADAAAAgAMAwAcAAACAAwDABwAAAAABAMAHAAAAgAMAwA8AAACAAwDADwAAAIADAMADAAAAAAAAwAMAAAAAAADAAwAAAAAAAMADAAAAAAAAwAMAAAAAAADAAwAAAAAAAMADAAAAAAAAwAMAAAAAAADAAwAAOAAAAMADAAA4AAAAAAEAADgAAAAAAAAAEAAAAAAAAAA4AAAAAAAAADgAAAAAAAAAfAAAAAAAAAB8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAADAAwAAAAAAAMAfAAAAAAAAwP8AAAAAAADA/x8AAAAAAMD/fwcAAAAAwP//BwAAAADA/38HAADAAfz/HwAAAMB3/P8DAAAAwH/8/wAAAADAd/wfAAAAAMABDAAA4A8AgAMAAADgDwCAAwAAAMAHAIADAAAAwAcAAAEAAADABwCAAwAAAIADAIADAAAAgAMAwAcAAAAAAQDABwAAAIADAMAHAAAAgAMAwA8AAACAAwDADwAAAAAAAMADAAAAAAAAwAMAAAAAAADAAwAAAAAAAMADAAAAAAAAwAMAAAAAAADAAwAAAAAAAMADAAAAAAAAwAMAAAAAAADAAwAAAAAAAMADAAA4AAAAAAEAADgAAAAAAAAAOAAAAAAAAAAQAAAAAAAAADgAAAAAAAAAOAAAAAAAAAB8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAADAAwAAAAAAAMAfAAAAAAAAwP8AAAAAAADA/x8AAAAAAMD/fwcAAAAAwP//BwAAAADA/38HAADAAfz/HwAAAMB3/P8DAAAAwH/8/wAAAADAd/wfAAAAAMABDAAA4A8AgAMAAADgDwCAAwAAAMAHAIADAAAAwAcAAAEAAADABwCAAwAAAIADAIADAAAAgAMAwAcAAAAAAQDABwAAAIADAMAHAAAAgAMAwA8AAACAAwDADwAAAAAAAMADAAAAAAAAwAMAAAAAAADAAwAAAAAAAMADAAAAAAAAwAMAAAAAAADAAwAAAAAAAMADAAAAAAAAwAMAAAAAAADAAwAAAAAAAMADAAA4AAAAAAEAADgAAAAAAAAAOAAAAAAAAAAQAAAAAAAAADgAAAAAAAAAOAAAAAAAAAB8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMA/AAAAAAAAwD8AAAAAAADAHwAAAAAAAMAfAAAAAAAAwB8AAAAAAADADwAAAAAAAMAPAAAAAAAAwAcAAAAAAADABwAAAAAAAMAHAAAAAAAAgAMAAAAAAACAAwAAAAAAAAABAAAAAAAAgAMAAAAAAACAAwAAAAAAAIADAADAAAAAAAAAAMA7AAAAAAAAwD8AAAAAAADAOwAAAAAAAMAAAAAA4A8AgAMAAADABwCAAwAAAMAHAIADAAAAwAcAAAEAAACAAwCAAwAAAIADAIADAAAAAAEAwAcAAACAAwDABwAAAIADAMAHAAAAgAMAwA8AAAAAAADADwAAAAAAAMADAAAAAAAAwAMAAAAAAADAAwAAAAAAAMADAAAAAAAAwAMAAAAAAADAAwAAAAAAAMADAAAAAAAAwAMAAAAAAADAAwAAAAAAAMADAAAAAAAAAAEAADgAAAAAAAAAOAAAAAAAAAA4AAAAAAAAABAAAAAAAAAAOAAAAAAAAAA4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMA/AAAAAAAAwD8AAAAAAADAHwAAAAAAAMAfAAAAAAAAwB8AAAAAAADADwAAAAAAAMAPAAAAAAAAwAcAAAAAAADABwAAAAAAAMAHAAAAAAAAgAMAAAAAAACAAwAAAAAAAAABAAAAAAAAgAMAAAAAAACAAwAAAAAAAIADAADAAAAAAAAAAMA7AAAAAAAAwD8AAAAAAADAOwAAAAAAAMAAAAAA4A8AgAMAAADABwCAAwAAAMAHAIADAAAAwAcAAAEAAACAAwCAAwAAAIADAIADAAAAAAEAwAcAAACAAwDABwAAAIADAMAHAAAAgAMAwA8AAAAAAADADwAAAAAAAMADAAAAAAAAwAMAAAAAAADAAwAAAAAAAMADAAAAAAAAwAMAAAAAAADAAwAAAAAAAMADAAAAAAAAwAMAAAAAAADAAwAAAAAAAMADAAAAAAAAAAEAADgAAAAAAAAAOAAAAAAAAAA4AAAAAAAAABAAAAAAAAAAOAAAAAAAAAA4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMA/AAAAAAAAwB8AAAAAAADAHwAAAAAAAMAfAAAAAAAAwA8AAAAAAADADwAAAAAAAMAHAAAAAAAAwAcAAAAAAADABwAAAAAAAIADAAAAAAAAgAMAAAAAAAAAAQAAAAAAAIADAAAAAAAAgAMAAAAAAACAAwAAAAAAAAAAAABAAAAAAAAAAMAdAAAAAAAAwB8AAAAAAADAHQAAAAAAAEAAAAAAwAcAgAMAAADABwCAAwAAAMAHAIADAAAAgAMAAAEAAACAAwCAAwAAAAABAIADAAAAgAMAwAcAAACAAwDABwAAAIADAMAHAAAAAAAAwA8AAAAAAADADwAAAAAAAMADAAAAAAAAwAMAAAAAAADAAwAAAAAAAMADAAAAAAAAwAMAAAAAAADAAwAAAAAAAMADAAAAAAAAwAMAAAAAAADAAwAAAAAAAMADAAAAAAAAAAEAAAAAAAAAAAAAOAAAAAAAAAA4AAAAAAAAADgAAAAAAAAAEAAAAAAAAAA4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMA/AAAAAAAAwB8AAAAAAADAHwAAAAAAAMAfAAAAAAAAwA8AAAAAAADADwAAAAAAAMAHAAAAAAAAwAcAAAAAAADABwAAAAAAAIADAAAAAAAAgAMAAAAAAAAAAQAAAAAAAIADAAAAAAAAgAMAAAAAAACAAwAAAAAAAAAAAABAAAAAAAAAAMAdAAAAAAAAwB8AAAAAAADAHQAAAAAAAEAAAAAAwAcAgAMAAADABwCAAwAAAMAHAIADAAAAgAMAAAEAAACAAwCAAwAAAAABAIADAAAAgAMAwAcAAACAAwDABwAAAIADAMAHAAAAAAAAwA8AAAAAAADADwAAAAAAAMADAAAAAAAAwAMAAAAAAADAAwAAAAAAAMADAAAAAAAAwAMAAAAAAADAAwAAAAAAAMADAAAAAAAAwAMAAAAAAADAAwAAAAAAAMADAAAAAAAAAAEAAAAAAAAAAAAAOAAAAAAAAAA4AAAAAAAAADgAAAAAAAAAEAAAAAAAAAA4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMAfAAAAAAAAwB8AAAAAAADAHwAAAAAAAMAPAAAAAAAAwA8AAAAAAADABwAAAAAAAMAHAAAAAAAAwAcAAAAAAACAAwAAAAAAAIADAAAAAAAAAAEAAAAAAACAAwAAAAAAAIADAAAAAAAAgAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMAOAAAAAAAAwA8AAAAAAADADgAAAAAAAAAAAAAAAAAAgAMAAAAAAACAAwAAAAAAAIADAAAAAAADAAEAAAAA4AOAAwAAAID7A4ADAAAAgP8DwAcAAACA+wPABwAAAADgA8AHAAAAAAADwA8AAAAAAADADwAAAAAAAMADAAAAAAAAwAMAAAAAAADAAwAAAAAAAMADAAAAAAAAwAMAAAAAAADAAwAAAAAAAMADAAAAAAAAwAMAAAAAAADAAwAAAAAAAMADAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAA4AAAAAAAAADgAAAAAAAAAOAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMAfAAAAAAAAwB8AAAAAAADAHwAAAAAAAMAPAAAAAAAAwA8AAAAAAADABwAAAAAAAMAHAAAAAAAAwAcAAAAAAACAAwAAAAAAAIADAAAAAAAAAAEAAAAAAACAAwAAAAAAAIADAAAAAAAAgAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMAOAAAAAAAAwA8AAAAAAADADgAAAAAAAAAAAAAAAAAAgAMAAAAAAACAAwAAAAAAAIADAAAAAAADAAEAAAAA4AOAAwAAAID7A4ADAAAAgP8DwAcAAACA+wPABwAAAADgA8AHAAAAAAADwA8AAAAAAADADwAAAAAAAMADAAAAAAAAwAMAAAAAAADAAwAAAAAAAMADAAAAAAAAwAMAAAAAAADAAwAAAAAAAMADAAAAAAAAwAMAAAAAAADAAwAAAAAAAMADAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAA4AAAAAAAAADgAAAAAAAAAOAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMAfAAAAAAAAwB8AAAAAAADADwAAAAAAAMAPAAAAAAAAwAcAAAAAAADABwAAAAAAAMAHAAAAAAAAgAMAAAAAAACAAwAAAAAAAAABAAAAAAAAgAMAAAAAAACAAwAAAAAAAIADAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAHAAAAAAAAwAcAAAAAAABABwAAAAAAAAAAAAAAAAAAgAMAAAAAAACAAwAAAAAAAIADAAAAAAADAAEAAAAA4AOAAwAAAID7A4ADAAAAgP8DwAcAAACA+wPABwAAAADgA8AHAAAAAAADwA8AAAAAAADADwAAAAAAAMADAAAAAAAAwAMAAAAAAADAAwAAAAAAAMADAAAAAAAAwAMAAAAAAADAAwAAAAAAAMADAAAAAAAAwAMMAAAAAADA4z8AAAAAAMDj/wAAAAAAAOH/BwAAAAAA4P8fAAAAAADg//8AAAAAAOD//zsAAAAA8P//PwAAAADg//87AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMAfAAAAAAAAwB8AAAAAAADADwAAAAAAAMAPAAAAAAAAwAcAAAAAAADABwAAAAAAAMAHAAAAAAAAgAMAAAAAAACAAwAAAAAAAAABAAAAAAAAgAMAAAAAAACAAwAAAAAAAIADAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAHAAAAAAAAwAcAAAAAAABABwAAAAAAAAAAAAAAAAAAgAMAAAAAAACAAwAAAAAAAIADAAAAAAADAAEAAAAA4AOAAwAAAID7A4ADAAAAgP8DwAcAAACA+wPABwAAAADgA8AHAAAAAAADwA8AAAAAAADADwAAAAAAAMADAAAAAAAAwAMAAAAAAADAAwAAAAAAAMADAAAAAAAAwAMAAAAAAADAAwAAAAAAAMADAAAAAAAAwAMMAAAAAADA4z8AAAAAAMDj/wAAAAAAAOH/BwAAAAAA4P8fAAAAAADg//8AAAAAAOD//zsAAAAA8P//PwAAAADg//87AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwH8AAMAfAADAfwAAwA8AAMB/AADADwAAwD8AAMAHAADAPwAAwAcAAMA/AADABwAAwB8AAIADAADAHwAAgAMAAMAfAAAAAQAAwA8AAIADAADADwAAgAMAAMAHAACAAwAAwAcAAAAAAADABwAAAAAAAIADAAAAAAAAgAMAAAAAAAAAAQAAAAAAAIADAAAAAAAAgAMAAAAAAACAAwAAAAAAAIADAAAAAAAAgAMAAAAAAACAAwAAAAAAAIADAAAAAAADAAEAAAAA4AOAAwAAAID7A4ADAAAAgP8DwAcAAACA+wPABwAAAADgA8AHAAAAAAADwA8AAAAAAADADwAAAAAAAMADAAAAAAAAwAMAAAAAAADAAwAAAAAAAMADAAAAAAAAwAMAAAAAAADAAwAAAAAAAMADAAAAAAAAwAMEAAAAAADA8x8AAAAAAMDzfwAAAAAAAPH/AwAAAAAA8P8PAAAAAADw/38AAAAAAPD//x0AAAAA+P//HwAAAADw//8dAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwH8AAMAfAADAfwAAwA8AAMB/AADADwAAwD8AAMAHAADAPwAAwAcAAMA/AADABwAAwB8AAIADAADAHwAAgAMAAMAfAAAAAQAAwA8AAIADAADADwAAgAMAAMAHAACAAwAAwAcAAAAAAADABwAAAAAAAIADAAAAAAAAgAMAAAAAAAAAAQAAAAAAAIADAAAAAAAAgAMAAAAAAACAAwAAAAAAAIADAAAAAAAAgAMAAAAAAACAAwAAAAAAAIADAAAAAAADAAEAAAAA4AOAAwAAAID7A4ADAAAAgP8DwAcAAACA+wPABwAAAADgA8AHAAAAAAADwA8AAAAAAADADwAAAAAAAMADAAAAAAAAwAMAAAAAAADAAwAAAAAAAMADAAAAAAAAwAMAAAAAAADAAwAAAAAAAMADAAAAAAAAwAMEAAAAAADA8x8AAAAAAMDzfwAAAAAAAPH/AwAAAAAA8P8PAAAAAADw/38AAAAAAPD//x0AAAAA+P//HwAAAADw//8dAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwH8AAMAPAADAfwAAwA8AAMB/AADABwAAwD8AAMAHAADAPwAAwAcAAMAfAACAAwAAwB8AAIADAADAHwAAAAEAAMAPAACAAwAAwA8AAIADAADABwAAgAMAAMAHAAAAAAAAwAcAAAAAAACAAwAAAAAAAIADAAAAAAAAAAEAAAAAAACAAwAAAAAAAIADAAAAAAAAgAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAMAAAAAAACAAwAAAAAAAIADAAAAAAADAAEAAAAA4AOAAwAAAID7A4ADAAAAgP8DwAcAAACA+wPABwAAAADgA8AHAAAAAAADwA8AAAAAAADADwAAAAAAAMADAAAAAAAAwAMAAAAAAADAAwAAAAAAAMADAAAAAAAAwAMAAAAAAADAAwAAAAAAAMADAAAAAAAAwAMAAAAAAADA+w8AAAAAAMD7PwAAAAAAAPn/AQAAAAAA+P8HAAAAAAD4/z8AAAAAAPj//w4AAAAA/P//DwAAAAD4//8OAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwH8AAMAPAADAfwAAwA8AAMB/AADABwAAwD8AAMAHAADAPwAAwAcAAMAfAACAAwAAwB8AAIADAADAHwAAAAEAAMAPAACAAwAAwA8AAIADAADABwAAgAMAAMAHAAAAAAAAwAcAAAAAAACAAwAAAAAAAIADAAAAAAAAAAEAAAAAAACAAwAAAAAAAIADAAAAAAAAgAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAMAAAAAAACAAwAAAAAAAIADAAAAAAADAAEAAAAA4AOAAwAAAID7A4ADAAAAgP8DwAcAAACA+wPABwAAAADgA8AHAAAAAAADwA8AAAAAAADADwAAAAAAAMADAAAAAAAAwAMAAAAAAADAAwAAAAAAAMADAAAAAAAAwAMAAAAAAADAAwAAAAAAAMADAAAAAAAAwAMAAAAAAADA+w8AAAAAAMD7PwAAAAAAAPn/AQAAAAAA+P8HAAAAAAD4/z8AAAAAAPj//w4AAAAA/P//DwAAAAD4//8OAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwH8AAMAPAADAfwAAwAcAAMA/AADABwAAwD8AAMAHAADAHwAAgAMAAMAfAACAAwAAwB8AAAABAADADwAAgAMAAMAPAACAAwAAwAcAAIADAADABwAAAAAAAMAHAAAAAAAAgAMAAAAAAACAAwAAAAAAAAABAAAAAAAAgAMAAAAAAACAAwAAAAAAAIADAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAMAAAAAAACAAwAAAAAAAIADAAAAAAADAAEAAAAA4AOAAwAAAID7A4ADAAAAgP8DwAcAAACA+wPABwAAAADgA8AHAAAAAAADwA8AAAAAAADADwAAAAAAAMADAAAAAAAAwAMAAAAAAADAAwAAAAAAAMADAAAAAAAAwAMAAAAAAADAAwAAAAAAAMADAAAAAAAAwAMAAAAAAADA/wcAAAAAAMD/HwAAAAAAAP3/AAAAAAAA/P8DAAAAAAD8/x8AAAAAAPz/fwcAAAAA/v//BwAAAAD8/38HAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwH8AAMAPAADAfwAAwAcAAMA/AADABwAAwD8AAMAHAADAHwAAgAMAAMAfAACAAwAAwB8AAAABAADADwAAgAMAAMAPAACAAwAAwAcAAIADAADABwAAAAAAAMAHAAAAAAAAgAMAAAAAAACAAwAAAAAAAAABAAAAAAAAgAMAAAAAAACAAwAAAAAAAIADAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAMAAAAAAACAAwAAAAAAAIADAAAAAAADAAEAAAAA4AOAAwAAAID7A4ADAAAAgP8DwAcAAACA+wPABwAAAADgA8AHAAAAAAADwA8AAAAAAADADwAAAAAAAMADAAAAAAAAwAMAAAAAAADAAwAAAAAAAMADAAAAAAAAwAMAAAAAAADAAwAAAAAAAMADAAAAAAAAwAMAAAAAAADA/wcAAAAAAMD/HwAAAAAAAP3/AAAAAAAA/P8DAAAAAAD8/x8AAAAAAPz/fwcAAAAA/v//BwAAAAD8/38HAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwH8AAMAHAADAPwAAwAcAAMA/AADABwAAwB8AAIADAADAHwAAgAMAAMAfAAAAAQAAwA8AAIADAADADwAAgAMAAMAHAACAAwAAwAcAAAAAAADABwAAAAAAAIADAAAAAAAAgAMAAAAAAAAAAQAAAAAAAIADAAAAAAAAgAMAAAAAAACAAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAMAAAAAAACAAwAAAAAAAIADAAAAAAADAAEAAAAA4AOAAwAAAID7A4ADAAAAgP8DwAcAAACA+wPABwAAAADgA8AHAAAAAAADwA8AAAAAAADADwAAAAAAAMADAAAAAAAAwAMAAAAAAADAAwAAAAAAAMADAAAAAAAAwAMAAAAAAADAAwAAAAAAAMADAAAAAAAAwAMAAAAAAADA/wMAAAAAAMD/DwAAAAAAAP9/AAAAAAAA/v8BAAAAAAD+/w8AAAAAAP7/vwMAAAAA////AwAAAAD+/78DAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwH8AAMAHAADAPwAAwAcAAMA/AADABwAAwB8AAIADAADAHwAAgAMAAMAfAAAAAQAAwA8AAIADAADADwAAgAMAAMAHAACAAwAAwAcAAAAAAADABwAAAAAAAIADAAAAAAAAgAMAAAAAAAAAAQAAAAAAAIADAAAAAAAAgAMAAAAAAACAAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAMAAAAAAACAAwAAAAAAAIADAAAAAAADAAEAAAAA4AOAAwAAAID7A4ADAAAAgP8DwAcAAACA+wPABwAAAADgA8AHAAAAAAADwA8AAAAAAADADwAAAAAAAMADAAAAAAAAwAMAAAAAAADAAwAAAAAAAMADAAAAAAAAwAMAAAAAAADAAwAAAAAAAMADAAAAAAAAwAMAAAAAAADA/wMAAAAAAMD/DwAAAAAAAP9/AAAAAAAA/v8BAAAAAAD+/w8AAAAAAP7/vwMAAAAA////AwAAAAD+/78DAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwD8AAAAAwAPAPwAAAADgA8AfAAAAAPwDwB8AAAAA/wPAHwAAAOD/A8APAACA+/8DwA8AAID//wPABwAAgPv/A8AHAAAA4P8DwAcAAAAA/wOAAwAAAAD8A4ADAAAAAOADAAEAAAAAgAOAAwAAAAAAAoADAAAAAAAAgAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAMAAAAAAACAAwAAAAAAAIADAAAAAAADAAEAAAAA4AOAAwAAAID7A4ADAAAAgP8DwAcAAACA+wPABwAAAADgA8AHAAAAAAADwA8AAAAAAADADwAAAAAAAMADAAAAAAAAwAMAAAAAAADAAwAAAAAAAMADAAAAAAAAwAMAAAAAAADAAwAAAAAAAMADAAAAAAAAwAMAAAAAAADA/wEAAAAAAMD/BwAAAAAAAP8/AAAAAAAA//8AAAAAAAD//wcAAAAAAP//3wEAAACA////AQAAAAD//98BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwD8AAAAAwAPAPwAAAADgA8AfAAAAAPwDwB8AAAAA/wPAHwAAAOD/A8APAACA+/8DwA8AAID//wPABwAAgPv/A8AHAAAA4P8DwAcAAAAA/wOAAwAAAAD8A4ADAAAAAOADAAEAAAAAgAOAAwAAAAAAAoADAAAAAAAAgAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAMAAAAAAACAAwAAAAAAAIADAAAAAAADAAEAAAAA4AOAAwAAAID7A4ADAAAAgP8DwAcAAACA+wPABwAAAADgA8AHAAAAAAADwA8AAAAAAADADwAAAAAAAMADAAAAAAAAwAMAAAAAAADAAwAAAAAAAMADAAAAAAAAwAMAAAAAAADAAwAAAAAAAMADAAAAAAAAwAMAAAAAAADA/wEAAAAAAMD/BwAAAAAAAP8/AAAAAAAA//8AAAAAAAD//wcAAAAAAP//3wEAAACA////AQAAAAD//98BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwD8AAAAAwAPAHwAAAADgA8AfAAAAAPwDwB8AAAAA/wPADwAAAOD/A8APAACA+/8DwAcAAID//wPABwAAgPv/A8AHAAAA4P8DgAMAAAAA/wOAAwAAAAD8AwABAAAAAOADgAMAAAAAgAOAAwAAAAAAAoADAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAMAAAAAAACAAwAAAAAAAIADAAAAAAADAAEAAAAA4AOAAwAAAID7A4ADAAAAgP8DwAcAAACA+wPABwAAAADgA8AHAAAAAAADwA8AAAAAAADADwAAAAAAAMADAAAAAAAAwAMAAAAAAADAAwAAAAAAAMADAAAAAAAAwAMAAAAAAADAAwAAAAAAAMADAAAAAAAAwAMAAAAAAADA/wAAAAAAAMD/AwAAAAAAgP8fAAAAAACA/38AAAAAAID//wMAAAAAgP//7wAAAADA////AAAAAID//+8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwD8AAAAAwAPAHwAAAADgA8AfAAAAAPwDwB8AAAAA/wPADwAAAOD/A8APAACA+/8DwAcAAID//wPABwAAgPv/A8AHAAAA4P8DgAMAAAAA/wOAAwAAAAD8AwABAAAAAOADgAMAAAAAgAOAAwAAAAAAAoADAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAMAAAAAAACAAwAAAAAAAIADAAAAAAADAAEAAAAA4AOAAwAAAID7A4ADAAAAgP8DwAcAAACA+wPABwAAAADgA8AHAAAAAAADwA8AAAAAAADADwAAAAAAAMADAAAAAAAAwAMAAAAAAADAAwAAAAAAAMADAAAAAAAAwAMAAAAAAADAAwAAAAAAAMADAAAAAAAAwAMAAAAAAADA/wAAAAAAAMD/AwAAAAAAgP8fAAAAAACA/38AAAAAAID//wMAAAAAgP//7wAAAADA////AAAAAID//+8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwB8AAAAAwAPAHwAAAADgA8AfAAAAAPwDwA8AAAAA/wPADwAAAOD/A8AHAACA+/8DwAcAAID//wPABwAAgPv/A4ADAAAA4P8DgAMAAAAA/wMAAQAAAAD8A4ADAAAAAOADgAMAAAAAgAOAAwAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAMAAAAAAACAAwAAAAAAAIADAAAAAAADAAEAAAAA4AOAAwAAAID7A4ADAAAAgP8DwAcAAACA+wPABwAAAADgA8AHAAAAAAADwA8AAAAAAADADwAAAAAAAMADAAAAAAAAwAMAAAAAAADAAwAAAAAAAMADAAAAAAAAwAMAAAAAAADAAwAAAAAAAMADAAAAAAAAwAMAAAAAAADAfwAAAAAAAMD/AQAAAAAAwP8PAAAAAADA/z8AAAAAAMD//wEAAAAAwP//dwAAAADA//9/AAAAAMD//3cAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwB8AAAAAwAPAHwAAAADgA8AfAAAAAPwDwA8AAAAA/wPADwAAAOD/A8AHAACA+/8DwAcAAID//wPABwAAgPv/A4ADAAAA4P8DgAMAAAAA/wMAAQAAAAD8A4ADAAAAAOADgAMAAAAAgAOAAwAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAMAAAAAAACAAwAAAAAAAIADAAAAAAADAAEAAAAA4AOAAwAAAID7A4ADAAAAgP8DwAcAAACA+wPABwAAAADgA8AHAAAAAAADwA8AAAAAAADADwAAAAAAAMADAAAAAAAAwAMAAAAAAADAAwAAAAAAAMADAAAAAAAAwAMAAAAAAADAAwAAAAAAAMADAAAAAAAAwAMAAAAAAADAfwAAAAAAAMD/AQAAAAAAwP8PAAAAAADA/z8AAAAAAMD//wEAAAAAwP//dwAAAADA//9/AAAAAMD//3cAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwB8AAAAAwAPAHwAAAADgA8APAAAAAPwDwA8AAAAA/wPABwAAAOD/A8AHAACA+/8DwAcAAID//wOAAwAAgPv/A4ADAAAA4P8DAAEAAAAA/wOAAwAAAAD8A4ADAAAAAOADgAMAAAAAgAMAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAMAAAAAAACAAwAAAAAAAIADAAAAAAADAAEAAAAA4AOAAwAAAID7A4ADAAAAgP8DwAcAAACA+wPABwAAAADgA8AHAAAAAAADwA8AAAAAAADADwAAAAAAAMADAAAAAAAAwAMAAAAAAADAAwAAAAAAAMADAAAAAAAAwAMAAAAAAADAAwAAAAAAAMADAAAAAAAAwAMAAAAAAADAPwAAAAAAAMD/AAAAAAAAwP8HAAAAAADA/x8AAAAAAMD//wAAAAAAwP//OwAAAADA//8/AAAAAMD//zsAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwB8AAAAAwAPAHwAAAADgA8APAAAAAPwDwA8AAAAA/wPABwAAAOD/A8AHAACA+/8DwAcAAID//wOAAwAAgPv/A4ADAAAA4P8DAAEAAAAA/wOAAwAAAAD8A4ADAAAAAOADgAMAAAAAgAMAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAMAAAAAAACAAwAAAAAAAIADAAAAAAADAAEAAAAA4AOAAwAAAID7A4ADAAAAgP8DwAcAAACA+wPABwAAAADgA8AHAAAAAAADwA8AAAAAAADADwAAAAAAAMADAAAAAAAAwAMAAAAAAADAAwAAAAAAAMADAAAAAAAAwAMAAAAAAADAAwAAAAAAAMADAAAAAAAAwAMAAAAAAADAPwAAAAAAAMD/AAAAAAAAwP8HAAAAAADA/x8AAAAAAMD//wAAAAAAwP//OwAAAADA//8/AAAAAMD//zsAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwB8AAAAAwAPADwAAAADgA8APAAAAAPwDwAcAAAAA/wPABwAAAOD/A8AHAACA+/8DgAMAAID//wOAAwAAgPv/AwABAAAA4P8DgAMAAAAA/wOAAwAAAAD8A4ADAAAAAOADAAAAAAAAgAMAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAMAAAAAAACAAwAAAAAAAIADAAAAAAADAAEAAAAA4AOAAwAAAID7A4ADAAAAgP8DwAcAAACA+wPABwAAAADgA8AHAAAAAAADwA8AAAAAAADADwAAAAAAAMADAAAAAAAAwAMAAAAAAADAAwAAAAAAAMADAAAAAAAAwAMAAAAAAADAAwAAAAAAAMADAAAAAAAAwAMAAAAAAADAHwAAAAAAAMB/AAAAAAAAwP8DAAAAAADA/w8AAAAAAMD/fwAAAAAAwP//HQAAAADA//8fAAAAAMD//x0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwB8AAAAAwAPADwAAAADgA8APAAAAAPwDwAcAAAAA/wPABwAAAOD/A8AHAACA+/8DgAMAAID//wOAAwAAgPv/AwABAAAA4P8DgAMAAAAA/wOAAwAAAAD8A4ADAAAAAOADAAAAAAAAgAMAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAMAAAAAAACAAwAAAAAAAIADAAAAAAADAAEAAAAA4AOAAwAAAID7A4ADAAAAgP8DwAcAAACA+wPABwAAAADgA8AHAAAAAAADwA8AAAAAAADADwAAAAAAAMADAAAAAAAAwAMAAAAAAADAAwAAAAAAAMADAAAAAAAAwAMAAAAAAADAAwAAAAAAAMADAAAAAAAAwAMAAAAAAADAHwAAAAAAAMB/AAAAAAAAwP8DAAAAAADA/w8AAAAAAMD/fwAAAAAAwP//HQAAAADA//8fAAAAAMD//x0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwA8AAAAAwAPADwAAAADgA8AHAAAAAPwDwAcAAAAA/wPABwAAAOD/A4ADAACA+/8DgAMAAID//wMAAQAAgPv/A4ADAAAA4P8DgAMAAAAA/wOAAwAAAAD8AwAAAAAAAOADAAAAAAAAgAMAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAMAAAAAAACAAwAAAAAAAIADAAAAAAADAAEAAAAA4AOAAwAAAID7A4ADAAAAgP8DwAcAAACA+wPABwAAAADgA8AHAAAAAAADwA8AAAAAAADADwAAAAAAAMADAAAAAAAAwAMAAAAAAADAAwAAAAAAAMADAAAAAAAAwAMAAAAAAADAAwAAAAAAAMADAAAAAAAAwAMAAAAAAADADwAAAAAAAMA/AAAAAAAAwP8BAAAAAADA/wcAAAAAAMD/PwAAAAAAwP//DgAAAADA//8PAAAAAMD//w4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwA8AAAAAwAPADwAAAADgA8AHAAAAAPwDwAcAAAAA/wPABwAAAOD/A4ADAACA+/8DgAMAAID//wMAAQAAgPv/A4ADAAAA4P8DgAMAAAAA/wOAAwAAAAD8AwAAAAAAAOADAAAAAAAAgAMAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAMAAAAAAACAAwAAAAAAAIADAAAAAAADAAEAAAAA4AOAAwAAAID7A4ADAAAAgP8DwAcAAACA+wPABwAAAADgA8AHAAAAAAADwA8AAAAAAADADwAAAAAAAMADAAAAAAAAwAMAAAAAAADAAwAAAAAAAMADAAAAAAAAwAMAAAAAAADAAwAAAAAAAMADAAAAAAAAwAMAAAAAAADADwAAAAAAAMA/AAAAAAAAwP8BAAAAAADA/wcAAAAAAMD/PwAAAAAAwP//DgAAAADA//8PAAAAAMD//w4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwA8AAAAAwAPABwAAAADgA8AHAAAAAPwDwAcAAAAA/wOAAwAAAOD/A4ADAACA+/8DAAEAAID//wOAAwAAgPv/A4ADAAAA4P8DgAMAAAAA/wMAAAAAAAD8AwAAAAAAAOADAAAAAAAAgAMAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAMAAAAAAACAAwAAAAAAAIADAAAAAAADAAEAAAAA4AOAAwAAAID7A4ADAAAAgP8DwAcAAACA+wPABwAAAADgA8AHAAAAAAADwA8AAAAAAADADwAAAAAAAMADAAAAAAAAwAMAAAAAAADAAwAAAAAAAMADAAAAAAAAwAMAAAAAAADAAwAAAAAAAMADAAAAAAAAwAMAAAAAAADABwAAAAAAAMAfAAAAAAAAwP8AAAAAAADA/wMAAAAAAMD/HwAAAAAAwP9/BwAAAADA//8HAAAAAMD/fwcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwA8AAAAAwAPABwAAAADgA8AHAAAAAPwDwAcAAAAA/wOAAwAAAOD/A4ADAACA+/8DAAEAAID//wOAAwAAgPv/A4ADAAAA4P8DgAMAAAAA/wMAAAAAAAD8AwAAAAAAAOADAAAAAAAAgAMAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAMAAAAAAACAAwAAAAAAAIADAAAAAAADAAEAAAAA4AOAAwAAAID7A4ADAAAAgP8DwAcAAACA+wPABwAAAADgA8AHAAAAAAADwA8AAAAAAADADwAAAAAAAMADAAAAAAAAwAMAAAAAAADAAwAAAAAAAMADAAAAAAAAwAMAAAAAAADAAwAAAAAAAMADAAAAAAAAwAMAAAAAAADABwAAAAAAAMAfAAAAAAAAwP8AAAAAAADA/wMAAAAAAMD/HwAAAAAAwP9/BwAAAADA//8HAAAAAMD/fwcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwAcAAAAAwAPABwAAAADgA8AHAAAAAPwDgAMAAAAA/wOAAwAAAOD/AwABAACA+/8DgAMAAID//wOAAwAAgPv/A4ADAAAA4P8DAAAAAAAA/wMAAAAAAAD8AwAAAAAAAOADAAAAAAAAgAMAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAMAAAAAAACAAwAAAAAAAIADAAAAAAADAAEAAAAA4AOAAwAAAID7A4ADAAAAgP8DwAcAAACA+wPABwAAAADgA8AHAAAAAAADwA8AAAAAAADADwAAAAAAAMADAAAAAAAAwAMAAAAAAADAAwAAAAAAAMADAAAAAAAAwAMAAAAAAADAAwAAAAAAAMADAAAAAAAAwAMAAAAAAADAAwAAAAAAAMAPAAAAAAAAwH8AAAAAAADA/wEAAAAAAMD/DwAAAAAAwP+/AwAAAADA//8DAAAAAMD/vwMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwAcAAAAAwAPABwAAAADgA8AHAAAAAPwDgAMAAAAA/wOAAwAAAOD/AwABAACA+/8DgAMAAID//wOAAwAAgPv/A4ADAAAA4P8DAAAAAAAA/wMAAAAAAAD8AwAAAAAAAOADAAAAAAAAgAMAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAMAAAAAAACAAwAAAAAAAIADAAAAAAADAAEAAAAA4AOAAwAAAID7A4ADAAAAgP8DwAcAAACA+wPABwAAAADgA8AHAAAAAAADwA8AAAAAAADADwAAAAAAAMADAAAAAAAAwAMAAAAAAADAAwAAAAAAAMADAAAAAAAAwAMAAAAAAADAAwAAAAAAAMADAAAAAAAAwAMAAAAAAADAAwAAAAAAAMAPAAAAAAAAwH8AAAAAAADA/wEAAAAAAMD/DwAAAAAAwP+/AwAAAADA//8DAAAAAMD/vwMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwAcAAAAAwAPABwAAAADgA4ADAAAAAPwDgAMAAAAA/wMAAQAAAOD/A4ADAACA+/8DgAMAAID//wOAAwAAgPv/AwAAAAAA4P8DAAAAAAAA/wMAAAAAAAD8AwAAAAAAAOADAAAAAAAAgAMAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAMAAAAAAACAAwAAAAAAAIADAAAAAAADAAEAAAAA4AOAAwAAAID7A4ADAAAAgP8DwAcAAACA+wPABwAAAADgA8AHAAAAAAADwA8AAAAAAADADwAAAAAAAMADAAAAAAAAwAMAAAAAAADAAwAAAAAAAMADAAAAAAAAwAMAAAAAAADAAwAAAAAAAMADAAAAAAAAwAMAAAAAAADAAwAAAAAAAMAHAAAAAAAAwD8AAAAAAADA/wAAAAAAAMD/BwAAAAAAwP/fAQAAAADA//8BAAAAAMD/3wEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwAcAAAAAwAPABwAAAADgA4ADAAAAAPwDgAMAAAAA/wMAAQAAAOD/A4ADAACA+/8DgAMAAID//wOAAwAAgPv/AwAAAAAA4P8DAAAAAAAA/wMAAAAAAAD8AwAAAAAAAOADAAAAAAAAgAMAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAMAAAAAAACAAwAAAAAAAIADAAAAAAADAAEAAAAA4AOAAwAAAID7A4ADAAAAgP8DwAcAAACA+wPABwAAAADgA8AHAAAAAAADwA8AAAAAAADADwAAAAAAAMADAAAAAAAAwAMAAAAAAADAAwAAAAAAAMADAAAAAAAAwAMAAAAAAADAAwAAAAAAAMADAAAAAAAAwAMAAAAAAADAAwAAAAAAAMAHAAAAAAAAwD8AAAAAAADA/wAAAAAAAMD/BwAAAAAAwP/fAQAAAADA//8BAAAAAMD/3wEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwAcAAAAAwAOAAwAAAADgA4ADAAAAAPwDAAEAAAAA/wOAAwAAAOD/A4ADAACA+/8DgAMAAID//wMAAAAAgPv/AwAAAAAA4P8DAAAAAAAA/wMAAAAAAAD8AwAAAAAAAOADAAAAAAAAgAMAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAMAAAAAAACAAwAAAAAAAIADAAAAAAADAAEAAAAA4AOAAwAAAID7A4ADAAAAgP8DwAcAAACA+wPABwAAAADgA8AHAAAAAAADwA8AAAAAAADADwAAAAAAAMADAAAAAAAAwAMAAAAAAADAAwAAAAAAAMADAAAAAAAAwAMAAAAAAADAAwAAAAAAAMADAAAAAAAAwAMAAAAAAADAAwAAAAAAAMADAAAAAAAAwB8AAAAAAADAfwAAAAAAAMD/AwAAAAAAwP/vAAAAAADA//8AAAAAAMD/7wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwAcAAAAAwAOAAwAAAADgA4ADAAAAAPwDAAEAAAAA/wOAAwAAAOD/A4ADAACA+/8DgAMAAID//wMAAAAAgPv/AwAAAAAA4P8DAAAAAAAA/wMAAAAAAAD8AwAAAAAAAOADAAAAAAAAgAMAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAMAAAAAAACAAwAAAAAAAIADAAAAAAADAAEAAAAA4AOAAwAAAID7A4ADAAAAgP8DwAcAAACA+wPABwAAAADgA8AHAAAAAAADwA8AAAAAAADADwAAAAAAAMADAAAAAAAAwAMAAAAAAADAAwAAAAAAAMADAAAAAAAAwAMAAAAAAADAAwAAAAAAAMADAAAAAAAAwAMAAAAAAADAAwAAAAAAAMADAAAAAAAAwB8AAAAAAADAfwAAAAAAAMD/AwAAAAAAwP/vAAAAAADA//8AAAAAAMD/7wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAMAAAAAwAOAAwAAAADgAwABAAAAAPwDgAMAAAAA/wOAAwAAAOD/A4ADAACA+/8DAAAAAID//wMAAAAAgPv/AwAAAAAA4P8DAAAAAAAA/wMAAAAAAAD8AwAAAAAAAOADAAAAAAAAgAMAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAMAAAAAAACAAwAAAAAAAIADAAAAAAADAAEAAAAA4AOAAwAAAID7A4ADAAAAgP8DwAcAAACA+wPABwAAAADgA8AHAAAAAAADwA8AAAAAAADADwAAAAAAAMADAAAAAAAAwAMAAAAAAADAAwAAAAAAAMADAAAAAAAAwAMAAAAAAADAAwAAAAAAAMADAAAAAAAAwAMAAAAAAADAAwAAAAAAAMADAAAAAAAAwA8AAAAAAADAPwAAAAAAAMD/AQAAAAAAwP93AAAAAADA/38AAAAAAMD/dwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAMAAAAAwAOAAwAAAADgAwABAAAAAPwDgAMAAAAA/wOAAwAAAOD/A4ADAACA+/8DAAAAAID//wMAAAAAgPv/AwAAAAAA4P8DAAAAAAAA/wMAAAAAAAD8AwAAAAAAAOADAAAAAAAAgAMAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAMAAAAAAACAAwAAAAAAAIADAAAAAAADAAEAAAAA4AOAAwAAAID7A4ADAAAAgP8DwAcAAACA+wPABwAAAADgA8AHAAAAAAADwA8AAAAAAADADwAAAAAAAMADAAAAAAAAwAMAAAAAAADAAwAAAAAAAMADAAAAAAAAwAMAAAAAAADAAwAAAAAAAMADAAAAAAAAwAMAAAAAAADAAwAAAAAAAMADAAAAAAAAwA8AAAAAAADAPwAAAAAAAMD/AQAAAAAAwP93AAAAAADA/38AAAAAAMD/dwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAMAAAAAwAMAAQAAAADgA4ADAAAAAPwDgAMAAAAA/wOAAwAAAOD/AwAAAACA+/8DAAAAAID//wMAAAAAgPv/AwAAAAAA4P8DAAAAAAAA/wMAAAAAAAD8AwAAAAAAAOADAAAAAAAAgAMAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAMAAAAAAACAAxAAAAAAAIADPgAAAAADAAE+AAAA4AOAAz4AAID7A4ADPgAAgP8DwAc+AACA+wPAB/4PAADgA8AH/A8AAAADwA/8BwAAAADAD/wHAAAAAMAD/AMAAAAAwAP8AwAAAADAA/wBAAAAAMAD/AEAAAAAwAP8AQAAAADAA/wAAAAAAMAD/AAAAAAAwAN8AAAAAADAA3wAAAAAAMADfAAAAAAAAAE4AAAAAAAAADgAAAAAAAAAEAAAAAAAAAA4AAAAAAAAADgAAAAAAAAAOAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAMAAAAAwAMAAQAAAADgA4ADAAAAAPwDgAMAAAAA/wOAAwAAAOD/AwAAAACA+/8DAAAAAID//wMAAAAAgPv/AwAAAAAA4P8DAAAAAAAA/wMAAAAAAAD8AwAAAAAAAOADAAAAAAAAgAMAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAMAAAAAAACAAxAAAAAAAIADPgAAAAADAAE+AAAA4AOAAz4AAID7A4ADPgAAgP8DwAc+AACA+wPAB/4PAADgA8AH/A8AAAADwA/8BwAAAADAD/wHAAAAAMAD/AMAAAAAwAP8AwAAAADAA/wBAAAAAMAD/AEAAAAAwAP8AQAAAADAA/wAAAAAAMAD/AAAAAAAwAN8AAAAAADAA3wAAAAAAMADfAAAAAAAAAE4AAAAAAAAADgAAAAAAAAAEAAAAAAAAAA4AAAAAAAAADgAAAAAAAAAOAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOD//wAAwAOA+///AADgA4D///8BAPwDgPv//wAA/wMAIAD4AOD/AwAAAACA+/8DAAAAAID//wMAAAAAgPv/AwAAAAAA4P8DAAAAAAAA/wMAAAAAAAD8AwAAAAAAAOADAAAAAAAAgAMAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAMQAAAAAACAAz8AAAAAAIADPwAAAAADAAE+AAAA4AOAAz4AAID7A4ADPgAAgP8DwAc+AACA+wPAB/4PAADgA8AH/AcAAAADwA/8BwAAAADAD/wDAAAAAMAD/AMAAAAAwAP8AQAAAADAA/wBAAAAAMAD/AEAAAAAwAP8AAAAAADAA/wAAAAAAMADfAAAAAAAwAN8AAAAAADAA3wAAAAAAMADOAAAAAAAAAE4AAAAAAAAABAAAAAAAAAAOAAAAAAAAAA4AAAAAAAAADgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOD//wAAwAOA+///AADgA4D///8BAPwDgPv//wAA/wMAIAD4AOD/AwAAAACA+/8DAAAAAID//wMAAAAAgPv/AwAAAAAA4P8DAAAAAAAA/wMAAAAAAAD8AwAAAAAAAOADAAAAAAAAgAMAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAMQAAAAAACAAz8AAAAAAIADPwAAAAADAAE+AAAA4AOAAz4AAID7A4ADPgAAgP8DwAc+AACA+wPAB/4PAADgA8AH/AcAAAADwA/8BwAAAADAD/wDAAAAAMAD/AMAAAAAwAP8AQAAAADAA/wBAAAAAMAD/AEAAAAAwAP8AAAAAADAA/wAAAAAAMADfAAAAAAAwAN8AAAAAADAA3wAAAAAAMADOAAAAAAAAAE4AAAAAAAAABAAAAAAAAAAOAAAAAAAAAA4AAAAAAAAADgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOD//wAAwAOA+///AADgA4D///8BAPwDgPv//wAA/wMAIAD4AOD/AwAAAACA+/8DAAAAAID//wMAAAAAgPv/AwAAAAAA4P8DAAAAAAAA/wMAAAAAAAD8AwAAAAAAAOADAAAAAAAAgAMAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAgAM/AAAAAACAAz8AAAAAAIADPwAAAAADAAE+AAAA4AOAAz4AAID7A4ADPgAAgP8DwAc+AACA+wPAB/4HAADgA8AH/AcAAAADwA/8AwAAAADAD/wDAAAAAMAD/AEAAAAAwAP8AQAAAADAA/wBAAAAAMAD/AAAAAAAwAP8AAAAAADAA3wAAAAAAMADfAAAAAAAwAN8AAAAAADAAzgAAAAAAMADOAAAAAAAAAEQAAAAAAAAADgAAAAAAAAAOAAAAAAAAAA4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOD//wAAwAOA+///AADgA4D///8BAPwDgPv//wAA/wMAIAD4AOD/AwAAAACA+/8DAAAAAID//wMAAAAAgPv/AwAAAAAA4P8DAAAAAAAA/wMAAAAAAAD8AwAAAAAAAOADAAAAAAAAgAMAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAgAM/AAAAAACAAz8AAAAAAIADPwAAAAADAAE+AAAA4AOAAz4AAID7A4ADPgAAgP8DwAc+AACA+wPAB/4HAADgA8AH/AcAAAADwA/8AwAAAADAD/wDAAAAAMAD/AEAAAAAwAP8AQAAAADAA/wBAAAAAMAD/AAAAAAAwAP8AAAAAADAA3wAAAAAAMADfAAAAAAAwAN8AAAAAADAAzgAAAAAAMADOAAAAAAAAAEQAAAAAAAAADgAAAAAAAAAOAAAAAAAAAA4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOD//wAAwAOA+///AADgA4D///8BAPwDgPv//wAA/wMAIAD4AOD/AwAAAACA+/8DAAAAAID//wMAAAAAgPv/AwAAAAAA4P8DAAAAAAAA/wMAAAAAAAD8AwAAAAAAAOADAAAAAAAAgAMAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAPwAAAAAAgAM/AAAAAACAAz8AAAAAAIADPwAAAAADAAE/AAAA4AOAAz4AAID7A4ADPgAAgP8DwAc+AACA+wPAB/4HAADgA8AH/gMAAAADwA/8AwAAAADAD/wBAAAAAMAD/AEAAAAAwAP8AQAAAADAA/wAAAAAAMAD/AAAAAAAwAN8AAAAAADAA3wAAAAAAMADfAAAAAAAwAM4AAAAAADAAzgAAAAAAMADEAAAAAAAAAE4AAAAAAAAADgAAAAAAAAAOAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOD//wAAwAOA+///AADgA4D///8BAPwDgPv//wAA/wMAIAD4AOD/AwAAAACA+/8DAAAAAID//wMAAAAAgPv/AwAAAAAA4P8DAAAAAAAA/wMAAAAAAAD8AwAAAAAAAOADAAAAAAAAgAMAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAPwAAAAAAgAM/AAAAAACAAz8AAAAAAIADPwAAAAADAAE/AAAA4AOAAz4AAID7A4ADPgAAgP8DwAc+AACA+wPAB/4HAADgA8AH/gMAAAADwA/8AwAAAADAD/wBAAAAAMAD/AEAAAAAwAP8AQAAAADAA/wAAAAAAMAD/AAAAAAAwAN8AAAAAADAA3wAAAAAAMADfAAAAAAAwAM4AAAAAADAAzgAAAAAAMADEAAAAAAAAAE4AAAAAAAAADgAAAAAAAAAOAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOD//wAAwAOA+///AADgA4D///8BAPwDgPv//wAA/wMAIAD4AOD/AwAAAACA+/8DAAAAAID//wMAAAAAgPv/AwAAAAAA4P8DAAAAAAAA/wMAAAAAAAD8AwAAAAAAAOADAAAAAAAAgAMAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAgD8AAAAAAACAPwAAAAAAgAM/AAAAAACAAz8AAAAAAIADPwAAAAADAAE/AAAA4AOAAz8AAID7A4ADPgAAgP8DwAc+AACA+wPAB/4DAADgA8AH/gMAAAADwA/8AQAAAADAD/wBAAAAAMAD/AEAAAAAwAP8AAAAAADAA/wAAAAAAMADfAAAAAAAwAN8AAAAAADAA3wAAAAAAMADOAAAAAAAwAM4AAAAAADAAxAAAAAAAMADOAAAAAAAAAE4AAAAAAAAADgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOD//wAAwAOA+///AADgA4D///8BAPwDgPv//wAA/wMAIAD4AOD/AwAAAACA+/8DAAAAAID//wMAAAAAgPv/AwAAAAAA4P8DAAAAAAAA/wMAAAAAAAD8AwAAAAAAAOADAAAAAAAAgAMAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAgD8AAAAAAACAPwAAAAAAgAM/AAAAAACAAz8AAAAAAIADPwAAAAADAAE/AAAA4AOAAz8AAID7A4ADPgAAgP8DwAc+AACA+wPAB/4DAADgA8AH/gMAAAADwA/8AQAAAADAD/wBAAAAAMAD/AEAAAAAwAP8AAAAAADAA/wAAAAAAMADfAAAAAAAwAN8AAAAAADAA3wAAAAAAMADOAAAAAAAwAM4AAAAAADAAxAAAAAAAMADOAAAAAAAAAE4AAAAAAAAADgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOD//wAAwAOA+///AADgA4D///8BAPwDgPv//wAA/wMAIAD4AOD/AwAAAACA+/8DAAAAAID//wMAAAAAgPv/AwAAAAAA4P8DAAAAAAAA/wMAAAAAAAD8AwAAAAAAAOADAAAAAAAAgAMAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAMA/AAAAAAAAgD8AAAAAAACAPwAAAAAAgIM/AAAAAACAAz8AAAAAAIADPwAAAAADAAE/AAAA4AOAAz8AAID7A4ADPgAAgP8DwAc+AACA+wPAB/4DAADgA8AH/gEAAAADwA/8AQAAAADAD/wBAAAAAMAD/AAAAAAAwAP8AAAAAADAA3wAAAAAAMADfAAAAAAAwAN8AAAAAADAAzgAAAAAAMADOAAAAAAAwAMQAAAAAADAAzgAAAAAAMADOAAAAAAAAAE4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOD//wAAwAOA+///AADgA4D///8BAPwDgPv//wAA/wMAIAD4AOD/AwAAAACA+/8DAAAAAID//wMAAAAAgPv/AwAAAAAA4P8DAAAAAAAA/wMAAAAAAAD8AwAAAAAAAOADAAAAAAAAgAMAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAMA/AAAAAAAAgD8AAAAAAACAPwAAAAAAgIM/AAAAAACAAz8AAAAAAIADPwAAAAADAAE/AAAA4AOAAz8AAID7A4ADPgAAgP8DwAc+AACA+wPAB/4DAADgA8AH/gEAAAADwA/8AQAAAADAD/wBAAAAAMAD/AAAAAAAwAP8AAAAAADAA3wAAAAAAMADfAAAAAAAwAN8AAAAAADAAzgAAAAAAMADOAAAAAAAwAMQAAAAAADAAzgAAAAAAMADOAAAAAAAAAE4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOD//wAAwAOA+///AADgA4D///8BAPwDgPv//wAA/wMAIAD4AOD/AwAAAACA+/8DAAAAAID//wMAAAAAgPv/AwAAAAAA4P8DAAAAAAAA/wMAAAAAAAD8AwAAAAAAAOADAAAAAAAAgAMAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAADAPwAAAAAAAMA/AAAAAAAAwD8AAAAAAACAPwAAAAAAAIA/AAAAAACAgz8AAAAAAIADPwAAAAADgAM/AAAA4AMAAT8AAID7A4ADPwAAgP8DgAM+AACA+wPAB/4BAADgA8AH/gEAAAADwAf8AQAAAADAD/wAAAAAAMAD/AAAAAAAwAN8AAAAAADAA3wAAAAAAMADfAAAAAAAwAM4AAAAAADAAzgAAAAAAMADEAAAAAAAwAM4AAAAAADAAzgAAAAAAMADOAAAAAAAwAMAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOD//wAAwAOA+///AADgA4D///8BAPwDgPv//wAA/wMAIAD4AOD/AwAAAACA+/8DAAAAAID//wMAAAAAgPv/AwAAAAAA4P8DAAAAAAAA/wMAAAAAAAD8AwAAAAAAAOADAAAAAAAAgAMAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAADAPwAAAAAAAMA/AAAAAAAAwD8AAAAAAACAPwAAAAAAAIA/AAAAAACAgz8AAAAAAIADPwAAAAADgAM/AAAA4AMAAT8AAID7A4ADPwAAgP8DgAM+AACA+wPAB/4BAADgA8AH/gEAAAADwAf8AQAAAADAD/wAAAAAAMAD/AAAAAAAwAN8AAAAAADAA3wAAAAAAMADfAAAAAAAwAM4AAAAAADAAzgAAAAAAMADEAAAAAAAwAM4AAAAAADAAzgAAAAAAMADOAAAAAAAwAMAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOD//wAAwAOA+///AADgA4D///8BAPwDgPv//wAA/wMAIAD4AOD/AwAAAACA+/8DAAAAAID//wMAAAAAgPv/AwAAAAAA4P8DAAAAAAAA/wMAAAAAAAD8AwAAAAAAAOADAAAAAAAAgAMAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAwD8AAAAAAADgPwAAAAAAAMA/AAAAAAAAwD8AAAAAAADAPwAAAAAAAIA/AAAAAAAAgD8AAAAAAICDPwAAAAADgAM/AAAA4AOAAz8AAID7AwABPwAAgP8DgAM+AACA+wOAA/4BAADgA8AH/gEAAAADwAf8AAAAAADAB/wAAAAAAMADfAAAAAAAwAN8AAAAAADAA3wAAAAAAMADOAAAAAAAwAM4AAAAAADAAxAAAAAAAMADOAAAAAAAwAM4AAAAAADAAzgAAAAAAMADAAAAAAAAwAMAAAAAAADAAwAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOD//wAAwAOA+///AADgA4D///8BAPwDgPv//wAA/wMAIAD4AOD/AwAAAACA+/8DAAAAAID//wMAAAAAgPv/AwAAAAAA4P8DAAAAAAAA/wMAAAAAAAD8AwAAAAAAAOADAAAAAAAAgAMAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAwD8AAAAAAADgPwAAAAAAAMA/AAAAAAAAwD8AAAAAAADAPwAAAAAAAIA/AAAAAAAAgD8AAAAAAICDPwAAAAADgAM/AAAA4AOAAz8AAID7AwABPwAAgP8DgAM+AACA+wOAA/4BAADgA8AH/gEAAAADwAf8AAAAAADAB/wAAAAAAMADfAAAAAAAwAN8AAAAAADAA3wAAAAAAMADOAAAAAAAwAM4AAAAAADAAxAAAAAAAMADOAAAAAAAwAM4AAAAAADAAzgAAAAAAMADAAAAAAAAwAMAAAAAAADAAwAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOD//wAAwAOA+///AADgA4D///8BAPwDgPv//wAA/wMAIAD4AOD/AwAAAACA+/8DAAAAAID//wMAAAAAgPv/AwAAAAAA4P8DAAAAAAAA/wMAAAAAAAD8AwAAAAAAAOADAAAAAAAAgAMAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAA8D8AAAAAAADwPwAAAAAAAOA/AAAAAAAA4D8AAAAAAADAPwAAAAAAAMA/AAAAAAAAwD8AAAAAAACAPwAAAAACgIM/AAAAwAOAAz8AAAD3A4ADPwAAAP8DAAE/AAAA9wOAA/4BAADAA4AD/gAAAAACwAf+AAAAAADAB3wAAAAAAMADfAAAAAAAwAN8AAAAAADAAzgAAAAAAMADOAAAAAAAwAMQAAAAAADAAzgAAAAAAMADOAAAAAAAwAM4AAAAAADAAwAAAAAAAMADAAAAAAAAwAMAAAAAAADAAwAAAAAAAMADAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOD//wAAwAOA+///AADgA4D///8BAPwDgPv//wAA/wMAIAD4AOD/AwAAAACA+/8DAAAAAID//wMAAAAAgPv/AwAAAAAA4P8DAAAAAAAA/wMAAAAAAAD8AwAAAAAAAOADAAAAAAAAgAMAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAA8D8AAAAAAADwPwAAAAAAAOA/AAAAAAAA4D8AAAAAAADAPwAAAAAAAMA/AAAAAAAAwD8AAAAAAACAPwAAAAACgIM/AAAAwAOAAz8AAAD3A4ADPwAAAP8DAAE/AAAA9wOAA/4BAADAA4AD/gAAAAACwAf+AAAAAADAB3wAAAAAAMADfAAAAAAAwAN8AAAAAADAAzgAAAAAAMADOAAAAAAAwAMQAAAAAADAAzgAAAAAAMADOAAAAAAAwAM4AAAAAADAAwAAAAAAAMADAAAAAAAAwAMAAAAAAADAAwAAAAAAAMADAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOD//wAAwAOA+///AADgA4D///8BAPwDgPv//wAA/wMAIAD4AOD/AwAAAACA+/8DAAAAAID//wMAAAAAgPv/AwAAAAAA4P8DAAAAAAAA/wMAAAAAAAD8AwAAAAAAAOADAAAAAAAAgAMAAAAAAAAAAgAAAAAAAAAAADgAAAAAAAAA8D8AAAAAAADwPwAAAAAAAOA/AAAAAAAA4D8AAAAAAADgPwAAAAAAAMA/AAAAAAAAwD8AAAAAAACAPwAAAAAAAIA/AAAAgAOAAz8AAADuA4ADPwAAAP4DgAM/AAAA7gMAAf4AAACAA4AD/gAAAAAAgAN8AAAAAADAB3wAAAAAAMADfAAAAAAAwAM4AAAAAADAAzgAAAAAAMADEAAAAAAAwAM4AAAAAADAAzgAAAAAAMADOAAAAAAAwAMAAAAAAADAAwAAAAAAAMADAAAAAAAAwAMAAAAAAADAAwAAAAAAAMADAAAAAAAAwAcAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOD//wAAwAOA+///AADgA4D///8BAPwDgPv//wAA/wMAIAD4AOD/AwAAAACA+/8DAAAAAID//wMAAAAAgPv/AwAAAAAA4P8DAAAAAAAA/wMAAAAAAAD8AwAAAAAAAOADAAAAAAAAgAMAAAAAAAAAAgAAAAAAAAAAADgAAAAAAAAA8D8AAAAAAADwPwAAAAAAAOA/AAAAAAAA4D8AAAAAAADgPwAAAAAAAMA/AAAAAAAAwD8AAAAAAACAPwAAAAAAAIA/AAAAgAOAAz8AAADuA4ADPwAAAP4DgAM/AAAA7gMAAf4AAACAA4AD/gAAAAAAgAN8AAAAAADAB3wAAAAAAMADfAAAAAAAwAM4AAAAAADAAzgAAAAAAMADEAAAAAAAwAM4AAAAAADAAzgAAAAAAMADOAAAAAAAwAMAAAAAAADAAwAAAAAAAMADAAAAAAAAwAMAAAAAAADAAwAAAAAAAMADAAAAAAAAwAcAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMD//wEAwAMA9///AQDgAwD///8DAPwDAPf//wEA/wMAAAD8AeD/AwAAAACA+/8DAAAAAID//wMAAAAAgPv/AwAAAAAA4P8DAAAAAAAA/wMAAAAAAAD8AwAAAAAAAOADAAAAAAAAgAMAAEAAAAAAAgA4AAAAAAAAADAAAAAAAAAA8D8AAAAAAADgPwAAAAAAAOA/AAAAAAAA4D8AAAAAAADAPwAAAAAAAMA/AAAAAAAAgD8AAAAAAACAPwAAAAAAAAA/AAAAAAMAAD8AAADcA4ADPwAAAPwDgAM+AAAA3AOAA/4AAAAAAwABfAAAAAAAgAN8AAAAAACAA3wAAAAAAMADOAAAAAAAwAM4AAAAAADAAxAAAAAAAMADOAAAAAAAwAM4AAAAAADAAzgAAAAAAMADAAAAAAAAwAMAAAAAAADAAwAAAAAAAMADAAAAAAAAwAMAAAAAAADAAwAAAAAAAMAHAAAAAAAAwAcAAAAAAADABwAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMD//wEAwAMA9///AQDgAwD///8DAPwDAPf//wEA/wMAAAD8AeD/AwAAAACA+/8DAAAAAID//wMAAAAAgPv/AwAAAAAA4P8DAAAAAAAA/wMAAAAAAAD8AwAAAAAAAOADAAAAAAAAgAMAAEAAAAAAAgA4AAAAAAAAADAAAAAAAAAA8D8AAAAAAADgPwAAAAAAAOA/AAAAAAAA4D8AAAAAAADAPwAAAAAAAMA/AAAAAAAAgD8AAAAAAACAPwAAAAAAAAA/AAAAAAMAAD8AAADcA4ADPwAAAPwDgAM+AAAA3AOAA/4AAAAAAwABfAAAAAAAgAN8AAAAAACAA3wAAAAAAMADOAAAAAAAwAM4AAAAAADAAxAAAAAAAMADOAAAAAAAwAM4AAAAAADAAzgAAAAAAMADAAAAAAAAwAMAAAAAAADAAwAAAAAAAMADAAAAAAAAwAMAAAAAAADAAwAAAAAAAMAHAAAAAAAAwAcAAAAAAADABwAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAID//wMAwAMA7v//AwDgAwD+//8DAPwDAO7//wMA/wMAAAD8A+D/AwAAAACA+/8DAAAAAID//wMAAAAAgPv/AwAAAAAA4P8DAAAAAAAA/wMAAAAAAAD8AwAAAAAAAOADAABAAAAAgAMAGEAAAAAAAgAQQAAAAAAAADAAAAAAAAAA4D8AAAAAAADgPwAAAAAAAOA/AAAAAAAAwD8AAAAAAADAPwAAAAAAAIA/AAAAAAAAgD8AAAAAAAAAPwAAAAAAAAA/AAAAAAIAAD8AAAC4AwAAPgAAAPgDgAM+AAAAuAOAA3wAAAAAAoADfAAAAAAAAAF8AAAAAACAAzgAAAAAAIADOAAAAAAAwAMQAAAAAADAAzgAAAAAAMADOAAAAAAAwAM4AAAAAADAAwAAAAAAAMADAAAAAAAAwAMAAAAAAADAAwAAAAAAAMADAAAAAAAAwAMAAAAAAADAAwAAAAAAAMAHAAAAAAAAwAcAAAAAAADABwAAAAAAAMAHAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAID//wMAwAMA7v//AwDgAwD+//8DAPwDAO7//wMA/wMAAAD8A+D/AwAAAACA+/8DAAAAAID//wMAAAAAgPv/AwAAAAAA4P8DAAAAAAAA/wMAAAAAAAD8AwAAAAAAAOADAABAAAAAgAMAGEAAAAAAAgAQQAAAAAAAADAAAAAAAAAA4D8AAAAAAADgPwAAAAAAAOA/AAAAAAAAwD8AAAAAAADAPwAAAAAAAIA/AAAAAAAAgD8AAAAAAAAAPwAAAAAAAAA/AAAAAAIAAD8AAAC4AwAAPgAAAPgDgAM+AAAAuAOAA3wAAAAAAoADfAAAAAAAAAF8AAAAAACAAzgAAAAAAIADOAAAAAAAwAMQAAAAAADAAzgAAAAAAMADOAAAAAAAwAM4AAAAAADAAwAAAAAAAMADAAAAAAAAwAMAAAAAAADAAwAAAAAAAMADAAAAAAAAwAMAAAAAAADAAwAAAAAAAMAHAAAAAAAAwAcAAAAAAADABwAAAAAAAMAHAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD//wMAwAMA3P//AwDgAwD8//8DAPwDANz//wMA/wMAAAD8A+D/AwAAAACC+/8DAAAAAID//wMAAAAAgPv/AwAAAAAA4P8DAAAAAAAA/wMAAAAAAAD8AwAAQAAAAOADABhAAAAAgAMAEEAAAAAAAgAQQAAAAAAAACAAAAAAAAAA4D8AAAAAAADgPwAAAAAAAMA/AAAAAAAAwD8AAAAAAACAPwAAAAAAAIA/AAAAAAAAAD8AAAAAAAAAPwAAAAAAAAA/AAAAAAAAAD4AAABwAwAAPgAAAPADAAA8AAAAcAOAA3wAAAAAAIADfAAAAAAAgAM4AAAAAAAAATgAAAAAAIADEAAAAAAAgAM4AAAAAADAAzgAAAAAAMADOAAAAAAAwAMAAAAAAADAAwAAAAAAAMADAAAAAAAAwAMAAAAAAADAAwAAAAAAAMADAAAAAAAAwAMAAAAAAADAAwAAAAAAAMAHAAAAAAAAwAcAAAAAAADABwAAAAAAAMAHAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD//wMAwAMA3P//AwDgAwD8//8DAPwDANz//wMA/wMAAAD8A+D/AwAAAACC+/8DAAAAAID//wMAAAAAgPv/AwAAAAAA4P8DAAAAAAAA/wMAAAAAAAD8AwAAQAAAAOADABhAAAAAgAMAEEAAAAAAAgAQQAAAAAAAACAAAAAAAAAA4D8AAAAAAADgPwAAAAAAAMA/AAAAAAAAwD8AAAAAAACAPwAAAAAAAIA/AAAAAAAAAD8AAAAAAAAAPwAAAAAAAAA/AAAAAAAAAD4AAABwAwAAPgAAAPADAAA8AAAAcAOAA3wAAAAAAIADfAAAAAAAgAM4AAAAAAAAATgAAAAAAIADEAAAAAAAgAM4AAAAAADAAzgAAAAAAMADOAAAAAAAwAMAAAAAAADAAwAAAAAAAMADAAAAAAAAwAMAAAAAAADAAwAAAAAAAMADAAAAAAAAwAMAAAAAAADAAwAAAAAAAMAHAAAAAAAAwAcAAAAAAADABwAAAAAAAMAHAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD+/wMAwAMAuP//AwDgAwD4//8DAPwDALj//wMA/wMAAAD+A+D/AwAAAACD+/8DAAAAAID//wMAAAAAgPv/AwAAAAAA4P8DAAAAAAAA/wMAAEAAAAD8AwAIQAAAAOADABBAAAAAgAMAEEAAAAAAAgAAQAAAAAAAACAAAAAAAAAA4D8AAAAAAADAPwAAAAAAAMA/AAAAAAAAgD8AAAAAAACAPwAAAAAAAAA/AAAAAAAAAD8AAAAAAAAAPwAAAAAAAAA+AAAAAAAAAD4AAADgAgAAPAAAAOADAAA8AAAA4AIAAHwAAAAAAIADOAAAAAAAgAM4AAAAAACAAxAAAAAAAAABOAAAAAAAgAM4AAAAAACAAzgAAAAAAMADAAAAAAAAwAMAAAAAAADAAwAAAAAAAMADAAAAAAAAwAMAAAAAAADAAwAAAAAAAMADAAAAAAAAwAMAAAAAAADABwAAAAAAAMAHAAAAAAAAwAcAAAAAAADABwAAAAAAAMAHAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD+/wMAwAMAuP//AwDgAwD4//8DAPwDALj//wMA/wMAAAD+A+D/AwAAAACD+/8DAAAAAID//wMAAAAAgPv/AwAAAAAA4P8DAAAAAAAA/wMAAEAAAAD8AwAIQAAAAOADABBAAAAAgAMAEEAAAAAAAgAAQAAAAAAAACAAAAAAAAAA4D8AAAAAAADAPwAAAAAAAMA/AAAAAAAAgD8AAAAAAACAPwAAAAAAAAA/AAAAAAAAAD8AAAAAAAAAPwAAAAAAAAA+AAAAAAAAAD4AAADgAgAAPAAAAOADAAA8AAAA4AIAAHwAAAAAAIADOAAAAAAAgAM4AAAAAACAAxAAAAAAAAABOAAAAAAAgAM4AAAAAACAAzgAAAAAAMADAAAAAAAAwAMAAAAAAADAAwAAAAAAAMADAAAAAAAAwAMAAAAAAADAAwAAAAAAAMADAAAAAAAAwAMAAAAAAADABwAAAAAAAMAHAAAAAAAAwAcAAAAAAADABwAAAAAAAMAHAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD8/wMAwAMAcP//AwDgAwDw//8DAPwDAHD//wMA/wMAAAD+A+D/AwAAAICD+/8DAAAAAID//wMAAAAAgPv/AwAAAAAA4P8DAAAAAAAA/wMACAAAAAD8AwAAQAAAAOADABBAAAAAgAMAAEAAAAAAAgAAQAAAAAAAACBAAAAAAAAAwD8AAAAAAADAPwAAAAAAAIA/AAAAAAAAgD8AAAAAAAAAPwAAAAAAAAA/AAAAAAAAAD8AAAAAAAAAPgAAAAAAAAA+AAAAAAAAADwAAADAAQAAPAAAAMADAAA8AAAAwAEAADgAAAAAAAAAOAAAAAAAgAMQAAAAAACAAzgAAAAAAIADOAAAAAAAAAE4AAAAAACAAwAAAAAAAIADAAAAAAAAwAMAAAAAAADAAwAAAAAAAMADAAAAAAAAwAMAAAAAAADAAwAAAAAAAMADAAAAAAAAwAMAAAAAAADABwAAAAAAAMAHAAAAAAAAwAcAAAAAAADABwAAAAAAAMAHAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD8/wMAwAMAcP//AwDgAwDw//8DAPwDAHD//wMA/wMAAAD+A+D/AwAAAICD+/8DAAAAAID//wMAAAAAgPv/AwAAAAAA4P8DAAAAAAAA/wMACAAAAAD8AwAAQAAAAOADABBAAAAAgAMAAEAAAAAAAgAAQAAAAAAAACBAAAAAAAAAwD8AAAAAAADAPwAAAAAAAIA/AAAAAAAAgD8AAAAAAAAAPwAAAAAAAAA/AAAAAAAAAD8AAAAAAAAAPgAAAAAAAAA+AAAAAAAAADwAAADAAQAAPAAAAMADAAA8AAAAwAEAADgAAAAAAAAAOAAAAAAAgAMQAAAAAACAAzgAAAAAAIADOAAAAAAAAAE4AAAAAACAAwAAAAAAAIADAAAAAAAAwAMAAAAAAADAAwAAAAAAAMADAAAAAAAAwAMAAAAAAADAAwAAAAAAAMADAAAAAAAAwAMAAAAAAADABwAAAAAAAMAHAAAAAAAAwAcAAAAAAADABwAAAAAAAMAHAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD4/wMAwAMA4P7/AwDgAwDg//8DAPwDAOD+/wMA/wMAAAD+A+D/AwAAAMCD+/8DAAAAAID//wMAAAAAgPv/AwAAAAAA4P8DAAAAAAAA/wMAAAAAAAD8AwAAQAAAAOADAABAAAAAgAMAAEAAAAAAAgAAQAAAAAAAAABAAAAAAAAAwD8AAAAAAACAPwAAAAAAAIA/AAAAAAAAAD8AAAAAAAAAPwAAAAAAAAA/AAAAAAAAAD4AAAAAAAAAPgAAAAAAAAA8AAAAAAAAADwAAACAAwAAPAAAAIADAAA4AAAAgAMAADgAAAAAAQAAEAAAAIADAAA4AAAAgAOAAzgAAADAA4ADOAAAAMADgAMAAAAAwAMAAQAAAADgA4ADAAAAAOADgAMAAAAA8APAAwAAAADwA8ADAAAAAPADwAMAAAAA+APAAwAAAAD4A8ADAAAAAPwDwAMAAAAA/APABwAAAAD+A8AHAAAAAP4DwAcAAAAA/gPABwAAAAD/A8AHAAAAAP8DAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD4/wMAwAMA4P7/AwDgAwDg//8DAPwDAOD+/wMA/wMAAAD+A+D/AwAAAMCD+/8DAAAAAID//wMAAAAAgPv/AwAAAAAA4P8DAAAAAAAA/wMAAAAAAAD8AwAAQAAAAOADAABAAAAAgAMAAEAAAAAAAgAAQAAAAAAAAABAAAAAAAAAwD8AAAAAAACAPwAAAAAAAIA/AAAAAAAAAD8AAAAAAAAAPwAAAAAAAAA/AAAAAAAAAD4AAAAAAAAAPgAAAAAAAAA8AAAAAAAAADwAAACAAwAAPAAAAIADAAA4AAAAgAMAADgAAAAAAQAAEAAAAIADAAA4AAAAgAOAAzgAAADAA4ADOAAAAMADgAMAAAAAwAMAAQAAAADgA4ADAAAAAOADgAMAAAAA8APAAwAAAADwA8ADAAAAAPADwAMAAAAA+APAAwAAAAD4A8ADAAAAAPwDwAMAAAAA/APABwAAAAD+A8AHAAAAAP4DwAcAAAAA/gPABwAAAAD/A8AHAAAAAP8DAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADw/wMAwAMAwP3/AwDgAwDA//8DAPwDAMD9/wMA/wMAAAD/A+D/AwAAAOCD+/8DAAAAAIL//wMAAAAAgPv/AwAAAAAA4P8DAAAAAAAA/wMAAAAAAAD8AwAAAAAAAOADAAAAAAAAgAMAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADIADAAAAAOAPgAMAAAD+/w+AAwAAuP//DwABAAD4//8fgAMAALj//w+AA4ADAP4/AMADgAMA8D8AwAOAAwDAPwDAAwABAAA+AOADgAMAADgA4AOAAwAAIADwA8ADAAAAAPADwAMAAAAA8APAAwAAAAD4A8ADAAAAAPgDwAcAAAAA/APABwAAAAD8A8AHAAAAAP4DwAcAAAAA/gPABwAAAAD+A8APAAAAAP8DAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADw/wMAwAMAwP3/AwDgAwDA//8DAPwDAMD9/wMA/wMAAAD/A+D/AwAAAOCD+/8DAAAAAIL//wMAAAAAgPv/AwAAAAAA4P8DAAAAAAAA/wMAAAAAAAD8AwAAAAAAAOADAAAAAAAAgAMAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADIADAAAAAOAPgAMAAAD+/w+AAwAAuP//DwABAAD4//8fgAMAALj//w+AA4ADAP4/AMADgAMA8D8AwAOAAwDAPwDAAwABAAA+AOADgAMAADgA4AOAAwAAIADwA8ADAAAAAPADwAMAAAAA8APAAwAAAAD4A8ADAAAAAPgDwAcAAAAA/APABwAAAAD8A8AHAAAAAP4DwAcAAAAA/gPABwAAAAD+A8APAAAAAP8DAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADg/wMAwAMAgPv/AwDgAwCA//8DAPwDAID7/wMA/wMAAAD/A+D/AwAAAPCD+/8DAAAAgIP//wMAAAAAgPv/AwAAAAAA4P8DAAAAAAAA/wMAAAAAAAD8AwAAAAAAAOADAAAAAAAAgAMAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADAAAAAAAAOAPgAMAAAD+/w+AAwAAuP//D4ADAAD4//8fAAEAALj//w+AAwAAAP4/AIADgAMA8D8AwAOAAwDAPwDAA4ADAAA+AMADAAEAADgA4AOAAwAAIADgA4ADAAAAAPADwAMAAAAA8APAAwAAAADwA8ADAAAAAPgDwAcAAAAA+APABwAAAAD8A8AHAAAAAPwDwAcAAAAA/gPADwAAAAD+A8APAAAAAP4DAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADg/wMAwAMAgPv/AwDgAwCA//8DAPwDAID7/wMA/wMAAAD/A+D/AwAAAPCD+/8DAAAAgIP//wMAAAAAgPv/AwAAAAAA4P8DAAAAAAAA/wMAAAAAAAD8AwAAAAAAAOADAAAAAAAAgAMAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADAAAAAAAAOAPgAMAAAD+/w+AAwAAuP//D4ADAAD4//8fAAEAALj//w+AAwAAAP4/AIADgAMA8D8AwAOAAwDAPwDAA4ADAAA+AMADAAEAADgA4AOAAwAAIADgA4ADAAAAAPADwAMAAAAA8APAAwAAAADwA8ADAAAAAPgDwAcAAAAA+APABwAAAAD8A8AHAAAAAPwDwAcAAAAA/gPADwAAAAD+A8APAAAAAP4DAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADA/wMAwAMAAPf/AwDgAwAA//8DAPwDAAD3/wMA/wMAAAD/A+D/AwAAAPiD+/8DAAAAwIP//wMAAAAAgvv/AwAAAAAA4P8DAAAAAAAA/wMAAAAAAAD8AwAAAAAAAOADAAAAAAAAgAMAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADAAAAAAAAOAPAAAAAAD+/w+AAwAAuP//D4ADAAD4//8fgAMAALj//w8AAQAAAP4/AIADAAAA8D8AgAOAAwDAPwDAA4ADAAA+AMADgAMAADgAwAMAAQAAIADgA4ADAAAAAOADgAMAAAAA8APAAwAAAADwA8ADAAAAAPADwAcAAAAA+APABwAAAAD4A8AHAAAAAPwDwA8AAAAA/APADwAAAAD+A8APAAAAAP4DAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADA/wMAwAMAAPf/AwDgAwAA//8DAPwDAAD3/wMA/wMAAAD/A+D/AwAAAPiD+/8DAAAAwIP//wMAAAAAgvv/AwAAAAAA4P8DAAAAAAAA/wMAAAAAAAD8AwAAAAAAAOADAAAAAAAAgAMAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADAAAAAAAAOAPAAAAAAD+/w+AAwAAuP//D4ADAAD4//8fgAMAALj//w8AAQAAAP4/AIADAAAA8D8AgAOAAwDAPwDAA4ADAAA+AMADgAMAADgAwAMAAQAAIADgA4ADAAAAAOADgAMAAAAA8APAAwAAAADwA8ADAAAAAPADwAcAAAAA+APABwAAAAD4A8AHAAAAAPwDwA8AAAAA/APADwAAAAD+A8APAAAAAP4DAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACA/wMAwAMAAO7/AwDgAwAA/v8DAPwDAADu/wMA/wMAAID/A+D/AwAAAPyD+/8DAAAA8IP//wMAAACAg/v/AwAAAAAC4P8DAAAAAAAA/wMAAAAAAAD8AwAAAAAAAOADAAAAAAAAgAMAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADAAAAAAAAOAPAAAAAAD+/w8AAAAAuP//D4ADAAD4//8fgAMAALj//w+AAwAAAP4/AAABAAAA8D8AgAMAAADAPwCAA4ADAAA+AMADgAMAADgAwAOAAwAAIADAAwABAAAAAOADgAMAAAAA4AOAAwAAAADwA8AHAAAAAPADwAcAAAAA8APABwAAAAD4A8APAAAAAPgDwA8AAAAA/APAHwAAAAD8A8AfAAAAAP4DAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACA/wMAwAMAAO7/AwDgAwAA/v8DAPwDAADu/wMA/wMAAID/A+D/AwAAAPyD+/8DAAAA8IP//wMAAACAg/v/AwAAAAAC4P8DAAAAAAAA/wMAAAAAAAD8AwAAAAAAAOADAAAAAAAAgAMAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADAAAAAAAAOAPAAAAAAD+/w8AAAAAuP//D4ADAAD4//8fgAMAALj//w+AAwAAAP4/AAABAAAA8D8AgAMAAADAPwCAA4ADAAA+AMADgAMAADgAwAOAAwAAIADAAwABAAAAAOADgAMAAAAA4AOAAwAAAADwA8AHAAAAAPADwAcAAAAA8APABwAAAAD4A8APAAAAAPgDwA8AAAAA/APAHwAAAAD8A8AfAAAAAP4DAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/wMAwAMAANz/AwDgAwAA/P8DAPwDAADc/wMA/wMAAAD/A+D/AwAAAPiD+/8DAAAA4IP//wMAAAAAg/v/AwAAAAAA4P8DAAAAAAAA/wMAAAAAAAD8AwAAAAAAAOADAAAAAAAAgAMAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADAAAAAAAAOAPAAAAAAD+/w8AAAAAuP//DwAAAAD4//8fgAMAALj//w+AAwAAAP4/AIADAAAA8D8AAAEAAADAPwCAAwAAAAA+AIADgAMAADgAwAOAAwAAIADAA4ADAAAAAMADAAEAAAAA4AOAAwAAAADgA4ADAAAAAPADwAcAAAAA8APABwAAAADwA8AHAAAAAPgDwA8AAAAA+APADwAAAAD8A8AfAAAAAPwDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/wMAwAMAANz/AwDgAwAA/P8DAPwDAADc/wMA/wMAAAD/A+D/AwAAAPiD+/8DAAAA4IP//wMAAAAAg/v/AwAAAAAA4P8DAAAAAAAA/wMAAAAAAAD8AwAAAAAAAOADAAAAAAAAgAMAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADAAAAAAAAOAPAAAAAAD+/w8AAAAAuP//DwAAAAD4//8fgAMAALj//w+AAwAAAP4/AIADAAAA8D8AAAEAAADAPwCAAwAAAAA+AIADgAMAADgAwAOAAwAAIADAA4ADAAAAAMADAAEAAAAA4AOAAwAAAADgA4ADAAAAAPADwAcAAAAA8APABwAAAADwA8AHAAAAAPgDwA8AAAAA+APADwAAAAD8A8AfAAAAAPwDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/gMAwAMAALj/AwDgAwAA+P8DAPwDAAC4/wMA/wMAAAD+A+D/AwAAAPCD+/8DAAAAwIP//wMAAAAAgvv/AwAAAAAA4P8DAAAAAAAA/wMAAAAAAAD8AwAAAAAAAOADAAAAAAAAgAMAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADAAAAAAAAOAPAAAAAAD+/w8AAAAAuP//DwAAAAD4//8fAAAAALj//w+AAwAAAP4/AIADAAAA8D8AgAMAAADAPwAAAQAAAAA+AIADAAAAADgAgAOAAwAAIADAA4ADAAAAAMADgAMAAAAAwAMAAQAAAADgA4ADAAAAAOADgAMAAAAA8APABwAAAADwA8AHAAAAAPADwAcAAAAA+APADwAAAAD4A8APAAAAAPwDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/gMAwAMAALj/AwDgAwAA+P8DAPwDAAC4/wMA/wMAAAD+A+D/AwAAAPCD+/8DAAAAwIP//wMAAAAAgvv/AwAAAAAA4P8DAAAAAAAA/wMAAAAAAAD8AwAAAAAAAOADAAAAAAAAgAMAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADAAAAAAAAOAPAAAAAAD+/w8AAAAAuP//DwAAAAD4//8fAAAAALj//w+AAwAAAP4/AIADAAAA8D8AgAMAAADAPwAAAQAAAAA+AIADAAAAADgAgAOAAwAAIADAA4ADAAAAAMADgAMAAAAAwAMAAQAAAADgA4ADAAAAAOADgAMAAAAA8APABwAAAADwA8AHAAAAAPADwAcAAAAA+APADwAAAAD4A8APAAAAAPwDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/AMAwAMAAHD/AwDAAwAA8P8DAPgDAABw/wMA/gMAAAD8A8D/AwAAAOAD9/8DAAAAgAP//wMAAAAAAPf/AwAAAAAAwP8DAAAAAAAA/gMAAAAAAAD4AwAAAAAAAMADAAAAAAAAAAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADAAAAAAAAOAPAAAAAAD+/w8AAAAAuP//DwAAAAD4//8fAAAAALj//w8AAAAAAP4/AIADAAAA8D8AgAMAAADAPwCAAwAAAAA+AAABAAAAADgAgAMAAAAAIACAA4ADAAAAAMADgAMAAAAAwAOAAwAAAADAAwABAAAAAOADgAMAAAAA4AOAAwAAAADwA8AHAAAAAPADwAcAAAAA8APABwAAAAD4A8APAAAAAPgDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/AMAwAMAAHD/AwDAAwAA8P8DAPgDAABw/wMA/gMAAAD8A8D/AwAAAOAD9/8DAAAAgAP//wMAAAAAAPf/AwAAAAAAwP8DAAAAAAAA/gMAAAAAAAD4AwAAAAAAAMADAAAAAAAAAAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADAAAAAAAAOAPAAAAAAD+/w8AAAAAuP//DwAAAAD4//8fAAAAALj//w8AAAAAAP4/AIADAAAA8D8AgAMAAADAPwCAAwAAAAA+AAABAAAAADgAgAMAAAAAIACAA4ADAAAAAMADgAMAAAAAwAOAAwAAAADAAwABAAAAAOADgAMAAAAA4AOAAwAAAADwA8AHAAAAAPADwAcAAAAA8APABwAAAAD4A8APAAAAAPgDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA+AMAwAMAAOD+AwDAAwAA4P8DAPADAADg/gMA/AMAAAD4A4D/AwAAAMAD7v8DAAAAAAP+/wMAAAAAAO7/AwAAAAAAgP8DAAAAAAAA/AMAAAAAAADwAwAAAAAAAIADAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADAAAAAAAAOAPAAAAAAD+/w8AAAAAuP//DwAAAAD4//8fAAAAALj//w8AAAAAAP4/AAAAAAAA8D8AgAMAAADAPwCAAwAAAAA+AIADAAAAADgAAAEAAAAAIACAAwAAAAAAAIADgAMAAAAAwAOAAwAAAADAA4ADAAAAAMADAAEAAAAA4AOAAwAAAADgA4ADAAAAAPADwAcAAAAA8APABwAAAADwA8AHAAAAAPgDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA+AMAwAMAAOD+AwDAAwAA4P8DAPADAADg/gMA/AMAAAD4A4D/AwAAAMAD7v8DAAAAAAP+/wMAAAAAAO7/AwAAAAAAgP8DAAAAAAAA/AMAAAAAAADwAwAAAAAAAIADAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADAAAAAAAAOAPAAAAAAD+/w8AAAAAuP//DwAAAAD4//8fAAAAALj//w8AAAAAAP4/AAAAAAAA8D8AgAMAAADAPwCAAwAAAAA+AIADAAAAADgAAAEAAAAAIACAAwAAAAAAAIADgAMAAAAAwAOAAwAAAADAA4ADAAAAAMADAAEAAAAA4AOAAwAAAADgA4ADAAAAAPADwAcAAAAA8APABwAAAADwA8AHAAAAAPgDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8AMAwAMAAMD9AwDAAwAAwP8DAOADAADA/QMA+AMAAADwAwD/AwAAAIAD3P8DAAAAAAL8/wMAAAAAANz/AwAAAAAAAP8DAAAAAAAA+AMAAAAAAADgAwAAAAAAAAADAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADAAAAAAAAOAPAAAAAAD+/w8AAAAAuP//DwAAAAD4//8fAAAAALj//w8AAAAAAP4/AAAAAAAA8D8AAAAAAADAPwCAAwAAAAA+AIADAAAAADgAgAMAAAAAIAAAAQAAAAAAAIADAAAAAAAAgAOAAwAAAADAA4ADAAAAAMADgAMAAAAAwAMAAQAAAADgA4ADAAAAAOADgAMAAAAA8APABwAAAADwA8AHAAAAAPADAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8AMAwAMAAMD9AwDAAwAAwP8DAOADAADA/QMA+AMAAADwAwD/AwAAAIAD3P8DAAAAAAL8/wMAAAAAANz/AwAAAAAAAP8DAAAAAAAA+AMAAAAAAADgAwAAAAAAAAADAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADAAAAAAAAOAPAAAAAAD+/w8AAAAAuP//DwAAAAD4//8fAAAAALj//w8AAAAAAP4/AAAAAAAA8D8AAAAAAADAPwCAAwAAAAA+AIADAAAAADgAgAMAAAAAIAAAAQAAAAAAAIADAAAAAAAAgAOAAwAAAADAA4ADAAAAAMADgAMAAAAAwAMAAQAAAADgA4ADAAAAAOADgAMAAAAA8APABwAAAADwA8AHAAAAAPADAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA4AMAwAMAAID7AwDAAwAAgP8DAMADAACA+wMA8AMAAADgAwD+AwAAAAADuP8DAAAAAAD4/wMAAAAAALj/AwAAAAAAAP4DAAAAAAAA8AMAAAAAAADAAwAAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAMAHAAAAAAAAwAcAAAAAAADABwAAAAAAAMAHAAAADAAAwAcAAOAPAADAAwD+/w8AAMADuP//DwAAwAP4//8fAADAA7j//w8AAMADAP4/AAAAwAMA8D8AAADAAwDAPwAAAMADAAA+AIADwAMAADgAgAPAAwAAIACAA4ADAAAAAAABgAMAAAAAgAMAAQAAAACAA4ADAAAAAMADgAMAAAAAwAOAAwAAAADAAwAAAAAAAOADAAAAAAAA4AMAAAAAAADwAwAAAAAAAPADAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA4AMAwAMAAID7AwDAAwAAgP8DAMADAACA+wMA8AMAAADgAwD+AwAAAAADuP8DAAAAAAD4/wMAAAAAALj/AwAAAAAAAP4DAAAAAAAA8AMAAAAAAADAAwAAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAMAHAAAAAAAAwAcAAAAAAADABwAAAAAAAMAHAAAADAAAwAcAAOAPAADAAwD+/w8AAMADuP//DwAAwAP4//8fAADAA7j//w8AAMADAP4/AAAAwAMA8D8AAADAAwDAPwAAAMADAAA+AIADwAMAADgAgAPAAwAAIACAA4ADAAAAAAABgAMAAAAAgAMAAQAAAACAA4ADAAAAAMADgAMAAAAAwAOAAwAAAADAAwAAAAAAAOADAAAAAAAA4AMAAAAAAADwAwAAAAAAAPADAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwAMAwAMAAAD3AwDAAwAAAP8DAMADAAAA9wMA4AMAAADAAwD8AwAAAAACcP8DAAAAAADw/wMAAAAAAHD/AwAAAAAAAPwDAAAAAAAA4AMAAAAAAACAAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAADABwAAAAAAAMAHAAAAAAAAwAcAAAAAAADABwAAAAAAAMAHAAAADAAAwAcAAOAPAADABwD+/w8AAMADuP//DwAAwAP4//8fAADAA7j//w8AAMADAP4/AAAAwAMA8D8AAADAAwDAPwAAAMADAAA+AAAAwAMAADgAgAOAAwAAIACAA4ADAAAAAIADAAEAAAAAAAGAAwAAAACAA4ADAAAAAIADgAMAAAAAwAMAAAAAAADAAwAAAAAAAMADAAAAAAAA4AMAAAAAAADgAwAAAAAAAPADAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwAMAwAMAAAD3AwDAAwAAAP8DAMADAAAA9wMA4AMAAADAAwD8AwAAAAACcP8DAAAAAADw/wMAAAAAAHD/AwAAAAAAAPwDAAAAAAAA4AMAAAAAAACAAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAADABwAAAAAAAMAHAAAAAAAAwAcAAAAAAADABwAAAAAAAMAHAAAADAAAwAcAAOAPAADABwD+/w8AAMADuP//DwAAwAP4//8fAADAA7j//w8AAMADAP4/AAAAwAMA8D8AAADAAwDAPwAAAMADAAA+AAAAwAMAADgAgAOAAwAAIACAA4ADAAAAAIADAAEAAAAAAAGAAwAAAACAA4ADAAAAAIADgAMAAAAAwAMAAAAAAADAAwAAAAAAAMADAAAAAAAA4AMAAAAAAADgAwAAAAAAAPADAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAMAwAMAAADuAwDAAwAAAP4DAMADAAAA7gMAwAMAAACAAwD4AwAAAAAA4P4DAAAAAADg/wMAAAAAAOD+AwAAAAAAAPgDAAAAAAAAwAMAAAAAAAAAAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAwA8AAAAAAADADwAAAAAAAMAHAAAAAAAAwAcAAAAAAADABwAAAAAAAMAHAAAADAAAwAcAAOAPAADABwD+/w8AAMADuP//DwAAwAP4//8fAADAA7j//w8AAMADAP4/AAAAwAMA8D8AAADAAwDAPwAAAMADAAA+AAAAgAMAADgAAACAAwAAIACAAwABAAAAAIADgAMAAAAAgAOAAwAAAAAAAYADAAAAAIADAAAAAAAAgAMAAAAAAADAAwAAAAAAAMADAAAAAAAAwAMAAAAAAADgAwAAAAAAAOADAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAMAwAMAAADuAwDAAwAAAP4DAMADAAAA7gMAwAMAAACAAwD4AwAAAAAA4P4DAAAAAADg/wMAAAAAAOD+AwAAAAAAAPgDAAAAAAAAwAMAAAAAAAAAAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAwA8AAAAAAADADwAAAAAAAMAHAAAAAAAAwAcAAAAAAADABwAAAAAAAMAHAAAADAAAwAcAAOAPAADABwD+/w8AAMADuP//DwAAwAP4//8fAADAA7j//w8AAMADAP4/AAAAwAMA8D8AAADAAwDAPwAAAMADAAA+AAAAgAMAADgAAACAAwAAIACAAwABAAAAAIADgAMAAAAAgAOAAwAAAAAAAYADAAAAAIADAAAAAAAAgAMAAAAAAADAAwAAAAAAAMADAAAAAAAAwAMAAAAAAADgAwAAAAAAAOADAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMAwAMAAADcAwDAAwAAAPwDAMADAAAA3AMAwAMAAAAAAwDwAwAAAAAAwP0DAAAAAADA/wMAAAAAAMD9AwAAAAAAAPADAAAAAAAAgAMAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAMAPAAAAAAAAwA8AAAAAAADADwAAAAAAAMAPAAAAAAAAwAcAAAAAAADABwAAAAAAAMAHAAAADAAAwAcAAOAPAADABwD+/w8AAMADuP//DwAAwAP4//8fAADAA7j//w8AAMADAP4/AAAAwAMA8D8AAADAAwDAPwAAAIADAAA+AAAAgAMAADgAAAAAAQAAIAAAAIADAAAAAIADgAMAAAAAgAOAAwAAAACAAwAAAAAAAAABAAAAAAAAgAMAAAAAAACAAwAAAAAAAMADAAAAAAAAwAMAAAAAAADAAwAAAAAAAOADAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMAwAMAAADcAwDAAwAAAPwDAMADAAAA3AMAwAMAAAAAAwDwAwAAAAAAwP0DAAAAAADA/wMAAAAAAMD9AwAAAAAAAPADAAAAAAAAgAMAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAMAPAAAAAAAAwA8AAAAAAADADwAAAAAAAMAPAAAAAAAAwAcAAAAAAADABwAAAAAAAMAHAAAADAAAwAcAAOAPAADABwD+/w8AAMADuP//DwAAwAP4//8fAADAA7j//w8AAMADAP4/AAAAwAMA8D8AAADAAwDAPwAAAIADAAA+AAAAgAMAADgAAAAAAQAAIAAAAIADAAAAAIADgAMAAAAAgAOAAwAAAACAAwAAAAAAAAABAAAAAAAAgAMAAAAAAACAAwAAAAAAAMADAAAAAAAAwAMAAAAAAADAAwAAAAAAAOADAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwAMAAAA4AADAAwAAADgAAMADAAAAOAAAwAMAAAAQAADgAwAAADgAgPsDAAAAOACA/wMAAAB8AID7AwAAAHwAAOADAAAAfAAAAAMAAAD+AAAAAAAAAP4AAAAAAAAA/wEAAAAAAAD/AQAAAAAAAP8BAAAAAACA/wMAAAAAAID/AwAAAAAAwP8HAAAAAAHA/wcAAADAH+D/DwAAAMAfIAAMAAAAwA8AAAwAAADADxAAGAAAAMAPEAAYAAAAwA8IADgAAADABwAAAAAAAMAHAAAADAAAwAcAAOAPAADABwD+/w8AAMAHuP//DwAAwAP4//8fAADAA7j//w8AAMADAP4/AAAAwAMA8D8AAACAAwDAPwAAAIADAAA+AAAAAAEAADgAAACAAwAAIAAAAIADAAAAAAAAgAMAAAAAgAMAAAAAAACAAwAAAAAAAIADAAAAAAAAAAEAAAAAAACAAwAAAAAAAIADAAAAAAAAwAMAAAAAAADAAwAAAAAAAMADAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwAMAAAA4AADAAwAAADgAAMADAAAAOAAAwAMAAAAQAADgAwAAADgAgPsDAAAAOACA/wMAAAB8AID7AwAAAHwAAOADAAAAfAAAAAMAAAD+AAAAAAAAAP4AAAAAAAAA/wEAAAAAAAD/AQAAAAAAAP8BAAAAAACA/wMAAAAAAID/AwAAAAAAwP8HAAAAAAHA/wcAAADAH+D/DwAAAMAfIAAMAAAAwA8AAAwAAADADxAAGAAAAMAPEAAYAAAAwA8IADgAAADABwAAAAAAAMAHAAAADAAAwAcAAOAPAADABwD+/w8AAMAHuP//DwAAwAP4//8fAADAA7j//w8AAMADAP4/AAAAwAMA8D8AAACAAwDAPwAAAIADAAA+AAAAAAEAADgAAACAAwAAIAAAAIADAAAAAAAAgAMAAAAAgAMAAAAAAACAAwAAAAAAAIADAAAAAAAAAAEAAAAAAACAAwAAAAAAAIADAAAAAAAAwAMAAAAAAADAAwAAAAAAAMADAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwAMAAAAAAADAAwAAADgAAMADAAAAOAAAwAMAAAA4AADAAwAAABAAAPcDAAAAOAAA/wMAAAA4AAD3AwAAAHwAAMADAAAAfAAAAAIAAAB8AAAAAAAAAP4AAAAAAAAA/gAAAAAAAAD/AQAAAAAAAP8BAAAAAAAA/wEAAAAAAID/AwAAAAABgP8DAAAAwD/A/wcAAADAH8D/BwAAAMAfIAAMAAAAwB8AAAgAAADAHwAACAAAAMAPEAAYAAAAwA8AABAAAADADwgAMAAAAMAHAAAADAAAwAcAAOAPAADABwD+/w8AAMAHuP//DwAAwAP4//8fAADAA7j//w8AAMADAP4/AAAAgAMA8D8AAACAAwDAPwAAAAABAAA+AAAAgAMAADgAAACAAwAAIAAAAIADAAAAAAAAAAAAAAAAAAAAAAAAAACAAwAAAAAAAIADAAAAAAAAgAMAAAAAAAAAAQAAAAAAAIADAAAAAAAAgAMAAAAAAADAAwAAAAAAAMADAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwAMAAAAAAADAAwAAADgAAMADAAAAOAAAwAMAAAA4AADAAwAAABAAAPcDAAAAOAAA/wMAAAA4AAD3AwAAAHwAAMADAAAAfAAAAAIAAAB8AAAAAAAAAP4AAAAAAAAA/gAAAAAAAAD/AQAAAAAAAP8BAAAAAAAA/wEAAAAAAID/AwAAAAABgP8DAAAAwD/A/wcAAADAH8D/BwAAAMAfIAAMAAAAwB8AAAgAAADAHwAACAAAAMAPEAAYAAAAwA8AABAAAADADwgAMAAAAMAHAAAADAAAwAcAAOAPAADABwD+/w8AAMAHuP//DwAAwAP4//8fAADAA7j//w8AAMADAP4/AAAAgAMA8D8AAACAAwDAPwAAAAABAAA+AAAAgAMAADgAAACAAwAAIAAAAIADAAAAAAAAAAAAAAAAAAAAAAAAAACAAwAAAAAAAIADAAAAAAAAgAMAAAAAAAAAAQAAAAAAAIADAAAAAAAAgAMAAAAAAADAAwAAAAAAAMADAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwAMAAAAAAADAAwAAAAAAAMADAAAAOAAAwAMAAAA4AACAAwAAADgAAO4DAAAAEAAA/gMAAAA4AADuAwAAADgAAIADAAAAfAAAAAAAAAB8AAAAAAAAAHwAAAAAAAAA/gAAAAAAAAD+AAAAAAAAAP8BAAAAAAAA/wEAAAAAAQD/AQAAAMB/gP8DAAAAwD+A/wMAAADAP8D/BwAAAMA/AAAEAAAAwB8AAAgAAADAHwAACAAAAMAfAAAIAAAAwA8AABAAAADADwAAEAAAAMAPAAAwDAAAwAcAAOAPAADABwD+/w8AAMAHuP//DwAAwAP4//8fAADAA7j//w8AAIADAP4/AAAAgAMA8D8AAAAAAQDAPwAAAIADAAA+AAAAgAMAADgAAACAAwAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIADAAAAAAAAgAMAAAAAAACAAwAAAAAAAAABAAAAAAAAgAMAAAAAAACAAwAAAAAAAMADAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwAMAAAAAAADAAwAAAAAAAMADAAAAOAAAwAMAAAA4AACAAwAAADgAAO4DAAAAEAAA/gMAAAA4AADuAwAAADgAAIADAAAAfAAAAAAAAAB8AAAAAAAAAHwAAAAAAAAA/gAAAAAAAAD+AAAAAAAAAP8BAAAAAAAA/wEAAAAAAQD/AQAAAMB/gP8DAAAAwD+A/wMAAADAP8D/BwAAAMA/AAAEAAAAwB8AAAgAAADAHwAACAAAAMAfAAAIAAAAwA8AABAAAADADwAAEAAAAMAPAAAwDAAAwAcAAOAPAADABwD+/w8AAMAHuP//DwAAwAP4//8fAADAA7j//w8AAIADAP4/AAAAgAMA8D8AAAAAAQDAPwAAAIADAAA+AAAAgAMAADgAAACAAwAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIADAAAAAAAAgAMAAAAAAACAAwAAAAAAAAABAAAAAAAAgAMAAAAAAACAAwAAAAAAAMADAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwAMAAAAAAADAAwAAAAAAAMADAAAAAAAAwAMAAAA4AAAAAwAAADgAANwDAAAAOAAA/AMAAAAQAADcAwAAADgAAAADAAAAOAAAAAAAAAB8AAAAAAAAAHwAAAAAAAAAfAAAAAAAAAD+AAAAAAAAAP4AAAAAAAEA/wEAAADAfwD/AQAAAMD/AP8BAAAAwP+A/wMAAADAf4D/AwAAAMB/AAAEAAAAwD8AAAAAAADAPwAACAAAAMAfAAAIAAAAwB8AAAAAAADAHwAAEAAAAMAPAAAQDAAAwA8AAOAPAADABwD+/w8AAMAHuP//DwAAwAf4//8fAACAA7j//w8AAIADAP4/AAAAAAEA8D8AAACAAwDAPwAAAIADAAA+AAAAgAMAADgAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAMAAAAAAACAAwAAAAAAAIADAAAAAAAAAAEAAAAAAACAAwAAAAAAAIADAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwAMAAAAAAADAAwAAAAAAAMADAAAAAAAAwAMAAAA4AAAAAwAAADgAANwDAAAAOAAA/AMAAAAQAADcAwAAADgAAAADAAAAOAAAAAAAAAB8AAAAAAAAAHwAAAAAAAAAfAAAAAAAAAD+AAAAAAAAAP4AAAAAAAEA/wEAAADAfwD/AQAAAMD/AP8BAAAAwP+A/wMAAADAf4D/AwAAAMB/AAAEAAAAwD8AAAAAAADAPwAACAAAAMAfAAAIAAAAwB8AAAAAAADAHwAAEAAAAMAPAAAQDAAAwA8AAOAPAADABwD+/w8AAMAHuP//DwAAwAf4//8fAACAA7j//w8AAIADAP4/AAAAAAEA8D8AAACAAwDAPwAAAIADAAA+AAAAgAMAADgAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAMAAAAAAACAAwAAAAAAAIADAAAAAAAAAAEAAAAAAACAAwAAAAAAAIADAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwAMAAAAAAADAAwAAAAAAAMADAAAAAAAAwAMAAAAAAAAAAgAAADgAALgDAAAAOAAA+AMAAAA4AAC4AwAAABAAAAACAAAAOAAAAAAAAAA4AAAAAAAAAHwAAAAAAAAAfAAAAAAAAAB8AAAAAAABAP4AAAAAwD8A/gAAAADA/wD/AQAAAMD/AP8BAAAAwH8A/wEAAADAf4D/AwAAAMA/AAAAAAAAwD8AAAAAAADAHwAAAAAAAMAfAAAIAAAAwB8AAAAAAADADwAAAAAAAMAPAAAAHAAAwAcAAOAfAADABwD8/x8AAMAHcP//HwAAgAPw//8/AACAA3D//x8AAAABAPw/AAAAgAMA4D8AAACAAwCAPwAAAIADAAA8AAAAAAAAADAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAwAAAAAAAIADAAAAAAAAgAMAAAAAAAAAAQAAAAAAAIADAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwAMAAAAAAADAAwAAAAAAAMADAAAAAAAAwAMAAAAAAAAAAgAAADgAALgDAAAAOAAA+AMAAAA4AAC4AwAAABAAAAACAAAAOAAAAAAAAAA4AAAAAAAAAHwAAAAAAAAAfAAAAAAAAAB8AAAAAAABAP4AAAAAwD8A/gAAAADA/wD/AQAAAMD/AP8BAAAAwH8A/wEAAADAf4D/AwAAAMA/AAAAAAAAwD8AAAAAAADAHwAAAAAAAMAfAAAIAAAAwB8AAAAAAADADwAAAAAAAMAPAAAAHAAAwAcAAOAfAADABwD8/x8AAMAHcP//HwAAgAPw//8/AACAA3D//x8AAAABAPw/AAAAgAMA4D8AAACAAwCAPwAAAIADAAA8AAAAAAAAADAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAwAAAAAAAIADAAAAAAAAgAMAAAAAAAAAAQAAAAAAAIADAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHADAAAAOAAA8AMAAAA4AABwAwAAADgAAAAAAAAAEAAAAAAAAAA4AAAAAAAAADgAAAAAAAAAfAAAAAAAAQB8AAAAAMA/AHwAAAAAwD8A/gAAAADA/wD+AAAAAMB/AP8BAAAAwH8A/wEAAADAPwD/AQAAAMA/AAAAAAAAwB8AAAAAAADAHwAAAAAAAMAfAAAAAAAAwA8AAAAAAADADwAAAAAAAMAHAAAAPgAAwAcAAPA/AADABwD4/z8AAIAD4P7/PwAAgAPg//9/AAAAAeD+/z8AAIADAPg/AAAAgAMAwD8AAACAAwAAPwAAAAAAAAA4AAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIADAAAAAAAAgAMAAAAAAACAAwAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHADAAAAOAAA8AMAAAA4AABwAwAAADgAAAAAAAAAEAAAAAAAAAA4AAAAAAAAADgAAAAAAAAAfAAAAAAAAQB8AAAAAMA/AHwAAAAAwD8A/gAAAADA/wD+AAAAAMB/AP8BAAAAwH8A/wEAAADAPwD/AQAAAMA/AAAAAAAAwB8AAAAAAADAHwAAAAAAAMAfAAAAAAAAwA8AAAAAAADADwAAAAAAAMAHAAAAPgAAwAcAAPA/AADABwD4/z8AAIAD4P7/PwAAgAPg//9/AAAAAeD+/z8AAIADAPg/AAAAgAMAwD8AAACAAwAAPwAAAAAAAAA4AAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIADAAAAAAAAgAMAAAAAAACAAwAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOACAAAAAAAA4AMAAAA4AADgAgAAADgAAAAAAAAAOAAAAAAAAAAQAAAAAAAAADgAAAAAAAEAOAAAAADAPwB8AAAAAMA/AHwAAAAAwD8AfAAAAADAfwD+AAAAAMB/AP4AAAAAwD8A/wEAAADAPwD/AQAAAMAfAAAAAAAAwB8AAAAAAADAHwAAAAAAAMAPAAAAAAAAwA8AAAAAAADABwAAAGAAAMAHAAAAfwAAwAcAAPB/AACAAwDw/38AAIADwP3/fwAAAAHA////AACAA8D9/38AAIADAPA/AAAAgAMAgD8AAAAAAAAAPgAAAAAAAAAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAsABAAAAAAD+/w8AAAAAAP7/vwMAAAAA////AwAAAAD+/78DAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOACAAAAAAAA4AMAAAA4AADgAgAAADgAAAAAAAAAOAAAAAAAAAAQAAAAAAAAADgAAAAAAAEAOAAAAADAPwB8AAAAAMA/AHwAAAAAwD8AfAAAAADAfwD+AAAAAMB/AP4AAAAAwD8A/wEAAADAPwD/AQAAAMAfAAAAAAAAwB8AAAAAAADAHwAAAAAAAMAPAAAAAAAAwA8AAAAAAADABwAAAGAAAMAHAAAAfwAAwAcAAPB/AACAAwDw/38AAIADwP3/fwAAAAHA////AACAA8D9/38AAIADAPA/AAAAgAMAgD8AAAAAAAAAPgAAAAAAAAAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAsABAAAAAAD+/w8AAAAAAP7/vwMAAAAA////AwAAAAD+/78DAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMABAAAAAAAAwAMAAAAAAADAAQAAADgAAAAAAAAAOAAAAAAAAAA4AAAAAAABABAAAAAAwD8AOAAAAADAPwA4AAAAAMA/AHwAAAAAwD8AfAAAAADAfwB8AAAAAMA/AP4AAAAAwD8A/gAAAADAHwD/AQAAAMAfAAAAAAAAwB8AAAAAAADADwAAAAAAAMAPAAAAAAAAwAcAAACAAADABwAAAPAAAMAHAAAA/wAAgAMAAPD/AACAAwDg//8AAAABgPv//wAAgAOA////AQCAA4D7//8AAIADAOA/AAAAAAAAAD8AAAAAAAAAPAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8AAAAAAAAD//wcAAAAAAP//3wEAAACA////AQAAAAD//98BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMABAAAAAAAAwAMAAAAAAADAAQAAADgAAAAAAAAAOAAAAAAAAAA4AAAAAAABABAAAAAAwD8AOAAAAADAPwA4AAAAAMA/AHwAAAAAwD8AfAAAAADAfwB8AAAAAMA/AP4AAAAAwD8A/gAAAADAHwD/AQAAAMAfAAAAAAAAwB8AAAAAAADADwAAAAAAAMAPAAAAAAAAwAcAAACAAADABwAAAPAAAMAHAAAA/wAAgAMAAPD/AACAAwDg//8AAAABgPv//wAAgAOA////AQCAA4D7//8AAIADAOA/AAAAAAAAAD8AAAAAAAAAPAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8AAAAAAAAD//wcAAAAAAP//3wEAAACA////AQAAAAD//98BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIADAAAAAAAAgAMAAAAAAACAAwAAAAAAAAABAAAAOAAAgAMAAQA4AACAA8A/ADgAAMADwD8AEAAAwAPAPwA4AADAA8A/ADgAAOADwD8AfAAA4APAPwB8AADAA8A/AHwAAMADwB8A/gAAwAPAHwD+AADAA8AfAAAAAMADwA8AAAAAwAPADwAAAADAA8AHAAAAAOADwAcAAADA4QPABwAAAPjhA4ADAACA/+EDgAMAAPD/4QMAAQDA///xA4ADAPf///EDgAMA////AwGAAwD3//8BAAAAAMA/AAAAAAAAAD4AAAAAAAAAOAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAB0AAAAAAAID//wMAAAAAgP//7wAAAADA////AAAAAID//+8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIADAAAAAAAAgAMAAAAAAACAAwAAAAAAAAABAAAAOAAAgAMAAQA4AACAA8A/ADgAAMADwD8AEAAAwAPAPwA4AADAA8A/ADgAAOADwD8AfAAA4APAPwB8AADAA8A/AHwAAMADwB8A/gAAwAPAHwD+AADAA8AfAAAAAMADwA8AAAAAwAPADwAAAADAA8AHAAAAAOADwAcAAADA4QPABwAAAPjhA4ADAACA/+EDgAMAAPD/4QMAAQDA///xA4ADAPf///EDgAMA////AwGAAwD3//8BAAAAAMA/AAAAAAAAAD4AAAAAAAAAOAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAB0AAAAAAAID//wMAAAAAgP//7wAAAADA////AAAAAID//+8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAMAAAAAAACAAwAAAAAAAIADAAEAAAAAAAHAPwA4AACAA8A/ADgAAIADwD8AOAAAwAPAPwAQAADAA8A/ADgAAMADwD8AOAAA4APAPwB8AADAA8AfAHwAAMADwB8AfAAAwAPAHwD+AADAA8APAAAAAMADwA8AAAAAwAPABwAAAADAA8AHAAAAAOEDwAcAAADg4wOAAwAAAPzjA4ADAACA/+MDAAEAAPD/4wOAAwCA///zA4ADAO7///MDgAMA/v//9wMAAADu//8DAQAAAIA/AAAAAAAAADwAAAAAAAAAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADABwAAAAAAAMD//wEAAAAAwP//dwAAAADg//9/AAAAAMD//3cAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAMAAAAAAACAAwAAAAAAAIADAAEAAAAAAAHAPwA4AACAA8A/ADgAAIADwD8AOAAAwAPAPwAQAADAA8A/ADgAAMADwD8AOAAA4APAPwB8AADAA8AfAHwAAMADwB8AfAAAwAPAHwD+AADAA8APAAAAAMADwA8AAAAAwAPABwAAAADAA8AHAAAAAOEDwAcAAADg4wOAAwAAAPzjA4ADAACA/+MDAAEAAPD/4wOAAwCA///zA4ADAO7///MDgAMA/v//9wMAAADu//8DAQAAAIA/AAAAAAAAADwAAAAAAAAAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADABwAAAAAAAMD//wEAAAAAwP//dwAAAADg//9/AAAAAMD//3cAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAwABAAAAAIADwD8AAAAAgAPAPwAAAAAAAcA/ADgAAIADwD8AOAAAgAPAPwA4AADAA8A/ABAAAMADwD8AOAAAwAPAHwA4AADAA8AfAHwAAMADwB8AfAAAwAPADwB8AADAA8APAAAAAMADwAcAAAAAwAPABwAAAADjA8AHAAAAwOMDgAMAAAD45wOAAwAAAP7nAwABAADA/+cDgAMAAPj/9wOAAwAA///3A4ADANz///cDAAAA/P///wMAAADc///3AwAAAAA/AAABAAAAADgAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADgBwAAAAAAAOD//wAAAAAA4P//OwAAAADw//8/AAAAAOD//zsAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAwABAAAAAIADwD8AAAAAgAPAPwAAAAAAAcA/ADgAAIADwD8AOAAAgAPAPwA4AADAA8A/ABAAAMADwD8AOAAAwAPAHwA4AADAA8AfAHwAAMADwB8AfAAAwAPADwB8AADAA8APAAAAAMADwAcAAAAAwAPABwAAAADjA8AHAAAAwOMDgAMAAAD45wOAAwAAAP7nAwABAADA/+cDgAMAAPj/9wOAAwAA///3A4ADANz///cDAAAA/P///wMAAADc///3AwAAAAA/AAABAAAAADgAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADgBwAAAAAAAOD//wAAAAAA4P//OwAAAADw//8/AAAAAOD//zsAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAMA/AAAAAIADwD8AAAAAgAPAPwAAAACAA8A/AAAAAAABwD8AOAAAgAPAPwA4AACAA8A/ADgAAMADwB8AEAAAwAPAHwA4AADAA8AfADgAAMADwA8AfAAAwAPADwB8AADAA8AHAAAAAMADwAcAAAAAxAPABwAAAADnA4ADAAAA4OcDgAMAAAD47wMAAQAAAP7vA4ADAADA//8DgAMAAPD//wOAAwAA/v//AwAAALj///8DAAAA+P///wMAAAC4////AwAAAAA+APgDAAAAADAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMAAAAAAAAADwBwAAAAAAAPD/fwAAAAAA8P//HQAAAAD4//8fAAAAAPD//x0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAMA/AAAAAIADwD8AAAAAgAPAPwAAAACAA8A/AAAAAAABwD8AOAAAgAPAPwA4AACAA8A/ADgAAMADwB8AEAAAwAPAHwA4AADAA8AfADgAAMADwA8AfAAAwAPADwB8AADAA8AHAAAAAMADwAcAAAAAxAPABwAAAADnA4ADAAAA4OcDgAMAAAD47wMAAQAAAP7vA4ADAADA//8DgAMAAPD//wOAAwAA/v//AwAAALj///8DAAAA+P///wMAAAC4////AwAAAAA+APgDAAAAADAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMAAAAAAAAADwBwAAAAAAAPD/fwAAAAAA8P//HQAAAAD4//8fAAAAAPD//x0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAADAPwAAAAAAAMA/AAAAAAAAwD8AAAAAgAPAPwAAAACAA8A/AAAAAIADwD8AAAAAAAHAPwA4AACAA8AfADgAAIADwB8AOAAAwAPAHwAQAADAA8APADgAAMADwA8AOAAAwAPABwB8AADAA8AHAAAAAMADwAcAAAAAyAOAAwAAAADuA4ADAAAAwO8DAAEAAADw/wOAAwAAAPz/A4ADAACA//8DgAMAAOD//wMAAAAA/P//AwAAAHD///8DAAAA8P///wMAAABw////AwAAAAA8APgDAAAAACAA/AMAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOAAAAAAAAAD4BwAAAAAAAPj/PwAAAAAA+P//DgAAAAD8//8PAAAAAPj//w4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAADAPwAAAAAAAMA/AAAAAAAAwD8AAAAAgAPAPwAAAACAA8A/AAAAAIADwD8AAAAAAAHAPwA4AACAA8AfADgAAIADwB8AOAAAwAPAHwAQAADAA8APADgAAMADwA8AOAAAwAPABwB8AADAA8AHAAAAAMADwAcAAAAAyAOAAwAAAADuA4ADAAAAwO8DAAEAAADw/wOAAwAAAPz/A4ADAACA//8DgAMAAOD//wMAAAAA/P//AwAAAHD///8DAAAA8P///wMAAABw////AwAAAAA8APgDAAAAACAA/AMAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOAAAAAAAAAD4BwAAAAAAAPj/PwAAAAAA+P//DgAAAAD8//8PAAAAAPj//w4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAwD8AAAAAAADAPwAAAAAAAMA/AAAAAAAAwD8AAAAAAADAPwAAAACAA8A/AAAAAIADwD8AAAAAgAPAHwAAAAAAAcAfADgAAIADwB8AOAAAgAPADwA4AADAA8APABAAAMADwAcAOAAAwAPABwA4AADAA8AHAAAAAMADgAMAAAAA0AOAAwAAAAD8AwABAAAAgP8DgAMAAADg/wOAAwAAAPj/A4ADAAAA//8DAAAAAMD//wMAAAAA+P//AwAAAOD+//8DAAAA4P///wMAAADg/v//AwAAAAA4APwDAAAAAAAA/AMAAAAAAAD8AwAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAfAAAAAAAAAD8DwAAAAAAAPz/HwAAAAAA/P9/BwAAAAD+//8HAAAAAPz/fwcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAwD8AAAAAAADAPwAAAAAAAMA/AAAAAAAAwD8AAAAAAADAPwAAAACAA8A/AAAAAIADwD8AAAAAgAPAHwAAAAAAAcAfADgAAIADwB8AOAAAgAPADwA4AADAA8APABAAAMADwAcAOAAAwAPABwA4AADAA8AHAAAAAMADgAMAAAAA0AOAAwAAAAD8AwABAAAAgP8DgAMAAADg/wOAAwAAAPj/A4ADAAAA//8DAAAAAMD//wMAAAAA+P//AwAAAOD+//8DAAAA4P///wMAAADg/v//AwAAAAA4APwDAAAAAAAA/AMAAAAAAAD8AwAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAfAAAAAAAAAD8DwAAAAAAAPz/HwAAAAAA/P9/BwAAAAD+//8HAAAAAPz/fwcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAMA/AAAAAAAAwD8AAAAAAADAPwAAAAAAAMA/AAAAAAAAwD8AAAAAAADAPwAAAAAAAMA/AAAAAIADwB8AAAAAgAPAHwAAAACAA8AfAAAAAAABwA8AOAAAgAPADwA4AACAA8AHADgAAMADwAcAEAAAwAPABwA4AADAA4ADAAAAAMADgAMAAAAA4AMAAQAAAAD5A4ADAAAA4P8DgAMAAADg/wOAAwAAAPD/AwAAAAAA/v8DAAAAAID//wMAAAAA8P//AwAAAMD9//8DAAAAwP///wMAAADA/f//AwAAAAAwwP8DAAAAAADA/wMAAAAAAMD/AwAAAAAAwP8DAAAAAADAHwEAAAAAAMAPAAAAAAAAwA8AAAAAAADABwAAAAAAAMAHAAAAAAAAwAcAAAAAAACAAwAAAAAAAIADAAAAAAAAAAEAAAAAAACAAwAAAAAAAIADAAAAAAAAgAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAMA/AAAAAAAAwD8AAAAAAADAPwAAAAAAAMA/AAAAAAAAwD8AAAAAAADAPwAAAAAAAMA/AAAAAIADwB8AAAAAgAPAHwAAAACAA8AfAAAAAAABwA8AOAAAgAPADwA4AACAA8AHADgAAMADwAcAEAAAwAPABwA4AADAA4ADAAAAAMADgAMAAAAA4AMAAQAAAAD5A4ADAAAA4P8DgAMAAADg/wOAAwAAAPD/AwAAAAAA/v8DAAAAAID//wMAAAAA8P//AwAAAMD9//8DAAAAwP///wMAAADA/f//AwAAAAAwwP8DAAAAAADA/wMAAAAAAMD/AwAAAAAAwP8DAAAAAADAHwEAAAAAAMAPAAAAAAAAwA8AAAAAAADABwAAAAAAAMAHAAAAAAAAwAcAAAAAAACAAwAAAAAAAIADAAAAAAAAAAEAAAAAAACAAwAAAAAAAIADAAAAAAAAgAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAADAPwAAAAAAAMA/AAAAAAAAwD8AAAAAAADAPwAAAAAAAMA/AAAAAAAAwD8AAAAAAADAPwAAAAAAAMAfAAAAAAAAwB8AAAAAgAPAHwAAAACAA8APAAAAAIADwA8AAAAAAAHABwA4AACAA8AHADgAAIADwAcAOAAAwAOAAwAQAADAA4ADAAAAAMADAAEAAAAA4QOAAwAAAPD/A4ADAAAA8P8DgAMAAADg/wMAAAAAAOD/AwAAAAAA/P8DAAAAAAD//wMAAAAA4P//AwAAAID7//8DAAAAgP///wMAAACA+///AwAAAAAgwP8DAAAAAADA/wMAAAAAAMD/AwAAAAAAwP8DAAAAAADA/wMAAAAAAMAPAQAAAAAAwAcAAAAAAADABwAAAAAAAMAHAAAAAAAAgAMAAAAAAACAAwAAAAAAAAABAAAAAAAAgAMAAAAAAACAAwAAAAAAAIADAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAADAPwAAAAAAAMA/AAAAAAAAwD8AAAAAAADAPwAAAAAAAMA/AAAAAAAAwD8AAAAAAADAPwAAAAAAAMAfAAAAAAAAwB8AAAAAgAPAHwAAAACAA8APAAAAAIADwA8AAAAAAAHABwA4AACAA8AHADgAAIADwAcAOAAAwAOAAwAQAADAA4ADAAAAAMADAAEAAAAA4QOAAwAAAPD/A4ADAAAA8P8DgAMAAADg/wMAAAAAAOD/AwAAAAAA/P8DAAAAAAD//wMAAAAA4P//AwAAAID7//8DAAAAgP///wMAAACA+///AwAAAAAgwP8DAAAAAADA/wMAAAAAAMD/AwAAAAAAwP8DAAAAAADA/wMAAAAAAMAPAQAAAAAAwAcAAAAAAADABwAAAAAAAMAHAAAAAAAAgAMAAAAAAACAAwAAAAAAAAABAAAAAAAAgAMAAAAAAACAAwAAAAAAAIADAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwAAAAAAAAADAAwAAAAAAAMAPAAAAAAAAwH8AAAAAAADA/wEAAAAAAP7/DwAAAAAA/v+/AwAAAAD///8DwAcAAP7/vwPA//8AHgAAAMD//zsAAAAAwP//PwAAAADA//87AAAAAMD/DwAAAAEAwH8AAADw/wDABwAAAPD/A8ADAAAA8P8BAAEAAADg/wGAAwAAAOD/AYADAAAA+P8BwAcAAAD+/wHABwAAwP//AcAHAAD3//8BwA8AAP///wPADwAA9///AcADAAAAwP8BwAMAAADAHwDAAwAAAMAfAMADAAAAwA8AwAMAAADADwDAAwAAAMAHAMADAAAAwAcAwAMAAADABwDAAwAAAIADAMADAAAAgAMAAAEAAAAAAQAAAAAAAIADAAAAAAAAgAMAAAAAAACAAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwAAAAAAAAADAAwAAAAAAAMAPAAAAAAAAwH8AAAAAAADA/wEAAAAAAP7/DwAAAAAA/v+/AwAAAAD///8DwAcAAP7/vwPA//8AHgAAAMD//zsAAAAAwP//PwAAAADA//87AAAAAMD/DwAAAAEAwH8AAADw/wDABwAAAPD/A8ADAAAA8P8BAAEAAADg/wGAAwAAAOD/AYADAAAA+P8BwAcAAAD+/wHABwAAwP//AcAHAAD3//8BwA8AAP///wPADwAA9///AcADAAAAwP8BwAMAAADAHwDAAwAAAMAfAMADAAAAwA8AwAMAAADADwDAAwAAAMAHAMADAAAAwAcAwAMAAADABwDAAwAAAIADAMADAAAAgAMAAAEAAAAAAQAAAAAAAIADAAAAAAAAgAMAAAAAAACAAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAADAAQAAAAAAAMAHAAAAAAAAwD8AAAAAAADA/wAAAAAAAP//BwAAAAAA///fAQAAAID///8BwAcAAP//3wHA/38AHwAAAMD//x0AAAAAwP//HwAAAADA//8dAAAAAMD/DwAA8H8AwP8AAADw/wPAHwAAAPD/AcADAAAA8P8BAAEAAADw/wOAAwAAAOD/A4ADAAAA8P8DwAcAAAD8/wPABwAAgP//A8AHAADu//8DwA8AAP7//wPADwAA7v//A8ADAAAAwP8DwAMAAADAHwDAAwAAAMAPAMADAAAAwA8AwAMAAADABwDAAwAAAMAHAMADAAAAwAcAwAMAAACAAwDAAwAAAIADAMADAAAAAAEAAAEAAACAAwAAAAAAAIADAAAAAAAAgAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAADAAQAAAAAAAMAHAAAAAAAAwD8AAAAAAADA/wAAAAAAAP//BwAAAAAA///fAQAAAID///8BwAcAAP//3wHA/38AHwAAAMD//x0AAAAAwP//HwAAAADA//8dAAAAAMD/DwAA8H8AwP8AAADw/wPAHwAAAPD/AcADAAAA8P8BAAEAAADw/wOAAwAAAOD/A4ADAAAA8P8DwAcAAAD8/wPABwAAgP//A8AHAADu//8DwA8AAP7//wPADwAA7v//A8ADAAAAwP8DwAMAAADAHwDAAwAAAMAPAMADAAAAwA8AwAMAAADABwDAAwAAAMAHAMADAAAAwAcAwAMAAACAAwDAAwAAAIADAMADAAAAAAEAAAEAAACAAwAAAAAAAIADAAAAAAAAgAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADAAAAAAAAAAMADAAAAAAAAwB8AAAAAAADAfwAAAAAAgP//AwAAAACA///vAAAAAMD///8AwAcAgP//7wDA/z+APwAAAMD//w4AAAAAwP//DwAAAADA//8OAABAAMD/DwAA+P8DwP8BAADw/wPAPwAAAPD/A8AHAAAA8P8DwAEAAADw/wOAAwAAAPD/A4ADAAAA4P8DwAcAAAD4/wPABwAAAP//A8AHAADc//8DwA8AAPz//wPADwAA3P//A8ADAAAAwP8DwAMAAADADwLAAwAAAMAPAMADAAAAwAcAwAMAAADABwDAAwAAAMAHAMADAAAAgAMAwAMAAACAAwDAAwAAAAABAMADAAAAgAMAAAEAAACAAwAAAAAAAIADAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADAAAAAAAAAAMADAAAAAAAAwB8AAAAAAADAfwAAAAAAgP//AwAAAACA///vAAAAAMD///8AwAcAgP//7wDA/z+APwAAAMD//w4AAAAAwP//DwAAAADA//8OAABAAMD/DwAA+P8DwP8BAADw/wPAPwAAAPD/A8AHAAAA8P8DwAEAAADw/wOAAwAAAPD/A4ADAAAA4P8DwAcAAAD4/wPABwAAAP//A8AHAADc//8DwA8AAPz//wPADwAA3P//A8ADAAAAwP8DwAMAAADADwLAAwAAAMAPAMADAAAAwAcAwAMAAADABwDAAwAAAMAHAMADAAAAgAMAwAMAAACAAwDAAwAAAAABAMADAAAAgAMAAAEAAACAAwAAAAAAAIADAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAMABAAAAAAAAwA8AAAAAAADAPwAAAAAAwP//AQAAAADA//93AEAAAOD//38AwA8AwP//dwDA/x/APwAAAMD/fwcAAAAAwP//BwAAQADA/38HAADAA8D/HwAA+P8BwP8DAAD4/wHA/wAAAPD/AMAfAAAA8P8AwAcAAADw/wDAAwAAAPB/AIADAAAA4H8AwAcAAADgPwDABwAAAOA/AMAHAAA44B8AwA8AADjAHwDADwAAOMAfAMADAAAQwA8AwAMAADjADwDAAwAAOMAHAMADAAA8wAcAwAMAADzABwDAAwAAPIADAMADAAA+gAMAwAMAAD4AAQDAAwAAP4ADAMADAAA/gAMAAAEAAD+AAwAAAACAPwAAAAAAAIA/AAAAAAAAwD8AAAAAAADAPwAAAAAAAOA/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAMABAAAAAAAAwA8AAAAAAADAPwAAAAAAwP//AQAAAADA//93AEAAAOD//38AwA8AwP//dwDA/x/APwAAAMD/fwcAAAAAwP//BwAAQADA/38HAADAA8D/HwAA+P8BwP8DAAD4/wHA/wAAAPD/AMAfAAAA8P8AwAcAAADw/wDAAwAAAPB/AIADAAAA4H8AwAcAAADgPwDABwAAAOA/AMAHAAA44B8AwA8AADjAHwDADwAAOMAfAMADAAAQwA8AwAMAADjADwDAAwAAOMAHAMADAAA8wAcAwAMAADzABwDAAwAAPIADAMADAAA+gAMAwAMAAD4AAQDAAwAAP4ADAMADAAA/gAMAAAEAAD+AAwAAAACAPwAAAAAAAIA/AAAAAAAAwD8AAAAAAADAPwAAAAAAAOA/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMAAAAAAAAAAwAcAAAAAACDAHwAAAAAA4P//AAAAAADg//87AMAAAPD//z8AwA8A4P//OwDA/w/gPwAAAMD/v2MAAAAAwP//AwAAwAPA/78DAADAAcD/DwAA+P8BwP8BAAD4/wDAfwAAAPj/AMAPAAAA8P8AwAMAAADwfwDAAwAAAPB/AIADAAAA8D8AwAcAAADgPwDABwAAAOAfAMAHAAAA4B8AwA8AADjAHwDADwAAOMAPAMADAAA4wA8AwAMAABDABwDAAwAAOMAHAMADAAA4wAcAwAMAADyAAwDAAwAAPIADAMADAAA8AAEAwAMAAD6AAwDAAwAAPoADAMADAAA/gAMAAAEAAD8AAAAAAAAAPwAAAAAAAIA/AAAAAAAAgD8AAAAAAADAPwAAAAAAAMA/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMAAAAAAAAAAwAcAAAAAACDAHwAAAAAA4P//AAAAAADg//87AMAAAPD//z8AwA8A4P//OwDA/w/gPwAAAMD/v2MAAAAAwP//AwAAwAPA/78DAADAAcD/DwAA+P8BwP8BAAD4/wDAfwAAAPj/AMAPAAAA8P8AwAMAAADwfwDAAwAAAPB/AIADAAAA8D8AwAcAAADgPwDABwAAAOAfAMAHAAAA4B8AwA8AADjAHwDADwAAOMAPAMADAAA4wA8AwAMAABDABwDAAwAAOMAHAMADAAA4wAcAwAMAADyAAwDAAwAAPIADAMADAAA8AAEAwAMAAD6AAwDAAwAAPoADAMADAAA/gAMAAAEAAD8AAAAAAAAAPwAAAAAAAIA/AAAAAAAAgD8AAAAAAADAPwAAAAAAAMA/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+          ],
+          "stopped": false,
+          "waitTicks": 20
+        },
+        "route": [
+          [
+            42,
+            6
+          ],
+          [
+            46,
+            6
+          ],
+          [
+            50,
+            6
+          ],
+          [
+            54,
+            6
+          ]
+        ],
+        "origin": [
+          38,
+          6
+        ],
+        "target": [
+          54,
+          6
+        ],
+        "goal": [
+          54,
+          6
+        ],
+        "transitFrames": 16,
+        "pauseFrames": 20
+      },
+      "locations": {
+        "detail": {
+          "artifact": "choice-rationale-lot-13-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "c1f59bc758387c0475aecda57cde9d2449b9045ebfb30cd1a7a026aa617c195c",
+          "member": "candidate.jsonl.audit.jsonl",
+          "offset": 244759130,
+          "bytes": 1077987,
+          "sha256": "02c471c3ad7c6069b53ecef414ce889214d40dea82e9eee86f96a84f8e573f91"
+        },
+        "executed": {
+          "artifact": "choice-rationale-lot-13-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "c1f59bc758387c0475aecda57cde9d2449b9045ebfb30cd1a7a026aa617c195c",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 411002362,
+          "bytes": 876479,
+          "sha256": "ed54cf790197cc235b8ec5ecf4de3376021626f9cfb152d73208772abc47feb9"
+        },
+        "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:86:frame:72108a6fbe61c9cd",
+        "sourceChoiceSha256": "f162604310a8c6e2f663d88a2d5256a96b3151233dc51b6c0b493d99a782c000",
+        "knownCitedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:86:frame:72108a6fbe61c9cd",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:82:frame:93ecdb00c415f46a",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:83:frame:280227b9759afd9d",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:84:frame:dc30b76e148539c1",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:85:frame:7c66c5c614122984",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:68:frame:73ad52e0578eb512",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:69:frame:531ff4051e32bbde",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:73:frame:73ad52e0578eb512",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:74:frame:93ecdb00c415f46a"
+        ],
+        "citedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:86:frame:72108a6fbe61c9cd",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:82:frame:93ecdb00c415f46a",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:83:frame:280227b9759afd9d",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:84:frame:dc30b76e148539c1",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:85:frame:7c66c5c614122984",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:68:frame:73ad52e0578eb512",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:69:frame:531ff4051e32bbde",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:73:frame:73ad52e0578eb512",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:74:frame:93ecdb00c415f46a"
+        ],
+        "beforeSha256": "420e2a0fc364dcd20456e5d7c6893d4c89a42dcf025c923ae3a4c797a185a345",
+        "publicCommandSha256": "64ecafbac263a21c0fbfb74549054c72eb16cf5f94189ac7370f4ba78c9af73b",
+        "acquired": {
+          "artifact": "choice-rationale-lot-13-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "c1f59bc758387c0475aecda57cde9d2449b9045ebfb30cd1a7a026aa617c195c",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 411878841,
+          "bytes": 87097,
+          "sha256": "3c8c75f0d503fe15b9a5e5a8df9d24774fabdb32b3dbcb9c1381641973e4e11d"
+        }
+      }
+    },
+    {
+      "id": "FITE:L6:action:64",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "scope": "Recomposition from retained F facts with explicit planner-derived facts; pending new native replay. No editorial approval.",
+      "legacy": {
+        "reason": "The visible counter has one round left. SIC estimates less exposure here than with Down. The nearest rival is 2 cell steps away, compared with one cell step if SIC went down.",
+        "expectation": "Look for the controlled piece on the selected square and the last round marker completing.",
+        "result": "The controlled piece reached the chosen square and the final visible round marker changed to its completed appearance in the same animation frame. The game recorded another completed level."
+      },
+      "oldComposed": {
+        "reason": "The visible counter shows 1 remaining round. Right reduces the immediate exposure against Down. The model compares 1 move with the current position of the rivals so 0.6385331632653062 costs are less than 10.507830215419501 costs.",
+        "expectation": null,
+        "result": "SIC completed level 6."
+      },
+      "newComposed": {
+        "reason": "The visible counter shows 1 remaining round. Right reduces the immediate exposure against Down. The model compares 1 move with the current position of the rivals. Right may leave a gap of 2 cells from the nearest rival at row 6, column 7. Down may leave a gap of 1 cell from the nearest rival at row 7, column 3.",
+        "expectation": "Check whether the controlled piece at row 6, column 4 reaches the selected square at row 6, column 5. Check whether the last mark of the round is complete."
+      },
+      "facts": {
+        "kind": "exposure",
+        "input": "ACTION4",
+        "turns": 1,
+        "index": 0,
+        "actor": [
+          3,
+          5
+        ],
+        "rivals": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            6,
+            5
+          ],
+          [
+            1,
+            6
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            6,
+            6
+          ]
+        ],
+        "open": [
+          "1,0",
+          "2,0",
+          "4,0",
+          "6,0",
+          "7,0",
+          "1,1",
+          "2,1",
+          "3,1",
+          "4,1",
+          "5,1",
+          "6,1",
+          "7,1",
+          "8,1",
+          "2,2",
+          "3,2",
+          "4,2",
+          "5,2",
+          "7,2",
+          "8,2",
+          "1,3",
+          "2,3",
+          "3,3",
+          "4,3",
+          "5,3",
+          "6,3",
+          "7,3",
+          "0,4",
+          "5,4",
+          "6,4",
+          "7,4",
+          "8,4",
+          "4,5",
+          "5,5",
+          "7,5",
+          "0,6",
+          "3,6",
+          "4,6",
+          "5,6",
+          "7,6",
+          "8,6",
+          "0,7",
+          "1,7",
+          "2,7",
+          "3,7",
+          "4,7",
+          "5,7",
+          "6,7",
+          "7,7",
+          "8,7",
+          "1,8",
+          "2,8",
+          "4,8",
+          "6,8",
+          "7,8"
+        ],
+        "to": [
+          4,
+          5
+        ],
+        "ranked": [
+          {
+            "input": "ACTION4",
+            "to": [
+              4,
+              5
+            ],
+            "immediate": 0.6385331632653062,
+            "cost": 0.6385331632653062
+          },
+          {
+            "input": "ACTION2",
+            "to": [
+              3,
+              6
+            ],
+            "immediate": 10.507830215419501,
+            "cost": 10.507830215419501
+          }
+        ],
+        "horizon": 1,
+        "discount": 0.45,
+        "deadEndCost": 20
+      },
+      "locations": {
+        "detail": {
+          "artifact": "choice-rationale-lot-22-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "f9e1d32edd164a0e6e314f33e9761c2d41e67677b185a5087a1cb3d843fee12b",
+          "member": "candidate.jsonl.audit.jsonl",
+          "offset": 284417668,
+          "bytes": 1242217,
+          "sha256": "20cc1f9d16fe15c06ad650a22c5f8a2f0ea7e4274cf7f2cfdca9d12731091636"
+        },
+        "executed": {
+          "artifact": "choice-rationale-lot-22-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "f9e1d32edd164a0e6e314f33e9761c2d41e67677b185a5087a1cb3d843fee12b",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 500611822,
+          "bytes": 1149547,
+          "sha256": "1391c6d535f935dbb558a3bdd735fb99e3130511fa1ab2a3548778dab6375639"
+        },
+        "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:64:frame:f9d9a2aef5d62575",
+        "sourceChoiceSha256": "f4ef6a657dee0aa3d1c410c9475095852a7ccb17d71df99a6aad177ae310a011",
+        "knownCitedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:64:frame:f9d9a2aef5d62575",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:60:frame:acff36df275d574f",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:61:frame:c68ff127e1f7e987",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:62:frame:8d8c0683ec90e25d",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:63:frame:e61c9fbfceb001fc"
+        ],
+        "citedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:64:frame:f9d9a2aef5d62575",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:60:frame:acff36df275d574f",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:61:frame:c68ff127e1f7e987",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:62:frame:8d8c0683ec90e25d",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:63:frame:e61c9fbfceb001fc"
+        ],
+        "beforeSha256": "cf3e0e4d153ba3c5230d0682281e059ece0707d3220e7635d347a50b9a21538b",
+        "publicCommandSha256": "fe94ccbd074bb18b213f513152e3e3d0503e3746292df1d92bdd30aa4aaaee76",
+        "acquired": {
+          "artifact": "choice-rationale-lot-22-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "f9e1d32edd164a0e6e314f33e9761c2d41e67677b185a5087a1cb3d843fee12b",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 501761369,
+          "bytes": 79468,
+          "sha256": "7bfe2f4709eb6d8dcde350297c65d2384b9393f1c1cfc7c9bb71d1af93e16892"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+✔ F choices retain both route destination and immediate landing and compose Check independently (7.284313ms)
+✔ public piece and panel measurements confirm the immediate landing, preserve other pieces and leave the route goal open (13.012515ms)
+✔ a selection exposes controls while leaving every piece in its observed position (8.140025ms)
+✔ a measured learning return preserves the origin and does not assert a route destination (2.470221ms)
+✔ an unexpected second-piece displacement blocks identity and remaining-route claims (1.983356ms)
+✔ an old-board witness establishes the relation independently of the official counter and preserves original frame ordinal (9.267888ms)
+✔ missing, small or next-board frames leave the individual landing and reference match unconfirmed (26.146602ms)
+✔ the return reader refuses contradictory identities, evidence references and unsupported terminal claims (4.139853ms)
+✔ the native record preserves measured return facts while its planner acquisition stays unchanged (8.194758ms)
+✔ all 104 retained native records preserve acquisition state and recover exactly the 32 selections rejected by the panel guard (2148.616586ms)
+✔ A34 and A88 show the selected piece and every preserved position despite a real change of visible panels (36.066655ms)
+✔ all 19 learning returns answer the marker question with observed before and after coordinates, including the native terminal A33 (308.674576ms)
+✔ A17 marker facts come from the public images, not the requested marker or the retained proposal marker (17.011225ms)
+✔ missing selection images and a real different-board return never become confirmed selection or preserved-piece claims (34.405356ms)
+✔ selection does not imply preserved pieces, while learning keeps the strict control-panel guard (38.585109ms)
+✔ all five native completion returns require an actual old-board witness independently of the counter (147.378157ms)
+✔ the reader remains compatible with frozen v1 records and rejects malformed before-marker evidence (30.936086ms)
+✔ the native public bootstrap and 104 propose/record cycles keep every choice and acquisition, with explicit JSON tie evidence through split/hydrate (3972.744633ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7388.122274

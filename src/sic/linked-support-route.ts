@@ -11,9 +11,21 @@ export type LinkedSupports = Transfer & {
   rooms: NativeBox[]; panels: Panel[]; plates: NativeBox[]; gate: NativeBox;
   supportRoom: number; panelInk: number; wallInk: number; plateInk: number;
 };
+export type LinkedSupportLinkPlan = {
+  readonly actorRoom: NativeBox; readonly destinationRoom: NativeBox;
+  readonly carried: boolean; readonly freeLoad: NativeBox | null;
+  readonly emptyPlates: readonly NativeBox[]; readonly occupiedPlates: readonly NativeBox[];
+  readonly selected: number; readonly buttons: readonly Button[];
+  readonly links: readonly (NativeBox | null)[];
+  readonly entry: { readonly box: NativeBox; readonly normal: NativePoint; readonly slot: number; readonly index: number };
+  readonly exit: { readonly box: NativeBox; readonly slot: number; readonly index: number };
+  readonly pending: readonly { readonly slot: number; readonly index: number; readonly box: NativeBox; readonly point: NativePoint }[];
+  readonly routeCost: number; readonly eligibleRoutes: number;
+};
 export type SupportChoice = {
   kind: 'select' | 'place' | 'walk' | 'settle' | 'take' | 'drop'; input: string;
   target: NativeBox; index: number; reason: string; point?: NativePoint; destination?: number; selectionSurface?: NativeBox;
+  linkPlan?: LinkedSupportLinkPlan;
 };
 type Return = { actor: NativeBox; room: number; selected: number; carried: boolean; cubes: NativeBox[];
   occupied: boolean[]; links: number[]; open: boolean };
@@ -125,7 +137,9 @@ function visible(rows: NativeRows, scene: LinkedSupports, from: NativePoint, pan
   return true;
 }
 
-export function chooseLinkedSupport(rows: NativeRows, scene: LinkedSupports) {
+type Selection = Pick<Return, 'actor' | 'cubes' | 'occupied' | 'open' | 'carried'> & { choice: SupportChoice };
+
+export function chooseLinkedSupport(rows: NativeRows, scene: LinkedSupports): Selection | null {
   const observed = observe(rows, scene);
   if (!observed) return null;
   const { actor, room, carried, cubes, occupied, selected, links, open } = observed;
@@ -176,24 +190,35 @@ export function chooseLinkedSupport(rows: NativeRows, scene: LinkedSupports) {
         if (commands.some(p => !visible(rows, scene, center(actor), p.part))) return [];
         const changes = commands.sort((a, b) => Number(b.key === selected) - Number(a.key === selected));
         const targetX = carried ? center(plates[0]!)[0] : center(cargo!)[0];
-        return [{ entry, changes, cost: 8 * changes.length + Math.abs(entry.point[0] - x) / 4
+        return [{ entry, exit, key, from, to, changes, cost: 8 * changes.length + Math.abs(entry.point[0] - x) / 4
           + Math.abs(exit.point[0] - targetX) / 4 + Number(exit.normal[1] !== 0) }];
       });
     });
   }).sort((a, b) => a.cost - b.cost);
   const route = routes[0];
   if (!route) return null;
+  const linkPlan: LinkedSupportLinkPlan = {
+    actorRoom: bounds, destinationRoom: scene.rooms[destination]!, carried, freeLoad: carried ? null : cargo ?? null,
+    emptyPlates: plates, occupiedPlates: scene.plates.filter((_, index) => occupied[index]),
+    selected, buttons: scene.buttons, links: links.map(index => scene.panels[index]?.box ?? null),
+    entry: { box: route.entry.box, normal: route.entry.normal, slot: route.key, index: route.from },
+    exit: { box: route.exit.box, slot: 1 - route.key, index: route.to },
+    pending: route.changes.map(change => ({ slot: change.key, index: change.index, box: change.part.box, point: change.part.point })),
+    routeCost: route.cost, eligibleRoutes: routes.length,
+  };
+  const withPlan = (proposal: Selection | null): Selection | null => proposal
+    ? { ...proposal, choice: { ...proposal.choice, linkPlan } } : null;
   const pending = route.changes[0];
   if (pending) {
     const { key, part, index } = pending, button = scene.buttons[key]!.button;
-    if (key === selected) return choiceAt('place', 'ACTION6', part.box, 'Place one end of the link to the compartment needed for the next support', part.point, index);
+    if (key === selected) return withPlan(choiceAt('place', 'ACTION6', part.box, 'Place one end of the link to the compartment needed for the next support', part.point, index));
     const selection = choiceAt('select', 'ACTION6', button, 'Select the portal slot that can change without moving the other end', click(button), key);
-    return { ...selection, choice: { ...selection.choice, selectionSurface: part.box } };
+    return withPlan({ ...selection, choice: { ...selection.choice, selectionSurface: part.box } });
   }
   const { entry } = route;
-  if (!entry.normal[0] && x > entry.box[0] + 1 && x < entry.box[2] - 1) return settle(entry.box, destination);
-  return walk(entry.box, 'Enter the verified pair to transfer between compartments',
-    entry.normal[0] ? -entry.normal[0] : Math.sign(center(entry.box)[0] - x), destination);
+  if (!entry.normal[0] && x > entry.box[0] + 1 && x < entry.box[2] - 1) return withPlan(settle(entry.box, destination));
+  return withPlan(walk(entry.box, 'Enter the verified pair to transfer between compartments',
+    entry.normal[0] ? -entry.normal[0] : Math.sign(center(entry.box)[0] - x), destination));
 }
 
 export function checkLinkedSupport(scene: LinkedSupports, choice: SupportChoice, first: NativeRows, second: NativeRows) {

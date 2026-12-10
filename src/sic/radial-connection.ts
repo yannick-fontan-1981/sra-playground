@@ -1,6 +1,6 @@
 import { maximumCommittedActions } from './plan-step.ts';
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
-import type { NativeBox, NativeFamily, NativePoint, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
+import type { NativeFamily, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import { constrainedPortAssembly, type PortModel } from '../logos-engine/v6-port-assembly.ts';
 import { measureRadialPorts, radialAssemblyModel, radialAtGeometry, rotateRadialPorts } from '../logos-engine/v6-radial-port-observation.ts';
@@ -10,7 +10,8 @@ import { chooseInteraction, interactionModule } from './observed-interaction-car
 import { compileStrategyGraph, resolveStrategyGraph } from './strategy-agenda.ts';
 import { observedCompletionFrame } from './completion-evidence.ts';
 import { boardPixelLocation } from './public-command-label.ts';
-import { radialChoiceRationale } from './choice-family-rationales.ts';
+import { radialTurnChoiceRationale } from './choice-radial-rationale.ts';
+import { radialExplanationReturn, type RadialExplanationScene } from './radial-explanation-return.ts';
 
 export const radialConnectionId = 'sic_radial_connection';
 export const learnRadialConnectionId = 'sic_verify_tile_rotation';
@@ -27,23 +28,24 @@ const graph = compileStrategyGraph({ id: 'connect_fixed_tiles_by_rotation', vers
     rotate_to_match_ports: [{ fact: 'known', expected: true, label: 'A measured quarter-turn can bring the tiles toward a connected arrangement' }],
   },
 }, ['known']);
-type Cell = { point: NativePoint; bbox: NativeBox; ports: number[] };
-type Scene = { geometry_ref: string; cells: Cell[] };
-type State = { epoch: number; geometry: string; turn: number | null; evidence: string[]; count: number; stopped: boolean };
+type Scene = RadialExplanationScene;
+type State = { epoch: number; geometry: string; turn: number | null; rotationProofRef?: string; evidence: string[]; count: number; stopped: boolean };
 type Rotation = { before: Scene; cell: number };
 type Proposal = NativeProposal & { local: State; rotations: Rotation[]; connected?: number[][]; needId: string };
 const equal = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
 const openingDirections = ['up', 'right', 'down', 'left'];
 
 function explainTurn({ before, cell }: Rotation, turn: number | null, connected: readonly number[][],
-  evidence: readonly string[], projected = false) {
+  evidence: readonly string[], projected = false, rotationProofRef?: string) {
   const tile = before.cells[cell]!, directions = (ports: readonly number[]) => ports.map(port => openingDirections[port]).join(', ');
   const target = directions(connected[cell]!);
   const position = boardPixelLocation(...tile.point), opens = directions(tile.ports);
   const predicted = turn === null ? undefined : rotateRadialPorts(tile.ports, turn);
-  const choice = radialChoiceRationale({ point: tile.point, before: tile.ports, target: connected[cell]!, turn, predicted,
+  const choice = radialTurnChoiceRationale({ point: tile.point, grid: tile.grid, before: tile.ports, target: connected[cell]!, turn, predicted, rotationProofRef,
     completesLayout: !!predicted && before.cells.every((value, index) => equal(index === cell ? predicted : value.ports, connected[index])),
-    projected, tileCount: before.cells.length,
+    projected, tileCount: before.cells.length, selectedCell: cell,
+    unmatchedCells: before.cells.flatMap((value, index) => equal(value.ports, connected[index]) ? [] : [index]),
+    scanOrder: 'rows_then_columns',
   }, evidence);
   if (turn === null) {
     const clockwise = directions(rotateRadialPorts(tile.ports, 1)), counterclockwise = directions(rotateRadialPorts(tile.ports, 3));
@@ -105,7 +107,9 @@ export function createSicRadialConnection(family = radialConnectionId): NativeFa
       const focus = scene.cells[cell]!, [x, y] = focus.point;
       if (learns && local.turn === null && equal(rotateRadialPorts(focus.ports, 1), rotateRadialPorts(focus.ports, 3))) return null;
       const command = { action_ref: 'ACTION6', data: { x, y } };
-      const ref = observation.observation_ref, evidence: [string, ...string[]] = [ref, ...local.evidence.filter(value => value !== ref)];
+      const ref = observation.observation_ref;
+      const retainedEvidence = [...local.evidence, ...(local.rotationProofRef ? [local.rotationProofRef] : [])];
+      const evidence: [string, ...string[]] = [ref, ...[...new Set(retainedEvidence)].filter(value => value !== ref)];
       const mode = execution?.reasoningMode ?? 'exploration';
       const facts = { probeNeededInteraction: local.turn === null, repeatSupportedInteraction: local.turn !== null, mode };
       const decision = learns ? await decide?.run({ situation: facts }, { signal: execution?.signal }) : null;
@@ -124,7 +128,7 @@ export function createSicRadialConnection(family = radialConnectionId): NativeFa
       const rotations: Rotation[] = [{ before: scene, cell }];
       const connected = target.map(([rotation], index) => rotateRadialPorts(scene.cells[index]!.ports, rotation));
       const steps: NativeRecord[] = [{ action: command, expected_after: null, point_binding: binding,
-        resolutionExplanation: explainTurn(rotations[0]!, local.turn, connected, evidence) }];
+        resolutionExplanation: explainTurn(rotations[0]!, local.turn, connected, evidence, false, local.rotationProofRef) }];
       if (local.turn !== null) {
         let projected = scene;
         for (const [index, [rotation]] of target.entries()) {
@@ -137,7 +141,7 @@ export function createSicRadialConnection(family = radialConnectionId): NativeFa
             actions.push(next);
             const step = { before: projected, cell: index };
             steps.push({ action: next, expected_after: null, point_binding: witness,
-              resolutionExplanation: explainTurn(step, local.turn, connected, evidence, true) });
+              resolutionExplanation: explainTurn(step, local.turn, connected, evidence, true, local.rotationProofRef) });
             rotations.push(step);
           }
           if (rotation !== local.turn) break;
@@ -153,7 +157,8 @@ export function createSicRadialConnection(family = radialConnectionId): NativeFa
           mode: learns ? mode : local.turn === null ? 'exploration' : 'solving',
           situation: local.turn === null ? 'The layout suggests a tile to turn. Test what the click changes.' :
             'The observed rotation gives a route to a connected layout. Verify the changed openings after the click.',
-          agenda: agenda?.entries ?? [], evidence, tile: focus.bbox, neighbors: scene.cells.filter((_, i) => i !== cell).slice(0, 3).map(item => item.bbox),
+          agenda: agenda?.entries ?? [], evidence, tile: focus.bbox, neighbors: scene.cells.filter((tile, i) => i !== cell
+            && Math.abs(tile.grid[0] - focus.grid[0]) + Math.abs(tile.grid[1] - focus.grid[1]) === 1).map(item => item.bbox),
           ...(decision ? { triggerCard: decision.receipt.workflow, rotation: local.turn } : {}) },
         ...(decision ? { sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
           instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true, situation: facts } } : {}),
@@ -190,13 +195,21 @@ export function createSicRadialConnection(family = radialConnectionId): NativeFa
             && observed.cells.every((tile, i) => equal(tile.ports, connected[i]));
         });
         return proof ? { events: [], resolutionCompletion: proof,
-          reviewEvidence: 'The winning animation shows every tile in the projected orientation, with each opening joined to a neighboring opening.' } : { events: [] };
+          reviewEvidence: 'The winning animation shows every tile in the projected orientation, with each opening joined to a neighboring opening.',
+          resolutionObservation: radialExplanationReturn({ scene, cell: rotation.cell, connected, knownTurn: proposal.local.turn,
+            beforeObservationRef: before.observation_ref, observationRef: after.observation_ref, completionFrameIndex: proof.frameIndex },
+            frames[proof.frameIndex]!) } : { events: [] };
       }
       if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
       const local = (index > 0 && state?.count === proposal.local.count + index ? state : null) ?? proposal.local;
       const turn = returnedTurn(rotation, local.turn, second);
-      state = { ...local, turn, count: local.count + 1, stopped: turn === null, evidence: [...local.evidence.slice(-4), after.observation_ref] };
-      return { events: [], reviewEvidence: turn === null ? 'The settled tiles do not show a uniquely verified quarter-turn.'
+      state = { ...local, turn,
+        rotationProofRef: local.turn === null && turn !== null ? after.observation_ref : local.rotationProofRef,
+        count: local.count + 1, stopped: turn === null, evidence: [...local.evidence.slice(-4), after.observation_ref] };
+      return { events: [], resolutionObservation: radialExplanationReturn({
+        scene: rotation.before, cell: rotation.cell, connected: proposal.connected, knownTurn: local.turn,
+        beforeObservationRef: before.observation_ref, observationRef: after.observation_ref,
+      }, second), reviewEvidence: turn === null ? 'The settled tiles do not show a uniquely verified quarter-turn.'
         : `The selected tile turned ${turn === 1 ? 'clockwise' : 'counterclockwise'} by a quarter-turn. The other tiles kept their openings.` };
     },
     state: () => ({ state }),

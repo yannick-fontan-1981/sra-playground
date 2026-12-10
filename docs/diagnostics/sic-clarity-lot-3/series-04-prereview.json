@@ -1,0 +1,1740 @@
+{
+  "schema": "sic.clarity-lot-prereview.v1",
+  "lot": 3,
+  "series": "04",
+  "games": [
+    "LKEY",
+    "LP85",
+    "POLA"
+  ],
+  "baseMainSha": "966661d1a2537918c5bb9be20f980efafdabd2ef",
+  "nativeSourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+  "runId": 48395000648,
+  "scope": {
+    "pairedActions": 9,
+    "pairedFields": 27,
+    "source": "Frozen F sampled corpus and exact inherited comparison; this is not a new native replay, a full-level narrative review or a viewer inspection.",
+    "newAdmissions": 0,
+    "newScores": 0
+  },
+  "sources": [
+    "docs/diagnostics/sic-choice-rationale-109/candidate-f-sampled-quality-corpus.json.gz",
+    "docs/diagnostics/sic-choice-rationale-109/candidate-f-sampled-quality-legacy.json.gz",
+    "docs/diagnostics/sic-choice-rationale-109/candidate-f-sampled-quality-ratings.json"
+  ],
+  "ratings": {
+    "LKEY": {
+      "score": 2.1,
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "provisional": true,
+      "scope": [
+        "LKEY:L1:action:1",
+        "LKEY:L6:action:119",
+        "LKEY:L2:action:15"
+      ]
+    },
+    "LP85": {
+      "score": 2.5,
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "provisional": true,
+      "scope": [
+        "LP85:L1:action:1",
+        "LP85:L8:action:189",
+        "LP85:L8:action:110"
+      ]
+    },
+    "POLA": {
+      "score": 1.6,
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "provisional": true,
+      "scope": [
+        "POLA:L1:action:1",
+        "POLA:L1:action:2",
+        "POLA:L6:action:40"
+      ]
+    }
+  },
+  "examples": [
+    {
+      "id": "LKEY:L1:action:1",
+      "game": "LKEY",
+      "level": 1,
+      "sequence": 1,
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "sourceLocations": {
+        "detail": {
+          "artifact": "choice-rationale-lot-14-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "58672acba3c4df584d3e764104d0ba82b0587103ac472495cda33f3e4a8f5e0b",
+          "member": "candidate.jsonl.audit.jsonl",
+          "offset": 108923434,
+          "bytes": 66867,
+          "sha256": "8d73acd204f756d8c1cc133af24dd7f993034ca28f620790e5f9cf49e766dda9"
+        },
+        "executed": {
+          "artifact": "choice-rationale-lot-14-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "58672acba3c4df584d3e764104d0ba82b0587103ac472495cda33f3e4a8f5e0b",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 213126857,
+          "bytes": 47444,
+          "sha256": "cbecd9304f63330243f737494008821cc5e350c495ec67746e95d52714c192f3"
+        },
+        "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:8d0eaeb50c797a2a",
+        "sourceChoiceSha256": "8908b28c44fff793079c3c11619988865d5c58f54c617acdf226ff8379672d74",
+        "knownCitedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:8d0eaeb50c797a2a"
+        ],
+        "citedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:8d0eaeb50c797a2a"
+        ],
+        "beforeSha256": "3d95571fe3c548d62fccaadd81d1a594f4ddc4dfc75aa1bcc7f81752eb94813d",
+        "publicCommandSha256": "9e7e65453739bbc64ba155eed18a37bd5fb1196c7f29ded1da660b94414d7ad8",
+        "acquired": {
+          "artifact": "choice-rationale-lot-14-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "58672acba3c4df584d3e764104d0ba82b0587103ac472495cda33f3e4a8f5e0b",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 213174301,
+          "bytes": 7192,
+          "sha256": "f9562471741f5b56727de2e3d52cea85c7b99d4115b83d5e69df1599b97cb45a"
+        }
+      },
+      "exactTexts": {
+        "candidate": {
+          "reason": "The heights of the next profile match the heights of the open receiver.",
+          "expectation": null,
+          "result": "40 pixels changed. The return supported the prediction after Down."
+        },
+        "legacy": {
+          "reason": "The profile in row 2 from the top has the same tooth heights as the open receiver, 3, 1, 4.",
+          "expectation": "The selection should move to row 2 from the top while the profiles stay in place.",
+          "result": "The selection moved to row 2 from the top, whose profile has heights 3, 1, 4. All profiles kept their positions and heights."
+        }
+      },
+      "facts": {
+        "phase": "locate_compatible_profile",
+        "held": false,
+        "focus": 0,
+        "target": 0,
+        "profile": [
+          1,
+          3,
+          2
+        ],
+        "receiver": [
+          3,
+          1,
+          4
+        ],
+        "nextProfile": [
+          3,
+          1,
+          4
+        ],
+        "compatibleProfiles": 1,
+        "projectedProfile": null,
+        "receiverFilled": false,
+        "movesToFit": null,
+        "probe": false,
+        "compareHeights": false,
+        "measured": false,
+        "preparation": false
+      },
+      "findings": {
+        "Why": {
+          "verdict": "retain_legacy_pending",
+          "note": "The candidate drops row 2 and the exact ordered heights 3,1,4. A novice cannot identify the next profile or compare it to the receiver."
+        },
+        "Check": {
+          "verdict": "retain_legacy_pending",
+          "note": "Absent candidate loses selection moving to row 2 while profiles stay fixed."
+        },
+        "Observed": {
+          "verdict": "retain_legacy_pending",
+          "note": "Pixel count loses the selected row, ordered heights, and preserved profiles."
+        }
+      },
+      "decisiveFactPaths": [
+        "nextProfile",
+        "receiver",
+        "focus"
+      ]
+    },
+    {
+      "id": "LKEY:L6:action:119",
+      "game": "LKEY",
+      "level": 6,
+      "sequence": 119,
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "sourceLocations": {
+        "detail": {
+          "artifact": "choice-rationale-lot-14-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "58672acba3c4df584d3e764104d0ba82b0587103ac472495cda33f3e4a8f5e0b",
+          "member": "candidate.jsonl.audit.jsonl",
+          "offset": 143375430,
+          "bytes": 363181,
+          "sha256": "72cfdfb37688a7097d4122a715fb98dca3ec6e002ade4fbb95d86522ba98109b"
+        },
+        "executed": {
+          "artifact": "choice-rationale-lot-14-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "58672acba3c4df584d3e764104d0ba82b0587103ac472495cda33f3e4a8f5e0b",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 246326285,
+          "bytes": 260295,
+          "sha256": "1d2a837d51b576297815620fa148abefe36db69546370f9d8244ab4f935e9222"
+        },
+        "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:119:frame:153eb299a8eb6d16",
+        "sourceChoiceSha256": "b74e5b98eb3bc810bcf21327713292798b36b35f834f686eddc892290026d934",
+        "knownCitedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:115:frame:baacf98805a3395c",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:111:frame:faa27e9918dbe870",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:112:frame:e12d1493dd77dd6d",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:113:frame:55255adb6447fc65",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:114:frame:41f7adfd2dbc52ba",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:98:frame:b8f7c775afa07627",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:99:frame:8089784a27e7eded",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:109:frame:c78f4e7fcf562d3f",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:110:frame:cb01ccbac5532dd1",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:101:frame:4e5706c3b9dc8c2f",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:86:frame:8f0803595a236742",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:87:frame:dd000856999fbbc3",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:88:frame:d5c441c5b48c345b",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:89:frame:9c07ea0ce8ac3e7c",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:90:frame:15ab5e86838aa626",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:119:frame:153eb299a8eb6d16"
+        ],
+        "citedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:115:frame:baacf98805a3395c",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:111:frame:faa27e9918dbe870",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:112:frame:e12d1493dd77dd6d",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:113:frame:55255adb6447fc65",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:114:frame:41f7adfd2dbc52ba",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:98:frame:b8f7c775afa07627",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:99:frame:8089784a27e7eded",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:109:frame:c78f4e7fcf562d3f",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:110:frame:cb01ccbac5532dd1",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:101:frame:4e5706c3b9dc8c2f",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:86:frame:8f0803595a236742",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:87:frame:dd000856999fbbc3",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:88:frame:d5c441c5b48c345b",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:89:frame:9c07ea0ce8ac3e7c",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:90:frame:15ab5e86838aa626",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:119:frame:153eb299a8eb6d16"
+        ],
+        "beforeSha256": "c6abbe76d108a8010065f6dac1ee452b3d10d8ea66f769be2960ef8f8e766280",
+        "publicCommandSha256": "fe94ccbd074bb18b213f513152e3e3d0503e3746292df1d92bdd30aa4aaaee76",
+        "acquired": {
+          "artifact": "choice-rationale-lot-14-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "58672acba3c4df584d3e764104d0ba82b0587103ac472495cda33f3e4a8f5e0b",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 246586580,
+          "bytes": 91544,
+          "sha256": "30fc91eb76bc28c9b1b60b96541fa1e46daaaed422ed347cd6995331025d8b77"
+        }
+      },
+      "exactTexts": {
+        "candidate": {
+          "reason": "The return of action 118 supported the prediction. The heights of the held profile match the heights of the open receiver and SIC holds the profile and the open receiver has 5 slots.",
+          "expectation": null,
+          "result": "SIC completed level 6."
+        },
+        "legacy": {
+          "reason": "The held profile and the open receiver in row 3 from the top have matching heights, 1, 1, 2, 4, 4. Insert the profile from the side.",
+          "expectation": "The cuts in that receiver should disappear as the profile fills them.",
+          "result": "At submission, every receiver was either filled or paired with a profile of the same tooth heights. The exact effect of the final command remains open. The game recorded another completed level."
+        }
+      },
+      "facts": {
+        "phase": "fit_carried_profile",
+        "held": true,
+        "focus": 2,
+        "target": 2,
+        "profile": [
+          1,
+          1,
+          2,
+          4,
+          4
+        ],
+        "receiver": [
+          1,
+          1,
+          2,
+          4,
+          4
+        ],
+        "nextProfile": [
+          1,
+          1,
+          2,
+          4,
+          4
+        ],
+        "compatibleProfiles": 1,
+        "projectedProfile": [
+          1,
+          1,
+          2,
+          4,
+          4
+        ],
+        "receiverFilled": false,
+        "movesToFit": 1,
+        "probe": false,
+        "compareHeights": false,
+        "measured": true,
+        "preparation": true
+      },
+      "findings": {
+        "Why": {
+          "verdict": "retain_legacy_pending",
+          "note": "The candidate retains matching shapes and held status but drops the third receiver row, ordered heights and side insertion."
+        },
+        "Check": {
+          "verdict": "retain_legacy_pending",
+          "note": "Absent candidate loses the disappearance of receiver cuts."
+        },
+        "Observed": {
+          "verdict": "retain_legacy_pending",
+          "note": "Official completion alone loses the inherited explicit limit that the final insertion effect is not directly established."
+        }
+      },
+      "decisiveFactPaths": [
+        "profile",
+        "receiver",
+        "target",
+        "held",
+        "movesToFit"
+      ]
+    },
+    {
+      "id": "LKEY:L2:action:15",
+      "game": "LKEY",
+      "level": 2,
+      "sequence": 15,
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "sourceLocations": {
+        "detail": {
+          "artifact": "choice-rationale-lot-14-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "58672acba3c4df584d3e764104d0ba82b0587103ac472495cda33f3e4a8f5e0b",
+          "member": "candidate.jsonl.audit.jsonl",
+          "offset": 110921015,
+          "bytes": 175322,
+          "sha256": "1b30d1f8799d725f12d492fab7a311a89e5d421705300edfd0addc11981afc25"
+        },
+        "executed": {
+          "artifact": "choice-rationale-lot-14-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "58672acba3c4df584d3e764104d0ba82b0587103ac472495cda33f3e4a8f5e0b",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 214933590,
+          "bytes": 114759,
+          "sha256": "2c2a21fe34ef40c79ed81c448899c8a64e0280ca7d4b573173af8abcdb82e2f5"
+        },
+        "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:15:frame:c95decfd23d684c1",
+        "sourceChoiceSha256": "f8d2e65067e066b7fcda4e27ac64e3142fadf67b75683714114d6c70448a9b5e",
+        "knownCitedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:11:frame:f6a59c44c6787805",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:10:frame:a42b7ed4d90cf1cc",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:5:frame:85d2d30134fb7716",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:6:frame:13780f3c4b904b34",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:7:frame:4aa814f1bdb30f2b",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:8:frame:401d15848293ea39",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:9:frame:19282a216c5ee777",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:15:frame:c95decfd23d684c1"
+        ],
+        "citedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:11:frame:f6a59c44c6787805",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:10:frame:a42b7ed4d90cf1cc",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:5:frame:85d2d30134fb7716",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:6:frame:13780f3c4b904b34",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:7:frame:4aa814f1bdb30f2b",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:8:frame:401d15848293ea39",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:9:frame:19282a216c5ee777",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:15:frame:c95decfd23d684c1"
+        ],
+        "beforeSha256": "297118f60962ab68ea896f3eed58cda3573e7870014b52ee5dfe2e96ac69c5f3",
+        "publicCommandSha256": "e8e98768123683faf07ea4586bb803ae43def7f89bf7887be08af614bd910827",
+        "acquired": {
+          "artifact": "choice-rationale-lot-14-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "58672acba3c4df584d3e764104d0ba82b0587103ac472495cda33f3e4a8f5e0b",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 215048349,
+          "bytes": 46415,
+          "sha256": "fb40469427e7603ea01aaed82a4ca7d543adedf2989b788c37d7c1b8a82cad58"
+        }
+      },
+      "exactTexts": {
+        "candidate": {
+          "reason": "The return of action 14 supported the prediction. The heights of the selected profile match the heights of the open receiver and the modeled fit requires the held profile so check whether SIC holds the selected profile.",
+          "expectation": null,
+          "result": "1 pixel changed. The return supported the prediction after Space."
+        },
+        "legacy": {
+          "reason": "Pick up the profile with heights 3, 1, 2 so it can be moved or fitted. The projected route reaches a fit in 2 commands at the open receiver in row 1 from the top, which needs heights 3, 1, 2.",
+          "expectation": "Check for the grip mark on that profile while the heights stay the same.",
+          "result": "The grip mark appeared on the selected profile."
+        }
+      },
+      "facts": {
+        "phase": "test_profile_carry",
+        "held": false,
+        "focus": 0,
+        "target": 0,
+        "profile": [
+          3,
+          1,
+          2
+        ],
+        "receiver": [
+          3,
+          1,
+          2
+        ],
+        "nextProfile": [
+          3,
+          1,
+          2
+        ],
+        "compatibleProfiles": 1,
+        "projectedProfile": [
+          3,
+          1,
+          2
+        ],
+        "receiverFilled": false,
+        "movesToFit": 2,
+        "probe": false,
+        "compareHeights": false,
+        "measured": true,
+        "preparation": true
+      },
+      "findings": {
+        "Why": {
+          "verdict": "retain_legacy_pending",
+          "note": "The source matches [3,1,2] and a two-command projected fit. The candidate omits the destination row and exact values, and merges the grip experiment into Why without a distinct Check."
+        },
+        "Check": {
+          "verdict": "retain_legacy_pending",
+          "note": "Absent candidate loses the grip mark and unchanged profile heights."
+        },
+        "Observed": {
+          "verdict": "retain_legacy_pending",
+          "note": "A one-pixel count loses the visible grip mark that authorizes carrying."
+        }
+      },
+      "decisiveFactPaths": [
+        "profile",
+        "receiver",
+        "movesToFit",
+        "held",
+        "phase"
+      ]
+    },
+    {
+      "id": "LP85:L1:action:1",
+      "game": "LP85",
+      "level": 1,
+      "sequence": 1,
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "sourceLocations": {
+        "detail": {
+          "artifact": "choice-rationale-lot-09-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "cd092811b70a843d8eb593c74f54545f4abd5b36510c14cd2c66f5525217c0d5",
+          "member": "candidate.jsonl.audit.jsonl",
+          "offset": 157587630,
+          "bytes": 63545,
+          "sha256": "34822f0546a9229dfe312d3770e3664d758a455aee956a46d35ffad7cba7961e"
+        },
+        "executed": {
+          "artifact": "choice-rationale-lot-09-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "cd092811b70a843d8eb593c74f54545f4abd5b36510c14cd2c66f5525217c0d5",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 319952754,
+          "bytes": 50968,
+          "sha256": "c975e0c98b8364ed3b7e7a02624ce9b0616a360014f036dd14f90a95795ca7d3"
+        },
+        "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:10d339c4ff95d67f",
+        "sourceChoiceSha256": "ed77d22fd663033f9077cd882732375913e99be9e5aa6c8c78567c8a6a3f047b",
+        "knownCitedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:10d339c4ff95d67f"
+        ],
+        "citedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:10d339c4ff95d67f"
+        ],
+        "beforeSha256": "c356c70551ccf2e4385ff4ad819eef18488d4382d64a04c0b213c407194c889d",
+        "publicCommandSha256": "906d98bdcbb242dc38002565c358adfb76bc0c25792547bae149dcbc1ac40f70",
+        "acquired": {
+          "artifact": "choice-rationale-lot-09-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "cd092811b70a843d8eb593c74f54545f4abd5b36510c14cd2c66f5525217c0d5",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 320003722,
+          "bytes": 6837,
+          "sha256": "c7044ec1997a2cafcfd6d59e2c035b8c359ec7a95f97a5431cca2efea383f625"
+        }
+      },
+      "exactTexts": {
+        "candidate": {
+          "reason": "The mark at pixel (13, 20) needs the yellow color and the projected route requires the measured effect of Click at pixel (5, 33) and Click at pixel (5, 33) ranks first among 2 untested controls with the leftmost order and the uppermost order.",
+          "expectation": null,
+          "result": "293 pixels changed. The return supported the prediction after Click."
+        },
+        "legacy": {
+          "reason": "The mark at row 19, column 12 needs yellow. SIC tries the leftmost of the untested controls, using the uppermost to break ties. Testing it can reveal a way to move colors toward their marks.",
+          "expectation": "Compare the position of each color before and after the click.",
+          "result": "The click changed the colors at 18 slots. One of the tested rearrangements fits all the observed positions."
+        }
+      },
+      "facts": {
+        "control": [
+          4,
+          32
+        ],
+        "alternatives": 0,
+        "selection": {
+          "novelAlignment": false,
+          "axis": null,
+          "unmeasured": 2,
+          "order": "left_then_top",
+          "covered": [],
+          "alternatives": [
+            {
+              "point": [
+                58,
+                32
+              ],
+              "newAlignment": false
+            }
+          ]
+        },
+        "projected": false,
+        "compared": [],
+        "phase": "measure",
+        "target": [
+          12,
+          19
+        ],
+        "targetInk": 11
+      },
+      "findings": {
+        "Why": {
+          "verdict": "retain_legacy_pending",
+          "note": "A concrete target, click and deterministic test order are retained; 'projected route requires the measured effect' may suggest an already measured effect despite phase=measure and projected=false. Preserve that the click is a test to learn a rearrangement."
+        },
+        "Check": {
+          "verdict": "retain_legacy_pending",
+          "note": "Absent candidate loses the before/after color-position comparison."
+        },
+        "Observed": {
+          "verdict": "retain_legacy_pending",
+          "note": "Pixel count loses the eighteen changed slots and consistency of one tested rearrangement."
+        }
+      },
+      "decisiveFactPaths": [
+        "phase",
+        "control",
+        "selection.unmeasured",
+        "selection.order",
+        "projected",
+        "target",
+        "targetInk"
+      ]
+    },
+    {
+      "id": "LP85:L8:action:189",
+      "game": "LP85",
+      "level": 8,
+      "sequence": 189,
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "sourceLocations": {
+        "detail": {
+          "artifact": "choice-rationale-lot-09-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "cd092811b70a843d8eb593c74f54545f4abd5b36510c14cd2c66f5525217c0d5",
+          "member": "candidate.jsonl.audit.jsonl",
+          "offset": 200132459,
+          "bytes": 234251,
+          "sha256": "5efe685fb3a8b63ba5c42baf61100ee36e09ed6f19c4e8c1676f1c07383a83ba"
+        },
+        "executed": {
+          "artifact": "choice-rationale-lot-09-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "cd092811b70a843d8eb593c74f54545f4abd5b36510c14cd2c66f5525217c0d5",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 362034195,
+          "bytes": 161451,
+          "sha256": "185963ae58f15cbc538d36de01f5653782fbda126d16a39a98c25250d28f0e1a"
+        },
+        "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:189:frame:650bef7d26818912",
+        "sourceChoiceSha256": "5f5060152d6e52988ae62290689be03e6cea92f9189c199e9efa614121a4a039",
+        "knownCitedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:185:frame:9d3fe96f066e0e71",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:182:frame:aa374b6e77dbd183",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:180:frame:06efcecaf3a7c32e",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:183:frame:142e6b3e8119fa07",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:184:frame:75fa5b58ce1be27d",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:189:frame:650bef7d26818912"
+        ],
+        "citedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:185:frame:9d3fe96f066e0e71",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:182:frame:aa374b6e77dbd183",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:180:frame:06efcecaf3a7c32e",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:183:frame:142e6b3e8119fa07",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:184:frame:75fa5b58ce1be27d",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:189:frame:650bef7d26818912"
+        ],
+        "beforeSha256": "eb12ff3b0c537d1ed539b96f6fd14bda4b45f3717bba71e682f2944b5b1b4f5d",
+        "publicCommandSha256": "8ba6f759a2f17d46f00572c76fd33251c3202fcbd8467d2ef3e132604d5eaef8",
+        "acquired": {
+          "artifact": "choice-rationale-lot-09-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "cd092811b70a843d8eb593c74f54545f4abd5b36510c14cd2c66f5525217c0d5",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 362195646,
+          "bytes": 72460,
+          "sha256": "d0683b43be4bde03c642e9d93a3524c075aeb631ecde0f43c6c6626e72e604cc"
+        }
+      },
+      "exactTexts": {
+        "candidate": {
+          "reason": "The return of action 188 supported the prediction. The shortest route can match 3 marks within 1 click and Click at pixel (32, 58) may move the yellow color from pixel (4, 13) to pixel (25, 52) to reach the mark at pixel (25, 52).",
+          "expectation": null,
+          "result": "SIC completed level 8."
+        },
+        "legacy": {
+          "reason": "The shortest route using measured controls is projected to match the yellow mark at row 51, column 24 in 1 click, counting this one. This click brings yellow from row 12, column 3 to row 51, column 24.",
+          "expectation": "Check for yellow at row 51, column 24. SIC expects 3 of 3 target colors in place after this click.",
+          "result": "All 3 marked slots reached their displayed target colors after the rearrangement. The game recorded another completed level."
+        }
+      },
+      "facts": {
+        "control": [
+          31,
+          57
+        ],
+        "alternatives": 1,
+        "projected": true,
+        "phase": "route",
+        "routeLength": 1,
+        "targetCount": 3,
+        "matchesBefore": 0,
+        "matchesAfter": 3,
+        "movement": {
+          "from": [
+            3,
+            12
+          ],
+          "to": [
+            24,
+            51
+          ],
+          "ink": 11,
+          "target": [
+            24,
+            51
+          ],
+          "clicks": 1
+        }
+      },
+      "findings": {
+        "Why": {
+          "verdict": "retain_legacy_pending",
+          "note": "The candidate retains one remaining click, yellow source/destination and three target matches. Recheck the relationship between this target and the other two rather than infer their locations."
+        },
+        "Check": {
+          "verdict": "retain_legacy_pending",
+          "note": "Absent candidate loses the predicted final yellow position and 3/3 matches."
+        },
+        "Observed": {
+          "verdict": "retain_legacy_pending",
+          "note": "Official completion loses the actual observed three target-colored slots."
+        }
+      },
+      "decisiveFactPaths": [
+        "routeLength",
+        "targetCount",
+        "matchesBefore",
+        "matchesAfter",
+        "movement"
+      ]
+    },
+    {
+      "id": "LP85:L8:action:110",
+      "game": "LP85",
+      "level": 8,
+      "sequence": 110,
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "sourceLocations": {
+        "detail": {
+          "artifact": "choice-rationale-lot-09-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "cd092811b70a843d8eb593c74f54545f4abd5b36510c14cd2c66f5525217c0d5",
+          "member": "candidate.jsonl.audit.jsonl",
+          "offset": 183654824,
+          "bytes": 251862,
+          "sha256": "7ffb0fb984b5ddd2efaf15486636549202be77080ab8dd80cc0007b19dd76c5b"
+        },
+        "executed": {
+          "artifact": "choice-rationale-lot-09-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "cd092811b70a843d8eb593c74f54545f4abd5b36510c14cd2c66f5525217c0d5",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 345661300,
+          "bytes": 157438,
+          "sha256": "af0b4f6ad9f8c8ee7c781332eff91602d0df8c4a874b2ce421badd5714fcae70"
+        },
+        "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:110:frame:d99131cd6f7e95e0",
+        "sourceChoiceSha256": "1716509c55fe86585275b525428f15405defddceda0129f838bbe4d7c4d913d2",
+        "knownCitedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:110:frame:d99131cd6f7e95e0"
+        ],
+        "citedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:110:frame:d99131cd6f7e95e0"
+        ],
+        "beforeSha256": "9e4f0aaedbb9b3f76d29ec4ad7996037efa4b4b9e45f3773b1f5c230d126e16f",
+        "publicCommandSha256": "c0a5522b003d142bf68deb308377316fb9add40db33899386b17997acbc5a64b",
+        "acquired": {
+          "artifact": "choice-rationale-lot-09-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "cd092811b70a843d8eb593c74f54545f4abd5b36510c14cd2c66f5525217c0d5",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 345818738,
+          "bytes": 80728,
+          "sha256": "188ac84a58ab0edf912ba9cd4035e262ca289b41a7582b0ebb45fdc1dc7ecb96"
+        }
+      },
+      "exactTexts": {
+        "candidate": {
+          "reason": "The current hypothesis is that 1 cell can produce a response from all 12 cells. SIC must find this cell. The selected blue control at pixel (25, 10) shares the same color with a group containing 2 of 12 possible answer cells. The effect of this control is unknown. The current test order ranks this control first because its mark has the highest number of filled pixels per column among 21 untested controls. The current test order resolves the tie.",
+          "expectation": "Check whether the click changes the visible group or the selected group responds. SIC keeps all 12 possible answer cells when the click changes the view. SIC keeps 2 possible answer cells within the selected group when the response reaches all 12 cells. SIC keeps 10 possible answer cells outside the selected group when the response stays within the selected group.",
+          "result": "The board did not change after Click at pixel (25, 10)."
+        },
+        "legacy": {
+          "reason": "SIC is looking for the cell that could trigger a response across the board. The mark at row 10, column 25 is linked by color to a group containing 2 of 12 possible answers. SIC tries this mark first because it has the most filled pixels per column among the untested marks linked to groups that divide the possibilities.",
+          "expectation": "If the cells respond in an animation, this control can test a group. If it changes which cells are visible, it can change the view. Check which effect appears before ruling out any answers.",
+          "result": "The returned images have the same pixels as the board before the click. SIC keeps 12 possible answers open."
+        }
+      },
+      "facts": {
+        "basis": "dense_probe",
+        "objective": "find_global_response_member",
+        "hypothesis": "one_member_causes_global_response",
+        "selected": {
+          "point": [
+            24,
+            9
+          ],
+          "shape": "[2,2,[[0,0],[0,1],[1,0],[1,1]]]",
+          "group": [
+            3,
+            4
+          ],
+          "color": 9,
+          "mode": "unmeasured",
+          "markPixels": 4,
+          "markColumns": 2,
+          "density": 2,
+          "inside": 2,
+          "outside": 10,
+          "worstRemaining": 10
+        },
+        "compared": [
+          {
+            "point": [
+              24,
+              9
+            ],
+            "shape": "[2,2,[[0,0],[0,1],[1,0],[1,1]]]",
+            "group": [
+              3,
+              4
+            ],
+            "color": 9,
+            "mode": "unmeasured",
+            "markPixels": 4,
+            "markColumns": 2,
+            "density": 2,
+            "inside": 2,
+            "outside": 10,
+            "worstRemaining": 10
+          },
+          {
+            "point": [
+              12,
+              12
+            ],
+            "shape": "[2,2,[[0,0],[0,1],[1,0],[1,1]]]",
+            "group": [
+              3,
+              4
+            ],
+            "color": 9,
+            "mode": "unmeasured",
+            "markPixels": 4,
+            "markColumns": 2,
+            "density": 2,
+            "inside": 2,
+            "outside": 10,
+            "worstRemaining": 10
+          },
+          {
+            "point": [
+              36,
+              12
+            ],
+            "shape": "[2,2,[[0,0],[0,1],[1,0],[1,1]]]",
+            "group": [
+              3,
+              4
+            ],
+            "color": 9,
+            "mode": "unmeasured",
+            "markPixels": 4,
+            "markColumns": 2,
+            "density": 2,
+            "inside": 2,
+            "outside": 10,
+            "worstRemaining": 10
+          },
+          {
+            "point": [
+              6,
+              15
+            ],
+            "shape": "[2,2,[[0,0],[0,1],[1,0],[1,1]]]",
+            "group": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "color": 2,
+            "mode": "unmeasured",
+            "markPixels": 4,
+            "markColumns": 2,
+            "density": 2,
+            "inside": 5,
+            "outside": 7,
+            "worstRemaining": 7
+          },
+          {
+            "point": [
+              24,
+              15
+            ],
+            "shape": "[2,2,[[0,0],[0,1],[1,0],[1,1]]]",
+            "group": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "color": 2,
+            "mode": "unmeasured",
+            "markPixels": 4,
+            "markColumns": 2,
+            "density": 2,
+            "inside": 5,
+            "outside": 7,
+            "worstRemaining": 7
+          },
+          {
+            "point": [
+              42,
+              15
+            ],
+            "shape": "[2,2,[[0,0],[0,1],[1,0],[1,1]]]",
+            "group": [
+              3,
+              4
+            ],
+            "color": 9,
+            "mode": "unmeasured",
+            "markPixels": 4,
+            "markColumns": 2,
+            "density": 2,
+            "inside": 2,
+            "outside": 10,
+            "worstRemaining": 10
+          },
+          {
+            "point": [
+              9,
+              18
+            ],
+            "shape": "[2,2,[[0,0],[0,1],[1,0],[1,1]]]",
+            "group": [
+              3,
+              4
+            ],
+            "color": 9,
+            "mode": "unmeasured",
+            "markPixels": 4,
+            "markColumns": 2,
+            "density": 2,
+            "inside": 2,
+            "outside": 10,
+            "worstRemaining": 10
+          },
+          {
+            "point": [
+              27,
+              18
+            ],
+            "shape": "[2,2,[[0,0],[0,1],[1,0],[1,1]]]",
+            "group": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "color": 2,
+            "mode": "unmeasured",
+            "markPixels": 4,
+            "markColumns": 2,
+            "density": 2,
+            "inside": 5,
+            "outside": 7,
+            "worstRemaining": 7
+          },
+          {
+            "point": [
+              30,
+              21
+            ],
+            "shape": "[2,2,[[0,0],[0,1],[1,0],[1,1]]]",
+            "group": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "color": 2,
+            "mode": "unmeasured",
+            "markPixels": 4,
+            "markColumns": 2,
+            "density": 2,
+            "inside": 5,
+            "outside": 7,
+            "worstRemaining": 7
+          },
+          {
+            "point": [
+              36,
+              21
+            ],
+            "shape": "[2,2,[[0,0],[0,1],[1,0],[1,1]]]",
+            "group": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "color": 2,
+            "mode": "unmeasured",
+            "markPixels": 4,
+            "markColumns": 2,
+            "density": 2,
+            "inside": 5,
+            "outside": 7,
+            "worstRemaining": 7
+          },
+          {
+            "point": [
+              42,
+              21
+            ],
+            "shape": "[2,2,[[0,0],[0,1],[1,0],[1,1]]]",
+            "group": [
+              3,
+              4
+            ],
+            "color": 9,
+            "mode": "unmeasured",
+            "markPixels": 4,
+            "markColumns": 2,
+            "density": 2,
+            "inside": 2,
+            "outside": 10,
+            "worstRemaining": 10
+          },
+          {
+            "point": [
+              15,
+              24
+            ],
+            "shape": "[2,2,[[0,0],[0,1],[1,0],[1,1]]]",
+            "group": [
+              3,
+              4
+            ],
+            "color": 9,
+            "mode": "unmeasured",
+            "markPixels": 4,
+            "markColumns": 2,
+            "density": 2,
+            "inside": 2,
+            "outside": 10,
+            "worstRemaining": 10
+          },
+          {
+            "point": [
+              33,
+              24
+            ],
+            "shape": "[2,2,[[0,0],[0,1],[1,0],[1,1]]]",
+            "group": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "color": 2,
+            "mode": "unmeasured",
+            "markPixels": 4,
+            "markColumns": 2,
+            "density": 2,
+            "inside": 5,
+            "outside": 7,
+            "worstRemaining": 7
+          },
+          {
+            "point": [
+              42,
+              24
+            ],
+            "shape": "[2,2,[[0,0],[0,1],[1,0],[1,1]]]",
+            "group": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "color": 2,
+            "mode": "unmeasured",
+            "markPixels": 4,
+            "markColumns": 2,
+            "density": 2,
+            "inside": 5,
+            "outside": 7,
+            "worstRemaining": 7
+          },
+          {
+            "point": [
+              21,
+              30
+            ],
+            "shape": "[2,2,[[0,0],[0,1],[1,0],[1,1]]]",
+            "group": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "color": 2,
+            "mode": "unmeasured",
+            "markPixels": 4,
+            "markColumns": 2,
+            "density": 2,
+            "inside": 5,
+            "outside": 7,
+            "worstRemaining": 7
+          },
+          {
+            "point": [
+              30,
+              30
+            ],
+            "shape": "[2,2,[[0,0],[0,1],[1,0],[1,1]]]",
+            "group": [
+              3,
+              4
+            ],
+            "color": 9,
+            "mode": "unmeasured",
+            "markPixels": 4,
+            "markColumns": 2,
+            "density": 2,
+            "inside": 2,
+            "outside": 10,
+            "worstRemaining": 10
+          },
+          {
+            "point": [
+              24,
+              33
+            ],
+            "shape": "[2,2,[[0,0],[0,1],[1,0],[1,1]]]",
+            "group": [
+              3,
+              4
+            ],
+            "color": 9,
+            "mode": "unmeasured",
+            "markPixels": 4,
+            "markColumns": 2,
+            "density": 2,
+            "inside": 2,
+            "outside": 10,
+            "worstRemaining": 10
+          },
+          {
+            "point": [
+              42,
+              36
+            ],
+            "shape": "[2,2,[[0,0],[0,1],[1,0],[1,1]]]",
+            "group": [
+              3,
+              4
+            ],
+            "color": 9,
+            "mode": "unmeasured",
+            "markPixels": 4,
+            "markColumns": 2,
+            "density": 2,
+            "inside": 2,
+            "outside": 10,
+            "worstRemaining": 10
+          },
+          {
+            "point": [
+              30,
+              42
+            ],
+            "shape": "[2,2,[[0,0],[0,1],[1,0],[1,1]]]",
+            "group": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "color": 2,
+            "mode": "unmeasured",
+            "markPixels": 4,
+            "markColumns": 2,
+            "density": 2,
+            "inside": 5,
+            "outside": 7,
+            "worstRemaining": 7
+          },
+          {
+            "point": [
+              30,
+              45
+            ],
+            "shape": "[2,2,[[0,0],[0,1],[1,0],[1,1]]]",
+            "group": [
+              3,
+              4
+            ],
+            "color": 9,
+            "mode": "unmeasured",
+            "markPixels": 4,
+            "markColumns": 2,
+            "density": 2,
+            "inside": 2,
+            "outside": 10,
+            "worstRemaining": 10
+          },
+          {
+            "point": [
+              42,
+              45
+            ],
+            "shape": "[2,2,[[0,0],[0,1],[1,0],[1,1]]]",
+            "group": [
+              3,
+              4
+            ],
+            "color": 9,
+            "mode": "unmeasured",
+            "markPixels": 4,
+            "markColumns": 2,
+            "density": 2,
+            "inside": 2,
+            "outside": 10,
+            "worstRemaining": 10
+          }
+        ],
+        "possible": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "focus": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "totalSites": 12,
+        "knownSplits": 0
+      },
+      "findings": {
+        "Why": {
+          "verdict": "retain_legacy_pending",
+          "note": "The candidate explains the live hypothesis, group split and density order, but repeats the tie sentence without the actual tie-break and remains long."
+        },
+        "Check": {
+          "verdict": "retain_legacy_pending",
+          "note": "The three hypothetical response branches are explicit; the unchanged-board branch must also preserve all twelve possibilities, as the old wording cautions before eliminating answers."
+        },
+        "Observed": {
+          "verdict": "retain_legacy_pending",
+          "note": "No-response sentence loses the decision consequence: all twelve answer cells remain possible."
+        }
+      },
+      "decisiveFactPaths": [
+        "objective",
+        "hypothesis",
+        "selected",
+        "possible",
+        "totalSites",
+        "knownSplits"
+      ]
+    },
+    {
+      "id": "POLA:L1:action:1",
+      "game": "POLA",
+      "level": 1,
+      "sequence": 1,
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "sourceLocations": {
+        "detail": {
+          "artifact": "choice-rationale-lot-25-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "6ccfed6397a3f15209876933c62c02f1f85581c2dc33a8099c26502556df52cf",
+          "member": "candidate.jsonl.audit.jsonl",
+          "offset": 197259153,
+          "bytes": 67581,
+          "sha256": "90d827f9e4a42a738ba0a11012d387e341ba860d7be2fa9f1bd631b0bcfbf46b"
+        },
+        "executed": {
+          "artifact": "choice-rationale-lot-25-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "6ccfed6397a3f15209876933c62c02f1f85581c2dc33a8099c26502556df52cf",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 386711039,
+          "bytes": 50104,
+          "sha256": "acd6e3d1dbb30f982a90dcf50980e79cd29284840242cde42699e68019335092"
+        },
+        "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:c3a7becb1324bb0c",
+        "sourceChoiceSha256": "5dc66aae69291ada9e5e4f077d3aa93525db9ed663b02b2713ebcf6e023fe27c",
+        "knownCitedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:c3a7becb1324bb0c"
+        ],
+        "citedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:c3a7becb1324bb0c"
+        ],
+        "beforeSha256": "d1ee65f207d490cee8866a3e835bdb29c088ab6180d9e9ec8f5ca4af288828b3",
+        "publicCommandSha256": "f384e35e9a3eefea79dd635a99d1df68e2695d4096fd098ed6925d77cee8c487",
+        "acquired": {
+          "artifact": "choice-rationale-lot-25-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "6ccfed6397a3f15209876933c62c02f1f85581c2dc33a8099c26502556df52cf",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 386761143,
+          "bytes": 5015,
+          "sha256": "3b29a8b101b5a2f22f0471b0c7ba8b352d8a69ddce202057b5436aeb4a1d79c1"
+        }
+      },
+      "exactTexts": {
+        "candidate": {
+          "reason": "The pair has 1 of 2 aligned pieces. The planned rotation requires the selection of the other piece.",
+          "expectation": null,
+          "result": "1 pixel changed. The return supported the prediction after Click."
+        },
+        "legacy": {
+          "reason": "Only one piece has its marked faces on the line through the target. Select the other piece so a quarter-turn can bring its marked faces onto that line.",
+          "expectation": "The selection mark should appear without any change to the pieces’ positions or orientations.",
+          "result": "The intended piece gained the selection mark. Neither piece moved or turned."
+        }
+      },
+      "facts": {
+        "learned": false,
+        "step": 0,
+        "command": {
+          "action_ref": "ACTION6",
+          "data": {
+            "x": 21,
+            "y": 25
+          }
+        },
+        "expected": {
+          "bodies": [
+            {
+              "point": [
+                21,
+                25
+              ],
+              "box": [
+                19,
+                23,
+                23,
+                27
+              ],
+              "direction": [
+                0,
+                1
+              ],
+              "selected": true
+            },
+            {
+              "point": [
+                41,
+                25
+              ],
+              "box": [
+                39,
+                23,
+                43,
+                27
+              ],
+              "direction": [
+                -1,
+                0
+              ],
+              "selected": false
+            }
+          ],
+          "goal": [
+            26,
+            25
+          ]
+        },
+        "scene": {
+          "bodies": [
+            {
+              "point": [
+                21,
+                25
+              ],
+              "box": [
+                19,
+                23,
+                23,
+                27
+              ],
+              "direction": [
+                0,
+                1
+              ],
+              "selected": false
+            },
+            {
+              "point": [
+                41,
+                25
+              ],
+              "box": [
+                39,
+                23,
+                43,
+                27
+              ],
+              "direction": [
+                -1,
+                0
+              ],
+              "selected": false
+            }
+          ],
+          "goal": [
+            26,
+            25
+          ]
+        },
+        "measurement": null
+      },
+      "findings": {
+        "Why": {
+          "verdict": "retain_legacy_pending",
+          "note": "The candidate counts one aligned piece but drops marked faces, target line and quarter-turn purpose. Current scene and click locate the selected piece."
+        },
+        "Check": {
+          "verdict": "retain_legacy_pending",
+          "note": "Absent candidate loses selection appearing without any translation or rotation."
+        },
+        "Observed": {
+          "verdict": "retain_legacy_pending",
+          "note": "Pixel count loses the acquired selection and both preserved poses."
+        }
+      },
+      "decisiveFactPaths": [
+        "command",
+        "scene.bodies",
+        "scene.goal",
+        "expected.bodies"
+      ]
+    },
+    {
+      "id": "POLA:L6:action:40",
+      "game": "POLA",
+      "level": 6,
+      "sequence": 40,
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "sourceLocations": {
+        "detail": {
+          "artifact": "choice-rationale-lot-25-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "6ccfed6397a3f15209876933c62c02f1f85581c2dc33a8099c26502556df52cf",
+          "member": "candidate.jsonl.audit.jsonl",
+          "offset": 206613835,
+          "bytes": 322434,
+          "sha256": "a0366b25cce920b835e640a9b92a77262b575aef099104412c71b1d38f8c81b6"
+        },
+        "executed": {
+          "artifact": "choice-rationale-lot-25-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "6ccfed6397a3f15209876933c62c02f1f85581c2dc33a8099c26502556df52cf",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 395426126,
+          "bytes": 196563,
+          "sha256": "a13294a41362f6780428a786c2782a0c1367e0791f68ac6387382aea0dff80d8"
+        },
+        "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:40:frame:7c98585589baa898",
+        "sourceChoiceSha256": "3542afce0b56b4a981a0f94e356e4bf54f28f6c7c3a40a75a6c97b1f62c9757b",
+        "knownCitedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:40:frame:7c98585589baa898",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:6:frame:f8da2c32da27e3e3",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:10:frame:2442c7bd27e604ec",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:17:frame:b593a73ddce4884f",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:26:frame:2e77cf42d51d3302",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:28:frame:7268b078c3e72096",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:36:frame:a238112c54af1574",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:37:frame:6302b1eb1438d4b5",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:38:frame:2445b69c82bafcf9",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:39:frame:784866a916b284fc"
+        ],
+        "citedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:40:frame:7c98585589baa898",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:6:frame:f8da2c32da27e3e3",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:10:frame:2442c7bd27e604ec",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:17:frame:b593a73ddce4884f",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:26:frame:2e77cf42d51d3302",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:28:frame:7268b078c3e72096",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:36:frame:a238112c54af1574",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:37:frame:6302b1eb1438d4b5",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:38:frame:2445b69c82bafcf9",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:39:frame:784866a916b284fc"
+        ],
+        "beforeSha256": "89f539f4245ea6624034bf7d4e75f175aa88c66570ba3db0c06ca883c12e6c79",
+        "publicCommandSha256": "fe94ccbd074bb18b213f513152e3e3d0503e3746292df1d92bdd30aa4aaaee76",
+        "acquired": {
+          "artifact": "choice-rationale-lot-25-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "6ccfed6397a3f15209876933c62c02f1f85581c2dc33a8099c26502556df52cf",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 395622689,
+          "bytes": 109594,
+          "sha256": "e65b27dd861401c0440614fb13d020a5ca87f94032fb3893c5a4b96106ea3fb6"
+        }
+      },
+      "exactTexts": {
+        "candidate": {
+          "reason": "The observed arrangement matches the earlier prediction and the rotation can change the connection of the pieces.",
+          "expectation": null,
+          "result": "SIC completed level 6."
+        },
+        "legacy": {
+          "reason": "Continue the projected route because the visible arrangement matches its last check. Turn the marked faces of the selected piece at row 8, column 8. Its new orientation changes which other pieces it can move with.",
+          "expectation": "Compare the returned face orientations and occupied cells with the projection. A piece occupies the marked cell.",
+          "result": "The returned face orientations identify a quarter-turn clockwise. A piece occupies the marked cell. The game recorded another completed level."
+        }
+      },
+      "facts": {
+        "basis": "continuation",
+        "selecting": false,
+        "probe": false,
+        "focus": [
+          7,
+          7
+        ],
+        "alternatives": 0,
+        "remaining": 6,
+        "pieces": [
+          {
+            "point": [
+              1,
+              1
+            ],
+            "direction": 2,
+            "selected": false
+          },
+          {
+            "point": [
+              7,
+              3
+            ],
+            "direction": 2,
+            "selected": false
+          },
+          {
+            "point": [
+              7,
+              4
+            ],
+            "direction": 2,
+            "selected": false
+          },
+          {
+            "point": [
+              1,
+              7
+            ],
+            "direction": 3,
+            "selected": false
+          },
+          {
+            "point": [
+              7,
+              7
+            ],
+            "direction": 1,
+            "selected": true
+          }
+        ],
+        "expected": [
+          {
+            "direction": 2,
+            "point": [
+              1,
+              1
+            ],
+            "selected": false
+          },
+          {
+            "direction": 2,
+            "point": [
+              7,
+              3
+            ],
+            "selected": false
+          },
+          {
+            "direction": 3,
+            "point": [
+              1,
+              7
+            ],
+            "selected": false
+          },
+          {
+            "direction": 2,
+            "point": [
+              7,
+              5
+            ],
+            "selected": true
+          },
+          {
+            "direction": 2,
+            "point": [
+              7,
+              4
+            ],
+            "selected": false
+          }
+        ],
+        "turns": [
+          [
+            "ACTION3",
+            -1
+          ],
+          [
+            "ACTION4",
+            1
+          ]
+        ]
+      },
+      "findings": {
+        "Why": {
+          "verdict": "retain_legacy_pending",
+          "note": "Generic continuation drops selected piece, marked-face orientation and which connection changes. The pre-command piece and predicted arrangement are retained."
+        },
+        "Check": {
+          "verdict": "retain_legacy_pending",
+          "note": "Absent candidate loses expected orientations and occupied cells."
+        },
+        "Observed": {
+          "verdict": "retain_legacy_pending",
+          "note": "Official completion loses the measured clockwise quarter-turn and occupied marked cell."
+        }
+      },
+      "decisiveFactPaths": [
+        "basis",
+        "focus",
+        "pieces",
+        "expected",
+        "turns"
+      ]
+    },
+    {
+      "id": "POLA:L1:action:2",
+      "game": "POLA",
+      "level": 1,
+      "sequence": 2,
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "sourceLocations": {
+        "detail": {
+          "artifact": "choice-rationale-lot-25-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "6ccfed6397a3f15209876933c62c02f1f85581c2dc33a8099c26502556df52cf",
+          "member": "candidate.jsonl.audit.jsonl",
+          "offset": 197326734,
+          "bytes": 110834,
+          "sha256": "494f39f469aa0893d094a34aac3c1d93d2837cd59ac74584652fdd1fd32e03bf"
+        },
+        "executed": {
+          "artifact": "choice-rationale-lot-25-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "6ccfed6397a3f15209876933c62c02f1f85581c2dc33a8099c26502556df52cf",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 386766158,
+          "bytes": 85044,
+          "sha256": "342969b5135a55319e8ac72e6e00835414c6820a09a3cff70726a12e1f50a525"
+        },
+        "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:69059be2a23300fd",
+        "sourceChoiceSha256": "f9eddb2eda55fd2f9456b2e7d27821b40fb4710346910998c0523e4f414f8da8",
+        "knownCitedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:c3a7becb1324bb0c",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:69059be2a23300fd"
+        ],
+        "citedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:c3a7becb1324bb0c",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:69059be2a23300fd"
+        ],
+        "beforeSha256": "e8b643f66e34662ba836bd6ea6f3662d34e74e982db53e6ee905c8bc12fb7079",
+        "publicCommandSha256": "fe94ccbd074bb18b213f513152e3e3d0503e3746292df1d92bdd30aa4aaaee76",
+        "acquired": {
+          "artifact": "choice-rationale-lot-25-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "6ccfed6397a3f15209876933c62c02f1f85581c2dc33a8099c26502556df52cf",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 386851202,
+          "bytes": 11924,
+          "sha256": "a652248cdc9c481efa84625ed53180be4e32f99770f47066afae21b88bf38982"
+        }
+      },
+      "exactTexts": {
+        "candidate": {
+          "reason": "The return of action 1 supported the prediction. The face of the selected piece may match the face of the other piece after the quarter turn. The alignment may reach the mark at pixel (27, 26).",
+          "expectation": null,
+          "result": "SIC completed level 1."
+        },
+        "legacy": {
+          "reason": "The intended piece has the selection mark. This turn tests whether matching the other piece’s face orientation moves a piece onto the marked cell.",
+          "expectation": "Check whether a piece reaches the marked cell and the game records completion.",
+          "result": "The marked cell is visible before the turn. In the winning animation, a piece occupies that same cell. The game recorded another completed level."
+        }
+      },
+      "facts": {
+        "learned": false,
+        "step": 1,
+        "command": {
+          "action_ref": "ACTION4",
+          "data": {}
+        },
+        "expected": null,
+        "scene": {
+          "bodies": [
+            {
+              "point": [
+                21,
+                25
+              ],
+              "box": [
+                19,
+                23,
+                23,
+                27
+              ],
+              "direction": [
+                0,
+                1
+              ],
+              "selected": false
+            },
+            {
+              "point": [
+                41,
+                25
+              ],
+              "box": [
+                39,
+                23,
+                43,
+                27
+              ],
+              "direction": [
+                -1,
+                0
+              ],
+              "selected": false
+            }
+          ],
+          "goal": [
+            26,
+            25
+          ]
+        },
+        "measurement": null
+      },
+      "findings": {
+        "Why": {
+          "verdict": "retain_legacy_pending",
+          "note": "The candidate preserves uncertainty and target location, but the selected piece is not identified in plain language; captured continuation must link the selection return from A1."
+        },
+        "Check": {
+          "verdict": "retain_legacy_pending",
+          "note": "Absent candidate loses the target-occupancy and completion test."
+        },
+        "Observed": {
+          "verdict": "retain_legacy_pending",
+          "note": "Official completion loses the actual winning-animation occupancy of the pre-turn mark."
+        }
+      },
+      "decisiveFactPaths": [
+        "command",
+        "scene.bodies",
+        "scene.goal",
+        "learned"
+      ]
+    }
+  ],
+  "commonCases": [
+    {
+      "game": "LKEY",
+      "actions": [
+        1,
+        15,
+        119
+      ],
+      "proposal": "Expose row and ordered tooth heights in source-specific facts; compose selection/grip/insertion checks separately. Preserve the final animation uncertainty.",
+      "test": "Change the receiver row/heights, remove a grip mark or remove the final physical frame: only claims supported by the retained current facts may survive; official completion must not prove insertion."
+    },
+    {
+      "game": "LP85",
+      "actions": [
+        1,
+        110,
+        189
+      ],
+      "proposal": "Distinguish learning an unknown permutation from applying it, retain no-response leaves all answers possible, and show predicted/observed target count.",
+      "test": "Return unchanged pixels to a group probe, assert no candidate eliminated; contradict one target color at final click and retain official score without claiming 3/3 colors."
+    },
+    {
+      "game": "POLA",
+      "actions": [
+        1,
+        2,
+        40
+      ],
+      "proposal": "Retain selected body, marked-face orientation, and matching target coordinates; compose independent selection, orientation and target-occupancy returns.",
+      "test": "Select the other body or alter only the returned facing; Why and Check remain pre-command, Observed names the actual body/turn and refuses unsupported target occupancy."
+    }
+  ],
+  "nextAction": "After priority-series reconciliation, read these levels in order, recheck producer changes since F, then implement only the lot-owned evidence production and replay any modified game from L1. Shared grammar and result cases go to common integration."
+}

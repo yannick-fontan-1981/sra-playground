@@ -128,24 +128,7 @@ export function chartChoiceRationale(facts: ChartChoiceFacts, evidence: readonly
   return choiceRationale(facts.prerequisite ? 'chart.test_missing_link_color' : facts.provisional ? 'chart.test_suggested_connection' : 'chart.shared_shortest_direction', clause, { ...facts }, evidence);
 }
 
-export interface SupportChoiceFacts {
-  selection: boolean; source: number; destination: number; target: number; extent: number; receiving: number | null;
-  nextExposed: number | null; configuration: readonly (readonly number[])[]; expected: readonly (readonly number[])[];
-  route: readonly unknown[]; traversalOrder: number; traversalOrders: readonly (readonly number[])[]; stateBound: number; depthBound: number; known: boolean;
-}
-export function supportChoiceRationale(facts: SupportChoiceFacts, evidence: readonly string[]) {
-  const compatible = facts.receiving === null ? action('remain', { subject: noun('support', { modifier: 'receiving' }), state: 'empty' })
-    : compareTerms(count('pixel', facts.extent, undefined, 'exposed'), 'is less than', count('pixel', facts.receiving, undefined, 'receiving'));
-  let clause: Clause = relate('so', compatible, facts.selection
-    ? action('enable', { subject: noun('selection', { of: noun('piece', { modifier: 'exposed' }) }), object: noun('transfer', { modifier: 'next' }) })
-    : action('preserve', { subject: noun('placement', { modifier: 'modeled' }), object: noun('order', { of: noun('width', { plural: true }) }) }));
-  if (facts.nextExposed !== null) clause = sentences(clause,
-    action('expose', { subject: noun('transfer', { modifier: 'modeled' }), object: noun('piece', { of: count('pixel', facts.nextExposed) }),
-      purpose: action('enable', { object: noun('transfer', { modifier: 'following' }) }) }));
-  clause = sentences(clause, action('use', { subject: noun('search'), object: noun('route', { modifier: 'first', of: count('transfer', facts.route.length) }),
-    instrument: noun('order', { modifier: 'declared' }), destination: { preposition: 'toward', term: noun('support', { modifier: 'marked' }) } }));
-  return choiceRationale(facts.selection ? 'supports.select_exposed_transfer' : 'supports.place_on_wider_or_empty_receiver', clause, { ...facts }, evidence);
-}
+export { supportChoiceRationale, type SupportChoiceFacts } from './choice-ordered-support-rationale.ts';
 
 export interface ReplenishmentChoiceFacts {
   engage: boolean; known: boolean; final: boolean; selectedInk: number | null; selectedType: number | null; quota: number | null;
@@ -211,11 +194,29 @@ export function survivalChoiceRationale(facts: SurvivalChoiceFacts, evidence: re
       clause = sentences(counter, selected.immediate < alternative.immediate
         ? action('reduce', { subject: command(facts.input), object: noun('exposure', { modifier: 'immediate' }), destination: { preposition: 'against', term: command(alternative.input) } })
         : action('have', { subject: noun('landing', { modifier: 'selected' }), object: noun('exposure', { modifier: selected.immediate === alternative.immediate ? 'equal' : 'higher' }) }),
-      relate('so', action('compare', { subject: noun('model'), object: count('move', facts.horizon), instrument: noun('position', { modifier: 'current', of: noun('rival', { plural: true }) }) }),
-        compareTerms(count('cost', selected.cost), 'is less than', count('cost', alternative.cost))));
+      action('compare', { subject: noun('model'), object: count('move', facts.horizon), instrument: noun('position', { modifier: 'current', of: noun('rival', { plural: true }) }) }),
+      ...(selected.immediate >= alternative.immediate ? [action('have', {
+        subject: noun(facts.horizon === 1 ? 'landing' : 'continuation', { of: command(selected.input) }), object: noun('exposure', { modifier: 'lower' }),
+        destination: { preposition: 'against' as const, term: command(alternative.input) } })] : []),
+      ...[selected, alternative].flatMap(option => {
+        const nearest = [...facts.rivals].sort((a, b) => Math.abs(a[0] - option.to[0]) + Math.abs(a[1] - option.to[1])
+          - Math.abs(b[0] - option.to[0]) - Math.abs(b[1] - option.to[1]))[0];
+        return nearest ? [action('leave', { subject: command(option.input), object: noun('gap', { article: 'a',
+          of: count('cell', Math.abs(nearest[0] - option.to[0]) + Math.abs(nearest[1] - option.to[1])) }),
+          destination: { preposition: 'from' as const, term: noun('rival', { modifier: 'nearest', location: cell(nearest) }) }, tense: 'may' as const })] : [];
+      }));
     }
   }
-  return choiceRationale(criterion, clause, { ...facts }, evidence);
+  const arrival = check(action('reach', { subject: noun('piece', { modifier: 'controlled', location: cell(facts.actor) }),
+    object: noun('square', { modifier: 'selected', location: cell(facts.to) }) }));
+  const expected = facts.kind === 'corridor' && facts.rivalNext ? sentences(arrival,
+    check(action('reach', { subject: noun('rival'), object: noun('square', { modifier: 'projected', location: cell(facts.rivalNext) }) })),
+    check(action('preserve', { subject: noun('position', { modifier: 'returned', plural: true }),
+      object: noun('gap', { of: count('cell', facts.projectedGap!) }) })))
+    : sentences(arrival, facts.turns === 1
+      ? check(action('be', { subject: noun('mark', { modifier: 'last', of: noun('round') }), state: 'complete' }))
+      : check(action('show', { subject: noun('counter', { modifier: 'visible' }), object: count('round', facts.turns - 1, undefined, 'remaining') })));
+  return choiceRationale(criterion, clause, { ...facts }, evidence, { expected });
 }
 
 export interface JumpChoiceFacts {

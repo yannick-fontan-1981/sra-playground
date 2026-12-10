@@ -1,0 +1,783 @@
+{
+  "schema": "sic.clarity-lot-4.fogw.delta-preview.v1",
+  "fixtureSourceSha": "745d9eb4618e91b1188c01d86f503f8eb59ace42",
+  "qualification": "Retained public fixture composition only. No new native L1 replay or editorial grade claimed.",
+  "results": [
+    {
+      "sequence": 4,
+      "level": 1,
+      "legacy": {
+        "reason": "With the moves measured so far, (50, 42) is the closest reachable position to the support at (50, 26). Reach it to continue measuring access.",
+        "expectation": "The controlled piece should reach (38, 42).",
+        "result": "The controlled piece is visible at (38, 42)."
+      },
+      "before745": {
+        "reason": "The measured displacements support the measured route of 4 moves. The test of the reception requires the occupancy of the support at pixel (50, 26). The reachable position at pixel (50, 42) minimizes the distance of the support at pixel (50, 26). The arrival at pixel (50, 42) enables the measurement of the access of the support at pixel (50, 26).",
+        "expectation": "Check whether the cyan controlled piece at pixel (34, 42) moves from pixel (34, 42) to pixel (38, 42).",
+        "result": "20 pixels changed. The return supported the prediction after Right."
+      },
+      "candidate": {
+        "reason": "The measured displacements support the measured route of 4 moves. The test of the reception requires the occupancy of the support at pixel (50, 26). The reachable position at pixel (50, 42) minimizes the distance to the support at pixel (50, 26). The arrival at pixel (50, 42) enables the measurement of the access of the support at pixel (50, 26).",
+        "expectation": "Check whether the cyan controlled piece at pixel (34, 42) moves from pixel (34, 42) to pixel (38, 42)."
+      },
+      "source": {
+        "file": "candidate.jsonl.audit.jsonl",
+        "offset": 371997,
+        "bytes": 133060,
+        "sha256": "8eb029331615a4eb1f1a21073baad96b3cc7e611a68099c5f1b4164d5da6a819"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:2ef366caf5b05817",
+      "facts": {
+        "kind": "simple",
+        "command": "ACTION4",
+        "from": [
+          34,
+          42
+        ],
+        "target": [
+          50,
+          26
+        ],
+        "to": [
+          38,
+          42
+        ],
+        "stage": "route",
+        "controls": {
+          "ACTION4": [
+            4,
+            0
+          ]
+        },
+        "tried": [
+          "[[30,42],[50,26],\"ACTION1\"]"
+        ],
+        "previousCommand": "ACTION4",
+        "controlledInk": 10,
+        "requestMatch": {
+          "request": [
+            24,
+            57,
+            26,
+            59
+          ],
+          "body": [
+            18,
+            26,
+            20,
+            28
+          ],
+          "shape": "8081538d1e0e8aa003d8a2bc35d49b899e71e80b872ed77efa61a1298bdb26d5"
+        },
+        "alternatives": [
+          {
+            "command": "ACTION1",
+            "distance": 28
+          },
+          {
+            "command": "ACTION2",
+            "distance": 36
+          },
+          {
+            "command": "ACTION3",
+            "distance": 36
+          }
+        ],
+        "routeLength": 4,
+        "routeEnd": [
+          50,
+          42
+        ],
+        "knownTarget": false
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:2ef366caf5b05817",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:01876ad4252ddcfd",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:28a8ee9b7d3a76f2"
+      ],
+      "commandsUnchanged": true
+    },
+    {
+      "sequence": 9,
+      "level": 1,
+      "legacy": {
+        "reason": "A symbol below the field matched a shape inside it. The distinct support at (50, 26) is the candidate destination. The corner pattern identifies one piece. Using ordinary arrow directions, this untried input has the closest projected landing to the support.",
+        "expectation": "Check whether the piece moves one square from (50, 38), stays there, or can no longer be identified by its corners.",
+        "result": "The controlled piece is visible at (50, 42)."
+      },
+      "before745": {
+        "reason": "The shape at pixel (46, 26) matches the request at pixel (24, 57). Down lacks the measured displacement. The nominal direction of Down minimizes the distance of the cyan controlled piece at pixel (50, 38) to the support at pixel (50, 26). Check whether the return identifies the controlled piece.",
+        "expectation": "Check whether the cyan controlled piece at pixel (50, 38) moves from pixel (50, 38) over 1 cell or the cyan controlled piece at pixel (50, 38) stays at pixel (50, 38) or the return does not identify the unique piece.",
+        "result": "39 pixels changed."
+      },
+      "candidate": {
+        "reason": "The shape at pixel (46, 26) matches the request at pixel (24, 57). Down lacks the measured displacement. The nominal direction of Down ranks first among the unmeasured directions of Down and Left to minimize the distance of the cyan controlled piece at pixel (50, 38) to the support at pixel (50, 26). Check whether the return identifies the controlled piece.",
+        "expectation": "Check whether the cyan controlled piece at pixel (50, 38) moves from pixel (50, 38) over 1 cell or the cyan controlled piece at pixel (50, 38) stays at pixel (50, 38) or the return does not identify the unique piece."
+      },
+      "source": {
+        "file": "candidate.jsonl.audit.jsonl",
+        "offset": 1055762,
+        "bytes": 175935,
+        "sha256": "ccf563e891fc14d1eb955b925e5e5f15e8f0797dd33648950e152a3cbdb71108"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:9:frame:1d0dcfbf5ed863d6",
+      "facts": {
+        "kind": "simple",
+        "command": "ACTION2",
+        "from": [
+          50,
+          38
+        ],
+        "target": [
+          50,
+          26
+        ],
+        "to": null,
+        "stage": "trial",
+        "controls": {
+          "ACTION1": [
+            0,
+            -4
+          ],
+          "ACTION4": [
+            4,
+            0
+          ]
+        },
+        "tried": [
+          "[[30,42],[50,26],\"ACTION1\"]"
+        ],
+        "previousCommand": "ACTION1",
+        "controlledInk": 10,
+        "requestMatch": {
+          "request": [
+            24,
+            57,
+            26,
+            59
+          ],
+          "body": [
+            46,
+            26,
+            48,
+            28
+          ],
+          "shape": "8081538d1e0e8aa003d8a2bc35d49b899e71e80b872ed77efa61a1298bdb26d5"
+        },
+        "alternatives": [
+          {
+            "command": "ACTION2",
+            "distance": 16
+          },
+          {
+            "command": "ACTION3",
+            "distance": 16
+          }
+        ]
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:9:frame:1d0dcfbf5ed863d6",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:5:frame:eea80bfb52627fe6",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:6:frame:11d75f265a96fcfe",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:7:frame:e973d638f564c789",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:8:frame:d9ba93956fad1fe6"
+      ],
+      "commandsUnchanged": true
+    },
+    {
+      "sequence": 11,
+      "level": 1,
+      "legacy": {
+        "reason": "A symbol below the field matched a shape inside it. The distinct support at (50, 26) is the candidate destination. The corner pattern identifies one piece. Using ordinary arrow directions, this untried input has the closest projected landing to the support.",
+        "expectation": "Check whether the piece moves one square from (50, 38), stays there, or can no longer be identified by its corners.",
+        "result": "The controlled piece is visible at (46, 38)."
+      },
+      "before745": {
+        "reason": "The shape at pixel (18, 26) matches the request at pixel (24, 57). Left lacks the measured displacement. The nominal direction of Left minimizes the distance of the cyan controlled piece at pixel (50, 38) to the support at pixel (50, 26). Check whether the return identifies the controlled piece.",
+        "expectation": "Check whether the cyan controlled piece at pixel (50, 38) moves from pixel (50, 38) over 1 cell or the cyan controlled piece at pixel (50, 38) stays at pixel (50, 38) or the return does not identify the unique piece.",
+        "result": "29 pixels changed."
+      },
+      "candidate": {
+        "reason": "The shape at pixel (18, 26) matches the request at pixel (24, 57). Left lacks the measured displacement. The nominal direction of Left ranks first among the unmeasured direction of Left to minimize the distance of the cyan controlled piece at pixel (50, 38) to the support at pixel (50, 26). Check whether the return identifies the controlled piece.",
+        "expectation": "Check whether the cyan controlled piece at pixel (50, 38) moves from pixel (50, 38) over 1 cell or the cyan controlled piece at pixel (50, 38) stays at pixel (50, 38) or the return does not identify the unique piece."
+      },
+      "source": {
+        "file": "candidate.jsonl.audit.jsonl",
+        "offset": 1439040,
+        "bytes": 186563,
+        "sha256": "d9d09a5feed32f1107bf2c5527a84d023dc9e3256829411198642441b7a995e5"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:11:frame:613913343304b695",
+      "facts": {
+        "kind": "simple",
+        "command": "ACTION3",
+        "from": [
+          50,
+          38
+        ],
+        "target": [
+          50,
+          26
+        ],
+        "to": null,
+        "stage": "trial",
+        "controls": {
+          "ACTION1": [
+            0,
+            -4
+          ],
+          "ACTION2": [
+            0,
+            4
+          ],
+          "ACTION4": [
+            4,
+            0
+          ]
+        },
+        "tried": [
+          "[[30,42],[50,26],\"ACTION1\"]"
+        ],
+        "previousCommand": "ACTION1",
+        "controlledInk": 10,
+        "requestMatch": {
+          "request": [
+            24,
+            57,
+            26,
+            59
+          ],
+          "body": [
+            18,
+            26,
+            20,
+            28
+          ],
+          "shape": "8081538d1e0e8aa003d8a2bc35d49b899e71e80b872ed77efa61a1298bdb26d5"
+        },
+        "alternatives": [
+          {
+            "command": "ACTION3",
+            "distance": 16
+          }
+        ]
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:11:frame:613913343304b695",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:7:frame:e973d638f564c789",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:8:frame:d9ba93956fad1fe6",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:9:frame:1d0dcfbf5ed863d6",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:10:frame:61dfa74fc4074fbb"
+      ],
+      "commandsUnchanged": true
+    },
+    {
+      "sequence": 47,
+      "level": 4,
+      "legacy": {
+        "reason": "The landing site at row 11, column 51 took on the blue marking of the earlier successful site. Reaching it tests whether it can receive the moving piece.",
+        "expectation": "Check the next square on the route to the landing site. Watch for a return to the starting board.",
+        "result": "The controlled piece reached row 39, column 47."
+      },
+      "before745": {
+        "reason": "The mark of the support at pixel (50, 10) matched the earlier mark of the successful support. Check whether the support at pixel (50, 10) receives the moving piece.",
+        "expectation": "Check whether the cyan controlled piece at pixel (46, 42) moves from pixel (46, 42) to pixel (46, 38). Check whether the crossing restores the initial arrangement.",
+        "result": "42 pixels changed. The return supported the prediction after Up."
+      },
+      "candidate": {
+        "reason": "The mark of the blue support at pixel (50, 10) matched the earlier mark of the successful support. Check whether the blue support at pixel (50, 10) receives the moving piece.",
+        "expectation": "Check whether the cyan controlled piece at pixel (46, 42) moves from pixel (46, 42) to pixel (46, 38). Check whether the crossing restores the initial arrangement."
+      },
+      "source": {
+        "file": "candidate.jsonl.audit.jsonl",
+        "offset": 10240038,
+        "bytes": 240334,
+        "sha256": "ebd44aebcf38f7486122572bbaf7e5ea4884f0f6bff00bab456875c85d7d2d82"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:47:frame:81b7ce9d8168a0d6",
+      "facts": {
+        "kind": "activation",
+        "command": "ACTION1",
+        "from": [
+          46,
+          42
+        ],
+        "target": [
+          50,
+          10
+        ],
+        "to": [
+          46,
+          38
+        ],
+        "stage": "route",
+        "controls": {
+          "ACTION1": [
+            0,
+            -4
+          ],
+          "ACTION2": [
+            0,
+            4
+          ],
+          "ACTION3": [
+            -4,
+            0
+          ],
+          "ACTION4": [
+            4,
+            0
+          ]
+        },
+        "controlledInk": 10,
+        "timing": {
+          "tick": 3,
+          "activation": 3,
+          "excluded": []
+        },
+        "activeColor": 9,
+        "inactiveColor": 8,
+        "activationEvidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:47:frame:81b7ce9d8168a0d6"
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:47:frame:81b7ce9d8168a0d6",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:43:frame:47496349343c2653",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:44:frame:823777616c9b12f7",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:45:frame:ac236af84422d56b",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:46:frame:b642c0a48182653c"
+      ],
+      "commandsUnchanged": true
+    },
+    {
+      "sequence": 58,
+      "level": 4,
+      "legacy": {
+        "reason": "The landing site at row 11, column 51 took on the blue marking of the earlier successful site. Reaching it tests whether it can receive the moving piece.",
+        "expectation": "Check the next square on the route to the landing site. Watch for a return to the starting board.",
+        "result": "The controlled piece stayed at row 43, column 47."
+      },
+      "before745": {
+        "reason": "The selected route avoids the timing of the earlier crossings at pixel (46, 34) and pixel (42, 34). The mark of the support at pixel (50, 10) matched the earlier mark of the successful support. Check whether the support at pixel (50, 10) receives the moving piece. The cyan controlled piece at pixel (46, 42) stays at pixel (46, 42) to change the timing of the arrival.",
+        "expectation": "Check whether the cyan controlled piece at pixel (46, 42) stays at pixel (46, 42). Check whether the crossing restores the initial arrangement.",
+        "result": "34 pixels changed. The return supported the prediction after Right."
+      },
+      "candidate": {
+        "reason": "The selected route avoids the timing of the earlier crossings at pixel (46, 34) and pixel (42, 34). The mark of the blue support at pixel (50, 10) matched the earlier mark of the successful support. Check whether the blue support at pixel (50, 10) receives the moving piece. The cyan controlled piece at pixel (46, 42) stays at pixel (46, 42) to change the timing of the arrival.",
+        "expectation": "Check whether the cyan controlled piece at pixel (46, 42) stays at pixel (46, 42). Check whether the crossing restores the initial arrangement."
+      },
+      "source": {
+        "file": "candidate.jsonl.audit.jsonl",
+        "offset": 13373919,
+        "bytes": 266102,
+        "sha256": "1efaad152529b8f4131b0b353f20483310348f77938d5ff49dc0b73bf5ef0588"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:58:frame:81b7ce9d8168a0d6",
+      "facts": {
+        "kind": "activation",
+        "command": "ACTION4",
+        "from": [
+          46,
+          42
+        ],
+        "target": [
+          50,
+          10
+        ],
+        "to": [
+          46,
+          42
+        ],
+        "stage": "route",
+        "controls": {
+          "ACTION1": [
+            0,
+            -4
+          ],
+          "ACTION2": [
+            0,
+            4
+          ],
+          "ACTION3": [
+            -4,
+            0
+          ],
+          "ACTION4": [
+            4,
+            0
+          ]
+        },
+        "controlledInk": 10,
+        "timing": {
+          "tick": 3,
+          "activation": 3,
+          "excluded": [
+            {
+              "tick": 5,
+              "site": [
+                46,
+                34
+              ],
+              "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:49:frame:823777616c9b12f7"
+            },
+            {
+              "tick": 6,
+              "site": [
+                42,
+                34
+              ],
+              "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:55:frame:823777616c9b12f7"
+            }
+          ]
+        },
+        "activeColor": 9,
+        "inactiveColor": 8,
+        "activationEvidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:58:frame:81b7ce9d8168a0d6"
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:58:frame:81b7ce9d8168a0d6",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:53:frame:2c19a01cbd59d8f3",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:54:frame:a699069568d1126f",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:55:frame:823777616c9b12f7",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:56:frame:ac236af84422d56b",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:57:frame:b642c0a48182653c",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:49:frame:823777616c9b12f7"
+      ],
+      "commandsUnchanged": true
+    },
+    {
+      "sequence": 69,
+      "level": 4,
+      "legacy": {
+        "reason": "The landing site at row 11, column 51 took on the blue marking of the earlier successful site. Reaching it tests whether it can receive the moving piece.",
+        "expectation": "Check the next square on the route to the landing site. Watch for a return to the starting board.",
+        "result": "The controlled piece reached row 11, column 51."
+      },
+      "before745": {
+        "reason": "The selected route avoids the timing of the earlier crossings at pixel (46, 34) and pixel (42, 34). The mark of the support at pixel (50, 10) matched the earlier mark of the successful support. Check whether the support at pixel (50, 10) receives the moving piece.",
+        "expectation": "Check whether the cyan controlled piece at pixel (46, 10) moves from pixel (46, 10) to pixel (50, 10). Check whether the crossing restores the initial arrangement.",
+        "result": "39 pixels changed. The return supported the prediction after Right."
+      },
+      "candidate": {
+        "reason": "The selected route avoids the timing of the earlier crossings at pixel (46, 34) and pixel (42, 34). The mark of the blue support at pixel (50, 10) matched the earlier mark of the successful support. Check whether the blue support at pixel (50, 10) receives the moving piece.",
+        "expectation": "Check whether the cyan controlled piece at pixel (46, 10) moves from pixel (46, 10) to pixel (50, 10). Check whether the crossing restores the initial arrangement."
+      },
+      "source": {
+        "file": "candidate.jsonl.audit.jsonl",
+        "offset": 16384961,
+        "bytes": 256243,
+        "sha256": "950c9ab0c1aba23b1d1b24a9514ae6eca14a65b4b563dd87439a50c00ab0f399"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:69:frame:53480dd37ff74f0b",
+      "facts": {
+        "kind": "activation",
+        "command": "ACTION4",
+        "from": [
+          46,
+          10
+        ],
+        "target": [
+          50,
+          10
+        ],
+        "to": [
+          50,
+          10
+        ],
+        "stage": "route",
+        "controls": {
+          "ACTION1": [
+            0,
+            -4
+          ],
+          "ACTION2": [
+            0,
+            4
+          ],
+          "ACTION3": [
+            -4,
+            0
+          ],
+          "ACTION4": [
+            4,
+            0
+          ]
+        },
+        "controlledInk": 10,
+        "timing": {
+          "tick": 14,
+          "activation": 3,
+          "excluded": [
+            {
+              "tick": 5,
+              "site": [
+                46,
+                34
+              ],
+              "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:49:frame:823777616c9b12f7"
+            },
+            {
+              "tick": 6,
+              "site": [
+                42,
+                34
+              ],
+              "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:55:frame:823777616c9b12f7"
+            }
+          ]
+        },
+        "activeColor": 9,
+        "inactiveColor": 8,
+        "activationEvidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:58:frame:81b7ce9d8168a0d6"
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:69:frame:53480dd37ff74f0b",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:64:frame:5f45e68fc4aaf77d",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:65:frame:a01bbbdbf8537bad",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:66:frame:9f14d70b34ebaddd",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:67:frame:c430be30efbc10ee",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:68:frame:7df034042adbac8e",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:58:frame:81b7ce9d8168a0d6",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:49:frame:823777616c9b12f7",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:55:frame:823777616c9b12f7"
+      ],
+      "commandsUnchanged": true
+    },
+    {
+      "sequence": 70,
+      "level": 4,
+      "legacy": {
+        "reason": "The controlled piece is at the blue landing site at row 11, column 51. Holding position lets SIC check whether the moving piece arrives there.",
+        "expectation": "Check whether the controlled piece stays at the landing site while the other piece approaches.",
+        "result": "The controlled piece stayed at row 11, column 51. The arrival of the piece shown in the request remains unverified in this return."
+      },
+      "before745": {
+        "reason": "The mark of the support at pixel (50, 10) matched the earlier mark of the successful support. The cyan controlled piece at pixel (50, 10) occupies the support at pixel (50, 10). Check whether the support at pixel (50, 10) receives the moving piece.",
+        "expectation": "Check whether the cyan controlled piece at pixel (50, 10) stays at pixel (50, 10). Check whether the moving piece approaches the support at pixel (50, 10).",
+        "result": "42 pixels changed."
+      },
+      "candidate": {
+        "reason": "The mark of the blue support at pixel (50, 10) matched the earlier mark of the successful support. The white controlled piece at pixel (50, 10) occupies the blue support at pixel (50, 10). Check whether the blue support at pixel (50, 10) receives the moving piece.",
+        "expectation": "Check whether the white controlled piece at pixel (50, 10) stays at pixel (50, 10). Check whether the moving piece approaches the blue support at pixel (50, 10)."
+      },
+      "source": {
+        "file": "candidate.jsonl.audit.jsonl",
+        "offset": 16641204,
+        "bytes": 260869,
+        "sha256": "35a3f38f2b129b7a368988ffe379713880ac6d6cbef72b5807d4204ca396506a"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:70:frame:7f8a63fc6d85944d",
+      "facts": {
+        "kind": "activation",
+        "command": "ACTION4",
+        "from": [
+          50,
+          10
+        ],
+        "target": [
+          50,
+          10
+        ],
+        "to": [
+          50,
+          10
+        ],
+        "stage": "hold",
+        "controls": {
+          "ACTION1": [
+            0,
+            -4
+          ],
+          "ACTION2": [
+            0,
+            4
+          ],
+          "ACTION3": [
+            -4,
+            0
+          ],
+          "ACTION4": [
+            4,
+            0
+          ]
+        },
+        "controlledInk": 0,
+        "timing": {
+          "tick": 15,
+          "activation": 3,
+          "excluded": []
+        },
+        "activeColor": 9,
+        "inactiveColor": 8,
+        "activationEvidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:58:frame:81b7ce9d8168a0d6"
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:70:frame:7f8a63fc6d85944d",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:65:frame:a01bbbdbf8537bad",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:66:frame:9f14d70b34ebaddd",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:67:frame:c430be30efbc10ee",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:68:frame:7df034042adbac8e",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:69:frame:53480dd37ff74f0b",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:58:frame:81b7ce9d8168a0d6"
+      ],
+      "commandsUnchanged": true
+    },
+    {
+      "sequence": 71,
+      "level": 4,
+      "legacy": {
+        "reason": "The controlled piece is at the blue landing site at row 11, column 51. Holding position lets SIC check whether the moving piece arrives there.",
+        "expectation": "Check whether the controlled piece stays at the landing site while the other piece approaches.",
+        "result": "The controlled piece stayed at row 11, column 51. The arrival of the piece shown in the request remains unverified in this return."
+      },
+      "before745": {
+        "reason": "The mark of the support at pixel (50, 10) matched the earlier mark of the successful support. The cyan controlled piece at pixel (50, 10) occupies the support at pixel (50, 10). Check whether the support at pixel (50, 10) receives the moving piece.",
+        "expectation": "Check whether the cyan controlled piece at pixel (50, 10) stays at pixel (50, 10). Check whether the moving piece approaches the support at pixel (50, 10).",
+        "result": "57 pixels changed."
+      },
+      "candidate": {
+        "reason": "The mark of the blue support at pixel (50, 10) matched the earlier mark of the successful support. The white controlled piece at pixel (50, 10) occupies the blue support at pixel (50, 10). Check whether the blue support at pixel (50, 10) receives the moving piece.",
+        "expectation": "Check whether the white controlled piece at pixel (50, 10) stays at pixel (50, 10). Check whether the moving piece approaches the blue support at pixel (50, 10)."
+      },
+      "source": {
+        "file": "candidate.jsonl.audit.jsonl",
+        "offset": 16902073,
+        "bytes": 262205,
+        "sha256": "f75b8459063914c25532ee1c8a734a0b79b603f105b986420e0e220871bc64f8"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:71:frame:75fa2ca3cb34eb11",
+      "facts": {
+        "kind": "activation",
+        "command": "ACTION4",
+        "from": [
+          50,
+          10
+        ],
+        "target": [
+          50,
+          10
+        ],
+        "to": [
+          50,
+          10
+        ],
+        "stage": "hold",
+        "controls": {
+          "ACTION1": [
+            0,
+            -4
+          ],
+          "ACTION2": [
+            0,
+            4
+          ],
+          "ACTION3": [
+            -4,
+            0
+          ],
+          "ACTION4": [
+            4,
+            0
+          ]
+        },
+        "controlledInk": 0,
+        "timing": {
+          "tick": 16,
+          "activation": 3,
+          "excluded": []
+        },
+        "activeColor": 9,
+        "inactiveColor": 8,
+        "activationEvidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:58:frame:81b7ce9d8168a0d6"
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:71:frame:75fa2ca3cb34eb11",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:66:frame:9f14d70b34ebaddd",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:67:frame:c430be30efbc10ee",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:68:frame:7df034042adbac8e",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:69:frame:53480dd37ff74f0b",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:70:frame:7f8a63fc6d85944d",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:58:frame:81b7ce9d8168a0d6"
+      ],
+      "commandsUnchanged": true
+    },
+    {
+      "sequence": 72,
+      "level": 4,
+      "legacy": {
+        "reason": "The controlled piece is at the blue landing site at row 11, column 51. Holding position lets SIC check whether the moving piece arrives there.",
+        "expectation": "Check whether the controlled piece stays at the landing site while the other piece approaches.",
+        "result": "The controlled piece is on the marked support before the last command. In the winning animation, the visible request changes. The game recorded another completed level."
+      },
+      "before745": {
+        "reason": "The mark of the support at pixel (50, 10) matched the earlier mark of the successful support. The cyan controlled piece at pixel (50, 10) occupies the support at pixel (50, 10). Check whether the support at pixel (50, 10) receives the moving piece.",
+        "expectation": "Check whether the cyan controlled piece at pixel (50, 10) stays at pixel (50, 10). Check whether the moving piece approaches the support at pixel (50, 10).",
+        "result": "SIC completed level 4."
+      },
+      "candidate": {
+        "reason": "The mark of the blue support at pixel (50, 10) matched the earlier mark of the successful support. The white controlled piece at pixel (50, 10) occupies the blue support at pixel (50, 10). Check whether the blue support at pixel (50, 10) receives the moving piece.",
+        "expectation": "Check whether the white controlled piece at pixel (50, 10) stays at pixel (50, 10). Check whether the moving piece approaches the blue support at pixel (50, 10)."
+      },
+      "source": {
+        "file": "candidate.jsonl.audit.jsonl",
+        "offset": 17164278,
+        "bytes": 341259,
+        "sha256": "fd06f9efd9076ad457fe97952b2cd85f357293788b994302cc08550fa9e5762b"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:72:frame:94d38a1a2455558d",
+      "facts": {
+        "kind": "activation",
+        "command": "ACTION4",
+        "from": [
+          50,
+          10
+        ],
+        "target": [
+          50,
+          10
+        ],
+        "to": [
+          50,
+          10
+        ],
+        "stage": "hold",
+        "controls": {
+          "ACTION1": [
+            0,
+            -4
+          ],
+          "ACTION2": [
+            0,
+            4
+          ],
+          "ACTION3": [
+            -4,
+            0
+          ],
+          "ACTION4": [
+            4,
+            0
+          ]
+        },
+        "controlledInk": 0,
+        "timing": {
+          "tick": 17,
+          "activation": 3,
+          "excluded": []
+        },
+        "activeColor": 9,
+        "inactiveColor": 8,
+        "activationEvidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:58:frame:81b7ce9d8168a0d6"
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:72:frame:94d38a1a2455558d",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:67:frame:c430be30efbc10ee",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:68:frame:7df034042adbac8e",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:69:frame:53480dd37ff74f0b",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:70:frame:7f8a63fc6d85944d",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:71:frame:75fa2ca3cb34eb11",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:58:frame:81b7ce9d8168a0d6"
+      ],
+      "commandsUnchanged": true
+    }
+  ]
+}

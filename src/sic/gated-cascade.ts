@@ -1,14 +1,14 @@
 import { geometricComponents, ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
-import type { NativeBox, NativeFamily, NativePoint, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
+import type { NativeBox, NativeFamily, NativePoint, NativeProgramHandle, NativeProposal, NativeRecord, NativeRecordResult, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { chooseLanding, landingModule } from './highlighted-route-card.ts';
 import { navigationPrimitives, resolveNavigationPrimitives } from './navigation-primitives.ts';
 import { sicNeedId } from './need-identity.ts';
 import { maximumCommittedActions } from './plan-step.ts';
-import { firstSceneChange, observedCompletionFrame, observedTrackedRegions } from './completion-evidence.ts';
+import { firstSceneChange, observedCompletionFrame, observedTrackedRegions, observedSettledRegions } from './completion-evidence.ts';
 import { placeCascadePeers, planCascadeSetup, planParallelCascadeSetup } from './cascade-setup.ts';
 import type { CascadeMilestone, CascadePeer, CascadePreparation, CascadeTile } from './cascade-setup.ts';
-import { cascadeChoice } from './choice-spatial-rationales.ts';
+import { gatedCascadeChoice, cascadeIntentFromStep, measureCascadeReturn, cascadeSelectionTransfer, type CascadeIntent, type CascadeConnection, type CascadeRelay } from './gated-cascade-clarity.ts';
 
 export const gatedCascadeId = 'sic_gated_cascade';
 export const learnCascadeId = 'sic_reuse_propagation';
@@ -22,7 +22,8 @@ type Layout = { pitch: number; cells: NativePoint[]; cursorColor: number; gate: 
   target: NativePoint; branch: NativePoint[]; roles?: CascadeRoles; channel?: { covered: NativePoint | null; floorColor: number };
   setup?: Setup; targets?: NativePoint[]; competingLength?: number };
 type Scene = { layout: Layout; cursor: NativePoint };
-type CascadeAdvance = { ref: string; links: number; activated: number; remaining: number; effect?: string };
+type CascadeAdvance = { ref: string; links: number; activated: number; remaining: number; effect?: string;
+  changedSites?: NativePoint[]; otherSites?: NativePoint[] };
 type Memory = { epoch: number; layout: Layout; routeRef: string | null; burstRef: string | null; failed: boolean;
   latestAdvance?: CascadeAdvance;
   focusRef?: string; focusTrials?: string[]; burstStates?: string[];
@@ -58,7 +59,8 @@ function cascadeApproachContext(layout: Layout, milestone: CascadeMilestone) {
     });
     if (connections.length !== 1 || setup.forceJunction) return undefined;
     const { incoming, beyond } = connections[0]!;
-    return { why: `The relay would carry the arrival from ${tilePosition(incoming)} across the gap at ${tilePosition(at)} to ${tilePosition(beyond)}.`,
+    return { basis: { kind: 'relay', incoming: [incoming], outgoing: beyond, junction: null } as CascadeConnection,
+      why: `The relay would carry the arrival from ${tilePosition(incoming)} across the gap at ${tilePosition(at)} to ${tilePosition(beyond)}.`,
       focus: [{ label: 'Incoming link', box: square(incoming) }, { label: 'Link beyond the proposed relay', box: square(beyond) }] };
   }
   const guard = tiles.find(tile => same(tile.at, at));
@@ -77,11 +79,36 @@ function cascadeApproachContext(layout: Layout, milestone: CascadeMilestone) {
   const connection = inputs.length
     ? `The ${inputs.length === 1 ? 'link' : 'links'} at ${inputs.map(tilePosition).join(' and ')} ${inputs.length === 1 ? 'points' : 'point'} into the guard site at ${tilePosition(at)}.`
     : `The ${guardRole} at ${tilePosition(at)} points toward ${tilePosition(outgoing!)}.`;
-  return { why: `${connection} Occupying the guard site is expected to hold back the competing arrival${junction ? ` at the junction at ${tilePosition(junction)}` : ''}.`,
+  return { basis: { kind: 'guard', incoming: inputs, outgoing: outgoing ?? null, junction: junction ?? null } as CascadeConnection,
+    why: `${connection} Occupying the guard site is expected to hold back the competing arrival${junction ? ` at the junction at ${tilePosition(junction)}` : ''}.`,
     focus: [{ label: 'Planned guard site', box: square(at) },
       ...inputs.map(incoming => ({ label: 'Competing incoming link', box: square(incoming) })),
       ...(outgoing && !inputs.length ? [{ label: 'Cell reached by the competing link', box: square(outgoing) }] : []),
       ...(junction ? [{ label: 'Junction fed by that link', box: square(junction) }] : [])] };
+}
+
+/** Explanatory snapshot of the route already chosen by the setup planner.
+ * Directional neighbors come from the measured tiles. In the single-channel
+ * plan the ordered route also supplies the junction-to-gap connection. */
+export function cascadeRelayBasis(layout: Pick<Layout, 'pitch' | 'setup'>): CascadeRelay | null {
+  const plan = layout.setup?.preparation.setup, tiles = layout.setup?.tiles;
+  if (!plan || !tiles) return null;
+  const at = plan.gap, pitch = layout.pitch;
+  const included = (point: NativePoint) => plan.route.some(cell => same(cell, point));
+  const neighbors = tiles.filter(tile => included(tile.at) && Math.abs(tile.at[0] - at[0]) + Math.abs(tile.at[1] - at[1]) === pitch);
+  const incoming = neighbors.filter(tile => tile.direction && same(at,
+    [tile.at[0] + tile.direction[0] * pitch, tile.at[1] + tile.direction[1] * pitch])).map(tile => tile.at);
+  const outgoing = neighbors.filter(tile => tile.direction && same(tile.at,
+    [at[0] + tile.direction[0] * pitch, at[1] + tile.direction[1] * pitch])).map(tile => tile.at);
+  if (!plan.sharedJunctions && !plan.forceJunction) {
+    const index = plan.route.findIndex(cell => same(cell, at)), previous = index > 0 ? plan.route[index - 1] : undefined;
+    const next = index >= 0 ? plan.route[index + 1] : undefined;
+    if (previous && next && previous[0] + next[0] === 2 * at[0] && previous[1] + next[1] === 2 * at[1]
+      && Math.abs(previous[0] - at[0]) + Math.abs(previous[1] - at[1]) === pitch) {
+      return { at, incoming: [previous], outgoing: [next], shared: false };
+    }
+  }
+  return { at, incoming, outgoing, shared: !!plan.forceJunction };
 }
 
 function explainCascadeStep(layout: Layout, at: NativePoint, launch: boolean, selectFocus: boolean, start: NativePoint,
@@ -391,7 +418,8 @@ function measureCascadeSetup(rows: NativeRows, known: CascadeMemory, previous: S
     ...(targets.length > 1 ? { targets: destinations } : {}) };
   const step = movement.step ? { ref: movement.step.index === null ? 'ACTION6' : moves[movement.step.index]![0],
     at: movement.step.at } : null;
-  return { scene: { cursor, layout }, step, milestone: movement.milestone, relayFocused: peers[active]!.mark !== blockerMark, relay: bridges[0]!.at };
+  return { scene: { cursor, layout }, step, milestone: movement.milestone, relayFocused: peers[active]!.mark !== blockerMark,
+    relay: bridges[0]!.at, relayMark: bridges[0]!.mark, guardMark: blockerMark };
 }
 
 function cursorPath(scene: Scene): CursorStep[] | null {
@@ -523,7 +551,34 @@ export function createSicGatedCascade(family = gatedCascadeId): NativeFamily<Pro
           const milestone = prepared?.milestone;
           const kind = selectFocus ? 'focus' : continuation ? 'continue' : launch ? 'launch'
             : milestone ? milestone.kind : layout.channel?.covered ? clearsChannel ? 'expose_link' : 'contact' : 'approach';
-          const choice = cascadeChoice({ kind, routeLength: path?.slice(index).length ?? milestone?.moves ?? 0,
+          const covered = setup?.reveal ?? layout.channel?.covered;
+          const coveredRoute = setup?.reveal ? setup.route : layout.branch;
+          const coveredIndex = covered ? coveredRoute.findIndex(cell => same(cell, covered)) : -1;
+          const parked = milestone?.kind === 'contact' && milestone.path && milestone.path.length > 1
+            ? milestone.path[milestone.path.length - 2] : null;
+          const focusTarget = milestone?.kind === 'focus' ? milestone.at : forced ? prepared?.relay : undefined;
+          const goal = selectFocus ? focusTarget ? { kind: 'focus' as const, at: focusTarget } : null
+            : launch ? null : milestone ? { kind: milestone.kind, at: milestone.at }
+            : covered ? { kind: clearsChannel ? 'expose_link' as const : 'contact' as const, at: covered }
+            : { kind: 'guard' as const, at: layout.gate };
+          const cascadeIntent: CascadeIntent = { kind, command: Number(action.action_ref.slice(6)),
+            start: walk?.[index - 1]?.at ?? scene.cursor, next: at, goal, junction: layout.junction,
+            competingLength: layout.competingLength ?? null, pitch: layout.pitch, routeLength: path?.slice(index).length ?? milestone?.moves ?? 0,
+            branch: layout.branch, guards: setup?.setup?.guards ?? (layout.competingLength === undefined ? [] : [layout.gate]),
+            forcedJunction: !!forced, targets: (layout.targets ?? [layout.target]).map(at => ({ at,
+              state: layout.roles ? cascadeTargetState(rows, at, layout.roles) : 'unknown' })),
+            connection: milestone ? cascadeApproachContext(layout, milestone)?.basis ?? null : null,
+            covered: covered ? { at: covered, incoming: coveredIndex > 0 ? coveredRoute[coveredIndex - 1]! : null,
+              next: coveredIndex >= 0 ? coveredRoute[coveredIndex + 1] ?? null : null,
+              exitOutsideRoute: coveredIndex >= 0 && !coveredRoute.some(point => same(point, at)) } : null,
+            preparedRelay: cascadeRelayBasis(layout),
+            relayPiece: prepared && goal && (kind === 'focus' || kind === 'contact') && same(goal.at, prepared.relay)
+              && setup?.setup ? { at: prepared.relay, mark: prepared.relayMark, guardMark: prepared.guardMark } : null,
+            shortestApproach: !!layout.channel?.covered && !!path,
+            contactGuard: parked && setup?.setup?.guards.some(guard => same(guard, parked)) ? parked : null,
+            revealed: revealed ? { at: revealed.at, next: revealed.next, ref: revealed.evidence } : null,
+            prior: continuation && earlier ? { ref: earlier.ref, branch: earlier.changedSites ?? [], other: earlier.otherSites ?? [] } : null };
+          const choice = gatedCascadeChoice(cascadeIntent, { kind, routeLength: path?.slice(index).length ?? milestone?.moves ?? 0,
             competingLength: layout.competingLength ?? null, branchLength: layout.branch.length,
             guards: setup?.setup?.guards.length ?? (layout.competingLength === undefined ? 0 : 1),
             forcedJunction: !!forced, targets: layout.targets?.length ?? 1,
@@ -573,6 +628,28 @@ export function createSicGatedCascade(family = gatedCascadeId): NativeFamily<Pro
         : proposal.launch ? 'cascade_stalled_or_reset' : proposal.selectFocus ? 'focus_change_unconfirmed' : 'cursor_did_not_reach_predicted_cell' };
     },
     record(before, after, _action, first, second, proposal, index, frames) {
+      // Retain the selected plan separately from the measured return. This
+      // metadata never changes the matcher or the inherited explanation.
+      const capture = (result: NativeRecordResult): NativeRecordResult => {
+        const official = after.levels_completed > before.levels_completed;
+        if (!official && (before.level_epoch !== after.level_epoch || before.state !== after.state)) return result;
+        const { layout } = proposal.local;
+        const frameIndex = result.resolutionCompletion?.frameIndex ?? null;
+        const transition = official ? firstSceneChange(first, frames) : -1;
+        const witnessed = frameIndex !== null && (transition < 0 || frameIndex < transition) && !!frames[frameIndex];
+        const returned = official ? witnessed ? frames[frameIndex!]! : null : second;
+        const matched = official || stepConfirmed(first, second, { ...proposal, next: proposal.walk?.[index]?.at ?? proposal.next }, retained(second, layout));
+        const resolutionObservation = measureCascadeReturn(cascadeIntentFromStep(proposal.steps?.[index]), layout, first, returned,
+          before.observation_ref, after.observation_ref, matched,
+          official ? { level: before.levels_completed + 1, frameIndex: witnessed ? frameIndex : null } : null);
+        if (!resolutionObservation) return result;
+        const transfer = cascadeSelectionTransfer(resolutionObservation);
+        const focus = transfer ? [{ label: 'Piece losing selection; position unchanged', box: square(transfer.from) },
+          { label: 'Piece receiving selection; position unchanged', box: square(transfer.to) }] : [];
+        const selectionProof = transfer && !result.resolutionAnimation
+          ? observedTrackedRegions(frames, second, focus) ?? observedSettledRegions(first, second, focus) : undefined;
+        return { ...result, resolutionObservation, ...(selectionProof ? { resolutionAnimation: selectionProof } : {}) };
+      };
       if (after.levels_completed > before.levels_completed && proposal.local.layout.roles) {
         const { layout } = proposal.local;
         const priorMark = knowledge?.epoch === before.level_epoch - 1 ? knowledge.blockerMark : undefined;
@@ -587,10 +664,10 @@ export function createSicGatedCascade(family = gatedCascadeId): NativeFamily<Pro
         const bounds = encloseReturnRegions(square(layout.junction), targets.map(square));
         const witness = proposal.launch && beforeTargets.includes('standing') ? observedCompletionFrame(frames,
           bounds, frame => targets.every(at => cascadeTargetState(frame, at, roles) === 'activated')) : undefined;
-        if (witness) return { events: [], resolutionCompletion: witness,
+        if (witness) return capture({ events: [], resolutionCompletion: witness,
           reviewEvidence: targets.length === 1 ? 'The winning animation shows the standing target changing to its activated state.'
-            : `The winning animation shows all ${targets.length} target pieces in their activated state.` };
-        if (!proposal.launch || targets.length < 2) return { events: [] };
+            : `The winning animation shows all ${targets.length} target pieces in their activated state.` });
+        if (!proposal.launch || targets.length < 2) return capture({ events: [] });
         // A chain can reach several targets on different turns. Bind the specific
         // reaction visible during the winning action to the earlier board.
         const transition = firstSceneChange(first, frames);
@@ -598,18 +675,18 @@ export function createSicGatedCascade(family = gatedCascadeId): NativeFamily<Pro
         const newlyActivated = targets.filter((_, i) => beforeTargets[i] === 'standing');
         const activated = observedCompletionFrame(oldFrames, bounds, frame => newlyActivated.some(at =>
           cascadeTargetState(frame, at, roles) === 'activated'));
-        if (activated) return { events: [], resolutionCompletion: activated,
-          reviewEvidence: 'A target changed from its standing outline to its activated appearance during the winning action. The exact winning condition for the group remains open.' };
+        if (activated) return capture({ events: [], resolutionCompletion: activated,
+          reviewEvidence: 'A target changed from its standing outline to its activated appearance during the winning action. The exact winning condition for the group remains open.' });
         const changing = targets.filter((_, i) => beforeTargets[i] === 'activated');
         const retired = observedCompletionFrame(oldFrames, bounds, frame => changing.some(at => {
           const pixels = patch(frame, at);
           return pixels.length === 9 && pixels.every(ink => ink === pixels[0]);
         }));
-        if (retired) return { events: [], resolutionCompletion: retired,
-          reviewEvidence: 'A target that was already activated lost its outline during the winning action. The exact winning condition for the group remains open.' };
-        return { events: [], reviewEvidence: 'SIC advanced the prepared chain toward the marked targets. The final response at those targets remains unverified in the return.' };
+        if (retired) return capture({ events: [], resolutionCompletion: retired,
+          reviewEvidence: 'A target that was already activated lost its outline during the winning action. The exact winning condition for the group remains open.' });
+        return capture({ events: [], reviewEvidence: 'SIC advanced the prepared chain toward the marked targets. The final response at those targets remains unverified in the return.' });
       }
-      if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
+      if (before.level_epoch !== after.level_epoch || before.state !== after.state) return capture({ events: [] });
       const local = (index > 0 && state?.epoch === before.level_epoch ? state : null) ?? proposal.local, { launch } = proposal;
       const next = retained(second, local.layout);
       const matched = stepConfirmed(first, second, { ...proposal, next: proposal.walk?.[index]?.at ?? proposal.next }, next);
@@ -617,8 +694,8 @@ export function createSicGatedCascade(family = gatedCascadeId): NativeFamily<Pro
         state = { ...local, failed: !matched && channelChanged(first, second, local.layout.cells),
           focusTrials: [...local.focusTrials ?? [], key(proposal.scene.cursor)],
           ...(matched ? { focusRef: after.observation_ref } : {}) };
-        return { events: [], reviewEvidence: matched ? `The selection moved to the piece at ${tilePosition(next!.cursor)} while the pieces stayed in place.`
-          : 'The intended change of selection remains unresolved in the return.' };
+        return capture({ events: [], reviewEvidence: matched ? `The selection moved to the piece at ${tilePosition(next!.cursor)} while the pieces stayed in place.`
+          : 'The intended change of selection remains unresolved in the return.' });
       }
       state = { ...local, failed: !matched, routeRef: matched && !launch ? after.observation_ref : local.routeRef,
         burstRef: matched && launch ? after.observation_ref : local.burstRef,
@@ -639,11 +716,11 @@ export function createSicGatedCascade(family = gatedCascadeId): NativeFamily<Pro
           : `The cursor left ${tilePosition(covered)}. The returned square provides no visible direction for the proposed link.`;
         const animation = observedTrackedRegions(frames, second, [{ label: 'Previously covered square', box: square(covered) },
           { label: 'Cursor after moving aside', box: square(next!.cursor) }]);
-        return { events: [], reviewEvidence: observed, resolutionFinding: { verdict: follows ? 'supported' : nextLink ? 'refuted' : 'undecided', observed },
-          ...(animation ? { resolutionAnimation: animation } : {}) };
+        return capture({ events: [], reviewEvidence: observed, resolutionFinding: { verdict: follows ? 'supported' : nextLink ? 'refuted' : 'undecided', observed },
+          ...(animation ? { resolutionAnimation: animation } : {}) });
       }
-      if (!launch) return { events: [], reviewEvidence: matched ? `The cursor reached ${tilePosition(next!.cursor)}.`
-        : `The cursor’s landing at ${tilePosition(proposal.walk?.[index]?.at ?? proposal.next)} remains unverified.` };
+      if (!launch) return capture({ events: [], reviewEvidence: matched ? `The cursor reached ${tilePosition(next!.cursor)}.`
+        : `The cursor’s landing at ${tilePosition(proposal.walk?.[index]?.at ?? proposal.next)} remains unverified.` });
       const { layout } = local;
       const targets = layout.targets ?? [layout.target];
       const roles = layout.roles;
@@ -657,7 +734,8 @@ export function createSicGatedCascade(family = gatedCascadeId): NativeFamily<Pro
         ? observeOffBranchChange(first, second, layout) : undefined;
       const effect = activated ? `${activated} ${activated === 1 ? 'target changed' : 'targets changed'} to the expected activated appearance.`
         : links ? `The reaction changed ${links} ${links === 1 ? 'cell' : 'cells'} along the projected branch.` : offBranch?.effect;
-      if (matched && effect) state.latestAdvance = { ref: after.observation_ref, links, activated, remaining, ...(offBranch ? { effect: offBranch.effect } : {}) };
+      if (matched && effect) state.latestAdvance = { ref: after.observation_ref, links, activated, remaining, changedSites: changedBranch,
+        otherSites: offBranch?.changedSites ?? [], ...(offBranch ? { effect: offBranch.effect } : {}) };
       const observed = pending.length === 0 ? 'All tracked targets already showed the activated appearance before this command.'
         : activated ? `${effect}${remaining ? ` Activation is still unverified at ${remaining} more ${remaining === 1 ? 'target' : 'targets'}.` : ''}`
         : effect ? `${effect} A new target activation remains unverified.`
@@ -672,9 +750,9 @@ export function createSicGatedCascade(family = gatedCascadeId): NativeFamily<Pro
           ? [{ label: 'Target whose activation is still unverified', box: square(unverifiedSite) }] : []),
       ];
       const resolutionAnimation = effect && observedTrackedRegions(frames, second, focus);
-      return { events: [], reviewEvidence: observed,
+      return capture({ events: [], reviewEvidence: observed,
         ...(resolutionAnimation ? { resolutionAnimation } : {}),
-        ...(remaining > 0 || pending.length === 0 ? { resolutionFinding: { verdict: 'undecided' as const, observed } } : {}) };
+        ...(remaining > 0 || pending.length === 0 ? { resolutionFinding: { verdict: 'undecided' as const, observed } } : {}) });
     },
     state: () => ({ state, knowledge }),
     restore(value: NativeRecord) {
@@ -734,13 +812,14 @@ function observeOffBranchChange(first: NativeRows, second: NativeRows, layout: L
   const changedLandmark = landmarks.find(({ at }) => channelChanged(first, second, [at]));
   if (changedLandmark) {
     const { label, at } = changedLandmark;
-    return { effect: `The ${label.toLowerCase()} at ${tilePosition(at)} changed appearance while the projected branch stayed unchanged.`,
+    return { effect: `The ${label.toLowerCase()} at ${tilePosition(at)} changed appearance while the projected branch stayed unchanged.`, changedSites: [at],
       focus: [{ label: `Changed ${label.toLowerCase()}`, box: square(at) }] };
   }
   const changed = layout.cells.filter(point => patch(first, point)[4] !== patch(second, point)[4]);
   const lead = changed[0];
   if (!lead) return undefined;
   return {
+    changedSites: changed,
     effect: changed.length === 1 ? `The center of a cell outside the projected branch changed color at ${tilePosition(lead)}.`
       : `The centers of ${changed.length} cells outside the projected branch changed color, including the cell at ${tilePosition(lead)}.`,
     focus: changed.slice(0, 3).map(at => ({ label: `Changed cell at ${tilePosition(at)}`, box: square(at) })),

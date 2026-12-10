@@ -1,0 +1,3813 @@
+{
+  "schema": "sic.clarity-lot4.source-identity.v2",
+  "branch": "codex/sic-clarity-lot-4",
+  "headAuditedSha": "78666b5195d8e41e6f8d094ecdf0677781bf1d03",
+  "mainBaseSha": "966661d1a2537918c5bb9be20f980efafdabd2ef",
+  "previousAuditHeadSha": "d2bb9230ca263f06a019e71bf52acae5dee4c097",
+  "date": "2026-12-10",
+  "notACombinedCampaign": true,
+  "notEditorialAdmission": true,
+  "summary": {
+    "games": 17,
+    "privateAndAssociatedFiles": 39,
+    "identicalToIndividualNativeSourceFiles": 39,
+    "individualNativeGamesWithCurrentPrivateFiles": 17,
+    "pendingNativeGames": [],
+    "sharedBoundaryFilesIdenticalToMain": 33,
+    "aggregatorsChangedFromMain": 5,
+    "retainedDeclarationsIdenticalToMain": 96
+  },
+  "method": {
+    "source": "Arbres GitHub immuables, sous-arbre src récursif, truncated=false pour les dix sources.",
+    "fileIdentity": "Égalité des SHA de blobs Git aux chemins exacts ; aucune inférence à partir de la date du commit ou du seul succès de tests.",
+    "aggregateIdentity": "TypeScript top-level named declarations plus exact import/export deltas; all fetched source strings verified by Git blob SHA1.",
+    "aggregateLimit": "Les déclarations conservées sont identiques hors commentaires de tête. Cette identité ne qualifie ni leur anglais, ni leurs rôles, ni leur comportement natif.",
+    "receiptLimit": "Chaque reçu reste attaché à sa source. Seuls CRAF/MIND ont été rejoués sur la tête78666b51 ; les autres preuves natives gardent leurs SHAs individuels."
+  },
+  "gameSources": [
+    {
+      "game": "GRIL",
+      "headAuditedSha": "78666b5195d8e41e6f8d094ecdf0677781bf1d03",
+      "nativeSourceSha": "2c1678a3163b142d6ca0745f90e015c555adef61",
+      "nativeRunId": "48470656875",
+      "status": "individual_native_source_and_file_identity_verified",
+      "files": [
+        {
+          "path": "src/sic/choice-catalogue-rationale.ts",
+          "headBlob": "55c0b63c1828f3b4ee77a6971d3bd37bc6840fe3",
+          "nativeReferenceBlob": "55c0b63c1828f3b4ee77a6971d3bd37bc6840fe3",
+          "identical": true
+        },
+        {
+          "path": "src/sic/catalogue-comparison.ts",
+          "headBlob": "5629e8635f5613f0184469c288e67823b836191b",
+          "nativeReferenceBlob": "5629e8635f5613f0184469c288e67823b836191b",
+          "identical": true
+        },
+        {
+          "path": "src/sic/joint-catalogue-views.ts",
+          "headBlob": "2304a6b0debcba4fa6147051ca765291d8069e7b",
+          "nativeReferenceBlob": "2304a6b0debcba4fa6147051ca765291d8069e7b",
+          "identical": true
+        }
+      ],
+      "nativeActions": 74,
+      "nativeLevels": 6,
+      "nativeReceiptAttribution": "Le reçu reste attaché à nativeSourceSha ; aucune campagne commune ni qualification de cette tête n’est déduite de l’identité."
+    },
+    {
+      "game": "GARE",
+      "headAuditedSha": "78666b5195d8e41e6f8d094ecdf0677781bf1d03",
+      "nativeSourceSha": "ed3accf70678e8e32a7cafe601a9e7b56dbef820",
+      "nativeRunId": "48471529024",
+      "status": "individual_native_source_and_file_identity_verified",
+      "files": [
+        {
+          "path": "src/sic/choice-rail-transfer-rationale.ts",
+          "headBlob": "f144d079012a163b056288b5b1c51a71e550b63c",
+          "nativeReferenceBlob": "f144d079012a163b056288b5b1c51a71e550b63c",
+          "identical": true
+        },
+        {
+          "path": "src/sic/observed-rail-transfers.ts",
+          "headBlob": "75a1ee6144b6602131cf9e70755890ce1ba7fc8d",
+          "nativeReferenceBlob": "75a1ee6144b6602131cf9e70755890ce1ba7fc8d",
+          "identical": true
+        }
+      ],
+      "nativeActions": 56,
+      "nativeLevels": 6,
+      "nativeReceiptAttribution": "Le reçu reste attaché à nativeSourceSha ; aucune campagne commune ni qualification de cette tête n’est déduite de l’identité."
+    },
+    {
+      "game": "PIPE",
+      "headAuditedSha": "78666b5195d8e41e6f8d094ecdf0677781bf1d03",
+      "nativeSourceSha": "822f7bb72ed008baf0704e9d6761283b1546147c",
+      "nativeRunId": "48469574987",
+      "status": "individual_native_source_and_file_identity_verified",
+      "files": [
+        {
+          "path": "src/sic/choice-radial-rationale.ts",
+          "headBlob": "b0397a28a31fa7050676f6bc584c1382ed21aa19",
+          "nativeReferenceBlob": "b0397a28a31fa7050676f6bc584c1382ed21aa19",
+          "identical": true
+        },
+        {
+          "path": "src/sic/radial-connection.ts",
+          "headBlob": "ded525cf0d27bc6ee16b105d23d5974507a64c37",
+          "nativeReferenceBlob": "ded525cf0d27bc6ee16b105d23d5974507a64c37",
+          "identical": true
+        },
+        {
+          "path": "src/sic/radial-explanation-return.ts",
+          "headBlob": "176cb0fcafce79f11741c8fe50523f3e9d958e27",
+          "nativeReferenceBlob": "176cb0fcafce79f11741c8fe50523f3e9d958e27",
+          "identical": true
+        }
+      ],
+      "nativeActions": 84,
+      "nativeLevels": 6,
+      "nativeReceiptAttribution": "Le reçu reste attaché à nativeSourceSha ; aucune campagne commune ni qualification de cette tête n’est déduite de l’identité."
+    },
+    {
+      "game": "GABA",
+      "headAuditedSha": "78666b5195d8e41e6f8d094ecdf0677781bf1d03",
+      "nativeSourceSha": "745d9eb4618e91b1188c01d86f503f8eb59ace42",
+      "nativeRunId": "48475744479",
+      "status": "individual_native_source_and_file_identity_verified",
+      "files": [
+        {
+          "path": "src/sic/choice-ordered-support-rationale.ts",
+          "headBlob": "ef0306b1987c8280fb65fe21581ccb595434dc2f",
+          "nativeReferenceBlob": "ef0306b1987c8280fb65fe21581ccb595434dc2f",
+          "identical": true
+        },
+        {
+          "path": "src/sic/support-transfer.ts",
+          "headBlob": "886a52bdcf484d8aa4db39ce4035d3bd278bc564",
+          "nativeReferenceBlob": "886a52bdcf484d8aa4db39ce4035d3bd278bc564",
+          "identical": true
+        }
+      ],
+      "nativeActions": 447,
+      "nativeLevels": 6,
+      "nativeReceiptAttribution": "Le reçu reste attaché à nativeSourceSha ; aucune campagne commune ni qualification de cette tête n’est déduite de l’identité."
+    },
+    {
+      "game": "HANO",
+      "headAuditedSha": "78666b5195d8e41e6f8d094ecdf0677781bf1d03",
+      "nativeSourceSha": "745d9eb4618e91b1188c01d86f503f8eb59ace42",
+      "nativeRunId": "48475744479",
+      "status": "individual_native_source_and_file_identity_verified",
+      "files": [
+        {
+          "path": "src/sic/choice-pivot-cargo-rationale.ts",
+          "headBlob": "2d12c709ce6a54ba5e729f86289a19cd388ca64b",
+          "nativeReferenceBlob": "2d12c709ce6a54ba5e729f86289a19cd388ca64b",
+          "identical": true
+        },
+        {
+          "path": "src/sic/pivot-cargo.ts",
+          "headBlob": "1693f3fec5af825c23345985d8a52094ed8cc8d5",
+          "nativeReferenceBlob": "1693f3fec5af825c23345985d8a52094ed8cc8d5",
+          "identical": true
+        }
+      ],
+      "nativeActions": 60,
+      "nativeLevels": 4,
+      "nativeReceiptAttribution": "Le reçu reste attaché à nativeSourceSha ; aucune campagne commune ni qualification de cette tête n’est déduite de l’identité."
+    },
+    {
+      "game": "CN04",
+      "headAuditedSha": "78666b5195d8e41e6f8d094ecdf0677781bf1d03",
+      "nativeSourceSha": "1bdb93530c95b7e3d682f3fb0fdefb2969759214",
+      "nativeRunId": "48479980776",
+      "status": "individual_native_source_and_file_identity_verified",
+      "files": [
+        {
+          "path": "src/sic/choice-port-pairing.ts",
+          "headBlob": "bb34b006342d44e853777221c06262cce6aaa5a1",
+          "nativeReferenceBlob": "bb34b006342d44e853777221c06262cce6aaa5a1",
+          "identical": true
+        },
+        {
+          "path": "src/sic/port-pairing.ts",
+          "headBlob": "ba2e6b389a1d0e3b8fdda5f5fce578ac72efe72a",
+          "nativeReferenceBlob": "ba2e6b389a1d0e3b8fdda5f5fce578ac72efe72a",
+          "identical": true
+        }
+      ],
+      "nativeActions": 240,
+      "nativeLevels": 6,
+      "nativeReceiptAttribution": "Le reçu reste attaché à nativeSourceSha ; aucune campagne commune ni qualification de cette tête n’est déduite de l’identité."
+    },
+    {
+      "game": "HPDL",
+      "headAuditedSha": "78666b5195d8e41e6f8d094ecdf0677781bf1d03",
+      "nativeSourceSha": "1bdb93530c95b7e3d682f3fb0fdefb2969759214",
+      "nativeRunId": "48479980776",
+      "status": "individual_native_source_and_file_identity_verified",
+      "files": [
+        {
+          "path": "src/sic/choice-window-coverage-rationale.ts",
+          "headBlob": "98025017069e937785deb0924fa722c39da06d91",
+          "nativeReferenceBlob": "98025017069e937785deb0924fa722c39da06d91",
+          "identical": true
+        },
+        {
+          "path": "src/sic/window-coverage.ts",
+          "headBlob": "92ec80289417d69f76c18e169f69376b76ba6308",
+          "nativeReferenceBlob": "92ec80289417d69f76c18e169f69376b76ba6308",
+          "identical": true
+        }
+      ],
+      "nativeActions": 54,
+      "nativeLevels": 6,
+      "nativeReceiptAttribution": "Le reçu reste attaché à nativeSourceSha ; aucune campagne commune ni qualification de cette tête n’est déduite de l’identité."
+    },
+    {
+      "game": "MIND",
+      "headAuditedSha": "78666b5195d8e41e6f8d094ecdf0677781bf1d03",
+      "nativeSourceSha": "78666b5195d8e41e6f8d094ecdf0677781bf1d03",
+      "nativeRunId": "48482958716",
+      "status": "individual_native_source_and_file_identity_verified",
+      "files": [
+        {
+          "path": "src/sic/choice-feedback-trial-rationale.ts",
+          "headBlob": "121dedae14362eb57ab82c54d4a89c858bceec70",
+          "nativeReferenceBlob": "121dedae14362eb57ab82c54d4a89c858bceec70",
+          "identical": true
+        },
+        {
+          "path": "src/sic/feedback-trial.ts",
+          "headBlob": "2fdd118668627f4d39d19a1906094f94d4b1b92d",
+          "nativeReferenceBlob": "2fdd118668627f4d39d19a1906094f94d4b1b92d",
+          "identical": true
+        }
+      ],
+      "nativeActions": 93,
+      "nativeLevels": 6,
+      "nativeReceiptAttribution": "Le reçu reste attaché à nativeSourceSha ; aucune campagne commune ni qualification de cette tête n’est déduite de l’identité."
+    },
+    {
+      "game": "PORT",
+      "headAuditedSha": "78666b5195d8e41e6f8d094ecdf0677781bf1d03",
+      "nativeSourceSha": "b525faabad37ac45a63c6fc51a8fb4ca7983f799",
+      "nativeRunId": "48479717980",
+      "status": "individual_native_source_and_file_identity_verified",
+      "files": [
+        {
+          "path": "src/sic/choice-paired-passage-rationale.ts",
+          "headBlob": "e4794d95ce8623b6e4c2e0a61c483e89b5557d15",
+          "nativeReferenceBlob": "e4794d95ce8623b6e4c2e0a61c483e89b5557d15",
+          "identical": true
+        },
+        {
+          "path": "src/sic/paired-passage.ts",
+          "headBlob": "65027254a23468e76a37fde9da1ca8405cd4b25a",
+          "nativeReferenceBlob": "65027254a23468e76a37fde9da1ca8405cd4b25a",
+          "identical": true
+        }
+      ],
+      "nativeActions": 116,
+      "nativeLevels": 6,
+      "nativeReceiptAttribution": "Le reçu reste attaché à nativeSourceSha ; aucune campagne commune ni qualification de cette tête n’est déduite de l’identité."
+    },
+    {
+      "game": "S5I5",
+      "headAuditedSha": "78666b5195d8e41e6f8d094ecdf0677781bf1d03",
+      "nativeSourceSha": "b525faabad37ac45a63c6fc51a8fb4ca7983f799",
+      "nativeRunId": "48479717980",
+      "status": "individual_native_source_and_file_identity_verified",
+      "files": [
+        {
+          "path": "src/sic/choice-gauge-rationale.ts",
+          "headBlob": "98777d702e9db73eaed569030435a54dfc2b9a63",
+          "nativeReferenceBlob": "98777d702e9db73eaed569030435a54dfc2b9a63",
+          "identical": true
+        },
+        {
+          "path": "src/sic/marked-gauge.ts",
+          "headBlob": "1d11d5c740b1a77929c79bd3c362d026f21e8508",
+          "nativeReferenceBlob": "1d11d5c740b1a77929c79bd3c362d026f21e8508",
+          "identical": true
+        },
+        {
+          "path": "src/sic/coupled-gauge-route.ts",
+          "headBlob": "75ff2b064cadcb0f4dc2a4807c6ca949888f51fb",
+          "nativeReferenceBlob": "75ff2b064cadcb0f4dc2a4807c6ca949888f51fb",
+          "identical": true
+        }
+      ],
+      "nativeActions": 252,
+      "nativeLevels": 8,
+      "nativeReceiptAttribution": "Le reçu reste attaché à nativeSourceSha ; aucune campagne commune ni qualification de cette tête n’est déduite de l’identité."
+    },
+    {
+      "game": "SC25",
+      "headAuditedSha": "78666b5195d8e41e6f8d094ecdf0677781bf1d03",
+      "nativeSourceSha": "b525faabad37ac45a63c6fc51a8fb4ca7983f799",
+      "nativeRunId": "48479717980",
+      "status": "individual_native_source_and_file_identity_verified",
+      "files": [
+        {
+          "path": "src/sic/choice-cue-rationale.ts",
+          "headBlob": "4e3d0251d347c043c7f1c9ff1106f31b8dbf3260",
+          "nativeReferenceBlob": "4e3d0251d347c043c7f1c9ff1106f31b8dbf3260",
+          "identical": true
+        },
+        {
+          "path": "src/sic/reproduce-cue.ts",
+          "headBlob": "2260fcf4336aac8505ba8c1f0fd06239b0ee84da",
+          "nativeReferenceBlob": "2260fcf4336aac8505ba8c1f0fd06239b0ee84da",
+          "identical": true
+        }
+      ],
+      "nativeActions": 153,
+      "nativeLevels": 6,
+      "nativeReceiptAttribution": "Le reçu reste attaché à nativeSourceSha ; aucune campagne commune ni qualification de cette tête n’est déduite de l’identité."
+    },
+    {
+      "game": "SERI",
+      "headAuditedSha": "78666b5195d8e41e6f8d094ecdf0677781bf1d03",
+      "nativeSourceSha": "57a94cee059e66d9b3ff5651528bef8e57ebbb93",
+      "nativeRunId": "48478834894",
+      "status": "individual_native_source_and_file_identity_verified",
+      "files": [
+        {
+          "path": "src/sic/choice-visual-pattern.ts",
+          "headBlob": "0f1541a7a62c2562100d03655128fc7fe8bb7e52",
+          "nativeReferenceBlob": "0f1541a7a62c2562100d03655128fc7fe8bb7e52",
+          "identical": true
+        },
+        {
+          "path": "src/sic/visual-pattern.ts",
+          "headBlob": "a83d147877e185ab4afb68630db2e04b33911754",
+          "nativeReferenceBlob": "a83d147877e185ab4afb68630db2e04b33911754",
+          "identical": true
+        }
+      ],
+      "nativeActions": 54,
+      "nativeLevels": 6,
+      "nativeReceiptAttribution": "Le reçu reste attaché à nativeSourceSha ; aucune campagne commune ni qualification de cette tête n’est déduite de l’identité."
+    },
+    {
+      "game": "CRAF",
+      "headAuditedSha": "78666b5195d8e41e6f8d094ecdf0677781bf1d03",
+      "nativeSourceSha": "78666b5195d8e41e6f8d094ecdf0677781bf1d03",
+      "nativeRunId": "48482958716",
+      "status": "individual_native_source_and_file_identity_verified",
+      "files": [
+        {
+          "path": "src/sic/choice-symbol-contribution.ts",
+          "headBlob": "038eea621bcfd086c2e16ff57da47ea3091b6437",
+          "nativeReferenceBlob": "038eea621bcfd086c2e16ff57da47ea3091b6437",
+          "identical": true
+        },
+        {
+          "path": "src/sic/symbol-contribution.ts",
+          "headBlob": "6451cafae7ecdb1f912227ffc767112aff6de1bb",
+          "nativeReferenceBlob": "6451cafae7ecdb1f912227ffc767112aff6de1bb",
+          "identical": true
+        }
+      ],
+      "nativeActions": 106,
+      "nativeLevels": 6,
+      "nativeReceiptAttribution": "Le reçu reste attaché à nativeSourceSha ; aucune campagne commune ni qualification de cette tête n’est déduite de l’identité."
+    },
+    {
+      "game": "TICT",
+      "headAuditedSha": "78666b5195d8e41e6f8d094ecdf0677781bf1d03",
+      "nativeSourceSha": "f12a6fb95fee7a6fc53da59ca81f8b7ea83c6def",
+      "nativeRunId": "48479074026",
+      "status": "individual_native_source_and_file_identity_verified",
+      "files": [
+        {
+          "path": "src/sic/choice-line-placement-rationale.ts",
+          "headBlob": "401ce09bc5f1d1aed0a7df548e897346ccfcc89a",
+          "nativeReferenceBlob": "401ce09bc5f1d1aed0a7df548e897346ccfcc89a",
+          "identical": true
+        },
+        {
+          "path": "src/sic/observed-line-placement.ts",
+          "headBlob": "cd6a09baa7853d6a70c65c784d38c14d4226b2a7",
+          "nativeReferenceBlob": "cd6a09baa7853d6a70c65c784d38c14d4226b2a7",
+          "identical": true
+        },
+        {
+          "path": "src/sic/choice-control-probe-rationale.ts",
+          "headBlob": "e47c4169ae19bf2cab15d9290ca49f3fe88806f3",
+          "nativeReferenceBlob": "e47c4169ae19bf2cab15d9290ca49f3fe88806f3",
+          "identical": true
+        },
+        {
+          "path": "src/sic/contrast-controls.ts",
+          "headBlob": "75ca0f384250e027fd593446579ee730c74b5917",
+          "nativeReferenceBlob": "75ca0f384250e027fd593446579ee730c74b5917",
+          "identical": true
+        }
+      ],
+      "nativeActions": 58,
+      "nativeLevels": 6,
+      "nativeReceiptAttribution": "Le reçu reste attaché à nativeSourceSha ; aucune campagne commune ni qualification de cette tête n’est déduite de l’identité."
+    },
+    {
+      "game": "ZIPP",
+      "headAuditedSha": "78666b5195d8e41e6f8d094ecdf0677781bf1d03",
+      "nativeSourceSha": "f12a6fb95fee7a6fc53da59ca81f8b7ea83c6def",
+      "nativeRunId": "48479074026",
+      "status": "individual_native_source_and_file_identity_verified",
+      "files": [
+        {
+          "path": "src/sic/choice-trace-coverage-rationale.ts",
+          "headBlob": "efe52b56a43da260d2119ee6ed769551c4800f90",
+          "nativeReferenceBlob": "efe52b56a43da260d2119ee6ed769551c4800f90",
+          "identical": true
+        },
+        {
+          "path": "src/sic/trace-coverage.ts",
+          "headBlob": "160dc8adb72bb3d9e2dae435aa8166b47a7183af",
+          "nativeReferenceBlob": "160dc8adb72bb3d9e2dae435aa8166b47a7183af",
+          "identical": true
+        }
+      ],
+      "nativeActions": 101,
+      "nativeLevels": 6,
+      "nativeReceiptAttribution": "Le reçu reste attaché à nativeSourceSha ; aucune campagne commune ni qualification de cette tête n’est déduite de l’identité."
+    },
+    {
+      "game": "FOGW",
+      "headAuditedSha": "78666b5195d8e41e6f8d094ecdf0677781bf1d03",
+      "nativeSourceSha": "d2bb9230ca263f06a019e71bf52acae5dee4c097",
+      "nativeRunId": "48481898597",
+      "status": "individual_native_source_and_file_identity_verified",
+      "files": [
+        {
+          "path": "src/sic/choice-reception-access-rationale.ts",
+          "headBlob": "fb23246b1c0f9daeb7d1bdb3df019cfa16a3d478",
+          "nativeReferenceBlob": "fb23246b1c0f9daeb7d1bdb3df019cfa16a3d478",
+          "identical": true
+        },
+        {
+          "path": "src/sic/reception-access.ts",
+          "headBlob": "eba951f54ffeb901bf40a9c48fc1bc08b37e5aa9",
+          "nativeReferenceBlob": "eba951f54ffeb901bf40a9c48fc1bc08b37e5aa9",
+          "identical": true
+        }
+      ],
+      "nativeActions": 173,
+      "nativeLevels": 6,
+      "nativeReceiptAttribution": "Le reçu reste attaché à nativeSourceSha ; aucune campagne commune ni qualification de cette tête n’est déduite de l’identité."
+    },
+    {
+      "game": "WA30",
+      "headAuditedSha": "78666b5195d8e41e6f8d094ecdf0677781bf1d03",
+      "nativeSourceSha": "d2bb9230ca263f06a019e71bf52acae5dee4c097",
+      "nativeRunId": "48481898597",
+      "status": "individual_native_source_and_file_identity_verified",
+      "files": [
+        {
+          "path": "src/sic/choice-oriented-delivery-rationale.ts",
+          "headBlob": "8b55222c712b0e93aa10e9fd8c38bfffe1020992",
+          "nativeReferenceBlob": "8b55222c712b0e93aa10e9fd8c38bfffe1020992",
+          "identical": true
+        },
+        {
+          "path": "src/sic/oriented-delivery.ts",
+          "headBlob": "ed69fb730c79b8d34adef867c317ee9f4426f067",
+          "nativeReferenceBlob": "ed69fb730c79b8d34adef867c317ee9f4426f067",
+          "identical": true
+        }
+      ],
+      "nativeActions": 613,
+      "nativeLevels": 9,
+      "nativeReceiptAttribution": "Le reçu reste attaché à nativeSourceSha ; aucune campagne commune ni qualification de cette tête n’est déduite de l’identité."
+    }
+  ],
+  "nativeResultsBySource": [
+    {
+      "sourceSha": "2c1678a3163b142d6ca0745f90e015c555adef61",
+      "runId": "48470656875",
+      "archive": "/home/agent/lot4-artifacts/gril-2c1678a3.zip",
+      "archiveSha256": "92c781008a3c5cc29d67bd9a226841a09f2d0603928e23d9bc81f7f712c5e53d",
+      "receiptMember": "receipt.json",
+      "receiptSha256": "8290a634df114bf1a6615795d2aba0de05b83b09d69cca8b647b3d72a077f68a",
+      "runValidation": {
+        "typecheck": {
+          "exitCode": 0,
+          "signal": null
+        },
+        "targeted-tests": {
+          "exitCode": 0,
+          "signal": null
+        },
+        "native-replay": {
+          "exitCode": 0,
+          "signal": null
+        }
+      },
+      "individualResults": [
+        {
+          "game": "GRIL",
+          "sourceSha": "2c1678a3163b142d6ca0745f90e015c555adef61",
+          "sourceDirty": false,
+          "startLevel": 1,
+          "workers": 1,
+          "actions": 74,
+          "levels": 6,
+          "target": 6,
+          "reason": "target_levels_completed",
+          "trace": "dcd42dfed5d6c41635dfc75f4d738474033d15c316844fec2afd4ef1a3350256",
+          "sameTrace": true,
+          "sameEffects": true,
+          "sameLevelPrefixes": true,
+          "sameBudgets": true,
+          "recoveryEvents": 0,
+          "perLevel": [
+            {
+              "level": 1,
+              "won": true,
+              "actions": 5,
+              "activeMs": 2116,
+              "prefixHash": "49a513dfb37eaa93918ae558e9f58e8805c02ba465d111877b1c5b9d49e4290e"
+            },
+            {
+              "level": 2,
+              "won": true,
+              "actions": 5,
+              "activeMs": 1134,
+              "prefixHash": "6ddf5b81c59b00bcc79da29779fa6b006a1d6e7fbf0716b27173ffae46152a60"
+            },
+            {
+              "level": 3,
+              "won": true,
+              "actions": 8,
+              "activeMs": 1962,
+              "prefixHash": "abc84989719856b7e0d1bb671577f69fc1c74432cef9845adfcc9ae892d15738"
+            },
+            {
+              "level": 4,
+              "won": true,
+              "actions": 8,
+              "activeMs": 2317,
+              "prefixHash": "70988d27983832f13fc1e87434cfbf26ef167971447d800e0a5098931686b81d"
+            },
+            {
+              "level": 5,
+              "won": true,
+              "actions": 13,
+              "activeMs": 4218,
+              "prefixHash": "53c7fb2dcd63ee2d51a0b88ec9c8cdda8866c968d746ac86a479f394ec14aad8"
+            },
+            {
+              "level": 6,
+              "won": true,
+              "actions": 35,
+              "activeMs": 15613,
+              "prefixHash": "dcd42dfed5d6c41635dfc75f4d738474033d15c316844fec2afd4ef1a3350256"
+            }
+          ],
+          "receiptApplication": "individual_source_only"
+        }
+      ]
+    },
+    {
+      "sourceSha": "ed3accf70678e8e32a7cafe601a9e7b56dbef820",
+      "runId": "48471529024",
+      "archive": "/home/agent/lot4-artifacts/gare-ed3accf7.zip",
+      "archiveSha256": "d7b2047a8c75d578dda3ca7dc5a9c402e21c4e4bde987a13fc0a0a6a1318468c",
+      "receiptMember": "receipt.json",
+      "receiptSha256": "d5efb77762523b36d1d56491b7161d519a73dcecf89d131545d06a42f60f13a0",
+      "runValidation": {
+        "typecheck": {
+          "exitCode": 0,
+          "signal": null
+        },
+        "targeted-tests": {
+          "exitCode": 0,
+          "signal": null
+        },
+        "native-replay": {
+          "exitCode": 0,
+          "signal": null
+        }
+      },
+      "individualResults": [
+        {
+          "game": "GARE",
+          "sourceSha": "ed3accf70678e8e32a7cafe601a9e7b56dbef820",
+          "sourceDirty": false,
+          "startLevel": 1,
+          "workers": 1,
+          "actions": 56,
+          "levels": 6,
+          "target": 6,
+          "reason": "target_levels_completed",
+          "trace": "ed547a8b2551602137ca68a2415a851f6c5866d8a0c26626e94729d71ab00d7d",
+          "sameTrace": true,
+          "sameEffects": false,
+          "sameLevelPrefixes": true,
+          "sameBudgets": true,
+          "recoveryEvents": 0,
+          "perLevel": [
+            {
+              "level": 1,
+              "won": true,
+              "actions": 7,
+              "activeMs": 2588,
+              "prefixHash": "c552c7455c13620e07510ea9b520e28aee3e34823a6eeef2376655b72897ba09"
+            },
+            {
+              "level": 2,
+              "won": true,
+              "actions": 9,
+              "activeMs": 2391,
+              "prefixHash": "cbf5e59a0e7da0267b2ce19bfbd9cf51aed6d61d71d01529f55f6b3c138a16b5"
+            },
+            {
+              "level": 3,
+              "won": true,
+              "actions": 2,
+              "activeMs": 394,
+              "prefixHash": "8a654395ddd0f33239bc9ed3a9074da6fb4545b819e3f8ec3c59da92d5cfb277"
+            },
+            {
+              "level": 4,
+              "won": true,
+              "actions": 16,
+              "activeMs": 3585,
+              "prefixHash": "b62fbacbe5f3e2c9ac292121bec103c045ca02d69cdccbc0a9e0a64c260c4439"
+            },
+            {
+              "level": 5,
+              "won": true,
+              "actions": 16,
+              "activeMs": 3668,
+              "prefixHash": "1702f3d7cc85f353ba05208843723eca6dff35824cef26715710d8fbf2085501"
+            },
+            {
+              "level": 6,
+              "won": true,
+              "actions": 6,
+              "activeMs": 1165,
+              "prefixHash": "ed547a8b2551602137ca68a2415a851f6c5866d8a0c26626e94729d71ab00d7d"
+            }
+          ],
+          "receiptApplication": "individual_source_only"
+        }
+      ]
+    },
+    {
+      "sourceSha": "822f7bb72ed008baf0704e9d6761283b1546147c",
+      "runId": "48469574987",
+      "archive": "/home/agent/lot4-artifacts/priority-822f7bb7.zip",
+      "archiveSha256": "6841d0bcd8bbc555c56f62930eb631d67b5422891782e253692e6f6a5e74e73c",
+      "receiptMember": "receipt.json",
+      "receiptSha256": "39d18e14b39ad42ebae5db19f9251afdc830aace186e35b4db0cc46f54900c7a",
+      "runValidation": {
+        "typecheck": {
+          "exitCode": 0,
+          "signal": null
+        },
+        "targeted-tests": {
+          "exitCode": 0,
+          "signal": null
+        },
+        "native-replay": {
+          "exitCode": 0,
+          "signal": null
+        }
+      },
+      "individualResults": [
+        {
+          "game": "PIPE",
+          "sourceSha": "822f7bb72ed008baf0704e9d6761283b1546147c",
+          "sourceDirty": false,
+          "startLevel": 1,
+          "workers": 1,
+          "actions": 84,
+          "levels": 6,
+          "target": 6,
+          "reason": "target_levels_completed",
+          "trace": "daf90fdb077f94f49d6845e5789191a2d28fb188c1e829d8aeb99cb69ab4c6d9",
+          "sameTrace": true,
+          "sameEffects": false,
+          "sameLevelPrefixes": true,
+          "sameBudgets": true,
+          "recoveryEvents": 0,
+          "perLevel": [
+            {
+              "level": 1,
+              "won": true,
+              "actions": 4,
+              "activeMs": 1478,
+              "prefixHash": "9537f4eff9c22c027b3376d3a93cf17b4eb40cbbcb908ddecf23691b0d277c0a"
+            },
+            {
+              "level": 2,
+              "won": true,
+              "actions": 8,
+              "activeMs": 1260,
+              "prefixHash": "8ddd521805b5e8b11a4d3019fba05c2b042c918fb9de213022149cffcf238420"
+            },
+            {
+              "level": 3,
+              "won": true,
+              "actions": 15,
+              "activeMs": 3120,
+              "prefixHash": "98db10b2b1d229624dc8fb871355d2b4e5b20aa482e9df9a6a868df8ffbfdf93"
+            },
+            {
+              "level": 4,
+              "won": true,
+              "actions": 14,
+              "activeMs": 2717,
+              "prefixHash": "f9fb4cceadbcee9c4319fa851699f515632b75dfaf99bc7e5c22f8ef8cd52299"
+            },
+            {
+              "level": 5,
+              "won": true,
+              "actions": 19,
+              "activeMs": 4786,
+              "prefixHash": "ef7d73a271a90abe507c0e288ed33e6b157cd32530dc845e36eba5fb990b6b6a"
+            },
+            {
+              "level": 6,
+              "won": true,
+              "actions": 24,
+              "activeMs": 6199,
+              "prefixHash": "daf90fdb077f94f49d6845e5789191a2d28fb188c1e829d8aeb99cb69ab4c6d9"
+            }
+          ],
+          "receiptApplication": "individual_source_only"
+        }
+      ]
+    },
+    {
+      "sourceSha": "745d9eb4618e91b1188c01d86f503f8eb59ace42",
+      "runId": "48475744479",
+      "archive": "/home/agent/lot4-artifacts/series03-745d9eb4.zip",
+      "archiveSha256": "a8886c7e86fd247bc8ce8d7e90f89055862a6f7effb89a18f0791d4a6efa7894",
+      "receiptMember": "receipt.json",
+      "receiptSha256": "46a107945ab12cf040186a7562f2a5b9af3b0db30befbfcb90596c3555afd881",
+      "runValidation": {
+        "typecheck": {
+          "exitCode": 0,
+          "signal": null
+        },
+        "targeted-tests": {
+          "exitCode": 0,
+          "signal": null
+        },
+        "native-replay": {
+          "exitCode": 0,
+          "signal": null
+        }
+      },
+      "individualResults": [
+        {
+          "game": "GABA",
+          "sourceSha": "745d9eb4618e91b1188c01d86f503f8eb59ace42",
+          "sourceDirty": false,
+          "startLevel": 1,
+          "workers": 1,
+          "actions": 447,
+          "levels": 6,
+          "target": 6,
+          "reason": "target_levels_completed",
+          "trace": "6e150708fd23daf07480d4e310a4fe9855659861132d179b26a9a9822cc412cc",
+          "sameTrace": true,
+          "sameEffects": true,
+          "sameLevelPrefixes": true,
+          "sameBudgets": true,
+          "recoveryEvents": 0,
+          "perLevel": [
+            {
+              "level": 1,
+              "won": true,
+              "actions": 47,
+              "activeMs": 6090,
+              "prefixHash": "0d8e377ccf65a5dba2b576f1d917a66478ccc0d59a03c6be1ae81550d1ea9a7d"
+            },
+            {
+              "level": 2,
+              "won": true,
+              "actions": 37,
+              "activeMs": 4530,
+              "prefixHash": "d8e84441f18b906b07106f0e72ad42f49a461e36cdb53e6e462dc31bbec2baa6"
+            },
+            {
+              "level": 3,
+              "won": true,
+              "actions": 67,
+              "activeMs": 8740,
+              "prefixHash": "a0627f59c092de0e16b6e6e10bb8de142ed57cf265c8da6d49bfc4375225e16c"
+            },
+            {
+              "level": 4,
+              "won": true,
+              "actions": 88,
+              "activeMs": 13106,
+              "prefixHash": "7caac7d46109ffbf5b01b2c8379443abafeb7a7133588dee28aba778cac70377"
+            },
+            {
+              "level": 5,
+              "won": true,
+              "actions": 106,
+              "activeMs": 18665,
+              "prefixHash": "865b551d1c70fe9086b7762930e160f85039918bd397876d352d576127adaba2"
+            },
+            {
+              "level": 6,
+              "won": true,
+              "actions": 102,
+              "activeMs": 22412,
+              "prefixHash": "6e150708fd23daf07480d4e310a4fe9855659861132d179b26a9a9822cc412cc"
+            }
+          ],
+          "receiptApplication": "individual_source_only"
+        },
+        {
+          "game": "HANO",
+          "sourceSha": "745d9eb4618e91b1188c01d86f503f8eb59ace42",
+          "sourceDirty": false,
+          "startLevel": 1,
+          "workers": 1,
+          "actions": 60,
+          "levels": 4,
+          "target": 4,
+          "reason": "target_levels_completed",
+          "trace": "3a543fb12eab86430572d635d4ae17daa7d702b6137b58dfaea981b5946707fb",
+          "sameTrace": true,
+          "sameEffects": true,
+          "sameLevelPrefixes": true,
+          "sameBudgets": true,
+          "recoveryEvents": 0,
+          "perLevel": [
+            {
+              "level": 1,
+              "won": true,
+              "actions": 6,
+              "activeMs": 1541,
+              "prefixHash": "408b29ae198b9fb6c4cd85cff5958c67637634e7ace5c7207b1e5c7f7aac367e"
+            },
+            {
+              "level": 2,
+              "won": true,
+              "actions": 10,
+              "activeMs": 1766,
+              "prefixHash": "14e4dc41fe2cad4a38b0ee5d0f32c36949dd63a15e0cf28ef0ddf670d849d904"
+            },
+            {
+              "level": 3,
+              "won": true,
+              "actions": 14,
+              "activeMs": 2698,
+              "prefixHash": "7b9c9242417542ccf31f0b2b634d568c73ea216890bf7958f7cdbaa184f20368"
+            },
+            {
+              "level": 4,
+              "won": true,
+              "actions": 30,
+              "activeMs": 6504,
+              "prefixHash": "3a543fb12eab86430572d635d4ae17daa7d702b6137b58dfaea981b5946707fb"
+            }
+          ],
+          "receiptApplication": "individual_source_only"
+        }
+      ]
+    },
+    {
+      "sourceSha": "1bdb93530c95b7e3d682f3fb0fdefb2969759214",
+      "runId": "48479980776",
+      "archive": "/home/agent/lot4-artifacts/series02-04-1bdb9353.zip",
+      "archiveSha256": "0adc71de7fcee063b7ba2ecdb0f97367deda4f5ff288506804f0b7a4698c85bd",
+      "receiptMember": "receipt.json",
+      "receiptSha256": "33812b5410301853c63c8731715ee700723cbb2b375f44f89ff759bd450d67d9",
+      "runValidation": {
+        "typecheck": {
+          "exitCode": 0,
+          "signal": null
+        },
+        "targeted-tests": {
+          "exitCode": 0,
+          "signal": null
+        },
+        "native-replay": {
+          "exitCode": 0,
+          "signal": null
+        }
+      },
+      "individualResults": [
+        {
+          "game": "CN04",
+          "sourceSha": "1bdb93530c95b7e3d682f3fb0fdefb2969759214",
+          "sourceDirty": false,
+          "startLevel": 1,
+          "workers": 1,
+          "actions": 240,
+          "levels": 6,
+          "target": 6,
+          "reason": "target_levels_completed",
+          "trace": "9e71d73eb2dbe22346cc0c9e2837c16d83a75ffabffff44046682f5f2bac8965",
+          "sameTrace": true,
+          "sameEffects": true,
+          "sameLevelPrefixes": true,
+          "sameBudgets": true,
+          "recoveryEvents": 0,
+          "perLevel": [
+            {
+              "level": 1,
+              "won": true,
+              "actions": 18,
+              "activeMs": 4293,
+              "prefixHash": "2ca5cca4d493d40e38003380887a1cb178c887d645fdde548434b2a37b708205"
+            },
+            {
+              "level": 2,
+              "won": true,
+              "actions": 43,
+              "activeMs": 11308,
+              "prefixHash": "519ef9d4bfa5b6a4ed35dc1da90987543cb80315601f53e70a1f862e78240dcd"
+            },
+            {
+              "level": 3,
+              "won": true,
+              "actions": 32,
+              "activeMs": 9892,
+              "prefixHash": "75544b9500b73025160cbae35e1fa42e4be301d4aa6b94b165e233bc86e360bc"
+            },
+            {
+              "level": 4,
+              "won": true,
+              "actions": 43,
+              "activeMs": 9744,
+              "prefixHash": "53d3e9a4b008c1b7b4bf58818d07046a7868316f08e8cc84e8d5d18d74e0d801"
+            },
+            {
+              "level": 5,
+              "won": true,
+              "actions": 55,
+              "activeMs": 14719,
+              "prefixHash": "5b825d9793a7d32646aee38390b3da8628ea3bae4122c0481c2092e1aa4cbab7"
+            },
+            {
+              "level": 6,
+              "won": true,
+              "actions": 49,
+              "activeMs": 21672,
+              "prefixHash": "9e71d73eb2dbe22346cc0c9e2837c16d83a75ffabffff44046682f5f2bac8965"
+            }
+          ],
+          "receiptApplication": "individual_source_only"
+        },
+        {
+          "game": "HPDL",
+          "sourceSha": "1bdb93530c95b7e3d682f3fb0fdefb2969759214",
+          "sourceDirty": false,
+          "startLevel": 1,
+          "workers": 1,
+          "actions": 54,
+          "levels": 6,
+          "target": 6,
+          "reason": "target_levels_completed",
+          "trace": "08163cf885f8d1190aff44dc452a0371fe491974fd30a56fba9abae96c1b2e65",
+          "sameTrace": true,
+          "sameEffects": true,
+          "sameLevelPrefixes": true,
+          "sameBudgets": true,
+          "recoveryEvents": 0,
+          "perLevel": [
+            {
+              "level": 1,
+              "won": true,
+              "actions": 3,
+              "activeMs": 1811,
+              "prefixHash": "f7846b0ca5124e398aaf804a8cfd7ae2087694da1576a9cc12f7c5f9248db9cf"
+            },
+            {
+              "level": 2,
+              "won": true,
+              "actions": 6,
+              "activeMs": 2304,
+              "prefixHash": "b011368dd62e32a83aece3e61e84372b45fd851bd60e9aaae257dd432d4a3c81"
+            },
+            {
+              "level": 3,
+              "won": true,
+              "actions": 7,
+              "activeMs": 2620,
+              "prefixHash": "955e21e228f495a249ec2318679ecdf840529aeeccb4ddab9118986759f4d6c1"
+            },
+            {
+              "level": 4,
+              "won": true,
+              "actions": 7,
+              "activeMs": 2831,
+              "prefixHash": "a1c15b30143163d05365c169bd4122c4290c398dcc06a1302f53492f887f26df"
+            },
+            {
+              "level": 5,
+              "won": true,
+              "actions": 11,
+              "activeMs": 4506,
+              "prefixHash": "a0602bcceebc7de12ea90d0f8392f241b9a7afc4568af2e8fbd2f6e4884d436e"
+            },
+            {
+              "level": 6,
+              "won": true,
+              "actions": 20,
+              "activeMs": 20531,
+              "prefixHash": "08163cf885f8d1190aff44dc452a0371fe491974fd30a56fba9abae96c1b2e65"
+            }
+          ],
+          "receiptApplication": "individual_source_only"
+        },
+        {
+          "game": "MIND",
+          "sourceSha": "1bdb93530c95b7e3d682f3fb0fdefb2969759214",
+          "sourceDirty": false,
+          "startLevel": 1,
+          "workers": 1,
+          "actions": 93,
+          "levels": 6,
+          "target": 6,
+          "reason": "target_levels_completed",
+          "trace": "7a9cac0f1e17d2904152b04479b45764a0834dff75c3426db1e90333f2785001",
+          "sameTrace": true,
+          "sameEffects": true,
+          "sameLevelPrefixes": true,
+          "sameBudgets": true,
+          "recoveryEvents": 0,
+          "perLevel": [
+            {
+              "level": 1,
+              "won": true,
+              "actions": 8,
+              "activeMs": 2558,
+              "prefixHash": "d2af6be8e55804dace772b7227f902dc86056bea5dedae2a4b1532f3c0c87a50"
+            },
+            {
+              "level": 2,
+              "won": true,
+              "actions": 8,
+              "activeMs": 1250,
+              "prefixHash": "9f38a5c35f0a01e49e2ba5e2d938847a32885c6318e0ecc8a1aa5b6f5dce854e"
+            },
+            {
+              "level": 3,
+              "won": true,
+              "actions": 15,
+              "activeMs": 3552,
+              "prefixHash": "87c9e8ea28823f9739418f2da13069e3bf4d7328efbb01da1b368d85dd55962f"
+            },
+            {
+              "level": 4,
+              "won": true,
+              "actions": 20,
+              "activeMs": 4909,
+              "prefixHash": "a274d547bfcbce2b2f800fd747dfa6e290203a4a76354e31b4050f3ce089efdf"
+            },
+            {
+              "level": 5,
+              "won": true,
+              "actions": 18,
+              "activeMs": 4414,
+              "prefixHash": "92f4417e31aab2a43dd3f53313cd204c6a36b2f19d5f231a9643c8b80bb47a26"
+            },
+            {
+              "level": 6,
+              "won": true,
+              "actions": 24,
+              "activeMs": 6259,
+              "prefixHash": "7a9cac0f1e17d2904152b04479b45764a0834dff75c3426db1e90333f2785001"
+            }
+          ],
+          "receiptApplication": "historical_native_only_after_later_private_delta"
+        }
+      ]
+    },
+    {
+      "sourceSha": "b525faabad37ac45a63c6fc51a8fb4ca7983f799",
+      "runId": "48479717980",
+      "archive": "/home/agent/lot4-artifacts/series05-b525faab.zip",
+      "archiveSha256": "d0d6c31518310c6c00a5bb83743de938a3f5e7fa7f66a61d9510082eb0c82aa8",
+      "receiptMember": "receipt.json",
+      "receiptSha256": "9b4f5cd3d71c614dfed0b819be9d5ccfe145b70576c3bd285e66be46e3f0ebb8",
+      "runValidation": {
+        "typecheck": {
+          "exitCode": 0,
+          "signal": null
+        },
+        "targeted-tests": {
+          "exitCode": 0,
+          "signal": null
+        },
+        "native-replay": {
+          "exitCode": 0,
+          "signal": null
+        }
+      },
+      "individualResults": [
+        {
+          "game": "PORT",
+          "sourceSha": "b525faabad37ac45a63c6fc51a8fb4ca7983f799",
+          "sourceDirty": false,
+          "startLevel": 1,
+          "workers": 1,
+          "actions": 116,
+          "levels": 6,
+          "target": 6,
+          "reason": "target_levels_completed",
+          "trace": "6ac0996092896e035f77015d8a6f76a5aaba6857ca936c6af7832723877834e1",
+          "sameTrace": true,
+          "sameEffects": true,
+          "sameLevelPrefixes": true,
+          "sameBudgets": true,
+          "recoveryEvents": 0,
+          "perLevel": [
+            {
+              "level": 1,
+              "won": true,
+              "actions": 16,
+              "activeMs": 2699,
+              "prefixHash": "e98e2dedd56d2d3ccd3342bdfb540d587d480b26de079f771e319927b6347d0f"
+            },
+            {
+              "level": 2,
+              "won": true,
+              "actions": 18,
+              "activeMs": 2356,
+              "prefixHash": "a239c076afa87ac90d72495f49ef5b1dfc7940dc9fe41c06ed47caf77527eb30"
+            },
+            {
+              "level": 3,
+              "won": true,
+              "actions": 26,
+              "activeMs": 5153,
+              "prefixHash": "7e97f58690f565a8855015ed27c827650482f4451a384aecaeba030d68082111"
+            },
+            {
+              "level": 4,
+              "won": true,
+              "actions": 19,
+              "activeMs": 4050,
+              "prefixHash": "f344e23b021c3f61d6c675ddde407141e2f7ef317cd1f93fe70fd73045414875"
+            },
+            {
+              "level": 5,
+              "won": true,
+              "actions": 19,
+              "activeMs": 4358,
+              "prefixHash": "95080a9cfa4725b41e802d91c0de44446e849cd2e09d4b4413945a85fbc1927e"
+            },
+            {
+              "level": 6,
+              "won": true,
+              "actions": 18,
+              "activeMs": 5901,
+              "prefixHash": "6ac0996092896e035f77015d8a6f76a5aaba6857ca936c6af7832723877834e1"
+            }
+          ],
+          "receiptApplication": "individual_source_only"
+        },
+        {
+          "game": "S5I5",
+          "sourceSha": "b525faabad37ac45a63c6fc51a8fb4ca7983f799",
+          "sourceDirty": false,
+          "startLevel": 1,
+          "workers": 1,
+          "actions": 252,
+          "levels": 8,
+          "target": 8,
+          "reason": "target_levels_completed",
+          "trace": "c722a6f5f89b9ae5ad6dcf31ae248dd7bf78f2e9ef515f37ff7709999d74db37",
+          "sameTrace": true,
+          "sameEffects": true,
+          "sameLevelPrefixes": true,
+          "sameBudgets": true,
+          "recoveryEvents": 0,
+          "perLevel": [
+            {
+              "level": 1,
+              "won": true,
+              "actions": 13,
+              "activeMs": 2421,
+              "prefixHash": "bc37bd77e2785e79ed09898b6cbd5ed4d1ca8af1c4ef012b778864a6ded27e85"
+            },
+            {
+              "level": 2,
+              "won": true,
+              "actions": 38,
+              "activeMs": 6421,
+              "prefixHash": "72f263562720f010b6d92a84a082190fa9022851a76a0ac05cf2019f8fc753f6"
+            },
+            {
+              "level": 3,
+              "won": true,
+              "actions": 37,
+              "activeMs": 7799,
+              "prefixHash": "a6010a708cdf84ce6d48763b0a4794da843ce790f9c43494f09838cabe6f8353"
+            },
+            {
+              "level": 4,
+              "won": true,
+              "actions": 30,
+              "activeMs": 6592,
+              "prefixHash": "0751ad81d69b8883187f4e582420af16ce5921421a670e859d524615da8656ec"
+            },
+            {
+              "level": 5,
+              "won": true,
+              "actions": 28,
+              "activeMs": 5689,
+              "prefixHash": "1f465776d7f30821752d18bacda8980a1c6b1870a4586918dd1ae07240c50250"
+            },
+            {
+              "level": 6,
+              "won": true,
+              "actions": 25,
+              "activeMs": 2852,
+              "prefixHash": "ad4b5d82d846d1921737515849c9fa6a25afe621fd560025ccf612f1fdf9cf6f"
+            },
+            {
+              "level": 7,
+              "won": true,
+              "actions": 45,
+              "activeMs": 7933,
+              "prefixHash": "61e5d6c45346872cd67dfdba5dc7782a48ff949b0a55668341a05cc56f55db50"
+            },
+            {
+              "level": 8,
+              "won": true,
+              "actions": 36,
+              "activeMs": 6057,
+              "prefixHash": "c722a6f5f89b9ae5ad6dcf31ae248dd7bf78f2e9ef515f37ff7709999d74db37"
+            }
+          ],
+          "receiptApplication": "individual_source_only"
+        },
+        {
+          "game": "SC25",
+          "sourceSha": "b525faabad37ac45a63c6fc51a8fb4ca7983f799",
+          "sourceDirty": false,
+          "startLevel": 1,
+          "workers": 1,
+          "actions": 153,
+          "levels": 6,
+          "target": 6,
+          "reason": "target_levels_completed",
+          "trace": "6743f1973788f1eede609cadb43601837687215dfa6f384f2158dfe5aa7d05fd",
+          "sameTrace": true,
+          "sameEffects": true,
+          "sameLevelPrefixes": true,
+          "sameBudgets": true,
+          "recoveryEvents": 0,
+          "perLevel": [
+            {
+              "level": 1,
+              "won": true,
+              "actions": 17,
+              "activeMs": 2929,
+              "prefixHash": "899f9857e7f597a81d5e01597818e973f420a9b178315717b582e35b4bfde1b9"
+            },
+            {
+              "level": 2,
+              "won": true,
+              "actions": 5,
+              "activeMs": 650,
+              "prefixHash": "7f88d1436f776cceedfc5491cbe6a47103a22334dce04533fb11da5ee7d66735"
+            },
+            {
+              "level": 3,
+              "won": true,
+              "actions": 12,
+              "activeMs": 1518,
+              "prefixHash": "c567bb842d2c8cc5d9c0fe7aed26548db15038f4318f928ee8a6743cadc52830"
+            },
+            {
+              "level": 4,
+              "won": true,
+              "actions": 27,
+              "activeMs": 4258,
+              "prefixHash": "560ca3a17f27aa6a3f5aa695e90dc98b3543c0cfeec5efda50096f0947ee4de2"
+            },
+            {
+              "level": 5,
+              "won": true,
+              "actions": 45,
+              "activeMs": 9333,
+              "prefixHash": "1b88de8cea871a0787acb9a146c3b17fcb87b333c11b2d766cb7c59cd9b08417"
+            },
+            {
+              "level": 6,
+              "won": true,
+              "actions": 47,
+              "activeMs": 9816,
+              "prefixHash": "6743f1973788f1eede609cadb43601837687215dfa6f384f2158dfe5aa7d05fd"
+            }
+          ],
+          "receiptApplication": "individual_source_only"
+        }
+      ]
+    },
+    {
+      "sourceSha": "57a94cee059e66d9b3ff5651528bef8e57ebbb93",
+      "runId": "48478834894",
+      "archive": "/home/agent/lot4-artifacts/series02-06-57a94cee.zip",
+      "archiveSha256": "43e15be9da7a9c371658baed0e5bc2c270c861badd5f916a90baaaf69df3f2f2",
+      "receiptMember": "receipt.json",
+      "receiptSha256": "66409ea2111704b8cb7c73ed57fb76843202512885c1f51874b48e310e8da31b",
+      "runValidation": {
+        "typecheck": {
+          "exitCode": 0,
+          "signal": null
+        },
+        "targeted-tests": {
+          "exitCode": 0,
+          "signal": null
+        },
+        "native-replay": {
+          "exitCode": 0,
+          "signal": null
+        }
+      },
+      "individualResults": [
+        {
+          "game": "SERI",
+          "sourceSha": "57a94cee059e66d9b3ff5651528bef8e57ebbb93",
+          "sourceDirty": false,
+          "startLevel": 1,
+          "workers": 1,
+          "actions": 54,
+          "levels": 6,
+          "target": 6,
+          "reason": "target_levels_completed",
+          "trace": "3e865b1df0dff88893c6d06110b7e75feddb88fda39f83a40e9955c1e5210529",
+          "sameTrace": true,
+          "sameEffects": true,
+          "sameLevelPrefixes": true,
+          "sameBudgets": true,
+          "recoveryEvents": 0,
+          "perLevel": [
+            {
+              "level": 1,
+              "won": true,
+              "actions": 4,
+              "activeMs": 1538,
+              "prefixHash": "e327a63ace9a61f555be390a32afada20bce326a81e975542d70fc383278e13a"
+            },
+            {
+              "level": 2,
+              "won": true,
+              "actions": 4,
+              "activeMs": 1020,
+              "prefixHash": "f43af08f6dd5bb8e2baa18dc5dd249bbe4aceb88864d304a722b35c0335aa2ff"
+            },
+            {
+              "level": 3,
+              "won": true,
+              "actions": 4,
+              "activeMs": 896,
+              "prefixHash": "cbe6f4b21d5ed1679807629cc5dd9d19c350d53cfec6d1269a047775ef417a7c"
+            },
+            {
+              "level": 4,
+              "won": true,
+              "actions": 4,
+              "activeMs": 943,
+              "prefixHash": "a58316949bc07b7ba831f456eb9b3fdf2a5c39afaf944fe61cb7fdf49e866302"
+            },
+            {
+              "level": 5,
+              "won": true,
+              "actions": 4,
+              "activeMs": 914,
+              "prefixHash": "2cea533e9779d07a0d14e30da3c8b1e5ca0600cbd7d97689959acfc4bfe7271b"
+            },
+            {
+              "level": 6,
+              "won": true,
+              "actions": 34,
+              "activeMs": 16106,
+              "prefixHash": "3e865b1df0dff88893c6d06110b7e75feddb88fda39f83a40e9955c1e5210529"
+            }
+          ],
+          "receiptApplication": "individual_source_only"
+        },
+        {
+          "game": "CRAF",
+          "sourceSha": "57a94cee059e66d9b3ff5651528bef8e57ebbb93",
+          "sourceDirty": false,
+          "startLevel": 1,
+          "workers": 1,
+          "actions": 106,
+          "levels": 6,
+          "target": 6,
+          "reason": "target_levels_completed",
+          "trace": "35ede3d950cc656d021d22f93eee9d75aafd29b6cbff327f1c993883bea7da58",
+          "sameTrace": true,
+          "sameEffects": true,
+          "sameLevelPrefixes": true,
+          "sameBudgets": true,
+          "recoveryEvents": 0,
+          "perLevel": [
+            {
+              "level": 1,
+              "won": true,
+              "actions": 9,
+              "activeMs": 3550,
+              "prefixHash": "7c16581499aadaa9539c60d2d6a687e5fd72adc937576a4011ef7380c991a331"
+            },
+            {
+              "level": 2,
+              "won": true,
+              "actions": 11,
+              "activeMs": 3996,
+              "prefixHash": "a703cec0517ee2962ded618b6f7d9df8215f73fc617d58d5eb549478592e3a68"
+            },
+            {
+              "level": 3,
+              "won": true,
+              "actions": 16,
+              "activeMs": 6326,
+              "prefixHash": "ef28b1a8cb65763bda159d74ffed05741cdc95251c9c9b8aa80813508c56a10c"
+            },
+            {
+              "level": 4,
+              "won": true,
+              "actions": 19,
+              "activeMs": 8051,
+              "prefixHash": "8a8648f4279395cb97b26684582a7c278dfa1e7e3c28a39aea3d70a07dfe2eb4"
+            },
+            {
+              "level": 5,
+              "won": true,
+              "actions": 24,
+              "activeMs": 10383,
+              "prefixHash": "5adef232b5500e842b1ac15433d1ee35a2c63abd9046b2d52ec17c8c44f6b63a"
+            },
+            {
+              "level": 6,
+              "won": true,
+              "actions": 27,
+              "activeMs": 11677,
+              "prefixHash": "35ede3d950cc656d021d22f93eee9d75aafd29b6cbff327f1c993883bea7da58"
+            }
+          ],
+          "receiptApplication": "historical_native_only_after_later_private_delta"
+        }
+      ]
+    },
+    {
+      "sourceSha": "f12a6fb95fee7a6fc53da59ca81f8b7ea83c6def",
+      "runId": "48479074026",
+      "archive": "/home/agent/lot4-artifacts/series07-f12a6fb9.zip",
+      "archiveSha256": "9e75291629c1d07678c3f44688113864d01ce09158bcc5d981db7502e93fcf7f",
+      "receiptMember": "receipt.json",
+      "receiptSha256": "8b4d80b81893e4d446ad30eb070d28487d53921e22083e47f23cd1420d59eb76",
+      "runValidation": {
+        "typecheck": {
+          "exitCode": 0,
+          "signal": null
+        },
+        "targeted-tests": {
+          "exitCode": 0,
+          "signal": null
+        },
+        "native-replay": {
+          "exitCode": 0,
+          "signal": null
+        }
+      },
+      "individualResults": [
+        {
+          "game": "TICT",
+          "sourceSha": "f12a6fb95fee7a6fc53da59ca81f8b7ea83c6def",
+          "sourceDirty": false,
+          "startLevel": 1,
+          "workers": 1,
+          "actions": 58,
+          "levels": 6,
+          "target": 6,
+          "reason": "target_levels_completed",
+          "trace": "9dd90aac62f0b1f1797982f78c6bd955b2a4553cdd5c7ad766c6a8993762f3ff",
+          "sameTrace": true,
+          "sameEffects": true,
+          "sameLevelPrefixes": true,
+          "sameBudgets": true,
+          "recoveryEvents": 0,
+          "perLevel": [
+            {
+              "level": 1,
+              "won": true,
+              "actions": 3,
+              "activeMs": 1938,
+              "prefixHash": "fdd12e1cb499184936f154ba6885433e3b1255752669a2bbe35c2898196236c3"
+            },
+            {
+              "level": 2,
+              "won": true,
+              "actions": 12,
+              "activeMs": 2926,
+              "prefixHash": "0082f86a55b93bfd9b31430c6206f3be27736576047e578e23bbea4e2da5926f"
+            },
+            {
+              "level": 3,
+              "won": true,
+              "actions": 7,
+              "activeMs": 1707,
+              "prefixHash": "d48107e9e776e2897a1faed875bf1504d64bc274e5521bd933c788624a50a642"
+            },
+            {
+              "level": 4,
+              "won": true,
+              "actions": 10,
+              "activeMs": 2242,
+              "prefixHash": "de8b58a05aa1ea30e02e5c11a005effc4b9a0ade0952ac05f8d08f3dd33f41bb"
+            },
+            {
+              "level": 5,
+              "won": true,
+              "actions": 12,
+              "activeMs": 3456,
+              "prefixHash": "34c6d0a00666496befcbe20eb2bfd94d956592ea1c0253599d6162c957e32e24"
+            },
+            {
+              "level": 6,
+              "won": true,
+              "actions": 14,
+              "activeMs": 4225,
+              "prefixHash": "9dd90aac62f0b1f1797982f78c6bd955b2a4553cdd5c7ad766c6a8993762f3ff"
+            }
+          ],
+          "receiptApplication": "individual_source_only"
+        },
+        {
+          "game": "ZIPP",
+          "sourceSha": "f12a6fb95fee7a6fc53da59ca81f8b7ea83c6def",
+          "sourceDirty": false,
+          "startLevel": 1,
+          "workers": 1,
+          "actions": 101,
+          "levels": 6,
+          "target": 6,
+          "reason": "target_levels_completed",
+          "trace": "8f725af33c34c91c07b8e5142e80682200e882c2c0d2ddc8e3f9bc782c4d5d94",
+          "sameTrace": true,
+          "sameEffects": true,
+          "sameLevelPrefixes": true,
+          "sameBudgets": true,
+          "recoveryEvents": 0,
+          "perLevel": [
+            {
+              "level": 1,
+              "won": true,
+              "actions": 8,
+              "activeMs": 2510,
+              "prefixHash": "7c92860e00cbd14f4a72df8223947e8fb000259a4aa84526f9908bade20d2dd0"
+            },
+            {
+              "level": 2,
+              "won": true,
+              "actions": 15,
+              "activeMs": 2641,
+              "prefixHash": "f33dc900368a10c8bf6b9b83b09e72d3feaa4702a603044870b5b687726020d2"
+            },
+            {
+              "level": 3,
+              "won": true,
+              "actions": 15,
+              "activeMs": 3152,
+              "prefixHash": "0fc3b2b3d1632a2c5fb318ea61f0eb7f0aa0a99d0a3e2efaa1f907300503e8d3"
+            },
+            {
+              "level": 4,
+              "won": true,
+              "actions": 15,
+              "activeMs": 2939,
+              "prefixHash": "877e7379de7f487efe4d5044d37a3dd759724860ae2d3b894765798bcf208245"
+            },
+            {
+              "level": 5,
+              "won": true,
+              "actions": 24,
+              "activeMs": 4920,
+              "prefixHash": "f5361df934aec663ecaa506a7dcd5e46aa1a29e59822e5243abb3454f32b3872"
+            },
+            {
+              "level": 6,
+              "won": true,
+              "actions": 24,
+              "activeMs": 5830,
+              "prefixHash": "8f725af33c34c91c07b8e5142e80682200e882c2c0d2ddc8e3f9bc782c4d5d94"
+            }
+          ],
+          "receiptApplication": "individual_source_only"
+        }
+      ]
+    },
+    {
+      "sourceSha": "d2bb9230ca263f06a019e71bf52acae5dee4c097",
+      "runId": "48481898597",
+      "archive": "/home/agent/lot4-artifacts/series03-07-d2bb9230.zip",
+      "archiveSha256": "9321dd90b47bfc7819ac9b1a42384d5c4abc09a29ef0eca0faec6c68c366147a",
+      "receiptMember": "receipt.json",
+      "receiptSha256": "2f4014b1ebfb3b109ebb12d40b8afb2552b44bf9b42c1a9bc0bc412e66892ac8",
+      "runValidation": {
+        "typecheck": {
+          "exitCode": 0,
+          "signal": null
+        },
+        "targeted-tests": {
+          "exitCode": 0,
+          "signal": null
+        },
+        "native-replay": {
+          "exitCode": 0,
+          "signal": null
+        }
+      },
+      "individualResults": [
+        {
+          "game": "FOGW",
+          "sourceSha": "d2bb9230ca263f06a019e71bf52acae5dee4c097",
+          "sourceDirty": false,
+          "startLevel": 1,
+          "workers": 1,
+          "actions": 173,
+          "levels": 6,
+          "target": 6,
+          "reason": "target_levels_completed",
+          "trace": "3cf90da4101acf07b405e5550bbbb21497aac5aff132425eb53e75212c23c7dd",
+          "sameTrace": true,
+          "sameEffects": true,
+          "sameLevelPrefixes": true,
+          "sameBudgets": true,
+          "recoveryEvents": 0,
+          "perLevel": [
+            {
+              "level": 1,
+              "won": true,
+              "actions": 18,
+              "activeMs": 3974,
+              "prefixHash": "4711a8652d6ce194b1d75befd4d2a1bd814000e0ffabe9a2540c9452257e9e8e"
+            },
+            {
+              "level": 2,
+              "won": true,
+              "actions": 7,
+              "activeMs": 743,
+              "prefixHash": "0b4cd3d841df73d9d44fac47c9e7a51311a20b97ec899ab7e6e33429b93cb252"
+            },
+            {
+              "level": 3,
+              "won": true,
+              "actions": 18,
+              "activeMs": 3389,
+              "prefixHash": "7581127c309cd03620edeaf6004f0106fd68ea319398957629fb85ae500e8bca"
+            },
+            {
+              "level": 4,
+              "won": true,
+              "actions": 29,
+              "activeMs": 8218,
+              "prefixHash": "7dce5e06da4c83c4a1bc6e42e68510366ab5865c1999f8fdd69baf4caded36b8"
+            },
+            {
+              "level": 5,
+              "won": true,
+              "actions": 38,
+              "activeMs": 14661,
+              "prefixHash": "ec9177c0506dbd824d256cceb693a145f8eba292b4684efe704009839c0d0c11"
+            },
+            {
+              "level": 6,
+              "won": true,
+              "actions": 63,
+              "activeMs": 24962,
+              "prefixHash": "3cf90da4101acf07b405e5550bbbb21497aac5aff132425eb53e75212c23c7dd"
+            }
+          ],
+          "receiptApplication": "individual_source_only"
+        },
+        {
+          "game": "WA30",
+          "sourceSha": "d2bb9230ca263f06a019e71bf52acae5dee4c097",
+          "sourceDirty": false,
+          "startLevel": 1,
+          "workers": 1,
+          "actions": 613,
+          "levels": 9,
+          "target": 9,
+          "reason": "target_levels_completed",
+          "trace": "b66300dd5d4096e5a33d3facc34ff9f5ff21fcd6d2238d60f5f69b93a8c9add9",
+          "sameTrace": true,
+          "sameEffects": true,
+          "sameLevelPrefixes": true,
+          "sameBudgets": true,
+          "recoveryEvents": 0,
+          "perLevel": [
+            {
+              "level": 1,
+              "won": true,
+              "actions": 26,
+              "activeMs": 5448,
+              "prefixHash": "b8590d9cd1f336a57ab225ee2221c5dad1bb5bc156b281cd9fce79e6b4889dd0"
+            },
+            {
+              "level": 2,
+              "won": true,
+              "actions": 59,
+              "activeMs": 13510,
+              "prefixHash": "8719651603c98bc70a2b99158bc36466a6fa7dcebbf5b2c85f7a8f13e4d2680e"
+            },
+            {
+              "level": 3,
+              "won": true,
+              "actions": 76,
+              "activeMs": 19872,
+              "prefixHash": "1edf2d53da640199b3f81fa992c683adf76bde5c48dd1f1789c41c94cf9ccd20"
+            },
+            {
+              "level": 4,
+              "won": true,
+              "actions": 48,
+              "activeMs": 17407,
+              "prefixHash": "28496b886b71f98917c9d5fc36cc7aa70065aaf39e3e794c0acff950611acd8f"
+            },
+            {
+              "level": 5,
+              "won": true,
+              "actions": 113,
+              "activeMs": 28259,
+              "prefixHash": "9accdb2af15f5800704fda20e8ab8e61df1a8a6181e8130f6d97424a64c85f79"
+            },
+            {
+              "level": 6,
+              "won": true,
+              "actions": 48,
+              "activeMs": 12596,
+              "prefixHash": "73ffd1e2c54aa69168c2146652a2ad1d8a8a34a80ac8ef01a98aff8f13c12f6f"
+            },
+            {
+              "level": 7,
+              "won": true,
+              "actions": 42,
+              "activeMs": 12296,
+              "prefixHash": "9eaad4abd00b3cac9da6b297f2872829cdf8d1425a6bc5154f40c7bb186e5240"
+            },
+            {
+              "level": 8,
+              "won": true,
+              "actions": 135,
+              "activeMs": 60273,
+              "prefixHash": "f7087cebfb21f5416cf68869f13a27cf4c92462870f06ecf7677cbef1d5ed8e0"
+            },
+            {
+              "level": 9,
+              "won": true,
+              "actions": 66,
+              "activeMs": 40338,
+              "prefixHash": "b66300dd5d4096e5a33d3facc34ff9f5ff21fcd6d2238d60f5f69b93a8c9add9"
+            }
+          ],
+          "receiptApplication": "individual_source_only"
+        }
+      ]
+    },
+    {
+      "sourceSha": "78666b5195d8e41e6f8d094ecdf0677781bf1d03",
+      "runId": "48482958716",
+      "artifactId": 16370364577,
+      "archive": "/home/agent/lot4-artifacts/series02-04-78666b51.zip",
+      "archiveSha256": "62e761c2ac701e2a39bf18061bd26ec3ec0b612544a3274ed1db5dbb3f3da2a7",
+      "receiptMember": "receipt.json",
+      "receiptSha256": "ca45d15e18ef24fb237020d2da024011f1fe5ecc92a8b9dfe5ca18bea0916149",
+      "runValidation": {
+        "typecheck": {
+          "exitCode": 0,
+          "signal": null
+        },
+        "targeted-tests": {
+          "exitCode": 0,
+          "signal": null
+        },
+        "native-replay": {
+          "exitCode": 0,
+          "signal": null
+        }
+      },
+      "individualResults": [
+        {
+          "game": "CRAF",
+          "sourceSha": "78666b5195d8e41e6f8d094ecdf0677781bf1d03",
+          "sourceDirty": false,
+          "startLevel": 1,
+          "workers": 1,
+          "actions": 106,
+          "levels": 6,
+          "target": 6,
+          "reason": "target_levels_completed",
+          "trace": "35ede3d950cc656d021d22f93eee9d75aafd29b6cbff327f1c993883bea7da58",
+          "sameTrace": true,
+          "sameEffects": true,
+          "sameLevelPrefixes": true,
+          "sameBudgets": true,
+          "recoveryEvents": 0,
+          "perLevel": [
+            {
+              "level": 1,
+              "won": true,
+              "actions": 9,
+              "activeMs": 3455,
+              "prefixHash": "7c16581499aadaa9539c60d2d6a687e5fd72adc937576a4011ef7380c991a331"
+            },
+            {
+              "level": 2,
+              "won": true,
+              "actions": 11,
+              "activeMs": 3836,
+              "prefixHash": "a703cec0517ee2962ded618b6f7d9df8215f73fc617d58d5eb549478592e3a68"
+            },
+            {
+              "level": 3,
+              "won": true,
+              "actions": 16,
+              "activeMs": 6173,
+              "prefixHash": "ef28b1a8cb65763bda159d74ffed05741cdc95251c9c9b8aa80813508c56a10c"
+            },
+            {
+              "level": 4,
+              "won": true,
+              "actions": 19,
+              "activeMs": 7797,
+              "prefixHash": "8a8648f4279395cb97b26684582a7c278dfa1e7e3c28a39aea3d70a07dfe2eb4"
+            },
+            {
+              "level": 5,
+              "won": true,
+              "actions": 24,
+              "activeMs": 10261,
+              "prefixHash": "5adef232b5500e842b1ac15433d1ee35a2c63abd9046b2d52ec17c8c44f6b63a"
+            },
+            {
+              "level": 6,
+              "won": true,
+              "actions": 27,
+              "activeMs": 11481,
+              "prefixHash": "35ede3d950cc656d021d22f93eee9d75aafd29b6cbff327f1c993883bea7da58"
+            }
+          ],
+          "receiptApplication": "individual_source_only"
+        },
+        {
+          "game": "MIND",
+          "sourceSha": "78666b5195d8e41e6f8d094ecdf0677781bf1d03",
+          "sourceDirty": false,
+          "startLevel": 1,
+          "workers": 1,
+          "actions": 93,
+          "levels": 6,
+          "target": 6,
+          "reason": "target_levels_completed",
+          "trace": "7a9cac0f1e17d2904152b04479b45764a0834dff75c3426db1e90333f2785001",
+          "sameTrace": true,
+          "sameEffects": true,
+          "sameLevelPrefixes": true,
+          "sameBudgets": true,
+          "recoveryEvents": 0,
+          "perLevel": [
+            {
+              "level": 1,
+              "won": true,
+              "actions": 8,
+              "activeMs": 2148,
+              "prefixHash": "d2af6be8e55804dace772b7227f902dc86056bea5dedae2a4b1532f3c0c87a50"
+            },
+            {
+              "level": 2,
+              "won": true,
+              "actions": 8,
+              "activeMs": 1201,
+              "prefixHash": "9f38a5c35f0a01e49e2ba5e2d938847a32885c6318e0ecc8a1aa5b6f5dce854e"
+            },
+            {
+              "level": 3,
+              "won": true,
+              "actions": 15,
+              "activeMs": 2986,
+              "prefixHash": "87c9e8ea28823f9739418f2da13069e3bf4d7328efbb01da1b368d85dd55962f"
+            },
+            {
+              "level": 4,
+              "won": true,
+              "actions": 20,
+              "activeMs": 4297,
+              "prefixHash": "a274d547bfcbce2b2f800fd747dfa6e290203a4a76354e31b4050f3ce089efdf"
+            },
+            {
+              "level": 5,
+              "won": true,
+              "actions": 18,
+              "activeMs": 4193,
+              "prefixHash": "92f4417e31aab2a43dd3f53313cd204c6a36b2f19d5f231a9643c8b80bb47a26"
+            },
+            {
+              "level": 6,
+              "won": true,
+              "actions": 24,
+              "activeMs": 5879,
+              "prefixHash": "7a9cac0f1e17d2904152b04479b45764a0834dff75c3426db1e90333f2785001"
+            }
+          ],
+          "receiptApplication": "individual_source_only"
+        }
+      ]
+    }
+  ],
+  "deltaFromD2bb": [
+    {
+      "path": "src/sic/choice-feedback-trial-rationale.ts",
+      "previousBlob": "a358e0ff9013d0c3395e2c80d00512109214165e",
+      "headBlob": "121dedae14362eb57ab82c54d4a89c858bceec70"
+    },
+    {
+      "path": "src/sic/choice-symbol-contribution.ts",
+      "previousBlob": "2d78c533ff9acbda3e22b667238cd66200f550d9",
+      "headBlob": "038eea621bcfd086c2e16ff57da47ea3091b6437"
+    }
+  ],
+  "sourceDeletionsFromD2bb": [],
+  "sourceDeletionsFromMain": [],
+  "sharedBoundary": [
+    {
+      "category": "grammar",
+      "path": "src/sic/reasoning-english.ts",
+      "headBlob": "7a1e737e05ef60f88c4d56e7d05a99256c8df53e",
+      "mainBlob": "7a1e737e05ef60f88c4d56e7d05a99256c8df53e",
+      "identical": true
+    },
+    {
+      "category": "grammar",
+      "path": "src/sic/experiment-grammar.ts",
+      "headBlob": "e139b6974104fd9d8ca0382fff2774b53bcc8809",
+      "mainBlob": "e139b6974104fd9d8ca0382fff2774b53bcc8809",
+      "identical": true
+    },
+    {
+      "category": "grammar",
+      "path": "src/sic/experiment-language-en.ts",
+      "headBlob": "76c20ab03f3879bc0eb5f06ea05f06004b7048d9",
+      "mainBlob": "76c20ab03f3879bc0eb5f06ea05f06004b7048d9",
+      "identical": true
+    },
+    {
+      "category": "grammar",
+      "path": "src/sic/resolution-language-en.ts",
+      "headBlob": "cda2875e64f54a20cafb0459259bf1b9740d034d",
+      "mainBlob": "cda2875e64f54a20cafb0459259bf1b9740d034d",
+      "identical": true
+    },
+    {
+      "category": "grammar",
+      "path": "src/sic/control-language-en.ts",
+      "headBlob": "ea70c48f07beeed1e25b76e39504c348d12dfc92",
+      "mainBlob": "ea70c48f07beeed1e25b76e39504c348d12dfc92",
+      "identical": true
+    },
+    {
+      "category": "rendering",
+      "path": "src/sic/panel.ts",
+      "headBlob": "512df1a2d46600b4c1407496bae3e6b4068103fa",
+      "mainBlob": "512df1a2d46600b4c1407496bae3e6b4068103fa",
+      "identical": true
+    },
+    {
+      "category": "rendering",
+      "path": "src/sra-agent.css",
+      "headBlob": "a6a20b088c120d5cc64462bd4df0143e867dd7b1",
+      "mainBlob": "a6a20b088c120d5cc64462bd4df0143e867dd7b1",
+      "identical": true
+    },
+    {
+      "category": "rendering",
+      "path": "src/styles.css",
+      "headBlob": "1b0b38c509aa16c4674a9e449c51b49002faa104",
+      "mainBlob": "1b0b38c509aa16c4674a9e449c51b49002faa104",
+      "identical": true
+    },
+    {
+      "category": "rendering",
+      "path": "src/sic-g-review.ts",
+      "headBlob": "68ffdb4cbd6c4dcebf403c49cf768e8d53e87516",
+      "mainBlob": "68ffdb4cbd6c4dcebf403c49cf768e8d53e87516",
+      "identical": true
+    },
+    {
+      "category": "rendering",
+      "path": "src/sic-g-review.css",
+      "headBlob": "c7411ce9a0b49d2d56c6827b78a8250165ec38af",
+      "mainBlob": "c7411ce9a0b49d2d56c6827b78a8250165ec38af",
+      "identical": true
+    },
+    {
+      "category": "rendering",
+      "path": "src/sic/reasoning-mode.ts",
+      "headBlob": "33547d1327164683e9572f25d3224f39dd89716c",
+      "mainBlob": "33547d1327164683e9572f25d3224f39dd89716c",
+      "identical": true
+    },
+    {
+      "category": "rendering",
+      "path": "src/sic/explanation-quality.ts",
+      "headBlob": "e3c4f58e5fb838513fbad8628382ca65a3fa5663",
+      "mainBlob": "e3c4f58e5fb838513fbad8628382ca65a3fa5663",
+      "identical": true
+    },
+    {
+      "category": "admission",
+      "path": "src/sic/choice-rationale-reviewed.json",
+      "headBlob": "8c92978c36e471ad7cb8d97183d55a7b8bf97b0b",
+      "mainBlob": "8c92978c36e471ad7cb8d97183d55a7b8bf97b0b",
+      "identical": true
+    },
+    {
+      "category": "admission",
+      "path": "src/sic/resolution-explanation-migration.ts",
+      "headBlob": "f439367dcd328d62eb1a32090ba40c83223622e0",
+      "mainBlob": "f439367dcd328d62eb1a32090ba40c83223622e0",
+      "identical": true
+    },
+    {
+      "category": "admission",
+      "path": "src/sic/choice-rationale.ts",
+      "headBlob": "60b20ae35f347924df86a4ef1ba631b1bd26f981",
+      "mainBlob": "60b20ae35f347924df86a4ef1ba631b1bd26f981",
+      "identical": true
+    },
+    {
+      "category": "publicInput",
+      "path": "src/sic/public-input-exploration.ts",
+      "headBlob": "c978acb806653202eb07dfe7075303675306dcbd",
+      "mainBlob": "c978acb806653202eb07dfe7075303675306dcbd",
+      "identical": true
+    },
+    {
+      "category": "publicInput",
+      "path": "src/sic/choice-input-rationale.ts",
+      "headBlob": "07c0e9e65c57558a7e01adc636db4e36dd786460",
+      "mainBlob": "07c0e9e65c57558a7e01adc636db4e36dd786460",
+      "identical": true
+    },
+    {
+      "category": "publicInput",
+      "path": "src/sic/public-command-label.ts",
+      "headBlob": "35cb134960254e9bf2f69bff0a675bd2256c0d8b",
+      "mainBlob": "35cb134960254e9bf2f69bff0a675bd2256c0d8b",
+      "identical": true
+    },
+    {
+      "category": "prepared",
+      "path": "src/sic/choice-prepared-rationale.ts",
+      "headBlob": "2d032dcc2527e3d1980a27b0ee2c462e795e9cd4",
+      "mainBlob": "2d032dcc2527e3d1980a27b0ee2c462e795e9cd4",
+      "identical": true
+    },
+    {
+      "category": "prepared",
+      "path": "src/sic/prepared-configuration-card.ts",
+      "headBlob": "fd2185d7dd471b6ede24af9630a05fd706214df4",
+      "mainBlob": "fd2185d7dd471b6ede24af9630a05fd706214df4",
+      "identical": true
+    },
+    {
+      "category": "prepared",
+      "path": "src/sic/prepared-control-explanation.ts",
+      "headBlob": "46e6f1448a4b3092ddc6ac8a47ef0969c7fab43a",
+      "mainBlob": "46e6f1448a4b3092ddc6ac8a47ef0969c7fab43a",
+      "identical": true
+    },
+    {
+      "category": "prepared",
+      "path": "src/sic/prepared-preview-arrivals.ts",
+      "headBlob": "520bd90512be523c81ce63240b18b4d2208ba2d6",
+      "mainBlob": "520bd90512be523c81ce63240b18b4d2208ba2d6",
+      "identical": true
+    },
+    {
+      "category": "prepared",
+      "path": "src/sic/prepared-return.ts",
+      "headBlob": "6100055b8c64ae76313ef7cff4bc370fbc369050",
+      "mainBlob": "6100055b8c64ae76313ef7cff4bc370fbc369050",
+      "identical": true
+    },
+    {
+      "category": "prepared",
+      "path": "src/sic/prepared-spatial-series.ts",
+      "headBlob": "1c1405628b6dfe8d75161c021f12eb4fcbba6a6e",
+      "mainBlob": "1c1405628b6dfe8d75161c021f12eb4fcbba6a6e",
+      "identical": true
+    },
+    {
+      "category": "prepared",
+      "path": "src/sic/prepared-walking-series.ts",
+      "headBlob": "3c899415e57804db960398fa2569a77bc5082143",
+      "mainBlob": "3c899415e57804db960398fa2569a77bc5082143",
+      "identical": true
+    },
+    {
+      "category": "prepared",
+      "path": "src/sic/test-prepared-effects.ts",
+      "headBlob": "f0e9da9f4490e1a4760d3ddbbf96918076e35201",
+      "mainBlob": "f0e9da9f4490e1a4760d3ddbbf96918076e35201",
+      "identical": true
+    },
+    {
+      "category": "commonReturn",
+      "path": "src/sic/resolution-reasoning.ts",
+      "headBlob": "8858a786cf9d0960f1b43cada88656d4baf62c4c",
+      "mainBlob": "8858a786cf9d0960f1b43cada88656d4baf62c4c",
+      "identical": true
+    },
+    {
+      "category": "commonReturn",
+      "path": "src/sic/completion-evidence.ts",
+      "headBlob": "6fdaae7179313ab0c2a8644335b055a22b64379a",
+      "mainBlob": "6fdaae7179313ab0c2a8644335b055a22b64379a",
+      "identical": true
+    },
+    {
+      "category": "commonReturn",
+      "path": "src/sic/choice-cargo-expectation.ts",
+      "headBlob": "bec18c83006467fc92a9dfe50731e9ae8bd62f53",
+      "mainBlob": "bec18c83006467fc92a9dfe50731e9ae8bd62f53",
+      "identical": true
+    },
+    {
+      "category": "commonReturn",
+      "path": "src/sic/choice-motion-rationales.ts",
+      "headBlob": "ed9f2b62bf738dda5eca256f1848057c1951aca0",
+      "mainBlob": "ed9f2b62bf738dda5eca256f1848057c1951aca0",
+      "identical": true
+    },
+    {
+      "category": "commonReturn",
+      "path": "src/sic/choice-delivery-rationales.ts",
+      "headBlob": "65a610143b08710e8d80136de35fa32ecbd05cc9",
+      "mainBlob": "65a610143b08710e8d80136de35fa32ecbd05cc9",
+      "identical": true
+    },
+    {
+      "category": "commonReturn",
+      "path": "src/sic/situation-choice-workflow.ts",
+      "headBlob": "dc5d237e1725eaf15ab8110990c63e1faae9945a",
+      "mainBlob": "dc5d237e1725eaf15ab8110990c63e1faae9945a",
+      "identical": true
+    },
+    {
+      "category": "commonReturn",
+      "path": "src/sic/contact-discoveries.ts",
+      "headBlob": "eef510563a9b6a9c798712a78ddb76b4a668bebc",
+      "mainBlob": "eef510563a9b6a9c798712a78ddb76b4a668bebc",
+      "identical": true
+    }
+  ],
+  "aggregators": [
+    {
+      "path": "src/sic/choice-family-rationales.ts",
+      "baseBlob": "06bfa5dfd8f184eac8de54c06a128578c193c669",
+      "headBlob": "cc39d503edfe87f372aa2dbb9c571a7458a7f866",
+      "unchangedDeclarations": [
+        {
+          "name": "all",
+          "kind": "FirstStatement",
+          "sha256": "a7adeef4bb552bdf68a8454b2317935d80c23f4012ab0a7d76ea8d6dfa2410a7"
+        },
+        {
+          "name": "pixel",
+          "kind": "FirstStatement",
+          "sha256": "ee3c2f1ca92fac8dee3cb5b38c94970d3719d3cb2e0f0d453b463e0e07610cdb"
+        },
+        {
+          "name": "cell",
+          "kind": "FirstStatement",
+          "sha256": "b85113248a3a118f354b25f543c667cb40456f0f338cf0864a37586d197a86f0"
+        },
+        {
+          "name": "commandId",
+          "kind": "FirstStatement",
+          "sha256": "4b44f87351932f15626b754216783a5f7759a15446687de0706bca807385940c"
+        },
+        {
+          "name": "columnChoiceRationale",
+          "kind": "FunctionDeclaration",
+          "sha256": "9cbdb9a46b44c21e3e9f0c704bb4d05fdca4e28d173a3e958613a00dbaaf59a5"
+        },
+        {
+          "name": "ControlComparisonFacts",
+          "kind": "InterfaceDeclaration",
+          "sha256": "00f33872827acc9f5543b762f9ed86964b72a2dbc2febea3b394a8ac4e193691"
+        },
+        {
+          "name": "controlComparisonRationale",
+          "kind": "FunctionDeclaration",
+          "sha256": "25e3513f3c03d11e48bcb1c97fb45a13bca5ada69d7f4855be7f4c99f443b722"
+        },
+        {
+          "name": "LabeledChoiceFacts",
+          "kind": "InterfaceDeclaration",
+          "sha256": "6adc88b4dd3d8cb5359d820c4074e8b6480bfcd8c75192c3c8752485b601c041"
+        },
+        {
+          "name": "labeledChoiceRationale",
+          "kind": "FunctionDeclaration",
+          "sha256": "044045eafe6d17820d46c0211f4378a11002bb17ced69718797beefc1420116c"
+        },
+        {
+          "name": "PatternLaw",
+          "kind": "InterfaceDeclaration",
+          "sha256": "1174184db36d7e7c983671a75fd0bc171e100220cf3ad941859cb487401c8bad"
+        },
+        {
+          "name": "PatternChoiceFacts",
+          "kind": "InterfaceDeclaration",
+          "sha256": "210f83cf61624e5fa1fd07a34bcecc87222544870dabf7834fe25048861187b7"
+        },
+        {
+          "name": "patternLawClause",
+          "kind": "FunctionDeclaration",
+          "sha256": "a86632235bf6a68ac696e8cdb8775beaa7d2b8ad5f5c0c4060ed0e61d146d031"
+        },
+        {
+          "name": "patternChoiceRationale",
+          "kind": "FunctionDeclaration",
+          "sha256": "f9c41e9f3f0148fbbf007a0a971bad3c188ed73eaae4d9c78e3d04bd4b9f3202"
+        },
+        {
+          "name": "SymbolChoiceFacts",
+          "kind": "InterfaceDeclaration",
+          "sha256": "215cc38fa2a878c846596c307c397269e445dc53dff6dc5e182cbf822f8e661e"
+        },
+        {
+          "name": "symbolChoiceRationale",
+          "kind": "FunctionDeclaration",
+          "sha256": "7dfc64229223e7545526591dcf191b174f015d83f9770c8a926d57fbf4476da9"
+        },
+        {
+          "name": "SlotChoiceFacts",
+          "kind": "InterfaceDeclaration",
+          "sha256": "e00f1c7d1d8d5a8c5bfeea08466a8eb06f96214438d49589d71030ca5ce33194"
+        },
+        {
+          "name": "slotChoiceRationale",
+          "kind": "FunctionDeclaration",
+          "sha256": "89205073084a60ae9d652bd074eb5edc5b4b2102d9c2d5a3c18627067a6427ce"
+        },
+        {
+          "name": "portModifiers",
+          "kind": "FirstStatement",
+          "sha256": "2a7a7bf529171f1fe081a219ed3df65515b958aa5817237043eb6b640ff79d9d"
+        },
+        {
+          "name": "portsTerm",
+          "kind": "FunctionDeclaration",
+          "sha256": "37a4f56109719d8cc069f9a77f1750143caff3c651f58173e6635aa5a5059c8a"
+        },
+        {
+          "name": "RadialChoiceFacts",
+          "kind": "InterfaceDeclaration",
+          "sha256": "645c7f77146431c670fd35a207467d1432882fd91377bd86c19064b7c43f1c9d"
+        },
+        {
+          "name": "radialChoiceRationale",
+          "kind": "FunctionDeclaration",
+          "sha256": "02e78f62b555c8a4d259652fae861b6e4a5bb0e6312f4d42738332e2c6abcbdd"
+        }
+      ],
+      "changedDeclarations": [],
+      "removedDeclarations": [
+        {
+          "name": "FeedbackChoiceFacts",
+          "kind": "InterfaceDeclaration",
+          "baseSha256": "58c03e1e923347808973ffc609fe315d490fa9b720bed8c49a7987d2c26464fe"
+        },
+        {
+          "name": "feedbackChoiceRationale",
+          "kind": "FunctionDeclaration",
+          "baseSha256": "624127aa79419dcdf9513ee4b7e7036cfdd0b26d39a6dee33950acc3737f1f3a"
+        }
+      ],
+      "addedDeclarations": [],
+      "removedImports": [],
+      "addedImports": [],
+      "removedExports": [],
+      "addedExports": [
+        "export { feedbackChoiceRationale, type FeedbackChoiceFacts } from './choice-feedback-trial-rationale.ts';"
+      ],
+      "otherTopLevelStatementsIdentical": true,
+      "limitation": "Exact declaration-text identity excludes leading comments. This is a source comparison, not a semantic qualification or a native replay of retained blocks."
+    },
+    {
+      "path": "src/sic/choice-navigation-rationales.ts",
+      "baseBlob": "a3316823801b5bf14efc824f272c5ccaa23d2b70",
+      "headBlob": "c41691923ad0d7d8c03e108ff4175883037ab0d1",
+      "unchangedDeclarations": [
+        {
+          "name": "Point",
+          "kind": "TypeAliasDeclaration",
+          "sha256": "b0385402ca06c8e9cb2bffaad1fccff256489ee10fa04dfb551fbfff84cb3079"
+        },
+        {
+          "name": "Box",
+          "kind": "TypeAliasDeclaration",
+          "sha256": "dc48f94b379f4709e1cbce2ed8d234186e60cc884a0cde5e25772373bcffbbef"
+        },
+        {
+          "name": "at",
+          "kind": "FirstStatement",
+          "sha256": "cb3c9dfe44c71182ad01c588707a614f293a8ceffbd7f3e23078385170f69723"
+        },
+        {
+          "name": "px",
+          "kind": "FirstStatement",
+          "sha256": "2901c3d467ec82f3b720946b57bb28b43e498739de65a1d2a5de2f1970c0f457"
+        },
+        {
+          "name": "command",
+          "kind": "FirstStatement",
+          "sha256": "2b269f2375fe5b2f9ad1c541deb6908b7ff3abd66f2e2d4428891d00cdb66423"
+        },
+        {
+          "name": "ChannelChoiceFacts",
+          "kind": "InterfaceDeclaration",
+          "sha256": "4faa8737a19be4f045189758d2f6778e73b8124bbf71a3e845a1d57509c6948b"
+        },
+        {
+          "name": "channelChoiceRationale",
+          "kind": "FunctionDeclaration",
+          "sha256": "74b03a41c3b5bd1a51ebc62a9f04a93083ac5f6002438ca0baeb57403fb578ae"
+        },
+        {
+          "name": "CarryChoiceFacts",
+          "kind": "InterfaceDeclaration",
+          "sha256": "c1eb114527a1ea43baf951048d9cc5c8b25b25aee49134a20f7b3d4f95e8b68f"
+        },
+        {
+          "name": "carryChoiceRationale",
+          "kind": "FunctionDeclaration",
+          "sha256": "8463e69a9fb30c07957e2bad435d76c8189729b3de97b49b73c67bdab1806ab0"
+        },
+        {
+          "name": "GridChoiceFacts",
+          "kind": "InterfaceDeclaration",
+          "sha256": "e752f00cacd07524da9e8dd51c867622f5cd1ccf2f9673d6d6558fa6ace9c730"
+        },
+        {
+          "name": "gridChoiceRationale",
+          "kind": "FunctionDeclaration",
+          "sha256": "37d73cfaa46fb2872a45ca2e3986deca2333c0a6094d09ab1671de1c3503ac3b"
+        }
+      ],
+      "changedDeclarations": [],
+      "removedDeclarations": [
+        {
+          "name": "SupportChoiceFacts",
+          "kind": "InterfaceDeclaration",
+          "baseSha256": "7bf0c26d9339b8cd22c773e15f77eff32b6fd2d8cdf1202a02cb00e7fad41a05"
+        },
+        {
+          "name": "supportChoiceRationale",
+          "kind": "FunctionDeclaration",
+          "baseSha256": "12e8e56be17f60ee592ddce08729da3e02e45ae3f8bc12955fec4e10a9046454"
+        }
+      ],
+      "addedDeclarations": [],
+      "removedImports": [],
+      "addedImports": [],
+      "removedExports": [],
+      "addedExports": [
+        "export { supportChoiceRationale, type SupportChoiceFacts } from './choice-reception-access-rationale.ts';"
+      ],
+      "otherTopLevelStatementsIdentical": true,
+      "limitation": "Exact declaration-text identity excludes leading comments. This is a source comparison, not a semantic qualification or a native replay of retained blocks."
+    },
+    {
+      "path": "src/sic/choice-progress-rationales.ts",
+      "baseBlob": "2e41a39343252c3b7c1bc0497b8f170df0b415ab",
+      "headBlob": "d2f64ded2a10458337871236291f257450ad47c4",
+      "unchangedDeclarations": [
+        {
+          "name": "Point",
+          "kind": "TypeAliasDeclaration",
+          "sha256": "73d1530cf453ef625e07207ade2ce675f86ab8f4f04e33e7d358855c1a23a87b"
+        },
+        {
+          "name": "cell",
+          "kind": "FirstStatement",
+          "sha256": "a37c9f0db141025a34da3b3565749d1c4008d0cca43f689c32c100b47c6e68af"
+        },
+        {
+          "name": "pixel",
+          "kind": "FirstStatement",
+          "sha256": "229b901c07b10467a9678c98249e4522163d3a292b44eb14c30bc193dea26f55"
+        },
+        {
+          "name": "command",
+          "kind": "FirstStatement",
+          "sha256": "0f76038be22ce5169b7a4fb6c230f6e576c548cb466ca6ef5fa83c72bd3eb50c"
+        },
+        {
+          "name": "same",
+          "kind": "FirstStatement",
+          "sha256": "5f33392ac012f4741bf8be810e8f4ab836a5ca6ca65df0b2ecda578c3d3cb8b5"
+        },
+        {
+          "name": "all",
+          "kind": "FirstStatement",
+          "sha256": "e12a249a2d13bfac02f402b505d45408ecb0fc5bdd26bf6c9a22e67e738397f4"
+        },
+        {
+          "name": "CaptureChoiceFacts",
+          "kind": "InterfaceDeclaration",
+          "sha256": "4c55890c7f4cf15bc172fb4109067b89bd7e908fce40b6d0c2eec6c279d53a6b"
+        },
+        {
+          "name": "captureChoiceRationale",
+          "kind": "FunctionDeclaration",
+          "sha256": "a392faf7e3d0ac4b0b80a3f2ded42b52b9e3fae89e60502f7e5b89b5e77429bc"
+        },
+        {
+          "name": "DescentChoiceFacts",
+          "kind": "InterfaceDeclaration",
+          "sha256": "7cb5325b866893dfee6a5c285ae7d5581a2c4cfdc6b4e3070c414105b397a421"
+        },
+        {
+          "name": "descentChoiceRationale",
+          "kind": "FunctionDeclaration",
+          "sha256": "041d9fe258982d74af8fa7def7b37cd4e3da8a585bce684d33098d9ad6dd5be1"
+        },
+        {
+          "name": "ChartChoiceFacts",
+          "kind": "InterfaceDeclaration",
+          "sha256": "5fb530c0212929e0c6424e7bc20c749bfe3383bb6fe7513a35ed2de92c5c893f"
+        },
+        {
+          "name": "chartChoiceRationale",
+          "kind": "FunctionDeclaration",
+          "sha256": "8bdd120d26074d41dfd403005c59f1d084c91e019a1cbfddb4f913b009871157"
+        },
+        {
+          "name": "ReplenishmentChoiceFacts",
+          "kind": "InterfaceDeclaration",
+          "sha256": "a38aee229b65e649fd40e380836885bde5912541650621464f6e16b5b646957a"
+        },
+        {
+          "name": "replenishmentChoiceRationale",
+          "kind": "FunctionDeclaration",
+          "sha256": "792d4667a82f6c1a29c803bbc3548b4d538a1c7f73c737d56ba340f4119fa9c8"
+        },
+        {
+          "name": "SurvivalChoiceFacts",
+          "kind": "InterfaceDeclaration",
+          "sha256": "4cdacf86892921e9451242361a2439ee693cb2f09d2947505f01e69af8d765fb"
+        },
+        {
+          "name": "survivalChoiceRationale",
+          "kind": "FunctionDeclaration",
+          "sha256": "1235e3fbe1246b0401b620716cfe19368955d1071e96e799cfdac27398cbf3c6"
+        },
+        {
+          "name": "JumpChoiceFacts",
+          "kind": "InterfaceDeclaration",
+          "sha256": "85dc55ae7e8dd29e3a32c5527a0eb406df4a058cff4d0000ed58c4cff5309ee5"
+        },
+        {
+          "name": "jumpChoiceRationale",
+          "kind": "FunctionDeclaration",
+          "sha256": "fa09406444f9e4477f733fc09854b7b5e4cc9f2b014122b44302293ae045544a"
+        },
+        {
+          "name": "MetricChoiceFacts",
+          "kind": "InterfaceDeclaration",
+          "sha256": "99f510faed860a855c7a2a8895190a0828509774f009dc5410ecacbb4a2eaaf4"
+        },
+        {
+          "name": "metricChoiceRationale",
+          "kind": "FunctionDeclaration",
+          "sha256": "b1f36c600fb93133d24eff25f24d4d14daf7167f63a1a6e0693dca363c9edaa0"
+        }
+      ],
+      "changedDeclarations": [],
+      "removedDeclarations": [
+        {
+          "name": "SupportChoiceFacts",
+          "kind": "InterfaceDeclaration",
+          "baseSha256": "ebfc697222a37438e8ab44b801bb3b86ccf878f5d1d5404fd68de5032ed7ec55"
+        },
+        {
+          "name": "supportChoiceRationale",
+          "kind": "FunctionDeclaration",
+          "baseSha256": "69037b55079d306e2696c8bf4670e4c1d888c9d75a8f6afa335453a0431e7771"
+        }
+      ],
+      "addedDeclarations": [],
+      "removedImports": [],
+      "addedImports": [],
+      "removedExports": [],
+      "addedExports": [
+        "export { supportChoiceRationale, type SupportChoiceFacts } from './choice-ordered-support-rationale.ts';"
+      ],
+      "otherTopLevelStatementsIdentical": true,
+      "limitation": "Exact declaration-text identity excludes leading comments. This is a source comparison, not a semantic qualification or a native replay of retained blocks."
+    },
+    {
+      "path": "src/sic/choice-route-rationales.ts",
+      "baseBlob": "1995a597b3241b1470cbfcf91a5e9739b2ca9c63",
+      "headBlob": "f5ada33338a1c94d850a57077885c91d79a404c8",
+      "unchangedDeclarations": [
+        {
+          "name": "all",
+          "kind": "FirstStatement",
+          "sha256": "a7adeef4bb552bdf68a8454b2317935d80c23f4012ab0a7d76ea8d6dfa2410a7"
+        },
+        {
+          "name": "command",
+          "kind": "FirstStatement",
+          "sha256": "0f76038be22ce5169b7a4fb6c230f6e576c548cb466ca6ef5fa83c72bd3eb50c"
+        },
+        {
+          "name": "cell",
+          "kind": "FirstStatement",
+          "sha256": "8d30934cc42543f502d2843865eb1257b0d1e93d03e0ad22b6e3c5aea8646091"
+        },
+        {
+          "name": "pixel",
+          "kind": "FirstStatement",
+          "sha256": "66b2b0726b4c7a7300d60bf6ac3ca77640e666cf6cea9c5c713348964d27adf3"
+        },
+        {
+          "name": "PortChoiceFacts",
+          "kind": "InterfaceDeclaration",
+          "sha256": "aebfc1b23ef3cb3701a2022a61c94819c16fac0314d49e903bac4dedb6efb93f"
+        },
+        {
+          "name": "portChoiceRationale",
+          "kind": "FunctionDeclaration",
+          "sha256": "480369430bab65573ccc8e4b6ff6815780e5f111a04dfaec6dc377a7a6920fa8"
+        },
+        {
+          "name": "LatticeChoiceFacts",
+          "kind": "InterfaceDeclaration",
+          "sha256": "142113ed1cda23124dc9914d788de482a8f8bb24ef4277b82efaa957707be103"
+        },
+        {
+          "name": "latticeChoiceRationale",
+          "kind": "FunctionDeclaration",
+          "sha256": "27f0bdb765637db3eb9635277a452a4e2d6ba64bd9398cb5bbe561f9572c7742"
+        },
+        {
+          "name": "ReflectionChoiceFacts",
+          "kind": "InterfaceDeclaration",
+          "sha256": "555e7275d36153a33822ebfe8e1001745e771d35d080b5e434b9d06803fc5bd2"
+        },
+        {
+          "name": "reflectionChoiceRationale",
+          "kind": "FunctionDeclaration",
+          "sha256": "6d03c097a927ebe832024df15cb5e12f624e135f6d1f8362c4d2744c6acff507"
+        },
+        {
+          "name": "CoupledChoiceFacts",
+          "kind": "InterfaceDeclaration",
+          "sha256": "d74e0490fec73c2b50146ced29c4ac05c7a343dcbf845ed6d68271f34dff4a5d"
+        },
+        {
+          "name": "coupledChoiceRationale",
+          "kind": "FunctionDeclaration",
+          "sha256": "ebdeeffdf8f73809773641689194b7b5aa5f8cadd9853befb318101254ffdbf0"
+        },
+        {
+          "name": "GaugeChoiceFacts",
+          "kind": "InterfaceDeclaration",
+          "sha256": "31c43fb18154569319cb5b81cb1377e1b3c344b7e9e5cb3026c9ec0977f11044"
+        },
+        {
+          "name": "gaugeChoiceRationale",
+          "kind": "FunctionDeclaration",
+          "sha256": "5f1bd8506f2e721b9d19a3022fd6b1e4220d67d5f11cb829ecb403aba4d56126"
+        },
+        {
+          "name": "GravityChoiceFacts",
+          "kind": "InterfaceDeclaration",
+          "sha256": "6e5561510f116cf8882e1269fe5b17d3f2c7cb984aa926a48ecbd6f69a4c0a42"
+        },
+        {
+          "name": "gravityChoiceRationale",
+          "kind": "FunctionDeclaration",
+          "sha256": "3adba691e1f0800420a10968183c715d9221d374c039f469e1a01d489f14b010"
+        },
+        {
+          "name": "SurfaceChoiceFacts",
+          "kind": "InterfaceDeclaration",
+          "sha256": "7ea55fd492d76d1d279af16143777eb7ee5a75cf84236b331a09d223e9b60530"
+        },
+        {
+          "name": "surfaceChoiceRationale",
+          "kind": "FunctionDeclaration",
+          "sha256": "e53fab239c25581b5ee36c701286f5faf1137e88b7183177a36bc873ead1728c"
+        },
+        {
+          "name": "ContactChoiceFacts",
+          "kind": "InterfaceDeclaration",
+          "sha256": "4db2f783aa6f8049a4eac3f1842b5a3c2d73d0e574a61687723054227a6778e0"
+        },
+        {
+          "name": "contactChoiceRationale",
+          "kind": "FunctionDeclaration",
+          "sha256": "322432e63d46bb72caf7789f5288eb591342bf8bc0d535bdb36908fd408aad56"
+        },
+        {
+          "name": "FramedChoiceFacts",
+          "kind": "InterfaceDeclaration",
+          "sha256": "bc6afac18fc0755b09e2cc088001eec3fe54d06089afe11de3b9288f13db95a0"
+        },
+        {
+          "name": "framedChoiceRationale",
+          "kind": "FunctionDeclaration",
+          "sha256": "8d3c9390461f64c801624360584acf8c7e2795ef6ca54f8428e1dc4ea715849b"
+        },
+        {
+          "name": "ReplayChoiceFacts",
+          "kind": "InterfaceDeclaration",
+          "sha256": "76cb0a61facf36cdf3df3fad13f1071e9dd547d64d9a78e8e2962cc4d8ebd32d"
+        },
+        {
+          "name": "replayChoiceRationale",
+          "kind": "FunctionDeclaration",
+          "sha256": "fdab8e19f787864aa65a519899dfa4390bd04fbcd7c3fc1d0698062acce7dac9"
+        },
+        {
+          "name": "RemoteChoiceFacts",
+          "kind": "InterfaceDeclaration",
+          "sha256": "baa56b1f72f2afb7560f27778afabab9fb65c69de510a0e2a0a416f2037038bf"
+        },
+        {
+          "name": "remoteChoiceRationale",
+          "kind": "FunctionDeclaration",
+          "sha256": "5d34054e96e47b3f26a235851ef592bba694620686dc36dbcdee97a3b39c18e8"
+        }
+      ],
+      "changedDeclarations": [],
+      "removedDeclarations": [
+        {
+          "name": "CargoChoiceFacts",
+          "kind": "InterfaceDeclaration",
+          "baseSha256": "78f558b5ea0e16f5890e5ec6af6e13bdb6d36ab62856e1898157d1db1cb446a4"
+        },
+        {
+          "name": "cargoChoiceRationale",
+          "kind": "FunctionDeclaration",
+          "baseSha256": "1c22101984969ca5662f547bd51f5a7798d333dac8590f0a8c14f7f9abbfd5a2"
+        }
+      ],
+      "addedDeclarations": [],
+      "removedImports": [],
+      "addedImports": [],
+      "removedExports": [],
+      "addedExports": [
+        "export { cargoChoiceRationale, type CargoChoiceFacts } from './choice-pivot-cargo-rationale.ts';"
+      ],
+      "otherTopLevelStatementsIdentical": true,
+      "limitation": "Exact declaration-text identity excludes leading comments. This is a source comparison, not a semantic qualification or a native replay of retained blocks."
+    },
+    {
+      "path": "src/sic/choice-visual-rationales.ts",
+      "baseBlob": "a76cbc44345a039b0984c56f1da7202530aa7abe",
+      "headBlob": "a4db466719cefa6defb4a5b6298c61cdca8241c7",
+      "unchangedDeclarations": [
+        {
+          "name": "and",
+          "kind": "FirstStatement",
+          "sha256": "fef117be558f821279a972eb938f1add92e11760a70e31dc9d44e7edc14d7725"
+        },
+        {
+          "name": "all",
+          "kind": "FirstStatement",
+          "sha256": "00eb7a3ffc1faccf0c1bd994ec91a3a29afdb469bd2ae4d19daf8d72b17af1e9"
+        },
+        {
+          "name": "atCell",
+          "kind": "FirstStatement",
+          "sha256": "4114070288e1f37f7ebb5f9bbe36f5869468d3e713312a7024796464736aa96a"
+        },
+        {
+          "name": "field",
+          "kind": "FirstStatement",
+          "sha256": "df34f71705abf3f78ded6548f07fdaba8ed0b2467e0ccd01ed399251f5cfd2b6"
+        },
+        {
+          "name": "num",
+          "kind": "FirstStatement",
+          "sha256": "c7328847213f048952f338126408aeb34a0fd2d6773c50e09bedaeb78d2079fb"
+        },
+        {
+          "name": "required",
+          "kind": "FirstStatement",
+          "sha256": "190f432c34396532f7fbe520552c08c548721f3b2ccd6b591344689f9feb051e"
+        },
+        {
+          "name": "legendRecolorChoice",
+          "kind": "FunctionDeclaration",
+          "sha256": "0407260e45e37561fa81f10c18678d7c0cd7326af4db65781dd94da0d1208d54"
+        },
+        {
+          "name": "contrastControlsChoice",
+          "kind": "FunctionDeclaration",
+          "sha256": "0278685f9806a519752e821708b36557fa3574317f47a0996f8150e673c2df9b"
+        },
+        {
+          "name": "displayCouplingChoice",
+          "kind": "FunctionDeclaration",
+          "sha256": "ab18898f3f614f4ef39ef11dad422aa9b9e935c622f4b9346ef0f5c349162f74"
+        },
+        {
+          "name": "cascadeChoice",
+          "kind": "FunctionDeclaration",
+          "sha256": "b217ae848d6d8ccb9d466eb77d140a8aa2f429bfab75fc07ebcae6b91dbf8f1b"
+        },
+        {
+          "name": "surfaceCopyChoice",
+          "kind": "FunctionDeclaration",
+          "sha256": "0c3596e949fa9702bceba7b09c268092baf50c14ee436d3914e19329f73a03d2"
+        },
+        {
+          "name": "sharedArrivalChoice",
+          "kind": "FunctionDeclaration",
+          "sha256": "9088425a20f2548f42b80b4119a1742ff897f12f5dc1b6c937a330e290226d13"
+        },
+        {
+          "name": "occurrenceRecallChoice",
+          "kind": "FunctionDeclaration",
+          "sha256": "1ff5a9a56efd888f5479a84233c2c69c4199976d1526438e3bc3bdada5f6586c"
+        },
+        {
+          "name": "queuedPlacementChoice",
+          "kind": "FunctionDeclaration",
+          "sha256": "d9613dafdbe1a2632d2e71532ac2307a3e0d4533542d8c4b8746af09618aa387"
+        },
+        {
+          "name": "populationPlacementChoice",
+          "kind": "FunctionDeclaration",
+          "sha256": "8f4269979815b38efd25ea5ed4f9ef3c022a121a8c4ec56e27d1e546293e9882"
+        },
+        {
+          "name": "previewPlacementChoice",
+          "kind": "FunctionDeclaration",
+          "sha256": "6c3e1a10402e179178bb9d0f8c0afe2cb3863f558e7b2c2b0a6cb61cb83a6477"
+        },
+        {
+          "name": "profileTransferChoice",
+          "kind": "FunctionDeclaration",
+          "sha256": "a5c501aaa49f0a7c2ff752987530810694130203f7d9e827656be9c2e9f6c4d2"
+        },
+        {
+          "name": "panelMatchingChoice",
+          "kind": "FunctionDeclaration",
+          "sha256": "c3d56fa3ecdcb3cba9530e39c754dfda2eec59d24651793c2cd028fa1acb8620"
+        }
+      ],
+      "changedDeclarations": [],
+      "removedDeclarations": [
+        {
+          "name": "windowCoverageChoice",
+          "kind": "FunctionDeclaration",
+          "baseSha256": "0071ec6f41e4660db5fd0c15060a184a9e265726631cf0029de3e487f2bb6f6d"
+        }
+      ],
+      "addedDeclarations": [],
+      "removedImports": [],
+      "addedImports": [],
+      "removedExports": [],
+      "addedExports": [
+        "export { windowCoverageChoice } from './choice-window-coverage-rationale.ts';"
+      ],
+      "otherTopLevelStatementsIdentical": true,
+      "limitation": "Exact declaration-text identity excludes leading comments. This is a source comparison, not a semantic qualification or a native replay of retained blocks."
+    }
+  ],
+  "aggregatorIdentityToD2bb": [
+    {
+      "path": "src/sic/choice-family-rationales.ts",
+      "headBlob": "cc39d503edfe87f372aa2dbb9c571a7458a7f866",
+      "previousBlob": "cc39d503edfe87f372aa2dbb9c571a7458a7f866",
+      "identicalToD2bb": true
+    },
+    {
+      "path": "src/sic/choice-navigation-rationales.ts",
+      "headBlob": "c41691923ad0d7d8c03e108ff4175883037ab0d1",
+      "previousBlob": "c41691923ad0d7d8c03e108ff4175883037ab0d1",
+      "identicalToD2bb": true
+    },
+    {
+      "path": "src/sic/choice-progress-rationales.ts",
+      "headBlob": "d2f64ded2a10458337871236291f257450ad47c4",
+      "previousBlob": "d2f64ded2a10458337871236291f257450ad47c4",
+      "identicalToD2bb": true
+    },
+    {
+      "path": "src/sic/choice-route-rationales.ts",
+      "headBlob": "f5ada33338a1c94d850a57077885c91d79a404c8",
+      "previousBlob": "f5ada33338a1c94d850a57077885c91d79a404c8",
+      "identicalToD2bb": true
+    },
+    {
+      "path": "src/sic/choice-visual-rationales.ts",
+      "headBlob": "a4db466719cefa6defb4a5b6298c61cdca8241c7",
+      "previousBlob": "a4db466719cefa6defb4a5b6298c61cdca8241c7",
+      "identicalToD2bb": true
+    }
+  ],
+  "otherOriginalChoiceFilesUnchanged": [
+    {
+      "path": "src/sic/choice-access-rationales.ts",
+      "headBlob": "89414e9c9637418fa854bce3916210f6483ed15a",
+      "mainBlob": "89414e9c9637418fa854bce3916210f6483ed15a",
+      "identical": true
+    },
+    {
+      "path": "src/sic/choice-actor-expectation.ts",
+      "headBlob": "a3f6294e2116781c8bdafcdbe24c43675d656d51",
+      "mainBlob": "a3f6294e2116781c8bdafcdbe24c43675d656d51",
+      "identical": true
+    },
+    {
+      "path": "src/sic/choice-actor-rationales.ts",
+      "headBlob": "c1580ab2c6a15b6f40577347b0bff2f1c84d5c01",
+      "mainBlob": "c1580ab2c6a15b6f40577347b0bff2f1c84d5c01",
+      "identical": true
+    },
+    {
+      "path": "src/sic/choice-actor-revision-recovery.ts",
+      "headBlob": "fddbe205b6ed887fd1661cb1383555862eb20f12",
+      "mainBlob": "fddbe205b6ed887fd1661cb1383555862eb20f12",
+      "identical": true
+    },
+    {
+      "path": "src/sic/choice-cargo-expectation.ts",
+      "headBlob": "bec18c83006467fc92a9dfe50731e9ae8bd62f53",
+      "mainBlob": "bec18c83006467fc92a9dfe50731e9ae8bd62f53",
+      "identical": true
+    },
+    {
+      "path": "src/sic/choice-composition-rationales.ts",
+      "headBlob": "a854b3d0d858e852bb24a83e12d1efa96472d846",
+      "mainBlob": "a854b3d0d858e852bb24a83e12d1efa96472d846",
+      "identical": true
+    },
+    {
+      "path": "src/sic/choice-contact-detour-rationale.ts",
+      "headBlob": "c95f5de1fc658f8ac4477d8cbd6fef960f685ccc",
+      "mainBlob": "c95f5de1fc658f8ac4477d8cbd6fef960f685ccc",
+      "identical": true
+    },
+    {
+      "path": "src/sic/choice-delivery-rationales.ts",
+      "headBlob": "65a610143b08710e8d80136de35fa32ecbd05cc9",
+      "mainBlob": "65a610143b08710e8d80136de35fa32ecbd05cc9",
+      "identical": true
+    },
+    {
+      "path": "src/sic/choice-field-rationale.ts",
+      "headBlob": "21f62f7eca3e5bb2a2b0e87d325dd42ff7b617d0",
+      "mainBlob": "21f62f7eca3e5bb2a2b0e87d325dd42ff7b617d0",
+      "identical": true
+    },
+    {
+      "path": "src/sic/choice-input-rationale.ts",
+      "headBlob": "07c0e9e65c57558a7e01adc636db4e36dd786460",
+      "mainBlob": "07c0e9e65c57558a7e01adc636db4e36dd786460",
+      "identical": true
+    },
+    {
+      "path": "src/sic/choice-marked-compartment-rationale.ts",
+      "headBlob": "5ef56dd4a91a8a481e627c4192b79cbb044fe85d",
+      "mainBlob": "5ef56dd4a91a8a481e627c4192b79cbb044fe85d",
+      "identical": true
+    },
+    {
+      "path": "src/sic/choice-motion-rationales.ts",
+      "headBlob": "ed9f2b62bf738dda5eca256f1848057c1951aca0",
+      "mainBlob": "ed9f2b62bf738dda5eca256f1848057c1951aca0",
+      "identical": true
+    },
+    {
+      "path": "src/sic/choice-observed-route-rationale.ts",
+      "headBlob": "b23eb9843aa386df178e686b4369126021b7100c",
+      "mainBlob": "b23eb9843aa386df178e686b4369126021b7100c",
+      "identical": true
+    },
+    {
+      "path": "src/sic/choice-panel-rationales.ts",
+      "headBlob": "3c154c14a7ea21eefa4cb766b82e2463d4bf4979",
+      "mainBlob": "3c154c14a7ea21eefa4cb766b82e2463d4bf4979",
+      "identical": true
+    },
+    {
+      "path": "src/sic/choice-prepared-rationale.ts",
+      "headBlob": "2d032dcc2527e3d1980a27b0ee2c462e795e9cd4",
+      "mainBlob": "2d032dcc2527e3d1980a27b0ee2c462e795e9cd4",
+      "identical": true
+    },
+    {
+      "path": "src/sic/choice-program-rationales.ts",
+      "headBlob": "f6f5818b5102eb20813cd9cd810216c1aada3dec",
+      "mainBlob": "f6f5818b5102eb20813cd9cd810216c1aada3dec",
+      "identical": true
+    },
+    {
+      "path": "src/sic/choice-rationale-reviewed.json",
+      "headBlob": "8c92978c36e471ad7cb8d97183d55a7b8bf97b0b",
+      "mainBlob": "8c92978c36e471ad7cb8d97183d55a7b8bf97b0b",
+      "identical": true
+    },
+    {
+      "path": "src/sic/choice-rationale.ts",
+      "headBlob": "60b20ae35f347924df86a4ef1ba631b1bd26f981",
+      "mainBlob": "60b20ae35f347924df86a4ef1ba631b1bd26f981",
+      "identical": true
+    },
+    {
+      "path": "src/sic/choice-recalled-rationales.ts",
+      "headBlob": "6cee611c7058e91bd693a943d33c5821665607e8",
+      "mainBlob": "6cee611c7058e91bd693a943d33c5821665607e8",
+      "identical": true
+    },
+    {
+      "path": "src/sic/choice-recovery-rationale.ts",
+      "headBlob": "2163303fd62127d196ff4d4d1a167d6ed04cc66b",
+      "mainBlob": "2163303fd62127d196ff4d4d1a167d6ed04cc66b",
+      "identical": true
+    },
+    {
+      "path": "src/sic/choice-scope-rationale.ts",
+      "headBlob": "7c95989642ad984c4e71c73c572351ece5515f88",
+      "mainBlob": "7c95989642ad984c4e71c73c572351ece5515f88",
+      "identical": true
+    },
+    {
+      "path": "src/sic/choice-small-rationales.ts",
+      "headBlob": "b350017fb1c7aeef050a76e93790c8cd6cc05700",
+      "mainBlob": "b350017fb1c7aeef050a76e93790c8cd6cc05700",
+      "identical": true
+    },
+    {
+      "path": "src/sic/choice-spatial-rationales.ts",
+      "headBlob": "f90462ca2c1967588b1fb9e4a24c48d7ae971f70",
+      "mainBlob": "f90462ca2c1967588b1fb9e4a24c48d7ae971f70",
+      "identical": true
+    },
+    {
+      "path": "src/sic/choice-structure-rationales.ts",
+      "headBlob": "a130e421e8e18bdda82b1cd851aa3d29a79ee28e",
+      "mainBlob": "a130e421e8e18bdda82b1cd851aa3d29a79ee28e",
+      "identical": true
+    },
+    {
+      "path": "src/sic/choice-transport-rationales.ts",
+      "headBlob": "c44207a5d6be56f464c6265fab3652998f2515a8",
+      "mainBlob": "c44207a5d6be56f464c6265fab3652998f2515a8",
+      "identical": true
+    },
+    {
+      "path": "src/sic/choice-view-rationales.ts",
+      "headBlob": "c86ab09e7b4313af528251c1f4d193c499509c06",
+      "mainBlob": "c86ab09e7b4313af528251c1f4d193c499509c06",
+      "identical": true
+    }
+  ],
+  "explicitSharedDeclaration": {
+    "path": "src/sic/choice-route-rationales.ts",
+    "name": "framedChoiceRationale",
+    "kind": "FunctionDeclaration",
+    "sha256": "8d3c9390461f64c801624360584acf8c7e2795ef6ca54f8428e1dc4ea715849b",
+    "statement": "framedChoiceRationale est identique à main malgré le nouveau blob de son fichier agrégateur. Aucune nouvelle qualification LS19/LS20/WA30/TR87 en résulte."
+  },
+  "effectComparisonNuance": {
+    "rawFlagsPreserved": true,
+    "meaning": "Le sameEffects brut reste faux pour GARE et PIPE. Les écarts d’index9 du tuple sont des compteurs de preuves ; le contrôle physique complémentaire reste une preuve séparée.",
+    "GARE": {
+      "rawSameEffects": false,
+      "822Comparison": {
+        "game": "GARE",
+        "sourceSha": "822f7bb72ed008baf0704e9d6761283b1546147c",
+        "referenceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+        "sameActionCount": true,
+        "sameTrace": true,
+        "sameEffectsAs6148": true,
+        "indices": {
+          "9": 25
+        },
+        "changedRows": 25,
+        "differences": [
+          {
+            "sequence": 20,
+            "differences": [
+              {
+                "index": 9,
+                "before": 6,
+                "after": 7
+              }
+            ]
+          },
+          {
+            "sequence": 22,
+            "differences": [
+              {
+                "index": 9,
+                "before": 6,
+                "after": 7
+              }
+            ]
+          },
+          {
+            "sequence": 23,
+            "differences": [
+              {
+                "index": 9,
+                "before": 6,
+                "after": 7
+              }
+            ]
+          },
+          {
+            "sequence": 24,
+            "differences": [
+              {
+                "index": 9,
+                "before": 6,
+                "after": 7
+              }
+            ]
+          },
+          {
+            "sequence": 26,
+            "differences": [
+              {
+                "index": 9,
+                "before": 6,
+                "after": 7
+              }
+            ]
+          },
+          {
+            "sequence": 27,
+            "differences": [
+              {
+                "index": 9,
+                "before": 6,
+                "after": 7
+              }
+            ]
+          },
+          {
+            "sequence": 29,
+            "differences": [
+              {
+                "index": 9,
+                "before": 6,
+                "after": 7
+              }
+            ]
+          },
+          {
+            "sequence": 30,
+            "differences": [
+              {
+                "index": 9,
+                "before": 6,
+                "after": 7
+              }
+            ]
+          },
+          {
+            "sequence": 31,
+            "differences": [
+              {
+                "index": 9,
+                "before": 6,
+                "after": 7
+              }
+            ]
+          },
+          {
+            "sequence": 33,
+            "differences": [
+              {
+                "index": 9,
+                "before": 6,
+                "after": 7
+              }
+            ]
+          },
+          {
+            "sequence": 34,
+            "differences": [
+              {
+                "index": 9,
+                "before": 6,
+                "after": 7
+              }
+            ]
+          },
+          {
+            "sequence": 38,
+            "differences": [
+              {
+                "index": 9,
+                "before": 6,
+                "after": 7
+              }
+            ]
+          },
+          {
+            "sequence": 40,
+            "differences": [
+              {
+                "index": 9,
+                "before": 6,
+                "after": 7
+              }
+            ]
+          },
+          {
+            "sequence": 41,
+            "differences": [
+              {
+                "index": 9,
+                "before": 6,
+                "after": 7
+              }
+            ]
+          },
+          {
+            "sequence": 42,
+            "differences": [
+              {
+                "index": 9,
+                "before": 6,
+                "after": 7
+              }
+            ]
+          },
+          {
+            "sequence": 43,
+            "differences": [
+              {
+                "index": 9,
+                "before": 6,
+                "after": 7
+              }
+            ]
+          },
+          {
+            "sequence": 45,
+            "differences": [
+              {
+                "index": 9,
+                "before": 6,
+                "after": 7
+              }
+            ]
+          },
+          {
+            "sequence": 46,
+            "differences": [
+              {
+                "index": 9,
+                "before": 6,
+                "after": 7
+              }
+            ]
+          },
+          {
+            "sequence": 47,
+            "differences": [
+              {
+                "index": 9,
+                "before": 6,
+                "after": 7
+              }
+            ]
+          },
+          {
+            "sequence": 48,
+            "differences": [
+              {
+                "index": 9,
+                "before": 6,
+                "after": 7
+              }
+            ]
+          },
+          {
+            "sequence": 49,
+            "differences": [
+              {
+                "index": 9,
+                "before": 6,
+                "after": 7
+              }
+            ]
+          },
+          {
+            "sequence": 50,
+            "differences": [
+              {
+                "index": 9,
+                "before": 6,
+                "after": 7
+              }
+            ]
+          },
+          {
+            "sequence": 53,
+            "differences": [
+              {
+                "index": 9,
+                "before": 6,
+                "after": 7
+              }
+            ]
+          },
+          {
+            "sequence": 54,
+            "differences": [
+              {
+                "index": 9,
+                "before": 6,
+                "after": 7
+              }
+            ]
+          },
+          {
+            "sequence": 56,
+            "differences": [
+              {
+                "index": 9,
+                "before": 6,
+                "after": 7
+              }
+            ]
+          }
+        ]
+      },
+      "ed3To822Invariance": {
+        "effectsEqualTo822": true,
+        "commandsEqual": 56,
+        "fullBeforeObjectsEqual": 56,
+        "fullAfterObjectsEqual": 56,
+        "legacyFieldsEqual": 56,
+        "unchangedCheck": 56,
+        "unchangedObserved": 56,
+        "changedWhy": [
+          39,
+          44,
+          46,
+          48,
+          52
+        ]
+      },
+      "identityFile": "docs/diagnostics/sic-clarity-lot-4/gare/identity-822-to-ed3.json",
+      "firstReceptionFile": "docs/diagnostics/sic-clarity-lot-4/gare/first-reception-verification.json"
+    },
+    "PIPE": {
+      "rawSameEffects": false,
+      "822Comparison": {
+        "game": "PIPE",
+        "sourceSha": "822f7bb72ed008baf0704e9d6761283b1546147c",
+        "referenceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+        "sameActionCount": true,
+        "sameTrace": true,
+        "sameEffectsAs6148": true,
+        "indices": {
+          "9": 43
+        },
+        "changedRows": 43,
+        "differences": [
+          {
+            "sequence": 12,
+            "differences": [
+              {
+                "index": 9,
+                "before": 5,
+                "after": 6
+              }
+            ]
+          },
+          {
+            "sequence": 21,
+            "differences": [
+              {
+                "index": 9,
+                "before": 5,
+                "after": 6
+              }
+            ]
+          },
+          {
+            "sequence": 22,
+            "differences": [
+              {
+                "index": 9,
+                "before": 5,
+                "after": 6
+              }
+            ]
+          },
+          {
+            "sequence": 23,
+            "differences": [
+              {
+                "index": 9,
+                "before": 5,
+                "after": 6
+              }
+            ]
+          },
+          {
+            "sequence": 24,
+            "differences": [
+              {
+                "index": 9,
+                "before": 5,
+                "after": 6
+              }
+            ]
+          },
+          {
+            "sequence": 25,
+            "differences": [
+              {
+                "index": 9,
+                "before": 5,
+                "after": 6
+              }
+            ]
+          },
+          {
+            "sequence": 26,
+            "differences": [
+              {
+                "index": 9,
+                "before": 5,
+                "after": 6
+              }
+            ]
+          },
+          {
+            "sequence": 27,
+            "differences": [
+              {
+                "index": 9,
+                "before": 5,
+                "after": 6
+              }
+            ]
+          },
+          {
+            "sequence": 36,
+            "differences": [
+              {
+                "index": 9,
+                "before": 5,
+                "after": 6
+              }
+            ]
+          },
+          {
+            "sequence": 37,
+            "differences": [
+              {
+                "index": 9,
+                "before": 5,
+                "after": 6
+              }
+            ]
+          },
+          {
+            "sequence": 38,
+            "differences": [
+              {
+                "index": 9,
+                "before": 5,
+                "after": 6
+              }
+            ]
+          },
+          {
+            "sequence": 39,
+            "differences": [
+              {
+                "index": 9,
+                "before": 5,
+                "after": 6
+              }
+            ]
+          },
+          {
+            "sequence": 40,
+            "differences": [
+              {
+                "index": 9,
+                "before": 5,
+                "after": 6
+              }
+            ]
+          },
+          {
+            "sequence": 41,
+            "differences": [
+              {
+                "index": 9,
+                "before": 5,
+                "after": 6
+              }
+            ]
+          },
+          {
+            "sequence": 49,
+            "differences": [
+              {
+                "index": 9,
+                "before": 5,
+                "after": 6
+              }
+            ]
+          },
+          {
+            "sequence": 50,
+            "differences": [
+              {
+                "index": 9,
+                "before": 5,
+                "after": 6
+              }
+            ]
+          },
+          {
+            "sequence": 51,
+            "differences": [
+              {
+                "index": 9,
+                "before": 5,
+                "after": 6
+              }
+            ]
+          },
+          {
+            "sequence": 52,
+            "differences": [
+              {
+                "index": 9,
+                "before": 5,
+                "after": 6
+              }
+            ]
+          },
+          {
+            "sequence": 53,
+            "differences": [
+              {
+                "index": 9,
+                "before": 5,
+                "after": 6
+              }
+            ]
+          },
+          {
+            "sequence": 54,
+            "differences": [
+              {
+                "index": 9,
+                "before": 5,
+                "after": 6
+              }
+            ]
+          },
+          {
+            "sequence": 55,
+            "differences": [
+              {
+                "index": 9,
+                "before": 5,
+                "after": 6
+              }
+            ]
+          },
+          {
+            "sequence": 56,
+            "differences": [
+              {
+                "index": 9,
+                "before": 5,
+                "after": 6
+              }
+            ]
+          },
+          {
+            "sequence": 57,
+            "differences": [
+              {
+                "index": 9,
+                "before": 5,
+                "after": 6
+              }
+            ]
+          },
+          {
+            "sequence": 58,
+            "differences": [
+              {
+                "index": 9,
+                "before": 5,
+                "after": 6
+              }
+            ]
+          },
+          {
+            "sequence": 59,
+            "differences": [
+              {
+                "index": 9,
+                "before": 5,
+                "after": 6
+              }
+            ]
+          },
+          {
+            "sequence": 60,
+            "differences": [
+              {
+                "index": 9,
+                "before": 5,
+                "after": 6
+              }
+            ]
+          },
+          {
+            "sequence": 68,
+            "differences": [
+              {
+                "index": 9,
+                "before": 5,
+                "after": 6
+              }
+            ]
+          },
+          {
+            "sequence": 69,
+            "differences": [
+              {
+                "index": 9,
+                "before": 5,
+                "after": 6
+              }
+            ]
+          },
+          {
+            "sequence": 70,
+            "differences": [
+              {
+                "index": 9,
+                "before": 5,
+                "after": 6
+              }
+            ]
+          },
+          {
+            "sequence": 71,
+            "differences": [
+              {
+                "index": 9,
+                "before": 5,
+                "after": 6
+              }
+            ]
+          },
+          {
+            "sequence": 72,
+            "differences": [
+              {
+                "index": 9,
+                "before": 5,
+                "after": 6
+              }
+            ]
+          },
+          {
+            "sequence": 73,
+            "differences": [
+              {
+                "index": 9,
+                "before": 5,
+                "after": 6
+              }
+            ]
+          },
+          {
+            "sequence": 74,
+            "differences": [
+              {
+                "index": 9,
+                "before": 5,
+                "after": 6
+              }
+            ]
+          },
+          {
+            "sequence": 75,
+            "differences": [
+              {
+                "index": 9,
+                "before": 5,
+                "after": 6
+              }
+            ]
+          },
+          {
+            "sequence": 76,
+            "differences": [
+              {
+                "index": 9,
+                "before": 5,
+                "after": 6
+              }
+            ]
+          },
+          {
+            "sequence": 77,
+            "differences": [
+              {
+                "index": 9,
+                "before": 5,
+                "after": 6
+              }
+            ]
+          },
+          {
+            "sequence": 78,
+            "differences": [
+              {
+                "index": 9,
+                "before": 5,
+                "after": 6
+              }
+            ]
+          },
+          {
+            "sequence": 79,
+            "differences": [
+              {
+                "index": 9,
+                "before": 5,
+                "after": 6
+              }
+            ]
+          },
+          {
+            "sequence": 80,
+            "differences": [
+              {
+                "index": 9,
+                "before": 5,
+                "after": 6
+              }
+            ]
+          },
+          {
+            "sequence": 81,
+            "differences": [
+              {
+                "index": 9,
+                "before": 5,
+                "after": 6
+              }
+            ]
+          },
+          {
+            "sequence": 82,
+            "differences": [
+              {
+                "index": 9,
+                "before": 5,
+                "after": 6
+              }
+            ]
+          },
+          {
+            "sequence": 83,
+            "differences": [
+              {
+                "index": 9,
+                "before": 5,
+                "after": 6
+              }
+            ]
+          },
+          {
+            "sequence": 84,
+            "differences": [
+              {
+                "index": 9,
+                "before": 5,
+                "after": 6
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "sourceTreeEvidence": [
+    {
+      "label": "HEAD",
+      "sha": "d2bb9230ca263f06a019e71bf52acae5dee4c097",
+      "src": "e5b799d381cca3e54f32bcbf55bb1802cc6d1cc6",
+      "entries": 34,
+      "url": "https://api.github.com/repos/yannick-fontan-1981/sra-playground/git/trees/e5b799d381cca3e54f32bcbf55bb1802cc6d1cc6?recursive=1",
+      "truncated": false
+    },
+    {
+      "label": "main",
+      "sha": "966661d1a2537918c5bb9be20f980efafdabd2ef",
+      "src": "b7f8e55403b2358ac17631d884b47ddc05989293",
+      "entries": 34,
+      "url": "https://api.github.com/repos/yannick-fontan-1981/sra-playground/git/trees/b7f8e55403b2358ac17631d884b47ddc05989293?recursive=1",
+      "truncated": false
+    },
+    {
+      "label": "GRIL",
+      "sha": "2c1678a3163b142d6ca0745f90e015c555adef61",
+      "src": "d8869ccb2c1b07201a7338752c191d01cd822cda",
+      "entries": 34,
+      "url": "https://api.github.com/repos/yannick-fontan-1981/sra-playground/git/trees/d8869ccb2c1b07201a7338752c191d01cd822cda?recursive=1",
+      "truncated": false
+    },
+    {
+      "label": "GARE",
+      "sha": "ed3accf70678e8e32a7cafe601a9e7b56dbef820",
+      "src": "630e6b4bf10b5b62bb917cab89a375b257b35824",
+      "entries": 34,
+      "url": "https://api.github.com/repos/yannick-fontan-1981/sra-playground/git/trees/630e6b4bf10b5b62bb917cab89a375b257b35824?recursive=1",
+      "truncated": false
+    },
+    {
+      "label": "PIPE",
+      "sha": "822f7bb72ed008baf0704e9d6761283b1546147c",
+      "src": "7310ddfaa053a3284260419f0bc320ebfb90fcf2",
+      "entries": 34,
+      "url": "https://api.github.com/repos/yannick-fontan-1981/sra-playground/git/trees/7310ddfaa053a3284260419f0bc320ebfb90fcf2?recursive=1",
+      "truncated": false
+    },
+    {
+      "label": "GABA_HANO",
+      "sha": "745d9eb4618e91b1188c01d86f503f8eb59ace42",
+      "src": "bcd3f4f3d1a7afeed81a5a62cbd168912daf8ee3",
+      "entries": 34,
+      "url": "https://api.github.com/repos/yannick-fontan-1981/sra-playground/git/trees/bcd3f4f3d1a7afeed81a5a62cbd168912daf8ee3?recursive=1",
+      "truncated": false
+    },
+    {
+      "label": "CN04_HPDL_MIND",
+      "sha": "1bdb93530c95b7e3d682f3fb0fdefb2969759214",
+      "src": "c74c4540735c0b74b52f7e4439dd6898ce219a0b",
+      "entries": 34,
+      "url": "https://api.github.com/repos/yannick-fontan-1981/sra-playground/git/trees/c74c4540735c0b74b52f7e4439dd6898ce219a0b?recursive=1",
+      "truncated": false
+    },
+    {
+      "label": "PORT_S5I5_SC25",
+      "sha": "b525faabad37ac45a63c6fc51a8fb4ca7983f799",
+      "src": "4c3af53580503b4694be3a12a4397689fc65fc05",
+      "entries": 34,
+      "url": "https://api.github.com/repos/yannick-fontan-1981/sra-playground/git/trees/4c3af53580503b4694be3a12a4397689fc65fc05?recursive=1",
+      "truncated": false
+    },
+    {
+      "label": "SERI_CRAF",
+      "sha": "57a94cee059e66d9b3ff5651528bef8e57ebbb93",
+      "src": "6cb9f4a96c56da3d268dc9c2444786bfe44a7e7a",
+      "entries": 34,
+      "url": "https://api.github.com/repos/yannick-fontan-1981/sra-playground/git/trees/6cb9f4a96c56da3d268dc9c2444786bfe44a7e7a?recursive=1",
+      "truncated": false
+    },
+    {
+      "label": "TICT_ZIPP",
+      "sha": "f12a6fb95fee7a6fc53da59ca81f8b7ea83c6def",
+      "src": "c48d4576b374b2fa2b5a4b85dd87a618602c9bea",
+      "entries": 34,
+      "url": "https://api.github.com/repos/yannick-fontan-1981/sra-playground/git/trees/c48d4576b374b2fa2b5a4b85dd87a618602c9bea?recursive=1",
+      "truncated": false
+    },
+    {
+      "sha": "78666b5195d8e41e6f8d094ecdf0677781bf1d03",
+      "src": "4b3d72fe1000412a8d594533a4a4d5d9d86e1ad4",
+      "entries": 957,
+      "truncated": false,
+      "url": "https://api.github.com/repos/yannick-fontan-1981/sra-playground/git/trees/4b3d72fe1000412a8d594533a4a4d5d9d86e1ad4?recursive=1"
+    }
+  ],
+  "correctedDraftAttribution": {
+    "CRAF": [
+      "src/sic/choice-symbol-contribution.ts",
+      "src/sic/symbol-contribution.ts"
+    ],
+    "SERI": [
+      "src/sic/choice-visual-pattern.ts",
+      "src/sic/visual-pattern.ts"
+    ],
+    "note": "Ces libellés ont été vérifiés dans les familles natives F et confirmés par le producteur. Le brouillon d2bb non commis inversait ces deux noms ; ses comparaisons de blobs à57a étaient exactes."
+  },
+  "playgroundAnchors": "docs/diagnostics/sic-clarity-lot-4/playground-anchors-source-bound.json",
+  "nextExactAction": "Conserver cet index avec chaque reçu sur son propre SHA et achever les revues éditoriales des derniers deltas CRAF/MIND. La campagne commune, l’intégration sur main et la publication restent à faire ensemble après rapprochement des cinq lots."
+}

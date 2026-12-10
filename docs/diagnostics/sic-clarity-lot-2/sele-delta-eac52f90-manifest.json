@@ -1,0 +1,2100 @@
+{
+  "schema": "sic-lot2-review-manifest-v1",
+  "game": "SELE",
+  "sourceSha": "eac52f907d0e1985727129e0da75be1443ff4f21",
+  "baselineSha": "98fad8daecf669d72878416491c0d373c90f23a1",
+  "runId": 48487463707,
+  "jobId": 148951761401,
+  "artifactId": 16373466549,
+  "artifactDownloadSha256": "ab481c64c16be5644ba07a6d1323d2aaf34de3372d4272389a482e523a207241",
+  "result": {
+    "actions": 117,
+    "levels": 6,
+    "sameFTrace": true,
+    "changedFields": 91,
+    "fieldCounts": {
+      "why": {
+        "favourable": 88,
+        "retainPrewritten": 29,
+        "absent": 0
+      },
+      "check": {
+        "favourable": 93,
+        "retainPrewritten": 24,
+        "absent": 14
+      },
+      "observed": {
+        "favourable": 27,
+        "retainPrewritten": 90,
+        "absent": 0
+      }
+    },
+    "newFavourable": {
+      "why": 46,
+      "check": 6,
+      "observed": 0
+    },
+    "coverage": {
+      "mechanicalSelector": {
+        "sourcePath": "scripts/sic-explainability-rating.mjs",
+        "sourceBlob": "3208b27e799d251f6eb20da5e69240bce658df8f",
+        "exportJobId": 148957994418,
+        "variants": 30,
+        "numerator": 33,
+        "denominator": 35,
+        "score": 4.7,
+        "scope": "Mechanical candidate presence only; not semantic admission.",
+        "moments": [
+          {
+            "id": "SELE:L1:action:1",
+            "level": 1,
+            "sequence": 1,
+            "kind": "action",
+            "reasons": [
+              "first_observed_decision_variant",
+              "level_entry"
+            ],
+            "hasDynamicTriplet": false,
+            "sourceChoiceRetained": true,
+            "priorEvidenceLinked": true,
+            "allChannelsQualified": false
+          },
+          {
+            "id": "SELE:L1:action:2",
+            "level": 1,
+            "sequence": 2,
+            "kind": "action",
+            "reasons": [
+              "first_observed_decision_variant"
+            ],
+            "hasDynamicTriplet": false,
+            "sourceChoiceRetained": true,
+            "priorEvidenceLinked": true,
+            "allChannelsQualified": false
+          },
+          {
+            "id": "SELE:L1:action:12",
+            "level": 1,
+            "sequence": 12,
+            "kind": "action",
+            "reasons": [
+              "first_observed_decision_variant"
+            ],
+            "hasDynamicTriplet": true,
+            "sourceChoiceRetained": true,
+            "priorEvidenceLinked": true,
+            "allChannelsQualified": false
+          },
+          {
+            "id": "SELE:L1:action:15",
+            "level": 1,
+            "sequence": 15,
+            "kind": "action",
+            "reasons": [
+              "first_observed_decision_variant"
+            ],
+            "hasDynamicTriplet": true,
+            "sourceChoiceRetained": true,
+            "priorEvidenceLinked": true,
+            "allChannelsQualified": false
+          },
+          {
+            "id": "SELE:L1:action:19",
+            "level": 1,
+            "sequence": 19,
+            "kind": "action",
+            "reasons": [
+              "first_observed_decision_variant"
+            ],
+            "hasDynamicTriplet": true,
+            "sourceChoiceRetained": true,
+            "priorEvidenceLinked": true,
+            "allChannelsQualified": false
+          },
+          {
+            "id": "SELE:L1:action:20",
+            "level": 1,
+            "sequence": 20,
+            "kind": "action",
+            "reasons": [
+              "first_observed_decision_variant"
+            ],
+            "hasDynamicTriplet": true,
+            "sourceChoiceRetained": true,
+            "priorEvidenceLinked": true,
+            "allChannelsQualified": false
+          },
+          {
+            "id": "SELE:L1:action:25",
+            "level": 1,
+            "sequence": 25,
+            "kind": "action",
+            "reasons": [
+              "first_observed_decision_variant"
+            ],
+            "hasDynamicTriplet": true,
+            "sourceChoiceRetained": true,
+            "priorEvidenceLinked": true,
+            "allChannelsQualified": false
+          },
+          {
+            "id": "SELE:L1:action:30",
+            "level": 1,
+            "sequence": 30,
+            "kind": "action",
+            "reasons": [
+              "first_observed_decision_variant"
+            ],
+            "hasDynamicTriplet": true,
+            "sourceChoiceRetained": true,
+            "priorEvidenceLinked": true,
+            "allChannelsQualified": false
+          },
+          {
+            "id": "SELE:L1:action:31",
+            "level": 1,
+            "sequence": 31,
+            "kind": "action",
+            "reasons": [
+              "first_observed_decision_variant"
+            ],
+            "hasDynamicTriplet": true,
+            "sourceChoiceRetained": true,
+            "priorEvidenceLinked": true,
+            "allChannelsQualified": false
+          },
+          {
+            "id": "SELE:L1:action:33",
+            "level": 1,
+            "sequence": 33,
+            "kind": "action",
+            "reasons": [
+              "first_observed_decision_variant"
+            ],
+            "hasDynamicTriplet": true,
+            "sourceChoiceRetained": true,
+            "priorEvidenceLinked": true,
+            "allChannelsQualified": false
+          },
+          {
+            "id": "SELE:L1:action:35",
+            "level": 1,
+            "sequence": 35,
+            "kind": "action",
+            "reasons": [
+              "first_observed_decision_variant"
+            ],
+            "hasDynamicTriplet": true,
+            "sourceChoiceRetained": true,
+            "priorEvidenceLinked": true,
+            "allChannelsQualified": false
+          },
+          {
+            "id": "SELE:L2:action:37",
+            "level": 2,
+            "sequence": 37,
+            "kind": "action",
+            "reasons": [
+              "first_observed_decision_variant",
+              "level_entry"
+            ],
+            "hasDynamicTriplet": true,
+            "sourceChoiceRetained": true,
+            "priorEvidenceLinked": true,
+            "allChannelsQualified": false
+          },
+          {
+            "id": "SELE:L2:action:38",
+            "level": 2,
+            "sequence": 38,
+            "kind": "action",
+            "reasons": [
+              "first_observed_decision_variant"
+            ],
+            "hasDynamicTriplet": true,
+            "sourceChoiceRetained": true,
+            "priorEvidenceLinked": true,
+            "allChannelsQualified": false
+          },
+          {
+            "id": "SELE:L2:action:40",
+            "level": 2,
+            "sequence": 40,
+            "kind": "action",
+            "reasons": [
+              "first_observed_decision_variant"
+            ],
+            "hasDynamicTriplet": true,
+            "sourceChoiceRetained": true,
+            "priorEvidenceLinked": true,
+            "allChannelsQualified": false
+          },
+          {
+            "id": "SELE:L2:action:44",
+            "level": 2,
+            "sequence": 44,
+            "kind": "action",
+            "reasons": [
+              "first_observed_decision_variant"
+            ],
+            "hasDynamicTriplet": true,
+            "sourceChoiceRetained": true,
+            "priorEvidenceLinked": true,
+            "allChannelsQualified": false
+          },
+          {
+            "id": "SELE:L2:action:45",
+            "level": 2,
+            "sequence": 45,
+            "kind": "action",
+            "reasons": [
+              "first_observed_decision_variant"
+            ],
+            "hasDynamicTriplet": true,
+            "sourceChoiceRetained": true,
+            "priorEvidenceLinked": true,
+            "allChannelsQualified": false
+          },
+          {
+            "id": "SELE:L2:action:47",
+            "level": 2,
+            "sequence": 47,
+            "kind": "action",
+            "reasons": [
+              "first_observed_decision_variant",
+              "level_completion"
+            ],
+            "hasDynamicTriplet": true,
+            "sourceChoiceRetained": true,
+            "priorEvidenceLinked": true,
+            "allChannelsQualified": false
+          },
+          {
+            "id": "SELE:L3:action:49",
+            "level": 3,
+            "sequence": 49,
+            "kind": "action",
+            "reasons": [
+              "first_observed_decision_variant"
+            ],
+            "hasDynamicTriplet": true,
+            "sourceChoiceRetained": true,
+            "priorEvidenceLinked": true,
+            "allChannelsQualified": false
+          },
+          {
+            "id": "SELE:L3:action:65",
+            "level": 3,
+            "sequence": 65,
+            "kind": "action",
+            "reasons": [
+              "first_observed_decision_variant"
+            ],
+            "hasDynamicTriplet": true,
+            "sourceChoiceRetained": true,
+            "priorEvidenceLinked": true,
+            "allChannelsQualified": false
+          },
+          {
+            "id": "SELE:L3:action:66",
+            "level": 3,
+            "sequence": 66,
+            "kind": "action",
+            "reasons": [
+              "first_observed_decision_variant"
+            ],
+            "hasDynamicTriplet": true,
+            "sourceChoiceRetained": true,
+            "priorEvidenceLinked": true,
+            "allChannelsQualified": false
+          },
+          {
+            "id": "SELE:L3:action:67",
+            "level": 3,
+            "sequence": 67,
+            "kind": "action",
+            "reasons": [
+              "first_observed_decision_variant"
+            ],
+            "hasDynamicTriplet": true,
+            "sourceChoiceRetained": true,
+            "priorEvidenceLinked": true,
+            "allChannelsQualified": false
+          },
+          {
+            "id": "SELE:L3:action:68",
+            "level": 3,
+            "sequence": 68,
+            "kind": "action",
+            "reasons": [
+              "first_observed_decision_variant"
+            ],
+            "hasDynamicTriplet": true,
+            "sourceChoiceRetained": true,
+            "priorEvidenceLinked": true,
+            "allChannelsQualified": false
+          },
+          {
+            "id": "SELE:L3:action:70",
+            "level": 3,
+            "sequence": 70,
+            "kind": "action",
+            "reasons": [
+              "first_observed_decision_variant",
+              "level_completion"
+            ],
+            "hasDynamicTriplet": true,
+            "sourceChoiceRetained": true,
+            "priorEvidenceLinked": true,
+            "allChannelsQualified": false
+          },
+          {
+            "id": "SELE:L4:action:74",
+            "level": 4,
+            "sequence": 74,
+            "kind": "action",
+            "reasons": [
+              "first_observed_decision_variant"
+            ],
+            "hasDynamicTriplet": true,
+            "sourceChoiceRetained": true,
+            "priorEvidenceLinked": true,
+            "allChannelsQualified": false
+          },
+          {
+            "id": "SELE:L4:action:82",
+            "level": 4,
+            "sequence": 82,
+            "kind": "action",
+            "reasons": [
+              "first_observed_decision_variant",
+              "level_completion"
+            ],
+            "hasDynamicTriplet": true,
+            "sourceChoiceRetained": true,
+            "priorEvidenceLinked": true,
+            "allChannelsQualified": false
+          },
+          {
+            "id": "SELE:L5:action:83",
+            "level": 5,
+            "sequence": 83,
+            "kind": "action",
+            "reasons": [
+              "first_observed_decision_variant",
+              "level_entry"
+            ],
+            "hasDynamicTriplet": true,
+            "sourceChoiceRetained": true,
+            "priorEvidenceLinked": true,
+            "allChannelsQualified": false
+          },
+          {
+            "id": "SELE:L5:action:84",
+            "level": 5,
+            "sequence": 84,
+            "kind": "action",
+            "reasons": [
+              "first_observed_decision_variant"
+            ],
+            "hasDynamicTriplet": true,
+            "sourceChoiceRetained": true,
+            "priorEvidenceLinked": true,
+            "allChannelsQualified": false
+          },
+          {
+            "id": "SELE:L5:action:85",
+            "level": 5,
+            "sequence": 85,
+            "kind": "action",
+            "reasons": [
+              "first_observed_decision_variant"
+            ],
+            "hasDynamicTriplet": true,
+            "sourceChoiceRetained": true,
+            "priorEvidenceLinked": true,
+            "allChannelsQualified": false
+          },
+          {
+            "id": "SELE:L5:action:92",
+            "level": 5,
+            "sequence": 92,
+            "kind": "action",
+            "reasons": [
+              "first_observed_decision_variant"
+            ],
+            "hasDynamicTriplet": true,
+            "sourceChoiceRetained": true,
+            "priorEvidenceLinked": true,
+            "allChannelsQualified": false
+          },
+          {
+            "id": "SELE:L5:action:96",
+            "level": 5,
+            "sequence": 96,
+            "kind": "action",
+            "reasons": [
+              "first_observed_decision_variant",
+              "level_completion"
+            ],
+            "hasDynamicTriplet": true,
+            "sourceChoiceRetained": true,
+            "priorEvidenceLinked": true,
+            "allChannelsQualified": false
+          },
+          {
+            "id": "SELE:L1:action:36",
+            "level": 1,
+            "sequence": 36,
+            "kind": "action",
+            "reasons": [
+              "level_completion"
+            ],
+            "hasDynamicTriplet": true,
+            "sourceChoiceRetained": true,
+            "priorEvidenceLinked": true,
+            "allChannelsQualified": false
+          },
+          {
+            "id": "SELE:L3:action:48",
+            "level": 3,
+            "sequence": 48,
+            "kind": "action",
+            "reasons": [
+              "level_entry"
+            ],
+            "hasDynamicTriplet": true,
+            "sourceChoiceRetained": true,
+            "priorEvidenceLinked": true,
+            "allChannelsQualified": false
+          },
+          {
+            "id": "SELE:L4:action:71",
+            "level": 4,
+            "sequence": 71,
+            "kind": "action",
+            "reasons": [
+              "level_entry"
+            ],
+            "hasDynamicTriplet": true,
+            "sourceChoiceRetained": true,
+            "priorEvidenceLinked": true,
+            "allChannelsQualified": false
+          },
+          {
+            "id": "SELE:L6:action:97",
+            "level": 6,
+            "sequence": 97,
+            "kind": "action",
+            "reasons": [
+              "level_entry"
+            ],
+            "hasDynamicTriplet": true,
+            "sourceChoiceRetained": true,
+            "priorEvidenceLinked": true,
+            "allChannelsQualified": false
+          },
+          {
+            "id": "SELE:L6:action:117",
+            "level": 6,
+            "sequence": 117,
+            "kind": "action",
+            "reasons": [
+              "level_completion"
+            ],
+            "hasDynamicTriplet": true,
+            "sourceChoiceRetained": true,
+            "priorEvidenceLinked": true,
+            "allChannelsQualified": false
+          }
+        ]
+      },
+      "editorialAdditions": [
+        {
+          "id": "SELE:L1:action:6",
+          "level": 1,
+          "sequence": 6,
+          "kind": "action",
+          "reasons": [
+            "editorial_chronological_transition"
+          ],
+          "editorialReason": "Premier lancement temporaire après les essais de contrôle ; résultat stabilisé identique.",
+          "hasDynamicTriplet": false,
+          "sourceChoiceRetained": true,
+          "priorEvidenceLinked": true,
+          "allChannelsQualified": false
+        },
+        {
+          "id": "SELE:L1:action:10",
+          "level": 1,
+          "sequence": 10,
+          "kind": "action",
+          "reasons": [
+            "editorial_chronological_transition"
+          ],
+          "editorialReason": "Première sélection durable, qui doit expliquer la découverte du contrôle lié au relais.",
+          "hasDynamicTriplet": false,
+          "sourceChoiceRetained": true,
+          "priorEvidenceLinked": true,
+          "allChannelsQualified": false
+        },
+        {
+          "id": "SELE:L1:action:14",
+          "level": 1,
+          "sequence": 14,
+          "kind": "action",
+          "reasons": [
+            "editorial_chronological_transition"
+          ],
+          "editorialReason": "Premier trajet animé jusqu’au relais puis échec visible, sans déplacement final.",
+          "hasDynamicTriplet": true,
+          "sourceChoiceRetained": true,
+          "priorEvidenceLinked": true,
+          "allChannelsQualified": false
+        },
+        {
+          "id": "SELE:L1:action:23",
+          "level": 1,
+          "sequence": 23,
+          "kind": "action",
+          "reasons": [
+            "editorial_chronological_transition"
+          ],
+          "editorialReason": "Inversion de la phase produite par Left ; établir le lien entre les deux retours.",
+          "hasDynamicTriplet": true,
+          "sourceChoiceRetained": true,
+          "priorEvidenceLinked": true,
+          "allChannelsQualified": false
+        },
+        {
+          "id": "SELE:L1:action:24",
+          "level": 1,
+          "sequence": 24,
+          "kind": "action",
+          "reasons": [
+            "editorial_chronological_transition"
+          ],
+          "editorialReason": "Nouveau test de lancement après changement de phase.",
+          "hasDynamicTriplet": true,
+          "sourceChoiceRetained": true,
+          "priorEvidenceLinked": true,
+          "allChannelsQualified": false
+        },
+        {
+          "id": "SELE:L2:action:39",
+          "level": 2,
+          "sequence": 39,
+          "kind": "action",
+          "reasons": [
+            "editorial_chronological_transition"
+          ],
+          "editorialReason": "Une direction devient reconnue et autorise le calcul du prochain sens.",
+          "hasDynamicTriplet": true,
+          "sourceChoiceRetained": true,
+          "priorEvidenceLinked": true,
+          "allChannelsQualified": false
+        },
+        {
+          "id": "SELE:L2:action:43",
+          "level": 2,
+          "sequence": 43,
+          "kind": "action",
+          "reasons": [
+            "editorial_chronological_transition"
+          ],
+          "editorialReason": "Dernier tour du premier relais avant changement de contrôle.",
+          "hasDynamicTriplet": true,
+          "sourceChoiceRetained": true,
+          "priorEvidenceLinked": true,
+          "allChannelsQualified": false
+        },
+        {
+          "id": "SELE:L2:action:46",
+          "level": 2,
+          "sequence": 46,
+          "kind": "action",
+          "reasons": [
+            "editorial_chronological_transition"
+          ],
+          "editorialReason": "Direction du second relais devenue reconnue juste avant le lancement.",
+          "hasDynamicTriplet": true,
+          "sourceChoiceRetained": true,
+          "priorEvidenceLinked": true,
+          "allChannelsQualified": false
+        },
+        {
+          "id": "SELE:L3:action:50",
+          "level": 3,
+          "sequence": 50,
+          "kind": "action",
+          "reasons": [
+            "editorial_chronological_transition"
+          ],
+          "editorialReason": "Deuxième contrôle identifié sur un maillon plus tardif ; dernier contrôle inconnu choisi.",
+          "hasDynamicTriplet": true,
+          "sourceChoiceRetained": true,
+          "priorEvidenceLinked": true,
+          "allChannelsQualified": false
+        },
+        {
+          "id": "SELE:L3:action:58",
+          "level": 3,
+          "sequence": 58,
+          "kind": "action",
+          "reasons": [
+            "editorial_chronological_transition"
+          ],
+          "editorialReason": "Fin de la recherche de phase du premier relais de L3.",
+          "hasDynamicTriplet": true,
+          "sourceChoiceRetained": true,
+          "priorEvidenceLinked": true,
+          "allChannelsQualified": false
+        },
+        {
+          "id": "SELE:L3:action:64",
+          "level": 3,
+          "sequence": 64,
+          "kind": "action",
+          "reasons": [
+            "editorial_chronological_transition"
+          ],
+          "editorialReason": "Fin des six tours d’alignement du premier relais de L3.",
+          "hasDynamicTriplet": true,
+          "sourceChoiceRetained": true,
+          "priorEvidenceLinked": true,
+          "allChannelsQualified": false
+        },
+        {
+          "id": "SELE:L3:action:69",
+          "level": 3,
+          "sequence": 69,
+          "kind": "action",
+          "reasons": [
+            "editorial_chronological_transition"
+          ],
+          "editorialReason": "Dernier tour vers le récepteur avant le lancement de L3.",
+          "hasDynamicTriplet": true,
+          "sourceChoiceRetained": true,
+          "priorEvidenceLinked": true,
+          "allChannelsQualified": false
+        },
+        {
+          "id": "SELE:L4:action:79",
+          "level": 4,
+          "sequence": 79,
+          "kind": "action",
+          "reasons": [
+            "editorial_chronological_transition"
+          ],
+          "editorialReason": "Dernière sélection inconnue de L4, après trois maillons préparés.",
+          "hasDynamicTriplet": true,
+          "sourceChoiceRetained": true,
+          "priorEvidenceLinked": true,
+          "allChannelsQualified": false
+        },
+        {
+          "id": "SELE:L5:action:86",
+          "level": 5,
+          "sequence": 86,
+          "kind": "action",
+          "reasons": [
+            "editorial_chronological_transition"
+          ],
+          "editorialReason": "Direction reconnue avant une rotation calculée de L5.",
+          "hasDynamicTriplet": true,
+          "sourceChoiceRetained": true,
+          "priorEvidenceLinked": true,
+          "allChannelsQualified": false
+        },
+        {
+          "id": "SELE:L5:action:91",
+          "level": 5,
+          "sequence": 91,
+          "kind": "action",
+          "reasons": [
+            "editorial_chronological_transition"
+          ],
+          "editorialReason": "Troisième maillon prêt ; le quatrième déjà prêt explique le saut suivant.",
+          "hasDynamicTriplet": true,
+          "sourceChoiceRetained": true,
+          "priorEvidenceLinked": true,
+          "allChannelsQualified": false
+        },
+        {
+          "id": "SELE:L5:action:95",
+          "level": 5,
+          "sequence": 95,
+          "kind": "action",
+          "reasons": [
+            "editorial_chronological_transition"
+          ],
+          "editorialReason": "Dernier tour avant le lancement des cinq maillons de L5.",
+          "hasDynamicTriplet": true,
+          "sourceChoiceRetained": true,
+          "priorEvidenceLinked": true,
+          "allChannelsQualified": false
+        },
+        {
+          "id": "SELE:L6:action:108",
+          "level": 6,
+          "sequence": 108,
+          "kind": "action",
+          "reasons": [
+            "editorial_chronological_transition"
+          ],
+          "editorialReason": "Passage cyclique 0 → 15 ; vérifier le sens choisi et le dernier tour.",
+          "hasDynamicTriplet": true,
+          "sourceChoiceRetained": true,
+          "priorEvidenceLinked": true,
+          "allChannelsQualified": false
+        },
+        {
+          "id": "SELE:L6:action:116",
+          "level": 6,
+          "sequence": 116,
+          "kind": "action",
+          "reasons": [
+            "editorial_chronological_transition"
+          ],
+          "editorialReason": "Dernier tour du dernier relais avant lancement final.",
+          "hasDynamicTriplet": true,
+          "sourceChoiceRetained": true,
+          "priorEvidenceLinked": true,
+          "allChannelsQualified": false
+        }
+      ],
+      "moments": [
+        {
+          "id": "SELE:L1:action:1",
+          "level": 1,
+          "sequence": 1,
+          "kind": "action",
+          "reasons": [
+            "first_observed_decision_variant",
+            "level_entry"
+          ],
+          "hasDynamicTriplet": false,
+          "sourceChoiceRetained": true,
+          "priorEvidenceLinked": true,
+          "allChannelsQualified": false
+        },
+        {
+          "id": "SELE:L1:action:2",
+          "level": 1,
+          "sequence": 2,
+          "kind": "action",
+          "reasons": [
+            "first_observed_decision_variant"
+          ],
+          "hasDynamicTriplet": false,
+          "sourceChoiceRetained": true,
+          "priorEvidenceLinked": true,
+          "allChannelsQualified": false
+        },
+        {
+          "id": "SELE:L1:action:6",
+          "level": 1,
+          "sequence": 6,
+          "kind": "action",
+          "reasons": [
+            "editorial_chronological_transition"
+          ],
+          "editorialReason": "Premier lancement temporaire après les essais de contrôle ; résultat stabilisé identique.",
+          "hasDynamicTriplet": false,
+          "sourceChoiceRetained": true,
+          "priorEvidenceLinked": true,
+          "allChannelsQualified": false
+        },
+        {
+          "id": "SELE:L1:action:10",
+          "level": 1,
+          "sequence": 10,
+          "kind": "action",
+          "reasons": [
+            "editorial_chronological_transition"
+          ],
+          "editorialReason": "Première sélection durable, qui doit expliquer la découverte du contrôle lié au relais.",
+          "hasDynamicTriplet": false,
+          "sourceChoiceRetained": true,
+          "priorEvidenceLinked": true,
+          "allChannelsQualified": false
+        },
+        {
+          "id": "SELE:L1:action:12",
+          "level": 1,
+          "sequence": 12,
+          "kind": "action",
+          "reasons": [
+            "first_observed_decision_variant"
+          ],
+          "hasDynamicTriplet": true,
+          "sourceChoiceRetained": true,
+          "priorEvidenceLinked": true,
+          "allChannelsQualified": false
+        },
+        {
+          "id": "SELE:L1:action:14",
+          "level": 1,
+          "sequence": 14,
+          "kind": "action",
+          "reasons": [
+            "editorial_chronological_transition"
+          ],
+          "editorialReason": "Premier trajet animé jusqu’au relais puis échec visible, sans déplacement final.",
+          "hasDynamicTriplet": true,
+          "sourceChoiceRetained": true,
+          "priorEvidenceLinked": true,
+          "allChannelsQualified": false
+        },
+        {
+          "id": "SELE:L1:action:15",
+          "level": 1,
+          "sequence": 15,
+          "kind": "action",
+          "reasons": [
+            "first_observed_decision_variant"
+          ],
+          "hasDynamicTriplet": true,
+          "sourceChoiceRetained": true,
+          "priorEvidenceLinked": true,
+          "allChannelsQualified": false
+        },
+        {
+          "id": "SELE:L1:action:19",
+          "level": 1,
+          "sequence": 19,
+          "kind": "action",
+          "reasons": [
+            "first_observed_decision_variant"
+          ],
+          "hasDynamicTriplet": true,
+          "sourceChoiceRetained": true,
+          "priorEvidenceLinked": true,
+          "allChannelsQualified": false
+        },
+        {
+          "id": "SELE:L1:action:20",
+          "level": 1,
+          "sequence": 20,
+          "kind": "action",
+          "reasons": [
+            "first_observed_decision_variant"
+          ],
+          "hasDynamicTriplet": true,
+          "sourceChoiceRetained": true,
+          "priorEvidenceLinked": true,
+          "allChannelsQualified": false
+        },
+        {
+          "id": "SELE:L1:action:23",
+          "level": 1,
+          "sequence": 23,
+          "kind": "action",
+          "reasons": [
+            "editorial_chronological_transition"
+          ],
+          "editorialReason": "Inversion de la phase produite par Left ; établir le lien entre les deux retours.",
+          "hasDynamicTriplet": true,
+          "sourceChoiceRetained": true,
+          "priorEvidenceLinked": true,
+          "allChannelsQualified": false
+        },
+        {
+          "id": "SELE:L1:action:24",
+          "level": 1,
+          "sequence": 24,
+          "kind": "action",
+          "reasons": [
+            "editorial_chronological_transition"
+          ],
+          "editorialReason": "Nouveau test de lancement après changement de phase.",
+          "hasDynamicTriplet": true,
+          "sourceChoiceRetained": true,
+          "priorEvidenceLinked": true,
+          "allChannelsQualified": false
+        },
+        {
+          "id": "SELE:L1:action:25",
+          "level": 1,
+          "sequence": 25,
+          "kind": "action",
+          "reasons": [
+            "first_observed_decision_variant"
+          ],
+          "hasDynamicTriplet": true,
+          "sourceChoiceRetained": true,
+          "priorEvidenceLinked": true,
+          "allChannelsQualified": false
+        },
+        {
+          "id": "SELE:L1:action:30",
+          "level": 1,
+          "sequence": 30,
+          "kind": "action",
+          "reasons": [
+            "first_observed_decision_variant"
+          ],
+          "hasDynamicTriplet": true,
+          "sourceChoiceRetained": true,
+          "priorEvidenceLinked": true,
+          "allChannelsQualified": false
+        },
+        {
+          "id": "SELE:L1:action:31",
+          "level": 1,
+          "sequence": 31,
+          "kind": "action",
+          "reasons": [
+            "first_observed_decision_variant"
+          ],
+          "hasDynamicTriplet": true,
+          "sourceChoiceRetained": true,
+          "priorEvidenceLinked": true,
+          "allChannelsQualified": false
+        },
+        {
+          "id": "SELE:L1:action:33",
+          "level": 1,
+          "sequence": 33,
+          "kind": "action",
+          "reasons": [
+            "first_observed_decision_variant"
+          ],
+          "hasDynamicTriplet": true,
+          "sourceChoiceRetained": true,
+          "priorEvidenceLinked": true,
+          "allChannelsQualified": false
+        },
+        {
+          "id": "SELE:L1:action:35",
+          "level": 1,
+          "sequence": 35,
+          "kind": "action",
+          "reasons": [
+            "first_observed_decision_variant"
+          ],
+          "hasDynamicTriplet": true,
+          "sourceChoiceRetained": true,
+          "priorEvidenceLinked": true,
+          "allChannelsQualified": false
+        },
+        {
+          "id": "SELE:L1:action:36",
+          "level": 1,
+          "sequence": 36,
+          "kind": "action",
+          "reasons": [
+            "level_completion"
+          ],
+          "hasDynamicTriplet": true,
+          "sourceChoiceRetained": true,
+          "priorEvidenceLinked": true,
+          "allChannelsQualified": false
+        },
+        {
+          "id": "SELE:L2:action:37",
+          "level": 2,
+          "sequence": 37,
+          "kind": "action",
+          "reasons": [
+            "first_observed_decision_variant",
+            "level_entry"
+          ],
+          "hasDynamicTriplet": true,
+          "sourceChoiceRetained": true,
+          "priorEvidenceLinked": true,
+          "allChannelsQualified": false
+        },
+        {
+          "id": "SELE:L2:action:38",
+          "level": 2,
+          "sequence": 38,
+          "kind": "action",
+          "reasons": [
+            "first_observed_decision_variant"
+          ],
+          "hasDynamicTriplet": true,
+          "sourceChoiceRetained": true,
+          "priorEvidenceLinked": true,
+          "allChannelsQualified": false
+        },
+        {
+          "id": "SELE:L2:action:39",
+          "level": 2,
+          "sequence": 39,
+          "kind": "action",
+          "reasons": [
+            "editorial_chronological_transition"
+          ],
+          "editorialReason": "Une direction devient reconnue et autorise le calcul du prochain sens.",
+          "hasDynamicTriplet": true,
+          "sourceChoiceRetained": true,
+          "priorEvidenceLinked": true,
+          "allChannelsQualified": false
+        },
+        {
+          "id": "SELE:L2:action:40",
+          "level": 2,
+          "sequence": 40,
+          "kind": "action",
+          "reasons": [
+            "first_observed_decision_variant"
+          ],
+          "hasDynamicTriplet": true,
+          "sourceChoiceRetained": true,
+          "priorEvidenceLinked": true,
+          "allChannelsQualified": false
+        },
+        {
+          "id": "SELE:L2:action:43",
+          "level": 2,
+          "sequence": 43,
+          "kind": "action",
+          "reasons": [
+            "editorial_chronological_transition"
+          ],
+          "editorialReason": "Dernier tour du premier relais avant changement de contrôle.",
+          "hasDynamicTriplet": true,
+          "sourceChoiceRetained": true,
+          "priorEvidenceLinked": true,
+          "allChannelsQualified": false
+        },
+        {
+          "id": "SELE:L2:action:44",
+          "level": 2,
+          "sequence": 44,
+          "kind": "action",
+          "reasons": [
+            "first_observed_decision_variant"
+          ],
+          "hasDynamicTriplet": true,
+          "sourceChoiceRetained": true,
+          "priorEvidenceLinked": true,
+          "allChannelsQualified": false
+        },
+        {
+          "id": "SELE:L2:action:45",
+          "level": 2,
+          "sequence": 45,
+          "kind": "action",
+          "reasons": [
+            "first_observed_decision_variant"
+          ],
+          "hasDynamicTriplet": true,
+          "sourceChoiceRetained": true,
+          "priorEvidenceLinked": true,
+          "allChannelsQualified": false
+        },
+        {
+          "id": "SELE:L2:action:46",
+          "level": 2,
+          "sequence": 46,
+          "kind": "action",
+          "reasons": [
+            "editorial_chronological_transition"
+          ],
+          "editorialReason": "Direction du second relais devenue reconnue juste avant le lancement.",
+          "hasDynamicTriplet": true,
+          "sourceChoiceRetained": true,
+          "priorEvidenceLinked": true,
+          "allChannelsQualified": false
+        },
+        {
+          "id": "SELE:L2:action:47",
+          "level": 2,
+          "sequence": 47,
+          "kind": "action",
+          "reasons": [
+            "first_observed_decision_variant",
+            "level_completion"
+          ],
+          "hasDynamicTriplet": true,
+          "sourceChoiceRetained": true,
+          "priorEvidenceLinked": true,
+          "allChannelsQualified": false
+        },
+        {
+          "id": "SELE:L3:action:48",
+          "level": 3,
+          "sequence": 48,
+          "kind": "action",
+          "reasons": [
+            "level_entry"
+          ],
+          "hasDynamicTriplet": true,
+          "sourceChoiceRetained": true,
+          "priorEvidenceLinked": true,
+          "allChannelsQualified": false
+        },
+        {
+          "id": "SELE:L3:action:49",
+          "level": 3,
+          "sequence": 49,
+          "kind": "action",
+          "reasons": [
+            "first_observed_decision_variant"
+          ],
+          "hasDynamicTriplet": true,
+          "sourceChoiceRetained": true,
+          "priorEvidenceLinked": true,
+          "allChannelsQualified": false,
+          "editorialReason": "Premier contrôle déjà identifié sur un maillon plus tardif ; prochain essai encore nécessaire."
+        },
+        {
+          "id": "SELE:L3:action:50",
+          "level": 3,
+          "sequence": 50,
+          "kind": "action",
+          "reasons": [
+            "editorial_chronological_transition"
+          ],
+          "editorialReason": "Deuxième contrôle identifié sur un maillon plus tardif ; dernier contrôle inconnu choisi.",
+          "hasDynamicTriplet": true,
+          "sourceChoiceRetained": true,
+          "priorEvidenceLinked": true,
+          "allChannelsQualified": false
+        },
+        {
+          "id": "SELE:L3:action:58",
+          "level": 3,
+          "sequence": 58,
+          "kind": "action",
+          "reasons": [
+            "editorial_chronological_transition"
+          ],
+          "editorialReason": "Fin de la recherche de phase du premier relais de L3.",
+          "hasDynamicTriplet": true,
+          "sourceChoiceRetained": true,
+          "priorEvidenceLinked": true,
+          "allChannelsQualified": false
+        },
+        {
+          "id": "SELE:L3:action:64",
+          "level": 3,
+          "sequence": 64,
+          "kind": "action",
+          "reasons": [
+            "editorial_chronological_transition"
+          ],
+          "editorialReason": "Fin des six tours d’alignement du premier relais de L3.",
+          "hasDynamicTriplet": true,
+          "sourceChoiceRetained": true,
+          "priorEvidenceLinked": true,
+          "allChannelsQualified": false
+        },
+        {
+          "id": "SELE:L3:action:65",
+          "level": 3,
+          "sequence": 65,
+          "kind": "action",
+          "reasons": [
+            "first_observed_decision_variant"
+          ],
+          "hasDynamicTriplet": true,
+          "sourceChoiceRetained": true,
+          "priorEvidenceLinked": true,
+          "allChannelsQualified": false
+        },
+        {
+          "id": "SELE:L3:action:66",
+          "level": 3,
+          "sequence": 66,
+          "kind": "action",
+          "reasons": [
+            "first_observed_decision_variant"
+          ],
+          "hasDynamicTriplet": true,
+          "sourceChoiceRetained": true,
+          "priorEvidenceLinked": true,
+          "allChannelsQualified": false
+        },
+        {
+          "id": "SELE:L3:action:67",
+          "level": 3,
+          "sequence": 67,
+          "kind": "action",
+          "reasons": [
+            "first_observed_decision_variant"
+          ],
+          "hasDynamicTriplet": true,
+          "sourceChoiceRetained": true,
+          "priorEvidenceLinked": true,
+          "allChannelsQualified": false
+        },
+        {
+          "id": "SELE:L3:action:68",
+          "level": 3,
+          "sequence": 68,
+          "kind": "action",
+          "reasons": [
+            "first_observed_decision_variant"
+          ],
+          "hasDynamicTriplet": true,
+          "sourceChoiceRetained": true,
+          "priorEvidenceLinked": true,
+          "allChannelsQualified": false
+        },
+        {
+          "id": "SELE:L3:action:69",
+          "level": 3,
+          "sequence": 69,
+          "kind": "action",
+          "reasons": [
+            "editorial_chronological_transition"
+          ],
+          "editorialReason": "Dernier tour vers le récepteur avant le lancement de L3.",
+          "hasDynamicTriplet": true,
+          "sourceChoiceRetained": true,
+          "priorEvidenceLinked": true,
+          "allChannelsQualified": false
+        },
+        {
+          "id": "SELE:L3:action:70",
+          "level": 3,
+          "sequence": 70,
+          "kind": "action",
+          "reasons": [
+            "first_observed_decision_variant",
+            "level_completion"
+          ],
+          "hasDynamicTriplet": true,
+          "sourceChoiceRetained": true,
+          "priorEvidenceLinked": true,
+          "allChannelsQualified": false
+        },
+        {
+          "id": "SELE:L4:action:71",
+          "level": 4,
+          "sequence": 71,
+          "kind": "action",
+          "reasons": [
+            "level_entry"
+          ],
+          "hasDynamicTriplet": true,
+          "sourceChoiceRetained": true,
+          "priorEvidenceLinked": true,
+          "allChannelsQualified": false
+        },
+        {
+          "id": "SELE:L4:action:74",
+          "level": 4,
+          "sequence": 74,
+          "kind": "action",
+          "reasons": [
+            "first_observed_decision_variant"
+          ],
+          "hasDynamicTriplet": true,
+          "sourceChoiceRetained": true,
+          "priorEvidenceLinked": true,
+          "allChannelsQualified": false
+        },
+        {
+          "id": "SELE:L4:action:79",
+          "level": 4,
+          "sequence": 79,
+          "kind": "action",
+          "reasons": [
+            "editorial_chronological_transition"
+          ],
+          "editorialReason": "Dernière sélection inconnue de L4, après trois maillons préparés.",
+          "hasDynamicTriplet": true,
+          "sourceChoiceRetained": true,
+          "priorEvidenceLinked": true,
+          "allChannelsQualified": false
+        },
+        {
+          "id": "SELE:L4:action:82",
+          "level": 4,
+          "sequence": 82,
+          "kind": "action",
+          "reasons": [
+            "first_observed_decision_variant",
+            "level_completion"
+          ],
+          "hasDynamicTriplet": true,
+          "sourceChoiceRetained": true,
+          "priorEvidenceLinked": true,
+          "allChannelsQualified": false
+        },
+        {
+          "id": "SELE:L5:action:83",
+          "level": 5,
+          "sequence": 83,
+          "kind": "action",
+          "reasons": [
+            "first_observed_decision_variant",
+            "level_entry"
+          ],
+          "hasDynamicTriplet": true,
+          "sourceChoiceRetained": true,
+          "priorEvidenceLinked": true,
+          "allChannelsQualified": false
+        },
+        {
+          "id": "SELE:L5:action:84",
+          "level": 5,
+          "sequence": 84,
+          "kind": "action",
+          "reasons": [
+            "first_observed_decision_variant"
+          ],
+          "hasDynamicTriplet": true,
+          "sourceChoiceRetained": true,
+          "priorEvidenceLinked": true,
+          "allChannelsQualified": false
+        },
+        {
+          "id": "SELE:L5:action:85",
+          "level": 5,
+          "sequence": 85,
+          "kind": "action",
+          "reasons": [
+            "first_observed_decision_variant"
+          ],
+          "hasDynamicTriplet": true,
+          "sourceChoiceRetained": true,
+          "priorEvidenceLinked": true,
+          "allChannelsQualified": false
+        },
+        {
+          "id": "SELE:L5:action:86",
+          "level": 5,
+          "sequence": 86,
+          "kind": "action",
+          "reasons": [
+            "editorial_chronological_transition"
+          ],
+          "editorialReason": "Direction reconnue avant une rotation calculée de L5.",
+          "hasDynamicTriplet": true,
+          "sourceChoiceRetained": true,
+          "priorEvidenceLinked": true,
+          "allChannelsQualified": false
+        },
+        {
+          "id": "SELE:L5:action:91",
+          "level": 5,
+          "sequence": 91,
+          "kind": "action",
+          "reasons": [
+            "editorial_chronological_transition"
+          ],
+          "editorialReason": "Troisième maillon prêt ; le quatrième déjà prêt explique le saut suivant.",
+          "hasDynamicTriplet": true,
+          "sourceChoiceRetained": true,
+          "priorEvidenceLinked": true,
+          "allChannelsQualified": false
+        },
+        {
+          "id": "SELE:L5:action:92",
+          "level": 5,
+          "sequence": 92,
+          "kind": "action",
+          "reasons": [
+            "first_observed_decision_variant"
+          ],
+          "hasDynamicTriplet": true,
+          "sourceChoiceRetained": true,
+          "priorEvidenceLinked": true,
+          "allChannelsQualified": false
+        },
+        {
+          "id": "SELE:L5:action:95",
+          "level": 5,
+          "sequence": 95,
+          "kind": "action",
+          "reasons": [
+            "editorial_chronological_transition"
+          ],
+          "editorialReason": "Dernier tour avant le lancement des cinq maillons de L5.",
+          "hasDynamicTriplet": true,
+          "sourceChoiceRetained": true,
+          "priorEvidenceLinked": true,
+          "allChannelsQualified": false
+        },
+        {
+          "id": "SELE:L5:action:96",
+          "level": 5,
+          "sequence": 96,
+          "kind": "action",
+          "reasons": [
+            "first_observed_decision_variant",
+            "level_completion"
+          ],
+          "hasDynamicTriplet": true,
+          "sourceChoiceRetained": true,
+          "priorEvidenceLinked": true,
+          "allChannelsQualified": false
+        },
+        {
+          "id": "SELE:L6:action:97",
+          "level": 6,
+          "sequence": 97,
+          "kind": "action",
+          "reasons": [
+            "level_entry"
+          ],
+          "hasDynamicTriplet": true,
+          "sourceChoiceRetained": true,
+          "priorEvidenceLinked": true,
+          "allChannelsQualified": false
+        },
+        {
+          "id": "SELE:L6:action:108",
+          "level": 6,
+          "sequence": 108,
+          "kind": "action",
+          "reasons": [
+            "editorial_chronological_transition"
+          ],
+          "editorialReason": "Passage cyclique 0 → 15 ; vérifier le sens choisi et le dernier tour.",
+          "hasDynamicTriplet": true,
+          "sourceChoiceRetained": true,
+          "priorEvidenceLinked": true,
+          "allChannelsQualified": false
+        },
+        {
+          "id": "SELE:L6:action:116",
+          "level": 6,
+          "sequence": 116,
+          "kind": "action",
+          "reasons": [
+            "editorial_chronological_transition"
+          ],
+          "editorialReason": "Dernier tour du dernier relais avant lancement final.",
+          "hasDynamicTriplet": true,
+          "sourceChoiceRetained": true,
+          "priorEvidenceLinked": true,
+          "allChannelsQualified": false
+        },
+        {
+          "id": "SELE:L6:action:117",
+          "level": 6,
+          "sequence": 117,
+          "kind": "action",
+          "reasons": [
+            "level_completion"
+          ],
+          "hasDynamicTriplet": true,
+          "sourceChoiceRetained": true,
+          "priorEvidenceLinked": true,
+          "allChannelsQualified": false
+        }
+      ],
+      "numerator": 49,
+      "denominator": 53,
+      "score": 4.6,
+      "missingTripletActions": [
+        1,
+        2,
+        6,
+        10
+      ],
+      "semanticallyQualified": 0,
+      "scope": "Candidate presence with retained source facts and linked prior evidence, never semantic admission."
+    },
+    "rating": {
+      "sourceSha": "eac52f907d0e1985727129e0da75be1443ff4f21",
+      "total": 3.8,
+      "axes": {
+        "clarity": 4,
+        "fidelity": 4,
+        "continuity": 3,
+        "evidence": 3.5,
+        "decisiveCoverage": 4.6
+      },
+      "calculation": "(4 + 4 + 3 + 3.5 + 4.6) / 5 = 3.82, rounded to 3.8",
+      "rubric": "docs/diagnostics/sic-choice-rationale-109/explainability-rubric.md",
+      "rubricBlob": "66cab3708f9a0d1b17eeb8a39517089c6029d61b",
+      "reasons": {
+        "clarity": "Repères directionnels restaurés avec les deux commandes, les nombres de tours et la portée d’un appui. Les objets et l’ordre du circuit sont identifiables. Le début exploratoire commun conserve des comparaisons opaques et 14 attentes absentes.",
+        "fidelity": "Les six Checks fautifs reconnaissent la sélection réciproque sans deviner une destination inconnue. A45/46 borne l’orientation inconnue au relais courant. Toutes les nouvelles relations concordent avec les faits consommés ; les résultats composés restent trop génériques pour remplacer l’hérité.",
+        "continuity": "A49/50 cite l’acquis du clic précédent et explique pourquoi il ne prépare pas encore le premier relais requis. Les 81 Observed propres perdent encore les directions ouverte/reconnue/projetée et le trajet réellement suivi : cette rupture reste significative.",
+        "evidence": "Les 117 faits et références sont liés aux offsets et empreintes des preuves. Quinze comparaisons et toutes les 85 frames A14/A47/A117 ont été vues. A10/A36 sont trop recadrées et les Observed ne désignent pas les constats physiques essentiels ; les hashes seuls ne valent pas preuve sémantique.",
+        "decisiveCoverage": "35 moments mécaniques (33 triplets), 30 variantes et 18 transitions humaines distinctes : 49/53. A49 est devenu mécanique, donc non doublé. A1/A2/A6/A10 n’ont toujours pas de Check."
+      },
+      "previous": {
+        "sourceSha": "98fad8daecf669d72878416491c0d373c90f23a1",
+        "total": 3.5,
+        "unchanged": true
+      },
+      "historicalF": {
+        "score": 2.5,
+        "reviewedActions": [
+          12,
+          117
+        ],
+        "sampleHash": "a6fed7e4bb7f5958dd6df3ca445d784a7d4845f5263022e55b146d784afd6eec",
+        "eventTrace": "941cbea74f1ad8c0abaddba4eb08eaf8bb84fbae41c54ecad9e5eb910868ed1f",
+        "unchanged": true
+      },
+      "scope": "Only active native composition on eac52f; 351-field baseline plus all 91 changed fields reread. Inherited and isolated common candidates earn no points; admission unchanged."
+    }
+  },
+  "review": {
+    "path": "docs/diagnostics/sic-clarity-lot-2/sele-field-review-eac52f90.json",
+    "blobSha": "7aba1a6b903acaa554065a7f63160f10385dac89"
+  },
+  "images": {
+    "exportRunId": 48489912881,
+    "exportJobId": 148957994418,
+    "sourceSha": "eac52f907d0e1985727129e0da75be1443ff4f21",
+    "replay": false,
+    "contactActions": [
+      10,
+      14,
+      36,
+      37,
+      38,
+      40,
+      44,
+      47,
+      48,
+      68,
+      70,
+      82,
+      96,
+      97,
+      117
+    ],
+    "animationFrames": 85,
+    "pngs": [
+      {
+        "game": "SELE",
+        "sourceSha": "eac52f907d0e1985727129e0da75be1443ff4f21",
+        "file": "SELE-A10-37.png",
+        "columns": [
+          "B:publicBefore",
+          "R:publicAfter",
+          "P:proofBefore",
+          "Q:proofAfter"
+        ],
+        "actions": [
+          {
+            "sequence": 10,
+            "level": 1,
+            "afterLevel": 1,
+            "proofLabel": "Visible region tested by the click",
+            "proofPresent": true,
+            "animationFrames": 1
+          },
+          {
+            "sequence": 14,
+            "level": 1,
+            "afterLevel": 1,
+            "proofLabel": "Observed animation",
+            "proofPresent": true,
+            "animationFrames": 16
+          },
+          {
+            "sequence": 36,
+            "level": 1,
+            "afterLevel": 2,
+            "proofLabel": "Completion animation",
+            "proofPresent": true,
+            "animationFrames": 20
+          },
+          {
+            "sequence": 37,
+            "level": 2,
+            "afterLevel": 2,
+            "proofLabel": "Observed comparison",
+            "proofPresent": true,
+            "animationFrames": 1
+          }
+        ],
+        "pngSha256": "c144a401288c6c821e8330ec9c087746142bbb964f74e1dcc66608d31ac62b6e",
+        "path": "docs/diagnostics/sic-clarity-lot-2/sele-eac52f-visuals/SELE-A10-37.png",
+        "inspection": "Displayed and inspected in current delta review"
+      },
+      {
+        "game": "SELE",
+        "sourceSha": "eac52f907d0e1985727129e0da75be1443ff4f21",
+        "file": "SELE-A38-47.png",
+        "columns": [
+          "B:publicBefore",
+          "R:publicAfter",
+          "P:proofBefore",
+          "Q:proofAfter"
+        ],
+        "actions": [
+          {
+            "sequence": 38,
+            "level": 2,
+            "afterLevel": 2,
+            "proofLabel": "Observed comparison",
+            "proofPresent": true,
+            "animationFrames": 1
+          },
+          {
+            "sequence": 40,
+            "level": 2,
+            "afterLevel": 2,
+            "proofLabel": "Observed comparison",
+            "proofPresent": true,
+            "animationFrames": 1
+          },
+          {
+            "sequence": 44,
+            "level": 2,
+            "afterLevel": 2,
+            "proofLabel": "Observed comparison",
+            "proofPresent": true,
+            "animationFrames": 1
+          },
+          {
+            "sequence": 47,
+            "level": 2,
+            "afterLevel": 3,
+            "proofLabel": "Completion animation",
+            "proofPresent": true,
+            "animationFrames": 25
+          }
+        ],
+        "pngSha256": "f474a1a0b3fc634b487520799f89b6aa52f52f5610881aab929da17a7d699473",
+        "path": "docs/diagnostics/sic-clarity-lot-2/sele-eac52f-visuals/SELE-A38-47.png",
+        "inspection": "Displayed and inspected in current delta review"
+      },
+      {
+        "game": "SELE",
+        "sourceSha": "eac52f907d0e1985727129e0da75be1443ff4f21",
+        "file": "SELE-A48-82.png",
+        "columns": [
+          "B:publicBefore",
+          "R:publicAfter",
+          "P:proofBefore",
+          "Q:proofAfter"
+        ],
+        "actions": [
+          {
+            "sequence": 48,
+            "level": 3,
+            "afterLevel": 3,
+            "proofLabel": "Observed comparison",
+            "proofPresent": true,
+            "animationFrames": 1
+          },
+          {
+            "sequence": 68,
+            "level": 3,
+            "afterLevel": 3,
+            "proofLabel": "Observed comparison",
+            "proofPresent": true,
+            "animationFrames": 1
+          },
+          {
+            "sequence": 70,
+            "level": 3,
+            "afterLevel": 4,
+            "proofLabel": "Completion animation",
+            "proofPresent": true,
+            "animationFrames": 31
+          },
+          {
+            "sequence": 82,
+            "level": 4,
+            "afterLevel": 5,
+            "proofLabel": "Completion animation",
+            "proofPresent": true,
+            "animationFrames": 27
+          }
+        ],
+        "pngSha256": "289ee13339b769dc26a605bb595f3b4ef520484808daa44a634cbf509d9ce1de",
+        "path": "docs/diagnostics/sic-clarity-lot-2/sele-eac52f-visuals/SELE-A48-82.png",
+        "inspection": "Displayed and inspected in current delta review"
+      },
+      {
+        "game": "SELE",
+        "sourceSha": "eac52f907d0e1985727129e0da75be1443ff4f21",
+        "file": "SELE-A96-117.png",
+        "columns": [
+          "B:publicBefore",
+          "R:publicAfter",
+          "P:proofBefore",
+          "Q:proofAfter"
+        ],
+        "actions": [
+          {
+            "sequence": 96,
+            "level": 5,
+            "afterLevel": 6,
+            "proofLabel": "Completion animation",
+            "proofPresent": true,
+            "animationFrames": 35
+          },
+          {
+            "sequence": 97,
+            "level": 6,
+            "afterLevel": 6,
+            "proofLabel": "Observed comparison",
+            "proofPresent": true,
+            "animationFrames": 1
+          },
+          {
+            "sequence": 117,
+            "level": 6,
+            "afterLevel": 6,
+            "proofLabel": "Completion animation",
+            "proofPresent": true,
+            "animationFrames": 44
+          }
+        ],
+        "pngSha256": "693a4049ff40771bfac19a8f36f1e6634ffdf1fd4b2bf1784f6e2242327e5c76",
+        "path": "docs/diagnostics/sic-clarity-lot-2/sele-eac52f-visuals/SELE-A96-117.png",
+        "inspection": "Displayed and inspected in current delta review"
+      },
+      {
+        "game": "SELE",
+        "sourceSha": "eac52f907d0e1985727129e0da75be1443ff4f21",
+        "sequence": 14,
+        "level": 1,
+        "file": "SELE-A14-animation-0.png",
+        "frameIndexes": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "totalFrames": 16,
+        "pngSha256": "a0f688db44e3cd76e6d0c3ad5b167243cbf065e945b6f48f901bf7a7e18c8f0e",
+        "path": "docs/diagnostics/sic-clarity-lot-2/sele-eac52f-visuals/SELE-A14-animation-0.png",
+        "inspection": "Every listed frame displayed and inspected in current delta review"
+      },
+      {
+        "game": "SELE",
+        "sourceSha": "eac52f907d0e1985727129e0da75be1443ff4f21",
+        "sequence": 14,
+        "level": 1,
+        "file": "SELE-A14-animation-8.png",
+        "frameIndexes": [
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "totalFrames": 16,
+        "pngSha256": "f376ab49edbadee275a5ee2af8d1b49e1441b64937760290e7bfad31cfd8ec8d",
+        "path": "docs/diagnostics/sic-clarity-lot-2/sele-eac52f-visuals/SELE-A14-animation-8.png",
+        "inspection": "Every listed frame displayed and inspected in current delta review"
+      },
+      {
+        "game": "SELE",
+        "sourceSha": "eac52f907d0e1985727129e0da75be1443ff4f21",
+        "sequence": 47,
+        "level": 2,
+        "file": "SELE-A47-animation-0.png",
+        "frameIndexes": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "totalFrames": 25,
+        "pngSha256": "1d7600af69080359ef715f330b0b424f69506b6d66da78f23376034cbe5cce2a",
+        "path": "docs/diagnostics/sic-clarity-lot-2/sele-eac52f-visuals/SELE-A47-animation-0.png",
+        "inspection": "Every listed frame displayed and inspected in current delta review"
+      },
+      {
+        "game": "SELE",
+        "sourceSha": "eac52f907d0e1985727129e0da75be1443ff4f21",
+        "sequence": 47,
+        "level": 2,
+        "file": "SELE-A47-animation-8.png",
+        "frameIndexes": [
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "totalFrames": 25,
+        "pngSha256": "03ba3fc2ac9269ae157dbce1d276a20ccaab3398f3f567063a23e83659212ab2",
+        "path": "docs/diagnostics/sic-clarity-lot-2/sele-eac52f-visuals/SELE-A47-animation-8.png",
+        "inspection": "Every listed frame displayed and inspected in current delta review"
+      },
+      {
+        "game": "SELE",
+        "sourceSha": "eac52f907d0e1985727129e0da75be1443ff4f21",
+        "sequence": 47,
+        "level": 2,
+        "file": "SELE-A47-animation-16.png",
+        "frameIndexes": [
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23
+        ],
+        "totalFrames": 25,
+        "pngSha256": "5ae0b0f8654cc2b5c8c9188b44ce34e1f4b25d9811a438fc52fb3b679509df19",
+        "path": "docs/diagnostics/sic-clarity-lot-2/sele-eac52f-visuals/SELE-A47-animation-16.png",
+        "inspection": "Every listed frame displayed and inspected in current delta review"
+      },
+      {
+        "game": "SELE",
+        "sourceSha": "eac52f907d0e1985727129e0da75be1443ff4f21",
+        "sequence": 47,
+        "level": 2,
+        "file": "SELE-A47-animation-24.png",
+        "frameIndexes": [
+          24
+        ],
+        "totalFrames": 25,
+        "pngSha256": "d093d2f388a7eb5bce863d8e6eaaa395a74da964cd3c44603a6aaa4574e819bb",
+        "path": "docs/diagnostics/sic-clarity-lot-2/sele-eac52f-visuals/SELE-A47-animation-24.png",
+        "inspection": "Every listed frame displayed and inspected in current delta review"
+      },
+      {
+        "game": "SELE",
+        "sourceSha": "eac52f907d0e1985727129e0da75be1443ff4f21",
+        "sequence": 117,
+        "level": 6,
+        "file": "SELE-A117-animation-0.png",
+        "frameIndexes": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "totalFrames": 44,
+        "pngSha256": "cbe7af98a9c501fd19b2967e1b89f76a1f5222cab6ce5ca3d1f4c2812abc7dfe",
+        "path": "docs/diagnostics/sic-clarity-lot-2/sele-eac52f-visuals/SELE-A117-animation-0.png",
+        "inspection": "Every listed frame displayed and inspected in current delta review"
+      },
+      {
+        "game": "SELE",
+        "sourceSha": "eac52f907d0e1985727129e0da75be1443ff4f21",
+        "sequence": 117,
+        "level": 6,
+        "file": "SELE-A117-animation-8.png",
+        "frameIndexes": [
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "totalFrames": 44,
+        "pngSha256": "359c06b812195a99f72f8e29b8e1a4f3d539e8eb736ad94e4e9f3ee3f98de982",
+        "path": "docs/diagnostics/sic-clarity-lot-2/sele-eac52f-visuals/SELE-A117-animation-8.png",
+        "inspection": "Every listed frame displayed and inspected in current delta review"
+      },
+      {
+        "game": "SELE",
+        "sourceSha": "eac52f907d0e1985727129e0da75be1443ff4f21",
+        "sequence": 117,
+        "level": 6,
+        "file": "SELE-A117-animation-16.png",
+        "frameIndexes": [
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23
+        ],
+        "totalFrames": 44,
+        "pngSha256": "5725461fe8d7490ca4940d9f1412b959778d68aef36b8dccdd0c884e9b09dc74",
+        "path": "docs/diagnostics/sic-clarity-lot-2/sele-eac52f-visuals/SELE-A117-animation-16.png",
+        "inspection": "Every listed frame displayed and inspected in current delta review"
+      },
+      {
+        "game": "SELE",
+        "sourceSha": "eac52f907d0e1985727129e0da75be1443ff4f21",
+        "sequence": 117,
+        "level": 6,
+        "file": "SELE-A117-animation-24.png",
+        "frameIndexes": [
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31
+        ],
+        "totalFrames": 44,
+        "pngSha256": "c4cd633d315d75977b0a693e7a7bac7ab418a32657bc2b779727e22c98931146",
+        "path": "docs/diagnostics/sic-clarity-lot-2/sele-eac52f-visuals/SELE-A117-animation-24.png",
+        "inspection": "Every listed frame displayed and inspected in current delta review"
+      },
+      {
+        "game": "SELE",
+        "sourceSha": "eac52f907d0e1985727129e0da75be1443ff4f21",
+        "sequence": 117,
+        "level": 6,
+        "file": "SELE-A117-animation-32.png",
+        "frameIndexes": [
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39
+        ],
+        "totalFrames": 44,
+        "pngSha256": "6be2c64a7a01559ae5ec8f96df5a8c862a90f52957f5c1fbbbf5c76f9bd44251",
+        "path": "docs/diagnostics/sic-clarity-lot-2/sele-eac52f-visuals/SELE-A117-animation-32.png",
+        "inspection": "Every listed frame displayed and inspected in current delta review"
+      },
+      {
+        "game": "SELE",
+        "sourceSha": "eac52f907d0e1985727129e0da75be1443ff4f21",
+        "sequence": 117,
+        "level": 6,
+        "file": "SELE-A117-animation-40.png",
+        "frameIndexes": [
+          40,
+          41,
+          42,
+          43
+        ],
+        "totalFrames": 44,
+        "pngSha256": "3fa87327c81392bd94212dcb34ffb170133dd4b4482de003574f608bd5f169e0",
+        "path": "docs/diagnostics/sic-clarity-lot-2/sele-eac52f-visuals/SELE-A117-animation-40.png",
+        "inspection": "Every listed frame displayed and inspected in current delta review"
+      }
+    ],
+    "all16PngsDisplayedAndInspected": true
+  },
+  "gitTreeEntries": [
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/sele-field-review-eac52f90.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7aba1a6b903acaa554065a7f63160f10385dac89"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/sele-review.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b9b9bed2e520380c59c52c9cc38277fadd4650b1"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/sele-eac52f-visuals/SELE-A10-37.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "326241dbc6f913977a6b8d8e0a2ab507b4d02a81"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/sele-eac52f-visuals/SELE-A38-47.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "da4736a0f0fbcf8fed7e2b7291716d5cdbd84a86"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/sele-eac52f-visuals/SELE-A48-82.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a235ed66d13ec86a073de8ec9a9127f55e82701f"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/sele-eac52f-visuals/SELE-A96-117.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fa1a7ec6322e5e6e6e4711129dd3e679354ca5f1"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/sele-eac52f-visuals/SELE-A14-animation-0.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "03ee806cc5cfe05307063a8ab8dfe4447024628d"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/sele-eac52f-visuals/SELE-A14-animation-8.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6fd1e405ac5e4da250a38ccdf629467aa5ea2391"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/sele-eac52f-visuals/SELE-A47-animation-0.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1a136c3d541160b83fd7c675d545ff7299a43ad7"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/sele-eac52f-visuals/SELE-A47-animation-8.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0bd144d7af5426cacf784b30b8189f5ce42e372c"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/sele-eac52f-visuals/SELE-A47-animation-16.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "397c3d6f909aa66d15ebc8b6f00f49ab1275da56"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/sele-eac52f-visuals/SELE-A47-animation-24.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3b23e4f9fabae1cfeb665acbb28d445b77fff781"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/sele-eac52f-visuals/SELE-A117-animation-0.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9dd89fab33026f6f25102f2969c2129ce288e4dd"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/sele-eac52f-visuals/SELE-A117-animation-8.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d81a932574ba5b1657e1f0e4913c96b79f32ec3c"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/sele-eac52f-visuals/SELE-A117-animation-16.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "02a49a1653756ed966a7f8c99cc9982c5ddd215a"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/sele-eac52f-visuals/SELE-A117-animation-24.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ebeb3adc46d014c3ff2624ae605e3e89dd54edee"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/sele-eac52f-visuals/SELE-A117-animation-32.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d03c5d04a46b0954585241be78b30f9695d3e25c"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/sele-eac52f-visuals/SELE-A117-animation-40.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a0b03ca4f87bc4d6bcb7c1fae8070e970ecacd7f"
+    }
+  ],
+  "nextAction": "Save this source-bound delta on codex/sic-clarity-lot-2. Open SELE from L1: A44 (L2/8), A45–46 (L2/9–10), A49–50 (L3/2–3), A68–69 (L3/21–22), A82 (L4/12), A108 (L6/12), A117 (L6/21). Common integration must retain own Observed orange, especially A82 with 2 observed/4 planned legs. No further SELE replay needed for this documentation-only delta."
+}

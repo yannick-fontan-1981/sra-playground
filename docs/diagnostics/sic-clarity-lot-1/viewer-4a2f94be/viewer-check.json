@@ -1,0 +1,265 @@
+{
+  "schema": "sic.clarity-lot-1-browser-review.v1",
+  "viewerSha": "4a2f94be9b65e2c9fbddadb59c9a57bbbc9ca85c",
+  "nativeReplay": false,
+  "fields": 36,
+  "images": 24,
+  "actions": [
+    {
+      "game": "KLOT",
+      "sequence": 1,
+      "level": 1,
+      "nativeSourceSha": "0ebd49b4aefc387a5780fe588c8c496f89b006fc",
+      "screenshot": "KLOT-A1.png",
+      "normalSummaryAvailable": true,
+      "fields": {
+        "reason": "approved",
+        "expectation": "approved",
+        "result": "rejected"
+      }
+    },
+    {
+      "game": "KLOT",
+      "sequence": 8,
+      "level": 1,
+      "nativeSourceSha": "0ebd49b4aefc387a5780fe588c8c496f89b006fc",
+      "screenshot": "KLOT-A8.png",
+      "normalSummaryAvailable": true,
+      "fields": {
+        "reason": "rejected",
+        "expectation": "rejected",
+        "result": "rejected"
+      }
+    },
+    {
+      "game": "KLOT",
+      "sequence": 62,
+      "level": 4,
+      "nativeSourceSha": "0ebd49b4aefc387a5780fe588c8c496f89b006fc",
+      "screenshot": "KLOT-A62.png",
+      "normalSummaryAvailable": true,
+      "fields": {
+        "reason": "approved",
+        "expectation": "approved",
+        "result": "rejected"
+      }
+    },
+    {
+      "game": "KLOT",
+      "sequence": 100,
+      "level": 6,
+      "nativeSourceSha": "0ebd49b4aefc387a5780fe588c8c496f89b006fc",
+      "screenshot": "KLOT-A100.png",
+      "normalSummaryAvailable": true,
+      "fields": {
+        "reason": "approved",
+        "expectation": "approved",
+        "result": "rejected"
+      }
+    },
+    {
+      "game": "GORI",
+      "sequence": 5,
+      "level": 2,
+      "nativeSourceSha": "0ebd49b4aefc387a5780fe588c8c496f89b006fc",
+      "screenshot": "GORI-A5.png",
+      "normalSummaryAvailable": true,
+      "fields": {
+        "reason": "approved",
+        "expectation": "approved",
+        "result": "rejected"
+      }
+    },
+    {
+      "game": "GORI",
+      "sequence": 6,
+      "level": 2,
+      "nativeSourceSha": "0ebd49b4aefc387a5780fe588c8c496f89b006fc",
+      "screenshot": "GORI-A6.png",
+      "normalSummaryAvailable": true,
+      "fields": {
+        "reason": "approved",
+        "expectation": "approved",
+        "result": "rejected"
+      }
+    },
+    {
+      "game": "GORI",
+      "sequence": 29,
+      "level": 5,
+      "nativeSourceSha": "0ebd49b4aefc387a5780fe588c8c496f89b006fc",
+      "screenshot": "GORI-A29.png",
+      "normalSummaryAvailable": true,
+      "fields": {
+        "reason": "approved",
+        "expectation": "approved",
+        "result": "rejected"
+      }
+    },
+    {
+      "game": "GORI",
+      "sequence": 43,
+      "level": 5,
+      "nativeSourceSha": "0ebd49b4aefc387a5780fe588c8c496f89b006fc",
+      "screenshot": "GORI-A43.png",
+      "normalSummaryAvailable": true,
+      "fields": {
+        "reason": "rejected",
+        "expectation": "approved",
+        "result": "rejected"
+      }
+    },
+    {
+      "game": "REGN",
+      "sequence": 3,
+      "level": 2,
+      "nativeSourceSha": "475de557a0086129a9bf0c3bd9283dd24c66c830",
+      "screenshot": "REGN-A3.png",
+      "normalSummaryAvailable": true,
+      "fields": {
+        "reason": "rejected",
+        "expectation": "approved",
+        "result": "approved"
+      }
+    },
+    {
+      "game": "REGN",
+      "sequence": 67,
+      "level": 4,
+      "nativeSourceSha": "475de557a0086129a9bf0c3bd9283dd24c66c830",
+      "screenshot": "REGN-A67.png",
+      "normalSummaryAvailable": true,
+      "fields": {
+        "reason": "approved",
+        "expectation": "rejected",
+        "result": "rejected"
+      }
+    },
+    {
+      "game": "REGN",
+      "sequence": 92,
+      "level": 5,
+      "nativeSourceSha": "475de557a0086129a9bf0c3bd9283dd24c66c830",
+      "screenshot": "REGN-A92.png",
+      "normalSummaryAvailable": true,
+      "fields": {
+        "reason": "rejected",
+        "expectation": "rejected",
+        "result": "rejected"
+      }
+    },
+    {
+      "game": "REGN",
+      "sequence": 132,
+      "level": 6,
+      "nativeSourceSha": "475de557a0086129a9bf0c3bd9283dd24c66c830",
+      "screenshot": "REGN-A132.png",
+      "normalSummaryAvailable": true,
+      "fields": {
+        "reason": "rejected",
+        "expectation": "rejected",
+        "result": "rejected"
+      }
+    }
+  ],
+  "links": [
+    {
+      "game": "KLOT",
+      "name": "proof",
+      "file": "KLOT-source-proof.json.gz",
+      "encoding": "gzip",
+      "storedSha256": "e85e8318e6c676c6fd5056835374bcfe6a4876d90c319ae0e6cb8a58abc1e711",
+      "receivedSha256": "40c22655a2324dfbaf7ce0bd0fbdd79e440c7bdecd0be992dda098e6ad587bf1"
+    },
+    {
+      "game": "KLOT",
+      "name": "comparisons",
+      "file": "KLOT-editorial.json",
+      "encoding": "identity",
+      "storedSha256": "853e373013f64ce8a5be8d531742d9a3878304fee33c4780dd59fa321ee11608",
+      "receivedSha256": "853e373013f64ce8a5be8d531742d9a3878304fee33c4780dd59fa321ee11608"
+    },
+    {
+      "game": "KLOT",
+      "name": "receipt",
+      "file": "KLOT-receipt.json",
+      "encoding": "identity",
+      "storedSha256": "17cf4d6430a1f1d64b360fce9ede00c980fc4a11b6c3b81f579d7d521f8b583f",
+      "receivedSha256": "17cf4d6430a1f1d64b360fce9ede00c980fc4a11b6c3b81f579d7d521f8b583f"
+    },
+    {
+      "game": "KLOT",
+      "name": "route",
+      "file": "KLOT-route-comparison.json",
+      "encoding": "identity",
+      "storedSha256": "2da1103ea6085638fd70c0bbce11d02074858035c3fe4c2a1f1805464e76e5fe",
+      "receivedSha256": "2da1103ea6085638fd70c0bbce11d02074858035c3fe4c2a1f1805464e76e5fe"
+    },
+    {
+      "game": "GORI",
+      "name": "proof",
+      "file": "GORI-source-proof.json.gz",
+      "encoding": "gzip",
+      "storedSha256": "2a2de7dc1650f77a3b8867c15d4db78968c51b5797c09464ceee107bbc335bc2",
+      "receivedSha256": "9ef7b0d4302cf7063ee029b61f4d7c8e60bbd43051fddfd81434cc1646343fe0"
+    },
+    {
+      "game": "GORI",
+      "name": "comparisons",
+      "file": "GORI-editorial.json",
+      "encoding": "identity",
+      "storedSha256": "4396cb9122d24a5f905ef5c30afe193d0d0717900a4971bcef8e97778d6cc187",
+      "receivedSha256": "4396cb9122d24a5f905ef5c30afe193d0d0717900a4971bcef8e97778d6cc187"
+    },
+    {
+      "game": "GORI",
+      "name": "receipt",
+      "file": "GORI-receipt.json",
+      "encoding": "identity",
+      "storedSha256": "b9fd6b7f74d851a254c2ea1690f00e59a40e8b45af270feda7a28764e82fbca5",
+      "receivedSha256": "b9fd6b7f74d851a254c2ea1690f00e59a40e8b45af270feda7a28764e82fbca5"
+    },
+    {
+      "game": "GORI",
+      "name": "route",
+      "file": "GORI-route-comparison.json",
+      "encoding": "identity",
+      "storedSha256": "b3bf1e26b1646681092758979ad985c215560448bae99e4e54b61980763329bd",
+      "receivedSha256": "b3bf1e26b1646681092758979ad985c215560448bae99e4e54b61980763329bd"
+    },
+    {
+      "game": "REGN",
+      "name": "proof",
+      "file": "REGN-source-proof.json.gz",
+      "encoding": "gzip",
+      "storedSha256": "4442b630c57c7aff1790e89136620c90caa60e16139e25cb62f733add0099d7a",
+      "receivedSha256": "47d1e0e7cee3921a9437f8f2b5704aa43441dd090824e91cef2f4cc09883eef8"
+    },
+    {
+      "game": "REGN",
+      "name": "comparisons",
+      "file": "REGN-editorial.json",
+      "encoding": "identity",
+      "storedSha256": "9212a596a869f2409721bea00f258bac2fe02f59016784d82ac7f937d4bbabbf",
+      "receivedSha256": "9212a596a869f2409721bea00f258bac2fe02f59016784d82ac7f937d4bbabbf"
+    },
+    {
+      "game": "REGN",
+      "name": "receipt",
+      "file": "REGN-receipt.json",
+      "encoding": "identity",
+      "storedSha256": "52c5e64814fff963e74817b0cd08e276de548abba7f433c3ac14fedf77ce8738",
+      "receivedSha256": "52c5e64814fff963e74817b0cd08e276de548abba7f433c3ac14fedf77ce8738"
+    },
+    {
+      "game": "REGN",
+      "name": "route",
+      "file": "REGN-route-comparison.json",
+      "encoding": "identity",
+      "storedSha256": "a08330975a261eb747c243803a2f8b98732cf00f7b11f2544386da434adb6161",
+      "receivedSha256": "a08330975a261eb747c243803a2f8b98732cf00f7b11f2544386da434adb6161"
+    }
+  ],
+  "errors": [],
+  "verified": true
+}

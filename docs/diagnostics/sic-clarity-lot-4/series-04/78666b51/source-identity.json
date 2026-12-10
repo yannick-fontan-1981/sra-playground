@@ -1,0 +1,20 @@
+[
+  {
+    "path": "src/sic/choice-feedback-trial-rationale.ts",
+    "sha": "121dedae14362eb57ab82c54d4a89c858bceec70",
+    "ref": "78666b5195d8e41e6f8d094ecdf0677781bf1d03",
+    "url": "https://github.com/yannick-fontan-1981/sra-playground/blob/78666b5195d8e41e6f8d094ecdf0677781bf1d03/src/sic/choice-feedback-trial-rationale.ts"
+  },
+  {
+    "path": "src/sic/feedback-trial.ts",
+    "sha": "2fdd118668627f4d39d19a1906094f94d4b1b92d",
+    "ref": "78666b5195d8e41e6f8d094ecdf0677781bf1d03",
+    "url": "https://github.com/yannick-fontan-1981/sra-playground/blob/78666b5195d8e41e6f8d094ecdf0677781bf1d03/src/sic/feedback-trial.ts"
+  },
+  {
+    "path": "tests/sic-feedback-trial-clarity.test.ts",
+    "sha": "00dfc678bfe59b5d2dee722f274fdfef2e59bf47",
+    "ref": "78666b5195d8e41e6f8d094ecdf0677781bf1d03",
+    "url": "https://github.com/yannick-fontan-1981/sra-playground/blob/78666b5195d8e41e6f8d094ecdf0677781bf1d03/tests/sic-feedback-trial-clarity.test.ts"
+  }
+]

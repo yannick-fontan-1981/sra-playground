@@ -1,5 +1,5 @@
 import { choiceRationale } from './choice-rationale.ts';
-import { action, check, compareTerms, count, noun, pair, relate, sentences, type Clause } from './reasoning-english.ts';
+import { action, check, compareTerms, count, noun, pair, relate, sentences, site, type Clause } from './reasoning-english.ts';
 
 const n = (head: Parameters<typeof noun>[0], modifier?: NonNullable<Parameters<typeof noun>[1]>['modifier']) => noun(head, modifier ? { modifier } : {});
 const c = (head: Parameters<typeof count>[0], value: number, modifier?: Parameters<typeof count>[3]) => count(head, value, undefined, modifier);
@@ -77,8 +77,15 @@ export type LightRouteFacts = {
   compared: readonly { lit: number; toward: number; length: number; nearFailure?: boolean }[];
   failedSites: readonly (readonly number[])[]; exposedSites: readonly string[]; interrupted: boolean;
   scene: unknown; timing: unknown; route: readonly (readonly number[])[];
+  origin?: readonly number[]; target?: readonly number[]; goal?: readonly number[];
+  transitFrames?: number; pauseFrames?: number;
 };
 export function lightRouteChoice(facts: LightRouteFacts, evidence: readonly string[]) {
+  const at = (point: readonly number[]) => site(point[0]! + 1, point[1]! + 1, 'pixel');
+  const destination = facts.target ? noun(facts.goal && facts.target.every((v, i) => v === facts.goal![i]) ? 'exit' : 'tile',
+    { modifier: 'selected', location: at(facts.target) }) : n('tile', 'selected');
+  const moving = noun('piece', { modifier: 'controlled', ...(facts.origin ? { location: at(facts.origin) } : {}) });
+  const waiting = facts.kind === 'sample' || facts.kind === 'timed_wait';
   let clause: Clause;
   if (facts.kind === 'sample') clause = facts.samples
     ? relate('so', action('reveal', { subject: c('observation', facts.samples, 'consecutive'), object: n('period', 'verified'), negative: true, tense: 'past' }),
@@ -86,10 +93,19 @@ export function lightRouteChoice(facts: LightRouteFacts, evidence: readonly stri
     : relate('so', facts.interrupted ? action('have', { subject: n('tile', 'current'), object: c('pixel', 0, 'exposed') })
       : action('avoid', { subject: n('tile', 'current'), object: pair(n('light', 'visible'), n('patrol', 'visible')) }),
       check(action('repeat', { subject: n('exposure'), purpose: action('identify', { object: n('window', 'safe') }) })));
-  else if (facts.kind === 'timed_wait' || facts.kind === 'timed_route') clause = relate('because',
-    action(facts.kind === 'timed_wait' ? 'prepare' : 'use', { subject: n(facts.kind === 'timed_wait' ? 'pause' : 'crossing'), object: n('window', 'safe') }),
-    action('predict', { subject: n('cycle', 'measured'), object: n('tile', 'clear'), extent: c('frame', facts.period!),
-      destination: { preposition: 'during', term: n(facts.kind === 'timed_wait' ? 'pause' : 'arrival', 'projected') } }));
+  else if (facts.kind === 'timed_wait' || facts.kind === 'timed_route') clause = sentences(
+    action('repeat', { subject: n('exposure', 'measured'), destination: { preposition: 'every', term: c('frame', facts.period!) } }),
+    relate('because',
+      action(waiting ? 'prepare' : 'use', { subject: n(waiting ? 'pause' : 'crossing'), object: n('window', 'safe') }),
+      action('predict', { subject: n('cycle', 'measured'), content: action('avoid', {
+        subject: moving, object: pair(n('light'), n('patrol')),
+        ...(waiting ? { location: facts.origin ? at(facts.origin) : n('tile', 'current') }
+          : { along: n('route', 'selected') }),
+        ...((waiting ? facts.pauseFrames : facts.transitFrames) !== undefined
+          ? { extent: c('frame', (waiting ? facts.pauseFrames : facts.transitFrames)!) } : {}),
+      }) })),
+    ...(!waiting && facts.target ? [action('reach', { subject: n('crossing', 'planned'), object: destination, tense: 'may',
+      ...(facts.transitFrames !== undefined ? { destination: { preposition: 'after' as const, term: c('frame', facts.transitFrames) } } : {}) })] : []));
   else if (facts.kind === 'refuge') clause = and(action('have', { subject: n('route', 'selected'), object: c('pixel', 0, 'exposed') }),
     action('include', { subject: n('observation', 'earlier'), object: n('tile', 'selected'), location: n('exposure'), negative: true }),
     action('exclude', { subject: n('search'), object: c('site', facts.failedSites.length, 'failed') }));
@@ -100,15 +116,25 @@ export function lightRouteChoice(facts: LightRouteFacts, evidence: readonly stri
   else {
     const runnerUp = facts.compared[1];
     const criterion = !runnerUp || runnerUp.lit !== facts.lit ? 'exposure' : runnerUp.toward !== facts.toward ? 'distance' : 'length';
-    clause = and(action('reduce', { subject: n('destination', 'selected'), object: noun('distance', { of: n('exit') }) }),
-      action('minimize', { subject: n('route', 'selected'), object: n(criterion),
-        destination: { preposition: 'among', term: c('route', facts.compared.length, 'compared') } }),
-      action('have', { subject: n('route', 'selected'), object: c('pixel', facts.lit, 'exposed') }));
+    clause = sentences(action('have', { subject: n('route', 'selected'), object: c('pixel', facts.lit, 'exposed') }),
+      action('compare', { subject: n('search'), object: n('exposure', 'visible'),
+        destination: { preposition: 'before', term: n('distance', 'remaining') } }),
+      action('minimize', { subject: n('search'), object: n(criterion, criterion === 'distance' ? 'remaining' : undefined),
+        destination: { preposition: 'among', term: criterion === 'exposure' ? c('route', facts.compared.length, 'compared')
+          : noun('route', { modifier: 'compared', plural: true,
+            with: criterion === 'distance' ? n('exposure', 'same') : pair(n('exposure', 'same'), n('distance', 'same')) }) } }),
+      action('remain', { subject: c('tile', facts.toward), destination: { preposition: 'between', term: pair(destination,
+        facts.goal ? noun('exit', { location: at(facts.goal) }) : n('exit')) } }));
   }
+  const expected = waiting ? sentences(check(action('stay', { subject: moving, manner: 'in place' })),
+    action('follow', { object: pair(noun('light', { modifier: 'moving' }), noun('patrol', { modifier: 'moving' })) }))
+    : check(relate('while', action('reach', { subject: moving, object: destination }),
+      action('change', { subject: n('light') })));
   return choiceRationale('lit-route.exposure-ranking-and-measured-phase.v1', sentences(clause,
     ...(facts.kind === 'refuge' && facts.compared.length > 1 ? [action('rank', { subject: n('search'), object: n('tile', 'selected'), state: 'first',
       destination: { preposition: 'by', term: pair(noun('distance', { of: n('site', 'failed') }), noun('length', { of: n('route') })) } })] : []),
-    ...(facts.interrupted && (facts.kind === 'refuge' || facts.kind === 'sample') ? [action('revise', { subject: n('interruption', 'earlier'), object: n('site', 'selected'), tense: 'past' })] : [])), facts, evidence);
+    ...(facts.interrupted && (facts.kind === 'refuge' || facts.kind === 'sample') ? [action('revise', { subject: n('interruption', 'earlier'), object: n('site', 'selected'), tense: 'past' })] : [])), facts, evidence,
+    { expected });
 }
 
 export function pairedPassageChoice(facts: {

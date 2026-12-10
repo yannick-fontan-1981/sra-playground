@@ -1,0 +1,85 @@
+{
+  "sourceSha": "1cbf184b1993db969491a811fd242a7ecadd962f",
+  "runId": 48474411488,
+  "results": [
+    {
+      "game": "G50T",
+      "actions": 301,
+      "fields": 903,
+      "triplets": 0,
+      "counts": {
+        "reason": {
+          "approved": 7,
+          "rejected": 294,
+          "pending": 0
+        },
+        "expectation": {
+          "approved": 77,
+          "rejected": 224,
+          "pending": 0
+        },
+        "result": {
+          "approved": 6,
+          "rejected": 295,
+          "pending": 0
+        }
+      },
+      "reviewSha256": "6e3e011efe9e2daf9f79e5046c87d5893277708f93a7830ec0529c56b5bebcd6",
+      "proofSha256": "7d36bdc46a909822f1f9724189c8cbffc46e5f592efe4cd81c041332e410f3ad",
+      "viewerSha256": "1ec59151f9d5d8ba6c5e00663d1b3b9ca7c0c7e6f9d6f758762b5ca5897d1c97"
+    },
+    {
+      "game": "GIGO",
+      "actions": 70,
+      "fields": 210,
+      "triplets": 0,
+      "counts": {
+        "reason": {
+          "approved": 7,
+          "rejected": 63,
+          "pending": 0
+        },
+        "expectation": {
+          "approved": 18,
+          "rejected": 52,
+          "pending": 0
+        },
+        "result": {
+          "approved": 0,
+          "rejected": 70,
+          "pending": 0
+        }
+      },
+      "reviewSha256": "f2f80ac185fae872577c395d5c1515380170dd2cf593af02a9053e93f2ea9369",
+      "proofSha256": "1b5a5092f4c202a4d1675c3f5ee503cf7b4eefd28f127c248ca504f6ffc9aebb",
+      "viewerSha256": "3b420817a6fdb5a5ca969e21a99402c99dacaa32cbbb4421ca93d5a3c656b839"
+    },
+    {
+      "game": "HOLE",
+      "actions": 78,
+      "fields": 234,
+      "triplets": 0,
+      "counts": {
+        "reason": {
+          "approved": 64,
+          "rejected": 14,
+          "pending": 0
+        },
+        "expectation": {
+          "approved": 77,
+          "rejected": 1,
+          "pending": 0
+        },
+        "result": {
+          "approved": 0,
+          "rejected": 78,
+          "pending": 0
+        }
+      },
+      "reviewSha256": "5b0c2b97caff084dddf2aac4658059511af30fef6bb3ae5f8a2a2620a6a09b21",
+      "proofSha256": "3c8c43d8645d74df19fdf1623a7c1f9a2b7b4bad216f19ca765c7dbfd685b544",
+      "viewerSha256": "9f552d4ac592778f7c24174e1e9d988f2fab4ca967b0983fb4041f9e4bd56960"
+    }
+  ],
+  "scope": "Verified correspondence of the separate decisions, evidence locations, native texts and installed viewer data. No browser run or new admission."
+}

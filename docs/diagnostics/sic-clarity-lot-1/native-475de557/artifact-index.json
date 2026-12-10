@@ -1,0 +1,42 @@
+{
+  "schema": "sic.clarity-lot-1-artifact-index.v1",
+  "sourceSha": "475de557a0086129a9bf0c3bd9283dd24c66c830",
+  "runId": 48466663429,
+  "jobId": 148880312237,
+  "artifactId": 16364228255,
+  "archiveSha256": "1fae9ac737f9644f64eec7f315795980939e9ae0ee05995a74c385364c94c407",
+  "verifiedGames": [
+    "KLOT",
+    "GORI",
+    "REGN"
+  ],
+  "levels": 18,
+  "actions": 278,
+  "sameAllPublicPrefixesAsF": true,
+  "FSourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+  "missingWhy": {
+    "KLOT": 0,
+    "GORI": 0,
+    "REGN": 2
+  },
+  "editorialApproval": false,
+  "codeValidation": {
+    "sourceSha": "475de557a0086129a9bf0c3bd9283dd24c66c830",
+    "results": [
+      {
+        "name": "targeted-tests",
+        "exitCode": 0,
+        "signal": null,
+        "error": null
+      },
+      {
+        "name": "typecheck",
+        "exitCode": 0,
+        "signal": null,
+        "error": null
+      }
+    ]
+  },
+  "artifactUrl": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48466663429/artifacts/16364228255",
+  "logStorage": "Complete execution logs retained in the Actions artifact; exact per-action source proofs and receipts archived beside this index."
+}

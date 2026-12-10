@@ -1,0 +1,12 @@
+{
+  "schema": "sic.clarity-lot-2-evidence-export-request.v1",
+  "revision": 7,
+  "purpose": "Recover saved RE86 d693 field verdicts after runtime replacement; no replay and no recomposition.",
+  "reviewInputs": [
+    "docs/diagnostics/sic-clarity-lot-2/re86-actions-d693e563.json"
+  ],
+  "reviewProjections": {
+    "docs/diagnostics/sic-clarity-lot-2/re86-actions-d693e563.json": "verdicts"
+  },
+  "sources": []
+}

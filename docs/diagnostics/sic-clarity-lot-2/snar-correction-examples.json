@@ -1,0 +1,1345 @@
+[
+  {
+    "action": 11,
+    "legacy": {
+      "why": "The known opening at row 3, column 5 brings the piece closer to the exit.",
+      "check": "Check that the piece reaches row 3, column 5 and the next part of the route stays open.",
+      "observed": "The piece reached the projected tile."
+    },
+    "old": {
+      "why": "The cell at row 3, column 5 is a measured opening. This move reduces the distance of the marked exit at row 2, column 9. The remaining route of the marked exit at row 2, column 9 requires 6 moves. The remaining route contains 1 unverified cell.",
+      "check": "Check whether the controlled piece reaches the cell at row 3, column 5. Compare the following cells of the route with the recorded map.",
+      "observed": [
+        "A pattern moved from pixel (25, 26) to pixel (31, 26).",
+        "A pattern moved from pixel (25, 26) to pixel (31, 26).",
+        "The return supported the prediction after Right."
+      ]
+    },
+    "facts": {
+      "branch": "weighted_route",
+      "command": "ACTION4",
+      "kind": "move",
+      "from": [
+        3,
+        2
+      ],
+      "target": [
+        4,
+        2
+      ],
+      "destination": [
+        8,
+        1
+      ],
+      "uncertain": false,
+      "charges": 0,
+      "unknown": 1,
+      "blocked": false,
+      "predictedDanger": false,
+      "currentSafe": true,
+      "waits": 3,
+      "path": [
+        {
+          "target": [
+            4,
+            2
+          ],
+          "cost": 9
+        },
+        {
+          "target": [
+            5,
+            2
+          ],
+          "cost": 10
+        },
+        {
+          "target": [
+            5,
+            1
+          ],
+          "cost": 11
+        },
+        {
+          "target": [
+            6,
+            1
+          ],
+          "cost": 12
+        },
+        {
+          "target": [
+            7,
+            1
+          ],
+          "cost": 15
+        },
+        {
+          "target": [
+            8,
+            1
+          ],
+          "cost": 16
+        }
+      ],
+      "openingEvidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:8:frame:7228eedda2d6d0ea",
+      "riskCells": 3,
+      "patrolCells": 0,
+      "failedEntrances": 0,
+      "exit": [
+        8,
+        1
+      ],
+      "entry": [
+        4,
+        2
+      ],
+      "targetKnown": true,
+      "entryKnown": true,
+      "stepIndex": 0,
+      "remainingRoute": [
+        {
+          "target": [
+            4,
+            2
+          ],
+          "known": true,
+          "cost": 9
+        },
+        {
+          "target": [
+            5,
+            2
+          ],
+          "known": true,
+          "cost": 10
+        },
+        {
+          "target": [
+            5,
+            1
+          ],
+          "known": true,
+          "cost": 11
+        },
+        {
+          "target": [
+            6,
+            1
+          ],
+          "known": true,
+          "cost": 12
+        },
+        {
+          "target": [
+            7,
+            1
+          ],
+          "known": false,
+          "cost": 15
+        },
+        {
+          "target": [
+            8,
+            1
+          ],
+          "known": true,
+          "cost": 16
+        }
+      ],
+      "remainingUnknown": 1,
+      "reserveSites": [
+        [
+          44,
+          2
+        ],
+        [
+          48,
+          2
+        ]
+      ],
+      "markerDirection": null,
+      "holdingWall": null,
+      "obstacles": [
+        [
+          4,
+          3
+        ]
+      ],
+      "nextHazards": [],
+      "destinationClosed": false,
+      "pulseContext": null,
+      "remainingHold": null,
+      "exitNext": false,
+      "readingRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:11:frame:b2ba3d8a41bef006",
+      "patrols": [],
+      "obstacleGate": {
+        "mode": "classic",
+        "capturedRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:11:frame:b2ba3d8a41bef006",
+        "checked": [
+          [
+            4,
+            2
+          ]
+        ],
+        "occupied": [],
+        "patrol": [],
+        "projected": [],
+        "approaching": false,
+        "neighborRequired": false,
+        "motions": [
+          {
+            "from": [
+              4,
+              2
+            ],
+            "at": [
+              4,
+              3
+            ],
+            "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:10:frame:9b7bdf4e616e3a8c",
+            "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:11:frame:b2ba3d8a41bef006"
+          }
+        ]
+      },
+      "avoidedGate": null,
+      "entryRejection": null
+    },
+    "evidence": [
+      "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:11:frame:b2ba3d8a41bef006",
+      "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:7:frame:7a3504b9e50c1159",
+      "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:8:frame:7228eedda2d6d0ea",
+      "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:9:frame:f203f088d1cad7e5",
+      "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:10:frame:9b7bdf4e616e3a8c"
+    ],
+    "at": {
+      "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:11:frame:b2ba3d8a41bef006",
+      "sequence": 10,
+      "level": 1,
+      "stepIndex": 0
+    },
+    "projectedNew": {
+      "why": "The return of action 10 showed that the tracked obstacle moved from row 3, column 5 to row 4, column 5. The retained motion does not project the obstacle onto the next crossing at row 3, column 5. No observed obstacle occupies the next crossing at row 3, column 5. The cell at row 3, column 5 is a measured opening. Right brings the controlled piece toward the marked exit at row 2, column 9. The remaining route requires 6 moves. The remaining route contains 1 unverified cell.",
+      "check": "Check whether the controlled piece reaches the cell at row 3, column 5. Check whether the following cells of the route remain open. Compare the following cells of the route with the recorded map."
+    },
+    "status": "Projected with old native facts; not a native replay of new source"
+  },
+  {
+    "action": 104,
+    "legacy": {
+      "why": "A moving obstacle threatens the next crossing. Observe its next position before committing to the move.",
+      "check": "Check that the piece holds position, and compare the obstacle’s old and new positions.",
+      "observed": "The pulse changed a closed passage into an opening."
+    },
+    "old": {
+      "why": "The projected obstacle threatens the next crossing at row 7, column 6. Space tests the next position of the moving obstacle to prepare the crossing at row 7, column 6. The projected obstacle does not threaten the current position at row 8, column 6.",
+      "check": "Check whether the controlled piece remains at row 8, column 6. Compare the positions of the moving obstacles with their earlier positions. Count the remaining pulses in the reserve of the pulses at pixel (45, 3).",
+      "observed": [
+        "1131 pixels changed.",
+        "1131 pixels changed."
+      ]
+    },
+    "facts": {
+      "branch": "wait_predicted_hazard",
+      "command": "ACTION5",
+      "kind": "wait",
+      "from": [
+        5,
+        7
+      ],
+      "target": [
+        5,
+        6
+      ],
+      "destination": [
+        14,
+        1
+      ],
+      "uncertain": true,
+      "charges": 3,
+      "unknown": 1,
+      "blocked": false,
+      "predictedDanger": false,
+      "currentSafe": true,
+      "waits": 0,
+      "riskCells": 7,
+      "patrolCells": 19,
+      "failedEntrances": 0,
+      "exit": [
+        14,
+        1
+      ],
+      "entry": [
+        5,
+        6
+      ],
+      "targetKnown": false,
+      "entryKnown": false,
+      "stepIndex": 0,
+      "remainingRoute": [
+        {
+          "target": [
+            5,
+            6
+          ],
+          "known": false,
+          "cost": 3
+        },
+        {
+          "target": [
+            6,
+            6
+          ],
+          "known": false,
+          "cost": 5
+        },
+        {
+          "target": [
+            6,
+            5
+          ],
+          "known": false,
+          "cost": 7
+        },
+        {
+          "target": [
+            6,
+            4
+          ],
+          "known": false,
+          "cost": 9
+        },
+        {
+          "target": [
+            6,
+            3
+          ],
+          "known": false,
+          "cost": 11
+        },
+        {
+          "target": [
+            6,
+            2
+          ],
+          "known": false,
+          "cost": 13
+        },
+        {
+          "target": [
+            6,
+            1
+          ],
+          "known": false,
+          "cost": 15
+        },
+        {
+          "target": [
+            7,
+            1
+          ],
+          "known": false,
+          "cost": 17
+        },
+        {
+          "target": [
+            8,
+            1
+          ],
+          "known": false,
+          "cost": 19
+        },
+        {
+          "target": [
+            9,
+            1
+          ],
+          "known": false,
+          "cost": 21
+        },
+        {
+          "target": [
+            10,
+            1
+          ],
+          "known": false,
+          "cost": 23
+        },
+        {
+          "target": [
+            11,
+            1
+          ],
+          "known": false,
+          "cost": 25
+        },
+        {
+          "target": [
+            12,
+            1
+          ],
+          "known": false,
+          "cost": 27
+        },
+        {
+          "target": [
+            13,
+            1
+          ],
+          "known": false,
+          "cost": 29
+        },
+        {
+          "target": [
+            14,
+            1
+          ],
+          "known": true,
+          "cost": 30
+        }
+      ],
+      "remainingUnknown": 14,
+      "reserveSites": [
+        [
+          44,
+          2
+        ],
+        [
+          48,
+          2
+        ],
+        [
+          52,
+          2
+        ]
+      ],
+      "markerDirection": null,
+      "holdingWall": null,
+      "obstacles": [
+        [
+          5,
+          6
+        ],
+        [
+          11,
+          7
+        ]
+      ],
+      "nextHazards": [],
+      "destinationClosed": false,
+      "pulseContext": null,
+      "remainingHold": null,
+      "exitNext": false,
+      "readingRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:104:frame:883dbf22746615f1",
+      "patrols": [],
+      "obstacleGate": {
+        "mode": "timed",
+        "capturedRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:104:frame:883dbf22746615f1",
+        "checked": [
+          [
+            5,
+            6
+          ]
+        ],
+        "occupied": [
+          [
+            5,
+            6
+          ]
+        ],
+        "patrol": [],
+        "projected": [],
+        "approaching": false,
+        "neighborRequired": true,
+        "motions": []
+      },
+      "avoidedGate": null,
+      "entryRejection": null
+    },
+    "evidence": [
+      "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:104:frame:883dbf22746615f1",
+      "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:99:frame:eb5edf39cd714206",
+      "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:101:frame:8f7a2cac1d9efe56",
+      "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:102:frame:3063200ecbc4010c",
+      "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:103:frame:938ac9d69dd5da6b",
+      "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:100:frame:804385724699706b"
+    ],
+    "at": {
+      "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:104:frame:883dbf22746615f1",
+      "sequence": 103,
+      "level": 5,
+      "stepIndex": 0
+    },
+    "projectedNew": {
+      "why": "The observed obstacle occupies the next crossing at row 7, column 6. Space tests the next position of the moving obstacle to prepare the crossing at row 7, column 6. The reserve of the pulses at pixel (45, 3) has 3 pulses. The retained forecast does not include the current position at row 8, column 6.",
+      "check": "Check whether the controlled piece remains at row 8, column 6. Compare the positions of the moving obstacles with their earlier positions. Count the remaining pulses in the reserve of the pulses at pixel (45, 3)."
+    },
+    "status": "Projected with old native facts; not a native replay of new source"
+  },
+  {
+    "action": 111,
+    "legacy": {
+      "why": "The route toward the exit passes through the marker at row 6, column 10. It points right, so SIC tests whether it redirects the piece and where it lands.",
+      "check": "Look for the piece on the marker, then check whether it stays there or continues in the indicated direction.",
+      "observed": "The animation shows the piece enter the marker at row 6, column 10 and slide to row 6, column 12. The updated route first needs to check the tile at row 7, column 12."
+    },
+    "old": {
+      "why": "The directional mark at row 6, column 10 points in the rightward direction. Right tests the landing of the directional mark at row 6, column 10 to approach the marked exit at row 2, column 15.",
+      "check": "Check whether the controlled piece enters the cell at row 6, column 10. Check whether the controlled piece remains at row 6, column 10. Check whether the controlled piece continues in the indicated direction.",
+      "observed": [
+        "688 pixels changed.",
+        "688 pixels changed.",
+        "The return supported the prediction after Right."
+      ]
+    },
+    "facts": {
+      "branch": "pending_scanned_pad",
+      "command": "ACTION4",
+      "kind": "move",
+      "from": [
+        8,
+        5
+      ],
+      "target": [
+        9,
+        5
+      ],
+      "destination": [
+        14,
+        1
+      ],
+      "uncertain": true,
+      "charges": 1,
+      "unknown": 7,
+      "blocked": false,
+      "predictedDanger": false,
+      "currentSafe": true,
+      "waits": 0,
+      "path": [
+        {
+          "target": [
+            9,
+            5
+          ],
+          "cost": 1
+        },
+        {
+          "target": [
+            10,
+            5
+          ],
+          "cost": 2
+        },
+        {
+          "target": [
+            11,
+            5
+          ],
+          "cost": 3
+        },
+        {
+          "target": [
+            11,
+            6
+          ],
+          "cost": 5
+        },
+        {
+          "target": [
+            11,
+            7
+          ],
+          "cost": 8
+        },
+        {
+          "target": [
+            12,
+            7
+          ],
+          "cost": 10
+        },
+        {
+          "target": [
+            13,
+            7
+          ],
+          "cost": 13
+        },
+        {
+          "target": [
+            13,
+            6
+          ],
+          "cost": 16
+        },
+        {
+          "target": [
+            13,
+            5
+          ],
+          "cost": 18
+        },
+        {
+          "target": [
+            13,
+            4
+          ],
+          "cost": 21
+        },
+        {
+          "target": [
+            13,
+            3
+          ],
+          "cost": 23
+        },
+        {
+          "target": [
+            13,
+            2
+          ],
+          "cost": 25
+        },
+        {
+          "target": [
+            13,
+            1
+          ],
+          "cost": 27
+        },
+        {
+          "target": [
+            14,
+            1
+          ],
+          "cost": 28
+        }
+      ],
+      "marker": [
+        9,
+        5
+      ],
+      "riskCells": 7,
+      "patrolCells": 28,
+      "failedEntrances": 0,
+      "exit": [
+        14,
+        1
+      ],
+      "entry": [
+        9,
+        5
+      ],
+      "targetKnown": true,
+      "entryKnown": true,
+      "stepIndex": 0,
+      "remainingRoute": [
+        {
+          "target": [
+            9,
+            5
+          ],
+          "known": true,
+          "cost": 1
+        },
+        {
+          "target": [
+            10,
+            5
+          ],
+          "known": true,
+          "cost": 2
+        },
+        {
+          "target": [
+            11,
+            5
+          ],
+          "known": true,
+          "cost": 3
+        },
+        {
+          "target": [
+            11,
+            6
+          ],
+          "known": true,
+          "cost": 5
+        },
+        {
+          "target": [
+            11,
+            7
+          ],
+          "known": false,
+          "cost": 8
+        },
+        {
+          "target": [
+            12,
+            7
+          ],
+          "known": true,
+          "cost": 10
+        },
+        {
+          "target": [
+            13,
+            7
+          ],
+          "known": false,
+          "cost": 13
+        },
+        {
+          "target": [
+            13,
+            6
+          ],
+          "known": false,
+          "cost": 16
+        },
+        {
+          "target": [
+            13,
+            5
+          ],
+          "known": true,
+          "cost": 18
+        },
+        {
+          "target": [
+            13,
+            4
+          ],
+          "known": false,
+          "cost": 21
+        },
+        {
+          "target": [
+            13,
+            3
+          ],
+          "known": false,
+          "cost": 23
+        },
+        {
+          "target": [
+            13,
+            2
+          ],
+          "known": false,
+          "cost": 25
+        },
+        {
+          "target": [
+            13,
+            1
+          ],
+          "known": false,
+          "cost": 27
+        },
+        {
+          "target": [
+            14,
+            1
+          ],
+          "known": true,
+          "cost": 28
+        }
+      ],
+      "remainingUnknown": 7,
+      "reserveSites": [
+        [
+          44,
+          2
+        ],
+        [
+          48,
+          2
+        ],
+        [
+          52,
+          2
+        ]
+      ],
+      "markerDirection": [
+        1,
+        0
+      ],
+      "holdingWall": null,
+      "obstacles": [
+        [
+          5,
+          5
+        ],
+        [
+          11,
+          7
+        ]
+      ],
+      "nextHazards": [
+        [
+          5,
+          6
+        ],
+        [
+          11,
+          8
+        ],
+        [
+          13,
+          8
+        ]
+      ],
+      "destinationClosed": false,
+      "pulseContext": null,
+      "remainingHold": null,
+      "exitNext": false,
+      "readingRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:111:frame:e9bb1ce55df21d1f",
+      "patrols": [],
+      "obstacleGate": null,
+      "avoidedGate": null,
+      "entryRejection": null
+    },
+    "evidence": [
+      "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:111:frame:e9bb1ce55df21d1f",
+      "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:107:frame:d29ac692b4919765",
+      "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:108:frame:edebad44d13c869b",
+      "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:109:frame:867ba46e363ffb21",
+      "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:110:frame:591bcd248e037237",
+      "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:99:frame:eb5edf39cd714206",
+      "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:100:frame:804385724699706b"
+    ],
+    "at": {
+      "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:111:frame:e9bb1ce55df21d1f",
+      "sequence": 110,
+      "level": 5,
+      "stepIndex": 0
+    },
+    "projectedNew": {
+      "why": "The directional mark at row 6, column 10 points in the rightward direction. Right tests the landing of the directional mark at row 6, column 10 to approach the marked exit at row 2, column 15.",
+      "check": "Check whether the controlled piece enters the cell at row 6, column 10. Check whether the controlled piece remains at row 6, column 10 or the controlled piece continues in the indicated direction."
+    },
+    "status": "Projected with old native facts; not a native replay of new source"
+  },
+  {
+    "action": 142,
+    "legacy": {
+      "why": "The next stretch toward the exit contains unverified cells. The reserve shows 2 pulses available to reveal the nearby layout.",
+      "check": "Compare the cells around the piece and check how many pulses remain.",
+      "observed": "The return revealed 35 previously unknown tiles and left 1 pulse."
+    },
+    "old": {
+      "why": "The nearby layout of the controlled piece lacks a recorded scan. The reserve of the pulses at pixel (45, 3) has 2 pulses. Space can reveal the nearby layout of the piece at row 8, column 9 to prepare the entry of the cell at row 8, column 9.",
+      "check": "Check whether Space reveals the nearby cells of the piece at row 8, column 9. Count the remaining pulses in the reserve of the pulses at pixel (45, 3).",
+      "observed": [
+        "1000 pixels changed.",
+        "1000 pixels changed.",
+        "The return supported the prediction after Space."
+      ]
+    },
+    "facts": {
+      "branch": "reveal_unmapped_route",
+      "command": "ACTION5",
+      "kind": "pulse",
+      "from": [
+        8,
+        7
+      ],
+      "target": [
+        8,
+        7
+      ],
+      "destination": [
+        14,
+        1
+      ],
+      "uncertain": true,
+      "charges": 2,
+      "unknown": 0,
+      "blocked": false,
+      "predictedDanger": false,
+      "currentSafe": true,
+      "waits": 0,
+      "openingEvidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:140:frame:8422a87cf20e8c0d",
+      "riskCells": 11,
+      "patrolCells": 27,
+      "failedEntrances": 0,
+      "exit": [
+        14,
+        1
+      ],
+      "entry": [
+        8,
+        7
+      ],
+      "targetKnown": true,
+      "entryKnown": true,
+      "stepIndex": 0,
+      "remainingRoute": [
+        {
+          "target": [
+            9,
+            7
+          ],
+          "known": false,
+          "cost": 8
+        },
+        {
+          "target": [
+            9,
+            6
+          ],
+          "known": true,
+          "cost": 15
+        },
+        {
+          "target": [
+            10,
+            6
+          ],
+          "known": false,
+          "cost": 17
+        },
+        {
+          "target": [
+            10,
+            5
+          ],
+          "known": false,
+          "cost": 19
+        },
+        {
+          "target": [
+            10,
+            4
+          ],
+          "known": false,
+          "cost": 21
+        },
+        {
+          "target": [
+            10,
+            3
+          ],
+          "known": false,
+          "cost": 23
+        },
+        {
+          "target": [
+            12,
+            3
+          ],
+          "known": true,
+          "cost": 26
+        },
+        {
+          "target": [
+            12,
+            2
+          ],
+          "known": false,
+          "cost": 28
+        },
+        {
+          "target": [
+            12,
+            1
+          ],
+          "known": false,
+          "cost": 30
+        },
+        {
+          "target": [
+            13,
+            1
+          ],
+          "known": false,
+          "cost": 32
+        },
+        {
+          "target": [
+            14,
+            1
+          ],
+          "known": true,
+          "cost": 33
+        }
+      ],
+      "remainingUnknown": 8,
+      "reserveSites": [
+        [
+          44,
+          2
+        ],
+        [
+          48,
+          2
+        ],
+        [
+          52,
+          2
+        ]
+      ],
+      "markerDirection": null,
+      "holdingWall": null,
+      "obstacles": [
+        [
+          11,
+          3
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          9,
+          7
+        ],
+        [
+          9,
+          8
+        ]
+      ],
+      "nextHazards": [
+        [
+          7,
+          5
+        ],
+        [
+          11,
+          4
+        ],
+        [
+          3,
+          8
+        ]
+      ],
+      "destinationClosed": false,
+      "pulseContext": {
+        "crossed": 1,
+        "nearbyScans": 0,
+        "unknownNextFive": 4,
+        "atRecordedRisk": false,
+        "currentThreatened": false
+      },
+      "remainingHold": null,
+      "exitNext": false,
+      "readingRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:142:frame:b64e6bbc24a3fe3c",
+      "patrols": [],
+      "obstacleGate": null,
+      "avoidedGate": null,
+      "entryRejection": null
+    },
+    "evidence": [
+      "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:142:frame:b64e6bbc24a3fe3c",
+      "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:138:frame:78ceff244e2777bd",
+      "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:139:frame:aed524ed2158aac6",
+      "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:140:frame:8422a87cf20e8c0d",
+      "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:141:frame:a78611d2f1739a1d",
+      "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:134:frame:99eaef9b25ea5003",
+      "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:135:frame:4b27bf12272ce327"
+    ],
+    "at": {
+      "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:142:frame:b64e6bbc24a3fe3c",
+      "sequence": 141,
+      "level": 6,
+      "stepIndex": 0
+    },
+    "projectedNew": {
+      "why": "The nearby layout of the controlled piece lacks a recorded scan. The next cells of the route include 4 unverified cells. The reserve of the pulses at pixel (45, 3) has 2 pulses. Space can reveal the nearby layout of the piece at row 8, column 9 to prepare the entry of the cell at row 8, column 10 to approach the marked exit at row 2, column 15.",
+      "check": "Check whether Space reveals the nearby cells of the piece at row 8, column 9. Count the remaining pulses in the reserve of the pulses at pixel (45, 3)."
+    },
+    "status": "Projected with old native facts; not a native replay of new source"
+  },
+  {
+    "action": 159,
+    "legacy": {
+      "why": "The known opening at row 4, column 11 brings the piece closer to the exit.",
+      "check": "Check that the piece reaches row 4, column 11 and the next part of the route stays open.",
+      "observed": "The piece reached the projected tile."
+    },
+    "old": {
+      "why": "The return of action 158 supported the prediction. The projected obstacle threatened the earlier landing at row 4, column 12. The initial move of the selected route avoids the projected hazard at row 4, column 12. The cell at row 4, column 11 is a measured opening. This move reduces the distance of the marked exit at row 2, column 15. The remaining route of the marked exit at row 2, column 15 requires 6 moves. The remaining route contains 3 unverified cells.",
+      "check": "Check whether the controlled piece reaches the cell at row 4, column 11. Compare the following cells of the route with the recorded map.",
+      "observed": [
+        "12 pixels changed.",
+        "12 pixels changed.",
+        "The return supported the prediction after Up."
+      ]
+    },
+    "facts": {
+      "branch": "continue_guarded_route",
+      "command": "ACTION1",
+      "kind": "move",
+      "from": [
+        10,
+        4
+      ],
+      "target": [
+        10,
+        3
+      ],
+      "destination": [
+        14,
+        1
+      ],
+      "uncertain": false,
+      "charges": 1,
+      "unknown": 3,
+      "blocked": false,
+      "predictedDanger": false,
+      "currentSafe": false,
+      "waits": 0,
+      "avoided": {
+        "target": [
+          11,
+          3
+        ],
+        "blocked": false,
+        "threatened": true
+      },
+      "path": [
+        {
+          "target": [
+            10,
+            4
+          ],
+          "cost": 1
+        },
+        {
+          "target": [
+            10,
+            3
+          ],
+          "cost": 2
+        },
+        {
+          "target": [
+            12,
+            3
+          ],
+          "cost": 5
+        },
+        {
+          "target": [
+            12,
+            2
+          ],
+          "cost": 7
+        },
+        {
+          "target": [
+            12,
+            1
+          ],
+          "cost": 9
+        },
+        {
+          "target": [
+            13,
+            1
+          ],
+          "cost": 11
+        },
+        {
+          "target": [
+            14,
+            1
+          ],
+          "cost": 12
+        }
+      ],
+      "openingEvidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:143:frame:c0e08e92fe10a4f4",
+      "riskCells": 11,
+      "patrolCells": 48,
+      "failedEntrances": 0,
+      "exit": [
+        14,
+        1
+      ],
+      "entry": [
+        10,
+        3
+      ],
+      "targetKnown": true,
+      "entryKnown": true,
+      "stepIndex": 1,
+      "remainingRoute": [
+        {
+          "target": [
+            10,
+            3
+          ],
+          "known": true,
+          "cost": 2
+        },
+        {
+          "target": [
+            12,
+            3
+          ],
+          "known": true,
+          "cost": 5
+        },
+        {
+          "target": [
+            12,
+            2
+          ],
+          "known": false,
+          "cost": 7
+        },
+        {
+          "target": [
+            12,
+            1
+          ],
+          "known": false,
+          "cost": 9
+        },
+        {
+          "target": [
+            13,
+            1
+          ],
+          "known": false,
+          "cost": 11
+        },
+        {
+          "target": [
+            14,
+            1
+          ],
+          "known": true,
+          "cost": 12
+        }
+      ],
+      "remainingUnknown": 3,
+      "reserveSites": [
+        [
+          44,
+          2
+        ],
+        [
+          48,
+          2
+        ],
+        [
+          52,
+          2
+        ]
+      ],
+      "markerDirection": null,
+      "holdingWall": null,
+      "obstacles": [
+        [
+          11,
+          3
+        ],
+        [
+          9,
+          6
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          9,
+          7
+        ]
+      ],
+      "nextHazards": [
+        [
+          13,
+          7
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          6,
+          9
+        ],
+        [
+          11,
+          4
+        ],
+        [
+          9,
+          5
+        ],
+        [
+          9,
+          6
+        ],
+        [
+          3,
+          8
+        ]
+      ],
+      "destinationClosed": false,
+      "pulseContext": {
+        "crossed": 1,
+        "nearbyScans": 0,
+        "unknownNextFive": 2,
+        "atRecordedRisk": false,
+        "currentThreatened": false
+      },
+      "remainingHold": null,
+      "exitNext": false,
+      "readingRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:158:frame:8d2e7f73152a26bd",
+      "patrols": [],
+      "obstacleGate": null,
+      "avoidedGate": {
+        "mode": "timed",
+        "capturedRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:158:frame:8d2e7f73152a26bd",
+        "checked": [
+          [
+            12,
+            3
+          ],
+          [
+            11,
+            3
+          ]
+        ],
+        "occupied": [
+          [
+            11,
+            3
+          ]
+        ],
+        "patrol": [],
+        "projected": [],
+        "approaching": false,
+        "neighborRequired": true,
+        "motions": []
+      },
+      "entryRejection": null
+    },
+    "evidence": [
+      "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:158:frame:8d2e7f73152a26bd",
+      "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:154:frame:431f367363a38ba6",
+      "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:155:frame:0e8a4e60fcafdf7e",
+      "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:156:frame:a86f3a1c8c459b9f",
+      "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:157:frame:921b0c5f9a9d931a",
+      "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:134:frame:99eaef9b25ea5003",
+      "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:135:frame:4b27bf12272ce327",
+      "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:143:frame:c0e08e92fe10a4f4"
+    ],
+    "at": {
+      "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:159:frame:aac2d39538aa5525",
+      "sequence": 158,
+      "level": 6,
+      "stepIndex": 1
+    },
+    "projectedNew": {
+      "why": "The observed obstacle occupied the earlier crossing at row 4, column 12. The initial move of the selected route avoids the earlier landing at row 4, column 12. The cell at row 4, column 11 is a measured opening. Up brings the controlled piece toward the marked exit at row 2, column 15. The remaining route requires 6 moves. The remaining route contains 3 unverified cells.",
+      "check": "Check whether the controlled piece reaches the cell at row 4, column 11. Check whether the following cells of the route remain open. Compare the following cells of the route with the recorded map."
+    },
+    "status": "Projected with old native facts; not a native replay of new source"
+  }
+]

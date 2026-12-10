@@ -1,0 +1,99 @@
+{
+  "schema": "sic.clarity-lot-2.v1",
+  "sourceSha": "5eeb12dabd49817bff985fd83e68c9c0cc46605a",
+  "baseSha": "966661d1a2537918c5bb9be20f980efafdabd2ef",
+  "baselineSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+  "runId": "48479635078",
+  "attempt": 1,
+  "series": "conn-tactical-proof-correction",
+  "startLevel": 1,
+  "parallelWorkers": 1,
+  "gamesInSerialOrder": [
+    "CONN"
+  ],
+  "startedAt": "2026-12-10T05:28:46.630Z",
+  "admissionChanged": false,
+  "results": [
+    {
+      "code": "CONN",
+      "sourceSha": "5eeb12dabd49817bff985fd83e68c9c0cc46605a",
+      "status": "verified",
+      "problems": [],
+      "levels": 6,
+      "actions": 66,
+      "commandsByLevel": [
+        29,
+        5,
+        10,
+        4,
+        9,
+        9
+      ],
+      "trace": "8e8cf2b2c5d6f9dc7036537baaadefd931ba012d7f41d0fd069bf3ac2f17252e",
+      "baselineTrace": "8e8cf2b2c5d6f9dc7036537baaadefd931ba012d7f41d0fd069bf3ac2f17252e",
+      "sameFTrace": true,
+      "audit": {
+        "actions": 66,
+        "unavailable": 0,
+        "missingWhy": 0,
+        "restatedPlan": 0,
+        "missingChoice": 0,
+        "invalidChoice": 0,
+        "untraceableEvidence": 0,
+        "futureEvidence": 0,
+        "foreignEvidence": 0,
+        "unreviewed": 66,
+        "qualified": 0,
+        "gaps": 66,
+        "operations": 66,
+        "recoveryEvents": 0,
+        "recoveryGaps": 0,
+        "timelineActions": 66,
+        "coverageComplete": true,
+        "levelCoverage": [
+          {
+            "level": 1,
+            "actions": 29,
+            "timeline": 29,
+            "completedAt": 29
+          },
+          {
+            "level": 2,
+            "actions": 5,
+            "timeline": 5,
+            "completedAt": 34
+          },
+          {
+            "level": 3,
+            "actions": 10,
+            "timeline": 10,
+            "completedAt": 44
+          },
+          {
+            "level": 4,
+            "actions": 4,
+            "timeline": 4,
+            "completedAt": 48
+          },
+          {
+            "level": 5,
+            "actions": 9,
+            "timeline": 9,
+            "completedAt": 57
+          },
+          {
+            "level": 6,
+            "actions": 9,
+            "timeline": 9,
+            "completedAt": 66
+          }
+        ]
+      },
+      "wallMs": 27113,
+      "series": [],
+      "baselineSeries": []
+    }
+  ],
+  "errors": [],
+  "finishedAt": "2026-12-10T05:29:21.672Z"
+}

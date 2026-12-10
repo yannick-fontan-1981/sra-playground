@@ -1,0 +1,47 @@
+{
+  "schema": "sic.lot5-proof-recovery.v1",
+  "rawAnchorsVerified": 3,
+  "comparisons": [],
+  "images": [
+    {
+      "path": "lot5-artifacts/review-images/valv-final-incoming-relay.png",
+      "filename": "valv-final-incoming-relay.png",
+      "sourceSha": "8c8add9f485006b1a4569ab78b6042096802424a",
+      "game": "VALV",
+      "actions": [
+        44,
+        46,
+        48
+      ],
+      "sha256": "6c849e7893601a3f7f6581d6df0841fd0fe4d53e9e8467a479e096dac5144e76",
+      "bytes": 31030,
+      "parts": 2
+    }
+  ],
+  "policy": "Exact archived public data; visual inspection and sentence admission remain separate.",
+  "nativeSourceSha": "8c8add9f485006b1a4569ab78b6042096802424a",
+  "extractionSourceSha": "d135edab06d1ab8dd554ce1e62c2a6bd889f18a5",
+  "runId": 48495290447,
+  "jobId": 148975946218,
+  "artifact": {
+    "id": 16377345176,
+    "name": "sic-lot5-valv-relay-proof-d135edab06d1ab8dd554ce1e62c2a6bd889f18a5",
+    "size_in_bytes": 26898,
+    "url": "https://api.github.com/repos/yannick-fontan-1981/sra-playground/actions/artifacts/16377345176",
+    "archive_download_url": "https://api.github.com/repos/yannick-fontan-1981/sra-playground/actions/artifacts/16377345176/zip",
+    "expired": false,
+    "created_at": "2026-12-10T07:24:55Z",
+    "expires_at": "2027-03-10T07:23:55Z",
+    "updated_at": "2026-12-10T07:24:55Z",
+    "digest": "sha256:5d817351b6ed9679f9a28247462c8a7df85584f23f8a570a373c50a189ab517a",
+    "workflow_run": {
+      "id": 48495290447,
+      "repository_id": 1431480970,
+      "head_repository_id": 1431480970,
+      "head_branch": "codex/sic-clarity-lot-5",
+      "head_sha": "d135edab06d1ab8dd554ce1e62c2a6bd889f18a5"
+    }
+  },
+  "nativeReplay": false,
+  "visualReview": "See final VALV field ledger; byte extraction does not itself qualify a sentence."
+}

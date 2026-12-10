@@ -15,7 +15,8 @@ export type SymbolWorkspaceEvidence = {
   selectionOutline: number; proof: string[];
 };
 type Glyph = { value: number; box: NativeBox };
-type Job = { demand: Glyph } | { recipe: DiagramRow };
+export type SymbolConsumer = { observationRef: string; recipe: DiagramRow; value: number; required: number; alternativeCopies: number };
+type Job = { demand: Glyph } | { recipe: DiagramRow; consumer?: SymbolConsumer };
 type Seat = { box: NativeBox; empty: number };
 type StockMark = { value: number; offset: number };
 type Workspace = { regions: Record<Role, NativeBox>; slots: NativeBox[]; empty: number; extent: number; activation: NativePoint;
@@ -24,6 +25,7 @@ export type SymbolTransaction = { workspace: Workspace; job: Job | null; held: n
 export type SymbolStep = {
   kind: 'select' | 'load' | 'deliver' | 'transform'; point: NativePoint; target: NativeBox; value: number;
   intent: NativeBox; job: Job; intermediate?: boolean;
+  outputRequest?: Glyph & { observationRef: string };
 };
 const roleByInstruction: Record<VisibleInstruction, Role> = {
   select_indicated_symbol: 'stock', load_indicated_operand: 'workbench',
@@ -157,25 +159,54 @@ function subtract(items: readonly number[], spent: readonly number[]): number[] 
 }
 
 // Compare complete paths so immediate deliveries cannot consume a required ingredient.
-function plan(stock: number[], open: Glyph[], recipes: readonly DiagramRow[]): Job | null {
-  type Node = { available: number[]; pending: Glyph[]; first: Job | null };
-  const queue: Node[] = [{ available: stock, pending: open, first: null }];
+type SearchNode = { available: number[]; pending: Glyph[]; parent?: SearchNode; step?: Job };
+
+// Walk only the selected route. For each output, track a lower bound on how
+// many copies from the first operation must still be available. Earlier uses
+// may have taken those copies first. A later recipe is a necessary consumer
+// only when all other possible sources together cannot cover its inputs.
+function firstJob(goal: SearchNode, observationRef?: string): Job | null {
+  const path: SearchNode[] = [];
+  for (let node: SearchNode | undefined = goal; node?.step; node = node.parent) path.push(node);
+  const first = path.pop()?.step;
+  if (!first || !('recipe' in first) || !observationRef) return first ?? null;
+  const remaining = new Map<number, number>();
+  for (const value of first.recipe.right_values) remaining.set(value, (remaining.get(value) ?? 0) + 1);
+  while (path.length && remaining.size) {
+    const node = path.pop()!, job = node.step!, before = node.parent!.available;
+    const inputs = 'recipe' in job ? job.recipe.left_values : [job.demand.value];
+    for (const [value, minimum] of remaining) {
+      const required = inputs.filter(input => input === value).length;
+      if (!required) continue;
+      const alternativeCopies = before.filter(item => item === value).length - minimum;
+      if ('recipe' in job && required > alternativeCopies) {
+        return { ...first, consumer: { observationRef, recipe: job.recipe, value, required, alternativeCopies } };
+      }
+      if (minimum > required) remaining.set(value, minimum - required);
+      else remaining.delete(value);
+    }
+  }
+  return first;
+}
+
+export function planSymbolJob(stock: number[], open: Glyph[], recipes: readonly DiagramRow[], observationRef?: string): Job | null {
+  const queue: SearchNode[] = [{ available: stock, pending: open }];
   const seen = new Set<string>();
-  const push = (next: Node) => {
+  const push = (next: SearchNode) => {
     const key = JSON.stringify([next.available.slice().sort((a, b) => a - b), next.pending.map(glyph => glyph.value)]);
     if (seen.has(key) || queue.length >= 256) return;
     seen.add(key);
     queue.push(next);
   };
   for (const node of queue) {
-    if (!node.pending.length) return node.first;
+    if (!node.pending.length) return firstJob(node, observationRef);
     node.pending.forEach((demand, index) => {
       const available = subtract(node.available, [demand.value]);
-      if (available) push({ available, pending: node.pending.filter((_, i) => i !== index), first: node.first ?? { demand } });
+      if (available) push({ available, pending: node.pending.filter((_, i) => i !== index), parent: node, step: { demand } });
     });
     for (const recipe of recipes) {
       const available = subtract(node.available, recipe.left_values);
-      if (available) push({ available: [...available, ...recipe.right_values], pending: node.pending, first: node.first ?? { recipe } });
+      if (available) push({ available: [...available, ...recipe.right_values], pending: node.pending, parent: node, step: { recipe } });
     }
   }
   return null;
@@ -191,7 +222,7 @@ function sameRecipe(a: DiagramRow, b: DiagramRow): boolean {
     && a.right_values.join() === b.right_values.join();
 }
 
-export function nextSymbolStep(frame: FrameGrid, state: SymbolTransaction): SymbolStep | null {
+export function nextSymbolStep(frame: FrameGrid, state: SymbolTransaction, observationRef?: string): SymbolStep | null {
   const { workspace, held, loaded } = state;
   const { extent, regions } = workspace;
   const parts = geometricComponents(frame.rows);
@@ -200,10 +231,10 @@ export function nextSymbolStep(frame: FrameGrid, state: SymbolTransaction): Symb
   const applicable = (diagram: DiagramRow) => diagram.symbol_extent === extent && (diagram.left_values.length === workspace.slots.length
     || (workspace.unary && diagram.left_values.length === 1));
   const binary = measureDiagramRows(frame).filter(diagram => applicable(diagram) && diagram.left_values.length === workspace.slots.length);
-  const initial = state.job ?? plan(stock.map(item => item.value), requests, binary);
+  const initial = state.job ?? planSymbolJob(stock.map(item => item.value), requests, binary, observationRef);
   const recipes = initial && (!('recipe' in initial) || binary.some(recipe => sameRecipe(recipe, initial.recipe)))
     ? binary : measureStackedDiagramRows(frame).filter(applicable);
-  const job = initial ?? plan(stockValues(parts, workspace, stock), requests, recipes);
+  const job = initial ?? planSymbolJob(stockValues(parts, workspace, stock), requests, recipes, observationRef);
   if (!job) return null;
   const recipe = 'recipe' in job ? job.recipe : null;
   const demand = 'demand' in job ? job.demand : null;
@@ -213,6 +244,7 @@ export function nextSymbolStep(frame: FrameGrid, state: SymbolTransaction): Symb
   if (!seats.length || !seats.every(({ box, empty }, i) => at(frame.rows, center(box)) === (i < loaded ? recipe?.left_values[i] : empty))) return null;
   const receivedOutput = requests.find(request => recipe?.right_values.includes(request.value));
   const intent = demand?.box ?? receivedOutput?.box ?? regions.requests;
+  const destination = receivedOutput && observationRef ? { outputRequest: { ...receivedOutput, observationRef } } : {};
   if (recipe && loaded === seats.length) {
     const triggers = parts.filter(part => part.rectangular && width(part.bbox) === extent && height(part.bbox) === extent
       && part.color === recipe.branch_value && (seats.length === 1
@@ -220,7 +252,7 @@ export function nextSymbolStep(frame: FrameGrid, state: SymbolTransaction): Symb
         : samePoint(center(part.bbox), workspace.activation)));
     if (triggers.length !== 1) return null;
     return { kind: 'transform', point: center(triggers[0]!.bbox), target: triggers[0]!.bbox,
-      value: recipe.right_values[0]!, intent, job, intermediate: !receivedOutput };
+      value: recipe.right_values[0]!, intent, job, intermediate: !receivedOutput, ...destination };
   }
   const value = demand?.value ?? recipe?.left_values[loaded];
   const target = demand?.box ?? seats[loaded]?.box;
@@ -228,7 +260,7 @@ export function nextSymbolStep(frame: FrameGrid, state: SymbolTransaction): Symb
   if (held === value) return { kind: demand ? 'deliver' : 'load', point: center(target), target, value, intent, job };
   if (held !== null) return null;
   const source = stock.find(glyph => glyph.value === value);
-  return source ? { kind: 'select', point: center(source.box), target: source.box, value, intent, job } : null;
+  return source ? { kind: 'select', point: center(source.box), target: source.box, value, intent, job, ...destination } : null;
 }
 
 export function verifySymbolStep(step: SymbolStep, workspace: Workspace, first: NativeRows, second: NativeRows,

@@ -1,0 +1,58 @@
+{
+  "kind": "local_checks_logs_archive",
+  "note": "Paths cited as local logs in the source reviews are ZIP members; native CI validation logs are retained independently in each Actions artifact.",
+  "archive": "validation-local-03.zip",
+  "sha256": "24b2672ffd2d92bbd53aedf219fce8932c120d56ea1f36e6b3fd166a2ff2c251",
+  "entries": [
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-3/dame-invited-capture-tests.tap",
+      "bytes": 937,
+      "sha256": "93429c97342b0742eff0a22d14e4a385abe79c7a3249682b4cb4db1d21c1068c"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-3/dame-source-typecheck.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-3/life-clarity-tests.log",
+      "bytes": 2306,
+      "sha256": "d81ae223f8d2f3a1b3a7e344e45f682c0886cd1b136a30d4589095964b47f70c"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-3/life-scoped-typecheck.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-3/prtl-relay-source-checks/prtl-relay-rendered-86c99.log",
+      "bytes": 11085,
+      "sha256": "04727cadbc0fc6c7311003d2a671bd26785277e33b262086abc9fff1cb3e93c4"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-3/prtl-relay-source-checks/prtl-relay-typecheck.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-3/prtl-relay-source-checks/prtl-relay-native-tests.log",
+      "bytes": 1935,
+      "sha256": "57e171f0de7ce5fc9f5336bbe19a108f531f43d68fdb6c39ed5988b0a0b51c0a"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-3/source-02b-prtl-clrs-checks/native-own-fixes-render.log",
+      "bytes": 70,
+      "sha256": "378439662feaa2e86017e42a1f4e605113fa4f5c17850431d1668af3892a3dca"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-3/source-02b-prtl-clrs-checks/native86c99-own-fixes-typecheck.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-3/source-02b-prtl-clrs-checks/native86c99-own-fixes-tests.log",
+      "bytes": 1763,
+      "sha256": "c74bb3b07873c9992464eee52b20fefbb8d03ee267ddcc1944bad150a12a4cee"
+    }
+  ]
+}

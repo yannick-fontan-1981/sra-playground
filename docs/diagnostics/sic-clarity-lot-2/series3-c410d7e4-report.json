@@ -1,0 +1,433 @@
+{
+  "schema": "sic.clarity-lot-2.v1",
+  "sourceSha": "c410d7e48445083be6e8b3c3903ab8e19637667c",
+  "baseSha": "966661d1a2537918c5bb9be20f980efafdabd2ef",
+  "baselineSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+  "runId": "48476486819",
+  "attempt": 1,
+  "series": "series-3-cgwl-colm-comb-conn",
+  "startLevel": 1,
+  "parallelWorkers": 1,
+  "gamesInSerialOrder": [
+    "CGWL",
+    "COLM",
+    "COMB",
+    "CONN"
+  ],
+  "startedAt": "2026-12-10T05:08:06.012Z",
+  "admissionChanged": false,
+  "results": [
+    {
+      "code": "CGWL",
+      "sourceSha": "c410d7e48445083be6e8b3c3903ab8e19637667c",
+      "status": "verified",
+      "problems": [],
+      "levels": 6,
+      "actions": 167,
+      "commandsByLevel": [
+        15,
+        16,
+        15,
+        18,
+        61,
+        42
+      ],
+      "trace": "e3419ba179db97e57c5b63bb515e7d7abca1991678dda6866b40201496c43a99",
+      "baselineTrace": "e3419ba179db97e57c5b63bb515e7d7abca1991678dda6866b40201496c43a99",
+      "sameFTrace": true,
+      "audit": {
+        "actions": 167,
+        "unavailable": 0,
+        "missingWhy": 0,
+        "restatedPlan": 0,
+        "missingChoice": 0,
+        "invalidChoice": 0,
+        "untraceableEvidence": 0,
+        "futureEvidence": 0,
+        "foreignEvidence": 0,
+        "unreviewed": 167,
+        "qualified": 0,
+        "gaps": 167,
+        "operations": 167,
+        "recoveryEvents": 0,
+        "recoveryGaps": 0,
+        "timelineActions": 167,
+        "coverageComplete": true,
+        "levelCoverage": [
+          {
+            "level": 1,
+            "actions": 15,
+            "timeline": 15,
+            "completedAt": 15
+          },
+          {
+            "level": 2,
+            "actions": 16,
+            "timeline": 16,
+            "completedAt": 31
+          },
+          {
+            "level": 3,
+            "actions": 15,
+            "timeline": 15,
+            "completedAt": 46
+          },
+          {
+            "level": 4,
+            "actions": 18,
+            "timeline": 18,
+            "completedAt": 64
+          },
+          {
+            "level": 5,
+            "actions": 61,
+            "timeline": 61,
+            "completedAt": 125
+          },
+          {
+            "level": 6,
+            "actions": 42,
+            "timeline": 42,
+            "completedAt": 167
+          }
+        ]
+      },
+      "wallMs": 53771,
+      "series": [
+        4,
+        2,
+        7,
+        6,
+        7,
+        2,
+        5,
+        2,
+        4,
+        3,
+        2,
+        3,
+        5,
+        2,
+        4,
+        3
+      ],
+      "baselineSeries": [
+        4,
+        2,
+        7,
+        6,
+        7,
+        2,
+        5,
+        2,
+        4,
+        3,
+        2,
+        3,
+        5,
+        2,
+        4,
+        3
+      ]
+    },
+    {
+      "code": "COLM",
+      "sourceSha": "c410d7e48445083be6e8b3c3903ab8e19637667c",
+      "status": "verified",
+      "problems": [],
+      "levels": 6,
+      "actions": 103,
+      "commandsByLevel": [
+        17,
+        17,
+        20,
+        23,
+        10,
+        16
+      ],
+      "trace": "96fa4f9de4fa3bdd962b528ee2cd5b87cb45f32b373cc4545c3aa208986102db",
+      "baselineTrace": "96fa4f9de4fa3bdd962b528ee2cd5b87cb45f32b373cc4545c3aa208986102db",
+      "sameFTrace": true,
+      "audit": {
+        "actions": 103,
+        "unavailable": 0,
+        "missingWhy": 0,
+        "restatedPlan": 0,
+        "missingChoice": 0,
+        "invalidChoice": 0,
+        "untraceableEvidence": 0,
+        "futureEvidence": 0,
+        "foreignEvidence": 0,
+        "unreviewed": 103,
+        "qualified": 0,
+        "gaps": 103,
+        "operations": 103,
+        "recoveryEvents": 0,
+        "recoveryGaps": 0,
+        "timelineActions": 103,
+        "coverageComplete": true,
+        "levelCoverage": [
+          {
+            "level": 1,
+            "actions": 17,
+            "timeline": 17,
+            "completedAt": 17
+          },
+          {
+            "level": 2,
+            "actions": 17,
+            "timeline": 17,
+            "completedAt": 34
+          },
+          {
+            "level": 3,
+            "actions": 20,
+            "timeline": 20,
+            "completedAt": 54
+          },
+          {
+            "level": 4,
+            "actions": 23,
+            "timeline": 23,
+            "completedAt": 77
+          },
+          {
+            "level": 5,
+            "actions": 10,
+            "timeline": 10,
+            "completedAt": 87
+          },
+          {
+            "level": 6,
+            "actions": 16,
+            "timeline": 16,
+            "completedAt": 103
+          }
+        ]
+      },
+      "wallMs": 25546,
+      "series": [
+        2,
+        2,
+        4,
+        3,
+        3,
+        4,
+        2,
+        4,
+        3,
+        3,
+        4,
+        3,
+        2,
+        2,
+        2,
+        4,
+        3,
+        3,
+        3,
+        4,
+        4,
+        4,
+        2,
+        3,
+        3,
+        3,
+        2,
+        2,
+        3
+      ],
+      "baselineSeries": [
+        2,
+        2,
+        4,
+        3,
+        3,
+        4,
+        2,
+        4,
+        3,
+        3,
+        4,
+        3,
+        2,
+        2,
+        2,
+        4,
+        3,
+        3,
+        3,
+        4,
+        4,
+        4,
+        2,
+        3,
+        3,
+        3,
+        2,
+        2,
+        3
+      ]
+    },
+    {
+      "code": "COMB",
+      "sourceSha": "c410d7e48445083be6e8b3c3903ab8e19637667c",
+      "status": "verified",
+      "problems": [],
+      "levels": 6,
+      "actions": 90,
+      "commandsByLevel": [
+        8,
+        7,
+        11,
+        15,
+        23,
+        26
+      ],
+      "trace": "80c6811d4aa24dc191d81b44e45949e23dea345b57f40eb5d3ff846703cad585",
+      "baselineTrace": "80c6811d4aa24dc191d81b44e45949e23dea345b57f40eb5d3ff846703cad585",
+      "sameFTrace": true,
+      "audit": {
+        "actions": 90,
+        "unavailable": 0,
+        "missingWhy": 0,
+        "restatedPlan": 0,
+        "missingChoice": 0,
+        "invalidChoice": 0,
+        "untraceableEvidence": 0,
+        "futureEvidence": 0,
+        "foreignEvidence": 0,
+        "unreviewed": 90,
+        "qualified": 0,
+        "gaps": 90,
+        "operations": 90,
+        "recoveryEvents": 0,
+        "recoveryGaps": 0,
+        "timelineActions": 90,
+        "coverageComplete": true,
+        "levelCoverage": [
+          {
+            "level": 1,
+            "actions": 8,
+            "timeline": 8,
+            "completedAt": 8
+          },
+          {
+            "level": 2,
+            "actions": 7,
+            "timeline": 7,
+            "completedAt": 15
+          },
+          {
+            "level": 3,
+            "actions": 11,
+            "timeline": 11,
+            "completedAt": 26
+          },
+          {
+            "level": 4,
+            "actions": 15,
+            "timeline": 15,
+            "completedAt": 41
+          },
+          {
+            "level": 5,
+            "actions": 23,
+            "timeline": 23,
+            "completedAt": 64
+          },
+          {
+            "level": 6,
+            "actions": 26,
+            "timeline": 26,
+            "completedAt": 90
+          }
+        ]
+      },
+      "wallMs": 24348,
+      "series": [],
+      "baselineSeries": []
+    },
+    {
+      "code": "CONN",
+      "sourceSha": "c410d7e48445083be6e8b3c3903ab8e19637667c",
+      "status": "verified",
+      "problems": [],
+      "levels": 6,
+      "actions": 66,
+      "commandsByLevel": [
+        29,
+        5,
+        10,
+        4,
+        9,
+        9
+      ],
+      "trace": "8e8cf2b2c5d6f9dc7036537baaadefd931ba012d7f41d0fd069bf3ac2f17252e",
+      "baselineTrace": "8e8cf2b2c5d6f9dc7036537baaadefd931ba012d7f41d0fd069bf3ac2f17252e",
+      "sameFTrace": true,
+      "audit": {
+        "actions": 66,
+        "unavailable": 0,
+        "missingWhy": 0,
+        "restatedPlan": 0,
+        "missingChoice": 0,
+        "invalidChoice": 0,
+        "untraceableEvidence": 0,
+        "futureEvidence": 0,
+        "foreignEvidence": 0,
+        "unreviewed": 66,
+        "qualified": 0,
+        "gaps": 66,
+        "operations": 66,
+        "recoveryEvents": 0,
+        "recoveryGaps": 0,
+        "timelineActions": 66,
+        "coverageComplete": true,
+        "levelCoverage": [
+          {
+            "level": 1,
+            "actions": 29,
+            "timeline": 29,
+            "completedAt": 29
+          },
+          {
+            "level": 2,
+            "actions": 5,
+            "timeline": 5,
+            "completedAt": 34
+          },
+          {
+            "level": 3,
+            "actions": 10,
+            "timeline": 10,
+            "completedAt": 44
+          },
+          {
+            "level": 4,
+            "actions": 4,
+            "timeline": 4,
+            "completedAt": 48
+          },
+          {
+            "level": 5,
+            "actions": 9,
+            "timeline": 9,
+            "completedAt": 57
+          },
+          {
+            "level": 6,
+            "actions": 9,
+            "timeline": 9,
+            "completedAt": 66
+          }
+        ]
+      },
+      "wallMs": 26863,
+      "series": [],
+      "baselineSeries": []
+    }
+  ],
+  "errors": [],
+  "finishedAt": "2026-12-10T05:10:49.815Z"
+}

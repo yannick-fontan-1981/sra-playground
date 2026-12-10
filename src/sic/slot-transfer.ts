@@ -1,4 +1,4 @@
-import { slotTransferRationale, type SlotTransferFacts } from './choice-structure-rationales.ts';
+import { slotTransferRationale, type SlotTransferFacts } from './choice-slot-transfer-rationale.ts';
 import { measureSlotLayout, readSlotState, type SlotState } from '../logos-engine/v6-slot-substitution.ts';
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
@@ -74,20 +74,20 @@ function transferOffer(layout: Layout, [available, contents, active]: SlotState<
   const missing = contents.flatMap((value, index) => value === layout.targets[index] ? [] : [index]);
   if (missing.some(index => contents[index] !== null)) return null;
   if (!missing.length) return { stage: 'submit_completed_sequence', command: submit, expected: null, source: null, destination: null,
-    choiceFacts: { stage: 'submit_completed_sequence', contents, targets: layout.targets, active, submit: submit.action_ref } };
+    choiceFacts: { stage: 'submit_completed_sequence', contents, targets: layout.targets, active, available, submit: submit.action_ref } };
   const values = 'portable' in layout ? layout.tokens.map(token => token.value) : layout.hues;
   const slot = active === null ? missing[0] : missing.find(index => layout.targets[index] === values[active]);
   if (slot === undefined) return null;
   const destination = layout.slots[slot]!;
   const call = typeof layout.targets[slot] === 'string' ? { call: true as const } : {};
   if (active !== null) return { stage: 'place_selected_token', command: click(destination), source: layout.inventory[active]!, destination, ...call,
-    choiceFacts: { stage: 'place_selected_token', contents, targets: layout.targets, active, slot, source: active, submit: submit.action_ref },
+    choiceFacts: { stage: 'place_selected_token', contents, targets: layout.targets, active, available, slot, source: active, submit: submit.action_ref },
     expected: [available.map((present, i) => present && i !== active), contents.map((value, i) => i === slot ? layout.targets[slot]! : value), null] };
   const sources = available.flatMap((present, index) => present && values[index] === layout.targets[slot] ? [index] : []);
   if (!sources.length || (!('portable' in layout) && sources.length !== 1)) return null;
   const source = sources[0]!, box = layout.inventory[source]!;
   return { stage: 'select_matching_token', command: click(box), source: box, destination, ...call, expected: [available, contents, source],
-    choiceFacts: { stage: 'select_matching_token', contents, targets: layout.targets, active, slot, source, matchingSources: sources, submit: submit.action_ref } };
+    choiceFacts: { stage: 'select_matching_token', contents, targets: layout.targets, active, available, slot, source, matchingSources: sources, submit: submit.action_ref } };
 }
 
 export function createSicSlotTransfer(): NativeFamily<Proposal> {
@@ -130,7 +130,9 @@ export function createSicSlotTransfer(): NativeFamily<Proposal> {
       const pointBinding = address ? await ObservedInputDomain.makeLocusWitness(observation, rows, point(address), { reason: label, evidence }) : null;
       if (address && !pointBinding) return null;
       const resolutionExplanation = { ...explainSlotMove(move, layout, observation.palette ?? []),
-        choice: slotTransferRationale({ ...move.choiceFacts, repeated }, evidence) };
+        choice: slotTransferRationale({ ...move.choiceFacts, repeated,
+          sourceBox: move.source, slotBox: move.destination, referenceBoxes: local.reference,
+          expectedAvailable: move.expected?.[0], expectedContents: move.expected?.[1], expectedActive: move.expected?.[2] }, evidence) };
       return { status: 'proposed', kind: slotTransferId, actions, local, move, needId: need.id,
         steps: [{ action: move.command, expected_after: null, ...(pointBinding ? { point_binding: pointBinding } : {}),
           ...(resolutionExplanation ? { resolutionExplanation } : {}) }],

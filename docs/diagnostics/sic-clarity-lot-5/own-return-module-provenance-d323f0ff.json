@@ -1,0 +1,355 @@
+{
+  "schema": "sic.lot5-own-module-check.v2",
+  "date": "2026-12-10",
+  "branch": "codex/sic-clarity-lot-5",
+  "comparedHeadSha": "d323f0ff0994394f952bd898262b1dfb336c31d5",
+  "method": "Blob ids read for all 28 paths from GitHub at the immutable head. The two replayed pairs use that exact source. Native ids for the other 12 games come from own-return-module-provenance-d135edab.json. Only source files are compared. The common renderer and UI are outside this check.",
+  "comparisons": [
+    {
+      "game": "MOTO",
+      "role": "return",
+      "path": "src/sic/arrange-turn-posts-rationale.ts",
+      "nativeSourceSha": "b60b274e7b1fc3c1fc09e63a52a676ab9ffd6e36",
+      "nativeBlobSha": "97f4d2e95c938ddd6b69a0e087ee53ccb2275134",
+      "headBlobSha": "97f4d2e95c938ddd6b69a0e087ee53ccb2275134",
+      "matchesLastNative": true
+    },
+    {
+      "game": "MOTO",
+      "role": "producer",
+      "path": "src/sic/arrange-turn-posts.ts",
+      "nativeSourceSha": "b60b274e7b1fc3c1fc09e63a52a676ab9ffd6e36",
+      "nativeBlobSha": "8743553ba6cd7e6ee397b8d1b37631e0bd40c02c",
+      "headBlobSha": "8743553ba6cd7e6ee397b8d1b37631e0bd40c02c",
+      "matchesLastNative": true
+    },
+    {
+      "game": "VALV",
+      "role": "return",
+      "path": "src/sic/field-isolation-clarity.ts",
+      "nativeSourceSha": "d323f0ff0994394f952bd898262b1dfb336c31d5",
+      "nativeBlobSha": "e77228d64f965dcb406f210e76e020a29746fcdd",
+      "headBlobSha": "e77228d64f965dcb406f210e76e020a29746fcdd",
+      "matchesLastNative": true
+    },
+    {
+      "game": "VALV",
+      "role": "producer",
+      "path": "src/sic/field-isolation.ts",
+      "nativeSourceSha": "d323f0ff0994394f952bd898262b1dfb336c31d5",
+      "nativeBlobSha": "ab2b13b0e7d65cd7b654e0ce574f8df195d59147",
+      "headBlobSha": "ab2b13b0e7d65cd7b654e0ce574f8df195d59147",
+      "matchesLastNative": true
+    },
+    {
+      "game": "GLOB",
+      "role": "return",
+      "path": "src/sic/program-origin-explanation.ts",
+      "nativeSourceSha": "7f8293b2ffd15077414e98a827f1f7c50bc97ba4",
+      "nativeBlobSha": "1856f71af27427863884b3f687a6fa33f3a57d8c",
+      "headBlobSha": "1856f71af27427863884b3f687a6fa33f3a57d8c",
+      "matchesLastNative": true
+    },
+    {
+      "game": "GLOB",
+      "role": "producer",
+      "path": "src/sic/program-origin.ts",
+      "nativeSourceSha": "7f8293b2ffd15077414e98a827f1f7c50bc97ba4",
+      "nativeBlobSha": "0c689d9ca92faf5145942a5801eabf4d7cc26370",
+      "headBlobSha": "0c689d9ca92faf5145942a5801eabf4d7cc26370",
+      "matchesLastNative": true
+    },
+    {
+      "game": "CASC",
+      "role": "return",
+      "path": "src/sic/gated-cascade-clarity.ts",
+      "nativeSourceSha": "2d56bdb4a55e144d15b8ce7b8aa3588c0d9d1343",
+      "nativeBlobSha": "d1c81ab04c3d886cccaf7d99a2b4fbd506b28757",
+      "headBlobSha": "d1c81ab04c3d886cccaf7d99a2b4fbd506b28757",
+      "matchesLastNative": true
+    },
+    {
+      "game": "CASC",
+      "role": "producer",
+      "path": "src/sic/gated-cascade.ts",
+      "nativeSourceSha": "2d56bdb4a55e144d15b8ce7b8aa3588c0d9d1343",
+      "nativeBlobSha": "3ae34a955c80095696167ac87c1a730aa60f16d7",
+      "headBlobSha": "3ae34a955c80095696167ac87c1a730aa60f16d7",
+      "matchesLastNative": true
+    },
+    {
+      "game": "GMAP",
+      "role": "return",
+      "path": "src/sic/chart-route-explanation.ts",
+      "nativeSourceSha": "db10012306fd4073935c873605ff823b8c02942f",
+      "nativeBlobSha": "a323aea5ad1858c357fc8dbb7c03430762bc84e2",
+      "headBlobSha": "a323aea5ad1858c357fc8dbb7c03430762bc84e2",
+      "matchesLastNative": true
+    },
+    {
+      "game": "GMAP",
+      "role": "producer",
+      "path": "src/sic/chart-route.ts",
+      "nativeSourceSha": "db10012306fd4073935c873605ff823b8c02942f",
+      "nativeBlobSha": "aba8b69b1094cc20f5a4278f72acf2bc4582bec0",
+      "headBlobSha": "aba8b69b1094cc20f5a4278f72acf2bc4582bec0",
+      "matchesLastNative": true
+    },
+    {
+      "game": "GRAV",
+      "role": "return",
+      "path": "src/sic/settle-matching-edges-clarity.ts",
+      "nativeSourceSha": "599f4c6785c1e1cefb8dbe58b7fac452e008109e",
+      "nativeBlobSha": "e097a0629b4b610e7df21d3cd241fd6a08a3187c",
+      "headBlobSha": "e097a0629b4b610e7df21d3cd241fd6a08a3187c",
+      "matchesLastNative": true
+    },
+    {
+      "game": "GRAV",
+      "role": "producer",
+      "path": "src/sic/settle-matching-edges.ts",
+      "nativeSourceSha": "599f4c6785c1e1cefb8dbe58b7fac452e008109e",
+      "nativeBlobSha": "63af96c31f846e3999eeb22b93891eac9bcd5fd9",
+      "headBlobSha": "63af96c31f846e3999eeb22b93891eac9bcd5fd9",
+      "matchesLastNative": true
+    },
+    {
+      "game": "KATA",
+      "role": "return",
+      "path": "src/sic/preview-placement-clarity.ts",
+      "nativeSourceSha": "2d56bdb4a55e144d15b8ce7b8aa3588c0d9d1343",
+      "nativeBlobSha": "a5726edde98bff1f5df992dc9b6245555cc64c1f",
+      "headBlobSha": "a5726edde98bff1f5df992dc9b6245555cc64c1f",
+      "matchesLastNative": true
+    },
+    {
+      "game": "KATA",
+      "role": "producer",
+      "path": "src/sic/preview-placement.ts",
+      "nativeSourceSha": "2d56bdb4a55e144d15b8ce7b8aa3588c0d9d1343",
+      "nativeBlobSha": "f78cac4c5f0a1b8b0e866a933e2e5db3919c3406",
+      "headBlobSha": "f78cac4c5f0a1b8b0e866a933e2e5db3919c3406",
+      "matchesLastNative": true
+    },
+    {
+      "game": "ONDE",
+      "role": "return",
+      "path": "src/sic/periodic-profile-explanation.ts",
+      "nativeSourceSha": "72ce3f1fafd481640a036b3a843b289280abccb0",
+      "nativeBlobSha": "e72aeda061880cd7a8e0e1d79d3a2e2404f22b5c",
+      "headBlobSha": "e72aeda061880cd7a8e0e1d79d3a2e2404f22b5c",
+      "matchesLastNative": true
+    },
+    {
+      "game": "ONDE",
+      "role": "producer",
+      "path": "src/sic/periodic-profile-alignment.ts",
+      "nativeSourceSha": "72ce3f1fafd481640a036b3a843b289280abccb0",
+      "nativeBlobSha": "fd877594a0b117808c71ff9f42912b27190bc86d",
+      "headBlobSha": "fd877594a0b117808c71ff9f42912b27190bc86d",
+      "matchesLastNative": true
+    },
+    {
+      "game": "TEQU",
+      "role": "return",
+      "path": "src/sic/staged-marks-clarity.ts",
+      "nativeSourceSha": "8c289c99fb7b31258f3e5cf169e4ba15d622db12",
+      "nativeBlobSha": "f50856f6f027a3cb979b5534ce8ed90cd8e0726a",
+      "headBlobSha": "f50856f6f027a3cb979b5534ce8ed90cd8e0726a",
+      "matchesLastNative": true
+    },
+    {
+      "game": "TEQU",
+      "role": "producer",
+      "path": "src/sic/staged-marks.ts",
+      "nativeSourceSha": "8c289c99fb7b31258f3e5cf169e4ba15d622db12",
+      "nativeBlobSha": "791e553e78bd059a3250a9b682a8310b683802db",
+      "headBlobSha": "791e553e78bd059a3250a9b682a8310b683802db",
+      "matchesLastNative": true
+    },
+    {
+      "game": "TR87",
+      "role": "return",
+      "path": "src/sic/glyph-editing-clarity.ts",
+      "nativeSourceSha": "8c289c99fb7b31258f3e5cf169e4ba15d622db12",
+      "nativeBlobSha": "aa85673d44f05e5a982a1b8dd4d2347b09a85fec",
+      "headBlobSha": "aa85673d44f05e5a982a1b8dd4d2347b09a85fec",
+      "matchesLastNative": true
+    },
+    {
+      "game": "TR87",
+      "role": "producer",
+      "path": "src/sic/glyph-editing.ts",
+      "nativeSourceSha": "8c289c99fb7b31258f3e5cf169e4ba15d622db12",
+      "nativeBlobSha": "042a5445eda8b0083a7943203e5adceb6f9fb5a4",
+      "headBlobSha": "042a5445eda8b0083a7943203e5adceb6f9fb5a4",
+      "matchesLastNative": true
+    },
+    {
+      "game": "TRCP",
+      "role": "return",
+      "path": "src/sic/paired-channels-explanation.ts",
+      "nativeSourceSha": "8c289c99fb7b31258f3e5cf169e4ba15d622db12",
+      "nativeBlobSha": "858a254df1860bf1f72f4b0c9b247ce6f1399429",
+      "headBlobSha": "858a254df1860bf1f72f4b0c9b247ce6f1399429",
+      "matchesLastNative": true
+    },
+    {
+      "game": "TRCP",
+      "role": "producer",
+      "path": "src/sic/paired-channels.ts",
+      "nativeSourceSha": "8c289c99fb7b31258f3e5cf169e4ba15d622db12",
+      "nativeBlobSha": "edac68a86411120b3344c05b550c96addcdc1a7b",
+      "headBlobSha": "edac68a86411120b3344c05b550c96addcdc1a7b",
+      "matchesLastNative": true
+    },
+    {
+      "game": "TRIA",
+      "role": "return",
+      "path": "src/sic/observed-actuator-explanation.ts",
+      "nativeSourceSha": "72ce3f1fafd481640a036b3a843b289280abccb0",
+      "nativeBlobSha": "b4b227072ce49b905a3e1ba4180679d3e56b0c53",
+      "headBlobSha": "b4b227072ce49b905a3e1ba4180679d3e56b0c53",
+      "matchesLastNative": true
+    },
+    {
+      "game": "TRIA",
+      "role": "producer",
+      "path": "src/sic/observed-actuator-arrangement.ts",
+      "nativeSourceSha": "72ce3f1fafd481640a036b3a843b289280abccb0",
+      "nativeBlobSha": "057ffd761c8b99ce04f8fe776d35bdd673dd3396",
+      "headBlobSha": "057ffd761c8b99ce04f8fe776d35bdd673dd3396",
+      "matchesLastNative": true
+    },
+    {
+      "game": "VC33",
+      "role": "return",
+      "path": "src/sic/band-alignment-clarity.ts",
+      "nativeSourceSha": "8c8add9f485006b1a4569ab78b6042096802424a",
+      "nativeBlobSha": "12fecc0896a67429ee288ea479360d94b6c5cf2c",
+      "headBlobSha": "12fecc0896a67429ee288ea479360d94b6c5cf2c",
+      "matchesLastNative": true
+    },
+    {
+      "game": "VC33",
+      "role": "producer",
+      "path": "src/sic/band-alignment.ts",
+      "nativeSourceSha": "8c8add9f485006b1a4569ab78b6042096802424a",
+      "nativeBlobSha": "62bd39f6675fd3b7975dd5dfbd737b9d23469cb9",
+      "headBlobSha": "62bd39f6675fd3b7975dd5dfbd737b9d23469cb9",
+      "matchesLastNative": true
+    },
+    {
+      "game": "VOIS",
+      "role": "return",
+      "path": "src/sic/population-placement-clarity.ts",
+      "nativeSourceSha": "d323f0ff0994394f952bd898262b1dfb336c31d5",
+      "nativeBlobSha": "ae5bed0ac630e00499be9af03e23fb85aa7442b8",
+      "headBlobSha": "ae5bed0ac630e00499be9af03e23fb85aa7442b8",
+      "matchesLastNative": true
+    },
+    {
+      "game": "VOIS",
+      "role": "producer",
+      "path": "src/sic/population-placement.ts",
+      "nativeSourceSha": "d323f0ff0994394f952bd898262b1dfb336c31d5",
+      "nativeBlobSha": "4f90ce140ea893582d66a48748041320b6337e83",
+      "headBlobSha": "4f90ce140ea893582d66a48748041320b6337e83",
+      "matchesLastNative": true
+    }
+  ],
+  "lastNativeSources": [
+    {
+      "sourceSha": "b60b274e7b1fc3c1fc09e63a52a676ab9ffd6e36",
+      "runId": 48471166084,
+      "artifactId": 16364979992,
+      "archiveSha256": "978239c9d87ad20e0a730df00e902a9d9007302f9e37a5bd41a4c3747f5355f6",
+      "games": [
+        "MOTO"
+      ]
+    },
+    {
+      "sourceSha": "d323f0ff0994394f952bd898262b1dfb336c31d5",
+      "runId": 48551127381,
+      "artifactId": 16406548846,
+      "archiveSha256": "13dc55a5829b2e7a5117e6f3714c55481f9e8b49db47ed4ec20d87f9329c8611",
+      "games": [
+        "VALV",
+        "VOIS"
+      ]
+    },
+    {
+      "sourceSha": "7f8293b2ffd15077414e98a827f1f7c50bc97ba4",
+      "runId": 48476838310,
+      "artifactId": 16368867565,
+      "archiveSha256": "271f38d18ab88c3d77ae0eba30b33d19622369cb83a34b61e3b54bc249957e90",
+      "games": [
+        "GLOB"
+      ]
+    },
+    {
+      "sourceSha": "2d56bdb4a55e144d15b8ce7b8aa3588c0d9d1343",
+      "runId": 48482008654,
+      "artifactId": 16371312545,
+      "archiveSha256": "64f8d357fedad5b656ce0229ff1d500877df8b42ddf2850fe3c500171f6b5639",
+      "games": [
+        "CASC",
+        "KATA"
+      ]
+    },
+    {
+      "sourceSha": "db10012306fd4073935c873605ff823b8c02942f",
+      "runId": 48486866050,
+      "artifactId": 16373074394,
+      "archiveSha256": "936bad451f31f2fdb9b8d1d8149b09171d2c0144b5ea33ec11699de5f9e77edb",
+      "games": [
+        "GMAP"
+      ]
+    },
+    {
+      "sourceSha": "599f4c6785c1e1cefb8dbe58b7fac452e008109e",
+      "runId": 48478941113,
+      "artifactId": 16369795728,
+      "archiveSha256": "21c5e91e0d9cfe4d4e31806406d6a34e75b8132518c683516d2528481070104f",
+      "games": [
+        "GRAV"
+      ]
+    },
+    {
+      "sourceSha": "72ce3f1fafd481640a036b3a843b289280abccb0",
+      "runId": 48485082391,
+      "artifactId": 16372366772,
+      "archiveSha256": "cfdcfe1a01c2b5d4d08c85507d1092e47113e0b614dc90f55b9baf5670e8c067",
+      "games": [
+        "ONDE",
+        "TRIA"
+      ]
+    },
+    {
+      "sourceSha": "8c289c99fb7b31258f3e5cf169e4ba15d622db12",
+      "runId": 48481924547,
+      "artifactId": 16369628862,
+      "archiveSha256": "727b9bc35dd96a7cb2488bebfa83f708d0280e37b6a2d8bf55ce4848b1e531b9",
+      "games": [
+        "TEQU",
+        "TR87",
+        "TRCP"
+      ]
+    },
+    {
+      "sourceSha": "8c8add9f485006b1a4569ab78b6042096802424a",
+      "runId": 48494141710,
+      "artifactId": 16377020557,
+      "archiveSha256": "4fedd78cd9066913f5fcf175ce9c64c0f69ddc43fa4cf38782f1e6799f5ee4a7",
+      "games": [
+        "VC33"
+      ]
+    }
+  ],
+  "summary": {
+    "games": 14,
+    "comparisons": 28,
+    "matchesLastNative": 28,
+    "differencesSinceLastNative": 0
+  }
+}

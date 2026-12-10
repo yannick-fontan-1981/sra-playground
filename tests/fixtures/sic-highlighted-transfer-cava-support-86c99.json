@@ -1,0 +1,1157 @@
+{
+  "action": 72,
+  "level": 6,
+  "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:72:frame:519690fffd905504",
+  "evidence": [
+    "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:72:frame:519690fffd905504",
+    "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:67:frame:5a0b81548d7f2305",
+    "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:68:frame:34abf97afe1c92c1",
+    "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:69:frame:08ec41d4cf6cce92",
+    "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:70:frame:226e5b2aa3a8b042",
+    "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:71:frame:e9ff6d7bfb355a13"
+  ],
+  "facts": {
+    "kind": "transfer",
+    "known": false,
+    "atExit": false,
+    "mark": false,
+    "changesPhase": false,
+    "phase": 12,
+    "nextPhase": 12,
+    "requiredMarks": 3,
+    "confirmedMarks": 1,
+    "provisional": false,
+    "consumedSupports": 0,
+    "possibleSupports": 3,
+    "routeLength": 12,
+    "candidateDistances": [],
+    "offset": [
+      7,
+      14
+    ],
+    "route": [
+      {
+        "box": [
+          39,
+          54,
+          44,
+          59
+        ],
+        "color": 10,
+        "point": [
+          42,
+          57
+        ]
+      },
+      {
+        "box": [
+          18,
+          54,
+          23,
+          59
+        ],
+        "point": [
+          21,
+          57
+        ],
+        "color": 4
+      },
+      {
+        "box": [
+          4,
+          47,
+          9,
+          52
+        ],
+        "color": 4,
+        "point": [
+          7,
+          50
+        ]
+      },
+      {
+        "box": [
+          25,
+          47,
+          30,
+          52
+        ],
+        "color": 4,
+        "point": [
+          28,
+          50
+        ]
+      },
+      {
+        "box": [
+          39,
+          54,
+          44,
+          59
+        ],
+        "color": 10,
+        "point": [
+          42,
+          57
+        ]
+      },
+      {
+        "box": [
+          18,
+          40,
+          23,
+          45
+        ],
+        "point": [
+          21,
+          43
+        ],
+        "color": 4
+      },
+      {
+        "box": [
+          4,
+          33,
+          9,
+          38
+        ],
+        "color": 4,
+        "point": [
+          7,
+          36
+        ]
+      },
+      {
+        "box": [
+          11,
+          19,
+          16,
+          24
+        ],
+        "point": [
+          14,
+          22
+        ],
+        "color": 4
+      },
+      {
+        "box": [
+          18,
+          5,
+          23,
+          10
+        ],
+        "color": 15,
+        "point": [
+          21,
+          8
+        ]
+      },
+      {
+        "box": [
+          32,
+          12,
+          37,
+          17
+        ],
+        "point": [
+          35,
+          15
+        ],
+        "color": 4
+      },
+      {
+        "box": [
+          18,
+          19,
+          23,
+          24
+        ],
+        "point": [
+          21,
+          22
+        ],
+        "color": 4
+      },
+      {
+        "box": [
+          25,
+          5,
+          30,
+          10
+        ],
+        "point": [
+          28,
+          8
+        ],
+        "color": 4
+      }
+    ],
+    "scene": {
+      "scene": {
+        "actor": {
+          "box": [
+            32,
+            40,
+            37,
+            45
+          ],
+          "point": [
+            35,
+            43
+          ],
+          "color": 4
+        },
+        "goal": {
+          "box": [
+            25,
+            5,
+            30,
+            10
+          ],
+          "point": [
+            28,
+            8
+          ],
+          "color": 4
+        },
+        "tiles": [
+          {
+            "box": [
+              11,
+              5,
+              16,
+              10
+            ],
+            "point": [
+              14,
+              8
+            ],
+            "color": 4
+          },
+          {
+            "box": [
+              32,
+              5,
+              37,
+              10
+            ],
+            "point": [
+              35,
+              8
+            ],
+            "color": 4
+          },
+          {
+            "box": [
+              39,
+              5,
+              44,
+              10
+            ],
+            "point": [
+              42,
+              8
+            ],
+            "color": 4
+          },
+          {
+            "box": [
+              46,
+              5,
+              51,
+              10
+            ],
+            "point": [
+              49,
+              8
+            ],
+            "color": 4
+          },
+          {
+            "box": [
+              18,
+              12,
+              23,
+              17
+            ],
+            "point": [
+              21,
+              15
+            ],
+            "color": 4
+          },
+          {
+            "box": [
+              32,
+              12,
+              37,
+              17
+            ],
+            "point": [
+              35,
+              15
+            ],
+            "color": 4
+          },
+          {
+            "box": [
+              53,
+              12,
+              58,
+              17
+            ],
+            "point": [
+              56,
+              15
+            ],
+            "color": 4
+          },
+          {
+            "box": [
+              11,
+              19,
+              16,
+              24
+            ],
+            "point": [
+              14,
+              22
+            ],
+            "color": 4
+          },
+          {
+            "box": [
+              39,
+              19,
+              44,
+              24
+            ],
+            "point": [
+              42,
+              22
+            ],
+            "color": 4
+          },
+          {
+            "box": [
+              53,
+              19,
+              58,
+              24
+            ],
+            "point": [
+              56,
+              22
+            ],
+            "color": 4
+          },
+          {
+            "box": [
+              4,
+              26,
+              9,
+              31
+            ],
+            "point": [
+              7,
+              29
+            ],
+            "color": 4
+          },
+          {
+            "box": [
+              46,
+              33,
+              51,
+              38
+            ],
+            "point": [
+              49,
+              36
+            ],
+            "color": 10
+          },
+          {
+            "box": [
+              53,
+              33,
+              58,
+              38
+            ],
+            "point": [
+              56,
+              36
+            ],
+            "color": 4
+          },
+          {
+            "box": [
+              18,
+              40,
+              23,
+              45
+            ],
+            "point": [
+              21,
+              43
+            ],
+            "color": 4
+          },
+          {
+            "box": [
+              53,
+              40,
+              58,
+              45
+            ],
+            "point": [
+              56,
+              43
+            ],
+            "color": 4
+          },
+          {
+            "box": [
+              18,
+              47,
+              23,
+              52
+            ],
+            "point": [
+              21,
+              50
+            ],
+            "color": 10
+          },
+          {
+            "box": [
+              32,
+              54,
+              37,
+              59
+            ],
+            "point": [
+              35,
+              57
+            ],
+            "color": 4
+          },
+          {
+            "box": [
+              18,
+              19,
+              23,
+              24
+            ],
+            "point": [
+              21,
+              22
+            ],
+            "color": 4
+          },
+          {
+            "box": [
+              18,
+              54,
+              23,
+              59
+            ],
+            "point": [
+              21,
+              57
+            ],
+            "color": 4
+          },
+          {
+            "box": [
+              32,
+              40,
+              37,
+              45
+            ],
+            "point": [
+              35,
+              43
+            ],
+            "color": 4
+          },
+          {
+            "box": [
+              25,
+              5,
+              30,
+              10
+            ],
+            "point": [
+              28,
+              8
+            ],
+            "color": 4
+          },
+          {
+            "box": [
+              46,
+              12,
+              51,
+              17
+            ],
+            "point": [
+              49,
+              15
+            ],
+            "color": 4
+          },
+          {
+            "box": [
+              46,
+              47,
+              51,
+              52
+            ],
+            "point": [
+              49,
+              50
+            ],
+            "color": 10
+          },
+          {
+            "box": [
+              4,
+              47,
+              9,
+              52
+            ],
+            "color": 4,
+            "point": [
+              7,
+              50
+            ]
+          },
+          {
+            "box": [
+              39,
+              54,
+              44,
+              59
+            ],
+            "color": 10,
+            "point": [
+              42,
+              57
+            ]
+          },
+          {
+            "box": [
+              18,
+              5,
+              23,
+              10
+            ],
+            "color": 15,
+            "point": [
+              21,
+              8
+            ]
+          },
+          {
+            "box": [
+              39,
+              12,
+              44,
+              17
+            ],
+            "color": 15,
+            "point": [
+              42,
+              15
+            ]
+          },
+          {
+            "box": [
+              46,
+              26,
+              51,
+              31
+            ],
+            "color": 4,
+            "point": [
+              49,
+              29
+            ]
+          },
+          {
+            "box": [
+              25,
+              40,
+              30,
+              45
+            ],
+            "color": 4,
+            "point": [
+              28,
+              43
+            ]
+          },
+          {
+            "box": [
+              25,
+              47,
+              30,
+              52
+            ],
+            "color": 4,
+            "point": [
+              28,
+              50
+            ]
+          },
+          {
+            "box": [
+              32,
+              47,
+              37,
+              52
+            ],
+            "color": 15,
+            "point": [
+              35,
+              50
+            ]
+          },
+          {
+            "box": [
+              4,
+              19,
+              9,
+              24
+            ],
+            "color": 4,
+            "point": [
+              7,
+              22
+            ]
+          },
+          {
+            "box": [
+              4,
+              33,
+              9,
+              38
+            ],
+            "color": 4,
+            "point": [
+              7,
+              36
+            ]
+          }
+        ],
+        "moves": [
+          {
+            "box": [
+              46,
+              33,
+              51,
+              38
+            ],
+            "point": [
+              49,
+              36
+            ],
+            "color": 10
+          },
+          {
+            "box": [
+              18,
+              47,
+              23,
+              52
+            ],
+            "point": [
+              21,
+              50
+            ],
+            "color": 10
+          },
+          {
+            "box": [
+              46,
+              47,
+              51,
+              52
+            ],
+            "point": [
+              49,
+              50
+            ],
+            "color": 10
+          },
+          {
+            "box": [
+              39,
+              54,
+              44,
+              59
+            ],
+            "color": 10,
+            "point": [
+              42,
+              57
+            ]
+          }
+        ],
+        "offsets": [
+          7,
+          14
+        ],
+        "seals": [
+          {
+            "box": [
+              18,
+              19,
+              23,
+              24
+            ],
+            "point": [
+              21,
+              22
+            ],
+            "color": 4
+          },
+          {
+            "box": [
+              18,
+              54,
+              23,
+              59
+            ],
+            "point": [
+              21,
+              57
+            ],
+            "color": 4
+          }
+        ],
+        "portal": {
+          "ends": [
+            {
+              "box": [
+                4,
+                47,
+                9,
+                52
+              ],
+              "color": 4,
+              "point": [
+                7,
+                50
+              ]
+            },
+            {
+              "box": [
+                39,
+                54,
+                44,
+                59
+              ],
+              "color": 4,
+              "point": [
+                42,
+                57
+              ]
+            }
+          ],
+          "ink": 0,
+          "mask": [
+            [
+              2,
+              1
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              4,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              4,
+              2
+            ],
+            [
+              5,
+              2
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              4,
+              3
+            ],
+            [
+              5,
+              3
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              5,
+              5
+            ]
+          ],
+          "pattern": "floor,floor,floor,floor,floor,floor,floor,5,6,6,5,floor,floor,6,5,5,6,floor,floor,6,5,5,6,floor,floor,5,6,6,5,floor,floor,floor,floor,floor,floor,floor"
+        },
+        "supports": {
+          "consumed": [],
+          "ink": 0,
+          "mask": [
+            [
+              2,
+              1
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              4,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              4,
+              2
+            ],
+            [
+              5,
+              2
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              4,
+              3
+            ],
+            [
+              5,
+              3
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              5,
+              5
+            ]
+          ],
+          "pattern": "floor,floor,floor,floor,floor,floor,floor,13,5,13,13,floor,floor,13,5,13,13,floor,floor,13,13,5,13,floor,floor,13,13,5,13,floor,floor,floor,floor,floor,floor,floor",
+          "persistent": [],
+          "sites": [
+            {
+              "box": [
+                46,
+                12,
+                51,
+                17
+              ],
+              "color": 4,
+              "point": [
+                49,
+                15
+              ]
+            },
+            {
+              "box": [
+                32,
+                40,
+                37,
+                45
+              ],
+              "color": 4,
+              "point": [
+                35,
+                43
+              ]
+            },
+            {
+              "box": [
+                46,
+                47,
+                51,
+                52
+              ],
+              "color": 4,
+              "point": [
+                49,
+                50
+              ]
+            }
+          ]
+        },
+        "gateLayout": {
+          "background": 5,
+          "gates": [
+            {
+              "group": 15,
+              "tile": {
+                "box": [
+                  18,
+                  5,
+                  23,
+                  10
+                ],
+                "color": 15,
+                "point": [
+                  21,
+                  8
+                ]
+              }
+            },
+            {
+              "group": 15,
+              "tile": {
+                "box": [
+                  39,
+                  12,
+                  44,
+                  17
+                ],
+                "color": 15,
+                "point": [
+                  42,
+                  15
+                ]
+              }
+            },
+            {
+              "group": 12,
+              "tile": {
+                "box": [
+                  46,
+                  26,
+                  51,
+                  31
+                ],
+                "color": 4,
+                "point": [
+                  49,
+                  29
+                ]
+              }
+            },
+            {
+              "group": 12,
+              "tile": {
+                "box": [
+                  25,
+                  40,
+                  30,
+                  45
+                ],
+                "color": 4,
+                "point": [
+                  28,
+                  43
+                ]
+              }
+            },
+            {
+              "group": 12,
+              "tile": {
+                "box": [
+                  25,
+                  47,
+                  30,
+                  52
+                ],
+                "color": 4,
+                "point": [
+                  28,
+                  50
+                ]
+              }
+            },
+            {
+              "group": 15,
+              "tile": {
+                "box": [
+                  32,
+                  47,
+                  37,
+                  52
+                ],
+                "color": 15,
+                "point": [
+                  35,
+                  50
+                ]
+              }
+            }
+          ],
+          "groups": [
+            15,
+            12
+          ],
+          "switches": [
+            {
+              "box": [
+                4,
+                19,
+                9,
+                24
+              ],
+              "color": 4,
+              "point": [
+                7,
+                22
+              ]
+            },
+            {
+              "box": [
+                4,
+                33,
+                9,
+                38
+              ],
+              "color": 4,
+              "point": [
+                7,
+                36
+              ]
+            }
+          ]
+        },
+        "phase": 12
+      },
+      "phased": null,
+      "collection": {
+        "goals": [
+          [
+            21,
+            22
+          ],
+          [
+            56,
+            43
+          ],
+          [
+            21,
+            57
+          ]
+        ],
+        "provisional": null,
+        "verified": [
+          "56,43"
+        ]
+      },
+      "rejected": [],
+      "checkedTransfers": [],
+      "transferEvidence": {}
+    },
+    "transfer": {
+      "actor": [
+        35,
+        43
+      ],
+      "entrance": [
+        42,
+        57
+      ],
+      "arrival": [
+        7,
+        50
+      ],
+      "exit": [
+        28,
+        8
+      ],
+      "prior": [],
+      "provisionalMark": null
+    }
+  },
+  "proof": {
+    "file": "CAVA/native.jsonl.audit.jsonl",
+    "byteOffset": 25361193,
+    "bytes": 414523,
+    "summarySha256": "4bb163d993bfb6ffb5be0a14c31e89e2106c1154cc83a6a88bf53a71dc7d3db1",
+    "beforeSha256": "a802690af6021f6cfd665d09e7178fc0b9e05d5a84a2e4887d8ba1b4ebac9536",
+    "afterSha256": "a84f9eea3ce527e9426f46be45da4530a4e9a8917ee0c8988b3de77d04b0c9c7",
+    "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f"
+  },
+  "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+  "runId": "48471243479",
+  "selected": {
+    "click": [
+      42,
+      57
+    ],
+    "arrival": [
+      7,
+      50
+    ]
+  },
+  "nativePacket": "docs/diagnostics/sic-clarity-lot-3/cava-native86c99-additional/action-72.json.gz"
+}

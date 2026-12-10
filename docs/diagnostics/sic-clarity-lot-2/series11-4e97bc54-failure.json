@@ -1,0 +1,16 @@
+{
+  "source": "4e97bc543e526eea447716fbadc873dc494ae831",
+  "run": 48496073860,
+  "job": 148978574266,
+  "status": "native_json_failure_before_acquired_action",
+  "artifact": {
+    "id": 16377023277,
+    "digest": "sha256:8d3369a39d6cf468d3923f5e785ffa42fdad0ceebc940928e7376e83289256d9"
+  },
+  "nativeMessage": "Native retained state requires explicit JSON values Start a new reasoning session to continue.",
+  "typecheck": "success",
+  "tests": "success",
+  "levels": 0,
+  "actions": 1,
+  "credit": "No completed level, no F-equivalent trace; a738 review preserved."
+}

@@ -1,0 +1,751 @@
+{
+  "schema": "sic.lot5.valv-return-fixes.v1",
+  "sourceEvidenceSha": "b458cf9af5346b6952867536f338bfaabe653128",
+  "status": "Family source candidate, offline remeasurement of retained public frames; native replay pending",
+  "cases": [
+    {
+      "action": 2,
+      "level": 1,
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:295ef69927a324e5",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:63102c58c15e2658",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:295ef69927a324e5"
+        ],
+        "file": "lot5-artifacts/priority.jsonl.audit.jsonl",
+        "offset": 18953577,
+        "bytes": 239680,
+        "sha256": "90b077abf017b7618dd1012d09d0f7f5989c6550821e0cd1467d20dcc6d7250e"
+      },
+      "before": "The field at pixel (15, 25) showed a new color. The filled span of the field at pixel (15, 25) remains unconfirmed. The filled span of the field at pixel (51, 24) changed from 4 pixels to 7 pixels. The filled span of the field at pixel (51, 61) changed from 13 pixels to 4 pixels. SIC can test the other control to restore the earlier appearances.",
+      "after": "The field at pixel (15, 25) showed a new color. The filled span of the field at pixel (15, 25) remains unconfirmed. The filled span of the field at pixel (51, 24) changed from 4 pixels to 7 pixels. The change at the field at pixel (51, 24) repeated the direction of the first change. The filled span of the field at pixel (51, 61) changed from 13 pixels to 4 pixels. The change at the field at pixel (51, 61) repeated the direction of the first change. SIC can test the other control to restore the earlier appearances.",
+      "facts": {
+        "schema": "sic.field-isolation-return.v1",
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:295ef69927a324e5",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:63102c58c15e2658",
+        "kind": "repeat",
+        "control": [
+          32,
+          50
+        ],
+        "fields": [
+          {
+            "box": [
+              11,
+              21,
+              17,
+              27
+            ],
+            "from": [
+              4,
+              4
+            ],
+            "to": null,
+            "changed": true,
+            "opaqueBefore": false,
+            "opaqueAfter": true,
+            "isolated": false
+          },
+          {
+            "box": [
+              47,
+              20,
+              53,
+              27
+            ],
+            "from": [
+              4,
+              4
+            ],
+            "to": [
+              7,
+              7
+            ],
+            "changed": true,
+            "opaqueBefore": false,
+            "opaqueAfter": false,
+            "isolated": false,
+            "repeatedDirection": 1
+          },
+          {
+            "box": [
+              40,
+              60,
+              60,
+              61
+            ],
+            "from": [
+              13,
+              13
+            ],
+            "to": [
+              4,
+              4
+            ],
+            "changed": true,
+            "opaqueBefore": false,
+            "opaqueAfter": false,
+            "isolated": false,
+            "repeatedDirection": -1
+          }
+        ],
+        "contents": [],
+        "outcome": "field_comparison_supported",
+        "continuation": "reverse"
+      },
+      "whyBefore": "The first click changed 3 fields. SIC uses Click at pixel (33, 51) to compare the changes in the field at pixel (15, 25), the field at pixel (51, 24), and the field at pixel (51, 61).",
+      "whyAfter": "The first click changed 3 fields. SIC uses Click at pixel (33, 51) to compare the changes in the field at pixel (15, 25), the field at pixel (51, 24), and the field at pixel (51, 61). Check whether the changes repeat. Check whether the changes depend on the current appearance of the field at pixel (15, 25), the field at pixel (51, 24), and the field at pixel (51, 61)."
+    },
+    {
+      "action": 3,
+      "level": 1,
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:63102c58c15e2658",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:295ef69927a324e5",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:63102c58c15e2658",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:295ef69927a324e5"
+        ],
+        "file": "lot5-artifacts/priority.jsonl.audit.jsonl",
+        "offset": 19193257,
+        "bytes": 276744,
+        "sha256": "b9bf5cf0501c8f8c07ffcadcab75f8d467daa0bc9cdf14e089cc2ca324248591"
+      },
+      "before": "The field at pixel (15, 25) has the measured span of 4 pixels. The filled span of the field at pixel (51, 24) changed from 7 pixels to 4 pixels. The filled span of the field at pixel (51, 61) changed from 4 pixels to 13 pixels. SIC can repeat Click at pixel (9, 51) to restore the initial appearances.",
+      "after": "The field at pixel (15, 25) has the measured span of 4 pixels. The filled span of the field at pixel (51, 24) changed from 7 pixels to 4 pixels. The filled span of the field at pixel (51, 61) changed from 4 pixels to 13 pixels. The appearance of the field at pixel (15, 25), the field at pixel (51, 24), and the field at pixel (51, 61) matched the recorded appearance of the field at pixel (15, 25), the field at pixel (51, 24), and the field at pixel (51, 61) after the first click. SIC can repeat Click at pixel (9, 51) to restore the initial appearances.",
+      "facts": {
+        "schema": "sic.field-isolation-return.v1",
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:63102c58c15e2658",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:295ef69927a324e5",
+        "kind": "reverse",
+        "control": [
+          8,
+          50
+        ],
+        "fields": [
+          {
+            "box": [
+              11,
+              21,
+              17,
+              27
+            ],
+            "from": null,
+            "to": [
+              4,
+              4
+            ],
+            "changed": true,
+            "opaqueBefore": true,
+            "opaqueAfter": false,
+            "isolated": false,
+            "reference": {
+              "kind": "after_first_click",
+              "expectedDigest": "9aa2f3ecc309bbee10b55a17b2e57bef94427384fb7b65fe08308caa309c93b4",
+              "observedDigest": "9aa2f3ecc309bbee10b55a17b2e57bef94427384fb7b65fe08308caa309c93b4"
+            }
+          },
+          {
+            "box": [
+              47,
+              20,
+              53,
+              27
+            ],
+            "from": [
+              7,
+              7
+            ],
+            "to": [
+              4,
+              4
+            ],
+            "changed": true,
+            "opaqueBefore": false,
+            "opaqueAfter": false,
+            "isolated": false,
+            "reference": {
+              "kind": "after_first_click",
+              "expectedDigest": "994ccdb04f9e49a5125e967d36201b1d9677bdf72b1294327b4857853fa60a89",
+              "observedDigest": "994ccdb04f9e49a5125e967d36201b1d9677bdf72b1294327b4857853fa60a89"
+            }
+          },
+          {
+            "box": [
+              40,
+              60,
+              60,
+              61
+            ],
+            "from": [
+              4,
+              4
+            ],
+            "to": [
+              13,
+              13
+            ],
+            "changed": true,
+            "opaqueBefore": false,
+            "opaqueAfter": false,
+            "isolated": false,
+            "reference": {
+              "kind": "after_first_click",
+              "expectedDigest": "64419d5e0e09e66d4d3015dbf9254bd1aadf948134c3b2490d977d8e1bd38cdf",
+              "observedDigest": "64419d5e0e09e66d4d3015dbf9254bd1aadf948134c3b2490d977d8e1bd38cdf"
+            }
+          }
+        ],
+        "contents": [],
+        "outcome": "field_comparison_supported",
+        "continuation": "restore"
+      }
+    },
+    {
+      "action": 4,
+      "level": 1,
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:295ef69927a324e5",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:5:frame:cde1b5db276f7597",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:295ef69927a324e5",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:295ef69927a324e5",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:63102c58c15e2658"
+        ],
+        "file": "lot5-artifacts/priority.jsonl.audit.jsonl",
+        "offset": 19470001,
+        "bytes": 308140,
+        "sha256": "b9241ebdcd43f9fd304cbb1f44863479fe189b3af36a263e33e9b3f2850bd71a"
+      },
+      "before": "The filled span of the field at pixel (15, 25) changed from 4 pixels to 0 pixels. The filled span of the field at pixel (51, 24) changed from 4 pixels to 0 pixels. The filled span of the field at pixel (51, 61) changed from 13 pixels to 21 pixels. SIC can test the aligned control to preserve the other field.",
+      "after": "The filled span of the field at pixel (15, 25) changed from 4 pixels to 0 pixels. The filled span of the field at pixel (51, 24) changed from 4 pixels to 0 pixels. The filled span of the field at pixel (51, 61) changed from 13 pixels to 21 pixels. The appearance of the field at pixel (15, 25), the field at pixel (51, 24), and the field at pixel (51, 61) matched the initial appearance of the field at pixel (15, 25), the field at pixel (51, 24), and the field at pixel (51, 61). The control at pixel (51, 34) aligns with the field at pixel (51, 24). SIC can test the aligned control to preserve the other field.",
+      "facts": {
+        "schema": "sic.field-isolation-return.v1",
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:295ef69927a324e5",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:5:frame:cde1b5db276f7597",
+        "kind": "restore",
+        "control": [
+          8,
+          50
+        ],
+        "fields": [
+          {
+            "box": [
+              11,
+              21,
+              17,
+              27
+            ],
+            "from": [
+              4,
+              4
+            ],
+            "to": [
+              0,
+              0
+            ],
+            "changed": true,
+            "opaqueBefore": false,
+            "opaqueAfter": false,
+            "isolated": false,
+            "reference": {
+              "kind": "initial",
+              "expectedDigest": "a3c4e5ecf7397fcc5c68e8cf427822b64baad35d1c6fe7397b1db7a216bbc4ca",
+              "observedDigest": "a3c4e5ecf7397fcc5c68e8cf427822b64baad35d1c6fe7397b1db7a216bbc4ca"
+            }
+          },
+          {
+            "box": [
+              47,
+              20,
+              53,
+              27
+            ],
+            "from": [
+              4,
+              4
+            ],
+            "to": [
+              0,
+              0
+            ],
+            "changed": true,
+            "opaqueBefore": false,
+            "opaqueAfter": false,
+            "isolated": false,
+            "reference": {
+              "kind": "initial",
+              "expectedDigest": "35ba677772a63d159b3e922e1c19d68ca6e109eba3ae9219a204bd1a3b97c981",
+              "observedDigest": "35ba677772a63d159b3e922e1c19d68ca6e109eba3ae9219a204bd1a3b97c981"
+            }
+          },
+          {
+            "box": [
+              40,
+              60,
+              60,
+              61
+            ],
+            "from": [
+              13,
+              13
+            ],
+            "to": [
+              21,
+              21
+            ],
+            "changed": true,
+            "opaqueBefore": false,
+            "opaqueAfter": false,
+            "isolated": false,
+            "reference": {
+              "kind": "initial",
+              "expectedDigest": "c3af58e7c06d7a10201adc9f8ec6f834124a443c9ddbaac5a0b56aab02b2a881",
+              "observedDigest": "c3af58e7c06d7a10201adc9f8ec6f834124a443c9ddbaac5a0b56aab02b2a881"
+            }
+          }
+        ],
+        "contents": [],
+        "alignedControl": {
+          "point": [
+            50,
+            33
+          ],
+          "field": [
+            47,
+            20,
+            53,
+            27
+          ]
+        },
+        "outcome": "field_comparison_supported",
+        "continuation": "isolate"
+      }
+    },
+    {
+      "action": 10,
+      "level": 1,
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:10:frame:e5b5caee3d2078be",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:11:frame:a11b2b9fad91b946",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:10:frame:e5b5caee3d2078be",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:6:frame:e750e6d7402b163a",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:7:frame:dc902371304c45dc",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:8:frame:08c797be765ceb92",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:9:frame:5113e2c4dd08d801"
+        ],
+        "file": "lot5-artifacts/priority.jsonl.audit.jsonl",
+        "offset": 21400088,
+        "bytes": 497132,
+        "sha256": "87a1fee9c8632eb65fba641ccf6ce138e4c57e69ade2930d8897755f10b60b1f"
+      },
+      "before": "The field at pixel (15, 25) kept its earlier appearance. The field at pixel (51, 24) kept its earlier appearance. The filled span of the field at pixel (51, 61) changed from 4 pixels to 0 pixels. Frame 2 showed the measured changes. SIC completed level 1.",
+      "after": "The field at pixel (15, 25) kept its earlier appearance. The field at pixel (51, 24) kept its earlier appearance. The filled span of the field at pixel (51, 61) changed from 4 pixels to 0 pixels. Frame 2 showed the measured changes. SIC completed level 1. The exact condition of the completion remains unconfirmed.",
+      "facts": {
+        "schema": "sic.field-isolation-return.v1",
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:10:frame:e5b5caee3d2078be",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:11:frame:a11b2b9fad91b946",
+        "kind": "serve",
+        "control": [
+          32,
+          50
+        ],
+        "fields": [
+          {
+            "box": [
+              11,
+              21,
+              17,
+              27
+            ],
+            "from": null,
+            "to": null,
+            "changed": false,
+            "opaqueBefore": true,
+            "opaqueAfter": true,
+            "isolated": false
+          },
+          {
+            "box": [
+              47,
+              20,
+              53,
+              27
+            ],
+            "from": [
+              0,
+              0
+            ],
+            "to": [
+              0,
+              0
+            ],
+            "changed": false,
+            "opaqueBefore": false,
+            "opaqueAfter": false,
+            "isolated": true
+          },
+          {
+            "box": [
+              40,
+              60,
+              60,
+              61
+            ],
+            "from": [
+              4,
+              4
+            ],
+            "to": [
+              0,
+              0
+            ],
+            "changed": true,
+            "opaqueBefore": false,
+            "opaqueAfter": false,
+            "isolated": false
+          }
+        ],
+        "contents": [],
+        "outcome": "isolated_field_preserved",
+        "completion": {
+          "level": 1,
+          "animationFrame": 2,
+          "effectOnly": true
+        }
+      }
+    },
+    {
+      "action": 26,
+      "level": 3,
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:26:frame:1954fbabf6558a69",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:27:frame:341c1534ed6fc391",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:26:frame:1954fbabf6558a69",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:21:frame:60f49934d3485571",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:22:frame:72a906f33a25b542",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:23:frame:ad72758d4ef7fc66",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:24:frame:fd7e77b605bd520c",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:25:frame:59f979da6aab009d"
+        ],
+        "file": "lot5-artifacts/priority.jsonl.audit.jsonl",
+        "offset": 27294833,
+        "bytes": 528025,
+        "sha256": "8352b379c429116c5495bc9d2fe8cff02023dc9ea2003600d252e2010d35ba1e"
+      },
+      "before": "The count of the material pixels at pixel (51, 61) changed from 8 material pixels to 0 material pixels. The compartment at pixel (13, 34) kept 9 empty pixels. The count of the empty pixels at pixel (9, 7) changed from 81 empty pixels to 63 empty pixels. The count of the empty pixels at pixel (33, 7) changed from 81 empty pixels to 63 empty pixels. The count of the empty pixels at pixel (57, 7) changed from 81 empty pixels to 63 empty pixels. Material moved from the source at pixel (51, 61) into the receiver at pixel (9, 7), the receiver at pixel (33, 7), and the receiver at pixel (57, 7). Frame 7 showed the measured changes. SIC completed level 3.",
+      "after": "Compare frame 6 with frame 7. The source at pixel (51, 61) kept 0 material pixels. The count of the empty pixels at the compartment at pixel (13, 34) changed from 0 empty pixels to 9 empty pixels. The count of the empty pixels at the receiver at pixel (9, 7) changed from 81 empty pixels to 63 empty pixels. The count of the empty pixels at the receiver at pixel (33, 7) changed from 81 empty pixels to 63 empty pixels. The count of the empty pixels at the receiver at pixel (57, 7) changed from 81 empty pixels to 63 empty pixels. Material moved from the compartment at pixel (13, 34) into the receiver at pixel (9, 7), the receiver at pixel (33, 7), and the receiver at pixel (57, 7). SIC completed level 3.",
+      "facts": {
+        "schema": "sic.field-isolation-return.v1",
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:26:frame:1954fbabf6558a69",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:27:frame:341c1534ed6fc391",
+        "kind": "test_release",
+        "control": [
+          32,
+          51
+        ],
+        "fields": [],
+        "contents": [
+          {
+            "role": "source",
+            "box": [
+              40,
+              60,
+              60,
+              61
+            ],
+            "unit": "material",
+            "from": 0,
+            "to": 0,
+            "changed": false
+          },
+          {
+            "role": "compartment",
+            "box": [
+              8,
+              31,
+              16,
+              36
+            ],
+            "unit": "empty",
+            "from": 0,
+            "to": 9,
+            "changed": true
+          },
+          {
+            "role": "receiver",
+            "box": [
+              4,
+              2,
+              12,
+              10
+            ],
+            "unit": "empty",
+            "from": 81,
+            "to": 63,
+            "changed": true
+          },
+          {
+            "role": "receiver",
+            "box": [
+              28,
+              2,
+              36,
+              10
+            ],
+            "unit": "empty",
+            "from": 81,
+            "to": 63,
+            "changed": true
+          },
+          {
+            "role": "receiver",
+            "box": [
+              52,
+              2,
+              60,
+              10
+            ],
+            "unit": "empty",
+            "from": 81,
+            "to": 63,
+            "changed": true
+          }
+        ],
+        "outcome": "stored_supply_released_to_receivers",
+        "completion": {
+          "level": 3,
+          "animationFrame": 7,
+          "beforeAnimationFrame": 6
+        }
+      }
+    },
+    {
+      "action": 42,
+      "level": 5,
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:42:frame:6bd5ed42b573fc74",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:43:frame:091028bc21445269",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:42:frame:6bd5ed42b573fc74",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:37:frame:a744ff29299e48ca",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:38:frame:bd7d5dcb0c27bf91",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:39:frame:7b2be9fd6e418101",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:40:frame:af987d45a7aba9ba",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:41:frame:d2d39aa8f4cc7048"
+        ],
+        "file": "lot5-artifacts/priority.jsonl.audit.jsonl",
+        "offset": 33846350,
+        "bytes": 538519,
+        "sha256": "5d2df91eaab2b212dd1ece878dc02b8ee9023464719795bf818ee0301a83c896"
+      },
+      "before": "The count of the material pixels at pixel (51, 61) changed from 4 material pixels to 0 material pixels. The compartment at pixel (13, 37) kept 9 empty pixels. The count of the empty pixels at pixel (7, 7) changed from 81 empty pixels to 63 empty pixels. The count of the empty pixels at pixel (23, 7) changed from 81 empty pixels to 63 empty pixels. The count of the empty pixels at pixel (43, 7) changed from 81 empty pixels to 63 empty pixels. The count of the empty pixels at pixel (59, 7) changed from 81 empty pixels to 63 empty pixels. Material moved from the source at pixel (51, 61) into the receiver at pixel (7, 7), the receiver at pixel (23, 7), the receiver at pixel (43, 7), and the receiver at pixel (59, 7). Frame 7 showed the measured changes. SIC completed level 5.",
+      "after": "Compare frame 6 with frame 7. The source at pixel (51, 61) kept 0 material pixels. The count of the empty pixels at the compartment at pixel (13, 37) changed from 0 empty pixels to 9 empty pixels. The count of the empty pixels at the receiver at pixel (7, 7) changed from 81 empty pixels to 63 empty pixels. The count of the empty pixels at the receiver at pixel (23, 7) changed from 81 empty pixels to 63 empty pixels. The count of the empty pixels at the receiver at pixel (43, 7) changed from 81 empty pixels to 63 empty pixels. The count of the empty pixels at the receiver at pixel (59, 7) changed from 81 empty pixels to 63 empty pixels. Material moved from the compartment at pixel (13, 37) into the receiver at pixel (7, 7), the receiver at pixel (23, 7), the receiver at pixel (43, 7), and the receiver at pixel (59, 7). SIC completed level 5.",
+      "facts": {
+        "schema": "sic.field-isolation-return.v1",
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:42:frame:6bd5ed42b573fc74",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:43:frame:091028bc21445269",
+        "kind": "test_release",
+        "control": [
+          32,
+          52
+        ],
+        "fields": [],
+        "contents": [
+          {
+            "role": "source",
+            "box": [
+              40,
+              60,
+              60,
+              61
+            ],
+            "unit": "material",
+            "from": 0,
+            "to": 0,
+            "changed": false
+          },
+          {
+            "role": "compartment",
+            "box": [
+              8,
+              34,
+              16,
+              39
+            ],
+            "unit": "empty",
+            "from": 0,
+            "to": 9,
+            "changed": true
+          },
+          {
+            "role": "receiver",
+            "box": [
+              2,
+              2,
+              10,
+              10
+            ],
+            "unit": "empty",
+            "from": 81,
+            "to": 63,
+            "changed": true
+          },
+          {
+            "role": "receiver",
+            "box": [
+              18,
+              2,
+              26,
+              10
+            ],
+            "unit": "empty",
+            "from": 81,
+            "to": 63,
+            "changed": true
+          },
+          {
+            "role": "receiver",
+            "box": [
+              38,
+              2,
+              46,
+              10
+            ],
+            "unit": "empty",
+            "from": 81,
+            "to": 63,
+            "changed": true
+          },
+          {
+            "role": "receiver",
+            "box": [
+              54,
+              2,
+              62,
+              10
+            ],
+            "unit": "empty",
+            "from": 81,
+            "to": 63,
+            "changed": true
+          }
+        ],
+        "outcome": "stored_supply_released_to_receivers",
+        "completion": {
+          "level": 5,
+          "animationFrame": 7,
+          "beforeAnimationFrame": 6
+        }
+      }
+    },
+    {
+      "action": 57,
+      "level": 6,
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:57:frame:2ad706d6201cb928",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:58:frame:e2d90738c6da648a",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:57:frame:2ad706d6201cb928",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:52:frame:9d6f245d76855b1b",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:53:frame:0ee8f20c9f2be699",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:54:frame:d11fb5649564f5c7",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:55:frame:d2d7de98916eadb3",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:56:frame:e4a18b7e947252ec"
+        ],
+        "file": "lot5-artifacts/priority.jsonl.audit.jsonl",
+        "offset": 39906855,
+        "bytes": 543084,
+        "sha256": "57200a18b2d86b46d89c1578794186f6272aba48865bd0ec0a6f8c73e78eca04"
+      },
+      "before": "The count of the material pixels at pixel (51, 61) changed from 4 material pixels to 0 material pixels. The compartment at pixel (33, 32) kept 9 empty pixels. The count of the empty pixels at pixel (10, 7) changed from 81 empty pixels to 63 empty pixels. The count of the empty pixels at pixel (33, 7) changed from 81 empty pixels to 63 empty pixels. The count of the empty pixels at pixel (56, 7) changed from 81 empty pixels to 63 empty pixels. Material moved from the source at pixel (51, 61) into the receiver at pixel (10, 7), the receiver at pixel (33, 7), and the receiver at pixel (56, 7). Frame 8 showed the measured changes. SIC completed level 6.",
+      "after": "Compare frame 7 with frame 8. The source at pixel (51, 61) kept 0 material pixels. The count of the empty pixels at the compartment at pixel (33, 32) changed from 0 empty pixels to 9 empty pixels. The count of the empty pixels at the receiver at pixel (10, 7) changed from 81 empty pixels to 63 empty pixels. The count of the empty pixels at the receiver at pixel (33, 7) changed from 81 empty pixels to 63 empty pixels. The count of the empty pixels at the receiver at pixel (56, 7) changed from 81 empty pixels to 63 empty pixels. Material moved from the compartment at pixel (33, 32) into the receiver at pixel (10, 7), the receiver at pixel (33, 7), and the receiver at pixel (56, 7). SIC completed level 6.",
+      "facts": {
+        "schema": "sic.field-isolation-return.v1",
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:57:frame:2ad706d6201cb928",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:58:frame:e2d90738c6da648a",
+        "kind": "test_release",
+        "control": [
+          32,
+          52
+        ],
+        "fields": [],
+        "contents": [
+          {
+            "role": "source",
+            "box": [
+              40,
+              60,
+              60,
+              61
+            ],
+            "unit": "material",
+            "from": 0,
+            "to": 0,
+            "changed": false
+          },
+          {
+            "role": "compartment",
+            "box": [
+              28,
+              29,
+              36,
+              34
+            ],
+            "unit": "empty",
+            "from": 0,
+            "to": 9,
+            "changed": true
+          },
+          {
+            "role": "receiver",
+            "box": [
+              5,
+              2,
+              13,
+              10
+            ],
+            "unit": "empty",
+            "from": 81,
+            "to": 63,
+            "changed": true
+          },
+          {
+            "role": "receiver",
+            "box": [
+              28,
+              2,
+              36,
+              10
+            ],
+            "unit": "empty",
+            "from": 81,
+            "to": 63,
+            "changed": true
+          },
+          {
+            "role": "receiver",
+            "box": [
+              51,
+              2,
+              59,
+              10
+            ],
+            "unit": "empty",
+            "from": 81,
+            "to": 63,
+            "changed": true
+          }
+        ],
+        "outcome": "stored_supply_released_to_receivers",
+        "completion": {
+          "level": 6,
+          "animationFrame": 8,
+          "beforeAnimationFrame": 7
+        }
+      }
+    }
+  ]
+}

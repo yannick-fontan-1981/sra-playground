@@ -11,7 +11,7 @@ import { chooseInteraction, interactionModule } from './observed-interaction-car
 import { advanceSymbolTransaction, consolidateSymbolWorkspace, nextSymbolStep, rebindSymbolWorkspace, rememberSymbolExample,
   verifySymbolStep, type SymbolExamples, type SymbolStep, type SymbolTransaction, type SymbolWorkspaceEvidence } from './observed-symbol-transactions.ts';
 import { chooseVisibleInstruction, visibleInstructionModule, visibleInstructionRules, type VisibleInstruction } from './visible-instruction-card.ts';
-import { symbolChoiceRationale } from './choice-family-rationales.ts';
+import { guidedSymbolChoiceFacts, transferredSymbolChoiceFacts, symbolContributionChoiceRationale } from './choice-symbol-contribution.ts';
 
 export const symbolContributionId = 'sic_follow_and_verify_visible_instruction';
 export const symbolContributionStrategies = {
@@ -152,11 +152,10 @@ export function projectRecalledInstruction(memory: SymbolAcquisition, observatio
   const { learned } = memory;
   if (!learned || memory.epoch !== observation.level_epoch - 1) return null;
   const grid = new FrameGrid(rows), transaction = prior ?? optionalDiagram(() => rebindSymbolWorkspace(grid, learned));
-  const step = transaction && optionalDiagram(() => nextSymbolStep(grid, transaction));
+  const step = transaction && optionalDiagram(() => nextSymbolStep(grid, transaction, observation.observation_ref));
   return transaction && step ? { step, transaction, learned,
-    rationale: symbolChoiceRationale({ instruction: transferredInstructions[step.kind], transferred: true,
-      value: step.value, target: step.point, recipeInput: 'recipe' in step.job, intermediate: step.intermediate },
-    [observation.observation_ref, ...learned.proof]) } : null;
+    rationale: symbolContributionChoiceRationale(transferredSymbolChoiceFacts(step, transaction),
+      [observation.observation_ref, ...learned.proof]) } : null;
 }
 
 export function observeRecalledInstruction({ step, transaction, learned }: NonNullable<ReturnType<typeof projectRecalledInstruction>>,
@@ -183,7 +182,7 @@ export function createSicSymbolContribution(): NativeFamily<Proposal> {
       const frame = new FrameGrid(rows), guide = local.transaction ? null : optionalDiagram(() => guideAt(frame, observation, local.appearance));
       const learned = local.learned;
       const transaction = guide || !learned ? null : local.transaction ?? optionalDiagram(() => rebindSymbolWorkspace(frame, learned));
-      const step = transaction ? optionalDiagram(() => nextSymbolStep(frame, transaction)) : null;
+      const step = transaction ? optionalDiagram(() => nextSymbolStep(frame, transaction, observation.observation_ref)) : null;
       const transfer = transaction && learned && step ? { transaction, learned, step } : null;
       if (!guide && !transfer) return null;
       const [x, y] = guide ? [guide.center[1], guide.center[0]] : transfer!.step.point;
@@ -228,11 +227,9 @@ export function createSicSymbolContribution(): NativeFamily<Proposal> {
         ...(transfer ? { transfer } : {}),
         actions, needId: need.id, steps: [{ action: command, expected_after: null, point_binding: binding,
           resolutionExplanation: { ...explainSymbolChoice(strategy, transfer, observation.palette ?? [], rows[y]?.[x]),
-            choice: symbolChoiceRationale({ instruction: strategy, transferred: !!transfer,
-              value: transfer?.step.value ?? rows[y]?.[x], target: [x, y],
-              recipeInput: transfer ? 'recipe' in transfer.step.job : undefined,
-              intermediate: transfer?.step.intermediate, measuredDiagram: facts,
-            }, evidence),
+            choice: symbolContributionChoiceRationale(transfer
+              ? transferredSymbolChoiceFacts(transfer.step, transfer.transaction)
+              : guidedSymbolChoiceFacts(strategy, frame, [x, y], appearance, facts!, ref), evidence),
           } }],
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,

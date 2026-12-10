@@ -8,96 +8,11 @@ const pixel = ([column, row]: NativePoint) => site(column + 1, row + 1, 'pixel')
 const direction = ([x, y]: NativePoint) => x > 0 ? 'rightward' as const : x < 0 ? 'leftward' as const : y > 0 ? 'downward' as const : 'upward' as const;
 const command = (ref: string) => input(Number(ref.replace(/^ACTION/, '')));
 
-export interface PrefixQuotaFacts {
-  before: readonly number[]; desired: readonly number[]; chain: number; rowMarks: readonly number[]; columnMarks: readonly number[];
-  additionObserved: boolean; cutObserved: boolean; expected: readonly number[];
-}
-export function prefixQuotaRationale(facts: PrefixQuotaFacts, evidence: readonly string[]) {
-  const before = facts.before[facts.chain]!, desired = facts.desired[facts.chain]!;
-  const extending = desired > before;
-  const clause = all([
-    action('satisfy', { subject: count('arrangement', 1, undefined, 'compatible'),
-      object: pair(noun('count', { of: noun('row', { plural: true }) }), noun('count', { of: noun('column', { plural: true }) })) }),
-    action('have', { subject: noun('tube', { modifier: 'first', of: noun('mismatch') }), object: count('cell', before, undefined, 'filled') }),
-    action('require', { subject: noun('arrangement', { modifier: 'compatible' }), object: count('cell', desired, undefined, 'filled'),
-      destination: { preposition: 'for', term: noun('tube', { modifier: 'selected' }) } }),
-    action(extending ? 'extend' : 'shorten', { subject: noun('edit', { modifier: extending && facts.additionObserved || !extending && facts.cutObserved ? 'observed' : 'modeled' }),
-      object: noun('tube', { modifier: 'selected' }), destination: { preposition: 'to', term: count('cell', desired) }, tense: 'can' }),
-  ]);
-  return choiceRationale(extending ? 'quotas.extend_unique_prefix' : 'quotas.shorten_unique_prefix', clause, { ...facts }, evidence,
-    { goal: action('satisfy', { object: noun('count', { modifier: 'required', plural: true }) }) });
-}
+export { prefixQuotaRationale, type PrefixQuotaFacts } from './choice-prefix-quota-rationale.ts';
 
-export interface SlotTransferFacts {
-  stage: 'select_matching_token' | 'place_selected_token' | 'submit_completed_sequence';
-  contents: readonly (number | string | null)[]; targets: readonly (number | string)[]; active: number | null;
-  slot?: number; matchingSources?: readonly number[]; source?: number; repeated?: boolean; submit: string;
-}
-export function slotTransferRationale(facts: SlotTransferFacts, evidence: readonly string[]) {
-  let clause: Clause;
-  if (facts.stage === 'submit_completed_sequence') {
-    clause = relate('and', action('match', { subject: count('slot', facts.contents.length, facts.targets.length), object: noun('reference') }),
-      facts.repeated ? action('support', { subject: noun('return', { modifier: 'earlier' }), object: noun('submission', { of: command(facts.submit) }) })
-        : relate('so', action('rank', { subject: command(facts.submit), state: 'first', destination: { preposition: 'among', term: count('command', 1, undefined, 'unaddressed') } }),
-          action('test', { subject: command(facts.submit), object: noun('submission'), tense: 'can' })));
-  } else {
-    const value = facts.targets[facts.slot!], linked = typeof value === 'string';
-    const token = noun(linked ? 'sequence' : 'tile', { modifier: facts.active === null ? 'available' : 'selected',
-      ...(typeof value === 'number' ? { ink: value } : {}) });
-    clause = all([
-      action('match', { subject: token, object: noun('reference', { of: noun('slot', { modifier: 'empty' }) }) }),
-      action('rank', { subject: noun('slot', { modifier: 'selected' }), state: 'first', destination: { preposition: 'among', term: noun('slot', { modifier: facts.active === null ? 'empty' : 'compatible', plural: true }) } }),
-      facts.stage === 'select_matching_token'
-        ? action('require', { subject: noun('transfer', { of: token }), object: noun('selection') })
-        : action('support', { subject: noun('selection', { modifier: 'observed' }), object: noun('transfer', { of: token }) }),
-    ]);
-    if (facts.stage === 'select_matching_token' && (facts.matchingSources?.length ?? 0) > 1) clause = relate('and', clause,
-      action('rank', { subject: token, state: 'first', destination: { preposition: 'among', term: count('tile', facts.matchingSources!.length, undefined, 'matching') },
-        instrument: noun('order', { of: noun('stock') }) }));
-  }
-  return choiceRationale(`slots.${facts.stage}`, clause, { ...facts }, evidence, { goal: facts.stage === 'submit_completed_sequence'
-    ? check(action('complete', { subject: command(facts.submit), object: noun('level'), tense: 'can' }))
-    : action('fill', { object: noun('slot', { modifier: 'empty' }) }) });
-}
+export { slotTransferRationale, type SlotTransferFacts } from './choice-slot-transfer-rationale.ts';
 
-export interface FacetGrowthFacts {
-  strategy: string; compound: boolean; empty: boolean; side: boolean; knownSide: boolean; covered: boolean;
-  rise: number | null; remainingUnits: number; prefix: number; destination?: readonly number[]; placements?: unknown;
-  reference?: unknown; example?: unknown; support?: unknown;
-}
-export function facetGrowthRationale(facts: FacetGrowthFacts, evidence: readonly string[]) {
-  let clause: Clause, criterion: string;
-  if (facts.covered) {
-    criterion = 'facets.front_layer';
-    clause = relate('so', action('require', { subject: noun('reference'), object: noun('layer', { modifier: 'new' }),
-      destination: { preposition: 'before', term: noun('layer', { modifier: 'earlier' }) } }),
-      action('supply', { subject: noun('face', { modifier: 'exposed' }), object: noun('access', { of: noun('placement', { modifier: 'next' }) }) }));
-  } else if (facts.empty) {
-    criterion = 'facets.matching_seed_space';
-    clause = relate('and', action('fit', { subject: noun('shape', { of: noun('example') }), object: noun('region', { modifier: 'empty' }) }),
-      action('preserve', { subject: noun('placement', { modifier: 'initial' }), object: noun('region', { modifier: 'free' }),
-        destination: { preposition: 'for', term: facts.compound ? noun('piece', { modifier: 'remaining', plural: true })
-          : noun('face', { modifier: 'lateral', plural: true }) }, tense: 'can' }));
-  } else if (facts.side && !facts.knownSide) {
-    criterion = 'facets.test_exposed_branch';
-    clause = relate('so', action('require', { subject: noun('reference'), object: noun('branch', { modifier: 'lateral' }) }),
-      action('test', { subject: noun('face', { modifier: 'exposed' }), object: noun('extension', { modifier: 'lateral' }), tense: 'can' }));
-  } else if (facts.strategy === 'measure_visible_extension') {
-    criterion = 'facets.measure_unconfirmed_extension';
-    clause = all([action('appear', { subject: noun('face', { modifier: 'matching' }), tense: 'past' }),
-      compareTerms(noun('height', { modifier: 'observed' }), 'is less than', noun('height', { of: noun('reference') })),
-      check(action('extend', { subject: noun('click', { modifier: 'next' }), object: noun('face', { modifier: 'lateral', plural: true }), tense: 'can' }))]);
-  } else {
-    criterion = facts.knownSide ? 'facets.reuse_side_effect' : 'facets.reuse_extension';
-    const effect = facts.rise !== null && !facts.compound
-      ? action('extend', { subject: noun('click', { modifier: 'earlier' }), object: noun('face', { modifier: 'lateral', plural: true }), tense: 'past', extent: count('pixel', facts.rise) })
-      : action('confirm', { subject: noun('return', { modifier: 'earlier' }), object: noun('effect', { of: noun('face', { modifier: 'matching' }) }), tense: 'past' });
-    clause = relate('and', effect, facts.compound
-      ? action('need', { subject: noun('arrangement'), object: count('piece', facts.remainingUnits, undefined, 'remaining') })
-      : compareTerms(noun('height', { modifier: 'observed' }), 'is less than', noun('height', { of: noun('reference') })));
-  }
-  return choiceRationale(criterion, clause, { ...facts }, evidence, { goal: action('match', { object: noun('shape', { of: noun('reference') }) }) });
-}
+export { facetGrowthRationale, type FacetGrowthFacts } from './choice-facet-growth-rationale.ts';
 
 export interface SharedRelationFacts {
   selected: number; mask: number; flips: number; sign: number; pairs: number; moved: number; seated: number; targets: number;

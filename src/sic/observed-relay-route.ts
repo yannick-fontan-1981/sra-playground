@@ -1,3 +1,6 @@
+import { observedRelayDetailRationale } from './choice-observed-relay-rationale.ts';
+import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
+import { observedSettledRegions, observedTrackedRegions } from './completion-evidence.ts';
 import { relayChoiceRationale } from './choice-structure-rationales.ts';
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import type { NativeCommand, NativeFamily, NativeObservation, NativePoint, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
@@ -19,7 +22,7 @@ type Local = { epoch: number; scene: RelayScene; route: RelayRoute; bindings: Re
   directions: Record<number, number>; seen: Record<number, string[]>; facts: string[]; stopped: boolean;
   bindingRefs?: Record<number, string>; directionRefs?: Record<number, string>; phaseDirections?: Record<string, number | null>; pendingPhases?: Record<number, string[]> };
 type Decision = { strategy: Strategy; command: NativeCommand; slot: number | null; phase: string | null; direction: number | null;
-  leg?: RelayLeg; turns?: { chosen: number; other: number } };
+  currentDirection?: number; leg?: RelayLeg; turns?: { chosen: number; other: number } };
 type Proposal = NativeProposal & { decision: Decision; local: Local; needId: string };
 type Result = { valid: boolean; body?: string; direction?: number | null; phase?: string; recognized?: boolean };
 
@@ -51,8 +54,14 @@ function chooseRelay(local: Local, view: RelayScene, rows: NativeRows, witness: 
   if (gap === 0) return null;
   const forward = gap <= witness.count / 2;
   return { strategy: 'align_relay_with_receiver', command: command(forward ? witness.forward : witness.reverse), slot, phase,
-    direction: mod(current + (forward ? 1 : -1), witness.count), leg: next,
+    direction: mod(current + (forward ? 1 : -1), witness.count), currentDirection: current, leg: next,
     turns: forward ? { chosen: gap, other: witness.count - gap } : { chosen: witness.count - gap, other: gap } };
+}
+
+function relayFocus(scene: RelayScene, route: RelayRoute) {
+  return [{ label: 'Source, ordered relay route, receiver and controls',
+    box: encloseReturnRegions(scene.frame, [...scene.controls.map(control => control.bbox), route.source.bbox,
+      ...route.legs.flatMap(leg => [leg.body.bbox, leg.receiver.bbox]), scene.goal.bbox]) }];
 }
 
 function receiverDirection({ body, receiver }: RelayLeg) {
@@ -228,11 +237,21 @@ export function createSicObservedRelayRoute(): NativeFamily<Proposal> {
         satisfactionContract: 'public_route_prepared_and_official_progress_observed' };
       const need = { ...objective, id: sicNeedId(objective), status: 'assigned', evidence };
       const id = 'relay-route:' + need.id;
+      const detailedChoice = observedRelayDetailRationale({ strategy: decision.strategy, command: action,
+        slot: decision.slot, linked: Boolean(traceableControl), selected: state.selected,
+        phase: decision.phase, direction: decision.direction, currentDirection: decision.currentDirection ?? null,
+        chosenTurns: decision.turns?.chosen ?? null, otherTurns: decision.turns?.other ?? null,
+        controls: state.scene.controls.map(item => currentRelayControl(view, item) ?? item), goal: view.goal, route,
+        bindings: state.bindings, directions: state.directions, bindingRefs: state.bindingRefs ?? {}, directionRefs: state.directionRefs ?? {},
+        calibration: { origin: memory.origin, count: memory.count, forward: memory.forward, reverse: memory.reverse,
+          launch: memory.launch, angles: memory.angles }, phaseDirections: state.phaseDirections ?? {} },
+        [...new Set([...evidence, ...Object.values(state.bindingRefs ?? {}), ...Object.values(state.directionRefs ?? {})])]);
       return { status: 'proposed', kind: observedRelayRouteId, actions, local: state, decision, needId: need.id,
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         steps: [{ action, ...(binding ? { point_binding: binding } : {}), expected_after: decision.direction,
           resolutionExplanation: { ...explainRelayChoice(decision, state, Boolean(traceableControl)),
-            choice: relayChoiceRationale({ strategy: decision.strategy, command: action.action_ref, slot: decision.slot, linked: Boolean(traceableControl),
+            boardFocus: relayFocus(state.scene, route),
+            choice: detailedChoice ?? relayChoiceRationale({ strategy: decision.strategy, command: action.action_ref, slot: decision.slot, linked: Boolean(traceableControl),
               bound: decision.slot !== null && Boolean(state.bindings[decision.slot]), legs: route.legs.length, phase: decision.phase,
               direction: decision.direction, targetDirection: decision.leg?.direction, chosenTurns: decision.turns?.chosen, otherTurns: decision.turns?.other,
               bindings: state.bindings, directions: state.directions, route }, [...new Set([...evidence,
@@ -266,7 +285,12 @@ export function createSicObservedRelayRoute(): NativeFamily<Proposal> {
       if (witness && before.level_epoch === after.level_epoch) {
         local = observeRecalledRelay(proposal, witness, first, second, after.observation_ref).local;
       }
-      return { events: [], ...reviewed?.proof };
+      const focus = relayFocus(proposal.local.scene, proposal.local.route);
+      if (reviewed?.proof?.resolutionCompletion) return { events: [], ...reviewed.proof,
+        resolutionCompletion: { ...reviewed.proof.resolutionCompletion, bounds: focus[0]!.box, focus } };
+      const resolutionAnimation = before.level_epoch === after.level_epoch
+        ? observedTrackedRegions(frames, second, focus) ?? observedSettledRegions(first, second, focus) : undefined;
+      return { events: [], ...reviewed?.proof, ...(resolutionAnimation ? { resolutionAnimation } : {}) };
     },
     state: () => ({ calibration, witness, local }),
     restore(value: NativeRecord) {

@@ -1,0 +1,49 @@
+{
+  "schema": "sic.clarity-lot-4.series-review.v1",
+  "series": 5,
+  "games": [
+    "PORT",
+    "S5I5",
+    "SC25"
+  ],
+  "nativeSourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+  "nativeRunId": 48395000648,
+  "sourceComparedToSha": "822f7bb72ed008baf0704e9d6761283b1546147c",
+  "reviewedActions": 162,
+  "reviewedFields": 486,
+  "unreviewedActions": 359,
+  "ratings": {
+    "PORT": 2.0,
+    "S5I5": 1.9,
+    "SC25": 1.6
+  },
+  "qualifications": {
+    "Why": {
+      "orange": 162
+    },
+    "Check": {
+      "pass": 6,
+      "orangeAbsent": 156
+    },
+    "Observed": {
+      "pass": 1,
+      "orange": 161
+    }
+  },
+  "producerCorrectionsDone": false,
+  "replayDone": false,
+  "files": [
+    "PORT-review.md",
+    "PORT-review.json",
+    "PORT-review.json.gz",
+    "S5I5-review.md",
+    "S5I5-review.json",
+    "S5I5-review.json.gz",
+    "SC25-review.md",
+    "SC25-review.json",
+    "SC25-review.json.gz",
+    "producer-ownership-addendum.md",
+    "producer-ownership-addendum.json"
+  ],
+  "nextExactAction": "Corriger les producteurs propres PORT/S5I5/SC25 en modules dédiés sans changer les décisions, commencer par PORT remainingVisits=0 ; tests causaux ciblés puis rejeux L1 centralisés par le parent. Conserver les revues F comme historique."
+}

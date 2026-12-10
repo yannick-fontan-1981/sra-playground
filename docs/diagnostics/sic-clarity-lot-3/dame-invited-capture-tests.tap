@@ -1,0 +1,15 @@
+✔ the public first board locates the selection without borrowing the landings only observed afterwards (24.897139ms)
+✔ the next action names both actually offered cells, the selected source and the first untried click (22.64148ms)
+✔ missing evidence, a displaced click, occupied landing or unavailable geometry cannot be certified (19.794583ms)
+✔ a different measured grid maps the same logical discovery to different public pixels (3.856873ms)
+✔ the final capture retains source, victim, landing and the surviving-color check; a contradictory source color fails closed (1.538587ms)
+✔ planned selection explains a complete modeled route; a shortened route cannot announce the final goal (1.406427ms)
+✔ captured facts remain immutable and future evidence does not become a pre-command explanation (7.55161ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 347.620728

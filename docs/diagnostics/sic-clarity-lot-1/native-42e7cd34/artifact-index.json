@@ -1,0 +1,132 @@
+{
+  "schema": "sic.clarity-lot-1-artifact.v1",
+  "sourceSha": "42e7cd34789dd5807f255b8952930dd635c1bd3d",
+  "runId": 48471840399,
+  "artifactId": 16366822585,
+  "archiveSha256": "92475ed66f197cdcdc1680c7b32ebf539e32667020410fbcbdf7e89d783ddfcd",
+  "nativeVerified": true,
+  "levels": 18,
+  "actions": 1015,
+  "eventTracesMatchF": true,
+  "resets": 0,
+  "undos": 0,
+  "editorialApproval": false,
+  "files": [
+    {
+      "path": "CD82-comparisons.pending.json.gz",
+      "sha256": "715efba1432c9fff598274d6a312287f1ce7688a3e62ffb62fdbecce9b2cff84",
+      "bytes": 62481
+    },
+    {
+      "path": "CD82-reading.json.gz",
+      "sha256": "b12334621c4430a84abfb548bac9eeb96ee2834d6f3c910a062d21cb8384d328",
+      "bytes": 43521
+    },
+    {
+      "path": "CD82-receipt.json",
+      "sha256": "1e55b0b0d258814c000419041ac25cd1f488eb0e83bd2c3585b2d237d7f52800",
+      "bytes": 36196
+    },
+    {
+      "path": "CD82-route-comparison.json",
+      "sha256": "2206f3ac6e63402435b1c118890724a9f9a18f03aaae2f881b7f38a9f785967d",
+      "bytes": 3518
+    },
+    {
+      "path": "CD82-source-proof.json.gz",
+      "sha256": "92d93b7106446df09b3914b931c61f563e0ae422e334cef21718eff0f9be2198",
+      "bytes": 447099
+    },
+    {
+      "path": "DC22-comparisons.pending.json.gz",
+      "sha256": "f430bfdd896b4618c01feb38802da8ac47f36aec8cb1772b23fe74e2be97e74d",
+      "bytes": 239755
+    },
+    {
+      "path": "DC22-reading.json.gz",
+      "sha256": "f7f751152cb35a35af41c1d4f9afa2ab3083206391ab23840ad6d435b53cef15",
+      "bytes": 180701
+    },
+    {
+      "path": "DC22-receipt.json",
+      "sha256": "4dde1131268555ff6743cbd7b0a486276f0aef0afc7c71f7b6daa0d95169bb1e",
+      "bytes": 182647
+    },
+    {
+      "path": "DC22-route-comparison.json",
+      "sha256": "8243c341e7ff4b6455bb6118496803c14b1e22e1ea22897c5c949c8765fa6bf9",
+      "bytes": 4434
+    },
+    {
+      "path": "DC22-source-proof.json.gz",
+      "sha256": "722362f02bb38d9776d66028cf33478808e5712a1561ce2cb4b6306e20a53129",
+      "bytes": 2495178
+    },
+    {
+      "path": "ETAG-comparisons.pending.json.gz",
+      "sha256": "2be8f862748b255986a06ccea49f41f50ecf9443ce43f2de6bf6ebb9e28169a8",
+      "bytes": 133391
+    },
+    {
+      "path": "ETAG-reading.json.gz",
+      "sha256": "f9f32b1904e8735c64a7082739bffda82ccedcf611b878b6c873609d4519acb4",
+      "bytes": 65802
+    },
+    {
+      "path": "ETAG-receipt.json",
+      "sha256": "38bd2af4230c4c24fb6fdbec5beb992ad14a9b2657eded056c62ac65985075f9",
+      "bytes": 78612
+    },
+    {
+      "path": "ETAG-route-comparison.json",
+      "sha256": "db050653eebadf56b1a498cce51315cb306fbed3d31a57acd3bc5878f47043e2",
+      "bytes": 3520
+    },
+    {
+      "path": "ETAG-source-proof.json.gz",
+      "sha256": "0d167d6b3bf552609bd05ca9879ab8434ce38c910fac08195c0c4b4071787d21",
+      "bytes": 1256795
+    },
+    {
+      "path": "code-validation.json",
+      "sha256": "fe9976e0eac7e276802e364adf8da4dd8d5fad98280e75cc3d435e1efca06495",
+      "bytes": 292
+    },
+    {
+      "path": "manifest.json",
+      "sha256": "925ee7d1acbc1eef8ae3dce4324b0b9afbf807d50fcb8c315323137e234a0476",
+      "bytes": 9976
+    },
+    {
+      "path": "source-sha.txt",
+      "sha256": "deb9984972604ae3ff139fc388ea9cf16447305cfd43da7db474c0777351bcb5",
+      "bytes": 41
+    },
+    {
+      "path": "viewer/cd82.json.gz",
+      "sha256": "f865ad8b8ea931793911195589a73984ba4785dc854dcd80d34fa9033c33e5a5",
+      "bytes": 196565
+    },
+    {
+      "path": "viewer/dc22.json.gz",
+      "sha256": "7d8c27cd1ab521112810af09a99eb885af69639821be5f2f7a6d31a6d0f6ac4f",
+      "bytes": 1736015
+    },
+    {
+      "path": "viewer/etag.json.gz",
+      "sha256": "a124c021fc7156325cdd0d9582ac35b137485bc996503c61274aa6ee14856c32",
+      "bytes": 1078267
+    },
+    {
+      "path": "viewer/manifest.json",
+      "sha256": "3b551103e3654001909c36a453dd4f278ab5be28d7d6cdcfdee722e60ff305da",
+      "bytes": 637
+    },
+    {
+      "path": "independent-verification.json",
+      "sha256": "736fe3e1fff3a14e492fc1cfacfc8a1bea7718aeb9dd5e74dba392979f434231",
+      "bytes": 1657
+    }
+  ],
+  "rawLogs": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48471840399/artifacts/16366822585"
+}

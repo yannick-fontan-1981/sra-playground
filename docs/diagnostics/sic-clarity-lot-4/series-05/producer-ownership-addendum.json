@@ -1,0 +1,147 @@
+{
+  "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+  "comparedBranch": "822f7bb72ed008baf0704e9d6761283b1546147c",
+  "gamesScanned": 109,
+  "series5": {
+    "PORT": {
+      "functions": [
+        "pairedPassageChoice"
+      ],
+      "callers": [
+        "src/sic/paired-passage.ts"
+      ],
+      "nativeOnlyInF": {
+        "PORT": 110
+      },
+      "ownCases": [
+        "PORT-C1",
+        "PORT-C2",
+        "PORT-C3"
+      ],
+      "sharedCases": [
+        "PORT-C4",
+        "PORT-C5"
+      ]
+    },
+    "S5I5": {
+      "functions": [
+        "gaugeChoice",
+        "gaugeChoiceRationale"
+      ],
+      "callers": [
+        "src/sic/marked-gauge.ts",
+        "src/sic/coupled-gauge-route.ts"
+      ],
+      "nativeOnlyInF": {
+        "S5I5": 252
+      },
+      "ownCases": [
+        "S5I5-C1",
+        "S5I5-C2",
+        "S5I5-C3",
+        "S5I5-C4",
+        "S5I5-C5",
+        "S5I5-C6"
+      ],
+      "mixedCases": [
+        "S5I5-C7"
+      ]
+    },
+    "SC25": {
+      "functions": [
+        "cuePreparationChoice"
+      ],
+      "callers": [
+        "src/sic/reproduce-cue.ts"
+      ],
+      "nativeOnlyInF": {
+        "SC25": 151
+      },
+      "ownCases": [
+        "SC25-C1",
+        "SC25-C2",
+        "SC25-C4",
+        "SC25-C5",
+        "SC25-C6"
+      ],
+      "mixedCases": [
+        "SC25-C3"
+      ],
+      "sharedCases": [
+        "SC25-C7",
+        "SC25-C8"
+      ]
+    }
+  },
+  "nativeCounts": {
+    "paired-passage.visit-coverage-and-pairing-evidence.v1": {
+      "PORT": 110
+    },
+    "gauge.compare_matching_controls": {
+      "S5I5": 2
+    },
+    "gauge.reuse_positive_increment": {
+      "S5I5": 11
+    },
+    "gauges.": {
+      "S5I5": 239
+    },
+    "reproduce-cue.pattern-evidence-and-route-prerequisites.v1": {
+      "SC25": 151
+    }
+  },
+  "CN04": {
+    "cavity-access.measured-stop-or-contrasting-control.v1": {
+      "AS66": 90,
+      "CN04": 1,
+      "DC22": 4,
+      "FITE": 22,
+      "THER": 4,
+      "TRIA": 9,
+      "WA30": 7
+    },
+    "coupled.measure_untested_direction": {
+      "AS66": 13,
+      "CN04": 17,
+      "COLM": 6,
+      "GMAP": 4,
+      "LS19": 1,
+      "M0R0": 16,
+      "SS01": 1,
+      "SS04": 1,
+      "TR87": 4,
+      "TU93": 8
+    },
+    "ports.approach_temporary_overlap": {
+      "CN04": 3
+    },
+    "ports.identify_responsive_piece": {
+      "CN04": 8
+    },
+    "ports.measure_unused_control": {
+      "CN04": 21
+    },
+    "ports.reuse_measured_rotation": {
+      "CN04": 12
+    },
+    "ports.reveal_unmeasured_connections": {
+      "CN04": 13
+    },
+    "ports.select_displaced_piece": {
+      "CN04": 10
+    },
+    "ports.shortest_separated_route": {
+      "CN04": 128
+    },
+    "ports.test_local_shape_control": {
+      "CN04": 12
+    },
+    "ports.test_required_rotation": {
+      "CN04": 5
+    },
+    "ports.test_temporary_overlap": {
+      "CN04": 10
+    }
+  },
+  "classificationCorrection": "portChoiceRationale est propre àCN04 sur F (222actions), tandis que cavityAccessChoice et coupledChoiceRationale ont des usages attestés sur plusieurs lots. Aucune revue déjà committée n’est réécrite ; cet addendum corrige seulement le classement des travaux restants."
+}

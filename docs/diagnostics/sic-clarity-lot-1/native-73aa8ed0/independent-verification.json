@@ -1,0 +1,47 @@
+{
+  "sourceSha": "73aa8ed06f3bfdcf2d64e071d6ae750c8faf2817",
+  "baselineSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+  "checks": [
+    {
+      "code": "ISOS",
+      "levels": 6,
+      "actions": 33,
+      "verifiedNativeLocations": 99,
+      "baselineReceiptSha256": "2168cd06373434c157792fd7b36798943b6f342038016ed87431227ca6189e3e",
+      "trace": "ea3baf915647f9f03c096f4dc90706a06966ef7307f462bd4b9c1263796db9b8",
+      "eventTrace": "3f5e32f74e9ccbc04b330a3a580e98dd65a27b06b49a2f232e215d0653a45c8a",
+      "prefixesAndBudgetsMatchF": true,
+      "resets": 0,
+      "undos": 0,
+      "pendingFields": 99
+    },
+    {
+      "code": "KEYD",
+      "levels": 6,
+      "actions": 153,
+      "verifiedNativeLocations": 459,
+      "baselineReceiptSha256": "454aa45b2a2222a6fdde993533437eb8941b59c71e845c1a15d3f4c166a570f5",
+      "trace": "c62b1a59130ce9841ca5237b33b1925c56e4cfbaf7aee8de293f6e2608542514",
+      "eventTrace": "b8b1e835b077884aab82d69b7f13ba251364e4f2d91c92e64e7bb71deece2c3c",
+      "prefixesAndBudgetsMatchF": true,
+      "resets": 0,
+      "undos": 0,
+      "pendingFields": 459
+    },
+    {
+      "code": "SB26",
+      "levels": 8,
+      "actions": 124,
+      "verifiedNativeLocations": 372,
+      "baselineReceiptSha256": "f29d42dab974c73ac7694383882a367e679ac81b270fb0d5154d0d7676d841a5",
+      "trace": "f3277035290297a66c05ed209b7b84e743dc9c06ef151bb27ff3dd5c058dfe8c",
+      "eventTrace": "e926963b82a309d7062f53bc8af655282b5eced4b66ca38c38a117a55bea703a",
+      "prefixesAndBudgetsMatchF": true,
+      "resets": 0,
+      "undos": 0,
+      "pendingFields": 372
+    }
+  ],
+  "verified": true,
+  "editorialApproval": false
+}

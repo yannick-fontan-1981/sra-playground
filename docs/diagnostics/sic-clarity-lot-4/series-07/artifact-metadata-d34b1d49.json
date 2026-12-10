@@ -1,0 +1,29 @@
+{
+  "schema": "sic.lot4.artifact-integrity.v1",
+  "sourceSha": "d34b1d497de7a9d7ef388d6a1b864c5b6aaaa1da",
+  "runId": 48493388728,
+  "jobId": 148969570298,
+  "artifactId": 16376052368,
+  "artifactName": "sic-clarity-lot-4-d34b1d497de7a9d7ef388d6a1b864c5b6aaaa1da-1",
+  "bytes": 44084794,
+  "sha256": "a82348d9882740c4ed0e4a63ae874450e7ee3f39dd1fde248bb1ddaab603c82a",
+  "digestAuthority": "GitHub artifact metadata",
+  "independentArchiveDownloadAndHash": false,
+  "reason": "Local executor offline; exact final receipt and 613 native review rows recovered from successful GitHub job log; artifact digest read from GitHub API.",
+  "receiptMarker": "SIC_SERIES",
+  "reviewRowsInLog": 613,
+  "validation": {
+    "typecheck": {
+      "exitCode": 0,
+      "signal": null
+    },
+    "targeted-tests": {
+      "exitCode": 0,
+      "signal": null
+    },
+    "native-replay": {
+      "exitCode": 0,
+      "signal": null
+    }
+  }
+}

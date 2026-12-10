@@ -1,0 +1,5481 @@
+{
+  "schema": "sic.lot5-common-integration-cases.v1",
+  "game": "LS20",
+  "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+  "nativeRunId": 48395000648,
+  "baseMain": "966661d1a2537918c5bb9be20f980efafdabd2ef",
+  "scope": {
+    "receiptActionsReadInOrder": 393,
+    "fullPairedActions": [
+      1,
+      346,
+      393
+    ],
+    "fields": 9,
+    "additionalFactsOnlyActions": [
+      2,
+      287
+    ],
+    "rawRowsReextracted": false,
+    "visuallyInspectedNativeCrops": 0
+  },
+  "ownership": {
+    "sic_framed_contact": {
+      "actions": 392,
+      "consumers": [
+        "WA30",
+        "TR87",
+        "LS20",
+        "LS19"
+      ],
+      "outsideLot5": [
+        "WA30",
+        "LS19"
+      ]
+    },
+    "sic_public_input_exploration": {
+      "actions": 1,
+      "consumers": [
+        "UPST",
+        "TRIA",
+        "TRCP",
+        "THER",
+        "SS05",
+        "SS04",
+        "SS03",
+        "SS02",
+        "SS01",
+        "SMLP",
+        "SERI",
+        "SEQN",
+        "SELE",
+        "REGN",
+        "RECR",
+        "ONDE",
+        "LS20",
+        "LF52",
+        "GRAV",
+        "GORI",
+        "GMAP",
+        "GLOB",
+        "FITE",
+        "DC22",
+        "CONN",
+        "COMB",
+        "CATR"
+      ],
+      "outsideLot5": [
+        "UPST",
+        "THER",
+        "SS05",
+        "SS04",
+        "SS03",
+        "SS02",
+        "SS01",
+        "SMLP",
+        "SERI",
+        "SEQN",
+        "SELE",
+        "REGN",
+        "RECR",
+        "LF52",
+        "GORI",
+        "FITE",
+        "DC22",
+        "CONN",
+        "COMB",
+        "CATR"
+      ]
+    }
+  },
+  "historicalRating": {
+    "score": 2.2,
+    "preserved": true,
+    "scope": [
+      "LS20:L1:action:1",
+      "LS20:L7:action:346",
+      "LS20:L7:action:393"
+    ]
+  },
+  "decisiveCoverageHistorical": {
+    "numerator": 1,
+    "denominator": 37,
+    "score": 0.1,
+    "scope": "Presence of composed reason, expectation and result plus retained source facts and prior evidence at mechanically identified moments; not semantic qualification."
+  },
+  "implementationStatus": "deferred_common_integration",
+  "fields": [
+    {
+      "id": "LS20:L1:action:1:why",
+      "game": "LS20",
+      "action": 1,
+      "level": 1,
+      "field": "why",
+      "texts": {
+        "inherited": "The board offers directional commands, and SIC still needs to identify which piece responds to one.",
+        "composed": "The control of the piece remains unclear so Up ranks first among the untested commands to measure the translation."
+      },
+      "textSha256": {
+        "inherited": "4454a2fc536782175b422d95c56fd7768f2ded7a0ae1e5d370a14e764dfd3a3c",
+        "composed": "4da4a60d160abb46e38ba9e23c86a375701fa03b7b5a559872ccef5647128e39"
+      },
+      "editorialVerdict": "pass_text_candidate",
+      "reason": "Input order and unresolved control are faithful; no controlled piece is assigned prematurely.",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "evidence": {
+        "detail": {
+          "artifact": "choice-rationale-lot-17-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "c89d573fe930e5dbed48bdd6d438fdebf96e31523f8cc6eaaf9ad757626a4107",
+          "member": "candidate.jsonl.audit.jsonl",
+          "offset": 0,
+          "bytes": 69560,
+          "sha256": "4a63b64bdff4ef536a46b0da7a4edb8f44895ca9f014451e328d383733e88629"
+        },
+        "executed": {
+          "artifact": "choice-rationale-lot-17-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "c89d573fe930e5dbed48bdd6d438fdebf96e31523f8cc6eaaf9ad757626a4107",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 0,
+          "bytes": 49997,
+          "sha256": "3b1463ee0c47b658410170cd596b3882fe0c31672a33f4c35d519b7bd378ffb8"
+        },
+        "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:f530cf6adb4a6d0f",
+        "sourceChoiceSha256": "b97f6dec1dbbb5fb8168290fe04c770fd399a772b6cb116d0c982a728d51bff5",
+        "knownCitedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:f530cf6adb4a6d0f"
+        ],
+        "citedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:f530cf6adb4a6d0f"
+        ],
+        "beforeSha256": "b867021848d2e6b447b8571a20feb01cd606e9a2e9e9f47ea02cd975e0f7110b",
+        "publicCommandSha256": "037c9214eef74cc3887f3a4f085b4e17d76280dafd273b0ee160c09c4ba1cfd4",
+        "acquired": {
+          "artifact": "choice-rationale-lot-17-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "c89d573fe930e5dbed48bdd6d438fdebf96e31523f8cc6eaaf9ad757626a4107",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 49997,
+          "bytes": 6295,
+          "sha256": "7e9586afd688915a8da20627af2b8e7ba38312e6a13a462c2fcc540f50c14fff"
+        }
+      },
+      "admissionChanged": false
+    },
+    {
+      "id": "LS20:L1:action:1:check",
+      "game": "LS20",
+      "action": 1,
+      "level": 1,
+      "field": "check",
+      "texts": {
+        "inherited": "Compare the positions of the shapes and check for one that moves by a regular step.",
+        "composed": null
+      },
+      "textSha256": {
+        "inherited": "6f2cd8407f812b422eff7ace2cc71ca792e5075b63fb2870f32e8b2bf07789d9",
+        "composed": null
+      },
+      "editorialVerdict": "retain_orange",
+      "reason": "No composed check for regular displacement.",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "evidence": {
+        "detail": {
+          "artifact": "choice-rationale-lot-17-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "c89d573fe930e5dbed48bdd6d438fdebf96e31523f8cc6eaaf9ad757626a4107",
+          "member": "candidate.jsonl.audit.jsonl",
+          "offset": 0,
+          "bytes": 69560,
+          "sha256": "4a63b64bdff4ef536a46b0da7a4edb8f44895ca9f014451e328d383733e88629"
+        },
+        "executed": {
+          "artifact": "choice-rationale-lot-17-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "c89d573fe930e5dbed48bdd6d438fdebf96e31523f8cc6eaaf9ad757626a4107",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 0,
+          "bytes": 49997,
+          "sha256": "3b1463ee0c47b658410170cd596b3882fe0c31672a33f4c35d519b7bd378ffb8"
+        },
+        "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:f530cf6adb4a6d0f",
+        "sourceChoiceSha256": "b97f6dec1dbbb5fb8168290fe04c770fd399a772b6cb116d0c982a728d51bff5",
+        "knownCitedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:f530cf6adb4a6d0f"
+        ],
+        "citedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:f530cf6adb4a6d0f"
+        ],
+        "beforeSha256": "b867021848d2e6b447b8571a20feb01cd606e9a2e9e9f47ea02cd975e0f7110b",
+        "publicCommandSha256": "037c9214eef74cc3887f3a4f085b4e17d76280dafd273b0ee160c09c4ba1cfd4",
+        "acquired": {
+          "artifact": "choice-rationale-lot-17-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "c89d573fe930e5dbed48bdd6d438fdebf96e31523f8cc6eaaf9ad757626a4107",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 49997,
+          "bytes": 6295,
+          "sha256": "7e9586afd688915a8da20627af2b8e7ba38312e6a13a462c2fcc540f50c14fff"
+        }
+      },
+      "admissionChanged": false
+    },
+    {
+      "id": "LS20:L1:action:1:observed",
+      "game": "LS20",
+      "action": 1,
+      "level": 1,
+      "field": "observed",
+      "texts": {
+        "inherited": "A visible shape moved from (34, 45) to (34, 40) in board pixels. A patch of 2 connected pixels changed from one color to another between row 62, column 14 and row 63, column 14.",
+        "composed": "A pattern moved from pixel (35, 46) to pixel (35, 41)."
+      },
+      "textSha256": {
+        "inherited": "a9bb83c317676939e0c9eb8ac24f1a6c84487b79d7bb1c32a57c2ed67837ec26",
+        "composed": "25e0e42bd2f2191a131a4e7c1922899f8c0bfcbd80a990266ca1c77c532561ff"
+      },
+      "editorialVerdict": "retain_orange",
+      "reason": "Drops the separate two-pixel change before any reserve calibration.",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "evidence": {
+        "detail": {
+          "artifact": "choice-rationale-lot-17-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "c89d573fe930e5dbed48bdd6d438fdebf96e31523f8cc6eaaf9ad757626a4107",
+          "member": "candidate.jsonl.audit.jsonl",
+          "offset": 0,
+          "bytes": 69560,
+          "sha256": "4a63b64bdff4ef536a46b0da7a4edb8f44895ca9f014451e328d383733e88629"
+        },
+        "executed": {
+          "artifact": "choice-rationale-lot-17-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "c89d573fe930e5dbed48bdd6d438fdebf96e31523f8cc6eaaf9ad757626a4107",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 0,
+          "bytes": 49997,
+          "sha256": "3b1463ee0c47b658410170cd596b3882fe0c31672a33f4c35d519b7bd378ffb8"
+        },
+        "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:f530cf6adb4a6d0f",
+        "sourceChoiceSha256": "b97f6dec1dbbb5fb8168290fe04c770fd399a772b6cb116d0c982a728d51bff5",
+        "knownCitedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:f530cf6adb4a6d0f"
+        ],
+        "citedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:f530cf6adb4a6d0f"
+        ],
+        "beforeSha256": "b867021848d2e6b447b8571a20feb01cd606e9a2e9e9f47ea02cd975e0f7110b",
+        "publicCommandSha256": "037c9214eef74cc3887f3a4f085b4e17d76280dafd273b0ee160c09c4ba1cfd4",
+        "acquired": {
+          "artifact": "choice-rationale-lot-17-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "c89d573fe930e5dbed48bdd6d438fdebf96e31523f8cc6eaaf9ad757626a4107",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 49997,
+          "bytes": 6295,
+          "sha256": "7e9586afd688915a8da20627af2b8e7ba38312e6a13a462c2fcc540f50c14fff"
+        }
+      },
+      "admissionChanged": false
+    },
+    {
+      "id": "LS20:L7:action:346:why",
+      "game": "LS20",
+      "action": 346,
+      "level": 7,
+      "field": "why",
+      "texts": {
+        "inherited": "The exit needs a different orientation. If the station repeats the observed turn, 2 contacts would align the motif. The route to row 36, column 55 takes 20 moves. The gauge shows 15 moves available. The route includes the refill at row 51, column 55. The plan projects 16 moves left on arrival.",
+        "composed": "The current orientation does not match the orientation of the exit so check whether the selected contact may change the orientation to preserve the shape and the modeled alignment requires 2 contacts and 20 required moves exceed 15 available moves so the complete route requires the refill."
+      },
+      "textSha256": {
+        "inherited": "fcf50bda586e947076ef9147e98c148b8b36f1c9dce6797d8b2ff31e1129e44d",
+        "composed": "bfcc18015e300e19d55d93305e87e3f6cef29f43dd3a6e19db628abde856bc0e"
+      },
+      "editorialVerdict": "retain_orange",
+      "reason": "Current approach is conflated with future rotation contact; mobile station prediction, acquired rotation and refill need their scope.",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "evidence": {
+        "detail": {
+          "artifact": "choice-rationale-lot-17-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "c89d573fe930e5dbed48bdd6d438fdebf96e31523f8cc6eaaf9ad757626a4107",
+          "member": "candidate.jsonl.audit.jsonl",
+          "offset": 116644525,
+          "bytes": 348802,
+          "sha256": "8dc84d0d02966a3e26aaf67c5daaee8a5770cedcd70bd9c2ed3b995f5b4dd45d"
+        },
+        "executed": {
+          "artifact": "choice-rationale-lot-17-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "c89d573fe930e5dbed48bdd6d438fdebf96e31523f8cc6eaaf9ad757626a4107",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 112483161,
+          "bytes": 242158,
+          "sha256": "9cbdbf12930cb28fb486c918c45b75169a348a249ddf5e9b5ae1aa327b535c7f"
+        },
+        "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:346:frame:8732fd448bf02951",
+        "sourceChoiceSha256": "060aba68a33fd3be79bbb754ac286d9f3814280185cffa31007f748faaa221f1",
+        "knownCitedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:346:frame:8732fd448bf02951",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:339:frame:98c73f3c7cdb2b63",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:340:frame:ee5e4d3b53be8084",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:341:frame:13baef9816070c39",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:342:frame:8665bdde5663e15e",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:343:frame:aefd1c0091a2f304",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:344:frame:8929213665ec675c",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:345:frame:a71490f12e8fda45"
+        ],
+        "citedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:346:frame:8732fd448bf02951",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:339:frame:98c73f3c7cdb2b63",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:340:frame:ee5e4d3b53be8084",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:341:frame:13baef9816070c39",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:342:frame:8665bdde5663e15e",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:343:frame:aefd1c0091a2f304",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:344:frame:8929213665ec675c",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:345:frame:a71490f12e8fda45"
+        ],
+        "beforeSha256": "d8f0b01861e0f5ea7e0bed6f7e0078c71abcb1d2ccd1ef4faf4ed18d2f14b5de",
+        "publicCommandSha256": "037c9214eef74cc3887f3a4f085b4e17d76280dafd273b0ee160c09c4ba1cfd4",
+        "acquired": {
+          "artifact": "choice-rationale-lot-17-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "c89d573fe930e5dbed48bdd6d438fdebf96e31523f8cc6eaaf9ad757626a4107",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 112725319,
+          "bytes": 101043,
+          "sha256": "c217bbe90a2dab018058d3c089b8f99a992cb6bf263b2ac427ae06a7610c1a44"
+        }
+      },
+      "admissionChanged": false
+    },
+    {
+      "id": "LS20:L7:action:346:check",
+      "game": "LS20",
+      "action": 346,
+      "level": 7,
+      "field": "check",
+      "texts": {
+        "inherited": "Check the piece at row 36, column 10. Check the map and the movement reserve after the step.",
+        "composed": null
+      },
+      "textSha256": {
+        "inherited": "e1958b21e7b74a2b3271fdd5e825e9c15a9b68b2d48e5a34b4d313ad90acbd53",
+        "composed": null
+      },
+      "editorialVerdict": "retain_orange",
+      "reason": "No separate composed checks for next position, motif and reserve.",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "evidence": {
+        "detail": {
+          "artifact": "choice-rationale-lot-17-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "c89d573fe930e5dbed48bdd6d438fdebf96e31523f8cc6eaaf9ad757626a4107",
+          "member": "candidate.jsonl.audit.jsonl",
+          "offset": 116644525,
+          "bytes": 348802,
+          "sha256": "8dc84d0d02966a3e26aaf67c5daaee8a5770cedcd70bd9c2ed3b995f5b4dd45d"
+        },
+        "executed": {
+          "artifact": "choice-rationale-lot-17-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "c89d573fe930e5dbed48bdd6d438fdebf96e31523f8cc6eaaf9ad757626a4107",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 112483161,
+          "bytes": 242158,
+          "sha256": "9cbdbf12930cb28fb486c918c45b75169a348a249ddf5e9b5ae1aa327b535c7f"
+        },
+        "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:346:frame:8732fd448bf02951",
+        "sourceChoiceSha256": "060aba68a33fd3be79bbb754ac286d9f3814280185cffa31007f748faaa221f1",
+        "knownCitedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:346:frame:8732fd448bf02951",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:339:frame:98c73f3c7cdb2b63",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:340:frame:ee5e4d3b53be8084",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:341:frame:13baef9816070c39",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:342:frame:8665bdde5663e15e",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:343:frame:aefd1c0091a2f304",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:344:frame:8929213665ec675c",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:345:frame:a71490f12e8fda45"
+        ],
+        "citedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:346:frame:8732fd448bf02951",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:339:frame:98c73f3c7cdb2b63",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:340:frame:ee5e4d3b53be8084",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:341:frame:13baef9816070c39",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:342:frame:8665bdde5663e15e",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:343:frame:aefd1c0091a2f304",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:344:frame:8929213665ec675c",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:345:frame:a71490f12e8fda45"
+        ],
+        "beforeSha256": "d8f0b01861e0f5ea7e0bed6f7e0078c71abcb1d2ccd1ef4faf4ed18d2f14b5de",
+        "publicCommandSha256": "037c9214eef74cc3887f3a4f085b4e17d76280dafd273b0ee160c09c4ba1cfd4",
+        "acquired": {
+          "artifact": "choice-rationale-lot-17-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "c89d573fe930e5dbed48bdd6d438fdebf96e31523f8cc6eaaf9ad757626a4107",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 112725319,
+          "bytes": 101043,
+          "sha256": "c217bbe90a2dab018058d3c089b8f99a992cb6bf263b2ac427ae06a7610c1a44"
+        }
+      },
+      "admissionChanged": false
+    },
+    {
+      "id": "LS20:L7:action:346:observed",
+      "game": "LS20",
+      "action": 346,
+      "level": 7,
+      "field": "observed",
+      "texts": {
+        "inherited": "The piece reached row 36, column 10. The displayed motif stayed the same. The gauge showed 14 moves available after the command.",
+        "composed": "A pattern moved from pixel (10, 41) to pixel (10, 36). The return supported the prediction after Up."
+      },
+      "textSha256": {
+        "inherited": "da626f6ac47aac7e2612bb97e23c85d38ffda443b9a0f8cf7db188e6dfee7faf",
+        "composed": "e27c8d3b6ebb611c3494791ac17483025f09b4311cb5ed91127ad6b2541c811b"
+      },
+      "editorialVerdict": "retain_orange",
+      "reason": "Drops unchanged motif and 14 moves available, leaving the approach question open.",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "evidence": {
+        "detail": {
+          "artifact": "choice-rationale-lot-17-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "c89d573fe930e5dbed48bdd6d438fdebf96e31523f8cc6eaaf9ad757626a4107",
+          "member": "candidate.jsonl.audit.jsonl",
+          "offset": 116644525,
+          "bytes": 348802,
+          "sha256": "8dc84d0d02966a3e26aaf67c5daaee8a5770cedcd70bd9c2ed3b995f5b4dd45d"
+        },
+        "executed": {
+          "artifact": "choice-rationale-lot-17-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "c89d573fe930e5dbed48bdd6d438fdebf96e31523f8cc6eaaf9ad757626a4107",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 112483161,
+          "bytes": 242158,
+          "sha256": "9cbdbf12930cb28fb486c918c45b75169a348a249ddf5e9b5ae1aa327b535c7f"
+        },
+        "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:346:frame:8732fd448bf02951",
+        "sourceChoiceSha256": "060aba68a33fd3be79bbb754ac286d9f3814280185cffa31007f748faaa221f1",
+        "knownCitedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:346:frame:8732fd448bf02951",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:339:frame:98c73f3c7cdb2b63",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:340:frame:ee5e4d3b53be8084",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:341:frame:13baef9816070c39",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:342:frame:8665bdde5663e15e",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:343:frame:aefd1c0091a2f304",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:344:frame:8929213665ec675c",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:345:frame:a71490f12e8fda45"
+        ],
+        "citedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:346:frame:8732fd448bf02951",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:339:frame:98c73f3c7cdb2b63",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:340:frame:ee5e4d3b53be8084",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:341:frame:13baef9816070c39",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:342:frame:8665bdde5663e15e",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:343:frame:aefd1c0091a2f304",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:344:frame:8929213665ec675c",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:345:frame:a71490f12e8fda45"
+        ],
+        "beforeSha256": "d8f0b01861e0f5ea7e0bed6f7e0078c71abcb1d2ccd1ef4faf4ed18d2f14b5de",
+        "publicCommandSha256": "037c9214eef74cc3887f3a4f085b4e17d76280dafd273b0ee160c09c4ba1cfd4",
+        "acquired": {
+          "artifact": "choice-rationale-lot-17-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "c89d573fe930e5dbed48bdd6d438fdebf96e31523f8cc6eaaf9ad757626a4107",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 112725319,
+          "bytes": 101043,
+          "sha256": "c217bbe90a2dab018058d3c089b8f99a992cb6bf263b2ac427ae06a7610c1a44"
+        }
+      },
+      "admissionChanged": false
+    },
+    {
+      "id": "LS20:L7:action:393:why",
+      "game": "LS20",
+      "action": 393,
+      "level": 7,
+      "field": "why",
+      "texts": {
+        "inherited": "The displayed motif matches the remembered exit. The route uses the cells learned earlier to return to it. The route to row 51, column 30 takes 1 move. The gauge shows 9 moves available. The plan projects 8 moves left on arrival.",
+        "composed": "The displayed motif matches the exit so the selected route preserves the motif until the arrival and 1 required move is at most 9 available moves."
+      },
+      "textSha256": {
+        "inherited": "3acba0a95d5cddf6acd4ed332f39d3089424a01ff5a8d40958ce0f63e826f19c",
+        "composed": "18eaf376b27548ab2d61e26c79389918a8cbb1288277088bbe9a144e88aab189"
+      },
+      "editorialVerdict": "retain_orange",
+      "reason": "Matching motif and sufficient reserve are retained, but the immediate target and projected arrival need localization.",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "evidence": {
+        "detail": {
+          "artifact": "choice-rationale-lot-17-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "c89d573fe930e5dbed48bdd6d438fdebf96e31523f8cc6eaaf9ad757626a4107",
+          "member": "candidate.jsonl.audit.jsonl",
+          "offset": 133675160,
+          "bytes": 341637,
+          "sha256": "a73d7a2d126ea27c08489fade577cd7ac0bdcc41a2df904f1e134bf932c21eea"
+        },
+        "executed": {
+          "artifact": "choice-rationale-lot-17-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "c89d573fe930e5dbed48bdd6d438fdebf96e31523f8cc6eaaf9ad757626a4107",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 129275597,
+          "bytes": 246821,
+          "sha256": "fd5c2119cf2dbf4544be4c16289c6d4fd93bff0a938fda5476b1dd341fe05d92"
+        },
+        "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:393:frame:243c2833e79ae24a",
+        "sourceChoiceSha256": "a62de786c91d1fae7c9bdb5d9c1a07238bcb2cf3911868c683ff8b5f0701dee9",
+        "knownCitedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:393:frame:243c2833e79ae24a",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:386:frame:cafcfa9ba4ec28b9",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:387:frame:df8bfcf636e4da44",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:388:frame:9e9bb2a777f6aa37",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:389:frame:d94923dde99a0644",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:390:frame:22763ff2faa759cf",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:391:frame:89be514cac498192",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:392:frame:7db106c213265918"
+        ],
+        "citedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:393:frame:243c2833e79ae24a",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:386:frame:cafcfa9ba4ec28b9",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:387:frame:df8bfcf636e4da44",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:388:frame:9e9bb2a777f6aa37",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:389:frame:d94923dde99a0644",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:390:frame:22763ff2faa759cf",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:391:frame:89be514cac498192",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:392:frame:7db106c213265918"
+        ],
+        "beforeSha256": "f35c59c5d59f7b7333fbd05204e9ce9f186a89e712fe76c150119bde719309ff",
+        "publicCommandSha256": "9e7e65453739bbc64ba155eed18a37bd5fb1196c7f29ded1da660b94414d7ad8",
+        "acquired": {
+          "artifact": "choice-rationale-lot-17-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "c89d573fe930e5dbed48bdd6d438fdebf96e31523f8cc6eaaf9ad757626a4107",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 129522418,
+          "bytes": 98485,
+          "sha256": "a6cff2a9a60fc6278422b9689212df72e3c0885637df59a479c2234c0979ad40"
+        }
+      },
+      "admissionChanged": false
+    },
+    {
+      "id": "LS20:L7:action:393:check",
+      "game": "LS20",
+      "action": 393,
+      "level": 7,
+      "field": "check",
+      "texts": {
+        "inherited": "Check the piece at row 51, column 30. Check the map and the movement reserve after the step.",
+        "composed": null
+      },
+      "textSha256": {
+        "inherited": "f266416e61861cb438b84ea2d5b28de3516515c95ff9e8fc51de53cefdfa70d0",
+        "composed": null
+      },
+      "editorialVerdict": "retain_orange",
+      "reason": "No composed arrival, motif and reserve checks.",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "evidence": {
+        "detail": {
+          "artifact": "choice-rationale-lot-17-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "c89d573fe930e5dbed48bdd6d438fdebf96e31523f8cc6eaaf9ad757626a4107",
+          "member": "candidate.jsonl.audit.jsonl",
+          "offset": 133675160,
+          "bytes": 341637,
+          "sha256": "a73d7a2d126ea27c08489fade577cd7ac0bdcc41a2df904f1e134bf932c21eea"
+        },
+        "executed": {
+          "artifact": "choice-rationale-lot-17-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "c89d573fe930e5dbed48bdd6d438fdebf96e31523f8cc6eaaf9ad757626a4107",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 129275597,
+          "bytes": 246821,
+          "sha256": "fd5c2119cf2dbf4544be4c16289c6d4fd93bff0a938fda5476b1dd341fe05d92"
+        },
+        "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:393:frame:243c2833e79ae24a",
+        "sourceChoiceSha256": "a62de786c91d1fae7c9bdb5d9c1a07238bcb2cf3911868c683ff8b5f0701dee9",
+        "knownCitedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:393:frame:243c2833e79ae24a",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:386:frame:cafcfa9ba4ec28b9",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:387:frame:df8bfcf636e4da44",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:388:frame:9e9bb2a777f6aa37",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:389:frame:d94923dde99a0644",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:390:frame:22763ff2faa759cf",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:391:frame:89be514cac498192",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:392:frame:7db106c213265918"
+        ],
+        "citedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:393:frame:243c2833e79ae24a",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:386:frame:cafcfa9ba4ec28b9",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:387:frame:df8bfcf636e4da44",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:388:frame:9e9bb2a777f6aa37",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:389:frame:d94923dde99a0644",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:390:frame:22763ff2faa759cf",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:391:frame:89be514cac498192",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:392:frame:7db106c213265918"
+        ],
+        "beforeSha256": "f35c59c5d59f7b7333fbd05204e9ce9f186a89e712fe76c150119bde719309ff",
+        "publicCommandSha256": "9e7e65453739bbc64ba155eed18a37bd5fb1196c7f29ded1da660b94414d7ad8",
+        "acquired": {
+          "artifact": "choice-rationale-lot-17-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "c89d573fe930e5dbed48bdd6d438fdebf96e31523f8cc6eaaf9ad757626a4107",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 129522418,
+          "bytes": 98485,
+          "sha256": "a6cff2a9a60fc6278422b9689212df72e3c0885637df59a479c2234c0979ad40"
+        }
+      },
+      "admissionChanged": false
+    },
+    {
+      "id": "LS20:L7:action:393:observed",
+      "game": "LS20",
+      "action": 393,
+      "level": 7,
+      "field": "observed",
+      "texts": {
+        "inherited": "The winning animation shows the piece at the exit found on the partial map, with the matching motif on the display. The game recorded another completed level.",
+        "composed": "SIC completed level 7."
+      },
+      "textSha256": {
+        "inherited": "fa84e3ed0f061136356fae0fd7b8fd9744e46d0d753eb6da908d549aa6a259ee",
+        "composed": "ea4d14b213b0791aa592426f0b3dfead21ea8e26de12e760230c2708fcd3b353"
+      },
+      "editorialVerdict": "retain_orange",
+      "reason": "Official completion alone loses the physical arrival with matching display.",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "evidence": {
+        "detail": {
+          "artifact": "choice-rationale-lot-17-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "c89d573fe930e5dbed48bdd6d438fdebf96e31523f8cc6eaaf9ad757626a4107",
+          "member": "candidate.jsonl.audit.jsonl",
+          "offset": 133675160,
+          "bytes": 341637,
+          "sha256": "a73d7a2d126ea27c08489fade577cd7ac0bdcc41a2df904f1e134bf932c21eea"
+        },
+        "executed": {
+          "artifact": "choice-rationale-lot-17-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "c89d573fe930e5dbed48bdd6d438fdebf96e31523f8cc6eaaf9ad757626a4107",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 129275597,
+          "bytes": 246821,
+          "sha256": "fd5c2119cf2dbf4544be4c16289c6d4fd93bff0a938fda5476b1dd341fe05d92"
+        },
+        "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:393:frame:243c2833e79ae24a",
+        "sourceChoiceSha256": "a62de786c91d1fae7c9bdb5d9c1a07238bcb2cf3911868c683ff8b5f0701dee9",
+        "knownCitedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:393:frame:243c2833e79ae24a",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:386:frame:cafcfa9ba4ec28b9",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:387:frame:df8bfcf636e4da44",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:388:frame:9e9bb2a777f6aa37",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:389:frame:d94923dde99a0644",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:390:frame:22763ff2faa759cf",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:391:frame:89be514cac498192",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:392:frame:7db106c213265918"
+        ],
+        "citedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:393:frame:243c2833e79ae24a",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:386:frame:cafcfa9ba4ec28b9",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:387:frame:df8bfcf636e4da44",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:388:frame:9e9bb2a777f6aa37",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:389:frame:d94923dde99a0644",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:390:frame:22763ff2faa759cf",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:391:frame:89be514cac498192",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:392:frame:7db106c213265918"
+        ],
+        "beforeSha256": "f35c59c5d59f7b7333fbd05204e9ce9f186a89e712fe76c150119bde719309ff",
+        "publicCommandSha256": "9e7e65453739bbc64ba155eed18a37bd5fb1196c7f29ded1da660b94414d7ad8",
+        "acquired": {
+          "artifact": "choice-rationale-lot-17-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "c89d573fe930e5dbed48bdd6d438fdebf96e31523f8cc6eaaf9ad757626a4107",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 129522418,
+          "bytes": 98485,
+          "sha256": "a6cff2a9a60fc6278422b9689212df72e3c0885637df59a479c2234c0979ad40"
+        }
+      },
+      "admissionChanged": false
+    }
+  ],
+  "cases": [
+    {
+      "id": "LS20:L1:action:1",
+      "game": "LS20",
+      "level": 1,
+      "sequence": 1,
+      "command": {
+        "id": 1
+      },
+      "criterion": "frames.identify_unmeasured_rigid_control",
+      "texts": {
+        "reason": "The control of the piece remains unclear so Up ranks first among the untested commands to measure the translation.",
+        "expectation": null,
+        "result": "A pattern moved from pixel (35, 46) to pixel (35, 41)."
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:f530cf6adb4a6d0f",
+      "facts": {
+        "kind": "initial",
+        "purpose": "control",
+        "input": "ACTION1",
+        "contact": false,
+        "inset": false,
+        "trials": [],
+        "known": {
+          "rotation": false,
+          "shape": false,
+          "color": false
+        },
+        "current": null,
+        "target": null,
+        "step": null,
+        "model": {
+          "pair": {
+            "sites": [
+              [
+                33,
+                9,
+                39,
+                15
+              ],
+              [
+                1,
+                53,
+                10,
+                62
+              ]
+            ],
+            "scales": [
+              1,
+              2
+            ],
+            "orientations": [
+              "74791374318a34c227d092c5ca436ec6c538035e361262ba9ff6cecf4007f12b",
+              "6e58fb9d14fa612115da2a815b0d29a2dab24f12fb29921f76c4a9dd38e5ef0d"
+            ],
+            "palette_values": [
+              9,
+              9
+            ],
+            "permitted_turns": [
+              3
+            ],
+            "quarter_turns": 3,
+            "shape_class": "6e58fb9d14fa612115da2a815b0d29a2dab24f12fb29921f76c4a9dd38e5ef0d",
+            "signature": "74791374318a34c227d092c5ca436ec6c538035e361262ba9ff6cecf4007f12b"
+          },
+          "inset": null,
+          "surface": null,
+          "blocked": [],
+          "tested": []
+        },
+        "route": null,
+        "index": 0
+      },
+      "locations": {
+        "detail": {
+          "artifact": "choice-rationale-lot-17-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "c89d573fe930e5dbed48bdd6d438fdebf96e31523f8cc6eaaf9ad757626a4107",
+          "member": "candidate.jsonl.audit.jsonl",
+          "offset": 0,
+          "bytes": 69560,
+          "sha256": "4a63b64bdff4ef536a46b0da7a4edb8f44895ca9f014451e328d383733e88629"
+        },
+        "executed": {
+          "artifact": "choice-rationale-lot-17-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "c89d573fe930e5dbed48bdd6d438fdebf96e31523f8cc6eaaf9ad757626a4107",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 0,
+          "bytes": 49997,
+          "sha256": "3b1463ee0c47b658410170cd596b3882fe0c31672a33f4c35d519b7bd378ffb8"
+        },
+        "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:f530cf6adb4a6d0f",
+        "sourceChoiceSha256": "b97f6dec1dbbb5fb8168290fe04c770fd399a772b6cb116d0c982a728d51bff5",
+        "knownCitedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:f530cf6adb4a6d0f"
+        ],
+        "citedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:f530cf6adb4a6d0f"
+        ],
+        "beforeSha256": "b867021848d2e6b447b8571a20feb01cd606e9a2e9e9f47ea02cd975e0f7110b",
+        "publicCommandSha256": "037c9214eef74cc3887f3a4f085b4e17d76280dafd273b0ee160c09c4ba1cfd4",
+        "acquired": {
+          "artifact": "choice-rationale-lot-17-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "c89d573fe930e5dbed48bdd6d438fdebf96e31523f8cc6eaaf9ad757626a4107",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 49997,
+          "bytes": 6295,
+          "sha256": "7e9586afd688915a8da20627af2b8e7ba38312e6a13a462c2fcc540f50c14fff"
+        }
+      },
+      "inherited": {
+        "reason": "The board offers directional commands, and SIC still needs to identify which piece responds to one.",
+        "expectation": "Compare the positions of the shapes and check for one that moves by a regular step.",
+        "result": "A visible shape moved from (34, 45) to (34, 40) in board pixels. A patch of 2 connected pixels changed from one color to another between row 62, column 14 and row 63, column 14."
+      },
+      "status": "common integration proposal only; no active producer patch; no new native run"
+    },
+    {
+      "id": "LS20:L1:action:2",
+      "game": "LS20",
+      "level": 1,
+      "sequence": 2,
+      "command": {
+        "id": 1
+      },
+      "criterion": "frames.test_contrasting_surface",
+      "texts": {
+        "reason": "The selected surface differs from the observed floor so check whether the contact may change the motif.",
+        "expectation": null,
+        "result": "A pattern moved from pixel (35, 41) to pixel (35, 36). The return supported the prediction after Up."
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:c11a377268d286ce",
+      "facts": {
+        "kind": "initial",
+        "purpose": "contact",
+        "input": "ACTION1",
+        "contact": false,
+        "inset": false,
+        "trials": [
+          "ACTION1"
+        ],
+        "known": {
+          "rotation": false,
+          "shape": false,
+          "color": false
+        },
+        "current": {
+          "at": [
+            34,
+            40
+          ],
+          "colors": [
+            12,
+            9
+          ],
+          "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:c11a377268d286ce",
+          "floor": 3,
+          "pitch": 5
+        },
+        "target": [
+          33,
+          9,
+          39,
+          15
+        ],
+        "step": {
+          "command": "ACTION1",
+          "from": [
+            34,
+            40
+          ],
+          "landing": [
+            34,
+            35
+          ],
+          "beneath": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ]
+        },
+        "model": {
+          "pair": {
+            "sites": [
+              [
+                33,
+                9,
+                39,
+                15
+              ],
+              [
+                1,
+                53,
+                10,
+                62
+              ]
+            ],
+            "scales": [
+              1,
+              2
+            ],
+            "orientations": [
+              "74791374318a34c227d092c5ca436ec6c538035e361262ba9ff6cecf4007f12b",
+              "6e58fb9d14fa612115da2a815b0d29a2dab24f12fb29921f76c4a9dd38e5ef0d"
+            ],
+            "palette_values": [
+              9,
+              9
+            ],
+            "permitted_turns": [
+              3
+            ],
+            "quarter_turns": 3,
+            "shape_class": "6e58fb9d14fa612115da2a815b0d29a2dab24f12fb29921f76c4a9dd38e5ef0d",
+            "signature": "74791374318a34c227d092c5ca436ec6c538035e361262ba9ff6cecf4007f12b"
+          },
+          "inset": null,
+          "surface": [
+            14,
+            8,
+            53,
+            49
+          ],
+          "blocked": [],
+          "tested": []
+        },
+        "route": {
+          "command": "ACTION1",
+          "landing": [
+            34,
+            35
+          ],
+          "target": [
+            19,
+            30
+          ],
+          "contact": false,
+          "walk": [
+            {
+              "command": "ACTION1",
+              "from": [
+                34,
+                40
+              ],
+              "landing": [
+                34,
+                35
+              ],
+              "beneath": [
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3
+              ]
+            },
+            {
+              "command": "ACTION1",
+              "from": [
+                34,
+                35
+              ],
+              "landing": [
+                34,
+                30
+              ],
+              "beneath": [
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3
+              ]
+            },
+            {
+              "command": "ACTION1",
+              "from": [
+                34,
+                30
+              ],
+              "landing": [
+                34,
+                25
+              ],
+              "beneath": [
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3
+              ]
+            },
+            {
+              "command": "ACTION3",
+              "from": [
+                34,
+                25
+              ],
+              "landing": [
+                29,
+                25
+              ],
+              "beneath": [
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3
+              ]
+            },
+            {
+              "command": "ACTION3",
+              "from": [
+                29,
+                25
+              ],
+              "landing": [
+                24,
+                25
+              ],
+              "beneath": [
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3
+              ]
+            },
+            {
+              "command": "ACTION2",
+              "from": [
+                24,
+                25
+              ],
+              "landing": [
+                24,
+                30
+              ],
+              "beneath": [
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3
+              ]
+            }
+          ]
+        },
+        "index": 0
+      },
+      "locations": {
+        "detail": {
+          "artifact": "choice-rationale-lot-17-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "c89d573fe930e5dbed48bdd6d438fdebf96e31523f8cc6eaaf9ad757626a4107",
+          "member": "candidate.jsonl.audit.jsonl",
+          "offset": 69560,
+          "bytes": 101084,
+          "sha256": "281e1ec82138b3f042de2773a58649c2fb8a9c6b574ad0bcd1c45229267b375b"
+        },
+        "executed": {
+          "artifact": "choice-rationale-lot-17-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "c89d573fe930e5dbed48bdd6d438fdebf96e31523f8cc6eaaf9ad757626a4107",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 56292,
+          "bytes": 72313,
+          "sha256": "9111fa2dd976c56fcad695e2267a2a61afa729144ae1ecaea22d4311f8d6a161"
+        },
+        "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:c11a377268d286ce",
+        "sourceChoiceSha256": "b27c06ade335dc04085e6e395ebda1d9807c4b704891a0652b7ef8dfccae2171",
+        "knownCitedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:c11a377268d286ce"
+        ],
+        "citedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:c11a377268d286ce"
+        ],
+        "beforeSha256": "6b1d422c3dfa18b4312d369f6d625f7cfe6117446c8fd43cc2faa2e23f9d9aee",
+        "publicCommandSha256": "037c9214eef74cc3887f3a4f085b4e17d76280dafd273b0ee160c09c4ba1cfd4",
+        "acquired": {
+          "artifact": "choice-rationale-lot-17-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "c89d573fe930e5dbed48bdd6d438fdebf96e31523f8cc6eaaf9ad757626a4107",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 128605,
+          "bytes": 9763,
+          "sha256": "5fff44a7cab3e694a7ca9b2bac13b5d2c39d1c8c98b00116481c1f258db3b7cd"
+        }
+      },
+      "inherited": null,
+      "status": "common integration proposal only; no active producer patch; no new native run"
+    },
+    {
+      "id": "LS20:L7:action:287",
+      "game": "LS20",
+      "level": 7,
+      "sequence": 287,
+      "command": {
+        "id": 1
+      },
+      "criterion": "frames.discover_exit",
+      "texts": {
+        "reason": "The map does not contain the required exit so the selected landing may reveal 21 unmapped tiles and 7 required moves are at most 21 available moves.",
+        "expectation": null,
+        "result": "A pattern moved from pixel (20, 16) to pixel (20, 11). The return supported the prediction after Up."
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:287:frame:8ac77be6edf8de95",
+      "facts": {
+        "kind": "fog",
+        "purpose": "discover_exit",
+        "input": "ACTION1",
+        "contact": false,
+        "known": {
+          "shape": false,
+          "color": false,
+          "rotation": false
+        },
+        "current": {
+          "mask": "0,2;1,0;1,1;1,2;2,2",
+          "ink": 12
+        },
+        "target": null,
+        "step": {
+          "action": "ACTION1",
+          "entry": [
+            19,
+            10
+          ],
+          "to": [
+            19,
+            10
+          ],
+          "target": [
+            34,
+            15
+          ],
+          "need": "discover_exit",
+          "effect": null,
+          "units": 14,
+          "distance": 7,
+          "revealEstimate": 21
+        },
+        "model": {
+          "epoch": 7,
+          "carry": {
+            "colors": [
+              {
+                "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:156:frame:018648466c8ddb2f",
+                "from": {
+                  "ink": 12,
+                  "mask": "0,1;1,0;1,1;1,2;2,2"
+                },
+                "to": {
+                  "ink": 9,
+                  "mask": "0,1;1,0;1,1;1,2;2,2"
+                }
+              },
+              {
+                "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:158:frame:f9233fb26d596eba",
+                "from": {
+                  "ink": 9,
+                  "mask": "0,1;1,0;1,1;1,2;2,2"
+                },
+                "to": {
+                  "ink": 14,
+                  "mask": "0,1;1,0;1,1;1,2;2,2"
+                }
+              },
+              {
+                "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:160:frame:3850b343b27d279f",
+                "from": {
+                  "ink": 14,
+                  "mask": "0,1;1,0;1,1;1,2;2,2"
+                },
+                "to": {
+                  "ink": 8,
+                  "mask": "0,1;1,0;1,1;1,2;2,2"
+                }
+              },
+              {
+                "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:218:frame:7dd42ac906abc7b0",
+                "from": {
+                  "ink": 14,
+                  "mask": "0,0;0,1;1,1;1,2;2,0;2,2"
+                },
+                "to": {
+                  "ink": 8,
+                  "mask": "0,0;0,1;1,1;1,2;2,0;2,2"
+                }
+              },
+              {
+                "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:219:frame:c7849e439e2dc3da",
+                "from": {
+                  "ink": 8,
+                  "mask": "0,0;0,1;1,1;1,2;2,0;2,2"
+                },
+                "to": {
+                  "ink": 12,
+                  "mask": "0,0;0,1;1,1;1,2;2,0;2,2"
+                }
+              },
+              {
+                "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:220:frame:429ba0618d2be95c",
+                "from": {
+                  "ink": 12,
+                  "mask": "0,0;0,1;1,1;1,2;2,0;2,2"
+                },
+                "to": {
+                  "ink": 9,
+                  "mask": "0,0;0,1;1,1;1,2;2,0;2,2"
+                }
+              },
+              {
+                "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:221:frame:4e6462493a8111b1",
+                "from": {
+                  "ink": 9,
+                  "mask": "0,0;0,1;1,1;1,2;2,0;2,2"
+                },
+                "to": {
+                  "ink": 14,
+                  "mask": "0,0;0,1;1,1;1,2;2,0;2,2"
+                }
+              },
+              {
+                "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:223:frame:b82719fd7e0a05f4",
+                "from": {
+                  "ink": 14,
+                  "mask": "0,0;0,1;1,1;1,2;2,0;2,2"
+                },
+                "to": {
+                  "ink": 8,
+                  "mask": "0,0;0,1;1,1;1,2;2,0;2,2"
+                }
+              },
+              {
+                "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:271:frame:9fa51872425a4c38",
+                "from": {
+                  "ink": 8,
+                  "mask": "0,0;0,2;1,2;2,0;2,1;2,2"
+                },
+                "to": {
+                  "ink": 12,
+                  "mask": "0,0;0,2;1,2;2,0;2,1;2,2"
+                }
+              },
+              {
+                "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:272:frame:56936537667c1dce",
+                "from": {
+                  "ink": 12,
+                  "mask": "0,0;0,2;1,2;2,0;2,1;2,2"
+                },
+                "to": {
+                  "ink": 9,
+                  "mask": "0,0;0,2;1,2;2,0;2,1;2,2"
+                }
+              }
+            ],
+            "display": {
+              "box": [
+                1,
+                53,
+                10,
+                62
+              ],
+              "scale": 2
+            },
+            "memory": {
+              "actor": [
+                12,
+                12,
+                12,
+                12,
+                12,
+                12,
+                12,
+                12,
+                12,
+                12,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9
+              ],
+              "bandInks": [
+                1
+              ],
+              "directions": [
+                "ACTION1",
+                "ACTION3",
+                "ACTION2",
+                "ACTION4"
+              ],
+              "epoch": 6,
+              "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:287:frame:8ac77be6edf8de95",
+              "floor": 3,
+              "peerScale": 1,
+              "pitch": 5,
+              "reserve": {
+                "active": 11,
+                "cost": 2,
+                "depleted": 3,
+                "left": 13,
+                "right": 55,
+                "row": 61,
+                "samples": 1
+              }
+            },
+            "rotation": {
+              "delta": 1,
+              "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:9:frame:7ec9faa7ee0eeddb",
+              "peerScale": 1,
+              "shape": "6e58fb9d14fa612115da2a815b0d29a2dab24f12fb29921f76c4a9dd38e5ef0d",
+              "station": [
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                0,
+                3,
+                3,
+                3,
+                1,
+                0,
+                0,
+                3,
+                3,
+                3,
+                1,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3
+              ]
+            },
+            "shapes": [
+              {
+                "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:244:frame:6c66f2d7fe11ce4d",
+                "from": {
+                  "ink": 8,
+                  "mask": "0,0;0,1;1,1;1,2;2,0;2,2"
+                },
+                "to": {
+                  "ink": 8,
+                  "mask": "0,0;1,0;1,1;1,2;2,0"
+                }
+              },
+              {
+                "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:245:frame:2f60a83005e78ffb",
+                "from": {
+                  "ink": 8,
+                  "mask": "0,0;1,0;1,1;1,2;2,0"
+                },
+                "to": {
+                  "ink": 8,
+                  "mask": "0,0;0,1;0,2;1,0;2,0;2,1;2,2"
+                }
+              },
+              {
+                "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:246:frame:b1a1ca971a107867",
+                "from": {
+                  "ink": 8,
+                  "mask": "0,0;0,1;0,2;1,0;2,0;2,1;2,2"
+                },
+                "to": {
+                  "ink": 8,
+                  "mask": "0,1;0,2;1,0;1,2;2,1"
+                }
+              },
+              {
+                "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:247:frame:5baeded96254c6db",
+                "from": {
+                  "ink": 8,
+                  "mask": "0,1;0,2;1,0;1,2;2,1"
+                },
+                "to": {
+                  "ink": 8,
+                  "mask": "0,0;1,0;1,1;1,2;2,1"
+                }
+              },
+              {
+                "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:248:frame:669e0b50b6fd8818",
+                "from": {
+                  "ink": 8,
+                  "mask": "0,0;1,0;1,1;1,2;2,1"
+                },
+                "to": {
+                  "ink": 8,
+                  "mask": "0,0;0,1;0,2;1,2;2,0;2,2"
+                }
+              }
+            ],
+            "stations": [
+              {
+                "image": "3,3,3,3,3,3,0,3,3,3,3,3,0,0,3,3,3,0,3,3,3,3,3,3,3",
+                "role": "shape"
+              },
+              {
+                "image": "3,3,3,3,3,3,9,14,14,3,3,9,0,8,3,3,12,12,8,3,3,3,3,3,3",
+                "role": "color"
+              },
+              {
+                "image": "3,3,3,3,3,3,3,0,3,3,3,1,0,0,3,3,3,1,3,3,3,3,3,3,3",
+                "role": "rotation"
+              }
+            ]
+          },
+          "at": [
+            19,
+            15
+          ],
+          "positions": [
+            [
+              4,
+              0
+            ],
+            [
+              9,
+              0
+            ],
+            [
+              14,
+              0
+            ],
+            [
+              19,
+              0
+            ],
+            [
+              24,
+              0
+            ],
+            [
+              29,
+              0
+            ],
+            [
+              34,
+              0
+            ],
+            [
+              39,
+              0
+            ],
+            [
+              44,
+              0
+            ],
+            [
+              49,
+              0
+            ],
+            [
+              54,
+              0
+            ],
+            [
+              59,
+              0
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              9,
+              5
+            ],
+            [
+              14,
+              5
+            ],
+            [
+              19,
+              5
+            ],
+            [
+              24,
+              5
+            ],
+            [
+              29,
+              5
+            ],
+            [
+              34,
+              5
+            ],
+            [
+              39,
+              5
+            ],
+            [
+              44,
+              5
+            ],
+            [
+              49,
+              5
+            ],
+            [
+              54,
+              5
+            ],
+            [
+              59,
+              5
+            ],
+            [
+              4,
+              10
+            ],
+            [
+              9,
+              10
+            ],
+            [
+              14,
+              10
+            ],
+            [
+              19,
+              10
+            ],
+            [
+              24,
+              10
+            ],
+            [
+              29,
+              10
+            ],
+            [
+              34,
+              10
+            ],
+            [
+              39,
+              10
+            ],
+            [
+              44,
+              10
+            ],
+            [
+              49,
+              10
+            ],
+            [
+              54,
+              10
+            ],
+            [
+              59,
+              10
+            ],
+            [
+              4,
+              15
+            ],
+            [
+              9,
+              15
+            ],
+            [
+              14,
+              15
+            ],
+            [
+              19,
+              15
+            ],
+            [
+              24,
+              15
+            ],
+            [
+              29,
+              15
+            ],
+            [
+              34,
+              15
+            ],
+            [
+              39,
+              15
+            ],
+            [
+              44,
+              15
+            ],
+            [
+              49,
+              15
+            ],
+            [
+              54,
+              15
+            ],
+            [
+              59,
+              15
+            ],
+            [
+              4,
+              20
+            ],
+            [
+              9,
+              20
+            ],
+            [
+              14,
+              20
+            ],
+            [
+              19,
+              20
+            ],
+            [
+              24,
+              20
+            ],
+            [
+              29,
+              20
+            ],
+            [
+              34,
+              20
+            ],
+            [
+              39,
+              20
+            ],
+            [
+              44,
+              20
+            ],
+            [
+              49,
+              20
+            ],
+            [
+              54,
+              20
+            ],
+            [
+              59,
+              20
+            ],
+            [
+              4,
+              25
+            ],
+            [
+              9,
+              25
+            ],
+            [
+              14,
+              25
+            ],
+            [
+              19,
+              25
+            ],
+            [
+              24,
+              25
+            ],
+            [
+              29,
+              25
+            ],
+            [
+              34,
+              25
+            ],
+            [
+              39,
+              25
+            ],
+            [
+              44,
+              25
+            ],
+            [
+              49,
+              25
+            ],
+            [
+              54,
+              25
+            ],
+            [
+              59,
+              25
+            ],
+            [
+              4,
+              30
+            ],
+            [
+              9,
+              30
+            ],
+            [
+              14,
+              30
+            ],
+            [
+              19,
+              30
+            ],
+            [
+              24,
+              30
+            ],
+            [
+              29,
+              30
+            ],
+            [
+              34,
+              30
+            ],
+            [
+              39,
+              30
+            ],
+            [
+              44,
+              30
+            ],
+            [
+              49,
+              30
+            ],
+            [
+              54,
+              30
+            ],
+            [
+              59,
+              30
+            ],
+            [
+              4,
+              35
+            ],
+            [
+              9,
+              35
+            ],
+            [
+              14,
+              35
+            ],
+            [
+              19,
+              35
+            ],
+            [
+              24,
+              35
+            ],
+            [
+              29,
+              35
+            ],
+            [
+              34,
+              35
+            ],
+            [
+              39,
+              35
+            ],
+            [
+              44,
+              35
+            ],
+            [
+              49,
+              35
+            ],
+            [
+              54,
+              35
+            ],
+            [
+              59,
+              35
+            ],
+            [
+              4,
+              40
+            ],
+            [
+              9,
+              40
+            ],
+            [
+              14,
+              40
+            ],
+            [
+              19,
+              40
+            ],
+            [
+              24,
+              40
+            ],
+            [
+              29,
+              40
+            ],
+            [
+              34,
+              40
+            ],
+            [
+              39,
+              40
+            ],
+            [
+              44,
+              40
+            ],
+            [
+              49,
+              40
+            ],
+            [
+              54,
+              40
+            ],
+            [
+              59,
+              40
+            ],
+            [
+              4,
+              45
+            ],
+            [
+              9,
+              45
+            ],
+            [
+              14,
+              45
+            ],
+            [
+              19,
+              45
+            ],
+            [
+              24,
+              45
+            ],
+            [
+              29,
+              45
+            ],
+            [
+              34,
+              45
+            ],
+            [
+              39,
+              45
+            ],
+            [
+              44,
+              45
+            ],
+            [
+              49,
+              45
+            ],
+            [
+              54,
+              45
+            ],
+            [
+              59,
+              45
+            ],
+            [
+              4,
+              50
+            ],
+            [
+              9,
+              50
+            ],
+            [
+              14,
+              50
+            ],
+            [
+              19,
+              50
+            ],
+            [
+              24,
+              50
+            ],
+            [
+              29,
+              50
+            ],
+            [
+              34,
+              50
+            ],
+            [
+              39,
+              50
+            ],
+            [
+              44,
+              50
+            ],
+            [
+              49,
+              50
+            ],
+            [
+              54,
+              50
+            ],
+            [
+              59,
+              50
+            ]
+          ],
+          "hiddenInk": 5,
+          "radius": 15.811388300841898,
+          "glyph": {
+            "mask": "0,2;1,0;1,1;1,2;2,2",
+            "ink": 12
+          },
+          "units": 21,
+          "reservePixels": 42,
+          "atlas": {
+            "14,0": "wall",
+            "19,0": "wall",
+            "24,0": "wall",
+            "9,5": "charge",
+            "14,5": "floor",
+            "19,5": "floor",
+            "24,5": "floor",
+            "29,5": "floor",
+            "4,10": "wall",
+            "9,10": "floor",
+            "14,10": "floor",
+            "19,10": "floor",
+            "24,10": "wall",
+            "29,10": "floor",
+            "34,10": "floor",
+            "4,15": "wall",
+            "9,15": "floor",
+            "14,15": "floor",
+            "19,15": "floor",
+            "24,15": "wall",
+            "29,15": "wall",
+            "34,15": "floor",
+            "4,20": "wall",
+            "9,20": "floor",
+            "14,20": "wall",
+            "19,20": "wall",
+            "24,20": "wall",
+            "29,20": "charge",
+            "34,20": "floor",
+            "9,25": "floor",
+            "14,25": "floor",
+            "19,25": "floor",
+            "24,25": "floor",
+            "29,25": "floor",
+            "14,30": "wall",
+            "19,30": "wall",
+            "24,30": "wall"
+          },
+          "target": null,
+          "bands": {},
+          "landings": {},
+          "spent": [],
+          "visited": [
+            "19,15"
+          ],
+          "tried": [],
+          "blocked": [],
+          "samples": [],
+          "refs": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:287:frame:8ac77be6edf8de95",
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:287:frame:8ac77be6edf8de95"
+          ],
+          "shapes": [
+            {
+              "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:244:frame:6c66f2d7fe11ce4d",
+              "from": {
+                "ink": 8,
+                "mask": "0,0;0,1;1,1;1,2;2,0;2,2"
+              },
+              "to": {
+                "ink": 8,
+                "mask": "0,0;1,0;1,1;1,2;2,0"
+              }
+            },
+            {
+              "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:245:frame:2f60a83005e78ffb",
+              "from": {
+                "ink": 8,
+                "mask": "0,0;1,0;1,1;1,2;2,0"
+              },
+              "to": {
+                "ink": 8,
+                "mask": "0,0;0,1;0,2;1,0;2,0;2,1;2,2"
+              }
+            },
+            {
+              "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:246:frame:b1a1ca971a107867",
+              "from": {
+                "ink": 8,
+                "mask": "0,0;0,1;0,2;1,0;2,0;2,1;2,2"
+              },
+              "to": {
+                "ink": 8,
+                "mask": "0,1;0,2;1,0;1,2;2,1"
+              }
+            },
+            {
+              "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:247:frame:5baeded96254c6db",
+              "from": {
+                "ink": 8,
+                "mask": "0,1;0,2;1,0;1,2;2,1"
+              },
+              "to": {
+                "ink": 8,
+                "mask": "0,0;1,0;1,1;1,2;2,1"
+              }
+            },
+            {
+              "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:248:frame:669e0b50b6fd8818",
+              "from": {
+                "ink": 8,
+                "mask": "0,0;1,0;1,1;1,2;2,1"
+              },
+              "to": {
+                "ink": 8,
+                "mask": "0,0;0,1;0,2;1,2;2,0;2,2"
+              }
+            }
+          ],
+          "colors": [
+            {
+              "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:156:frame:018648466c8ddb2f",
+              "from": {
+                "ink": 12,
+                "mask": "0,1;1,0;1,1;1,2;2,2"
+              },
+              "to": {
+                "ink": 9,
+                "mask": "0,1;1,0;1,1;1,2;2,2"
+              }
+            },
+            {
+              "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:158:frame:f9233fb26d596eba",
+              "from": {
+                "ink": 9,
+                "mask": "0,1;1,0;1,1;1,2;2,2"
+              },
+              "to": {
+                "ink": 14,
+                "mask": "0,1;1,0;1,1;1,2;2,2"
+              }
+            },
+            {
+              "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:160:frame:3850b343b27d279f",
+              "from": {
+                "ink": 14,
+                "mask": "0,1;1,0;1,1;1,2;2,2"
+              },
+              "to": {
+                "ink": 8,
+                "mask": "0,1;1,0;1,1;1,2;2,2"
+              }
+            },
+            {
+              "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:218:frame:7dd42ac906abc7b0",
+              "from": {
+                "ink": 14,
+                "mask": "0,0;0,1;1,1;1,2;2,0;2,2"
+              },
+              "to": {
+                "ink": 8,
+                "mask": "0,0;0,1;1,1;1,2;2,0;2,2"
+              }
+            },
+            {
+              "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:219:frame:c7849e439e2dc3da",
+              "from": {
+                "ink": 8,
+                "mask": "0,0;0,1;1,1;1,2;2,0;2,2"
+              },
+              "to": {
+                "ink": 12,
+                "mask": "0,0;0,1;1,1;1,2;2,0;2,2"
+              }
+            },
+            {
+              "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:220:frame:429ba0618d2be95c",
+              "from": {
+                "ink": 12,
+                "mask": "0,0;0,1;1,1;1,2;2,0;2,2"
+              },
+              "to": {
+                "ink": 9,
+                "mask": "0,0;0,1;1,1;1,2;2,0;2,2"
+              }
+            },
+            {
+              "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:221:frame:4e6462493a8111b1",
+              "from": {
+                "ink": 9,
+                "mask": "0,0;0,1;1,1;1,2;2,0;2,2"
+              },
+              "to": {
+                "ink": 14,
+                "mask": "0,0;0,1;1,1;1,2;2,0;2,2"
+              }
+            },
+            {
+              "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:223:frame:b82719fd7e0a05f4",
+              "from": {
+                "ink": 14,
+                "mask": "0,0;0,1;1,1;1,2;2,0;2,2"
+              },
+              "to": {
+                "ink": 8,
+                "mask": "0,0;0,1;1,1;1,2;2,0;2,2"
+              }
+            },
+            {
+              "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:271:frame:9fa51872425a4c38",
+              "from": {
+                "ink": 8,
+                "mask": "0,0;0,2;1,2;2,0;2,1;2,2"
+              },
+              "to": {
+                "ink": 12,
+                "mask": "0,0;0,2;1,2;2,0;2,1;2,2"
+              }
+            },
+            {
+              "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:272:frame:56936537667c1dce",
+              "from": {
+                "ink": 12,
+                "mask": "0,0;0,2;1,2;2,0;2,1;2,2"
+              },
+              "to": {
+                "ink": 9,
+                "mask": "0,0;0,2;1,2;2,0;2,1;2,2"
+              }
+            }
+          ],
+          "tick": 0
+        },
+        "reserve": 21,
+        "distance": 7,
+        "index": 0,
+        "revealEstimate": 21,
+        "band": false,
+        "color": 12
+      },
+      "locations": {
+        "detail": {
+          "artifact": "choice-rationale-lot-17-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "c89d573fe930e5dbed48bdd6d438fdebf96e31523f8cc6eaaf9ad757626a4107",
+          "member": "candidate.jsonl.audit.jsonl",
+          "offset": 95953365,
+          "bytes": 291534,
+          "sha256": "7a146b8062ab78b5f4865a64a44134359d062dea9090e160f4e410ef78a6c744"
+        },
+        "executed": {
+          "artifact": "choice-rationale-lot-17-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "c89d573fe930e5dbed48bdd6d438fdebf96e31523f8cc6eaaf9ad757626a4107",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 92115718,
+          "bytes": 197263,
+          "sha256": "27ed8951fcab08bb6fa689179776c8a22bcdb2063ee2e65e4be6e423f926ec48"
+        },
+        "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:287:frame:8ac77be6edf8de95",
+        "sourceChoiceSha256": "2a6f78590b656e9dcba41e3379067cf5d2410a37a574182788c045031c709cf8",
+        "knownCitedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:287:frame:8ac77be6edf8de95"
+        ],
+        "citedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:287:frame:8ac77be6edf8de95"
+        ],
+        "beforeSha256": "02b38ae31f870f4075c87a2915b15420f982318c884a56a5e4a33e23f6dff324",
+        "publicCommandSha256": "037c9214eef74cc3887f3a4f085b4e17d76280dafd273b0ee160c09c4ba1cfd4",
+        "acquired": {
+          "artifact": "choice-rationale-lot-17-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "c89d573fe930e5dbed48bdd6d438fdebf96e31523f8cc6eaaf9ad757626a4107",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 92312981,
+          "bytes": 83254,
+          "sha256": "89aadc0a7b555330d9b225817ca0fcbe492bec73e1eaed3cdd5be911b35cd1e1"
+        }
+      },
+      "inherited": null,
+      "status": "common integration proposal only; no active producer patch; no new native run"
+    },
+    {
+      "id": "LS20:L7:action:346",
+      "game": "LS20",
+      "level": 7,
+      "sequence": 346,
+      "command": {
+        "id": 1
+      },
+      "criterion": "frames.test_rotation_change",
+      "texts": {
+        "reason": "The current orientation does not match the orientation of the exit so check whether the selected contact may change the orientation to preserve the shape and the modeled alignment requires 2 contacts and 20 required moves exceed 15 available moves so the complete route requires the refill.",
+        "expectation": null,
+        "result": "A pattern moved from pixel (10, 41) to pixel (10, 36). The return supported the prediction after Up."
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:346:frame:8732fd448bf02951",
+      "facts": {
+        "kind": "fog",
+        "purpose": "rotation",
+        "input": "ACTION1",
+        "contact": false,
+        "known": {
+          "shape": false,
+          "color": false,
+          "rotation": false
+        },
+        "current": {
+          "ink": 8,
+          "mask": "0,0;0,2;1,0;1,1;2,1;2,2"
+        },
+        "target": {
+          "at": [
+            29,
+            50
+          ],
+          "box": [
+            28,
+            49,
+            34,
+            55
+          ],
+          "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:296:frame:419e879f21f4a98a",
+          "glyph": {
+            "ink": 8,
+            "mask": "0,0;0,1;1,1;1,2;2,0;2,2"
+          },
+          "rim": 5
+        },
+        "step": {
+          "action": "ACTION1",
+          "entry": [
+            9,
+            35
+          ],
+          "to": [
+            9,
+            35
+          ],
+          "target": [
+            54,
+            35
+          ],
+          "need": "rotation",
+          "effect": null,
+          "units": 16,
+          "distance": 20,
+          "refills": [
+            [
+              54,
+              50
+            ]
+          ]
+        },
+        "model": {
+          "at": [
+            9,
+            40
+          ],
+          "atlas": {
+            "14,0": "wall",
+            "14,10": "floor",
+            "14,15": "floor",
+            "14,20": "wall",
+            "14,25": "floor",
+            "14,30": "wall",
+            "14,35": "floor",
+            "14,40": "floor",
+            "14,45": "floor",
+            "14,5": "floor",
+            "14,50": "wall",
+            "19,0": "wall",
+            "19,10": "floor",
+            "19,15": "floor",
+            "19,20": "wall",
+            "19,25": "floor",
+            "19,30": "wall",
+            "19,35": "floor",
+            "19,40": "shape",
+            "19,45": "wall",
+            "19,5": "floor",
+            "19,50": "wall",
+            "24,0": "wall",
+            "24,10": "wall",
+            "24,15": "wall",
+            "24,20": "wall",
+            "24,25": "floor",
+            "24,30": "wall",
+            "24,35": "wall",
+            "24,40": "wall",
+            "24,5": "floor",
+            "29,0": "wall",
+            "29,10": "floor",
+            "29,15": "wall",
+            "29,20": "floor",
+            "29,25": "floor",
+            "29,30": "floor",
+            "29,35": "floor",
+            "29,40": "floor",
+            "29,45": "floor",
+            "29,5": "floor",
+            "29,50": "exit",
+            "34,0": "wall",
+            "34,10": "floor",
+            "34,15": "floor",
+            "34,20": "floor",
+            "34,25": "floor",
+            "34,30": "floor",
+            "34,35": "wall",
+            "34,40": "wall",
+            "34,5": "wall",
+            "39,0": "wall",
+            "39,10": "floor",
+            "39,15": "wall",
+            "39,20": "floor",
+            "39,25": "floor",
+            "39,30": "floor",
+            "39,35": "floor",
+            "39,40": "floor",
+            "39,45": "wall",
+            "39,5": "floor",
+            "39,50": "wall",
+            "4,0": "wall",
+            "4,10": "wall",
+            "4,15": "wall",
+            "4,20": "wall",
+            "4,25": "wall",
+            "4,30": "wall",
+            "4,35": "wall",
+            "4,40": "wall",
+            "4,45": "wall",
+            "4,5": "wall",
+            "44,0": "wall",
+            "44,10": "wall",
+            "44,15": "wall",
+            "44,20": "wall",
+            "44,25": "wall",
+            "44,30": "wall",
+            "44,35": "floor",
+            "44,40": "floor",
+            "44,45": "wall",
+            "44,5": "wall",
+            "44,50": "floor",
+            "49,0": "wall",
+            "49,10": "floor",
+            "49,15": "floor",
+            "49,20": "floor",
+            "49,25": "floor",
+            "49,30": "floor",
+            "49,35": "floor",
+            "49,40": "floor",
+            "49,45": "floor",
+            "49,5": "charge",
+            "49,50": "floor",
+            "54,0": "wall",
+            "54,10": "floor",
+            "54,15": "floor",
+            "54,25": "floor",
+            "54,30": "floor",
+            "54,35": "floor",
+            "54,40": "floor",
+            "54,45": "wall",
+            "54,5": "floor",
+            "54,50": "charge",
+            "59,30": "wall",
+            "59,35": "wall",
+            "59,40": "wall",
+            "59,45": "wall",
+            "9,0": "wall",
+            "9,10": "floor",
+            "9,15": "floor",
+            "9,20": "floor",
+            "9,25": "floor",
+            "9,30": "floor",
+            "9,35": "floor",
+            "9,40": "color",
+            "9,45": "wall",
+            "9,5": "charge"
+          },
+          "bands": {
+            "34,30": {
+              "entry": [
+                34,
+                30
+              ],
+              "ink": 1,
+              "vector": [
+                0,
+                -1
+              ]
+            },
+            "39,20": {
+              "entry": [
+                39,
+                20
+              ],
+              "ink": 1,
+              "vector": [
+                0,
+                1
+              ]
+            },
+            "39,30": {
+              "entry": [
+                39,
+                30
+              ],
+              "ink": 1,
+              "vector": [
+                -1,
+                0
+              ]
+            }
+          },
+          "blocked": [],
+          "carry": {
+            "colors": [
+              {
+                "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:156:frame:018648466c8ddb2f",
+                "from": {
+                  "ink": 12,
+                  "mask": "0,1;1,0;1,1;1,2;2,2"
+                },
+                "to": {
+                  "ink": 9,
+                  "mask": "0,1;1,0;1,1;1,2;2,2"
+                }
+              },
+              {
+                "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:158:frame:f9233fb26d596eba",
+                "from": {
+                  "ink": 9,
+                  "mask": "0,1;1,0;1,1;1,2;2,2"
+                },
+                "to": {
+                  "ink": 14,
+                  "mask": "0,1;1,0;1,1;1,2;2,2"
+                }
+              },
+              {
+                "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:160:frame:3850b343b27d279f",
+                "from": {
+                  "ink": 14,
+                  "mask": "0,1;1,0;1,1;1,2;2,2"
+                },
+                "to": {
+                  "ink": 8,
+                  "mask": "0,1;1,0;1,1;1,2;2,2"
+                }
+              },
+              {
+                "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:218:frame:7dd42ac906abc7b0",
+                "from": {
+                  "ink": 14,
+                  "mask": "0,0;0,1;1,1;1,2;2,0;2,2"
+                },
+                "to": {
+                  "ink": 8,
+                  "mask": "0,0;0,1;1,1;1,2;2,0;2,2"
+                }
+              },
+              {
+                "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:219:frame:c7849e439e2dc3da",
+                "from": {
+                  "ink": 8,
+                  "mask": "0,0;0,1;1,1;1,2;2,0;2,2"
+                },
+                "to": {
+                  "ink": 12,
+                  "mask": "0,0;0,1;1,1;1,2;2,0;2,2"
+                }
+              },
+              {
+                "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:220:frame:429ba0618d2be95c",
+                "from": {
+                  "ink": 12,
+                  "mask": "0,0;0,1;1,1;1,2;2,0;2,2"
+                },
+                "to": {
+                  "ink": 9,
+                  "mask": "0,0;0,1;1,1;1,2;2,0;2,2"
+                }
+              },
+              {
+                "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:221:frame:4e6462493a8111b1",
+                "from": {
+                  "ink": 9,
+                  "mask": "0,0;0,1;1,1;1,2;2,0;2,2"
+                },
+                "to": {
+                  "ink": 14,
+                  "mask": "0,0;0,1;1,1;1,2;2,0;2,2"
+                }
+              },
+              {
+                "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:223:frame:b82719fd7e0a05f4",
+                "from": {
+                  "ink": 14,
+                  "mask": "0,0;0,1;1,1;1,2;2,0;2,2"
+                },
+                "to": {
+                  "ink": 8,
+                  "mask": "0,0;0,1;1,1;1,2;2,0;2,2"
+                }
+              },
+              {
+                "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:271:frame:9fa51872425a4c38",
+                "from": {
+                  "ink": 8,
+                  "mask": "0,0;0,2;1,2;2,0;2,1;2,2"
+                },
+                "to": {
+                  "ink": 12,
+                  "mask": "0,0;0,2;1,2;2,0;2,1;2,2"
+                }
+              },
+              {
+                "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:272:frame:56936537667c1dce",
+                "from": {
+                  "ink": 12,
+                  "mask": "0,0;0,2;1,2;2,0;2,1;2,2"
+                },
+                "to": {
+                  "ink": 9,
+                  "mask": "0,0;0,2;1,2;2,0;2,1;2,2"
+                }
+              }
+            ],
+            "display": {
+              "box": [
+                1,
+                53,
+                10,
+                62
+              ],
+              "scale": 2
+            },
+            "memory": {
+              "actor": [
+                12,
+                12,
+                12,
+                12,
+                12,
+                12,
+                12,
+                12,
+                12,
+                12,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9
+              ],
+              "bandInks": [
+                1
+              ],
+              "directions": [
+                "ACTION1",
+                "ACTION3",
+                "ACTION2",
+                "ACTION4"
+              ],
+              "epoch": 6,
+              "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:287:frame:8ac77be6edf8de95",
+              "floor": 3,
+              "peerScale": 1,
+              "pitch": 5,
+              "reserve": {
+                "active": 11,
+                "cost": 2,
+                "depleted": 3,
+                "left": 13,
+                "right": 55,
+                "row": 61,
+                "samples": 1
+              }
+            },
+            "rotation": {
+              "delta": 1,
+              "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:9:frame:7ec9faa7ee0eeddb",
+              "peerScale": 1,
+              "shape": "6e58fb9d14fa612115da2a815b0d29a2dab24f12fb29921f76c4a9dd38e5ef0d",
+              "station": [
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                0,
+                3,
+                3,
+                3,
+                1,
+                0,
+                0,
+                3,
+                3,
+                3,
+                1,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3
+              ]
+            },
+            "shapes": [
+              {
+                "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:244:frame:6c66f2d7fe11ce4d",
+                "from": {
+                  "ink": 8,
+                  "mask": "0,0;0,1;1,1;1,2;2,0;2,2"
+                },
+                "to": {
+                  "ink": 8,
+                  "mask": "0,0;1,0;1,1;1,2;2,0"
+                }
+              },
+              {
+                "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:245:frame:2f60a83005e78ffb",
+                "from": {
+                  "ink": 8,
+                  "mask": "0,0;1,0;1,1;1,2;2,0"
+                },
+                "to": {
+                  "ink": 8,
+                  "mask": "0,0;0,1;0,2;1,0;2,0;2,1;2,2"
+                }
+              },
+              {
+                "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:246:frame:b1a1ca971a107867",
+                "from": {
+                  "ink": 8,
+                  "mask": "0,0;0,1;0,2;1,0;2,0;2,1;2,2"
+                },
+                "to": {
+                  "ink": 8,
+                  "mask": "0,1;0,2;1,0;1,2;2,1"
+                }
+              },
+              {
+                "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:247:frame:5baeded96254c6db",
+                "from": {
+                  "ink": 8,
+                  "mask": "0,1;0,2;1,0;1,2;2,1"
+                },
+                "to": {
+                  "ink": 8,
+                  "mask": "0,0;1,0;1,1;1,2;2,1"
+                }
+              },
+              {
+                "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:248:frame:669e0b50b6fd8818",
+                "from": {
+                  "ink": 8,
+                  "mask": "0,0;1,0;1,1;1,2;2,1"
+                },
+                "to": {
+                  "ink": 8,
+                  "mask": "0,0;0,1;0,2;1,2;2,0;2,2"
+                }
+              }
+            ],
+            "stations": [
+              {
+                "image": "3,3,3,3,3,3,0,3,3,3,3,3,0,0,3,3,3,0,3,3,3,3,3,3,3",
+                "role": "shape"
+              },
+              {
+                "image": "3,3,3,3,3,3,9,14,14,3,3,9,0,8,3,3,12,12,8,3,3,3,3,3,3",
+                "role": "color"
+              },
+              {
+                "image": "3,3,3,3,3,3,3,0,3,3,3,1,0,0,3,3,3,1,3,3,3,3,3,3,3",
+                "role": "rotation"
+              }
+            ]
+          },
+          "colors": [
+            {
+              "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:156:frame:018648466c8ddb2f",
+              "from": {
+                "ink": 12,
+                "mask": "0,1;1,0;1,1;1,2;2,2"
+              },
+              "to": {
+                "ink": 9,
+                "mask": "0,1;1,0;1,1;1,2;2,2"
+              }
+            },
+            {
+              "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:158:frame:f9233fb26d596eba",
+              "from": {
+                "ink": 9,
+                "mask": "0,1;1,0;1,1;1,2;2,2"
+              },
+              "to": {
+                "ink": 14,
+                "mask": "0,1;1,0;1,1;1,2;2,2"
+              }
+            },
+            {
+              "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:160:frame:3850b343b27d279f",
+              "from": {
+                "ink": 14,
+                "mask": "0,1;1,0;1,1;1,2;2,2"
+              },
+              "to": {
+                "ink": 8,
+                "mask": "0,1;1,0;1,1;1,2;2,2"
+              }
+            },
+            {
+              "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:218:frame:7dd42ac906abc7b0",
+              "from": {
+                "ink": 14,
+                "mask": "0,0;0,1;1,1;1,2;2,0;2,2"
+              },
+              "to": {
+                "ink": 8,
+                "mask": "0,0;0,1;1,1;1,2;2,0;2,2"
+              }
+            },
+            {
+              "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:219:frame:c7849e439e2dc3da",
+              "from": {
+                "ink": 8,
+                "mask": "0,0;0,1;1,1;1,2;2,0;2,2"
+              },
+              "to": {
+                "ink": 12,
+                "mask": "0,0;0,1;1,1;1,2;2,0;2,2"
+              }
+            },
+            {
+              "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:220:frame:429ba0618d2be95c",
+              "from": {
+                "ink": 12,
+                "mask": "0,0;0,1;1,1;1,2;2,0;2,2"
+              },
+              "to": {
+                "ink": 9,
+                "mask": "0,0;0,1;1,1;1,2;2,0;2,2"
+              }
+            },
+            {
+              "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:221:frame:4e6462493a8111b1",
+              "from": {
+                "ink": 9,
+                "mask": "0,0;0,1;1,1;1,2;2,0;2,2"
+              },
+              "to": {
+                "ink": 14,
+                "mask": "0,0;0,1;1,1;1,2;2,0;2,2"
+              }
+            },
+            {
+              "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:223:frame:b82719fd7e0a05f4",
+              "from": {
+                "ink": 14,
+                "mask": "0,0;0,1;1,1;1,2;2,0;2,2"
+              },
+              "to": {
+                "ink": 8,
+                "mask": "0,0;0,1;1,1;1,2;2,0;2,2"
+              }
+            },
+            {
+              "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:271:frame:9fa51872425a4c38",
+              "from": {
+                "ink": 8,
+                "mask": "0,0;0,2;1,2;2,0;2,1;2,2"
+              },
+              "to": {
+                "ink": 12,
+                "mask": "0,0;0,2;1,2;2,0;2,1;2,2"
+              }
+            },
+            {
+              "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:272:frame:56936537667c1dce",
+              "from": {
+                "ink": 12,
+                "mask": "0,0;0,2;1,2;2,0;2,1;2,2"
+              },
+              "to": {
+                "ink": 9,
+                "mask": "0,0;0,2;1,2;2,0;2,1;2,2"
+              }
+            },
+            {
+              "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:342:frame:8665bdde5663e15e",
+              "from": {
+                "ink": 12,
+                "mask": "0,0;0,2;1,0;1,1;2,1;2,2"
+              },
+              "to": {
+                "ink": 9,
+                "mask": "0,0;0,2;1,0;1,1;2,1;2,2"
+              }
+            },
+            {
+              "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:344:frame:8929213665ec675c",
+              "from": {
+                "ink": 9,
+                "mask": "0,0;0,2;1,0;1,1;2,1;2,2"
+              },
+              "to": {
+                "ink": 14,
+                "mask": "0,0;0,2;1,0;1,1;2,1;2,2"
+              }
+            },
+            {
+              "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:346:frame:8732fd448bf02951",
+              "from": {
+                "ink": 14,
+                "mask": "0,0;0,2;1,0;1,1;2,1;2,2"
+              },
+              "to": {
+                "ink": 8,
+                "mask": "0,0;0,2;1,0;1,1;2,1;2,2"
+              }
+            }
+          ],
+          "epoch": 7,
+          "glyph": {
+            "ink": 8,
+            "mask": "0,0;0,2;1,0;1,1;2,1;2,2"
+          },
+          "hiddenInk": 5,
+          "landingEvidence": {
+            "34,30": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:299:frame:9cea0efe363b2d94",
+            "39,20": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:296:frame:419e879f21f4a98a",
+            "39,30": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:298:frame:69fbdad2415e7f3f"
+          },
+          "landings": {
+            "34,30": [
+              34,
+              10
+            ],
+            "39,20": [
+              39,
+              40
+            ],
+            "39,30": [
+              29,
+              30
+            ]
+          },
+          "positions": [
+            [
+              4,
+              0
+            ],
+            [
+              9,
+              0
+            ],
+            [
+              14,
+              0
+            ],
+            [
+              19,
+              0
+            ],
+            [
+              24,
+              0
+            ],
+            [
+              29,
+              0
+            ],
+            [
+              34,
+              0
+            ],
+            [
+              39,
+              0
+            ],
+            [
+              44,
+              0
+            ],
+            [
+              49,
+              0
+            ],
+            [
+              54,
+              0
+            ],
+            [
+              59,
+              0
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              9,
+              5
+            ],
+            [
+              14,
+              5
+            ],
+            [
+              19,
+              5
+            ],
+            [
+              24,
+              5
+            ],
+            [
+              29,
+              5
+            ],
+            [
+              34,
+              5
+            ],
+            [
+              39,
+              5
+            ],
+            [
+              44,
+              5
+            ],
+            [
+              49,
+              5
+            ],
+            [
+              54,
+              5
+            ],
+            [
+              59,
+              5
+            ],
+            [
+              4,
+              10
+            ],
+            [
+              9,
+              10
+            ],
+            [
+              14,
+              10
+            ],
+            [
+              19,
+              10
+            ],
+            [
+              24,
+              10
+            ],
+            [
+              29,
+              10
+            ],
+            [
+              34,
+              10
+            ],
+            [
+              39,
+              10
+            ],
+            [
+              44,
+              10
+            ],
+            [
+              49,
+              10
+            ],
+            [
+              54,
+              10
+            ],
+            [
+              59,
+              10
+            ],
+            [
+              4,
+              15
+            ],
+            [
+              9,
+              15
+            ],
+            [
+              14,
+              15
+            ],
+            [
+              19,
+              15
+            ],
+            [
+              24,
+              15
+            ],
+            [
+              29,
+              15
+            ],
+            [
+              34,
+              15
+            ],
+            [
+              39,
+              15
+            ],
+            [
+              44,
+              15
+            ],
+            [
+              49,
+              15
+            ],
+            [
+              54,
+              15
+            ],
+            [
+              59,
+              15
+            ],
+            [
+              4,
+              20
+            ],
+            [
+              9,
+              20
+            ],
+            [
+              14,
+              20
+            ],
+            [
+              19,
+              20
+            ],
+            [
+              24,
+              20
+            ],
+            [
+              29,
+              20
+            ],
+            [
+              34,
+              20
+            ],
+            [
+              39,
+              20
+            ],
+            [
+              44,
+              20
+            ],
+            [
+              49,
+              20
+            ],
+            [
+              54,
+              20
+            ],
+            [
+              59,
+              20
+            ],
+            [
+              4,
+              25
+            ],
+            [
+              9,
+              25
+            ],
+            [
+              14,
+              25
+            ],
+            [
+              19,
+              25
+            ],
+            [
+              24,
+              25
+            ],
+            [
+              29,
+              25
+            ],
+            [
+              34,
+              25
+            ],
+            [
+              39,
+              25
+            ],
+            [
+              44,
+              25
+            ],
+            [
+              49,
+              25
+            ],
+            [
+              54,
+              25
+            ],
+            [
+              59,
+              25
+            ],
+            [
+              4,
+              30
+            ],
+            [
+              9,
+              30
+            ],
+            [
+              14,
+              30
+            ],
+            [
+              19,
+              30
+            ],
+            [
+              24,
+              30
+            ],
+            [
+              29,
+              30
+            ],
+            [
+              34,
+              30
+            ],
+            [
+              39,
+              30
+            ],
+            [
+              44,
+              30
+            ],
+            [
+              49,
+              30
+            ],
+            [
+              54,
+              30
+            ],
+            [
+              59,
+              30
+            ],
+            [
+              4,
+              35
+            ],
+            [
+              9,
+              35
+            ],
+            [
+              14,
+              35
+            ],
+            [
+              19,
+              35
+            ],
+            [
+              24,
+              35
+            ],
+            [
+              29,
+              35
+            ],
+            [
+              34,
+              35
+            ],
+            [
+              39,
+              35
+            ],
+            [
+              44,
+              35
+            ],
+            [
+              49,
+              35
+            ],
+            [
+              54,
+              35
+            ],
+            [
+              59,
+              35
+            ],
+            [
+              4,
+              40
+            ],
+            [
+              9,
+              40
+            ],
+            [
+              14,
+              40
+            ],
+            [
+              19,
+              40
+            ],
+            [
+              24,
+              40
+            ],
+            [
+              29,
+              40
+            ],
+            [
+              34,
+              40
+            ],
+            [
+              39,
+              40
+            ],
+            [
+              44,
+              40
+            ],
+            [
+              49,
+              40
+            ],
+            [
+              54,
+              40
+            ],
+            [
+              59,
+              40
+            ],
+            [
+              4,
+              45
+            ],
+            [
+              9,
+              45
+            ],
+            [
+              14,
+              45
+            ],
+            [
+              19,
+              45
+            ],
+            [
+              24,
+              45
+            ],
+            [
+              29,
+              45
+            ],
+            [
+              34,
+              45
+            ],
+            [
+              39,
+              45
+            ],
+            [
+              44,
+              45
+            ],
+            [
+              49,
+              45
+            ],
+            [
+              54,
+              45
+            ],
+            [
+              59,
+              45
+            ],
+            [
+              4,
+              50
+            ],
+            [
+              9,
+              50
+            ],
+            [
+              14,
+              50
+            ],
+            [
+              19,
+              50
+            ],
+            [
+              24,
+              50
+            ],
+            [
+              29,
+              50
+            ],
+            [
+              34,
+              50
+            ],
+            [
+              39,
+              50
+            ],
+            [
+              44,
+              50
+            ],
+            [
+              49,
+              50
+            ],
+            [
+              54,
+              50
+            ],
+            [
+              59,
+              50
+            ]
+          ],
+          "radius": 15.811388300841898,
+          "refs": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:339:frame:98c73f3c7cdb2b63",
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:340:frame:ee5e4d3b53be8084",
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:341:frame:13baef9816070c39",
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:342:frame:8665bdde5663e15e",
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:343:frame:aefd1c0091a2f304",
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:344:frame:8929213665ec675c",
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:345:frame:a71490f12e8fda45",
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:346:frame:8732fd448bf02951"
+          ],
+          "reservePixels": 30,
+          "samples": [
+            {
+              "at": [
+                54,
+                15
+              ],
+              "tick": 17
+            },
+            {
+              "at": [
+                54,
+                25
+              ],
+              "tick": 23
+            },
+            {
+              "at": [
+                54,
+                30
+              ],
+              "tick": 24
+            }
+          ],
+          "shapes": [
+            {
+              "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:244:frame:6c66f2d7fe11ce4d",
+              "from": {
+                "ink": 8,
+                "mask": "0,0;0,1;1,1;1,2;2,0;2,2"
+              },
+              "to": {
+                "ink": 8,
+                "mask": "0,0;1,0;1,1;1,2;2,0"
+              }
+            },
+            {
+              "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:245:frame:2f60a83005e78ffb",
+              "from": {
+                "ink": 8,
+                "mask": "0,0;1,0;1,1;1,2;2,0"
+              },
+              "to": {
+                "ink": 8,
+                "mask": "0,0;0,1;0,2;1,0;2,0;2,1;2,2"
+              }
+            },
+            {
+              "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:246:frame:b1a1ca971a107867",
+              "from": {
+                "ink": 8,
+                "mask": "0,0;0,1;0,2;1,0;2,0;2,1;2,2"
+              },
+              "to": {
+                "ink": 8,
+                "mask": "0,1;0,2;1,0;1,2;2,1"
+              }
+            },
+            {
+              "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:247:frame:5baeded96254c6db",
+              "from": {
+                "ink": 8,
+                "mask": "0,1;0,2;1,0;1,2;2,1"
+              },
+              "to": {
+                "ink": 8,
+                "mask": "0,0;1,0;1,1;1,2;2,1"
+              }
+            },
+            {
+              "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:248:frame:669e0b50b6fd8818",
+              "from": {
+                "ink": 8,
+                "mask": "0,0;1,0;1,1;1,2;2,1"
+              },
+              "to": {
+                "ink": 8,
+                "mask": "0,0;0,1;0,2;1,2;2,0;2,2"
+              }
+            },
+            {
+              "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:330:frame:2978b74d98cce812",
+              "from": {
+                "ink": 12,
+                "mask": "0,2;1,0;1,1;1,2;2,2"
+              },
+              "to": {
+                "ink": 12,
+                "mask": "0,0;0,1;0,2;1,2;2,0;2,1;2,2"
+              }
+            },
+            {
+              "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:332:frame:3c9c51d51053499e",
+              "from": {
+                "ink": 12,
+                "mask": "0,0;0,1;0,2;1,2;2,0;2,1;2,2"
+              },
+              "to": {
+                "ink": 12,
+                "mask": "0,1;1,0;1,2;2,0;2,1"
+              }
+            },
+            {
+              "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:334:frame:7844abb99a89f0f4",
+              "from": {
+                "ink": 12,
+                "mask": "0,1;1,0;1,2;2,0;2,1"
+              },
+              "to": {
+                "ink": 12,
+                "mask": "0,1;1,0;1,1;1,2;2,2"
+              }
+            },
+            {
+              "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:336:frame:32292ad2b715579c",
+              "from": {
+                "ink": 12,
+                "mask": "0,1;1,0;1,1;1,2;2,2"
+              },
+              "to": {
+                "ink": 12,
+                "mask": "0,0;0,2;1,0;2,0;2,1;2,2"
+              }
+            },
+            {
+              "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:338:frame:5f73e09b8e714d46",
+              "from": {
+                "ink": 12,
+                "mask": "0,0;0,2;1,0;2,0;2,1;2,2"
+              },
+              "to": {
+                "ink": 12,
+                "mask": "0,0;0,2;1,0;1,1;2,1;2,2"
+              }
+            }
+          ],
+          "spent": [
+            "39,5",
+            "29,20",
+            "14,45"
+          ],
+          "target": {
+            "at": [
+              29,
+              50
+            ],
+            "box": [
+              28,
+              49,
+              34,
+              55
+            ],
+            "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:296:frame:419e879f21f4a98a",
+            "glyph": {
+              "ink": 8,
+              "mask": "0,0;0,1;1,1;1,2;2,0;2,2"
+            },
+            "rim": 5
+          },
+          "tick": 59,
+          "tried": [],
+          "units": 15,
+          "visited": [
+            "19,15",
+            "19,10",
+            "19,5",
+            "24,5",
+            "29,5",
+            "29,10",
+            "34,10",
+            "34,15",
+            "34,20",
+            "39,40",
+            "39,35",
+            "29,30",
+            "39,10",
+            "39,5",
+            "44,40",
+            "44,35",
+            "29,35",
+            "29,40",
+            "29,45",
+            "29,25",
+            "29,20",
+            "24,25",
+            "19,25",
+            "14,25",
+            "9,25",
+            "9,30",
+            "9,35",
+            "14,35",
+            "14,40",
+            "19,40",
+            "19,35",
+            "14,45",
+            "9,40"
+          ]
+        },
+        "reserve": 15,
+        "distance": 20,
+        "index": 0,
+        "band": false,
+        "rotationContacts": 2,
+        "color": 8,
+        "targetColor": 8
+      },
+      "locations": {
+        "detail": {
+          "artifact": "choice-rationale-lot-17-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "c89d573fe930e5dbed48bdd6d438fdebf96e31523f8cc6eaaf9ad757626a4107",
+          "member": "candidate.jsonl.audit.jsonl",
+          "offset": 116644525,
+          "bytes": 348802,
+          "sha256": "8dc84d0d02966a3e26aaf67c5daaee8a5770cedcd70bd9c2ed3b995f5b4dd45d"
+        },
+        "executed": {
+          "artifact": "choice-rationale-lot-17-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "c89d573fe930e5dbed48bdd6d438fdebf96e31523f8cc6eaaf9ad757626a4107",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 112483161,
+          "bytes": 242158,
+          "sha256": "9cbdbf12930cb28fb486c918c45b75169a348a249ddf5e9b5ae1aa327b535c7f"
+        },
+        "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:346:frame:8732fd448bf02951",
+        "sourceChoiceSha256": "060aba68a33fd3be79bbb754ac286d9f3814280185cffa31007f748faaa221f1",
+        "knownCitedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:346:frame:8732fd448bf02951",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:339:frame:98c73f3c7cdb2b63",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:340:frame:ee5e4d3b53be8084",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:341:frame:13baef9816070c39",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:342:frame:8665bdde5663e15e",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:343:frame:aefd1c0091a2f304",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:344:frame:8929213665ec675c",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:345:frame:a71490f12e8fda45"
+        ],
+        "citedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:346:frame:8732fd448bf02951",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:339:frame:98c73f3c7cdb2b63",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:340:frame:ee5e4d3b53be8084",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:341:frame:13baef9816070c39",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:342:frame:8665bdde5663e15e",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:343:frame:aefd1c0091a2f304",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:344:frame:8929213665ec675c",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:345:frame:a71490f12e8fda45"
+        ],
+        "beforeSha256": "d8f0b01861e0f5ea7e0bed6f7e0078c71abcb1d2ccd1ef4faf4ed18d2f14b5de",
+        "publicCommandSha256": "037c9214eef74cc3887f3a4f085b4e17d76280dafd273b0ee160c09c4ba1cfd4",
+        "acquired": {
+          "artifact": "choice-rationale-lot-17-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "c89d573fe930e5dbed48bdd6d438fdebf96e31523f8cc6eaaf9ad757626a4107",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 112725319,
+          "bytes": 101043,
+          "sha256": "c217bbe90a2dab018058d3c089b8f99a992cb6bf263b2ac427ae06a7610c1a44"
+        }
+      },
+      "inherited": {
+        "reason": "The exit needs a different orientation. If the station repeats the observed turn, 2 contacts would align the motif. The route to row 36, column 55 takes 20 moves. The gauge shows 15 moves available. The route includes the refill at row 51, column 55. The plan projects 16 moves left on arrival.",
+        "expectation": "Check the piece at row 36, column 10. Check the map and the movement reserve after the step.",
+        "result": "The piece reached row 36, column 10. The displayed motif stayed the same. The gauge showed 14 moves available after the command."
+      },
+      "status": "common integration proposal only; no active producer patch; no new native run"
+    },
+    {
+      "id": "LS20:L7:action:393",
+      "game": "LS20",
+      "level": 7,
+      "sequence": 393,
+      "command": {
+        "id": 2
+      },
+      "criterion": "frames.preserve_matching_motif_until_arrival",
+      "texts": {
+        "reason": "The displayed motif matches the exit so the selected route preserves the motif until the arrival and 1 required move is at most 9 available moves.",
+        "expectation": null,
+        "result": "SIC completed level 7."
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:393:frame:243c2833e79ae24a",
+      "facts": {
+        "kind": "fog",
+        "purpose": "exit",
+        "input": "ACTION2",
+        "contact": false,
+        "known": {
+          "shape": false,
+          "color": false,
+          "rotation": false
+        },
+        "current": {
+          "ink": 8,
+          "mask": "0,0;0,1;1,1;1,2;2,0;2,2"
+        },
+        "target": {
+          "at": [
+            29,
+            50
+          ],
+          "box": [
+            28,
+            49,
+            34,
+            55
+          ],
+          "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:296:frame:419e879f21f4a98a",
+          "glyph": {
+            "ink": 8,
+            "mask": "0,0;0,1;1,1;1,2;2,0;2,2"
+          },
+          "rim": 5
+        },
+        "step": {
+          "action": "ACTION2",
+          "entry": [
+            29,
+            50
+          ],
+          "to": [
+            29,
+            50
+          ],
+          "target": [
+            29,
+            50
+          ],
+          "need": "exit",
+          "effect": null,
+          "units": 8,
+          "distance": 1
+        },
+        "model": {
+          "at": [
+            29,
+            45
+          ],
+          "atlas": {
+            "14,0": "wall",
+            "14,10": "floor",
+            "14,15": "floor",
+            "14,20": "wall",
+            "14,25": "floor",
+            "14,30": "wall",
+            "14,35": "floor",
+            "14,40": "floor",
+            "14,45": "floor",
+            "14,5": "floor",
+            "14,50": "wall",
+            "19,0": "wall",
+            "19,10": "floor",
+            "19,15": "floor",
+            "19,20": "wall",
+            "19,25": "floor",
+            "19,30": "wall",
+            "19,35": "floor",
+            "19,40": "shape",
+            "19,45": "wall",
+            "19,5": "floor",
+            "19,50": "wall",
+            "24,0": "wall",
+            "24,10": "wall",
+            "24,15": "wall",
+            "24,20": "wall",
+            "24,25": "floor",
+            "24,30": "wall",
+            "24,35": "wall",
+            "24,40": "wall",
+            "24,5": "floor",
+            "29,0": "wall",
+            "29,10": "floor",
+            "29,15": "wall",
+            "29,20": "floor",
+            "29,25": "floor",
+            "29,30": "floor",
+            "29,35": "floor",
+            "29,40": "floor",
+            "29,45": "floor",
+            "29,5": "floor",
+            "29,50": "exit",
+            "34,0": "wall",
+            "34,10": "floor",
+            "34,15": "floor",
+            "34,20": "floor",
+            "34,25": "floor",
+            "34,30": "floor",
+            "34,35": "wall",
+            "34,40": "wall",
+            "34,5": "wall",
+            "39,0": "wall",
+            "39,10": "floor",
+            "39,15": "wall",
+            "39,20": "floor",
+            "39,25": "floor",
+            "39,30": "floor",
+            "39,35": "floor",
+            "39,40": "floor",
+            "39,45": "wall",
+            "39,5": "floor",
+            "39,50": "wall",
+            "4,0": "wall",
+            "4,10": "wall",
+            "4,15": "wall",
+            "4,20": "wall",
+            "4,25": "wall",
+            "4,30": "wall",
+            "4,35": "wall",
+            "4,40": "wall",
+            "4,45": "wall",
+            "4,5": "wall",
+            "44,0": "wall",
+            "44,10": "wall",
+            "44,15": "wall",
+            "44,20": "wall",
+            "44,25": "wall",
+            "44,30": "wall",
+            "44,35": "floor",
+            "44,40": "floor",
+            "44,45": "wall",
+            "44,5": "wall",
+            "44,50": "floor",
+            "49,0": "wall",
+            "49,10": "floor",
+            "49,15": "floor",
+            "49,20": "floor",
+            "49,25": "floor",
+            "49,30": "floor",
+            "49,35": "floor",
+            "49,40": "floor",
+            "49,45": "floor",
+            "49,5": "floor",
+            "49,50": "floor",
+            "54,0": "wall",
+            "54,10": "floor",
+            "54,15": "floor",
+            "54,20": "floor",
+            "54,25": "floor",
+            "54,30": "floor",
+            "54,35": "floor",
+            "54,40": "floor",
+            "54,45": "wall",
+            "54,5": "floor",
+            "54,50": "floor",
+            "59,0": "wall",
+            "59,10": "wall",
+            "59,15": "wall",
+            "59,20": "wall",
+            "59,25": "wall",
+            "59,30": "wall",
+            "59,35": "wall",
+            "59,40": "wall",
+            "59,45": "wall",
+            "59,5": "wall",
+            "59,50": "wall",
+            "9,0": "wall",
+            "9,10": "floor",
+            "9,15": "floor",
+            "9,20": "floor",
+            "9,25": "floor",
+            "9,30": "floor",
+            "9,35": "floor",
+            "9,40": "color",
+            "9,45": "wall",
+            "9,5": "charge"
+          },
+          "bands": {
+            "34,30": {
+              "entry": [
+                34,
+                30
+              ],
+              "ink": 1,
+              "vector": [
+                0,
+                -1
+              ]
+            },
+            "39,20": {
+              "entry": [
+                39,
+                20
+              ],
+              "ink": 1,
+              "vector": [
+                0,
+                1
+              ]
+            },
+            "39,30": {
+              "entry": [
+                39,
+                30
+              ],
+              "ink": 1,
+              "vector": [
+                -1,
+                0
+              ]
+            }
+          },
+          "blocked": [],
+          "carry": {
+            "colors": [
+              {
+                "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:156:frame:018648466c8ddb2f",
+                "from": {
+                  "ink": 12,
+                  "mask": "0,1;1,0;1,1;1,2;2,2"
+                },
+                "to": {
+                  "ink": 9,
+                  "mask": "0,1;1,0;1,1;1,2;2,2"
+                }
+              },
+              {
+                "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:158:frame:f9233fb26d596eba",
+                "from": {
+                  "ink": 9,
+                  "mask": "0,1;1,0;1,1;1,2;2,2"
+                },
+                "to": {
+                  "ink": 14,
+                  "mask": "0,1;1,0;1,1;1,2;2,2"
+                }
+              },
+              {
+                "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:160:frame:3850b343b27d279f",
+                "from": {
+                  "ink": 14,
+                  "mask": "0,1;1,0;1,1;1,2;2,2"
+                },
+                "to": {
+                  "ink": 8,
+                  "mask": "0,1;1,0;1,1;1,2;2,2"
+                }
+              },
+              {
+                "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:218:frame:7dd42ac906abc7b0",
+                "from": {
+                  "ink": 14,
+                  "mask": "0,0;0,1;1,1;1,2;2,0;2,2"
+                },
+                "to": {
+                  "ink": 8,
+                  "mask": "0,0;0,1;1,1;1,2;2,0;2,2"
+                }
+              },
+              {
+                "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:219:frame:c7849e439e2dc3da",
+                "from": {
+                  "ink": 8,
+                  "mask": "0,0;0,1;1,1;1,2;2,0;2,2"
+                },
+                "to": {
+                  "ink": 12,
+                  "mask": "0,0;0,1;1,1;1,2;2,0;2,2"
+                }
+              },
+              {
+                "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:220:frame:429ba0618d2be95c",
+                "from": {
+                  "ink": 12,
+                  "mask": "0,0;0,1;1,1;1,2;2,0;2,2"
+                },
+                "to": {
+                  "ink": 9,
+                  "mask": "0,0;0,1;1,1;1,2;2,0;2,2"
+                }
+              },
+              {
+                "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:221:frame:4e6462493a8111b1",
+                "from": {
+                  "ink": 9,
+                  "mask": "0,0;0,1;1,1;1,2;2,0;2,2"
+                },
+                "to": {
+                  "ink": 14,
+                  "mask": "0,0;0,1;1,1;1,2;2,0;2,2"
+                }
+              },
+              {
+                "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:223:frame:b82719fd7e0a05f4",
+                "from": {
+                  "ink": 14,
+                  "mask": "0,0;0,1;1,1;1,2;2,0;2,2"
+                },
+                "to": {
+                  "ink": 8,
+                  "mask": "0,0;0,1;1,1;1,2;2,0;2,2"
+                }
+              },
+              {
+                "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:271:frame:9fa51872425a4c38",
+                "from": {
+                  "ink": 8,
+                  "mask": "0,0;0,2;1,2;2,0;2,1;2,2"
+                },
+                "to": {
+                  "ink": 12,
+                  "mask": "0,0;0,2;1,2;2,0;2,1;2,2"
+                }
+              },
+              {
+                "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:272:frame:56936537667c1dce",
+                "from": {
+                  "ink": 12,
+                  "mask": "0,0;0,2;1,2;2,0;2,1;2,2"
+                },
+                "to": {
+                  "ink": 9,
+                  "mask": "0,0;0,2;1,2;2,0;2,1;2,2"
+                }
+              }
+            ],
+            "display": {
+              "box": [
+                1,
+                53,
+                10,
+                62
+              ],
+              "scale": 2
+            },
+            "memory": {
+              "actor": [
+                12,
+                12,
+                12,
+                12,
+                12,
+                12,
+                12,
+                12,
+                12,
+                12,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9
+              ],
+              "bandInks": [
+                1
+              ],
+              "directions": [
+                "ACTION1",
+                "ACTION3",
+                "ACTION2",
+                "ACTION4"
+              ],
+              "epoch": 6,
+              "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:287:frame:8ac77be6edf8de95",
+              "floor": 3,
+              "peerScale": 1,
+              "pitch": 5,
+              "reserve": {
+                "active": 11,
+                "cost": 2,
+                "depleted": 3,
+                "left": 13,
+                "right": 55,
+                "row": 61,
+                "samples": 1
+              }
+            },
+            "rotation": {
+              "delta": 1,
+              "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:9:frame:7ec9faa7ee0eeddb",
+              "peerScale": 1,
+              "shape": "6e58fb9d14fa612115da2a815b0d29a2dab24f12fb29921f76c4a9dd38e5ef0d",
+              "station": [
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                0,
+                3,
+                3,
+                3,
+                1,
+                0,
+                0,
+                3,
+                3,
+                3,
+                1,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3
+              ]
+            },
+            "rotationWitness": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:378:frame:386213ce89a11060",
+            "shapes": [
+              {
+                "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:244:frame:6c66f2d7fe11ce4d",
+                "from": {
+                  "ink": 8,
+                  "mask": "0,0;0,1;1,1;1,2;2,0;2,2"
+                },
+                "to": {
+                  "ink": 8,
+                  "mask": "0,0;1,0;1,1;1,2;2,0"
+                }
+              },
+              {
+                "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:245:frame:2f60a83005e78ffb",
+                "from": {
+                  "ink": 8,
+                  "mask": "0,0;1,0;1,1;1,2;2,0"
+                },
+                "to": {
+                  "ink": 8,
+                  "mask": "0,0;0,1;0,2;1,0;2,0;2,1;2,2"
+                }
+              },
+              {
+                "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:246:frame:b1a1ca971a107867",
+                "from": {
+                  "ink": 8,
+                  "mask": "0,0;0,1;0,2;1,0;2,0;2,1;2,2"
+                },
+                "to": {
+                  "ink": 8,
+                  "mask": "0,1;0,2;1,0;1,2;2,1"
+                }
+              },
+              {
+                "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:247:frame:5baeded96254c6db",
+                "from": {
+                  "ink": 8,
+                  "mask": "0,1;0,2;1,0;1,2;2,1"
+                },
+                "to": {
+                  "ink": 8,
+                  "mask": "0,0;1,0;1,1;1,2;2,1"
+                }
+              },
+              {
+                "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:248:frame:669e0b50b6fd8818",
+                "from": {
+                  "ink": 8,
+                  "mask": "0,0;1,0;1,1;1,2;2,1"
+                },
+                "to": {
+                  "ink": 8,
+                  "mask": "0,0;0,1;0,2;1,2;2,0;2,2"
+                }
+              }
+            ],
+            "stations": [
+              {
+                "image": "3,3,3,3,3,3,0,3,3,3,3,3,0,0,3,3,3,0,3,3,3,3,3,3,3",
+                "role": "shape"
+              },
+              {
+                "image": "3,3,3,3,3,3,9,14,14,3,3,9,0,8,3,3,12,12,8,3,3,3,3,3,3",
+                "role": "color"
+              },
+              {
+                "image": "3,3,3,3,3,3,3,0,3,3,3,1,0,0,3,3,3,1,3,3,3,3,3,3,3",
+                "role": "rotation"
+              }
+            ]
+          },
+          "colors": [
+            {
+              "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:156:frame:018648466c8ddb2f",
+              "from": {
+                "ink": 12,
+                "mask": "0,1;1,0;1,1;1,2;2,2"
+              },
+              "to": {
+                "ink": 9,
+                "mask": "0,1;1,0;1,1;1,2;2,2"
+              }
+            },
+            {
+              "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:158:frame:f9233fb26d596eba",
+              "from": {
+                "ink": 9,
+                "mask": "0,1;1,0;1,1;1,2;2,2"
+              },
+              "to": {
+                "ink": 14,
+                "mask": "0,1;1,0;1,1;1,2;2,2"
+              }
+            },
+            {
+              "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:160:frame:3850b343b27d279f",
+              "from": {
+                "ink": 14,
+                "mask": "0,1;1,0;1,1;1,2;2,2"
+              },
+              "to": {
+                "ink": 8,
+                "mask": "0,1;1,0;1,1;1,2;2,2"
+              }
+            },
+            {
+              "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:218:frame:7dd42ac906abc7b0",
+              "from": {
+                "ink": 14,
+                "mask": "0,0;0,1;1,1;1,2;2,0;2,2"
+              },
+              "to": {
+                "ink": 8,
+                "mask": "0,0;0,1;1,1;1,2;2,0;2,2"
+              }
+            },
+            {
+              "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:219:frame:c7849e439e2dc3da",
+              "from": {
+                "ink": 8,
+                "mask": "0,0;0,1;1,1;1,2;2,0;2,2"
+              },
+              "to": {
+                "ink": 12,
+                "mask": "0,0;0,1;1,1;1,2;2,0;2,2"
+              }
+            },
+            {
+              "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:220:frame:429ba0618d2be95c",
+              "from": {
+                "ink": 12,
+                "mask": "0,0;0,1;1,1;1,2;2,0;2,2"
+              },
+              "to": {
+                "ink": 9,
+                "mask": "0,0;0,1;1,1;1,2;2,0;2,2"
+              }
+            },
+            {
+              "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:221:frame:4e6462493a8111b1",
+              "from": {
+                "ink": 9,
+                "mask": "0,0;0,1;1,1;1,2;2,0;2,2"
+              },
+              "to": {
+                "ink": 14,
+                "mask": "0,0;0,1;1,1;1,2;2,0;2,2"
+              }
+            },
+            {
+              "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:223:frame:b82719fd7e0a05f4",
+              "from": {
+                "ink": 14,
+                "mask": "0,0;0,1;1,1;1,2;2,0;2,2"
+              },
+              "to": {
+                "ink": 8,
+                "mask": "0,0;0,1;1,1;1,2;2,0;2,2"
+              }
+            },
+            {
+              "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:271:frame:9fa51872425a4c38",
+              "from": {
+                "ink": 8,
+                "mask": "0,0;0,2;1,2;2,0;2,1;2,2"
+              },
+              "to": {
+                "ink": 12,
+                "mask": "0,0;0,2;1,2;2,0;2,1;2,2"
+              }
+            },
+            {
+              "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:272:frame:56936537667c1dce",
+              "from": {
+                "ink": 12,
+                "mask": "0,0;0,2;1,2;2,0;2,1;2,2"
+              },
+              "to": {
+                "ink": 9,
+                "mask": "0,0;0,2;1,2;2,0;2,1;2,2"
+              }
+            },
+            {
+              "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:342:frame:8665bdde5663e15e",
+              "from": {
+                "ink": 12,
+                "mask": "0,0;0,2;1,0;1,1;2,1;2,2"
+              },
+              "to": {
+                "ink": 9,
+                "mask": "0,0;0,2;1,0;1,1;2,1;2,2"
+              }
+            },
+            {
+              "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:344:frame:8929213665ec675c",
+              "from": {
+                "ink": 9,
+                "mask": "0,0;0,2;1,0;1,1;2,1;2,2"
+              },
+              "to": {
+                "ink": 14,
+                "mask": "0,0;0,2;1,0;1,1;2,1;2,2"
+              }
+            },
+            {
+              "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:346:frame:8732fd448bf02951",
+              "from": {
+                "ink": 14,
+                "mask": "0,0;0,2;1,0;1,1;2,1;2,2"
+              },
+              "to": {
+                "ink": 8,
+                "mask": "0,0;0,2;1,0;1,1;2,1;2,2"
+              }
+            }
+          ],
+          "epoch": 7,
+          "glyph": {
+            "ink": 8,
+            "mask": "0,0;0,1;1,1;1,2;2,0;2,2"
+          },
+          "hiddenInk": 5,
+          "landingEvidence": {
+            "34,30": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:299:frame:9cea0efe363b2d94",
+            "39,20": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:296:frame:419e879f21f4a98a",
+            "39,30": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:298:frame:69fbdad2415e7f3f"
+          },
+          "landings": {
+            "34,30": [
+              34,
+              10
+            ],
+            "39,20": [
+              39,
+              40
+            ],
+            "39,30": [
+              29,
+              30
+            ]
+          },
+          "positions": [
+            [
+              4,
+              0
+            ],
+            [
+              9,
+              0
+            ],
+            [
+              14,
+              0
+            ],
+            [
+              19,
+              0
+            ],
+            [
+              24,
+              0
+            ],
+            [
+              29,
+              0
+            ],
+            [
+              34,
+              0
+            ],
+            [
+              39,
+              0
+            ],
+            [
+              44,
+              0
+            ],
+            [
+              49,
+              0
+            ],
+            [
+              54,
+              0
+            ],
+            [
+              59,
+              0
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              9,
+              5
+            ],
+            [
+              14,
+              5
+            ],
+            [
+              19,
+              5
+            ],
+            [
+              24,
+              5
+            ],
+            [
+              29,
+              5
+            ],
+            [
+              34,
+              5
+            ],
+            [
+              39,
+              5
+            ],
+            [
+              44,
+              5
+            ],
+            [
+              49,
+              5
+            ],
+            [
+              54,
+              5
+            ],
+            [
+              59,
+              5
+            ],
+            [
+              4,
+              10
+            ],
+            [
+              9,
+              10
+            ],
+            [
+              14,
+              10
+            ],
+            [
+              19,
+              10
+            ],
+            [
+              24,
+              10
+            ],
+            [
+              29,
+              10
+            ],
+            [
+              34,
+              10
+            ],
+            [
+              39,
+              10
+            ],
+            [
+              44,
+              10
+            ],
+            [
+              49,
+              10
+            ],
+            [
+              54,
+              10
+            ],
+            [
+              59,
+              10
+            ],
+            [
+              4,
+              15
+            ],
+            [
+              9,
+              15
+            ],
+            [
+              14,
+              15
+            ],
+            [
+              19,
+              15
+            ],
+            [
+              24,
+              15
+            ],
+            [
+              29,
+              15
+            ],
+            [
+              34,
+              15
+            ],
+            [
+              39,
+              15
+            ],
+            [
+              44,
+              15
+            ],
+            [
+              49,
+              15
+            ],
+            [
+              54,
+              15
+            ],
+            [
+              59,
+              15
+            ],
+            [
+              4,
+              20
+            ],
+            [
+              9,
+              20
+            ],
+            [
+              14,
+              20
+            ],
+            [
+              19,
+              20
+            ],
+            [
+              24,
+              20
+            ],
+            [
+              29,
+              20
+            ],
+            [
+              34,
+              20
+            ],
+            [
+              39,
+              20
+            ],
+            [
+              44,
+              20
+            ],
+            [
+              49,
+              20
+            ],
+            [
+              54,
+              20
+            ],
+            [
+              59,
+              20
+            ],
+            [
+              4,
+              25
+            ],
+            [
+              9,
+              25
+            ],
+            [
+              14,
+              25
+            ],
+            [
+              19,
+              25
+            ],
+            [
+              24,
+              25
+            ],
+            [
+              29,
+              25
+            ],
+            [
+              34,
+              25
+            ],
+            [
+              39,
+              25
+            ],
+            [
+              44,
+              25
+            ],
+            [
+              49,
+              25
+            ],
+            [
+              54,
+              25
+            ],
+            [
+              59,
+              25
+            ],
+            [
+              4,
+              30
+            ],
+            [
+              9,
+              30
+            ],
+            [
+              14,
+              30
+            ],
+            [
+              19,
+              30
+            ],
+            [
+              24,
+              30
+            ],
+            [
+              29,
+              30
+            ],
+            [
+              34,
+              30
+            ],
+            [
+              39,
+              30
+            ],
+            [
+              44,
+              30
+            ],
+            [
+              49,
+              30
+            ],
+            [
+              54,
+              30
+            ],
+            [
+              59,
+              30
+            ],
+            [
+              4,
+              35
+            ],
+            [
+              9,
+              35
+            ],
+            [
+              14,
+              35
+            ],
+            [
+              19,
+              35
+            ],
+            [
+              24,
+              35
+            ],
+            [
+              29,
+              35
+            ],
+            [
+              34,
+              35
+            ],
+            [
+              39,
+              35
+            ],
+            [
+              44,
+              35
+            ],
+            [
+              49,
+              35
+            ],
+            [
+              54,
+              35
+            ],
+            [
+              59,
+              35
+            ],
+            [
+              4,
+              40
+            ],
+            [
+              9,
+              40
+            ],
+            [
+              14,
+              40
+            ],
+            [
+              19,
+              40
+            ],
+            [
+              24,
+              40
+            ],
+            [
+              29,
+              40
+            ],
+            [
+              34,
+              40
+            ],
+            [
+              39,
+              40
+            ],
+            [
+              44,
+              40
+            ],
+            [
+              49,
+              40
+            ],
+            [
+              54,
+              40
+            ],
+            [
+              59,
+              40
+            ],
+            [
+              4,
+              45
+            ],
+            [
+              9,
+              45
+            ],
+            [
+              14,
+              45
+            ],
+            [
+              19,
+              45
+            ],
+            [
+              24,
+              45
+            ],
+            [
+              29,
+              45
+            ],
+            [
+              34,
+              45
+            ],
+            [
+              39,
+              45
+            ],
+            [
+              44,
+              45
+            ],
+            [
+              49,
+              45
+            ],
+            [
+              54,
+              45
+            ],
+            [
+              59,
+              45
+            ],
+            [
+              4,
+              50
+            ],
+            [
+              9,
+              50
+            ],
+            [
+              14,
+              50
+            ],
+            [
+              19,
+              50
+            ],
+            [
+              24,
+              50
+            ],
+            [
+              29,
+              50
+            ],
+            [
+              34,
+              50
+            ],
+            [
+              39,
+              50
+            ],
+            [
+              44,
+              50
+            ],
+            [
+              49,
+              50
+            ],
+            [
+              54,
+              50
+            ],
+            [
+              59,
+              50
+            ]
+          ],
+          "radius": 15.811388300841898,
+          "refs": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:386:frame:cafcfa9ba4ec28b9",
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:387:frame:df8bfcf636e4da44",
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:388:frame:9e9bb2a777f6aa37",
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:389:frame:d94923dde99a0644",
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:390:frame:22763ff2faa759cf",
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:391:frame:89be514cac498192",
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:392:frame:7db106c213265918",
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:393:frame:243c2833e79ae24a"
+          ],
+          "reservePixels": 18,
+          "samples": [
+            {
+              "at": [
+                54,
+                15
+              ],
+              "tick": 17
+            },
+            {
+              "at": [
+                54,
+                25
+              ],
+              "tick": 23
+            },
+            {
+              "at": [
+                54,
+                30
+              ],
+              "tick": 24
+            },
+            {
+              "at": [
+                54,
+                15
+              ],
+              "tick": 81
+            },
+            {
+              "at": [
+                54,
+                20
+              ],
+              "tick": 82
+            },
+            {
+              "at": [
+                54,
+                25
+              ],
+              "tick": 83
+            },
+            {
+              "at": [
+                54,
+                30
+              ],
+              "tick": 84
+            },
+            {
+              "at": [
+                54,
+                25
+              ],
+              "tick": 85
+            },
+            {
+              "at": [
+                54,
+                20
+              ],
+              "tick": 86
+            },
+            {
+              "at": [
+                54,
+                15
+              ],
+              "tick": 87
+            },
+            {
+              "at": [
+                54,
+                10
+              ],
+              "tick": 88
+            },
+            {
+              "at": [
+                54,
+                5
+              ],
+              "tick": 89
+            },
+            {
+              "at": [
+                54,
+                10
+              ],
+              "tick": 90
+            },
+            {
+              "at": [
+                54,
+                15
+              ],
+              "tick": 91
+            },
+            {
+              "at": [
+                54,
+                20
+              ],
+              "tick": 92
+            },
+            {
+              "at": [
+                54,
+                25
+              ],
+              "tick": 95
+            },
+            {
+              "at": [
+                54,
+                20
+              ],
+              "tick": 96
+            },
+            {
+              "at": [
+                54,
+                15
+              ],
+              "tick": 97
+            },
+            {
+              "at": [
+                54,
+                10
+              ],
+              "tick": 98
+            }
+          ],
+          "shapes": [
+            {
+              "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:244:frame:6c66f2d7fe11ce4d",
+              "from": {
+                "ink": 8,
+                "mask": "0,0;0,1;1,1;1,2;2,0;2,2"
+              },
+              "to": {
+                "ink": 8,
+                "mask": "0,0;1,0;1,1;1,2;2,0"
+              }
+            },
+            {
+              "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:245:frame:2f60a83005e78ffb",
+              "from": {
+                "ink": 8,
+                "mask": "0,0;1,0;1,1;1,2;2,0"
+              },
+              "to": {
+                "ink": 8,
+                "mask": "0,0;0,1;0,2;1,0;2,0;2,1;2,2"
+              }
+            },
+            {
+              "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:246:frame:b1a1ca971a107867",
+              "from": {
+                "ink": 8,
+                "mask": "0,0;0,1;0,2;1,0;2,0;2,1;2,2"
+              },
+              "to": {
+                "ink": 8,
+                "mask": "0,1;0,2;1,0;1,2;2,1"
+              }
+            },
+            {
+              "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:247:frame:5baeded96254c6db",
+              "from": {
+                "ink": 8,
+                "mask": "0,1;0,2;1,0;1,2;2,1"
+              },
+              "to": {
+                "ink": 8,
+                "mask": "0,0;1,0;1,1;1,2;2,1"
+              }
+            },
+            {
+              "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:248:frame:669e0b50b6fd8818",
+              "from": {
+                "ink": 8,
+                "mask": "0,0;1,0;1,1;1,2;2,1"
+              },
+              "to": {
+                "ink": 8,
+                "mask": "0,0;0,1;0,2;1,2;2,0;2,2"
+              }
+            },
+            {
+              "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:330:frame:2978b74d98cce812",
+              "from": {
+                "ink": 12,
+                "mask": "0,2;1,0;1,1;1,2;2,2"
+              },
+              "to": {
+                "ink": 12,
+                "mask": "0,0;0,1;0,2;1,2;2,0;2,1;2,2"
+              }
+            },
+            {
+              "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:332:frame:3c9c51d51053499e",
+              "from": {
+                "ink": 12,
+                "mask": "0,0;0,1;0,2;1,2;2,0;2,1;2,2"
+              },
+              "to": {
+                "ink": 12,
+                "mask": "0,1;1,0;1,2;2,0;2,1"
+              }
+            },
+            {
+              "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:334:frame:7844abb99a89f0f4",
+              "from": {
+                "ink": 12,
+                "mask": "0,1;1,0;1,2;2,0;2,1"
+              },
+              "to": {
+                "ink": 12,
+                "mask": "0,1;1,0;1,1;1,2;2,2"
+              }
+            },
+            {
+              "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:336:frame:32292ad2b715579c",
+              "from": {
+                "ink": 12,
+                "mask": "0,1;1,0;1,1;1,2;2,2"
+              },
+              "to": {
+                "ink": 12,
+                "mask": "0,0;0,2;1,0;2,0;2,1;2,2"
+              }
+            },
+            {
+              "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:338:frame:5f73e09b8e714d46",
+              "from": {
+                "ink": 12,
+                "mask": "0,0;0,2;1,0;2,0;2,1;2,2"
+              },
+              "to": {
+                "ink": 12,
+                "mask": "0,0;0,2;1,0;1,1;2,1;2,2"
+              }
+            }
+          ],
+          "spent": [
+            "39,5",
+            "29,20",
+            "14,45",
+            "54,50",
+            "49,5"
+          ],
+          "target": {
+            "at": [
+              29,
+              50
+            ],
+            "box": [
+              28,
+              49,
+              34,
+              55
+            ],
+            "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:296:frame:419e879f21f4a98a",
+            "glyph": {
+              "ink": 8,
+              "mask": "0,0;0,1;1,1;1,2;2,0;2,2"
+            },
+            "rim": 5
+          },
+          "tick": 106,
+          "tried": [],
+          "units": 9,
+          "visited": [
+            "19,15",
+            "19,10",
+            "19,5",
+            "24,5",
+            "29,5",
+            "29,10",
+            "34,10",
+            "34,15",
+            "34,20",
+            "39,40",
+            "39,35",
+            "29,30",
+            "39,10",
+            "39,5",
+            "44,40",
+            "44,35",
+            "29,35",
+            "29,40",
+            "29,45",
+            "29,25",
+            "29,20",
+            "24,25",
+            "19,25",
+            "14,25",
+            "9,25",
+            "9,30",
+            "9,35",
+            "14,35",
+            "14,40",
+            "19,40",
+            "19,35",
+            "14,45",
+            "9,40",
+            "49,40",
+            "49,45",
+            "49,50",
+            "54,50",
+            "49,35",
+            "54,35",
+            "54,30",
+            "54,25",
+            "54,20",
+            "54,15",
+            "54,10",
+            "54,5",
+            "49,5",
+            "49,10",
+            "49,15",
+            "49,20",
+            "49,25",
+            "49,30"
+          ]
+        },
+        "reserve": 9,
+        "distance": 1,
+        "index": 0,
+        "band": false,
+        "color": 8,
+        "targetColor": 8
+      },
+      "locations": {
+        "detail": {
+          "artifact": "choice-rationale-lot-17-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "c89d573fe930e5dbed48bdd6d438fdebf96e31523f8cc6eaaf9ad757626a4107",
+          "member": "candidate.jsonl.audit.jsonl",
+          "offset": 133675160,
+          "bytes": 341637,
+          "sha256": "a73d7a2d126ea27c08489fade577cd7ac0bdcc41a2df904f1e134bf932c21eea"
+        },
+        "executed": {
+          "artifact": "choice-rationale-lot-17-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "c89d573fe930e5dbed48bdd6d438fdebf96e31523f8cc6eaaf9ad757626a4107",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 129275597,
+          "bytes": 246821,
+          "sha256": "fd5c2119cf2dbf4544be4c16289c6d4fd93bff0a938fda5476b1dd341fe05d92"
+        },
+        "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:393:frame:243c2833e79ae24a",
+        "sourceChoiceSha256": "a62de786c91d1fae7c9bdb5d9c1a07238bcb2cf3911868c683ff8b5f0701dee9",
+        "knownCitedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:393:frame:243c2833e79ae24a",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:386:frame:cafcfa9ba4ec28b9",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:387:frame:df8bfcf636e4da44",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:388:frame:9e9bb2a777f6aa37",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:389:frame:d94923dde99a0644",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:390:frame:22763ff2faa759cf",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:391:frame:89be514cac498192",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:392:frame:7db106c213265918"
+        ],
+        "citedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:393:frame:243c2833e79ae24a",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:386:frame:cafcfa9ba4ec28b9",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:387:frame:df8bfcf636e4da44",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:388:frame:9e9bb2a777f6aa37",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:389:frame:d94923dde99a0644",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:390:frame:22763ff2faa759cf",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:391:frame:89be514cac498192",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:392:frame:7db106c213265918"
+        ],
+        "beforeSha256": "f35c59c5d59f7b7333fbd05204e9ce9f186a89e712fe76c150119bde719309ff",
+        "publicCommandSha256": "9e7e65453739bbc64ba155eed18a37bd5fb1196c7f29ded1da660b94414d7ad8",
+        "acquired": {
+          "artifact": "choice-rationale-lot-17-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "c89d573fe930e5dbed48bdd6d438fdebf96e31523f8cc6eaaf9ad757626a4107",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 129522418,
+          "bytes": 98485,
+          "sha256": "a6cff2a9a60fc6278422b9689212df72e3c0885637df59a479c2234c0979ad40"
+        }
+      },
+      "inherited": {
+        "reason": "The displayed motif matches the remembered exit. The route uses the cells learned earlier to return to it. The route to row 51, column 30 takes 1 move. The gauge shows 9 moves available. The plan projects 8 moves left on arrival.",
+        "expectation": "Check the piece at row 51, column 30. Check the map and the movement reserve after the step.",
+        "result": "The winning animation shows the piece at the exit found on the partial map, with the matching motif on the display. The game recorded another completed level."
+      },
+      "status": "common integration proposal only; no active producer patch; no new native run"
+    }
+  ],
+  "proposedTests": [
+    "approach versus current contact",
+    "retained rotation knowledge versus absent immediate projection",
+    "moving station prediction versus current floor",
+    "reserve and planned refill mutation",
+    "returned position motif reserve and matched continuation",
+    "predicted reveal count versus measured new tiles",
+    "same-frame actor and motif arrival versus official completion only",
+    "uncalibrated initial pixel change versus reserve unit",
+    "route target versus compared motif target"
+  ],
+  "nextAction": "Retrieve F raw A345–347 and A392–393, reconcile framed-contact consumers WA30/LS19/TR87, prepare common producer/composer patch and mutation tests, replay impacted consumers from L1."
+}

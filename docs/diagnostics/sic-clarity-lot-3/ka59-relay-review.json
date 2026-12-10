@@ -1,0 +1,3480 @@
+{
+  "schema": "sic.clarity-lot-native-review.v1",
+  "lot": 3,
+  "game": "KA59",
+  "branch": "codex/sic-clarity-lot-3",
+  "nativeSourceSha": "51b3e647199084b91c6d11f389c343887aaac0ab",
+  "nativeRunId": 48466033980,
+  "candidateSourceSha": "150118b7dbe828c7945341929228fd9991abbf41",
+  "candidateReplayStatus": "Verified native 150118: 7/7,311 actions, exact F trace, budgets respected; see ka59-native-review-150118.json. Editorial holds remain per channel.",
+  "scope": {
+    "exactNativeTextActions": [
+      1,
+      145,
+      205,
+      206,
+      207,
+      208,
+      209,
+      210,
+      211,
+      212,
+      213,
+      214,
+      215,
+      216,
+      217,
+      218,
+      219,
+      220,
+      221,
+      222,
+      223,
+      224,
+      225,
+      226,
+      227,
+      228,
+      229,
+      230,
+      231,
+      232,
+      233,
+      234,
+      235,
+      236,
+      237,
+      238,
+      239,
+      240,
+      241,
+      242,
+      243,
+      244,
+      245,
+      246,
+      247,
+      248,
+      249,
+      250,
+      251,
+      252,
+      253,
+      254,
+      255,
+      256,
+      257,
+      258,
+      259,
+      260,
+      261,
+      262,
+      263,
+      264,
+      265,
+      266,
+      267,
+      268,
+      269,
+      270,
+      271,
+      272,
+      273,
+      274,
+      275,
+      276,
+      277,
+      278,
+      279,
+      280,
+      281,
+      282,
+      283,
+      284,
+      285,
+      286,
+      287,
+      288,
+      289,
+      290,
+      291,
+      292,
+      293,
+      294,
+      295,
+      296,
+      297,
+      298,
+      299,
+      300,
+      301,
+      302,
+      303,
+      304,
+      305,
+      306,
+      307,
+      308,
+      309,
+      310,
+      311
+    ],
+    "level7All107ActionsRead": true,
+    "completeGameNarrativeReviewed": false,
+    "allLevelsReplayedInNativeReceipt": true,
+    "framesVisuallyReinspected": false,
+    "changedActionIds": [
+      220,
+      221,
+      222,
+      223,
+      225,
+      226,
+      227,
+      228,
+      229,
+      288,
+      289
+    ],
+    "changedChannels": [
+      "Why",
+      "Check"
+    ],
+    "ObservedChanged": false,
+    "admissionRegistryChanged": false
+  },
+  "nativeResult": {
+    "sourceSha": "51b3e647199084b91c6d11f389c343887aaac0ab",
+    "sourceDirty": false,
+    "sourceTreeFingerprint": "91e1281a4cb0d24a8e98732cd38e431a1c1082c26523647576d0fc50735a5a4a",
+    "actions": 311,
+    "levels": 7,
+    "reason": "target_levels_completed",
+    "trace": "bbe0c97e3aa2f1df0a8f12dea8dd970fcd84b0559b8ee275df8f53a9c58c5c70",
+    "eventTrace": "7712f5edf6a1619faea992ec5dc912d72a6b29c96f2a0e26a224ce8d4faef68c",
+    "wallMs": 105180
+  },
+  "nativeLevelStats": [
+    {
+      "level": 1,
+      "actions": 15,
+      "activeMs": 5394,
+      "budget": {
+        "actions": 20,
+        "activeTimeMs": 16000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=KA59; level=1; won=true",
+        "timeBasis": "measured"
+      },
+      "prefixHash": "69617fabeca88d0e43c7e143e2470084e66fd2b0f31139262983666b393f98c7"
+    },
+    {
+      "level": 2,
+      "actions": 43,
+      "activeMs": 15287,
+      "budget": {
+        "actions": 52,
+        "activeTimeMs": 39000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=KA59; level=2; won=true",
+        "timeBasis": "measured"
+      },
+      "prefixHash": "1d592d3c42d53f7713572265431587a054c2fc37846d9d69a6336b8be7d78eba"
+    },
+    {
+      "level": 3,
+      "actions": 37,
+      "activeMs": 11225,
+      "budget": {
+        "actions": 45,
+        "activeTimeMs": 25000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=KA59; level=3; won=true",
+        "timeBasis": "measured"
+      },
+      "prefixHash": "64b0b55ea8ea6171b981db1fb45312a2e8bddfe880b74897dba728770a622fb6"
+    },
+    {
+      "level": 4,
+      "actions": 38,
+      "activeMs": 12847,
+      "budget": {
+        "actions": 46,
+        "activeTimeMs": 28000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=KA59; level=4; won=true",
+        "timeBasis": "measured"
+      },
+      "prefixHash": "76f2ccb1d148fbde6d1a90a3ab61bce25d5288e4e665c7d110672b9dfe33e04a"
+    },
+    {
+      "level": 5,
+      "actions": 20,
+      "activeMs": 4305,
+      "budget": {
+        "actions": 25,
+        "activeTimeMs": 11000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=KA59; level=5; won=true",
+        "timeBasis": "measured"
+      },
+      "prefixHash": "1b066f038778d3a31483ba604a7a63d39394265ceca2ecb094066e9644c965f0"
+    },
+    {
+      "level": 6,
+      "actions": 51,
+      "activeMs": 14896,
+      "budget": {
+        "actions": 62,
+        "activeTimeMs": 21000,
+        "source": "docs/architecture/sic-v8-validation.md :: KA59 niveau 6, réutiliser un poussoir après le placement d'une charge",
+        "timeBasis": "measured"
+      },
+      "prefixHash": "681d7cdb884787d2e31cb8d0e8117b7f50224341f9c23c923331bf642478b9bb"
+    },
+    {
+      "level": 7,
+      "actions": 107,
+      "activeMs": 31586,
+      "budget": {
+        "actions": 129,
+        "activeTimeMs": 41000,
+        "source": "docs/architecture/sic-v8-validation.md :: KA59 niveau 7, préparer une impulsion en passant le contrôle entre deux barres",
+        "timeBasis": "measured"
+      },
+      "prefixHash": "bbe0c97e3aa2f1df0a8f12dea8dd970fcd84b0559b8ee275df8f53a9c58c5c70"
+    }
+  ],
+  "historicalScore": {
+    "score": 2.1,
+    "maxScore": 5,
+    "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+    "source": "docs/diagnostics/sic-choice-rationale-109/candidate-f-explainability-update.json",
+    "reviewExtent": "3 historical sampled actions out of 311; not a complete-game rating for the current source",
+    "changed": false
+  },
+  "sourceFileSha256": {
+    "src/sic/periodic-relay-dependency.ts": "9fa36e65311ea6c78e8eabe2ef2db95e529f3f9404fb21dc4c5a4fe3c3cb087a",
+    "src/sic/translate-coupled-pieces.ts": "27b628d49aa18039a874e3f10f3a3e81b3b78550aca27cd61bb4fe63f1298494",
+    "tests/sic-periodic-relay-dependency.test.ts": "1aeb34d534fbe1e6672983980e9247e87c53027d0b331021ab0fc3a9e7d4a9a7",
+    "tests/fixtures/sic-relay-dependency-public.json": "c8bce6eb338d328cbcecd95c0459db54e0bf61f73483e6bb068e8ec6e4f6c2b1"
+  },
+  "files": [
+    "src/sic/periodic-relay-dependency.ts",
+    "src/sic/translate-coupled-pieces.ts",
+    "tests/sic-periodic-relay-dependency.test.ts",
+    "tests/fixtures/sic-relay-dependency-public.json"
+  ],
+  "whyMissingAt51b3": {
+    "count": 11,
+    "actions": [
+      220,
+      221,
+      222,
+      223,
+      225,
+      226,
+      227,
+      228,
+      229,
+      288,
+      289
+    ]
+  },
+  "chronologyFindings": [
+    {
+      "actions": [
+        205,
+        210
+      ],
+      "finding": "The stationary Up probes measure both moving-front cycles; inherited Observed names the orange band, 1 through 5 pixels and return to resting colors at six commands. Generic pixel counts remove the acquisition of this reusable knowledge."
+    },
+    {
+      "actions": [
+        211,
+        217
+      ],
+      "finding": "Selection and the first measured extension bring the horizontal carrier into its working area. Exact phase and stance exist; long and-joined clauses remain a common readability issue."
+    },
+    {
+      "actions": [
+        218,
+        229
+      ],
+      "finding": "The horizontal carrier approaches cell80 / public pixel(52,10). Nine missing Whys occurred where distance to its own final opening does not decrease. The retained later consumer is its Left contact with source0 at237, after the other carrier is repositioned and control returns."
+    },
+    {
+      "actions": [
+        230,
+        237
+      ],
+      "finding": "The vertical carrier is selected at230, moved to cell288, and control returns to the horizontal carrier at234. Up/Down at235/236 consume rhythm ticks; Left at237 moves source0 57→52 while source1 automatically moves the other carrier288→225. The common wording incorrectly calls this the controlled piece being carried."
+    },
+    {
+      "actions": [
+        238,
+        256
+      ],
+      "finding": "The vertical carrier reaches the next contact and shifts source0 again at251,52→47. Its later extension at256 moves the yellow payload66→150 toward goal255. The selected actor moves71→72 by the ordinary Right command; common automatic wording must not attribute the payload transport to that actor."
+    },
+    {
+      "actions": [
+        257,
+        285
+      ],
+      "finding": "Control returns to the horizontal carrier, whose long route reaches the yellow payload and pushes it150→255 at285. Existing common Why loses the exact payload target and labels the object only as other piece. Legacy Check/Observed name the shaped piece and matching opening."
+    },
+    {
+      "actions": [
+        286,
+        296
+      ],
+      "finding": "The yellow payload is already placed. At288/289 the horizontal carrier moves away in Manhattan distance because the full terrain cut blocks a direct approach to opening176; the retained leg crosses a free passage atcell215 / pixel(16,31), reaches176 at296, and preserves the other carrier and payload."
+    },
+    {
+      "actions": [
+        297,
+        311
+      ],
+      "finding": "The other carrier is moved to198, then the fitted horizontal carrier pushes it to303 at309 before its final move324 at311. The existing dependency is concrete but common grammar renders to may transfer at298–307. Final completion omits the native physical matching-opening proof."
+    }
+  ],
+  "detour145": {
+    "action": 145,
+    "level": 5,
+    "localAction": 12,
+    "native": {
+      "game": "KA59",
+      "level": 5,
+      "action": 145,
+      "command": {
+        "id": 1
+      },
+      "family": "sic_translate_coupled_pieces",
+      "criterion": "contacts.detour_for_complete_fitting_route",
+      "legacy": {
+        "Why": "The measured rhythm keeps a route available for the remaining 9 moves to fit the pieces into their openings.",
+        "Check": "The piece should move 3 pixels up to row 25, column 28 as the moving edges advance.",
+        "Observed": "The controlled piece reached row 25, column 28. The moving edges were in their projected positions. In the returned view, the front at row 4, column 25 shows 2 pixels of extension and the front at row 28, column 52 shows 2 pixels of extension."
+      },
+      "candidate": {
+        "Why": "The return of action 144 supported the prediction. The separator at pixel (31, 28) blocks the direct approach to the matching opening at pixel (49, 28). The projected detour moves the controlled piece from pixel (28, 28) to pixel (28, 25). This move increases the distance from 21 pixels to 24 pixels. The remaining route can reach the matching opening at pixel (49, 28) after 9 commands. 8 remaining commands would leave the controlled piece at pixel (28, 31) if SIC removes this move.",
+        "Check": null,
+        "Observed": "A pattern moved from pixel (28, 28) to pixel (28, 25). The return supported the prediction after Up."
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:142:frame:ab3b6d65179b2f9a",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:8:frame:15b51ee316fc55ee",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:137:frame:a386ae11a9ea3bf7",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:138:frame:11bafc5c12adba1e",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:139:frame:a2a7a0487d9f93aa",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:140:frame:bf5310ae111cf9cd",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:141:frame:bdaf157bc10d8043",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:17:frame:69fdba4269a56cf0"
+      ],
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:145:frame:f7ed603725c01899",
+      "capturedAt": {
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:145:frame:f7ed603725c01899",
+        "sequence": 144,
+        "level": 5,
+        "stepIndex": 3
+      },
+      "continuation": {
+        "action": 144,
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:145:frame:f7ed603725c01899",
+        "matched": true,
+        "reason": "compare_step_contact_and_periodic_response",
+        "guard": "positions_and_actuator_phases_confirmed"
+      },
+      "check": {
+        "matched": true,
+        "reason": "compare_step_contact_and_periodic_response"
+      },
+      "completed": false,
+      "gaps": [
+        "criterion_semantics_not_reviewed"
+      ],
+      "proof": {
+        "file": "KA59/native.jsonl.audit.jsonl",
+        "byteOffset": 42788670,
+        "bytes": 358841,
+        "summarySha256": "17db04b0af783344467debd448bf70bee9c84cf91e7203574d63d0d3fc84d092",
+        "beforeSha256": "29e0ae4b47787db75589c6ef6efa96b2f233487a0b137d81222b6ee9d262d6a3",
+        "afterSha256": "0e3afefd6767cadcef531b97d87ff76b6083c9425305d504afd29b5d0253fbde",
+        "sourceSha": "51b3e647199084b91c6d11f389c343887aaac0ab"
+      }
+    },
+    "review": {
+      "Why": "The changed English is clearer and backed by the retained one-body counterfactual; the fresh51b3 native return matches. Separate recommendation for this Why only, with no registry mutation in this file.",
+      "Check": "Composed Check remains absent; retain the inherited landing/phase expectation.",
+      "Observed": "Retain the inherited controlled-piece and moving-edge phase detail; generic pattern movement loses it."
+    }
+  },
+  "certificates": {
+    "front_contact": "Requires a carrier approach reducing distance to a concrete later contact stance, a switch away/back, verified same-front second contact by the other carrier, and a later extension actually moving one payload closer to its own matching opening. Full actor/carriers/payloads/sources/phases and every selection center are checked against the existing one-command model.",
+    "fit_detour": "Requires increased immediate distance, a later plain movement actually reaching that carrier matching opening, a terrain cut covering every monotone approach in the direct rectangle, an actual free crossing outside that rectangle, and unchanged other bodies. The single-body detour guard stays closed to carriers/payloads.",
+    "scope": "These are decision-time retained-plan certificates. No eventual return or future observation is inserted into the reason evidence; later native outcomes are used only in this review."
+  },
+  "exactComparisons": [
+    {
+      "action": 220,
+      "localAction": 16,
+      "criterion": "contacts.approach_future_front_contact",
+      "legacy": {
+        "Why": "The plan moves this piece through the available gap in 10 moves before selecting the other piece.",
+        "Check": "The piece should move 3 pixels right to row 28, column 43 as the moving edges advance.",
+        "Observed": "The controlled piece reached row 28, column 43. The moving edges were in their projected positions. In the returned view, the front at row 7, column 46 shows 3 pixels of extension and the front at row 49, column 43 shows 3 pixels of extension."
+      },
+      "previousCandidate": {
+        "Why": null,
+        "Check": null,
+        "Observed": "32 pixels changed. The return supported the prediction after Right."
+      },
+      "candidate": {
+        "Why": "The projected approach moves the controlled piece from pixel (40, 28) to pixel (43, 28). The approach can reach the position of the contact at pixel (52, 10) after 10 commands. The route selects the other piece at pixel (55, 40) after the approach. The later selection returns control to the piece at pixel (52, 10). Left can move the moving front from pixel (46, 7) to pixel (31, 7). The later contact at pixel (37, 10) can move the same front from pixel (31, 7) to pixel (16, 7). The measured extension of the front at pixel (16, 7) can carry the yellow piece from pixel (10, 10) to pixel (10, 22) to approach the matching opening at pixel (10, 37).",
+        "Check": "Check that the controlled piece moves from pixel (40, 28) to pixel (43, 28). Check that the other piece stays at pixel (55, 40). Check that the yellow piece stays at pixel (10, 10).",
+        "Observed": "32 pixels changed. The return supported the prediction after Right."
+      },
+      "dependency": {
+        "kind": "front_contact",
+        "subject": 1,
+        "from": [
+          39,
+          27
+        ],
+        "to": [
+          42,
+          27
+        ],
+        "stance": [
+          51,
+          9
+        ],
+        "approachCommands": 10,
+        "contactCommands": 18,
+        "source": 0,
+        "switches": [
+          {
+            "step": 12,
+            "selected": 0,
+            "at": [
+              54,
+              39
+            ],
+            "click": [
+              55,
+              41
+            ]
+          },
+          {
+            "step": 16,
+            "selected": 1,
+            "at": [
+              51,
+              9
+            ],
+            "click": [
+              53,
+              10
+            ]
+          },
+          {
+            "step": 20,
+            "selected": 0,
+            "at": [
+              45,
+              30
+            ],
+            "click": [
+              46,
+              32
+            ]
+          }
+        ],
+        "contact": {
+          "step": 19,
+          "command": "ACTION3",
+          "subject": 1,
+          "stance": [
+            51,
+            9
+          ],
+          "from": [
+            45,
+            6
+          ],
+          "to": [
+            30,
+            6
+          ]
+        },
+        "reuse": {
+          "step": 33,
+          "command": "ACTION3",
+          "subject": 0,
+          "stance": [
+            36,
+            9
+          ],
+          "from": [
+            30,
+            6
+          ],
+          "to": [
+            15,
+            6
+          ]
+        },
+        "extension": {
+          "step": 38,
+          "sourceAt": [
+            15,
+            6
+          ],
+          "payload": 0,
+          "ink": 11,
+          "from": [
+            9,
+            9
+          ],
+          "to": [
+            9,
+            21
+          ],
+          "goal": [
+            9,
+            36
+          ],
+          "phaseBefore": 5,
+          "phaseAfter": 0,
+          "period": 6,
+          "reach": 3
+        },
+        "current": {
+          "stationaryCarriers": [
+            {
+              "index": 0,
+              "at": [
+                54,
+                39
+              ]
+            }
+          ],
+          "stationaryPayloads": [
+            {
+              "index": 0,
+              "ink": 11,
+              "at": [
+                9,
+                9
+              ],
+              "placed": false
+            }
+          ]
+        }
+      },
+      "source": {
+        "file": "KA59/native.jsonl.audit.jsonl",
+        "byteOffset": 71245031,
+        "bytes": 354805,
+        "summarySha256": "9bf94803ea94a469f5dd17e9779100d7bfd44697bc787a940a1537fde1824589",
+        "beforeSha256": "54ffd66c8a69c7cf73471cafb88f21614d2dbba18a0d4256ea3fa13568a6dc9f",
+        "afterSha256": "5a744fe3293dcb7fa4dcd128657a9d1fb78446a3cdf15e70c015dfcb8823aa5f",
+        "sourceSha": "51b3e647199084b91c6d11f389c343887aaac0ab"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:220:frame:5b5080d4e749dbe8",
+      "evidence": [],
+      "replayStatus": "Rendered from the retained 51b3 native proposal by the 150118 producer; not yet emitted by a fresh native replay.",
+      "review": {
+        "Why": {
+          "verdict": "candidate_improved_pending_fresh_native_review",
+          "retainLegacyOrange": true,
+          "finding": "The exact current move is connected to a verified retained future consumer, with positions and purpose. The full projected front-contact chain remains long; review its navigation in Playground. No current source admission is inferred from fixture rendering."
+        },
+        "Check": {
+          "verdict": "candidate_improved_pending_fresh_native_review",
+          "retainLegacyOrange": true,
+          "finding": "The expected move and unchanged other carrier/payload come from this command only. Future contact/transport and later opening arrival are excluded. The previous generic moving-edge timing phrase is not an independent check here; inspect the retained rhythm proof separately."
+        },
+        "Observed": {
+          "verdict": "retain_legacy_orange",
+          "retainLegacyOrange": true,
+          "finding": "No result producer changed. The candidate still reports generic changed pixels or pattern motion and loses the tracked actor/front phase detail present in the inherited result."
+        }
+      }
+    },
+    {
+      "action": 221,
+      "localAction": 17,
+      "criterion": "contacts.approach_future_front_contact",
+      "legacy": {
+        "Why": "The plan moves this piece through the available gap in 9 moves before selecting the other piece.",
+        "Check": "The piece should move 3 pixels right to row 28, column 46 as the moving edges advance.",
+        "Observed": "The controlled piece reached row 28, column 46. The moving edges were in their projected positions. In the returned view, the front at row 7, column 46 shows 4 pixels of extension and the front at row 49, column 43 shows 4 pixels of extension."
+      },
+      "previousCandidate": {
+        "Why": null,
+        "Check": null,
+        "Observed": "32 pixels changed. The return supported the prediction after Right."
+      },
+      "candidate": {
+        "Why": "The projected approach moves the controlled piece from pixel (43, 28) to pixel (46, 28). The approach can reach the position of the contact at pixel (52, 10) after 9 commands. The route selects the other piece at pixel (55, 40) after the approach. The later selection returns control to the piece at pixel (52, 10). Left can move the moving front from pixel (46, 7) to pixel (31, 7). The later contact at pixel (37, 10) can move the same front from pixel (31, 7) to pixel (16, 7). The measured extension of the front at pixel (16, 7) can carry the yellow piece from pixel (10, 10) to pixel (10, 22) to approach the matching opening at pixel (10, 37).",
+        "Check": "Check that the controlled piece moves from pixel (43, 28) to pixel (46, 28). Check that the other piece stays at pixel (55, 40). Check that the yellow piece stays at pixel (10, 10).",
+        "Observed": "32 pixels changed. The return supported the prediction after Right."
+      },
+      "dependency": {
+        "kind": "front_contact",
+        "subject": 1,
+        "from": [
+          42,
+          27
+        ],
+        "to": [
+          45,
+          27
+        ],
+        "stance": [
+          51,
+          9
+        ],
+        "approachCommands": 9,
+        "contactCommands": 17,
+        "source": 0,
+        "switches": [
+          {
+            "step": 12,
+            "selected": 0,
+            "at": [
+              54,
+              39
+            ],
+            "click": [
+              55,
+              41
+            ]
+          },
+          {
+            "step": 16,
+            "selected": 1,
+            "at": [
+              51,
+              9
+            ],
+            "click": [
+              53,
+              10
+            ]
+          },
+          {
+            "step": 20,
+            "selected": 0,
+            "at": [
+              45,
+              30
+            ],
+            "click": [
+              46,
+              32
+            ]
+          }
+        ],
+        "contact": {
+          "step": 19,
+          "command": "ACTION3",
+          "subject": 1,
+          "stance": [
+            51,
+            9
+          ],
+          "from": [
+            45,
+            6
+          ],
+          "to": [
+            30,
+            6
+          ]
+        },
+        "reuse": {
+          "step": 33,
+          "command": "ACTION3",
+          "subject": 0,
+          "stance": [
+            36,
+            9
+          ],
+          "from": [
+            30,
+            6
+          ],
+          "to": [
+            15,
+            6
+          ]
+        },
+        "extension": {
+          "step": 38,
+          "sourceAt": [
+            15,
+            6
+          ],
+          "payload": 0,
+          "ink": 11,
+          "from": [
+            9,
+            9
+          ],
+          "to": [
+            9,
+            21
+          ],
+          "goal": [
+            9,
+            36
+          ],
+          "phaseBefore": 5,
+          "phaseAfter": 0,
+          "period": 6,
+          "reach": 3
+        },
+        "current": {
+          "stationaryCarriers": [
+            {
+              "index": 0,
+              "at": [
+                54,
+                39
+              ]
+            }
+          ],
+          "stationaryPayloads": [
+            {
+              "index": 0,
+              "ink": 11,
+              "at": [
+                9,
+                9
+              ],
+              "placed": false
+            }
+          ]
+        }
+      },
+      "source": {
+        "file": "KA59/native.jsonl.audit.jsonl",
+        "byteOffset": 71599836,
+        "bytes": 350628,
+        "summarySha256": "0067078021f27f5737a185c59ea5914c00b8814f198f77742b527f13455307c0",
+        "beforeSha256": "5a744fe3293dcb7fa4dcd128657a9d1fb78446a3cdf15e70c015dfcb8823aa5f",
+        "afterSha256": "b35992f209641c761b8e7748b740ccdbf0a97da600a0eaaf281f7df53573a5eb",
+        "sourceSha": "51b3e647199084b91c6d11f389c343887aaac0ab"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:221:frame:3d25851e323b2bda",
+      "evidence": [],
+      "replayStatus": "Rendered from the retained 51b3 native proposal by the 150118 producer; not yet emitted by a fresh native replay.",
+      "review": {
+        "Why": {
+          "verdict": "candidate_improved_pending_fresh_native_review",
+          "retainLegacyOrange": true,
+          "finding": "The exact current move is connected to a verified retained future consumer, with positions and purpose. The full projected front-contact chain remains long; review its navigation in Playground. No current source admission is inferred from fixture rendering."
+        },
+        "Check": {
+          "verdict": "candidate_improved_pending_fresh_native_review",
+          "retainLegacyOrange": true,
+          "finding": "The expected move and unchanged other carrier/payload come from this command only. Future contact/transport and later opening arrival are excluded. The previous generic moving-edge timing phrase is not an independent check here; inspect the retained rhythm proof separately."
+        },
+        "Observed": {
+          "verdict": "retain_legacy_orange",
+          "retainLegacyOrange": true,
+          "finding": "No result producer changed. The candidate still reports generic changed pixels or pattern motion and loses the tracked actor/front phase detail present in the inherited result."
+        }
+      }
+    },
+    {
+      "action": 222,
+      "localAction": 18,
+      "criterion": "contacts.approach_future_front_contact",
+      "legacy": {
+        "Why": "The plan moves this piece through the available gap in 8 moves before selecting the other piece.",
+        "Check": "The piece should move 3 pixels right to row 28, column 49 as the moving edges advance.",
+        "Observed": "The controlled piece reached row 28, column 49. The moving edges were in their projected positions. In the returned view, the front at row 7, column 46 shows 5 pixels of extension and the front at row 49, column 43 shows 5 pixels of extension."
+      },
+      "previousCandidate": {
+        "Why": null,
+        "Check": null,
+        "Observed": "33 pixels changed. The return supported the prediction after Right."
+      },
+      "candidate": {
+        "Why": "The projected approach moves the controlled piece from pixel (46, 28) to pixel (49, 28). The approach can reach the position of the contact at pixel (52, 10) after 8 commands. The route selects the other piece at pixel (55, 40) after the approach. The later selection returns control to the piece at pixel (52, 10). Left can move the moving front from pixel (46, 7) to pixel (31, 7). The later contact at pixel (37, 10) can move the same front from pixel (31, 7) to pixel (16, 7). The measured extension of the front at pixel (16, 7) can carry the yellow piece from pixel (10, 10) to pixel (10, 22) to approach the matching opening at pixel (10, 37).",
+        "Check": "Check that the controlled piece moves from pixel (46, 28) to pixel (49, 28). Check that the other piece stays at pixel (55, 40). Check that the yellow piece stays at pixel (10, 10).",
+        "Observed": "33 pixels changed. The return supported the prediction after Right."
+      },
+      "dependency": {
+        "kind": "front_contact",
+        "subject": 1,
+        "from": [
+          45,
+          27
+        ],
+        "to": [
+          48,
+          27
+        ],
+        "stance": [
+          51,
+          9
+        ],
+        "approachCommands": 8,
+        "contactCommands": 16,
+        "source": 0,
+        "switches": [
+          {
+            "step": 12,
+            "selected": 0,
+            "at": [
+              54,
+              39
+            ],
+            "click": [
+              55,
+              41
+            ]
+          },
+          {
+            "step": 16,
+            "selected": 1,
+            "at": [
+              51,
+              9
+            ],
+            "click": [
+              53,
+              10
+            ]
+          },
+          {
+            "step": 20,
+            "selected": 0,
+            "at": [
+              45,
+              30
+            ],
+            "click": [
+              46,
+              32
+            ]
+          }
+        ],
+        "contact": {
+          "step": 19,
+          "command": "ACTION3",
+          "subject": 1,
+          "stance": [
+            51,
+            9
+          ],
+          "from": [
+            45,
+            6
+          ],
+          "to": [
+            30,
+            6
+          ]
+        },
+        "reuse": {
+          "step": 33,
+          "command": "ACTION3",
+          "subject": 0,
+          "stance": [
+            36,
+            9
+          ],
+          "from": [
+            30,
+            6
+          ],
+          "to": [
+            15,
+            6
+          ]
+        },
+        "extension": {
+          "step": 38,
+          "sourceAt": [
+            15,
+            6
+          ],
+          "payload": 0,
+          "ink": 11,
+          "from": [
+            9,
+            9
+          ],
+          "to": [
+            9,
+            21
+          ],
+          "goal": [
+            9,
+            36
+          ],
+          "phaseBefore": 5,
+          "phaseAfter": 0,
+          "period": 6,
+          "reach": 3
+        },
+        "current": {
+          "stationaryCarriers": [
+            {
+              "index": 0,
+              "at": [
+                54,
+                39
+              ]
+            }
+          ],
+          "stationaryPayloads": [
+            {
+              "index": 0,
+              "ink": 11,
+              "at": [
+                9,
+                9
+              ],
+              "placed": false
+            }
+          ]
+        }
+      },
+      "source": {
+        "file": "KA59/native.jsonl.audit.jsonl",
+        "byteOffset": 71950464,
+        "bytes": 349632,
+        "summarySha256": "3357608fd202b8b31db574e2f6eebde02c62446532fdc885119f561907d594f8",
+        "beforeSha256": "b35992f209641c761b8e7748b740ccdbf0a97da600a0eaaf281f7df53573a5eb",
+        "afterSha256": "b78571bcf3c5b4b902f363be896f36a2cb82870d7ad3ad5a31ac11ca1aff53ad",
+        "sourceSha": "51b3e647199084b91c6d11f389c343887aaac0ab"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:222:frame:5ab18ddb1b3d0303",
+      "evidence": [],
+      "replayStatus": "Rendered from the retained 51b3 native proposal by the 150118 producer; not yet emitted by a fresh native replay.",
+      "review": {
+        "Why": {
+          "verdict": "candidate_improved_pending_fresh_native_review",
+          "retainLegacyOrange": true,
+          "finding": "The exact current move is connected to a verified retained future consumer, with positions and purpose. The full projected front-contact chain remains long; review its navigation in Playground. No current source admission is inferred from fixture rendering."
+        },
+        "Check": {
+          "verdict": "candidate_improved_pending_fresh_native_review",
+          "retainLegacyOrange": true,
+          "finding": "The expected move and unchanged other carrier/payload come from this command only. Future contact/transport and later opening arrival are excluded. The previous generic moving-edge timing phrase is not an independent check here; inspect the retained rhythm proof separately."
+        },
+        "Observed": {
+          "verdict": "retain_legacy_orange",
+          "retainLegacyOrange": true,
+          "finding": "No result producer changed. The candidate still reports generic changed pixels or pattern motion and loses the tracked actor/front phase detail present in the inherited result."
+        }
+      }
+    },
+    {
+      "action": 223,
+      "localAction": 19,
+      "criterion": "contacts.approach_future_front_contact",
+      "legacy": {
+        "Why": "The plan moves this piece through the available gap in 7 moves before selecting the other piece.",
+        "Check": "The piece should move 3 pixels right to row 28, column 52 as the moving edges advance.",
+        "Observed": "The controlled piece reached row 28, column 52. 2 moving edges finished an extension and returned to the starting phase. In the returned view, the front at row 7, column 46 shows its resting appearance and the front at row 49, column 43 shows its resting appearance."
+      },
+      "previousCandidate": {
+        "Why": null,
+        "Check": null,
+        "Observed": "80 pixels changed. The return supported the prediction after Right."
+      },
+      "candidate": {
+        "Why": "The projected approach moves the controlled piece from pixel (49, 28) to pixel (52, 28). The approach can reach the position of the contact at pixel (52, 10) after 7 commands. The route selects the other piece at pixel (55, 40) after the approach. The later selection returns control to the piece at pixel (52, 10). Left can move the moving front from pixel (46, 7) to pixel (31, 7). The later contact at pixel (37, 10) can move the same front from pixel (31, 7) to pixel (16, 7). The measured extension of the front at pixel (16, 7) can carry the yellow piece from pixel (10, 10) to pixel (10, 22) to approach the matching opening at pixel (10, 37).",
+        "Check": "Check that the controlled piece moves from pixel (49, 28) to pixel (52, 28). Check that the other piece stays at pixel (55, 40). Check that the yellow piece stays at pixel (10, 10).",
+        "Observed": "80 pixels changed. The return supported the prediction after Right."
+      },
+      "dependency": {
+        "kind": "front_contact",
+        "subject": 1,
+        "from": [
+          48,
+          27
+        ],
+        "to": [
+          51,
+          27
+        ],
+        "stance": [
+          51,
+          9
+        ],
+        "approachCommands": 7,
+        "contactCommands": 15,
+        "source": 0,
+        "switches": [
+          {
+            "step": 12,
+            "selected": 0,
+            "at": [
+              54,
+              39
+            ],
+            "click": [
+              55,
+              41
+            ]
+          },
+          {
+            "step": 16,
+            "selected": 1,
+            "at": [
+              51,
+              9
+            ],
+            "click": [
+              53,
+              10
+            ]
+          },
+          {
+            "step": 20,
+            "selected": 0,
+            "at": [
+              45,
+              30
+            ],
+            "click": [
+              46,
+              32
+            ]
+          }
+        ],
+        "contact": {
+          "step": 19,
+          "command": "ACTION3",
+          "subject": 1,
+          "stance": [
+            51,
+            9
+          ],
+          "from": [
+            45,
+            6
+          ],
+          "to": [
+            30,
+            6
+          ]
+        },
+        "reuse": {
+          "step": 33,
+          "command": "ACTION3",
+          "subject": 0,
+          "stance": [
+            36,
+            9
+          ],
+          "from": [
+            30,
+            6
+          ],
+          "to": [
+            15,
+            6
+          ]
+        },
+        "extension": {
+          "step": 38,
+          "sourceAt": [
+            15,
+            6
+          ],
+          "payload": 0,
+          "ink": 11,
+          "from": [
+            9,
+            9
+          ],
+          "to": [
+            9,
+            21
+          ],
+          "goal": [
+            9,
+            36
+          ],
+          "phaseBefore": 5,
+          "phaseAfter": 0,
+          "period": 6,
+          "reach": 3
+        },
+        "current": {
+          "stationaryCarriers": [
+            {
+              "index": 0,
+              "at": [
+                54,
+                39
+              ]
+            }
+          ],
+          "stationaryPayloads": [
+            {
+              "index": 0,
+              "ink": 11,
+              "at": [
+                9,
+                9
+              ],
+              "placed": false
+            }
+          ]
+        }
+      },
+      "source": {
+        "file": "KA59/native.jsonl.audit.jsonl",
+        "byteOffset": 72300096,
+        "bytes": 390442,
+        "summarySha256": "4d21e56d2c6375e466d815b26a248dea9b9ab0d8772a291d7a996aa03dba6a73",
+        "beforeSha256": "b78571bcf3c5b4b902f363be896f36a2cb82870d7ad3ad5a31ac11ca1aff53ad",
+        "afterSha256": "dce7754273585d0f1e6c2aa9e0097fbe2dcee3f728ac559c7824afd2ada774d9",
+        "sourceSha": "51b3e647199084b91c6d11f389c343887aaac0ab"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:223:frame:15707f2faacdeabb",
+      "evidence": [],
+      "replayStatus": "Rendered from the retained 51b3 native proposal by the 150118 producer; not yet emitted by a fresh native replay.",
+      "review": {
+        "Why": {
+          "verdict": "candidate_improved_pending_fresh_native_review",
+          "retainLegacyOrange": true,
+          "finding": "The exact current move is connected to a verified retained future consumer, with positions and purpose. The full projected front-contact chain remains long; review its navigation in Playground. No current source admission is inferred from fixture rendering."
+        },
+        "Check": {
+          "verdict": "candidate_improved_pending_fresh_native_review",
+          "retainLegacyOrange": true,
+          "finding": "The expected move and unchanged other carrier/payload come from this command only. Future contact/transport and later opening arrival are excluded. The previous generic moving-edge timing phrase is not an independent check here; inspect the retained rhythm proof separately."
+        },
+        "Observed": {
+          "verdict": "retain_legacy_orange",
+          "retainLegacyOrange": true,
+          "finding": "No result producer changed. The candidate still reports generic changed pixels or pattern motion and loses the tracked actor/front phase detail present in the inherited result."
+        }
+      }
+    },
+    {
+      "action": 225,
+      "localAction": 21,
+      "criterion": "contacts.approach_future_front_contact",
+      "legacy": {
+        "Why": "The plan moves this piece through the available gap in 5 moves before selecting the other piece.",
+        "Check": "The piece should move 3 pixels up to row 22, column 52 as the moving edges advance.",
+        "Observed": "The controlled piece reached row 22, column 52. The moving edges were in their projected positions. In the returned view, the front at row 7, column 46 shows 2 pixels of extension and the front at row 49, column 43 shows 2 pixels of extension."
+      },
+      "previousCandidate": {
+        "Why": null,
+        "Check": null,
+        "Observed": "A pattern moved from pixel (52, 25) to pixel (52, 22). The return supported the prediction after Up."
+      },
+      "candidate": {
+        "Why": "The projected approach moves the controlled piece from pixel (52, 25) to pixel (52, 22). The approach can reach the position of the contact at pixel (52, 10) after 5 commands. The route selects the other piece at pixel (55, 40) after the approach. The later selection returns control to the piece at pixel (52, 10). Left can move the moving front from pixel (46, 7) to pixel (31, 7). The later contact at pixel (37, 10) can move the same front from pixel (31, 7) to pixel (16, 7). The measured extension of the front at pixel (16, 7) can carry the yellow piece from pixel (10, 10) to pixel (10, 22) to approach the matching opening at pixel (10, 37).",
+        "Check": "Check that the controlled piece moves from pixel (52, 25) to pixel (52, 22). Check that the other piece stays at pixel (55, 40). Check that the yellow piece stays at pixel (10, 10).",
+        "Observed": "A pattern moved from pixel (52, 25) to pixel (52, 22). The return supported the prediction after Up."
+      },
+      "dependency": {
+        "kind": "front_contact",
+        "subject": 1,
+        "from": [
+          51,
+          24
+        ],
+        "to": [
+          51,
+          21
+        ],
+        "stance": [
+          51,
+          9
+        ],
+        "approachCommands": 5,
+        "contactCommands": 13,
+        "source": 0,
+        "switches": [
+          {
+            "step": 12,
+            "selected": 0,
+            "at": [
+              54,
+              39
+            ],
+            "click": [
+              55,
+              41
+            ]
+          },
+          {
+            "step": 16,
+            "selected": 1,
+            "at": [
+              51,
+              9
+            ],
+            "click": [
+              53,
+              10
+            ]
+          },
+          {
+            "step": 20,
+            "selected": 0,
+            "at": [
+              45,
+              30
+            ],
+            "click": [
+              46,
+              32
+            ]
+          }
+        ],
+        "contact": {
+          "step": 19,
+          "command": "ACTION3",
+          "subject": 1,
+          "stance": [
+            51,
+            9
+          ],
+          "from": [
+            45,
+            6
+          ],
+          "to": [
+            30,
+            6
+          ]
+        },
+        "reuse": {
+          "step": 33,
+          "command": "ACTION3",
+          "subject": 0,
+          "stance": [
+            36,
+            9
+          ],
+          "from": [
+            30,
+            6
+          ],
+          "to": [
+            15,
+            6
+          ]
+        },
+        "extension": {
+          "step": 38,
+          "sourceAt": [
+            15,
+            6
+          ],
+          "payload": 0,
+          "ink": 11,
+          "from": [
+            9,
+            9
+          ],
+          "to": [
+            9,
+            21
+          ],
+          "goal": [
+            9,
+            36
+          ],
+          "phaseBefore": 5,
+          "phaseAfter": 0,
+          "period": 6,
+          "reach": 3
+        },
+        "current": {
+          "stationaryCarriers": [
+            {
+              "index": 0,
+              "at": [
+                54,
+                39
+              ]
+            }
+          ],
+          "stationaryPayloads": [
+            {
+              "index": 0,
+              "ink": 11,
+              "at": [
+                9,
+                9
+              ],
+              "placed": false
+            }
+          ]
+        }
+      },
+      "source": {
+        "file": "KA59/native.jsonl.audit.jsonl",
+        "byteOffset": 73143240,
+        "bytes": 346043,
+        "summarySha256": "4a3cbe8692a85975f14dc5ee65d0e42d7132591dda9afcb209f15e92fffad89e",
+        "beforeSha256": "b1d2b6c83157b5fa18715f6ae04f12ec31bfc4a2f75c586313503e3867267d7b",
+        "afterSha256": "ee6e1981e84b371d52fe9a4696c15895308d2c194f11c73fad8021fb82a7958b",
+        "sourceSha": "51b3e647199084b91c6d11f389c343887aaac0ab"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:225:frame:fcf45ceac89e27f7",
+      "evidence": [],
+      "replayStatus": "Rendered from the retained 51b3 native proposal by the 150118 producer; not yet emitted by a fresh native replay.",
+      "review": {
+        "Why": {
+          "verdict": "candidate_improved_pending_fresh_native_review",
+          "retainLegacyOrange": true,
+          "finding": "The exact current move is connected to a verified retained future consumer, with positions and purpose. The full projected front-contact chain remains long; review its navigation in Playground. No current source admission is inferred from fixture rendering."
+        },
+        "Check": {
+          "verdict": "candidate_improved_pending_fresh_native_review",
+          "retainLegacyOrange": true,
+          "finding": "The expected move and unchanged other carrier/payload come from this command only. Future contact/transport and later opening arrival are excluded. The previous generic moving-edge timing phrase is not an independent check here; inspect the retained rhythm proof separately."
+        },
+        "Observed": {
+          "verdict": "retain_legacy_orange",
+          "retainLegacyOrange": true,
+          "finding": "No result producer changed. The candidate still reports generic changed pixels or pattern motion and loses the tracked actor/front phase detail present in the inherited result."
+        }
+      }
+    },
+    {
+      "action": 226,
+      "localAction": 22,
+      "criterion": "contacts.approach_future_front_contact",
+      "legacy": {
+        "Why": "The plan moves this piece through the available gap in 4 moves before selecting the other piece.",
+        "Check": "The piece should move 3 pixels up to row 19, column 52 as the moving edges advance.",
+        "Observed": "The controlled piece reached row 19, column 52. The moving edges were in their projected positions. In the returned view, the front at row 7, column 46 shows 3 pixels of extension and the front at row 49, column 43 shows 3 pixels of extension."
+      },
+      "previousCandidate": {
+        "Why": null,
+        "Check": null,
+        "Observed": "A pattern moved from pixel (52, 22) to pixel (52, 19). The return supported the prediction after Up."
+      },
+      "candidate": {
+        "Why": "The projected approach moves the controlled piece from pixel (52, 22) to pixel (52, 19). The approach can reach the position of the contact at pixel (52, 10) after 4 commands. The route selects the other piece at pixel (55, 40) after the approach. The later selection returns control to the piece at pixel (52, 10). Left can move the moving front from pixel (46, 7) to pixel (31, 7). The later contact at pixel (37, 10) can move the same front from pixel (31, 7) to pixel (16, 7). The measured extension of the front at pixel (16, 7) can carry the yellow piece from pixel (10, 10) to pixel (10, 22) to approach the matching opening at pixel (10, 37).",
+        "Check": "Check that the controlled piece moves from pixel (52, 22) to pixel (52, 19). Check that the other piece stays at pixel (55, 40). Check that the yellow piece stays at pixel (10, 10).",
+        "Observed": "A pattern moved from pixel (52, 22) to pixel (52, 19). The return supported the prediction after Up."
+      },
+      "dependency": {
+        "kind": "front_contact",
+        "subject": 1,
+        "from": [
+          51,
+          21
+        ],
+        "to": [
+          51,
+          18
+        ],
+        "stance": [
+          51,
+          9
+        ],
+        "approachCommands": 4,
+        "contactCommands": 12,
+        "source": 0,
+        "switches": [
+          {
+            "step": 12,
+            "selected": 0,
+            "at": [
+              54,
+              39
+            ],
+            "click": [
+              55,
+              41
+            ]
+          },
+          {
+            "step": 16,
+            "selected": 1,
+            "at": [
+              51,
+              9
+            ],
+            "click": [
+              53,
+              10
+            ]
+          },
+          {
+            "step": 20,
+            "selected": 0,
+            "at": [
+              45,
+              30
+            ],
+            "click": [
+              46,
+              32
+            ]
+          }
+        ],
+        "contact": {
+          "step": 19,
+          "command": "ACTION3",
+          "subject": 1,
+          "stance": [
+            51,
+            9
+          ],
+          "from": [
+            45,
+            6
+          ],
+          "to": [
+            30,
+            6
+          ]
+        },
+        "reuse": {
+          "step": 33,
+          "command": "ACTION3",
+          "subject": 0,
+          "stance": [
+            36,
+            9
+          ],
+          "from": [
+            30,
+            6
+          ],
+          "to": [
+            15,
+            6
+          ]
+        },
+        "extension": {
+          "step": 38,
+          "sourceAt": [
+            15,
+            6
+          ],
+          "payload": 0,
+          "ink": 11,
+          "from": [
+            9,
+            9
+          ],
+          "to": [
+            9,
+            21
+          ],
+          "goal": [
+            9,
+            36
+          ],
+          "phaseBefore": 5,
+          "phaseAfter": 0,
+          "period": 6,
+          "reach": 3
+        },
+        "current": {
+          "stationaryCarriers": [
+            {
+              "index": 0,
+              "at": [
+                54,
+                39
+              ]
+            }
+          ],
+          "stationaryPayloads": [
+            {
+              "index": 0,
+              "ink": 11,
+              "at": [
+                9,
+                9
+              ],
+              "placed": false
+            }
+          ]
+        }
+      },
+      "source": {
+        "file": "KA59/native.jsonl.audit.jsonl",
+        "byteOffset": 73489283,
+        "bytes": 344620,
+        "summarySha256": "f831e1daf5ed63bbe70b6943c7f7f0b04d72ba3b0574973e71c8f5f572dabd81",
+        "beforeSha256": "ee6e1981e84b371d52fe9a4696c15895308d2c194f11c73fad8021fb82a7958b",
+        "afterSha256": "3b0c3cf1549abc7d372032a10b7d6ffe0c698221ef3da037802dc140795ef7dc",
+        "sourceSha": "51b3e647199084b91c6d11f389c343887aaac0ab"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:226:frame:520046e0dae40bc3",
+      "evidence": [],
+      "replayStatus": "Rendered from the retained 51b3 native proposal by the 150118 producer; not yet emitted by a fresh native replay.",
+      "review": {
+        "Why": {
+          "verdict": "candidate_improved_pending_fresh_native_review",
+          "retainLegacyOrange": true,
+          "finding": "The exact current move is connected to a verified retained future consumer, with positions and purpose. The full projected front-contact chain remains long; review its navigation in Playground. No current source admission is inferred from fixture rendering."
+        },
+        "Check": {
+          "verdict": "candidate_improved_pending_fresh_native_review",
+          "retainLegacyOrange": true,
+          "finding": "The expected move and unchanged other carrier/payload come from this command only. Future contact/transport and later opening arrival are excluded. The previous generic moving-edge timing phrase is not an independent check here; inspect the retained rhythm proof separately."
+        },
+        "Observed": {
+          "verdict": "retain_legacy_orange",
+          "retainLegacyOrange": true,
+          "finding": "No result producer changed. The candidate still reports generic changed pixels or pattern motion and loses the tracked actor/front phase detail present in the inherited result."
+        }
+      }
+    },
+    {
+      "action": 227,
+      "localAction": 23,
+      "criterion": "contacts.approach_future_front_contact",
+      "legacy": {
+        "Why": "The plan moves this piece through the available gap in 3 moves before selecting the other piece.",
+        "Check": "The piece should move 3 pixels up to row 16, column 52 as the moving edges advance.",
+        "Observed": "The controlled piece reached row 16, column 52. The moving edges were in their projected positions. In the returned view, the front at row 7, column 46 shows 4 pixels of extension and the front at row 49, column 43 shows 4 pixels of extension."
+      },
+      "previousCandidate": {
+        "Why": null,
+        "Check": null,
+        "Observed": "A pattern moved from pixel (52, 19) to pixel (52, 16). The return supported the prediction after Up."
+      },
+      "candidate": {
+        "Why": "The projected approach moves the controlled piece from pixel (52, 19) to pixel (52, 16). The approach can reach the position of the contact at pixel (52, 10) after 3 commands. The route selects the other piece at pixel (55, 40) after the approach. The later selection returns control to the piece at pixel (52, 10). Left can move the moving front from pixel (46, 7) to pixel (31, 7). The later contact at pixel (37, 10) can move the same front from pixel (31, 7) to pixel (16, 7). The measured extension of the front at pixel (16, 7) can carry the yellow piece from pixel (10, 10) to pixel (10, 22) to approach the matching opening at pixel (10, 37).",
+        "Check": "Check that the controlled piece moves from pixel (52, 19) to pixel (52, 16). Check that the other piece stays at pixel (55, 40). Check that the yellow piece stays at pixel (10, 10).",
+        "Observed": "A pattern moved from pixel (52, 19) to pixel (52, 16). The return supported the prediction after Up."
+      },
+      "dependency": {
+        "kind": "front_contact",
+        "subject": 1,
+        "from": [
+          51,
+          18
+        ],
+        "to": [
+          51,
+          15
+        ],
+        "stance": [
+          51,
+          9
+        ],
+        "approachCommands": 3,
+        "contactCommands": 11,
+        "source": 0,
+        "switches": [
+          {
+            "step": 12,
+            "selected": 0,
+            "at": [
+              54,
+              39
+            ],
+            "click": [
+              55,
+              41
+            ]
+          },
+          {
+            "step": 16,
+            "selected": 1,
+            "at": [
+              51,
+              9
+            ],
+            "click": [
+              53,
+              10
+            ]
+          },
+          {
+            "step": 20,
+            "selected": 0,
+            "at": [
+              45,
+              30
+            ],
+            "click": [
+              46,
+              32
+            ]
+          }
+        ],
+        "contact": {
+          "step": 19,
+          "command": "ACTION3",
+          "subject": 1,
+          "stance": [
+            51,
+            9
+          ],
+          "from": [
+            45,
+            6
+          ],
+          "to": [
+            30,
+            6
+          ]
+        },
+        "reuse": {
+          "step": 33,
+          "command": "ACTION3",
+          "subject": 0,
+          "stance": [
+            36,
+            9
+          ],
+          "from": [
+            30,
+            6
+          ],
+          "to": [
+            15,
+            6
+          ]
+        },
+        "extension": {
+          "step": 38,
+          "sourceAt": [
+            15,
+            6
+          ],
+          "payload": 0,
+          "ink": 11,
+          "from": [
+            9,
+            9
+          ],
+          "to": [
+            9,
+            21
+          ],
+          "goal": [
+            9,
+            36
+          ],
+          "phaseBefore": 5,
+          "phaseAfter": 0,
+          "period": 6,
+          "reach": 3
+        },
+        "current": {
+          "stationaryCarriers": [
+            {
+              "index": 0,
+              "at": [
+                54,
+                39
+              ]
+            }
+          ],
+          "stationaryPayloads": [
+            {
+              "index": 0,
+              "ink": 11,
+              "at": [
+                9,
+                9
+              ],
+              "placed": false
+            }
+          ]
+        }
+      },
+      "source": {
+        "file": "KA59/native.jsonl.audit.jsonl",
+        "byteOffset": 73833903,
+        "bytes": 344568,
+        "summarySha256": "0ad421628b0259de72b2613f4e2ea72fdffcc06590f848be6e42d7f792885197",
+        "beforeSha256": "3b0c3cf1549abc7d372032a10b7d6ffe0c698221ef3da037802dc140795ef7dc",
+        "afterSha256": "c536cfe85cec2ef213bbfc0b811e049466cfd2fe2e6a1787c57e477b74e3fbb0",
+        "sourceSha": "51b3e647199084b91c6d11f389c343887aaac0ab"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:227:frame:874f7bec19b56abe",
+      "evidence": [],
+      "replayStatus": "Rendered from the retained 51b3 native proposal by the 150118 producer; not yet emitted by a fresh native replay.",
+      "review": {
+        "Why": {
+          "verdict": "candidate_improved_pending_fresh_native_review",
+          "retainLegacyOrange": true,
+          "finding": "The exact current move is connected to a verified retained future consumer, with positions and purpose. The full projected front-contact chain remains long; review its navigation in Playground. No current source admission is inferred from fixture rendering."
+        },
+        "Check": {
+          "verdict": "candidate_improved_pending_fresh_native_review",
+          "retainLegacyOrange": true,
+          "finding": "The expected move and unchanged other carrier/payload come from this command only. Future contact/transport and later opening arrival are excluded. The previous generic moving-edge timing phrase is not an independent check here; inspect the retained rhythm proof separately."
+        },
+        "Observed": {
+          "verdict": "retain_legacy_orange",
+          "retainLegacyOrange": true,
+          "finding": "No result producer changed. The candidate still reports generic changed pixels or pattern motion and loses the tracked actor/front phase detail present in the inherited result."
+        }
+      }
+    },
+    {
+      "action": 228,
+      "localAction": 24,
+      "criterion": "contacts.approach_future_front_contact",
+      "legacy": {
+        "Why": "The plan moves this piece through the available gap in 2 moves before selecting the other piece.",
+        "Check": "The piece should move 3 pixels up to row 13, column 52 as the moving edges advance.",
+        "Observed": "The controlled piece reached row 13, column 52. The moving edges were in their projected positions. In the returned view, the front at row 7, column 46 shows 5 pixels of extension and the front at row 49, column 43 shows 5 pixels of extension."
+      },
+      "previousCandidate": {
+        "Why": null,
+        "Check": null,
+        "Observed": "A pattern moved from pixel (52, 16) to pixel (52, 13). The return supported the prediction after Up."
+      },
+      "candidate": {
+        "Why": "The projected approach moves the controlled piece from pixel (52, 16) to pixel (52, 13). The approach can reach the position of the contact at pixel (52, 10) after 2 commands. The route selects the other piece at pixel (55, 40) after the approach. The later selection returns control to the piece at pixel (52, 10). Left can move the moving front from pixel (46, 7) to pixel (31, 7). The later contact at pixel (37, 10) can move the same front from pixel (31, 7) to pixel (16, 7). The measured extension of the front at pixel (16, 7) can carry the yellow piece from pixel (10, 10) to pixel (10, 22) to approach the matching opening at pixel (10, 37).",
+        "Check": "Check that the controlled piece moves from pixel (52, 16) to pixel (52, 13). Check that the other piece stays at pixel (55, 40). Check that the yellow piece stays at pixel (10, 10).",
+        "Observed": "A pattern moved from pixel (52, 16) to pixel (52, 13). The return supported the prediction after Up."
+      },
+      "dependency": {
+        "kind": "front_contact",
+        "subject": 1,
+        "from": [
+          51,
+          15
+        ],
+        "to": [
+          51,
+          12
+        ],
+        "stance": [
+          51,
+          9
+        ],
+        "approachCommands": 2,
+        "contactCommands": 10,
+        "source": 0,
+        "switches": [
+          {
+            "step": 12,
+            "selected": 0,
+            "at": [
+              54,
+              39
+            ],
+            "click": [
+              55,
+              41
+            ]
+          },
+          {
+            "step": 16,
+            "selected": 1,
+            "at": [
+              51,
+              9
+            ],
+            "click": [
+              53,
+              10
+            ]
+          },
+          {
+            "step": 20,
+            "selected": 0,
+            "at": [
+              45,
+              30
+            ],
+            "click": [
+              46,
+              32
+            ]
+          }
+        ],
+        "contact": {
+          "step": 19,
+          "command": "ACTION3",
+          "subject": 1,
+          "stance": [
+            51,
+            9
+          ],
+          "from": [
+            45,
+            6
+          ],
+          "to": [
+            30,
+            6
+          ]
+        },
+        "reuse": {
+          "step": 33,
+          "command": "ACTION3",
+          "subject": 0,
+          "stance": [
+            36,
+            9
+          ],
+          "from": [
+            30,
+            6
+          ],
+          "to": [
+            15,
+            6
+          ]
+        },
+        "extension": {
+          "step": 38,
+          "sourceAt": [
+            15,
+            6
+          ],
+          "payload": 0,
+          "ink": 11,
+          "from": [
+            9,
+            9
+          ],
+          "to": [
+            9,
+            21
+          ],
+          "goal": [
+            9,
+            36
+          ],
+          "phaseBefore": 5,
+          "phaseAfter": 0,
+          "period": 6,
+          "reach": 3
+        },
+        "current": {
+          "stationaryCarriers": [
+            {
+              "index": 0,
+              "at": [
+                54,
+                39
+              ]
+            }
+          ],
+          "stationaryPayloads": [
+            {
+              "index": 0,
+              "ink": 11,
+              "at": [
+                9,
+                9
+              ],
+              "placed": false
+            }
+          ]
+        }
+      },
+      "source": {
+        "file": "KA59/native.jsonl.audit.jsonl",
+        "byteOffset": 74178471,
+        "bytes": 342256,
+        "summarySha256": "3ccf4e557c8c8574ca334b14a75e66be17b7b231f76a855a346b26c5c032efc6",
+        "beforeSha256": "c536cfe85cec2ef213bbfc0b811e049466cfd2fe2e6a1787c57e477b74e3fbb0",
+        "afterSha256": "c59115c9dcc99c2c52b935df13b69f1a9dce8907669fc632c18a2d1dc4c990da",
+        "sourceSha": "51b3e647199084b91c6d11f389c343887aaac0ab"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:228:frame:dfb6e72838efc6de",
+      "evidence": [],
+      "replayStatus": "Rendered from the retained 51b3 native proposal by the 150118 producer; not yet emitted by a fresh native replay.",
+      "review": {
+        "Why": {
+          "verdict": "candidate_improved_pending_fresh_native_review",
+          "retainLegacyOrange": true,
+          "finding": "The exact current move is connected to a verified retained future consumer, with positions and purpose. The full projected front-contact chain remains long; review its navigation in Playground. No current source admission is inferred from fixture rendering."
+        },
+        "Check": {
+          "verdict": "candidate_improved_pending_fresh_native_review",
+          "retainLegacyOrange": true,
+          "finding": "The expected move and unchanged other carrier/payload come from this command only. Future contact/transport and later opening arrival are excluded. The previous generic moving-edge timing phrase is not an independent check here; inspect the retained rhythm proof separately."
+        },
+        "Observed": {
+          "verdict": "retain_legacy_orange",
+          "retainLegacyOrange": true,
+          "finding": "No result producer changed. The candidate still reports generic changed pixels or pattern motion and loses the tracked actor/front phase detail present in the inherited result."
+        }
+      }
+    },
+    {
+      "action": 229,
+      "localAction": 25,
+      "criterion": "contacts.approach_future_front_contact",
+      "legacy": {
+        "Why": "The plan moves this piece through the available gap in 1 move before selecting the other piece.",
+        "Check": "The piece should move 3 pixels up to row 10, column 52 as the moving edges advance.",
+        "Observed": "The controlled piece reached row 10, column 52. 2 moving edges finished an extension and returned to the starting phase. In the returned view, the front at row 7, column 46 shows its resting appearance and the front at row 49, column 43 shows its resting appearance."
+      },
+      "previousCandidate": {
+        "Why": null,
+        "Check": null,
+        "Observed": "96 pixels changed. The return supported the prediction after Up."
+      },
+      "candidate": {
+        "Why": "The projected approach moves the controlled piece from pixel (52, 13) to pixel (52, 10). The approach can reach the position of the contact at pixel (52, 10) after 1 command. The route selects the other piece at pixel (55, 40) after the approach. The later selection returns control to the piece at pixel (52, 10). Left can move the moving front from pixel (46, 7) to pixel (31, 7). The later contact at pixel (37, 10) can move the same front from pixel (31, 7) to pixel (16, 7). The measured extension of the front at pixel (16, 7) can carry the yellow piece from pixel (10, 10) to pixel (10, 22) to approach the matching opening at pixel (10, 37).",
+        "Check": "Check that the controlled piece moves from pixel (52, 13) to pixel (52, 10). Check that the other piece stays at pixel (55, 40). Check that the yellow piece stays at pixel (10, 10).",
+        "Observed": "96 pixels changed. The return supported the prediction after Up."
+      },
+      "dependency": {
+        "kind": "front_contact",
+        "subject": 1,
+        "from": [
+          51,
+          12
+        ],
+        "to": [
+          51,
+          9
+        ],
+        "stance": [
+          51,
+          9
+        ],
+        "approachCommands": 1,
+        "contactCommands": 9,
+        "source": 0,
+        "switches": [
+          {
+            "step": 12,
+            "selected": 0,
+            "at": [
+              54,
+              39
+            ],
+            "click": [
+              55,
+              41
+            ]
+          },
+          {
+            "step": 16,
+            "selected": 1,
+            "at": [
+              51,
+              9
+            ],
+            "click": [
+              53,
+              10
+            ]
+          },
+          {
+            "step": 20,
+            "selected": 0,
+            "at": [
+              45,
+              30
+            ],
+            "click": [
+              46,
+              32
+            ]
+          }
+        ],
+        "contact": {
+          "step": 19,
+          "command": "ACTION3",
+          "subject": 1,
+          "stance": [
+            51,
+            9
+          ],
+          "from": [
+            45,
+            6
+          ],
+          "to": [
+            30,
+            6
+          ]
+        },
+        "reuse": {
+          "step": 33,
+          "command": "ACTION3",
+          "subject": 0,
+          "stance": [
+            36,
+            9
+          ],
+          "from": [
+            30,
+            6
+          ],
+          "to": [
+            15,
+            6
+          ]
+        },
+        "extension": {
+          "step": 38,
+          "sourceAt": [
+            15,
+            6
+          ],
+          "payload": 0,
+          "ink": 11,
+          "from": [
+            9,
+            9
+          ],
+          "to": [
+            9,
+            21
+          ],
+          "goal": [
+            9,
+            36
+          ],
+          "phaseBefore": 5,
+          "phaseAfter": 0,
+          "period": 6,
+          "reach": 3
+        },
+        "current": {
+          "stationaryCarriers": [
+            {
+              "index": 0,
+              "at": [
+                54,
+                39
+              ]
+            }
+          ],
+          "stationaryPayloads": [
+            {
+              "index": 0,
+              "ink": 11,
+              "at": [
+                9,
+                9
+              ],
+              "placed": false
+            }
+          ]
+        }
+      },
+      "source": {
+        "file": "KA59/native.jsonl.audit.jsonl",
+        "byteOffset": 74520727,
+        "bytes": 391324,
+        "summarySha256": "907a7d8f7fcbb508050e31700c12a4f4f79e2de79a05ba007e7841371ff3cf09",
+        "beforeSha256": "c59115c9dcc99c2c52b935df13b69f1a9dce8907669fc632c18a2d1dc4c990da",
+        "afterSha256": "154c611fb94323cf34edd43e466c228abd95a321ab7793e713fb4be7956d71d2",
+        "sourceSha": "51b3e647199084b91c6d11f389c343887aaac0ab"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:229:frame:61f8e5e91bfdf43f",
+      "evidence": [],
+      "replayStatus": "Rendered from the retained 51b3 native proposal by the 150118 producer; not yet emitted by a fresh native replay.",
+      "review": {
+        "Why": {
+          "verdict": "candidate_improved_pending_fresh_native_review",
+          "retainLegacyOrange": true,
+          "finding": "The exact current move is connected to a verified retained future consumer, with positions and purpose. The full projected front-contact chain remains long; review its navigation in Playground. No current source admission is inferred from fixture rendering."
+        },
+        "Check": {
+          "verdict": "candidate_improved_pending_fresh_native_review",
+          "retainLegacyOrange": true,
+          "finding": "The expected move and unchanged other carrier/payload come from this command only. Future contact/transport and later opening arrival are excluded. The previous generic moving-edge timing phrase is not an independent check here; inspect the retained rhythm proof separately."
+        },
+        "Observed": {
+          "verdict": "retain_legacy_orange",
+          "retainLegacyOrange": true,
+          "finding": "No result producer changed. The candidate still reports generic changed pixels or pattern motion and loses the tracked actor/front phase detail present in the inherited result."
+        }
+      }
+    },
+    {
+      "action": 288,
+      "localAction": 84,
+      "criterion": "contacts.detour_to_carrier_opening",
+      "legacy": {
+        "Why": "The plan moves this piece through the available gap in 9 moves before selecting the other piece.",
+        "Check": "The piece should move 3 pixels down to row 28, column 10 as the moving edges advance.",
+        "Observed": "The controlled piece reached row 28, column 10. The moving edges were in their projected positions. In the returned view, the front at row 7, column 16 shows 1 pixel of extension and the front at row 49, column 43 shows 1 pixel of extension."
+      },
+      "previousCandidate": {
+        "Why": null,
+        "Check": null,
+        "Observed": "A pattern moved from pixel (10, 25) to pixel (10, 28). The return supported the prediction after Down."
+      },
+      "candidate": {
+        "Why": "The obstacle at pixel (19, 25) blocks the direct approach to the matching opening at pixel (25, 25). The projected approach moves the controlled piece from pixel (10, 25) to pixel (10, 28). The retained route uses the passage at pixel (16, 31) to reach the matching opening at pixel (25, 25) after 9 commands. The yellow piece at pixel (10, 37) stays in the matching opening.",
+        "Check": "Check that the controlled piece moves from pixel (10, 25) to pixel (10, 28). Check that the other piece stays at pixel (28, 10). Check that the yellow piece stays in the matching opening at pixel (10, 37).",
+        "Observed": "A pattern moved from pixel (10, 25) to pixel (10, 28). The return supported the prediction after Down."
+      },
+      "dependency": {
+        "kind": "fit_detour",
+        "subject": 1,
+        "from": [
+          9,
+          24
+        ],
+        "to": [
+          9,
+          27
+        ],
+        "target": [
+          24,
+          24
+        ],
+        "distanceBefore": 15,
+        "distanceAfter": 18,
+        "consumerStep": 10,
+        "remainingCommands": 9,
+        "blocked": [
+          {
+            "at": [
+              18,
+              24
+            ],
+            "terrain": "obstacle"
+          }
+        ],
+        "passage": [
+          15,
+          30
+        ],
+        "preservedPayloads": [
+          {
+            "index": 0,
+            "ink": 11,
+            "at": [
+              9,
+              36
+            ],
+            "goal": [
+              9,
+              36
+            ]
+          }
+        ],
+        "current": {
+          "stationaryCarriers": [
+            {
+              "index": 0,
+              "at": [
+                27,
+                9
+              ]
+            }
+          ],
+          "stationaryPayloads": [
+            {
+              "index": 0,
+              "ink": 11,
+              "at": [
+                9,
+                36
+              ],
+              "placed": true
+            }
+          ]
+        }
+      },
+      "source": {
+        "file": "KA59/native.jsonl.audit.jsonl",
+        "byteOffset": 103757832,
+        "bytes": 418577,
+        "summarySha256": "a5efe5c8f26637ec163852471e61e4ad7499cee33ada1d04c6bc5d6497c26647",
+        "beforeSha256": "2e63f91c782408ed17d3200ed2e539c5ec5058d90a4c9f326c8053d634f342f5",
+        "afterSha256": "c82fa903dca99948d7c26cc234753e341a9f0a8cab1571f57071cfa9a07872a9",
+        "sourceSha": "51b3e647199084b91c6d11f389c343887aaac0ab"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:288:frame:8119c1f059642bdf",
+      "evidence": [],
+      "replayStatus": "Rendered from the retained 51b3 native proposal by the 150118 producer; not yet emitted by a fresh native replay.",
+      "review": {
+        "Why": {
+          "verdict": "candidate_improved_pending_fresh_native_review",
+          "retainLegacyOrange": true,
+          "finding": "The actual obstacle cut, free crossing passage, matching opening and preserved placed payload explain the farther move. The count is the retained leg including this command, not an optimality claim."
+        },
+        "Check": {
+          "verdict": "candidate_improved_pending_fresh_native_review",
+          "retainLegacyOrange": true,
+          "finding": "The expected move and unchanged other carrier/payload come from this command only. Future contact/transport and later opening arrival are excluded. The previous generic moving-edge timing phrase is not an independent check here; inspect the retained rhythm proof separately."
+        },
+        "Observed": {
+          "verdict": "retain_legacy_orange",
+          "retainLegacyOrange": true,
+          "finding": "No result producer changed. The candidate still reports generic changed pixels or pattern motion and loses the tracked actor/front phase detail present in the inherited result."
+        }
+      }
+    },
+    {
+      "action": 289,
+      "localAction": 85,
+      "criterion": "contacts.detour_to_carrier_opening",
+      "legacy": {
+        "Why": "The plan moves this piece through the available gap in 8 moves before selecting the other piece.",
+        "Check": "The piece should move 3 pixels down to row 31, column 10 as the moving edges advance.",
+        "Observed": "The controlled piece reached row 31, column 10. The moving edges were in their projected positions. In the returned view, the front at row 7, column 16 shows 2 pixels of extension and the front at row 49, column 43 shows 2 pixels of extension."
+      },
+      "previousCandidate": {
+        "Why": null,
+        "Check": null,
+        "Observed": "A pattern moved from pixel (10, 28) to pixel (10, 31). The return supported the prediction after Down."
+      },
+      "candidate": {
+        "Why": "The obstacle at pixel (19, 25) blocks the direct approach to the matching opening at pixel (25, 25). The obstacle at pixel (19, 28) blocks the direct approach to the matching opening at pixel (25, 25). The projected approach moves the controlled piece from pixel (10, 28) to pixel (10, 31). The retained route uses the passage at pixel (16, 31) to reach the matching opening at pixel (25, 25) after 8 commands. The yellow piece at pixel (10, 37) stays in the matching opening.",
+        "Check": "Check that the controlled piece moves from pixel (10, 28) to pixel (10, 31). Check that the other piece stays at pixel (28, 10). Check that the yellow piece stays in the matching opening at pixel (10, 37).",
+        "Observed": "A pattern moved from pixel (10, 28) to pixel (10, 31). The return supported the prediction after Down."
+      },
+      "dependency": {
+        "kind": "fit_detour",
+        "subject": 1,
+        "from": [
+          9,
+          27
+        ],
+        "to": [
+          9,
+          30
+        ],
+        "target": [
+          24,
+          24
+        ],
+        "distanceBefore": 18,
+        "distanceAfter": 21,
+        "consumerStep": 10,
+        "remainingCommands": 8,
+        "blocked": [
+          {
+            "at": [
+              18,
+              24
+            ],
+            "terrain": "obstacle"
+          },
+          {
+            "at": [
+              18,
+              27
+            ],
+            "terrain": "obstacle"
+          }
+        ],
+        "passage": [
+          15,
+          30
+        ],
+        "preservedPayloads": [
+          {
+            "index": 0,
+            "ink": 11,
+            "at": [
+              9,
+              36
+            ],
+            "goal": [
+              9,
+              36
+            ]
+          }
+        ],
+        "current": {
+          "stationaryCarriers": [
+            {
+              "index": 0,
+              "at": [
+                27,
+                9
+              ]
+            }
+          ],
+          "stationaryPayloads": [
+            {
+              "index": 0,
+              "ink": 11,
+              "at": [
+                9,
+                36
+              ],
+              "placed": true
+            }
+          ]
+        }
+      },
+      "source": {
+        "file": "KA59/native.jsonl.audit.jsonl",
+        "byteOffset": 104176409,
+        "bytes": 383568,
+        "summarySha256": "7a0e4e357fe4ee2911ceba8f6cbd6fb1d03bc5696f07b8245e9329ba95f7f09f",
+        "beforeSha256": "c82fa903dca99948d7c26cc234753e341a9f0a8cab1571f57071cfa9a07872a9",
+        "afterSha256": "190565da6007abe0b84fc641beaa7e3f6db0e6618d4522a68fa95a994f263f0a",
+        "sourceSha": "51b3e647199084b91c6d11f389c343887aaac0ab"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:289:frame:125395e9108b9076",
+      "evidence": [],
+      "replayStatus": "Rendered from the retained 51b3 native proposal by the 150118 producer; not yet emitted by a fresh native replay.",
+      "review": {
+        "Why": {
+          "verdict": "candidate_improved_pending_fresh_native_review",
+          "retainLegacyOrange": true,
+          "finding": "The actual obstacle cut, free crossing passage, matching opening and preserved placed payload explain the farther move. The count is the retained leg including this command, not an optimality claim."
+        },
+        "Check": {
+          "verdict": "candidate_improved_pending_fresh_native_review",
+          "retainLegacyOrange": true,
+          "finding": "The expected move and unchanged other carrier/payload come from this command only. Future contact/transport and later opening arrival are excluded. The previous generic moving-edge timing phrase is not an independent check here; inspect the retained rhythm proof separately."
+        },
+        "Observed": {
+          "verdict": "retain_legacy_orange",
+          "retainLegacyOrange": true,
+          "finding": "No result producer changed. The candidate still reports generic changed pixels or pattern motion and loses the tracked actor/front phase detail present in the inherited result."
+        }
+      }
+    }
+  ],
+  "consumerProofs": [
+    {
+      "game": "KA59",
+      "level": 7,
+      "action": 230,
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 55,
+          "y": 41
+        }
+      },
+      "family": "sic_translate_coupled_pieces",
+      "criterion": "contacts.select_next_contributor",
+      "legacy": {
+        "Why": "The next leg starts from the piece at row 40, column 55. Give it the direction controls before moving.",
+        "Check": "The selection marker should move to the piece at row 40, column 55.",
+        "Observed": "The selection marker moved to the piece at row 40, column 55."
+      },
+      "candidate": {
+        "Why": "The next leg requires the movement of the unselected piece so the selection may transfer the directional controls to the unselected piece.",
+        "Check": null,
+        "Observed": "7 pixels changed. The return supported the prediction after Click."
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:230:frame:c0e0322b31972885",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:8:frame:15b51ee316fc55ee",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:225:frame:fcf45ceac89e27f7",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:226:frame:520046e0dae40bc3",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:227:frame:874f7bec19b56abe",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:228:frame:dfb6e72838efc6de",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:229:frame:61f8e5e91bfdf43f"
+      ],
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:230:frame:c0e0322b31972885",
+      "capturedAt": {
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:230:frame:c0e0322b31972885",
+        "sequence": 229,
+        "level": 7,
+        "stepIndex": 0
+      },
+      "continuation": null,
+      "check": {
+        "matched": true,
+        "reason": "compare_step_contact_and_periodic_response"
+      },
+      "completed": false,
+      "gaps": [
+        "criterion_semantics_not_reviewed"
+      ],
+      "proof": {
+        "file": "KA59/native.jsonl.audit.jsonl",
+        "byteOffset": 74912051,
+        "bytes": 400743,
+        "summarySha256": "dada9a0e9c82c2007d5f3166eab3d7620b39c862b8ff573b00fec11f24aa00d2",
+        "beforeSha256": "154c611fb94323cf34edd43e466c228abd95a321ab7793e713fb4be7956d71d2",
+        "afterSha256": "f71aa394adb4ea509b64194cb8e581240c3ab8cea4f9f54c26e5d6194f052dc0",
+        "sourceSha": "51b3e647199084b91c6d11f389c343887aaac0ab"
+      }
+    },
+    {
+      "game": "KA59",
+      "level": 7,
+      "action": 234,
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 53,
+          "y": 10
+        }
+      },
+      "family": "sic_translate_coupled_pieces",
+      "criterion": "contacts.select_next_contributor",
+      "legacy": {
+        "Why": "The next leg starts from the piece at row 10, column 52. Give it the direction controls before moving.",
+        "Check": "The selection marker should move to the piece at row 10, column 52.",
+        "Observed": "The selection marker moved to the piece at row 10, column 52."
+      },
+      "candidate": {
+        "Why": "The next leg requires the movement of the unselected piece so the selection may transfer the directional controls to the unselected piece.",
+        "Check": null,
+        "Observed": "8 pixels changed. The return supported the prediction after Click."
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:234:frame:a32b487d4fd438f8",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:8:frame:15b51ee316fc55ee",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:229:frame:61f8e5e91bfdf43f",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:230:frame:c0e0322b31972885",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:231:frame:5c5a69299db4a635",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:232:frame:352aac93ea4d5baa",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:233:frame:48a06f202422e536"
+      ],
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:234:frame:a32b487d4fd438f8",
+      "capturedAt": {
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:234:frame:a32b487d4fd438f8",
+        "sequence": 233,
+        "level": 7,
+        "stepIndex": 0
+      },
+      "continuation": null,
+      "check": {
+        "matched": true,
+        "reason": "compare_step_contact_and_periodic_response"
+      },
+      "completed": false,
+      "gaps": [
+        "criterion_semantics_not_reviewed"
+      ],
+      "proof": {
+        "file": "KA59/native.jsonl.audit.jsonl",
+        "byteOffset": 76532663,
+        "bytes": 365332,
+        "summarySha256": "72bedee087f514f6d7110a9b16530ce8a99a2dc6e57f921919064b0c493b2e40",
+        "beforeSha256": "32c2f2281458a55e5e558991b6224f00cdb996f1ed13a1ce7388a23f139c0efa",
+        "afterSha256": "024a0eccfe51e039a47720b2edc9f8437a7c68ef9baa774e0c3fc009b24b8389",
+        "sourceSha": "51b3e647199084b91c6d11f389c343887aaac0ab"
+      }
+    },
+    {
+      "game": "KA59",
+      "level": 7,
+      "action": 237,
+      "command": {
+        "id": 3
+      },
+      "family": "sic_translate_coupled_pieces",
+      "criterion": "contacts.use_measured_extension_window",
+      "legacy": {
+        "Why": "The moving piece at row 7, column 46 blocks this line. The model sends it to row 7, column 31 on contact so the approach can use the cleared square.",
+        "Check": "The contacted pusher should move to row 7, column 31, clearing its prior position.",
+        "Observed": "The moving piece reached row 7, column 31. The contact square at row 10, column 49 is clear of the moving pieces. An animation frame shows the front at row 49, column 43 extending 9 pixels beyond its resting outline."
+      },
+      "candidate": {
+        "Why": "The measured cycle predicts the extension on the current command so the moving front may carry the controlled piece toward the opening.",
+        "Check": null,
+        "Observed": "142 pixels changed. The return supported the prediction after Left."
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:237:frame:d0a473ae3a3cbe2b",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:8:frame:15b51ee316fc55ee",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:232:frame:352aac93ea4d5baa",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:233:frame:48a06f202422e536",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:234:frame:a32b487d4fd438f8",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:235:frame:7a1eeac6c06485ca",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:236:frame:bfee15bb40c1741d",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:14:frame:c9f375553868b4be"
+      ],
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:237:frame:d0a473ae3a3cbe2b",
+      "capturedAt": {
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:237:frame:d0a473ae3a3cbe2b",
+        "sequence": 236,
+        "level": 7,
+        "stepIndex": 0
+      },
+      "continuation": null,
+      "check": {
+        "matched": true,
+        "reason": "compare_step_contact_and_periodic_response"
+      },
+      "completed": false,
+      "gaps": [
+        "criterion_semantics_not_reviewed"
+      ],
+      "proof": {
+        "file": "KA59/native.jsonl.audit.jsonl",
+        "byteOffset": 77661946,
+        "bytes": 468582,
+        "summarySha256": "7557932f3fb2522bc3f659ecd056e6a2db6ce1499e70c32c3c77bd75e6b2378a",
+        "beforeSha256": "1bd17d98d9b7b1d122a1ad4a3e005d0b21c398a0de807825857fb34b8c995f92",
+        "afterSha256": "9ee6114e8393d09507b7ab57dd8aa654ce47362503d15cde76d79da6ac482edd",
+        "sourceSha": "51b3e647199084b91c6d11f389c343887aaac0ab"
+      }
+    },
+    {
+      "game": "KA59",
+      "level": 7,
+      "action": 238,
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 46,
+          "y": 32
+        }
+      },
+      "family": "sic_translate_coupled_pieces",
+      "criterion": "contacts.select_next_contributor",
+      "legacy": {
+        "Why": "The next leg starts from the piece at row 31, column 46. Give it the direction controls before moving.",
+        "Check": "The selection marker should move to the piece at row 31, column 46.",
+        "Observed": "The selection marker moved to the piece at row 31, column 46."
+      },
+      "candidate": {
+        "Why": "The next leg requires the movement of the unselected piece so the selection may transfer the directional controls to the unselected piece.",
+        "Check": null,
+        "Observed": "4 pixels changed. The return supported the prediction after Click."
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:238:frame:b6fcc8178fcbf660",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:8:frame:15b51ee316fc55ee",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:233:frame:48a06f202422e536",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:234:frame:a32b487d4fd438f8",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:235:frame:7a1eeac6c06485ca",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:236:frame:bfee15bb40c1741d",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:237:frame:d0a473ae3a3cbe2b"
+      ],
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:238:frame:b6fcc8178fcbf660",
+      "capturedAt": {
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:238:frame:b6fcc8178fcbf660",
+        "sequence": 237,
+        "level": 7,
+        "stepIndex": 0
+      },
+      "continuation": null,
+      "check": {
+        "matched": true,
+        "reason": "compare_step_contact_and_periodic_response"
+      },
+      "completed": false,
+      "gaps": [
+        "criterion_semantics_not_reviewed"
+      ],
+      "proof": {
+        "file": "KA59/native.jsonl.audit.jsonl",
+        "byteOffset": 78130528,
+        "bytes": 453455,
+        "summarySha256": "da202dc7bde792a577144480ea18850a904d9cf420b0c8b6e87e611d61dca98d",
+        "beforeSha256": "9ee6114e8393d09507b7ab57dd8aa654ce47362503d15cde76d79da6ac482edd",
+        "afterSha256": "f622ac5a9e735d09542bc1c6793f0c10b9ec0e73877e22b7c641edcbd98ea26f",
+        "sourceSha": "51b3e647199084b91c6d11f389c343887aaac0ab"
+      }
+    },
+    {
+      "game": "KA59",
+      "level": 7,
+      "action": 251,
+      "command": {
+        "id": 3
+      },
+      "family": "sic_translate_coupled_pieces",
+      "criterion": "contacts.reuse_measured_transfer",
+      "legacy": {
+        "Why": "The moving piece at row 7, column 31 blocks this line. The model sends it to row 7, column 16 on contact so the approach can use the cleared square.",
+        "Check": "The contacted pusher should move to row 7, column 16, clearing its prior position.",
+        "Observed": "The moving piece reached row 7, column 16. The contact square at row 10, column 34 is clear of the moving pieces."
+      },
+      "candidate": {
+        "Why": "The earlier contact confirmed the transfer of the other piece so the selected contact can move the other piece to clear the required passage.",
+        "Check": null,
+        "Observed": "84 pixels changed. The return supported the prediction after Left."
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:251:frame:efb850e282a14440",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:8:frame:15b51ee316fc55ee",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:246:frame:bf27538d780561f4",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:247:frame:22507f690112abf2",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:248:frame:fd8ca3efcee4ebdc",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:249:frame:bfab97e94f96bb44",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:250:frame:e7fb8ec778a79a2d",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:14:frame:c9f375553868b4be"
+      ],
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:251:frame:efb850e282a14440",
+      "capturedAt": {
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:251:frame:efb850e282a14440",
+        "sequence": 250,
+        "level": 7,
+        "stepIndex": 0
+      },
+      "continuation": null,
+      "check": {
+        "matched": true,
+        "reason": "compare_step_contact_and_periodic_response"
+      },
+      "completed": false,
+      "gaps": [
+        "criterion_semantics_not_reviewed"
+      ],
+      "proof": {
+        "file": "KA59/native.jsonl.audit.jsonl",
+        "byteOffset": 85187089,
+        "bytes": 453161,
+        "summarySha256": "b3a15576f018c79c659a8fb768c93d4470f892a8a45206a949ce871a0dbba052",
+        "beforeSha256": "dbd8b526d48e31367758615d14290f2e6dfd9bba11e35d58494a826448a441ab",
+        "afterSha256": "a17d5a6b5ea0b0a31e8d7a2aede60b1549dbe2e37f6a8a4a896ee020d210d671",
+        "sourceSha": "51b3e647199084b91c6d11f389c343887aaac0ab"
+      }
+    },
+    {
+      "game": "KA59",
+      "level": 7,
+      "action": 256,
+      "command": {
+        "id": 4
+      },
+      "family": "sic_translate_coupled_pieces",
+      "criterion": "contacts.use_measured_extension_window",
+      "legacy": {
+        "Why": "The measured cycle predicts that the front at row 7, column 16 extends on this command. The route uses that extension to bring the controlled piece to row 10, column 28.",
+        "Check": "The piece should move 3 pixels right to row 10, column 28 as the moving edges advance.",
+        "Observed": "The controlled piece reached row 10, column 28. 2 moving edges finished an extension and returned to the starting phase. An animation frame shows the front at row 7, column 16 extending 9 pixels beyond its resting outline."
+      },
+      "candidate": {
+        "Why": "The measured cycle predicts the extension on the current command so the moving front may carry the controlled piece toward the opening.",
+        "Check": null,
+        "Observed": "A pattern moved from pixel (25, 10) to pixel (28, 10). The return supported the prediction after Right."
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:256:frame:6695ef505debacee",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:8:frame:15b51ee316fc55ee",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:251:frame:efb850e282a14440",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:252:frame:48520be11dc2649d",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:253:frame:804b752bf13d2a7e",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:254:frame:75d39f2e19b30f28",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:255:frame:f52124e0a33748ac",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:7:frame:f48181deb02cfb2a"
+      ],
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:256:frame:6695ef505debacee",
+      "capturedAt": {
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:256:frame:6695ef505debacee",
+        "sequence": 255,
+        "level": 7,
+        "stepIndex": 0
+      },
+      "continuation": null,
+      "check": {
+        "matched": true,
+        "reason": "compare_step_contact_and_periodic_response"
+      },
+      "completed": false,
+      "gaps": [
+        "criterion_semantics_not_reviewed"
+      ],
+      "proof": {
+        "file": "KA59/native.jsonl.audit.jsonl",
+        "byteOffset": 87356035,
+        "bytes": 411327,
+        "summarySha256": "b1119beafe3fb6850c25cccb5e81dab0f5403c9028b34bf348fad2cfd05c3209",
+        "beforeSha256": "ff9d57250ac8239882766c98bec59022309f3a2c870c0bd80e515b551198e0ad",
+        "afterSha256": "ea1bd9f7edefe40c29bb5939b283eb80f116bea595d3bc8947718fbe3e199e24",
+        "sourceSha": "51b3e647199084b91c6d11f389c343887aaac0ab"
+      }
+    },
+    {
+      "game": "KA59",
+      "level": 7,
+      "action": 285,
+      "command": {
+        "id": 2
+      },
+      "family": "sic_translate_coupled_pieces",
+      "criterion": "contacts.fit_shaped_payload",
+      "legacy": {
+        "Why": "Contact with the shaped piece at row 22, column 10 moves it toward its matching opening at row 37, column 10 in the projection.",
+        "Check": "The shaped piece should reach row 37, column 10, its planned position.",
+        "Observed": "The shaped piece reached row 37, column 10. It is in its matching opening."
+      },
+      "candidate": {
+        "Why": "The earlier contact confirmed the transfer of the other piece so the selected contact can move the other piece to fill the matching opening.",
+        "Check": null,
+        "Observed": "110 pixels changed. The return supported the prediction after Down."
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:285:frame:8886e5fc254d001d",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:8:frame:15b51ee316fc55ee",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:280:frame:93a7d7e1a4b833a2",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:281:frame:6d5ea3eca64728a6",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:282:frame:a9a5ea45ab4a5fdd",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:283:frame:7e7b6deeb226bb0a",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:284:frame:225325d8474bc66b",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:11:frame:7c0774540a038007"
+      ],
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:285:frame:8886e5fc254d001d",
+      "capturedAt": {
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:285:frame:8886e5fc254d001d",
+        "sequence": 284,
+        "level": 7,
+        "stepIndex": 0
+      },
+      "continuation": null,
+      "check": {
+        "matched": true,
+        "reason": "compare_step_contact_and_periodic_response"
+      },
+      "completed": false,
+      "gaps": [
+        "criterion_semantics_not_reviewed"
+      ],
+      "proof": {
+        "file": "KA59/native.jsonl.audit.jsonl",
+        "byteOffset": 102425127,
+        "bytes": 395700,
+        "summarySha256": "c58880384edb75e657108ca885f404bb29e2f78294ce2fbb1fe6550517054ada",
+        "beforeSha256": "2c90a44687c6d13c4c1728b35bbb44e0d85ce402850b1780f4603f8b4f907020",
+        "afterSha256": "1d457986d1d720bfdeaa7004234f7fa5fa99387edda4142d6ac6bcdc7b796a38",
+        "sourceSha": "51b3e647199084b91c6d11f389c343887aaac0ab"
+      }
+    },
+    {
+      "game": "KA59",
+      "level": 7,
+      "action": 291,
+      "command": {
+        "id": 4
+      },
+      "family": "sic_translate_coupled_pieces",
+      "criterion": "contacts.park_before_selection",
+      "legacy": {
+        "Why": "The plan moves this piece through the available gap in 6 moves before selecting the other piece.",
+        "Check": "The piece should move 3 pixels right to row 31, column 16 as the moving edges advance.",
+        "Observed": "The controlled piece reached row 31, column 16. The moving edges were in their projected positions. In the returned view, the front at row 7, column 16 shows 4 pixels of extension and the front at row 49, column 43 shows 4 pixels of extension."
+      },
+      "candidate": {
+        "Why": "The return of action 290 supported the prediction. The matching opening at pixel (25, 25) lacks the selected piece and the projected movement can reduce the distance of the alignment from 18 pixels to 15 pixels and the projected movement preserves 1 matching placement.",
+        "Check": null,
+        "Observed": "32 pixels changed. The return supported the prediction after Right."
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:286:frame:1e331bd34bd05006",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:8:frame:15b51ee316fc55ee",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:281:frame:6d5ea3eca64728a6",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:282:frame:a9a5ea45ab4a5fdd",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:283:frame:7e7b6deeb226bb0a",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:284:frame:225325d8474bc66b",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:285:frame:8886e5fc254d001d",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:7:frame:f48181deb02cfb2a"
+      ],
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:291:frame:68b2fa8a31061674",
+      "capturedAt": {
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:291:frame:68b2fa8a31061674",
+        "sequence": 290,
+        "level": 7,
+        "stepIndex": 5
+      },
+      "continuation": {
+        "action": 290,
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:291:frame:68b2fa8a31061674",
+        "matched": true,
+        "reason": "compare_step_contact_and_periodic_response",
+        "guard": "positions_and_actuator_phases_confirmed"
+      },
+      "check": {
+        "matched": true,
+        "reason": "compare_step_contact_and_periodic_response"
+      },
+      "completed": false,
+      "gaps": [
+        "criterion_semantics_not_reviewed"
+      ],
+      "proof": {
+        "file": "KA59/native.jsonl.audit.jsonl",
+        "byteOffset": 104980593,
+        "bytes": 419952,
+        "summarySha256": "b57f527c118f2ec5eb54651af2692a5435c94231433abba073042efb68375cf4",
+        "beforeSha256": "550b7d9fbcaca37c71e8116680b65c8b001b48ffddf31f6b94633f631efdb26f",
+        "afterSha256": "43f6b9dc54f317af491eac78ef2e0006969c61d006fc68ee9f1daacb1beeb02a",
+        "sourceSha": "51b3e647199084b91c6d11f389c343887aaac0ab"
+      }
+    },
+    {
+      "game": "KA59",
+      "level": 7,
+      "action": 296,
+      "command": {
+        "id": 1
+      },
+      "family": "sic_translate_coupled_pieces",
+      "criterion": "contacts.park_before_selection",
+      "legacy": {
+        "Why": "The plan moves this piece through the available gap in 1 move before selecting the other piece.",
+        "Check": "The piece should move 3 pixels up to row 25, column 25 as the moving edges advance.",
+        "Observed": "The controlled piece reached row 25, column 25. The moving edges were in their projected positions. In the returned view, the front at row 7, column 16 shows 3 pixels of extension and the front at row 49, column 43 shows 3 pixels of extension."
+      },
+      "candidate": {
+        "Why": "The return of action 295 supported the prediction. The selected piece occupies the cell at pixel (25, 28) and the current footprint blocks the required placement of the other piece at pixel (28, 28) so the placement at pixel (25, 25) can clear the passage and the other piece can move to pixel (28, 28).",
+        "Check": null,
+        "Observed": "A pattern moved from pixel (25, 28) to pixel (25, 25). The return supported the prediction after Up."
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:286:frame:1e331bd34bd05006",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:8:frame:15b51ee316fc55ee",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:281:frame:6d5ea3eca64728a6",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:282:frame:a9a5ea45ab4a5fdd",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:283:frame:7e7b6deeb226bb0a",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:284:frame:225325d8474bc66b",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:285:frame:8886e5fc254d001d",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:7:frame:f48181deb02cfb2a"
+      ],
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:296:frame:2d55887504daa58b",
+      "capturedAt": {
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:296:frame:2d55887504daa58b",
+        "sequence": 295,
+        "level": 7,
+        "stepIndex": 10
+      },
+      "continuation": {
+        "action": 295,
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:296:frame:2d55887504daa58b",
+        "matched": true,
+        "reason": "compare_step_contact_and_periodic_response",
+        "guard": "positions_and_actuator_phases_confirmed"
+      },
+      "check": {
+        "matched": true,
+        "reason": "compare_step_contact_and_periodic_response"
+      },
+      "completed": false,
+      "gaps": [
+        "criterion_semantics_not_reviewed"
+      ],
+      "proof": {
+        "file": "KA59/native.jsonl.audit.jsonl",
+        "byteOffset": 107155268,
+        "bytes": 429142,
+        "summarySha256": "edeca7e610328ff81cc8d5dd9f399997c0ecf76aa2943b5e036fba83999039fc",
+        "beforeSha256": "3f7f19a8aad24bf37bdcaa3ff5741de11a55671ffb0983c12402415a0b72e656",
+        "afterSha256": "ec20518f8cd2cd49c64d405dafff7ecb14dd66b7095b11c00fd993c9c11b135c",
+        "sourceSha": "51b3e647199084b91c6d11f389c343887aaac0ab"
+      }
+    },
+    {
+      "game": "KA59",
+      "level": 7,
+      "action": 309,
+      "command": {
+        "id": 2
+      },
+      "family": "sic_translate_coupled_pieces",
+      "criterion": "contacts.transfer_selectable_piece",
+      "legacy": {
+        "Why": "This contact is projected to move the other piece from row 28, column 28 to row 43, column 28, with control staying on the current piece.",
+        "Check": "The contacted piece should reach row 43, column 28, with control still on the current piece.",
+        "Observed": "The contacted piece reached row 43, column 28. The selection marker remains on the piece at row 25, column 25."
+      },
+      "candidate": {
+        "Why": "The earlier contact confirmed the transfer of the other piece so the selected contact can move the other piece to reach the required position.",
+        "Check": null,
+        "Observed": "54 pixels changed. The return supported the prediction after Down."
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:309:frame:bac9cb354cc15983",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:8:frame:15b51ee316fc55ee",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:304:frame:dbb7bfde300d878c",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:305:frame:2f3d6dd38f08ece9",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:306:frame:20899dc3bfeb2b4d",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:307:frame:5596b4014cb9cc69",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:308:frame:151dc932368e971a",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:11:frame:7c0774540a038007"
+      ],
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:309:frame:bac9cb354cc15983",
+      "capturedAt": {
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:309:frame:bac9cb354cc15983",
+        "sequence": 308,
+        "level": 7,
+        "stepIndex": 0
+      },
+      "continuation": null,
+      "check": {
+        "matched": true,
+        "reason": "compare_step_contact_and_periodic_response"
+      },
+      "completed": false,
+      "gaps": [
+        "criterion_semantics_not_reviewed"
+      ],
+      "proof": {
+        "file": "KA59/native.jsonl.audit.jsonl",
+        "byteOffset": 112325637,
+        "bytes": 375874,
+        "summarySha256": "dc025361cba913065c4f22dcce28b408690ead722b85334796d08841eddc353f",
+        "beforeSha256": "28af076a9bb10092417677e19066152678702aee4606436ab5357d645186cae4",
+        "afterSha256": "d1ebc89db0e625320b2f4764823975ea0e5bce79d1a103070b7cdaa3d96c9f43",
+        "sourceSha": "51b3e647199084b91c6d11f389c343887aaac0ab"
+      }
+    },
+    {
+      "game": "KA59",
+      "level": 7,
+      "action": 311,
+      "command": {
+        "id": 2
+      },
+      "family": "sic_translate_coupled_pieces",
+      "criterion": "contacts.follow_complete_fitting_route",
+      "legacy": {
+        "Why": "The measured rhythm keeps a route available for the remaining 1 move to fit the pieces into their openings.",
+        "Check": "The piece should move 3 pixels down to row 46, column 28 as the moving edges advance.",
+        "Observed": "The winning animation shows the projected pieces inside their matching openings. The game recorded another completed level."
+      },
+      "candidate": {
+        "Why": "The matching opening at pixel (28, 46) lacks the selected piece and the projected movement can reduce the distance of the alignment from 3 pixels to 0 pixels and the projected movement preserves 2 matching placements.",
+        "Check": null,
+        "Observed": "SIC completed level 7."
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:311:frame:6453b95b3b1a3084",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:8:frame:15b51ee316fc55ee",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:306:frame:20899dc3bfeb2b4d",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:307:frame:5596b4014cb9cc69",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:308:frame:151dc932368e971a",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:309:frame:bac9cb354cc15983",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:310:frame:5b32665847301207",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:11:frame:7c0774540a038007"
+      ],
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:311:frame:6453b95b3b1a3084",
+      "capturedAt": {
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:311:frame:6453b95b3b1a3084",
+        "sequence": 310,
+        "level": 7,
+        "stepIndex": 0
+      },
+      "continuation": null,
+      "completed": true,
+      "gaps": [
+        "criterion_semantics_not_reviewed"
+      ],
+      "proof": {
+        "file": "KA59/native.jsonl.audit.jsonl",
+        "byteOffset": 113072072,
+        "bytes": 338782,
+        "summarySha256": "05f0d73b141cda3aaddd0da77cc5eb89c7e372c41817f5d312dddc2b041d3f3d",
+        "beforeSha256": "f7ef6c527e29f948f84300d734bf9010990739b96555c608d1959a1abe51fc9e",
+        "afterSha256": "105c9d5ae02464a12758c0a0c1eef7af0453357ba55f07475b7835005d008820",
+        "sourceSha": "51b3e647199084b91c6d11f389c343887aaac0ab"
+      }
+    }
+  ],
+  "commonIntegrationCases": [
+    {
+      "id": "ka59-automatic-recipient-identity",
+      "sourceSha": "51b3e647199084b91c6d11f389c343887aaac0ab",
+      "actions": [
+        235,
+        236,
+        237,
+        252,
+        253,
+        254,
+        255,
+        256
+      ],
+      "proof": "evidence-51b3/KA59/action-220.json.gz retains route.planned; chronological-reading.jsonl.gz contains exact native text and matched returns. In retained path steps19/38 automatic sources1/0 move carrier0/payload0, while selected carrier1/0 is not the automatic recipient.",
+      "files": [
+        "src/sic/choice-route-rationales.ts",
+        "src/sic/translate-coupled-pieces.ts:periodicChoiceWindow",
+        "src/sic/periodic-payload-motion.ts:createPeriodicPayloadProjection"
+      ],
+      "defect": "The common automatic/extension branch treats any automatic source as transport of the controlled actor. A235/236 even report the actor carried to its unchanged stance.",
+      "proposedTest": "Separate a source extending onto the selected carrier, an inactive carrier, a payload, and no displaced body. Check both the anticipation window and the actual extension command, including concurrent manual contact. Bind recipient identity and from/to from projected body deltas; never infer it from automatic.length alone."
+    },
+    {
+      "id": "ka59-purpose-modal-grammar",
+      "sourceSha": "51b3e647199084b91c6d11f389c343887aaac0ab",
+      "actions": [
+        298,
+        299,
+        300,
+        301,
+        302,
+        303,
+        304,
+        305,
+        306,
+        307
+      ],
+      "proof": "evidence-51b3/KA59/chronological-reading.jsonl.gz, contacts.park_before_selection, especially A298.",
+      "files": [
+        "src/sic/choice-route-rationales.ts",
+        "src/sic/reasoning-english.ts"
+      ],
+      "defect": "Purpose composition produces to may transfer although the retained recipient/stance/landing are concrete.",
+      "proposedTest": "Use the existing contact dependency with recipient at(28,28), contributor at(25,25), landing(28,43); retain uncertainty without a modal after infinitival to, and compare the complete clause."
+    },
+    {
+      "id": "ka59-current-physical-return",
+      "sourceSha": "51b3e647199084b91c6d11f389c343887aaac0ab",
+      "actions": [
+        145,
+        220,
+        223,
+        229,
+        237,
+        251,
+        256,
+        285,
+        311
+      ],
+      "proof": "Exact native/legacy/candidate rows in this file and evidence-51b3/KA59/chronological-reading.jsonl.gz.",
+      "files": [
+        "common Observed producer / native public-return renderer"
+      ],
+      "defect": "Changed-pixel counts, a generic pattern shift or official completion omit actor identity, front phase, contact recipient, cargo placement or simultaneous final fits.",
+      "proposedTest": "Keep physical observed facts independent from match labels and official completion. An assertion that the model matched cannot replace the named body displacement or the frame proving final fits."
+    }
+  ],
+  "verification": {
+    "tests": {
+      "command": "node --test tests/sic-periodic-relay-dependency.test.ts tests/sic-contact-prefix-causality.test.ts tests/sic-choice-route-rationales.test.ts",
+      "passed": 33,
+      "failed": 0,
+      "log": "ka59-dependency-tests.log"
+    },
+    "typecheckAttempt": {
+      "status": "blocked_by_missing_checkout_reference",
+      "message": "TS2307: reference/v6/786dcf51ca57773d8e3a8948ce9ea3655e7baf8e/source/agents/yf_arc3_v6/laya_proto/composition_target_tree.json was absent; no KA59 TypeScript diagnostic was emitted. Parent owns complete checkout validation."
+    },
+    "cost": {
+      "method": "21 sequential passes over the 11 actual fixture cases; first pass separated, remaining 20 summarized. This local diagnostic does not measure native episode budgets.",
+      "node": "v24.22.3",
+      "cases": 11,
+      "firstPassMs": 20.572067000000004,
+      "warmMedianMs": 5.21120049999999,
+      "warmMinMs": 4.652432000000005,
+      "warmMaxMs": 7.644383000000005,
+      "retainedRecordsVerified": 373,
+      "ordinaryProjections": 346,
+      "publicSelectionsValidated": 27,
+      "nativeReplayPending": true
+    },
+    "costGate": "The candidate adds retained-prefix projection and larger certificates. Verify exact action trace, all level prefix hashes, action budgets and active-time budgets in the new native replay; local timings do not substitute for that gate."
+  },
+  "playgroundActions": [
+    {
+      "level": 5,
+      "globalActions": [
+        145
+      ],
+      "localActions": [
+        12
+      ],
+      "purpose": "Earlier explained detour and unchanged counterfactual."
+    },
+    {
+      "level": 7,
+      "globalActions": [
+        220,
+        221,
+        222,
+        223,
+        225,
+        226,
+        227,
+        228,
+        229
+      ],
+      "localActions": [
+        16,
+        17,
+        18,
+        19,
+        21,
+        22,
+        23,
+        24,
+        25
+      ],
+      "purpose": "Approach to the future front contact and immediate Check."
+    },
+    {
+      "level": 7,
+      "globalActions": [
+        230,
+        234,
+        237,
+        251,
+        256,
+        285
+      ],
+      "localActions": [
+        26,
+        30,
+        33,
+        47,
+        52,
+        81
+      ],
+      "purpose": "Verify the complete future-consumer chain and common recipient-identity defect."
+    },
+    {
+      "level": 7,
+      "globalActions": [
+        288,
+        289,
+        291,
+        296,
+        309,
+        311
+      ],
+      "localActions": [
+        84,
+        85,
+        87,
+        92,
+        105,
+        107
+      ],
+      "purpose": "Obstacle detour, free passage, actual opening consumer, and final fitting."
+    }
+  ],
+  "nextAction": "Read the new native receipt at150118 from level1, compare trace/prefix hashes and budget with51b3/F, then compare actual newly emitted Why and Check for all11 actions with these candidate strings. Review Observed separately and keep inherited orange wherever it still loses physical detail. No main merge, publication, full campaign or registry edit in this slice.",
+  "nativeFollowup": {
+    "sourceSha": "150118b7dbe828c7945341929228fd9991abbf41",
+    "runId": "48469925609",
+    "review": "ka59-native-review-150118.json",
+    "admissionCandidates": "ka59-admission-candidates-150118.json",
+    "scopedScore": {
+      "score": 2.2,
+      "maxScore": 5,
+      "sourceSha": "150118b7dbe828c7945341929228fd9991abbf41",
+      "status": "provisional_scoped_editorial_review",
+      "scope": {
+        "game": "KA59",
+        "levels": [
+          7
+        ],
+        "actions": {
+          "from": 205,
+          "to": 311,
+          "count": 107
+        },
+        "channels": [
+          "Why",
+          "Check",
+          "Observed"
+        ],
+        "reading": "Every L7 candidate and inherited field was read chronologically. All eleven modified action pairs were inspected visually. This is not a complete-game or all-frame visual review."
+      },
+      "rubric": {
+        "path": "docs/diagnostics/sic-choice-rationale-109/explainability-rubric.md",
+        "readAtSha": "966661d1a2537918c5bb9be20f980efafdabd2ef",
+        "blobSha": "66cab3708f9a0d1b17eeb8a39517089c6029d61b",
+        "weights": "equal",
+        "legacyExcluded": true
+      },
+      "dimensions": {
+        "clarity": {
+          "score": 2,
+          "reason": "The two fitting detours and nine future-contact approaches are now located and connected to a goal, but most L7 clauses still use unnamed pieces/contacts; repeated long timing clauses and to may transfer impede the reading.",
+          "anchors": [
+            220,
+            230,
+            237,
+            239,
+            258,
+            288,
+            289,
+            298
+          ]
+        },
+        "fidelity": {
+          "score": 3,
+          "reason": "The new dependencies are reconstructed from the actual retained prefix and all 11 native moves match it. Common clauses at A235–237 and A252–256 still attribute automatic transport to the selected actor when a different carrier or the cargo is the recipient.",
+          "anchors": [
+            220,
+            237,
+            251,
+            256,
+            288,
+            289
+          ]
+        },
+        "continuity": {
+          "score": 2,
+          "reason": "The reader can now relate the front relocation to the cargo goal, and see why the fitting detour occurs now. The intervening selection/preparation, generic contacts and anonymous results still require inference; A218/219/224 resume a distance-to-own-opening explanation inside the future-front approach.",
+          "anchors": [
+            218,
+            219,
+            220,
+            224,
+            230,
+            231,
+            233,
+            234,
+            237,
+            251,
+            256,
+            285,
+            288,
+            296,
+            309,
+            311
+          ]
+        },
+        "evidence": {
+          "score": 3,
+          "reason": "All choices cite prior source facts and native proofs are locatable. The 11 new dependencies expose the concrete retained consumer; physical Observed and most immediate Checks still lose useful verification facts. A reference or matched flag alone is not credited as a physical explanation.",
+          "anchors": [
+            220,
+            223,
+            229,
+            237,
+            251,
+            256,
+            285,
+            288,
+            289,
+            311
+          ]
+        },
+        "decisiveCoverage": {
+          "score": 0.9,
+          "numerator": 3,
+          "denominator": 17,
+          "formula": "round(5 * 3 / 17, 1)",
+          "reason": "Standard selectDecisiveMoments applied only to all 107 L7 action clauses: entry/completion and first criterion+clause-shape occurrence. Three have candidate Why/Check/Observed plus retained facts and prior evidence. This measures available candidate content, not semantic approval.",
+          "moments": [
+            {
+              "id": "KA59:L7:action:205",
+              "level": 7,
+              "sequence": 205,
+              "kind": "action",
+              "reasons": [
+                "first_observed_decision_variant",
+                "level_entry"
+              ],
+              "hasDynamicTriplet": false,
+              "sourceChoiceRetained": true,
+              "priorEvidenceLinked": true,
+              "allChannelsQualified": false
+            },
+            {
+              "id": "KA59:L7:action:206",
+              "level": 7,
+              "sequence": 206,
+              "kind": "action",
+              "reasons": [
+                "first_observed_decision_variant"
+              ],
+              "hasDynamicTriplet": false,
+              "sourceChoiceRetained": true,
+              "priorEvidenceLinked": true,
+              "allChannelsQualified": false
+            },
+            {
+              "id": "KA59:L7:action:211",
+              "level": 7,
+              "sequence": 211,
+              "kind": "action",
+              "reasons": [
+                "first_observed_decision_variant"
+              ],
+              "hasDynamicTriplet": false,
+              "sourceChoiceRetained": true,
+              "priorEvidenceLinked": true,
+              "allChannelsQualified": false
+            },
+            {
+              "id": "KA59:L7:action:212",
+              "level": 7,
+              "sequence": 212,
+              "kind": "action",
+              "reasons": [
+                "first_observed_decision_variant"
+              ],
+              "hasDynamicTriplet": false,
+              "sourceChoiceRetained": true,
+              "priorEvidenceLinked": true,
+              "allChannelsQualified": false
+            },
+            {
+              "id": "KA59:L7:action:217",
+              "level": 7,
+              "sequence": 217,
+              "kind": "action",
+              "reasons": [
+                "first_observed_decision_variant"
+              ],
+              "hasDynamicTriplet": false,
+              "sourceChoiceRetained": true,
+              "priorEvidenceLinked": true,
+              "allChannelsQualified": false
+            },
+            {
+              "id": "KA59:L7:action:218",
+              "level": 7,
+              "sequence": 218,
+              "kind": "action",
+              "reasons": [
+                "first_observed_decision_variant"
+              ],
+              "hasDynamicTriplet": false,
+              "sourceChoiceRetained": true,
+              "priorEvidenceLinked": true,
+              "allChannelsQualified": false
+            },
+            {
+              "id": "KA59:L7:action:220",
+              "level": 7,
+              "sequence": 220,
+              "kind": "action",
+              "reasons": [
+                "first_observed_decision_variant"
+              ],
+              "hasDynamicTriplet": true,
+              "sourceChoiceRetained": true,
+              "priorEvidenceLinked": true,
+              "allChannelsQualified": false
+            },
+            {
+              "id": "KA59:L7:action:239",
+              "level": 7,
+              "sequence": 239,
+              "kind": "action",
+              "reasons": [
+                "first_observed_decision_variant"
+              ],
+              "hasDynamicTriplet": false,
+              "sourceChoiceRetained": true,
+              "priorEvidenceLinked": true,
+              "allChannelsQualified": false
+            },
+            {
+              "id": "KA59:L7:action:251",
+              "level": 7,
+              "sequence": 251,
+              "kind": "action",
+              "reasons": [
+                "first_observed_decision_variant"
+              ],
+              "hasDynamicTriplet": false,
+              "sourceChoiceRetained": true,
+              "priorEvidenceLinked": true,
+              "allChannelsQualified": false
+            },
+            {
+              "id": "KA59:L7:action:285",
+              "level": 7,
+              "sequence": 285,
+              "kind": "action",
+              "reasons": [
+                "first_observed_decision_variant"
+              ],
+              "hasDynamicTriplet": false,
+              "sourceChoiceRetained": true,
+              "priorEvidenceLinked": true,
+              "allChannelsQualified": false
+            },
+            {
+              "id": "KA59:L7:action:286",
+              "level": 7,
+              "sequence": 286,
+              "kind": "action",
+              "reasons": [
+                "first_observed_decision_variant"
+              ],
+              "hasDynamicTriplet": false,
+              "sourceChoiceRetained": true,
+              "priorEvidenceLinked": true,
+              "allChannelsQualified": false
+            },
+            {
+              "id": "KA59:L7:action:288",
+              "level": 7,
+              "sequence": 288,
+              "kind": "action",
+              "reasons": [
+                "first_observed_decision_variant"
+              ],
+              "hasDynamicTriplet": true,
+              "sourceChoiceRetained": true,
+              "priorEvidenceLinked": true,
+              "allChannelsQualified": false
+            },
+            {
+              "id": "KA59:L7:action:289",
+              "level": 7,
+              "sequence": 289,
+              "kind": "action",
+              "reasons": [
+                "first_observed_decision_variant"
+              ],
+              "hasDynamicTriplet": true,
+              "sourceChoiceRetained": true,
+              "priorEvidenceLinked": true,
+              "allChannelsQualified": false
+            },
+            {
+              "id": "KA59:L7:action:295",
+              "level": 7,
+              "sequence": 295,
+              "kind": "action",
+              "reasons": [
+                "first_observed_decision_variant"
+              ],
+              "hasDynamicTriplet": false,
+              "sourceChoiceRetained": true,
+              "priorEvidenceLinked": true,
+              "allChannelsQualified": false
+            },
+            {
+              "id": "KA59:L7:action:298",
+              "level": 7,
+              "sequence": 298,
+              "kind": "action",
+              "reasons": [
+                "first_observed_decision_variant"
+              ],
+              "hasDynamicTriplet": false,
+              "sourceChoiceRetained": true,
+              "priorEvidenceLinked": true,
+              "allChannelsQualified": false
+            },
+            {
+              "id": "KA59:L7:action:309",
+              "level": 7,
+              "sequence": 309,
+              "kind": "action",
+              "reasons": [
+                "first_observed_decision_variant"
+              ],
+              "hasDynamicTriplet": false,
+              "sourceChoiceRetained": true,
+              "priorEvidenceLinked": true,
+              "allChannelsQualified": false
+            },
+            {
+              "id": "KA59:L7:action:311",
+              "level": 7,
+              "sequence": 311,
+              "kind": "action",
+              "reasons": [
+                "first_observed_decision_variant",
+                "level_completion"
+              ],
+              "hasDynamicTriplet": false,
+              "sourceChoiceRetained": true,
+              "priorEvidenceLinked": true,
+              "allChannelsQualified": false
+            }
+          ]
+        }
+      },
+      "reviewedTextSha256": "48175e84781fab8ec232a3b06f90180f890c168b014dc6b5b44dbc99edac7da2",
+      "historical": {
+        "score": 2.1,
+        "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+        "scope": "3 sampled actions out of 311",
+        "changed": false,
+        "comparison": "Different scopes: do not report a whole-game 0.1-point gain."
+      }
+    }
+  }
+}

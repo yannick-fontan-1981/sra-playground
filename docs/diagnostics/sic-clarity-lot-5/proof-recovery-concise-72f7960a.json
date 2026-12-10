@@ -1,0 +1,154 @@
+{
+  "schema": "sic.lot5-proof-recovery.v1",
+  "rawAnchorsVerified": 506,
+  "comparisons": [
+    {
+      "game": "VALV",
+      "oldSource": "d323f0ff0994394f952bd898262b1dfb336c31d5",
+      "newSource": "72f7960ac2127f86618bf490b428fe3197739a7a",
+      "actions": 57,
+      "rawHashesVerified": 114,
+      "changes": {
+        "proofBeforeAfter": [],
+        "publicFramesPalette": [],
+        "command": [],
+        "proofMetadata": []
+      }
+    },
+    {
+      "game": "VOIS",
+      "oldSource": "d323f0ff0994394f952bd898262b1dfb336c31d5",
+      "newSource": "72f7960ac2127f86618bf490b428fe3197739a7a",
+      "actions": 196,
+      "rawHashesVerified": 392,
+      "changes": {
+        "proofBeforeAfter": [],
+        "publicFramesPalette": [],
+        "command": [],
+        "proofMetadata": []
+      }
+    }
+  ],
+  "images": [
+    {
+      "path": "lot5-artifacts/review-images/valv-concise-threshold.png",
+      "filename": "valv-concise-threshold.png",
+      "sourceSha": "72f7960ac2127f86618bf490b428fe3197739a7a",
+      "game": "VALV",
+      "actions": [
+        21,
+        24,
+        25,
+        26,
+        34,
+        35
+      ],
+      "sha256": "0b86606a7f51c87bb759261a045700793db6967120e8ca87b2999b65979a5736",
+      "bytes": 45267,
+      "parts": 3
+    },
+    {
+      "path": "lot5-artifacts/review-images/valv-concise-gates.png",
+      "filename": "valv-concise-gates.png",
+      "sourceSha": "72f7960ac2127f86618bf490b428fe3197739a7a",
+      "game": "VALV",
+      "actions": [
+        41,
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "sha256": "343380de94a564c95e2715175ea4c8805d796cb9d830a5e20f6f305fd5480cd9",
+      "bytes": 47276,
+      "parts": 3
+    },
+    {
+      "path": "lot5-artifacts/review-images/valv-concise-retry.png",
+      "filename": "valv-concise-retry.png",
+      "sourceSha": "72f7960ac2127f86618bf490b428fe3197739a7a",
+      "game": "VALV",
+      "actions": [
+        47,
+        49,
+        50,
+        51,
+        56,
+        57
+      ],
+      "sha256": "aa0bb3807c0b7b05c181375b6bd3f27b2a54beaf52ddb39b5cd5da1611703376",
+      "bytes": 48495,
+      "parts": 3
+    },
+    {
+      "path": "lot5-artifacts/review-images/vois-concise-witness.png",
+      "filename": "vois-concise-witness.png",
+      "sourceSha": "72f7960ac2127f86618bf490b428fe3197739a7a",
+      "game": "VOIS",
+      "actions": [
+        126,
+        152,
+        170,
+        179,
+        180,
+        181
+      ],
+      "sha256": "5f5798cd4f0e3fc3bb0377a7616ec487f1d6020cb6e38788c3e5e7773ce4b2e3",
+      "bytes": 42254,
+      "parts": 3
+    },
+    {
+      "path": "lot5-artifacts/review-images/vois-concise-reuse.png",
+      "filename": "vois-concise-reuse.png",
+      "sourceSha": "72f7960ac2127f86618bf490b428fe3197739a7a",
+      "game": "VOIS",
+      "actions": [
+        182,
+        183,
+        184,
+        185,
+        195,
+        196
+      ],
+      "sha256": "f1668975bc2515484043905ae1890dd523e33001e53dc3c893fe9b9391f6224f",
+      "bytes": 43436,
+      "parts": 3
+    },
+    {
+      "path": "lot5-artifacts/review-images/valv-fields.png",
+      "filename": "valv-fields.png",
+      "sourceSha": "72f7960ac2127f86618bf490b428fe3197739a7a",
+      "game": "VALV",
+      "actions": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "sha256": "036fcf75620d6c9adc80497835875129ae2832b77ae49d474a4690841d0d6bd9",
+      "bytes": 41563,
+      "parts": 3
+    },
+    {
+      "path": "lot5-artifacts/review-images/vois-vacancies.png",
+      "filename": "vois-vacancies.png",
+      "sourceSha": "72f7960ac2127f86618bf490b428fe3197739a7a",
+      "game": "VOIS",
+      "actions": [
+        115,
+        116,
+        134,
+        139,
+        169,
+        170
+      ],
+      "sha256": "33fbed1c0b4b74ffef21ba514980d1c6745cf97b11e4e08c5121c98c34ef40fa",
+      "bytes": 41928,
+      "parts": 3
+    }
+  ],
+  "policy": "Exact archived public data; visual inspection and sentence admission remain separate."
+}

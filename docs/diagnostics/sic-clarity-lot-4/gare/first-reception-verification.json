@@ -1,0 +1,180 @@
+{
+  "sourceSha": "ed3accf70678e8e32a7cafe601a9e7b56dbef820",
+  "scope": "Independent post-replay verification; these future observed returns were not inputs to the pre-command explanation.",
+  "cases": [
+    {
+      "sequence": 39,
+      "horizon": 2,
+      "receptionAfterAction": 41,
+      "destination": {
+        "row": 6,
+        "col": 6
+      },
+      "retainedLoad": "111100111",
+      "currentPositionEmpty": true,
+      "currentCarrierNotMovedAgainBeforeReception": true,
+      "observedLoad": "111100111",
+      "actualReturnRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:42:frame:e17f87d055588c71",
+      "winningFrameIndex": null,
+      "futureReturnAbsentFromDecisionEvidence": true,
+      "explanationEvidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:39:frame:fea25cf4110f39d1",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:35:frame:08a845bb7a2df183",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:36:frame:9147ba53dd4f07ee",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:37:frame:97d0e86824e677da",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:38:frame:7abb100a1b9426e9"
+      ],
+      "nativeDetail": {
+        "file": "candidate.jsonl.audit.jsonl",
+        "offset": 15259333,
+        "bytes": 523941,
+        "sha256": "0fca31b4cfba31c069dca1d480b3b6aa9fa2e4c9d22e7c071d8c0deecaf40e08"
+      },
+      "receptionDetail": {
+        "file": "candidate.jsonl.audit.jsonl",
+        "offset": 16323745,
+        "bytes": 590203,
+        "sha256": "6fa1faa83af5e7a499a00e594a38a2a5cfbc840b44b9d535f4a0613826a6df3f"
+      }
+    },
+    {
+      "sequence": 44,
+      "horizon": 3,
+      "receptionAfterAction": 47,
+      "destination": {
+        "row": 4,
+        "col": 3
+      },
+      "retainedLoad": "111100111",
+      "currentPositionEmpty": true,
+      "currentCarrierNotMovedAgainBeforeReception": true,
+      "observedLoad": "111100111",
+      "actualReturnRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:48:frame:d68540804fd001ec",
+      "winningFrameIndex": null,
+      "futureReturnAbsentFromDecisionEvidence": true,
+      "explanationEvidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:44:frame:a6b8b334bb058cd5",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:40:frame:57f8388aa1202380",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:41:frame:5a69b0bc387a4d29",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:42:frame:e17f87d055588c71",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:43:frame:237bee3c50ba4e5a"
+      ],
+      "nativeDetail": {
+        "file": "candidate.jsonl.audit.jsonl",
+        "offset": 17897490,
+        "bytes": 494039,
+        "sha256": "6ddce6ff342e54ae87b3cb5b166e580d028109bc6b7d67a1c47ae95aec2d235c"
+      },
+      "receptionDetail": {
+        "file": "candidate.jsonl.audit.jsonl",
+        "offset": 19355533,
+        "bytes": 490940,
+        "sha256": "532ae1c7afb887bdb7ecf76b5a1c5888b6d696f6d36722f92e0fc8fd2170b90e"
+      }
+    },
+    {
+      "sequence": 46,
+      "horizon": 3,
+      "receptionAfterAction": 49,
+      "destination": {
+        "row": 6,
+        "col": 6
+      },
+      "retainedLoad": "111100111",
+      "currentPositionEmpty": true,
+      "currentCarrierNotMovedAgainBeforeReception": true,
+      "observedLoad": "111100111",
+      "actualReturnRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:50:frame:cb78e0eeddccb353",
+      "winningFrameIndex": null,
+      "futureReturnAbsentFromDecisionEvidence": true,
+      "explanationEvidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:46:frame:3fec52166cbe79fa",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:42:frame:e17f87d055588c71",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:43:frame:237bee3c50ba4e5a",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:44:frame:a6b8b334bb058cd5",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:45:frame:bffba5733c00dc64"
+      ],
+      "nativeDetail": {
+        "file": "candidate.jsonl.audit.jsonl",
+        "offset": 18873334,
+        "bytes": 482199,
+        "sha256": "362dc13f18ca468a6ff9c254f25c6f73e878d5b23b6e3045ffa900f4bd674f05"
+      },
+      "receptionDetail": {
+        "file": "candidate.jsonl.audit.jsonl",
+        "offset": 20333015,
+        "bytes": 498424,
+        "sha256": "47d788f011851c25dd6e2e82d035186063a216b4add4bedfe054aad0f7aa1613"
+      }
+    },
+    {
+      "sequence": 48,
+      "horizon": 2,
+      "receptionAfterAction": 50,
+      "destination": {
+        "row": 8,
+        "col": 7
+      },
+      "retainedLoad": "111100111",
+      "currentPositionEmpty": true,
+      "currentCarrierNotMovedAgainBeforeReception": true,
+      "observedLoad": "111100111",
+      "actualReturnRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:51:frame:a4649abda48454d6",
+      "winningFrameIndex": 3,
+      "futureReturnAbsentFromDecisionEvidence": true,
+      "explanationEvidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:48:frame:d68540804fd001ec",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:44:frame:a6b8b334bb058cd5",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:45:frame:bffba5733c00dc64",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:46:frame:3fec52166cbe79fa",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:47:frame:ac2f480b52a98676"
+      ],
+      "nativeDetail": {
+        "file": "candidate.jsonl.audit.jsonl",
+        "offset": 19846473,
+        "bytes": 486542,
+        "sha256": "644384bf7a8072479ace3c0efeb2dd1e95be9fa71e1aa2f0559e62b9c65cb5e1"
+      },
+      "receptionDetail": {
+        "file": "candidate.jsonl.audit.jsonl",
+        "offset": 20831439,
+        "bytes": 576017,
+        "sha256": "16bd35b6a7e961f812a1e14ca337db8e3b003e2e53fb3afa2a40c2ed69948f65"
+      }
+    },
+    {
+      "sequence": 52,
+      "horizon": 2,
+      "receptionAfterAction": 54,
+      "destination": {
+        "row": 8,
+        "col": 7
+      },
+      "retainedLoad": "111010010",
+      "currentPositionEmpty": true,
+      "currentCarrierNotMovedAgainBeforeReception": true,
+      "observedLoad": "111010010",
+      "actualReturnRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:55:frame:7790e5c1078187f6",
+      "winningFrameIndex": null,
+      "futureReturnAbsentFromDecisionEvidence": true,
+      "explanationEvidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:52:frame:68de9542716c0c18",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:49:frame:58d14dfa39bfbc14",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:50:frame:cb78e0eeddccb353",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:51:frame:a4649abda48454d6"
+      ],
+      "nativeDetail": {
+        "file": "candidate.jsonl.audit.jsonl",
+        "offset": 22079866,
+        "bytes": 586245,
+        "sha256": "c0acf27e711eb007b5e19367310e8de6968979aa2965d6b8e30a14336806dee0"
+      },
+      "receptionDetail": {
+        "file": "candidate.jsonl.audit.jsonl",
+        "offset": 23161421,
+        "bytes": 540340,
+        "sha256": "d27f3badef20c6f9a21f56035281239f2cbdcd5c9d4ed15c8b022eabd756c164"
+      }
+    }
+  ]
+}

@@ -1,0 +1,6611 @@
+{
+  "schema": "sic.clarity-native-review.v1",
+  "lot": 3,
+  "series": "02",
+  "game": "CAVA",
+  "reviewDate": "2026-12-10",
+  "reviewer": "/root/review_lf52",
+  "branch": "codex/sic-clarity-lot-3",
+  "nativeSourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+  "runId": "48471243479",
+  "priorSourceReview": "docs/diagnostics/sic-clarity-lot-3/cava-source-review.json",
+  "scope": {
+    "changedTransfersReviewed": [
+      39,
+      41,
+      72,
+      74,
+      76
+    ],
+    "primaryFieldsReviewed": 15,
+    "chronologicalTextReadActions": [
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79,
+      80,
+      81,
+      82,
+      83
+    ],
+    "completeChronologicalLevelWithFullVisualReview": false,
+    "wholeGameNarrativeReviewed": false,
+    "nativeModifiedTransferCoverage": "5 of 5 native uses of the dedicated helper; the run contains 7 total composed Check fields from all producers.",
+    "newRegistryAdmissions": 0,
+    "admissionCandidatesForCommonReconciliation": 6,
+    "sourceOrTestsChangedByThisReview": false
+  },
+  "verifiedReplay": {
+    "code": "CAVA",
+    "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+    "startedAt": "2026-12-10T04:25:57.934Z",
+    "finishedAt": "2026-12-10T04:26:34.900Z",
+    "role": "requested_series",
+    "processExit": 0,
+    "errors": [],
+    "verified": true,
+    "levels": 6,
+    "actions": 83,
+    "counts": [
+      7,
+      12,
+      17,
+      12,
+      15,
+      20
+    ],
+    "audit": {
+      "actions": 83,
+      "unavailable": 0,
+      "missingWhy": 0,
+      "restatedPlan": 0,
+      "missingChoice": 0,
+      "invalidChoice": 0,
+      "untraceableEvidence": 0,
+      "futureEvidence": 0,
+      "foreignEvidence": 0,
+      "unreviewed": 83,
+      "qualified": 0,
+      "gaps": 83,
+      "operations": 83,
+      "recoveryEvents": 0,
+      "recoveryGaps": 0,
+      "timelineActions": 83,
+      "coverageComplete": true,
+      "levelCoverage": [
+        {
+          "level": 1,
+          "actions": 7,
+          "timeline": 7,
+          "completedAt": 7
+        },
+        {
+          "level": 2,
+          "actions": 12,
+          "timeline": 12,
+          "completedAt": 19
+        },
+        {
+          "level": 3,
+          "actions": 17,
+          "timeline": 17,
+          "completedAt": 36
+        },
+        {
+          "level": 4,
+          "actions": 12,
+          "timeline": 12,
+          "completedAt": 48
+        },
+        {
+          "level": 5,
+          "actions": 15,
+          "timeline": 15,
+          "completedAt": 63
+        },
+        {
+          "level": 6,
+          "actions": 20,
+          "timeline": 20,
+          "completedAt": 83
+        }
+      ]
+    },
+    "comparison": {
+      "referenceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "referenceTrace": "187b30b40a315747fbaa5fd9ea2dc4d346e831d15b5d2a8fa7fa0e3a70be8955",
+      "actualTrace": "187b30b40a315747fbaa5fd9ea2dc4d346e831d15b5d2a8fa7fa0e3a70be8955",
+      "checks": {
+        "completed": true,
+        "actions": true,
+        "counts": true,
+        "trajectory": true,
+        "recoveries": true,
+        "budgets": true,
+        "withinBudgets": true,
+        "source": true,
+        "timeline": true
+      }
+    },
+    "receipt": "CAVA/native.jsonl",
+    "reading": "CAVA/chronological-reading.jsonl",
+    "candidateFields": {
+      "Why": 83,
+      "Check": 7,
+      "Observed": 83
+    },
+    "missingWhyActions": []
+  },
+  "receipts": {
+    "root": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99",
+    "chronology": {
+      "path": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/CAVA/chronological-reading.jsonl.gz",
+      "decodedSha256": "3c5192a6009b9d38b1a170fe9efcc4ba08325a54b7eed206f0789b913f761b43"
+    },
+    "additionalPacketsManifest": {
+      "path": "docs/diagnostics/sic-clarity-lot-3/cava-native86c99-additional/manifest.json",
+      "sha256": "4b73029f33649670d8f9dbe6d212dfea4dd3935d0b524b562b2f03320ad695cb"
+    },
+    "note": "Additional exact packets were extracted locally from the same native audit ZIP with original byte offsets and line hashes. No game rerun was used for these additions."
+  },
+  "coordinateConvention": {
+    "raw": "public API x,y zero-based",
+    "composed": "pixel coordinates one-based",
+    "sameLocationExample": {
+      "legacyArrival": [
+        42,
+        57
+      ],
+      "nativePixel": [
+        43,
+        58
+      ]
+    },
+    "noCoordinateGuessing": true
+  },
+  "images": [
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-3/cava-native86c99-images/action-74-public-proof.png",
+      "sha256": "a3d47ba16938fd33eb620dafe5c54002452ef739e42f253d579bf7b938f72f7c",
+      "visualInspectionPerformed": true,
+      "source": "Exact public native palettes and pixels; nearest-neighbor enlargement only."
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-3/cava-native86c99-images/action-83-public-proof.png",
+      "sha256": "a3fdf3a93baa14cb915c03e9980382e858952a4194d4db3e08dd460e3af6fa84",
+      "visualInspectionPerformed": true,
+      "source": "Exact public native palettes and pixels; nearest-neighbor enlargement only."
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-3/cava-native86c99-images/five-transfers-and-preceding-action.png",
+      "sha256": "1b50d3d6a5c6c50cd09bdf4bc0f884df7bf0aaf8ee0f651532454fb556328aaa",
+      "visualInspectionPerformed": true,
+      "source": "Exact public native palettes and pixels; nearest-neighbor enlargement only."
+    }
+  ],
+  "publicPixelChecks": [
+    {
+      "action": 39,
+      "rawCoordinateConvention": "zero-based",
+      "source": [
+        21,
+        15
+      ],
+      "entrance": [
+        7,
+        8
+      ],
+      "arrival": [
+        7,
+        29
+      ],
+      "actorWhiteMaskPixels": 17,
+      "arrivalWhiteMaskMatches": 17,
+      "sourceWhiteMaskPixelsRemaining": 0,
+      "pairedPublicPortalPatternsEqualAfterNormalizingFloorAndHighlight": true,
+      "returnedHighlightedLandings": [
+        [
+          21,
+          22
+        ],
+        [
+          14,
+          15
+        ]
+      ],
+      "allReturnedHighlightsUseMeasuredOffsets": true,
+      "previousReturnEqualsDecisionBoard": true,
+      "potentialMarkedSupports": [],
+      "departuresFromMarkedSupportsOnSelectedRoute": [],
+      "nativeCheck": {
+        "family": "sic_highlighted_route",
+        "matched": true,
+        "reason": "portal_arrival_and_next_highlights_confirmed",
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:40:frame:a7ce52b5bae1f824",
+        "boardFingerprint": "a7ce52b5bae1f824"
+      },
+      "proof": {
+        "file": "CAVA/native.jsonl.audit.jsonl",
+        "byteOffset": 12602110,
+        "bytes": 392976,
+        "summarySha256": "4e200e94b9146abd5e85254452d461b1da36a5487df0e1db43705bfbc929d922",
+        "beforeSha256": "99fa18cf47b22ba56abdb10e479f7c1b1531e9a3f65273cd5dbfb74f9b23b96a",
+        "afterSha256": "e6f3c9f018610e9ea031fa5e43ab6ad163cd56d7640bfa2420ac6c9a036d516c",
+        "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f"
+      }
+    },
+    {
+      "action": 41,
+      "rawCoordinateConvention": "zero-based",
+      "source": [
+        14,
+        15
+      ],
+      "entrance": [
+        7,
+        29
+      ],
+      "arrival": [
+        7,
+        8
+      ],
+      "actorWhiteMaskPixels": 17,
+      "arrivalWhiteMaskMatches": 17,
+      "sourceWhiteMaskPixelsRemaining": 0,
+      "pairedPublicPortalPatternsEqualAfterNormalizingFloorAndHighlight": true,
+      "returnedHighlightedLandings": [
+        [
+          21,
+          15
+        ]
+      ],
+      "allReturnedHighlightsUseMeasuredOffsets": true,
+      "previousReturnEqualsDecisionBoard": true,
+      "potentialMarkedSupports": [],
+      "departuresFromMarkedSupportsOnSelectedRoute": [],
+      "nativeCheck": {
+        "family": "sic_highlighted_route",
+        "matched": true,
+        "reason": "seal_collection_persists_after_departure",
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:42:frame:196bff1d4b4ef8f9",
+        "boardFingerprint": "196bff1d4b4ef8f9"
+      },
+      "proof": {
+        "file": "CAVA/native.jsonl.audit.jsonl",
+        "byteOffset": 13384560,
+        "bytes": 391735,
+        "summarySha256": "dfee1f147103c436923495c3af60df7df012537ce49c851e16e6ba604e72549a",
+        "beforeSha256": "c063c2025cba14b0dd340577df06eada98a25f079e8718879af4ea7a2bc86feb",
+        "afterSha256": "c60a9ce0dd28a8bb5d1a4a92e3724de78330801406840e3e4b364692882464e9",
+        "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f"
+      },
+      "provisionalMark": {
+        "point": [
+          14,
+          15
+        ],
+        "yellowPixelsBeforePriorLanding": 13,
+        "yellowPixelsWhileActorOccupiesMark": 0,
+        "yellowPixelsAfterDeparture": 0,
+        "interpretation": "The mark was visible before landing, obscured or collected while occupied, then remained absent after departure."
+      }
+    },
+    {
+      "action": 72,
+      "rawCoordinateConvention": "zero-based",
+      "source": [
+        35,
+        43
+      ],
+      "entrance": [
+        42,
+        57
+      ],
+      "arrival": [
+        7,
+        50
+      ],
+      "actorWhiteMaskPixels": 17,
+      "arrivalWhiteMaskMatches": 17,
+      "sourceWhiteMaskPixelsRemaining": 0,
+      "pairedPublicPortalPatternsEqualAfterNormalizingFloorAndHighlight": true,
+      "returnedHighlightedLandings": [
+        [
+          21,
+          43
+        ],
+        [
+          21,
+          57
+        ]
+      ],
+      "allReturnedHighlightsUseMeasuredOffsets": true,
+      "previousReturnEqualsDecisionBoard": true,
+      "potentialMarkedSupports": [
+        [
+          49,
+          15
+        ],
+        [
+          35,
+          43
+        ],
+        [
+          49,
+          50
+        ]
+      ],
+      "departuresFromMarkedSupportsOnSelectedRoute": [
+        {
+          "routeIndex": 0,
+          "point": [
+            35,
+            43
+          ]
+        }
+      ],
+      "nativeCheck": {
+        "family": "sic_highlighted_route",
+        "matched": true,
+        "reason": "marked_support_removed_after_departure",
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:73:frame:ec6d14427d04b43e",
+        "boardFingerprint": "ec6d14427d04b43e"
+      },
+      "proof": {
+        "file": "CAVA/native.jsonl.audit.jsonl",
+        "byteOffset": 25361193,
+        "bytes": 414523,
+        "summarySha256": "4bb163d993bfb6ffb5be0a14c31e89e2106c1154cc83a6a88bf53a71dc7d3db1",
+        "beforeSha256": "a802690af6021f6cfd665d09e7178fc0b9e05d5a84a2e4887d8ba1b4ebac9536",
+        "afterSha256": "a84f9eea3ce527e9426f46be45da4530a4e9a8917ee0c8988b3de77d04b0c9c7",
+        "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f"
+      },
+      "departedMarkedSupport": {
+        "point": [
+          35,
+          43
+        ],
+        "beforePreviousLandingCounts": {
+          "10": 20,
+          "13": 12,
+          "5": 4
+        },
+        "afterDepartureCounts": {
+          "5": 32,
+          "4": 4
+        }
+      }
+    },
+    {
+      "action": 74,
+      "rawCoordinateConvention": "zero-based",
+      "source": [
+        21,
+        57
+      ],
+      "entrance": [
+        7,
+        50
+      ],
+      "arrival": [
+        42,
+        57
+      ],
+      "actorWhiteMaskPixels": 17,
+      "arrivalWhiteMaskMatches": 17,
+      "sourceWhiteMaskPixelsRemaining": 0,
+      "pairedPublicPortalPatternsEqualAfterNormalizingFloorAndHighlight": true,
+      "returnedHighlightedLandings": [
+        [
+          28,
+          50
+        ]
+      ],
+      "allReturnedHighlightsUseMeasuredOffsets": true,
+      "previousReturnEqualsDecisionBoard": true,
+      "potentialMarkedSupports": [
+        [
+          49,
+          15
+        ],
+        [
+          35,
+          43
+        ],
+        [
+          49,
+          50
+        ]
+      ],
+      "departuresFromMarkedSupportsOnSelectedRoute": [],
+      "nativeCheck": {
+        "family": "sic_highlighted_route",
+        "matched": true,
+        "reason": "seal_collection_persists_after_departure",
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:75:frame:194dfcb37361d945",
+        "boardFingerprint": "194dfcb37361d945"
+      },
+      "proof": {
+        "file": "CAVA/native.jsonl.audit.jsonl",
+        "byteOffset": 26186130,
+        "bytes": 422240,
+        "summarySha256": "2b31b2aac87c6065e889ff109c03f565637ec61593093deea9e271d38286063d",
+        "beforeSha256": "08ecdb917771e46dbe27fe3b0486a593bb251d8ea4395d5d9c858bc977ef6a14",
+        "afterSha256": "c4aab49b9f284761b24b3b2e58354c54c29e86cf7c338888a3100f09b78bfcc7",
+        "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f"
+      },
+      "provisionalMark": {
+        "point": [
+          21,
+          57
+        ],
+        "yellowPixelsBeforePriorLanding": 13,
+        "yellowPixelsWhileActorOccupiesMark": 0,
+        "yellowPixelsAfterDeparture": 0,
+        "interpretation": "The mark was visible before landing, obscured or collected while occupied, then remained absent after departure."
+      }
+    },
+    {
+      "action": 76,
+      "rawCoordinateConvention": "zero-based",
+      "source": [
+        28,
+        50
+      ],
+      "entrance": [
+        42,
+        57
+      ],
+      "arrival": [
+        7,
+        50
+      ],
+      "actorWhiteMaskPixels": 17,
+      "arrivalWhiteMaskMatches": 17,
+      "sourceWhiteMaskPixelsRemaining": 0,
+      "pairedPublicPortalPatternsEqualAfterNormalizingFloorAndHighlight": true,
+      "returnedHighlightedLandings": [
+        [
+          21,
+          43
+        ],
+        [
+          21,
+          57
+        ]
+      ],
+      "allReturnedHighlightsUseMeasuredOffsets": true,
+      "previousReturnEqualsDecisionBoard": true,
+      "potentialMarkedSupports": [
+        [
+          49,
+          15
+        ],
+        [
+          35,
+          43
+        ],
+        [
+          49,
+          50
+        ]
+      ],
+      "departuresFromMarkedSupportsOnSelectedRoute": [],
+      "nativeCheck": {
+        "family": "sic_highlighted_route",
+        "matched": true,
+        "reason": "portal_arrival_and_next_highlights_confirmed",
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:77:frame:0c48ba02eca4a958",
+        "boardFingerprint": "0c48ba02eca4a958"
+      },
+      "proof": {
+        "file": "CAVA/native.jsonl.audit.jsonl",
+        "byteOffset": 27020308,
+        "bytes": 424271,
+        "summarySha256": "7fa0263f840f64135e0b47954509b28f4c69a0186bd98760a6654bca7fe91a7c",
+        "beforeSha256": "9bf9e66cd5c80a88d747a4fa98f25ec7a20de9f45564a3ba89334789e4feac4f",
+        "afterSha256": "2cc47a7c0aa61ac9d9ddf91fd08269da486d0d23319ec9ba99a20e2284b1f8aa",
+        "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f"
+      },
+      "directionalReuse": {
+        "earlierAction": 72,
+        "beforeAndReturnRefs": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:72:frame:519690fffd905504",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:73:frame:ec6d14427d04b43e"
+        ],
+        "sameEntranceAndArrival": true,
+        "currentSourceDifferent": true
+      }
+    }
+  ],
+  "transferReview": [
+    {
+      "game": "CAVA",
+      "level": 4,
+      "action": 39,
+      "localAction": 3,
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 7,
+          "y": 8
+        }
+      },
+      "criterion": "highlighted-route.bound-portal-transfer.v1",
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:39:frame:82e75a8b423477ca",
+      "capturedAt": {
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:39:frame:82e75a8b423477ca",
+        "sequence": 38,
+        "level": 4,
+        "stepIndex": 0
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:39:frame:82e75a8b423477ca",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:37:frame:50768d27707f00cb",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:38:frame:9e0f72207939a82a"
+      ],
+      "facts": {
+        "kind": "transfer",
+        "known": false,
+        "atExit": false,
+        "mark": false,
+        "changesPhase": false,
+        "phase": null,
+        "nextPhase": null,
+        "requiredMarks": 2,
+        "confirmedMarks": 0,
+        "provisional": false,
+        "consumedSupports": 0,
+        "possibleSupports": 0,
+        "routeLength": 10,
+        "candidateDistances": [],
+        "offset": [
+          7,
+          14
+        ],
+        "route": [
+          {
+            "box": [
+              4,
+              5,
+              9,
+              10
+            ],
+            "color": 10,
+            "point": [
+              7,
+              8
+            ]
+          },
+          {
+            "box": [
+              11,
+              12,
+              16,
+              17
+            ],
+            "point": [
+              14,
+              15
+            ],
+            "color": 4
+          },
+          {
+            "box": [
+              4,
+              26,
+              9,
+              31
+            ],
+            "color": 4,
+            "point": [
+              7,
+              29
+            ]
+          },
+          {
+            "box": [
+              18,
+              12,
+              23,
+              17
+            ],
+            "point": [
+              21,
+              15
+            ],
+            "color": 4
+          },
+          {
+            "box": [
+              25,
+              26,
+              30,
+              31
+            ],
+            "point": [
+              28,
+              29
+            ],
+            "color": 10
+          },
+          {
+            "box": [
+              32,
+              12,
+              37,
+              17
+            ],
+            "point": [
+              35,
+              15
+            ],
+            "color": 4
+          },
+          {
+            "box": [
+              18,
+              19,
+              23,
+              24
+            ],
+            "point": [
+              21,
+              22
+            ],
+            "color": 4
+          },
+          {
+            "box": [
+              11,
+              33,
+              16,
+              38
+            ],
+            "point": [
+              14,
+              36
+            ],
+            "color": 4
+          },
+          {
+            "box": [
+              18,
+              47,
+              23,
+              52
+            ],
+            "point": [
+              21,
+              50
+            ],
+            "color": 4
+          },
+          {
+            "box": [
+              4,
+              54,
+              9,
+              59
+            ],
+            "point": [
+              7,
+              57
+            ],
+            "color": 4
+          }
+        ],
+        "scene": {
+          "scene": {
+            "actor": {
+              "box": [
+                18,
+                12,
+                23,
+                17
+              ],
+              "point": [
+                21,
+                15
+              ],
+              "color": 4
+            },
+            "goal": {
+              "box": [
+                4,
+                54,
+                9,
+                59
+              ],
+              "point": [
+                7,
+                57
+              ],
+              "color": 4
+            },
+            "tiles": [
+              {
+                "box": [
+                  11,
+                  5,
+                  16,
+                  10
+                ],
+                "point": [
+                  14,
+                  8
+                ],
+                "color": 4
+              },
+              {
+                "box": [
+                  4,
+                  12,
+                  9,
+                  17
+                ],
+                "point": [
+                  7,
+                  15
+                ],
+                "color": 4
+              },
+              {
+                "box": [
+                  39,
+                  12,
+                  44,
+                  17
+                ],
+                "point": [
+                  42,
+                  15
+                ],
+                "color": 4
+              },
+              {
+                "box": [
+                  4,
+                  19,
+                  9,
+                  24
+                ],
+                "point": [
+                  7,
+                  22
+                ],
+                "color": 10
+              },
+              {
+                "box": [
+                  18,
+                  19,
+                  23,
+                  24
+                ],
+                "point": [
+                  21,
+                  22
+                ],
+                "color": 4
+              },
+              {
+                "box": [
+                  39,
+                  19,
+                  44,
+                  24
+                ],
+                "point": [
+                  42,
+                  22
+                ],
+                "color": 4
+              },
+              {
+                "box": [
+                  53,
+                  19,
+                  58,
+                  24
+                ],
+                "point": [
+                  56,
+                  22
+                ],
+                "color": 4
+              },
+              {
+                "box": [
+                  25,
+                  26,
+                  30,
+                  31
+                ],
+                "point": [
+                  28,
+                  29
+                ],
+                "color": 10
+              },
+              {
+                "box": [
+                  39,
+                  26,
+                  44,
+                  31
+                ],
+                "point": [
+                  42,
+                  29
+                ],
+                "color": 4
+              },
+              {
+                "box": [
+                  4,
+                  33,
+                  9,
+                  38
+                ],
+                "point": [
+                  7,
+                  36
+                ],
+                "color": 4
+              },
+              {
+                "box": [
+                  11,
+                  33,
+                  16,
+                  38
+                ],
+                "point": [
+                  14,
+                  36
+                ],
+                "color": 4
+              },
+              {
+                "box": [
+                  39,
+                  33,
+                  44,
+                  38
+                ],
+                "point": [
+                  42,
+                  36
+                ],
+                "color": 4
+              },
+              {
+                "box": [
+                  18,
+                  40,
+                  23,
+                  45
+                ],
+                "point": [
+                  21,
+                  43
+                ],
+                "color": 4
+              },
+              {
+                "box": [
+                  25,
+                  40,
+                  30,
+                  45
+                ],
+                "point": [
+                  28,
+                  43
+                ],
+                "color": 4
+              },
+              {
+                "box": [
+                  39,
+                  40,
+                  44,
+                  45
+                ],
+                "point": [
+                  42,
+                  43
+                ],
+                "color": 4
+              },
+              {
+                "box": [
+                  46,
+                  40,
+                  51,
+                  45
+                ],
+                "point": [
+                  49,
+                  43
+                ],
+                "color": 4
+              },
+              {
+                "box": [
+                  53,
+                  40,
+                  58,
+                  45
+                ],
+                "point": [
+                  56,
+                  43
+                ],
+                "color": 4
+              },
+              {
+                "box": [
+                  11,
+                  47,
+                  16,
+                  52
+                ],
+                "point": [
+                  14,
+                  50
+                ],
+                "color": 4
+              },
+              {
+                "box": [
+                  18,
+                  47,
+                  23,
+                  52
+                ],
+                "point": [
+                  21,
+                  50
+                ],
+                "color": 4
+              },
+              {
+                "box": [
+                  39,
+                  47,
+                  44,
+                  52
+                ],
+                "point": [
+                  42,
+                  50
+                ],
+                "color": 4
+              },
+              {
+                "box": [
+                  46,
+                  47,
+                  51,
+                  52
+                ],
+                "point": [
+                  49,
+                  50
+                ],
+                "color": 4
+              },
+              {
+                "box": [
+                  53,
+                  47,
+                  58,
+                  52
+                ],
+                "point": [
+                  56,
+                  50
+                ],
+                "color": 4
+              },
+              {
+                "box": [
+                  18,
+                  54,
+                  23,
+                  59
+                ],
+                "point": [
+                  21,
+                  57
+                ],
+                "color": 4
+              },
+              {
+                "box": [
+                  39,
+                  54,
+                  44,
+                  59
+                ],
+                "point": [
+                  42,
+                  57
+                ],
+                "color": 4
+              },
+              {
+                "box": [
+                  46,
+                  54,
+                  51,
+                  59
+                ],
+                "point": [
+                  49,
+                  57
+                ],
+                "color": 4
+              },
+              {
+                "box": [
+                  11,
+                  12,
+                  16,
+                  17
+                ],
+                "point": [
+                  14,
+                  15
+                ],
+                "color": 4
+              },
+              {
+                "box": [
+                  32,
+                  12,
+                  37,
+                  17
+                ],
+                "point": [
+                  35,
+                  15
+                ],
+                "color": 4
+              },
+              {
+                "box": [
+                  18,
+                  12,
+                  23,
+                  17
+                ],
+                "point": [
+                  21,
+                  15
+                ],
+                "color": 4
+              },
+              {
+                "box": [
+                  4,
+                  54,
+                  9,
+                  59
+                ],
+                "point": [
+                  7,
+                  57
+                ],
+                "color": 4
+              },
+              {
+                "box": [
+                  4,
+                  5,
+                  9,
+                  10
+                ],
+                "color": 10,
+                "point": [
+                  7,
+                  8
+                ]
+              },
+              {
+                "box": [
+                  4,
+                  26,
+                  9,
+                  31
+                ],
+                "color": 4,
+                "point": [
+                  7,
+                  29
+                ]
+              }
+            ],
+            "moves": [
+              {
+                "box": [
+                  4,
+                  19,
+                  9,
+                  24
+                ],
+                "point": [
+                  7,
+                  22
+                ],
+                "color": 10
+              },
+              {
+                "box": [
+                  25,
+                  26,
+                  30,
+                  31
+                ],
+                "point": [
+                  28,
+                  29
+                ],
+                "color": 10
+              },
+              {
+                "box": [
+                  4,
+                  5,
+                  9,
+                  10
+                ],
+                "color": 10,
+                "point": [
+                  7,
+                  8
+                ]
+              }
+            ],
+            "offsets": [
+              7,
+              14
+            ],
+            "seals": [
+              {
+                "box": [
+                  11,
+                  12,
+                  16,
+                  17
+                ],
+                "point": [
+                  14,
+                  15
+                ],
+                "color": 4
+              },
+              {
+                "box": [
+                  32,
+                  12,
+                  37,
+                  17
+                ],
+                "point": [
+                  35,
+                  15
+                ],
+                "color": 4
+              }
+            ],
+            "portal": {
+              "ends": [
+                {
+                  "box": [
+                    4,
+                    5,
+                    9,
+                    10
+                  ],
+                  "color": 4,
+                  "point": [
+                    7,
+                    8
+                  ]
+                },
+                {
+                  "box": [
+                    4,
+                    26,
+                    9,
+                    31
+                  ],
+                  "color": 4,
+                  "point": [
+                    7,
+                    29
+                  ]
+                }
+              ],
+              "ink": 0,
+              "mask": [
+                [
+                  2,
+                  1
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  4,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  2
+                ],
+                [
+                  4,
+                  2
+                ],
+                [
+                  5,
+                  2
+                ],
+                [
+                  3,
+                  3
+                ],
+                [
+                  4,
+                  3
+                ],
+                [
+                  5,
+                  3
+                ],
+                [
+                  3,
+                  4
+                ],
+                [
+                  4,
+                  4
+                ],
+                [
+                  1,
+                  5
+                ],
+                [
+                  2,
+                  5
+                ],
+                [
+                  3,
+                  5
+                ],
+                [
+                  4,
+                  5
+                ],
+                [
+                  5,
+                  5
+                ]
+              ],
+              "pattern": "floor,floor,floor,floor,floor,floor,floor,5,6,6,5,floor,floor,6,5,5,6,floor,floor,6,5,5,6,floor,floor,5,6,6,5,floor,floor,floor,floor,floor,floor,floor"
+            }
+          },
+          "phased": null,
+          "collection": {
+            "goals": [
+              [
+                14,
+                15
+              ],
+              [
+                35,
+                15
+              ]
+            ],
+            "provisional": null,
+            "verified": []
+          },
+          "rejected": [],
+          "checkedTransfers": [],
+          "transferEvidence": {}
+        },
+        "transfer": {
+          "actor": [
+            21,
+            15
+          ],
+          "entrance": [
+            7,
+            8
+          ],
+          "arrival": [
+            7,
+            29
+          ],
+          "exit": [
+            7,
+            57
+          ],
+          "prior": [],
+          "provisionalMark": null
+        }
+      },
+      "proof": {
+        "file": "CAVA/native.jsonl.audit.jsonl",
+        "byteOffset": 12602110,
+        "bytes": 392976,
+        "summarySha256": "4e200e94b9146abd5e85254452d461b1da36a5487df0e1db43705bfbc929d922",
+        "beforeSha256": "99fa18cf47b22ba56abdb10e479f7c1b1531e9a3f65273cd5dbfb74f9b23b96a",
+        "afterSha256": "e6f3c9f018610e9ea031fa5e43ab6ad163cd56d7640bfa2420ac6c9a036d516c",
+        "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f"
+      },
+      "packet": {
+        "path": "docs/diagnostics/sic-clarity-lot-3/cava-native86c99-additional/action-39.json.gz",
+        "sha256": "33bff25749a02323d00161a2ae54e302fbff96f3e88f6fcf592bd25428649169",
+        "decodedSha256": "d53f94c6fde79d5db90bb65b3ed7fa7f4c7ffb5903d89faf00a71fe9d5ac8f83",
+        "bytes": 26512
+      },
+      "precedingAction": {
+        "action": 38,
+        "legacy": {
+          "Why": "The route through the remaining marks and the exit takes 11 jumps. This highlight keeps that route available under the measured jump rule.",
+          "Check": "The piece should appear at (21, 15). Check the next highlights from that position.",
+          "Observed": "The piece landed at (21, 15). The board shows 3 highlighted landings from there."
+        },
+        "candidate": {
+          "Why": "The planned collection includes 2 unverified marks. The search found the shortest route over 11 jumps to preserve the required coverage and the available landing.",
+          "Check": null,
+          "Observed": "289 pixels changed. The return supported the prediction after Click."
+        },
+        "proof": {
+          "file": "CAVA/native.jsonl.audit.jsonl",
+          "byteOffset": 12229528,
+          "bytes": 372582,
+          "summarySha256": "a93b78bd32357a7fe03d2f269bec0a75e6a3e377358b794c885aab4496d328fe",
+          "beforeSha256": "9dc8f261802d2db430815a7ef44f00e10ae6b1247a1e3536677fe01d0b980a3d",
+          "afterSha256": "99fa18cf47b22ba56abdb10e479f7c1b1531e9a3f65273cd5dbfb74f9b23b96a",
+          "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f"
+        },
+        "packet": {
+          "path": "docs/diagnostics/sic-clarity-lot-3/cava-native86c99-additional/action-38.json.gz",
+          "sha256": "103b3f959c0a14f8df2bd2451a926a7b63964209169b155c9c63ff65fac59977",
+          "decodedSha256": "89f1c8249e112162f19f56ae5b1dc159988a90d3222061276eff37a1176e5a51",
+          "bytes": 23844
+        }
+      },
+      "fields": {
+        "Why": {
+          "legacy": "The marked entrance may transfer the piece to (7, 29). That landing is the position the route needs to check.",
+          "native86c99": "The highlighted portal at pixel (8, 9) and the matching portal at pixel (8, 30) share the matching pattern. Click at pixel (8, 9) may transfer the piece at pixel (22, 16) to the matching portal at pixel (8, 30). The shortest route uses 10 modeled jumps to reach the exit at pixel (8, 58). The planned collection includes 2 unverified marks.",
+          "nativeTextSha256": "33fb19e1c10976aa0ac754dd3464a1522fbabbb7772849aaa1ab24f9172f3003",
+          "editorialVerdict": "approve_exact_native_candidate_for_common_reconciliation_no_registry_change",
+          "reason": "The clicked highlighted portal, distinct predicted arrival, current piece and exit are now explicit. The route length and unverified collection are modeled, the unknown transfer remains may, and all useful inherited destination detail is retained.",
+          "registryChanged": false,
+          "proofBinding": [
+            "facts.transfer.actor",
+            "facts.transfer.entrance",
+            "facts.transfer.arrival",
+            "facts.transfer.exit",
+            "facts.route",
+            "facts.scene.scene.portal",
+            "facts.scene.collection",
+            "facts.transfer.prior",
+            "choice.evidence"
+          ]
+        },
+        "Check": {
+          "legacy": "The piece should appear at (7, 29). Check the next highlights from that position.",
+          "native86c99": "Check whether the piece at pixel (22, 16) reaches the matching portal at pixel (8, 30). Compare the highlighted landings from pixel (8, 30).",
+          "nativeTextSha256": "565cc9be91cfba1a47843674b35562a7f7c67aef2b48ffb17667bdec6dddfbe8",
+          "editorialVerdict": "approve_exact_native_candidate_for_common_reconciliation_no_registry_change",
+          "reason": "The current piece and projected other portal are named; the request to compare next highlights is retained.",
+          "registryChanged": false,
+          "proofBinding": [
+            "choice.expected",
+            "facts.transfer",
+            "before.frame",
+            "after.frame",
+            "prior action before.frame when checking a provisional mark"
+          ]
+        },
+        "Observed": {
+          "legacy": "The piece emerged at the other entrance and the new highlights belong to that landing.",
+          "native86c99": "177 pixels changed. The return supported the prediction after Click.",
+          "nativeTextSha256": "b6e366d778d7fddb26cac09b2f4ba765c9f0f2925184693ef2dcaf3885f255ce",
+          "editorialVerdict": "hold_legacy",
+          "reason": "The pixel count and generic supported prediction omit the physical emergence at the other entrance and the returned highlights. The actual native frames retain those facts; no composed physical return is produced here.",
+          "registryChanged": false,
+          "proofBinding": [
+            "receipt.nativeCheck",
+            "before.frame",
+            "after.frame",
+            "publicPixelChecks"
+          ]
+        }
+      },
+      "physicalEvidence": {
+        "action": 39,
+        "rawCoordinateConvention": "zero-based",
+        "source": [
+          21,
+          15
+        ],
+        "entrance": [
+          7,
+          8
+        ],
+        "arrival": [
+          7,
+          29
+        ],
+        "actorWhiteMaskPixels": 17,
+        "arrivalWhiteMaskMatches": 17,
+        "sourceWhiteMaskPixelsRemaining": 0,
+        "pairedPublicPortalPatternsEqualAfterNormalizingFloorAndHighlight": true,
+        "returnedHighlightedLandings": [
+          [
+            21,
+            22
+          ],
+          [
+            14,
+            15
+          ]
+        ],
+        "allReturnedHighlightsUseMeasuredOffsets": true,
+        "previousReturnEqualsDecisionBoard": true,
+        "potentialMarkedSupports": [],
+        "departuresFromMarkedSupportsOnSelectedRoute": [],
+        "nativeCheck": {
+          "family": "sic_highlighted_route",
+          "matched": true,
+          "reason": "portal_arrival_and_next_highlights_confirmed",
+          "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:40:frame:a7ce52b5bae1f824",
+          "boardFingerprint": "a7ce52b5bae1f824"
+        },
+        "proof": {
+          "file": "CAVA/native.jsonl.audit.jsonl",
+          "byteOffset": 12602110,
+          "bytes": 392976,
+          "summarySha256": "4e200e94b9146abd5e85254452d461b1da36a5487df0e1db43705bfbc929d922",
+          "beforeSha256": "99fa18cf47b22ba56abdb10e479f7c1b1531e9a3f65273cd5dbfb74f9b23b96a",
+          "afterSha256": "e6f3c9f018610e9ea031fa5e43ab6ad163cd56d7640bfa2420ac6c9a036d516c",
+          "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f"
+        }
+      },
+      "playgroundOpen": {
+        "game": "CAVA",
+        "mode": "SIC",
+        "startLevel": 1,
+        "globalAction": 39,
+        "level": 4,
+        "actionWithinLevel": 3,
+        "inspect": [
+          "Why",
+          "Check",
+          "Observed",
+          "before",
+          "animation",
+          "returned board"
+        ]
+      }
+    },
+    {
+      "game": "CAVA",
+      "level": 4,
+      "action": 41,
+      "localAction": 5,
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 7,
+          "y": 29
+        }
+      },
+      "criterion": "highlighted-route.bound-portal-transfer.v1",
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:41:frame:8603acd957967496",
+      "capturedAt": {
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:41:frame:8603acd957967496",
+        "sequence": 40,
+        "level": 4,
+        "stepIndex": 0
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:41:frame:8603acd957967496",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:37:frame:50768d27707f00cb",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:38:frame:9e0f72207939a82a",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:39:frame:82e75a8b423477ca",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:40:frame:a7ce52b5bae1f824"
+      ],
+      "facts": {
+        "kind": "transfer",
+        "known": false,
+        "atExit": false,
+        "mark": false,
+        "changesPhase": false,
+        "phase": null,
+        "nextPhase": null,
+        "requiredMarks": 2,
+        "confirmedMarks": 0,
+        "provisional": true,
+        "consumedSupports": 0,
+        "possibleSupports": 0,
+        "routeLength": 8,
+        "candidateDistances": [],
+        "offset": [
+          7,
+          14
+        ],
+        "route": [
+          {
+            "box": [
+              4,
+              26,
+              9,
+              31
+            ],
+            "color": 10,
+            "point": [
+              7,
+              29
+            ]
+          },
+          {
+            "box": [
+              18,
+              12,
+              23,
+              17
+            ],
+            "point": [
+              21,
+              15
+            ],
+            "color": 4
+          },
+          {
+            "box": [
+              25,
+              26,
+              30,
+              31
+            ],
+            "point": [
+              28,
+              29
+            ],
+            "color": 4
+          },
+          {
+            "box": [
+              32,
+              12,
+              37,
+              17
+            ],
+            "point": [
+              35,
+              15
+            ],
+            "color": 4
+          },
+          {
+            "box": [
+              18,
+              19,
+              23,
+              24
+            ],
+            "point": [
+              21,
+              22
+            ],
+            "color": 4
+          },
+          {
+            "box": [
+              11,
+              33,
+              16,
+              38
+            ],
+            "point": [
+              14,
+              36
+            ],
+            "color": 4
+          },
+          {
+            "box": [
+              18,
+              47,
+              23,
+              52
+            ],
+            "point": [
+              21,
+              50
+            ],
+            "color": 4
+          },
+          {
+            "box": [
+              4,
+              54,
+              9,
+              59
+            ],
+            "point": [
+              7,
+              57
+            ],
+            "color": 4
+          }
+        ],
+        "scene": {
+          "scene": {
+            "actor": {
+              "box": [
+                11,
+                12,
+                16,
+                17
+              ],
+              "point": [
+                14,
+                15
+              ],
+              "color": 4
+            },
+            "goal": {
+              "box": [
+                4,
+                54,
+                9,
+                59
+              ],
+              "point": [
+                7,
+                57
+              ],
+              "color": 4
+            },
+            "tiles": [
+              {
+                "box": [
+                  11,
+                  5,
+                  16,
+                  10
+                ],
+                "point": [
+                  14,
+                  8
+                ],
+                "color": 4
+              },
+              {
+                "box": [
+                  4,
+                  12,
+                  9,
+                  17
+                ],
+                "point": [
+                  7,
+                  15
+                ],
+                "color": 4
+              },
+              {
+                "box": [
+                  18,
+                  12,
+                  23,
+                  17
+                ],
+                "point": [
+                  21,
+                  15
+                ],
+                "color": 4
+              },
+              {
+                "box": [
+                  39,
+                  12,
+                  44,
+                  17
+                ],
+                "point": [
+                  42,
+                  15
+                ],
+                "color": 4
+              },
+              {
+                "box": [
+                  4,
+                  19,
+                  9,
+                  24
+                ],
+                "point": [
+                  7,
+                  22
+                ],
+                "color": 4
+              },
+              {
+                "box": [
+                  18,
+                  19,
+                  23,
+                  24
+                ],
+                "point": [
+                  21,
+                  22
+                ],
+                "color": 4
+              },
+              {
+                "box": [
+                  39,
+                  19,
+                  44,
+                  24
+                ],
+                "point": [
+                  42,
+                  22
+                ],
+                "color": 4
+              },
+              {
+                "box": [
+                  53,
+                  19,
+                  58,
+                  24
+                ],
+                "point": [
+                  56,
+                  22
+                ],
+                "color": 4
+              },
+              {
+                "box": [
+                  25,
+                  26,
+                  30,
+                  31
+                ],
+                "point": [
+                  28,
+                  29
+                ],
+                "color": 4
+              },
+              {
+                "box": [
+                  39,
+                  26,
+                  44,
+                  31
+                ],
+                "point": [
+                  42,
+                  29
+                ],
+                "color": 4
+              },
+              {
+                "box": [
+                  4,
+                  33,
+                  9,
+                  38
+                ],
+                "point": [
+                  7,
+                  36
+                ],
+                "color": 4
+              },
+              {
+                "box": [
+                  11,
+                  33,
+                  16,
+                  38
+                ],
+                "point": [
+                  14,
+                  36
+                ],
+                "color": 4
+              },
+              {
+                "box": [
+                  39,
+                  33,
+                  44,
+                  38
+                ],
+                "point": [
+                  42,
+                  36
+                ],
+                "color": 4
+              },
+              {
+                "box": [
+                  18,
+                  40,
+                  23,
+                  45
+                ],
+                "point": [
+                  21,
+                  43
+                ],
+                "color": 4
+              },
+              {
+                "box": [
+                  25,
+                  40,
+                  30,
+                  45
+                ],
+                "point": [
+                  28,
+                  43
+                ],
+                "color": 4
+              },
+              {
+                "box": [
+                  39,
+                  40,
+                  44,
+                  45
+                ],
+                "point": [
+                  42,
+                  43
+                ],
+                "color": 4
+              },
+              {
+                "box": [
+                  46,
+                  40,
+                  51,
+                  45
+                ],
+                "point": [
+                  49,
+                  43
+                ],
+                "color": 4
+              },
+              {
+                "box": [
+                  53,
+                  40,
+                  58,
+                  45
+                ],
+                "point": [
+                  56,
+                  43
+                ],
+                "color": 4
+              },
+              {
+                "box": [
+                  11,
+                  47,
+                  16,
+                  52
+                ],
+                "point": [
+                  14,
+                  50
+                ],
+                "color": 4
+              },
+              {
+                "box": [
+                  18,
+                  47,
+                  23,
+                  52
+                ],
+                "point": [
+                  21,
+                  50
+                ],
+                "color": 4
+              },
+              {
+                "box": [
+                  39,
+                  47,
+                  44,
+                  52
+                ],
+                "point": [
+                  42,
+                  50
+                ],
+                "color": 4
+              },
+              {
+                "box": [
+                  46,
+                  47,
+                  51,
+                  52
+                ],
+                "point": [
+                  49,
+                  50
+                ],
+                "color": 4
+              },
+              {
+                "box": [
+                  53,
+                  47,
+                  58,
+                  52
+                ],
+                "point": [
+                  56,
+                  50
+                ],
+                "color": 4
+              },
+              {
+                "box": [
+                  18,
+                  54,
+                  23,
+                  59
+                ],
+                "point": [
+                  21,
+                  57
+                ],
+                "color": 4
+              },
+              {
+                "box": [
+                  39,
+                  54,
+                  44,
+                  59
+                ],
+                "point": [
+                  42,
+                  57
+                ],
+                "color": 4
+              },
+              {
+                "box": [
+                  46,
+                  54,
+                  51,
+                  59
+                ],
+                "point": [
+                  49,
+                  57
+                ],
+                "color": 4
+              },
+              {
+                "box": [
+                  32,
+                  12,
+                  37,
+                  17
+                ],
+                "point": [
+                  35,
+                  15
+                ],
+                "color": 4
+              },
+              {
+                "box": [
+                  11,
+                  12,
+                  16,
+                  17
+                ],
+                "point": [
+                  14,
+                  15
+                ],
+                "color": 4
+              },
+              {
+                "box": [
+                  4,
+                  54,
+                  9,
+                  59
+                ],
+                "point": [
+                  7,
+                  57
+                ],
+                "color": 4
+              },
+              {
+                "box": [
+                  4,
+                  5,
+                  9,
+                  10
+                ],
+                "color": 4,
+                "point": [
+                  7,
+                  8
+                ]
+              },
+              {
+                "box": [
+                  4,
+                  26,
+                  9,
+                  31
+                ],
+                "color": 10,
+                "point": [
+                  7,
+                  29
+                ]
+              }
+            ],
+            "moves": [
+              {
+                "box": [
+                  4,
+                  26,
+                  9,
+                  31
+                ],
+                "color": 10,
+                "point": [
+                  7,
+                  29
+                ]
+              }
+            ],
+            "offsets": [
+              7,
+              14
+            ],
+            "seals": [
+              {
+                "box": [
+                  32,
+                  12,
+                  37,
+                  17
+                ],
+                "point": [
+                  35,
+                  15
+                ],
+                "color": 4
+              }
+            ],
+            "portal": {
+              "ends": [
+                {
+                  "box": [
+                    4,
+                    5,
+                    9,
+                    10
+                  ],
+                  "color": 4,
+                  "point": [
+                    7,
+                    8
+                  ]
+                },
+                {
+                  "box": [
+                    4,
+                    26,
+                    9,
+                    31
+                  ],
+                  "color": 4,
+                  "point": [
+                    7,
+                    29
+                  ]
+                }
+              ],
+              "ink": 0,
+              "mask": [
+                [
+                  2,
+                  1
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  4,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  2
+                ],
+                [
+                  4,
+                  2
+                ],
+                [
+                  5,
+                  2
+                ],
+                [
+                  3,
+                  3
+                ],
+                [
+                  4,
+                  3
+                ],
+                [
+                  5,
+                  3
+                ],
+                [
+                  3,
+                  4
+                ],
+                [
+                  4,
+                  4
+                ],
+                [
+                  1,
+                  5
+                ],
+                [
+                  2,
+                  5
+                ],
+                [
+                  3,
+                  5
+                ],
+                [
+                  4,
+                  5
+                ],
+                [
+                  5,
+                  5
+                ]
+              ],
+              "pattern": "floor,floor,floor,floor,floor,floor,floor,5,6,6,5,floor,floor,6,5,5,6,floor,floor,6,5,5,6,floor,floor,5,6,6,5,floor,floor,floor,floor,floor,floor,floor"
+            }
+          },
+          "phased": null,
+          "collection": {
+            "goals": [
+              [
+                14,
+                15
+              ],
+              [
+                35,
+                15
+              ]
+            ],
+            "provisional": "14,15",
+            "verified": []
+          },
+          "rejected": [],
+          "checkedTransfers": [
+            "7,8"
+          ],
+          "transferEvidence": {
+            "7,8": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:39:frame:82e75a8b423477ca",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:40:frame:a7ce52b5bae1f824"
+            ]
+          }
+        },
+        "transfer": {
+          "actor": [
+            14,
+            15
+          ],
+          "entrance": [
+            7,
+            29
+          ],
+          "arrival": [
+            7,
+            8
+          ],
+          "exit": [
+            7,
+            57
+          ],
+          "prior": [],
+          "provisionalMark": [
+            14,
+            15
+          ]
+        }
+      },
+      "proof": {
+        "file": "CAVA/native.jsonl.audit.jsonl",
+        "byteOffset": 13384560,
+        "bytes": 391735,
+        "summarySha256": "dfee1f147103c436923495c3af60df7df012537ce49c851e16e6ba604e72549a",
+        "beforeSha256": "c063c2025cba14b0dd340577df06eada98a25f079e8718879af4ea7a2bc86feb",
+        "afterSha256": "c60a9ce0dd28a8bb5d1a4a92e3724de78330801406840e3e4b364692882464e9",
+        "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f"
+      },
+      "packet": {
+        "path": "docs/diagnostics/sic-clarity-lot-3/cava-native86c99-additional/action-41.json.gz",
+        "sha256": "3925f0f3faf2a840047d695c82d4888a352335139d2b6e5f9920bdcb0d83053f",
+        "decodedSha256": "b3ddb394f631e4b89f09929cb715ced5805e23a4f5290d50c5ac10b6da914b11",
+        "bytes": 26623
+      },
+      "precedingAction": {
+        "action": 40,
+        "legacy": {
+          "Why": "This highlighted landing reaches a still visible mark while keeping a projected route to the exit.",
+          "Check": "The piece should appear at (14, 15). Check whether the mark disappears and stays absent after departure.",
+          "Observed": "The mark at (14, 15) is no longer visible after landing. Moving away can test whether it was collected."
+        },
+        "candidate": {
+          "Why": "The planned collection includes 2 unverified marks. The highlighted landing includes the remaining mark. The search found the shortest route over 9 jumps to preserve the required coverage and the available landing.",
+          "Check": null,
+          "Observed": "112 pixels changed. The return supported the prediction after Click."
+        },
+        "proof": {
+          "file": "CAVA/native.jsonl.audit.jsonl",
+          "byteOffset": 12995086,
+          "bytes": 389474,
+          "summarySha256": "382fc69bdbe05af3b57496a6684a341128c762955367200c3a54f5fbed8466fd",
+          "beforeSha256": "e6f3c9f018610e9ea031fa5e43ab6ad163cd56d7640bfa2420ac6c9a036d516c",
+          "afterSha256": "c063c2025cba14b0dd340577df06eada98a25f079e8718879af4ea7a2bc86feb",
+          "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f"
+        },
+        "packet": {
+          "path": "docs/diagnostics/sic-clarity-lot-3/cava-native86c99-additional/action-40.json.gz",
+          "sha256": "b33049027c932ca8a2f644ba21954193cb1aaf08bd3ec092cf0a8d093adb2480",
+          "decodedSha256": "df96d6e6f0c936ef5a2dfecc3f27f72405d6efa45e574f67b8ca948faad77fb0",
+          "bytes": 24897
+        }
+      },
+      "fields": {
+        "Why": {
+          "legacy": "The marked entrance may transfer the piece to (7, 8). That landing is the position the route needs to check.",
+          "native86c99": "The highlighted portal at pixel (8, 30) and the matching portal at pixel (8, 9) share the matching pattern. Click at pixel (8, 30) may transfer the piece at pixel (15, 16) to the matching portal at pixel (8, 9). The shortest route uses 8 modeled jumps to reach the exit at pixel (8, 58). The planned collection includes 2 unverified marks. The collection of the mark at pixel (15, 16) remains unconfirmed.",
+          "nativeTextSha256": "b2781a4d045ca6cb386ae286ce4e43a81246446df5c7a67645f1e338b8ac7261",
+          "editorialVerdict": "approve_exact_native_candidate_for_common_reconciliation_no_registry_change",
+          "reason": "The clicked highlighted portal, distinct predicted arrival, current piece and exit are now explicit. The route length and unverified collection are modeled, the unknown transfer remains may, and all useful inherited destination detail is retained.",
+          "registryChanged": false,
+          "proofBinding": [
+            "facts.transfer.actor",
+            "facts.transfer.entrance",
+            "facts.transfer.arrival",
+            "facts.transfer.exit",
+            "facts.route",
+            "facts.scene.scene.portal",
+            "facts.scene.collection",
+            "facts.transfer.prior",
+            "choice.evidence"
+          ]
+        },
+        "Check": {
+          "legacy": "The piece should appear at (7, 8). Check the next highlights from that position.",
+          "native86c99": "Check whether the piece at pixel (15, 16) reaches the matching portal at pixel (8, 9). Compare the highlighted landings from pixel (8, 9). Check whether the mark at pixel (15, 16) does not appear after the departure.",
+          "nativeTextSha256": "573da3496f54625c1d473372c3e1d216754cc416ed120598eb2c00625f174f6c",
+          "editorialVerdict": "approve_exact_native_candidate_for_common_reconciliation_no_registry_change",
+          "reason": "The current piece and projected other portal are named; the request to compare next highlights is retained. The precise provisional mark is also checked after departure, without declaring it already collected.",
+          "registryChanged": false,
+          "proofBinding": [
+            "choice.expected",
+            "facts.transfer",
+            "before.frame",
+            "after.frame",
+            "prior action before.frame when checking a provisional mark"
+          ]
+        },
+        "Observed": {
+          "legacy": "The piece emerged at the other entrance and the new highlights belong to that landing.",
+          "native86c99": "94 pixels changed. The return supported the prediction after Click.",
+          "nativeTextSha256": "25deca352ab8aaaeeb08df4abdfefe4e677c8e4b3acd3f847afe97fae70799b7",
+          "editorialVerdict": "hold_legacy",
+          "reason": "The pixel count and generic supported prediction omit the physical emergence at the other entrance and the returned highlights. The actual native frames retain those facts; no composed physical return is produced here.",
+          "registryChanged": false,
+          "proofBinding": [
+            "receipt.nativeCheck",
+            "before.frame",
+            "after.frame",
+            "publicPixelChecks"
+          ]
+        }
+      },
+      "physicalEvidence": {
+        "action": 41,
+        "rawCoordinateConvention": "zero-based",
+        "source": [
+          14,
+          15
+        ],
+        "entrance": [
+          7,
+          29
+        ],
+        "arrival": [
+          7,
+          8
+        ],
+        "actorWhiteMaskPixels": 17,
+        "arrivalWhiteMaskMatches": 17,
+        "sourceWhiteMaskPixelsRemaining": 0,
+        "pairedPublicPortalPatternsEqualAfterNormalizingFloorAndHighlight": true,
+        "returnedHighlightedLandings": [
+          [
+            21,
+            15
+          ]
+        ],
+        "allReturnedHighlightsUseMeasuredOffsets": true,
+        "previousReturnEqualsDecisionBoard": true,
+        "potentialMarkedSupports": [],
+        "departuresFromMarkedSupportsOnSelectedRoute": [],
+        "nativeCheck": {
+          "family": "sic_highlighted_route",
+          "matched": true,
+          "reason": "seal_collection_persists_after_departure",
+          "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:42:frame:196bff1d4b4ef8f9",
+          "boardFingerprint": "196bff1d4b4ef8f9"
+        },
+        "proof": {
+          "file": "CAVA/native.jsonl.audit.jsonl",
+          "byteOffset": 13384560,
+          "bytes": 391735,
+          "summarySha256": "dfee1f147103c436923495c3af60df7df012537ce49c851e16e6ba604e72549a",
+          "beforeSha256": "c063c2025cba14b0dd340577df06eada98a25f079e8718879af4ea7a2bc86feb",
+          "afterSha256": "c60a9ce0dd28a8bb5d1a4a92e3724de78330801406840e3e4b364692882464e9",
+          "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f"
+        },
+        "provisionalMark": {
+          "point": [
+            14,
+            15
+          ],
+          "yellowPixelsBeforePriorLanding": 13,
+          "yellowPixelsWhileActorOccupiesMark": 0,
+          "yellowPixelsAfterDeparture": 0,
+          "interpretation": "The mark was visible before landing, obscured or collected while occupied, then remained absent after departure."
+        }
+      },
+      "playgroundOpen": {
+        "game": "CAVA",
+        "mode": "SIC",
+        "startLevel": 1,
+        "globalAction": 41,
+        "level": 4,
+        "actionWithinLevel": 5,
+        "inspect": [
+          "Why",
+          "Check",
+          "Observed",
+          "before",
+          "animation",
+          "returned board"
+        ]
+      }
+    },
+    {
+      "game": "CAVA",
+      "level": 6,
+      "action": 72,
+      "localAction": 9,
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 42,
+          "y": 57
+        }
+      },
+      "criterion": "highlighted-route.bound-portal-transfer.v1",
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:72:frame:519690fffd905504",
+      "capturedAt": {
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:72:frame:519690fffd905504",
+        "sequence": 71,
+        "level": 6,
+        "stepIndex": 0
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:72:frame:519690fffd905504",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:67:frame:5a0b81548d7f2305",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:68:frame:34abf97afe1c92c1",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:69:frame:08ec41d4cf6cce92",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:70:frame:226e5b2aa3a8b042",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:71:frame:e9ff6d7bfb355a13"
+      ],
+      "facts": {
+        "kind": "transfer",
+        "known": false,
+        "atExit": false,
+        "mark": false,
+        "changesPhase": false,
+        "phase": 12,
+        "nextPhase": 12,
+        "requiredMarks": 3,
+        "confirmedMarks": 1,
+        "provisional": false,
+        "consumedSupports": 0,
+        "possibleSupports": 3,
+        "routeLength": 12,
+        "candidateDistances": [],
+        "offset": [
+          7,
+          14
+        ],
+        "route": [
+          {
+            "box": [
+              39,
+              54,
+              44,
+              59
+            ],
+            "color": 10,
+            "point": [
+              42,
+              57
+            ]
+          },
+          {
+            "box": [
+              18,
+              54,
+              23,
+              59
+            ],
+            "point": [
+              21,
+              57
+            ],
+            "color": 4
+          },
+          {
+            "box": [
+              4,
+              47,
+              9,
+              52
+            ],
+            "color": 4,
+            "point": [
+              7,
+              50
+            ]
+          },
+          {
+            "box": [
+              25,
+              47,
+              30,
+              52
+            ],
+            "color": 4,
+            "point": [
+              28,
+              50
+            ]
+          },
+          {
+            "box": [
+              39,
+              54,
+              44,
+              59
+            ],
+            "color": 10,
+            "point": [
+              42,
+              57
+            ]
+          },
+          {
+            "box": [
+              18,
+              40,
+              23,
+              45
+            ],
+            "point": [
+              21,
+              43
+            ],
+            "color": 4
+          },
+          {
+            "box": [
+              4,
+              33,
+              9,
+              38
+            ],
+            "color": 4,
+            "point": [
+              7,
+              36
+            ]
+          },
+          {
+            "box": [
+              11,
+              19,
+              16,
+              24
+            ],
+            "point": [
+              14,
+              22
+            ],
+            "color": 4
+          },
+          {
+            "box": [
+              18,
+              5,
+              23,
+              10
+            ],
+            "color": 15,
+            "point": [
+              21,
+              8
+            ]
+          },
+          {
+            "box": [
+              32,
+              12,
+              37,
+              17
+            ],
+            "point": [
+              35,
+              15
+            ],
+            "color": 4
+          },
+          {
+            "box": [
+              18,
+              19,
+              23,
+              24
+            ],
+            "point": [
+              21,
+              22
+            ],
+            "color": 4
+          },
+          {
+            "box": [
+              25,
+              5,
+              30,
+              10
+            ],
+            "point": [
+              28,
+              8
+            ],
+            "color": 4
+          }
+        ],
+        "scene": {
+          "scene": {
+            "actor": {
+              "box": [
+                32,
+                40,
+                37,
+                45
+              ],
+              "point": [
+                35,
+                43
+              ],
+              "color": 4
+            },
+            "goal": {
+              "box": [
+                25,
+                5,
+                30,
+                10
+              ],
+              "point": [
+                28,
+                8
+              ],
+              "color": 4
+            },
+            "tiles": [
+              {
+                "box": [
+                  11,
+                  5,
+                  16,
+                  10
+                ],
+                "point": [
+                  14,
+                  8
+                ],
+                "color": 4
+              },
+              {
+                "box": [
+                  32,
+                  5,
+                  37,
+                  10
+                ],
+                "point": [
+                  35,
+                  8
+                ],
+                "color": 4
+              },
+              {
+                "box": [
+                  39,
+                  5,
+                  44,
+                  10
+                ],
+                "point": [
+                  42,
+                  8
+                ],
+                "color": 4
+              },
+              {
+                "box": [
+                  46,
+                  5,
+                  51,
+                  10
+                ],
+                "point": [
+                  49,
+                  8
+                ],
+                "color": 4
+              },
+              {
+                "box": [
+                  18,
+                  12,
+                  23,
+                  17
+                ],
+                "point": [
+                  21,
+                  15
+                ],
+                "color": 4
+              },
+              {
+                "box": [
+                  32,
+                  12,
+                  37,
+                  17
+                ],
+                "point": [
+                  35,
+                  15
+                ],
+                "color": 4
+              },
+              {
+                "box": [
+                  53,
+                  12,
+                  58,
+                  17
+                ],
+                "point": [
+                  56,
+                  15
+                ],
+                "color": 4
+              },
+              {
+                "box": [
+                  11,
+                  19,
+                  16,
+                  24
+                ],
+                "point": [
+                  14,
+                  22
+                ],
+                "color": 4
+              },
+              {
+                "box": [
+                  39,
+                  19,
+                  44,
+                  24
+                ],
+                "point": [
+                  42,
+                  22
+                ],
+                "color": 4
+              },
+              {
+                "box": [
+                  53,
+                  19,
+                  58,
+                  24
+                ],
+                "point": [
+                  56,
+                  22
+                ],
+                "color": 4
+              },
+              {
+                "box": [
+                  4,
+                  26,
+                  9,
+                  31
+                ],
+                "point": [
+                  7,
+                  29
+                ],
+                "color": 4
+              },
+              {
+                "box": [
+                  46,
+                  33,
+                  51,
+                  38
+                ],
+                "point": [
+                  49,
+                  36
+                ],
+                "color": 10
+              },
+              {
+                "box": [
+                  53,
+                  33,
+                  58,
+                  38
+                ],
+                "point": [
+                  56,
+                  36
+                ],
+                "color": 4
+              },
+              {
+                "box": [
+                  18,
+                  40,
+                  23,
+                  45
+                ],
+                "point": [
+                  21,
+                  43
+                ],
+                "color": 4
+              },
+              {
+                "box": [
+                  53,
+                  40,
+                  58,
+                  45
+                ],
+                "point": [
+                  56,
+                  43
+                ],
+                "color": 4
+              },
+              {
+                "box": [
+                  18,
+                  47,
+                  23,
+                  52
+                ],
+                "point": [
+                  21,
+                  50
+                ],
+                "color": 10
+              },
+              {
+                "box": [
+                  32,
+                  54,
+                  37,
+                  59
+                ],
+                "point": [
+                  35,
+                  57
+                ],
+                "color": 4
+              },
+              {
+                "box": [
+                  18,
+                  19,
+                  23,
+                  24
+                ],
+                "point": [
+                  21,
+                  22
+                ],
+                "color": 4
+              },
+              {
+                "box": [
+                  18,
+                  54,
+                  23,
+                  59
+                ],
+                "point": [
+                  21,
+                  57
+                ],
+                "color": 4
+              },
+              {
+                "box": [
+                  32,
+                  40,
+                  37,
+                  45
+                ],
+                "point": [
+                  35,
+                  43
+                ],
+                "color": 4
+              },
+              {
+                "box": [
+                  25,
+                  5,
+                  30,
+                  10
+                ],
+                "point": [
+                  28,
+                  8
+                ],
+                "color": 4
+              },
+              {
+                "box": [
+                  46,
+                  12,
+                  51,
+                  17
+                ],
+                "point": [
+                  49,
+                  15
+                ],
+                "color": 4
+              },
+              {
+                "box": [
+                  46,
+                  47,
+                  51,
+                  52
+                ],
+                "point": [
+                  49,
+                  50
+                ],
+                "color": 10
+              },
+              {
+                "box": [
+                  4,
+                  47,
+                  9,
+                  52
+                ],
+                "color": 4,
+                "point": [
+                  7,
+                  50
+                ]
+              },
+              {
+                "box": [
+                  39,
+                  54,
+                  44,
+                  59
+                ],
+                "color": 10,
+                "point": [
+                  42,
+                  57
+                ]
+              },
+              {
+                "box": [
+                  18,
+                  5,
+                  23,
+                  10
+                ],
+                "color": 15,
+                "point": [
+                  21,
+                  8
+                ]
+              },
+              {
+                "box": [
+                  39,
+                  12,
+                  44,
+                  17
+                ],
+                "color": 15,
+                "point": [
+                  42,
+                  15
+                ]
+              },
+              {
+                "box": [
+                  46,
+                  26,
+                  51,
+                  31
+                ],
+                "color": 4,
+                "point": [
+                  49,
+                  29
+                ]
+              },
+              {
+                "box": [
+                  25,
+                  40,
+                  30,
+                  45
+                ],
+                "color": 4,
+                "point": [
+                  28,
+                  43
+                ]
+              },
+              {
+                "box": [
+                  25,
+                  47,
+                  30,
+                  52
+                ],
+                "color": 4,
+                "point": [
+                  28,
+                  50
+                ]
+              },
+              {
+                "box": [
+                  32,
+                  47,
+                  37,
+                  52
+                ],
+                "color": 15,
+                "point": [
+                  35,
+                  50
+                ]
+              },
+              {
+                "box": [
+                  4,
+                  19,
+                  9,
+                  24
+                ],
+                "color": 4,
+                "point": [
+                  7,
+                  22
+                ]
+              },
+              {
+                "box": [
+                  4,
+                  33,
+                  9,
+                  38
+                ],
+                "color": 4,
+                "point": [
+                  7,
+                  36
+                ]
+              }
+            ],
+            "moves": [
+              {
+                "box": [
+                  46,
+                  33,
+                  51,
+                  38
+                ],
+                "point": [
+                  49,
+                  36
+                ],
+                "color": 10
+              },
+              {
+                "box": [
+                  18,
+                  47,
+                  23,
+                  52
+                ],
+                "point": [
+                  21,
+                  50
+                ],
+                "color": 10
+              },
+              {
+                "box": [
+                  46,
+                  47,
+                  51,
+                  52
+                ],
+                "point": [
+                  49,
+                  50
+                ],
+                "color": 10
+              },
+              {
+                "box": [
+                  39,
+                  54,
+                  44,
+                  59
+                ],
+                "color": 10,
+                "point": [
+                  42,
+                  57
+                ]
+              }
+            ],
+            "offsets": [
+              7,
+              14
+            ],
+            "seals": [
+              {
+                "box": [
+                  18,
+                  19,
+                  23,
+                  24
+                ],
+                "point": [
+                  21,
+                  22
+                ],
+                "color": 4
+              },
+              {
+                "box": [
+                  18,
+                  54,
+                  23,
+                  59
+                ],
+                "point": [
+                  21,
+                  57
+                ],
+                "color": 4
+              }
+            ],
+            "portal": {
+              "ends": [
+                {
+                  "box": [
+                    4,
+                    47,
+                    9,
+                    52
+                  ],
+                  "color": 4,
+                  "point": [
+                    7,
+                    50
+                  ]
+                },
+                {
+                  "box": [
+                    39,
+                    54,
+                    44,
+                    59
+                  ],
+                  "color": 4,
+                  "point": [
+                    42,
+                    57
+                  ]
+                }
+              ],
+              "ink": 0,
+              "mask": [
+                [
+                  2,
+                  1
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  4,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  2
+                ],
+                [
+                  4,
+                  2
+                ],
+                [
+                  5,
+                  2
+                ],
+                [
+                  3,
+                  3
+                ],
+                [
+                  4,
+                  3
+                ],
+                [
+                  5,
+                  3
+                ],
+                [
+                  3,
+                  4
+                ],
+                [
+                  4,
+                  4
+                ],
+                [
+                  1,
+                  5
+                ],
+                [
+                  2,
+                  5
+                ],
+                [
+                  3,
+                  5
+                ],
+                [
+                  4,
+                  5
+                ],
+                [
+                  5,
+                  5
+                ]
+              ],
+              "pattern": "floor,floor,floor,floor,floor,floor,floor,5,6,6,5,floor,floor,6,5,5,6,floor,floor,6,5,5,6,floor,floor,5,6,6,5,floor,floor,floor,floor,floor,floor,floor"
+            },
+            "supports": {
+              "consumed": [],
+              "ink": 0,
+              "mask": [
+                [
+                  2,
+                  1
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  4,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  2
+                ],
+                [
+                  4,
+                  2
+                ],
+                [
+                  5,
+                  2
+                ],
+                [
+                  3,
+                  3
+                ],
+                [
+                  4,
+                  3
+                ],
+                [
+                  5,
+                  3
+                ],
+                [
+                  3,
+                  4
+                ],
+                [
+                  4,
+                  4
+                ],
+                [
+                  1,
+                  5
+                ],
+                [
+                  2,
+                  5
+                ],
+                [
+                  3,
+                  5
+                ],
+                [
+                  4,
+                  5
+                ],
+                [
+                  5,
+                  5
+                ]
+              ],
+              "pattern": "floor,floor,floor,floor,floor,floor,floor,13,5,13,13,floor,floor,13,5,13,13,floor,floor,13,13,5,13,floor,floor,13,13,5,13,floor,floor,floor,floor,floor,floor,floor",
+              "persistent": [],
+              "sites": [
+                {
+                  "box": [
+                    46,
+                    12,
+                    51,
+                    17
+                  ],
+                  "color": 4,
+                  "point": [
+                    49,
+                    15
+                  ]
+                },
+                {
+                  "box": [
+                    32,
+                    40,
+                    37,
+                    45
+                  ],
+                  "color": 4,
+                  "point": [
+                    35,
+                    43
+                  ]
+                },
+                {
+                  "box": [
+                    46,
+                    47,
+                    51,
+                    52
+                  ],
+                  "color": 4,
+                  "point": [
+                    49,
+                    50
+                  ]
+                }
+              ]
+            },
+            "gateLayout": {
+              "background": 5,
+              "gates": [
+                {
+                  "group": 15,
+                  "tile": {
+                    "box": [
+                      18,
+                      5,
+                      23,
+                      10
+                    ],
+                    "color": 15,
+                    "point": [
+                      21,
+                      8
+                    ]
+                  }
+                },
+                {
+                  "group": 15,
+                  "tile": {
+                    "box": [
+                      39,
+                      12,
+                      44,
+                      17
+                    ],
+                    "color": 15,
+                    "point": [
+                      42,
+                      15
+                    ]
+                  }
+                },
+                {
+                  "group": 12,
+                  "tile": {
+                    "box": [
+                      46,
+                      26,
+                      51,
+                      31
+                    ],
+                    "color": 4,
+                    "point": [
+                      49,
+                      29
+                    ]
+                  }
+                },
+                {
+                  "group": 12,
+                  "tile": {
+                    "box": [
+                      25,
+                      40,
+                      30,
+                      45
+                    ],
+                    "color": 4,
+                    "point": [
+                      28,
+                      43
+                    ]
+                  }
+                },
+                {
+                  "group": 12,
+                  "tile": {
+                    "box": [
+                      25,
+                      47,
+                      30,
+                      52
+                    ],
+                    "color": 4,
+                    "point": [
+                      28,
+                      50
+                    ]
+                  }
+                },
+                {
+                  "group": 15,
+                  "tile": {
+                    "box": [
+                      32,
+                      47,
+                      37,
+                      52
+                    ],
+                    "color": 15,
+                    "point": [
+                      35,
+                      50
+                    ]
+                  }
+                }
+              ],
+              "groups": [
+                15,
+                12
+              ],
+              "switches": [
+                {
+                  "box": [
+                    4,
+                    19,
+                    9,
+                    24
+                  ],
+                  "color": 4,
+                  "point": [
+                    7,
+                    22
+                  ]
+                },
+                {
+                  "box": [
+                    4,
+                    33,
+                    9,
+                    38
+                  ],
+                  "color": 4,
+                  "point": [
+                    7,
+                    36
+                  ]
+                }
+              ]
+            },
+            "phase": 12
+          },
+          "phased": null,
+          "collection": {
+            "goals": [
+              [
+                21,
+                22
+              ],
+              [
+                56,
+                43
+              ],
+              [
+                21,
+                57
+              ]
+            ],
+            "provisional": null,
+            "verified": [
+              "56,43"
+            ]
+          },
+          "rejected": [],
+          "checkedTransfers": [],
+          "transferEvidence": {}
+        },
+        "transfer": {
+          "actor": [
+            35,
+            43
+          ],
+          "entrance": [
+            42,
+            57
+          ],
+          "arrival": [
+            7,
+            50
+          ],
+          "exit": [
+            28,
+            8
+          ],
+          "prior": [],
+          "provisionalMark": null
+        }
+      },
+      "proof": {
+        "file": "CAVA/native.jsonl.audit.jsonl",
+        "byteOffset": 25361193,
+        "bytes": 414523,
+        "summarySha256": "4bb163d993bfb6ffb5be0a14c31e89e2106c1154cc83a6a88bf53a71dc7d3db1",
+        "beforeSha256": "a802690af6021f6cfd665d09e7178fc0b9e05d5a84a2e4887d8ba1b4ebac9536",
+        "afterSha256": "a84f9eea3ce527e9426f46be45da4530a4e9a8917ee0c8988b3de77d04b0c9c7",
+        "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f"
+      },
+      "packet": {
+        "path": "docs/diagnostics/sic-clarity-lot-3/cava-native86c99-additional/action-72.json.gz",
+        "sha256": "9232f3d28aca6efc1ebb689ab05d1cf516bcb1de151180671594b465cef29cde",
+        "decodedSha256": "b792e6b8714b894d65e364c780804853469143ec58246f53f48bb4b2bdd89e27",
+        "bytes": 33855
+      },
+      "precedingAction": {
+        "action": 71,
+        "legacy": {
+          "Why": "The route through the remaining marks and the exit takes 13 jumps. This highlight keeps that route available under the measured jump rule.",
+          "Check": "The piece should appear at (35, 43). Check the next highlights from that position.",
+          "Observed": "The piece landed at (35, 43). The board shows 4 highlighted landings from there."
+        },
+        "candidate": {
+          "Why": "The planned collection includes 2 unverified marks. The marked support may disappear after the departure so the projected route does not repeat the visit at the same support. The search found the shortest route over 13 jumps to preserve the required coverage and the available landing.",
+          "Check": null,
+          "Observed": "216 pixels changed. The return supported the prediction after Click."
+        },
+        "proof": {
+          "file": "CAVA/native.jsonl.audit.jsonl",
+          "byteOffset": 24971816,
+          "bytes": 389377,
+          "summarySha256": "41d8719f8751ad1988af85874c686d8b1c50ddf75900f9a34930aa3221b1b6ca",
+          "beforeSha256": "f30eb0910438d0e01cfaa852dbd3aad1aaef33d3e606237b1b7cf22c6e7cb81a",
+          "afterSha256": "a802690af6021f6cfd665d09e7178fc0b9e05d5a84a2e4887d8ba1b4ebac9536",
+          "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f"
+        },
+        "packet": {
+          "path": "docs/diagnostics/sic-clarity-lot-3/cava-native86c99-additional/action-71.json.gz",
+          "sha256": "b33b6240ffc1080fbade69962bc855d62424bce891d3899da92af18786949dbc",
+          "decodedSha256": "0a6041e7b8e43271ba3d5f29b13169abce333ae015987905614b3aafac8afc04",
+          "bytes": 30582
+        }
+      },
+      "fields": {
+        "Why": {
+          "legacy": "The marked entrance may transfer the piece to (7, 50). That landing is the position the route needs to check.",
+          "native86c99": "The highlighted portal at pixel (43, 58) and the matching portal at pixel (8, 51) share the matching pattern. Click at pixel (43, 58) may transfer the piece at pixel (36, 44) to the matching portal at pixel (8, 51). The shortest route uses 12 modeled jumps to reach the exit at pixel (29, 9). The planned collection includes 2 unverified marks. The marked support may disappear after the departure so the projected route does not repeat the visit at the same support.",
+          "nativeTextSha256": "b5d21a85574b775b1beae0ae5f33e0e5ba8dac84a781d2cb13b3d5c298597af2",
+          "editorialVerdict": "hold_legacy",
+          "reason": "The transfer anchors and route are faithful, but the newly added support clause does not identify the currently occupied marked support at raw (35,43). It opens a decisive physical expectation without a corresponding support-disappearance Check.",
+          "registryChanged": false,
+          "proofBinding": [
+            "facts.transfer.actor",
+            "facts.transfer.entrance",
+            "facts.transfer.arrival",
+            "facts.transfer.exit",
+            "facts.route",
+            "facts.scene.scene.portal",
+            "facts.scene.collection",
+            "facts.transfer.prior",
+            "choice.evidence"
+          ]
+        },
+        "Check": {
+          "legacy": "The piece should appear at (7, 50). Check the next highlights from that position.",
+          "native86c99": "Check whether the piece at pixel (36, 44) reaches the matching portal at pixel (8, 51). Compare the highlighted landings from pixel (8, 51).",
+          "nativeTextSha256": "a9eb2304cb8181f422521404ad4d9e47d0a9f2e5bb1e43357f19ccb93290d7e3",
+          "editorialVerdict": "hold_legacy",
+          "reason": "Transfer arrival and new highlights are correctly retained, but the new Why makes the occupied support disappearance part of the plan. The Check should name that departing support and test disappearance in addition to transfer arrival.",
+          "registryChanged": false,
+          "proofBinding": [
+            "choice.expected",
+            "facts.transfer",
+            "before.frame",
+            "after.frame",
+            "prior action before.frame when checking a provisional mark"
+          ]
+        },
+        "Observed": {
+          "legacy": "The piece emerged at the other entrance and the new highlights belong to that landing.",
+          "native86c99": "213 pixels changed. The return supported the prediction after Click.",
+          "nativeTextSha256": "b87049b746e16abe339eb9c3d130190119c2a9fd5eb74c9c93d26ab587d8f027",
+          "editorialVerdict": "hold_legacy",
+          "reason": "The pixel count and generic supported prediction omit the physical emergence at the other entrance and the returned highlights. The actual native frames retain those facts; no composed physical return is produced here.",
+          "registryChanged": false,
+          "proofBinding": [
+            "receipt.nativeCheck",
+            "before.frame",
+            "after.frame",
+            "publicPixelChecks"
+          ]
+        }
+      },
+      "physicalEvidence": {
+        "action": 72,
+        "rawCoordinateConvention": "zero-based",
+        "source": [
+          35,
+          43
+        ],
+        "entrance": [
+          42,
+          57
+        ],
+        "arrival": [
+          7,
+          50
+        ],
+        "actorWhiteMaskPixels": 17,
+        "arrivalWhiteMaskMatches": 17,
+        "sourceWhiteMaskPixelsRemaining": 0,
+        "pairedPublicPortalPatternsEqualAfterNormalizingFloorAndHighlight": true,
+        "returnedHighlightedLandings": [
+          [
+            21,
+            43
+          ],
+          [
+            21,
+            57
+          ]
+        ],
+        "allReturnedHighlightsUseMeasuredOffsets": true,
+        "previousReturnEqualsDecisionBoard": true,
+        "potentialMarkedSupports": [
+          [
+            49,
+            15
+          ],
+          [
+            35,
+            43
+          ],
+          [
+            49,
+            50
+          ]
+        ],
+        "departuresFromMarkedSupportsOnSelectedRoute": [
+          {
+            "routeIndex": 0,
+            "point": [
+              35,
+              43
+            ]
+          }
+        ],
+        "nativeCheck": {
+          "family": "sic_highlighted_route",
+          "matched": true,
+          "reason": "marked_support_removed_after_departure",
+          "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:73:frame:ec6d14427d04b43e",
+          "boardFingerprint": "ec6d14427d04b43e"
+        },
+        "proof": {
+          "file": "CAVA/native.jsonl.audit.jsonl",
+          "byteOffset": 25361193,
+          "bytes": 414523,
+          "summarySha256": "4bb163d993bfb6ffb5be0a14c31e89e2106c1154cc83a6a88bf53a71dc7d3db1",
+          "beforeSha256": "a802690af6021f6cfd665d09e7178fc0b9e05d5a84a2e4887d8ba1b4ebac9536",
+          "afterSha256": "a84f9eea3ce527e9426f46be45da4530a4e9a8917ee0c8988b3de77d04b0c9c7",
+          "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f"
+        },
+        "departedMarkedSupport": {
+          "point": [
+            35,
+            43
+          ],
+          "beforePreviousLandingCounts": {
+            "10": 20,
+            "13": 12,
+            "5": 4
+          },
+          "afterDepartureCounts": {
+            "5": 32,
+            "4": 4
+          }
+        }
+      },
+      "playgroundOpen": {
+        "game": "CAVA",
+        "mode": "SIC",
+        "startLevel": 1,
+        "globalAction": 72,
+        "level": 6,
+        "actionWithinLevel": 9,
+        "inspect": [
+          "Why",
+          "Check",
+          "Observed",
+          "before",
+          "animation",
+          "returned board"
+        ]
+      }
+    },
+    {
+      "game": "CAVA",
+      "level": 6,
+      "action": 74,
+      "localAction": 11,
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 7,
+          "y": 50
+        }
+      },
+      "criterion": "highlighted-route.bound-portal-transfer.v1",
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:74:frame:cacc23c88fc73a74",
+      "capturedAt": {
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:74:frame:cacc23c88fc73a74",
+        "sequence": 73,
+        "level": 6,
+        "stepIndex": 0
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:74:frame:cacc23c88fc73a74",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:69:frame:08ec41d4cf6cce92",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:70:frame:226e5b2aa3a8b042",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:71:frame:e9ff6d7bfb355a13",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:72:frame:519690fffd905504",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:73:frame:ec6d14427d04b43e",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:67:frame:5a0b81548d7f2305",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:68:frame:34abf97afe1c92c1"
+      ],
+      "facts": {
+        "kind": "transfer",
+        "known": false,
+        "atExit": false,
+        "mark": false,
+        "changesPhase": false,
+        "phase": 12,
+        "nextPhase": 12,
+        "requiredMarks": 3,
+        "confirmedMarks": 1,
+        "provisional": true,
+        "consumedSupports": 1,
+        "possibleSupports": 3,
+        "routeLength": 10,
+        "candidateDistances": [],
+        "offset": [
+          7,
+          14
+        ],
+        "route": [
+          {
+            "box": [
+              4,
+              47,
+              9,
+              52
+            ],
+            "color": 10,
+            "point": [
+              7,
+              50
+            ]
+          },
+          {
+            "box": [
+              25,
+              47,
+              30,
+              52
+            ],
+            "color": 4,
+            "point": [
+              28,
+              50
+            ]
+          },
+          {
+            "box": [
+              39,
+              54,
+              44,
+              59
+            ],
+            "color": 4,
+            "point": [
+              42,
+              57
+            ]
+          },
+          {
+            "box": [
+              18,
+              40,
+              23,
+              45
+            ],
+            "point": [
+              21,
+              43
+            ],
+            "color": 4
+          },
+          {
+            "box": [
+              4,
+              33,
+              9,
+              38
+            ],
+            "color": 4,
+            "point": [
+              7,
+              36
+            ]
+          },
+          {
+            "box": [
+              11,
+              19,
+              16,
+              24
+            ],
+            "point": [
+              14,
+              22
+            ],
+            "color": 4
+          },
+          {
+            "box": [
+              18,
+              5,
+              23,
+              10
+            ],
+            "color": 15,
+            "point": [
+              21,
+              8
+            ]
+          },
+          {
+            "box": [
+              32,
+              12,
+              37,
+              17
+            ],
+            "point": [
+              35,
+              15
+            ],
+            "color": 4
+          },
+          {
+            "box": [
+              18,
+              19,
+              23,
+              24
+            ],
+            "point": [
+              21,
+              22
+            ],
+            "color": 4
+          },
+          {
+            "box": [
+              25,
+              5,
+              30,
+              10
+            ],
+            "point": [
+              28,
+              8
+            ],
+            "color": 4
+          }
+        ],
+        "scene": {
+          "scene": {
+            "actor": {
+              "box": [
+                18,
+                54,
+                23,
+                59
+              ],
+              "point": [
+                21,
+                57
+              ],
+              "color": 4
+            },
+            "goal": {
+              "box": [
+                25,
+                5,
+                30,
+                10
+              ],
+              "point": [
+                28,
+                8
+              ],
+              "color": 4
+            },
+            "tiles": [
+              {
+                "box": [
+                  11,
+                  5,
+                  16,
+                  10
+                ],
+                "point": [
+                  14,
+                  8
+                ],
+                "color": 4
+              },
+              {
+                "box": [
+                  32,
+                  5,
+                  37,
+                  10
+                ],
+                "point": [
+                  35,
+                  8
+                ],
+                "color": 4
+              },
+              {
+                "box": [
+                  39,
+                  5,
+                  44,
+                  10
+                ],
+                "point": [
+                  42,
+                  8
+                ],
+                "color": 4
+              },
+              {
+                "box": [
+                  46,
+                  5,
+                  51,
+                  10
+                ],
+                "point": [
+                  49,
+                  8
+                ],
+                "color": 4
+              },
+              {
+                "box": [
+                  18,
+                  12,
+                  23,
+                  17
+                ],
+                "point": [
+                  21,
+                  15
+                ],
+                "color": 4
+              },
+              {
+                "box": [
+                  32,
+                  12,
+                  37,
+                  17
+                ],
+                "point": [
+                  35,
+                  15
+                ],
+                "color": 4
+              },
+              {
+                "box": [
+                  53,
+                  12,
+                  58,
+                  17
+                ],
+                "point": [
+                  56,
+                  15
+                ],
+                "color": 4
+              },
+              {
+                "box": [
+                  11,
+                  19,
+                  16,
+                  24
+                ],
+                "point": [
+                  14,
+                  22
+                ],
+                "color": 4
+              },
+              {
+                "box": [
+                  39,
+                  19,
+                  44,
+                  24
+                ],
+                "point": [
+                  42,
+                  22
+                ],
+                "color": 4
+              },
+              {
+                "box": [
+                  53,
+                  19,
+                  58,
+                  24
+                ],
+                "point": [
+                  56,
+                  22
+                ],
+                "color": 4
+              },
+              {
+                "box": [
+                  4,
+                  26,
+                  9,
+                  31
+                ],
+                "point": [
+                  7,
+                  29
+                ],
+                "color": 4
+              },
+              {
+                "box": [
+                  46,
+                  33,
+                  51,
+                  38
+                ],
+                "point": [
+                  49,
+                  36
+                ],
+                "color": 4
+              },
+              {
+                "box": [
+                  53,
+                  33,
+                  58,
+                  38
+                ],
+                "point": [
+                  56,
+                  36
+                ],
+                "color": 4
+              },
+              {
+                "box": [
+                  18,
+                  40,
+                  23,
+                  45
+                ],
+                "point": [
+                  21,
+                  43
+                ],
+                "color": 4
+              },
+              {
+                "box": [
+                  53,
+                  40,
+                  58,
+                  45
+                ],
+                "point": [
+                  56,
+                  43
+                ],
+                "color": 4
+              },
+              {
+                "box": [
+                  18,
+                  47,
+                  23,
+                  52
+                ],
+                "point": [
+                  21,
+                  50
+                ],
+                "color": 4
+              },
+              {
+                "box": [
+                  32,
+                  54,
+                  37,
+                  59
+                ],
+                "point": [
+                  35,
+                  57
+                ],
+                "color": 4
+              },
+              {
+                "box": [
+                  18,
+                  19,
+                  23,
+                  24
+                ],
+                "point": [
+                  21,
+                  22
+                ],
+                "color": 4
+              },
+              {
+                "box": [
+                  18,
+                  54,
+                  23,
+                  59
+                ],
+                "point": [
+                  21,
+                  57
+                ],
+                "color": 4
+              },
+              {
+                "box": [
+                  25,
+                  5,
+                  30,
+                  10
+                ],
+                "point": [
+                  28,
+                  8
+                ],
+                "color": 4
+              },
+              {
+                "box": [
+                  46,
+                  12,
+                  51,
+                  17
+                ],
+                "point": [
+                  49,
+                  15
+                ],
+                "color": 4
+              },
+              {
+                "box": [
+                  46,
+                  47,
+                  51,
+                  52
+                ],
+                "point": [
+                  49,
+                  50
+                ],
+                "color": 4
+              },
+              {
+                "box": [
+                  4,
+                  47,
+                  9,
+                  52
+                ],
+                "color": 10,
+                "point": [
+                  7,
+                  50
+                ]
+              },
+              {
+                "box": [
+                  39,
+                  54,
+                  44,
+                  59
+                ],
+                "color": 4,
+                "point": [
+                  42,
+                  57
+                ]
+              },
+              {
+                "box": [
+                  18,
+                  5,
+                  23,
+                  10
+                ],
+                "color": 15,
+                "point": [
+                  21,
+                  8
+                ]
+              },
+              {
+                "box": [
+                  39,
+                  12,
+                  44,
+                  17
+                ],
+                "color": 15,
+                "point": [
+                  42,
+                  15
+                ]
+              },
+              {
+                "box": [
+                  46,
+                  26,
+                  51,
+                  31
+                ],
+                "color": 4,
+                "point": [
+                  49,
+                  29
+                ]
+              },
+              {
+                "box": [
+                  25,
+                  40,
+                  30,
+                  45
+                ],
+                "color": 10,
+                "point": [
+                  28,
+                  43
+                ]
+              },
+              {
+                "box": [
+                  25,
+                  47,
+                  30,
+                  52
+                ],
+                "color": 4,
+                "point": [
+                  28,
+                  50
+                ]
+              },
+              {
+                "box": [
+                  32,
+                  47,
+                  37,
+                  52
+                ],
+                "color": 15,
+                "point": [
+                  35,
+                  50
+                ]
+              },
+              {
+                "box": [
+                  4,
+                  19,
+                  9,
+                  24
+                ],
+                "color": 4,
+                "point": [
+                  7,
+                  22
+                ]
+              },
+              {
+                "box": [
+                  4,
+                  33,
+                  9,
+                  38
+                ],
+                "color": 4,
+                "point": [
+                  7,
+                  36
+                ]
+              }
+            ],
+            "moves": [
+              {
+                "box": [
+                  4,
+                  47,
+                  9,
+                  52
+                ],
+                "color": 10,
+                "point": [
+                  7,
+                  50
+                ]
+              },
+              {
+                "box": [
+                  25,
+                  40,
+                  30,
+                  45
+                ],
+                "color": 10,
+                "point": [
+                  28,
+                  43
+                ]
+              }
+            ],
+            "offsets": [
+              7,
+              14
+            ],
+            "seals": [
+              {
+                "box": [
+                  18,
+                  19,
+                  23,
+                  24
+                ],
+                "point": [
+                  21,
+                  22
+                ],
+                "color": 4
+              }
+            ],
+            "portal": {
+              "ends": [
+                {
+                  "box": [
+                    4,
+                    47,
+                    9,
+                    52
+                  ],
+                  "color": 4,
+                  "point": [
+                    7,
+                    50
+                  ]
+                },
+                {
+                  "box": [
+                    39,
+                    54,
+                    44,
+                    59
+                  ],
+                  "color": 4,
+                  "point": [
+                    42,
+                    57
+                  ]
+                }
+              ],
+              "ink": 0,
+              "mask": [
+                [
+                  2,
+                  1
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  4,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  2
+                ],
+                [
+                  4,
+                  2
+                ],
+                [
+                  5,
+                  2
+                ],
+                [
+                  3,
+                  3
+                ],
+                [
+                  4,
+                  3
+                ],
+                [
+                  5,
+                  3
+                ],
+                [
+                  3,
+                  4
+                ],
+                [
+                  4,
+                  4
+                ],
+                [
+                  1,
+                  5
+                ],
+                [
+                  2,
+                  5
+                ],
+                [
+                  3,
+                  5
+                ],
+                [
+                  4,
+                  5
+                ],
+                [
+                  5,
+                  5
+                ]
+              ],
+              "pattern": "floor,floor,floor,floor,floor,floor,floor,5,6,6,5,floor,floor,6,5,5,6,floor,floor,6,5,5,6,floor,floor,5,6,6,5,floor,floor,floor,floor,floor,floor,floor"
+            },
+            "supports": {
+              "consumed": [
+                "35,43"
+              ],
+              "ink": 0,
+              "mask": [
+                [
+                  2,
+                  1
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  4,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  2
+                ],
+                [
+                  4,
+                  2
+                ],
+                [
+                  5,
+                  2
+                ],
+                [
+                  3,
+                  3
+                ],
+                [
+                  4,
+                  3
+                ],
+                [
+                  5,
+                  3
+                ],
+                [
+                  3,
+                  4
+                ],
+                [
+                  4,
+                  4
+                ],
+                [
+                  1,
+                  5
+                ],
+                [
+                  2,
+                  5
+                ],
+                [
+                  3,
+                  5
+                ],
+                [
+                  4,
+                  5
+                ],
+                [
+                  5,
+                  5
+                ]
+              ],
+              "pattern": "floor,floor,floor,floor,floor,floor,floor,13,5,13,13,floor,floor,13,5,13,13,floor,floor,13,13,5,13,floor,floor,13,13,5,13,floor,floor,floor,floor,floor,floor,floor",
+              "persistent": [],
+              "sites": [
+                {
+                  "box": [
+                    46,
+                    12,
+                    51,
+                    17
+                  ],
+                  "color": 4,
+                  "point": [
+                    49,
+                    15
+                  ]
+                },
+                {
+                  "box": [
+                    32,
+                    40,
+                    37,
+                    45
+                  ],
+                  "color": 4,
+                  "point": [
+                    35,
+                    43
+                  ]
+                },
+                {
+                  "box": [
+                    46,
+                    47,
+                    51,
+                    52
+                  ],
+                  "color": 4,
+                  "point": [
+                    49,
+                    50
+                  ]
+                }
+              ]
+            },
+            "gateLayout": {
+              "background": 5,
+              "gates": [
+                {
+                  "group": 15,
+                  "tile": {
+                    "box": [
+                      18,
+                      5,
+                      23,
+                      10
+                    ],
+                    "color": 15,
+                    "point": [
+                      21,
+                      8
+                    ]
+                  }
+                },
+                {
+                  "group": 15,
+                  "tile": {
+                    "box": [
+                      39,
+                      12,
+                      44,
+                      17
+                    ],
+                    "color": 15,
+                    "point": [
+                      42,
+                      15
+                    ]
+                  }
+                },
+                {
+                  "group": 12,
+                  "tile": {
+                    "box": [
+                      46,
+                      26,
+                      51,
+                      31
+                    ],
+                    "color": 4,
+                    "point": [
+                      49,
+                      29
+                    ]
+                  }
+                },
+                {
+                  "group": 12,
+                  "tile": {
+                    "box": [
+                      25,
+                      40,
+                      30,
+                      45
+                    ],
+                    "color": 4,
+                    "point": [
+                      28,
+                      43
+                    ]
+                  }
+                },
+                {
+                  "group": 12,
+                  "tile": {
+                    "box": [
+                      25,
+                      47,
+                      30,
+                      52
+                    ],
+                    "color": 4,
+                    "point": [
+                      28,
+                      50
+                    ]
+                  }
+                },
+                {
+                  "group": 15,
+                  "tile": {
+                    "box": [
+                      32,
+                      47,
+                      37,
+                      52
+                    ],
+                    "color": 15,
+                    "point": [
+                      35,
+                      50
+                    ]
+                  }
+                }
+              ],
+              "groups": [
+                15,
+                12
+              ],
+              "switches": [
+                {
+                  "box": [
+                    4,
+                    19,
+                    9,
+                    24
+                  ],
+                  "color": 4,
+                  "point": [
+                    7,
+                    22
+                  ]
+                },
+                {
+                  "box": [
+                    4,
+                    33,
+                    9,
+                    38
+                  ],
+                  "color": 4,
+                  "point": [
+                    7,
+                    36
+                  ]
+                }
+              ]
+            },
+            "phase": 12
+          },
+          "phased": null,
+          "collection": {
+            "goals": [
+              [
+                21,
+                22
+              ],
+              [
+                56,
+                43
+              ],
+              [
+                21,
+                57
+              ]
+            ],
+            "provisional": "21,57",
+            "verified": [
+              "56,43"
+            ]
+          },
+          "rejected": [],
+          "checkedTransfers": [
+            "42,57"
+          ],
+          "transferEvidence": {
+            "42,57": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:72:frame:519690fffd905504",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:73:frame:ec6d14427d04b43e"
+            ]
+          }
+        },
+        "transfer": {
+          "actor": [
+            21,
+            57
+          ],
+          "entrance": [
+            7,
+            50
+          ],
+          "arrival": [
+            42,
+            57
+          ],
+          "exit": [
+            28,
+            8
+          ],
+          "prior": [],
+          "provisionalMark": [
+            21,
+            57
+          ]
+        }
+      },
+      "proof": {
+        "file": "CAVA/native.jsonl.audit.jsonl",
+        "byteOffset": 26186130,
+        "bytes": 422240,
+        "summarySha256": "2b31b2aac87c6065e889ff109c03f565637ec61593093deea9e271d38286063d",
+        "beforeSha256": "08ecdb917771e46dbe27fe3b0486a593bb251d8ea4395d5d9c858bc977ef6a14",
+        "afterSha256": "c4aab49b9f284761b24b3b2e58354c54c29e86cf7c338888a3100f09b78bfcc7",
+        "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f"
+      },
+      "packet": {
+        "path": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/CAVA/action-74.json.gz",
+        "sha256": "c1537f4e47bcaa698b808e1d682d2c7ecefa116416847e02103ad6e4f3b348c0",
+        "decodedSha256": "da9f394f1241e7a1c9e7947035e560479e03a40024e22517eeb440c1a0e3b988",
+        "bytes": 31545
+      },
+      "precedingAction": {
+        "action": 73,
+        "legacy": {
+          "Why": "This highlighted landing reaches a still visible mark while keeping a projected route to the exit.",
+          "Check": "The piece should appear at (21, 57). Check whether the mark disappears and stays absent after departure.",
+          "Observed": "The mark at (21, 57) is no longer visible after landing. Moving away can test whether it was collected."
+        },
+        "candidate": {
+          "Why": "The planned collection includes 2 unverified marks. The marked support may disappear after the departure so the projected route does not repeat the visit at the same support. The highlighted landing includes the remaining mark. The search found the shortest route over 11 jumps to preserve the required coverage and the available landing.",
+          "Check": null,
+          "Observed": "134 pixels changed. The return supported the prediction after Click."
+        },
+        "proof": {
+          "file": "CAVA/native.jsonl.audit.jsonl",
+          "byteOffset": 25775716,
+          "bytes": 410414,
+          "summarySha256": "41c17dd0ec865b2850d2655f91679b7a189a1f216fd569f3de41e78516308119",
+          "beforeSha256": "a84f9eea3ce527e9426f46be45da4530a4e9a8917ee0c8988b3de77d04b0c9c7",
+          "afterSha256": "08ecdb917771e46dbe27fe3b0486a593bb251d8ea4395d5d9c858bc977ef6a14",
+          "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f"
+        },
+        "packet": {
+          "path": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/CAVA/action-73.json.gz",
+          "sha256": "4fe649506e18346c90f7b5ba8ff1839e90922ec91fe42254a083a4e6c5dabb4d",
+          "decodedSha256": "0a8a4ec0322430d515153f3329ad9c1612b36dbad4601e3a8d0d6b3aa799453d",
+          "bytes": 29680
+        }
+      },
+      "fields": {
+        "Why": {
+          "legacy": "The marked entrance may transfer the piece to (42, 57). That landing is the position the route needs to check.",
+          "native86c99": "The highlighted portal at pixel (8, 51) and the matching portal at pixel (43, 58) share the matching pattern. Click at pixel (8, 51) may transfer the piece at pixel (22, 58) to the matching portal at pixel (43, 58). The shortest route uses 10 modeled jumps to reach the exit at pixel (29, 9). The planned collection includes 2 unverified marks. The collection of the mark at pixel (22, 58) remains unconfirmed. The marked support may disappear after the departure so the projected route does not repeat the visit at the same support.",
+          "nativeTextSha256": "e97fbdf6f138d364a56781c7d54856c30e00bf51e1cef4c64275747c8fe124d7",
+          "editorialVerdict": "hold_legacy",
+          "reason": "The transfer anchors and route are faithful, but the support clause names no support and no relevant future use. This action leaves an ordinary cell and the remaining selected route never departs from a marked support. At A74 the phrase can be confused with the provisional collectible mark. Keep Why inherited pending the own-helper relevance correction.",
+          "registryChanged": false,
+          "proofBinding": [
+            "facts.transfer.actor",
+            "facts.transfer.entrance",
+            "facts.transfer.arrival",
+            "facts.transfer.exit",
+            "facts.route",
+            "facts.scene.scene.portal",
+            "facts.scene.collection",
+            "facts.transfer.prior",
+            "choice.evidence"
+          ]
+        },
+        "Check": {
+          "legacy": "The piece should appear at (42, 57). Check the next highlights from that position.",
+          "native86c99": "Check whether the piece at pixel (22, 58) reaches the matching portal at pixel (43, 58). Compare the highlighted landings from pixel (43, 58). Check whether the mark at pixel (22, 58) does not appear after the departure.",
+          "nativeTextSha256": "8bac687681e3cbe1ed683845dd6643ee36d3f43bf66292b280733f73e8bb0c6b",
+          "editorialVerdict": "approve_exact_native_candidate_for_common_reconciliation_no_registry_change",
+          "reason": "The current piece and projected other portal are named; the request to compare next highlights is retained. The precise provisional mark is also checked after departure, without declaring it already collected.",
+          "registryChanged": false,
+          "proofBinding": [
+            "choice.expected",
+            "facts.transfer",
+            "before.frame",
+            "after.frame",
+            "prior action before.frame when checking a provisional mark"
+          ]
+        },
+        "Observed": {
+          "legacy": "The piece emerged at the other entrance and the new highlights belong to that landing.",
+          "native86c99": "104 pixels changed. The return supported the prediction after Click.",
+          "nativeTextSha256": "70b61b5c28b9293da8088f62b9ed4df614df6a607321ae2e012969dad77d47ab",
+          "editorialVerdict": "hold_legacy",
+          "reason": "The pixel count and generic supported prediction omit the physical emergence at the other entrance and the returned highlights. The actual native frames retain those facts; no composed physical return is produced here.",
+          "registryChanged": false,
+          "proofBinding": [
+            "receipt.nativeCheck",
+            "before.frame",
+            "after.frame",
+            "publicPixelChecks"
+          ]
+        }
+      },
+      "physicalEvidence": {
+        "action": 74,
+        "rawCoordinateConvention": "zero-based",
+        "source": [
+          21,
+          57
+        ],
+        "entrance": [
+          7,
+          50
+        ],
+        "arrival": [
+          42,
+          57
+        ],
+        "actorWhiteMaskPixels": 17,
+        "arrivalWhiteMaskMatches": 17,
+        "sourceWhiteMaskPixelsRemaining": 0,
+        "pairedPublicPortalPatternsEqualAfterNormalizingFloorAndHighlight": true,
+        "returnedHighlightedLandings": [
+          [
+            28,
+            50
+          ]
+        ],
+        "allReturnedHighlightsUseMeasuredOffsets": true,
+        "previousReturnEqualsDecisionBoard": true,
+        "potentialMarkedSupports": [
+          [
+            49,
+            15
+          ],
+          [
+            35,
+            43
+          ],
+          [
+            49,
+            50
+          ]
+        ],
+        "departuresFromMarkedSupportsOnSelectedRoute": [],
+        "nativeCheck": {
+          "family": "sic_highlighted_route",
+          "matched": true,
+          "reason": "seal_collection_persists_after_departure",
+          "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:75:frame:194dfcb37361d945",
+          "boardFingerprint": "194dfcb37361d945"
+        },
+        "proof": {
+          "file": "CAVA/native.jsonl.audit.jsonl",
+          "byteOffset": 26186130,
+          "bytes": 422240,
+          "summarySha256": "2b31b2aac87c6065e889ff109c03f565637ec61593093deea9e271d38286063d",
+          "beforeSha256": "08ecdb917771e46dbe27fe3b0486a593bb251d8ea4395d5d9c858bc977ef6a14",
+          "afterSha256": "c4aab49b9f284761b24b3b2e58354c54c29e86cf7c338888a3100f09b78bfcc7",
+          "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f"
+        },
+        "provisionalMark": {
+          "point": [
+            21,
+            57
+          ],
+          "yellowPixelsBeforePriorLanding": 13,
+          "yellowPixelsWhileActorOccupiesMark": 0,
+          "yellowPixelsAfterDeparture": 0,
+          "interpretation": "The mark was visible before landing, obscured or collected while occupied, then remained absent after departure."
+        }
+      },
+      "playgroundOpen": {
+        "game": "CAVA",
+        "mode": "SIC",
+        "startLevel": 1,
+        "globalAction": 74,
+        "level": 6,
+        "actionWithinLevel": 11,
+        "inspect": [
+          "Why",
+          "Check",
+          "Observed",
+          "before",
+          "animation",
+          "returned board"
+        ]
+      }
+    },
+    {
+      "game": "CAVA",
+      "level": 6,
+      "action": 76,
+      "localAction": 13,
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 42,
+          "y": 57
+        }
+      },
+      "criterion": "highlighted-route.bound-portal-transfer.v1",
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:76:frame:0759e5bbdfe3a7fe",
+      "capturedAt": {
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:76:frame:0759e5bbdfe3a7fe",
+        "sequence": 75,
+        "level": 6,
+        "stepIndex": 0
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:76:frame:0759e5bbdfe3a7fe",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:71:frame:e9ff6d7bfb355a13",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:72:frame:519690fffd905504",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:73:frame:ec6d14427d04b43e",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:74:frame:cacc23c88fc73a74",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:75:frame:194dfcb37361d945",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:67:frame:5a0b81548d7f2305",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:68:frame:34abf97afe1c92c1"
+      ],
+      "facts": {
+        "kind": "transfer",
+        "known": true,
+        "atExit": false,
+        "mark": false,
+        "changesPhase": false,
+        "phase": 12,
+        "nextPhase": 12,
+        "requiredMarks": 3,
+        "confirmedMarks": 2,
+        "provisional": false,
+        "consumedSupports": 1,
+        "possibleSupports": 3,
+        "routeLength": 8,
+        "candidateDistances": [],
+        "offset": [
+          7,
+          14
+        ],
+        "route": [
+          {
+            "box": [
+              39,
+              54,
+              44,
+              59
+            ],
+            "color": 10,
+            "point": [
+              42,
+              57
+            ]
+          },
+          {
+            "box": [
+              18,
+              40,
+              23,
+              45
+            ],
+            "point": [
+              21,
+              43
+            ],
+            "color": 4
+          },
+          {
+            "box": [
+              4,
+              33,
+              9,
+              38
+            ],
+            "color": 4,
+            "point": [
+              7,
+              36
+            ]
+          },
+          {
+            "box": [
+              11,
+              19,
+              16,
+              24
+            ],
+            "point": [
+              14,
+              22
+            ],
+            "color": 4
+          },
+          {
+            "box": [
+              18,
+              5,
+              23,
+              10
+            ],
+            "color": 15,
+            "point": [
+              21,
+              8
+            ]
+          },
+          {
+            "box": [
+              32,
+              12,
+              37,
+              17
+            ],
+            "point": [
+              35,
+              15
+            ],
+            "color": 4
+          },
+          {
+            "box": [
+              18,
+              19,
+              23,
+              24
+            ],
+            "point": [
+              21,
+              22
+            ],
+            "color": 4
+          },
+          {
+            "box": [
+              25,
+              5,
+              30,
+              10
+            ],
+            "point": [
+              28,
+              8
+            ],
+            "color": 4
+          }
+        ],
+        "scene": {
+          "scene": {
+            "actor": {
+              "box": [
+                25,
+                47,
+                30,
+                52
+              ],
+              "point": [
+                28,
+                50
+              ],
+              "color": 4
+            },
+            "goal": {
+              "box": [
+                25,
+                5,
+                30,
+                10
+              ],
+              "point": [
+                28,
+                8
+              ],
+              "color": 4
+            },
+            "tiles": [
+              {
+                "box": [
+                  11,
+                  5,
+                  16,
+                  10
+                ],
+                "point": [
+                  14,
+                  8
+                ],
+                "color": 4
+              },
+              {
+                "box": [
+                  32,
+                  5,
+                  37,
+                  10
+                ],
+                "point": [
+                  35,
+                  8
+                ],
+                "color": 4
+              },
+              {
+                "box": [
+                  39,
+                  5,
+                  44,
+                  10
+                ],
+                "point": [
+                  42,
+                  8
+                ],
+                "color": 4
+              },
+              {
+                "box": [
+                  46,
+                  5,
+                  51,
+                  10
+                ],
+                "point": [
+                  49,
+                  8
+                ],
+                "color": 4
+              },
+              {
+                "box": [
+                  18,
+                  12,
+                  23,
+                  17
+                ],
+                "point": [
+                  21,
+                  15
+                ],
+                "color": 4
+              },
+              {
+                "box": [
+                  32,
+                  12,
+                  37,
+                  17
+                ],
+                "point": [
+                  35,
+                  15
+                ],
+                "color": 4
+              },
+              {
+                "box": [
+                  53,
+                  12,
+                  58,
+                  17
+                ],
+                "point": [
+                  56,
+                  15
+                ],
+                "color": 4
+              },
+              {
+                "box": [
+                  11,
+                  19,
+                  16,
+                  24
+                ],
+                "point": [
+                  14,
+                  22
+                ],
+                "color": 4
+              },
+              {
+                "box": [
+                  39,
+                  19,
+                  44,
+                  24
+                ],
+                "point": [
+                  42,
+                  22
+                ],
+                "color": 4
+              },
+              {
+                "box": [
+                  53,
+                  19,
+                  58,
+                  24
+                ],
+                "point": [
+                  56,
+                  22
+                ],
+                "color": 4
+              },
+              {
+                "box": [
+                  4,
+                  26,
+                  9,
+                  31
+                ],
+                "point": [
+                  7,
+                  29
+                ],
+                "color": 4
+              },
+              {
+                "box": [
+                  46,
+                  33,
+                  51,
+                  38
+                ],
+                "point": [
+                  49,
+                  36
+                ],
+                "color": 4
+              },
+              {
+                "box": [
+                  53,
+                  33,
+                  58,
+                  38
+                ],
+                "point": [
+                  56,
+                  36
+                ],
+                "color": 4
+              },
+              {
+                "box": [
+                  18,
+                  40,
+                  23,
+                  45
+                ],
+                "point": [
+                  21,
+                  43
+                ],
+                "color": 4
+              },
+              {
+                "box": [
+                  53,
+                  40,
+                  58,
+                  45
+                ],
+                "point": [
+                  56,
+                  43
+                ],
+                "color": 4
+              },
+              {
+                "box": [
+                  18,
+                  47,
+                  23,
+                  52
+                ],
+                "point": [
+                  21,
+                  50
+                ],
+                "color": 4
+              },
+              {
+                "box": [
+                  18,
+                  54,
+                  23,
+                  59
+                ],
+                "point": [
+                  21,
+                  57
+                ],
+                "color": 4
+              },
+              {
+                "box": [
+                  32,
+                  54,
+                  37,
+                  59
+                ],
+                "point": [
+                  35,
+                  57
+                ],
+                "color": 4
+              },
+              {
+                "box": [
+                  18,
+                  19,
+                  23,
+                  24
+                ],
+                "point": [
+                  21,
+                  22
+                ],
+                "color": 4
+              },
+              {
+                "box": [
+                  25,
+                  47,
+                  30,
+                  52
+                ],
+                "point": [
+                  28,
+                  50
+                ],
+                "color": 4
+              },
+              {
+                "box": [
+                  25,
+                  5,
+                  30,
+                  10
+                ],
+                "point": [
+                  28,
+                  8
+                ],
+                "color": 4
+              },
+              {
+                "box": [
+                  46,
+                  12,
+                  51,
+                  17
+                ],
+                "point": [
+                  49,
+                  15
+                ],
+                "color": 4
+              },
+              {
+                "box": [
+                  46,
+                  47,
+                  51,
+                  52
+                ],
+                "point": [
+                  49,
+                  50
+                ],
+                "color": 4
+              },
+              {
+                "box": [
+                  4,
+                  47,
+                  9,
+                  52
+                ],
+                "color": 4,
+                "point": [
+                  7,
+                  50
+                ]
+              },
+              {
+                "box": [
+                  39,
+                  54,
+                  44,
+                  59
+                ],
+                "color": 10,
+                "point": [
+                  42,
+                  57
+                ]
+              },
+              {
+                "box": [
+                  18,
+                  5,
+                  23,
+                  10
+                ],
+                "color": 15,
+                "point": [
+                  21,
+                  8
+                ]
+              },
+              {
+                "box": [
+                  39,
+                  12,
+                  44,
+                  17
+                ],
+                "color": 15,
+                "point": [
+                  42,
+                  15
+                ]
+              },
+              {
+                "box": [
+                  46,
+                  26,
+                  51,
+                  31
+                ],
+                "color": 4,
+                "point": [
+                  49,
+                  29
+                ]
+              },
+              {
+                "box": [
+                  25,
+                  40,
+                  30,
+                  45
+                ],
+                "color": 4,
+                "point": [
+                  28,
+                  43
+                ]
+              },
+              {
+                "box": [
+                  32,
+                  47,
+                  37,
+                  52
+                ],
+                "color": 15,
+                "point": [
+                  35,
+                  50
+                ]
+              },
+              {
+                "box": [
+                  4,
+                  19,
+                  9,
+                  24
+                ],
+                "color": 4,
+                "point": [
+                  7,
+                  22
+                ]
+              },
+              {
+                "box": [
+                  4,
+                  33,
+                  9,
+                  38
+                ],
+                "color": 4,
+                "point": [
+                  7,
+                  36
+                ]
+              }
+            ],
+            "moves": [
+              {
+                "box": [
+                  39,
+                  54,
+                  44,
+                  59
+                ],
+                "color": 10,
+                "point": [
+                  42,
+                  57
+                ]
+              }
+            ],
+            "offsets": [
+              7,
+              14
+            ],
+            "seals": [
+              {
+                "box": [
+                  18,
+                  19,
+                  23,
+                  24
+                ],
+                "point": [
+                  21,
+                  22
+                ],
+                "color": 4
+              }
+            ],
+            "portal": {
+              "ends": [
+                {
+                  "box": [
+                    4,
+                    47,
+                    9,
+                    52
+                  ],
+                  "color": 4,
+                  "point": [
+                    7,
+                    50
+                  ]
+                },
+                {
+                  "box": [
+                    39,
+                    54,
+                    44,
+                    59
+                  ],
+                  "color": 4,
+                  "point": [
+                    42,
+                    57
+                  ]
+                }
+              ],
+              "ink": 0,
+              "mask": [
+                [
+                  2,
+                  1
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  4,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  2
+                ],
+                [
+                  4,
+                  2
+                ],
+                [
+                  5,
+                  2
+                ],
+                [
+                  3,
+                  3
+                ],
+                [
+                  4,
+                  3
+                ],
+                [
+                  5,
+                  3
+                ],
+                [
+                  3,
+                  4
+                ],
+                [
+                  4,
+                  4
+                ],
+                [
+                  1,
+                  5
+                ],
+                [
+                  2,
+                  5
+                ],
+                [
+                  3,
+                  5
+                ],
+                [
+                  4,
+                  5
+                ],
+                [
+                  5,
+                  5
+                ]
+              ],
+              "pattern": "floor,floor,floor,floor,floor,floor,floor,5,6,6,5,floor,floor,6,5,5,6,floor,floor,6,5,5,6,floor,floor,5,6,6,5,floor,floor,floor,floor,floor,floor,floor"
+            },
+            "supports": {
+              "consumed": [
+                "35,43"
+              ],
+              "ink": 0,
+              "mask": [
+                [
+                  2,
+                  1
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  4,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  2
+                ],
+                [
+                  4,
+                  2
+                ],
+                [
+                  5,
+                  2
+                ],
+                [
+                  3,
+                  3
+                ],
+                [
+                  4,
+                  3
+                ],
+                [
+                  5,
+                  3
+                ],
+                [
+                  3,
+                  4
+                ],
+                [
+                  4,
+                  4
+                ],
+                [
+                  1,
+                  5
+                ],
+                [
+                  2,
+                  5
+                ],
+                [
+                  3,
+                  5
+                ],
+                [
+                  4,
+                  5
+                ],
+                [
+                  5,
+                  5
+                ]
+              ],
+              "pattern": "floor,floor,floor,floor,floor,floor,floor,13,5,13,13,floor,floor,13,5,13,13,floor,floor,13,13,5,13,floor,floor,13,13,5,13,floor,floor,floor,floor,floor,floor,floor",
+              "persistent": [],
+              "sites": [
+                {
+                  "box": [
+                    46,
+                    12,
+                    51,
+                    17
+                  ],
+                  "color": 4,
+                  "point": [
+                    49,
+                    15
+                  ]
+                },
+                {
+                  "box": [
+                    32,
+                    40,
+                    37,
+                    45
+                  ],
+                  "color": 4,
+                  "point": [
+                    35,
+                    43
+                  ]
+                },
+                {
+                  "box": [
+                    46,
+                    47,
+                    51,
+                    52
+                  ],
+                  "color": 4,
+                  "point": [
+                    49,
+                    50
+                  ]
+                }
+              ]
+            },
+            "gateLayout": {
+              "background": 5,
+              "gates": [
+                {
+                  "group": 15,
+                  "tile": {
+                    "box": [
+                      18,
+                      5,
+                      23,
+                      10
+                    ],
+                    "color": 15,
+                    "point": [
+                      21,
+                      8
+                    ]
+                  }
+                },
+                {
+                  "group": 15,
+                  "tile": {
+                    "box": [
+                      39,
+                      12,
+                      44,
+                      17
+                    ],
+                    "color": 15,
+                    "point": [
+                      42,
+                      15
+                    ]
+                  }
+                },
+                {
+                  "group": 12,
+                  "tile": {
+                    "box": [
+                      46,
+                      26,
+                      51,
+                      31
+                    ],
+                    "color": 4,
+                    "point": [
+                      49,
+                      29
+                    ]
+                  }
+                },
+                {
+                  "group": 12,
+                  "tile": {
+                    "box": [
+                      25,
+                      40,
+                      30,
+                      45
+                    ],
+                    "color": 4,
+                    "point": [
+                      28,
+                      43
+                    ]
+                  }
+                },
+                {
+                  "group": 12,
+                  "tile": {
+                    "box": [
+                      25,
+                      47,
+                      30,
+                      52
+                    ],
+                    "color": 4,
+                    "point": [
+                      28,
+                      50
+                    ]
+                  }
+                },
+                {
+                  "group": 15,
+                  "tile": {
+                    "box": [
+                      32,
+                      47,
+                      37,
+                      52
+                    ],
+                    "color": 15,
+                    "point": [
+                      35,
+                      50
+                    ]
+                  }
+                }
+              ],
+              "groups": [
+                15,
+                12
+              ],
+              "switches": [
+                {
+                  "box": [
+                    4,
+                    19,
+                    9,
+                    24
+                  ],
+                  "color": 4,
+                  "point": [
+                    7,
+                    22
+                  ]
+                },
+                {
+                  "box": [
+                    4,
+                    33,
+                    9,
+                    38
+                  ],
+                  "color": 4,
+                  "point": [
+                    7,
+                    36
+                  ]
+                }
+              ]
+            },
+            "phase": 12
+          },
+          "phased": null,
+          "collection": {
+            "goals": [
+              [
+                21,
+                22
+              ],
+              [
+                56,
+                43
+              ],
+              [
+                21,
+                57
+              ]
+            ],
+            "provisional": null,
+            "verified": [
+              "56,43",
+              "21,57"
+            ]
+          },
+          "rejected": [],
+          "checkedTransfers": [
+            "42,57",
+            "7,50"
+          ],
+          "transferEvidence": {
+            "42,57": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:72:frame:519690fffd905504",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:73:frame:ec6d14427d04b43e"
+            ],
+            "7,50": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:74:frame:cacc23c88fc73a74",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:75:frame:194dfcb37361d945"
+            ]
+          }
+        },
+        "transfer": {
+          "actor": [
+            28,
+            50
+          ],
+          "entrance": [
+            42,
+            57
+          ],
+          "arrival": [
+            7,
+            50
+          ],
+          "exit": [
+            28,
+            8
+          ],
+          "prior": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:72:frame:519690fffd905504",
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:73:frame:ec6d14427d04b43e"
+          ],
+          "provisionalMark": null
+        }
+      },
+      "proof": {
+        "file": "CAVA/native.jsonl.audit.jsonl",
+        "byteOffset": 27020308,
+        "bytes": 424271,
+        "summarySha256": "7fa0263f840f64135e0b47954509b28f4c69a0186bd98760a6654bca7fe91a7c",
+        "beforeSha256": "9bf9e66cd5c80a88d747a4fa98f25ec7a20de9f45564a3ba89334789e4feac4f",
+        "afterSha256": "2cc47a7c0aa61ac9d9ddf91fd08269da486d0d23319ec9ba99a20e2284b1f8aa",
+        "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f"
+      },
+      "packet": {
+        "path": "docs/diagnostics/sic-clarity-lot-3/cava-native86c99-additional/action-76.json.gz",
+        "sha256": "ecda630e911d4fbea53453ce5489ff897fa36d47537b33dbda7cf6d93f226799",
+        "decodedSha256": "bd0fab265334dad54f43e6893163479ff337a5f3f249f23dd3b5fcaabe57b798",
+        "bytes": 33524
+      },
+      "precedingAction": {
+        "action": 75,
+        "legacy": {
+          "Why": "The route through the remaining marks and the exit takes 9 jumps. This highlight keeps that route available under the measured jump rule.",
+          "Check": "The piece should appear at (28, 50). Check the next highlights from that position.",
+          "Observed": "The piece landed at (28, 50). The board shows 1 highlighted landing from there."
+        },
+        "candidate": {
+          "Why": "The planned collection includes 1 unverified mark. The marked support may disappear after the departure so the projected route does not repeat the visit at the same support. The search found the shortest route over 9 jumps to preserve the required coverage and the available landing.",
+          "Check": null,
+          "Observed": "64 pixels changed. The return supported the prediction after Click."
+        },
+        "proof": {
+          "file": "CAVA/native.jsonl.audit.jsonl",
+          "byteOffset": 26608370,
+          "bytes": 411938,
+          "summarySha256": "f222314e28e5badbb5616c5e366e09c970bf15bad3c025df8372a27a82144faf",
+          "beforeSha256": "c4aab49b9f284761b24b3b2e58354c54c29e86cf7c338888a3100f09b78bfcc7",
+          "afterSha256": "9bf9e66cd5c80a88d747a4fa98f25ec7a20de9f45564a3ba89334789e4feac4f",
+          "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f"
+        },
+        "packet": {
+          "path": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/CAVA/action-75.json.gz",
+          "sha256": "b8a2f941cc577db58dd361b696717572dcc6a9d8056c88084fa4303c059e0445",
+          "decodedSha256": "7382679f5331a0ffb837b01dcf3141772988f41b15ff91159c2d9b5f5ba439ea",
+          "bytes": 28917
+        }
+      },
+      "fields": {
+        "Why": {
+          "legacy": "The marked entrance may transfer the piece to (7, 50). That landing is the position the route needs to check.",
+          "native86c99": "The highlighted portal at pixel (43, 58) and the matching portal at pixel (8, 51) share the matching pattern. The earlier return showed the piece at pixel (8, 51) after Click at pixel (43, 58). Click at pixel (43, 58) may transfer the piece at pixel (29, 51) to the matching portal at pixel (8, 51). The shortest route uses 8 modeled jumps to reach the exit at pixel (29, 9). The planned collection includes 1 unverified mark. The marked support may disappear after the departure so the projected route does not repeat the visit at the same support.",
+          "nativeTextSha256": "eccd0e223d21acb9a285d1b254aa24401c301936a29bb44adebad5c5299429f9",
+          "editorialVerdict": "hold_legacy",
+          "reason": "The transfer anchors and route are faithful, but the support clause names no support and no relevant future use. This action leaves an ordinary cell and the remaining selected route never departs from a marked support. At A74 the phrase can be confused with the provisional collectible mark. Keep Why inherited pending the own-helper relevance correction.",
+          "registryChanged": false,
+          "proofBinding": [
+            "facts.transfer.actor",
+            "facts.transfer.entrance",
+            "facts.transfer.arrival",
+            "facts.transfer.exit",
+            "facts.route",
+            "facts.scene.scene.portal",
+            "facts.scene.collection",
+            "facts.transfer.prior",
+            "choice.evidence"
+          ]
+        },
+        "Check": {
+          "legacy": "The piece should appear at (7, 50). Check the next highlights from that position.",
+          "native86c99": "Check whether the piece at pixel (29, 51) reaches the matching portal at pixel (8, 51). Compare the highlighted landings from pixel (8, 51).",
+          "nativeTextSha256": "a17df28fc0ac1a2b43b8f89869463273c3953ec4858a9e61281ea5e7553f0df8",
+          "editorialVerdict": "approve_exact_native_candidate_for_common_reconciliation_no_registry_change",
+          "reason": "The current piece and projected other portal are named; the request to compare next highlights is retained.",
+          "registryChanged": false,
+          "proofBinding": [
+            "choice.expected",
+            "facts.transfer",
+            "before.frame",
+            "after.frame",
+            "prior action before.frame when checking a provisional mark"
+          ]
+        },
+        "Observed": {
+          "legacy": "The piece emerged at the other entrance and the new highlights belong to that landing.",
+          "native86c99": "128 pixels changed. The return supported the prediction after Click.",
+          "nativeTextSha256": "6c72325a9679b75c2b6e80b1d2080f04dd819eb9c36ea8c3d7dc89f48c37a577",
+          "editorialVerdict": "hold_legacy",
+          "reason": "The pixel count and generic supported prediction omit the physical emergence at the other entrance and the returned highlights. The actual native frames retain those facts; no composed physical return is produced here.",
+          "registryChanged": false,
+          "proofBinding": [
+            "receipt.nativeCheck",
+            "before.frame",
+            "after.frame",
+            "publicPixelChecks"
+          ]
+        }
+      },
+      "physicalEvidence": {
+        "action": 76,
+        "rawCoordinateConvention": "zero-based",
+        "source": [
+          28,
+          50
+        ],
+        "entrance": [
+          42,
+          57
+        ],
+        "arrival": [
+          7,
+          50
+        ],
+        "actorWhiteMaskPixels": 17,
+        "arrivalWhiteMaskMatches": 17,
+        "sourceWhiteMaskPixelsRemaining": 0,
+        "pairedPublicPortalPatternsEqualAfterNormalizingFloorAndHighlight": true,
+        "returnedHighlightedLandings": [
+          [
+            21,
+            43
+          ],
+          [
+            21,
+            57
+          ]
+        ],
+        "allReturnedHighlightsUseMeasuredOffsets": true,
+        "previousReturnEqualsDecisionBoard": true,
+        "potentialMarkedSupports": [
+          [
+            49,
+            15
+          ],
+          [
+            35,
+            43
+          ],
+          [
+            49,
+            50
+          ]
+        ],
+        "departuresFromMarkedSupportsOnSelectedRoute": [],
+        "nativeCheck": {
+          "family": "sic_highlighted_route",
+          "matched": true,
+          "reason": "portal_arrival_and_next_highlights_confirmed",
+          "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:77:frame:0c48ba02eca4a958",
+          "boardFingerprint": "0c48ba02eca4a958"
+        },
+        "proof": {
+          "file": "CAVA/native.jsonl.audit.jsonl",
+          "byteOffset": 27020308,
+          "bytes": 424271,
+          "summarySha256": "7fa0263f840f64135e0b47954509b28f4c69a0186bd98760a6654bca7fe91a7c",
+          "beforeSha256": "9bf9e66cd5c80a88d747a4fa98f25ec7a20de9f45564a3ba89334789e4feac4f",
+          "afterSha256": "2cc47a7c0aa61ac9d9ddf91fd08269da486d0d23319ec9ba99a20e2284b1f8aa",
+          "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f"
+        },
+        "directionalReuse": {
+          "earlierAction": 72,
+          "beforeAndReturnRefs": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:72:frame:519690fffd905504",
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:73:frame:ec6d14427d04b43e"
+          ],
+          "sameEntranceAndArrival": true,
+          "currentSourceDifferent": true
+        }
+      },
+      "playgroundOpen": {
+        "game": "CAVA",
+        "mode": "SIC",
+        "startLevel": 1,
+        "globalAction": 76,
+        "level": 6,
+        "actionWithinLevel": 13,
+        "inspect": [
+          "Why",
+          "Check",
+          "Observed",
+          "before",
+          "animation",
+          "returned board"
+        ]
+      }
+    }
+  ],
+  "admissionCandidates": [
+    {
+      "game": "CAVA",
+      "level": 4,
+      "action": 39,
+      "channel": "Why",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "textSha256": "33fb19e1c10976aa0ac754dd3464a1522fbabbb7772849aaa1ab24f9172f3003",
+      "criterion": "highlighted-route.bound-portal-transfer.v1",
+      "proof": {
+        "file": "CAVA/native.jsonl.audit.jsonl",
+        "byteOffset": 12602110,
+        "bytes": 392976,
+        "summarySha256": "4e200e94b9146abd5e85254452d461b1da36a5487df0e1db43705bfbc929d922",
+        "beforeSha256": "99fa18cf47b22ba56abdb10e479f7c1b1531e9a3f65273cd5dbfb74f9b23b96a",
+        "afterSha256": "e6f3c9f018610e9ea031fa5e43ab6ad163cd56d7640bfa2420ac6c9a036d516c",
+        "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f"
+      },
+      "disposition": "candidate_for_common_reconciliation_not_applied"
+    },
+    {
+      "game": "CAVA",
+      "level": 4,
+      "action": 39,
+      "channel": "Check",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "textSha256": "565cc9be91cfba1a47843674b35562a7f7c67aef2b48ffb17667bdec6dddfbe8",
+      "criterion": "highlighted-route.bound-portal-transfer.v1",
+      "proof": {
+        "file": "CAVA/native.jsonl.audit.jsonl",
+        "byteOffset": 12602110,
+        "bytes": 392976,
+        "summarySha256": "4e200e94b9146abd5e85254452d461b1da36a5487df0e1db43705bfbc929d922",
+        "beforeSha256": "99fa18cf47b22ba56abdb10e479f7c1b1531e9a3f65273cd5dbfb74f9b23b96a",
+        "afterSha256": "e6f3c9f018610e9ea031fa5e43ab6ad163cd56d7640bfa2420ac6c9a036d516c",
+        "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f"
+      },
+      "disposition": "candidate_for_common_reconciliation_not_applied"
+    },
+    {
+      "game": "CAVA",
+      "level": 4,
+      "action": 41,
+      "channel": "Why",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "textSha256": "b2781a4d045ca6cb386ae286ce4e43a81246446df5c7a67645f1e338b8ac7261",
+      "criterion": "highlighted-route.bound-portal-transfer.v1",
+      "proof": {
+        "file": "CAVA/native.jsonl.audit.jsonl",
+        "byteOffset": 13384560,
+        "bytes": 391735,
+        "summarySha256": "dfee1f147103c436923495c3af60df7df012537ce49c851e16e6ba604e72549a",
+        "beforeSha256": "c063c2025cba14b0dd340577df06eada98a25f079e8718879af4ea7a2bc86feb",
+        "afterSha256": "c60a9ce0dd28a8bb5d1a4a92e3724de78330801406840e3e4b364692882464e9",
+        "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f"
+      },
+      "disposition": "candidate_for_common_reconciliation_not_applied"
+    },
+    {
+      "game": "CAVA",
+      "level": 4,
+      "action": 41,
+      "channel": "Check",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "textSha256": "573da3496f54625c1d473372c3e1d216754cc416ed120598eb2c00625f174f6c",
+      "criterion": "highlighted-route.bound-portal-transfer.v1",
+      "proof": {
+        "file": "CAVA/native.jsonl.audit.jsonl",
+        "byteOffset": 13384560,
+        "bytes": 391735,
+        "summarySha256": "dfee1f147103c436923495c3af60df7df012537ce49c851e16e6ba604e72549a",
+        "beforeSha256": "c063c2025cba14b0dd340577df06eada98a25f079e8718879af4ea7a2bc86feb",
+        "afterSha256": "c60a9ce0dd28a8bb5d1a4a92e3724de78330801406840e3e4b364692882464e9",
+        "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f"
+      },
+      "disposition": "candidate_for_common_reconciliation_not_applied"
+    },
+    {
+      "game": "CAVA",
+      "level": 6,
+      "action": 74,
+      "channel": "Check",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "textSha256": "8bac687681e3cbe1ed683845dd6643ee36d3f43bf66292b280733f73e8bb0c6b",
+      "criterion": "highlighted-route.bound-portal-transfer.v1",
+      "proof": {
+        "file": "CAVA/native.jsonl.audit.jsonl",
+        "byteOffset": 26186130,
+        "bytes": 422240,
+        "summarySha256": "2b31b2aac87c6065e889ff109c03f565637ec61593093deea9e271d38286063d",
+        "beforeSha256": "08ecdb917771e46dbe27fe3b0486a593bb251d8ea4395d5d9c858bc977ef6a14",
+        "afterSha256": "c4aab49b9f284761b24b3b2e58354c54c29e86cf7c338888a3100f09b78bfcc7",
+        "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f"
+      },
+      "disposition": "candidate_for_common_reconciliation_not_applied"
+    },
+    {
+      "game": "CAVA",
+      "level": 6,
+      "action": 76,
+      "channel": "Check",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "textSha256": "a17df28fc0ac1a2b43b8f89869463273c3953ec4858a9e61281ea5e7553f0df8",
+      "criterion": "highlighted-route.bound-portal-transfer.v1",
+      "proof": {
+        "file": "CAVA/native.jsonl.audit.jsonl",
+        "byteOffset": 27020308,
+        "bytes": 424271,
+        "summarySha256": "7fa0263f840f64135e0b47954509b28f4c69a0186bd98760a6654bca7fe91a7c",
+        "beforeSha256": "9bf9e66cd5c80a88d747a4fa98f25ec7a20de9f45564a3ba89334789e4feac4f",
+        "afterSha256": "2cc47a7c0aa61ac9d9ddf91fd08269da486d0d23319ec9ba99a20e2284b1f8aa",
+        "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f"
+      },
+      "disposition": "candidate_for_common_reconciliation_not_applied"
+    }
+  ],
+  "verdictTotals": {
+    "primaryFields": 15,
+    "Why": {
+      "exactNativeEditorialPass": 2,
+      "holdLegacy": 3
+    },
+    "Check": {
+      "exactNativeEditorialPass": 4,
+      "holdLegacy": 1
+    },
+    "Observed": {
+      "holdLegacy": 5
+    },
+    "newWhiteFields": 0
+  },
+  "chronologicalFindings": [
+    {
+      "actions": [
+        38,
+        39
+      ],
+      "finding": "The preceding jump establishes the actor at raw (21,15), but its generic Observed hides the offered portal. The new transfer Why now names entrance (7,8) and arrival (7,29), closing the immediate target ambiguity."
+    },
+    {
+      "actions": [
+        40,
+        41,
+        42
+      ],
+      "finding": "A40 covers the collectible mark at (14,15); collection stays provisional. A41 reverses through the other portal and checks the vacated mark, while A42 reduces the unverified count to one. The composed A41 Observed does not tell the reader why that count decreased."
+    },
+    {
+      "actions": [
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77
+      ],
+      "finding": "A71 lands on a marked support; A72 actually departs that support and establishes portal direction (42,57)->(7,50). A73 reaches a collectible mark; A74 leaves that ordinary marked cell and tests the reverse direction. A75 confirms one unverified collectible remains. A76 reuses the A72 direction from a different actor position. The generic support clause is relevant at A72 but unbound, and irrelevant to the remaining selected route at A74/A76."
+    },
+    {
+      "actions": [
+        82,
+        83
+      ],
+      "finding": "A82 covers the last visible mark; A83 tests the highlighted exit and official completion. Preserve the partial 13/19 role-template observation separately from the level increment."
+    }
+  ],
+  "ownFollowupCorrection": {
+    "helper": "src/sic/choice-highlighted-transfer.ts",
+    "actions": [
+      72,
+      74,
+      76
+    ],
+    "problem": "possibleSupports counts marked sites anywhere in the scene, including consumed or unused sites. It does not establish a current or future departure from a marked support on this selected route.",
+    "sourceFacts": "facts.scene.scene.actor.point, supports.sites/persistent/consumed and portal-settled positions along facts.route are already available before command.",
+    "proposedChange": "Emit a located support condition only for an actual marked-support departure on the selected route. For the current actor support, add a located disappearance Check. Suppress the support sentence at A74/A76, where no marked-support departure remains. Preserve the separate collectible-mark check at A74.",
+    "proposedTests": [
+      "Real A74 provisional collectible on an ordinary cell must not trigger fragile-support prose; its mark check must remain.",
+      "Real A72 actor on marked support (35,43) must identify that support and check disappearance.",
+      "Move or mark a support persistent while preserving the portal route; the disappearing-support claim must change or disappear, without changing the transfer command.",
+      "A future route support must be named as part of the projected route, not asserted as the current departure."
+    ],
+    "status": "Correction authorized by parent for next series-02b source; not present in native 86c99."
+  },
+  "remainingCommonCases": [
+    {
+      "actions": [
+        1,
+        64
+      ],
+      "finding": "Plain and collection highlighted-route reasons still lack concrete immediate landing anchors and composed Checks; the shared choice-spatial-rationales.ts branch is unchanged.",
+      "proposedTest": "Change the selected landing without changing the route length; any future common concrete clause and Check must follow the actual selected click/landing, not retain a previous destination."
+    },
+    {
+      "action": 8,
+      "producer": "src/sic/choice-prepared-rationale.ts",
+      "finding": "The composed reused-indicator Check/Observed omit matching pieces remaining in place, which the inherited text retains.",
+      "proposedTest": "A matching peer movement must alter that physical result rather than preserve a stationary-peer claim."
+    },
+    {
+      "action": 83,
+      "producer": "shared returned completion language",
+      "legacyObserved": "The starting pattern changed. At the exit, 13 of the piece’s 19 colored pixels match the projected landing. The remaining pixels retain the exit’s earlier appearance, leaving full arrival unverified. The game recorded another completed level.",
+      "finding": "Official completion must not silently become full physical arrival. The inherited result reports only13 of19 matching colored pixels and leaves full arrival unverified.",
+      "proposedTest": "A score with a13/19 partial arrival mask must preserve the partial observation and open physical condition; only a complete appropriately bounded visible return can assert full arrival."
+    }
+  ],
+  "completionCase": {
+    "action": 83,
+    "level": 6,
+    "localAction": 20,
+    "legacy": {
+      "Why": "The exit is a highlighted landing within the measured jump. Reaching it tests whether the frame accepts the piece in the current arrangement.",
+      "Check": "The piece should appear at (28, 8). Check the marked exit and whether the level advances.",
+      "Observed": "The starting pattern changed. At the exit, 13 of the piece’s 19 colored pixels match the projected landing. The remaining pixels retain the exit’s earlier appearance, leaving full arrival unverified. The game recorded another completed level."
+    },
+    "native86c99": {
+      "Why": "The planned collection includes 1 unverified mark. Check whether the mark does not appear after the departure. The marked support may disappear after the departure so the projected route does not repeat the visit at the same support. The current highlight includes the exit so check whether the arrival advances the level. The search found the shortest route over 1 jump to preserve the required coverage and the available landing.",
+      "Check": null,
+      "Observed": "SIC completed level 6."
+    },
+    "proof": {
+      "file": "CAVA/native.jsonl.audit.jsonl",
+      "byteOffset": 29862058,
+      "bytes": 461262,
+      "summarySha256": "cc9064d50d3271386b986750e24f057a63fcccdb1e981c97a6a84634f98ea801",
+      "beforeSha256": "b03cda2e47eeb62fde77391e605f4962fc571cd48aedbaee8322c3b9172a7d3a",
+      "afterSha256": "7df3ab76d43564e073f10920d5ba8213e603df08c6e1ff6335a4fc0170394ee3",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f"
+    },
+    "packet": {
+      "path": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/CAVA/action-83.json.gz",
+      "sha256": "47f0602cc412b338bd96ab43c271e65af6fb2ecda3207320b39a15fa9a34b4af",
+      "decodedSha256": "23567e51882b0b61d4646ef762829fc913f0547fc218c32264ed5bc2e6d52342",
+      "bytes": 31618
+    },
+    "physicalEvidence": {
+      "frame": 7,
+      "roleTemplateInk": 4,
+      "roleTemplatePublicColor": "#333333",
+      "templatePixels": 19,
+      "matchingTemplatePixels": 13,
+      "exactFrameScope": "after.frames[6] from the winning action, also used by native completion proof",
+      "officialCompleted": true,
+      "whiteShapeNote": "All 17 white source-shape pixels also appear at the destination. That does not erase the retained exit pixels or make the complete 6x6 role template identical. The inherited partial observation is preserved."
+    },
+    "disposition": "Keep all three inherited channels; do not turn official score into full physical arrival. The physical partial-template producer is highlighted-route.ts::exitEvidence; composition of its return belongs to common result language."
+  },
+  "qualityRating": {
+    "scope": "Only the five changed transfer actions A39,A41,A72,A74,A76, each reviewed with preceding public observation and all three fields. This is a sampled transfer score, not L4, L6 or whole-game score.",
+    "legacyExcluded": true,
+    "scores": {
+      "clarity": {
+        "score": 3.5,
+        "reason": "Entrance, actor, other portal and exit are concrete; unrelated or unlocated support wording remains confusing on L6 transfers."
+      },
+      "fidelity": {
+        "score": 3.5,
+        "reason": "Endpoints, route lengths, directional reuse and provisional collection are faithful; the support premise is not localized to relevant route use and physical Observed is omitted."
+      },
+      "continuity": {
+        "score": 2.5,
+        "reason": "The transfer plan is readable across immediate predecessors, but generic Observed hides collection confirmation and the fact learned for later reuse."
+      },
+      "evidence": {
+        "score": 3.5,
+        "reason": "All five packets trace pre-command facts and public returns, including directional A72 proof; generic support and pixel-total results still leave readers to recover the key physical link from artifacts."
+      },
+      "decisiveCoverage": {
+        "score": 5,
+        "numerator": 5,
+        "denominator": 5,
+        "method": "Every actual dedicated-helper transfer in this native run has three composed candidate fields, retained facts and prior references. Scope is the five modified transfer decisions only; this is structural presence, not semantic admission."
+      }
+    },
+    "outOf5": 3.6,
+    "formula": "(3.5 + 3.5 + 2.5 + 3.5 + 5) / 5 = 3.6",
+    "historicalWholeGameRating": {
+      "score": 2.4,
+      "maxScore": 5,
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "reviewExtent": "sampled",
+      "reviewCoverage": {
+        "reviewedSamples": 5,
+        "totalOperations": 83,
+        "sampledVariants": 5,
+        "observedVariants": 23,
+        "completedLevels": 6,
+        "targetLevels": 6
+      },
+      "changedInThisPass": false
+    }
+  },
+  "nextAction": "Apply the scoped support-departure correction and tests in the dedicated helper for series-02b; freeze a new SHA and replay CAVA from L1, keeping the same 83-action trace/budgets. Reread A72/A74/A76 exact Why/Check and all modified transfer returns. Reconcile the six current exact admission candidates later; keep all Observed inherited. Then continue the DAME source correction for series03."
+}

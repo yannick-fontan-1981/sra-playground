@@ -1,0 +1,996 @@
+{
+  "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+  "note": "Observed F consumers, not an exhaustive guarantee of theoretical reachability. Cross-lot consumers imply common integration.",
+  "games": {
+    "VOIS": {
+      "sic_verify_reference_placement": {
+        "actions": 1,
+        "consumers": [
+          "VOIS"
+        ],
+        "outsideLot5": []
+      },
+      "sic_learn_reference_placement": {
+        "actions": 195,
+        "consumers": [
+          "VOIS"
+        ],
+        "outsideLot5": []
+      }
+    },
+    "VC33": {
+      "sic_verify_band_transfer": {
+        "actions": 192,
+        "consumers": [
+          "VC33"
+        ],
+        "outsideLot5": []
+      }
+    },
+    "VALV": {
+      "sic_field_isolation": {
+        "actions": 57,
+        "consumers": [
+          "VALV"
+        ],
+        "outsideLot5": []
+      }
+    },
+    "TRIA": {
+      "sic_field_repair": {
+        "actions": 1,
+        "consumers": [
+          "TRIA",
+          "SYME",
+          "DNOI"
+        ],
+        "outsideLot5": [
+          "SYME",
+          "DNOI"
+        ]
+      },
+      "sic_cavity_access": {
+        "actions": 9,
+        "consumers": [
+          "WA30",
+          "TRIA",
+          "THER",
+          "FITE",
+          "DC22",
+          "CN04",
+          "AS66"
+        ],
+        "outsideLot5": [
+          "WA30",
+          "THER",
+          "FITE",
+          "DC22",
+          "CN04",
+          "AS66"
+        ]
+      },
+      "sic_public_input_exploration": {
+        "actions": 4,
+        "consumers": [
+          "UPST",
+          "TRIA",
+          "TRCP",
+          "THER",
+          "SS05",
+          "SS04",
+          "SS03",
+          "SS02",
+          "SS01",
+          "SMLP",
+          "SERI",
+          "SEQN",
+          "SELE",
+          "REGN",
+          "RECR",
+          "ONDE",
+          "LS20",
+          "LF52",
+          "GRAV",
+          "GORI",
+          "GMAP",
+          "GLOB",
+          "FITE",
+          "DC22",
+          "CONN",
+          "COMB",
+          "CATR"
+        ],
+        "outsideLot5": [
+          "UPST",
+          "THER",
+          "SS05",
+          "SS04",
+          "SS03",
+          "SS02",
+          "SS01",
+          "SMLP",
+          "SERI",
+          "SEQN",
+          "SELE",
+          "REGN",
+          "RECR",
+          "LF52",
+          "GORI",
+          "FITE",
+          "DC22",
+          "CONN",
+          "COMB",
+          "CATR"
+        ]
+      },
+      "sic_test_prepared_effects": {
+        "actions": 1,
+        "consumers": [
+          "ZIPP",
+          "WA30",
+          "TU93",
+          "TRIA",
+          "TN36",
+          "TICT",
+          "TEQU",
+          "SS04",
+          "SS01",
+          "SK48",
+          "SC25",
+          "REGN",
+          "RECR",
+          "PRTL",
+          "PORT",
+          "LKEY",
+          "LF52",
+          "HOLE",
+          "GRIL",
+          "GLOB",
+          "GIGO",
+          "GABA",
+          "G50T",
+          "ETAG",
+          "DC22",
+          "CWSE",
+          "CONN",
+          "COLM",
+          "CGWL",
+          "CAVA",
+          "CATR",
+          "CASC"
+        ],
+        "outsideLot5": [
+          "ZIPP",
+          "WA30",
+          "TU93",
+          "TN36",
+          "TICT",
+          "SS04",
+          "SS01",
+          "SK48",
+          "SC25",
+          "REGN",
+          "RECR",
+          "PRTL",
+          "PORT",
+          "LKEY",
+          "LF52",
+          "HOLE",
+          "GRIL",
+          "GIGO",
+          "GABA",
+          "G50T",
+          "ETAG",
+          "DC22",
+          "CWSE",
+          "CONN",
+          "COLM",
+          "CGWL",
+          "CAVA",
+          "CATR"
+        ]
+      },
+      "sic_compose_observed_actuator_effects": {
+        "actions": 104,
+        "consumers": [
+          "TRIA"
+        ],
+        "outsideLot5": []
+      }
+    },
+    "TRCP": {
+      "sic_public_input_exploration": {
+        "actions": 54,
+        "consumers": [
+          "UPST",
+          "TRIA",
+          "TRCP",
+          "THER",
+          "SS05",
+          "SS04",
+          "SS03",
+          "SS02",
+          "SS01",
+          "SMLP",
+          "SERI",
+          "SEQN",
+          "SELE",
+          "REGN",
+          "RECR",
+          "ONDE",
+          "LS20",
+          "LF52",
+          "GRAV",
+          "GORI",
+          "GMAP",
+          "GLOB",
+          "FITE",
+          "DC22",
+          "CONN",
+          "COMB",
+          "CATR"
+        ],
+        "outsideLot5": [
+          "UPST",
+          "THER",
+          "SS05",
+          "SS04",
+          "SS03",
+          "SS02",
+          "SS01",
+          "SMLP",
+          "SERI",
+          "SEQN",
+          "SELE",
+          "REGN",
+          "RECR",
+          "LF52",
+          "GORI",
+          "FITE",
+          "DC22",
+          "CONN",
+          "COMB",
+          "CATR"
+        ]
+      },
+      "sic_verify_channel_access": {
+        "actions": 186,
+        "consumers": [
+          "TRCP"
+        ],
+        "outsideLot5": []
+      }
+    },
+    "TR87": {
+      "sic_framed_contact": {
+        "actions": 8,
+        "consumers": [
+          "WA30",
+          "TR87",
+          "LS20",
+          "LS19"
+        ],
+        "outsideLot5": [
+          "WA30",
+          "LS19"
+        ]
+      },
+      "sic_verify_sequence_edits": {
+        "actions": 187,
+        "consumers": [
+          "TR87"
+        ],
+        "outsideLot5": []
+      },
+      "sic_verify_coupled_route": {
+        "actions": 4,
+        "consumers": [
+          "TU93",
+          "TR87",
+          "SS04",
+          "SS01",
+          "M0R0",
+          "LS19",
+          "GMAP",
+          "COLM",
+          "CN04",
+          "AS66"
+        ],
+        "outsideLot5": [
+          "TU93",
+          "SS04",
+          "SS01",
+          "M0R0",
+          "LS19",
+          "COLM",
+          "CN04",
+          "AS66"
+        ]
+      }
+    },
+    "TEQU": {
+      "sic_verify_combined_marks": {
+        "actions": 102,
+        "consumers": [
+          "TEQU"
+        ],
+        "outsideLot5": []
+      },
+      "sic_test_prepared_effects": {
+        "actions": 4,
+        "consumers": [
+          "ZIPP",
+          "WA30",
+          "TU93",
+          "TRIA",
+          "TN36",
+          "TICT",
+          "TEQU",
+          "SS04",
+          "SS01",
+          "SK48",
+          "SC25",
+          "REGN",
+          "RECR",
+          "PRTL",
+          "PORT",
+          "LKEY",
+          "LF52",
+          "HOLE",
+          "GRIL",
+          "GLOB",
+          "GIGO",
+          "GABA",
+          "G50T",
+          "ETAG",
+          "DC22",
+          "CWSE",
+          "CONN",
+          "COLM",
+          "CGWL",
+          "CAVA",
+          "CATR",
+          "CASC"
+        ],
+        "outsideLot5": [
+          "ZIPP",
+          "WA30",
+          "TU93",
+          "TN36",
+          "TICT",
+          "SS04",
+          "SS01",
+          "SK48",
+          "SC25",
+          "REGN",
+          "RECR",
+          "PRTL",
+          "PORT",
+          "LKEY",
+          "LF52",
+          "HOLE",
+          "GRIL",
+          "GIGO",
+          "GABA",
+          "G50T",
+          "ETAG",
+          "DC22",
+          "CWSE",
+          "CONN",
+          "COLM",
+          "CGWL",
+          "CAVA",
+          "CATR"
+        ]
+      }
+    },
+    "SS09": {
+      "sic_observed_actor_composition": {
+        "actions": 739,
+        "consumers": [
+          "SS09",
+          "SS08",
+          "SS07",
+          "SS06"
+        ],
+        "outsideLot5": [
+          "SS07"
+        ]
+      }
+    },
+    "SS08": {
+      "sic_observed_actor_composition": {
+        "actions": 463,
+        "consumers": [
+          "SS09",
+          "SS08",
+          "SS07",
+          "SS06"
+        ],
+        "outsideLot5": [
+          "SS07"
+        ]
+      }
+    },
+    "SS06": {
+      "sic_observed_actor_composition": {
+        "actions": 405,
+        "consumers": [
+          "SS09",
+          "SS08",
+          "SS07",
+          "SS06"
+        ],
+        "outsideLot5": [
+          "SS07"
+        ]
+      }
+    },
+    "RSWP": {
+      "sic_verify_matching_panel_configuration": {
+        "actions": 110,
+        "consumers": [
+          "RSWP"
+        ],
+        "outsideLot5": []
+      }
+    },
+    "REWI": {
+      "sic_follow_stable_reference": {
+        "actions": 31,
+        "consumers": [
+          "UPST",
+          "REWI",
+          "CATR"
+        ],
+        "outsideLot5": [
+          "UPST",
+          "CATR"
+        ]
+      }
+    },
+    "ONDE": {
+      "sic_public_input_exploration": {
+        "actions": 23,
+        "consumers": [
+          "UPST",
+          "TRIA",
+          "TRCP",
+          "THER",
+          "SS05",
+          "SS04",
+          "SS03",
+          "SS02",
+          "SS01",
+          "SMLP",
+          "SERI",
+          "SEQN",
+          "SELE",
+          "REGN",
+          "RECR",
+          "ONDE",
+          "LS20",
+          "LF52",
+          "GRAV",
+          "GORI",
+          "GMAP",
+          "GLOB",
+          "FITE",
+          "DC22",
+          "CONN",
+          "COMB",
+          "CATR"
+        ],
+        "outsideLot5": [
+          "UPST",
+          "THER",
+          "SS05",
+          "SS04",
+          "SS03",
+          "SS02",
+          "SS01",
+          "SMLP",
+          "SERI",
+          "SEQN",
+          "SELE",
+          "REGN",
+          "RECR",
+          "LF52",
+          "GORI",
+          "FITE",
+          "DC22",
+          "CONN",
+          "COMB",
+          "CATR"
+        ]
+      },
+      "sic_verify_periodic_profile_alignment": {
+        "actions": 21,
+        "consumers": [
+          "ONDE"
+        ],
+        "outsideLot5": []
+      }
+    },
+    "MOTO": {
+      "sic_arrange_turn_posts": {
+        "actions": 57,
+        "consumers": [
+          "MOTO"
+        ],
+        "outsideLot5": []
+      }
+    },
+    "LS20": {
+      "sic_framed_contact": {
+        "actions": 392,
+        "consumers": [
+          "WA30",
+          "TR87",
+          "LS20",
+          "LS19"
+        ],
+        "outsideLot5": [
+          "WA30",
+          "LS19"
+        ]
+      },
+      "sic_public_input_exploration": {
+        "actions": 1,
+        "consumers": [
+          "UPST",
+          "TRIA",
+          "TRCP",
+          "THER",
+          "SS05",
+          "SS04",
+          "SS03",
+          "SS02",
+          "SS01",
+          "SMLP",
+          "SERI",
+          "SEQN",
+          "SELE",
+          "REGN",
+          "RECR",
+          "ONDE",
+          "LS20",
+          "LF52",
+          "GRAV",
+          "GORI",
+          "GMAP",
+          "GLOB",
+          "FITE",
+          "DC22",
+          "CONN",
+          "COMB",
+          "CATR"
+        ],
+        "outsideLot5": [
+          "UPST",
+          "THER",
+          "SS05",
+          "SS04",
+          "SS03",
+          "SS02",
+          "SS01",
+          "SMLP",
+          "SERI",
+          "SEQN",
+          "SELE",
+          "REGN",
+          "RECR",
+          "LF52",
+          "GORI",
+          "FITE",
+          "DC22",
+          "CONN",
+          "COMB",
+          "CATR"
+        ]
+      }
+    },
+    "KATA": {
+      "sic_verify_preview_placement": {
+        "actions": 144,
+        "consumers": [
+          "KATA"
+        ],
+        "outsideLot5": []
+      }
+    },
+    "GRAV": {
+      "sic_public_input_exploration": {
+        "actions": 48,
+        "consumers": [
+          "UPST",
+          "TRIA",
+          "TRCP",
+          "THER",
+          "SS05",
+          "SS04",
+          "SS03",
+          "SS02",
+          "SS01",
+          "SMLP",
+          "SERI",
+          "SEQN",
+          "SELE",
+          "REGN",
+          "RECR",
+          "ONDE",
+          "LS20",
+          "LF52",
+          "GRAV",
+          "GORI",
+          "GMAP",
+          "GLOB",
+          "FITE",
+          "DC22",
+          "CONN",
+          "COMB",
+          "CATR"
+        ],
+        "outsideLot5": [
+          "UPST",
+          "THER",
+          "SS05",
+          "SS04",
+          "SS03",
+          "SS02",
+          "SS01",
+          "SMLP",
+          "SERI",
+          "SEQN",
+          "SELE",
+          "REGN",
+          "RECR",
+          "LF52",
+          "GORI",
+          "FITE",
+          "DC22",
+          "CONN",
+          "COMB",
+          "CATR"
+        ]
+      },
+      "sic_settle_pieces_at_matching_edges": {
+        "actions": 32,
+        "consumers": [
+          "GRAV"
+        ],
+        "outsideLot5": []
+      }
+    },
+    "GMAP": {
+      "sic_chart_route": {
+        "actions": 60,
+        "consumers": [
+          "GMAP"
+        ],
+        "outsideLot5": []
+      },
+      "sic_verify_coupled_route": {
+        "actions": 4,
+        "consumers": [
+          "TU93",
+          "TR87",
+          "SS04",
+          "SS01",
+          "M0R0",
+          "LS19",
+          "GMAP",
+          "COLM",
+          "CN04",
+          "AS66"
+        ],
+        "outsideLot5": [
+          "TU93",
+          "SS04",
+          "SS01",
+          "M0R0",
+          "LS19",
+          "COLM",
+          "CN04",
+          "AS66"
+        ]
+      },
+      "sic_public_input_exploration": {
+        "actions": 5,
+        "consumers": [
+          "UPST",
+          "TRIA",
+          "TRCP",
+          "THER",
+          "SS05",
+          "SS04",
+          "SS03",
+          "SS02",
+          "SS01",
+          "SMLP",
+          "SERI",
+          "SEQN",
+          "SELE",
+          "REGN",
+          "RECR",
+          "ONDE",
+          "LS20",
+          "LF52",
+          "GRAV",
+          "GORI",
+          "GMAP",
+          "GLOB",
+          "FITE",
+          "DC22",
+          "CONN",
+          "COMB",
+          "CATR"
+        ],
+        "outsideLot5": [
+          "UPST",
+          "THER",
+          "SS05",
+          "SS04",
+          "SS03",
+          "SS02",
+          "SS01",
+          "SMLP",
+          "SERI",
+          "SEQN",
+          "SELE",
+          "REGN",
+          "RECR",
+          "LF52",
+          "GORI",
+          "FITE",
+          "DC22",
+          "CONN",
+          "COMB",
+          "CATR"
+        ]
+      }
+    },
+    "GLOB": {
+      "sic_program_origin": {
+        "actions": 12,
+        "consumers": [
+          "GLOB"
+        ],
+        "outsideLot5": []
+      },
+      "sic_test_prepared_effects": {
+        "actions": 6,
+        "consumers": [
+          "ZIPP",
+          "WA30",
+          "TU93",
+          "TRIA",
+          "TN36",
+          "TICT",
+          "TEQU",
+          "SS04",
+          "SS01",
+          "SK48",
+          "SC25",
+          "REGN",
+          "RECR",
+          "PRTL",
+          "PORT",
+          "LKEY",
+          "LF52",
+          "HOLE",
+          "GRIL",
+          "GLOB",
+          "GIGO",
+          "GABA",
+          "G50T",
+          "ETAG",
+          "DC22",
+          "CWSE",
+          "CONN",
+          "COLM",
+          "CGWL",
+          "CAVA",
+          "CATR",
+          "CASC"
+        ],
+        "outsideLot5": [
+          "ZIPP",
+          "WA30",
+          "TU93",
+          "TN36",
+          "TICT",
+          "SS04",
+          "SS01",
+          "SK48",
+          "SC25",
+          "REGN",
+          "RECR",
+          "PRTL",
+          "PORT",
+          "LKEY",
+          "LF52",
+          "HOLE",
+          "GRIL",
+          "GIGO",
+          "GABA",
+          "G50T",
+          "ETAG",
+          "DC22",
+          "CWSE",
+          "CONN",
+          "COLM",
+          "CGWL",
+          "CAVA",
+          "CATR"
+        ]
+      },
+      "sic_public_input_exploration": {
+        "actions": 58,
+        "consumers": [
+          "UPST",
+          "TRIA",
+          "TRCP",
+          "THER",
+          "SS05",
+          "SS04",
+          "SS03",
+          "SS02",
+          "SS01",
+          "SMLP",
+          "SERI",
+          "SEQN",
+          "SELE",
+          "REGN",
+          "RECR",
+          "ONDE",
+          "LS20",
+          "LF52",
+          "GRAV",
+          "GORI",
+          "GMAP",
+          "GLOB",
+          "FITE",
+          "DC22",
+          "CONN",
+          "COMB",
+          "CATR"
+        ],
+        "outsideLot5": [
+          "UPST",
+          "THER",
+          "SS05",
+          "SS04",
+          "SS03",
+          "SS02",
+          "SS01",
+          "SMLP",
+          "SERI",
+          "SEQN",
+          "SELE",
+          "REGN",
+          "RECR",
+          "LF52",
+          "GORI",
+          "FITE",
+          "DC22",
+          "CONN",
+          "COMB",
+          "CATR"
+        ]
+      },
+      "sic_recheck_directional_controls": {
+        "actions": 2,
+        "consumers": [
+          "REGN",
+          "GLOB"
+        ],
+        "outsideLot5": [
+          "REGN"
+        ]
+      },
+      "sic_test_observed_compositions": {
+        "actions": 1,
+        "consumers": [
+          "REGN",
+          "GLOB",
+          "DC22",
+          "CATR"
+        ],
+        "outsideLot5": [
+          "REGN",
+          "DC22",
+          "CATR"
+        ]
+      }
+    },
+    "DICO": {
+      "sic_subset_experiment": {
+        "actions": 71,
+        "consumers": [
+          "LP85",
+          "DICO"
+        ],
+        "outsideLot5": [
+          "LP85"
+        ]
+      }
+    },
+    "CASC": {
+      "sic_gated_cascade": {
+        "actions": 93,
+        "consumers": [
+          "CASC"
+        ],
+        "outsideLot5": []
+      },
+      "sic_test_prepared_effects": {
+        "actions": 2,
+        "consumers": [
+          "ZIPP",
+          "WA30",
+          "TU93",
+          "TRIA",
+          "TN36",
+          "TICT",
+          "TEQU",
+          "SS04",
+          "SS01",
+          "SK48",
+          "SC25",
+          "REGN",
+          "RECR",
+          "PRTL",
+          "PORT",
+          "LKEY",
+          "LF52",
+          "HOLE",
+          "GRIL",
+          "GLOB",
+          "GIGO",
+          "GABA",
+          "G50T",
+          "ETAG",
+          "DC22",
+          "CWSE",
+          "CONN",
+          "COLM",
+          "CGWL",
+          "CAVA",
+          "CATR",
+          "CASC"
+        ],
+        "outsideLot5": [
+          "ZIPP",
+          "WA30",
+          "TU93",
+          "TN36",
+          "TICT",
+          "SS04",
+          "SS01",
+          "SK48",
+          "SC25",
+          "REGN",
+          "RECR",
+          "PRTL",
+          "PORT",
+          "LKEY",
+          "LF52",
+          "HOLE",
+          "GRIL",
+          "GIGO",
+          "GABA",
+          "G50T",
+          "ETAG",
+          "DC22",
+          "CWSE",
+          "CONN",
+          "COLM",
+          "CGWL",
+          "CAVA",
+          "CATR"
+        ]
+      }
+    }
+  }
+}

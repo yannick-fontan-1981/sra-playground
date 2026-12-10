@@ -1,4 +1,4 @@
-import { legendRecolorChoice } from './choice-visual-rationales.ts';
+import { legendRecolorRegionChoice } from './choice-legend-recolor-rationale.ts';
 import { measure } from '../logos-engine/v6-topological-recolor-geometry.ts';
 import { isJsonObject } from '../logos-engine/canonical.ts';
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
@@ -27,7 +27,7 @@ const graph = compileStrategyGraph({ id: 'match_region_topology_to_visible_legen
 
 type Region = { bbox: NativeBox; cells: NativePoint[]; value: number };
 type Body = Region & { target: number; partial_topology: boolean; relation_kind: 'shell' | 'surround' | 'pocket';
-  pocket_count: number | null; example?: NativeBox };
+  pocket_count: number | null; example?: NativeBox; evidence?: NativeRecord };
 type Scene = { field: NativeBox; legend: NativeBox; wells: Region[]; bodies: Body[]; reduced_examples?: true };
 type State = { epoch: number; scene: Scene; active: number | null; count: number; stopped: boolean; evidence: string[];
   selectionRef?: string };
@@ -122,7 +122,8 @@ export function createSicLegendRecolor(family = legendRecolorId): NativeFamily<P
         strategy = local.active !== body.target || active !== body.target ? 'acquire_legend_pigment' : 'apply_legend_pigment';
       }
       const selecting = strategy === 'acquire_legend_pigment';
-      const site = selecting ? scene.wells.find(well => well.value === body.target) : body;
+      const swatch = scene.wells.find(well => well.value === body.target);
+      const site = selecting ? swatch : body;
       if (!site || !site.cells.length) return null;
       const [l, t, r, b] = site.bbox;
       const center: NativePoint = [Math.floor((l + r) / 2), Math.floor((t + b) / 2)];
@@ -143,9 +144,13 @@ export function createSicLegendRecolor(family = legendRecolorId): NativeFamily<P
       const remainingRegions = unfinished.length === 1 ? 'This is the last region still needing its example color.'
         : `${unfinished.length} regions still need their example colors.`;
       const explanation = {
-        choice: legendRecolorChoice({ relation: body.relation_kind, pockets: body.pocket_count ?? null,
+        choice: legendRecolorRegionChoice({ relation: body.relation_kind, pockets: body.pocket_count ?? null,
           partialTopology: !!body.partial_topology, target: body.target, active, selecting,
-          shellPriority: shells.length > 0, unfinished: unfinished.length, pending: pending.length }, evidence),
+          retainedActive: local.active,
+          shellPriority: shells.length > 0, unfinished: unfinished.length, pending: pending.length,
+          regionBounds: body.bbox, regionAnchor: selecting ? body.cells[0]! : point, regionCells: body.cells,
+          exampleBounds: body.example ?? null, swatchBounds: swatch?.bbox ?? null,
+          field: scene.field, legend: scene.legend, click: point, topologyEvidence: body.evidence ?? null }, evidence),
         why: selecting ? `${topology} The example uses ${pigment} here, so select that swatch before painting.`
           : `${topology} The selected ${pigment} matches that example. ${remainingRegions}`,
         expected: selecting ? `Check whether the ${pigment} swatch gains the selection border while the field stays in place.`

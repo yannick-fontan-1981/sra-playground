@@ -1,4 +1,4 @@
-import { cargoChoiceRationale } from './choice-route-rationales.ts';
+import { cargoChoiceRationale, type CargoChoiceFacts } from './choice-pivot-cargo-rationale.ts';
 import { withCargoExpectation } from './choice-cargo-expectation.ts';
 import { cargoOperationReceipt, linkedCargoOperation, retainCargoOperation, type CargoOperationEvidence, type CargoOperationReceipt } from './cargo-operation-evidence.ts';
 import { geometricComponents } from '../logos-engine/v6-native-observer.ts';
@@ -23,6 +23,7 @@ type Intent = 'move' | 'attach' | 'turn' | 'drop';
 type Move = { input: string; intent: Intent; next: Position; subject: number };
 type CargoPlan = { length: number; method: 'shorter_sequences_first' | 'compare_placements' };
 type Memory = { epoch: number; layout: Layout; at: Position; steps: Move[]; plan?: CargoPlan;
+  recentSplit?: CargoChoiceFacts['recentSplit'];
   refs: string[]; moves: boolean; interactions: Intent[]; failed: boolean; operationEvidence?: CargoOperationEvidence };
 type Landing = { point: NativePoint; pixels?: number[] };
 type Proposal = NativeProposal & { local: Memory; move: Move; needId: string; landings?: Landing[][]; floorSamples?: string[] };
@@ -119,6 +120,7 @@ function compareCargoApproaches(layout: Layout, at: Position, selected: string, 
   }
   let shortestAlternative = Infinity;
   let otherStarts: string[] = [];
+  let otherInputs: string[] = [];
   const alternatives = directions.filter(([input]) => input !== selected).map(([input, dx, dy]) => {
     const id = publicActionLabels[input] ?? input;
     const landing = shift(at.actor, dx, dy);
@@ -130,8 +132,8 @@ function compareCargoApproaches(layout: Layout, at: Position, selected: string, 
     if (remaining === undefined) return { id, applicability: 'applicable', result: 'no_plan',
       reason: 'The move fits here. The mapped free cells give this arrangement no route to the planned position for the next interaction.' };
     const count = remaining + 1;
-    if (count < shortestAlternative) { shortestAlternative = count; otherStarts = [id]; }
-    else if (count === shortestAlternative) otherStarts.push(id);
+    if (count < shortestAlternative) { shortestAlternative = count; otherStarts = [id]; otherInputs = [input]; }
+    else if (count === shortestAlternative) { otherStarts.push(id); otherInputs.push(input); }
     return { id, applicability: 'applicable', result: 'lower_priority', reason: count === plannedMoves
       ? `This route reaches the same position in ${moveCount(count)} and leaves the same arrangement for the next action.`
       : `This route reaches the same place for the next action in ${moveCount(count)}. The current plan reaches it in ${moveCount(plannedMoves)}.` };
@@ -142,7 +144,7 @@ function compareCargoApproaches(layout: Layout, at: Position, selected: string, 
     : shortestAlternative === plannedMoves
       ? `Starting with ${start} can reach the same arrangement in the same number of moves.`
       : `The shortest route to the same position starting with ${start} takes ${moveCount(shortestAlternative)}.`;
-  return { alternatives, comparison };
+  return { alternatives, comparison, facts: { plannedMoves, stance, shortestAlternative: Number.isFinite(shortestAlternative) ? shortestAlternative : null, otherInputs } };
 }
 
 function explainDeliveryOrder({ steps, plan }: Memory, index: number): string {
@@ -229,18 +231,54 @@ function explainCargoStep(local: Memory, move: Move, index: number) {
   }
 }
 
+// Use the selected path only. A lateral step may increase the distance to
+// the stance. Check the later input *here* with the search's clearance rule.
+function cargoDetour(local: Memory, at: Position, index: number, nextIndex: number, stance: NativePoint) {
+  const move = local.steps[index]!;
+  const distance = ([x, y]: NativePoint) => Math.abs(x - stance[0]) + Math.abs(y - stance[1]);
+  if (distance(move.next.actor) <= distance(at.actor)) return;
+  let bend = index + 1;
+  while (bend < nextIndex && local.steps[bend]!.input === move.input) bend++;
+  if (bend >= nextIndex) return;
+  const input = local.steps[bend]!.input, start = local.steps[bend - 1]!.next.actor;
+  const direction = directions.find(([key]) => key === input);
+  if (!direction || distance(local.steps[bend]!.next.actor) >= distance(start)) return;
+  const [, dx, dy] = direction, floor = new Set(local.layout.floor), free = cargoClearance(floor, at);
+  const occupied = [at.actor, ...(at.held < 0 ? [] : at.cargo[at.held]!)];
+  const origin = occupied.find(p => !free(shift(p, dx, dy)));
+  const blocked = origin && shift(origin, dx, dy);
+  return { input, start, ...(blocked && origin ? { conflict: { origin, blocked, occupied: floor.has(key(blocked)) } } : {}) };
+}
+
 function explainCargoChoice(local: Memory, move: Move, index: number, evidence: readonly string[]) {
   const at = local.steps[index - 1]?.next ?? local.at;
   const nextIndex = local.steps.findIndex((step, i) => i > index && step.intent !== 'move');
   const next = local.steps[nextIndex];
   const subject = move.subject >= 0 ? move.subject : next?.subject ?? -1;
-  const placement = subject >= 0 ? local.steps.find((step, i) => i >= index && step.intent === 'drop' && step.subject === subject)?.next.cargo[subject] : undefined;
+  const releaseIndex = subject >= 0 ? local.steps.findIndex((step, i) => i >= index && step.intent === 'drop' && step.subject === subject) : -1;
+  const release = local.steps[releaseIndex], placement = release?.next.cargo[subject];
   const rotated = move.intent === 'turn' ? move.next.cargo[move.subject] : undefined;
+  const remainingTurns = rotated && rotated.length > 1 && next?.intent === 'turn' && release
+    ? local.steps.slice(index + 1, releaseIndex).filter(step => step.intent !== 'move') : [];
   const known = move.intent === 'move' ? local.moves : local.interactions.includes(move.intent);
+  const approach = nextIndex > index ? nextIndex - index : null;
+  const stance = next ? local.steps[nextIndex - 1]!.next.actor : undefined;
+  const detour = move.intent === 'move' && stance ? cargoDetour(local, at, index, nextIndex, stance) : undefined;
+  const comparison = move.intent === 'move' && index === 0 && stance && approach
+    ? compareCargoApproaches(local.layout, at, move.input, stance, approach)?.facts : undefined;
+  const deliveries = index === 0 && local.plan?.length === local.steps.length ? local.steps.filter(step => step.intent === 'drop') : [];
+  const firstDelivery = deliveries[0];
+  const remainingGroups = new Set(deliveries.slice(1).filter(step => step.subject !== firstDelivery?.subject).map(step => step.subject)).size;
   const choice = cargoChoiceRationale({ intent: move.intent, input: move.input, subject: move.subject,
     known, at, next: move.next,
+    ...(detour ? { detour } : {}),
+    ...(index === 0 && local.recentSplit && local.recentSplit.afterRef === evidence[0]
+      ? { recentSplit: local.recentSplit } : {}),
+    ...(release && remainingTurns.length && remainingTurns.every(step => step.intent === 'turn' && step.subject === subject)
+      ? { turnPath: { releaseActor: release.next.actor, pivots: remainingTurns.map(step => step.next.actor) } } : {}),
     ...(next ? { nextInteraction: { intent: next.intent, subject: next.subject, actor: next.next.actor, cargo: next.next.cargo } } : {}),
-    approach: nextIndex > index ? nextIndex - index : null, placement,
+    approach, placement, ...(comparison ? { approachComparison: comparison } : {}),
+    ...(firstDelivery && remainingGroups ? { deliveryOrder: { firstPlacement: firstDelivery.next.cargo[firstDelivery.subject]!, remainingGroups } } : {}),
     fitsAfterTurn: !!(rotated && placement && cargoFootprint(placement) === cargoFootprint(rotated)
       && cargoFootprint(placement) !== cargoFootprint(at.cargo[move.subject]!)),
     turningCell: local.layout.pivot.includes(key(at.actor)), plan: local.plan, index, totalSteps: local.steps.length,
@@ -754,6 +792,10 @@ export function createSicPivotCargo(family = pivotCargoId, transferObservedMotio
           length: steps.length, method: direct ? 'shorter_sequences_first' : 'compare_placements',
         } : undefined;
         state = { ...local, layout: split.layout, at: split.next, steps: steps ?? [], plan, failed: !steps,
+          // The first measured attachment may be older. Keep the return that
+          // actually changed this grouping for the first revised choice only.
+          recentSplit: { subject: move.subject, changed: split.changed, resting: split.resting,
+            beforeRef: before.observation_ref, afterRef: after.observation_ref },
           operationEvidence: local.operationEvidence?.attach ? local.operationEvidence : retainCargoOperation(local.operationEvidence,
             acquiredCargoOperation(local, move, before.observation_ref, after.observation_ref, 'attachment_subset',
               { refinement: { attached: split.changed, resting: split.resting, wholeGroupPrediction: 'refuted' } })),
@@ -774,6 +816,7 @@ export function createSicPivotCargo(family = pivotCargoId, transferObservedMotio
         moves: local.moves || matched && move.intent === 'move',
         interactions: matched && !local.interactions.includes(move.intent) ? [...local.interactions, move.intent] : local.interactions,
         refs: matched ? [...local.refs.slice(-5), after.observation_ref] : local.refs };
+      delete state.recentSplit;
       const cite = matched && (move.intent !== 'move' || !local.moves);
       if (!cite) return { events: [] };
       const { layout } = local;

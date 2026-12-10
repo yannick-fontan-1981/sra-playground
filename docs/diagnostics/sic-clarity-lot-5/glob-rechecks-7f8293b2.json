@@ -1,0 +1,370 @@
+{
+  "schema": "sic.lot5-glob-rechecks.v1",
+  "game": "GLOB",
+  "level": 6,
+  "sourceSha": "7f8293b2ffd15077414e98a827f1f7c50bc97ba4",
+  "runId": 48476838310,
+  "artifactId": 16368867565,
+  "archiveSha256": "271f38d18ab88c3d77ae0eba30b33d19622369cb83a34b61e3b54bc249957e90",
+  "file": "series-2b.jsonl.audit.jsonl",
+  "convention": "Raw [x,y] and inclusive boxes are zero-based. Frame 0 precedes the gesture. Other frame indexes are one-based.",
+  "locators": {
+    "35": {
+      "offset": 102177720,
+      "bytes": 216994,
+      "sha256": "ad0377a113231b7a5779db77e31d6eacab57a4a1dca35f67eaec7ec53d9fc415",
+      "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:35:frame:31786f85cd685073",
+      "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:36:frame:31786f85cd685073"
+    },
+    "36": {
+      "offset": 102394714,
+      "bytes": 217102,
+      "sha256": "6041e7e75d619ceda4bfa8966fa9180cb18a3cb3e11b4ed4410d5524c177df61",
+      "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:36:frame:31786f85cd685073",
+      "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:37:frame:31786f85cd685073"
+    },
+    "39": {
+      "offset": 103070539,
+      "bytes": 239025,
+      "sha256": "b705efedb108c744e4c178aaa61cb927e91a87e731f237ababfc90189175db97",
+      "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:39:frame:31786f85cd685073",
+      "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:40:frame:3aac38881fa77502"
+    },
+    "61": {
+      "offset": 109337856,
+      "bytes": 236512,
+      "sha256": "7822a4c3c61b3775f5e274b8e289a740e85dc92c9b445cd828c9581507e22943",
+      "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:61:frame:31786f85cd685073",
+      "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:62:frame:8b1fdd8e1fd2cfdb"
+    },
+    "69": {
+      "offset": 111101387,
+      "bytes": 901901,
+      "sha256": "f9e398a856fd82b254e110f3270742b371bc5493dae700013ffa3119e0769f01",
+      "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:69:frame:3aac38881fa77502",
+      "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:70:frame:31786f85cd685073"
+    },
+    "72": {
+      "offset": 113122464,
+      "bytes": 229236,
+      "sha256": "f1783378988479ba732bfebb5cda1f807f7d9811f6e39b4231416e0ac9db5e39",
+      "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:72:frame:3aac38881fa77502",
+      "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:73:frame:3aac38881fa77502"
+    },
+    "73": {
+      "offset": 113351700,
+      "bytes": 228079,
+      "sha256": "da6e32b391a73662e1c8fc9f97106c17dd4a80782b5ece75cb8e155b10a86c24",
+      "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:73:frame:3aac38881fa77502",
+      "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:74:frame:3aac38881fa77502"
+    },
+    "74": {
+      "offset": 113579779,
+      "bytes": 867387,
+      "sha256": "cf071e7b37f3bf85a918c4423922cf616b2f4b5b328dc07f0f972da61351d6d6",
+      "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:74:frame:3aac38881fa77502",
+      "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:75:frame:31786f85cd685073"
+    },
+    "75": {
+      "offset": 114447166,
+      "bytes": 862028,
+      "sha256": "baa00841c9ebcc27c713ba0c02dc567cc522feaa03501a913094ca1438de8dff",
+      "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:75:frame:31786f85cd685073",
+      "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:76:frame:31786f85cd685073"
+    },
+    "76": {
+      "offset": 115309194,
+      "bytes": 204684,
+      "sha256": "d853fb5635e59e4b0866c3501206c07424c18ff61bb16ec1bb24c0fd25af80e7",
+      "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:76:frame:31786f85cd685073",
+      "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:77:frame:3aac38881fa77502"
+    }
+  },
+  "steps": [
+    {
+      "action": 72,
+      "gesture": 41,
+      "family": "sic_public_input_exploration",
+      "command": "ACTION6:31,50",
+      "measured": {
+        "changedPixels": 0,
+        "regions": 0,
+        "largest": null,
+        "frames": 1,
+        "transientOrSettled": false,
+        "commandsBefore": [
+          5,
+          6,
+          7
+        ],
+        "commandsAfter": [
+          5,
+          6,
+          7
+        ],
+        "sameCommands": true
+      }
+    },
+    {
+      "action": 73,
+      "gesture": 42,
+      "family": "sic_public_input_exploration",
+      "command": "ACTION6:31,37",
+      "measured": {
+        "changedPixels": 0,
+        "regions": 0,
+        "largest": null,
+        "frames": 1,
+        "transientOrSettled": false,
+        "commandsBefore": [
+          5,
+          6,
+          7
+        ],
+        "commandsAfter": [
+          5,
+          6,
+          7
+        ],
+        "sameCommands": true
+      }
+    },
+    {
+      "action": 74,
+      "gesture": 43,
+      "family": "sic_recheck_directional_controls",
+      "command": "ACTION5",
+      "measured": {
+        "changedPixels": 312,
+        "regions": 13,
+        "largest": {
+          "pixels": 55,
+          "bbox": [
+            2,
+            40,
+            10,
+            48
+          ]
+        },
+        "frames": 78,
+        "transientOrSettled": true,
+        "commandsBefore": [
+          5,
+          6,
+          7
+        ],
+        "commandsAfter": [
+          5,
+          6,
+          7
+        ],
+        "sameCommands": true
+      },
+      "preDecision": {
+        "stage": "compare",
+        "catalogIndex": 0,
+        "selected": "ACTION5",
+        "nextCatalogEntry": "ACTION6:2,44",
+        "otherCatalogEntries": 30,
+        "order": "non_solid",
+        "refs": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:74:frame:3aac38881fa77502"
+        ],
+        "activeComparator": null,
+        "selectedTests": null,
+        "alternativeTests": null
+      },
+      "texts": {
+        "inherited": {
+          "why": "The effect of Space is still open on this board. SIC checks for a response to this input. This comparison has no recorded tests of Space or Click at row 45, column 3. The test order breaks the tie by putting Space first. There are 30 other inputs to test on this board.",
+          "check": "Watch for a visible response, including one that appears briefly and disappears. Also check whether the available commands change.",
+          "observed": "A patch of 55 connected pixels changed between row 41, column 3 and row 49, column 11. 12 other regions changed."
+        },
+        "composed": {
+          "why": null,
+          "check": null,
+          "observed": "312 pixels changed."
+        }
+      },
+      "verdicts": {
+        "why": "retain_orange",
+        "check": "retain_orange",
+        "observed": "retain_orange"
+      }
+    },
+    {
+      "action": 75,
+      "gesture": 44,
+      "family": "sic_recheck_directional_controls",
+      "command": "ACTION6:2,44",
+      "measured": {
+        "changedPixels": 0,
+        "regions": 0,
+        "largest": null,
+        "frames": 1,
+        "transientOrSettled": false,
+        "commandsBefore": [
+          5,
+          6,
+          7
+        ],
+        "commandsAfter": [
+          5,
+          6,
+          7
+        ],
+        "sameCommands": true
+      },
+      "preDecision": {
+        "stage": "click",
+        "catalogIndex": 1,
+        "selected": "ACTION6:2,44",
+        "nextCatalogEntry": "ACTION6:12,44",
+        "otherCatalogEntries": 30,
+        "order": "non_solid",
+        "refs": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:75:frame:31786f85cd685073",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:74:frame:3aac38881fa77502"
+        ],
+        "activeComparator": null,
+        "selectedTests": null,
+        "alternativeTests": null,
+        "point": [
+          2,
+          44
+        ],
+        "bbox": [
+          2,
+          40,
+          10,
+          48
+        ]
+      },
+      "texts": {
+        "inherited": {
+          "why": "A click on the position at row 45, column 3 tests whether that spot responds on its own or affects another part of the board. This comparison has no recorded tests of Click at row 45, column 3 or Click at row 45, column 13. The test order breaks the tie by putting Click at row 45, column 3 first. There are 30 other inputs to test on this board.",
+          "check": "Compare the clicked area with the rest of the board. Check for a local change, a change elsewhere, or a change in available commands.",
+          "observed": "The settled image and the available commands stayed the same."
+        },
+        "composed": {
+          "why": null,
+          "check": null,
+          "observed": "The board did not change after Click at pixel (3, 45)."
+        }
+      },
+      "verdicts": {
+        "why": "retain_orange",
+        "check": "retain_orange",
+        "observed": "retain_orange"
+      }
+    },
+    {
+      "action": 76,
+      "gesture": 45,
+      "family": "sic_test_prepared_effects",
+      "command": "ACTION6:34,17",
+      "measured": {
+        "changedPixels": 312,
+        "regions": 13,
+        "largest": {
+          "pixels": 55,
+          "bbox": [
+            2,
+            40,
+            10,
+            48
+          ]
+        },
+        "frames": 1,
+        "transientOrSettled": true,
+        "commandsBefore": [
+          5,
+          6,
+          7
+        ],
+        "commandsAfter": [
+          5,
+          6,
+          7
+        ],
+        "sameCommands": true
+      },
+      "priorMeasurements": {
+        "actions": [
+          39,
+          61
+        ],
+        "sites": [
+          [
+            34,
+            17
+          ],
+          [
+            31,
+            12
+          ]
+        ],
+        "inksAfter74To76": [
+          [
+            5,
+            5
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            6,
+            5
+          ]
+        ],
+        "trial": {
+          "action": "ACTION6:34,17",
+          "from": "00",
+          "expected": "10",
+          "target": "11",
+          "evidence": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:40:frame:3aac38881fa77502",
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:62:frame:8b1fdd8e1fd2cfdb"
+          ]
+        },
+        "restoresSettledBoardBeforeAction": 74,
+        "limit": "The two earlier control measurements support the A76 trial. The A75 click did not establish this rule."
+      }
+    }
+  ],
+  "retrospectiveLink": {
+    "point": [
+      2,
+      44
+    ],
+    "transitions": [
+      [
+        0,
+        "#FFFFFF"
+      ],
+      [
+        9,
+        "#333333"
+      ],
+      [
+        62,
+        "#FF851B"
+      ],
+      [
+        66,
+        "#333333"
+      ],
+      [
+        70,
+        "#FF851B"
+      ],
+      [
+        74,
+        "#333333"
+      ]
+    ],
+    "limit": "A75 tests a point on the boundary of the largest A74 patch. Overlap does not prove that the change caused this target to rank first."
+  },
+  "counterexample": "Space at A69 and clicks at A35 and A36 used the same respective boards and available commands under another family. Never interpret zero local tests as never tried. The two scoped counts and comparator must be captured in the shared producer."
+}

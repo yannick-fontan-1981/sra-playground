@@ -1,0 +1,3860 @@
+{
+  "schema": "sic.clarity-lot-prereview.v1",
+  "lot": 3,
+  "series": "07",
+  "games": [
+    "SYME",
+    "TN36",
+    "WEAV"
+  ],
+  "baseMainSha": "966661d1a2537918c5bb9be20f980efafdabd2ef",
+  "nativeSourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+  "runId": 48395000648,
+  "scope": {
+    "pairedActions": 8,
+    "pairedFields": 24,
+    "source": "Frozen F sampled corpus and exact inherited comparisons. No full-level chronology, current-source replay or viewer inspection is claimed.",
+    "newAdmissions": 0,
+    "newScores": 0
+  },
+  "sources": [
+    "docs/diagnostics/sic-choice-rationale-109/candidate-f-sampled-quality-corpus.json.gz",
+    "docs/diagnostics/sic-choice-rationale-109/candidate-f-sampled-quality-legacy.json.gz",
+    "docs/diagnostics/sic-choice-rationale-109/candidate-f-sampled-quality-ratings.json"
+  ],
+  "ratings": {
+    "SYME": {
+      "historical": {
+        "score": 1.7,
+        "maxScore": 5,
+        "provisional": true,
+        "dimensions": {
+          "clarity": {
+            "score": 1.5,
+            "reason": "The repeated 'models agree the blue color', 'differs the blue color' and 'equal support' phrasing is awkward. Counts and tie-breaks replace the actual target and corresponding source cells. A27 adds an important uncontaminated-source safeguard, but the reader still cannot see which correspondence is being repaired."
+          },
+          "fidelity": {
+            "score": 3,
+            "reason": "Facts support the predicted blue color, unchanged sources, retained geometric models and column/row ordering. The composed prose preserves those categories but drops source/target coordinates and observed local-only pattern change. A78 still phrases the click as a test despite prior rewrites; the complete learned-effect history was not reconstructed."
+          },
+          "continuity": {
+            "score": 1.5,
+            "reason": "A27 references an earlier supported return and excludes the edited cell from the next prediction. All checks are absent, and pixel-count/completion results do not say whether blue appeared or whether the rest of the pattern stayed unchanged."
+          },
+          "evidence": {
+            "score": 2.5,
+            "reason": "Native facts retain selected and source cells, model inputs and prior rewrite references. The composed sentences remove the exact cells and lack a plain visual correspondence. They also omit changes outside the pattern that the old return separated from the intended repair."
+          },
+          "decisiveCoverage": {
+            "score": 0,
+            "reason": "0/15 moments repérés disposent des trois textes composés, des faits source et d’une preuve préalable. Valeur = 5 × 0/15, arrondie à 0,1. Ce calcul mesure le contenu candidat disponible et ne vaut pas admission sémantique.",
+            "numerator": 0,
+            "denominator": 15,
+            "scope": "Presence of composed reason, expectation and result plus retained source facts and prior evidence at mechanically identified moments; not semantic qualification."
+          }
+        },
+        "calculation": "(1.5 + 3 + 1.5 + 2.5 + 0) / 5 = 1.7",
+        "reviewedSamples": [
+          "SYME:L1:action:1",
+          "SYME:L6:action:78",
+          "SYME:L3:action:27"
+        ],
+        "sampledActions": [
+          {
+            "id": "SYME:L1:action:1",
+            "level": 1,
+            "sequence": 1,
+            "kind": "action",
+            "texts": {
+              "reason": "1 retained model agrees the blue color at the selected cell. The yellow color differs the blue color. 1 corresponding cell shows the blue color. 9 eligible repairs have the equal support. The column-then-row order ranks the selected repair first among 9 eligible repairs. Check whether the click restores the correspondence in place.",
+              "expectation": null,
+              "result": "28 pixels changed. The return supported the prediction after Click."
+            },
+            "locations": {
+              "detail": {
+                "artifact": "choice-rationale-lot-09-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+                "artifactSha256": "cd092811b70a843d8eb593c74f54545f4abd5b36510c14cd2c66f5525217c0d5",
+                "member": "candidate.jsonl.audit.jsonl",
+                "offset": 200441738,
+                "bytes": 88475,
+                "sha256": "b3980c02326a2e21f68783867d6a6ef33ba0313bded20e05637732527343d06d"
+              },
+              "executed": {
+                "artifact": "choice-rationale-lot-09-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+                "artifactSha256": "cd092811b70a843d8eb593c74f54545f4abd5b36510c14cd2c66f5525217c0d5",
+                "member": "candidate.jsonl.audit-events.jsonl",
+                "offset": 405122299,
+                "bytes": 62930,
+                "sha256": "ef772ebbfe2056763ab860a377137a517ed0d517c778abc219832b2e3c61d706"
+              },
+              "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:a8e7722fbd6f8241",
+              "sourceChoiceSha256": "ec3d00f2e8fca553df74f0a64d3887d3e8baebd0e77a4d215a208944928e5767",
+              "knownCitedEvidence": [
+                "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:a8e7722fbd6f8241"
+              ],
+              "citedEvidence": [
+                "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:a8e7722fbd6f8241"
+              ],
+              "beforeSha256": "6e25f6b56910329f3ed12ff9ecaf7bc3f568e6d39d16f265cf4834866f3b893d",
+              "publicCommandSha256": "06a1cfbbe045a44e53d7ef84fefaa2039ffde18ae21947adf8f3ddf3e553af10",
+              "acquired": {
+                "artifact": "choice-rationale-lot-09-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+                "artifactSha256": "cd092811b70a843d8eb593c74f54545f4abd5b36510c14cd2c66f5525217c0d5",
+                "member": "candidate.jsonl.audit-events.jsonl",
+                "offset": 405185229,
+                "bytes": 9729,
+                "sha256": "6eacebc379a965bbb52435826b7e62d8d499e47f154f425b18cfcaf9f817e28b"
+              }
+            }
+          },
+          {
+            "id": "SYME:L6:action:78",
+            "level": 6,
+            "sequence": 78,
+            "kind": "action",
+            "texts": {
+              "reason": "3 retained models agree the blue color at the selected cell. The green color differs the blue color. 3 corresponding cells show the blue color. Check whether the click restores the correspondence in place.",
+              "expectation": null,
+              "result": "SIC completed level 6."
+            },
+            "locations": {
+              "detail": {
+                "artifact": "choice-rationale-lot-09-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+                "artifactSha256": "cd092811b70a843d8eb593c74f54545f4abd5b36510c14cd2c66f5525217c0d5",
+                "member": "candidate.jsonl.audit.jsonl",
+                "offset": 218726376,
+                "bytes": 345713,
+                "sha256": "5962dac3e8210bfed6f3206177af5ce429ed684343dee9885dce1233ed26b681"
+              },
+              "executed": {
+                "artifact": "choice-rationale-lot-09-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+                "artifactSha256": "cd092811b70a843d8eb593c74f54545f4abd5b36510c14cd2c66f5525217c0d5",
+                "member": "candidate.jsonl.audit-events.jsonl",
+                "offset": 422271798,
+                "bytes": 247625,
+                "sha256": "037cb346013ff789ea10e155382ca552ece448f1c835b8dedbf6c3105c2eb353"
+              },
+              "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:78:frame:5e441cad51c2b8f2",
+              "sourceChoiceSha256": "e8c942a73b41371dfd48f838faba737b372f26bf922ef4c3a8c28799ff9e18ff",
+              "knownCitedEvidence": [
+                "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:78:frame:5e441cad51c2b8f2",
+                "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:60:frame:cd225c3fbbd6693a",
+                "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:61:frame:ab1521d68fa78512",
+                "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:63:frame:390e45f9a7626b95",
+                "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:66:frame:1779096a17b727f1",
+                "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:75:frame:8139683f39560317",
+                "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:77:frame:cdd21e78daeae85b"
+              ],
+              "citedEvidence": [
+                "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:78:frame:5e441cad51c2b8f2",
+                "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:60:frame:cd225c3fbbd6693a",
+                "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:61:frame:ab1521d68fa78512",
+                "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:63:frame:390e45f9a7626b95",
+                "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:66:frame:1779096a17b727f1",
+                "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:75:frame:8139683f39560317",
+                "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:77:frame:cdd21e78daeae85b"
+              ],
+              "beforeSha256": "e3e932af8511167bacd51fbf02e5d9b8457d9d6a253249bae33acc798ef232d3",
+              "publicCommandSha256": "847b27acf097f983efc90446a4e5108ea4a587c78d99af5e2597b8b2c1f706cc",
+              "acquired": {
+                "artifact": "choice-rationale-lot-09-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+                "artifactSha256": "cd092811b70a843d8eb593c74f54545f4abd5b36510c14cd2c66f5525217c0d5",
+                "member": "candidate.jsonl.audit-events.jsonl",
+                "offset": 422519423,
+                "bytes": 82821,
+                "sha256": "9972b1c974ee92dc4895edc8d427957c1fa07c4b0bc8e8804a2ed767cb0f342d"
+              }
+            }
+          },
+          {
+            "id": "SYME:L3:action:27",
+            "level": 3,
+            "sequence": 27,
+            "kind": "action",
+            "texts": {
+              "reason": "The return of action 26 supported the prediction. 1 retained model agrees the blue color at the selected cell. The yellow color differs the blue color. 1 corresponding cell shows the blue color. 10 eligible repairs have the equal support. The column-then-row order ranks the selected repair first among 10 eligible repairs. Check whether the click restores the correspondence in place. The next prediction uses the unchanged source without the edited cell.",
+              "expectation": null,
+              "result": "12 pixels changed. The return supported the prediction after Click."
+            },
+            "locations": {
+              "detail": {
+                "artifact": "choice-rationale-lot-09-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+                "artifactSha256": "cd092811b70a843d8eb593c74f54545f4abd5b36510c14cd2c66f5525217c0d5",
+                "member": "candidate.jsonl.audit.jsonl",
+                "offset": 205287144,
+                "bytes": 248527,
+                "sha256": "bd0f892b7103f80edfd57e856143e581c15d99f6c9320a88240ee4d2df0d13e2"
+              },
+              "executed": {
+                "artifact": "choice-rationale-lot-09-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+                "artifactSha256": "cd092811b70a843d8eb593c74f54545f4abd5b36510c14cd2c66f5525217c0d5",
+                "member": "candidate.jsonl.audit-events.jsonl",
+                "offset": 409538290,
+                "bytes": 159678,
+                "sha256": "b4dd14fd14e7e4d5e0f52314e96e1ad22a6346fbabba086ca22101e7e2e6445f"
+              },
+              "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:27:frame:e2ab68a790773fee",
+              "sourceChoiceSha256": "12cbebab951292e8d366bb3c7af16fbfa81261181bd3cc8a4a2559df7f0172cb",
+              "knownCitedEvidence": [
+                "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:25:frame:c1f85032ca0c2f94",
+                "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:23:frame:4d00738c1a75685e",
+                "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:24:frame:bbef121c9be0d366",
+                "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:27:frame:e2ab68a790773fee"
+              ],
+              "citedEvidence": [
+                "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:25:frame:c1f85032ca0c2f94",
+                "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:23:frame:4d00738c1a75685e",
+                "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:24:frame:bbef121c9be0d366",
+                "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:27:frame:e2ab68a790773fee"
+              ],
+              "beforeSha256": "fbb858d17a15947730a2fb5c7924fea28ce942be06cb456856f0a36dbc61e6e3",
+              "publicCommandSha256": "19e03a78b400235c8e4f94cc74c832c5a22d3c84f60f6af03af41846828db17d",
+              "acquired": {
+                "artifact": "choice-rationale-lot-09-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+                "artifactSha256": "cd092811b70a843d8eb593c74f54545f4abd5b36510c14cd2c66f5525217c0d5",
+                "member": "candidate.jsonl.audit-events.jsonl",
+                "offset": 409697968,
+                "bytes": 71849,
+                "sha256": "68918be7047f076d1245fcdbe0598649897d8cb2487b8c7433e017fcedbb5915"
+              }
+            }
+          }
+        ],
+        "reviewCoverage": {
+          "reviewedSamples": 3,
+          "totalOperations": 78,
+          "sampledVariants": 3,
+          "observedVariants": 7,
+          "completedLevels": 6,
+          "targetLevels": 6
+        },
+        "limitations": "Sampled editorial review of exact native F Why, Check and Observed with their legacy wording and retained source facts. Only the explicitly listed operations were read. This is not a full-level narrative audit, source-branch reconstruction, visual proof-panel verification or channel admission. The fifth axis is computed over mechanically identified moments in the whole frozen replay; it does not enlarge the editorial reading scope.",
+        "additionalReviewEvidence": [
+          "docs/diagnostics/sic-choice-rationale-109/candidate-f-sampled-quality-review.json",
+          "docs/diagnostics/sic-choice-rationale-109/candidate-f-sampled-quality-legacy.json.gz",
+          "docs/diagnostics/sic-choice-rationale-109/candidate-f-sampled-quality-corpus.json.gz",
+          "docs/diagnostics/sic-choice-rationale-109/candidate-f-sampled-quality-review.md"
+        ],
+        "historicalMigration": {
+          "fields": {
+            "reason": {
+              "composed_qualified": 0,
+              "prewritten": 78,
+              "absent": 0,
+              "structured_qualification_pending": 78
+            },
+            "expectation": {
+              "composed_qualified": 0,
+              "prewritten": 78,
+              "absent": 0,
+              "structured_qualification_pending": 0
+            },
+            "result": {
+              "composed_qualified": 0,
+              "prewritten": 78,
+              "absent": 0,
+              "structured_qualification_pending": 78
+            }
+          },
+          "allThreeQualified": 0,
+          "denominator": 78,
+          "allThreeQualifiedPercent": 0,
+          "scope": "Frozen remote candidate F extraction verdicts at 4f9d2632957dfafcb9752a870435ca91d6ac4bc4; not a later UI or admission registry."
+        },
+        "sampleSha256": "dcba0c9549b2a78b7f3bc51781037d81c3430b4be8560aa670f254bd57beb5d6",
+        "channelReview": {
+          "reason": {
+            "reviewed": 3,
+            "composedInReviewedSamples": 3,
+            "finding": "Consensus and equal-support tie-break are stated, but the geometric relationship and identifiable selected cell are missing."
+          },
+          "expectation": {
+            "reviewed": 3,
+            "composedInReviewedSamples": 0,
+            "finding": "All three composed checks are absent; the old checks name yellow/green-to-blue changes and preserved surrounding pattern."
+          },
+          "result": {
+            "reviewed": 3,
+            "composedInReviewedSamples": 3,
+            "finding": "A1/A27 report only changed pixels and support. A78 reports completion without the selected blue cell and unchanged other field cells."
+          }
+        },
+        "questionsRemaining": [
+          "Which blue source cells correspond to the selected wrong-color cell, and by which visible symmetry or repetition?",
+          "Did only that field cell change to blue, and which unchanged sources remain valid for the next repair?"
+        ]
+      },
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "unchanged": true
+    },
+    "TN36": {
+      "historical": {
+        "score": 2.1,
+        "maxScore": 5,
+        "provisional": true,
+        "dimensions": {
+          "clarity": {
+            "score": 2.5,
+            "reason": "A138 explains fewest edits and avoiding stage-specific blocked cells. A65 buries a single switch edit under a full destination/size/orientation/color route recital and repeated coordinates. A1 loses the large run-control landmark and the chronological instruction effects."
+          },
+          "fidelity": {
+            "score": 3,
+            "reason": "Measured effects, remaining edits, fewest-edit route and goal pose are retained. The phrase 'route requires6 edits' is ambiguous between remaining6 and the retained selection's total 14; the immediate change is simply the first setting turning on."
+          },
+          "continuity": {
+            "score": 2,
+            "reason": "The sample reasons link measured instructions to later program execution. All Check fields are absent, and the initial one-pixel result hides the observed two downward instruction effects needed for subsequent programming."
+          },
+          "evidence": {
+            "score": 2.5,
+            "reason": "Exact effect references, selected switch and hazard stages are retained. The candidate must identify instruction 6/setting 1 and describe the observed highlighted-stage motion to make these anchors meaningful."
+          },
+          "decisiveCoverage": {
+            "score": 0.5,
+            "reason": "4/42 moments repérés disposent des trois textes composés, des faits source et d’une preuve préalable. Valeur = 5 × 4/42, arrondie à 0,1. Ce calcul mesure le contenu candidat disponible et ne vaut pas admission sémantique.",
+            "numerator": 4,
+            "denominator": 42,
+            "scope": "Presence of composed reason, expectation and result plus retained source facts and prior evidence at mechanically identified moments; not semantic qualification."
+          }
+        },
+        "calculation": "(2.5 + 3 + 2 + 2.5 + 0.5) / 5 = 2.1",
+        "reviewedSamples": [
+          "TN36:L1:action:1",
+          "TN36:L7:action:138",
+          "TN36:L5:action:65"
+        ],
+        "sampledActions": [
+          {
+            "id": "TN36:L1:action:1",
+            "level": 1,
+            "sequence": 1,
+            "kind": "action",
+            "texts": {
+              "reason": "5 visible columns form the sequence. 2 unmeasured instructions need an observed effect. The current run can reveal the effect of the highlighted instruction.",
+              "expectation": null,
+              "result": "1 pixel changed."
+            },
+            "locations": {
+              "detail": {
+                "artifact": "choice-rationale-lot-14-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+                "artifactSha256": "58672acba3c4df584d3e764104d0ba82b0587103ac472495cda33f3e4a8f5e0b",
+                "member": "candidate.jsonl.audit.jsonl",
+                "offset": 143824791,
+                "bytes": 117337,
+                "sha256": "e3aea3d945f19f16d3304e887186155853aa0d933a1b242f48815f8d8a1db703"
+              },
+              "executed": {
+                "artifact": "choice-rationale-lot-14-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+                "artifactSha256": "58672acba3c4df584d3e764104d0ba82b0587103ac472495cda33f3e4a8f5e0b",
+                "member": "candidate.jsonl.audit-events.jsonl",
+                "offset": 281579565,
+                "bytes": 99606,
+                "sha256": "83094425822113b543eb0ae68bd70574fe16d761fd22cc836d4ce60a8f722f7f"
+              },
+              "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:3e8702e648bb9755",
+              "sourceChoiceSha256": "0302f303215b99b05a19c9ad94a170217a43fe6dfd7b3367e8dd933299da6248",
+              "knownCitedEvidence": [
+                "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:3e8702e648bb9755"
+              ],
+              "citedEvidence": [
+                "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:3e8702e648bb9755"
+              ],
+              "beforeSha256": "dc6ac43b183e6c94a393c7406f4f65bb03fb00e8b0de47fd1680a3829e2ea535",
+              "publicCommandSha256": "f228f3eab48eba3101cb06a3160d04778423993ce536f54784210cc8cfdffd0a",
+              "acquired": {
+                "artifact": "choice-rationale-lot-14-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+                "artifactSha256": "58672acba3c4df584d3e764104d0ba82b0587103ac472495cda33f3e4a8f5e0b",
+                "member": "candidate.jsonl.audit-events.jsonl",
+                "offset": 281679171,
+                "bytes": 12620,
+                "sha256": "5a5e2f9d4f2a291589fc22acfa8a7a4ee5be3e72dce14fb60681bd0b46f4c86d"
+              }
+            }
+          },
+          {
+            "id": "TN36:L7:action:138",
+            "level": 7,
+            "sequence": 138,
+            "kind": "action",
+            "texts": {
+              "reason": "The return of action 137 supported the prediction. The projected settings match the selected sequence. The measured effects predict the route of the destination at row 2, column 3. The selected sequence minimizes the count of the edits among the modeled routes. The projected route avoids the blocked cells at 4 measured stages.",
+              "expectation": null,
+              "result": "SIC completed level 7."
+            },
+            "locations": {
+              "detail": {
+                "artifact": "choice-rationale-lot-14-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+                "artifactSha256": "58672acba3c4df584d3e764104d0ba82b0587103ac472495cda33f3e4a8f5e0b",
+                "member": "candidate.jsonl.audit.jsonl",
+                "offset": 185763640,
+                "bytes": 389281,
+                "sha256": "7a0780999fee9c1c6484d603edb4d03df26d53596a19811ec35cabad9560c202"
+              },
+              "executed": {
+                "artifact": "choice-rationale-lot-14-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+                "artifactSha256": "58672acba3c4df584d3e764104d0ba82b0587103ac472495cda33f3e4a8f5e0b",
+                "member": "candidate.jsonl.audit-events.jsonl",
+                "offset": 322631523,
+                "bytes": 283841,
+                "sha256": "1c451a9a64dabba132898d305fe5ee154e560762f3cd8bf8b7fc6c0d49b78cef"
+              },
+              "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:138:frame:6a40152f9cbd7697",
+              "sourceChoiceSha256": "e2284c6e730b4decfdda4c458613c87459b195c1cfc93b992ed55e1f6ee2b140",
+              "knownCitedEvidence": [
+                "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:133:frame:6ca26c983a857be0",
+                "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:125:frame:453f7c3df322f1d3",
+                "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:103:frame:f7f46a3db574a771",
+                "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:104:frame:fdc523abdc1d2c88",
+                "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:115:frame:b2098fbf5d1a7e95",
+                "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:132:frame:4d11ddf74aebff2a",
+                "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:138:frame:6a40152f9cbd7697"
+              ],
+              "citedEvidence": [
+                "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:133:frame:6ca26c983a857be0",
+                "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:125:frame:453f7c3df322f1d3",
+                "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:103:frame:f7f46a3db574a771",
+                "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:104:frame:fdc523abdc1d2c88",
+                "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:115:frame:b2098fbf5d1a7e95",
+                "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:132:frame:4d11ddf74aebff2a",
+                "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:138:frame:6a40152f9cbd7697"
+              ],
+              "beforeSha256": "2ec31b4c1883c2184452fe1bdb1a8f2927d092c3dcce87c88115b0b58636fd18",
+              "publicCommandSha256": "6103f3fb148eaa899cceddee00b1741706e967830ce332b310ac8d36c5496680",
+              "acquired": {
+                "artifact": "choice-rationale-lot-14-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+                "artifactSha256": "58672acba3c4df584d3e764104d0ba82b0587103ac472495cda33f3e4a8f5e0b",
+                "member": "candidate.jsonl.audit-events.jsonl",
+                "offset": 322915364,
+                "bytes": 101248,
+                "sha256": "4f5f40b74f451386e3311233923a4c013a2a157a25d066e4a45fe4b17897cb25"
+              }
+            }
+          },
+          {
+            "id": "TN36:L5:action:65",
+            "level": 5,
+            "sequence": 65,
+            "kind": "action",
+            "texts": {
+              "reason": "The return of action 64 supported the prediction. The projected setting at pixel (60, 34) differs from the required pattern. The measured instruction can change the color of the piece to the purple color. The selected route requires 6 edits so the selected setting ranks first among the different settings with the column-then-row order. The measured effects predict the route of the destination at row 5, column 5. The selected sequence minimizes the count of the edits among the modeled routes. The projected arrival matches the size of the destination at row 5, column 5 and the orientation of the destination at row 5, column 5 and the purple color.",
+              "expectation": null,
+              "result": "4 pixels changed. The return supported the prediction after Click."
+            },
+            "locations": {
+              "detail": {
+                "artifact": "choice-rationale-lot-14-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+                "artifactSha256": "58672acba3c4df584d3e764104d0ba82b0587103ac472495cda33f3e4a8f5e0b",
+                "member": "candidate.jsonl.audit.jsonl",
+                "offset": 161440033,
+                "bytes": 363593,
+                "sha256": "e65c62c19c13c48287b28b811dd044b5a06bb44c6500da1f2cdce75d57950dd6"
+              },
+              "executed": {
+                "artifact": "choice-rationale-lot-14-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+                "artifactSha256": "58672acba3c4df584d3e764104d0ba82b0587103ac472495cda33f3e4a8f5e0b",
+                "member": "candidate.jsonl.audit-events.jsonl",
+                "offset": 298552158,
+                "bytes": 266871,
+                "sha256": "64e19cc42ed126079a2f19ef25d1cc6a3ef544d2492f4e29d0b1de223c2766f2"
+              },
+              "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:65:frame:1eb17d3b3365952e",
+              "sourceChoiceSha256": "832b71df2db6bb996f74d7510dc2d814dee404b2b288c6df697c6364f2d443b1",
+              "knownCitedEvidence": [
+                "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:57:frame:88cfd64b6bcdfcd6",
+                "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:53:frame:92ab805b1c79680d",
+                "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:52:frame:16d311498b0399b2",
+                "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:55:frame:12c16d734f2bb6ae",
+                "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:54:frame:aff3ec7cc44a5f60",
+                "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:56:frame:69b3fddf03316869",
+                "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:65:frame:1eb17d3b3365952e"
+              ],
+              "citedEvidence": [
+                "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:57:frame:88cfd64b6bcdfcd6",
+                "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:53:frame:92ab805b1c79680d",
+                "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:52:frame:16d311498b0399b2",
+                "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:55:frame:12c16d734f2bb6ae",
+                "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:54:frame:aff3ec7cc44a5f60",
+                "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:56:frame:69b3fddf03316869",
+                "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:65:frame:1eb17d3b3365952e"
+              ],
+              "beforeSha256": "5e3fe7521f4fc0034465cc68deea8136e56f9018c22d2a30912b029392936555",
+              "publicCommandSha256": "9b1bb64c4a99282914ffc9f1619d7c406c191d6a2685e24320667cb4950c138e",
+              "acquired": {
+                "artifact": "choice-rationale-lot-14-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+                "artifactSha256": "58672acba3c4df584d3e764104d0ba82b0587103ac472495cda33f3e4a8f5e0b",
+                "member": "candidate.jsonl.audit-events.jsonl",
+                "offset": 298819029,
+                "bytes": 89408,
+                "sha256": "8c8914170806445a1562fe59b956092716dc642d241cf4654396bcfe45185d8f"
+              }
+            }
+          }
+        ],
+        "reviewCoverage": {
+          "reviewedSamples": 3,
+          "totalOperations": 138,
+          "sampledVariants": 3,
+          "observedVariants": 34,
+          "completedLevels": 7,
+          "targetLevels": 7
+        },
+        "limitations": "Sampled editorial review of exact native F Why, Check and Observed with their legacy wording and retained source facts. Only the explicitly listed operations were read. This is not a full-level narrative audit, source-branch reconstruction, visual proof-panel verification or channel admission. The fifth axis is computed over mechanically identified moments in the whole frozen replay; it does not enlarge the editorial reading scope.",
+        "additionalReviewEvidence": [
+          "docs/diagnostics/sic-choice-rationale-109/candidate-f-sampled-quality-review.json",
+          "docs/diagnostics/sic-choice-rationale-109/candidate-f-sampled-quality-legacy.json.gz",
+          "docs/diagnostics/sic-choice-rationale-109/candidate-f-sampled-quality-corpus.json.gz",
+          "docs/diagnostics/sic-choice-rationale-109/candidate-f-sampled-quality-review.md"
+        ],
+        "historicalMigration": {
+          "fields": {
+            "reason": {
+              "composed_qualified": 0,
+              "prewritten": 138,
+              "absent": 0,
+              "structured_qualification_pending": 138
+            },
+            "expectation": {
+              "composed_qualified": 0,
+              "prewritten": 138,
+              "absent": 0,
+              "structured_qualification_pending": 4
+            },
+            "result": {
+              "composed_qualified": 0,
+              "prewritten": 138,
+              "absent": 0,
+              "structured_qualification_pending": 138
+            }
+          },
+          "allThreeQualified": 0,
+          "denominator": 138,
+          "allThreeQualifiedPercent": 0,
+          "scope": "Frozen remote candidate F extraction verdicts at 4f9d2632957dfafcb9752a870435ca91d6ac4bc4; not a later UI or admission registry."
+        },
+        "sampleSha256": "b0b0ccfc459b618f8d75fea1a8bdf0d5dc541b63c16b4ae735bdfcbd24f77d5b",
+        "channelReview": {
+          "reason": {
+            "reviewed": 3,
+            "composedInReviewedSamples": 3,
+            "finding": "The route criterion is useful; the editing step should lead with the actual switch mismatch and the measured color effect."
+          },
+          "expectation": {
+            "reviewed": 3,
+            "composedInReviewedSamples": 0,
+            "finding": "All three dynamic expectations are absent."
+          },
+          "result": {
+            "reviewed": 3,
+            "composedInReviewedSamples": 3,
+            "finding": "A1 gives one pixel instead of two observed downward stages; A65 gives four pixels instead of off-to-on; A138 only completion instead of target arrival."
+          }
+        },
+        "questionsRemaining": [
+          "Which instruction and setting change now, and how does that enable the later color change?",
+          "What effects were observed at each highlighted stage before SIC reused the program?"
+        ]
+      },
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "unchanged": true
+    },
+    "WEAV": {
+      "historical": {
+        "score": 2.1,
+        "maxScore": 5,
+        "provisional": true,
+        "dimensions": {
+          "clarity": {
+            "score": 2.5,
+            "reason": "A1 names a crossing and different row/column colors, but mixes selection, preparing the first contribution and checking preservation without explaining that this click only selects a row. The final reason has the useful measured Right/Down pair and green reference, yet it does not clearly say how the current command completes column 4 at the crossing."
+          },
+          "fidelity": {
+            "score": 3,
+            "reason": "The captured facts distinguish selecting=true at A1 from selecting=false at A199, preserve the prior measured pair and its color owner, and retain current progress/length. The prose largely omits these phase distinctions. It does not invent the measured pair, but the reader cannot tell which part is already established and which is projected here."
+          },
+          "continuity": {
+            "score": 2,
+            "reason": "A1 reports no board change yet omits that the next directional test is needed to establish selection. A199 invokes acquired interaction behavior but supplies neither the local reach-and-color check nor the final simultaneous agreement of 16 centers."
+          },
+          "evidence": {
+            "score": 3,
+            "reason": "Only two distinct F actions were read because A1 is both the first action and longest reason. The final pair has a retained earlier observation witness, but no intervening crossing-learning sequence was inspected."
+          },
+          "decisiveCoverage": {
+            "score": 0,
+            "reason": "0/26 moments repérés disposent des trois textes composés, des faits source et d’une preuve préalable. Valeur = 5 × 0/26, arrondie à 0,1. Ce calcul mesure le contenu candidat disponible et ne vaut pas admission sémantique.",
+            "numerator": 0,
+            "denominator": 26,
+            "scope": "Presence of composed reason, expectation and result plus retained source facts and prior evidence at mechanically identified moments; not semantic qualification."
+          }
+        },
+        "calculation": "(2.5 + 3 + 2 + 3 + 0) / 5 = 2.1",
+        "reviewedSamples": [
+          "WEAV:L1:action:1",
+          "WEAV:L6:action:199"
+        ],
+        "sampledActions": [
+          {
+            "id": "WEAV:L1:action:1",
+            "level": 1,
+            "sequence": 1,
+            "kind": "action",
+            "texts": {
+              "reason": "The row and the column supply the different colors at row 1, column 1. The comparison requires the first contribution of the row at row 1, column 1. Check whether the crossing preserves the reference color. The selected crossing minimizes the distance of the origin.",
+              "expectation": null,
+              "result": "The board did not change after Click at pixel (16, 21)."
+            },
+            "locations": {
+              "detail": {
+                "artifact": "choice-rationale-lot-15-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+                "artifactSha256": "2703967d499175048e4131863070bc6af737b6beb0a31ba856a022376c68e55f",
+                "member": "candidate.jsonl.audit.jsonl",
+                "offset": 164521924,
+                "bytes": 72936,
+                "sha256": "a01929edd420752a964455e9a0d0e4c4dc250ba72f1ab162d92b0f01766358c3"
+              },
+              "executed": {
+                "artifact": "choice-rationale-lot-15-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+                "artifactSha256": "2703967d499175048e4131863070bc6af737b6beb0a31ba856a022376c68e55f",
+                "member": "candidate.jsonl.audit-events.jsonl",
+                "offset": 323704491,
+                "bytes": 53020,
+                "sha256": "ccbca2d3f52247fac076fd359f1d680d987776ad44654f609c6888ce40caa584"
+              },
+              "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:af1b67ae6a394974",
+              "sourceChoiceSha256": "596d270955d4517fd2cd7d50dae36950fcec10bc8f68c0109ce2925a043ade60",
+              "knownCitedEvidence": [
+                "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:af1b67ae6a394974"
+              ],
+              "citedEvidence": [
+                "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:af1b67ae6a394974"
+              ],
+              "beforeSha256": "e40653d60e1cb489b07ab1a6e9d05511dd94ef33e9ea67a10781945838a6f82c",
+              "publicCommandSha256": "363ef78d55616ab6d4e9c681c12d24ba67d080028bc8f8bdff4ec5124f2a60cb",
+              "acquired": {
+                "artifact": "choice-rationale-lot-15-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+                "artifactSha256": "2703967d499175048e4131863070bc6af737b6beb0a31ba856a022376c68e55f",
+                "member": "candidate.jsonl.audit-events.jsonl",
+                "offset": 323757511,
+                "bytes": 5866,
+                "sha256": "1d5578981413dc56d34ec6c4deb20d238d10e0a349560577322a5f31bc2257fc"
+              }
+            }
+          },
+          {
+            "id": "WEAV:L6:action:199",
+            "level": 6,
+            "sequence": 199,
+            "kind": "action",
+            "texts": {
+              "reason": "The column at row 4, column 4 and the other line supply the different colors. The measured pair of Right and Down preserved the green reference color.",
+              "expectation": null,
+              "result": "SIC completed level 6."
+            },
+            "locations": {
+              "detail": {
+                "artifact": "choice-rationale-lot-15-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+                "artifactSha256": "2703967d499175048e4131863070bc6af737b6beb0a31ba856a022376c68e55f",
+                "member": "candidate.jsonl.audit.jsonl",
+                "offset": 214742522,
+                "bytes": 351734,
+                "sha256": "6ea22b525347607627ed84035c805ed3e92216e8adb17c9dc9948963444d2abd"
+              },
+              "executed": {
+                "artifact": "choice-rationale-lot-15-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+                "artifactSha256": "2703967d499175048e4131863070bc6af737b6beb0a31ba856a022376c68e55f",
+                "member": "candidate.jsonl.audit-events.jsonl",
+                "offset": 372493128,
+                "bytes": 239426,
+                "sha256": "b82918929958e98925d97cd08073fa179cdeddaa3522fb2511fdf7331dbc64d6"
+              },
+              "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:199:frame:b54973ee543f72d2",
+              "sourceChoiceSha256": "4b5312cf27063a0e1da1c1fecca0e6b54836aa5ee1f3ab2808835169a5d249be",
+              "knownCitedEvidence": [
+                "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:199:frame:b54973ee543f72d2",
+                "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:195:frame:50f55e9debf3672c",
+                "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:196:frame:6bdb931030443348",
+                "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:197:frame:ec4808f6befd4c2c",
+                "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:198:frame:283b29140021cec4",
+                "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:159:frame:35e63f1be74c77f7",
+                "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:160:frame:9efeea8e366d1b56",
+                "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:6:frame:0780a7cbf1f33d44",
+                "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:46:frame:49a26a40b45c72dd"
+              ],
+              "citedEvidence": [
+                "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:199:frame:b54973ee543f72d2",
+                "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:195:frame:50f55e9debf3672c",
+                "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:196:frame:6bdb931030443348",
+                "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:197:frame:ec4808f6befd4c2c",
+                "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:198:frame:283b29140021cec4",
+                "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:159:frame:35e63f1be74c77f7",
+                "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:160:frame:9efeea8e366d1b56",
+                "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:6:frame:0780a7cbf1f33d44",
+                "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:46:frame:49a26a40b45c72dd"
+              ],
+              "beforeSha256": "582d7da1a74c9689fe1ca39f53a5a0f91da18f32de59fc4d8d7f4451a99a782b",
+              "publicCommandSha256": "fe94ccbd074bb18b213f513152e3e3d0503e3746292df1d92bdd30aa4aaaee76",
+              "acquired": {
+                "artifact": "choice-rationale-lot-15-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+                "artifactSha256": "2703967d499175048e4131863070bc6af737b6beb0a31ba856a022376c68e55f",
+                "member": "candidate.jsonl.audit-events.jsonl",
+                "offset": 372732554,
+                "bytes": 105915,
+                "sha256": "1428e176b3e319a3ebb6e4166408f5a787aeede8a56b339623958b47a9ce8fd5"
+              }
+            }
+          }
+        ],
+        "reviewCoverage": {
+          "reviewedSamples": 2,
+          "totalOperations": 199,
+          "sampledVariants": 2,
+          "observedVariants": 12,
+          "completedLevels": 6,
+          "targetLevels": 6
+        },
+        "limitations": "Sampled editorial review of exact native F Why, Check and Observed with their legacy wording and retained source facts. Only the explicitly listed operations were read. This is not a full-level narrative audit, source-branch reconstruction, visual proof-panel verification or channel admission. The fifth axis is computed over mechanically identified moments in the whole frozen replay; it does not enlarge the editorial reading scope.",
+        "additionalReviewEvidence": [
+          "docs/diagnostics/sic-choice-rationale-109/candidate-f-sampled-quality-review.json",
+          "docs/diagnostics/sic-choice-rationale-109/candidate-f-sampled-quality-legacy.json.gz",
+          "docs/diagnostics/sic-choice-rationale-109/candidate-f-sampled-quality-corpus.json.gz",
+          "docs/diagnostics/sic-choice-rationale-109/candidate-f-sampled-quality-review.md"
+        ],
+        "historicalMigration": {
+          "fields": {
+            "reason": {
+              "composed_qualified": 0,
+              "prewritten": 199,
+              "absent": 0,
+              "structured_qualification_pending": 199
+            },
+            "expectation": {
+              "composed_qualified": 0,
+              "prewritten": 199,
+              "absent": 0,
+              "structured_qualification_pending": 0
+            },
+            "result": {
+              "composed_qualified": 0,
+              "prewritten": 199,
+              "absent": 0,
+              "structured_qualification_pending": 199
+            }
+          },
+          "allThreeQualified": 0,
+          "denominator": 199,
+          "allThreeQualifiedPercent": 0,
+          "scope": "Frozen remote candidate F extraction verdicts at 4f9d2632957dfafcb9752a870435ca91d6ac4bc4; not a later UI or admission registry."
+        },
+        "sampleSha256": "19ce9b2f7d2d9373c352ca1d99925fd268a0cf7bb3bdb5da86ae1ff61af898ea",
+        "channelReview": {
+          "reason": {
+            "reviewed": 2,
+            "composedInReviewedSamples": 2,
+            "finding": "Show the immediate purpose of selecting row 1 before explaining the crossing experiment; at A199 distinguish the acquired color-owner rule from the current projected result."
+          },
+          "expectation": {
+            "reviewed": 2,
+            "composedInReviewedSamples": 0,
+            "finding": "Both selected dynamic Check fields are absent. The inherited next-direction verification and final crossing-color comparison are materially useful."
+          },
+          "result": {
+            "reviewed": 2,
+            "composedInReviewedSamples": 2,
+            "finding": "A1 accurately says the board did not change but does not interpret what remains untested. A199 is completion-only and drops all 16 matching square centers in the same animation frame."
+          }
+        },
+        "questionsRemaining": [
+          "After the first click, what will confirm that row 1 was selected?",
+          "Which row and column colors are being compared at the first crossing?",
+          "At A199, has column 4 reached the crossing and does that square match its green reference?"
+        ]
+      },
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "unchanged": true
+    }
+  },
+  "examples": [
+    {
+      "id": "SYME:L1:action:1",
+      "game": "SYME",
+      "level": 1,
+      "sequence": 1,
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "sourceLocations": {
+        "detail": {
+          "artifact": "choice-rationale-lot-09-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "cd092811b70a843d8eb593c74f54545f4abd5b36510c14cd2c66f5525217c0d5",
+          "member": "candidate.jsonl.audit.jsonl",
+          "offset": 200441738,
+          "bytes": 88475,
+          "sha256": "b3980c02326a2e21f68783867d6a6ef33ba0313bded20e05637732527343d06d"
+        },
+        "executed": {
+          "artifact": "choice-rationale-lot-09-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "cd092811b70a843d8eb593c74f54545f4abd5b36510c14cd2c66f5525217c0d5",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 405122299,
+          "bytes": 62930,
+          "sha256": "ef772ebbfe2056763ab860a377137a517ed0d517c778abc219832b2e3c61d706"
+        },
+        "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:a8e7722fbd6f8241",
+        "sourceChoiceSha256": "ec3d00f2e8fca553df74f0a64d3887d3e8baebd0e77a4d215a208944928e5767",
+        "knownCitedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:a8e7722fbd6f8241"
+        ],
+        "citedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:a8e7722fbd6f8241"
+        ],
+        "beforeSha256": "6e25f6b56910329f3ed12ff9ecaf7bc3f568e6d39d16f265cf4834866f3b893d",
+        "publicCommandSha256": "06a1cfbbe045a44e53d7ef84fefaa2039ffde18ae21947adf8f3ddf3e553af10",
+        "acquired": {
+          "artifact": "choice-rationale-lot-09-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "cd092811b70a843d8eb593c74f54545f4abd5b36510c14cd2c66f5525217c0d5",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 405185229,
+          "bytes": 9729,
+          "sha256": "6eacebc379a965bbb52435826b7e62d8d499e47f154f425b18cfcaf9f817e28b"
+        }
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:a8e7722fbd6f8241",
+      "knownCitedEvidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:a8e7722fbd6f8241"
+      ],
+      "exactTexts": {
+        "candidate": {
+          "reason": "1 retained model agrees the blue color at the selected cell. The yellow color differs the blue color. 1 corresponding cell shows the blue color. 9 eligible repairs have the equal support. The column-then-row order ranks the selected repair first among 9 eligible repairs. Check whether the click restores the correspondence in place.",
+          "expectation": null,
+          "result": "28 pixels changed. The return supported the prediction after Click."
+        },
+        "legacy": {
+          "reason": "The supported patterns agree that the cell at (5, 33) should be blue. The corresponding cell at (53, 33) has that color. This click tests whether the cell can change in place.",
+          "expectation": "Check that the cell changes from yellow to blue and the rest of the pattern stays unchanged.",
+          "result": "The selected cell at (5, 33) turned blue as predicted. The rest of the pattern stayed unchanged. The area outside the pattern also changed."
+        }
+      },
+      "facts": {
+        "point": [
+          5,
+          33
+        ],
+        "before": 11,
+        "expected": 9,
+        "fits": 1,
+        "support": 1,
+        "sources": [
+          {
+            "point": [
+              53,
+              33
+            ],
+            "value": 9
+          }
+        ],
+        "effectKnown": false,
+        "priorRewrites": [],
+        "candidates": [
+          {
+            "point": [
+              5,
+              33
+            ],
+            "support": 1
+          },
+          {
+            "point": [
+              11,
+              21
+            ],
+            "support": 1
+          },
+          {
+            "point": [
+              11,
+              33
+            ],
+            "support": 1
+          },
+          {
+            "point": [
+              17,
+              51
+            ],
+            "support": 1
+          },
+          {
+            "point": [
+              35,
+              3
+            ],
+            "support": 1
+          },
+          {
+            "point": [
+              35,
+              51
+            ],
+            "support": 1
+          },
+          {
+            "point": [
+              41,
+              39
+            ],
+            "support": 1
+          },
+          {
+            "point": [
+              47,
+              27
+            ],
+            "support": 1
+          },
+          {
+            "point": [
+              53,
+              27
+            ],
+            "support": 1
+          }
+        ],
+        "continuation": false,
+        "unchangedSources": true,
+        "modelInputs": {
+          "policy": {
+            "exclude_observed_control_interface": true,
+            "isometries": [
+              "horizontal",
+              "vertical",
+              "half_turn",
+              "diagonal",
+              "antidiagonal"
+            ],
+            "maximum_hypothetically_omitted_values": 2,
+            "question": "Can this cell be repaired by a local intervention so that its value agrees with the unanimous geometric or repeated-pattern correspondences while intact distinctions are preserved?"
+          },
+          "fields": [
+            {
+              "xs": [
+                5,
+                11,
+                17,
+                23,
+                29,
+                35,
+                41,
+                47,
+                53
+              ],
+              "ys": [
+                3,
+                9,
+                15,
+                21,
+                27,
+                33,
+                39,
+                45,
+                51
+              ],
+              "size": [
+                5,
+                5
+              ],
+              "values": [
+                [
+                  "5,3",
+                  8
+                ],
+                [
+                  "5,9",
+                  8
+                ],
+                [
+                  "5,15",
+                  8
+                ],
+                [
+                  "5,21",
+                  8
+                ],
+                [
+                  "5,27",
+                  8
+                ],
+                [
+                  "5,33",
+                  11
+                ],
+                [
+                  "5,39",
+                  8
+                ],
+                [
+                  "5,45",
+                  9
+                ],
+                [
+                  "5,51",
+                  9
+                ],
+                [
+                  "11,3",
+                  8
+                ],
+                [
+                  "11,9",
+                  8
+                ],
+                [
+                  "11,15",
+                  8
+                ],
+                [
+                  "11,21",
+                  11
+                ],
+                [
+                  "11,27",
+                  9
+                ],
+                [
+                  "11,33",
+                  11
+                ],
+                [
+                  "11,39",
+                  8
+                ],
+                [
+                  "11,45",
+                  9
+                ],
+                [
+                  "11,51",
+                  9
+                ],
+                [
+                  "17,3",
+                  8
+                ],
+                [
+                  "17,9",
+                  8
+                ],
+                [
+                  "17,15",
+                  8
+                ],
+                [
+                  "17,21",
+                  8
+                ],
+                [
+                  "17,27",
+                  8
+                ],
+                [
+                  "17,33",
+                  8
+                ],
+                [
+                  "17,39",
+                  8
+                ],
+                [
+                  "17,45",
+                  8
+                ],
+                [
+                  "17,51",
+                  11
+                ],
+                [
+                  "23,3",
+                  8
+                ],
+                [
+                  "23,9",
+                  8
+                ],
+                [
+                  "23,15",
+                  8
+                ],
+                [
+                  "23,21",
+                  8
+                ],
+                [
+                  "23,27",
+                  8
+                ],
+                [
+                  "23,33",
+                  8
+                ],
+                [
+                  "23,39",
+                  8
+                ],
+                [
+                  "23,45",
+                  8
+                ],
+                [
+                  "23,51",
+                  9
+                ],
+                [
+                  "29,3",
+                  9
+                ],
+                [
+                  "29,9",
+                  9
+                ],
+                [
+                  "29,15",
+                  9
+                ],
+                [
+                  "29,21",
+                  8
+                ],
+                [
+                  "29,27",
+                  8
+                ],
+                [
+                  "29,33",
+                  8
+                ],
+                [
+                  "29,39",
+                  9
+                ],
+                [
+                  "29,45",
+                  9
+                ],
+                [
+                  "29,51",
+                  8
+                ],
+                [
+                  "35,3",
+                  11
+                ],
+                [
+                  "35,9",
+                  8
+                ],
+                [
+                  "35,15",
+                  8
+                ],
+                [
+                  "35,21",
+                  8
+                ],
+                [
+                  "35,27",
+                  8
+                ],
+                [
+                  "35,33",
+                  8
+                ],
+                [
+                  "35,39",
+                  8
+                ],
+                [
+                  "35,45",
+                  8
+                ],
+                [
+                  "35,51",
+                  11
+                ],
+                [
+                  "41,3",
+                  8
+                ],
+                [
+                  "41,9",
+                  8
+                ],
+                [
+                  "41,15",
+                  8
+                ],
+                [
+                  "41,21",
+                  8
+                ],
+                [
+                  "41,27",
+                  8
+                ],
+                [
+                  "41,33",
+                  8
+                ],
+                [
+                  "41,39",
+                  11
+                ],
+                [
+                  "41,45",
+                  8
+                ],
+                [
+                  "41,51",
+                  9
+                ],
+                [
+                  "47,3",
+                  8
+                ],
+                [
+                  "47,9",
+                  8
+                ],
+                [
+                  "47,15",
+                  8
+                ],
+                [
+                  "47,21",
+                  9
+                ],
+                [
+                  "47,27",
+                  11
+                ],
+                [
+                  "47,33",
+                  9
+                ],
+                [
+                  "47,39",
+                  8
+                ],
+                [
+                  "47,45",
+                  9
+                ],
+                [
+                  "47,51",
+                  9
+                ],
+                [
+                  "53,3",
+                  8
+                ],
+                [
+                  "53,9",
+                  8
+                ],
+                [
+                  "53,15",
+                  8
+                ],
+                [
+                  "53,21",
+                  8
+                ],
+                [
+                  "53,27",
+                  11
+                ],
+                [
+                  "53,33",
+                  9
+                ],
+                [
+                  "53,39",
+                  8
+                ],
+                [
+                  "53,45",
+                  9
+                ],
+                [
+                  "53,51",
+                  9
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      "findings": {
+        "Why": {
+          "verdict": "retain_legacy_pending",
+          "note": "Drops the selected cell (5,33) and its actual counterpart (53,33); counts of models and repairs do not show where the predicted blue comes from. Shared English has 'agrees the color', 'differs the color' and 'the equal support'."
+        },
+        "Check": {
+          "verdict": "retain_legacy_pending",
+          "note": "Absent; the yellow-to-blue change and preservation of the rest of this pattern must be checked separately from the click."
+        },
+        "Observed": {
+          "verdict": "retain_legacy_pending",
+          "note": "The 28-pixel count loses the confirmed selected-cell color, unchanged pattern and separately changed area outside the pattern."
+        }
+      },
+      "decisiveFactPaths": [
+        "point",
+        "before",
+        "expected",
+        "sources",
+        "fits",
+        "effectKnown",
+        "modelInputs"
+      ]
+    },
+    {
+      "id": "SYME:L6:action:78",
+      "game": "SYME",
+      "level": 6,
+      "sequence": 78,
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "sourceLocations": {
+        "detail": {
+          "artifact": "choice-rationale-lot-09-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "cd092811b70a843d8eb593c74f54545f4abd5b36510c14cd2c66f5525217c0d5",
+          "member": "candidate.jsonl.audit.jsonl",
+          "offset": 218726376,
+          "bytes": 345713,
+          "sha256": "5962dac3e8210bfed6f3206177af5ce429ed684343dee9885dce1233ed26b681"
+        },
+        "executed": {
+          "artifact": "choice-rationale-lot-09-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "cd092811b70a843d8eb593c74f54545f4abd5b36510c14cd2c66f5525217c0d5",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 422271798,
+          "bytes": 247625,
+          "sha256": "037cb346013ff789ea10e155382ca552ece448f1c835b8dedbf6c3105c2eb353"
+        },
+        "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:78:frame:5e441cad51c2b8f2",
+        "sourceChoiceSha256": "e8c942a73b41371dfd48f838faba737b372f26bf922ef4c3a8c28799ff9e18ff",
+        "knownCitedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:78:frame:5e441cad51c2b8f2",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:60:frame:cd225c3fbbd6693a",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:61:frame:ab1521d68fa78512",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:63:frame:390e45f9a7626b95",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:66:frame:1779096a17b727f1",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:75:frame:8139683f39560317",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:77:frame:cdd21e78daeae85b"
+        ],
+        "citedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:78:frame:5e441cad51c2b8f2",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:60:frame:cd225c3fbbd6693a",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:61:frame:ab1521d68fa78512",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:63:frame:390e45f9a7626b95",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:66:frame:1779096a17b727f1",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:75:frame:8139683f39560317",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:77:frame:cdd21e78daeae85b"
+        ],
+        "beforeSha256": "e3e932af8511167bacd51fbf02e5d9b8457d9d6a253249bae33acc798ef232d3",
+        "publicCommandSha256": "847b27acf097f983efc90446a4e5108ea4a587c78d99af5e2597b8b2c1f706cc",
+        "acquired": {
+          "artifact": "choice-rationale-lot-09-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "cd092811b70a843d8eb593c74f54545f4abd5b36510c14cd2c66f5525217c0d5",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 422519423,
+          "bytes": 82821,
+          "sha256": "9972b1c974ee92dc4895edc8d427957c1fa07c4b0bc8e8804a2ed767cb0f342d"
+        }
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:78:frame:5e441cad51c2b8f2",
+      "knownCitedEvidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:78:frame:5e441cad51c2b8f2",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:60:frame:cd225c3fbbd6693a",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:61:frame:ab1521d68fa78512",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:63:frame:390e45f9a7626b95",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:66:frame:1779096a17b727f1",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:75:frame:8139683f39560317",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:77:frame:cdd21e78daeae85b"
+      ],
+      "exactTexts": {
+        "candidate": {
+          "reason": "3 retained models agree the blue color at the selected cell. The green color differs the blue color. 3 corresponding cells show the blue color. Check whether the click restores the correspondence in place.",
+          "expectation": null,
+          "result": "SIC completed level 6."
+        },
+        "legacy": {
+          "reason": "The supported patterns agree that the cell at (52, 34) should be blue. The corresponding cells include (8, 22) and (52, 22), which have that color. This click tests whether the cell can change in place.",
+          "expectation": "Check that the cell changes from green to blue and the rest of the pattern stays unchanged.",
+          "result": "The selected cell changed to the value predicted by the pattern. The other cells in the field stayed unchanged. The game recorded another completed level."
+        }
+      },
+      "facts": {
+        "point": [
+          52,
+          34
+        ],
+        "before": 14,
+        "expected": 9,
+        "fits": 3,
+        "support": 3,
+        "sources": [
+          {
+            "point": [
+              8,
+              22
+            ],
+            "value": 9
+          },
+          {
+            "point": [
+              52,
+              22
+            ],
+            "value": 9
+          },
+          {
+            "point": [
+              8,
+              34
+            ],
+            "value": 9
+          }
+        ],
+        "effectKnown": false,
+        "priorRewrites": [
+          {
+            "address": "8,14",
+            "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:60:frame:cd225c3fbbd6693a",
+            "expected": 10,
+            "actual": 10,
+            "hypotheses": [
+              "observed_local_rewrite"
+            ]
+          },
+          {
+            "address": "8,30",
+            "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:61:frame:ab1521d68fa78512",
+            "expected": 12,
+            "actual": 12,
+            "hypotheses": [
+              "observed_local_rewrite"
+            ]
+          },
+          {
+            "address": "12,38",
+            "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:63:frame:390e45f9a7626b95",
+            "expected": 10,
+            "actual": 10,
+            "hypotheses": [
+              "observed_local_rewrite"
+            ]
+          },
+          {
+            "address": "24,30",
+            "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:66:frame:1779096a17b727f1",
+            "expected": 10,
+            "actual": 10,
+            "hypotheses": [
+              "observed_local_rewrite"
+            ]
+          },
+          {
+            "address": "44,38",
+            "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:75:frame:8139683f39560317",
+            "expected": 10,
+            "actual": 10,
+            "hypotheses": [
+              "observed_local_rewrite"
+            ]
+          },
+          {
+            "address": "52,6",
+            "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:77:frame:cdd21e78daeae85b",
+            "expected": 10,
+            "actual": 10,
+            "hypotheses": [
+              "observed_local_rewrite"
+            ]
+          }
+        ],
+        "candidates": [
+          {
+            "point": [
+              52,
+              34
+            ],
+            "support": 3
+          }
+        ],
+        "continuation": false,
+        "unchangedSources": true,
+        "modelInputs": {
+          "policy": {
+            "exclude_observed_control_interface": true,
+            "isometries": [
+              "horizontal",
+              "vertical",
+              "half_turn",
+              "diagonal",
+              "antidiagonal"
+            ],
+            "maximum_hypothetically_omitted_values": 2,
+            "question": "Can this cell be repaired by a local intervention so that its value agrees with the unanimous geometric or repeated-pattern correspondences while intact distinctions are preserved?"
+          },
+          "fields": [
+            {
+              "xs": [
+                8,
+                12,
+                16,
+                20,
+                24,
+                28,
+                32,
+                36,
+                40,
+                44,
+                48,
+                52
+              ],
+              "ys": [
+                6,
+                10,
+                14,
+                18,
+                22,
+                26,
+                30,
+                34,
+                38,
+                42,
+                46,
+                50
+              ],
+              "size": [
+                3,
+                3
+              ],
+              "values": [
+                [
+                  "8,6",
+                  10
+                ],
+                [
+                  "8,10",
+                  10
+                ],
+                [
+                  "8,14",
+                  10
+                ],
+                [
+                  "8,18",
+                  9
+                ],
+                [
+                  "8,22",
+                  9
+                ],
+                [
+                  "8,26",
+                  12
+                ],
+                [
+                  "8,30",
+                  12
+                ],
+                [
+                  "8,34",
+                  9
+                ],
+                [
+                  "8,38",
+                  9
+                ],
+                [
+                  "8,42",
+                  10
+                ],
+                [
+                  "8,46",
+                  10
+                ],
+                [
+                  "8,50",
+                  10
+                ],
+                [
+                  "12,6",
+                  12
+                ],
+                [
+                  "12,10",
+                  12
+                ],
+                [
+                  "12,14",
+                  10
+                ],
+                [
+                  "12,18",
+                  10
+                ],
+                [
+                  "12,22",
+                  12
+                ],
+                [
+                  "12,26",
+                  12
+                ],
+                [
+                  "12,30",
+                  12
+                ],
+                [
+                  "12,34",
+                  12
+                ],
+                [
+                  "12,38",
+                  10
+                ],
+                [
+                  "12,42",
+                  10
+                ],
+                [
+                  "12,46",
+                  12
+                ],
+                [
+                  "12,50",
+                  12
+                ],
+                [
+                  "16,6",
+                  12
+                ],
+                [
+                  "16,10",
+                  12
+                ],
+                [
+                  "16,14",
+                  10
+                ],
+                [
+                  "16,18",
+                  10
+                ],
+                [
+                  "16,22",
+                  10
+                ],
+                [
+                  "16,26",
+                  10
+                ],
+                [
+                  "16,30",
+                  10
+                ],
+                [
+                  "16,34",
+                  10
+                ],
+                [
+                  "16,38",
+                  10
+                ],
+                [
+                  "16,42",
+                  10
+                ],
+                [
+                  "16,46",
+                  12
+                ],
+                [
+                  "16,50",
+                  12
+                ],
+                [
+                  "20,6",
+                  9
+                ],
+                [
+                  "20,10",
+                  9
+                ],
+                [
+                  "20,14",
+                  9
+                ],
+                [
+                  "20,18",
+                  10
+                ],
+                [
+                  "20,22",
+                  10
+                ],
+                [
+                  "20,26",
+                  10
+                ],
+                [
+                  "20,30",
+                  10
+                ],
+                [
+                  "20,34",
+                  10
+                ],
+                [
+                  "20,38",
+                  10
+                ],
+                [
+                  "20,42",
+                  9
+                ],
+                [
+                  "20,46",
+                  9
+                ],
+                [
+                  "20,50",
+                  9
+                ],
+                [
+                  "24,6",
+                  9
+                ],
+                [
+                  "24,10",
+                  9
+                ],
+                [
+                  "24,14",
+                  14
+                ],
+                [
+                  "24,18",
+                  10
+                ],
+                [
+                  "24,22",
+                  10
+                ],
+                [
+                  "24,26",
+                  10
+                ],
+                [
+                  "24,30",
+                  10
+                ],
+                [
+                  "24,34",
+                  10
+                ],
+                [
+                  "24,38",
+                  10
+                ],
+                [
+                  "24,42",
+                  14
+                ],
+                [
+                  "24,46",
+                  9
+                ],
+                [
+                  "24,50",
+                  9
+                ],
+                [
+                  "28,6",
+                  9
+                ],
+                [
+                  "28,10",
+                  9
+                ],
+                [
+                  "28,14",
+                  14
+                ],
+                [
+                  "28,18",
+                  14
+                ],
+                [
+                  "28,22",
+                  14
+                ],
+                [
+                  "28,26",
+                  8
+                ],
+                [
+                  "28,30",
+                  8
+                ],
+                [
+                  "28,34",
+                  14
+                ],
+                [
+                  "28,38",
+                  14
+                ],
+                [
+                  "28,42",
+                  14
+                ],
+                [
+                  "28,46",
+                  9
+                ],
+                [
+                  "28,50",
+                  9
+                ],
+                [
+                  "32,6",
+                  9
+                ],
+                [
+                  "32,10",
+                  9
+                ],
+                [
+                  "32,14",
+                  14
+                ],
+                [
+                  "32,18",
+                  14
+                ],
+                [
+                  "32,22",
+                  14
+                ],
+                [
+                  "32,26",
+                  8
+                ],
+                [
+                  "32,30",
+                  8
+                ],
+                [
+                  "32,34",
+                  14
+                ],
+                [
+                  "32,38",
+                  14
+                ],
+                [
+                  "32,42",
+                  14
+                ],
+                [
+                  "32,46",
+                  9
+                ],
+                [
+                  "32,50",
+                  9
+                ],
+                [
+                  "36,6",
+                  9
+                ],
+                [
+                  "36,10",
+                  9
+                ],
+                [
+                  "36,14",
+                  14
+                ],
+                [
+                  "36,18",
+                  10
+                ],
+                [
+                  "36,22",
+                  10
+                ],
+                [
+                  "36,26",
+                  10
+                ],
+                [
+                  "36,30",
+                  10
+                ],
+                [
+                  "36,34",
+                  10
+                ],
+                [
+                  "36,38",
+                  10
+                ],
+                [
+                  "36,42",
+                  14
+                ],
+                [
+                  "36,46",
+                  9
+                ],
+                [
+                  "36,50",
+                  9
+                ],
+                [
+                  "40,6",
+                  9
+                ],
+                [
+                  "40,10",
+                  9
+                ],
+                [
+                  "40,14",
+                  9
+                ],
+                [
+                  "40,18",
+                  10
+                ],
+                [
+                  "40,22",
+                  10
+                ],
+                [
+                  "40,26",
+                  10
+                ],
+                [
+                  "40,30",
+                  10
+                ],
+                [
+                  "40,34",
+                  10
+                ],
+                [
+                  "40,38",
+                  10
+                ],
+                [
+                  "40,42",
+                  9
+                ],
+                [
+                  "40,46",
+                  9
+                ],
+                [
+                  "40,50",
+                  9
+                ],
+                [
+                  "44,6",
+                  12
+                ],
+                [
+                  "44,10",
+                  12
+                ],
+                [
+                  "44,14",
+                  10
+                ],
+                [
+                  "44,18",
+                  10
+                ],
+                [
+                  "44,22",
+                  10
+                ],
+                [
+                  "44,26",
+                  10
+                ],
+                [
+                  "44,30",
+                  10
+                ],
+                [
+                  "44,34",
+                  10
+                ],
+                [
+                  "44,38",
+                  10
+                ],
+                [
+                  "44,42",
+                  10
+                ],
+                [
+                  "44,46",
+                  12
+                ],
+                [
+                  "44,50",
+                  12
+                ],
+                [
+                  "48,6",
+                  12
+                ],
+                [
+                  "48,10",
+                  12
+                ],
+                [
+                  "48,14",
+                  10
+                ],
+                [
+                  "48,18",
+                  10
+                ],
+                [
+                  "48,22",
+                  12
+                ],
+                [
+                  "48,26",
+                  12
+                ],
+                [
+                  "48,30",
+                  12
+                ],
+                [
+                  "48,34",
+                  12
+                ],
+                [
+                  "48,38",
+                  10
+                ],
+                [
+                  "48,42",
+                  10
+                ],
+                [
+                  "48,46",
+                  12
+                ],
+                [
+                  "48,50",
+                  12
+                ],
+                [
+                  "52,6",
+                  10
+                ],
+                [
+                  "52,10",
+                  10
+                ],
+                [
+                  "52,14",
+                  10
+                ],
+                [
+                  "52,18",
+                  9
+                ],
+                [
+                  "52,22",
+                  9
+                ],
+                [
+                  "52,26",
+                  12
+                ],
+                [
+                  "52,30",
+                  12
+                ],
+                [
+                  "52,34",
+                  14
+                ],
+                [
+                  "52,38",
+                  9
+                ],
+                [
+                  "52,42",
+                  10
+                ],
+                [
+                  "52,46",
+                  10
+                ],
+                [
+                  "52,50",
+                  10
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      "findings": {
+        "Why": {
+          "verdict": "retain_legacy_pending",
+          "note": "Three agreeing sources remain unnamed. The reader cannot inspect selected (52,34), sources (8,22), (52,22), (8,34) or the particular correspondence."
+        },
+        "Check": {
+          "verdict": "retain_legacy_pending",
+          "note": "Absent; loses green-to-blue and unchanged other cells."
+        },
+        "Observed": {
+          "verdict": "retain_legacy_pending",
+          "note": "Official completion alone drops the observed predicted value and unchanged remaining field."
+        }
+      },
+      "decisiveFactPaths": [
+        "point",
+        "before",
+        "expected",
+        "sources",
+        "support",
+        "fits"
+      ]
+    },
+    {
+      "id": "SYME:L3:action:27",
+      "game": "SYME",
+      "level": 3,
+      "sequence": 27,
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "sourceLocations": {
+        "detail": {
+          "artifact": "choice-rationale-lot-09-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "cd092811b70a843d8eb593c74f54545f4abd5b36510c14cd2c66f5525217c0d5",
+          "member": "candidate.jsonl.audit.jsonl",
+          "offset": 205287144,
+          "bytes": 248527,
+          "sha256": "bd0f892b7103f80edfd57e856143e581c15d99f6c9320a88240ee4d2df0d13e2"
+        },
+        "executed": {
+          "artifact": "choice-rationale-lot-09-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "cd092811b70a843d8eb593c74f54545f4abd5b36510c14cd2c66f5525217c0d5",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 409538290,
+          "bytes": 159678,
+          "sha256": "b4dd14fd14e7e4d5e0f52314e96e1ad22a6346fbabba086ca22101e7e2e6445f"
+        },
+        "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:27:frame:e2ab68a790773fee",
+        "sourceChoiceSha256": "12cbebab951292e8d366bb3c7af16fbfa81261181bd3cc8a4a2559df7f0172cb",
+        "knownCitedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:25:frame:c1f85032ca0c2f94",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:23:frame:4d00738c1a75685e",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:24:frame:bbef121c9be0d366",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:27:frame:e2ab68a790773fee"
+        ],
+        "citedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:25:frame:c1f85032ca0c2f94",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:23:frame:4d00738c1a75685e",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:24:frame:bbef121c9be0d366",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:27:frame:e2ab68a790773fee"
+        ],
+        "beforeSha256": "fbb858d17a15947730a2fb5c7924fea28ce942be06cb456856f0a36dbc61e6e3",
+        "publicCommandSha256": "19e03a78b400235c8e4f94cc74c832c5a22d3c84f60f6af03af41846828db17d",
+        "acquired": {
+          "artifact": "choice-rationale-lot-09-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "cd092811b70a843d8eb593c74f54545f4abd5b36510c14cd2c66f5525217c0d5",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 409697968,
+          "bytes": 71849,
+          "sha256": "68918be7047f076d1245fcdbe0598649897d8cb2487b8c7433e017fcedbb5915"
+        }
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:27:frame:e2ab68a790773fee",
+      "knownCitedEvidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:25:frame:c1f85032ca0c2f94",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:23:frame:4d00738c1a75685e",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:24:frame:bbef121c9be0d366",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:27:frame:e2ab68a790773fee"
+      ],
+      "exactTexts": {
+        "candidate": {
+          "reason": "The return of action 26 supported the prediction. 1 retained model agrees the blue color at the selected cell. The yellow color differs the blue color. 1 corresponding cell shows the blue color. 10 eligible repairs have the equal support. The column-then-row order ranks the selected repair first among 10 eligible repairs. Check whether the click restores the correspondence in place. The next prediction uses the unchanged source without the edited cell.",
+          "expectation": null,
+          "result": "12 pixels changed. The return supported the prediction after Click."
+        },
+        "legacy": {
+          "reason": "The supported patterns agree that the cell at (16, 30) should be blue. The corresponding cell at (44, 26) has that color. An earlier click showed that a cell could change in place.",
+          "expectation": "Check that the cell changes from yellow to blue and the rest of the pattern stays unchanged.",
+          "result": "The selected cell at (16, 30) turned blue as predicted. The rest of the pattern stayed unchanged. The area outside the pattern also changed."
+        }
+      },
+      "facts": {
+        "point": [
+          16,
+          30
+        ],
+        "before": 11,
+        "expected": 9,
+        "fits": 1,
+        "support": 1,
+        "sources": [
+          {
+            "point": [
+              44,
+              26
+            ],
+            "value": 9
+          }
+        ],
+        "effectKnown": false,
+        "priorRewrites": [
+          {
+            "address": "8,14",
+            "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:23:frame:4d00738c1a75685e",
+            "expected": 8,
+            "actual": 8,
+            "hypotheses": [
+              "observed_local_rewrite"
+            ]
+          },
+          {
+            "address": "12,22",
+            "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:24:frame:bbef121c9be0d366",
+            "expected": 8,
+            "actual": 8,
+            "hypotheses": [
+              "observed_local_rewrite"
+            ]
+          }
+        ],
+        "candidates": [
+          {
+            "point": [
+              16,
+              30
+            ],
+            "support": 1
+          },
+          {
+            "point": [
+              20,
+              34
+            ],
+            "support": 1
+          },
+          {
+            "point": [
+              24,
+              30
+            ],
+            "support": 1
+          },
+          {
+            "point": [
+              32,
+              14
+            ],
+            "support": 1
+          },
+          {
+            "point": [
+              36,
+              22
+            ],
+            "support": 1
+          },
+          {
+            "point": [
+              40,
+              26
+            ],
+            "support": 1
+          },
+          {
+            "point": [
+              44,
+              14
+            ],
+            "support": 1
+          },
+          {
+            "point": [
+              44,
+              18
+            ],
+            "support": 1
+          },
+          {
+            "point": [
+              44,
+              46
+            ],
+            "support": 1
+          },
+          {
+            "point": [
+              48,
+              38
+            ],
+            "support": 1
+          }
+        ],
+        "continuation": true,
+        "unchangedSources": true,
+        "modelInputs": {
+          "policy": {
+            "exclude_observed_control_interface": true,
+            "isometries": [
+              "horizontal",
+              "vertical",
+              "half_turn",
+              "diagonal",
+              "antidiagonal"
+            ],
+            "maximum_hypothetically_omitted_values": 2,
+            "question": "Can this cell be repaired by a local intervention so that its value agrees with the unanimous geometric or repeated-pattern correspondences while intact distinctions are preserved?"
+          },
+          "fields": [
+            {
+              "xs": [
+                8,
+                12,
+                16,
+                20,
+                24,
+                28,
+                32,
+                36,
+                40,
+                44,
+                48,
+                52
+              ],
+              "ys": [
+                6,
+                10,
+                14,
+                18,
+                22,
+                26,
+                30,
+                34,
+                38,
+                42,
+                46,
+                50
+              ],
+              "size": [
+                3,
+                3
+              ],
+              "values": [
+                [
+                  "8,6",
+                  14
+                ],
+                [
+                  "8,10",
+                  8
+                ],
+                [
+                  "8,14",
+                  8
+                ],
+                [
+                  "8,18",
+                  8
+                ],
+                [
+                  "8,22",
+                  8
+                ],
+                [
+                  "8,26",
+                  8
+                ],
+                [
+                  "8,30",
+                  12
+                ],
+                [
+                  "8,34",
+                  12
+                ],
+                [
+                  "8,38",
+                  12
+                ],
+                [
+                  "8,42",
+                  12
+                ],
+                [
+                  "8,46",
+                  12
+                ],
+                [
+                  "8,50",
+                  12
+                ],
+                [
+                  "12,6",
+                  12
+                ],
+                [
+                  "12,10",
+                  8
+                ],
+                [
+                  "12,14",
+                  8
+                ],
+                [
+                  "12,18",
+                  8
+                ],
+                [
+                  "12,22",
+                  8
+                ],
+                [
+                  "12,26",
+                  8
+                ],
+                [
+                  "12,30",
+                  9
+                ],
+                [
+                  "12,34",
+                  9
+                ],
+                [
+                  "12,38",
+                  14
+                ],
+                [
+                  "12,42",
+                  12
+                ],
+                [
+                  "12,46",
+                  9
+                ],
+                [
+                  "12,50",
+                  12
+                ],
+                [
+                  "16,6",
+                  12
+                ],
+                [
+                  "16,10",
+                  8
+                ],
+                [
+                  "16,14",
+                  8
+                ],
+                [
+                  "16,18",
+                  8
+                ],
+                [
+                  "16,22",
+                  8
+                ],
+                [
+                  "16,26",
+                  8
+                ],
+                [
+                  "16,30",
+                  11
+                ],
+                [
+                  "16,34",
+                  9
+                ],
+                [
+                  "16,38",
+                  14
+                ],
+                [
+                  "16,42",
+                  14
+                ],
+                [
+                  "16,46",
+                  9
+                ],
+                [
+                  "16,50",
+                  14
+                ],
+                [
+                  "20,6",
+                  12
+                ],
+                [
+                  "20,10",
+                  14
+                ],
+                [
+                  "20,14",
+                  14
+                ],
+                [
+                  "20,18",
+                  14
+                ],
+                [
+                  "20,22",
+                  8
+                ],
+                [
+                  "20,26",
+                  9
+                ],
+                [
+                  "20,30",
+                  8
+                ],
+                [
+                  "20,34",
+                  10
+                ],
+                [
+                  "20,38",
+                  14
+                ],
+                [
+                  "20,42",
+                  12
+                ],
+                [
+                  "20,46",
+                  14
+                ],
+                [
+                  "20,50",
+                  14
+                ],
+                [
+                  "24,6",
+                  12
+                ],
+                [
+                  "24,10",
+                  8
+                ],
+                [
+                  "24,14",
+                  14
+                ],
+                [
+                  "24,18",
+                  14
+                ],
+                [
+                  "24,22",
+                  9
+                ],
+                [
+                  "24,26",
+                  9
+                ],
+                [
+                  "24,30",
+                  10
+                ],
+                [
+                  "24,34",
+                  14
+                ],
+                [
+                  "24,38",
+                  12
+                ],
+                [
+                  "24,42",
+                  12
+                ],
+                [
+                  "24,46",
+                  8
+                ],
+                [
+                  "24,50",
+                  9
+                ],
+                [
+                  "28,6",
+                  9
+                ],
+                [
+                  "28,10",
+                  9
+                ],
+                [
+                  "28,14",
+                  9
+                ],
+                [
+                  "28,18",
+                  14
+                ],
+                [
+                  "28,22",
+                  14
+                ],
+                [
+                  "28,26",
+                  9
+                ],
+                [
+                  "28,30",
+                  14
+                ],
+                [
+                  "28,34",
+                  14
+                ],
+                [
+                  "28,38",
+                  12
+                ],
+                [
+                  "28,42",
+                  12
+                ],
+                [
+                  "28,46",
+                  9
+                ],
+                [
+                  "28,50",
+                  9
+                ],
+                [
+                  "32,6",
+                  9
+                ],
+                [
+                  "32,10",
+                  9
+                ],
+                [
+                  "32,14",
+                  11
+                ],
+                [
+                  "32,18",
+                  12
+                ],
+                [
+                  "32,22",
+                  14
+                ],
+                [
+                  "32,26",
+                  14
+                ],
+                [
+                  "32,30",
+                  9
+                ],
+                [
+                  "32,34",
+                  14
+                ],
+                [
+                  "32,38",
+                  14
+                ],
+                [
+                  "32,42",
+                  9
+                ],
+                [
+                  "32,46",
+                  9
+                ],
+                [
+                  "32,50",
+                  9
+                ],
+                [
+                  "36,6",
+                  9
+                ],
+                [
+                  "36,10",
+                  8
+                ],
+                [
+                  "36,14",
+                  12
+                ],
+                [
+                  "36,18",
+                  12
+                ],
+                [
+                  "36,22",
+                  11
+                ],
+                [
+                  "36,26",
+                  14
+                ],
+                [
+                  "36,30",
+                  9
+                ],
+                [
+                  "36,34",
+                  9
+                ],
+                [
+                  "36,38",
+                  14
+                ],
+                [
+                  "36,42",
+                  14
+                ],
+                [
+                  "36,46",
+                  8
+                ],
+                [
+                  "36,50",
+                  12
+                ],
+                [
+                  "40,6",
+                  14
+                ],
+                [
+                  "40,10",
+                  14
+                ],
+                [
+                  "40,14",
+                  12
+                ],
+                [
+                  "40,18",
+                  14
+                ],
+                [
+                  "40,22",
+                  9
+                ],
+                [
+                  "40,26",
+                  10
+                ],
+                [
+                  "40,30",
+                  9
+                ],
+                [
+                  "40,34",
+                  8
+                ],
+                [
+                  "40,38",
+                  14
+                ],
+                [
+                  "40,42",
+                  14
+                ],
+                [
+                  "40,46",
+                  14
+                ],
+                [
+                  "40,50",
+                  12
+                ],
+                [
+                  "44,6",
+                  14
+                ],
+                [
+                  "44,10",
+                  9
+                ],
+                [
+                  "44,14",
+                  10
+                ],
+                [
+                  "44,18",
+                  10
+                ],
+                [
+                  "44,22",
+                  9
+                ],
+                [
+                  "44,26",
+                  9
+                ],
+                [
+                  "44,30",
+                  8
+                ],
+                [
+                  "44,34",
+                  8
+                ],
+                [
+                  "44,38",
+                  8
+                ],
+                [
+                  "44,42",
+                  8
+                ],
+                [
+                  "44,46",
+                  10
+                ],
+                [
+                  "44,50",
+                  12
+                ],
+                [
+                  "48,6",
+                  12
+                ],
+                [
+                  "48,10",
+                  9
+                ],
+                [
+                  "48,14",
+                  12
+                ],
+                [
+                  "48,18",
+                  14
+                ],
+                [
+                  "48,22",
+                  9
+                ],
+                [
+                  "48,26",
+                  9
+                ],
+                [
+                  "48,30",
+                  8
+                ],
+                [
+                  "48,34",
+                  8
+                ],
+                [
+                  "48,38",
+                  11
+                ],
+                [
+                  "48,42",
+                  8
+                ],
+                [
+                  "48,46",
+                  8
+                ],
+                [
+                  "48,50",
+                  12
+                ],
+                [
+                  "52,6",
+                  12
+                ],
+                [
+                  "52,10",
+                  12
+                ],
+                [
+                  "52,14",
+                  12
+                ],
+                [
+                  "52,18",
+                  12
+                ],
+                [
+                  "52,22",
+                  12
+                ],
+                [
+                  "52,26",
+                  12
+                ],
+                [
+                  "52,30",
+                  8
+                ],
+                [
+                  "52,34",
+                  8
+                ],
+                [
+                  "52,38",
+                  8
+                ],
+                [
+                  "52,42",
+                  8
+                ],
+                [
+                  "52,46",
+                  8
+                ],
+                [
+                  "52,50",
+                  14
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      "findings": {
+        "Why": {
+          "verdict": "retain_legacy_pending",
+          "note": "Names an unchanged source but omits selected (16,30) and counterpart (44,26). The retained prior rewrites need a concrete explanation of why the old edited cell is no longer used."
+        },
+        "Check": {
+          "verdict": "retain_legacy_pending",
+          "note": "Absent; loses yellow-to-blue and unchanged remaining pattern."
+        },
+        "Observed": {
+          "verdict": "retain_legacy_pending",
+          "note": "The 12-pixel count hides both the confirmed rewrite and the separate change outside the pattern."
+        }
+      },
+      "decisiveFactPaths": [
+        "point",
+        "sources",
+        "priorRewrites",
+        "continuation",
+        "unchangedSources"
+      ]
+    },
+    {
+      "id": "TN36:L1:action:1",
+      "game": "TN36",
+      "level": 1,
+      "sequence": 1,
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "sourceLocations": {
+        "detail": {
+          "artifact": "choice-rationale-lot-14-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "58672acba3c4df584d3e764104d0ba82b0587103ac472495cda33f3e4a8f5e0b",
+          "member": "candidate.jsonl.audit.jsonl",
+          "offset": 143824791,
+          "bytes": 117337,
+          "sha256": "e3aea3d945f19f16d3304e887186155853aa0d933a1b242f48815f8d8a1db703"
+        },
+        "executed": {
+          "artifact": "choice-rationale-lot-14-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "58672acba3c4df584d3e764104d0ba82b0587103ac472495cda33f3e4a8f5e0b",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 281579565,
+          "bytes": 99606,
+          "sha256": "83094425822113b543eb0ae68bd70574fe16d761fd22cc836d4ce60a8f722f7f"
+        },
+        "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:3e8702e648bb9755",
+        "sourceChoiceSha256": "0302f303215b99b05a19c9ad94a170217a43fe6dfd7b3367e8dd933299da6248",
+        "knownCitedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:3e8702e648bb9755"
+        ],
+        "citedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:3e8702e648bb9755"
+        ],
+        "beforeSha256": "dc6ac43b183e6c94a393c7406f4f65bb03fb00e8b0de47fd1680a3829e2ea535",
+        "publicCommandSha256": "f228f3eab48eba3101cb06a3160d04778423993ce536f54784210cc8cfdffd0a",
+        "acquired": {
+          "artifact": "choice-rationale-lot-14-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "58672acba3c4df584d3e764104d0ba82b0587103ac472495cda33f3e4a8f5e0b",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 281679171,
+          "bytes": 12620,
+          "sha256": "5a5e2f9d4f2a291589fc22acfa8a7a4ee5be3e72dce14fb60681bd0b46f4c86d"
+        }
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:3e8702e648bb9755",
+      "knownCitedEvidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:3e8702e648bb9755"
+      ],
+      "exactTexts": {
+        "candidate": {
+          "reason": "5 visible columns form the sequence. 2 unmeasured instructions need an observed effect. The current run can reveal the effect of the highlighted instruction.",
+          "expectation": null,
+          "result": "1 pixel changed."
+        },
+        "legacy": {
+          "reason": "The marks are grouped into 5 columns. SIC presses the larger control below them at row 56, column 37 to measure what the current sequence does before editing it. The effects of 2 setting patterns are still open.",
+          "expectation": "Watch the piece as each column is highlighted. A stage can move it, change its shape or keep it in place.",
+          "result": "SIC measured these instruction effects in order: move 1 cell down, then move 1 cell down."
+        }
+      },
+      "facts": {
+        "phase": "measure",
+        "columns": 5,
+        "program": [
+          "3",
+          "0",
+          "3",
+          "0",
+          "0"
+        ],
+        "unknown": [
+          "3",
+          "0"
+        ]
+      },
+      "findings": {
+        "Why": {
+          "verdict": "retain_legacy_pending",
+          "note": "Retains the purpose of measuring two unknown settings but loses the larger run control at row 56, column 37 and why measurement precedes edits."
+        },
+        "Check": {
+          "verdict": "retain_legacy_pending",
+          "note": "Absent; loses the moving piece and per-column highlight as the evidence to inspect."
+        },
+        "Observed": {
+          "verdict": "retain_legacy_pending",
+          "note": "One changed pixel does not convey the measured ordered effects: down one cell, then down one cell."
+        }
+      },
+      "decisiveFactPaths": [
+        "phase",
+        "columns",
+        "program",
+        "unknown"
+      ]
+    },
+    {
+      "id": "TN36:L7:action:138",
+      "game": "TN36",
+      "level": 7,
+      "sequence": 138,
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "sourceLocations": {
+        "detail": {
+          "artifact": "choice-rationale-lot-14-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "58672acba3c4df584d3e764104d0ba82b0587103ac472495cda33f3e4a8f5e0b",
+          "member": "candidate.jsonl.audit.jsonl",
+          "offset": 185763640,
+          "bytes": 389281,
+          "sha256": "7a0780999fee9c1c6484d603edb4d03df26d53596a19811ec35cabad9560c202"
+        },
+        "executed": {
+          "artifact": "choice-rationale-lot-14-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "58672acba3c4df584d3e764104d0ba82b0587103ac472495cda33f3e4a8f5e0b",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 322631523,
+          "bytes": 283841,
+          "sha256": "1c451a9a64dabba132898d305fe5ee154e560762f3cd8bf8b7fc6c0d49b78cef"
+        },
+        "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:138:frame:6a40152f9cbd7697",
+        "sourceChoiceSha256": "e2284c6e730b4decfdda4c458613c87459b195c1cfc93b992ed55e1f6ee2b140",
+        "knownCitedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:133:frame:6ca26c983a857be0",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:125:frame:453f7c3df322f1d3",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:103:frame:f7f46a3db574a771",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:104:frame:fdc523abdc1d2c88",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:115:frame:b2098fbf5d1a7e95",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:132:frame:4d11ddf74aebff2a",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:138:frame:6a40152f9cbd7697"
+        ],
+        "citedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:133:frame:6ca26c983a857be0",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:125:frame:453f7c3df322f1d3",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:103:frame:f7f46a3db574a771",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:104:frame:fdc523abdc1d2c88",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:115:frame:b2098fbf5d1a7e95",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:132:frame:4d11ddf74aebff2a",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:138:frame:6a40152f9cbd7697"
+        ],
+        "beforeSha256": "2ec31b4c1883c2184452fe1bdb1a8f2927d092c3dcce87c88115b0b58636fd18",
+        "publicCommandSha256": "6103f3fb148eaa899cceddee00b1741706e967830ce332b310ac8d36c5496680",
+        "acquired": {
+          "artifact": "choice-rationale-lot-14-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "58672acba3c4df584d3e764104d0ba82b0587103ac472495cda33f3e4a8f5e0b",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 322915364,
+          "bytes": 101248,
+          "sha256": "4f5f40b74f451386e3311233923a4c013a2a157a25d066e4a45fe4b17897cb25"
+        }
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:138:frame:6a40152f9cbd7697",
+      "knownCitedEvidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:133:frame:6ca26c983a857be0",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:125:frame:453f7c3df322f1d3",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:103:frame:f7f46a3db574a771",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:104:frame:fdc523abdc1d2c88",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:115:frame:b2098fbf5d1a7e95",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:132:frame:4d11ddf74aebff2a",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:138:frame:6a40152f9cbd7697"
+      ],
+      "exactTexts": {
+        "candidate": {
+          "reason": "The return of action 137 supported the prediction. The projected settings match the selected sequence. The measured effects predict the route of the destination at row 2, column 3. The selected sequence minimizes the count of the edits among the modeled routes. The projected route avoids the blocked cells at 4 measured stages.",
+          "expectation": null,
+          "result": "SIC completed level 7."
+        },
+        "legacy": {
+          "reason": "The switches now match the selected route. SIC runs it because the measured instructions predict a path to the visible target. The route also avoids the cells blocked at the measured stages.",
+          "expectation": "The piece should move 1 cell left, then move 1 cell down, then move 1 cell left, then wait for one stage, then move 1 cell left, then move 1 cell up. Check that it reaches the visible target and the game records completion.",
+          "result": "The animation shows the moving piece at the program’s target square. The game recorded another completed level."
+        }
+      },
+      "facts": {
+        "columns": 6,
+        "program": [
+          "32",
+          "48",
+          "32",
+          "0",
+          "32",
+          "33"
+        ],
+        "wanted": [
+          "32",
+          "48",
+          "32",
+          "0",
+          "32",
+          "33"
+        ],
+        "unknown": [],
+        "target": [
+          2,
+          1
+        ],
+        "projected": true,
+        "routeSelection": {
+          "kind": "fewest_edits",
+          "edits": 5
+        },
+        "effects": [
+          {
+            "word": "32",
+            "motion": [
+              -1,
+              0
+            ],
+            "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:103:frame:f7f46a3db574a771"
+          },
+          {
+            "word": "48",
+            "motion": [
+              0,
+              1
+            ],
+            "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:125:frame:453f7c3df322f1d3"
+          },
+          {
+            "word": "33",
+            "motion": [
+              0,
+              -1
+            ],
+            "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:133:frame:6ca26c983a857be0"
+          }
+        ],
+        "hazard": {
+          "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:115:frame:b2098fbf5d1a7e95",
+          "steps": [
+            {
+              "cells": [
+                [
+                  2,
+                  3
+                ],
+                [
+                  3,
+                  3
+                ],
+                [
+                  4,
+                  3
+                ],
+                [
+                  5,
+                  3
+                ]
+              ],
+              "instruction": 2
+            },
+            {
+              "cells": [
+                [
+                  2,
+                  3
+                ],
+                [
+                  3,
+                  3
+                ],
+                [
+                  4,
+                  3
+                ],
+                [
+                  5,
+                  3
+                ]
+              ],
+              "instruction": 3
+            },
+            {
+              "cells": [
+                [
+                  2,
+                  3
+                ],
+                [
+                  3,
+                  3
+                ],
+                [
+                  4,
+                  3
+                ],
+                [
+                  5,
+                  3
+                ]
+              ],
+              "instruction": 4
+            },
+            {
+              "cells": [
+                [
+                  2,
+                  3
+                ],
+                [
+                  3,
+                  3
+                ],
+                [
+                  4,
+                  3
+                ],
+                [
+                  5,
+                  3
+                ]
+              ],
+              "instruction": 5
+            }
+          ]
+        },
+        "phase": "run"
+      },
+      "findings": {
+        "Why": {
+          "verdict": "retain_legacy_pending",
+          "note": "Retains route completion and four blocked stages, but 'route of the destination' obscures the piece moving toward it. The measured effect order is not expressed."
+        },
+        "Check": {
+          "verdict": "retain_legacy_pending",
+          "note": "Absent; loses left, down, left, wait, left, up and the target/completion checks."
+        },
+        "Observed": {
+          "verdict": "retain_legacy_pending",
+          "note": "Official completion omits the piece occupying the target in the returned animation."
+        }
+      },
+      "decisiveFactPaths": [
+        "phase",
+        "program",
+        "effects",
+        "routeSelection",
+        "target"
+      ]
+    },
+    {
+      "id": "TN36:L5:action:65",
+      "game": "TN36",
+      "level": 5,
+      "sequence": 65,
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "sourceLocations": {
+        "detail": {
+          "artifact": "choice-rationale-lot-14-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "58672acba3c4df584d3e764104d0ba82b0587103ac472495cda33f3e4a8f5e0b",
+          "member": "candidate.jsonl.audit.jsonl",
+          "offset": 161440033,
+          "bytes": 363593,
+          "sha256": "e65c62c19c13c48287b28b811dd044b5a06bb44c6500da1f2cdce75d57950dd6"
+        },
+        "executed": {
+          "artifact": "choice-rationale-lot-14-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "58672acba3c4df584d3e764104d0ba82b0587103ac472495cda33f3e4a8f5e0b",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 298552158,
+          "bytes": 266871,
+          "sha256": "64e19cc42ed126079a2f19ef25d1cc6a3ef544d2492f4e29d0b1de223c2766f2"
+        },
+        "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:65:frame:1eb17d3b3365952e",
+        "sourceChoiceSha256": "832b71df2db6bb996f74d7510dc2d814dee404b2b288c6df697c6364f2d443b1",
+        "knownCitedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:57:frame:88cfd64b6bcdfcd6",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:53:frame:92ab805b1c79680d",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:52:frame:16d311498b0399b2",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:55:frame:12c16d734f2bb6ae",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:54:frame:aff3ec7cc44a5f60",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:56:frame:69b3fddf03316869",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:65:frame:1eb17d3b3365952e"
+        ],
+        "citedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:57:frame:88cfd64b6bcdfcd6",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:53:frame:92ab805b1c79680d",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:52:frame:16d311498b0399b2",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:55:frame:12c16d734f2bb6ae",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:54:frame:aff3ec7cc44a5f60",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:56:frame:69b3fddf03316869",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:65:frame:1eb17d3b3365952e"
+        ],
+        "beforeSha256": "5e3fe7521f4fc0034465cc68deea8136e56f9018c22d2a30912b029392936555",
+        "publicCommandSha256": "9b1bb64c4a99282914ffc9f1619d7c406c191d6a2685e24320667cb4950c138e",
+        "acquired": {
+          "artifact": "choice-rationale-lot-14-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "58672acba3c4df584d3e764104d0ba82b0587103ac472495cda33f3e4a8f5e0b",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 298819029,
+          "bytes": 89408,
+          "sha256": "8c8914170806445a1562fe59b956092716dc642d241cf4654396bcfe45185d8f"
+        }
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:65:frame:1eb17d3b3365952e",
+      "knownCitedEvidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:57:frame:88cfd64b6bcdfcd6",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:53:frame:92ab805b1c79680d",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:52:frame:16d311498b0399b2",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:55:frame:12c16d734f2bb6ae",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:54:frame:aff3ec7cc44a5f60",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:56:frame:69b3fddf03316869",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:65:frame:1eb17d3b3365952e"
+      ],
+      "exactTexts": {
+        "candidate": {
+          "reason": "The return of action 64 supported the prediction. The projected setting at pixel (60, 34) differs from the required pattern. The measured instruction can change the color of the piece to the purple color. The selected route requires 6 edits so the selected setting ranks first among the different settings with the column-then-row order. The measured effects predict the route of the destination at row 5, column 5. The selected sequence minimizes the count of the edits among the modeled routes. The projected arrival matches the size of the destination at row 5, column 5 and the orientation of the destination at row 5, column 5 and the purple color.",
+          "expectation": null,
+          "result": "4 pixels changed. The return supported the prediction after Click."
+        },
+        "legacy": {
+          "reason": "Instruction 6 needs settings 1, 2, 3, 4, 5, and 6 on to change color on the route to the receptacle with matching size, orientation and color. The first difference is at row 34, column 60. This setting is off.",
+          "expectation": "Setting 1 from the top turns on in instruction 6. The other settings and the piece stay in place.",
+          "result": "The setting at row 34, column 60 changed from off to on. The other settings kept their state and the piece stayed in place."
+        }
+      },
+      "facts": {
+        "columns": 6,
+        "program": [
+          "40",
+          "48",
+          "48",
+          "48",
+          "4",
+          "0"
+        ],
+        "wanted": [
+          "40",
+          "48",
+          "48",
+          "48",
+          "4",
+          "63"
+        ],
+        "unknown": [],
+        "target": [
+          4,
+          4
+        ],
+        "projected": true,
+        "routeSelection": {
+          "kind": "fewest_edits",
+          "edits": 14
+        },
+        "effects": [
+          {
+            "word": "40",
+            "fromRotations": [
+              1,
+              2,
+              3
+            ],
+            "motion": [
+              0,
+              0
+            ],
+            "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:55:frame:12c16d734f2bb6ae",
+            "turn": 1
+          },
+          {
+            "word": "48",
+            "fromScales": [
+              1
+            ],
+            "motion": [
+              0,
+              1
+            ],
+            "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:54:frame:aff3ec7cc44a5f60",
+            "resize": 0
+          },
+          {
+            "word": "4",
+            "fromScales": [
+              1,
+              2,
+              3
+            ],
+            "motion": [
+              0,
+              0
+            ],
+            "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:53:frame:92ab805b1c79680d",
+            "resize": 1
+          },
+          {
+            "word": "63",
+            "hue": 15,
+            "motion": [
+              0,
+              0
+            ],
+            "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:56:frame:69b3fddf03316869"
+          }
+        ],
+        "goalPose": {
+          "scale": 2,
+          "rotation": 1,
+          "hue": 15
+        },
+        "phase": "edit",
+        "column": 5,
+        "bit": 0,
+        "remainingEdits": 6,
+        "nextOn": true,
+        "selected": [
+          59,
+          33
+        ],
+        "effect": {
+          "hue": 15,
+          "motion": [
+            0,
+            0
+          ],
+          "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:56:frame:69b3fddf03316869"
+        },
+        "waiting": false
+      },
+      "findings": {
+        "Why": {
+          "verdict": "retain_legacy_pending",
+          "note": "Gives the selected setting's pixel but hides instruction 6, setting 1 and off-to-on. The six remaining edits must not be confused with the initial fourteen-edit route cost. Repeated destination clauses obscure the immediate dependency."
+        },
+        "Check": {
+          "verdict": "retain_legacy_pending",
+          "note": "Absent; loses the single setting transition and unchanged other settings and piece."
+        },
+        "Observed": {
+          "verdict": "retain_legacy_pending",
+          "note": "Four changed pixels hide the off-to-on setting, preserved other settings and stationary piece."
+        }
+      },
+      "decisiveFactPaths": [
+        "column",
+        "bit",
+        "nextOn",
+        "selected",
+        "remainingEdits",
+        "routeSelection.edits",
+        "effect",
+        "goalPose"
+      ]
+    },
+    {
+      "id": "WEAV:L1:action:1",
+      "game": "WEAV",
+      "level": 1,
+      "sequence": 1,
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "sourceLocations": {
+        "detail": {
+          "artifact": "choice-rationale-lot-15-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "2703967d499175048e4131863070bc6af737b6beb0a31ba856a022376c68e55f",
+          "member": "candidate.jsonl.audit.jsonl",
+          "offset": 164521924,
+          "bytes": 72936,
+          "sha256": "a01929edd420752a964455e9a0d0e4c4dc250ba72f1ab162d92b0f01766358c3"
+        },
+        "executed": {
+          "artifact": "choice-rationale-lot-15-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "2703967d499175048e4131863070bc6af737b6beb0a31ba856a022376c68e55f",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 323704491,
+          "bytes": 53020,
+          "sha256": "ccbca2d3f52247fac076fd359f1d680d987776ad44654f609c6888ce40caa584"
+        },
+        "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:af1b67ae6a394974",
+        "sourceChoiceSha256": "596d270955d4517fd2cd7d50dae36950fcec10bc8f68c0109ce2925a043ade60",
+        "knownCitedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:af1b67ae6a394974"
+        ],
+        "citedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:af1b67ae6a394974"
+        ],
+        "beforeSha256": "e40653d60e1cb489b07ab1a6e9d05511dd94ef33e9ea67a10781945838a6f82c",
+        "publicCommandSha256": "363ef78d55616ab6d4e9c681c12d24ba67d080028bc8f8bdff4ec5124f2a60cb",
+        "acquired": {
+          "artifact": "choice-rationale-lot-15-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "2703967d499175048e4131863070bc6af737b6beb0a31ba856a022376c68e55f",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 323757511,
+          "bytes": 5866,
+          "sha256": "1d5578981413dc56d34ec6c4deb20d238d10e0a349560577322a5f31bc2257fc"
+        }
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:af1b67ae6a394974",
+      "knownCitedEvidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:af1b67ae6a394974"
+      ],
+      "exactTexts": {
+        "candidate": {
+          "reason": "The row and the column supply the different colors at row 1, column 1. The comparison requires the first contribution of the row at row 1, column 1. Check whether the crossing preserves the reference color. The selected crossing minimizes the distance of the origin.",
+          "expectation": null,
+          "result": "The board did not change after Click at pixel (16, 21)."
+        },
+        "legacy": {
+          "reason": "Row 1 and column 1 would bring different colors to the crossing at row 1, column 1. SIC advances row 1 first to put one color in place for the crossing.",
+          "expectation": "Use the next direction to verify that row 1 responds.",
+          "result": "The square at row 1, column 1 kept its appearance. The next directional test will show whether this selection took effect."
+        }
+      },
+      "facts": {
+        "command": "ACTION6",
+        "axis": 0,
+        "lane": 0,
+        "cell": [
+          0,
+          0
+        ],
+        "color": 14,
+        "desired": 14,
+        "selecting": true,
+        "measured": false,
+        "progress": 0,
+        "length": 3,
+        "experiment": {
+          "cell": [
+            0,
+            0
+          ],
+          "peer": {
+            "key": "1:0:-1",
+            "axis": 1,
+            "lane": 0,
+            "side": -1,
+            "point": [
+              20,
+              15
+            ],
+            "color": 10,
+            "length": 3,
+            "alternatives": [
+              {
+                "point": [
+                  20,
+                  11
+                ],
+                "color": 14
+              }
+            ],
+            "button": [
+              20,
+              11
+            ],
+            "alternative": 14
+          },
+          "peerReady": false,
+          "other": [
+            2,
+            0
+          ],
+          "peerColor": 10
+        },
+        "order": [
+          "ACTION1",
+          "ACTION2",
+          "ACTION3",
+          "ACTION4"
+        ],
+        "tried": [],
+        "preferred": [],
+        "contrary": []
+      },
+      "findings": {
+        "Why": {
+          "verdict": "retain_legacy_pending",
+          "note": "The selected command is a click selecting row 1, not yet a directional advance. Its present rationale jumps ahead to the crossing and does not explain why the next direction is required."
+        },
+        "Check": {
+          "verdict": "retain_legacy_pending",
+          "note": "Absent; loses the next direction as the discriminating selection test."
+        },
+        "Observed": {
+          "verdict": "retain_legacy_pending",
+          "note": "Correctly reports unchanged pixels but omits that selection remains unresolved until the next direction. Unchanged pixels alone must not mean selection failed."
+        }
+      },
+      "decisiveFactPaths": [
+        "command",
+        "axis",
+        "lane",
+        "cell",
+        "selecting",
+        "measured",
+        "progress",
+        "experiment"
+      ]
+    },
+    {
+      "id": "WEAV:L6:action:199",
+      "game": "WEAV",
+      "level": 6,
+      "sequence": 199,
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "sourceLocations": {
+        "detail": {
+          "artifact": "choice-rationale-lot-15-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "2703967d499175048e4131863070bc6af737b6beb0a31ba856a022376c68e55f",
+          "member": "candidate.jsonl.audit.jsonl",
+          "offset": 214742522,
+          "bytes": 351734,
+          "sha256": "6ea22b525347607627ed84035c805ed3e92216e8adb17c9dc9948963444d2abd"
+        },
+        "executed": {
+          "artifact": "choice-rationale-lot-15-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "2703967d499175048e4131863070bc6af737b6beb0a31ba856a022376c68e55f",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 372493128,
+          "bytes": 239426,
+          "sha256": "b82918929958e98925d97cd08073fa179cdeddaa3522fb2511fdf7331dbc64d6"
+        },
+        "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:199:frame:b54973ee543f72d2",
+        "sourceChoiceSha256": "4b5312cf27063a0e1da1c1fecca0e6b54836aa5ee1f3ab2808835169a5d249be",
+        "knownCitedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:199:frame:b54973ee543f72d2",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:195:frame:50f55e9debf3672c",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:196:frame:6bdb931030443348",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:197:frame:ec4808f6befd4c2c",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:198:frame:283b29140021cec4",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:159:frame:35e63f1be74c77f7",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:160:frame:9efeea8e366d1b56",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:6:frame:0780a7cbf1f33d44",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:46:frame:49a26a40b45c72dd"
+        ],
+        "citedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:199:frame:b54973ee543f72d2",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:195:frame:50f55e9debf3672c",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:196:frame:6bdb931030443348",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:197:frame:ec4808f6befd4c2c",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:198:frame:283b29140021cec4",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:159:frame:35e63f1be74c77f7",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:160:frame:9efeea8e366d1b56",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:6:frame:0780a7cbf1f33d44",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:46:frame:49a26a40b45c72dd"
+        ],
+        "beforeSha256": "582d7da1a74c9689fe1ca39f53a5a0f91da18f32de59fc4d8d7f4451a99a782b",
+        "publicCommandSha256": "fe94ccbd074bb18b213f513152e3e3d0503e3746292df1d92bdd30aa4aaaee76",
+        "acquired": {
+          "artifact": "choice-rationale-lot-15-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "2703967d499175048e4131863070bc6af737b6beb0a31ba856a022376c68e55f",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 372732554,
+          "bytes": 105915,
+          "sha256": "1428e176b3e319a3ebb6e4166408f5a787aeede8a56b339623958b47a9ce8fd5"
+        }
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:199:frame:b54973ee543f72d2",
+      "knownCitedEvidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:199:frame:b54973ee543f72d2",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:195:frame:50f55e9debf3672c",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:196:frame:6bdb931030443348",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:197:frame:ec4808f6befd4c2c",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:198:frame:283b29140021cec4",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:159:frame:35e63f1be74c77f7",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:160:frame:9efeea8e366d1b56",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:6:frame:0780a7cbf1f33d44",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:46:frame:49a26a40b45c72dd"
+      ],
+      "exactTexts": {
+        "candidate": {
+          "reason": "The column at row 4, column 4 and the other line supply the different colors. The measured pair of Right and Down preserved the green reference color.",
+          "expectation": null,
+          "result": "SIC completed level 6."
+        },
+        "legacy": {
+          "reason": "This command pair was measured at a crossing before. Using it here is projected to keep the color from column 4, which matches the reference at row 4, column 4.",
+          "expectation": "Check that column 4 reaches the crossing at row 4, column 4. If it reaches the square, compare the color there with its reference.",
+          "result": "The finished grid shows all 16 square centers matching the corresponding reference colors in the same animation frame. The game recorded another completed level."
+        }
+      },
+      "facts": {
+        "command": "ACTION4",
+        "axis": 1,
+        "lane": 3,
+        "cell": [
+          3,
+          3
+        ],
+        "color": 14,
+        "desired": 14,
+        "selecting": false,
+        "measured": true,
+        "progress": 3,
+        "length": 4,
+        "swatch": {
+          "supplied": [
+            [
+              3,
+              1
+            ],
+            [
+              3,
+              3
+            ]
+          ],
+          "original": 14,
+          "selected": 14,
+          "changes": 6
+        },
+        "interaction": {
+          "peerColor": 10,
+          "command": "ACTION2",
+          "expected": 14,
+          "known": true,
+          "owner": 1
+        },
+        "order": [
+          "ACTION4",
+          "ACTION3",
+          "ACTION1",
+          "ACTION2"
+        ],
+        "tried": [],
+        "preferred": [
+          "ACTION4"
+        ],
+        "contrary": [],
+        "pair": {
+          "commands": [
+            "ACTION2",
+            "ACTION4"
+          ],
+          "owner": 1,
+          "proof": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:46:frame:49a26a40b45c72dd"
+        }
+      },
+      "findings": {
+        "Why": {
+          "verdict": "retain_legacy_pending",
+          "note": "Retains measured Right/Down and green but does not identify column 4's color ownership or the order of the contributing commands. Evidence from a previous crossing must remain explicit."
+        },
+        "Check": {
+          "verdict": "retain_legacy_pending",
+          "note": "Absent; loses arrival at crossing (4,4) before comparing its color."
+        },
+        "Observed": {
+          "verdict": "retain_legacy_pending",
+          "note": "Official completion loses the sixteen matching square centers in one returned animation frame."
+        }
+      },
+      "decisiveFactPaths": [
+        "command",
+        "axis",
+        "lane",
+        "cell",
+        "progress",
+        "length",
+        "interaction",
+        "pair",
+        "swatch"
+      ]
+    }
+  ],
+  "commonCases": [
+    {
+      "game": "SYME",
+      "actions": [
+        1,
+        27,
+        78
+      ],
+      "proposal": "Retain the selected cell and actual counterpart coordinates with their colors. Keep correspondence, prior rewrite, preserved field and outside-field changes distinct. Shared grammar: agree on / predict a color, differ from, equal support.",
+      "test": "Alter one actual counterpart, remove its proof or alter another returned field cell. Reject only the unsupported consensus or preservation claim; do not infer an isometry merely from the list of possible transforms. Official completion cannot prove unchanged field pixels."
+    },
+    {
+      "game": "TN36",
+      "actions": [
+        1,
+        65,
+        138
+      ],
+      "proposal": "Expose instruction number, bit number and off/on transition; retain ordered measured effects and transient frame evidence. Distinguish remaining edits from initial route cost.",
+      "test": "Change the selected bit without moving the piece, change one observed instruction's effect, or remove the target animation frame. Check each independent claim and retain score without fabricating physical arrival."
+    },
+    {
+      "game": "WEAV",
+      "actions": [
+        1,
+        199
+      ],
+      "proposal": "Separate selection from directional motion, arrival at the crossing from color comparison, and official completion from sixteen same-frame color matches.",
+      "test": "Return unchanged pixels to a selection and keep the outcome unresolved until the direction test. Use a correct pair before arrival, or contradict one of sixteen final centers, to reject premature crossing or full-grid claims."
+    }
+  ],
+  "nextAction": "After priority-series reconciliation, inspect these levels chronologically and recheck current producers against F before modifying lot-owned evidence production. Send shared grammar/render/result cases to common integration; replay any changed game from L1."
+}
+

@@ -1,0 +1,1684 @@
+{
+  "schema": "sic.clarity-lot-native-editorial-review.v1",
+  "game": "PRTL",
+  "lot": 3,
+  "branch": "codex/sic-clarity-lot-3",
+  "reviewer": "/root/review_prtl",
+  "reviewDate": "2026-12-10",
+  "sourceSha": "51b3e647199084b91c6d11f389c343887aaac0ab",
+  "nativeRunId": 48466033980,
+  "reviewStatus": "native_comparison_complete_for_named_windows_no_admission",
+  "scope": {
+    "chronologicalWindows": [
+      {
+        "level": 1,
+        "globalActions": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "extent": "whole_level"
+      },
+      {
+        "level": 6,
+        "globalActions": [
+          100,
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108
+        ],
+        "extent": "ending_only"
+      }
+    ],
+    "additionalCommonCase": {
+      "level": 2,
+      "globalAction": 7
+    },
+    "actionsRead": 16,
+    "fieldsRead": 48,
+    "imagesInspected": "All before/after frames of the two windows plus all nine A6 return animation frames. A7 source/fields inspected, no separate image sheet review.",
+    "otherActions": "Not editorially read here. Complete native receipt is a runtime result, not a claim that all 108 explanations were reviewed.",
+    "secondSliceInThisReceipt": false,
+    "whiteAdmissionsAdded": 0
+  },
+  "baselineRead": {
+    "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+    "receipt": "docs/diagnostics/sic-choice-rationale-109/candidate-f-native-receipts/PRTL.json",
+    "review": "docs/diagnostics/sic-choice-rationale-109/candidate-f-sampled-quality-review.json#/games/PRTL",
+    "historicalReviewActions": [
+      1,
+      7,
+      108
+    ],
+    "sampleSha256": "82df42772718277af1751485e09b337d74ec698a0e2fce3dd78c029c61addd64"
+  },
+  "runtimeVerified": {
+    "startLevel": 1,
+    "levels": 6,
+    "actions": 108,
+    "perLevelActions": [
+      6,
+      19,
+      13,
+      15,
+      21,
+      34
+    ],
+    "allLevelsWon": true,
+    "trace": "471de06c8cf7d194607e2215f6fa4cd79a875489175e2b2da61dfbd439d0bf55",
+    "traceEqualsF": true,
+    "perLevelPrefixHashesEqualF": true,
+    "budgetsEqualF": true,
+    "resets": 0,
+    "undos": 0,
+    "missingWhy": 93,
+    "composedWhy": 15,
+    "composedWhyGainFromF": 7,
+    "newComposedActions": [
+      1,
+      3,
+      104,
+      105,
+      106,
+      107,
+      108
+    ],
+    "untraceableEvidence": 0,
+    "futureEvidence": 0,
+    "foreignEvidence": 0,
+    "qualified": 0,
+    "receipt": "docs/diagnostics/sic-clarity-lot-3/evidence-51b3/PRTL/native.jsonl"
+  },
+  "scopedRating": {
+    "outOf": 5,
+    "overall": 2.3,
+    "scope": "Only L1 A1-A6, L2 A7, L6 A100-A108 at source51b3; historical global/sample rating files unchanged.",
+    "dimensions": {
+      "clarity": {
+        "score": 2,
+        "reason": "New placement and final-route premises help, but half the reviewed choices have no dynamic reason and color/causal links remain open."
+      },
+      "fidelity": {
+        "score": 2.5,
+        "reason": "Actual choices and native checks support the new clauses; most generic Observed fields lose useful physical details from the same action."
+      },
+      "continuity": {
+        "score": 1.5,
+        "reason": "A2 and A4-A6 still break the opening-to-transfer-to-exit chain, while A100-A103 break the load-to-support-to-exit chain."
+      },
+      "evidence": {
+        "score": 3,
+        "reason": "All reviewed actions have retained frame and summary hashes; eight have dynamic choice facts. Both placement and supported exit are now source-bound, but visible causal results still need composition."
+      }
+    },
+    "method": "Arithmetic mean of four editorial dimensions, rounded to one decimal. No claim for the rest of PRTL or the lot."
+  },
+  "chronologicalFindings": [
+    {
+      "actions": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "finding": "First placement is now justified by active control and absent symbol. A2 must connect to the second end, A4-A5 must distinguish approach from crossing, and A6 must use the observed arrival on the exit side. Generic Observed at A5 removes the essential crossing witness."
+    },
+    {
+      "actions": [
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108
+      ],
+      "finding": "The held load crosses, descends, reaches the uncovered plate, is released, and the actor leaves with both loads staying on their supports. The passage is visibly clear by A102 while the load is still carried. A103 proves released support occupancy and a passage that is open; do not present it as proof the drop caused the first opening."
+    }
+  ],
+  "actions": [
+    {
+      "level": 1,
+      "globalAction": 1,
+      "levelAction": 1,
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 3,
+          "y": 50
+        }
+      },
+      "criterion": "openings.test_selected_missing_symbol",
+      "fields": {
+        "Why": {
+          "legacy": "Test whether the selected symbol appears on the marked surface at row 51, column 4. The planned transfer needs both openings.",
+          "candidate": "The marked surface at pixel (4, 51) lacks the selected cyan symbol. The control at pixel (8, 4) is active so Click at pixel (4, 51) can test the placement of the selected cyan symbol. The planned transfer requires both openings at pixel (4, 51) and pixel (61, 51).",
+          "review": "retain_legacy_pending",
+          "reason": "The active control, missing symbol and two planned opening locations explain the immediate test better. Ink 9 is rendered cyan although the retained palette and images show a light-blue symbol; the reason why this crossing serves the exit across the gap is still implicit."
+        },
+        "Check": {
+          "legacy": "The selected symbol should appear on the targeted opening.",
+          "candidate": "Check whether the selected cyan symbol appears on the marked surface at pixel (4, 51). Check whether the moving piece stays at pixel (13, 53).",
+          "review": "retain_legacy_pending_common_color",
+          "reason": "Adds the stationary piece and targeted surface, but shares the ink 9 color ambiguity."
+        },
+        "Observed": {
+          "legacy": "The selected symbol is visible on the marked surface at row 51, column 4. The moving piece stayed at row 53, column 13.",
+          "candidate": "16 pixels changed. The return supported the prediction after Click.",
+          "review": "retain_legacy",
+          "reason": "The generic changed-pixel count loses the visible symbol on the named surface and the unchanged moving piece."
+        }
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:6ef4fd56acd3239f",
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:6ef4fd56acd3239f"
+      ],
+      "facts": {
+        "kind": "placement",
+        "actor": [
+          11,
+          52,
+          13,
+          53
+        ],
+        "target": [
+          3,
+          47,
+          3,
+          54
+        ],
+        "command": 6,
+        "point": [
+          3,
+          50
+        ],
+        "selectedIndex": 0,
+        "chosenIndex": 0,
+        "openings": [
+          {
+            "box": [
+              3,
+              47,
+              3,
+              54
+            ],
+            "button": [
+              4,
+              2,
+              11,
+              4
+            ],
+            "ink": 9,
+            "present": false,
+            "controlActive": true,
+            "symbolPixels": 0
+          },
+          {
+            "box": [
+              60,
+              47,
+              60,
+              54
+            ],
+            "button": [
+              17,
+              2,
+              24,
+              4
+            ],
+            "ink": 12,
+            "present": false,
+            "controlActive": false,
+            "symbolPixels": 0
+          }
+        ]
+      },
+      "nativeCheck": {
+        "matched": true,
+        "reason": "opening_symbol_observed"
+      },
+      "completed": false,
+      "proof": {
+        "file": "PRTL/native.jsonl.audit.jsonl",
+        "byteOffset": 0,
+        "bytes": 115185,
+        "summarySha256": "4e0a34d0e654a498c1f4b2becb8fc9f17831cd5ca1fd1a686e0d4b81f17b6a6c",
+        "beforeSha256": "5251667724b972f824e8e46247f4de15b314caea1d4ba696e0bc720a7708e5e1",
+        "afterSha256": "474250e723b2c69f1fe53da39340939c08609c436b7f754487219c1beb6034f5",
+        "sourceSha": "51b3e647199084b91c6d11f389c343887aaac0ab",
+        "retainedPacket": "docs/diagnostics/sic-clarity-lot-3/evidence-51b3/PRTL/action-1.json.gz"
+      }
+    },
+    {
+      "level": 1,
+      "globalAction": 2,
+      "levelAction": 2,
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 20,
+          "y": 3
+        }
+      },
+      "criterion": null,
+      "fields": {
+        "Why": {
+          "legacy": "The marked surface at row 51, column 61 needs its link symbol. Select the control at row 4, column 21 to make that symbol available for placement.",
+          "candidate": null,
+          "review": "retain_legacy_missing_candidate",
+          "reason": "No choice rationale: the legacy reason supplies the next control-to-symbol dependency."
+        },
+        "Check": {
+          "legacy": "The chosen control should become active.",
+          "candidate": null,
+          "review": "retain_legacy_missing_candidate",
+          "reason": "No dynamic expectation of control selection."
+        },
+        "Observed": {
+          "legacy": "The selection mark appeared above the control at row 4, column 21.",
+          "candidate": "53 pixels changed. The return supported the prediction after Click.",
+          "review": "retain_legacy",
+          "reason": "Changed pixels do not identify the selection mark or chosen control."
+        }
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:4404616bbcf4ac88",
+      "evidence": [],
+      "facts": null,
+      "nativeCheck": {
+        "matched": true,
+        "reason": "control_selection_observed"
+      },
+      "completed": false,
+      "proof": {
+        "file": "PRTL/native.jsonl.audit.jsonl",
+        "byteOffset": 115185,
+        "bytes": 105064,
+        "summarySha256": "e0f264f51a507fa9c488e731eee8179ac5afccad644c8f349031f706ade149d0",
+        "beforeSha256": "474250e723b2c69f1fe53da39340939c08609c436b7f754487219c1beb6034f5",
+        "afterSha256": "dda39181adf73a5730cb9451e24944f7e2fde62c4f520633a64c25f89e4f9f55",
+        "sourceSha": "51b3e647199084b91c6d11f389c343887aaac0ab",
+        "retainedPacket": "docs/diagnostics/sic-clarity-lot-3/evidence-51b3/PRTL/action-2.json.gz"
+      }
+    },
+    {
+      "level": 1,
+      "globalAction": 3,
+      "levelAction": 3,
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 60,
+          "y": 50
+        }
+      },
+      "criterion": "openings.test_selected_missing_symbol",
+      "fields": {
+        "Why": {
+          "legacy": "Test whether the selected symbol appears on the marked surface at row 51, column 61. The planned transfer needs both openings.",
+          "candidate": "The marked surface at pixel (61, 51) lacks the selected orange symbol. The control at pixel (21, 4) is active so Click at pixel (61, 51) can test the placement of the selected orange symbol. The planned transfer requires both openings at pixel (4, 51) and pixel (61, 51).",
+          "review": "improved_pending_plan_link",
+          "reason": "The orange selected control, absent surface symbol and both opening positions are grounded; the connection from the proposed crossing to reaching the exit still requires a novice to infer the board plan."
+        },
+        "Check": {
+          "legacy": "The selected symbol should appear on the targeted opening.",
+          "candidate": "Check whether the selected orange symbol appears on the marked surface at pixel (61, 51). Check whether the moving piece stays at pixel (13, 53).",
+          "review": "editorial_pass_proposed_not_admitted",
+          "reason": "Targeted orange symbol plus stationary actor are specific, faithful and checked by the return."
+        },
+        "Observed": {
+          "legacy": "The selected symbol is visible on the marked surface at row 51, column 61. The moving piece stayed at row 53, column 13.",
+          "candidate": "16 pixels changed. The return supported the prediction after Click.",
+          "review": "retain_legacy",
+          "reason": "Drops the successful named placement and stable actor."
+        }
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:0c1cf3618e8bc17a",
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:0c1cf3618e8bc17a",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:4404616bbcf4ac88"
+      ],
+      "facts": {
+        "kind": "placement",
+        "actor": [
+          11,
+          52,
+          13,
+          53
+        ],
+        "target": [
+          60,
+          47,
+          60,
+          54
+        ],
+        "command": 6,
+        "point": [
+          60,
+          50
+        ],
+        "selectedIndex": 1,
+        "chosenIndex": 1,
+        "openings": [
+          {
+            "box": [
+              3,
+              47,
+              3,
+              54
+            ],
+            "button": [
+              4,
+              2,
+              11,
+              4
+            ],
+            "ink": 9,
+            "present": true,
+            "controlActive": false,
+            "symbolPixels": 8
+          },
+          {
+            "box": [
+              60,
+              47,
+              60,
+              54
+            ],
+            "button": [
+              17,
+              2,
+              24,
+              4
+            ],
+            "ink": 12,
+            "present": false,
+            "controlActive": true,
+            "symbolPixels": 0
+          }
+        ]
+      },
+      "nativeCheck": {
+        "matched": true,
+        "reason": "opening_symbol_observed"
+      },
+      "completed": false,
+      "proof": {
+        "file": "PRTL/native.jsonl.audit.jsonl",
+        "byteOffset": 220249,
+        "bytes": 131677,
+        "summarySha256": "3bd220659f3e4a8e2b1d2670e682e2a8f3c4b9ddb81a41d91cb7152fc04d120b",
+        "beforeSha256": "dda39181adf73a5730cb9451e24944f7e2fde62c4f520633a64c25f89e4f9f55",
+        "afterSha256": "2fa9d4bc7c3127e679376df5a1059fc3d208ff06eae7f3bc51c33018d994d252",
+        "sourceSha": "51b3e647199084b91c6d11f389c343887aaac0ab",
+        "retainedPacket": "docs/diagnostics/sic-clarity-lot-3/evidence-51b3/PRTL/action-3.json.gz"
+      }
+    },
+    {
+      "level": 1,
+      "globalAction": 4,
+      "levelAction": 4,
+      "command": {
+        "id": 3
+      },
+      "criterion": null,
+      "fields": {
+        "Why": {
+          "legacy": "Move left toward the marked opening at row 51, column 4. Check whether this step approaches the entrance or transfers the piece through the link.",
+          "candidate": null,
+          "review": "retain_legacy_missing_candidate",
+          "reason": "No dynamic rationale carries placement into entry toward the left opening."
+        },
+        "Check": {
+          "legacy": "Compare where the moving piece starts and ends to see how this input changes its approach.",
+          "candidate": null,
+          "review": "retain_legacy_missing_candidate",
+          "reason": "Approach versus transfer is not composed."
+        },
+        "Observed": {
+          "legacy": "The moving piece went from row 53, column 13 to row 53, column 8.",
+          "candidate": "22 pixels changed. The return supported the prediction after Left.",
+          "review": "retain_legacy",
+          "reason": "Changed pixels lose start and end positions; visual return is an approach only."
+        }
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:4af0733afbe42ffd",
+      "evidence": [],
+      "facts": null,
+      "nativeCheck": {
+        "matched": true,
+        "reason": "approach_displacement_observed"
+      },
+      "completed": false,
+      "proof": {
+        "file": "PRTL/native.jsonl.audit.jsonl",
+        "byteOffset": 351926,
+        "bytes": 158660,
+        "summarySha256": "7b00aa71b45414e2eeda5a4f9418337c7f24758af22376d9997e761d73e87dbc",
+        "beforeSha256": "2fa9d4bc7c3127e679376df5a1059fc3d208ff06eae7f3bc51c33018d994d252",
+        "afterSha256": "f98a806202d7aa72aec4ace9212fba83da1a991bc23395c81df94674eab9163a",
+        "sourceSha": "51b3e647199084b91c6d11f389c343887aaac0ab",
+        "retainedPacket": "docs/diagnostics/sic-clarity-lot-3/evidence-51b3/PRTL/action-4.json.gz"
+      }
+    },
+    {
+      "level": 1,
+      "globalAction": 5,
+      "levelAction": 5,
+      "command": {
+        "id": 3
+      },
+      "criterion": null,
+      "fields": {
+        "Why": {
+          "legacy": "Move left toward the marked opening at row 51, column 4. Check whether this step approaches the entrance or transfers the piece through the link.",
+          "candidate": null,
+          "review": "retain_legacy_missing_candidate",
+          "reason": "The next Left causes the decisive crossing, but its choice is absent."
+        },
+        "Check": {
+          "legacy": "Compare where the moving piece starts and ends to see how this input changes its approach.",
+          "candidate": null,
+          "review": "retain_legacy_missing_candidate",
+          "reason": "Approach versus crossing remains only in legacy text."
+        },
+        "Observed": {
+          "legacy": "The moving piece went from row 53, column 8 to row 53, column 58. It reached the other side of the linked openings.",
+          "candidate": "22 pixels changed. The return supported the prediction after Left.",
+          "review": "retain_legacy",
+          "reason": "Generic changed pixels omit the witnessed crossing to the opposite opening; this breaks the causal chain for A6."
+        }
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:5:frame:fff8f2591ac63d87",
+      "evidence": [],
+      "facts": null,
+      "nativeCheck": {
+        "matched": true,
+        "reason": "linked_crossing_observed"
+      },
+      "completed": false,
+      "proof": {
+        "file": "PRTL/native.jsonl.audit.jsonl",
+        "byteOffset": 510586,
+        "bytes": 186247,
+        "summarySha256": "7274b21558ebf19b335a3da88a801ad9aa3fde46ab79f54ca196088574652d85",
+        "beforeSha256": "f98a806202d7aa72aec4ace9212fba83da1a991bc23395c81df94674eab9163a",
+        "afterSha256": "e22667dba3b391db55b525f63c902e55c6e37901d584d5eecf358c8b2d6c2170",
+        "sourceSha": "51b3e647199084b91c6d11f389c343887aaac0ab",
+        "retainedPacket": "docs/diagnostics/sic-clarity-lot-3/evidence-51b3/PRTL/action-5.json.gz"
+      }
+    },
+    {
+      "level": 1,
+      "globalAction": 6,
+      "levelAction": 6,
+      "command": {
+        "id": 3
+      },
+      "criterion": null,
+      "fields": {
+        "Why": {
+          "legacy": "The observed crossing put the piece on this side of the layout. Move left toward the outlined exit at row 51, column 51.",
+          "candidate": null,
+          "review": "retain_legacy_missing_candidate",
+          "reason": "Only legacy connects the observed crossing to the current exit-side position."
+        },
+        "Check": {
+          "legacy": "Watch for progress toward the outlined exit and check whether the level advances on contact.",
+          "candidate": null,
+          "review": "retain_legacy_missing_candidate",
+          "reason": "Progress and conditional level advance lack a dynamic expectation."
+        },
+        "Observed": {
+          "legacy": "The winning animation shows the moving piece beside the exit outline with no empty pixel between them. The exact contact remains open at this resolution. The game recorded another completed level.",
+          "candidate": "SIC completed level 1.",
+          "review": "retain_legacy",
+          "reason": "Completion alone drops animation adjacency and the explicit limit that exact contact remains unresolved at this resolution."
+        }
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:6:frame:82afd4940d5c438a",
+      "evidence": [],
+      "facts": null,
+      "nativeCheck": null,
+      "completed": true,
+      "proof": {
+        "file": "PRTL/native.jsonl.audit.jsonl",
+        "byteOffset": 696833,
+        "bytes": 219424,
+        "summarySha256": "dfc9f393de4899a6232abc5908d2611868d83a3f1cc306a1b205bc66b34e3f5b",
+        "beforeSha256": "e22667dba3b391db55b525f63c902e55c6e37901d584d5eecf358c8b2d6c2170",
+        "afterSha256": "c520c3cee5b488dd27647f695bf035aac1e86543bfc826c2b5928624ca11c0ab",
+        "sourceSha": "51b3e647199084b91c6d11f389c343887aaac0ab",
+        "retainedPacket": "docs/diagnostics/sic-clarity-lot-3/evidence-51b3/PRTL/action-6.json.gz"
+      }
+    },
+    {
+      "level": 2,
+      "globalAction": 7,
+      "levelAction": 1,
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 20,
+          "y": 3
+        }
+      },
+      "criterion": "prepared.recheck_witnessed_preview",
+      "fields": {
+        "Why": {
+          "legacy": "The same kind of marker predicted an arrival in an earlier level. This marker points to column 21.5, row 4. Click at row 4, column 21 produced the earlier arrival and can test whether the marker still works here.",
+          "candidate": "The matching indicator predicted an arrival in an earlier level. The current indicator marks pixel (21.5, 4). Click at pixel (21, 4) can test the observed rule at the current arrangement.",
+          "review": "common_editorial_review_pending",
+          "reason": "Prior-level indicator witness and current command are retained. The piece in this clause is a control selection mark, which a novice may confuse with the game actor."
+        },
+        "Check": {
+          "legacy": "Check whether the piece at column 8.5, row 4 covers column 21.5, row 4 while the matching pieces stay in place.",
+          "candidate": "Check whether the piece at pixel (8.5, 4) covers pixel (21.5, 4).",
+          "review": "common_fact_review_pending",
+          "reason": "The candidate drops legacy matching-peer stability, but preview.peers and witness.peers are both empty. The current shared composer already includes this clause for nonempty peers; do not manufacture a peer."
+        },
+        "Observed": {
+          "legacy": "The predicted piece moved and covered the indicated position at column 21.5, row 4. The matching pieces kept their positions.",
+          "candidate": "The tracked piece at pixel (8.5, 4) moved to pixel (21.5, 4). It covered the indicated position at pixel (21.5, 4).",
+          "review": "common_fact_review_pending",
+          "reason": "Actual tracked movement and indicated position are preserved. The legacy assertion about matching pieces has no retained peer at this action; investigate the source binding, not an unconditional grammar addition."
+        }
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:7:frame:69fd7709c6d4e5a2",
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:7:frame:69fd7709c6d4e5a2",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:4404616bbcf4ac88",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:0c1cf3618e8bc17a"
+      ],
+      "facts": {
+        "phase": "witnessedPreview",
+        "a": "ACTION6:20,3",
+        "b": "ACTION6:20,3",
+        "rule": "subject_reaches_visible_indicator",
+        "refs": [],
+        "offset": 0,
+        "preview": {
+          "basis": "observed_in_previous_level",
+          "from": [
+            15,
+            6
+          ],
+          "indicated": [
+            41,
+            6
+          ],
+          "command": "ACTION6:20,3",
+          "peers": [],
+          "witness": {
+            "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:0c1cf3618e8bc17a",
+            "arrived": [
+              41,
+              6
+            ],
+            "arrivedBox": [
+              16,
+              1,
+              25,
+              5
+            ],
+            "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:4404616bbcf4ac88",
+            "command": "ACTION6:20,3",
+            "epoch": 1,
+            "from": [
+              15,
+              6
+            ],
+            "fromBox": [
+              3,
+              1,
+              12,
+              5
+            ],
+            "geometry": {
+              "pivots": [
+                {
+                  "at": [
+                    63,
+                    14
+                  ],
+                  "role": "3c6f4a7680be9506b034cd40"
+                },
+                {
+                  "at": [
+                    63,
+                    16
+                  ],
+                  "role": "dc91eaa44022a0890052799b"
+                },
+                {
+                  "at": [
+                    7,
+                    101
+                  ],
+                  "mask": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      0,
+                      1
+                    ],
+                    [
+                      0,
+                      2
+                    ],
+                    [
+                      0,
+                      3
+                    ],
+                    [
+                      0,
+                      4
+                    ],
+                    [
+                      0,
+                      5
+                    ],
+                    [
+                      0,
+                      6
+                    ],
+                    [
+                      0,
+                      7
+                    ],
+                    [
+                      1,
+                      1
+                    ],
+                    [
+                      1,
+                      6
+                    ]
+                  ],
+                  "role": "dbd15cc1b553651d289181df"
+                },
+                {
+                  "at": [
+                    24,
+                    102
+                  ],
+                  "mask": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      1,
+                      0
+                    ],
+                    [
+                      2,
+                      0
+                    ]
+                  ],
+                  "role": "aeeeb0d9463589cf6be24a15"
+                },
+                {
+                  "at": [
+                    24,
+                    105
+                  ],
+                  "mask": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      0,
+                      1
+                    ],
+                    [
+                      1,
+                      0
+                    ],
+                    [
+                      1,
+                      1
+                    ],
+                    [
+                      2,
+                      1
+                    ]
+                  ],
+                  "role": "c58f3c6fe226a968db594023"
+                },
+                {
+                  "at": [
+                    26,
+                    108
+                  ],
+                  "mask": [
+                    [
+                      0,
+                      0
+                    ]
+                  ],
+                  "role": "94e49564b8b865b18a4d073b"
+                },
+                {
+                  "at": [
+                    16,
+                    110
+                  ],
+                  "role": "22c24b5a4b7b35f7658910e1"
+                },
+                {
+                  "at": [
+                    16,
+                    115
+                  ],
+                  "role": "080ea599c6bd8d5265cd0c7c"
+                },
+                {
+                  "at": [
+                    65,
+                    116
+                  ],
+                  "role": "e7f9d7e26c40c1db57843aa6"
+                },
+                {
+                  "at": [
+                    63,
+                    123
+                  ],
+                  "role": "27666179bd2646efc523feee"
+                },
+                {
+                  "at": [
+                    17,
+                    124
+                  ],
+                  "mask": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      1,
+                      0
+                    ],
+                    [
+                      2,
+                      0
+                    ],
+                    [
+                      3,
+                      0
+                    ]
+                  ],
+                  "role": "49c1c62c0c731c3e3de0dcd2"
+                },
+                {
+                  "at": [
+                    27,
+                    124
+                  ],
+                  "mask": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      1,
+                      0
+                    ],
+                    [
+                      2,
+                      0
+                    ],
+                    [
+                      3,
+                      0
+                    ]
+                  ],
+                  "role": "49c1c62c0c731c3e3de0dcd2"
+                },
+                {
+                  "at": [
+                    37,
+                    124
+                  ],
+                  "mask": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      1,
+                      0
+                    ],
+                    [
+                      2,
+                      0
+                    ],
+                    [
+                      3,
+                      0
+                    ]
+                  ],
+                  "role": "49c1c62c0c731c3e3de0dcd2"
+                }
+              ]
+            },
+            "indicated": [
+              41,
+              6
+            ],
+            "indicatorChanged": false,
+            "indicatorForm": "002a518593f7001560794d0afe36e6f7009c8fb7e5bd2d051d608bad25fddca1",
+            "peers": [],
+            "subjectForm": "6519078530c35cba5ee943958d5abe7e13c3549012a40adc5929cb1f13ee449b"
+          }
+        }
+      },
+      "nativeCheck": {
+        "matched": null,
+        "reason": "measure_prepared_return",
+        "experimentVerdict": "supported"
+      },
+      "completed": false,
+      "proof": {
+        "file": "PRTL/native.jsonl.audit.jsonl",
+        "byteOffset": 916257,
+        "bytes": 198009,
+        "summarySha256": "30e153b4117263f6adc56119047d1574e742914a94d4dc6c4c4b2338c196b83d",
+        "beforeSha256": "c520c3cee5b488dd27647f695bf035aac1e86543bfc826c2b5928624ca11c0ab",
+        "afterSha256": "d4cdea0184173485c3efb8c1afad2044579f4def47dd12b3d5eba5948e278ecc",
+        "sourceSha": "51b3e647199084b91c6d11f389c343887aaac0ab",
+        "retainedPacket": "docs/diagnostics/sic-clarity-lot-3/evidence-51b3/PRTL/action-7.json.gz"
+      }
+    },
+    {
+      "level": 6,
+      "globalAction": 100,
+      "levelAction": 26,
+      "command": {
+        "id": 3
+      },
+      "criterion": null,
+      "fields": {
+        "Why": {
+          "legacy": "Move left toward the marked opening at row 56, column 24 while keeping the load attached. Check whether this step approaches the entrance or transfers the piece through the link.",
+          "candidate": null,
+          "review": "retain_legacy_missing_candidate",
+          "reason": "No dynamic link-entry reason names the cargo or the support destination."
+        },
+        "Check": {
+          "legacy": "Compare where the moving piece starts and ends to see how this input changes its approach.",
+          "candidate": null,
+          "review": "retain_legacy_missing_candidate",
+          "reason": "No composed distinction between approach and transfer."
+        },
+        "Observed": {
+          "legacy": "The moving piece went from row 53, column 28 to row 51, column 34. It reached the other side of the linked openings. The load still appears attached to the moving piece.",
+          "candidate": "22 pixels changed. The return supported the prediction after Left.",
+          "review": "retain_legacy",
+          "reason": "Loses the crossing to the destination side and the still-attached load."
+        }
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:100:frame:49cfc1254c7371bb",
+      "evidence": [],
+      "facts": null,
+      "nativeCheck": {
+        "matched": true,
+        "reason": "linked_crossing_observed"
+      },
+      "completed": false,
+      "proof": {
+        "file": "PRTL/native.jsonl.audit.jsonl",
+        "byteOffset": 28286965,
+        "bytes": 313346,
+        "summarySha256": "d79220d8526702e749f3754c8b3111ccb3ff5b217cc58f7a2bbad5b62614a87b",
+        "beforeSha256": "b12cdf856b631ca321eaebac9543ca5c3041eb63d927f940f7ab9103ccaa1014",
+        "afterSha256": "cdb2b86f2abcaeafbdcd3a4a8b2bb93e16755017325ceb56668673090278063c",
+        "sourceSha": "51b3e647199084b91c6d11f389c343887aaac0ab",
+        "retainedPacket": "docs/diagnostics/sic-clarity-lot-3/evidence-51b3/PRTL/action-100.json.gz"
+      }
+    },
+    {
+      "level": 6,
+      "globalAction": 101,
+      "levelAction": 27,
+      "command": {
+        "id": 2
+      },
+      "criterion": null,
+      "fields": {
+        "Why": {
+          "legacy": "Let the piece descend toward the support at row 55, column 39 before checking whether the load can be placed there.",
+          "candidate": null,
+          "review": "retain_legacy_missing_candidate",
+          "reason": "The need to descend before positioning the load is only in legacy text."
+        },
+        "Check": {
+          "legacy": "Check where the moving piece appears or lands when the current motion continues.",
+          "candidate": null,
+          "review": "retain_legacy_missing_candidate",
+          "reason": "No dynamic fall/landing expectation."
+        },
+        "Observed": {
+          "legacy": "The moving piece went from row 51, column 34 to row 53, column 34. The load still appears attached to the moving piece.",
+          "candidate": "17 pixels changed. The return supported the prediction after Down.",
+          "review": "retain_legacy",
+          "reason": "Pixel count omits the fall positions and attached load."
+        }
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:101:frame:b289798c9443a138",
+      "evidence": [],
+      "facts": null,
+      "nativeCheck": {
+        "matched": true,
+        "reason": "fall_progress_observed"
+      },
+      "completed": false,
+      "proof": {
+        "file": "PRTL/native.jsonl.audit.jsonl",
+        "byteOffset": 28600311,
+        "bytes": 320873,
+        "summarySha256": "982790efef8b1cebfec8eb16ff35a48d242ec062c6144f976482a52f1a496ac0",
+        "beforeSha256": "cdb2b86f2abcaeafbdcd3a4a8b2bb93e16755017325ceb56668673090278063c",
+        "afterSha256": "9a0060a2a60c5695fec685e63d7fc143f48661b5c1849254e52e5b4c47b186fd",
+        "sourceSha": "51b3e647199084b91c6d11f389c343887aaac0ab",
+        "retainedPacket": "docs/diagnostics/sic-clarity-lot-3/evidence-51b3/PRTL/action-101.json.gz"
+      }
+    },
+    {
+      "level": 6,
+      "globalAction": 102,
+      "levelAction": 28,
+      "command": {
+        "id": 4
+      },
+      "criterion": null,
+      "fields": {
+        "Why": {
+          "legacy": "Carry the load right toward the nearest uncovered plate at row 55, column 39. The piece needs to line up with it before leaving the load there.",
+          "candidate": null,
+          "review": "retain_legacy_missing_candidate",
+          "reason": "The empty plate and alignment before release remain unexplained dynamically."
+        },
+        "Check": {
+          "legacy": "Check whether the moving piece gets closer to the plate and whether the passage changes.",
+          "candidate": null,
+          "review": "retain_legacy_missing_candidate",
+          "reason": "No dynamic plate-approach or passage check."
+        },
+        "Observed": {
+          "legacy": "The moving piece went from row 53, column 34 to row 53, column 38. The load still appears attached to the moving piece.",
+          "candidate": "52 pixels changed. The return supported the prediction after Right.",
+          "review": "retain_legacy",
+          "reason": "Pixel count omits position and held state. Images also show the passage clears during this carry step, before the later drop; do not claim A103 first opened it."
+        }
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:102:frame:6e9cb7f699732b43",
+      "evidence": [],
+      "facts": null,
+      "nativeCheck": {
+        "matched": true,
+        "reason": "support_route_progress_observed"
+      },
+      "completed": false,
+      "proof": {
+        "file": "PRTL/native.jsonl.audit.jsonl",
+        "byteOffset": 28921184,
+        "bytes": 312924,
+        "summarySha256": "fd07744b6ba2687be10ab0d074119c95b0c9969863d476239135cd58cb1f419d",
+        "beforeSha256": "9a0060a2a60c5695fec685e63d7fc143f48661b5c1849254e52e5b4c47b186fd",
+        "afterSha256": "4903bdb40af1e3709400273178b908e075ec894e6bc14929dbfaed16b7e1e00b",
+        "sourceSha": "51b3e647199084b91c6d11f389c343887aaac0ab",
+        "retainedPacket": "docs/diagnostics/sic-clarity-lot-3/evidence-51b3/PRTL/action-102.json.gz"
+      }
+    },
+    {
+      "level": 6,
+      "globalAction": 103,
+      "levelAction": 29,
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 56,
+          "y": 3
+        }
+      },
+      "criterion": null,
+      "fields": {
+        "Why": {
+          "legacy": "Leave the load at row 55, column 39 to keep this support occupied while the moving piece continues. Check which supports and passage remain available.",
+          "candidate": null,
+          "review": "retain_legacy_missing_candidate",
+          "reason": "The reason for release is to let the actor leave while a load remains on the plate."
+        },
+        "Check": {
+          "legacy": "If the load stays on the plate, both plates should be occupied. Check whether that opens the exit passage.",
+          "candidate": null,
+          "review": "retain_legacy_missing_candidate",
+          "reason": "No dynamic expectation for two occupied plates and the open passage."
+        },
+        "Observed": {
+          "legacy": "The load now rests on the plate at row 55, column 39. 2 of 2 required plates are occupied. The exit passage is open.",
+          "candidate": "38 pixels changed. The return supported the prediction after Click.",
+          "review": "retain_legacy",
+          "reason": "Loses the deposited load location, two-of-two occupied supports and observed open passage; this removes the premise needed by A104."
+        }
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:103:frame:9883d0c769e588d3",
+      "evidence": [],
+      "facts": null,
+      "nativeCheck": {
+        "matched": true,
+        "reason": "loads_hold_exit_passage_open"
+      },
+      "completed": false,
+      "proof": {
+        "file": "PRTL/native.jsonl.audit.jsonl",
+        "byteOffset": 29234108,
+        "bytes": 298251,
+        "summarySha256": "030af08123a013cab76300cb3f0997c62575eca5275a04a6fe3270606e63430c",
+        "beforeSha256": "4903bdb40af1e3709400273178b908e075ec894e6bc14929dbfaed16b7e1e00b",
+        "afterSha256": "b0a1b4669a6e9b26ddb36ab677de4dce25a3d2f4b50f16ba8c615b06d5f6577d",
+        "sourceSha": "51b3e647199084b91c6d11f389c343887aaac0ab",
+        "retainedPacket": "docs/diagnostics/sic-clarity-lot-3/evidence-51b3/PRTL/action-103.json.gz"
+      }
+    },
+    {
+      "level": 6,
+      "globalAction": 104,
+      "levelAction": 30,
+      "command": {
+        "id": 4
+      },
+      "criterion": "openings.leave_occupied_supports_for_exit",
+      "fields": {
+        "Why": {
+          "legacy": "Move right toward the outlined exit at row 51, column 59. Leave the loads on their supports to preserve the observed opening.",
+          "candidate": "The loads occupy both plates at pixel (39, 55) and pixel (49, 55). The passage at pixel (56, 52) is open. Use Right to approach the marked exit at pixel (59, 51) while the loads stay on their supports.",
+          "review": "retain_legacy_pending_causal_link",
+          "reason": "Both occupied plate locations and the open passage are grounded, and Right approaches the exit. However, while the loads stay on their supports is less explicit than legacy to preserve the observed opening. Retain the useful purpose until the observed configuration and planned preservation are connected without claiming an unmeasured universal law."
+        },
+        "Check": {
+          "legacy": "Watch for progress toward the outlined exit and check whether the level advances on contact.",
+          "candidate": "Check whether the moving piece approaches the marked exit at pixel (59, 51). Check whether the loads occupy both plates at pixel (39, 55) and pixel (49, 55). Check whether the passage at pixel (56, 52) is open. Check whether the contact with the marked exit at pixel (59, 51) advances the level.",
+          "review": "editorial_pass_proposed_not_admitted",
+          "reason": "Preserves progress toward the exit and conditional completion on contact, while adding the actual occupied plates and open passage as checkable invariants. Contact is a condition, not a promise that this single step reaches it."
+        },
+        "Observed": {
+          "legacy": "The moving piece went from row 50, column 38 to row 50, column 42. All required plates stayed occupied and the exit passage stayed open.",
+          "candidate": "A pattern moved from pixel (37, 49) to pixel (41, 49). The return supported the prediction after Right.",
+          "review": "retain_legacy",
+          "reason": "Generic motion or pixel count omits stable loads/plates and the still-open passage; pattern is less identifiable than the moving piece."
+        }
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:104:frame:35aef6a69be27527",
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:104:frame:35aef6a69be27527",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:100:frame:49cfc1254c7371bb",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:101:frame:b289798c9443a138",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:102:frame:6e9cb7f699732b43",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:103:frame:9883d0c769e588d3"
+      ],
+      "facts": {
+        "kind": "supported_exit",
+        "actor": [
+          36,
+          49,
+          38,
+          50
+        ],
+        "target": [
+          57,
+          47,
+          59,
+          54
+        ],
+        "command": 4,
+        "plates": [
+          [
+            36,
+            54,
+            41,
+            54
+          ],
+          [
+            46,
+            54,
+            51,
+            54
+          ]
+        ],
+        "occupied": [
+          true,
+          true
+        ],
+        "passage": [
+          55,
+          51,
+          56,
+          52
+        ],
+        "passageOpen": true
+      },
+      "nativeCheck": {
+        "matched": true,
+        "reason": "support_route_progress_observed"
+      },
+      "completed": false,
+      "proof": {
+        "file": "PRTL/native.jsonl.audit.jsonl",
+        "byteOffset": 29532359,
+        "bytes": 320555,
+        "summarySha256": "4447198d20b9121c336eac13e8f949f66a6515f718cd011cf28e881d59b4fc25",
+        "beforeSha256": "b0a1b4669a6e9b26ddb36ab677de4dce25a3d2f4b50f16ba8c615b06d5f6577d",
+        "afterSha256": "b6ddd36689b78ccfa3131a597d17199db3346134a40cbfb19fcd45fb2ac1bee3",
+        "sourceSha": "51b3e647199084b91c6d11f389c343887aaac0ab",
+        "retainedPacket": "docs/diagnostics/sic-clarity-lot-3/evidence-51b3/PRTL/action-104.json.gz"
+      }
+    },
+    {
+      "level": 6,
+      "globalAction": 105,
+      "levelAction": 31,
+      "command": {
+        "id": 4
+      },
+      "criterion": "openings.leave_occupied_supports_for_exit",
+      "fields": {
+        "Why": {
+          "legacy": "Move right toward the outlined exit at row 51, column 59. Leave the loads on their supports to preserve the observed opening.",
+          "candidate": "The loads occupy both plates at pixel (39, 55) and pixel (49, 55). The passage at pixel (56, 52) is open. Use Right to approach the marked exit at pixel (59, 51) while the loads stay on their supports.",
+          "review": "retain_legacy_pending_causal_link",
+          "reason": "Both occupied plate locations and the open passage are grounded, and Right approaches the exit. However, while the loads stay on their supports is less explicit than legacy to preserve the observed opening. Retain the useful purpose until the observed configuration and planned preservation are connected without claiming an unmeasured universal law."
+        },
+        "Check": {
+          "legacy": "Watch for progress toward the outlined exit and check whether the level advances on contact.",
+          "candidate": "Check whether the moving piece approaches the marked exit at pixel (59, 51). Check whether the loads occupy both plates at pixel (39, 55) and pixel (49, 55). Check whether the passage at pixel (56, 52) is open. Check whether the contact with the marked exit at pixel (59, 51) advances the level.",
+          "review": "editorial_pass_proposed_not_admitted",
+          "reason": "Preserves progress toward the exit and conditional completion on contact, while adding the actual occupied plates and open passage as checkable invariants. Contact is a condition, not a promise that this single step reaches it."
+        },
+        "Observed": {
+          "legacy": "The moving piece went from row 50, column 42 to row 50, column 47. All required plates stayed occupied and the exit passage stayed open.",
+          "candidate": "A pattern moved from pixel (41, 49) to pixel (46, 49). The return supported the prediction after Right.",
+          "review": "retain_legacy",
+          "reason": "Generic motion or pixel count omits stable loads/plates and the still-open passage; pattern is less identifiable than the moving piece."
+        }
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:105:frame:544b8169d363c8fe",
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:105:frame:544b8169d363c8fe",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:101:frame:b289798c9443a138",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:102:frame:6e9cb7f699732b43",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:103:frame:9883d0c769e588d3",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:104:frame:35aef6a69be27527"
+      ],
+      "facts": {
+        "kind": "supported_exit",
+        "actor": [
+          40,
+          49,
+          42,
+          50
+        ],
+        "target": [
+          57,
+          47,
+          59,
+          54
+        ],
+        "command": 4,
+        "plates": [
+          [
+            36,
+            54,
+            41,
+            54
+          ],
+          [
+            46,
+            54,
+            51,
+            54
+          ]
+        ],
+        "occupied": [
+          true,
+          true
+        ],
+        "passage": [
+          55,
+          51,
+          56,
+          52
+        ],
+        "passageOpen": true
+      },
+      "nativeCheck": {
+        "matched": true,
+        "reason": "support_route_progress_observed"
+      },
+      "completed": false,
+      "proof": {
+        "file": "PRTL/native.jsonl.audit.jsonl",
+        "byteOffset": 29852914,
+        "bytes": 371867,
+        "summarySha256": "560d96c08d550a29fadcd2506ff8d30fb38f862503fe2e33ff55b168eb60ca85",
+        "beforeSha256": "b6ddd36689b78ccfa3131a597d17199db3346134a40cbfb19fcd45fb2ac1bee3",
+        "afterSha256": "edd447ed39f74952e0cb1d5a45b4f2edd6f8714882e067e401b4a8faad8461b7",
+        "sourceSha": "51b3e647199084b91c6d11f389c343887aaac0ab",
+        "retainedPacket": "docs/diagnostics/sic-clarity-lot-3/evidence-51b3/PRTL/action-105.json.gz"
+      }
+    },
+    {
+      "level": 6,
+      "globalAction": 106,
+      "levelAction": 32,
+      "command": {
+        "id": 4
+      },
+      "criterion": "openings.leave_occupied_supports_for_exit",
+      "fields": {
+        "Why": {
+          "legacy": "Move right toward the outlined exit at row 51, column 59. Leave the loads on their supports to preserve the observed opening.",
+          "candidate": "The loads occupy both plates at pixel (39, 55) and pixel (49, 55). The passage at pixel (56, 52) is open. Use Right to approach the marked exit at pixel (59, 51) while the loads stay on their supports.",
+          "review": "retain_legacy_pending_causal_link",
+          "reason": "Both occupied plate locations and the open passage are grounded, and Right approaches the exit. However, while the loads stay on their supports is less explicit than legacy to preserve the observed opening. Retain the useful purpose until the observed configuration and planned preservation are connected without claiming an unmeasured universal law."
+        },
+        "Check": {
+          "legacy": "Watch for progress toward the outlined exit and check whether the level advances on contact.",
+          "candidate": "Check whether the moving piece approaches the marked exit at pixel (59, 51). Check whether the loads occupy both plates at pixel (39, 55) and pixel (49, 55). Check whether the passage at pixel (56, 52) is open. Check whether the contact with the marked exit at pixel (59, 51) advances the level.",
+          "review": "editorial_pass_proposed_not_admitted",
+          "reason": "Preserves progress toward the exit and conditional completion on contact, while adding the actual occupied plates and open passage as checkable invariants. Contact is a condition, not a promise that this single step reaches it."
+        },
+        "Observed": {
+          "legacy": "The moving piece went from row 50, column 47 to row 50, column 51. All required plates stayed occupied and the exit passage stayed open.",
+          "candidate": "A pattern moved from pixel (46, 49) to pixel (50, 49). The return supported the prediction after Right.",
+          "review": "retain_legacy",
+          "reason": "Generic motion or pixel count omits stable loads/plates and the still-open passage; pattern is less identifiable than the moving piece."
+        }
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:106:frame:9e26e79193598ba2",
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:106:frame:9e26e79193598ba2",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:102:frame:6e9cb7f699732b43",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:103:frame:9883d0c769e588d3",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:104:frame:35aef6a69be27527",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:105:frame:544b8169d363c8fe"
+      ],
+      "facts": {
+        "kind": "supported_exit",
+        "actor": [
+          45,
+          49,
+          47,
+          50
+        ],
+        "target": [
+          57,
+          47,
+          59,
+          54
+        ],
+        "command": 4,
+        "plates": [
+          [
+            36,
+            54,
+            41,
+            54
+          ],
+          [
+            46,
+            54,
+            51,
+            54
+          ]
+        ],
+        "occupied": [
+          true,
+          true
+        ],
+        "passage": [
+          55,
+          51,
+          56,
+          52
+        ],
+        "passageOpen": true
+      },
+      "nativeCheck": {
+        "matched": true,
+        "reason": "support_route_progress_observed"
+      },
+      "completed": false,
+      "proof": {
+        "file": "PRTL/native.jsonl.audit.jsonl",
+        "byteOffset": 30224781,
+        "bytes": 372213,
+        "summarySha256": "0723e09db9a09bb538b6d359fb8d4fda4410dd7c9ded4e94fa65960a1f4d5638",
+        "beforeSha256": "edd447ed39f74952e0cb1d5a45b4f2edd6f8714882e067e401b4a8faad8461b7",
+        "afterSha256": "59363c427f34ab8871516260eada8c490d91e8ed8df2556cb2893c22c508255d",
+        "sourceSha": "51b3e647199084b91c6d11f389c343887aaac0ab",
+        "retainedPacket": "docs/diagnostics/sic-clarity-lot-3/evidence-51b3/PRTL/action-106.json.gz"
+      }
+    },
+    {
+      "level": 6,
+      "globalAction": 107,
+      "levelAction": 33,
+      "command": {
+        "id": 4
+      },
+      "criterion": "openings.leave_occupied_supports_for_exit",
+      "fields": {
+        "Why": {
+          "legacy": "Move right toward the outlined exit at row 51, column 59. Leave the loads on their supports to preserve the observed opening.",
+          "candidate": "The loads occupy both plates at pixel (39, 55) and pixel (49, 55). The passage at pixel (56, 52) is open. Use Right to approach the marked exit at pixel (59, 51) while the loads stay on their supports.",
+          "review": "retain_legacy_pending_causal_link",
+          "reason": "Both occupied plate locations and the open passage are grounded, and Right approaches the exit. However, while the loads stay on their supports is less explicit than legacy to preserve the observed opening. Retain the useful purpose until the observed configuration and planned preservation are connected without claiming an unmeasured universal law."
+        },
+        "Check": {
+          "legacy": "Watch for progress toward the outlined exit and check whether the level advances on contact.",
+          "candidate": "Check whether the moving piece approaches the marked exit at pixel (59, 51). Check whether the loads occupy both plates at pixel (39, 55) and pixel (49, 55). Check whether the passage at pixel (56, 52) is open. Check whether the contact with the marked exit at pixel (59, 51) advances the level.",
+          "review": "editorial_pass_proposed_not_admitted",
+          "reason": "Preserves progress toward the exit and conditional completion on contact, while adding the actual occupied plates and open passage as checkable invariants. Contact is a condition, not a promise that this single step reaches it."
+        },
+        "Observed": {
+          "legacy": "The moving piece went from row 50, column 51 to row 51, column 55. All required plates stayed occupied and the exit passage stayed open.",
+          "candidate": "22 pixels changed. The return supported the prediction after Right.",
+          "review": "retain_legacy",
+          "reason": "Generic motion or pixel count omits stable loads/plates and the still-open passage; pattern is less identifiable than the moving piece."
+        }
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:107:frame:c2859ce5bb980d4a",
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:107:frame:c2859ce5bb980d4a",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:103:frame:9883d0c769e588d3",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:104:frame:35aef6a69be27527",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:105:frame:544b8169d363c8fe",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:106:frame:9e26e79193598ba2"
+      ],
+      "facts": {
+        "kind": "supported_exit",
+        "actor": [
+          49,
+          49,
+          51,
+          50
+        ],
+        "target": [
+          57,
+          47,
+          59,
+          54
+        ],
+        "command": 4,
+        "plates": [
+          [
+            36,
+            54,
+            41,
+            54
+          ],
+          [
+            46,
+            54,
+            51,
+            54
+          ]
+        ],
+        "occupied": [
+          true,
+          true
+        ],
+        "passage": [
+          55,
+          51,
+          56,
+          52
+        ],
+        "passageOpen": true
+      },
+      "nativeCheck": {
+        "matched": true,
+        "reason": "support_route_progress_observed"
+      },
+      "completed": false,
+      "proof": {
+        "file": "PRTL/native.jsonl.audit.jsonl",
+        "byteOffset": 30596994,
+        "bytes": 338076,
+        "summarySha256": "34e7f89658e486cf029d3cdf69a3725dd5996557b06616d4d146917c980cefbb",
+        "beforeSha256": "59363c427f34ab8871516260eada8c490d91e8ed8df2556cb2893c22c508255d",
+        "afterSha256": "6e23d9742ed9059835e843bb33a06b72e485eb8f28b17084e91dc27796d4c64e",
+        "sourceSha": "51b3e647199084b91c6d11f389c343887aaac0ab",
+        "retainedPacket": "docs/diagnostics/sic-clarity-lot-3/evidence-51b3/PRTL/action-107.json.gz"
+      }
+    },
+    {
+      "level": 6,
+      "globalAction": 108,
+      "levelAction": 34,
+      "command": {
+        "id": 4
+      },
+      "criterion": "openings.leave_occupied_supports_for_exit",
+      "fields": {
+        "Why": {
+          "legacy": "Move right toward the outlined exit at row 51, column 59. Leave the loads on their supports to preserve the observed opening.",
+          "candidate": "The loads occupy both plates at pixel (39, 55) and pixel (49, 55). The passage at pixel (56, 52) is open. Use Right to approach the marked exit at pixel (59, 51) while the loads stay on their supports.",
+          "review": "retain_legacy_pending_causal_link",
+          "reason": "Both occupied plate locations and the open passage are grounded, and Right approaches the exit. However, while the loads stay on their supports is less explicit than legacy to preserve the observed opening. Retain the useful purpose until the observed configuration and planned preservation are connected without claiming an unmeasured universal law."
+        },
+        "Check": {
+          "legacy": "Watch for progress toward the outlined exit and check whether the level advances on contact.",
+          "candidate": "Check whether the moving piece approaches the marked exit at pixel (59, 51). Check whether the loads occupy both plates at pixel (39, 55) and pixel (49, 55). Check whether the passage at pixel (56, 52) is open. Check whether the contact with the marked exit at pixel (59, 51) advances the level.",
+          "review": "editorial_pass_proposed_not_admitted",
+          "reason": "Preserves progress toward the exit and conditional completion on contact, while adding the actual occupied plates and open passage as checkable invariants. Contact is a condition, not a promise that this single step reaches it."
+        },
+        "Observed": {
+          "legacy": "The winning animation shows the moving piece overlapping the outlined exit. Part of the outline stays visible around the piece. The game recorded another completed level.",
+          "candidate": "SIC completed level 6.",
+          "review": "retain_legacy",
+          "reason": "Completion alone loses visible overlap with the exit and the remaining outline."
+        }
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:108:frame:1b41bae7beb590d1",
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:108:frame:1b41bae7beb590d1",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:104:frame:35aef6a69be27527",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:105:frame:544b8169d363c8fe",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:106:frame:9e26e79193598ba2",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:107:frame:c2859ce5bb980d4a"
+      ],
+      "facts": {
+        "kind": "supported_exit",
+        "actor": [
+          53,
+          50,
+          55,
+          51
+        ],
+        "target": [
+          57,
+          47,
+          59,
+          54
+        ],
+        "command": 4,
+        "plates": [
+          [
+            36,
+            54,
+            41,
+            54
+          ],
+          [
+            46,
+            54,
+            51,
+            54
+          ]
+        ],
+        "occupied": [
+          true,
+          true
+        ],
+        "passage": [
+          55,
+          51,
+          56,
+          52
+        ],
+        "passageOpen": true
+      },
+      "nativeCheck": null,
+      "completed": true,
+      "proof": {
+        "file": "PRTL/native.jsonl.audit.jsonl",
+        "byteOffset": 30935070,
+        "bytes": 354612,
+        "summarySha256": "88696e5b3f513205c498f67a0db7f7e21e0c0aea53a3abb3b4c84ada9989b399",
+        "beforeSha256": "6e23d9742ed9059835e843bb33a06b72e485eb8f28b17084e91dc27796d4c64e",
+        "afterSha256": "b62977fa446ab51dcf1b75c47842ab48509cb1d44d3848bf48a51c3ca168c6c4",
+        "sourceSha": "51b3e647199084b91c6d11f389c343887aaac0ab",
+        "retainedPacket": "docs/diagnostics/sic-clarity-lot-3/evidence-51b3/PRTL/action-108.json.gz"
+      }
+    }
+  ],
+  "commonIntegrationCases": [
+    {
+      "id": "prtl_palette_blue_cyan_collision",
+      "owner": "common_color_naming",
+      "actions": [
+        1
+      ],
+      "source": "src/sic/contact-discoveries.ts:91-102 via src/sic/reasoning-english.ts:270",
+      "facts": {
+        "ink9": "#679DEB",
+        "ink10": "#63D5D6",
+        "ink12": "#EBA258"
+      },
+      "finding": "Both distinct ink9 light-blue portal and ink10 cyan load marker resolve to cyan under current nearest-anchor RGB naming. Ink9 is visibly blue in A1 frames.",
+      "proposedTest": "Render nouns bound to ink9 and ink10 with the retained PRTL palette. Require distinguishable faithful labels (or a faithful fallback) and verify the native A1 symbol/control wording. Do not hard-code a game-specific palette exception."
+    },
+    {
+      "id": "prtl_opening_and_support_observed_losses",
+      "owner": "common_observed_composition",
+      "actions": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107
+      ],
+      "finding": "Generic pixel counts or unnamed patterns omit symbol placement/selection, crossing, carried load and support invariants despite those physical facts being present in the native legacy verifier.",
+      "proposedTest": "Compose Observed from retained native verifier facts for opening_symbol_observed, control_selection_observed, linked_crossing_observed and loads_hold_exit_passage_open. Compare same-action legacy details, preserve uncertainty and reject stale or foreign observation refs."
+    },
+    {
+      "id": "prtl_completion_contact_limits",
+      "owner": "common_completion_composition",
+      "actions": [
+        6,
+        108
+      ],
+      "finding": "Official completion is distinct from visible contact evidence. A6 animation is adjacent with no empty pixel, exact contact unresolved; A108 visibly overlaps with part of exit outline remaining.",
+      "proposedTest": "Use the retained A6 and A108 animations and completion facts. Keep adjacency uncertainty at A6, overlap at A108, and never infer either physical relationship from the official boundary alone."
+    },
+    {
+      "id": "prtl_prepared_peer_empty_case",
+      "owner": "common_prepared_fact_binding",
+      "actions": [
+        7
+      ],
+      "finding": "Legacy says matching pieces stay put, but preview.peers and witness.peers are empty. The current shared composer already emits peer stability only for a nonempty retained set.",
+      "proposedTest": "Replay and inspect actual peer selection: an empty peer set must not add a matching-piece claim; a nonempty witnessed peer set must retain separate Check and Observed stability. Determine whether this historical legacy assertion was vacuous before calling it a current loss."
+    }
+  ],
+  "remainingOwnedCases": [
+    "Simple-scene selection A2 and entry/crossing A4-A5 need retained plan state and entry/destination rather than legacy paraphrases.",
+    "A6 should connect the witnessed crossing to the current exit-side position.",
+    "Supported-exit Why should explicitly preserve the observed open configuration, keeping causal certainty limited to the witnessed facts.",
+    "The second local slice covers retained route selection/reposition/entry, but native uptake and complete load delivery remain to be reviewed."
+  ],
+  "playgroundActions": [
+    {
+      "level": 1,
+      "globalAction": 1,
+      "levelAction": 1,
+      "purpose": "Selected missing symbol and actual color; compare Why/Check/Observed."
+    },
+    {
+      "level": 1,
+      "globalActions": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "levelActions": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "purpose": "Second control, second symbol, approach, crossing, completion."
+    },
+    {
+      "level": 2,
+      "globalAction": 7,
+      "levelAction": 1,
+      "purpose": "Prepared arrival and empty retained peer set."
+    },
+    {
+      "level": 6,
+      "globalActions": [
+        100,
+        101,
+        102,
+        103,
+        104
+      ],
+      "levelActions": [
+        26,
+        27,
+        28,
+        29,
+        30
+      ],
+      "purpose": "Held-load crossing, descent, plate approach, release, exit departure."
+    },
+    {
+      "level": 6,
+      "globalAction": 108,
+      "levelAction": 34,
+      "purpose": "Exit overlap in winning animation and official completion."
+    }
+  ],
+  "nextAction": "Freeze and replay the local support-link slice from L1. Compare native actions A85-A100 and adjacent returns to this retained 51b3 chronology. Keep orange wherever a new field loses support/transfer/contact details; send the common palette, Observed and peer cases to shared integration. No main integration or site publication."
+}

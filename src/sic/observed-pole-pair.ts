@@ -1,3 +1,4 @@
+import { projectedPoleChoice } from './choice-pole-orientation-clarity.ts';
 import { polePairRationale, coupledNetworkRationale, type CoupledNetworkFacts } from './choice-structure-rationales.ts';
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
@@ -333,8 +334,10 @@ async function proposeCoupledNetwork(
     reason: `A route starting here had yet to reach the mark when SIC found the route in ${direct.length} ${direct.length === 1 ? 'command' : 'commands'}. ${coupledPositionChange(pieces, candidate.expected, layout.goal)}`,
   }));
   const explanation = {
-    choice: coupledNetworkRationale({ basis: routeBasis, selecting, probe: !!step.probe, focus, length: direct?.length,
-      alternatives: direct?.otherFirstSteps.length ?? 0, remaining, pieces, expected, turns, projections: step.probe }, evidence),
+    choice: (routeBasis === 'continuation' ? projectedPoleChoice({ pieces, step, next: follow[0],
+      arrangement: network.continuation?.arrangement, goal: layout.goal, grid: layout.grid, turns, remaining }, evidence) : undefined)
+      ?? coupledNetworkRationale({ basis: routeBasis, selecting, probe: !!step.probe, focus, length: direct?.length,
+        alternatives: direct?.otherFirstSteps.length ?? 0, remaining, pieces, expected, turns, projections: step.probe }, evidence),
     why: `${routeReason} ${selecting ? `Select the piece at ${cell(focus)} so its marked faces can be turned.`
       : step.probe ? `Compare the possible quarter-turns of the piece at ${cell(focus)} and the position each predicts.`
         : `Turn the marked faces of the selected piece at ${cell(focus)}. Its new orientation changes which other pieces it can move with.`}`,

@@ -9,7 +9,7 @@ import { completionAnimationOnOldBoard } from './observed-role-completion.ts';
 import { chooseSharedColorMove, measureSharedColorPanes, observeSharedColorMove, type SharedColorPanes } from './shared-color-panes.ts';
 import { colorName } from './contact-discoveries.ts';
 import { publicActionLabels } from './public-command-label.ts';
-import { layeredFitChoice } from './choice-spatial-rationales.ts';
+import { layeredFitActionChoice } from './choice-layered-fit-rationale.ts';
 
 export const layeredFitId = 'sic_layered_fit';
 export const learnLayeredFitId = 'sic_learn_layered_fit';
@@ -453,7 +453,7 @@ export function createSicLayeredFit(family = layeredFitId): NativeFamily<Proposa
         delta: stage === 'measure' ? [direction[1], direction[2]] : null, needId: need.id,
         binding: { observation_ref: ref, level_epoch: observation.level_epoch }, actions: [action],
         steps: [{ action, expected_after: null, ...(witness ? { point_binding: witness } : {}), resolutionExplanation: {
-          ...explanation, choice: layeredFitChoice({ stage, shared: !!shared, clipped: clipped(pane, workArea(rows, scene.reference)),
+          ...explanation, choice: layeredFitActionChoice({ stage, shared: !!shared, clipped: clipped(pane, workArea(rows, scene.reference)),
             measuredStep: local.motionStep ?? scene.composite?.step ?? null, paneIndex: local.index, panes: scene.panes.length,
             independent: !!shared || !!scene.reuseRefs, compatibleModels: scene.composite?.possibilities.length ?? 1,
             routeLength: shared?.state.plan?.length ?? local.remaining.length,
@@ -463,6 +463,8 @@ export function createSicLayeredFit(family = layeredFitId): NativeFamily<Proposa
             occluded: local.fitBasis?.models[0]?.occluded.length ?? 0, outline: pane.points,
             fitBasis: stage === 'fit' ? shared?.state.fitBasis ?? local.fitBasis ?? null : null,
             scene, selected: shared?.state ?? { pane, marker: local.marker, remaining: local.remaining },
+            command: action, currentPane: pane, marker: shared?.state.marker ?? local.marker,
+            sharedStep: shared?.step ?? null, completesOverlap: !!completesOverlap,
           }, evidence),
         } }],
         sicSituationCard: { strategy: selected.id, need: 'Match the visible superposition to the reference', situation, evidence, agenda: entries, mode,

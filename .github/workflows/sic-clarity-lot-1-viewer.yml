@@ -1,0 +1,43 @@
+name: SIC clarity lot 1 retained viewer
+on:
+  workflow_dispatch:
+  push:
+    branches: [codex/sic-clarity-lot-1]
+    paths:
+      - docs/diagnostics/sic-clarity-lot-1/viewer-request.json
+permissions:
+  contents: read
+concurrency:
+  group: sic-clarity-lot-1-viewer-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  viewer:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Prepare retained viewer and the repository browser dependency
+        run: |
+          mkdir -p "$RUNNER_TEMP/sic-lot1-viewer"
+          npm ci > "$RUNNER_TEMP/sic-lot1-viewer/npm-ci.log" 2>&1
+          npm install --prefix "$RUNNER_TEMP/sic-lot1-browser" --no-save --package-lock=false playwright@1.56.1 > "$RUNNER_TEMP/sic-lot1-viewer/browser-install.log" 2>&1
+          "$RUNNER_TEMP/sic-lot1-browser/node_modules/.bin/playwright" install --with-deps chromium >> "$RUNNER_TEMP/sic-lot1-viewer/browser-install.log" 2>&1
+      - name: Verify exact independent admission and retained browser fields
+        env:
+          PLAYWRIGHT_MODULE: ${{ runner.temp }}/sic-lot1-browser/node_modules/playwright/index.mjs
+        run: |
+          node --test tests/sic-lot1-viewer-admission.test.mjs > "$RUNNER_TEMP/sic-lot1-viewer/admission-tests.log" 2>&1
+          node scripts/verify-sic-lot1-retained-viewer.mjs "$RUNNER_TEMP/sic-lot1-viewer"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sic-lot1-viewer-${{ github.sha }}-attempt-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/sic-lot1-viewer/
+          if-no-files-found: error
+          retention-days: 30

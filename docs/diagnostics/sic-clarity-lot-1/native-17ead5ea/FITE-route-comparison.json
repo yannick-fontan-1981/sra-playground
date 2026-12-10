@@ -1,0 +1,112 @@
+{
+  "game": "FITE",
+  "sourceSha": "17ead5ea26d49f15c37a1e45d2ae9bf143feacda",
+  "baselineSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+  "officialLevels": 6,
+  "actions": 64,
+  "trace": "623e7c0db78064539acc56ef34b4c86e39fb3b2ee4ed8ce246d8baba76c1e0f6",
+  "expectedTrace": "623e7c0db78064539acc56ef34b4c86e39fb3b2ee4ed8ce246d8baba76c1e0f6",
+  "sameTrace": true,
+  "sameLevelCounts": true,
+  "sameActionCounts": true,
+  "reason": "target_levels_completed",
+  "levels": [
+    {
+      "level": 1,
+      "won": true,
+      "actions": 12,
+      "prefixHash": "4639ce723ae50e827c1f8adc49b7afcdfcde0b303aa56184e03553a978bf447b",
+      "expectedActions": 12,
+      "expectedPrefixHash": "4639ce723ae50e827c1f8adc49b7afcdfcde0b303aa56184e03553a978bf447b",
+      "sameActionsAndReturns": true,
+      "originalBudgetPreserved": true,
+      "activeMs": 3807,
+      "budget": {
+        "actions": 80,
+        "activeTimeMs": 90000,
+        "source": "no_level_reference"
+      }
+    },
+    {
+      "level": 2,
+      "won": true,
+      "actions": 20,
+      "prefixHash": "a872a44e1f7869866398af0a68799752cade51eab3667eacbb8a827d7c9fe0a6",
+      "expectedActions": 20,
+      "expectedPrefixHash": "a872a44e1f7869866398af0a68799752cade51eab3667eacbb8a827d7c9fe0a6",
+      "sameActionsAndReturns": true,
+      "originalBudgetPreserved": true,
+      "activeMs": 16436,
+      "budget": {
+        "actions": 80,
+        "activeTimeMs": 90000,
+        "source": "no_level_reference"
+      }
+    },
+    {
+      "level": 3,
+      "won": true,
+      "actions": 6,
+      "prefixHash": "3bc58743d8e949e2f6eeba217777749d7b941f7e8d9c01ce6739ba094b320c79",
+      "expectedActions": 6,
+      "expectedPrefixHash": "3bc58743d8e949e2f6eeba217777749d7b941f7e8d9c01ce6739ba094b320c79",
+      "sameActionsAndReturns": true,
+      "originalBudgetPreserved": true,
+      "activeMs": 1743,
+      "budget": {
+        "actions": 80,
+        "activeTimeMs": 90000,
+        "source": "no_level_reference"
+      }
+    },
+    {
+      "level": 4,
+      "won": true,
+      "actions": 9,
+      "prefixHash": "40aa977922b10d84343a3c43f7cd3cf7f162605a7fc0f3fc0783a45caa76c7e7",
+      "expectedActions": 9,
+      "expectedPrefixHash": "40aa977922b10d84343a3c43f7cd3cf7f162605a7fc0f3fc0783a45caa76c7e7",
+      "sameActionsAndReturns": true,
+      "originalBudgetPreserved": true,
+      "activeMs": 2388,
+      "budget": {
+        "actions": 80,
+        "activeTimeMs": 90000,
+        "source": "no_level_reference"
+      }
+    },
+    {
+      "level": 5,
+      "won": true,
+      "actions": 10,
+      "prefixHash": "625fec36a8ad7590b01e86df75d9cda8ebc5e0781b8342d7062629fec18fb864",
+      "expectedActions": 10,
+      "expectedPrefixHash": "625fec36a8ad7590b01e86df75d9cda8ebc5e0781b8342d7062629fec18fb864",
+      "sameActionsAndReturns": true,
+      "originalBudgetPreserved": true,
+      "activeMs": 2973,
+      "budget": {
+        "actions": 80,
+        "activeTimeMs": 90000,
+        "source": "no_level_reference"
+      }
+    },
+    {
+      "level": 6,
+      "won": true,
+      "actions": 7,
+      "prefixHash": "623e7c0db78064539acc56ef34b4c86e39fb3b2ee4ed8ce246d8baba76c1e0f6",
+      "expectedActions": 7,
+      "expectedPrefixHash": "623e7c0db78064539acc56ef34b4c86e39fb3b2ee4ed8ce246d8baba76c1e0f6",
+      "sameActionsAndReturns": true,
+      "originalBudgetPreserved": true,
+      "activeMs": 2103,
+      "budget": {
+        "actions": 80,
+        "activeTimeMs": 90000,
+        "source": "no_level_reference"
+      }
+    }
+  ],
+  "verified": true
+}

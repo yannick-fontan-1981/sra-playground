@@ -1,0 +1,3102 @@
+{
+  "schema": "sic.lot5-human-field-review.v1",
+  "sourceSha": "599f4c6785c1e1cefb8dbe58b7fac452e008109e",
+  "game": "ONDE",
+  "run": 48478941113,
+  "artifact": 16369795728,
+  "scope": {
+    "actions": 44,
+    "levels": 6,
+    "fields": 132,
+    "proposedObserved": 21,
+    "order": "all actions in native sequence"
+  },
+  "counts": {
+    "whyCandidate": 32,
+    "whyOrange": 12,
+    "checkCandidate": 31,
+    "checkOrange": 13,
+    "activeObservedCandidate": 8,
+    "activeObservedOrange": 36,
+    "proposedObservedCandidate": 17,
+    "proposedObservedOrange": 4
+  },
+  "visualActions": [
+    7,
+    23,
+    24,
+    25,
+    26,
+    30,
+    31,
+    32,
+    37,
+    38,
+    41,
+    43,
+    44
+  ],
+  "paletteCase": "The common color name for ink9 (#6BAAFF) is cyan although the public swatch is light blue. Coordinates identify it uniquely here; common palette naming must be reviewed with the TRCP9/10 collision.",
+  "rating": {
+    "game": "ONDE",
+    "sourceSha": "599f4c6785c1e1cefb8dbe58b7fac452e008109e",
+    "scope": "All 44 native actions in chronological order; all 132 inherited/composed fields, plus 21 typed return candidates. Active composed fields only are scored.",
+    "score": 3.4,
+    "axes": {
+      "clarity": {
+        "score": 3,
+        "reason": "Own route choices name patterns, coordinates, gauge gaps and remaining commands. The first two levels still lose the actual movement/peer question in twelve shared decisions."
+      },
+      "fidelity": {
+        "score": 2.5,
+        "reason": "32 Why and 31 Check fields retain useful detail. Only eight active Observed fields pass; 21 own measured returns await common routing. Four proposed winning returns omit the witness frame."
+      },
+      "continuity": {
+        "score": 2.5,
+        "reason": "The level 6 temporary worsening and unconfirmed reverse are explicit, but generic active returns interrupt the chain from test to next step."
+      },
+      "evidence": {
+        "score": 4,
+        "reason": "44 native line hashes and exact decision/return refs verified. Thirteen distinct public before/after pairs inspected, including all six winning animation witnesses; all21 producer records tested. A43 expected values need an explicit conditional, and four return frames need naming."
+      },
+      "decisiveCoverage": {
+        "score": 5,
+        "numerator": 29,
+        "denominator": 29,
+        "variants": 24,
+        "method": "Existing selectDecisiveMoments; presence is not semantic admission."
+      }
+    },
+    "historical": {
+      "F": {
+        "score": 2.3,
+        "scope": "Three historical samples A3/A41/A44, unchanged."
+      }
+    },
+    "admission": "The ledger qualifies proposals for common integration; it does not change the shared registry or claim white rendering."
+  },
+  "reviews": [
+    {
+      "game": "ONDE",
+      "level": 1,
+      "action": 1,
+      "command": {
+        "id": 3
+      },
+      "family": "sic_public_input_exploration",
+      "criterion": "input.encounter_order.input_order",
+      "inherited": {
+        "why": "SIC is checking which visible shape, if any, Left can move in this arrangement. This comparison has no recorded tests of Left or Right. The test order breaks the tie by putting Left first. There are 31 other inputs to test on this board.",
+        "check": "Compare the positions of visible shapes. Check whether the input moves a shape, changes its appearance, or changes the available commands.",
+        "observed": "Pattern 1 matches a one-column shift left. It stayed selected. The other measured patterns stayed the same. The gauge changed from 1 of 5 to 3 of 5 pixels."
+      },
+      "composed": {
+        "why": "The effect of Left is unknown in this arrangement. Left and Right have no recorded test in this comparison. The test order ranks Left first. This comparison has 31 other inputs to test.",
+        "check": "Check whether Left changes the board. Compare the animation with the settled board. Check whether the available commands change.",
+        "observed": "91 pixels changed."
+      },
+      "proposedObserved": null,
+      "proposedSchema": null,
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:f5c3dcb0500da209",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:b973a4d40f5ff5c0",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:f5c3dcb0500da209"
+        ],
+        "file": "lot5-artifacts/series-34-final.jsonl.audit.jsonl",
+        "offset": 29912528,
+        "bytes": 126838,
+        "sha256": "4d2c75990c3bc2911186b564c7c212380be5b8e93c69de7a6e890697b1c3de7c"
+      },
+      "rawLineVerified": true,
+      "fieldReview": {
+        "why": {
+          "status": "retain_orange",
+          "reason": "The composed Why omits the shape-movement question, leaving only an unknown generic command effect."
+        },
+        "check": {
+          "status": "retain_orange",
+          "reason": "The shape or matching-peer comparison used by the inherited question is lost in a generic board/region change test."
+        },
+        "observed": {
+          "status": "retain_orange",
+          "reason": "Generic changed pixels or completion does not report the profile shift, measured gauges or the usable next step."
+        }
+      }
+    },
+    {
+      "game": "ONDE",
+      "level": 1,
+      "action": 2,
+      "command": {
+        "id": 4
+      },
+      "family": "sic_public_input_exploration",
+      "criterion": "input.encounter_order.input_order",
+      "inherited": {
+        "why": "SIC is checking which visible shape, if any, Right can move in this arrangement. This comparison has no recorded tests of Right or Click at row 63, column 32. The test order breaks the tie by putting Right first. There are 31 other inputs to test on this board.",
+        "check": "Compare the positions of visible shapes. Check whether the input moves a shape, changes its appearance, or changes the available commands.",
+        "observed": "Pattern 1 matches a one-column shift right. It stayed selected. The other measured patterns stayed the same. The gauge changed from 3 of 5 to 1 of 5 pixels."
+      },
+      "composed": {
+        "why": "The effect of Right is unknown in this arrangement. Right and Click at pixel (32, 63) have no recorded test in this comparison. The test order ranks Right first. This comparison has 31 other inputs to test.",
+        "check": "Check whether Right changes the board. Compare the animation with the settled board. Check whether the available commands change.",
+        "observed": "91 pixels changed."
+      },
+      "proposedObserved": null,
+      "proposedSchema": null,
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:b973a4d40f5ff5c0",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:f5c3dcb0500da209",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:b973a4d40f5ff5c0"
+        ],
+        "file": "lot5-artifacts/series-34-final.jsonl.audit.jsonl",
+        "offset": 30039366,
+        "bytes": 151441,
+        "sha256": "ba460eaad21a5f0265fd82b5e7209e77debdb1f165b9054ffca30c70db89c165"
+      },
+      "rawLineVerified": true,
+      "fieldReview": {
+        "why": {
+          "status": "retain_orange",
+          "reason": "The composed Why omits the shape-movement question, leaving only an unknown generic command effect."
+        },
+        "check": {
+          "status": "retain_orange",
+          "reason": "The shape or matching-peer comparison used by the inherited question is lost in a generic board/region change test."
+        },
+        "observed": {
+          "status": "retain_orange",
+          "reason": "Generic changed pixels or completion does not report the profile shift, measured gauges or the usable next step."
+        }
+      }
+    },
+    {
+      "game": "ONDE",
+      "level": 1,
+      "action": 3,
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 31,
+          "y": 62
+        }
+      },
+      "family": "sic_public_input_exploration",
+      "criterion": "input.encounter_order.larger_shape",
+      "inherited": {
+        "why": "A click on the black shape at row 63, column 32 tests whether that spot responds on its own or affects another part of the board. This comparison has no recorded tests of Click at row 63, column 32 or Click at row 41, column 32. The test order puts the larger visible shape first (166 versus 64 pixels). There are 30 other inputs to test on this board.",
+        "check": "Compare the clicked area with the rest of the board. Check for a local change, a change elsewhere, or a change in available commands.",
+        "observed": "After the click at row 63, column 32 in this arrangement, the final board and available inputs matched those before the test."
+      },
+      "composed": {
+        "why": "The effect of Click at the black shape at pixel (32, 63) is unknown in this arrangement. Click at pixel (32, 63) and Click at pixel (32, 41) have no recorded test in this comparison. The larger black shape at pixel (32, 63) ranks before the dark gray shape at pixel (32, 41) because 166 pixels exceed 64 pixels. This comparison has 30 other inputs to test.",
+        "check": "Check whether the black shape at pixel (32, 63) changes or a different region changes. Compare the animation with the settled board. Check whether the available commands change.",
+        "observed": "The selected black shape at pixel (32, 63) stayed unchanged in the settled board. The settled board stayed unchanged after Click at pixel (32, 63). The board stayed unchanged in 1 observed frame. All 4 available commands stayed unchanged. This test did not show a visible response in this arrangement. 30 other inputs have no recorded test in this arrangement."
+      },
+      "proposedObserved": null,
+      "proposedSchema": null,
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:f5c3dcb0500da209",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:f5c3dcb0500da209",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:f5c3dcb0500da209"
+        ],
+        "file": "lot5-artifacts/series-34-final.jsonl.audit.jsonl",
+        "offset": 30190807,
+        "bytes": 128428,
+        "sha256": "ee660f9f8cc1fe3c227a213df8560f6302888dc112829b695229284ad2283f9f"
+      },
+      "rawLineVerified": true,
+      "fieldReview": {
+        "why": {
+          "status": "candidate_for_common_admission",
+          "reason": "The clicked location, ranking and untested alternatives retain the decision used by SIC; the separate Check names the local and remote comparison."
+        },
+        "check": {
+          "status": "candidate_for_common_admission",
+          "reason": "The expected local or remote response and controls are separately stated."
+        },
+        "observed": {
+          "status": "candidate_for_common_admission",
+          "reason": "The local, whole-board, animation and available-command comparisons establish no visible response, with the remaining unexplored inputs retained."
+        }
+      }
+    },
+    {
+      "game": "ONDE",
+      "level": 1,
+      "action": 4,
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 31,
+          "y": 40
+        }
+      },
+      "family": "sic_public_input_exploration",
+      "criterion": "input.encounter_order.input_order",
+      "inherited": {
+        "why": "A click on the dark gray shape at row 41, column 32 tests whether that spot responds on its own or affects another part of the board. This comparison has no recorded tests of Click at row 41, column 32 or Click at row 61, column 32. The test order breaks the tie by putting Click at row 41, column 32 first. There are 29 other inputs to test on this board.",
+        "check": "Compare the clicked area with the rest of the board. Check for a local change, a change elsewhere, or a change in available commands.",
+        "observed": "After the click at row 41, column 32 in this arrangement, the final board and available inputs matched those before the test."
+      },
+      "composed": {
+        "why": "The effect of Click at the dark gray shape at pixel (32, 41) is unknown in this arrangement. Click at pixel (32, 41) and Click at pixel (32, 61) have no recorded test in this comparison. The test order ranks Click at pixel (32, 41) first. This comparison has 29 other inputs to test.",
+        "check": "Check whether the dark gray shape at pixel (32, 41) changes or a different region changes. Compare the animation with the settled board. Check whether the available commands change.",
+        "observed": "The selected dark gray shape at pixel (32, 41) stayed unchanged in the settled board. The settled board stayed unchanged after Click at pixel (32, 41). The board stayed unchanged in 1 observed frame. All 4 available commands stayed unchanged. This test did not show a visible response in this arrangement. 29 other inputs have no recorded test in this arrangement."
+      },
+      "proposedObserved": null,
+      "proposedSchema": null,
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:f5c3dcb0500da209",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:5:frame:f5c3dcb0500da209",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:f5c3dcb0500da209"
+        ],
+        "file": "lot5-artifacts/series-34-final.jsonl.audit.jsonl",
+        "offset": 30319235,
+        "bytes": 116178,
+        "sha256": "ec8cb54d60a6dc3c7286442adbc2fe1167c2cbc2510b70059e722cf4168aef2a"
+      },
+      "rawLineVerified": true,
+      "fieldReview": {
+        "why": {
+          "status": "candidate_for_common_admission",
+          "reason": "The clicked location, ranking and untested alternatives retain the decision used by SIC; the separate Check names the local and remote comparison."
+        },
+        "check": {
+          "status": "candidate_for_common_admission",
+          "reason": "The expected local or remote response and controls are separately stated."
+        },
+        "observed": {
+          "status": "candidate_for_common_admission",
+          "reason": "The local, whole-board, animation and available-command comparisons establish no visible response, with the remaining unexplored inputs retained."
+        }
+      }
+    },
+    {
+      "game": "ONDE",
+      "level": 1,
+      "action": 5,
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 31,
+          "y": 60
+        }
+      },
+      "family": "sic_public_input_exploration",
+      "criterion": "input.encounter_order.larger_shape",
+      "inherited": {
+        "why": "A click on the dark gray shape at row 61, column 32 tests whether that spot responds on its own or affects another part of the board. This comparison has no recorded tests of Click at row 61, column 32 or Click at row 4, column 32. The test order puts the larger visible shape first (64 versus 50 pixels). There are 28 other inputs to test on this board.",
+        "check": "Compare the clicked area with the rest of the board. Check for a local change, a change elsewhere, or a change in available commands.",
+        "observed": "After the click at row 61, column 32 in this arrangement, the final board and available inputs matched those before the test."
+      },
+      "composed": {
+        "why": "The effect of Click at the dark gray shape at pixel (32, 61) is unknown in this arrangement. Click at pixel (32, 61) and Click at pixel (32, 4) have no recorded test in this comparison. The larger dark gray shape at pixel (32, 61) ranks before the brown shape at pixel (32, 4) because 64 pixels exceed 50 pixels. This comparison has 28 other inputs to test.",
+        "check": "Check whether the dark gray shape at pixel (32, 61) changes or a different region changes. Compare the animation with the settled board. Check whether the available commands change.",
+        "observed": "The selected dark gray shape at pixel (32, 61) stayed unchanged in the settled board. The settled board stayed unchanged after Click at pixel (32, 61). The board stayed unchanged in 1 observed frame. All 4 available commands stayed unchanged. This test did not show a visible response in this arrangement. 28 other inputs have no recorded test in this arrangement."
+      },
+      "proposedObserved": null,
+      "proposedSchema": null,
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:5:frame:f5c3dcb0500da209",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:6:frame:f5c3dcb0500da209",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:5:frame:f5c3dcb0500da209"
+        ],
+        "file": "lot5-artifacts/series-34-final.jsonl.audit.jsonl",
+        "offset": 30435413,
+        "bytes": 124784,
+        "sha256": "c33e79c061c3cd05e61da0100e683a5f9b8d8e13119ee0265613f977609923c5"
+      },
+      "rawLineVerified": true,
+      "fieldReview": {
+        "why": {
+          "status": "candidate_for_common_admission",
+          "reason": "The clicked location, ranking and untested alternatives retain the decision used by SIC; the separate Check names the local and remote comparison."
+        },
+        "check": {
+          "status": "candidate_for_common_admission",
+          "reason": "The expected local or remote response and controls are separately stated."
+        },
+        "observed": {
+          "status": "candidate_for_common_admission",
+          "reason": "The local, whole-board, animation and available-command comparisons establish no visible response, with the remaining unexplored inputs retained."
+        }
+      }
+    },
+    {
+      "game": "ONDE",
+      "level": 1,
+      "action": 6,
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 31,
+          "y": 3
+        }
+      },
+      "family": "sic_public_input_exploration",
+      "criterion": "input.encounter_order.larger_shape",
+      "inherited": {
+        "why": "A click on the brown shape at row 4, column 32 tests whether that spot responds on its own or affects another part of the board. This comparison has no recorded tests of Click at row 4, column 32 or Click at row 2, column 48. The test order puts the larger visible shape first (50 versus 22 pixels). There are 27 other inputs to test on this board.",
+        "check": "Compare the clicked area with the rest of the board. Check for a local change, a change elsewhere, or a change in available commands.",
+        "observed": "After the click at row 4, column 32 in this arrangement, the final board and available inputs matched those before the test."
+      },
+      "composed": {
+        "why": "The effect of Click at the brown shape at pixel (32, 4) is unknown in this arrangement. Click at pixel (32, 4) and Click at pixel (48, 2) have no recorded test in this comparison. The larger brown shape at pixel (32, 4) ranks before the gray shape at pixel (48, 2) because 50 pixels exceed 22 pixels. This comparison has 27 other inputs to test.",
+        "check": "Check whether the brown shape at pixel (32, 4) changes or a different region changes. Compare the animation with the settled board. Check whether the available commands change.",
+        "observed": "The selected brown shape at pixel (32, 4) stayed unchanged in the settled board. The settled board stayed unchanged after Click at pixel (32, 4). The board stayed unchanged in 1 observed frame. All 4 available commands stayed unchanged. This test did not show a visible response in this arrangement. 27 other inputs have no recorded test in this arrangement."
+      },
+      "proposedObserved": null,
+      "proposedSchema": null,
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:6:frame:f5c3dcb0500da209",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:7:frame:f5c3dcb0500da209",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:6:frame:f5c3dcb0500da209"
+        ],
+        "file": "lot5-artifacts/series-34-final.jsonl.audit.jsonl",
+        "offset": 30560197,
+        "bytes": 132243,
+        "sha256": "a71602a7f065545557ca258ae18dc06ffd005aa9ca8c8df41d57f2c6d0cff7ba"
+      },
+      "rawLineVerified": true,
+      "fieldReview": {
+        "why": {
+          "status": "candidate_for_common_admission",
+          "reason": "The clicked location, ranking and untested alternatives retain the decision used by SIC; the separate Check names the local and remote comparison."
+        },
+        "check": {
+          "status": "candidate_for_common_admission",
+          "reason": "The expected local or remote response and controls are separately stated."
+        },
+        "observed": {
+          "status": "candidate_for_common_admission",
+          "reason": "The local, whole-board, animation and available-command comparisons establish no visible response, with the remaining unexplored inputs retained."
+        }
+      }
+    },
+    {
+      "game": "ONDE",
+      "level": 1,
+      "action": 7,
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 47,
+          "y": 1
+        }
+      },
+      "family": "sic_public_input_exploration",
+      "criterion": "input.encounter_order.larger_shape",
+      "inherited": {
+        "why": "A click on the gray shape at row 2, column 48 tests whether that spot responds on its own or affects another part of the board. This comparison has no recorded tests of Click at row 2, column 48 or Click at row 2, column 59. The test order puts the larger visible shape first (22 versus 20 pixels). There are 26 other inputs to test on this board.",
+        "check": "Compare the clicked area with the rest of the board. Check for a local change, a change elsewhere, or a change in available commands.",
+        "observed": "Two groups of pixels swapped colors before the level advanced. 47 black pixels became cyan, and 49 cyan pixels became black. The exact winning condition remains open. The game recorded another completed level."
+      },
+      "composed": {
+        "why": "The effect of Click at the gray shape at pixel (48, 2) is unknown in this arrangement. Click at pixel (48, 2) and Click at pixel (59, 2) have no recorded test in this comparison. The larger gray shape at pixel (48, 2) ranks before the gray shape at pixel (59, 2) because 22 pixels exceed 20 pixels. This comparison has 26 other inputs to test.",
+        "check": "Check whether the gray shape at pixel (48, 2) changes or a different region changes. Compare the animation with the settled board. Check whether the available commands change.",
+        "observed": "SIC completed level 1."
+      },
+      "proposedObserved": null,
+      "proposedSchema": null,
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:7:frame:f5c3dcb0500da209",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:8:frame:70b7b529acdd9700",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:7:frame:f5c3dcb0500da209"
+        ],
+        "file": "lot5-artifacts/series-34-final.jsonl.audit.jsonl",
+        "offset": 30692440,
+        "bytes": 378186,
+        "sha256": "f2f6508afa8f4cafe0d4b6c0cbd00802020e9d481c4059f2dd5d97955955c324"
+      },
+      "rawLineVerified": true,
+      "fieldReview": {
+        "why": {
+          "status": "candidate_for_common_admission",
+          "reason": "The clicked location, ranking and untested alternatives retain the decision used by SIC; the separate Check names the local and remote comparison."
+        },
+        "check": {
+          "status": "candidate_for_common_admission",
+          "reason": "The expected local or remote response and controls are separately stated."
+        },
+        "observed": {
+          "status": "retain_orange",
+          "reason": "Official completion alone loses the two changed color groups and the explicit uncertainty about the winning condition."
+        }
+      }
+    },
+    {
+      "game": "ONDE",
+      "level": 2,
+      "action": 8,
+      "command": {
+        "id": 3
+      },
+      "family": "sic_public_input_exploration",
+      "criterion": "input.encounter_order.input_order",
+      "inherited": {
+        "why": "SIC is checking which visible shape, if any, Left can move in this arrangement. This comparison has no recorded tests of Left or Right. The test order breaks the tie by putting Left first. There are 31 other inputs to test on this board.",
+        "check": "Compare the positions of visible shapes. Check whether the input moves a shape, changes its appearance, or changes the available commands.",
+        "observed": "Pattern 1 matches a one-column shift left. It stayed selected. The other measured patterns stayed the same. From left to right, the gauges changed from 4 of 4, 3 of 2 to 6 of 4, 1 of 2 pixels."
+      },
+      "composed": {
+        "why": "The effect of Left is unknown in this arrangement. Left and Right have no recorded test in this comparison. The test order ranks Left first. This comparison has 31 other inputs to test.",
+        "check": "Check whether Left changes the board. Compare the animation with the settled board. Check whether the available commands change.",
+        "observed": "114 pixels changed."
+      },
+      "proposedObserved": null,
+      "proposedSchema": null,
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:8:frame:70b7b529acdd9700",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:9:frame:1efcb9610b69568f",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:8:frame:70b7b529acdd9700"
+        ],
+        "file": "lot5-artifacts/series-34-final.jsonl.audit.jsonl",
+        "offset": 31070626,
+        "bytes": 405154,
+        "sha256": "5bfcd9b9d295553b086c4cc1fffb4e18d061a32d8b59d9df444e524db9fad2ce"
+      },
+      "rawLineVerified": true,
+      "fieldReview": {
+        "why": {
+          "status": "retain_orange",
+          "reason": "The composed Why omits the shape-movement question, leaving only an unknown generic command effect."
+        },
+        "check": {
+          "status": "retain_orange",
+          "reason": "The shape or matching-peer comparison used by the inherited question is lost in a generic board/region change test."
+        },
+        "observed": {
+          "status": "retain_orange",
+          "reason": "Generic changed pixels or completion does not report the profile shift, measured gauges or the usable next step."
+        }
+      }
+    },
+    {
+      "game": "ONDE",
+      "level": 2,
+      "action": 9,
+      "command": {
+        "id": 4
+      },
+      "family": "sic_public_input_exploration",
+      "criterion": "input.encounter_order.input_order",
+      "inherited": {
+        "why": "SIC is checking which visible shape, if any, Right can move in this arrangement. This comparison has no recorded tests of Right or Click at row 36, column 19. The test order breaks the tie by putting Right first. There are 31 other inputs to test on this board.",
+        "check": "Compare the positions of visible shapes. Check whether the input moves a shape, changes its appearance, or changes the available commands.",
+        "observed": "Pattern 1 matches a one-column shift right. It stayed selected. The other measured patterns stayed the same. From left to right, the gauges changed from 6 of 4, 1 of 2 to 4 of 4, 3 of 2 pixels."
+      },
+      "composed": {
+        "why": "The effect of Right is unknown in this arrangement. Right and Click at pixel (19, 36) have no recorded test in this comparison. The test order ranks Right first. This comparison has 31 other inputs to test.",
+        "check": "Check whether Right changes the board. Compare the animation with the settled board. Check whether the available commands change.",
+        "observed": "114 pixels changed."
+      },
+      "proposedObserved": null,
+      "proposedSchema": null,
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:9:frame:1efcb9610b69568f",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:10:frame:70b7b529acdd9700",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:9:frame:1efcb9610b69568f"
+        ],
+        "file": "lot5-artifacts/series-34-final.jsonl.audit.jsonl",
+        "offset": 31475780,
+        "bytes": 197987,
+        "sha256": "20b0c5c3ed83f2fe6956cb542d7f55ae99cdd54205f0f404125d04d9aa8a6f1d"
+      },
+      "rawLineVerified": true,
+      "fieldReview": {
+        "why": {
+          "status": "retain_orange",
+          "reason": "The composed Why omits the shape-movement question, leaving only an unknown generic command effect."
+        },
+        "check": {
+          "status": "retain_orange",
+          "reason": "The shape or matching-peer comparison used by the inherited question is lost in a generic board/region change test."
+        },
+        "observed": {
+          "status": "retain_orange",
+          "reason": "Generic changed pixels or completion does not report the profile shift, measured gauges or the usable next step."
+        }
+      }
+    },
+    {
+      "game": "ONDE",
+      "level": 2,
+      "action": 10,
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 18,
+          "y": 35
+        }
+      },
+      "family": "sic_public_input_exploration",
+      "criterion": "input.encounter_order.input_order",
+      "inherited": {
+        "why": "The mark at row 36, column 19 and 7 other marks form repeated squares. They may have related effects. This comparison has no recorded tests of Click at row 36, column 19 or Click at row 36, column 46. The test order breaks the tie by putting Click at row 36, column 19 first. There are 30 other inputs to test on this board. A later click on the matching site could check whether it produces the same response.",
+        "check": "Check whether the clicked mark changes on its own, other marks respond with it, a different part of the board changes, or the board stays in place.",
+        "observed": "At row 36, column 19, the clicked spot kept its appearance. The 7 other matching marks looked the same at their original positions. Elsewhere on the board, a patch of 14 connected pixels changed from one color to another between row 2, column 3 and row 5, column 7. 7 other regions changed."
+      },
+      "composed": {
+        "why": "The effect of Click at the dark gray shape at pixel (19, 36) is unknown in this arrangement. Click at pixel (19, 36) and Click at pixel (46, 36) have no recorded test in this comparison. The test order ranks Click at pixel (19, 36) first. This comparison has 30 other inputs to test.",
+        "check": "Check whether the dark gray shape at pixel (19, 36) changes or a different region changes. Compare the animation with the settled board. Check whether the available commands change.",
+        "observed": "52 pixels changed."
+      },
+      "proposedObserved": null,
+      "proposedSchema": null,
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:10:frame:70b7b529acdd9700",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:11:frame:e04a0f499aececf2",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:10:frame:70b7b529acdd9700"
+        ],
+        "file": "lot5-artifacts/series-34-final.jsonl.audit.jsonl",
+        "offset": 31673767,
+        "bytes": 170575,
+        "sha256": "937ff785a45a440f1bfe37fa6c6e478e7f7ea168d4b3b74167e5375137138f93"
+      },
+      "rawLineVerified": true,
+      "fieldReview": {
+        "why": {
+          "status": "retain_orange",
+          "reason": "The repeated-square relationship and the comparison with seven matching marks are omitted; the reader cannot follow the related-effect question."
+        },
+        "check": {
+          "status": "retain_orange",
+          "reason": "The shape or matching-peer comparison used by the inherited question is lost in a generic board/region change test."
+        },
+        "observed": {
+          "status": "retain_orange",
+          "reason": "The return no longer separately reports the clicked mark and seven matching peers, even when the whole board stayed unchanged."
+        }
+      }
+    },
+    {
+      "game": "ONDE",
+      "level": 2,
+      "action": 11,
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 45,
+          "y": 35
+        }
+      },
+      "family": "sic_public_input_exploration",
+      "criterion": "input.encounter_order.central_mark",
+      "inherited": {
+        "why": "The mark at row 36, column 46 and 7 other marks form repeated squares. They may have related effects. This comparison has no recorded tests of Click at row 36, column 46 or Click at row 39, column 19. The test order tries the mark closer to the center of the visible board first. There are 31 other inputs to test on this board. A later click on the matching site could check whether it produces the same response.",
+        "check": "Check whether the clicked mark changes on its own, other marks respond with it, a different part of the board changes, or the board stays in place.",
+        "observed": "At row 36, column 46, the clicked spot kept its appearance. The 7 other matching marks looked the same at their original positions. Nothing else changed in the settled image."
+      },
+      "composed": {
+        "why": "The effect of Click at the dark gray shape at pixel (46, 36) is unknown in this arrangement. Click at pixel (46, 36) and Click at pixel (19, 39) have no recorded test in this comparison. Click at pixel (46, 36) minimizes the distance of the mark to the center of the board. This comparison has 31 other inputs to test.",
+        "check": "Check whether the dark gray shape at pixel (46, 36) changes or a different region changes. Compare the animation with the settled board. Check whether the available commands change.",
+        "observed": "The board did not change after Click at pixel (46, 36)."
+      },
+      "proposedObserved": null,
+      "proposedSchema": null,
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:11:frame:e04a0f499aececf2",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:12:frame:e04a0f499aececf2",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:11:frame:e04a0f499aececf2"
+        ],
+        "file": "lot5-artifacts/series-34-final.jsonl.audit.jsonl",
+        "offset": 31844342,
+        "bytes": 158238,
+        "sha256": "c0034c031af1b3e2ecdb319b260d8b83a30ca40503856761fb7fa010a175b758"
+      },
+      "rawLineVerified": true,
+      "fieldReview": {
+        "why": {
+          "status": "retain_orange",
+          "reason": "The repeated-square relationship and the comparison with seven matching marks are omitted; the reader cannot follow the related-effect question."
+        },
+        "check": {
+          "status": "retain_orange",
+          "reason": "The shape or matching-peer comparison used by the inherited question is lost in a generic board/region change test."
+        },
+        "observed": {
+          "status": "retain_orange",
+          "reason": "The return no longer separately reports the clicked mark and seven matching peers, even when the whole board stayed unchanged."
+        }
+      }
+    },
+    {
+      "game": "ONDE",
+      "level": 2,
+      "action": 12,
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 18,
+          "y": 38
+        }
+      },
+      "family": "sic_public_input_exploration",
+      "criterion": "input.encounter_order.input_order",
+      "inherited": {
+        "why": "The mark at row 39, column 19 and 7 other marks form repeated squares. They may have related effects. This comparison has no recorded tests of Click at row 39, column 19 or Click at row 39, column 46. The test order breaks the tie by putting Click at row 39, column 19 first. There are 30 other inputs to test on this board. A later click on the matching site could check whether it produces the same response.",
+        "check": "Check whether the clicked mark changes on its own, other marks respond with it, a different part of the board changes, or the board stays in place.",
+        "observed": "At row 39, column 19, the clicked spot kept its appearance. The 7 other matching marks looked the same at their original positions. Nothing else changed in the settled image."
+      },
+      "composed": {
+        "why": "The effect of Click at the dark gray shape at pixel (19, 39) is unknown in this arrangement. Click at pixel (19, 39) and Click at pixel (46, 39) have no recorded test in this comparison. The test order ranks Click at pixel (19, 39) first. This comparison has 30 other inputs to test.",
+        "check": "Check whether the dark gray shape at pixel (19, 39) changes or a different region changes. Compare the animation with the settled board. Check whether the available commands change.",
+        "observed": "The board did not change after Click at pixel (19, 39)."
+      },
+      "proposedObserved": null,
+      "proposedSchema": null,
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:12:frame:e04a0f499aececf2",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:13:frame:e04a0f499aececf2",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:12:frame:e04a0f499aececf2"
+        ],
+        "file": "lot5-artifacts/series-34-final.jsonl.audit.jsonl",
+        "offset": 32002580,
+        "bytes": 163048,
+        "sha256": "2a8dcb5af5e6d3bfeebeb7bd49fedfcdced4f868b798bba95d87559b2323fa99"
+      },
+      "rawLineVerified": true,
+      "fieldReview": {
+        "why": {
+          "status": "retain_orange",
+          "reason": "The repeated-square relationship and the comparison with seven matching marks are omitted; the reader cannot follow the related-effect question."
+        },
+        "check": {
+          "status": "retain_orange",
+          "reason": "The shape or matching-peer comparison used by the inherited question is lost in a generic board/region change test."
+        },
+        "observed": {
+          "status": "retain_orange",
+          "reason": "The return no longer separately reports the clicked mark and seven matching peers, even when the whole board stayed unchanged."
+        }
+      }
+    },
+    {
+      "game": "ONDE",
+      "level": 2,
+      "action": 13,
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 45,
+          "y": 38
+        }
+      },
+      "family": "sic_public_input_exploration",
+      "criterion": "input.encounter_order.central_mark",
+      "inherited": {
+        "why": "The mark at row 39, column 46 and 7 other marks form repeated squares. They may have related effects. This comparison has no recorded tests of Click at row 39, column 46 or Click at row 12, column 19. The test order tries the mark closer to the center of the visible board first. There are 29 other inputs to test on this board. A later click on the matching site could check whether it produces the same response.",
+        "check": "Check whether the clicked mark changes on its own, other marks respond with it, a different part of the board changes, or the board stays in place.",
+        "observed": "At row 39, column 46, the clicked spot kept its appearance. The 7 other matching marks looked the same at their original positions. Nothing else changed in the settled image."
+      },
+      "composed": {
+        "why": "The effect of Click at the dark gray shape at pixel (46, 39) is unknown in this arrangement. Click at pixel (46, 39) and Click at pixel (19, 12) have no recorded test in this comparison. Click at pixel (46, 39) minimizes the distance of the mark to the center of the board. This comparison has 29 other inputs to test.",
+        "check": "Check whether the dark gray shape at pixel (46, 39) changes or a different region changes. Compare the animation with the settled board. Check whether the available commands change.",
+        "observed": "The board did not change after Click at pixel (46, 39)."
+      },
+      "proposedObserved": null,
+      "proposedSchema": null,
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:13:frame:e04a0f499aececf2",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:14:frame:e04a0f499aececf2",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:13:frame:e04a0f499aececf2"
+        ],
+        "file": "lot5-artifacts/series-34-final.jsonl.audit.jsonl",
+        "offset": 32165628,
+        "bytes": 172315,
+        "sha256": "1c4a919645dd2f3011c4bb1ffd883231faa5b1185e68ee7c7609b1c974de45b8"
+      },
+      "rawLineVerified": true,
+      "fieldReview": {
+        "why": {
+          "status": "retain_orange",
+          "reason": "The repeated-square relationship and the comparison with seven matching marks are omitted; the reader cannot follow the related-effect question."
+        },
+        "check": {
+          "status": "retain_orange",
+          "reason": "The shape or matching-peer comparison used by the inherited question is lost in a generic board/region change test."
+        },
+        "observed": {
+          "status": "retain_orange",
+          "reason": "The return no longer separately reports the clicked mark and seven matching peers, even when the whole board stayed unchanged."
+        }
+      }
+    },
+    {
+      "game": "ONDE",
+      "level": 2,
+      "action": 14,
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 18,
+          "y": 11
+        }
+      },
+      "family": "sic_public_input_exploration",
+      "criterion": "input.encounter_order.input_order",
+      "inherited": {
+        "why": "The mark at row 12, column 19 and 7 other marks form repeated squares. They may have related effects. This comparison has no recorded tests of Click at row 12, column 19 or Click at row 12, column 46. The test order breaks the tie by putting Click at row 12, column 19 first. There are 28 other inputs to test on this board. A later click on the matching site could check whether it produces the same response.",
+        "check": "Check whether the clicked mark changes on its own, other marks respond with it, a different part of the board changes, or the board stays in place.",
+        "observed": "At row 12, column 19, the clicked spot kept its appearance. The 7 other matching marks looked the same at their original positions. Elsewhere on the board, a patch of 14 connected pixels changed from one color to another between row 2, column 3 and row 5, column 7. 7 other regions changed."
+      },
+      "composed": {
+        "why": "The effect of Click at the dark gray shape at pixel (19, 12) is unknown in this arrangement. Click at pixel (19, 12) and Click at pixel (46, 12) have no recorded test in this comparison. The test order ranks Click at pixel (19, 12) first. This comparison has 28 other inputs to test.",
+        "check": "Check whether the dark gray shape at pixel (19, 12) changes or a different region changes. Compare the animation with the settled board. Check whether the available commands change.",
+        "observed": "52 pixels changed."
+      },
+      "proposedObserved": null,
+      "proposedSchema": null,
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:14:frame:e04a0f499aececf2",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:15:frame:70b7b529acdd9700",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:14:frame:e04a0f499aececf2"
+        ],
+        "file": "lot5-artifacts/series-34-final.jsonl.audit.jsonl",
+        "offset": 32337943,
+        "bytes": 174988,
+        "sha256": "6a24dc0f0cb865535c0ea9dab2763706fc05363cc05f9b9aeb811c3d8be98120"
+      },
+      "rawLineVerified": true,
+      "fieldReview": {
+        "why": {
+          "status": "retain_orange",
+          "reason": "The repeated-square relationship and the comparison with seven matching marks are omitted; the reader cannot follow the related-effect question."
+        },
+        "check": {
+          "status": "retain_orange",
+          "reason": "The shape or matching-peer comparison used by the inherited question is lost in a generic board/region change test."
+        },
+        "observed": {
+          "status": "retain_orange",
+          "reason": "The return no longer separately reports the clicked mark and seven matching peers, even when the whole board stayed unchanged."
+        }
+      }
+    },
+    {
+      "game": "ONDE",
+      "level": 2,
+      "action": 15,
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 45,
+          "y": 11
+        }
+      },
+      "family": "sic_public_input_exploration",
+      "criterion": "input.encounter_order.central_mark",
+      "inherited": {
+        "why": "The mark at row 12, column 46 and 7 other marks form repeated squares. They may have related effects. This comparison has no recorded tests of Click at row 12, column 46 or Click at row 9, column 19. The test order tries the mark closer to the center of the visible board first. There are 29 other inputs to test on this board. A later click on the matching site could check whether it produces the same response.",
+        "check": "Check whether the clicked mark changes on its own, other marks respond with it, a different part of the board changes, or the board stays in place.",
+        "observed": "At row 12, column 46, the clicked spot kept its appearance. The 7 other matching marks looked the same at their original positions. Nothing else changed in the settled image."
+      },
+      "composed": {
+        "why": "The effect of Click at the dark gray shape at pixel (46, 12) is unknown in this arrangement. Click at pixel (46, 12) and Click at pixel (19, 9) have no recorded test in this comparison. Click at pixel (46, 12) minimizes the distance of the mark to the center of the board. This comparison has 29 other inputs to test.",
+        "check": "Check whether the dark gray shape at pixel (46, 12) changes or a different region changes. Compare the animation with the settled board. Check whether the available commands change.",
+        "observed": "The board did not change after Click at pixel (46, 12)."
+      },
+      "proposedObserved": null,
+      "proposedSchema": null,
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:15:frame:70b7b529acdd9700",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:16:frame:70b7b529acdd9700",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:15:frame:70b7b529acdd9700"
+        ],
+        "file": "lot5-artifacts/series-34-final.jsonl.audit.jsonl",
+        "offset": 32512931,
+        "bytes": 181559,
+        "sha256": "6d9de67d329d3413d86fcbfb1bd04f35d36dba0eda320c12ac7d86dfc654bac0"
+      },
+      "rawLineVerified": true,
+      "fieldReview": {
+        "why": {
+          "status": "retain_orange",
+          "reason": "The repeated-square relationship and the comparison with seven matching marks are omitted; the reader cannot follow the related-effect question."
+        },
+        "check": {
+          "status": "retain_orange",
+          "reason": "The shape or matching-peer comparison used by the inherited question is lost in a generic board/region change test."
+        },
+        "observed": {
+          "status": "retain_orange",
+          "reason": "The return no longer separately reports the clicked mark and seven matching peers, even when the whole board stayed unchanged."
+        }
+      }
+    },
+    {
+      "game": "ONDE",
+      "level": 2,
+      "action": 16,
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 18,
+          "y": 8
+        }
+      },
+      "family": "sic_public_input_exploration",
+      "criterion": "input.encounter_order.input_order",
+      "inherited": {
+        "why": "The mark at row 9, column 19 and 7 other marks form repeated squares. They may have related effects. This comparison has no recorded tests of Click at row 9, column 19 or Click at row 9, column 46. The test order breaks the tie by putting Click at row 9, column 19 first. There are 28 other inputs to test on this board. A later click on the matching site could check whether it produces the same response.",
+        "check": "Check whether the clicked mark changes on its own, other marks respond with it, a different part of the board changes, or the board stays in place.",
+        "observed": "At row 9, column 19, the clicked spot kept its appearance. The 7 other matching marks looked the same at their original positions. Nothing else changed in the settled image."
+      },
+      "composed": {
+        "why": "The effect of Click at the dark gray shape at pixel (19, 9) is unknown in this arrangement. Click at pixel (19, 9) and Click at pixel (46, 9) have no recorded test in this comparison. The test order ranks Click at pixel (19, 9) first. This comparison has 28 other inputs to test.",
+        "check": "Check whether the dark gray shape at pixel (19, 9) changes or a different region changes. Compare the animation with the settled board. Check whether the available commands change.",
+        "observed": "The board did not change after Click at pixel (19, 9)."
+      },
+      "proposedObserved": null,
+      "proposedSchema": null,
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:16:frame:70b7b529acdd9700",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:17:frame:70b7b529acdd9700",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:16:frame:70b7b529acdd9700"
+        ],
+        "file": "lot5-artifacts/series-34-final.jsonl.audit.jsonl",
+        "offset": 32694490,
+        "bytes": 186358,
+        "sha256": "e287d79be560747b1a4cee1da1d0e588b594125119feaed37c39cff4ae934f33"
+      },
+      "rawLineVerified": true,
+      "fieldReview": {
+        "why": {
+          "status": "retain_orange",
+          "reason": "The repeated-square relationship and the comparison with seven matching marks are omitted; the reader cannot follow the related-effect question."
+        },
+        "check": {
+          "status": "retain_orange",
+          "reason": "The shape or matching-peer comparison used by the inherited question is lost in a generic board/region change test."
+        },
+        "observed": {
+          "status": "retain_orange",
+          "reason": "The return no longer separately reports the clicked mark and seven matching peers, even when the whole board stayed unchanged."
+        }
+      }
+    },
+    {
+      "game": "ONDE",
+      "level": 2,
+      "action": 17,
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 45,
+          "y": 8
+        }
+      },
+      "family": "sic_public_input_exploration",
+      "criterion": "input.encounter_order.input_order",
+      "inherited": {
+        "why": "The mark at row 9, column 46 and 7 other marks form repeated squares. They may have related effects. This comparison has no recorded tests of Click at row 9, column 46 or Click at row 37, column 32. The test order breaks the tie by putting Click at row 9, column 46 first. There are 27 other inputs to test on this board.",
+        "check": "Check whether the clicked mark changes on its own, other marks respond with it, a different part of the board changes, or the board stays in place.",
+        "observed": "At row 9, column 46, the clicked spot kept its appearance. The 7 other matching marks looked the same at their original positions. Nothing else changed in the settled image."
+      },
+      "composed": {
+        "why": "The effect of Click at the dark gray shape at pixel (46, 9) is unknown in this arrangement. Click at pixel (46, 9) and Click at pixel (32, 37) have no recorded test in this comparison. The test order ranks Click at pixel (46, 9) first. This comparison has 27 other inputs to test.",
+        "check": "Check whether the dark gray shape at pixel (46, 9) changes or a different region changes. Compare the animation with the settled board. Check whether the available commands change.",
+        "observed": "The board did not change after Click at pixel (46, 9)."
+      },
+      "proposedObserved": null,
+      "proposedSchema": null,
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:17:frame:70b7b529acdd9700",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:18:frame:70b7b529acdd9700",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:17:frame:70b7b529acdd9700"
+        ],
+        "file": "lot5-artifacts/series-34-final.jsonl.audit.jsonl",
+        "offset": 32880848,
+        "bytes": 191945,
+        "sha256": "a3295a40355e3c1951f074aee475a09364bfe237fbc39c52e6c77ca678ee3c25"
+      },
+      "rawLineVerified": true,
+      "fieldReview": {
+        "why": {
+          "status": "retain_orange",
+          "reason": "The repeated-square relationship and the comparison with seven matching marks are omitted; the reader cannot follow the related-effect question."
+        },
+        "check": {
+          "status": "retain_orange",
+          "reason": "The shape or matching-peer comparison used by the inherited question is lost in a generic board/region change test."
+        },
+        "observed": {
+          "status": "retain_orange",
+          "reason": "The return no longer separately reports the clicked mark and seven matching peers, even when the whole board stayed unchanged."
+        }
+      }
+    },
+    {
+      "game": "ONDE",
+      "level": 2,
+      "action": 18,
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 31,
+          "y": 36
+        }
+      },
+      "family": "sic_public_input_exploration",
+      "criterion": "input.encounter_order.larger_shape",
+      "inherited": {
+        "why": "A click on the black shape at row 37, column 32 tests whether that spot responds on its own or affects another part of the board. This comparison has no recorded tests of Click at row 37, column 32 or Click at row 63, column 32. The test order puts the larger visible shape first (412 versus 164 pixels). There are 26 other inputs to test on this board.",
+        "check": "Compare the clicked area with the rest of the board. Check for a local change, a change elsewhere, or a change in available commands.",
+        "observed": "A patch of 14 connected pixels changed from one color to another between row 2, column 3 and row 5, column 7. 7 other regions changed."
+      },
+      "composed": {
+        "why": "The effect of Click at the black shape at pixel (32, 37) is unknown in this arrangement. Click at pixel (32, 37) and Click at pixel (32, 63) have no recorded test in this comparison. The larger black shape at pixel (32, 37) ranks before the black shape at pixel (32, 63) because 412 pixels exceed 164 pixels. This comparison has 26 other inputs to test.",
+        "check": "Check whether the black shape at pixel (32, 37) changes or a different region changes. Compare the animation with the settled board. Check whether the available commands change.",
+        "observed": "6 black pixels became white in the selected black shape at pixel (32, 37). 8 separate regions changed in the settled board. All 4 available commands stayed unchanged. This return did not establish direct control of the observed changes."
+      },
+      "proposedObserved": null,
+      "proposedSchema": null,
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:18:frame:70b7b529acdd9700",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:19:frame:e04a0f499aececf2",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:18:frame:70b7b529acdd9700"
+        ],
+        "file": "lot5-artifacts/series-34-final.jsonl.audit.jsonl",
+        "offset": 33072793,
+        "bytes": 209495,
+        "sha256": "6c575ec35d6b3c63f0888fcdd5921910585ff6bf36f532041519df3ee74aadd9"
+      },
+      "rawLineVerified": true,
+      "fieldReview": {
+        "why": {
+          "status": "candidate_for_common_admission",
+          "reason": "The clicked location, ranking and untested alternatives retain the decision used by SIC; the separate Check names the local and remote comparison."
+        },
+        "check": {
+          "status": "candidate_for_common_admission",
+          "reason": "The expected local or remote response and controls are separately stated."
+        },
+        "observed": {
+          "status": "retain_orange",
+          "reason": "The new six-pixel local change is useful but loses the location of the old fourteen-pixel remote patch and its relation to the other regions."
+        }
+      }
+    },
+    {
+      "game": "ONDE",
+      "level": 2,
+      "action": 19,
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 31,
+          "y": 62
+        }
+      },
+      "family": "sic_public_input_exploration",
+      "criterion": "input.encounter_order.larger_shape",
+      "inherited": {
+        "why": "A click on the black shape at row 63, column 32 tests whether that spot responds on its own or affects another part of the board. This comparison has no recorded tests of Click at row 63, column 32 or Click at row 41, column 32. The test order puts the larger visible shape first (164 versus 64 pixels). There are 27 other inputs to test on this board.",
+        "check": "Compare the clicked area with the rest of the board. Check for a local change, a change elsewhere, or a change in available commands.",
+        "observed": "After the click at row 63, column 32 in this arrangement, the final board and available inputs matched those before the test."
+      },
+      "composed": {
+        "why": "The effect of Click at the black shape at pixel (32, 63) is unknown in this arrangement. Click at pixel (32, 63) and Click at pixel (32, 41) have no recorded test in this comparison. The larger black shape at pixel (32, 63) ranks before the dark gray shape at pixel (32, 41) because 164 pixels exceed 64 pixels. This comparison has 27 other inputs to test.",
+        "check": "Check whether the black shape at pixel (32, 63) changes or a different region changes. Compare the animation with the settled board. Check whether the available commands change.",
+        "observed": "The selected black shape at pixel (32, 63) stayed unchanged in the settled board. The settled board stayed unchanged after Click at pixel (32, 63). The board stayed unchanged in 1 observed frame. All 4 available commands stayed unchanged. This test did not show a visible response in this arrangement. 27 other inputs have no recorded test in this arrangement."
+      },
+      "proposedObserved": null,
+      "proposedSchema": null,
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:19:frame:e04a0f499aececf2",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:20:frame:e04a0f499aececf2",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:19:frame:e04a0f499aececf2"
+        ],
+        "file": "lot5-artifacts/series-34-final.jsonl.audit.jsonl",
+        "offset": 33282288,
+        "bytes": 217462,
+        "sha256": "b8c8d70fa36f6dbc355449e71039d9098d4b1ee8470ccfc81e6efe51be1ec22d"
+      },
+      "rawLineVerified": true,
+      "fieldReview": {
+        "why": {
+          "status": "candidate_for_common_admission",
+          "reason": "The clicked location, ranking and untested alternatives retain the decision used by SIC; the separate Check names the local and remote comparison."
+        },
+        "check": {
+          "status": "candidate_for_common_admission",
+          "reason": "The expected local or remote response and controls are separately stated."
+        },
+        "observed": {
+          "status": "candidate_for_common_admission",
+          "reason": "The local, whole-board, animation and available-command comparisons establish no visible response, with the remaining unexplored inputs retained."
+        }
+      }
+    },
+    {
+      "game": "ONDE",
+      "level": 2,
+      "action": 20,
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 31,
+          "y": 40
+        }
+      },
+      "family": "sic_public_input_exploration",
+      "criterion": "input.encounter_order.input_order",
+      "inherited": {
+        "why": "A click on the dark gray shape at row 41, column 32 tests whether that spot responds on its own or affects another part of the board. This comparison has no recorded tests of Click at row 41, column 32 or Click at row 61, column 32. The test order breaks the tie by putting Click at row 41, column 32 first. There are 26 other inputs to test on this board.",
+        "check": "Compare the clicked area with the rest of the board. Check for a local change, a change elsewhere, or a change in available commands.",
+        "observed": "After the click at row 41, column 32 in this arrangement, the final board and available inputs matched those before the test."
+      },
+      "composed": {
+        "why": "The effect of Click at the dark gray shape at pixel (32, 41) is unknown in this arrangement. Click at pixel (32, 41) and Click at pixel (32, 61) have no recorded test in this comparison. The test order ranks Click at pixel (32, 41) first. This comparison has 26 other inputs to test.",
+        "check": "Check whether the dark gray shape at pixel (32, 41) changes or a different region changes. Compare the animation with the settled board. Check whether the available commands change.",
+        "observed": "The selected dark gray shape at pixel (32, 41) stayed unchanged in the settled board. The settled board stayed unchanged after Click at pixel (32, 41). The board stayed unchanged in 1 observed frame. All 4 available commands stayed unchanged. This test did not show a visible response in this arrangement. 26 other inputs have no recorded test in this arrangement."
+      },
+      "proposedObserved": null,
+      "proposedSchema": null,
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:20:frame:e04a0f499aececf2",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:21:frame:e04a0f499aececf2",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:20:frame:e04a0f499aececf2"
+        ],
+        "file": "lot5-artifacts/series-34-final.jsonl.audit.jsonl",
+        "offset": 33499750,
+        "bytes": 221386,
+        "sha256": "d094e38b9f39bfed198f7c933e646c0d777a609b5c42065d198b78d185de1b86"
+      },
+      "rawLineVerified": true,
+      "fieldReview": {
+        "why": {
+          "status": "candidate_for_common_admission",
+          "reason": "The clicked location, ranking and untested alternatives retain the decision used by SIC; the separate Check names the local and remote comparison."
+        },
+        "check": {
+          "status": "candidate_for_common_admission",
+          "reason": "The expected local or remote response and controls are separately stated."
+        },
+        "observed": {
+          "status": "candidate_for_common_admission",
+          "reason": "The local, whole-board, animation and available-command comparisons establish no visible response, with the remaining unexplored inputs retained."
+        }
+      }
+    },
+    {
+      "game": "ONDE",
+      "level": 2,
+      "action": 21,
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 31,
+          "y": 60
+        }
+      },
+      "family": "sic_public_input_exploration",
+      "criterion": "input.encounter_order.larger_shape",
+      "inherited": {
+        "why": "A click on the dark gray shape at row 61, column 32 tests whether that spot responds on its own or affects another part of the board. This comparison has no recorded tests of Click at row 61, column 32 or Click at row 4, column 32. The test order puts the larger visible shape first (64 versus 50 pixels). There are 25 other inputs to test on this board.",
+        "check": "Compare the clicked area with the rest of the board. Check for a local change, a change elsewhere, or a change in available commands.",
+        "observed": "After the click at row 61, column 32 in this arrangement, the final board and available inputs matched those before the test."
+      },
+      "composed": {
+        "why": "The effect of Click at the dark gray shape at pixel (32, 61) is unknown in this arrangement. Click at pixel (32, 61) and Click at pixel (32, 4) have no recorded test in this comparison. The larger dark gray shape at pixel (32, 61) ranks before the brown shape at pixel (32, 4) because 64 pixels exceed 50 pixels. This comparison has 25 other inputs to test.",
+        "check": "Check whether the dark gray shape at pixel (32, 61) changes or a different region changes. Compare the animation with the settled board. Check whether the available commands change.",
+        "observed": "The selected dark gray shape at pixel (32, 61) stayed unchanged in the settled board. The settled board stayed unchanged after Click at pixel (32, 61). The board stayed unchanged in 1 observed frame. All 4 available commands stayed unchanged. This test did not show a visible response in this arrangement. 25 other inputs have no recorded test in this arrangement."
+      },
+      "proposedObserved": null,
+      "proposedSchema": null,
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:21:frame:e04a0f499aececf2",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:22:frame:e04a0f499aececf2",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:21:frame:e04a0f499aececf2"
+        ],
+        "file": "lot5-artifacts/series-34-final.jsonl.audit.jsonl",
+        "offset": 33721136,
+        "bytes": 226109,
+        "sha256": "5c5ab9f87d329ec4203a8840cc3a70b11dbfe1ec355fc5264cdb7fc34a39d6aa"
+      },
+      "rawLineVerified": true,
+      "fieldReview": {
+        "why": {
+          "status": "candidate_for_common_admission",
+          "reason": "The clicked location, ranking and untested alternatives retain the decision used by SIC; the separate Check names the local and remote comparison."
+        },
+        "check": {
+          "status": "candidate_for_common_admission",
+          "reason": "The expected local or remote response and controls are separately stated."
+        },
+        "observed": {
+          "status": "candidate_for_common_admission",
+          "reason": "The local, whole-board, animation and available-command comparisons establish no visible response, with the remaining unexplored inputs retained."
+        }
+      }
+    },
+    {
+      "game": "ONDE",
+      "level": 2,
+      "action": 22,
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 31,
+          "y": 3
+        }
+      },
+      "family": "sic_public_input_exploration",
+      "criterion": "input.encounter_order.larger_shape",
+      "inherited": {
+        "why": "A click on the brown shape at row 4, column 32 tests whether that spot responds on its own or affects another part of the board. This comparison has no recorded tests of Click at row 4, column 32 or Click at row 2, column 48. The test order puts the larger visible shape first (50 versus 22 pixels). There are 24 other inputs to test on this board.",
+        "check": "Compare the clicked area with the rest of the board. Check for a local change, a change elsewhere, or a change in available commands.",
+        "observed": "After the click at row 4, column 32 in this arrangement, the final board and available inputs matched those before the test."
+      },
+      "composed": {
+        "why": "The effect of Click at the brown shape at pixel (32, 4) is unknown in this arrangement. Click at pixel (32, 4) and Click at pixel (48, 2) have no recorded test in this comparison. The larger brown shape at pixel (32, 4) ranks before the gray shape at pixel (48, 2) because 50 pixels exceed 22 pixels. This comparison has 24 other inputs to test.",
+        "check": "Check whether the brown shape at pixel (32, 4) changes or a different region changes. Compare the animation with the settled board. Check whether the available commands change.",
+        "observed": "The selected brown shape at pixel (32, 4) stayed unchanged in the settled board. The settled board stayed unchanged after Click at pixel (32, 4). The board stayed unchanged in 1 observed frame. All 4 available commands stayed unchanged. This test did not show a visible response in this arrangement. 24 other inputs have no recorded test in this arrangement."
+      },
+      "proposedObserved": null,
+      "proposedSchema": null,
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:22:frame:e04a0f499aececf2",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:23:frame:e04a0f499aececf2",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:22:frame:e04a0f499aececf2"
+        ],
+        "file": "lot5-artifacts/series-34-final.jsonl.audit.jsonl",
+        "offset": 33947245,
+        "bytes": 225727,
+        "sha256": "7ea384f8ac2aa1898825bba94cb7189b77c564040a2b21520915c6cb1afd372e"
+      },
+      "rawLineVerified": true,
+      "fieldReview": {
+        "why": {
+          "status": "candidate_for_common_admission",
+          "reason": "The clicked location, ranking and untested alternatives retain the decision used by SIC; the separate Check names the local and remote comparison."
+        },
+        "check": {
+          "status": "candidate_for_common_admission",
+          "reason": "The expected local or remote response and controls are separately stated."
+        },
+        "observed": {
+          "status": "candidate_for_common_admission",
+          "reason": "The local, whole-board, animation and available-command comparisons establish no visible response, with the remaining unexplored inputs retained."
+        }
+      }
+    },
+    {
+      "game": "ONDE",
+      "level": 2,
+      "action": 23,
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 47,
+          "y": 1
+        }
+      },
+      "family": "sic_public_input_exploration",
+      "criterion": "input.encounter_order.larger_shape",
+      "inherited": {
+        "why": "A click on the gray shape at row 2, column 48 tests whether that spot responds on its own or affects another part of the board. This comparison has no recorded tests of Click at row 2, column 48 or Click at row 2, column 59. The test order puts the larger visible shape first (22 versus 20 pixels). There are 23 other inputs to test on this board.",
+        "check": "Compare the clicked area with the rest of the board. Check for a local change, a change elsewhere, or a change in available commands.",
+        "observed": "Two groups of pixels swapped colors before the level advanced. 47 black pixels became cyan, and 48 cyan pixels became black. The exact winning condition remains open. The game recorded another completed level."
+      },
+      "composed": {
+        "why": "The effect of Click at the gray shape at pixel (48, 2) is unknown in this arrangement. Click at pixel (48, 2) and Click at pixel (59, 2) have no recorded test in this comparison. The larger gray shape at pixel (48, 2) ranks before the gray shape at pixel (59, 2) because 22 pixels exceed 20 pixels. This comparison has 23 other inputs to test.",
+        "check": "Check whether the gray shape at pixel (48, 2) changes or a different region changes. Compare the animation with the settled board. Check whether the available commands change.",
+        "observed": "SIC completed level 2."
+      },
+      "proposedObserved": null,
+      "proposedSchema": null,
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:23:frame:e04a0f499aececf2",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:24:frame:a77f36419054576e",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:23:frame:e04a0f499aececf2"
+        ],
+        "file": "lot5-artifacts/series-34-final.jsonl.audit.jsonl",
+        "offset": 34172972,
+        "bytes": 465599,
+        "sha256": "960183c06ffe0bf0eac84893f8d77667edacb26868c9c3af68621627ca159900"
+      },
+      "rawLineVerified": true,
+      "fieldReview": {
+        "why": {
+          "status": "candidate_for_common_admission",
+          "reason": "The clicked location, ranking and untested alternatives retain the decision used by SIC; the separate Check names the local and remote comparison."
+        },
+        "check": {
+          "status": "candidate_for_common_admission",
+          "reason": "The expected local or remote response and controls are separately stated."
+        },
+        "observed": {
+          "status": "retain_orange",
+          "reason": "Official completion alone loses the two changed color groups and the explicit uncertainty about the winning condition."
+        }
+      }
+    },
+    {
+      "game": "ONDE",
+      "level": 3,
+      "action": 24,
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 58,
+          "y": 3
+        }
+      },
+      "family": "sic_verify_periodic_profile_alignment",
+      "criterion": "profiles.test_shared_shift",
+      "inherited": {
+        "why": "The gauges read 3 of 2, 1 of 3 pixels from left to right. Directional controls already move the selected pattern. The two matching buttons could move several patterns together. SIC tests the right one first to measure its effect.",
+        "check": "Measure the shift of each pattern and check that the same pattern stays selected.",
+        "observed": "Pattern 1 shifted 1 column right. Pattern 2 shifted 3 columns right. Gauge heights are now 0 of 2, 5 of 3 pixels, from left to right."
+      },
+      "composed": {
+        "why": "The gauge at pixel (21, 60) shows 3 of 2 pixels. The gauge at pixel (48, 60) shows 1 of 3 pixels. The measured directions moved the cyan pattern at pixel (5, 3). 2 buttons match the appearance. Click at pixel (59, 4) tests the shared shift before the leftmost button at pixel (48, 4).",
+        "check": "Compare the position of all patterns. Check whether the selection remains unchanged.",
+        "observed": "241 pixels changed."
+      },
+      "proposedObserved": "The selection stayed unchanged. The cyan pattern at pixel (5, 3) matched a rightward shift of 1 column. The red pattern at pixel (12, 3) matched a rightward shift of 3 columns. The gauge at pixel (21, 60) shows 0 of 2 pixels. The gauge at pixel (48, 60) shows 5 of 3 pixels. The return supports the shared shift.",
+      "proposedSchema": "sic.periodic-profile-return.v1",
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:24:frame:a77f36419054576e",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:25:frame:5353dffa9e79452f",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:9:frame:1efcb9610b69568f",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:24:frame:a77f36419054576e",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:b973a4d40f5ff5c0",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:f5c3dcb0500da209",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:10:frame:70b7b529acdd9700",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:23:frame:e04a0f499aececf2"
+        ],
+        "file": "lot5-artifacts/series-34-final.jsonl.audit.jsonl",
+        "offset": 34638571,
+        "bytes": 478608,
+        "sha256": "b9700d486a4102b99ff4a1dea1a6938451f13f46efdb91d6df2044814b4f349b"
+      },
+      "rawLineVerified": true,
+      "fieldReview": {
+        "why": {
+          "status": "candidate_for_common_admission",
+          "reason": "The measured gauges, selected pattern, shift and remaining route are linked; conditional reverse and temporary gap increases remain explicit."
+        },
+        "check": {
+          "status": "candidate_for_common_admission",
+          "reason": "The selected pattern or predicted gauge readings name what the current action must establish."
+        },
+        "observed": {
+          "status": "retain_orange",
+          "reason": "Generic changed pixels or completion does not report the profile shift, measured gauges or the usable next step."
+        }
+      },
+      "proposedObservedReview": {
+        "status": "candidate_for_common_admission",
+        "reason": "The measured shift, selection and gauges answer the current prediction; reverse support is kept separate from the remaining unconfirmed route."
+      },
+      "measuredFacts": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:24:frame:a77f36419054576e",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:25:frame:5353dffa9e79452f",
+        "actualShifts": [
+          1,
+          3
+        ],
+        "expectedShifts": null,
+        "expectedSelected": 0,
+        "predictionMatched": true,
+        "frameIndex": null,
+        "completedLevel": null,
+        "reverseWasKnown": false,
+        "reverseTestedHere": false,
+        "remainingReverseUnconfirmed": false,
+        "beforeTotals": [
+          3,
+          1
+        ],
+        "returnedTotals": [
+          0,
+          5
+        ]
+      }
+    },
+    {
+      "game": "ONDE",
+      "level": 3,
+      "action": 25,
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 11,
+          "y": 2
+        }
+      },
+      "family": "sic_verify_periodic_profile_alignment",
+      "criterion": "profiles.select_required_contributor",
+      "inherited": {
+        "why": "The gauges read 0 of 2, 5 of 3 pixels from left to right. Select pattern 2 from the left so the following moves can shift it. The shortest route found with the measured controls takes 2 commands. Then press Right. The gauges should reach 2 of 2, 3 of 3 pixels.",
+        "check": "The selection should change while all gauge readings stay the same.",
+        "observed": "Pattern 2 is selected. The gauge readings stayed the same."
+      },
+      "composed": {
+        "why": "The gauge at pixel (21, 60) shows 0 of 2 pixels. The gauge at pixel (48, 60) shows 5 of 3 pixels. The following shift requires the selection of the red pattern at pixel (12, 3). The search found the shortest route of 2 commands to the match of all targets. The remaining sequence uses Right.",
+        "check": "Check whether the red pattern at pixel (12, 3) is the selected pattern. Check whether the gauges remain unchanged.",
+        "observed": "52 pixels changed."
+      },
+      "proposedObserved": "The red pattern at pixel (12, 3) is the selected pattern. The gauge at pixel (21, 60) shows 0 of 2 pixels. The gauge at pixel (48, 60) shows 5 of 3 pixels. The heights of the gauges stayed unchanged. The return supports the prediction of the current step.",
+      "proposedSchema": "sic.periodic-profile-return.v1",
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:25:frame:5353dffa9e79452f",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:26:frame:58041e5f8713885c",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:25:frame:5353dffa9e79452f",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:9:frame:1efcb9610b69568f",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:10:frame:70b7b529acdd9700",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:23:frame:e04a0f499aececf2",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:24:frame:a77f36419054576e"
+        ],
+        "file": "lot5-artifacts/series-34-final.jsonl.audit.jsonl",
+        "offset": 35117179,
+        "bytes": 248188,
+        "sha256": "7ec855bf9fc8f243ae65eff621dc34757f52dc47e8ad92c98cb2474cd41c78aa"
+      },
+      "rawLineVerified": true,
+      "fieldReview": {
+        "why": {
+          "status": "candidate_for_common_admission",
+          "reason": "The measured gauges, selected pattern, shift and remaining route are linked; conditional reverse and temporary gap increases remain explicit."
+        },
+        "check": {
+          "status": "candidate_for_common_admission",
+          "reason": "The selected pattern or predicted gauge readings name what the current action must establish."
+        },
+        "observed": {
+          "status": "retain_orange",
+          "reason": "Generic changed pixels or completion does not report the profile shift, measured gauges or the usable next step."
+        }
+      },
+      "proposedObservedReview": {
+        "status": "candidate_for_common_admission",
+        "reason": "The measured shift, selection and gauges answer the current prediction; reverse support is kept separate from the remaining unconfirmed route."
+      },
+      "measuredFacts": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:25:frame:5353dffa9e79452f",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:26:frame:58041e5f8713885c",
+        "actualShifts": [
+          0,
+          0
+        ],
+        "expectedShifts": [
+          0,
+          0
+        ],
+        "expectedSelected": 1,
+        "predictionMatched": true,
+        "frameIndex": null,
+        "completedLevel": null,
+        "reverseWasKnown": false,
+        "reverseTestedHere": false,
+        "remainingReverseUnconfirmed": false,
+        "beforeTotals": [
+          0,
+          5
+        ],
+        "returnedTotals": [
+          0,
+          5
+        ]
+      }
+    },
+    {
+      "game": "ONDE",
+      "level": 3,
+      "action": 26,
+      "command": {
+        "id": 4
+      },
+      "family": "sic_verify_periodic_profile_alignment",
+      "criterion": "profiles.reuse_shift_in_shortest_sum_route",
+      "inherited": {
+        "why": "The gauges read 0 of 2, 5 of 3 pixels from left to right. Reuse Right to shift pattern 2 from the left. This measured move reaches every target.",
+        "check": "After this move the gauges should read 2 of 2, 3 of 3 pixels, from left to right.",
+        "observed": "The winning animation shows every gauge reaching its marked height. From left to right, the readings are 2 of 2, 3 of 3 pixels. The game recorded another completed level."
+      },
+      "composed": {
+        "why": "The gauge at pixel (21, 60) shows 0 of 2 pixels. The gauge at pixel (48, 60) shows 5 of 3 pixels. The earlier returns supported the shift of Right. The red pattern at pixel (12, 3) would match a rightward shift of 1 column. The search found the shortest route of 1 command to the match of all targets.",
+        "check": "The gauge at pixel (21, 60) should show both pixels. The gauge at pixel (48, 60) should show all 3 pixels.",
+        "observed": "SIC completed level 3."
+      },
+      "proposedObserved": "The selection stayed unchanged. The red pattern at pixel (12, 3) matched a rightward shift of 1 column. The gauge at pixel (21, 60) shows both pixels. The gauge at pixel (48, 60) shows all 3 pixels. The return supports the prediction of the current step. The game recorded the completion of level 3.",
+      "proposedSchema": "sic.periodic-profile-return.v1",
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:26:frame:58041e5f8713885c",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:27:frame:20af907d4c710e45",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:10:frame:70b7b529acdd9700",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:26:frame:58041e5f8713885c",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:23:frame:e04a0f499aececf2",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:24:frame:a77f36419054576e",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:25:frame:5353dffa9e79452f"
+        ],
+        "file": "lot5-artifacts/series-34-final.jsonl.audit.jsonl",
+        "offset": 35365367,
+        "bytes": 469403,
+        "sha256": "a95adebf7c574b781c40fe6c1552a0a80856ce3b30c48e9a496aaee2a2b61aba"
+      },
+      "rawLineVerified": true,
+      "fieldReview": {
+        "why": {
+          "status": "candidate_for_common_admission",
+          "reason": "The measured gauges, selected pattern, shift and remaining route are linked; conditional reverse and temporary gap increases remain explicit."
+        },
+        "check": {
+          "status": "candidate_for_common_admission",
+          "reason": "The selected pattern or predicted gauge readings name what the current action must establish."
+        },
+        "observed": {
+          "status": "retain_orange",
+          "reason": "Generic changed pixels or completion does not report the profile shift, measured gauges or the usable next step."
+        }
+      },
+      "proposedObservedReview": {
+        "status": "retain_orange",
+        "reason": "The measured old-board values are correct but their winning-animation frame is not named, unlike the inherited return."
+      },
+      "measuredFacts": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:26:frame:58041e5f8713885c",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:27:frame:20af907d4c710e45",
+        "actualShifts": [
+          0,
+          1
+        ],
+        "expectedShifts": [
+          0,
+          1
+        ],
+        "expectedSelected": 1,
+        "predictionMatched": true,
+        "frameIndex": 0,
+        "completedLevel": 3,
+        "reverseWasKnown": false,
+        "reverseTestedHere": false,
+        "remainingReverseUnconfirmed": false,
+        "beforeTotals": [
+          0,
+          5
+        ],
+        "returnedTotals": [
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "game": "ONDE",
+      "level": 4,
+      "action": 27,
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 58,
+          "y": 3
+        }
+      },
+      "family": "sic_verify_periodic_profile_alignment",
+      "criterion": "profiles.test_shared_shift",
+      "inherited": {
+        "why": "The gauges read 2 of 5, 4 of 3 pixels from left to right. Directional controls already move the selected pattern. The two matching buttons could move several patterns together. SIC tests the right one first to measure its effect.",
+        "check": "Measure the shift of each pattern and check that the same pattern stays selected.",
+        "observed": "Pattern 1 shifted 1 column right. Pattern 2 shifted 2 columns right. Pattern 3 shifted 3 columns right. Gauge heights are now 3 of 5, 5 of 3 pixels, from left to right."
+      },
+      "composed": {
+        "why": "The gauge at pixel (24, 60) shows 2 of 5 pixels. The gauge at pixel (47, 60) shows 4 of 3 pixels. The measured directions moved the cyan pattern at pixel (5, 3). 2 buttons match the appearance. Click at pixel (59, 4) tests the shared shift before the leftmost button at pixel (48, 4).",
+        "check": "Compare the position of all patterns. Check whether the selection remains unchanged.",
+        "observed": "294 pixels changed."
+      },
+      "proposedObserved": "The selection stayed unchanged. The cyan pattern at pixel (5, 3) matched a rightward shift of 1 column. The purple pattern at pixel (12, 3) matched a rightward shift of 2 columns. The red pattern at pixel (19, 3) matched a rightward shift of 3 columns. The gauge at pixel (24, 60) shows 3 of 5 pixels. The gauge at pixel (47, 60) shows 5 of 3 pixels. The return supports the shared shift.",
+      "proposedSchema": "sic.periodic-profile-return.v1",
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:27:frame:20af907d4c710e45",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:28:frame:0517e522d568cedd",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:9:frame:1efcb9610b69568f",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:27:frame:20af907d4c710e45",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:23:frame:e04a0f499aececf2",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:24:frame:a77f36419054576e",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:25:frame:5353dffa9e79452f",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:26:frame:58041e5f8713885c"
+        ],
+        "file": "lot5-artifacts/series-34-final.jsonl.audit.jsonl",
+        "offset": 35834770,
+        "bytes": 489790,
+        "sha256": "2834d86248531f4e34fbb897b6ff61849b9bcb1371aceea3dc2e6b97e3898f2e"
+      },
+      "rawLineVerified": true,
+      "fieldReview": {
+        "why": {
+          "status": "candidate_for_common_admission",
+          "reason": "The measured gauges, selected pattern, shift and remaining route are linked; conditional reverse and temporary gap increases remain explicit."
+        },
+        "check": {
+          "status": "candidate_for_common_admission",
+          "reason": "The selected pattern or predicted gauge readings name what the current action must establish."
+        },
+        "observed": {
+          "status": "retain_orange",
+          "reason": "Generic changed pixels or completion does not report the profile shift, measured gauges or the usable next step."
+        }
+      },
+      "proposedObservedReview": {
+        "status": "candidate_for_common_admission",
+        "reason": "The measured shift, selection and gauges answer the current prediction; reverse support is kept separate from the remaining unconfirmed route."
+      },
+      "measuredFacts": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:27:frame:20af907d4c710e45",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:28:frame:0517e522d568cedd",
+        "actualShifts": [
+          1,
+          2,
+          3
+        ],
+        "expectedShifts": null,
+        "expectedSelected": 0,
+        "predictionMatched": true,
+        "frameIndex": null,
+        "completedLevel": null,
+        "reverseWasKnown": false,
+        "reverseTestedHere": false,
+        "remainingReverseUnconfirmed": false,
+        "beforeTotals": [
+          2,
+          4
+        ],
+        "returnedTotals": [
+          3,
+          5
+        ]
+      }
+    },
+    {
+      "game": "ONDE",
+      "level": 4,
+      "action": 28,
+      "command": {
+        "id": 3
+      },
+      "family": "sic_verify_periodic_profile_alignment",
+      "criterion": "profiles.reuse_shift_in_shortest_sum_route",
+      "inherited": {
+        "why": "The gauges read 3 of 5, 5 of 3 pixels from left to right. Reuse Left to shift pattern 1 from the left. The shortest route found with the measured controls takes 5 commands. Search order breaks the tie with another shortest route.",
+        "check": "After this move the gauges should read 3 of 5, 4 of 3 pixels, from left to right.",
+        "observed": "Pattern 1 shifted 1 column left. Gauge heights are now 3 of 5, 4 of 3 pixels, from left to right."
+      },
+      "composed": {
+        "why": "The gauge at pixel (24, 60) shows 3 of 5 pixels. The gauge at pixel (47, 60) shows 5 of 3 pixels. The earlier returns supported the shift of Left. The cyan pattern at pixel (5, 3) would match a leftward shift of 1 column. The search found the shortest route of 5 commands to the match of all targets. The remaining sequence uses Click at pixel (12, 3), Right, Click at pixel (59, 4), and Click at pixel (59, 4). The order of the search resolves the tie of the shortest routes.",
+        "check": "The gauge at pixel (24, 60) should show 3 of 5 pixels. The gauge at pixel (47, 60) should show 4 of 3 pixels.",
+        "observed": "94 pixels changed."
+      },
+      "proposedObserved": "The selection stayed unchanged. The cyan pattern at pixel (5, 3) matched a leftward shift of 1 column. The gauge at pixel (24, 60) shows 3 of 5 pixels. The gauge at pixel (47, 60) shows 4 of 3 pixels. The return supports the prediction of the current step.",
+      "proposedSchema": "sic.periodic-profile-return.v1",
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:28:frame:0517e522d568cedd",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:29:frame:28438997b1cf0451",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:9:frame:1efcb9610b69568f",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:28:frame:0517e522d568cedd",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:25:frame:5353dffa9e79452f",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:26:frame:58041e5f8713885c",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:27:frame:20af907d4c710e45"
+        ],
+        "file": "lot5-artifacts/series-34-final.jsonl.audit.jsonl",
+        "offset": 36324560,
+        "bytes": 291204,
+        "sha256": "a03e7aac275f73818ad9be0029bd92c8dc38b4ea4e7a737ae33018a15b3b6302"
+      },
+      "rawLineVerified": true,
+      "fieldReview": {
+        "why": {
+          "status": "candidate_for_common_admission",
+          "reason": "The measured gauges, selected pattern, shift and remaining route are linked; conditional reverse and temporary gap increases remain explicit."
+        },
+        "check": {
+          "status": "candidate_for_common_admission",
+          "reason": "The selected pattern or predicted gauge readings name what the current action must establish."
+        },
+        "observed": {
+          "status": "retain_orange",
+          "reason": "Generic changed pixels or completion does not report the profile shift, measured gauges or the usable next step."
+        }
+      },
+      "proposedObservedReview": {
+        "status": "candidate_for_common_admission",
+        "reason": "The measured shift, selection and gauges answer the current prediction; reverse support is kept separate from the remaining unconfirmed route."
+      },
+      "measuredFacts": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:28:frame:0517e522d568cedd",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:29:frame:28438997b1cf0451",
+        "actualShifts": [
+          -1,
+          0,
+          0
+        ],
+        "expectedShifts": [
+          -1,
+          0,
+          0
+        ],
+        "expectedSelected": 0,
+        "predictionMatched": true,
+        "frameIndex": null,
+        "completedLevel": null,
+        "reverseWasKnown": false,
+        "reverseTestedHere": false,
+        "remainingReverseUnconfirmed": false,
+        "beforeTotals": [
+          3,
+          5
+        ],
+        "returnedTotals": [
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "game": "ONDE",
+      "level": 4,
+      "action": 29,
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 11,
+          "y": 2
+        }
+      },
+      "family": "sic_verify_periodic_profile_alignment",
+      "criterion": "profiles.select_required_contributor",
+      "inherited": {
+        "why": "The gauges read 3 of 5, 4 of 3 pixels from left to right. Select pattern 2 from the left so the following moves can shift it. The shortest route found with the measured controls takes 4 commands. Search order breaks the tie with another shortest route. Then press Right → click the right shared button → click the right shared button. The gauges should reach 5 of 5, 3 of 3 pixels.",
+        "check": "The selection should change while all gauge readings stay the same.",
+        "observed": "Pattern 2 is selected. The gauge readings stayed the same."
+      },
+      "composed": {
+        "why": "The gauge at pixel (24, 60) shows 3 of 5 pixels. The gauge at pixel (47, 60) shows 4 of 3 pixels. The following shift requires the selection of the purple pattern at pixel (12, 3). The search found the shortest route of 4 commands to the match of all targets. The remaining sequence uses Right, Click at pixel (59, 4), and Click at pixel (59, 4). The order of the search resolves the tie of the shortest routes.",
+        "check": "Check whether the purple pattern at pixel (12, 3) is the selected pattern. Check whether the gauges remain unchanged.",
+        "observed": "52 pixels changed."
+      },
+      "proposedObserved": "The purple pattern at pixel (12, 3) is the selected pattern. The gauge at pixel (24, 60) shows 3 of 5 pixels. The gauge at pixel (47, 60) shows 4 of 3 pixels. The heights of the gauges stayed unchanged. The return supports the prediction of the current step.",
+      "proposedSchema": "sic.periodic-profile-return.v1",
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:29:frame:28438997b1cf0451",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:30:frame:cc25a57983192b58",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:28:frame:0517e522d568cedd",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:29:frame:28438997b1cf0451",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:26:frame:58041e5f8713885c",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:27:frame:20af907d4c710e45"
+        ],
+        "file": "lot5-artifacts/series-34-final.jsonl.audit.jsonl",
+        "offset": 36615764,
+        "bytes": 268218,
+        "sha256": "f40d0636f73e39753298c4ec360ee32e0656c93ced1d57b66a71a66866dad932"
+      },
+      "rawLineVerified": true,
+      "fieldReview": {
+        "why": {
+          "status": "candidate_for_common_admission",
+          "reason": "The measured gauges, selected pattern, shift and remaining route are linked; conditional reverse and temporary gap increases remain explicit."
+        },
+        "check": {
+          "status": "candidate_for_common_admission",
+          "reason": "The selected pattern or predicted gauge readings name what the current action must establish."
+        },
+        "observed": {
+          "status": "retain_orange",
+          "reason": "Generic changed pixels or completion does not report the profile shift, measured gauges or the usable next step."
+        }
+      },
+      "proposedObservedReview": {
+        "status": "candidate_for_common_admission",
+        "reason": "The measured shift, selection and gauges answer the current prediction; reverse support is kept separate from the remaining unconfirmed route."
+      },
+      "measuredFacts": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:29:frame:28438997b1cf0451",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:30:frame:cc25a57983192b58",
+        "actualShifts": [
+          0,
+          0,
+          0
+        ],
+        "expectedShifts": [
+          0,
+          0,
+          0
+        ],
+        "expectedSelected": 1,
+        "predictionMatched": true,
+        "frameIndex": null,
+        "completedLevel": null,
+        "reverseWasKnown": false,
+        "reverseTestedHere": false,
+        "remainingReverseUnconfirmed": false,
+        "beforeTotals": [
+          3,
+          4
+        ],
+        "returnedTotals": [
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "game": "ONDE",
+      "level": 4,
+      "action": 30,
+      "command": {
+        "id": 4
+      },
+      "family": "sic_verify_periodic_profile_alignment",
+      "criterion": "profiles.reuse_shift_in_shortest_sum_route",
+      "inherited": {
+        "why": "The gauges read 3 of 5, 4 of 3 pixels from left to right. Reuse Right to shift pattern 2 from the left. The shortest route found with the measured controls takes 3 commands. Search order breaks the tie with another shortest route. The total gap to the marks grows from 3 to 4 pixels on this step. Then click the right shared button twice. The gauges should reach 5 of 5, 3 of 3 pixels.",
+        "check": "After this move the gauges should read 2 of 5, 4 of 3 pixels, from left to right.",
+        "observed": "Pattern 2 shifted 1 column right. Gauge heights are now 2 of 5, 4 of 3 pixels, from left to right."
+      },
+      "composed": {
+        "why": "The gauge at pixel (24, 60) shows 3 of 5 pixels. The gauge at pixel (47, 60) shows 4 of 3 pixels. The earlier returns supported the shift of Right. The purple pattern at pixel (12, 3) would match a rightward shift of 1 column. The current step would increase the total gap from 3 pixels to 4 pixels. The search found the shortest route of 3 commands to the match of all targets. The remaining sequence uses Click at pixel (59, 4) and Click at pixel (59, 4). The order of the search resolves the tie of the shortest routes.",
+        "check": "The gauge at pixel (24, 60) should show 2 of 5 pixels. The gauge at pixel (47, 60) should show 4 of 3 pixels.",
+        "observed": "48 pixels changed."
+      },
+      "proposedObserved": "The selection stayed unchanged. The purple pattern at pixel (12, 3) matched a rightward shift of 1 column. The gauge at pixel (24, 60) shows 2 of 5 pixels. The gauge at pixel (47, 60) shows 4 of 3 pixels. The return supports the prediction of the current step.",
+      "proposedSchema": "sic.periodic-profile-return.v1",
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:30:frame:cc25a57983192b58",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:31:frame:6b30ae19a960992e",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:10:frame:70b7b529acdd9700",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:30:frame:cc25a57983192b58",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:26:frame:58041e5f8713885c",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:27:frame:20af907d4c710e45",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:28:frame:0517e522d568cedd",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:29:frame:28438997b1cf0451"
+        ],
+        "file": "lot5-artifacts/series-34-final.jsonl.audit.jsonl",
+        "offset": 36883982,
+        "bytes": 278280,
+        "sha256": "361f591894ad3dde33bd16511c87db6c9f6ed28b76a38128d5e2b17b1c8b41d1"
+      },
+      "rawLineVerified": true,
+      "fieldReview": {
+        "why": {
+          "status": "candidate_for_common_admission",
+          "reason": "The measured gauges, selected pattern, shift and remaining route are linked; conditional reverse and temporary gap increases remain explicit."
+        },
+        "check": {
+          "status": "candidate_for_common_admission",
+          "reason": "The selected pattern or predicted gauge readings name what the current action must establish."
+        },
+        "observed": {
+          "status": "retain_orange",
+          "reason": "Generic changed pixels or completion does not report the profile shift, measured gauges or the usable next step."
+        }
+      },
+      "proposedObservedReview": {
+        "status": "candidate_for_common_admission",
+        "reason": "The measured shift, selection and gauges answer the current prediction; reverse support is kept separate from the remaining unconfirmed route."
+      },
+      "measuredFacts": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:30:frame:cc25a57983192b58",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:31:frame:6b30ae19a960992e",
+        "actualShifts": [
+          0,
+          1,
+          0
+        ],
+        "expectedShifts": [
+          0,
+          1,
+          0
+        ],
+        "expectedSelected": 1,
+        "predictionMatched": true,
+        "frameIndex": null,
+        "completedLevel": null,
+        "reverseWasKnown": false,
+        "reverseTestedHere": false,
+        "remainingReverseUnconfirmed": false,
+        "beforeTotals": [
+          3,
+          4
+        ],
+        "returnedTotals": [
+          2,
+          4
+        ]
+      }
+    },
+    {
+      "game": "ONDE",
+      "level": 4,
+      "action": 31,
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 58,
+          "y": 3
+        }
+      },
+      "family": "sic_verify_periodic_profile_alignment",
+      "criterion": "profiles.reuse_shift_in_shortest_sum_route",
+      "inherited": {
+        "why": "The gauges read 2 of 5, 4 of 3 pixels from left to right. Reuse the observed response to the right button. The patterns shifted 1, 2, and 3 columns right, in the order of their selectors. The shortest route found with the measured controls takes 2 commands. The total gap to the marks grows from 4 to 6 pixels on this step. Then click the right shared button. The gauges should reach 5 of 5, 3 of 3 pixels.",
+        "check": "After this move the gauges should read 0 of 5, 2 of 3 pixels, from left to right.",
+        "observed": "Pattern 1 shifted 1 column right. Pattern 2 shifted 2 columns right. Pattern 3 shifted 3 columns right. Gauge heights are now 0 of 5, 2 of 3 pixels, from left to right."
+      },
+      "composed": {
+        "why": "The gauge at pixel (24, 60) shows 2 of 5 pixels. The gauge at pixel (47, 60) shows 4 of 3 pixels. The earlier returns supported the shift of Click at pixel (59, 4). The cyan pattern at pixel (5, 3) would match a rightward shift of 1 column. The purple pattern at pixel (12, 3) would match a rightward shift of 2 columns. The red pattern at pixel (19, 3) would match a rightward shift of 3 columns. The current step would increase the total gap from 4 pixels to 6 pixels. The search found the shortest route of 2 commands to the match of all targets. The remaining sequence uses Click at pixel (59, 4).",
+        "check": "The gauge at pixel (24, 60) should show 0 of 5 pixels. The gauge at pixel (47, 60) should show 2 of 3 pixels.",
+        "observed": "299 pixels changed."
+      },
+      "proposedObserved": "The selection stayed unchanged. The cyan pattern at pixel (5, 3) matched a rightward shift of 1 column. The purple pattern at pixel (12, 3) matched a rightward shift of 2 columns. The red pattern at pixel (19, 3) matched a rightward shift of 3 columns. The gauge at pixel (24, 60) shows 0 of 5 pixels. The gauge at pixel (47, 60) shows 2 of 3 pixels. The return supports the prediction of the current step.",
+      "proposedSchema": "sic.periodic-profile-return.v1",
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:31:frame:6b30ae19a960992e",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:32:frame:c99282d254aa2604",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:28:frame:0517e522d568cedd",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:31:frame:6b30ae19a960992e",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:27:frame:20af907d4c710e45",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:29:frame:28438997b1cf0451",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:30:frame:cc25a57983192b58"
+        ],
+        "file": "lot5-artifacts/series-34-final.jsonl.audit.jsonl",
+        "offset": 37162262,
+        "bytes": 301251,
+        "sha256": "28a45a691ffafa6b892ef6553643f4f543bc363c0bc7e82a5e437c2b4720e0b1"
+      },
+      "rawLineVerified": true,
+      "fieldReview": {
+        "why": {
+          "status": "candidate_for_common_admission",
+          "reason": "The measured gauges, selected pattern, shift and remaining route are linked; conditional reverse and temporary gap increases remain explicit."
+        },
+        "check": {
+          "status": "candidate_for_common_admission",
+          "reason": "The selected pattern or predicted gauge readings name what the current action must establish."
+        },
+        "observed": {
+          "status": "retain_orange",
+          "reason": "Generic changed pixels or completion does not report the profile shift, measured gauges or the usable next step."
+        }
+      },
+      "proposedObservedReview": {
+        "status": "candidate_for_common_admission",
+        "reason": "The measured shift, selection and gauges answer the current prediction; reverse support is kept separate from the remaining unconfirmed route."
+      },
+      "measuredFacts": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:31:frame:6b30ae19a960992e",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:32:frame:c99282d254aa2604",
+        "actualShifts": [
+          1,
+          2,
+          3
+        ],
+        "expectedShifts": [
+          1,
+          2,
+          3
+        ],
+        "expectedSelected": 1,
+        "predictionMatched": true,
+        "frameIndex": null,
+        "completedLevel": null,
+        "reverseWasKnown": false,
+        "reverseTestedHere": false,
+        "remainingReverseUnconfirmed": false,
+        "beforeTotals": [
+          2,
+          4
+        ],
+        "returnedTotals": [
+          0,
+          2
+        ]
+      }
+    },
+    {
+      "game": "ONDE",
+      "level": 4,
+      "action": 32,
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 58,
+          "y": 3
+        }
+      },
+      "family": "sic_verify_periodic_profile_alignment",
+      "criterion": "profiles.reuse_shift_in_shortest_sum_route",
+      "inherited": {
+        "why": "The gauges read 0 of 5, 2 of 3 pixels from left to right. Reuse the observed response to the right button. The patterns shifted 1, 2, and 3 columns right, in the order of their selectors. This measured move reaches every target.",
+        "check": "After this move the gauges should read 5 of 5, 3 of 3 pixels, from left to right.",
+        "observed": "The patterns shifted 1, 2, and 3 columns right, in the order of their selectors. The winning animation shows every gauge reaching its marked height. From left to right, the readings are 5 of 5, 3 of 3 pixels. The game recorded another completed level."
+      },
+      "composed": {
+        "why": "The gauge at pixel (24, 60) shows 0 of 5 pixels. The gauge at pixel (47, 60) shows 2 of 3 pixels. The earlier returns supported the shift of Click at pixel (59, 4). The cyan pattern at pixel (5, 3) would match a rightward shift of 1 column. The purple pattern at pixel (12, 3) would match a rightward shift of 2 columns. The red pattern at pixel (19, 3) would match a rightward shift of 3 columns. The search found the shortest route of 1 command to the match of all targets.",
+        "check": "The gauge at pixel (24, 60) should show all 5 pixels. The gauge at pixel (47, 60) should show all 3 pixels.",
+        "observed": "SIC completed level 4."
+      },
+      "proposedObserved": "The selection stayed unchanged. The cyan pattern at pixel (5, 3) matched a rightward shift of 1 column. The purple pattern at pixel (12, 3) matched a rightward shift of 2 columns. The red pattern at pixel (19, 3) matched a rightward shift of 3 columns. The gauge at pixel (24, 60) shows all 5 pixels. The gauge at pixel (47, 60) shows all 3 pixels. The return supports the prediction of the current step. The game recorded the completion of level 4.",
+      "proposedSchema": "sic.periodic-profile-return.v1",
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:32:frame:c99282d254aa2604",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:33:frame:7afeb8e3c4fa8aed",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:28:frame:0517e522d568cedd",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:32:frame:c99282d254aa2604",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:29:frame:28438997b1cf0451",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:30:frame:cc25a57983192b58",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:31:frame:6b30ae19a960992e"
+        ],
+        "file": "lot5-artifacts/series-34-final.jsonl.audit.jsonl",
+        "offset": 37463513,
+        "bytes": 515820,
+        "sha256": "1ba88afa9371d3e9044797023e68de1592d8fe3d8b6228e951198eeb86963c42"
+      },
+      "rawLineVerified": true,
+      "fieldReview": {
+        "why": {
+          "status": "candidate_for_common_admission",
+          "reason": "The measured gauges, selected pattern, shift and remaining route are linked; conditional reverse and temporary gap increases remain explicit."
+        },
+        "check": {
+          "status": "candidate_for_common_admission",
+          "reason": "The selected pattern or predicted gauge readings name what the current action must establish."
+        },
+        "observed": {
+          "status": "retain_orange",
+          "reason": "Generic changed pixels or completion does not report the profile shift, measured gauges or the usable next step."
+        }
+      },
+      "proposedObservedReview": {
+        "status": "retain_orange",
+        "reason": "The measured old-board values are correct but their winning-animation frame is not named, unlike the inherited return."
+      },
+      "measuredFacts": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:32:frame:c99282d254aa2604",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:33:frame:7afeb8e3c4fa8aed",
+        "actualShifts": [
+          1,
+          2,
+          3
+        ],
+        "expectedShifts": [
+          1,
+          2,
+          3
+        ],
+        "expectedSelected": 1,
+        "predictionMatched": true,
+        "frameIndex": 0,
+        "completedLevel": 4,
+        "reverseWasKnown": false,
+        "reverseTestedHere": false,
+        "remainingReverseUnconfirmed": false,
+        "beforeTotals": [
+          0,
+          2
+        ],
+        "returnedTotals": [
+          5,
+          3
+        ]
+      }
+    },
+    {
+      "game": "ONDE",
+      "level": 5,
+      "action": 33,
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 58,
+          "y": 3
+        }
+      },
+      "family": "sic_verify_periodic_profile_alignment",
+      "criterion": "profiles.test_shared_shift",
+      "inherited": {
+        "why": "The gauges read 7 of 3, 6 of 3, 5 of 4 pixels from left to right. Directional controls already move the selected pattern. The two matching buttons could move several patterns together. SIC tests the right one first to measure its effect.",
+        "check": "Measure the shift of each pattern and check that the same pattern stays selected.",
+        "observed": "Pattern 1 shifted 1 column right. Pattern 2 shifted 2 columns right. Pattern 3 shifted 3 columns right. Gauge heights are now 2 of 3, 6 of 3, 4 of 4 pixels, from left to right."
+      },
+      "composed": {
+        "why": "The gauge at pixel (14, 60) shows 7 of 3 pixels. The gauge at pixel (35, 60) shows 6 of 3 pixels. The gauge at pixel (54, 60) shows 5 of 4 pixels. The measured directions moved the cyan pattern at pixel (5, 3). 2 buttons match the appearance. Click at pixel (59, 4) tests the shared shift before the leftmost button at pixel (48, 4).",
+        "check": "Compare the position of all patterns. Check whether the selection remains unchanged.",
+        "observed": "342 pixels changed."
+      },
+      "proposedObserved": "The selection stayed unchanged. The cyan pattern at pixel (5, 3) matched a rightward shift of 1 column. The purple pattern at pixel (12, 3) matched a rightward shift of 2 columns. The red pattern at pixel (19, 3) matched a rightward shift of 3 columns. The gauge at pixel (14, 60) shows 2 of 3 pixels. The gauge at pixel (35, 60) shows 6 of 3 pixels. The gauge at pixel (54, 60) shows all 4 pixels. The return supports the shared shift.",
+      "proposedSchema": "sic.periodic-profile-return.v1",
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:33:frame:7afeb8e3c4fa8aed",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:34:frame:03f8ed850d010bc2",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:9:frame:1efcb9610b69568f",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:33:frame:7afeb8e3c4fa8aed",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:29:frame:28438997b1cf0451",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:30:frame:cc25a57983192b58",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:31:frame:6b30ae19a960992e",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:32:frame:c99282d254aa2604"
+        ],
+        "file": "lot5-artifacts/series-34-final.jsonl.audit.jsonl",
+        "offset": 37979333,
+        "bytes": 514893,
+        "sha256": "befe2f67a068d29bdebc049dfc78e4f72d61d5fea025b35e717350fe91a94ec7"
+      },
+      "rawLineVerified": true,
+      "fieldReview": {
+        "why": {
+          "status": "candidate_for_common_admission",
+          "reason": "The measured gauges, selected pattern, shift and remaining route are linked; conditional reverse and temporary gap increases remain explicit."
+        },
+        "check": {
+          "status": "candidate_for_common_admission",
+          "reason": "The selected pattern or predicted gauge readings name what the current action must establish."
+        },
+        "observed": {
+          "status": "retain_orange",
+          "reason": "Generic changed pixels or completion does not report the profile shift, measured gauges or the usable next step."
+        }
+      },
+      "proposedObservedReview": {
+        "status": "candidate_for_common_admission",
+        "reason": "The measured shift, selection and gauges answer the current prediction; reverse support is kept separate from the remaining unconfirmed route."
+      },
+      "measuredFacts": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:33:frame:7afeb8e3c4fa8aed",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:34:frame:03f8ed850d010bc2",
+        "actualShifts": [
+          1,
+          2,
+          3
+        ],
+        "expectedShifts": null,
+        "expectedSelected": 0,
+        "predictionMatched": true,
+        "frameIndex": null,
+        "completedLevel": null,
+        "reverseWasKnown": false,
+        "reverseTestedHere": false,
+        "remainingReverseUnconfirmed": false,
+        "beforeTotals": [
+          7,
+          6,
+          5
+        ],
+        "returnedTotals": [
+          2,
+          6,
+          4
+        ]
+      }
+    },
+    {
+      "game": "ONDE",
+      "level": 5,
+      "action": 34,
+      "command": {
+        "id": 4
+      },
+      "family": "sic_verify_periodic_profile_alignment",
+      "criterion": "profiles.reuse_shift_in_shortest_sum_route",
+      "inherited": {
+        "why": "The gauges read 2 of 3, 6 of 3, 4 of 4 pixels from left to right. Reuse Right to shift pattern 1 from the left. The shortest route found with the measured controls takes 5 commands. Search order breaks the tie with another shortest route.",
+        "check": "After this move the gauges should read 1 of 3, 4 of 3, 3 of 4 pixels, from left to right.",
+        "observed": "Pattern 1 shifted 1 column right. Gauge heights are now 1 of 3, 4 of 3, 3 of 4 pixels, from left to right."
+      },
+      "composed": {
+        "why": "The gauge at pixel (14, 60) shows 2 of 3 pixels. The gauge at pixel (35, 60) shows 6 of 3 pixels. The gauge at pixel (54, 60) shows all 4 pixels. The earlier returns supported the shift of Right. The cyan pattern at pixel (5, 3) would match a rightward shift of 1 column. The search found the shortest route of 5 commands to the match of all targets. The remaining sequence uses Right, Click at pixel (12, 3), Left, and Click at pixel (59, 4). The order of the search resolves the tie of the shortest routes.",
+        "check": "The gauge at pixel (14, 60) should show 1 of 3 pixels. The gauge at pixel (35, 60) should show 4 of 3 pixels. The gauge at pixel (54, 60) should show 3 of 4 pixels.",
+        "observed": "104 pixels changed."
+      },
+      "proposedObserved": "The selection stayed unchanged. The cyan pattern at pixel (5, 3) matched a rightward shift of 1 column. The gauge at pixel (14, 60) shows 1 of 3 pixels. The gauge at pixel (35, 60) shows 4 of 3 pixels. The gauge at pixel (54, 60) shows 3 of 4 pixels. The return supports the prediction of the current step.",
+      "proposedSchema": "sic.periodic-profile-return.v1",
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:34:frame:03f8ed850d010bc2",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:35:frame:ca7bf9af5d903ed0",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:10:frame:70b7b529acdd9700",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:34:frame:03f8ed850d010bc2",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:31:frame:6b30ae19a960992e",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:32:frame:c99282d254aa2604",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:33:frame:7afeb8e3c4fa8aed"
+        ],
+        "file": "lot5-artifacts/series-34-final.jsonl.audit.jsonl",
+        "offset": 38494226,
+        "bytes": 313933,
+        "sha256": "9ef83ca12218e464270a95b59a3e096fbd050166af5512f895add4e0de9bec1a"
+      },
+      "rawLineVerified": true,
+      "fieldReview": {
+        "why": {
+          "status": "candidate_for_common_admission",
+          "reason": "The measured gauges, selected pattern, shift and remaining route are linked; conditional reverse and temporary gap increases remain explicit."
+        },
+        "check": {
+          "status": "candidate_for_common_admission",
+          "reason": "The selected pattern or predicted gauge readings name what the current action must establish."
+        },
+        "observed": {
+          "status": "retain_orange",
+          "reason": "Generic changed pixels or completion does not report the profile shift, measured gauges or the usable next step."
+        }
+      },
+      "proposedObservedReview": {
+        "status": "candidate_for_common_admission",
+        "reason": "The measured shift, selection and gauges answer the current prediction; reverse support is kept separate from the remaining unconfirmed route."
+      },
+      "measuredFacts": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:34:frame:03f8ed850d010bc2",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:35:frame:ca7bf9af5d903ed0",
+        "actualShifts": [
+          1,
+          0,
+          0
+        ],
+        "expectedShifts": [
+          1,
+          0,
+          0
+        ],
+        "expectedSelected": 0,
+        "predictionMatched": true,
+        "frameIndex": null,
+        "completedLevel": null,
+        "reverseWasKnown": false,
+        "reverseTestedHere": false,
+        "remainingReverseUnconfirmed": false,
+        "beforeTotals": [
+          2,
+          6,
+          4
+        ],
+        "returnedTotals": [
+          1,
+          4,
+          3
+        ]
+      }
+    },
+    {
+      "game": "ONDE",
+      "level": 5,
+      "action": 35,
+      "command": {
+        "id": 4
+      },
+      "family": "sic_verify_periodic_profile_alignment",
+      "criterion": "profiles.reuse_shift_in_shortest_sum_route",
+      "inherited": {
+        "why": "The gauges read 1 of 3, 4 of 3, 3 of 4 pixels from left to right. Reuse Right to shift pattern 1 from the left. The shortest route found with the measured controls takes 4 commands. Search order breaks the tie with another shortest route. The total gap to the marks grows from 4 to 5 pixels on this step. Then select pattern 2 from the left → press Left → click the right shared button. The gauges should reach 3 of 3, 3 of 3, 4 of 4 pixels.",
+        "check": "After this move the gauges should read 0 of 3, 3 of 3, 2 of 4 pixels, from left to right.",
+        "observed": "Pattern 1 shifted 1 column right. Gauge heights are now 0 of 3, 3 of 3, 2 of 4 pixels, from left to right."
+      },
+      "composed": {
+        "why": "The gauge at pixel (14, 60) shows 1 of 3 pixels. The gauge at pixel (35, 60) shows 4 of 3 pixels. The gauge at pixel (54, 60) shows 3 of 4 pixels. The earlier returns supported the shift of Right. The cyan pattern at pixel (5, 3) would match a rightward shift of 1 column. The current step would increase the total gap from 4 pixels to 5 pixels. The search found the shortest route of 4 commands to the match of all targets. The remaining sequence uses Click at pixel (12, 3), Left, and Click at pixel (59, 4). The order of the search resolves the tie of the shortest routes.",
+        "check": "The gauge at pixel (14, 60) should show 0 of 3 pixels. The gauge at pixel (35, 60) should show all 3 pixels. The gauge at pixel (54, 60) should show 2 of 4 pixels.",
+        "observed": "101 pixels changed."
+      },
+      "proposedObserved": "The selection stayed unchanged. The cyan pattern at pixel (5, 3) matched a rightward shift of 1 column. The gauge at pixel (14, 60) shows 0 of 3 pixels. The gauge at pixel (35, 60) shows all 3 pixels. The gauge at pixel (54, 60) shows 2 of 4 pixels. The return supports the prediction of the current step.",
+      "proposedSchema": "sic.periodic-profile-return.v1",
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:35:frame:ca7bf9af5d903ed0",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:36:frame:3700aa6968a193a7",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:10:frame:70b7b529acdd9700",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:35:frame:ca7bf9af5d903ed0",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:32:frame:c99282d254aa2604",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:33:frame:7afeb8e3c4fa8aed",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:34:frame:03f8ed850d010bc2"
+        ],
+        "file": "lot5-artifacts/series-34-final.jsonl.audit.jsonl",
+        "offset": 38808159,
+        "bytes": 318580,
+        "sha256": "4f121da10226a1665e597eadf1c6bd140a942d406075515722edb25b745341b7"
+      },
+      "rawLineVerified": true,
+      "fieldReview": {
+        "why": {
+          "status": "candidate_for_common_admission",
+          "reason": "The measured gauges, selected pattern, shift and remaining route are linked; conditional reverse and temporary gap increases remain explicit."
+        },
+        "check": {
+          "status": "candidate_for_common_admission",
+          "reason": "The selected pattern or predicted gauge readings name what the current action must establish."
+        },
+        "observed": {
+          "status": "retain_orange",
+          "reason": "Generic changed pixels or completion does not report the profile shift, measured gauges or the usable next step."
+        }
+      },
+      "proposedObservedReview": {
+        "status": "candidate_for_common_admission",
+        "reason": "The measured shift, selection and gauges answer the current prediction; reverse support is kept separate from the remaining unconfirmed route."
+      },
+      "measuredFacts": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:35:frame:ca7bf9af5d903ed0",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:36:frame:3700aa6968a193a7",
+        "actualShifts": [
+          1,
+          0,
+          0
+        ],
+        "expectedShifts": [
+          1,
+          0,
+          0
+        ],
+        "expectedSelected": 0,
+        "predictionMatched": true,
+        "frameIndex": null,
+        "completedLevel": null,
+        "reverseWasKnown": false,
+        "reverseTestedHere": false,
+        "remainingReverseUnconfirmed": false,
+        "beforeTotals": [
+          1,
+          4,
+          3
+        ],
+        "returnedTotals": [
+          0,
+          3,
+          2
+        ]
+      }
+    },
+    {
+      "game": "ONDE",
+      "level": 5,
+      "action": 36,
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 11,
+          "y": 2
+        }
+      },
+      "family": "sic_verify_periodic_profile_alignment",
+      "criterion": "profiles.select_required_contributor",
+      "inherited": {
+        "why": "The gauges read 0 of 3, 3 of 3, 2 of 4 pixels from left to right. Select pattern 2 from the left so the following moves can shift it. The shortest route found with the measured controls takes 3 commands. Search order breaks the tie with another shortest route. Then press Left → click the right shared button. The gauges should reach 3 of 3, 3 of 3, 4 of 4 pixels.",
+        "check": "The selection should change while all gauge readings stay the same.",
+        "observed": "Pattern 2 is selected. The gauge readings stayed the same."
+      },
+      "composed": {
+        "why": "The gauge at pixel (14, 60) shows 0 of 3 pixels. The gauge at pixel (35, 60) shows all 3 pixels. The gauge at pixel (54, 60) shows 2 of 4 pixels. The following shift requires the selection of the purple pattern at pixel (12, 3). The search found the shortest route of 3 commands to the match of all targets. The remaining sequence uses Left and Click at pixel (59, 4). The order of the search resolves the tie of the shortest routes.",
+        "check": "Check whether the purple pattern at pixel (12, 3) is the selected pattern. Check whether the gauges remain unchanged.",
+        "observed": "52 pixels changed."
+      },
+      "proposedObserved": "The purple pattern at pixel (12, 3) is the selected pattern. The gauge at pixel (14, 60) shows 0 of 3 pixels. The gauge at pixel (35, 60) shows all 3 pixels. The gauge at pixel (54, 60) shows 2 of 4 pixels. The heights of the gauges stayed unchanged. The return supports the prediction of the current step.",
+      "proposedSchema": "sic.periodic-profile-return.v1",
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:36:frame:3700aa6968a193a7",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:37:frame:b45082b4ee4ba530",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:34:frame:03f8ed850d010bc2",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:36:frame:3700aa6968a193a7",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:32:frame:c99282d254aa2604",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:33:frame:7afeb8e3c4fa8aed",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:35:frame:ca7bf9af5d903ed0"
+        ],
+        "file": "lot5-artifacts/series-34-final.jsonl.audit.jsonl",
+        "offset": 39126739,
+        "bytes": 292450,
+        "sha256": "9f3f723a9f1ad1d99a730f9e7914c2be7d7fbc15a6c65ee8935a4a18830d3c6d"
+      },
+      "rawLineVerified": true,
+      "fieldReview": {
+        "why": {
+          "status": "candidate_for_common_admission",
+          "reason": "The measured gauges, selected pattern, shift and remaining route are linked; conditional reverse and temporary gap increases remain explicit."
+        },
+        "check": {
+          "status": "candidate_for_common_admission",
+          "reason": "The selected pattern or predicted gauge readings name what the current action must establish."
+        },
+        "observed": {
+          "status": "retain_orange",
+          "reason": "Generic changed pixels or completion does not report the profile shift, measured gauges or the usable next step."
+        }
+      },
+      "proposedObservedReview": {
+        "status": "candidate_for_common_admission",
+        "reason": "The measured shift, selection and gauges answer the current prediction; reverse support is kept separate from the remaining unconfirmed route."
+      },
+      "measuredFacts": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:36:frame:3700aa6968a193a7",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:37:frame:b45082b4ee4ba530",
+        "actualShifts": [
+          0,
+          0,
+          0
+        ],
+        "expectedShifts": [
+          0,
+          0,
+          0
+        ],
+        "expectedSelected": 1,
+        "predictionMatched": true,
+        "frameIndex": null,
+        "completedLevel": null,
+        "reverseWasKnown": false,
+        "reverseTestedHere": false,
+        "remainingReverseUnconfirmed": false,
+        "beforeTotals": [
+          0,
+          3,
+          2
+        ],
+        "returnedTotals": [
+          0,
+          3,
+          2
+        ]
+      }
+    },
+    {
+      "game": "ONDE",
+      "level": 5,
+      "action": 37,
+      "command": {
+        "id": 3
+      },
+      "family": "sic_verify_periodic_profile_alignment",
+      "criterion": "profiles.reuse_shift_in_shortest_sum_route",
+      "inherited": {
+        "why": "The gauges read 0 of 3, 3 of 3, 2 of 4 pixels from left to right. Reuse Left to shift pattern 2 from the left. The shortest route found with the measured controls takes 2 commands. Search order breaks the tie with another shortest route. The total gap to the marks grows from 5 to 8 pixels on this step. Then click the right shared button. The gauges should reach 3 of 3, 3 of 3, 4 of 4 pixels.",
+        "check": "After this move the gauges should read 0 of 3, 2 of 3, 0 of 4 pixels, from left to right.",
+        "observed": "Pattern 2 shifted 1 column left. Gauge heights are now 0 of 3, 2 of 3, 0 of 4 pixels, from left to right."
+      },
+      "composed": {
+        "why": "The gauge at pixel (14, 60) shows 0 of 3 pixels. The gauge at pixel (35, 60) shows all 3 pixels. The gauge at pixel (54, 60) shows 2 of 4 pixels. The earlier returns supported the shift of Left. The purple pattern at pixel (12, 3) would match a leftward shift of 1 column. The current step would increase the total gap from 5 pixels to 8 pixels. The search found the shortest route of 2 commands to the match of all targets. The remaining sequence uses Click at pixel (59, 4). The order of the search resolves the tie of the shortest routes.",
+        "check": "The gauge at pixel (14, 60) should show 0 of 3 pixels. The gauge at pixel (35, 60) should show 2 of 3 pixels. The gauge at pixel (54, 60) should show 0 of 4 pixels.",
+        "observed": "91 pixels changed."
+      },
+      "proposedObserved": "The selection stayed unchanged. The purple pattern at pixel (12, 3) matched a leftward shift of 1 column. The gauge at pixel (14, 60) shows 0 of 3 pixels. The gauge at pixel (35, 60) shows 2 of 3 pixels. The gauge at pixel (54, 60) shows 0 of 4 pixels. The return supports the prediction of the current step.",
+      "proposedSchema": "sic.periodic-profile-return.v1",
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:37:frame:b45082b4ee4ba530",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:38:frame:177d009a3b269b6e",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:9:frame:1efcb9610b69568f",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:37:frame:b45082b4ee4ba530",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:33:frame:7afeb8e3c4fa8aed",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:34:frame:03f8ed850d010bc2",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:35:frame:ca7bf9af5d903ed0",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:36:frame:3700aa6968a193a7"
+        ],
+        "file": "lot5-artifacts/series-34-final.jsonl.audit.jsonl",
+        "offset": 39419189,
+        "bytes": 305163,
+        "sha256": "9b1265e9466fe0291e0740f93588d51cd29b2ca3e06c5a828d22b703f8ef9633"
+      },
+      "rawLineVerified": true,
+      "fieldReview": {
+        "why": {
+          "status": "candidate_for_common_admission",
+          "reason": "The measured gauges, selected pattern, shift and remaining route are linked; conditional reverse and temporary gap increases remain explicit."
+        },
+        "check": {
+          "status": "candidate_for_common_admission",
+          "reason": "The selected pattern or predicted gauge readings name what the current action must establish."
+        },
+        "observed": {
+          "status": "retain_orange",
+          "reason": "Generic changed pixels or completion does not report the profile shift, measured gauges or the usable next step."
+        }
+      },
+      "proposedObservedReview": {
+        "status": "candidate_for_common_admission",
+        "reason": "The measured shift, selection and gauges answer the current prediction; reverse support is kept separate from the remaining unconfirmed route."
+      },
+      "measuredFacts": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:37:frame:b45082b4ee4ba530",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:38:frame:177d009a3b269b6e",
+        "actualShifts": [
+          0,
+          -1,
+          0
+        ],
+        "expectedShifts": [
+          0,
+          -1,
+          0
+        ],
+        "expectedSelected": 1,
+        "predictionMatched": true,
+        "frameIndex": null,
+        "completedLevel": null,
+        "reverseWasKnown": false,
+        "reverseTestedHere": false,
+        "remainingReverseUnconfirmed": false,
+        "beforeTotals": [
+          0,
+          3,
+          2
+        ],
+        "returnedTotals": [
+          0,
+          2,
+          0
+        ]
+      }
+    },
+    {
+      "game": "ONDE",
+      "level": 5,
+      "action": 38,
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 58,
+          "y": 3
+        }
+      },
+      "family": "sic_verify_periodic_profile_alignment",
+      "criterion": "profiles.reuse_shift_in_shortest_sum_route",
+      "inherited": {
+        "why": "The gauges read 0 of 3, 2 of 3, 0 of 4 pixels from left to right. Reuse the observed response to the right button. The patterns shifted 1, 2, and 3 columns right, in the order of their selectors. This measured move reaches every target.",
+        "check": "After this move the gauges should read 3 of 3, 3 of 3, 4 of 4 pixels, from left to right.",
+        "observed": "The patterns shifted 1, 2, and 3 columns right, in the order of their selectors. The winning animation shows every gauge reaching its marked height. From left to right, the readings are 3 of 3, 3 of 3, 4 of 4 pixels. The game recorded another completed level."
+      },
+      "composed": {
+        "why": "The gauge at pixel (14, 60) shows 0 of 3 pixels. The gauge at pixel (35, 60) shows 2 of 3 pixels. The gauge at pixel (54, 60) shows 0 of 4 pixels. The earlier returns supported the shift of Click at pixel (59, 4). The cyan pattern at pixel (5, 3) would match a rightward shift of 1 column. The purple pattern at pixel (12, 3) would match a rightward shift of 2 columns. The red pattern at pixel (19, 3) would match a rightward shift of 3 columns. The search found the shortest route of 1 command to the match of all targets.",
+        "check": "The gauge at pixel (14, 60) should show all 3 pixels. The gauge at pixel (35, 60) should show all 3 pixels. The gauge at pixel (54, 60) should show all 4 pixels.",
+        "observed": "SIC completed level 5."
+      },
+      "proposedObserved": "The selection stayed unchanged. The cyan pattern at pixel (5, 3) matched a rightward shift of 1 column. The purple pattern at pixel (12, 3) matched a rightward shift of 2 columns. The red pattern at pixel (19, 3) matched a rightward shift of 3 columns. The gauge at pixel (14, 60) shows all 3 pixels. The gauge at pixel (35, 60) shows all 3 pixels. The gauge at pixel (54, 60) shows all 4 pixels. The return supports the prediction of the current step. The game recorded the completion of level 5.",
+      "proposedSchema": "sic.periodic-profile-return.v1",
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:38:frame:177d009a3b269b6e",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:39:frame:22aa838de4cf8f44",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:34:frame:03f8ed850d010bc2",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:38:frame:177d009a3b269b6e",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:35:frame:ca7bf9af5d903ed0",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:36:frame:3700aa6968a193a7",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:37:frame:b45082b4ee4ba530"
+        ],
+        "file": "lot5-artifacts/series-34-final.jsonl.audit.jsonl",
+        "offset": 39724352,
+        "bytes": 541913,
+        "sha256": "b76544cb6d11b1f144dfdb5c0fe0889cea728f1b43d943c561239a816da040b3"
+      },
+      "rawLineVerified": true,
+      "fieldReview": {
+        "why": {
+          "status": "candidate_for_common_admission",
+          "reason": "The measured gauges, selected pattern, shift and remaining route are linked; conditional reverse and temporary gap increases remain explicit."
+        },
+        "check": {
+          "status": "candidate_for_common_admission",
+          "reason": "The selected pattern or predicted gauge readings name what the current action must establish."
+        },
+        "observed": {
+          "status": "retain_orange",
+          "reason": "Generic changed pixels or completion does not report the profile shift, measured gauges or the usable next step."
+        }
+      },
+      "proposedObservedReview": {
+        "status": "retain_orange",
+        "reason": "The measured old-board values are correct but their winning-animation frame is not named, unlike the inherited return."
+      },
+      "measuredFacts": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:38:frame:177d009a3b269b6e",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:39:frame:22aa838de4cf8f44",
+        "actualShifts": [
+          1,
+          2,
+          3
+        ],
+        "expectedShifts": [
+          1,
+          2,
+          3
+        ],
+        "expectedSelected": 1,
+        "predictionMatched": true,
+        "frameIndex": 0,
+        "completedLevel": 5,
+        "reverseWasKnown": false,
+        "reverseTestedHere": false,
+        "remainingReverseUnconfirmed": false,
+        "beforeTotals": [
+          0,
+          2,
+          0
+        ],
+        "returnedTotals": [
+          3,
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "game": "ONDE",
+      "level": 6,
+      "action": 39,
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 58,
+          "y": 3
+        }
+      },
+      "family": "sic_verify_periodic_profile_alignment",
+      "criterion": "profiles.test_shared_shift",
+      "inherited": {
+        "why": "The gauges read 1 of 7, 5 of 2, 3 of 3 pixels from left to right. Directional controls already move the selected pattern. The two matching buttons could move several patterns together. SIC tests the right one first to measure its effect.",
+        "check": "Measure the shift of each pattern and check that the same pattern stays selected.",
+        "observed": "Pattern 1 shifted 1 column right. Pattern 2 shifted 2 columns right. Pattern 3 shifted 3 columns right. Gauge heights are now 2 of 7, 3 of 2, 6 of 3 pixels, from left to right."
+      },
+      "composed": {
+        "why": "The gauge at pixel (12, 60) shows 1 of 7 pixels. The gauge at pixel (34, 60) shows 5 of 2 pixels. The gauge at pixel (55, 60) shows all 3 pixels. The measured directions moved the cyan pattern at pixel (5, 3). 2 buttons match the appearance. Click at pixel (59, 4) tests the shared shift before the leftmost button at pixel (48, 4).",
+        "check": "Compare the position of all patterns. Check whether the selection remains unchanged.",
+        "observed": "353 pixels changed."
+      },
+      "proposedObserved": "The selection stayed unchanged. The cyan pattern at pixel (5, 3) matched a rightward shift of 1 column. The purple pattern at pixel (12, 3) matched a rightward shift of 2 columns. The red pattern at pixel (19, 3) matched a rightward shift of 3 columns. The gauge at pixel (12, 60) shows 2 of 7 pixels. The gauge at pixel (34, 60) shows 3 of 2 pixels. The gauge at pixel (55, 60) shows 6 of 3 pixels. The return supports the shared shift.",
+      "proposedSchema": "sic.periodic-profile-return.v1",
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:39:frame:22aa838de4cf8f44",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:40:frame:0af64a3f4b5c41d2",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:9:frame:1efcb9610b69568f",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:39:frame:22aa838de4cf8f44",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:35:frame:ca7bf9af5d903ed0",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:36:frame:3700aa6968a193a7",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:37:frame:b45082b4ee4ba530",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:38:frame:177d009a3b269b6e"
+        ],
+        "file": "lot5-artifacts/series-34-final.jsonl.audit.jsonl",
+        "offset": 40266265,
+        "bytes": 537850,
+        "sha256": "6d5ed15c0642c66a24f012c42db241ba532cb1f9c2d7a4117c25f3a9084513a1"
+      },
+      "rawLineVerified": true,
+      "fieldReview": {
+        "why": {
+          "status": "candidate_for_common_admission",
+          "reason": "The measured gauges, selected pattern, shift and remaining route are linked; conditional reverse and temporary gap increases remain explicit."
+        },
+        "check": {
+          "status": "candidate_for_common_admission",
+          "reason": "The selected pattern or predicted gauge readings name what the current action must establish."
+        },
+        "observed": {
+          "status": "retain_orange",
+          "reason": "Generic changed pixels or completion does not report the profile shift, measured gauges or the usable next step."
+        }
+      },
+      "proposedObservedReview": {
+        "status": "candidate_for_common_admission",
+        "reason": "The measured shift, selection and gauges answer the current prediction; reverse support is kept separate from the remaining unconfirmed route."
+      },
+      "measuredFacts": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:39:frame:22aa838de4cf8f44",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:40:frame:0af64a3f4b5c41d2",
+        "actualShifts": [
+          1,
+          2,
+          3
+        ],
+        "expectedShifts": null,
+        "expectedSelected": 0,
+        "predictionMatched": true,
+        "frameIndex": null,
+        "completedLevel": null,
+        "reverseWasKnown": false,
+        "reverseTestedHere": false,
+        "remainingReverseUnconfirmed": false,
+        "beforeTotals": [
+          1,
+          5,
+          3
+        ],
+        "returnedTotals": [
+          2,
+          3,
+          6
+        ]
+      }
+    },
+    {
+      "game": "ONDE",
+      "level": 6,
+      "action": 40,
+      "command": {
+        "id": 4
+      },
+      "family": "sic_verify_periodic_profile_alignment",
+      "criterion": "profiles.reuse_shift_in_shortest_sum_route",
+      "inherited": {
+        "why": "The gauges read 2 of 7, 3 of 2, 6 of 3 pixels from left to right. Reuse Right to shift pattern 1 from the left. The shortest route the model found takes 5 commands if the left control reverses the measured shifts. Search order breaks the tie with another shortest route. The total gap to the marks grows from 9 to 10 pixels on this step. Then press Right → press Right → click the left shared button → click the left shared button. The gauges should reach 7 of 7, 2 of 2, 3 of 3 pixels.",
+        "check": "After this move the gauges should read 3 of 7, 1 of 2, 8 of 3 pixels, from left to right.",
+        "observed": "Pattern 1 shifted 1 column right. Gauge heights are now 3 of 7, 1 of 2, 8 of 3 pixels, from left to right."
+      },
+      "composed": {
+        "why": "The gauge at pixel (12, 60) shows 2 of 7 pixels. The gauge at pixel (34, 60) shows 3 of 2 pixels. The gauge at pixel (55, 60) shows 6 of 3 pixels. The earlier returns supported the shift of Right. The cyan pattern at pixel (5, 3) would match a rightward shift of 1 column. The current step would increase the total gap from 9 pixels to 10 pixels. The search found the shortest route of 5 commands to the match of all targets if the leftmost button at pixel (48, 4) reverses the measured shifts. The remaining sequence uses Right, Right, Click at pixel (48, 4), and Click at pixel (48, 4). The order of the search resolves the tie of the shortest routes.",
+        "check": "The gauge at pixel (12, 60) should show 3 of 7 pixels. The gauge at pixel (34, 60) should show 1 of 2 pixels. The gauge at pixel (55, 60) should show 8 of 3 pixels.",
+        "observed": "119 pixels changed."
+      },
+      "proposedObserved": "The selection stayed unchanged. The cyan pattern at pixel (5, 3) matched a rightward shift of 1 column. The gauge at pixel (12, 60) shows 3 of 7 pixels. The gauge at pixel (34, 60) shows 1 of 2 pixels. The gauge at pixel (55, 60) shows 8 of 3 pixels. The return supports the prediction of the current step. The reverse shift of the leftmost button at pixel (48, 4) remains unconfirmed.",
+      "proposedSchema": "sic.periodic-profile-return.v1",
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:40:frame:0af64a3f4b5c41d2",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:41:frame:071d87d769d1042e",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:10:frame:70b7b529acdd9700",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:40:frame:0af64a3f4b5c41d2",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:37:frame:b45082b4ee4ba530",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:38:frame:177d009a3b269b6e",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:39:frame:22aa838de4cf8f44"
+        ],
+        "file": "lot5-artifacts/series-34-final.jsonl.audit.jsonl",
+        "offset": 40804115,
+        "bytes": 341040,
+        "sha256": "18a686d17e2681ede99cd530e953d3d75635aff38b2dd983d33d4fbf3e0424ad"
+      },
+      "rawLineVerified": true,
+      "fieldReview": {
+        "why": {
+          "status": "candidate_for_common_admission",
+          "reason": "The measured gauges, selected pattern, shift and remaining route are linked; conditional reverse and temporary gap increases remain explicit."
+        },
+        "check": {
+          "status": "candidate_for_common_admission",
+          "reason": "The selected pattern or predicted gauge readings name what the current action must establish."
+        },
+        "observed": {
+          "status": "retain_orange",
+          "reason": "Generic changed pixels or completion does not report the profile shift, measured gauges or the usable next step."
+        }
+      },
+      "proposedObservedReview": {
+        "status": "candidate_for_common_admission",
+        "reason": "The measured shift, selection and gauges answer the current prediction; reverse support is kept separate from the remaining unconfirmed route."
+      },
+      "measuredFacts": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:40:frame:0af64a3f4b5c41d2",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:41:frame:071d87d769d1042e",
+        "actualShifts": [
+          1,
+          0,
+          0
+        ],
+        "expectedShifts": [
+          1,
+          0,
+          0
+        ],
+        "expectedSelected": 0,
+        "predictionMatched": true,
+        "frameIndex": null,
+        "completedLevel": null,
+        "reverseWasKnown": false,
+        "reverseTestedHere": false,
+        "remainingReverseUnconfirmed": true,
+        "beforeTotals": [
+          2,
+          3,
+          6
+        ],
+        "returnedTotals": [
+          3,
+          1,
+          8
+        ]
+      }
+    },
+    {
+      "game": "ONDE",
+      "level": 6,
+      "action": 41,
+      "command": {
+        "id": 4
+      },
+      "family": "sic_verify_periodic_profile_alignment",
+      "criterion": "profiles.reuse_shift_in_shortest_sum_route",
+      "inherited": {
+        "why": "The gauges read 3 of 7, 1 of 2, 8 of 3 pixels from left to right. Reuse Right to shift pattern 1 from the left. The shortest route the model found takes 4 commands if the left control reverses the measured shifts. Search order breaks the tie with another shortest route. The total gap to the marks grows from 10 to 12 pixels on this step. Then press Right → click the left shared button → click the left shared button. The gauges should reach 7 of 7, 2 of 2, 3 of 3 pixels.",
+        "check": "After this move the gauges should read 3 of 7, 1 of 2, 10 of 3 pixels, from left to right.",
+        "observed": "Pattern 1 shifted 1 column right. Gauge heights are now 3 of 7, 1 of 2, 10 of 3 pixels, from left to right."
+      },
+      "composed": {
+        "why": "The gauge at pixel (12, 60) shows 3 of 7 pixels. The gauge at pixel (34, 60) shows 1 of 2 pixels. The gauge at pixel (55, 60) shows 8 of 3 pixels. The earlier returns supported the shift of Right. The cyan pattern at pixel (5, 3) would match a rightward shift of 1 column. The current step would increase the total gap from 10 pixels to 12 pixels. The search found the shortest route of 4 commands to the match of all targets if the leftmost button at pixel (48, 4) reverses the measured shifts. The remaining sequence uses Right, Click at pixel (48, 4), and Click at pixel (48, 4). The order of the search resolves the tie of the shortest routes.",
+        "check": "The gauge at pixel (12, 60) should show 3 of 7 pixels. The gauge at pixel (34, 60) should show 1 of 2 pixels. The gauge at pixel (55, 60) should show 10 of 3 pixels.",
+        "observed": "93 pixels changed."
+      },
+      "proposedObserved": "The selection stayed unchanged. The cyan pattern at pixel (5, 3) matched a rightward shift of 1 column. The gauge at pixel (12, 60) shows 3 of 7 pixels. The gauge at pixel (34, 60) shows 1 of 2 pixels. The gauge at pixel (55, 60) shows 10 of 3 pixels. The return supports the prediction of the current step. The reverse shift of the leftmost button at pixel (48, 4) remains unconfirmed.",
+      "proposedSchema": "sic.periodic-profile-return.v1",
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:41:frame:071d87d769d1042e",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:42:frame:d40c879a97f92482",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:10:frame:70b7b529acdd9700",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:41:frame:071d87d769d1042e",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:38:frame:177d009a3b269b6e",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:39:frame:22aa838de4cf8f44",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:40:frame:0af64a3f4b5c41d2"
+        ],
+        "file": "lot5-artifacts/series-34-final.jsonl.audit.jsonl",
+        "offset": 41145155,
+        "bytes": 344071,
+        "sha256": "38502fa2f35ad16940f141ee840bbe201b4209bf2372e8499b6258157d1ede58"
+      },
+      "rawLineVerified": true,
+      "fieldReview": {
+        "why": {
+          "status": "candidate_for_common_admission",
+          "reason": "The measured gauges, selected pattern, shift and remaining route are linked; conditional reverse and temporary gap increases remain explicit."
+        },
+        "check": {
+          "status": "candidate_for_common_admission",
+          "reason": "The selected pattern or predicted gauge readings name what the current action must establish."
+        },
+        "observed": {
+          "status": "retain_orange",
+          "reason": "Generic changed pixels or completion does not report the profile shift, measured gauges or the usable next step."
+        }
+      },
+      "proposedObservedReview": {
+        "status": "candidate_for_common_admission",
+        "reason": "The measured shift, selection and gauges answer the current prediction; reverse support is kept separate from the remaining unconfirmed route."
+      },
+      "measuredFacts": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:41:frame:071d87d769d1042e",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:42:frame:d40c879a97f92482",
+        "actualShifts": [
+          1,
+          0,
+          0
+        ],
+        "expectedShifts": [
+          1,
+          0,
+          0
+        ],
+        "expectedSelected": 0,
+        "predictionMatched": true,
+        "frameIndex": null,
+        "completedLevel": null,
+        "reverseWasKnown": false,
+        "reverseTestedHere": false,
+        "remainingReverseUnconfirmed": true,
+        "beforeTotals": [
+          3,
+          1,
+          8
+        ],
+        "returnedTotals": [
+          3,
+          1,
+          10
+        ]
+      }
+    },
+    {
+      "game": "ONDE",
+      "level": 6,
+      "action": 42,
+      "command": {
+        "id": 4
+      },
+      "family": "sic_verify_periodic_profile_alignment",
+      "criterion": "profiles.reuse_shift_in_shortest_sum_route",
+      "inherited": {
+        "why": "The gauges read 3 of 7, 1 of 2, 10 of 3 pixels from left to right. Reuse Right to shift pattern 1 from the left. The shortest route the model found takes 3 commands if the left control reverses the measured shifts. Search order breaks the tie with another shortest route.",
+        "check": "After this move the gauges should read 1 of 7, 2 of 2, 8 of 3 pixels, from left to right.",
+        "observed": "Pattern 1 shifted 1 column right. Gauge heights are now 1 of 7, 2 of 2, 8 of 3 pixels, from left to right."
+      },
+      "composed": {
+        "why": "The gauge at pixel (12, 60) shows 3 of 7 pixels. The gauge at pixel (34, 60) shows 1 of 2 pixels. The gauge at pixel (55, 60) shows 10 of 3 pixels. The earlier returns supported the shift of Right. The cyan pattern at pixel (5, 3) would match a rightward shift of 1 column. The search found the shortest route of 3 commands to the match of all targets if the leftmost button at pixel (48, 4) reverses the measured shifts. The remaining sequence uses Click at pixel (48, 4) and Click at pixel (48, 4). The order of the search resolves the tie of the shortest routes.",
+        "check": "The gauge at pixel (12, 60) should show 1 of 7 pixels. The gauge at pixel (34, 60) should show both pixels. The gauge at pixel (55, 60) should show 8 of 3 pixels.",
+        "observed": "123 pixels changed."
+      },
+      "proposedObserved": "The selection stayed unchanged. The cyan pattern at pixel (5, 3) matched a rightward shift of 1 column. The gauge at pixel (12, 60) shows 1 of 7 pixels. The gauge at pixel (34, 60) shows both pixels. The gauge at pixel (55, 60) shows 8 of 3 pixels. The return supports the prediction of the current step. The reverse shift of the leftmost button at pixel (48, 4) remains unconfirmed.",
+      "proposedSchema": "sic.periodic-profile-return.v1",
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:42:frame:d40c879a97f92482",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:43:frame:54b0c499af38571a",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:10:frame:70b7b529acdd9700",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:42:frame:d40c879a97f92482",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:38:frame:177d009a3b269b6e",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:39:frame:22aa838de4cf8f44",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:40:frame:0af64a3f4b5c41d2",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:41:frame:071d87d769d1042e"
+        ],
+        "file": "lot5-artifacts/series-34-final.jsonl.audit.jsonl",
+        "offset": 41489226,
+        "bytes": 343649,
+        "sha256": "cfc468cad938b69c0eb297e8baf448548b15387d75867f1b7bbcdf0350c6eb8c"
+      },
+      "rawLineVerified": true,
+      "fieldReview": {
+        "why": {
+          "status": "candidate_for_common_admission",
+          "reason": "The measured gauges, selected pattern, shift and remaining route are linked; conditional reverse and temporary gap increases remain explicit."
+        },
+        "check": {
+          "status": "candidate_for_common_admission",
+          "reason": "The selected pattern or predicted gauge readings name what the current action must establish."
+        },
+        "observed": {
+          "status": "retain_orange",
+          "reason": "Generic changed pixels or completion does not report the profile shift, measured gauges or the usable next step."
+        }
+      },
+      "proposedObservedReview": {
+        "status": "candidate_for_common_admission",
+        "reason": "The measured shift, selection and gauges answer the current prediction; reverse support is kept separate from the remaining unconfirmed route."
+      },
+      "measuredFacts": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:42:frame:d40c879a97f92482",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:43:frame:54b0c499af38571a",
+        "actualShifts": [
+          1,
+          0,
+          0
+        ],
+        "expectedShifts": [
+          1,
+          0,
+          0
+        ],
+        "expectedSelected": 0,
+        "predictionMatched": true,
+        "frameIndex": null,
+        "completedLevel": null,
+        "reverseWasKnown": false,
+        "reverseTestedHere": false,
+        "remainingReverseUnconfirmed": true,
+        "beforeTotals": [
+          3,
+          1,
+          10
+        ],
+        "returnedTotals": [
+          1,
+          2,
+          8
+        ]
+      }
+    },
+    {
+      "game": "ONDE",
+      "level": 6,
+      "action": 43,
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 47,
+          "y": 3
+        }
+      },
+      "family": "sic_verify_periodic_profile_alignment",
+      "criterion": "profiles.test_inverse_shared_shift",
+      "inherited": {
+        "why": "The gauges read 1 of 7, 2 of 2, 8 of 3 pixels from left to right. An observed click on the right control shifted the patterns. The patterns shifted 1, 2, and 3 columns right, in the order of their selectors. SIC tests whether the matching control on the left reverses those shifts. The shortest route the model found takes 2 commands if the left control reverses the measured shifts.",
+        "check": "If the shifts reverse, the gauges should read 3 of 7, 3 of 2, 8 of 3 pixels, from left to right.",
+        "observed": "Pattern 1 shifted 1 column left. Pattern 2 shifted 2 columns left. Pattern 3 shifted 3 columns left. Gauge heights are now 3 of 7, 3 of 2, 8 of 3 pixels, from left to right."
+      },
+      "composed": {
+        "why": "The gauge at pixel (12, 60) shows 1 of 7 pixels. The gauge at pixel (34, 60) shows both pixels. The gauge at pixel (55, 60) shows 8 of 3 pixels. The earlier return supported the shift of the rightmost button at pixel (59, 4). Click at pixel (48, 4) tests the reverse shift. The cyan pattern at pixel (5, 3) would match a leftward shift of 1 column. The purple pattern at pixel (12, 3) would match a leftward shift of 2 columns. The red pattern at pixel (19, 3) would match a leftward shift of 3 columns. The search found the shortest route of 2 commands to the match of all targets if the leftmost button at pixel (48, 4) reverses the measured shifts. The remaining sequence uses Click at pixel (48, 4).",
+        "check": "The gauge at pixel (12, 60) should show 3 of 7 pixels. The gauge at pixel (34, 60) should show 3 of 2 pixels. The gauge at pixel (55, 60) should show 8 of 3 pixels. Check whether the leftmost button at pixel (48, 4) reverses the measured shifts.",
+        "observed": "350 pixels changed."
+      },
+      "proposedObserved": "The selection stayed unchanged. The cyan pattern at pixel (5, 3) matched a leftward shift of 1 column. The purple pattern at pixel (12, 3) matched a leftward shift of 2 columns. The red pattern at pixel (19, 3) matched a leftward shift of 3 columns. The gauge at pixel (12, 60) shows 3 of 7 pixels. The gauge at pixel (34, 60) shows 3 of 2 pixels. The gauge at pixel (55, 60) shows 8 of 3 pixels. The return supports the prediction of the current step. The return supports the reverse shift of the leftmost button at pixel (48, 4).",
+      "proposedSchema": "sic.periodic-profile-return.v1",
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:43:frame:54b0c499af38571a",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:44:frame:652e100f15adad67",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:40:frame:0af64a3f4b5c41d2",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:43:frame:54b0c499af38571a",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:39:frame:22aa838de4cf8f44",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:41:frame:071d87d769d1042e",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:42:frame:d40c879a97f92482"
+        ],
+        "file": "lot5-artifacts/series-34-final.jsonl.audit.jsonl",
+        "offset": 41832875,
+        "bytes": 348511,
+        "sha256": "b5bcf6029285929b242b3d64848c0d50c3e4e9113796155266417404805a9f5f"
+      },
+      "rawLineVerified": true,
+      "fieldReview": {
+        "why": {
+          "status": "candidate_for_common_admission",
+          "reason": "The measured gauges, selected pattern, shift and remaining route are linked; conditional reverse and temporary gap increases remain explicit."
+        },
+        "check": {
+          "status": "retain_orange",
+          "reason": "Three projected readings precede the reverse-button test without saying that those readings depend on the still-untested inverse shift."
+        },
+        "observed": {
+          "status": "retain_orange",
+          "reason": "Generic changed pixels or completion does not report the profile shift, measured gauges or the usable next step."
+        }
+      },
+      "proposedObservedReview": {
+        "status": "candidate_for_common_admission",
+        "reason": "The measured shift, selection and gauges answer the current prediction; reverse support is kept separate from the remaining unconfirmed route."
+      },
+      "measuredFacts": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:43:frame:54b0c499af38571a",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:44:frame:652e100f15adad67",
+        "actualShifts": [
+          -1,
+          -2,
+          -3
+        ],
+        "expectedShifts": [
+          -1,
+          -2,
+          -3
+        ],
+        "expectedSelected": 0,
+        "predictionMatched": true,
+        "frameIndex": null,
+        "completedLevel": null,
+        "reverseWasKnown": false,
+        "reverseTestedHere": true,
+        "remainingReverseUnconfirmed": false,
+        "beforeTotals": [
+          1,
+          2,
+          8
+        ],
+        "returnedTotals": [
+          3,
+          3,
+          8
+        ]
+      }
+    },
+    {
+      "game": "ONDE",
+      "level": 6,
+      "action": 44,
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 47,
+          "y": 3
+        }
+      },
+      "family": "sic_verify_periodic_profile_alignment",
+      "criterion": "profiles.reuse_shift_in_shortest_sum_route",
+      "inherited": {
+        "why": "The gauges read 3 of 7, 3 of 2, 8 of 3 pixels from left to right. Reuse the observed response to the left button. The patterns shifted 1, 2, and 3 columns left, in the order of their selectors. This measured move reaches every target.",
+        "check": "After this move the gauges should read 7 of 7, 2 of 2, 3 of 3 pixels, from left to right.",
+        "observed": "The patterns shifted 1, 2, and 3 columns left, in the order of their selectors. The winning animation shows every gauge reaching its marked height. From left to right, the readings are 7 of 7, 2 of 2, 3 of 3 pixels. The game recorded another completed level."
+      },
+      "composed": {
+        "why": "The gauge at pixel (12, 60) shows 3 of 7 pixels. The gauge at pixel (34, 60) shows 3 of 2 pixels. The gauge at pixel (55, 60) shows 8 of 3 pixels. The earlier returns supported the shift of Click at pixel (48, 4). The cyan pattern at pixel (5, 3) would match a leftward shift of 1 column. The purple pattern at pixel (12, 3) would match a leftward shift of 2 columns. The red pattern at pixel (19, 3) would match a leftward shift of 3 columns. The search found the shortest route of 1 command to the match of all targets.",
+        "check": "The gauge at pixel (12, 60) should show all 7 pixels. The gauge at pixel (34, 60) should show both pixels. The gauge at pixel (55, 60) should show all 3 pixels.",
+        "observed": "SIC completed level 6."
+      },
+      "proposedObserved": "The selection stayed unchanged. The cyan pattern at pixel (5, 3) matched a leftward shift of 1 column. The purple pattern at pixel (12, 3) matched a leftward shift of 2 columns. The red pattern at pixel (19, 3) matched a leftward shift of 3 columns. The gauge at pixel (12, 60) shows all 7 pixels. The gauge at pixel (34, 60) shows both pixels. The gauge at pixel (55, 60) shows all 3 pixels. The return supports the prediction of the current step. The return supports the reverse shift of the leftmost button at pixel (48, 4). The game recorded the completion of level 6.",
+      "proposedSchema": "sic.periodic-profile-return.v1",
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:44:frame:652e100f15adad67",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:45:frame:91e571e9d6d7c331",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:44:frame:652e100f15adad67",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:40:frame:0af64a3f4b5c41d2",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:41:frame:071d87d769d1042e",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:42:frame:d40c879a97f92482",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:43:frame:54b0c499af38571a"
+        ],
+        "file": "lot5-artifacts/series-34-final.jsonl.audit.jsonl",
+        "offset": 42181386,
+        "bytes": 557188,
+        "sha256": "82363a8c17549a481524492ef6bf08e2c0f25976c06d31059ee1dfd2af3c4418"
+      },
+      "rawLineVerified": true,
+      "fieldReview": {
+        "why": {
+          "status": "candidate_for_common_admission",
+          "reason": "The measured gauges, selected pattern, shift and remaining route are linked; conditional reverse and temporary gap increases remain explicit."
+        },
+        "check": {
+          "status": "candidate_for_common_admission",
+          "reason": "The selected pattern or predicted gauge readings name what the current action must establish."
+        },
+        "observed": {
+          "status": "retain_orange",
+          "reason": "Generic changed pixels or completion does not report the profile shift, measured gauges or the usable next step."
+        }
+      },
+      "proposedObservedReview": {
+        "status": "retain_orange",
+        "reason": "The measured old-board values are correct but their winning-animation frame is not named, unlike the inherited return."
+      },
+      "measuredFacts": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:44:frame:652e100f15adad67",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:45:frame:91e571e9d6d7c331",
+        "actualShifts": [
+          -1,
+          -2,
+          -3
+        ],
+        "expectedShifts": [
+          -1,
+          -2,
+          -3
+        ],
+        "expectedSelected": 0,
+        "predictionMatched": true,
+        "frameIndex": 0,
+        "completedLevel": 6,
+        "reverseWasKnown": true,
+        "reverseTestedHere": true,
+        "remainingReverseUnconfirmed": false,
+        "beforeTotals": [
+          3,
+          3,
+          8
+        ],
+        "returnedTotals": [
+          7,
+          2,
+          3
+        ]
+      }
+    }
+  ]
+}

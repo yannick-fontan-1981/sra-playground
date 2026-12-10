@@ -1,0 +1,44 @@
+name: SIC lot 4 read-only F matrix projection
+on:
+  push:
+    branches: [codex/sic-clarity-lot-4]
+    paths:
+      - docs/diagnostics/sic-clarity-lot-4/matrix-source-request.json
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: sic-lot-4-f-matrix-projection
+  cancel-in-progress: false
+jobs:
+  projection:
+    name: Extract AS66 and LS19 historical F fields without replay
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 4f9d2632957dfafcb9752a870435ca91d6ac4bc4
+          path: frozen-f
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Check projection syntax
+        run: node --check docs/diagnostics/sic-clarity-lot-4/project-f-matrix.mjs
+      - name: Read only the two pinned F archives
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node docs/diagnostics/sic-clarity-lot-4/project-f-matrix.mjs docs/diagnostics/sic-clarity-lot-4/matrix-source-request.json frozen-f /tmp/sic-lot-4-f-matrix
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sic-lot-4-f-matrix-${{ github.sha }}-${{ github.run_attempt }}
+          path: /tmp/sic-lot-4-f-matrix/
+          if-no-files-found: error
+          retention-days: 30

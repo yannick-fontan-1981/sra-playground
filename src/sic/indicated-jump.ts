@@ -4,7 +4,7 @@ import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.t
 import { observedCompletionFrame } from './completion-evidence.ts';
 import { navigationPrimitives, resolveNavigationPrimitives } from './navigation-primitives.ts';
 import { sicNeedId } from './need-identity.ts';
-import { jumpChoiceRationale } from './choice-progress-rationales.ts';
+import { indicatedJumpChoiceRationale } from './choice-indicated-jump-rationale.ts';
 import { chooseLanding, landingModule } from './highlighted-route-card.ts';
 
 export const indicatedJumpId = 'sic_indicated_jump';
@@ -200,11 +200,11 @@ export function createSicIndicatedJump(family = indicatedJumpId): NativeFamily<P
                 : `Both routes project ${jumpCount(cost)} and start equally far away. The chosen landing came first in the search order.` };
       });
       const steps = [{ action, expected_after: local.refs.length ? point : null, point_binding: pointBinding,
-        resolutionExplanation: { why, choice: jumpChoiceRationale({ prepared: false, known: local.refs.length > 0, terminal,
+        resolutionExplanation: { why, choice: indicatedJumpChoiceRationale({ prepared: false, known: local.refs.length > 0, terminal,
           origin: scene.actor.point, target: point, exit: scene.terminal, face: scene.actor.face, nextFace: nextArrow?.face,
           candidates: available.map(candidate => ({ point: candidate, jumps: Number.isFinite(jumps(candidate)) ? jumps(candidate) : null,
             distance: distance(candidate, scene.actor.point) })), route: route ?? null, highlight: local.highlight,
-          tried: local.tried, pitch: scene.pitch,
+          tried: local.tried, pitch: scene.pitch, arrows: scene.arrows.map(({ point, face }) => ({ point, face })),
         }, evidence), expected: terminal ? 'Check whether the selection outline surrounds the exit marker and the game advances.'
           : nextArrow ? `Check whether the outline moves to ${jumpLocation(point)} and leaves the selected arrow pointing ${heading(nextArrow.face)}.`
             : 'Check whether the selection outline moves to the clicked arrow.',
@@ -218,9 +218,9 @@ export function createSicIndicatedJump(family = indicatedJumpId): NativeFamily<P
           { reason: 'Terminal aligned with the arrow at the projected landing', evidence });
         actions.push(terminal);
         steps.push({ action: terminal, expected_after: scene.terminal, point_binding: witness, resolutionExplanation: {
-          choice: jumpChoiceRationale({ prepared: true, known: true, terminal: true, origin: nextArrow.point,
+          choice: indicatedJumpChoiceRationale({ prepared: true, known: true, terminal: true, origin: nextArrow.point,
             target: scene.terminal, exit: scene.terminal, face: nextArrow.face, candidates: [], route: [scene.terminal],
-            highlight: local.highlight, tried: local.tried, pitch: scene.pitch,
+            highlight: local.highlight, tried: local.tried, pitch: scene.pitch, arrows: scene.arrows.map(({ point, face }) => ({ point, face })),
           }, evidence),
           why: 'The arrow at the projected landing points straight toward the exit. The next click is bound to that arrow after the landing is observed.',
           expected: 'Check whether the selection outline surrounds the exit marker and the game advances.',

@@ -1,0 +1,38 @@
+{
+  "game": "TRCP",
+  "sourceSha": "5816893f05203f89f96ed6cbf6d56ae3f9e5a780",
+  "scope": "All 240 native actions in chronological order; 720 inherited/composed fields plus 186 separate family-return candidates. The active composed display only is scored.",
+  "score": 3.5,
+  "axes": {
+    "clarity": {
+      "score": 3.5,
+      "reason": "Concrete routes, coordinates and counts; initial source/goal and reuse links remain implicit at 23 connection starts. Shared palette names obscure eight mixture decisions."
+    },
+    "fidelity": {
+      "score": 3,
+      "reason": "Why and Check retain most useful details; all 240 active Observed fields lose action-specific evidence. Five Check color fields remain ambiguous under the common palette mapping."
+    },
+    "continuity": {
+      "score": 2.5,
+      "reason": "Progress counts connect successive openings, but 17 new-connection reuses omit the causal step, and the active return does not say what the outcome permits next."
+    },
+    "evidence": {
+      "score": 3.5,
+      "reason": "All 240 native raw-line SHA256 anchors verified; reused recipes link to earlier native before/after refs. Eleven decisive image pairs inspected; ordinary outlet-fill crops omit the outlet despite full public raster and typed evidence."
+    },
+    "decisiveCoverage": {
+      "score": 5,
+      "numerator": 20,
+      "denominator": 20,
+      "variants": 10,
+      "method": "Existing selectDecisiveMoments, parent-generated decisive-coverage.json. Presence only; not semantic admission."
+    }
+  },
+  "historical": {
+    "F": {
+      "score": 1.9,
+      "scope": "Historical limited F samples A1/A143/A240; preserved unchanged"
+    }
+  },
+  "admission": "No automatic white qualification; active Observed remains orange. Proposed returns are separately qualified and are not included as active rendering."
+}

@@ -1,4 +1,4 @@
-import { portChoiceRationale } from './choice-route-rationales.ts';
+import { portPairingChoiceRationale, portPairingLandmarks } from './choice-port-pairing.ts';
 import { maximumCommittedActions } from './plan-step.ts';
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import type { NativeBox, NativeCommand, NativeCompletionWitness, NativeExecution, NativeFamily, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
@@ -39,7 +39,8 @@ type Strategy = keyof typeof portPairingStrategies;
 export const portPairingCardStrategies = { ...portPairingStrategies, P02: navigationPrimitives.P02, P05: navigationPrimitives.P05 };
 type Local = { epoch: number; model: PortModel; poses: readonly PortPose[]; active: number | null; motion: Record<string, Point>;
   rotate: { action: string; turn: number } | null; attempts: string[]; evidence: string[]; blockedOverlap: boolean; stopped: boolean; frame: string;
-  control?: GeometryControl | null; reshaped?: boolean };
+  control?: GeometryControl | null; reshaped?: boolean;
+  motionProofRefs?: Record<string, string>; rotationProofRef?: string };
 type Choice = { command: NativeCommand; part: number | null; expected?: readonly PortPose[]; overlapping?: boolean };
 type Saved = Omit<Local, 'model'> & { model: StoredModel };
 type Proposal = NativeProposal & { local: Saved; choices: Choice[]; strategy: Strategy; needId: string };
@@ -213,6 +214,8 @@ function resumeAfterDirection(local: Local, rows: NativeRows, frame: string, ref
   const move: Point = [nx - x, ny - y];
   if (beforeTurn !== turn || Math.abs(move[0]) + Math.abs(move[1]) !== 1) return null;
   return { ...local, poses, active, motion: { ...local.motion, [previous.command]: move }, frame,
+    motionProofRefs: { ...local.motionProofRefs, [previous.command]: same(local.motion[previous.command], move)
+      && local.motionProofRefs?.[previous.command] || ref },
     evidence: [...local.evidence.slice(-3), ref] };
 }
 
@@ -241,6 +244,8 @@ export function createSicPortPairing(family = portPairingId): NativeFamily<Propo
       const previousControls = control && state?.epoch === observation.level_epoch - 1 && state.model.unit === model.unit ? state : null;
       const local: Local = prior ?? { model, epoch: observation.level_epoch, poses: model.poses, active: acquired?.active ?? null,
         motion: acquired ? { [acquired.command]: acquired.move } : previousControls?.motion ?? {}, rotate: previousControls?.rotate ?? null,
+        motionProofRefs: acquired ? { [acquired.command]: ref } : previousControls?.motionProofRefs ?? {},
+        ...(previousControls?.rotationProofRef ? { rotationProofRef: previousControls.rotationProofRef } : {}),
         attempts: [], evidence: acquired ? [acquired.beforeRef, ref] : previousControls?.evidence.slice(-3) ?? [],
         blockedOverlap: false, stopped: false, frame: observation.frame_hash, ...(control ? { control } : {}) };
       const { poses, active } = local;
@@ -341,10 +346,16 @@ export function createSicPortPairing(family = portPairingId): NativeFamily<Propo
             measuredTurn: local.rotate?.action === choice.command.action_ref ? local.rotate.turn : undefined,
           });
           return { action: step.command, expected_after: null, ...(binding ? { point_binding: binding } : {}),
-            resolutionExplanation: { ...explanation, evidence, choice: portChoiceRationale({ strategy, input: step.command.action_ref,
+            resolutionExplanation: { ...explanation, evidence, choice: portPairingChoiceRationale({ strategy, input: step.command.action_ref,
               part: step.part, active, poses: choices[index - 1]?.expected ?? poses, expected: step.expected, goal, unknown,
+              ...portPairingLandmarks(model, choices[index - 1]?.expected ?? poses, step.part, goal,
+                local.rotate?.action === step.command.action_ref ? local.rotate.turn : undefined),
+              ...(step.command.data.x !== undefined && step.command.data.y !== undefined
+                ? { point: [step.command.data.x, step.command.data.y] as const } : {}),
               knownBodies: model.bodies.map(body => body.known), connectionCounts: model.bodies.map(body => body.ports.size),
               measuredTurn: local.rotate?.action === step.command.action_ref ? local.rotate.turn : undefined, motion: local.motion,
+              rotationProofRef: local.rotate?.action === step.command.action_ref ? local.rotationProofRef : undefined,
+              ...(lastMotion ? { lastMotion: { input: lastMotion[0], delta: lastMotion[1], proofRef: local.motionProofRefs?.[lastMotion[0]] } } : {}),
               allowsOverlap, overlapping: !!step.overlapping, movesLeft: pathLength - index, control }, evidence) } };
         }),
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
@@ -441,8 +452,9 @@ export function createSicPortPairing(family = portPairingId): NativeFamily<Propo
       const predicted = strategy === 'translate_piece_for_matching' && choice.expected &&
         portAgreement(second, model, choice.expected) && !portAgreement(second, model, local.poses);
       const next = predicted ? choice.expected! : inferPortPoses(second, model, local.poses, strategy === 'learn_piece_motion' ? null : choice.part);
-      let active = local.active, rotate = local.rotate;
+      let active = local.active, rotate = local.rotate, rotationProofRef = local.rotationProofRef;
       const motion = { ...local.motion };
+      const motionProofRefs = { ...local.motionProofRefs };
       let control = local.control;
       let selectionObserved = false;
       if (next && strategy === 'reveal_piece_connectors') {
@@ -454,12 +466,24 @@ export function createSicPortPairing(family = portPairingId): NativeFamily<Propo
       if (moved?.length === 1) {
         const part = moved[0]!, [oldTurn, x, y] = local.poses[part]!, [turn, nx, ny] = next![part]!;
         active = part;
-        if (oldTurn !== turn) rotate = { action: issued.action_ref, turn: (turn - oldTurn + 4) % 4 };
-        else if ((nx === x) !== (ny === y)) motion[issued.action_ref] = [nx - x, ny - y];
+        if (oldTurn !== turn) {
+          const measured = { action: issued.action_ref, turn: (turn - oldTurn + 4) % 4 };
+          // Keep the return that established this measured value. A later
+          // compatible turn, symmetric image, or selection is not its source.
+          rotationProofRef = same(rotate, measured) && rotationProofRef || after.observation_ref;
+          rotate = measured;
+        } else if ((nx === x) !== (ny === y)) {
+          const move: Point = [nx - x, ny - y];
+          motionProofRefs[issued.action_ref] = same(motion[issued.action_ref], move)
+            && motionProofRefs[issued.action_ref] || after.observation_ref;
+          motion[issued.action_ref] = move;
+        }
       }
       const selectedKnown = choice.part !== null && model.bodies[choice.part]!.known;
       if (next && active !== null) updatePorts(second, model, next, active);
-      state = { ...local, model, active, motion, rotate, poses: next ?? local.poses, ...(control ? { control } : {}),
+      state = { ...local, model, active, motion, rotate, motionProofRefs,
+        ...(rotationProofRef ? { rotationProofRef } : {}),
+        poses: next ?? local.poses, ...(control ? { control } : {}),
         blockedOverlap: local.blockedOverlap || !!choice.overlapping && same(next, local.poses), stopped: !next,
         frame: after.frame_hash, attempts: [...local.attempts, contextKey(before.frame_hash, choice.command.action_ref, choice.part)],
         evidence: [...local.evidence.slice(-3), after.observation_ref] };

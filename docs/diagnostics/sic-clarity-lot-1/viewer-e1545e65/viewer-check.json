@@ -1,0 +1,304 @@
+{
+  "schema": "sic.clarity-lot-1-browser-review.v1",
+  "viewerSha": "e1545e657a9ec4716249ec9e7bef8017f582d6b2",
+  "nativeReplay": false,
+  "fields": 45,
+  "images": 30,
+  "actions": [
+    {
+      "game": "CD82",
+      "sequence": 1,
+      "level": 1,
+      "nativeSourceSha": "42e7cd34789dd5807f255b8952930dd635c1bd3d",
+      "screenshot": "CD82-A1.png",
+      "normalSummaryAvailable": true,
+      "fields": {
+        "reason": "rejected",
+        "expectation": "rejected",
+        "result": "rejected"
+      }
+    },
+    {
+      "game": "CD82",
+      "sequence": 88,
+      "level": 5,
+      "nativeSourceSha": "42e7cd34789dd5807f255b8952930dd635c1bd3d",
+      "screenshot": "CD82-A88.png",
+      "normalSummaryAvailable": true,
+      "fields": {
+        "reason": "approved",
+        "expectation": "approved",
+        "result": "rejected"
+      }
+    },
+    {
+      "game": "CD82",
+      "sequence": 89,
+      "level": 5,
+      "nativeSourceSha": "42e7cd34789dd5807f255b8952930dd635c1bd3d",
+      "screenshot": "CD82-A89.png",
+      "normalSummaryAvailable": true,
+      "fields": {
+        "reason": "approved",
+        "expectation": "approved",
+        "result": "rejected"
+      }
+    },
+    {
+      "game": "CD82",
+      "sequence": 90,
+      "level": 6,
+      "nativeSourceSha": "42e7cd34789dd5807f255b8952930dd635c1bd3d",
+      "screenshot": "CD82-A90.png",
+      "normalSummaryAvailable": true,
+      "fields": {
+        "reason": "approved",
+        "expectation": "approved",
+        "result": "rejected"
+      }
+    },
+    {
+      "game": "CD82",
+      "sequence": 111,
+      "level": 6,
+      "nativeSourceSha": "42e7cd34789dd5807f255b8952930dd635c1bd3d",
+      "screenshot": "CD82-A111.png",
+      "normalSummaryAvailable": true,
+      "fields": {
+        "reason": "rejected",
+        "expectation": "approved",
+        "result": "rejected"
+      }
+    },
+    {
+      "game": "DC22",
+      "sequence": 1,
+      "level": 1,
+      "nativeSourceSha": "42e7cd34789dd5807f255b8952930dd635c1bd3d",
+      "screenshot": "DC22-A1.png",
+      "normalSummaryAvailable": true,
+      "fields": {
+        "reason": "rejected",
+        "expectation": "rejected",
+        "result": "rejected"
+      }
+    },
+    {
+      "game": "DC22",
+      "sequence": 389,
+      "level": 6,
+      "nativeSourceSha": "42e7cd34789dd5807f255b8952930dd635c1bd3d",
+      "screenshot": "DC22-A389.png",
+      "normalSummaryAvailable": true,
+      "fields": {
+        "reason": "rejected",
+        "expectation": "rejected",
+        "result": "rejected"
+      }
+    },
+    {
+      "game": "DC22",
+      "sequence": 502,
+      "level": 6,
+      "nativeSourceSha": "42e7cd34789dd5807f255b8952930dd635c1bd3d",
+      "screenshot": "DC22-A502.png",
+      "normalSummaryAvailable": true,
+      "fields": {
+        "reason": "rejected",
+        "expectation": "rejected",
+        "result": "approved"
+      }
+    },
+    {
+      "game": "DC22",
+      "sequence": 553,
+      "level": 6,
+      "nativeSourceSha": "42e7cd34789dd5807f255b8952930dd635c1bd3d",
+      "screenshot": "DC22-A553.png",
+      "normalSummaryAvailable": true,
+      "fields": {
+        "reason": "rejected",
+        "expectation": "rejected",
+        "result": "rejected"
+      }
+    },
+    {
+      "game": "DC22",
+      "sequence": 570,
+      "level": 6,
+      "nativeSourceSha": "42e7cd34789dd5807f255b8952930dd635c1bd3d",
+      "screenshot": "DC22-A570.png",
+      "normalSummaryAvailable": true,
+      "fields": {
+        "reason": "approved",
+        "expectation": "rejected",
+        "result": "rejected"
+      }
+    },
+    {
+      "game": "DC22",
+      "sequence": 630,
+      "level": 6,
+      "nativeSourceSha": "42e7cd34789dd5807f255b8952930dd635c1bd3d",
+      "screenshot": "DC22-A630.png",
+      "normalSummaryAvailable": true,
+      "fields": {
+        "reason": "rejected",
+        "expectation": "rejected",
+        "result": "rejected"
+      }
+    },
+    {
+      "game": "ETAG",
+      "sequence": 1,
+      "level": 1,
+      "nativeSourceSha": "42e7cd34789dd5807f255b8952930dd635c1bd3d",
+      "screenshot": "ETAG-A1.png",
+      "normalSummaryAvailable": true,
+      "fields": {
+        "reason": "rejected",
+        "expectation": "rejected",
+        "result": "rejected"
+      }
+    },
+    {
+      "game": "ETAG",
+      "sequence": 14,
+      "level": 2,
+      "nativeSourceSha": "42e7cd34789dd5807f255b8952930dd635c1bd3d",
+      "screenshot": "ETAG-A14.png",
+      "normalSummaryAvailable": true,
+      "fields": {
+        "reason": "rejected",
+        "expectation": "approved",
+        "result": "rejected"
+      }
+    },
+    {
+      "game": "ETAG",
+      "sequence": 131,
+      "level": 5,
+      "nativeSourceSha": "42e7cd34789dd5807f255b8952930dd635c1bd3d",
+      "screenshot": "ETAG-A131.png",
+      "normalSummaryAvailable": true,
+      "fields": {
+        "reason": "rejected",
+        "expectation": "approved",
+        "result": "rejected"
+      }
+    },
+    {
+      "game": "ETAG",
+      "sequence": 274,
+      "level": 6,
+      "nativeSourceSha": "42e7cd34789dd5807f255b8952930dd635c1bd3d",
+      "screenshot": "ETAG-A274.png",
+      "normalSummaryAvailable": true,
+      "fields": {
+        "reason": "approved",
+        "expectation": "approved",
+        "result": "rejected"
+      }
+    }
+  ],
+  "links": [
+    {
+      "game": "CD82",
+      "name": "proof",
+      "file": "CD82-source-proof.json.gz",
+      "encoding": "gzip",
+      "storedSha256": "92d93b7106446df09b3914b931c61f563e0ae422e334cef21718eff0f9be2198",
+      "receivedSha256": "360eb328ede33575456a48b6fd7fa6a2e0ee59914cf64468d7e58e806637098f"
+    },
+    {
+      "game": "CD82",
+      "name": "comparisons",
+      "file": "CD82-editorial.json",
+      "encoding": "identity",
+      "storedSha256": "4941d0215ab5b4a9b0deb4993452cc71192ff2ba70eff43d1e5dc8428028a353",
+      "receivedSha256": "4941d0215ab5b4a9b0deb4993452cc71192ff2ba70eff43d1e5dc8428028a353"
+    },
+    {
+      "game": "CD82",
+      "name": "receipt",
+      "file": "CD82-receipt.json",
+      "encoding": "identity",
+      "storedSha256": "1e55b0b0d258814c000419041ac25cd1f488eb0e83bd2c3585b2d237d7f52800",
+      "receivedSha256": "1e55b0b0d258814c000419041ac25cd1f488eb0e83bd2c3585b2d237d7f52800"
+    },
+    {
+      "game": "CD82",
+      "name": "route",
+      "file": "CD82-route-comparison.json",
+      "encoding": "identity",
+      "storedSha256": "2206f3ac6e63402435b1c118890724a9f9a18f03aaae2f881b7f38a9f785967d",
+      "receivedSha256": "2206f3ac6e63402435b1c118890724a9f9a18f03aaae2f881b7f38a9f785967d"
+    },
+    {
+      "game": "DC22",
+      "name": "proof",
+      "file": "DC22-source-proof.json.gz",
+      "encoding": "gzip",
+      "storedSha256": "722362f02bb38d9776d66028cf33478808e5712a1561ce2cb4b6306e20a53129",
+      "receivedSha256": "fb4910d40d370037ada764b8390c5ec40ca68109fe9ccdd49def37c572fa28e0"
+    },
+    {
+      "game": "DC22",
+      "name": "comparisons",
+      "file": "DC22-editorial.json",
+      "encoding": "identity",
+      "storedSha256": "15b64569dd4c73ee480fa4ea80fe42f7fab457d7e65cc53f2c7539fccce2f0a0",
+      "receivedSha256": "15b64569dd4c73ee480fa4ea80fe42f7fab457d7e65cc53f2c7539fccce2f0a0"
+    },
+    {
+      "game": "DC22",
+      "name": "receipt",
+      "file": "DC22-receipt.json",
+      "encoding": "identity",
+      "storedSha256": "4dde1131268555ff6743cbd7b0a486276f0aef0afc7c71f7b6daa0d95169bb1e",
+      "receivedSha256": "4dde1131268555ff6743cbd7b0a486276f0aef0afc7c71f7b6daa0d95169bb1e"
+    },
+    {
+      "game": "DC22",
+      "name": "route",
+      "file": "DC22-route-comparison.json",
+      "encoding": "identity",
+      "storedSha256": "8243c341e7ff4b6455bb6118496803c14b1e22e1ea22897c5c949c8765fa6bf9",
+      "receivedSha256": "8243c341e7ff4b6455bb6118496803c14b1e22e1ea22897c5c949c8765fa6bf9"
+    },
+    {
+      "game": "ETAG",
+      "name": "proof",
+      "file": "ETAG-source-proof.json.gz",
+      "encoding": "gzip",
+      "storedSha256": "0d167d6b3bf552609bd05ca9879ab8434ce38c910fac08195c0c4b4071787d21",
+      "receivedSha256": "53fadb12a2d37a034d3ad6877816bd08493eeca5b706ebcaad1425d6204333e5"
+    },
+    {
+      "game": "ETAG",
+      "name": "comparisons",
+      "file": "ETAG-editorial.json",
+      "encoding": "identity",
+      "storedSha256": "aaf89b9cf3cc208519baa1988b0a077792050a988121be898d63b37f4ccb735f",
+      "receivedSha256": "aaf89b9cf3cc208519baa1988b0a077792050a988121be898d63b37f4ccb735f"
+    },
+    {
+      "game": "ETAG",
+      "name": "receipt",
+      "file": "ETAG-receipt.json",
+      "encoding": "identity",
+      "storedSha256": "38bd2af4230c4c24fb6fdbec5beb992ad14a9b2657eded056c62ac65985075f9",
+      "receivedSha256": "38bd2af4230c4c24fb6fdbec5beb992ad14a9b2657eded056c62ac65985075f9"
+    },
+    {
+      "game": "ETAG",
+      "name": "route",
+      "file": "ETAG-route-comparison.json",
+      "encoding": "identity",
+      "storedSha256": "db050653eebadf56b1a498cce51315cb306fbed3d31a57acd3bc5878f47043e2",
+      "receivedSha256": "db050653eebadf56b1a498cce51315cb306fbed3d31a57acd3bc5878f47043e2"
+    }
+  ],
+  "errors": [],
+  "verified": true
+}

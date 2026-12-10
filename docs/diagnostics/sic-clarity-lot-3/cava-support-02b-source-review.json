@@ -1,0 +1,332 @@
+{
+  "schema": "sic.clarity-lot-source-review.v1",
+  "lot": 3,
+  "series": "02b",
+  "game": "CAVA",
+  "reviewDate": "2026-12-10",
+  "reviewer": "/root/review_lf52",
+  "branch": "codex/sic-clarity-lot-3",
+  "nativeBaseSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+  "nativeBaseRunId": "48471243479",
+  "nativeReview": "docs/diagnostics/sic-clarity-lot-3/cava-native-review-86c99.json",
+  "scope": {
+    "ownHelperChanged": true,
+    "sharedGrammarChanged": false,
+    "sharedRendererChanged": false,
+    "planningChanged": false,
+    "commandsChanged": false,
+    "nativeReplayOf02b": false,
+    "admissions": 0,
+    "ratingChangedBySourcePreview": false
+  },
+  "defect": {
+    "actions": [
+      72,
+      74,
+      76
+    ],
+    "description": "The count of possible marked supports described the scene as a whole, not an actual support departure on the selected route. A74/A76 leave ordinary cells and have no remaining marked-support departure; A72 leaves a marked support whose location and disappearance check were missing.",
+    "evidence": "Native pre-command actor, support sites/persistence/consumption and portal-settled route positions; the native public A72 return independently shows the departed support replaced by 32 black pixels and four remaining dark-gray corner pixels."
+  },
+  "correction": {
+    "rule": "Track every nonpersistent support actually departed along the already selected route; name its point. Only a departure at route index zero adds an immediate support-disappearance Check. A future support is first identified as a projected route use. No support sentence is emitted for unvisited or consumed sites outside the remaining route.",
+    "retained": "The provisional collectible mark remains a separate fact and check at A74; entry/arrival/exit, directional evidence, route length and selected click are preserved.",
+    "ambiguityAvoided": "A collectible mark under the actor is not automatically a disappearing support."
+  },
+  "files": [
+    {
+      "path": "src/sic/choice-highlighted-transfer.ts",
+      "sha256": "a314dc9d1a54727d4369b2157f572dd2951aea73eba1b278b099be4d23840d3b"
+    },
+    {
+      "path": "tests/sic-highlighted-transfer-clarity.test.ts",
+      "sha256": "f2ae5f9c98b3b99925d652cf26aba7e01a57b1a8f1c554b809c4380276f5bf83"
+    },
+    {
+      "path": "tests/fixtures/sic-highlighted-transfer-cava-support-86c99.json",
+      "sha256": "049e7d7f72608f6ef4083df5005ebd032c6e673bdfa84579daf12161f15cea71"
+    }
+  ],
+  "comparisons": [
+    {
+      "action": 39,
+      "level": 4,
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 7,
+          "y": 8
+        }
+      },
+      "legacy": {
+        "Why": "The marked entrance may transfer the piece to (7, 29). That landing is the position the route needs to check.",
+        "Check": "The piece should appear at (7, 29). Check the next highlights from that position.",
+        "Observed": "The piece emerged at the other entrance and the new highlights belong to that landing."
+      },
+      "native86c99": {
+        "Why": "The highlighted portal at pixel (8, 9) and the matching portal at pixel (8, 30) share the matching pattern. Click at pixel (8, 9) may transfer the piece at pixel (22, 16) to the matching portal at pixel (8, 30). The shortest route uses 10 modeled jumps to reach the exit at pixel (8, 58). The planned collection includes 2 unverified marks.",
+        "Check": "Check whether the piece at pixel (22, 16) reaches the matching portal at pixel (8, 30). Compare the highlighted landings from pixel (8, 30).",
+        "Observed": "177 pixels changed. The return supported the prediction after Click."
+      },
+      "sourceOnly02b": {
+        "Why": "The highlighted portal at pixel (8, 9) and the matching portal at pixel (8, 30) share the matching pattern. Click at pixel (8, 9) may transfer the piece at pixel (22, 16) to the matching portal at pixel (8, 30). The shortest route uses 10 modeled jumps to reach the exit at pixel (8, 58). The planned collection includes 2 unverified marks.",
+        "Check": "Check whether the piece at pixel (22, 16) reaches the matching portal at pixel (8, 30). Compare the highlighted landings from pixel (8, 30).",
+        "Observed": "177 pixels changed. The return supported the prediction after Click."
+      },
+      "proof": {
+        "file": "CAVA/native.jsonl.audit.jsonl",
+        "byteOffset": 12602110,
+        "bytes": 392976,
+        "summarySha256": "4e200e94b9146abd5e85254452d461b1da36a5487df0e1db43705bfbc929d922",
+        "beforeSha256": "99fa18cf47b22ba56abdb10e479f7c1b1531e9a3f65273cd5dbfb74f9b23b96a",
+        "afterSha256": "e6f3c9f018610e9ea031fa5e43ab6ad163cd56d7640bfa2420ac6c9a036d516c",
+        "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f"
+      },
+      "preCommandEvidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:39:frame:82e75a8b423477ca",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:37:frame:50768d27707f00cb",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:38:frame:9e0f72207939a82a"
+      ],
+      "boundSupportDepartures": []
+    },
+    {
+      "action": 41,
+      "level": 4,
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 7,
+          "y": 29
+        }
+      },
+      "legacy": {
+        "Why": "The marked entrance may transfer the piece to (7, 8). That landing is the position the route needs to check.",
+        "Check": "The piece should appear at (7, 8). Check the next highlights from that position.",
+        "Observed": "The piece emerged at the other entrance and the new highlights belong to that landing."
+      },
+      "native86c99": {
+        "Why": "The highlighted portal at pixel (8, 30) and the matching portal at pixel (8, 9) share the matching pattern. Click at pixel (8, 30) may transfer the piece at pixel (15, 16) to the matching portal at pixel (8, 9). The shortest route uses 8 modeled jumps to reach the exit at pixel (8, 58). The planned collection includes 2 unverified marks. The collection of the mark at pixel (15, 16) remains unconfirmed.",
+        "Check": "Check whether the piece at pixel (15, 16) reaches the matching portal at pixel (8, 9). Compare the highlighted landings from pixel (8, 9). Check whether the mark at pixel (15, 16) does not appear after the departure.",
+        "Observed": "94 pixels changed. The return supported the prediction after Click."
+      },
+      "sourceOnly02b": {
+        "Why": "The highlighted portal at pixel (8, 30) and the matching portal at pixel (8, 9) share the matching pattern. Click at pixel (8, 30) may transfer the piece at pixel (15, 16) to the matching portal at pixel (8, 9). The shortest route uses 8 modeled jumps to reach the exit at pixel (8, 58). The planned collection includes 2 unverified marks. The collection of the mark at pixel (15, 16) remains unconfirmed.",
+        "Check": "Check whether the piece at pixel (15, 16) reaches the matching portal at pixel (8, 9). Compare the highlighted landings from pixel (8, 9). Check whether the mark at pixel (15, 16) does not appear after the departure.",
+        "Observed": "94 pixels changed. The return supported the prediction after Click."
+      },
+      "proof": {
+        "file": "CAVA/native.jsonl.audit.jsonl",
+        "byteOffset": 13384560,
+        "bytes": 391735,
+        "summarySha256": "dfee1f147103c436923495c3af60df7df012537ce49c851e16e6ba604e72549a",
+        "beforeSha256": "c063c2025cba14b0dd340577df06eada98a25f079e8718879af4ea7a2bc86feb",
+        "afterSha256": "c60a9ce0dd28a8bb5d1a4a92e3724de78330801406840e3e4b364692882464e9",
+        "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f"
+      },
+      "preCommandEvidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:41:frame:8603acd957967496",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:37:frame:50768d27707f00cb",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:38:frame:9e0f72207939a82a",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:39:frame:82e75a8b423477ca",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:40:frame:a7ce52b5bae1f824"
+      ],
+      "boundSupportDepartures": []
+    },
+    {
+      "action": 72,
+      "level": 6,
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 42,
+          "y": 57
+        }
+      },
+      "legacy": {
+        "Why": "The marked entrance may transfer the piece to (7, 50). That landing is the position the route needs to check.",
+        "Check": "The piece should appear at (7, 50). Check the next highlights from that position.",
+        "Observed": "The piece emerged at the other entrance and the new highlights belong to that landing."
+      },
+      "native86c99": {
+        "Why": "The highlighted portal at pixel (43, 58) and the matching portal at pixel (8, 51) share the matching pattern. Click at pixel (43, 58) may transfer the piece at pixel (36, 44) to the matching portal at pixel (8, 51). The shortest route uses 12 modeled jumps to reach the exit at pixel (29, 9). The planned collection includes 2 unverified marks. The marked support may disappear after the departure so the projected route does not repeat the visit at the same support.",
+        "Check": "Check whether the piece at pixel (36, 44) reaches the matching portal at pixel (8, 51). Compare the highlighted landings from pixel (8, 51).",
+        "Observed": "213 pixels changed. The return supported the prediction after Click."
+      },
+      "sourceOnly02b": {
+        "Why": "The highlighted portal at pixel (43, 58) and the matching portal at pixel (8, 51) share the matching pattern. Click at pixel (43, 58) may transfer the piece at pixel (36, 44) to the matching portal at pixel (8, 51). The shortest route uses 12 modeled jumps to reach the exit at pixel (29, 9). The planned collection includes 2 unverified marks. The marked support at pixel (36, 44) may disappear after the departure so the projected route does not repeat the visit at the marked support at pixel (36, 44).",
+        "Check": "Check whether the piece at pixel (36, 44) reaches the matching portal at pixel (8, 51). Compare the highlighted landings from pixel (8, 51). Check whether the marked support at pixel (36, 44) disappears after the departure.",
+        "Observed": "213 pixels changed. The return supported the prediction after Click."
+      },
+      "proof": {
+        "file": "CAVA/native.jsonl.audit.jsonl",
+        "byteOffset": 25361193,
+        "bytes": 414523,
+        "summarySha256": "4bb163d993bfb6ffb5be0a14c31e89e2106c1154cc83a6a88bf53a71dc7d3db1",
+        "beforeSha256": "a802690af6021f6cfd665d09e7178fc0b9e05d5a84a2e4887d8ba1b4ebac9536",
+        "afterSha256": "a84f9eea3ce527e9426f46be45da4530a4e9a8917ee0c8988b3de77d04b0c9c7",
+        "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f"
+      },
+      "preCommandEvidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:72:frame:519690fffd905504",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:67:frame:5a0b81548d7f2305",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:68:frame:34abf97afe1c92c1",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:69:frame:08ec41d4cf6cce92",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:70:frame:226e5b2aa3a8b042",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:71:frame:e9ff6d7bfb355a13"
+      ],
+      "boundSupportDepartures": [
+        {
+          "point": [
+            35,
+            43
+          ],
+          "routeIndex": 0
+        }
+      ]
+    },
+    {
+      "action": 74,
+      "level": 6,
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 7,
+          "y": 50
+        }
+      },
+      "legacy": {
+        "Why": "The marked entrance may transfer the piece to (42, 57). That landing is the position the route needs to check.",
+        "Check": "The piece should appear at (42, 57). Check the next highlights from that position.",
+        "Observed": "The piece emerged at the other entrance and the new highlights belong to that landing."
+      },
+      "native86c99": {
+        "Why": "The highlighted portal at pixel (8, 51) and the matching portal at pixel (43, 58) share the matching pattern. Click at pixel (8, 51) may transfer the piece at pixel (22, 58) to the matching portal at pixel (43, 58). The shortest route uses 10 modeled jumps to reach the exit at pixel (29, 9). The planned collection includes 2 unverified marks. The collection of the mark at pixel (22, 58) remains unconfirmed. The marked support may disappear after the departure so the projected route does not repeat the visit at the same support.",
+        "Check": "Check whether the piece at pixel (22, 58) reaches the matching portal at pixel (43, 58). Compare the highlighted landings from pixel (43, 58). Check whether the mark at pixel (22, 58) does not appear after the departure.",
+        "Observed": "104 pixels changed. The return supported the prediction after Click."
+      },
+      "sourceOnly02b": {
+        "Why": "The highlighted portal at pixel (8, 51) and the matching portal at pixel (43, 58) share the matching pattern. Click at pixel (8, 51) may transfer the piece at pixel (22, 58) to the matching portal at pixel (43, 58). The shortest route uses 10 modeled jumps to reach the exit at pixel (29, 9). The planned collection includes 2 unverified marks. The collection of the mark at pixel (22, 58) remains unconfirmed.",
+        "Check": "Check whether the piece at pixel (22, 58) reaches the matching portal at pixel (43, 58). Compare the highlighted landings from pixel (43, 58). Check whether the mark at pixel (22, 58) does not appear after the departure.",
+        "Observed": "104 pixels changed. The return supported the prediction after Click."
+      },
+      "proof": {
+        "file": "CAVA/native.jsonl.audit.jsonl",
+        "byteOffset": 26186130,
+        "bytes": 422240,
+        "summarySha256": "2b31b2aac87c6065e889ff109c03f565637ec61593093deea9e271d38286063d",
+        "beforeSha256": "08ecdb917771e46dbe27fe3b0486a593bb251d8ea4395d5d9c858bc977ef6a14",
+        "afterSha256": "c4aab49b9f284761b24b3b2e58354c54c29e86cf7c338888a3100f09b78bfcc7",
+        "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f"
+      },
+      "preCommandEvidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:74:frame:cacc23c88fc73a74",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:69:frame:08ec41d4cf6cce92",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:70:frame:226e5b2aa3a8b042",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:71:frame:e9ff6d7bfb355a13",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:72:frame:519690fffd905504",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:73:frame:ec6d14427d04b43e",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:67:frame:5a0b81548d7f2305",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:68:frame:34abf97afe1c92c1"
+      ],
+      "boundSupportDepartures": []
+    },
+    {
+      "action": 76,
+      "level": 6,
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 42,
+          "y": 57
+        }
+      },
+      "legacy": {
+        "Why": "The marked entrance may transfer the piece to (7, 50). That landing is the position the route needs to check.",
+        "Check": "The piece should appear at (7, 50). Check the next highlights from that position.",
+        "Observed": "The piece emerged at the other entrance and the new highlights belong to that landing."
+      },
+      "native86c99": {
+        "Why": "The highlighted portal at pixel (43, 58) and the matching portal at pixel (8, 51) share the matching pattern. The earlier return showed the piece at pixel (8, 51) after Click at pixel (43, 58). Click at pixel (43, 58) may transfer the piece at pixel (29, 51) to the matching portal at pixel (8, 51). The shortest route uses 8 modeled jumps to reach the exit at pixel (29, 9). The planned collection includes 1 unverified mark. The marked support may disappear after the departure so the projected route does not repeat the visit at the same support.",
+        "Check": "Check whether the piece at pixel (29, 51) reaches the matching portal at pixel (8, 51). Compare the highlighted landings from pixel (8, 51).",
+        "Observed": "128 pixels changed. The return supported the prediction after Click."
+      },
+      "sourceOnly02b": {
+        "Why": "The highlighted portal at pixel (43, 58) and the matching portal at pixel (8, 51) share the matching pattern. The earlier return showed the piece at pixel (8, 51) after Click at pixel (43, 58). Click at pixel (43, 58) may transfer the piece at pixel (29, 51) to the matching portal at pixel (8, 51). The shortest route uses 8 modeled jumps to reach the exit at pixel (29, 9). The planned collection includes 1 unverified mark.",
+        "Check": "Check whether the piece at pixel (29, 51) reaches the matching portal at pixel (8, 51). Compare the highlighted landings from pixel (8, 51).",
+        "Observed": "128 pixels changed. The return supported the prediction after Click."
+      },
+      "proof": {
+        "file": "CAVA/native.jsonl.audit.jsonl",
+        "byteOffset": 27020308,
+        "bytes": 424271,
+        "summarySha256": "7fa0263f840f64135e0b47954509b28f4c69a0186bd98760a6654bca7fe91a7c",
+        "beforeSha256": "9bf9e66cd5c80a88d747a4fa98f25ec7a20de9f45564a3ba89334789e4feac4f",
+        "afterSha256": "2cc47a7c0aa61ac9d9ddf91fd08269da486d0d23319ec9ba99a20e2284b1f8aa",
+        "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f"
+      },
+      "preCommandEvidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:76:frame:0759e5bbdfe3a7fe",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:71:frame:e9ff6d7bfb355a13",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:72:frame:519690fffd905504",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:73:frame:ec6d14427d04b43e",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:74:frame:cacc23c88fc73a74",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:75:frame:194dfcb37361d945",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:67:frame:5a0b81548d7f2305",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:68:frame:34abf97afe1c92c1"
+      ],
+      "boundSupportDepartures": []
+    }
+  ],
+  "tests": {
+    "command": "node --test tests/sic-highlighted-transfer-clarity.test.ts",
+    "exitCode": 0,
+    "passed": 8,
+    "log": "docs/diagnostics/sic-clarity-lot-3/cava-support-02b-tests.tap",
+    "counterfacts": [
+      "Real A74 has a provisional collectible and three modeled marked supports but no support on its remaining route: no support sentence or check; collectible check retained.",
+      "Real A72 departs support (35,43): located condition and disappearance check; making that support persistent removes both while retaining the same portal command.",
+      "A later support on a valid three-jump portal route is identified as a projected route use, without an immediate disappearance Check; moving it off-route removes the condition without changing the transfer Check."
+    ],
+    "nativeFixture": {
+      "action": 72,
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "runId": "48471243479",
+      "path": "tests/fixtures/sic-highlighted-transfer-cava-support-86c99.json"
+    },
+    "productionTypecheck": {
+      "command": "node --max-old-space-size=1024 node_modules/typescript/bin/tsc --noEmit --skipLibCheck --target ES2022 --module ESNext --moduleResolution Bundler --allowImportingTsExtensions --strict --noUncheckedIndexedAccess src/sic/choice-highlighted-transfer.ts",
+      "exitCode": 0,
+      "log": "docs/diagnostics/sic-clarity-lot-3/cava-support-02b-typecheck.log"
+    }
+  },
+  "nextAction": "Freeze series-02b with the parent, replay CAVA from L1 to all six levels on that SHA, require the F trace and budgets, and reread A72/A74/A76 Why/Check in A71–A77 chronology plus every dedicated-helper transfer. Keep Observed inherited and do not admit source previews.",
+  "playgroundActions": [
+    {
+      "game": "CAVA",
+      "mode": "SIC",
+      "startLevel": 1,
+      "level": 6,
+      "globalAction": 72,
+      "actionWithinLevel": 9,
+      "inspect": "support departure, Why/Check/Observed"
+    },
+    {
+      "game": "CAVA",
+      "mode": "SIC",
+      "startLevel": 1,
+      "level": 6,
+      "globalAction": 74,
+      "actionWithinLevel": 11,
+      "inspect": "reverse portal and provisional collectible, Why/Check/Observed"
+    },
+    {
+      "game": "CAVA",
+      "mode": "SIC",
+      "startLevel": 1,
+      "level": 6,
+      "globalAction": 76,
+      "actionWithinLevel": 13,
+      "inspect": "known-direction transfer from different actor source, Why/Check/Observed"
+    }
+  ]
+}

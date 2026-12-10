@@ -48,10 +48,10 @@ test('cargo rotation explains a changed fit and walking identifies the interacti
     floor: ['1,1', '1,2', '1,3'], destinations: [['4,2', '4,3']], pivot: ['1,1'] };
   contrasts(cargoChoiceRationale, facts, { ...facts, fitsAfterTurn: false }, /current orientation does not match.*projected orientation matches/, /rotation preserves.*route/);
   const walk = { ...facts, intent: 'move' as const, input: 'ACTION4', nextInteraction: { intent: 'turn' as const, subject: 0, actor: point(3, 1), cargo: facts.next.cargo } };
-  contrasts(cargoChoiceRationale, walk, { ...walk, nextInteraction: { ...walk.nextInteraction, intent: 'drop' } }, /marked cell.*change.*orientation/, /can align.*receiver/);
+  contrasts(cargoChoiceRationale, walk, { ...walk, nextInteraction: { ...walk.nextInteraction, intent: 'drop' } }, /marked cell.*change.*orientation/, /can align.*receiving cells/);
   const unmeasuredApproach = rendered(cargoChoiceRationale({ ...walk, known: false }, evidence));
-  assert.match(unmeasuredApproach, /actor may reach.*marked cell/);
-  assert.doesNotMatch(unmeasuredApproach, /actor reaches/);
+  assert.match(unmeasuredApproach, /controlled piece.*may reach.*marked cell/);
+  assert.doesNotMatch(unmeasuredApproach, /controlled piece.*reaches/);
   rendered(cargoChoiceRationale({ ...facts, intent: 'attach', at: { ...at, held: -1 }, known: false }, evidence));
   rendered(cargoChoiceRationale({ ...facts, intent: 'drop', plan: { length: 8, method: 'compare_placements' } }, evidence));
   const frozen = cargoChoiceRationale(facts, evidence);
@@ -340,9 +340,9 @@ test('recorded support reasons use the contact comparison, measured pulse and wi
   const facts: ReplayChoiceFacts = { kind: 'recorded', intention: 'move', input: 'ACTION4', changed: 3, remaining: 3,
     current: [1, 2], expected: [2, 2], destination: [4, 2], route: [], history: {}, contactChoice: { moves: 3, alternative: 5, considered: 3, reachable: 2 } };
   contrasts(replayChoiceRationale, facts, { ...facts, contactChoice: { ...facts.contactChoice!, alternative: 3 } }, /3 moves are less than 5 moves/, /3 moves equal 3 moves/);
-  contrasts(replayChoiceRationale, { ...facts, intention: 'commit', pendingPulse: { tick: 2, ref: earlier } }, { ...facts, intention: 'commit' }, /contact produced.*signal.*preserves.*timing/, /contact changed 3 remote pixels.*preserves.*contact/);
+  contrasts(replayChoiceRationale, { ...facts, intention: 'commit', pendingPulse: { tick: 2, ref: earlier } }, { ...facts, intention: 'commit' }, /contact at pixel \(5, 3\) produced.*signal.*preserves.*timing/, /contact at pixel \(5, 3\) changed 3 remote pixels.*preserves.*contact/);
   contrasts(replayChoiceRationale, { ...facts, kind: 'legacy', contactChoice: undefined, restored: false }, { ...facts, kind: 'legacy', contactChoice: undefined, restored: true },
-    /departure can distinguish/, /departure restored.*whether.*contact may repeat/);
+    /departure can distinguish/, /departure restored.*whether.*contact.*may repeat/);
   for (const variant of [{ intention: 'replay' as const }, { intention: 'probe' as const, untested: ['ACTION4', 'ACTION5'] },
     { crossing: { entry: [4, 2] }, crossingTick: 6 }, { pulseProbe: true }, { shiftBlock: point(3, 3) },
     { support: { index: 1, tick: 5, atStep: 4, timedShift: true } }, { contactChoice: undefined, completed: true },

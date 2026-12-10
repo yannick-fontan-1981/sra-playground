@@ -1,0 +1,1115 @@
+{
+  "schema": "sic.clarity-native-review.v1",
+  "lot": 3,
+  "game": "ELAS",
+  "series": "series-03",
+  "nativeSourceSha": "ff933315143588f9bc1b4aeaa82186ba5986479e",
+  "runId": 48476898139,
+  "sourceTreeFingerprint": "b944c68678535c13d68fd0648a8412bbc8034c82d10926210d6c061f682a7a68",
+  "scope": {
+    "chronologicalActions": [
+      92,
+      93,
+      94,
+      95,
+      96,
+      97,
+      98,
+      99,
+      100,
+      101,
+      102,
+      103,
+      104,
+      105,
+      268
+    ],
+    "contextOnly": [
+      1,
+      2,
+      90,
+      91,
+      264,
+      265,
+      266,
+      267
+    ],
+    "fields": 45,
+    "publicBeforeAfterImagesReviewed": true,
+    "viewerInspected": false,
+    "whiteAdmissionsAdded": 0
+  },
+  "verifiedReplay": {
+    "levels": 6,
+    "actions": 268,
+    "counts": [
+      2,
+      9,
+      22,
+      46,
+      82,
+      107
+    ],
+    "candidateFields": {
+      "Why": 268,
+      "Check": 195,
+      "Observed": 268
+    },
+    "comparison": {
+      "referenceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "referenceTrace": "60f1961c0557e740671c286ea1fac6f4c1ffb8f48e41cdaa71d9737fd0303782",
+      "actualTrace": "60f1961c0557e740671c286ea1fac6f4c1ffb8f48e41cdaa71d9737fd0303782",
+      "checks": {
+        "completed": true,
+        "actions": true,
+        "counts": true,
+        "trajectory": true,
+        "recoveries": true,
+        "budgets": true,
+        "withinBudgets": true,
+        "source": true,
+        "timeline": true
+      }
+    }
+  },
+  "proofLocation": "ELAS/action-{action}.json dans les preuves de la série 03, éventuellement compressé. Chaque pointeur de champ part du paquet de son action. L’offset de proof désigne le membre d’audit de l’artefact 16368876387.",
+  "integrity": {
+    "hashesVerified": "Pour chacune des 268 décisions, le résumé et les deux observations coïncident avec les trois empreintes publiées. Les 22 paquets disponibles sur le périmètre et son contexte sont reproductibles à l’octet.",
+    "additionalPacket": {
+      "action": 105,
+      "source": "Reconstitution depuis la ligne d’audit avec l’extraction de scripts/run-sic-clarity-lot-3.mjs et la ligne de chronologie. La sélection initiale s’arrêtait à A104.",
+      "sha256": "f016a064c068b380445daf247bb313f9611c84920d5e3eeb929f3060209b3770"
+    },
+    "controlEvidence": "controlAction désigne le geste qui a fourni le retour controlRef de la décision suivante. Les témoins A6, A28, A31 et A32 ont fourni respectivement Right, Down, Left et Up. Leurs références sont antérieures aux décisions étudiées.",
+    "grid": "Les faits utilisent [colonne, ligne] à partir de zéro. Les libellés L et C dans les commentaires désignent ligne et colonne à partir de un. Les centres échantillonnés dans les images publiques sont des pixels à partir de zéro.",
+    "samples": {
+      "level5": {
+        "x": [
+          5,
+          9,
+          14,
+          20,
+          27,
+          33,
+          39,
+          48,
+          57
+        ],
+        "y": [
+          3,
+          8,
+          13,
+          19,
+          26,
+          33,
+          40
+        ]
+      },
+      "level6": {
+        "x": [
+          7,
+          12,
+          17,
+          23,
+          30,
+          35,
+          41,
+          47,
+          54
+        ],
+        "y": [
+          3,
+          7,
+          13,
+          20,
+          25,
+          30,
+          37,
+          43
+        ]
+      }
+    },
+    "verified": "Dans les 15 cas, les emplacements et couleurs visibles avant l’action coïncident avec le sommet des piles. Après le geste, seul le déplacement prévu ou la sélection a eu lieu. A105 fait passer les cases colorées visibles de 12 à 11. À A268, les 16 couleurs des cases de l’exemple sont confirmées sur les 15 images de l’animation."
+  },
+  "chronologicalFindings": [
+    "Le témoin A1–2 montre encore la limite du producteur partagé. La sélection jaune est visible au clic mais A1 ne dit que 22 pixels. Le contrôle composé manque sur les deux actions.",
+    "A90 sélectionne l’orange. A91 révèle le cyan en ligne 4, colonne 7. L’orange, encore sélectionné, est absent du modèle. A92 choisit entre deux stationnements de trois pas. Up va en ligne 2, colonne 7. Deux Left l’amènent en colonne 5 à A94. L’exemple y demande du bleu.",
+    "Après le stationnement du magenta A95–96, le rouge à un pas est placé, puis le cyan à deux pas. Le bleu devient le choix à trois pas en A102. Les trois Left de A103–105 le conduisent au-dessus de l’orange. En A105 l’intérieur de la case, au pixel (27,8), passe de 12 à 9. La seule image ne prouve pas ce qu’il reste sous la pièce.",
+    "A264–267 amènent le jaune de la ligne 1, colonne 7 en ligne 2, colonne 4. Le dernier Down le place à la ligne 3, colonne 4. L’animation confirme alors l’ensemble du modèle."
+  ],
+  "proposedFieldPasses": {
+    "Why": [
+      268
+    ],
+    "Check": [
+      92,
+      93,
+      94,
+      95,
+      96,
+      97,
+      98,
+      99,
+      100,
+      101,
+      102,
+      103,
+      104,
+      268
+    ],
+    "Observed": []
+  },
+  "retainedOrange": 30,
+  "fields": [
+    {
+      "action": 92,
+      "level": 5,
+      "localAction": 13,
+      "criterion": "layout.current_step_park_move.v1",
+      "command": {
+        "id": 1
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:92:frame:5b2d8305ba4fa232",
+      "controlAction": 32,
+      "controlRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:33:frame:94a55214b003b531",
+      "targetColor": 9,
+      "proof": {
+        "file": "ELAS/native.jsonl.audit.jsonl",
+        "byteOffset": 69269893,
+        "bytes": 240779,
+        "summarySha256": "a3fe28ab38a263c413ca6ff8edb6716393f4966466b8b45810e968c30e839fe4",
+        "beforeSha256": "094987469e7101b8463785ffe4ee87e556ca22dbcdfb1ec19926214ab7bc5470",
+        "afterSha256": "6a6f9c27351f9d8a3e3d9d9c446f7aa6c633d9de042e493226d69d5a204a8ac3",
+        "sourceSha": "ff933315143588f9bc1b4aeaa82186ba5986479e"
+      },
+      "fields": {
+        "Why": {
+          "verdict": "retain_legacy_orange",
+          "legacy": "The piece is surplus to the example. The measured route lets SIC put it at row 2, column 5 so a matching piece can later cover it. The measured response to Up predicts a move from row 3, column 7 to row 2, column 7. Both options take 3 moves. SIC keeps the first option it considered.",
+          "composed": "The board has the orange surplus piece at row 3, column 7. The required piece may cover the orange surplus piece after the arrival of the surplus piece at row 2, column 5. The measured route at row 2, column 5 requires 3 moves. The earlier return of Up predicts that the selected orange piece at row 3, column 7 moves to row 2, column 7. The immediate move approaches the temporary cell at row 2, column 5. The selected route at row 2, column 5 requires 3 moves while the other route at row 3, column 4 requires 3 moves. The tie uses the order of the search.",
+          "reason": "Le trajet temporaire et le pas de Up sont distincts. Le paragraphe répète trois fois le coût de trois gestes et la formule sur l’égalité ne dit plus nettement que la première route examinée a été gardée. Le bleu requis en L2C5, déjà connu, reste anonyme.",
+          "evidence": [
+            "/choice/clause",
+            "/facts",
+            "/choice/evidence",
+            "/capturedAt"
+          ]
+        },
+        "Check": {
+          "verdict": "candidate_for_common_admission",
+          "legacy": "The selected piece should reach row 2, column 7 while the unrelated pieces keep their positions.",
+          "composed": "Check whether the selected orange piece at row 3, column 7 moves to row 2, column 7. Check whether the other pieces stay in place.",
+          "reason": "La couleur et le départ de la pièce orange en L3C7 précisent l’arrivée à vérifier en L2C7. Le contrôle conserve les autres positions.",
+          "evidence": [
+            "/choice/expected",
+            "/facts/selected",
+            "/facts/from",
+            "/facts/next",
+            "/before/frame"
+          ]
+        },
+        "Observed": {
+          "verdict": "retain_legacy_orange",
+          "legacy": "The selected piece reached row 2, column 7.",
+          "composed": "72 pixels changed. The return supported the prediction after Up.",
+          "reason": "L’hérité localise l’arrivée en L2C7. Les pixels modifiés et la confirmation générique ne donnent pas ce point de départ pour le geste suivant.",
+          "evidence": [
+            "/before/frame",
+            "/after/frames/0",
+            "/receipt",
+            "/summary/result",
+            "/summary/check"
+          ]
+        }
+      }
+    },
+    {
+      "action": 93,
+      "level": 5,
+      "localAction": 14,
+      "criterion": "layout.current_step_park_move.v1",
+      "command": {
+        "id": 3
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:93:frame:8958159e715c9e0f",
+      "controlAction": 31,
+      "controlRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:32:frame:b2a24d5aa0ca073f",
+      "targetColor": 9,
+      "proof": {
+        "file": "ELAS/native.jsonl.audit.jsonl",
+        "byteOffset": 69510672,
+        "bytes": 239242,
+        "summarySha256": "1eb156332892007fcd93b73cdc7f7424f4357aada1422bc0dfc6a3301cada567",
+        "beforeSha256": "6a6f9c27351f9d8a3e3d9d9c446f7aa6c633d9de042e493226d69d5a204a8ac3",
+        "afterSha256": "4ccc1fca23aa014d440168194ca187a778276a00b5a58cf1003d37e682dd5af8",
+        "sourceSha": "ff933315143588f9bc1b4aeaa82186ba5986479e"
+      },
+      "fields": {
+        "Why": {
+          "verdict": "retain_legacy_orange",
+          "legacy": "The piece is surplus to the example. The measured route lets SIC put it at row 2, column 5 so a matching piece can later cover it. The measured response to Left predicts a move from row 2, column 7 to row 2, column 6. Moving the piece at row 2, column 7 toward row 2, column 4 takes 3 moves, compared with 2 for the chosen route.",
+          "composed": "The board has the orange surplus piece at row 2, column 7. The required piece may cover the orange surplus piece after the arrival of the surplus piece at row 2, column 5. The measured route at row 2, column 5 requires 2 moves. The earlier return of Left predicts that the selected orange piece at row 2, column 7 moves to row 2, column 6. The immediate move approaches the temporary cell at row 2, column 5. The selected route at row 2, column 5 requires 2 moves while the other route at row 2, column 4 requires 3 moves.",
+          "reason": "Le lecteur retrouve l’arrivée immédiate en L2C6. La répétition du coût et la formule sur l’arrivée de la pièce en trop compliquent le lien entre le stationnement en L2C5 et le futur bleu.",
+          "evidence": [
+            "/choice/clause",
+            "/facts",
+            "/choice/evidence",
+            "/capturedAt"
+          ]
+        },
+        "Check": {
+          "verdict": "candidate_for_common_admission",
+          "legacy": "The selected piece should reach row 2, column 6 while the unrelated pieces keep their positions.",
+          "composed": "Check whether the selected orange piece at row 2, column 7 moves to row 2, column 6. Check whether the other pieces stay in place.",
+          "reason": "La couleur et le départ de la pièce orange en L2C7 précisent l’arrivée à vérifier en L2C6. Le contrôle conserve les autres positions.",
+          "evidence": [
+            "/choice/expected",
+            "/facts/selected",
+            "/facts/from",
+            "/facts/next",
+            "/before/frame"
+          ]
+        },
+        "Observed": {
+          "verdict": "retain_legacy_orange",
+          "legacy": "The selected piece reached row 2, column 6.",
+          "composed": "78 pixels changed. The return supported the prediction after Left.",
+          "reason": "L’hérité localise l’arrivée en L2C6. Les pixels modifiés et la confirmation générique ne donnent pas ce point de départ pour le geste suivant.",
+          "evidence": [
+            "/before/frame",
+            "/after/frames/0",
+            "/receipt",
+            "/summary/result",
+            "/summary/check"
+          ]
+        }
+      }
+    },
+    {
+      "action": 94,
+      "level": 5,
+      "localAction": 15,
+      "criterion": "layout.current_step_park_move.v1",
+      "command": {
+        "id": 3
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:94:frame:41fb5dd615feb103",
+      "controlAction": 31,
+      "controlRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:32:frame:b2a24d5aa0ca073f",
+      "targetColor": 9,
+      "proof": {
+        "file": "ELAS/native.jsonl.audit.jsonl",
+        "byteOffset": 69749914,
+        "bytes": 236541,
+        "summarySha256": "2192d31b3a9dfed0ad1b17bbf9e03d43ce66658d2e789136644f9007bad70cc3",
+        "beforeSha256": "4ccc1fca23aa014d440168194ca187a778276a00b5a58cf1003d37e682dd5af8",
+        "afterSha256": "dffd760400dd9d71734f9520a168141dcb9164610ea64e628920c908f1cb46a5",
+        "sourceSha": "ff933315143588f9bc1b4aeaa82186ba5986479e"
+      },
+      "fields": {
+        "Why": {
+          "verdict": "retain_legacy_orange",
+          "legacy": "The piece is surplus to the example. The measured route lets SIC put it at row 2, column 5 so a matching piece can later cover it. The measured response to Left predicts a move from row 2, column 6 to row 2, column 5. Moving the piece at row 2, column 6 toward row 2, column 4 takes 2 moves, compared with 1 for the chosen route.",
+          "composed": "The board has the orange surplus piece at row 2, column 6. The required piece may cover the orange surplus piece after the arrival of the surplus piece at row 2, column 5. The measured route at row 2, column 5 requires 1 move. The earlier return of Left predicts that the selected orange piece at row 2, column 6 moves to row 2, column 5. The selected route at row 2, column 5 requires 1 move while the other route at row 2, column 4 requires 2 moves.",
+          "reason": "Le dernier pas est bien localisé. La phrase longue et répétitive laisse encore deviner la couleur qui doit cacher l’orange en L2C5.",
+          "evidence": [
+            "/choice/clause",
+            "/facts",
+            "/choice/evidence",
+            "/capturedAt"
+          ]
+        },
+        "Check": {
+          "verdict": "candidate_for_common_admission",
+          "legacy": "The selected piece should reach row 2, column 5 while the unrelated pieces keep their positions.",
+          "composed": "Check whether the selected orange piece at row 2, column 6 moves to row 2, column 5. Check whether the other pieces stay in place.",
+          "reason": "La couleur et le départ de la pièce orange en L2C6 précisent l’arrivée à vérifier en L2C5. Le contrôle conserve les autres positions.",
+          "evidence": [
+            "/choice/expected",
+            "/facts/selected",
+            "/facts/from",
+            "/facts/next",
+            "/before/frame"
+          ]
+        },
+        "Observed": {
+          "verdict": "retain_legacy_orange",
+          "legacy": "The selected piece reached row 2, column 5.",
+          "composed": "66 pixels changed. The return supported the prediction after Left.",
+          "reason": "L’hérité localise l’arrivée en L2C5. Les pixels modifiés et la confirmation générique ne donnent pas ce point de départ pour le geste suivant.",
+          "evidence": [
+            "/before/frame",
+            "/after/frames/0",
+            "/receipt",
+            "/summary/result",
+            "/summary/check"
+          ]
+        }
+      }
+    },
+    {
+      "action": 95,
+      "level": 5,
+      "localAction": 16,
+      "criterion": "layout.current_step_park_select.v1",
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 14,
+          "y": 3
+        }
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:95:frame:2957bb465020a6a8",
+      "controlAction": 28,
+      "controlRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:29:frame:4d0d92cb952cc9ba",
+      "targetColor": 8,
+      "proof": {
+        "file": "ELAS/native.jsonl.audit.jsonl",
+        "byteOffset": 69986455,
+        "bytes": 235402,
+        "summarySha256": "6c9bf4e69bebd8f40e1bd99247d8361d56d29b566600968d2efd042ba4fb620a",
+        "beforeSha256": "dffd760400dd9d71734f9520a168141dcb9164610ea64e628920c908f1cb46a5",
+        "afterSha256": "fd768b280f0b72adcc7898e67b33015c07416fcd222b3f45d0ba8ce1e04bd32c",
+        "sourceSha": "ff933315143588f9bc1b4aeaa82186ba5986479e"
+      },
+      "fields": {
+        "Why": {
+          "verdict": "retain_legacy_orange",
+          "legacy": "The piece is surplus to the example. The measured route lets SIC put it at row 2, column 3 so a matching piece can later cover it. The piece needs to be selected before a direction can move it. Moving the piece at row 1, column 3 toward row 2, column 2 takes 2 moves, compared with 1 for the chosen route.",
+          "composed": "The board has the magenta surplus piece at row 1, column 3. The required piece may cover the magenta surplus piece after the arrival of the surplus piece at row 2, column 3. The measured route at row 2, column 3 requires 1 move. Select the magenta piece at row 1, column 3 to prepare the next move at row 2, column 3. The selected route at row 2, column 3 requires 1 move while the other route at row 2, column 2 requires 2 moves.",
+          "reason": "Le clic prépare le stationnement du magenta en L2C3. Le texte reformule deux fois le coût mais omet que l’exemple y attend du rouge.",
+          "evidence": [
+            "/choice/clause",
+            "/facts",
+            "/choice/evidence",
+            "/capturedAt"
+          ]
+        },
+        "Check": {
+          "verdict": "candidate_for_common_admission",
+          "legacy": "The selection mark should move to the piece at row 1, column 3. The pieces should stay in place.",
+          "composed": "Check whether the selection outline appears around the magenta piece at row 1, column 3. Check whether all pieces stay in place.",
+          "reason": "Le contour de sélection est localisé sur la pièce magenta en L1C3. Le maintien de toutes les positions distingue le clic du déplacement suivant.",
+          "evidence": [
+            "/choice/expected",
+            "/facts/selected",
+            "/facts/from",
+            "/facts/next",
+            "/before/frame"
+          ]
+        },
+        "Observed": {
+          "verdict": "retain_legacy_orange",
+          "legacy": "The selection mark appeared on the piece at row 1, column 3.",
+          "composed": "32 pixels changed. The return supported the prediction after Click.",
+          "reason": "Le contour apparaît en L1C3 sans déplacement. Le décompte des pixels omet ce qui autorise le geste suivant.",
+          "evidence": [
+            "/before/frame",
+            "/after/frames/0",
+            "/receipt",
+            "/summary/result",
+            "/summary/check"
+          ]
+        }
+      }
+    },
+    {
+      "action": 96,
+      "level": 5,
+      "localAction": 17,
+      "criterion": "layout.current_step_park_move.v1",
+      "command": {
+        "id": 2
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:96:frame:84ffe42b43153f16",
+      "controlAction": 28,
+      "controlRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:29:frame:4d0d92cb952cc9ba",
+      "targetColor": 8,
+      "proof": {
+        "file": "ELAS/native.jsonl.audit.jsonl",
+        "byteOffset": 70221857,
+        "bytes": 234156,
+        "summarySha256": "ed283e3323f6c5d5646689c6c459d68500c0a1eb1e6596c8b1687774990afeb5",
+        "beforeSha256": "fd768b280f0b72adcc7898e67b33015c07416fcd222b3f45d0ba8ce1e04bd32c",
+        "afterSha256": "22623c4fe24e8641cdb62d1b174df8cfd3082b3ab9b8b0a108d938422523f76c",
+        "sourceSha": "ff933315143588f9bc1b4aeaa82186ba5986479e"
+      },
+      "fields": {
+        "Why": {
+          "verdict": "retain_legacy_orange",
+          "legacy": "The piece is surplus to the example. The measured route lets SIC put it at row 2, column 3 so a matching piece can later cover it. The measured response to Down predicts a move from row 1, column 3 to row 2, column 3. Moving the piece at row 1, column 3 toward row 2, column 2 takes 2 moves, compared with 1 for the chosen route.",
+          "composed": "The board has the magenta surplus piece at row 1, column 3. The required piece may cover the magenta surplus piece after the arrival of the surplus piece at row 2, column 3. The measured route at row 2, column 3 requires 1 move. The earlier return of Down predicts that the selected magenta piece at row 1, column 3 moves to row 2, column 3. The selected route at row 2, column 3 requires 1 move while the other route at row 2, column 2 requires 2 moves.",
+          "reason": "Down termine le second stationnement. La couverture est bien incertaine, mais le texte ne nomme toujours pas le rouge demandé en L2C3 et répète la même comparaison.",
+          "evidence": [
+            "/choice/clause",
+            "/facts",
+            "/choice/evidence",
+            "/capturedAt"
+          ]
+        },
+        "Check": {
+          "verdict": "candidate_for_common_admission",
+          "legacy": "The selected piece should reach row 2, column 3 while the unrelated pieces keep their positions.",
+          "composed": "Check whether the selected magenta piece at row 1, column 3 moves to row 2, column 3. Check whether the other pieces stay in place.",
+          "reason": "La couleur et le départ de la pièce magenta en L1C3 précisent l’arrivée à vérifier en L2C3. Le contrôle conserve les autres positions.",
+          "evidence": [
+            "/choice/expected",
+            "/facts/selected",
+            "/facts/from",
+            "/facts/next",
+            "/before/frame"
+          ]
+        },
+        "Observed": {
+          "verdict": "retain_legacy_orange",
+          "legacy": "The selected piece reached row 2, column 3.",
+          "composed": "33 pixels changed. The return supported the prediction after Down.",
+          "reason": "L’hérité localise l’arrivée en L2C3. Les pixels modifiés et la confirmation générique ne donnent pas ce point de départ pour le geste suivant.",
+          "evidence": [
+            "/before/frame",
+            "/after/frames/0",
+            "/receipt",
+            "/summary/result",
+            "/summary/check"
+          ]
+        }
+      }
+    },
+    {
+      "action": 97,
+      "level": 5,
+      "localAction": 18,
+      "criterion": "layout.current_step_align_select.v1",
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 9,
+          "y": 3
+        }
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:97:frame:4c573fe7e0e40b54",
+      "controlAction": 28,
+      "controlRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:29:frame:4d0d92cb952cc9ba",
+      "targetColor": 8,
+      "proof": {
+        "file": "ELAS/native.jsonl.audit.jsonl",
+        "byteOffset": 70456013,
+        "bytes": 231012,
+        "summarySha256": "ad1bbe7b1b3a4e255af3d88b3eb90afcbf4f7a4aa66f16a07acc44d20c43b8d8",
+        "beforeSha256": "22623c4fe24e8641cdb62d1b174df8cfd3082b3ab9b8b0a108d938422523f76c",
+        "afterSha256": "e064b236ca3027e6685c359b1218107c93d8abc419fea00f48abc9e3e936b55d",
+        "sourceSha": "ff933315143588f9bc1b4aeaa82186ba5986479e"
+      },
+      "fields": {
+        "Why": {
+          "verdict": "retain_legacy_orange",
+          "legacy": "The piece matches the example's color at row 2, column 2. The measured controls give it a route of 1 step there. The piece needs to be selected before a direction can move it. Moving the piece at row 5, column 1 toward row 5, column 3 takes 2 moves, compared with 1 for the chosen route.",
+          "composed": "The example needs the red piece at row 2, column 2. The measured route at row 2, column 2 requires 1 move. Select the red piece at row 1, column 2 to prepare the next move at row 2, column 2. The selected route at row 2, column 2 requires 1 move while the other route at row 5, column 3 requires 2 moves.",
+          "reason": "Le rouge est bien identifié. Le point de départ du trajet concurrent (cyan L5C1) est perdu, ce qui rend moins précise la comparaison avec le déplacement vers L5C3.",
+          "evidence": [
+            "/choice/clause",
+            "/facts",
+            "/choice/evidence",
+            "/capturedAt"
+          ]
+        },
+        "Check": {
+          "verdict": "candidate_for_common_admission",
+          "legacy": "The selection mark should move to the piece at row 1, column 2. The pieces should stay in place.",
+          "composed": "Check whether the selection outline appears around the red piece at row 1, column 2. Check whether all pieces stay in place.",
+          "reason": "Le contour de sélection est localisé sur la pièce rouge en L1C2. Le maintien de toutes les positions distingue le clic du déplacement suivant.",
+          "evidence": [
+            "/choice/expected",
+            "/facts/selected",
+            "/facts/from",
+            "/facts/next",
+            "/before/frame"
+          ]
+        },
+        "Observed": {
+          "verdict": "retain_legacy_orange",
+          "legacy": "The selection mark appeared on the piece at row 1, column 2.",
+          "composed": "32 pixels changed. The return supported the prediction after Click.",
+          "reason": "Le contour apparaît en L1C2 sans déplacement. Le décompte des pixels omet ce qui autorise le geste suivant.",
+          "evidence": [
+            "/before/frame",
+            "/after/frames/0",
+            "/receipt",
+            "/summary/result",
+            "/summary/check"
+          ]
+        }
+      }
+    },
+    {
+      "action": 98,
+      "level": 5,
+      "localAction": 19,
+      "criterion": "layout.current_step_align_move.v1",
+      "command": {
+        "id": 2
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:98:frame:4190332d5eb14ca6",
+      "controlAction": 28,
+      "controlRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:29:frame:4d0d92cb952cc9ba",
+      "targetColor": 8,
+      "proof": {
+        "file": "ELAS/native.jsonl.audit.jsonl",
+        "byteOffset": 70687025,
+        "bytes": 229131,
+        "summarySha256": "d451266e6e6e6656713a76a85bde48b30ad0dc5348a250f656b86419fbd52ad2",
+        "beforeSha256": "e064b236ca3027e6685c359b1218107c93d8abc419fea00f48abc9e3e936b55d",
+        "afterSha256": "44eae9ac856e1a6817c5dce8d3a6dd31f7238c105e49d77bcb6c565a6faaca3a",
+        "sourceSha": "ff933315143588f9bc1b4aeaa82186ba5986479e"
+      },
+      "fields": {
+        "Why": {
+          "verdict": "retain_legacy_orange",
+          "legacy": "The piece matches the example's color at row 2, column 2. The measured controls give it a route of 1 step there. The measured response to Down predicts a move from row 1, column 2 to row 2, column 2. SIC can continue moving the selected piece. Moving the piece at row 5, column 1 toward row 5, column 3 would start with a new selection.",
+          "composed": "The example needs the red piece at row 2, column 2. The measured route at row 2, column 2 requires 1 move. The earlier return of Down predicts that the selected red piece at row 1, column 2 moves to row 2, column 2. The current choice avoids the new selection of the cyan piece at row 5, column 1.",
+          "reason": "Le coût d’une nouvelle sélection du cyan en L5C1 est clair. Sa destination en L5C3 disparaît, alors que ce sera le prochain trajet.",
+          "evidence": [
+            "/choice/clause",
+            "/facts",
+            "/choice/evidence",
+            "/capturedAt"
+          ]
+        },
+        "Check": {
+          "verdict": "candidate_for_common_admission",
+          "legacy": "The selected piece should reach row 2, column 2 while the unrelated pieces keep their positions.",
+          "composed": "Check whether the selected red piece at row 1, column 2 moves to row 2, column 2. Check whether the other pieces stay in place.",
+          "reason": "La couleur et le départ de la pièce rouge en L1C2 précisent l’arrivée à vérifier en L2C2. Le contrôle conserve les autres positions.",
+          "evidence": [
+            "/choice/expected",
+            "/facts/selected",
+            "/facts/from",
+            "/facts/next",
+            "/before/frame"
+          ]
+        },
+        "Observed": {
+          "verdict": "retain_legacy_orange",
+          "legacy": "The selected piece reached row 2, column 2.",
+          "composed": "66 pixels changed. The return supported the prediction after Down.",
+          "reason": "L’hérité localise l’arrivée en L2C2. Les pixels modifiés et la confirmation générique ne donnent pas ce point de départ pour le geste suivant.",
+          "evidence": [
+            "/before/frame",
+            "/after/frames/0",
+            "/receipt",
+            "/summary/result",
+            "/summary/check"
+          ]
+        }
+      }
+    },
+    {
+      "action": 99,
+      "level": 5,
+      "localAction": 20,
+      "criterion": "layout.current_step_align_select.v1",
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 4,
+          "y": 26
+        }
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:99:frame:edae241c2d1bafd6",
+      "controlAction": 6,
+      "controlRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:7:frame:f3784eacaf1d5aa6",
+      "targetColor": 10,
+      "proof": {
+        "file": "ELAS/native.jsonl.audit.jsonl",
+        "byteOffset": 70916156,
+        "bytes": 228379,
+        "summarySha256": "1da7d3e4d4a634673fe23927f399f05b362e5a5f8ce521895f39c8e036c3d5ea",
+        "beforeSha256": "44eae9ac856e1a6817c5dce8d3a6dd31f7238c105e49d77bcb6c565a6faaca3a",
+        "afterSha256": "98f00060778bb5813338cd909a06fcf320de7927117c5e4eafed0b6f83a37637",
+        "sourceSha": "ff933315143588f9bc1b4aeaa82186ba5986479e"
+      },
+      "fields": {
+        "Why": {
+          "verdict": "retain_legacy_orange",
+          "legacy": "The piece matches the example's color at row 5, column 3. The measured controls give it a route of 2 steps there. The piece needs to be selected before a direction can move it. Moving the piece at row 2, column 8 toward row 2, column 5 takes 3 moves, compared with 2 for the chosen route.",
+          "composed": "The example needs the cyan piece at row 5, column 3. The measured route at row 5, column 3 requires 2 moves. Select the cyan piece at row 5, column 1 to prepare the next move at row 5, column 2. The selected route at row 5, column 3 requires 2 moves while the other route at row 2, column 5 requires 3 moves.",
+          "reason": "Le cyan et la première case L5C2 sont situés. La route concurrente devient une simple destination L2C5, sans origine L2C8, alors qu’elle va reprendre le stationnement A94.",
+          "evidence": [
+            "/choice/clause",
+            "/facts",
+            "/choice/evidence",
+            "/capturedAt"
+          ]
+        },
+        "Check": {
+          "verdict": "candidate_for_common_admission",
+          "legacy": "The selection mark should move to the piece at row 5, column 1. The pieces should stay in place.",
+          "composed": "Check whether the selection outline appears around the cyan piece at row 5, column 1. Check whether all pieces stay in place.",
+          "reason": "Le contour de sélection est localisé sur la pièce cyan en L5C1. Le maintien de toutes les positions distingue le clic du déplacement suivant.",
+          "evidence": [
+            "/choice/expected",
+            "/facts/selected",
+            "/facts/from",
+            "/facts/next",
+            "/before/frame"
+          ]
+        },
+        "Observed": {
+          "verdict": "retain_legacy_orange",
+          "legacy": "The selection mark appeared on the piece at row 5, column 1.",
+          "composed": "36 pixels changed. The return supported the prediction after Click.",
+          "reason": "Le contour apparaît en L5C1 sans déplacement. Le décompte des pixels omet ce qui autorise le geste suivant.",
+          "evidence": [
+            "/before/frame",
+            "/after/frames/0",
+            "/receipt",
+            "/summary/result",
+            "/summary/check"
+          ]
+        }
+      }
+    },
+    {
+      "action": 100,
+      "level": 5,
+      "localAction": 21,
+      "criterion": "layout.current_step_align_move.v1",
+      "command": {
+        "id": 4
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:100:frame:a4ac2f2c0ae9c5f5",
+      "controlAction": 6,
+      "controlRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:7:frame:f3784eacaf1d5aa6",
+      "targetColor": 10,
+      "proof": {
+        "file": "ELAS/native.jsonl.audit.jsonl",
+        "byteOffset": 71144535,
+        "bytes": 227646,
+        "summarySha256": "c15bc147fe7a517ec443952e4278a404dc96a1b174dc8737005e3c6e7b179c9e",
+        "beforeSha256": "98f00060778bb5813338cd909a06fcf320de7927117c5e4eafed0b6f83a37637",
+        "afterSha256": "5b14bf2f69c93f509834c2655752ab142e7f89bf23d5e985038554e36f0ffbfd",
+        "sourceSha": "ff933315143588f9bc1b4aeaa82186ba5986479e"
+      },
+      "fields": {
+        "Why": {
+          "verdict": "retain_legacy_orange",
+          "legacy": "The piece matches the example's color at row 5, column 3. The measured controls give it a route of 2 steps there. The measured response to Right predicts a move from row 5, column 1 to row 5, column 2. SIC can continue moving the selected piece. Moving the piece at row 2, column 8 toward row 2, column 5 would start with a new selection.",
+          "composed": "The example needs the cyan piece at row 5, column 3. The measured route at row 5, column 3 requires 2 moves. The earlier return of Right predicts that the selected cyan piece at row 5, column 1 moves to row 5, column 2. The immediate move approaches the required cell at row 5, column 3. The current choice avoids the new selection of the blue piece at row 2, column 8.",
+          "reason": "Le premier pas et le maintien de la sélection sont expliqués. Le composé omet la destination L2C5 du bleu écarté et perd le lien avec l’orange en attente.",
+          "evidence": [
+            "/choice/clause",
+            "/facts",
+            "/choice/evidence",
+            "/capturedAt"
+          ]
+        },
+        "Check": {
+          "verdict": "candidate_for_common_admission",
+          "legacy": "The selected piece should reach row 5, column 2 while the unrelated pieces keep their positions.",
+          "composed": "Check whether the selected cyan piece at row 5, column 1 moves to row 5, column 2. Check whether the other pieces stay in place.",
+          "reason": "La couleur et le départ de la pièce cyan en L5C1 précisent l’arrivée à vérifier en L5C2. Le contrôle conserve les autres positions.",
+          "evidence": [
+            "/choice/expected",
+            "/facts/selected",
+            "/facts/from",
+            "/facts/next",
+            "/before/frame"
+          ]
+        },
+        "Observed": {
+          "verdict": "retain_legacy_orange",
+          "legacy": "The selected piece reached row 5, column 2.",
+          "composed": "60 pixels changed. The return supported the prediction after Right.",
+          "reason": "L’hérité localise l’arrivée en L5C2. Les pixels modifiés et la confirmation générique ne donnent pas ce point de départ pour le geste suivant.",
+          "evidence": [
+            "/before/frame",
+            "/after/frames/0",
+            "/receipt",
+            "/summary/result",
+            "/summary/check"
+          ]
+        }
+      }
+    },
+    {
+      "action": 101,
+      "level": 5,
+      "localAction": 22,
+      "criterion": "layout.current_step_align_move.v1",
+      "command": {
+        "id": 4
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:101:frame:38cb0942b6d11f1f",
+      "controlAction": 6,
+      "controlRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:7:frame:f3784eacaf1d5aa6",
+      "targetColor": 10,
+      "proof": {
+        "file": "ELAS/native.jsonl.audit.jsonl",
+        "byteOffset": 71372181,
+        "bytes": 225524,
+        "summarySha256": "b53d058af8dd84f9ededf0fc96e436ef501fcb843e6de28f5072d31602e22b1a",
+        "beforeSha256": "5b14bf2f69c93f509834c2655752ab142e7f89bf23d5e985038554e36f0ffbfd",
+        "afterSha256": "29fa3225c078874ec580a9e28febd5b86021caa04c753f76352760e824d38b9c",
+        "sourceSha": "ff933315143588f9bc1b4aeaa82186ba5986479e"
+      },
+      "fields": {
+        "Why": {
+          "verdict": "retain_legacy_orange",
+          "legacy": "The piece matches the example's color at row 5, column 3. The measured controls give it a route of 1 step there. The measured response to Right predicts a move from row 5, column 2 to row 5, column 3. SIC can continue moving the selected piece. Moving the piece at row 2, column 8 toward row 2, column 5 would start with a new selection.",
+          "composed": "The example needs the cyan piece at row 5, column 3. The measured route at row 5, column 3 requires 1 move. The earlier return of Right predicts that the selected cyan piece at row 5, column 2 moves to row 5, column 3. The current choice avoids the new selection of the blue piece at row 2, column 8.",
+          "reason": "La fin de l’alignement cyan est lisible. La destination L2C5 de l’option bleue est perdue juste avant sa sélection.",
+          "evidence": [
+            "/choice/clause",
+            "/facts",
+            "/choice/evidence",
+            "/capturedAt"
+          ]
+        },
+        "Check": {
+          "verdict": "candidate_for_common_admission",
+          "legacy": "The selected piece should reach row 5, column 3 while the unrelated pieces keep their positions.",
+          "composed": "Check whether the selected cyan piece at row 5, column 2 moves to row 5, column 3. Check whether the other pieces stay in place.",
+          "reason": "La couleur et le départ de la pièce cyan en L5C2 précisent l’arrivée à vérifier en L5C3. Le contrôle conserve les autres positions.",
+          "evidence": [
+            "/choice/expected",
+            "/facts/selected",
+            "/facts/from",
+            "/facts/next",
+            "/before/frame"
+          ]
+        },
+        "Observed": {
+          "verdict": "retain_legacy_orange",
+          "legacy": "The selected piece reached row 5, column 3.",
+          "composed": "54 pixels changed. The return supported the prediction after Right.",
+          "reason": "L’hérité localise l’arrivée en L5C3. Les pixels modifiés et la confirmation générique ne donnent pas ce point de départ pour le geste suivant.",
+          "evidence": [
+            "/before/frame",
+            "/after/frames/0",
+            "/receipt",
+            "/summary/result",
+            "/summary/check"
+          ]
+        }
+      }
+    },
+    {
+      "action": 102,
+      "level": 5,
+      "localAction": 23,
+      "criterion": "layout.current_step_align_select.v1",
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 48,
+          "y": 8
+        }
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:102:frame:441529c9ab1133ba",
+      "controlAction": 31,
+      "controlRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:32:frame:b2a24d5aa0ca073f",
+      "targetColor": 9,
+      "proof": {
+        "file": "ELAS/native.jsonl.audit.jsonl",
+        "byteOffset": 71597705,
+        "bytes": 227628,
+        "summarySha256": "9273110f503513e09df36a52c4cd8bcc0703d93e0e62729df75bde250f293bc8",
+        "beforeSha256": "29fa3225c078874ec580a9e28febd5b86021caa04c753f76352760e824d38b9c",
+        "afterSha256": "05c075ab13fe72c8f9ba9fd90f2f7921401189b1cb5092b79dc83d5536cc230a",
+        "sourceSha": "ff933315143588f9bc1b4aeaa82186ba5986479e"
+      },
+      "fields": {
+        "Why": {
+          "verdict": "retain_legacy_orange",
+          "legacy": "The piece matches the example's color at row 2, column 5. The measured controls give it a route of 3 steps there. The piece needs to be selected before a direction can move it. Moving the piece at row 1, column 4 toward row 3, column 2 takes 4 moves, compared with 3 for the chosen route.",
+          "composed": "The example needs the blue piece at row 2, column 5. The measured route at row 2, column 5 requires 3 moves. Select the blue piece at row 2, column 8 to prepare the next move at row 2, column 7. The selected route at row 2, column 5 requires 3 moves while the other route at row 3, column 2 requires 4 moves.",
+          "reason": "Le bleu, le premier pas et le coût sont justes. L’autre départ L1C4 est perdu, et rien ne rappelle que le bleu vise précisément l’orange stationné A94.",
+          "evidence": [
+            "/choice/clause",
+            "/facts",
+            "/choice/evidence",
+            "/capturedAt"
+          ]
+        },
+        "Check": {
+          "verdict": "candidate_for_common_admission",
+          "legacy": "The selection mark should move to the piece at row 2, column 8. The pieces should stay in place.",
+          "composed": "Check whether the selection outline appears around the blue piece at row 2, column 8. Check whether all pieces stay in place.",
+          "reason": "Le contour de sélection est localisé sur la pièce bleue en L2C8. Le maintien de toutes les positions distingue le clic du déplacement suivant.",
+          "evidence": [
+            "/choice/expected",
+            "/facts/selected",
+            "/facts/from",
+            "/facts/next",
+            "/before/frame"
+          ]
+        },
+        "Observed": {
+          "verdict": "retain_legacy_orange",
+          "legacy": "The selection mark appeared on the piece at row 2, column 8.",
+          "composed": "42 pixels changed. The return supported the prediction after Click.",
+          "reason": "Le contour apparaît en L2C8 sans déplacement. Le décompte des pixels omet ce qui autorise le geste suivant.",
+          "evidence": [
+            "/before/frame",
+            "/after/frames/0",
+            "/receipt",
+            "/summary/result",
+            "/summary/check"
+          ]
+        }
+      }
+    },
+    {
+      "action": 103,
+      "level": 5,
+      "localAction": 24,
+      "criterion": "layout.current_step_align_move.v1",
+      "command": {
+        "id": 3
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:103:frame:709e1155f2f5d8a2",
+      "controlAction": 31,
+      "controlRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:32:frame:b2a24d5aa0ca073f",
+      "targetColor": 9,
+      "proof": {
+        "file": "ELAS/native.jsonl.audit.jsonl",
+        "byteOffset": 71825333,
+        "bytes": 228210,
+        "summarySha256": "be37f7f3bfa1331c26abe3222ca1940993b1a8b08dd012370f1ae35e39ed7856",
+        "beforeSha256": "05c075ab13fe72c8f9ba9fd90f2f7921401189b1cb5092b79dc83d5536cc230a",
+        "afterSha256": "72330d8fa3df89c5b1bade451cc1b184f29d35df1d15ec970f192e1e91a3d5ca",
+        "sourceSha": "ff933315143588f9bc1b4aeaa82186ba5986479e"
+      },
+      "fields": {
+        "Why": {
+          "verdict": "retain_legacy_orange",
+          "legacy": "The piece matches the example's color at row 2, column 5. The measured controls give it a route of 3 steps there. The measured response to Left predicts a move from row 2, column 8 to row 2, column 7. SIC can continue moving the selected piece. Moving the piece at row 1, column 4 toward row 3, column 2 would start with a new selection.",
+          "composed": "The example needs the blue piece at row 2, column 5. The measured route at row 2, column 5 requires 3 moves. The earlier return of Left predicts that the selected blue piece at row 2, column 8 moves to row 2, column 7. The immediate move approaches the required cell at row 2, column 5. The current choice avoids the new selection of the green piece at row 1, column 4.",
+          "reason": "La première étape est située, mais la destination verte L3C2 est perdue. Le bleu se rapproche de l’orange stationné et le lecteur doit établir ce lien.",
+          "evidence": [
+            "/choice/clause",
+            "/facts",
+            "/choice/evidence",
+            "/capturedAt"
+          ]
+        },
+        "Check": {
+          "verdict": "candidate_for_common_admission",
+          "legacy": "The selected piece should reach row 2, column 7 while the unrelated pieces keep their positions.",
+          "composed": "Check whether the selected blue piece at row 2, column 8 moves to row 2, column 7. Check whether the other pieces stay in place.",
+          "reason": "La couleur et le départ de la pièce bleue en L2C8 précisent l’arrivée à vérifier en L2C7. Le contrôle conserve les autres positions.",
+          "evidence": [
+            "/choice/expected",
+            "/facts/selected",
+            "/facts/from",
+            "/facts/next",
+            "/before/frame"
+          ]
+        },
+        "Observed": {
+          "verdict": "retain_legacy_orange",
+          "legacy": "The selected piece reached row 2, column 7.",
+          "composed": "108 pixels changed. The return supported the prediction after Left.",
+          "reason": "L’hérité localise l’arrivée en L2C7. Les pixels modifiés et la confirmation générique ne donnent pas ce point de départ pour le geste suivant.",
+          "evidence": [
+            "/before/frame",
+            "/after/frames/0",
+            "/receipt",
+            "/summary/result",
+            "/summary/check"
+          ]
+        }
+      }
+    },
+    {
+      "action": 104,
+      "level": 5,
+      "localAction": 25,
+      "criterion": "layout.current_step_align_move.v1",
+      "command": {
+        "id": 3
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:104:frame:d87048331699dc4b",
+      "controlAction": 31,
+      "controlRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:32:frame:b2a24d5aa0ca073f",
+      "targetColor": 9,
+      "proof": {
+        "file": "ELAS/native.jsonl.audit.jsonl",
+        "byteOffset": 72053543,
+        "bytes": 227982,
+        "summarySha256": "4dee0721253f6bc58f07d6982b04533d94b223dc59e827e8214793051d65cd0d",
+        "beforeSha256": "72330d8fa3df89c5b1bade451cc1b184f29d35df1d15ec970f192e1e91a3d5ca",
+        "afterSha256": "5831ff15b9dbaa8a09d8cc7f9c262d3dfc64e719b554744b9de1f432d20abcc0",
+        "sourceSha": "ff933315143588f9bc1b4aeaa82186ba5986479e"
+      },
+      "fields": {
+        "Why": {
+          "verdict": "retain_legacy_orange",
+          "legacy": "The piece matches the example's color at row 2, column 5. The measured controls give it a route of 2 steps there. The measured response to Left predicts a move from row 2, column 7 to row 2, column 6. SIC can continue moving the selected piece. Moving the piece at row 1, column 4 toward row 3, column 2 would start with a new selection.",
+          "composed": "The example needs the blue piece at row 2, column 5. The measured route at row 2, column 5 requires 2 moves. The earlier return of Left predicts that the selected blue piece at row 2, column 7 moves to row 2, column 6. The immediate move approaches the required cell at row 2, column 5. The current choice avoids the new selection of the green piece at row 1, column 4.",
+          "reason": "Le texte sépare le pas vers L2C6 de la cible L2C5. Il laisse deviner la couverture imminente et abandonne la destination verte L3C2 de l’autre option.",
+          "evidence": [
+            "/choice/clause",
+            "/facts",
+            "/choice/evidence",
+            "/capturedAt"
+          ]
+        },
+        "Check": {
+          "verdict": "candidate_for_common_admission",
+          "legacy": "The selected piece should reach row 2, column 6 while the unrelated pieces keep their positions.",
+          "composed": "Check whether the selected blue piece at row 2, column 7 moves to row 2, column 6. Check whether the other pieces stay in place.",
+          "reason": "La couleur et le départ de la pièce bleue en L2C7 précisent l’arrivée à vérifier en L2C6. Le contrôle conserve les autres positions.",
+          "evidence": [
+            "/choice/expected",
+            "/facts/selected",
+            "/facts/from",
+            "/facts/next",
+            "/before/frame"
+          ]
+        },
+        "Observed": {
+          "verdict": "retain_legacy_orange",
+          "legacy": "The selected piece reached row 2, column 6.",
+          "composed": "78 pixels changed. The return supported the prediction after Left.",
+          "reason": "L’hérité localise l’arrivée en L2C6. Les pixels modifiés et la confirmation générique ne donnent pas ce point de départ pour le geste suivant.",
+          "evidence": [
+            "/before/frame",
+            "/after/frames/0",
+            "/receipt",
+            "/summary/result",
+            "/summary/check"
+          ]
+        }
+      }
+    },
+    {
+      "action": 105,
+      "level": 5,
+      "localAction": 26,
+      "criterion": "layout.current_step_align_move.v1",
+      "command": {
+        "id": 3
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:105:frame:ef70b0d672052d3e",
+      "controlAction": 31,
+      "controlRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:32:frame:b2a24d5aa0ca073f",
+      "targetColor": 9,
+      "proof": {
+        "file": "ELAS/native.jsonl.audit.jsonl",
+        "byteOffset": 72281525,
+        "bytes": 226698,
+        "summarySha256": "e3e39d097f7064acb58f12c12a8856579b1d3a0e9bf8347930a10844ff5bef03",
+        "beforeSha256": "5831ff15b9dbaa8a09d8cc7f9c262d3dfc64e719b554744b9de1f432d20abcc0",
+        "afterSha256": "0ca1cfb87b84aa927083b5d261e61e30280fd29850fc0cf7f68abd34a0097996",
+        "sourceSha": "ff933315143588f9bc1b4aeaa82186ba5986479e"
+      },
+      "fields": {
+        "Why": {
+          "verdict": "retain_legacy_orange",
+          "legacy": "The piece matches the example's color at row 2, column 5. The measured controls give it a route of 1 step there. The measured response to Left predicts a move from row 2, column 6 to row 2, column 5. SIC can continue moving the selected piece. Moving the piece at row 1, column 4 toward row 3, column 2 would start with a new selection.",
+          "composed": "The example needs the blue piece at row 2, column 5. The measured route at row 2, column 5 requires 1 move. The earlier return of Left predicts that the selected blue piece at row 2, column 6 moves to row 2, column 5. The current choice avoids the new selection of the green piece at row 1, column 4.",
+          "reason": "Le bleu est bien prédit en L2C5. Le texte omet la présence connue de l’orange dans cette case (facts.covered) et le but de la superposition. La destination de l’autre option disparaît aussi.",
+          "evidence": [
+            "/choice/clause",
+            "/facts",
+            "/choice/evidence",
+            "/capturedAt"
+          ]
+        },
+        "Check": {
+          "verdict": "retain_legacy_orange",
+          "legacy": "Check which color is visible when both pieces occupy row 2, column 5.",
+          "composed": "Check whether the color of the top piece appears at row 2, column 5. Check whether the other pieces stay in place.",
+          "reason": "La couleur de la pièce du dessus ne donne aucun critère pour distinguer bleu visible et orange encore visible. L’hérité mentionne explicitement les deux pièces dans la même case.",
+          "evidence": [
+            "/choice/expected",
+            "/facts/selected",
+            "/facts/from",
+            "/facts/next",
+            "/before/frame",
+            "/facts/covered"
+          ]
+        },
+        "Observed": {
+          "verdict": "retain_legacy_orange",
+          "legacy": "The selected piece reached row 2, column 5.",
+          "composed": "66 pixels changed. The return supported the prediction after Left.",
+          "reason": "Le bleu remplace visuellement l’orange en L2C5. Les 66 pixels ne le disent pas. L’hérité situe au moins l’arrivée, sans pour autant décrire la superposition.",
+          "evidence": [
+            "/before/frame",
+            "/after/frames/0",
+            "/receipt",
+            "/summary/result",
+            "/summary/check"
+          ]
+        }
+      }
+    },
+    {
+      "action": 268,
+      "level": 6,
+      "localAction": 107,
+      "criterion": "layout.current_step_align_move.v1",
+      "command": {
+        "id": 2
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:268:frame:fc0cf95a63a55454",
+      "controlAction": 28,
+      "controlRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:29:frame:4d0d92cb952cc9ba",
+      "targetColor": 11,
+      "proof": {
+        "file": "ELAS/native.jsonl.audit.jsonl",
+        "byteOffset": 109786958,
+        "bytes": 373159,
+        "summarySha256": "b201637a539c9869f60c94726d482788806f7ec5bd49388445213b1d17bcac69",
+        "beforeSha256": "aadc1724440b353295f3960f2d0b52e2ca23a179ed11c4f1507cf54f611a3771",
+        "afterSha256": "5cb2b474f5f65c9b73f1cfcdbdaef8081b092e3b8821dab98a749cb5548c44d2",
+        "sourceSha": "ff933315143588f9bc1b4aeaa82186ba5986479e"
+      },
+      "fields": {
+        "Why": {
+          "verdict": "candidate_for_common_admission",
+          "legacy": "The piece matches the example's color at row 3, column 4. The measured controls give it a route of 1 step there. The measured response to Down predicts a move from row 2, column 4 to row 3, column 4.",
+          "composed": "The example needs the yellow piece at row 3, column 4. The measured route at row 3, column 4 requires 1 move. The earlier return of Down predicts that the selected yellow piece at row 2, column 4 moves to row 3, column 4.",
+          "reason": "Le composé nomme le jaune, sa sélection, la case exigée et le seul pas restant. Il rattache Down au déplacement mesuré auparavant, sans anticiper la victoire.",
+          "evidence": [
+            "/choice/clause",
+            "/facts",
+            "/choice/evidence",
+            "/capturedAt"
+          ]
+        },
+        "Check": {
+          "verdict": "candidate_for_common_admission",
+          "legacy": "The selected piece should reach row 3, column 4 while the unrelated pieces keep their positions.",
+          "composed": "Check whether the selected yellow piece at row 2, column 4 moves to row 3, column 4. Check whether the other pieces stay in place.",
+          "reason": "La couleur et le départ de la pièce jaune en L2C4 précisent l’arrivée à vérifier en L3C4. Le contrôle conserve les autres positions.",
+          "evidence": [
+            "/choice/expected",
+            "/facts/selected",
+            "/facts/from",
+            "/facts/next",
+            "/before/frame"
+          ]
+        },
+        "Observed": {
+          "verdict": "retain_legacy_orange",
+          "legacy": "Animation frame 1 shows all 16 visible pieces in the colors and cells shown by the example. The game recorded another completed level.",
+          "composed": "SIC completed level 6.",
+          "reason": "La première image de l’animation montre les seize couleurs aux seize emplacements attendus. Le composé ne garde que le score. Le succès officiel ne suffit pas à établir la correspondance visuelle.",
+          "evidence": [
+            "/before/frame",
+            "/after/frames/0",
+            "/receipt",
+            "/summary/result",
+            "/facts/goals",
+            "/after/state",
+            "/after/levelsCompleted"
+          ]
+        }
+      }
+    }
+  ],
+  "nextExactAction": "Dans choice-pattern-step-rationale.ts, relier le stationnement à la couleur de la cible tirée de goals et la superposition à covered. Conserver les deux extrémités des alternatives sans répéter le coût et tester A92, A94 et A102–105. Inverser la couleur visible au retour ou retirer la preuve de couverture doit empêcher d’affirmer que le bleu recouvre l’orange. Pour le résultat partagé de A268, altérer une case sur l’image citée doit retirer le constat de concordance complète sans supprimer le score officiel."
+}

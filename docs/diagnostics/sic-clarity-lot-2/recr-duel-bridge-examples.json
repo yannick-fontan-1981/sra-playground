@@ -1,0 +1,2698 @@
+{
+  "schema": "sic.clarity.lot2.recr-proposed-duel-bridge.v1",
+  "nativeSourceSha": "d693e56307b373918d39644c2491a4cbe6c23afd",
+  "proposalOnly": true,
+  "nativeReplayRequired": true,
+  "whyChangedActions": [
+    1,
+    3,
+    4,
+    26,
+    32,
+    33,
+    34,
+    36,
+    38,
+    63,
+    64,
+    65,
+    67,
+    68,
+    70,
+    76,
+    78,
+    79,
+    81,
+    84,
+    89,
+    95,
+    115,
+    116,
+    124,
+    126,
+    134
+  ],
+  "checkChangedActions": [],
+  "inspectionsPending": true,
+  "examples": [
+    {
+      "sequence": 1,
+      "level": 1,
+      "command": {
+        "id": 5
+      },
+      "before": {
+        "why": "The conditional model uses the visible legend and the order of the controlled queue. The current encounter at the room at pixel (22, 21) compares 2 controlled pieces and 1 opposing piece. The conditional model projects 2 remaining pieces for the next stage. The complete plan projects 1 remaining piece after the final encounter. The conditional model predicts the cyan remaining piece after this comparison when the cyan controlled piece at pixel (20, 16) meets the red opposing piece at pixel (23, 16) at the front of the queues.",
+        "check": "Begin the comparison at the marked front. Check whether the controlled queue at the room at pixel (22, 21) matches the sequence of cyan and cyan. Check whether the visible allowance permits 1 reinforcement.",
+        "observed": [
+          "269 pixels changed.",
+          "269 pixels changed.",
+          "The return supported the prediction after Space."
+        ]
+      },
+      "proposal": {
+        "a": 1,
+        "why": "The conditional model uses the visible legend and the order of the controlled queue. The current encounter at the room at pixel (22, 21) compares 2 controlled pieces and 1 opposing piece. The conditional model projects 2 remaining pieces for the next stage. The complete plan projects 1 remaining piece after the final encounter. The first comparison would remove the red opposing piece at pixel (23, 16) while the cyan controlled piece at pixel (20, 16) would remain in the controlled queue. The next reinforcement of the selected route is purple.",
+        "check": "Begin the comparison at the marked front. Check whether the controlled queue at the room at pixel (22, 21) matches the sequence of cyan and cyan. Check whether the visible allowance permits 1 reinforcement."
+      },
+      "facts": {
+        "engage": true,
+        "known": false,
+        "final": false,
+        "selectedInk": null,
+        "selectedType": null,
+        "quota": null,
+        "own": [
+          2,
+          2
+        ],
+        "enemy": [
+          0
+        ],
+        "forecast": {
+          "room": 0,
+          "phase": "RECRUIT",
+          "quota": 1,
+          "queue": [
+            2,
+            2
+          ],
+          "enemy": []
+        },
+        "cost": 3,
+        "survivors": 1,
+        "offers": 1,
+        "candidates": [
+          {
+            "cost": 3,
+            "survivors": 1,
+            "type": null,
+            "kind": "engage"
+          }
+        ],
+        "buttons": 3,
+        "trace": [
+          {
+            "consumed_occurrence_refs": [
+              "enemy:0"
+            ],
+            "duel_cursor": 0,
+            "law_evidence_ref": "hypothesis:current_legend:7e6e329fbb37024e70c14d37aada07d1b3765df5a199b5ea9ddcab01ad61547c",
+            "left_head_ref": "ally:0",
+            "outcome": "LEFT",
+            "right_head_ref": "enemy:0"
+          },
+          {
+            "consumed_occurrence_refs": [
+              "ally:0"
+            ],
+            "duel_cursor": 0,
+            "law_evidence_ref": "hypothesis:current_legend:7e6e329fbb37024e70c14d37aada07d1b3765df5a199b5ea9ddcab01ad61547c",
+            "left_head_ref": "ally:0",
+            "outcome": "RIGHT",
+            "right_head_ref": "enemy:0"
+          },
+          {
+            "consumed_occurrence_refs": [
+              "ally:1"
+            ],
+            "duel_cursor": 1,
+            "law_evidence_ref": "hypothesis:current_legend:7e6e329fbb37024e70c14d37aada07d1b3765df5a199b5ea9ddcab01ad61547c",
+            "left_head_ref": "ally:1",
+            "outcome": "RIGHT",
+            "right_head_ref": "enemy:0"
+          },
+          {
+            "consumed_occurrence_refs": [
+              "enemy:0"
+            ],
+            "duel_cursor": 2,
+            "law_evidence_ref": "hypothesis:current_legend:7e6e329fbb37024e70c14d37aada07d1b3765df5a199b5ea9ddcab01ad61547c",
+            "left_head_ref": "ally:2",
+            "outcome": "LEFT",
+            "right_head_ref": "enemy:0"
+          },
+          {
+            "consumed_occurrence_refs": [
+              "enemy:1"
+            ],
+            "duel_cursor": 3,
+            "law_evidence_ref": "hypothesis:current_legend:7e6e329fbb37024e70c14d37aada07d1b3765df5a199b5ea9ddcab01ad61547c",
+            "left_head_ref": "ally:2",
+            "outcome": "LEFT",
+            "right_head_ref": "enemy:1"
+          }
+        ],
+        "followingTypes": [
+          0
+        ],
+        "hypotheses": {
+          "queue_order_hypothesis": "front_spiral_inward",
+          "append_hypothesis": "tail",
+          "winner_hypothesis": "KEEP",
+          "tie_hypothesis": "REMOVE_BOTH",
+          "search_bound": 4096,
+          "quota_bound": 8,
+          "engage_prior": "ACTION5",
+          "point_action": "ACTION6",
+          "hypotheses": [
+            "paired_legend_colors_may_be_camp_equivalent_types",
+            "calibrated_legend_direction_may_extend_to_other_rows",
+            "front_anchored_spiral_order_not_private_path",
+            "equal_types_may_remove_both_alternatives_retained",
+            "button_may_append_one_occurrence_and_exhaust_quota",
+            "engagement_may_reduce_heads_to_closure",
+            "all_visible_rooms_contribute_to_terminal_survival"
+          ]
+        },
+        "remaining": 32,
+        "clarity": {
+          "room": 0,
+          "rooms": [
+            [
+              12,
+              12,
+              30,
+              29
+            ],
+            [
+              33,
+              12,
+              51,
+              29
+            ]
+          ],
+          "lineup": [
+            {
+              "type": 2,
+              "controlledInk": 10,
+              "opposingInk": 11,
+              "button": [
+                15,
+                54
+              ]
+            },
+            {
+              "type": 1,
+              "controlledInk": 9,
+              "opposingInk": 12,
+              "button": [
+                25,
+                54
+              ]
+            },
+            {
+              "type": 0,
+              "controlledInk": 15,
+              "opposingInk": 8,
+              "button": [
+                35,
+                54
+              ]
+            }
+          ],
+          "ownSites": [
+            [
+              19,
+              15
+            ],
+            [
+              17,
+              15
+            ]
+          ],
+          "enemySites": [
+            [
+              22,
+              15
+            ]
+          ],
+          "nextEncounter": {
+            "room": 0,
+            "phase": "COMBAT",
+            "quota": null,
+            "queue": [
+              2,
+              2
+            ],
+            "enemy": [
+              0
+            ]
+          },
+          "finalTypes": null,
+          "legend": {
+            "pairs": [
+              [
+                8,
+                15
+              ],
+              [
+                9,
+                12
+              ],
+              [
+                10,
+                11
+              ]
+            ],
+            "relations": [
+              {
+                "left": [
+                  10,
+                  11
+                ],
+                "right": [
+                  15,
+                  8
+                ],
+                "glyph": [
+                  53,
+                  45,
+                  54,
+                  47,
+                  0
+                ],
+                "evidence_boxes": [
+                  [
+                    45,
+                    45,
+                    47,
+                    47
+                  ],
+                  [
+                    49,
+                    45,
+                    51,
+                    47
+                  ],
+                  [
+                    56,
+                    45,
+                    57,
+                    46
+                  ],
+                  [
+                    59,
+                    45,
+                    60,
+                    46
+                  ]
+                ]
+              },
+              {
+                "left": [
+                  15,
+                  8
+                ],
+                "right": [
+                  9,
+                  12
+                ],
+                "glyph": [
+                  53,
+                  50,
+                  54,
+                  52,
+                  0
+                ],
+                "evidence_boxes": [
+                  [
+                    45,
+                    50,
+                    47,
+                    52
+                  ],
+                  [
+                    49,
+                    50,
+                    51,
+                    52
+                  ],
+                  [
+                    56,
+                    50,
+                    57,
+                    51
+                  ],
+                  [
+                    59,
+                    50,
+                    60,
+                    51
+                  ]
+                ]
+              },
+              {
+                "left": [
+                  9,
+                  12
+                ],
+                "right": [
+                  10,
+                  11
+                ],
+                "glyph": [
+                  53,
+                  55,
+                  54,
+                  57,
+                  0
+                ],
+                "evidence_boxes": [
+                  [
+                    45,
+                    55,
+                    47,
+                    57
+                  ],
+                  [
+                    49,
+                    55,
+                    51,
+                    57
+                  ],
+                  [
+                    56,
+                    55,
+                    57,
+                    56
+                  ],
+                  [
+                    59,
+                    55,
+                    60,
+                    56
+                  ]
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "factsSha256": "d90deeb37eecbe1eb9bcc0e6058433b511f936f9b990fc1d09d896f7f1d0d4b1",
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:9c659d0462f191ba",
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:9c659d0462f191ba"
+      ],
+      "proof": {
+        "beforeSha256": "9c659d0462f191ba93ee6aa1bb8c433cdca6d890e4f69b81d28b7fa31325ff79",
+        "afterSha256": "ab64dbea5804edbae3c9d387fdcae26a35c7d363ca01f95210c40c85e308dca6",
+        "beforeLevel": 1,
+        "afterLevel": 1,
+        "acquired": true,
+        "caption": "Current encounter",
+        "cropBeforeShape": [
+          19,
+          18
+        ],
+        "cropAfterShape": [
+          19,
+          18
+        ]
+      }
+    },
+    {
+      "sequence": 3,
+      "level": 1,
+      "command": {
+        "id": 5
+      },
+      "before": {
+        "why": "The conditional model uses the visible legend and the order of the controlled queue. The current encounter at the room at pixel (43, 21) compares 3 controlled pieces and 2 opposing pieces. The current encounter is the last encounter of the visible route. The complete plan projects 1 remaining piece after the final encounter. The conditional model predicts the orange remaining piece after this comparison when the cyan controlled piece at pixel (41, 16) meets the orange opposing piece at pixel (44, 16) at the front of the queues.",
+        "check": "Begin the comparison at the marked front. Check whether the opposing queue at the room at pixel (43, 21) clears. Check whether the controlled queue at the room at pixel (43, 21) matches the sequence of purple.",
+        "observed": [
+          "SIC completed level 1.",
+          "SIC completed level 1."
+        ]
+      },
+      "proposal": {
+        "a": 3,
+        "why": "The conditional model uses the visible legend and the order of the controlled queue. The current encounter at the room at pixel (43, 21) compares 3 controlled pieces and 2 opposing pieces. The current encounter is the last encounter of the visible route. The complete plan projects 1 remaining piece after the final encounter. The first comparisons would remove 2 cyan controlled pieces while the orange opposing piece at pixel (44, 16) would remain in the opposing queue. The following comparisons would remove 2 orange opposing pieces while the purple controlled piece at pixel (37, 16) would remain in the controlled queue.",
+        "check": "Begin the comparison at the marked front. Check whether the opposing queue at the room at pixel (43, 21) clears. Check whether the controlled queue at the room at pixel (43, 21) matches the sequence of purple."
+      },
+      "facts": {
+        "engage": true,
+        "known": false,
+        "final": true,
+        "selectedInk": null,
+        "selectedType": null,
+        "quota": null,
+        "own": [
+          2,
+          2,
+          0
+        ],
+        "enemy": [
+          1,
+          1
+        ],
+        "forecast": null,
+        "cost": 1,
+        "survivors": 1,
+        "offers": 1,
+        "candidates": [
+          {
+            "cost": 1,
+            "survivors": 1,
+            "type": null,
+            "kind": "engage"
+          }
+        ],
+        "buttons": 3,
+        "trace": [
+          {
+            "consumed_occurrence_refs": [
+              "ally:0"
+            ],
+            "duel_cursor": 0,
+            "law_evidence_ref": "hypothesis:current_legend:7e6e329fbb37024e70c14d37aada07d1b3765df5a199b5ea9ddcab01ad61547c",
+            "left_head_ref": "ally:0",
+            "outcome": "RIGHT",
+            "right_head_ref": "enemy:0"
+          },
+          {
+            "consumed_occurrence_refs": [
+              "ally:1"
+            ],
+            "duel_cursor": 1,
+            "law_evidence_ref": "hypothesis:current_legend:7e6e329fbb37024e70c14d37aada07d1b3765df5a199b5ea9ddcab01ad61547c",
+            "left_head_ref": "ally:1",
+            "outcome": "RIGHT",
+            "right_head_ref": "enemy:0"
+          },
+          {
+            "consumed_occurrence_refs": [
+              "enemy:0"
+            ],
+            "duel_cursor": 2,
+            "law_evidence_ref": "hypothesis:current_legend:7e6e329fbb37024e70c14d37aada07d1b3765df5a199b5ea9ddcab01ad61547c",
+            "left_head_ref": "ally:2",
+            "outcome": "LEFT",
+            "right_head_ref": "enemy:0"
+          },
+          {
+            "consumed_occurrence_refs": [
+              "enemy:1"
+            ],
+            "duel_cursor": 3,
+            "law_evidence_ref": "hypothesis:current_legend:7e6e329fbb37024e70c14d37aada07d1b3765df5a199b5ea9ddcab01ad61547c",
+            "left_head_ref": "ally:2",
+            "outcome": "LEFT",
+            "right_head_ref": "enemy:1"
+          }
+        ],
+        "followingTypes": [],
+        "hypotheses": {
+          "queue_order_hypothesis": "front_spiral_inward",
+          "append_hypothesis": "tail",
+          "winner_hypothesis": "KEEP",
+          "tie_hypothesis": "REMOVE_BOTH",
+          "search_bound": 4096,
+          "quota_bound": 8,
+          "engage_prior": "ACTION5",
+          "point_action": "ACTION6",
+          "hypotheses": [
+            "paired_legend_colors_may_be_camp_equivalent_types",
+            "calibrated_legend_direction_may_extend_to_other_rows",
+            "front_anchored_spiral_order_not_private_path",
+            "equal_types_may_remove_both_alternatives_retained",
+            "button_may_append_one_occurrence_and_exhaust_quota",
+            "engagement_may_reduce_heads_to_closure",
+            "all_visible_rooms_contribute_to_terminal_survival"
+          ]
+        },
+        "remaining": 30,
+        "clarity": {
+          "room": 1,
+          "rooms": [
+            [
+              12,
+              12,
+              30,
+              29
+            ],
+            [
+              33,
+              12,
+              51,
+              29
+            ]
+          ],
+          "lineup": [
+            {
+              "type": 2,
+              "controlledInk": 10,
+              "opposingInk": 11,
+              "button": [
+                15,
+                54
+              ]
+            },
+            {
+              "type": 1,
+              "controlledInk": 9,
+              "opposingInk": 12,
+              "button": [
+                25,
+                54
+              ]
+            },
+            {
+              "type": 0,
+              "controlledInk": 15,
+              "opposingInk": 8,
+              "button": [
+                35,
+                54
+              ]
+            }
+          ],
+          "ownSites": [
+            [
+              40,
+              15
+            ],
+            [
+              38,
+              15
+            ],
+            [
+              36,
+              15
+            ]
+          ],
+          "enemySites": [
+            [
+              43,
+              15
+            ],
+            [
+              45,
+              15
+            ]
+          ],
+          "nextEncounter": {
+            "room": 1,
+            "phase": "COMBAT",
+            "quota": null,
+            "queue": [
+              2,
+              2,
+              0
+            ],
+            "enemy": [
+              1,
+              1
+            ]
+          },
+          "finalTypes": [
+            0
+          ],
+          "legend": {
+            "pairs": [
+              [
+                8,
+                15
+              ],
+              [
+                9,
+                12
+              ],
+              [
+                10,
+                11
+              ]
+            ],
+            "relations": [
+              {
+                "left": [
+                  10,
+                  11
+                ],
+                "right": [
+                  15,
+                  8
+                ],
+                "glyph": [
+                  53,
+                  45,
+                  54,
+                  47,
+                  0
+                ],
+                "evidence_boxes": [
+                  [
+                    45,
+                    45,
+                    47,
+                    47
+                  ],
+                  [
+                    49,
+                    45,
+                    51,
+                    47
+                  ],
+                  [
+                    56,
+                    45,
+                    57,
+                    46
+                  ],
+                  [
+                    59,
+                    45,
+                    60,
+                    46
+                  ]
+                ]
+              },
+              {
+                "left": [
+                  15,
+                  8
+                ],
+                "right": [
+                  9,
+                  12
+                ],
+                "glyph": [
+                  53,
+                  50,
+                  54,
+                  52,
+                  0
+                ],
+                "evidence_boxes": [
+                  [
+                    45,
+                    50,
+                    47,
+                    52
+                  ],
+                  [
+                    49,
+                    50,
+                    51,
+                    52
+                  ],
+                  [
+                    56,
+                    50,
+                    57,
+                    51
+                  ],
+                  [
+                    59,
+                    50,
+                    60,
+                    51
+                  ]
+                ]
+              },
+              {
+                "left": [
+                  9,
+                  12
+                ],
+                "right": [
+                  10,
+                  11
+                ],
+                "glyph": [
+                  53,
+                  55,
+                  54,
+                  57,
+                  0
+                ],
+                "evidence_boxes": [
+                  [
+                    45,
+                    55,
+                    47,
+                    57
+                  ],
+                  [
+                    49,
+                    55,
+                    51,
+                    57
+                  ],
+                  [
+                    56,
+                    55,
+                    57,
+                    56
+                  ],
+                  [
+                    59,
+                    55,
+                    60,
+                    56
+                  ]
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "factsSha256": "ddfa4bd3416fc6a598fe17032cd75ae954c69371ff6b56454bf7f4b0b220851d",
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:faefa52b7750d8ad",
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:faefa52b7750d8ad",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:ab64dbea5804edba"
+      ],
+      "proof": {
+        "beforeSha256": "faefa52b7750d8ade83aa17596a67b89a7bc07c6b1f72b03901ab9a98096136b",
+        "afterSha256": "60f2afa4ce9a839a207ef763b8510265bf6401b837667b1d4a5d79cc44bfc272",
+        "beforeLevel": 1,
+        "afterLevel": 2,
+        "acquired": true,
+        "caption": "Completion animation",
+        "cropBeforeShape": [
+          19,
+          18
+        ],
+        "cropAfterShape": [
+          19,
+          18
+        ]
+      }
+    },
+    {
+      "sequence": 4,
+      "level": 2,
+      "command": {
+        "id": 5
+      },
+      "before": {
+        "why": "The conditional model uses the visible legend and the order of the controlled queue. The current encounter at the room at pixel (11, 21) compares 3 controlled pieces and 3 opposing pieces. The conditional model projects 2 remaining pieces for the next stage. The complete plan projects 2 remaining pieces after the final encounter. The conditional model predicts the blue remaining piece after this comparison when the blue controlled piece at pixel (9, 16) meets the yellow opposing piece at pixel (12, 16) at the front of the queues. 6 tied plans agree on Space. The tied routes differ on the next reinforcement of purple and cyan.",
+        "check": "Begin the comparison at the marked front. Check whether the controlled queue at the room at pixel (11, 21) matches the sequence of purple and blue. Check whether the visible allowance permits 2 reinforcements.",
+        "observed": [
+          "283 pixels changed.",
+          "283 pixels changed.",
+          "The return supported the prediction after Space."
+        ]
+      },
+      "proposal": {
+        "a": 4,
+        "why": "The conditional model uses the visible legend and the order of the controlled queue. The current encounter at the room at pixel (11, 21) compares 3 controlled pieces and 3 opposing pieces. The conditional model projects 2 remaining pieces for the next stage. The complete plan projects 2 remaining pieces after the final encounter. The first comparisons would remove 2 yellow opposing pieces while the blue controlled piece at pixel (9, 16) would remain in the controlled queue. The following comparison would remove the blue controlled piece at pixel (9, 16) and the orange opposing piece at pixel (16, 16). 6 tied plans agree on Space. The tied options include purple and cyan for the next reinforcement.",
+        "check": "Begin the comparison at the marked front. Check whether the controlled queue at the room at pixel (11, 21) matches the sequence of purple and blue. Check whether the visible allowance permits 2 reinforcements."
+      },
+      "facts": {
+        "engage": true,
+        "known": false,
+        "final": false,
+        "selectedInk": null,
+        "selectedType": null,
+        "quota": null,
+        "own": [
+          1,
+          0,
+          1
+        ],
+        "enemy": [
+          2,
+          2,
+          1
+        ],
+        "forecast": {
+          "room": 0,
+          "phase": "RECRUIT",
+          "quota": 2,
+          "queue": [
+            0,
+            1
+          ],
+          "enemy": []
+        },
+        "cost": 6,
+        "survivors": 2,
+        "offers": 6,
+        "candidates": [
+          {
+            "cost": 6,
+            "survivors": 2,
+            "type": null,
+            "kind": "engage"
+          },
+          {
+            "cost": 6,
+            "survivors": 2,
+            "type": null,
+            "kind": "engage"
+          },
+          {
+            "cost": 6,
+            "survivors": 2,
+            "type": null,
+            "kind": "engage"
+          },
+          {
+            "cost": 6,
+            "survivors": 2,
+            "type": null,
+            "kind": "engage"
+          },
+          {
+            "cost": 6,
+            "survivors": 2,
+            "type": null,
+            "kind": "engage"
+          },
+          {
+            "cost": 6,
+            "survivors": 2,
+            "type": null,
+            "kind": "engage"
+          }
+        ],
+        "buttons": 3,
+        "trace": [
+          {
+            "consumed_occurrence_refs": [
+              "enemy:0"
+            ],
+            "duel_cursor": 0,
+            "law_evidence_ref": "hypothesis:current_legend:7e6e329fbb37024e70c14d37aada07d1b3765df5a199b5ea9ddcab01ad61547c",
+            "left_head_ref": "ally:0",
+            "outcome": "LEFT",
+            "right_head_ref": "enemy:0"
+          },
+          {
+            "consumed_occurrence_refs": [
+              "enemy:1"
+            ],
+            "duel_cursor": 1,
+            "law_evidence_ref": "hypothesis:current_legend:7e6e329fbb37024e70c14d37aada07d1b3765df5a199b5ea9ddcab01ad61547c",
+            "left_head_ref": "ally:0",
+            "outcome": "LEFT",
+            "right_head_ref": "enemy:1"
+          },
+          {
+            "consumed_occurrence_refs": [
+              "ally:0",
+              "enemy:2"
+            ],
+            "duel_cursor": 2,
+            "law_evidence_ref": "hypothesis:current_legend:7e6e329fbb37024e70c14d37aada07d1b3765df5a199b5ea9ddcab01ad61547c",
+            "left_head_ref": "ally:0",
+            "outcome": "BOTH",
+            "right_head_ref": "enemy:2"
+          },
+          {
+            "consumed_occurrence_refs": [
+              "ally:0"
+            ],
+            "duel_cursor": 0,
+            "law_evidence_ref": "hypothesis:current_legend:7e6e329fbb37024e70c14d37aada07d1b3765df5a199b5ea9ddcab01ad61547c",
+            "left_head_ref": "ally:0",
+            "outcome": "RIGHT",
+            "right_head_ref": "enemy:0"
+          },
+          {
+            "consumed_occurrence_refs": [
+              "enemy:0"
+            ],
+            "duel_cursor": 1,
+            "law_evidence_ref": "hypothesis:current_legend:7e6e329fbb37024e70c14d37aada07d1b3765df5a199b5ea9ddcab01ad61547c",
+            "left_head_ref": "ally:1",
+            "outcome": "LEFT",
+            "right_head_ref": "enemy:0"
+          },
+          {
+            "consumed_occurrence_refs": [
+              "enemy:1"
+            ],
+            "duel_cursor": 2,
+            "law_evidence_ref": "hypothesis:current_legend:7e6e329fbb37024e70c14d37aada07d1b3765df5a199b5ea9ddcab01ad61547c",
+            "left_head_ref": "ally:1",
+            "outcome": "LEFT",
+            "right_head_ref": "enemy:1"
+          },
+          {
+            "consumed_occurrence_refs": [
+              "ally:1"
+            ],
+            "duel_cursor": 3,
+            "law_evidence_ref": "hypothesis:current_legend:7e6e329fbb37024e70c14d37aada07d1b3765df5a199b5ea9ddcab01ad61547c",
+            "left_head_ref": "ally:1",
+            "outcome": "RIGHT",
+            "right_head_ref": "enemy:2"
+          },
+          {
+            "consumed_occurrence_refs": [
+              "ally:2",
+              "enemy:2"
+            ],
+            "duel_cursor": 4,
+            "law_evidence_ref": "hypothesis:current_legend:7e6e329fbb37024e70c14d37aada07d1b3765df5a199b5ea9ddcab01ad61547c",
+            "left_head_ref": "ally:2",
+            "outcome": "BOTH",
+            "right_head_ref": "enemy:2"
+          },
+          {
+            "consumed_occurrence_refs": [
+              "enemy:3"
+            ],
+            "duel_cursor": 5,
+            "law_evidence_ref": "hypothesis:current_legend:7e6e329fbb37024e70c14d37aada07d1b3765df5a199b5ea9ddcab01ad61547c",
+            "left_head_ref": "ally:3",
+            "outcome": "LEFT",
+            "right_head_ref": "enemy:3"
+          },
+          {
+            "consumed_occurrence_refs": [
+              "enemy:4"
+            ],
+            "duel_cursor": 6,
+            "law_evidence_ref": "hypothesis:current_legend:7e6e329fbb37024e70c14d37aada07d1b3765df5a199b5ea9ddcab01ad61547c",
+            "left_head_ref": "ally:3",
+            "outcome": "LEFT",
+            "right_head_ref": "enemy:4"
+          },
+          {
+            "consumed_occurrence_refs": [
+              "enemy:0"
+            ],
+            "duel_cursor": 0,
+            "law_evidence_ref": "hypothesis:current_legend:7e6e329fbb37024e70c14d37aada07d1b3765df5a199b5ea9ddcab01ad61547c",
+            "left_head_ref": "ally:0",
+            "outcome": "LEFT",
+            "right_head_ref": "enemy:0"
+          },
+          {
+            "consumed_occurrence_refs": [
+              "enemy:1"
+            ],
+            "duel_cursor": 1,
+            "law_evidence_ref": "hypothesis:current_legend:7e6e329fbb37024e70c14d37aada07d1b3765df5a199b5ea9ddcab01ad61547c",
+            "left_head_ref": "ally:0",
+            "outcome": "LEFT",
+            "right_head_ref": "enemy:1"
+          }
+        ],
+        "followingTypes": [
+          0,
+          2
+        ],
+        "hypotheses": {
+          "queue_order_hypothesis": "front_spiral_inward",
+          "append_hypothesis": "tail",
+          "winner_hypothesis": "KEEP",
+          "tie_hypothesis": "REMOVE_BOTH",
+          "search_bound": 4096,
+          "quota_bound": 8,
+          "engage_prior": "ACTION5",
+          "point_action": "ACTION6",
+          "hypotheses": [
+            "paired_legend_colors_may_be_camp_equivalent_types",
+            "calibrated_legend_direction_may_extend_to_other_rows",
+            "front_anchored_spiral_order_not_private_path",
+            "equal_types_may_remove_both_alternatives_retained",
+            "button_may_append_one_occurrence_and_exhaust_quota",
+            "engagement_may_reduce_heads_to_closure",
+            "all_visible_rooms_contribute_to_terminal_survival"
+          ]
+        },
+        "remaining": 32,
+        "clarity": {
+          "room": 0,
+          "rooms": [
+            [
+              1,
+              12,
+              19,
+              29
+            ],
+            [
+              22,
+              12,
+              40,
+              29
+            ],
+            [
+              43,
+              12,
+              61,
+              29
+            ]
+          ],
+          "lineup": [
+            {
+              "type": 2,
+              "controlledInk": 10,
+              "opposingInk": 11,
+              "button": [
+                15,
+                54
+              ]
+            },
+            {
+              "type": 1,
+              "controlledInk": 9,
+              "opposingInk": 12,
+              "button": [
+                25,
+                54
+              ]
+            },
+            {
+              "type": 0,
+              "controlledInk": 15,
+              "opposingInk": 8,
+              "button": [
+                35,
+                54
+              ]
+            }
+          ],
+          "ownSites": [
+            [
+              8,
+              15
+            ],
+            [
+              6,
+              15
+            ],
+            [
+              4,
+              15
+            ]
+          ],
+          "enemySites": [
+            [
+              11,
+              15
+            ],
+            [
+              13,
+              15
+            ],
+            [
+              15,
+              15
+            ]
+          ],
+          "nextEncounter": {
+            "room": 0,
+            "phase": "COMBAT",
+            "quota": null,
+            "queue": [
+              1,
+              0,
+              1
+            ],
+            "enemy": [
+              2,
+              2,
+              1
+            ]
+          },
+          "finalTypes": null,
+          "legend": {
+            "pairs": [
+              [
+                8,
+                15
+              ],
+              [
+                9,
+                12
+              ],
+              [
+                10,
+                11
+              ]
+            ],
+            "relations": [
+              {
+                "left": [
+                  10,
+                  11
+                ],
+                "right": [
+                  15,
+                  8
+                ],
+                "glyph": [
+                  53,
+                  45,
+                  54,
+                  47,
+                  0
+                ],
+                "evidence_boxes": [
+                  [
+                    45,
+                    45,
+                    47,
+                    47
+                  ],
+                  [
+                    49,
+                    45,
+                    51,
+                    47
+                  ],
+                  [
+                    56,
+                    45,
+                    57,
+                    46
+                  ],
+                  [
+                    59,
+                    45,
+                    60,
+                    46
+                  ]
+                ]
+              },
+              {
+                "left": [
+                  15,
+                  8
+                ],
+                "right": [
+                  9,
+                  12
+                ],
+                "glyph": [
+                  53,
+                  50,
+                  54,
+                  52,
+                  0
+                ],
+                "evidence_boxes": [
+                  [
+                    45,
+                    50,
+                    47,
+                    52
+                  ],
+                  [
+                    49,
+                    50,
+                    51,
+                    52
+                  ],
+                  [
+                    56,
+                    50,
+                    57,
+                    51
+                  ],
+                  [
+                    59,
+                    50,
+                    60,
+                    51
+                  ]
+                ]
+              },
+              {
+                "left": [
+                  9,
+                  12
+                ],
+                "right": [
+                  10,
+                  11
+                ],
+                "glyph": [
+                  53,
+                  55,
+                  54,
+                  57,
+                  0
+                ],
+                "evidence_boxes": [
+                  [
+                    45,
+                    55,
+                    47,
+                    57
+                  ],
+                  [
+                    49,
+                    55,
+                    51,
+                    57
+                  ],
+                  [
+                    56,
+                    55,
+                    57,
+                    56
+                  ],
+                  [
+                    59,
+                    55,
+                    60,
+                    56
+                  ]
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "factsSha256": "f468e8f39f6aff9d2d6a6fc122693cc3293047a254c53ecf369a508c29d52b43",
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:4:frame:60f2afa4ce9a839a",
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:4:frame:60f2afa4ce9a839a"
+      ],
+      "proof": {
+        "beforeSha256": "60f2afa4ce9a839a207ef763b8510265bf6401b837667b1d4a5d79cc44bfc272",
+        "afterSha256": "517c943b96d0061d58f4cb3efe828f1389909e8e6b044596a410621fb75a6019",
+        "beforeLevel": 2,
+        "afterLevel": 2,
+        "acquired": true,
+        "caption": "Current encounter",
+        "cropBeforeShape": [
+          19,
+          18
+        ],
+        "cropAfterShape": [
+          19,
+          18
+        ]
+      }
+    },
+    {
+      "sequence": 26,
+      "level": 2,
+      "command": {
+        "id": 5
+      },
+      "before": {
+        "why": "The conditional model uses the visible legend and the order of the controlled queue. The current encounter at the room at pixel (32, 21) compares 4 controlled pieces and 5 opposing pieces. The conditional model projects 1 remaining piece for the next stage. The complete plan projects 2 remaining pieces after the final encounter. The conditional model predicts the yellow remaining piece after this comparison when the purple controlled piece at pixel (30, 16) meets the yellow opposing piece at pixel (33, 16) at the front of the queues. 3 tied plans agree on Space. The tied routes differ on the next reinforcement of purple, blue, and cyan.",
+        "check": "Begin the comparison at the marked front. Check whether the controlled queue at the room at pixel (32, 21) matches the sequence of purple. Check whether the visible allowance permits 1 reinforcement.",
+        "observed": [
+          "276 pixels changed.",
+          "276 pixels changed.",
+          "The return supported the prediction after Space."
+        ]
+      },
+      "proposal": {
+        "a": 26,
+        "why": "The conditional model uses the visible legend and the order of the controlled queue. The current encounter at the room at pixel (32, 21) compares 4 controlled pieces and 5 opposing pieces. The conditional model projects 1 remaining piece for the next stage. The complete plan projects 2 remaining pieces after the final encounter. The first comparison would remove the purple controlled piece at pixel (30, 16) while the yellow opposing piece at pixel (33, 16) would remain in the opposing queue. The following comparisons would remove 2 yellow opposing pieces while the blue controlled piece at pixel (28, 16) would remain in the controlled queue. The following comparison would remove the blue controlled piece at pixel (28, 16) while the red opposing piece at pixel (37, 16) would remain in the opposing queue. The following comparison would remove the red opposing piece at pixel (37, 16) while the cyan controlled piece at pixel (26, 16) would remain in the controlled queue. The following comparison would remove the cyan controlled piece at pixel (26, 16) while the orange opposing piece at pixel (39, 16) would remain in the opposing queue. The following comparisons would remove 2 orange opposing pieces while the purple controlled piece at pixel (24, 16) would remain in the controlled queue. 3 tied plans agree on Space. The tied options include purple, blue, and cyan for the next reinforcement.",
+        "check": "Begin the comparison at the marked front. Check whether the controlled queue at the room at pixel (32, 21) matches the sequence of purple. Check whether the visible allowance permits 1 reinforcement."
+      },
+      "facts": {
+        "engage": true,
+        "known": false,
+        "final": false,
+        "selectedInk": null,
+        "selectedType": null,
+        "quota": null,
+        "own": [
+          0,
+          1,
+          2,
+          0
+        ],
+        "enemy": [
+          2,
+          2,
+          0,
+          1,
+          1
+        ],
+        "forecast": {
+          "room": 1,
+          "phase": "RECRUIT",
+          "quota": 1,
+          "queue": [
+            0
+          ],
+          "enemy": []
+        },
+        "cost": 3,
+        "survivors": 2,
+        "offers": 3,
+        "candidates": [
+          {
+            "cost": 3,
+            "survivors": 2,
+            "type": null,
+            "kind": "engage"
+          },
+          {
+            "cost": 3,
+            "survivors": 2,
+            "type": null,
+            "kind": "engage"
+          },
+          {
+            "cost": 3,
+            "survivors": 2,
+            "type": null,
+            "kind": "engage"
+          }
+        ],
+        "buttons": 3,
+        "trace": [
+          {
+            "consumed_occurrence_refs": [
+              "ally:0"
+            ],
+            "duel_cursor": 0,
+            "law_evidence_ref": "hypothesis:current_legend:7e6e329fbb37024e70c14d37aada07d1b3765df5a199b5ea9ddcab01ad61547c",
+            "left_head_ref": "ally:0",
+            "outcome": "RIGHT",
+            "right_head_ref": "enemy:0"
+          },
+          {
+            "consumed_occurrence_refs": [
+              "enemy:0"
+            ],
+            "duel_cursor": 1,
+            "law_evidence_ref": "hypothesis:current_legend:7e6e329fbb37024e70c14d37aada07d1b3765df5a199b5ea9ddcab01ad61547c",
+            "left_head_ref": "ally:1",
+            "outcome": "LEFT",
+            "right_head_ref": "enemy:0"
+          },
+          {
+            "consumed_occurrence_refs": [
+              "enemy:1"
+            ],
+            "duel_cursor": 2,
+            "law_evidence_ref": "hypothesis:current_legend:7e6e329fbb37024e70c14d37aada07d1b3765df5a199b5ea9ddcab01ad61547c",
+            "left_head_ref": "ally:1",
+            "outcome": "LEFT",
+            "right_head_ref": "enemy:1"
+          },
+          {
+            "consumed_occurrence_refs": [
+              "ally:1"
+            ],
+            "duel_cursor": 3,
+            "law_evidence_ref": "hypothesis:current_legend:7e6e329fbb37024e70c14d37aada07d1b3765df5a199b5ea9ddcab01ad61547c",
+            "left_head_ref": "ally:1",
+            "outcome": "RIGHT",
+            "right_head_ref": "enemy:2"
+          },
+          {
+            "consumed_occurrence_refs": [
+              "enemy:2"
+            ],
+            "duel_cursor": 4,
+            "law_evidence_ref": "hypothesis:current_legend:7e6e329fbb37024e70c14d37aada07d1b3765df5a199b5ea9ddcab01ad61547c",
+            "left_head_ref": "ally:2",
+            "outcome": "LEFT",
+            "right_head_ref": "enemy:2"
+          },
+          {
+            "consumed_occurrence_refs": [
+              "ally:2"
+            ],
+            "duel_cursor": 5,
+            "law_evidence_ref": "hypothesis:current_legend:7e6e329fbb37024e70c14d37aada07d1b3765df5a199b5ea9ddcab01ad61547c",
+            "left_head_ref": "ally:2",
+            "outcome": "RIGHT",
+            "right_head_ref": "enemy:3"
+          },
+          {
+            "consumed_occurrence_refs": [
+              "enemy:3"
+            ],
+            "duel_cursor": 6,
+            "law_evidence_ref": "hypothesis:current_legend:7e6e329fbb37024e70c14d37aada07d1b3765df5a199b5ea9ddcab01ad61547c",
+            "left_head_ref": "ally:3",
+            "outcome": "LEFT",
+            "right_head_ref": "enemy:3"
+          },
+          {
+            "consumed_occurrence_refs": [
+              "enemy:4"
+            ],
+            "duel_cursor": 7,
+            "law_evidence_ref": "hypothesis:current_legend:7e6e329fbb37024e70c14d37aada07d1b3765df5a199b5ea9ddcab01ad61547c",
+            "left_head_ref": "ally:3",
+            "outcome": "LEFT",
+            "right_head_ref": "enemy:4"
+          },
+          {
+            "consumed_occurrence_refs": [
+              "enemy:0"
+            ],
+            "duel_cursor": 0,
+            "law_evidence_ref": "hypothesis:current_legend:7e6e329fbb37024e70c14d37aada07d1b3765df5a199b5ea9ddcab01ad61547c",
+            "left_head_ref": "ally:0",
+            "outcome": "LEFT",
+            "right_head_ref": "enemy:0"
+          },
+          {
+            "consumed_occurrence_refs": [
+              "enemy:1"
+            ],
+            "duel_cursor": 1,
+            "law_evidence_ref": "hypothesis:current_legend:7e6e329fbb37024e70c14d37aada07d1b3765df5a199b5ea9ddcab01ad61547c",
+            "left_head_ref": "ally:0",
+            "outcome": "LEFT",
+            "right_head_ref": "enemy:1"
+          }
+        ],
+        "followingTypes": [
+          0,
+          1,
+          2
+        ],
+        "hypotheses": {
+          "queue_order_hypothesis": "front_spiral_inward",
+          "append_hypothesis": "tail",
+          "winner_hypothesis": "KEEP",
+          "tie_hypothesis": "REMOVE_BOTH",
+          "search_bound": 4096,
+          "quota_bound": 8,
+          "engage_prior": "ACTION5",
+          "point_action": "ACTION6",
+          "hypotheses": [
+            "paired_legend_colors_may_be_camp_equivalent_types",
+            "calibrated_legend_direction_may_extend_to_other_rows",
+            "front_anchored_spiral_order_not_private_path",
+            "equal_types_may_remove_both_alternatives_retained",
+            "button_may_append_one_occurrence_and_exhaust_quota",
+            "engagement_may_reduce_heads_to_closure",
+            "all_visible_rooms_contribute_to_terminal_survival"
+          ]
+        },
+        "remaining": 30,
+        "clarity": {
+          "room": 1,
+          "rooms": [
+            [
+              1,
+              12,
+              19,
+              29
+            ],
+            [
+              22,
+              12,
+              40,
+              29
+            ],
+            [
+              43,
+              12,
+              61,
+              29
+            ]
+          ],
+          "lineup": [
+            {
+              "type": 2,
+              "controlledInk": 10,
+              "opposingInk": 11,
+              "button": [
+                15,
+                54
+              ]
+            },
+            {
+              "type": 1,
+              "controlledInk": 9,
+              "opposingInk": 12,
+              "button": [
+                25,
+                54
+              ]
+            },
+            {
+              "type": 0,
+              "controlledInk": 15,
+              "opposingInk": 8,
+              "button": [
+                35,
+                54
+              ]
+            }
+          ],
+          "ownSites": [
+            [
+              29,
+              15
+            ],
+            [
+              27,
+              15
+            ],
+            [
+              25,
+              15
+            ],
+            [
+              23,
+              15
+            ]
+          ],
+          "enemySites": [
+            [
+              32,
+              15
+            ],
+            [
+              34,
+              15
+            ],
+            [
+              36,
+              15
+            ],
+            [
+              38,
+              15
+            ],
+            [
+              38,
+              17
+            ]
+          ],
+          "nextEncounter": {
+            "room": 1,
+            "phase": "COMBAT",
+            "quota": null,
+            "queue": [
+              0,
+              1,
+              2,
+              0
+            ],
+            "enemy": [
+              2,
+              2,
+              0,
+              1,
+              1
+            ]
+          },
+          "finalTypes": null,
+          "legend": {
+            "pairs": [
+              [
+                8,
+                15
+              ],
+              [
+                9,
+                12
+              ],
+              [
+                10,
+                11
+              ]
+            ],
+            "relations": [
+              {
+                "left": [
+                  10,
+                  11
+                ],
+                "right": [
+                  15,
+                  8
+                ],
+                "glyph": [
+                  53,
+                  45,
+                  54,
+                  47,
+                  0
+                ],
+                "evidence_boxes": [
+                  [
+                    45,
+                    45,
+                    47,
+                    47
+                  ],
+                  [
+                    49,
+                    45,
+                    51,
+                    47
+                  ],
+                  [
+                    56,
+                    45,
+                    57,
+                    46
+                  ],
+                  [
+                    59,
+                    45,
+                    60,
+                    46
+                  ]
+                ]
+              },
+              {
+                "left": [
+                  15,
+                  8
+                ],
+                "right": [
+                  9,
+                  12
+                ],
+                "glyph": [
+                  53,
+                  50,
+                  54,
+                  52,
+                  0
+                ],
+                "evidence_boxes": [
+                  [
+                    45,
+                    50,
+                    47,
+                    52
+                  ],
+                  [
+                    49,
+                    50,
+                    51,
+                    52
+                  ],
+                  [
+                    56,
+                    50,
+                    57,
+                    51
+                  ],
+                  [
+                    59,
+                    50,
+                    60,
+                    51
+                  ]
+                ]
+              },
+              {
+                "left": [
+                  9,
+                  12
+                ],
+                "right": [
+                  10,
+                  11
+                ],
+                "glyph": [
+                  53,
+                  55,
+                  54,
+                  57,
+                  0
+                ],
+                "evidence_boxes": [
+                  [
+                    45,
+                    55,
+                    47,
+                    57
+                  ],
+                  [
+                    49,
+                    55,
+                    51,
+                    57
+                  ],
+                  [
+                    56,
+                    55,
+                    57,
+                    56
+                  ],
+                  [
+                    59,
+                    55,
+                    60,
+                    56
+                  ]
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "factsSha256": "139e1b7960ca13dc80069dfc492a90699ceeda8e1fca90efc8ed9d9ad28f299a",
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:26:frame:300ccebbfb6b8097",
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:26:frame:300ccebbfb6b8097",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:5:frame:517c943b96d0061d"
+      ],
+      "proof": {
+        "beforeSha256": "300ccebbfb6b809799c7ab934d73c1647854d77eb5119f3e505d513a688b98d9",
+        "afterSha256": "0c3f1544993dddec19d5ede05c33b75698f42bb85fc832e12f336ad5eed02751",
+        "beforeLevel": 2,
+        "afterLevel": 2,
+        "acquired": true,
+        "caption": "Current encounter",
+        "cropBeforeShape": [
+          19,
+          18
+        ],
+        "cropAfterShape": [
+          19,
+          18
+        ]
+      }
+    },
+    {
+      "sequence": 33,
+      "level": 3,
+      "command": {
+        "id": 5
+      },
+      "before": {
+        "why": "The conditional model uses the visible legend and the order of the controlled queue. The current encounter at the room at pixel (22, 11) compares 3 controlled pieces and 2 opposing pieces. The conditional model projects 1 remaining piece for the next stage. The complete plan projects 2 remaining pieces after the final encounter. The conditional model predicts the removal of the blue controlled piece at pixel (20, 6) and the orange opposing piece at pixel (23, 6) after this comparison when the blue controlled piece at pixel (20, 6) meets the orange opposing piece at pixel (23, 6) at the front of the queues. 3 tied plans agree on Space.",
+        "check": "Begin the comparison at the marked front. Check whether the controlled queue at the room at pixel (22, 11) matches the sequence of cyan. Check whether the visible allowance permits 2 reinforcements.",
+        "observed": [
+          "282 pixels changed.",
+          "282 pixels changed.",
+          "The return supported the prediction after Space."
+        ]
+      },
+      "proposal": {
+        "a": 33,
+        "why": "The conditional model uses the visible legend and the order of the controlled queue. The current encounter at the room at pixel (22, 11) compares 3 controlled pieces and 2 opposing pieces. The conditional model projects 1 remaining piece for the next stage. The complete plan projects 2 remaining pieces after the final encounter. The first comparisons would remove 2 blue controlled pieces and 2 orange opposing pieces. 3 tied plans agree on Space. The next reinforcement of the selected route is purple.",
+        "check": "Begin the comparison at the marked front. Check whether the controlled queue at the room at pixel (22, 11) matches the sequence of cyan. Check whether the visible allowance permits 2 reinforcements."
+      },
+      "facts": {
+        "engage": true,
+        "known": false,
+        "final": false,
+        "selectedInk": null,
+        "selectedType": null,
+        "quota": null,
+        "own": [
+          1,
+          1,
+          2
+        ],
+        "enemy": [
+          1,
+          1
+        ],
+        "forecast": {
+          "room": 0,
+          "phase": "RECRUIT",
+          "quota": 2,
+          "queue": [
+            2
+          ],
+          "enemy": []
+        },
+        "cost": 8,
+        "survivors": 2,
+        "offers": 3,
+        "candidates": [
+          {
+            "cost": 8,
+            "survivors": 2,
+            "type": null,
+            "kind": "engage"
+          },
+          {
+            "cost": 8,
+            "survivors": 2,
+            "type": null,
+            "kind": "engage"
+          },
+          {
+            "cost": 8,
+            "survivors": 2,
+            "type": null,
+            "kind": "engage"
+          },
+          {
+            "cost": 8,
+            "survivors": 1,
+            "type": null,
+            "kind": "engage"
+          },
+          {
+            "cost": 8,
+            "survivors": 1,
+            "type": null,
+            "kind": "engage"
+          },
+          {
+            "cost": 8,
+            "survivors": 1,
+            "type": null,
+            "kind": "engage"
+          },
+          {
+            "cost": 8,
+            "survivors": 1,
+            "type": null,
+            "kind": "engage"
+          },
+          {
+            "cost": 8,
+            "survivors": 1,
+            "type": null,
+            "kind": "engage"
+          },
+          {
+            "cost": 8,
+            "survivors": 1,
+            "type": null,
+            "kind": "engage"
+          },
+          {
+            "cost": 8,
+            "survivors": 1,
+            "type": null,
+            "kind": "engage"
+          },
+          {
+            "cost": 8,
+            "survivors": 1,
+            "type": null,
+            "kind": "engage"
+          },
+          {
+            "cost": 8,
+            "survivors": 1,
+            "type": null,
+            "kind": "engage"
+          }
+        ],
+        "buttons": 3,
+        "trace": [
+          {
+            "consumed_occurrence_refs": [
+              "ally:0",
+              "enemy:0"
+            ],
+            "duel_cursor": 0,
+            "law_evidence_ref": "hypothesis:current_legend:7e6e329fbb37024e70c14d37aada07d1b3765df5a199b5ea9ddcab01ad61547c",
+            "left_head_ref": "ally:0",
+            "outcome": "BOTH",
+            "right_head_ref": "enemy:0"
+          },
+          {
+            "consumed_occurrence_refs": [
+              "ally:1",
+              "enemy:1"
+            ],
+            "duel_cursor": 1,
+            "law_evidence_ref": "hypothesis:current_legend:7e6e329fbb37024e70c14d37aada07d1b3765df5a199b5ea9ddcab01ad61547c",
+            "left_head_ref": "ally:1",
+            "outcome": "BOTH",
+            "right_head_ref": "enemy:1"
+          },
+          {
+            "consumed_occurrence_refs": [
+              "enemy:0"
+            ],
+            "duel_cursor": 0,
+            "law_evidence_ref": "hypothesis:current_legend:7e6e329fbb37024e70c14d37aada07d1b3765df5a199b5ea9ddcab01ad61547c",
+            "left_head_ref": "ally:0",
+            "outcome": "LEFT",
+            "right_head_ref": "enemy:0"
+          },
+          {
+            "consumed_occurrence_refs": [
+              "ally:0"
+            ],
+            "duel_cursor": 1,
+            "law_evidence_ref": "hypothesis:current_legend:7e6e329fbb37024e70c14d37aada07d1b3765df5a199b5ea9ddcab01ad61547c",
+            "left_head_ref": "ally:0",
+            "outcome": "RIGHT",
+            "right_head_ref": "enemy:1"
+          },
+          {
+            "consumed_occurrence_refs": [
+              "enemy:1"
+            ],
+            "duel_cursor": 2,
+            "law_evidence_ref": "hypothesis:current_legend:7e6e329fbb37024e70c14d37aada07d1b3765df5a199b5ea9ddcab01ad61547c",
+            "left_head_ref": "ally:1",
+            "outcome": "LEFT",
+            "right_head_ref": "enemy:1"
+          },
+          {
+            "consumed_occurrence_refs": [
+              "ally:0",
+              "enemy:0"
+            ],
+            "duel_cursor": 0,
+            "law_evidence_ref": "hypothesis:current_legend:7e6e329fbb37024e70c14d37aada07d1b3765df5a199b5ea9ddcab01ad61547c",
+            "left_head_ref": "ally:0",
+            "outcome": "BOTH",
+            "right_head_ref": "enemy:0"
+          },
+          {
+            "consumed_occurrence_refs": [
+              "enemy:1"
+            ],
+            "duel_cursor": 1,
+            "law_evidence_ref": "hypothesis:current_legend:7e6e329fbb37024e70c14d37aada07d1b3765df5a199b5ea9ddcab01ad61547c",
+            "left_head_ref": "ally:1",
+            "outcome": "LEFT",
+            "right_head_ref": "enemy:1"
+          },
+          {
+            "consumed_occurrence_refs": [
+              "enemy:2"
+            ],
+            "duel_cursor": 2,
+            "law_evidence_ref": "hypothesis:current_legend:7e6e329fbb37024e70c14d37aada07d1b3765df5a199b5ea9ddcab01ad61547c",
+            "left_head_ref": "ally:1",
+            "outcome": "LEFT",
+            "right_head_ref": "enemy:2"
+          },
+          {
+            "consumed_occurrence_refs": [
+              "ally:0",
+              "enemy:0"
+            ],
+            "duel_cursor": 0,
+            "law_evidence_ref": "hypothesis:current_legend:7e6e329fbb37024e70c14d37aada07d1b3765df5a199b5ea9ddcab01ad61547c",
+            "left_head_ref": "ally:0",
+            "outcome": "BOTH",
+            "right_head_ref": "enemy:0"
+          },
+          {
+            "consumed_occurrence_refs": [
+              "enemy:1"
+            ],
+            "duel_cursor": 1,
+            "law_evidence_ref": "hypothesis:current_legend:7e6e329fbb37024e70c14d37aada07d1b3765df5a199b5ea9ddcab01ad61547c",
+            "left_head_ref": "ally:1",
+            "outcome": "LEFT",
+            "right_head_ref": "enemy:1"
+          }
+        ],
+        "followingTypes": [
+          0
+        ],
+        "hypotheses": {
+          "queue_order_hypothesis": "front_spiral_inward",
+          "append_hypothesis": "tail",
+          "winner_hypothesis": "KEEP",
+          "tie_hypothesis": "REMOVE_BOTH",
+          "search_bound": 4096,
+          "quota_bound": 8,
+          "engage_prior": "ACTION5",
+          "point_action": "ACTION6",
+          "hypotheses": [
+            "paired_legend_colors_may_be_camp_equivalent_types",
+            "calibrated_legend_direction_may_extend_to_other_rows",
+            "front_anchored_spiral_order_not_private_path",
+            "equal_types_may_remove_both_alternatives_retained",
+            "button_may_append_one_occurrence_and_exhaust_quota",
+            "engagement_may_reduce_heads_to_closure",
+            "all_visible_rooms_contribute_to_terminal_survival"
+          ]
+        },
+        "remaining": 32,
+        "clarity": {
+          "room": 0,
+          "rooms": [
+            [
+              12,
+              2,
+              30,
+              19
+            ],
+            [
+              33,
+              2,
+              51,
+              19
+            ],
+            [
+              33,
+              22,
+              51,
+              39
+            ],
+            [
+              12,
+              22,
+              30,
+              39
+            ]
+          ],
+          "lineup": [
+            {
+              "type": 2,
+              "controlledInk": 10,
+              "opposingInk": 11,
+              "button": [
+                15,
+                54
+              ]
+            },
+            {
+              "type": 1,
+              "controlledInk": 9,
+              "opposingInk": 12,
+              "button": [
+                25,
+                54
+              ]
+            },
+            {
+              "type": 0,
+              "controlledInk": 15,
+              "opposingInk": 8,
+              "button": [
+                35,
+                54
+              ]
+            }
+          ],
+          "ownSites": [
+            [
+              19,
+              5
+            ],
+            [
+              17,
+              5
+            ],
+            [
+              15,
+              5
+            ]
+          ],
+          "enemySites": [
+            [
+              22,
+              5
+            ],
+            [
+              24,
+              5
+            ]
+          ],
+          "nextEncounter": {
+            "room": 0,
+            "phase": "COMBAT",
+            "quota": null,
+            "queue": [
+              1,
+              1,
+              2
+            ],
+            "enemy": [
+              1,
+              1
+            ]
+          },
+          "finalTypes": null,
+          "legend": {
+            "pairs": [
+              [
+                8,
+                15
+              ],
+              [
+                9,
+                12
+              ],
+              [
+                10,
+                11
+              ]
+            ],
+            "relations": [
+              {
+                "left": [
+                  10,
+                  11
+                ],
+                "right": [
+                  15,
+                  8
+                ],
+                "glyph": [
+                  53,
+                  45,
+                  54,
+                  47,
+                  0
+                ],
+                "evidence_boxes": [
+                  [
+                    45,
+                    45,
+                    47,
+                    47
+                  ],
+                  [
+                    49,
+                    45,
+                    51,
+                    47
+                  ],
+                  [
+                    56,
+                    45,
+                    57,
+                    46
+                  ],
+                  [
+                    59,
+                    45,
+                    60,
+                    46
+                  ]
+                ]
+              },
+              {
+                "left": [
+                  15,
+                  8
+                ],
+                "right": [
+                  9,
+                  12
+                ],
+                "glyph": [
+                  53,
+                  50,
+                  54,
+                  52,
+                  0
+                ],
+                "evidence_boxes": [
+                  [
+                    45,
+                    50,
+                    47,
+                    52
+                  ],
+                  [
+                    49,
+                    50,
+                    51,
+                    52
+                  ],
+                  [
+                    56,
+                    50,
+                    57,
+                    51
+                  ],
+                  [
+                    59,
+                    50,
+                    60,
+                    51
+                  ]
+                ]
+              },
+              {
+                "left": [
+                  9,
+                  12
+                ],
+                "right": [
+                  10,
+                  11
+                ],
+                "glyph": [
+                  53,
+                  55,
+                  54,
+                  57,
+                  0
+                ],
+                "evidence_boxes": [
+                  [
+                    45,
+                    55,
+                    47,
+                    57
+                  ],
+                  [
+                    49,
+                    55,
+                    51,
+                    57
+                  ],
+                  [
+                    56,
+                    55,
+                    57,
+                    56
+                  ],
+                  [
+                    59,
+                    55,
+                    60,
+                    56
+                  ]
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "factsSha256": "f3c234d69bdc67deecf1792a1be7d025da704e47da3eba3978449fb7c214a918",
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:33:frame:5a81970f9ac878c6",
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:33:frame:5a81970f9ac878c6"
+      ],
+      "proof": {
+        "beforeSha256": "5a81970f9ac878c6d5ee76f44e70c782567c1c5a0900ce0ad4e1a9a2b282db53",
+        "afterSha256": "a4313d4c25a22c1ff7edbe1b394a36e38ea419278b582af61a8c604a33d6941c",
+        "beforeLevel": 3,
+        "afterLevel": 3,
+        "acquired": true,
+        "caption": "Current encounter",
+        "cropBeforeShape": [
+          19,
+          18
+        ],
+        "cropAfterShape": [
+          19,
+          18
+        ]
+      }
+    },
+    {
+      "sequence": 134,
+      "level": 6,
+      "command": {
+        "id": 5
+      },
+      "before": {
+        "why": "The conditional model uses the visible legend and the order of the controlled queue. The current encounter at the room at pixel (11, 31) compares 3 controlled pieces and 4 opposing pieces. The current encounter is the last encounter of the visible route. The complete plan projects 2 remaining pieces after the final encounter. The conditional model predicts the blue remaining piece after this comparison when the blue controlled piece at pixel (9, 26) meets the yellow opposing piece at pixel (12, 26) at the front of the queues.",
+        "check": "Begin the comparison at the marked front. Check whether the opposing queue at the room at pixel (11, 31) clears. Check whether the controlled queue at the room at pixel (11, 31) matches the sequence of purple and cyan.",
+        "observed": [
+          "SIC completed level 6.",
+          "SIC completed level 6."
+        ]
+      },
+      "proposal": {
+        "a": 134,
+        "why": "The conditional model uses the visible legend and the order of the controlled queue. The current encounter at the room at pixel (11, 31) compares 3 controlled pieces and 4 opposing pieces. The current encounter is the last encounter of the visible route. The complete plan projects 2 remaining pieces after the final encounter. The first comparisons would remove 3 yellow opposing pieces while the blue controlled piece at pixel (9, 26) would remain in the controlled queue. The following comparison would remove the blue controlled piece at pixel (9, 26) and the orange opposing piece at pixel (18, 26).",
+        "check": "Begin the comparison at the marked front. Check whether the opposing queue at the room at pixel (11, 31) clears. Check whether the controlled queue at the room at pixel (11, 31) matches the sequence of purple and cyan."
+      },
+      "facts": {
+        "engage": true,
+        "known": false,
+        "final": true,
+        "selectedInk": null,
+        "selectedType": null,
+        "quota": null,
+        "own": [
+          1,
+          0,
+          2
+        ],
+        "enemy": [
+          2,
+          2,
+          2,
+          1
+        ],
+        "forecast": null,
+        "cost": 1,
+        "survivors": 2,
+        "offers": 1,
+        "candidates": [
+          {
+            "cost": 1,
+            "survivors": 2,
+            "type": null,
+            "kind": "engage"
+          }
+        ],
+        "buttons": 3,
+        "trace": [
+          {
+            "consumed_occurrence_refs": [
+              "enemy:0"
+            ],
+            "duel_cursor": 0,
+            "law_evidence_ref": "hypothesis:current_legend:7e6e329fbb37024e70c14d37aada07d1b3765df5a199b5ea9ddcab01ad61547c",
+            "left_head_ref": "ally:0",
+            "outcome": "LEFT",
+            "right_head_ref": "enemy:0"
+          },
+          {
+            "consumed_occurrence_refs": [
+              "enemy:1"
+            ],
+            "duel_cursor": 1,
+            "law_evidence_ref": "hypothesis:current_legend:7e6e329fbb37024e70c14d37aada07d1b3765df5a199b5ea9ddcab01ad61547c",
+            "left_head_ref": "ally:0",
+            "outcome": "LEFT",
+            "right_head_ref": "enemy:1"
+          },
+          {
+            "consumed_occurrence_refs": [
+              "enemy:2"
+            ],
+            "duel_cursor": 2,
+            "law_evidence_ref": "hypothesis:current_legend:7e6e329fbb37024e70c14d37aada07d1b3765df5a199b5ea9ddcab01ad61547c",
+            "left_head_ref": "ally:0",
+            "outcome": "LEFT",
+            "right_head_ref": "enemy:2"
+          },
+          {
+            "consumed_occurrence_refs": [
+              "ally:0",
+              "enemy:3"
+            ],
+            "duel_cursor": 3,
+            "law_evidence_ref": "hypothesis:current_legend:7e6e329fbb37024e70c14d37aada07d1b3765df5a199b5ea9ddcab01ad61547c",
+            "left_head_ref": "ally:0",
+            "outcome": "BOTH",
+            "right_head_ref": "enemy:3"
+          }
+        ],
+        "followingTypes": [],
+        "hypotheses": {
+          "queue_order_hypothesis": "front_spiral_inward",
+          "append_hypothesis": "tail",
+          "winner_hypothesis": "KEEP",
+          "tie_hypothesis": "REMOVE_BOTH",
+          "search_bound": 4096,
+          "quota_bound": 8,
+          "engage_prior": "ACTION5",
+          "point_action": "ACTION6",
+          "hypotheses": [
+            "paired_legend_colors_may_be_camp_equivalent_types",
+            "calibrated_legend_direction_may_extend_to_other_rows",
+            "front_anchored_spiral_order_not_private_path",
+            "equal_types_may_remove_both_alternatives_retained",
+            "button_may_append_one_occurrence_and_exhaust_quota",
+            "engagement_may_reduce_heads_to_closure",
+            "all_visible_rooms_contribute_to_terminal_survival"
+          ]
+        },
+        "remaining": 24,
+        "clarity": {
+          "room": 5,
+          "rooms": [
+            [
+              1,
+              2,
+              19,
+              19
+            ],
+            [
+              22,
+              2,
+              40,
+              19
+            ],
+            [
+              43,
+              2,
+              61,
+              19
+            ],
+            [
+              43,
+              22,
+              61,
+              39
+            ],
+            [
+              22,
+              22,
+              40,
+              39
+            ],
+            [
+              1,
+              22,
+              19,
+              39
+            ]
+          ],
+          "lineup": [
+            {
+              "type": 2,
+              "controlledInk": 10,
+              "opposingInk": 11,
+              "button": [
+                15,
+                54
+              ]
+            },
+            {
+              "type": 1,
+              "controlledInk": 9,
+              "opposingInk": 12,
+              "button": [
+                25,
+                54
+              ]
+            },
+            {
+              "type": 0,
+              "controlledInk": 15,
+              "opposingInk": 8,
+              "button": [
+                35,
+                54
+              ]
+            }
+          ],
+          "ownSites": [
+            [
+              8,
+              25
+            ],
+            [
+              6,
+              25
+            ],
+            [
+              4,
+              25
+            ]
+          ],
+          "enemySites": [
+            [
+              11,
+              25
+            ],
+            [
+              13,
+              25
+            ],
+            [
+              15,
+              25
+            ],
+            [
+              17,
+              25
+            ]
+          ],
+          "nextEncounter": {
+            "room": 5,
+            "phase": "COMBAT",
+            "quota": null,
+            "queue": [
+              1,
+              0,
+              2
+            ],
+            "enemy": [
+              2,
+              2,
+              2,
+              1
+            ]
+          },
+          "finalTypes": [
+            0,
+            2
+          ],
+          "legend": {
+            "pairs": [
+              [
+                8,
+                15
+              ],
+              [
+                9,
+                12
+              ],
+              [
+                10,
+                11
+              ]
+            ],
+            "relations": [
+              {
+                "left": [
+                  10,
+                  11
+                ],
+                "right": [
+                  15,
+                  8
+                ],
+                "glyph": [
+                  53,
+                  45,
+                  54,
+                  47,
+                  0
+                ],
+                "evidence_boxes": [
+                  [
+                    45,
+                    45,
+                    47,
+                    47
+                  ],
+                  [
+                    49,
+                    45,
+                    51,
+                    47
+                  ],
+                  [
+                    56,
+                    45,
+                    57,
+                    46
+                  ],
+                  [
+                    59,
+                    45,
+                    60,
+                    46
+                  ]
+                ]
+              },
+              {
+                "left": [
+                  15,
+                  8
+                ],
+                "right": [
+                  9,
+                  12
+                ],
+                "glyph": [
+                  53,
+                  50,
+                  54,
+                  52,
+                  0
+                ],
+                "evidence_boxes": [
+                  [
+                    45,
+                    50,
+                    47,
+                    52
+                  ],
+                  [
+                    49,
+                    50,
+                    51,
+                    52
+                  ],
+                  [
+                    56,
+                    50,
+                    57,
+                    51
+                  ],
+                  [
+                    59,
+                    50,
+                    60,
+                    51
+                  ]
+                ]
+              },
+              {
+                "left": [
+                  9,
+                  12
+                ],
+                "right": [
+                  10,
+                  11
+                ],
+                "glyph": [
+                  53,
+                  55,
+                  54,
+                  57,
+                  0
+                ],
+                "evidence_boxes": [
+                  [
+                    45,
+                    55,
+                    47,
+                    57
+                  ],
+                  [
+                    49,
+                    55,
+                    51,
+                    57
+                  ],
+                  [
+                    56,
+                    55,
+                    57,
+                    56
+                  ],
+                  [
+                    59,
+                    55,
+                    60,
+                    56
+                  ]
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "factsSha256": "12532ca27ea350d7fcef0913ca29e31633f9b8c1ed1a99005a6e3f16a9faf85a",
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:134:frame:a3efdef1b0825325",
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:134:frame:a3efdef1b0825325",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:117:frame:684317379334725b",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:125:frame:46d63a78f33f7c8f",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:126:frame:1a9af0a616a0fee1",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:127:frame:5095e044f2d9e984"
+      ],
+      "proof": {
+        "beforeSha256": "a3efdef1b0825325b4717fc213136666a5a16683ca9e6823057b27ebe98ab690",
+        "afterSha256": "68b98204fb6995c544c0fb9fd6cb8459ea660b61cd0a563ae4674749d820795e",
+        "beforeLevel": 6,
+        "afterLevel": 6,
+        "acquired": true,
+        "caption": "Completion animation",
+        "cropBeforeShape": [
+          19,
+          18
+        ],
+        "cropAfterShape": [
+          19,
+          18
+        ]
+      }
+    }
+  ]
+}

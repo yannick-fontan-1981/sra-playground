@@ -1,4 +1,4 @@
-import { replayChoiceRationale } from './choice-route-rationales.ts';
+import { replayChoiceRationale } from './choice-replay-rationale.ts';
 import { linkedNodes, linkedOpenEnclosures, linkedPhaseSlots } from '../logos-engine/v6-linked-temporal-contact.ts';
 import { temporalPatch } from '../logos-engine/v6-linked-temporal-common.ts';
 import { geometricComponents } from '../logos-engine/v6-native-observer.ts';
@@ -390,10 +390,16 @@ async function proposeRecording(observation: NativeObservation, rows: NativeRows
           const support = firstRecordedRouteSupport(recording);
           return replayChoiceRationale({ kind: 'recorded', intention: choice.intent, input: choice.command.action_ref,
             pendingPulse: recording.pendingPulse, changed: recording.pending.length, pulseProbe, shiftBlock: measuringShift?.block,
-            crossing, crossingTick, pulse, entering: !!choice.entry, support, contactChoice: recording.node ? recording.contactChoice : undefined,
+            crossing, crossingTick, crossingDelay: crossingIndex + 1, pulse, entering: !!choice.entry,
+            linkedContact: link?.contact ?? transfer?.contact, linkedFrames: transfer?.frames,
+            support, contactChoice: recording.node ? recording.contactChoice : undefined,
             remaining: recording.route.length, current: from, expected: choice.expected, destination, route: recording.route, history: recording,
-            projection, node: recording.node, controls: recording.vectors, retained: !!current.route.length },
-            [...new Set([...evidence, ...(pulse ? [pulse.ref] : []), ...(support?.ref ? [support.ref] : [])])]);
+            projection: projection ?? projectRecordedEffects(recording, choice.expected), node: recording.node,
+            controls: recording.vectors, retained: !!current.route.length,
+            replayTick: recording.path.length, recordedCount: recording.paths.length, start: scene.body.start,
+            receiver: scene.goal, lastTransfer: recording.lastTransfer, firstMove, pendingFirst: recording.pending[0]?.pixel },
+            [...new Set([...evidence, ...(pulse ? [pulse.ref] : []), ...(support?.ref ? [support.ref] : []),
+              ...(recording.lastTransfer ? [recording.lastTransfer.ref] : [])])]);
         })(),
         ...routeExplanation, why: [explanation.why, firstMoveReason].filter(Boolean).join(' '), evidence,
         ...(focus.length ? { boardFocus: focus, retainDecisionBoard: true } : {}) } }],
@@ -603,7 +609,10 @@ export function createSicVerifyRemoteReplay(family = verifyRemoteReplayId): Nati
             remaining: Math.max(path.length - index, 1), current: walk[index]?.from ?? from, expected: landing, destination,
             route: path, history: { samples: local.samples, entered: local.entered, ticks: local.ticks, phaseEvidence: local.phaseEvidence },
             restored: local.restored, reversible: local.reversible, replaying: !!local.replay, completed: !!completed, untested,
-            node, controls: local.controls, retained: !!local.node,
+            node, controls: local.controls, retained: !!local.node, start: scene.body.start, receiver: scene.goal,
+            proposed: proposed?.to, replayTick: local.ticks + index + 1,
+            legacyPeer: local.replay && landing ? local.samples[Math.min(local.ticks + index + 1, local.samples.length - 1)] : undefined,
+            legacyOpening: local.replay && landing ? openAtLanding(local, rows, landing)?.pixel : undefined,
             candidates: scene.nodes.map(node => ({ position: node.position, moves: paths.get(positionKey(node.position))?.length ?? null })) }, evidence);
           if (landing && remaining.length) {
             const origin = walk[index]?.from ?? from;
