@@ -1,5 +1,5 @@
 """Read only the listed signed archives. Do not execute anything from the receipts."""
-import concurrent.futures, hashlib, json, pathlib, shutil, subprocess, sys, zipfile
+import gzip, concurrent.futures, hashlib, json, pathlib, shutil, subprocess, sys, zipfile
 
 folder = pathlib.Path(sys.argv[1])
 folder.mkdir(parents=True, exist_ok=True)
@@ -13,6 +13,29 @@ def unpack(a):
     with archive.open('rb') as f:
         assert hashlib.file_digest(f, 'sha256').hexdigest()==a['sha256']
     with zipfile.ZipFile(archive) as z:
+        if a['kind']=='v382':
+            codes=set(a['games'])
+            writers={}
+            for code in codes:
+                path=folder/'v382'/code
+                path.mkdir(parents=True,exist_ok=True)
+                writers[code]=gzip.open(path/'native.jsonl.audit.jsonl.gz','wb')
+            for name in ['candidate.jsonl','candidate.jsonl.audit.jsonl']:
+                with z.open(name) as stream:
+                    for line in stream:
+                        if not line.strip(): continue
+                        row=json.loads(line)
+                        code=row.get('code') or row.get('game')
+                        if code not in codes: continue
+                        if name=='candidate.jsonl':
+                            assert row['sourceSha']==a['source']
+                            (folder/'v382'/code/'native.jsonl').write_bytes(line)
+                        elif row.get('kind')=='action': writers[code].write(line)
+            for code,writer in writers.items():
+                writer.close()
+                assert (folder/'v382'/code/'native.jsonl').is_file(), (code,z.namelist()[:12])
+            archive.unlink()
+            return
         for game in a['games']:
             path=folder/a['kind']/game
             path.mkdir(parents=True,exist_ok=True)
