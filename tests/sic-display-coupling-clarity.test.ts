@@ -134,3 +134,37 @@ test('captured goals, sample signals and actual click remain immutable after sel
   assert.equal((raw.facts.current as { ports: number[][] }).ports[0]![0], 14);
   assert.equal(renderSentence(raw.clause, palette), why);
 });
+
+test('a revised preparation goal is tied to the actual earlier choice and new observation', () => {
+  const base = preparation();
+  const before = { ...base.current, setting: 31 };
+  const previousChoice = { goalSetting: 7, nextSetting: 63, distance: 4, hypotheses: 10, sampleCount: 1,
+    decisionRef: earlier, returnRef: ref };
+  const { raw, why } = captured(displayCascadeDetailRationale({ ...base, samples: [before, base.current], previousChoice }, evidence));
+  assert.match(why, /This observation reduced the count of the compatible hypotheses from 10 hypotheses to 3 hypotheses/);
+  assert.match(why, /This comparison selects a different setting/);
+  assert.match(why, /3 hypotheses fit both recorded observations/);
+  assert.match(why, /planned setting requires 3 clicks/);
+  assert.equal(raw.facts.changedPreparedGoal, true);
+  assert.equal(raw.facts.reachedWithoutActivation, false);
+  const detached = captured(displayCascadeDetailRationale({ ...base, previousChoice: { ...previousChoice, returnRef: earlier } }, evidence));
+  assert.doesNotMatch(detached.why, /reduced the count|different setting|earlier click reached/);
+  assert.equal(detached.raw.facts.previousChoiceLinked, false);
+});
+
+test('a reached planned setting with an inactive terminal motivates another probe without claiming success', () => {
+  const base = preparation();
+  const previousChoice = { goalSetting: 63, nextSetting: 63, distance: 1, hypotheses: 4, sampleCount: 1,
+    decisionRef: earlier, returnRef: ref };
+  const { raw, why } = captured(displayCascadeDetailRationale({ ...base,
+    samples: [{ ...base.current, setting: 31 }, base.current], previousChoice }, evidence));
+  assert.match(why, /The earlier click reached the planned setting/);
+  assert.match(why, /The final indicator at pixel \(9, 6\) remained gray/);
+  assert.match(why, /from 4 hypotheses to 3 hypotheses/);
+  assert.equal(raw.facts.reachedWithoutActivation, true);
+  assert.doesNotMatch(why, /completed|successful|will activate/);
+  const active = captured(displayCascadeDetailRationale({ ...base, previousChoice,
+    indicators: [{ ...base.indicators[0]!, ink: 11 }] }, evidence));
+  assert.doesNotMatch(active.why, /remained gray|earlier click reached/);
+  assert.equal(active.raw.facts.reachedWithoutActivation, false);
+});

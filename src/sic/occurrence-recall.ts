@@ -400,12 +400,11 @@ export function createSicVerifyOccurrenceChoice(): NativeFamily<Proposal> {
       }
       state = learnOccurrenceChoice(local, scene, chosen, predictions, after, before.observation_ref);
       const finding = occurrenceFinding(proposal, state);
-      if (!finding) return { events: [] };
       const witness = observedCompletionFrame(frames, encloseReturnRegions(chosen.bbox, scene.indicators.map(({ bbox }) => bbox)), frame => {
         const returned = measureOccurrenceScene(frame, after, scene.calibration, occurrenceMeasurement) as Scene | null;
         return returned?.key === next.key;
       });
-      return { events: [], reviewEvidence: finding,
+      return { events: [], ...(finding ? { reviewEvidence: finding } : {}),
         ...(witness?.frameIndex != null ? { resolutionAnimation: { frameIndex: witness.frameIndex, bounds: witness.bounds } } : {}) };
     },
     state: () => ({ ...state, transfer }),

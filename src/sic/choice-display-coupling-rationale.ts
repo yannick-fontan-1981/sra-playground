@@ -9,6 +9,16 @@ const controlAt = (box: NativeBox) => noun('control', { location: at(center(box)
 const bit = (setting: number, index: number) => Boolean(setting & (1 << index));
 const bits = (setting: number) => setting.toString(2).replaceAll('0', '').length;
 
+export interface DisplayCascadePreviousChoice {
+  readonly goalSetting: number;
+  readonly nextSetting: number;
+  readonly distance: number;
+  readonly hypotheses: number;
+  readonly sampleCount: number;
+  readonly decisionRef: string;
+  readonly returnRef: string;
+}
+
 export interface DisplayCascadeChoiceFacts extends CascadeChoice {
   readonly current: CascadeReading;
   readonly controls: readonly NativeBox[];
@@ -18,6 +28,7 @@ export interface DisplayCascadeChoiceFacts extends CascadeChoice {
   readonly signals: readonly { readonly box: NativeBox; readonly cell: NativePoint; readonly ports: readonly NativePoint[]; readonly output: NativePoint }[];
   readonly indicators: readonly { readonly box: NativeBox; readonly ink: number }[];
   readonly parallel: boolean;
+  readonly previousChoice?: DisplayCascadePreviousChoice | null;
 }
 
 /** The weighted model chooses a goal setting; this command only flips one of
@@ -44,13 +55,41 @@ export function displayCascadeDetailRationale(facts: DisplayCascadeChoiceFacts, 
     ? [{ index, box, active: bit(ranking.goalSetting, index) }] : []);
   const activate = changes.filter(change => change.active), reset = changes.filter(change => !change.active);
   const scaledActivation = Math.round(facts.predictedActivation * 100);
-  const clauses: Clause[] = [
+  const clauses: Clause[] = [];
+  const previous = facts.previousChoice;
+  const linkedPrevious = previous && evidence.includes(previous.decisionRef) && previous.returnRef === evidence[0]
+    && previous.nextSetting === current.setting && facts.samples.some(sample => sample.setting === current.setting)
+    ? previous : null;
+  const inactive = facts.indicators.filter(indicator => indicator.ink === facts.initial);
+  const changedPreparedGoal = !!linkedPrevious && linkedPrevious.distance > 1
+    && linkedPrevious.goalSetting !== ranking.goalSetting;
+  const reachedWithoutActivation = !!linkedPrevious && linkedPrevious.goalSetting === current.setting && inactive.length > 0;
+  if (reachedWithoutActivation) clauses.push(
+    action('reach', { subject: noun('click', { modifier: 'earlier' }), object: noun('setting', { modifier: 'planned' }), tense: 'past' }),
+    action('remain', { subject: termList(...inactive.map(({ box }) => noun('indicator', { modifier: 'final', location: at(center(box)) }))),
+      object: color(facts.initial), tense: 'past' }),
+  );
+  if (changedPreparedGoal || reachedWithoutActivation) {
+    if (linkedPrevious!.sampleCount + 1 === facts.samples.length && linkedPrevious!.hypotheses > facts.hypotheses) clauses.push(
+      action('reduce', { subject: noun('observation', { article: 'this' }),
+        object: noun('count', { of: noun('hypothesis', { modifier: 'compatible', plural: true }) }), tense: 'past',
+        origin: count('hypothesis', linkedPrevious!.hypotheses),
+        destination: { preposition: 'to', term: count('hypothesis', facts.hypotheses) } }),
+    );
+    if (changedPreparedGoal) clauses.push(action('select', { subject: noun('comparison', { article: 'this' }),
+      object: noun('setting', { article: 'a', modifier: 'different' }) }));
+  }
+  if (facts.hypotheses > 0 && facts.samples.length) clauses.push(action('fit', {
+    subject: count('hypothesis', facts.hypotheses),
+    object: count('observation', facts.samples.length, facts.samples.length, 'recorded'),
+  }));
+  clauses.push(
     action('compare', { subject: such('SIC'), object: count('setting', facts.settingsCompared, undefined, 'untested'), tense: 'past' }),
     action('project', { subject: facts.hypotheses ? count('hypothesis', facts.hypotheses, undefined, 'compatible') : noun('search'),
       object: noun('activation', { of: terminal }),
       instrument: noun('score', { article: 'a', modifier: 'internal', of: count('point', scaledActivation, 100) }),
       destination: { preposition: 'for', term: goal } }),
-  ];
+  );
   if (facts.distance > 1) clauses.push(action('reduce', {
     subject: noun('cost', { of: count('click', facts.distance - 1, undefined, 'additional') }),
     object: noun('score', { article: 'this', modifier: 'internal' }),
@@ -92,7 +131,8 @@ export function displayCascadeDetailRationale(facts: DisplayCascadeChoiceFacts, 
     ...(facts.distance === 1 ? [check(action('activate', { subject: noun('setting', { article: 'this' }), object: terminal }))] : []));
   return choiceRationale('display_detail.projected_activation_and_next_control', sentences(...clauses),
     { ...facts, goalChanges: changes, nextActive, nextInk, internalScale: 100, scaledActivation,
-      scaledPreparationCost: Math.round(ranking.preparationCost * 100), rankingUsesUnroundedScores: true }, evidence, {
+      scaledPreparationCost: Math.round(ranking.preparationCost * 100), rankingUsesUnroundedScores: true,
+      previousChoiceLinked: !!linkedPrevious, changedPreparedGoal, reachedWithoutActivation }, evidence, {
       goal: action('prepare', { object: goal, instrument: input(6, point) }), expected,
     });
 }

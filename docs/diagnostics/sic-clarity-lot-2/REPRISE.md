@@ -9,10 +9,10 @@
 
 ## Prochaine action à cette tête
 
-1. Lire le run demandé par ce commit pour COMB, RE86, RECR et CWSE depuis L1, en série et avec les budgets habituels. COMB/CWSE sont des corrections issues des lectures complètes c410/b209 ; RE86/RECR sont de nouveaux producteurs propres.
-2. Comparer les deltas COMB/CWSE à leurs reçus déjà relus. Relire RE86 (561 actions attendues) et RECR (134) intégralement, sans créditer leurs exemples préparatoires avant le natif.
-3. Terminer le delta AR25 127→98 et CGWL c410→98 ; relire MEMO/SELE sur 98. Le run 48480804182 est terminé avec succès ; les quatre parcours sont identiques à F.
-4. Terminer COLM sur c410 et LOGI/M0R0 sur b209. Publier ensuite SEQN/SK48/SNAR/SS07 avec leurs tests. Les candidats des producteurs communs DNOI/M0R0/SS07 restent isolés.
+1. Recueillir d’abord le run `48482544000` sur `d693e56307b373918d39644c2491a4cbe6c23afd` : COMB/RE86/RECR/CWSE. Typage complet et tests passés, rejeux en cours lors de cette sauvegarde. Il remplace la tentative 34d8d42b, arrêtée avant les jeux.
+2. Lire ensuite le rejeu demandé par ce commit pour CGWL/MEMO/LOGI, depuis L1, en série. CGWL élargit uniquement la preuve du carré protecteur ; MEMO précise la portée des essais et conserve la preuve des indicateurs sans nouveau constat ; LOGI explique les révisions réellement observées.
+3. Comparer chaque delta à sa revue complète : CGWL/MEMO sur98, LOGI surb209. Les trois sources ne partagent pas leurs notes par défaut.
+4. Terminer COLM/AR25/SELE, puis RE86/RECR quand le reçu précédent est acquis. Les derniers jeux à publier sont SEQN/SK48/SNAR/SS07 ; SS07 reste natif inchangé avec un candidat isolé pour l’intégration commune.
 
 Les sections ci-dessous conservent l'historique ; cette section et le dernier reçu priment pour la reprise.
 
@@ -266,3 +266,15 @@ La prochaine action exacte est le contrôle du run portant ce commit et des quat
 ## Contrôle CI de 34d8d42b — correction de type avant rejeu
 
 Le run `48482189666` (job `148932237155`) a été arrêté avant les jeux par deux erreurs de type dans le nouveau composeur CWSE : l’option grammaticale `plural` accepte `true` ou l’absence, pas `false`. Les tests Node locaux avaient réussi car ils n’effectuent pas ce contrôle statique. Le producteur omet maintenant cette option pour le singulier, sans changer le texte attendu. Aucun jeu n’a été rejoué sur 34d8d42b et aucun nouveau résultat natif n’est revendiqué. Prochaine action : contrôler le nouveau run portant cette correction pour COMB/RE86/RECR/CWSE, puis les comparer aux sources déjà citées.
+
+## Série 5c préparée après revue des preuves natives
+
+[CGWL98](cgwl-delta-98fad8da.md) : 85 champs modifiés relus, 416 identiques réutilisés, mêmes commandes/tableaux/faits décisionnels. Note3,3/5 ; Why99, Check149, Observed0 favorables. Le carré protecteur et les partenaires immobiles sont maintenant inclus dans le foyer de comparaison de la branche guarded (A128 : le crop7×11 était insuffisant). Treize tests passent ; nouveau natif requis.
+
+[MEMO98](memo-review.md) : 60 actions/180 champs et dix couples de preuves relus. Note3,3/5 ; Why24, Check0, Observed0 favorables. La correction propre supprime une répétition de « earlier board », précise la limite de même orientation/taille avant le nouvel essai et conserve l’image de progression même sans nouveau constat. Six tests passent. Les libellés de la bande et les conclusions Observed restent des cas d’intégration commune.
+
+[LOGIb209](logi-review.md) : 30 actions/90 champs, trente images et preuves. Note3,6/5 ; Why7, Check30, Observed0. Le complément relie les hypothèses aux retours réellement consommés ; A21/A28 expliquent les changements de cible, A30 l’indicateur resté gris après le réglage précédent. Neuf tests passent. Nouvelle source non encore notée.
+
+[M0R0b209](m0r0-review.md) : revue complète210 actions/630 champs, douze couples d’images. Tous les champs restent orange ; note1,6/5 sur le natif, candidat isolé exclu. Les210 Check manquent. A3 échange deux pièces identiques ; A181–184/A210 attribuent l’immobilisation à la plaque au lieu de l’obstacle ; A198 masque une ouverture utile après dix commandes. Ces cas et tests proposés vont à l’intégration commune.
+
+Prochaine action exacte : récupérer le reçu d693, puis le run de ce commit ; comparer les trois deltas demandés avant d’actualiser leurs notes.

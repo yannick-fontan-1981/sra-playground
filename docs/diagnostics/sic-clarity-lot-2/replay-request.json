@@ -1,13 +1,12 @@
 {
   "schema": "sic.clarity-lot-2-request.v1",
-  "series": "series-5b-re86-recr-and-reviewed-corrections",
+  "series": "series-5c-protection-memory-and-hypothesis-revisions",
   "baseSha": "966661d1a2537918c5bb9be20f980efafdabd2ef",
   "baselineSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
   "games": [
-    "COMB",
-    "RE86",
-    "RECR",
-    "CWSE"
+    "CGWL",
+    "MEMO",
+    "LOGI"
   ],
   "requestedFromLevel": 1,
   "parallelWorkers": 1,
@@ -16,12 +15,11 @@
     "runId": 48480804182,
     "conclusion": "verified_26_levels_599_actions"
   },
-  "notes": "COMB/CWSE own-family corrections after full review; RE86 and RECR first native replay. Preserve choices and budgets; shared producer candidates stay isolated.",
-  "revision": 2,
-  "previousAttempt": {
-    "sourceSha": "34d8d42b9bde2754275a3bee7fe292e4da349b3f",
-    "runId": 48482189666,
-    "result": "typecheck_failed_before_replay",
-    "fix": "omit singular plural option instead of false"
+  "notes": "Family-specific proof and wording corrections after source-bound full reviews; all games from L1, commands and budgets unchanged.",
+  "revision": 1,
+  "inFlightPreviousRun": {
+    "sourceSha": "d693e56307b373918d39644c2491a4cbe6c23afd",
+    "runId": 48482544000,
+    "state": "typecheck_and_tests_passed_replay_in_progress"
   }
 }

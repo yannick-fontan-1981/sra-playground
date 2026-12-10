@@ -1,5 +1,5 @@
 import { displayCouplingChoice, cascadeChoice } from './choice-visual-rationales.ts';
-import { displayCascadeDetailRationale, displaySpacingDetailRationale } from './choice-display-coupling-rationale.ts';
+import { displayCascadeDetailRationale, displaySpacingDetailRationale, type DisplayCascadePreviousChoice } from './choice-display-coupling-rationale.ts';
 import { displayRecallRationale } from './choice-recalled-rationales.ts';
 import { framedRows, value } from '../logos-engine/v6-coupled-displays.ts';
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
@@ -38,7 +38,8 @@ type State = { epoch: number; controls: NativeBox[]; receivers: NativeBox[]; ini
   firstCoupled?: number; spacing?: ScoredSpacing | null; reversedSpacing?: true };
 type SpacingProposal = NativeProposal & { cascade?: undefined; local: State; index: number; controls: number[]; receivers: number[]; attempt: string; needId: string;
   sicSituationCard: Record<string, unknown> & { strategy: keyof typeof displayCouplingStrategies } };
-type CascadeState = { epoch: number; layout: Cascade; samples: CascadeReading[]; refs: string[]; blocked: string[]; inconsistent?: true };
+type CascadeState = { epoch: number; layout: Cascade; samples: CascadeReading[]; refs: string[]; blocked: string[]; inconsistent?: true;
+  previousChoice?: DisplayCascadePreviousChoice | null };
 type Proposal = SpacingProposal | (NativeProposal & { needId: string; cascade: { local: CascadeState; current: CascadeReading; choice: CascadeChoice } });
 
 function signalLocations(points: readonly NativePoint[]): string {
@@ -261,7 +262,7 @@ export function createSicDisplayCoupling(): NativeFamily<Proposal> {
     const detailedChoice = displayCascadeDetailRationale({ ...choice, current, controls: layout.controls,
       initial: layout.initial, activeColor, samples: local.samples, signals: layout.gates,
       indicators: receivers.map((box, index) => ({ box, ink: current.lamps?.[index] ?? current.lamp })),
-      parallel: !!layout.terminals }, evidence);
+      parallel: !!layout.terminals, previousChoice: prior?.previousChoice ?? null }, evidence);
     return { status: 'proposed', kind: displayCouplingId, actions, needId: need.id, cascade: { local, current, choice },
       steps: [{ action: command, expected_after: { setting: choice.setting }, point_binding: witness,
         resolutionExplanation: { why, expected, evidence, boardFocus: cascadeFocus(layout),
@@ -398,6 +399,9 @@ export function createSicDisplayCoupling(): NativeFamily<Proposal> {
         const matched = returned?.setting === choice.setting;
         cascade = { ...local, samples: returned && !prior ? [...local.samples, returned] : local.samples,
           refs: [...local.refs.slice(-5), ref], blocked: matched ? local.blocked : [...local.blocked, `${current.setting}:${choice.index}`],
+          previousChoice: matched && !inconsistent ? { goalSetting: choice.ranking.goalSetting, nextSetting: choice.setting,
+            distance: choice.distance, hypotheses: choice.hypotheses, sampleCount: local.samples.length,
+            decisionRef: before.observation_ref, returnRef: ref } : null,
           ...(inconsistent ? { inconsistent: true as const } : {}) };
         if (!returned || !matched || inconsistent) return { events: [] };
         const focus = cascadeFocus(local.layout);

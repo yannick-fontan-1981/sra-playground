@@ -41,9 +41,9 @@ export function occurrenceClarityChoice(f: RecallFacts, display: OccurrenceDispl
       of: noun('board', { modifier: 'earlier' }),
     });
     if (f.relation === 'unchosen' && display.reference) why.push(action('select', { subject: such('SIC'), object: previous,
-      tense: 'past', negative: true, destination: { preposition: 'on', term: noun('board', { modifier: 'earlier' }) } }));
+      tense: 'past', negative: true }));
     else if (f.relation === 'chosen' && display.reference) why.push(action('select', { subject: such('SIC'), object: previous,
-      tense: 'past', destination: { preposition: 'on', term: noun('board', { modifier: 'earlier' }) } }));
+      tense: 'past' }));
     why.push(action('match', { subject: feature(chosen, f.withColor), object: feature(previous, f.withColor) }));
     if (display.rotationAllowed || display.scaleAllowed) {
       const rotation = noun('rotation', { article: undefined });
@@ -52,8 +52,9 @@ export function occurrenceClarityChoice(f: RecallFacts, display: OccurrenceDispl
         ? pair(rotation, size) : display.rotationAllowed ? rotation : size }));
     }
     why.push(action('select', { subject: noun('rule', { article: 'this' }), object: count('piece', 1, display.total) }));
-    if (f.mode === 'rotation_test' || f.mode === 'scale_test') why.push(action('support', {
-      subject: noun('click', { modifier: 'successful', plural: true }), object: noun('rule', { modifier: 'initial' }), tense: 'past' }),
+    if (f.mode === 'rotation_test' || f.mode === 'scale_test') why.push(action('require', {
+      subject: noun('rule', { modifier: 'earlier' }),
+      object: noun(f.mode === 'rotation_test' ? 'orientation' : 'size', { modifier: 'same' }), tense: 'past' }),
     action('test', { subject: command, object: noun('effect', { of: f.mode === 'rotation_test'
       ? noun('rotation', { article: undefined }) : noun('change', { article: 'a', of: noun('size', { article: undefined }) }) }),
       destination: { preposition: 'on', term: noun('progress', { of: noun('sequence') }) } }));

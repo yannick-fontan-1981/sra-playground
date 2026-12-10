@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { guardedCarryChoice } from '../src/sic/choice-guarded-carry-clarity.ts';
+import { guardedCarryChoice, guardedCarryProtectionFocus } from '../src/sic/choice-guarded-carry-clarity.ts';
+import { observedSettledRegions } from '../src/sic/completion-evidence.ts';
 import { captureChoiceRationale } from '../src/sic/choice-rationale.ts';
 import { renderSentence } from '../src/sic/reasoning-english.ts';
 import type { GuardedFerry } from '../src/sic/guarded-ferry.ts';
@@ -92,6 +93,20 @@ test('the protective square names its carrier and both protected sites without a
  assert.deepEqual((result.raw.facts as {display:{guardSquare:number[]}}).display.guardSquare,[20,12,60,52]);
  run.plan[0]!.expect.actor=[20,32];
  assert.doesNotMatch(render(run).why,/within the square/);
+});
+
+test('protection evidence includes stationary partners outside the moving carrier crop', () => {
+  const run=fixture(),state=run.plan[0]!.expect,before=JSON.stringify(run);
+  const focus=guardedCarryProtectionFocus(run,state);
+  assert.equal(focus.length,4);
+  assert.deepEqual(focus[0]!.box,[20,12,60,52]);
+  for (const cargo of run.ferry.cargo) assert.ok(focus.some(f=>JSON.stringify(f.box)===JSON.stringify(cargo.berths[1])));
+  const board=Array.from({length:64},()=>Array(64).fill(0));
+  const proof=observedSettledRegions(board,board,focus);
+  assert.ok(proof);assert.deepEqual(proof.bounds,[20,8,60,52]);
+  assert.equal(JSON.stringify(run),before);
+  assert.deepEqual(guardedCarryProtectionFocus(run,{...state,held:1}),[]);
+  assert.deepEqual(guardedCarryProtectionFocus(run,{...state,actor:[20,32]}),[]);
 });
 
 test('returning an object to the starting side does not invent a receiver there', () => {

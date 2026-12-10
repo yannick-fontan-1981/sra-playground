@@ -13,7 +13,7 @@ import { assessDelivery, deliveryPigment, nextDeliveryStep, startRecoveredDelive
   type DeliveryState, type DeliveryStep } from './sequential-ferry.ts';
 import { explainGuardedFerryLeg, measureGuardedFerry, observeGuardedFerry, planGuardedFerry, type GuardedFerry } from './guarded-ferry.ts';
 import { carryChoiceRationale } from './choice-navigation-rationales.ts';
-import { guardedCarryChoice } from './choice-guarded-carry-clarity.ts';
+import { guardedCarryChoice, guardedCarryProtectionFocus } from './choice-guarded-carry-clarity.ts';
 import { sequentialCarryChoice } from './choice-sequential-carry-clarity.ts';
 
 export const carryToFrameId = 'sic_carry_to_frame';
@@ -603,6 +603,7 @@ export function createSicCarryToFrame(family = carryToFrameId): NativeFamily<Pro
             const start = find_body(before, run.ferry.model.actor) as NativeEntity | null;
             if (start && !equal(start.bbox, actor.bbox)) focus.push({ label: 'Controlled piece before the command', box: start.bbox });
             const leg = run.plan[0]!;
+            focus.push(...guardedCarryProtectionFocus(run, leg.expect));
             if (run.heldBox) focus.push({ label: 'Held passenger before the command', box: run.heldBox });
             if (proof.run.heldBox) focus.push({ label: 'Held passenger at return', box: proof.run.heldBox });
             if (leg.role === 'take' && leg.expect.held !== null) {

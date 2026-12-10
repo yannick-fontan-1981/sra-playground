@@ -8,6 +8,22 @@ type Plan = GuardedFerry['plan'];
 const at = ([x, y]: NativePoint) => site(x + 1, y + 1, 'pixel');
 const region = (bank: number) => noun('region', { modifier: bank === 0 ? 'initial' : 'receiving' });
 
+/** Keep the visible square and every waiting object used by the protection
+ * argument in the acquired comparison, including a stationary partner. */
+export function guardedCarryProtectionFocus(run: GuardedFerry, state: GuardedFerry['at']) {
+  const protectedCargo = new Set<number>();
+  for (const [a, b] of run.hazards) {
+    if (state.held === a || state.held === b || state.banks[a] !== state.bank || state.banks[b] !== state.bank) continue;
+    if ([a, b].every(i => run.ferry.cargo[i]!.centers[state.bank].every((v, axis) =>
+      Math.abs(v - state.actor[axis]!) <= run.radius))) { protectedCargo.add(a); protectedCargo.add(b); }
+  }
+  if (!protectedCargo.size) return [];
+  const [x, y] = state.actor;
+  const square: [number, number, number, number] = [x - run.radius, y - run.radius, x + run.radius, y + run.radius];
+  return [{ label: 'Carrier square protecting the waiting objects', box: square },
+    ...[...protectedCargo].map(i => ({ label: 'Waiting object inside the carrier square', box: run.ferry.cargo[i]!.berths[state.bank] }))];
+}
+
 /** Retain the identities and counterfactual already used by the guarded ferry
  * explanation. This function never chooses or extends a route. */
 export function guardedCarryChoice(facts: CarryChoiceFacts, run: GuardedFerry,

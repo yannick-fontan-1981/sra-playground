@@ -21,15 +21,25 @@ test('the previously unclicked figure is identified separately from the current 
   assert.match(text,/selects 1 of 7 pieces/);
   assert.match(text,/allows rotation and a change of size/);
   assert.doesNotMatch(text,/1 of 1/);
+  assert.doesNotMatch(text,/on the earlier board/);
 });
 
 test('an initial rotation trial does not claim the transformed rule was already verified', () => {
   const raw = occurrenceClarityChoice({ ...f, mode: 'rotation_test', relation: 'previous' },
     { ...d, scaleAllowed: false },[ref,before]);
   const text=renderSentence(raw.clause,palette);
-  assert.match(text,/successful clicks supported the initial rule/);
+  assert.match(text,/earlier rule required the same orientation/);
   assert.match(text,/tests the effect of rotation on the progress of the sequence/);
   assert.doesNotMatch(text,/confirmed|verified|supported[^.]*rotation|change of size/);
+});
+
+test('a new scale trial retains the earlier same-size limitation, including when rotation is allowed', () => {
+  const raw=occurrenceClarityChoice({...f,mode:'scale_test',relation:'previous'},d,[ref,before]);
+  const text=renderSentence(raw.clause,palette);
+  assert.match(text,/allows rotation and a change of size/);
+  assert.match(text,/earlier rule required the same size/);
+  assert.match(text,/tests the effect of a change of size/);
+  assert.doesNotMatch(text,/confirmed|already verified/);
 });
 
 test('a transferred larger opening retains the scaling observation and the earlier completion', () => {
