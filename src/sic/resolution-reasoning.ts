@@ -6,6 +6,8 @@ import { stationaryCursorMark } from './choice-prepared-rationale.ts';
 import type { Experiment } from './preparation-experiments.ts';
 import { observeFinalInputReaction } from './completion-evidence.ts';
 import { measureComponentTranslations } from './observed-translation.ts';
+import { observedCarryContact } from './carry-contact-return.ts';
+import { preparedPhysicalReturn } from './prepared-physical-return.ts';
 import { measuredFinding } from './measured-finding.ts';
 import type { DirectionalReturn } from './directional-return.ts';
 import type { ContactFinding } from './contact-discoveries.ts';
@@ -381,7 +383,8 @@ export function projectResolutionReasoning(receipt: DirectionalReturn, plan: Nat
     ? finalInputMovements(boards.before, boards.after, boards.frames, receipt.fromLevel, receipt.toLevel !== receipt.fromLevel) : undefined;
   const direct = mark ?? movement ?? serviceOrView ?? relayFinding ?? fogFinding ?? channelProjectionFinding(choice, receipt, won);
   const fieldFinding = observedFieldReturn(plan, receipt, won, boards);
-  const measured = measuredFinding(receipt, plan, won, boards);
+  const measured = preparedPhysicalReturn(receipt, choice, won, boards)
+    ?? observedCarryContact(choice, receipt, won, boards) ?? measuredFinding(receipt, plan, won, boards);
   const finding = direct ?? (compartment ? composeCompartmentReturn(compartment) : prepared ? composePreparedReturn(prepared)
     : inputFinding ?? routeFinding ?? fieldFinding ?? measured ?? legacy?.finding ?? observedBoardClause(receipt, won));
   return {

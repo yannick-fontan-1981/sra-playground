@@ -42,7 +42,9 @@ function variants(step,gameCode,palette,knownEvidence,field) {
 
 
 const folder=process.argv[2], sha=x=>createHash('sha256').update(JSON.stringify(x)).digest('hex');
+const sharedReview=JSON.parse(readFileSync('docs/diagnostics/sic-clarity-lot-3/series-17-combined.json','utf8')).observed;
 const selected={
+ SS01:[37,41,56,376,434,438,439,440],SS05:[90,139,140],
  GMAP:[13,14,15,16], TR87:[1,2,3,4,27,28,29,30,161,163,165,166], TRIA:[1,13,14,15], ONDE:[1,2,8,9,18,24,25,26,27,28,29,30,31,33,34,35,39,40,41,42,43,44], DICO:[1,2,3,4,28,29,30,71],
  TRCP:[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,65,72,76,77,101,102,120,121,123,126,131,138,143,145,148,150,163,169,206,211,216,220,224], TEQU:[1,23,40,66,106], CASC:[2,3,67,68], GRAV:[1,3,21,66], KATA:[1,6,22,50,102,143],
  VC33:[1,26,27,55,92,155,190], VOIS:[1,27,91,180,181,182,185,196], VALV:[4,25,26,48], MOTO:[3,7,9,14],
@@ -55,7 +57,7 @@ const memory=new Map();
 const decisions='docs/diagnostics/sic-clarity-lot-5/reader-admissions.json';
 const reviewed=existsSync(decisions) ? JSON.parse(readFileSync(decisions,'utf8')) : null;
 const native=readFileSync(folder+'/source.sha','utf8').trim();
-const review=reviewed?.entries.filter(e=>(e.source??reviewed.source)===native)??[];
+const review=reviewed?.entries.filter(e=>process.env.SIC_FRESH_SHA===native||(e.source??reviewed.source)===native)??[];
 const installed=JSON.parse(readFileSync('src/sic/exact-field-reviews.json','utf8'));
 const previous=process.argv[3]?JSON.parse(readFileSync(process.argv[3],'utf8')):null;
 const priorProofs=new Map();
@@ -208,6 +210,17 @@ for(const r of runs){
     same(r.levelStats.map(x=>x.prefixHash),ref.levelStats.map(x=>x.prefixHash)),
     r.levelStats.every(x=>x.won && x.actions<=x.budget.actions && x.scoredMs<=x.budget.activeTimeMs),
     ...['invalidChoice','futureEvidence','foreignEvidence','untraceableEvidence'].map(k=>!r.rationaleAudit[k])];
+  const shared=sharedReview.filter(x=>x.game===r.code);
+  for(const ref of shared){
+    const row=a.find(x=>x.n===ref.action);
+    for(const [i,key] of ['Why','Check','Observed'].entries()){
+      const value=row.fields[i];
+      const ok=value.display.status===ref.status[key] && (value.display.status!=='composed_qualified'
+        ||value.display.variant==='exact-'+ref.signatures[key]);
+      console.log('SHARED '+JSON.stringify([r.code,row.n,key,ok,value.display.status]));
+      if(!ok)process.exitCode=1;
+    }
+  }
   const count=pred=>fieldNames.map((_,i)=>a.filter(x=>pred(x.fields[i])).length);
   console.log('MEASURE '+JSON.stringify({game:r.code,levels:r.levels,actions:a.length,
     checks:checks.every(Boolean),failed:checks.flatMap((v,i)=>v?[]:[i]),

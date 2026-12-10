@@ -20,6 +20,6 @@ export function shapeTargets(rows: NativeRows, order: ShapeTargetOrder, limit: n
   }).sort((a, b) => order === 'small' ? a.area - b.area : b.area - a.area).slice(0, limit).map(part => {
     const [x, y] = componentCenterPoint(part);
     const command: NativeCommand = { action_ref: 'ACTION6', data: { x, y } };
-    return { command, box: part.bbox, shape: { color: part.color, area: part.area } };
+    return { command, box: part.bbox };
   });
 }

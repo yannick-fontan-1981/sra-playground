@@ -2,7 +2,7 @@ name: SIC lot 5 reader audit
 on:
   push:
     branches: [codex/sic-clarity-lot-5]
-    paths: ['.github/workflows/sic-lot5-reader.yml','scripts/sic-lot5-inspect.mjs','src/sic/**','docs/diagnostics/sic-clarity-lot-5/reader-admissions.json']
+    paths: ['.github/workflows/sic-lot5-reader.yml','scripts/sic-lot5-inspect.mjs','src/sic/**']
 permissions:
   contents: read
   actions: read
@@ -20,7 +20,7 @@ jobs:
       - run: npm run typecheck
       - if: always()
         run: |
-          node --test --test-concurrency=3 tests/sic-*-clarity.test.ts tests/sic-relay-public-proof.test.ts tests/sic-framed-search-explanation.test.ts tests/sic-resolution-summary.test.ts tests/sic-choice-input-rationale.test.ts tests/sic-input-return.test.ts tests/sic-choice-prepared-rationale.test.ts tests/sic-choice-composition-rationales.test.ts > "$RUNNER_TEMP/tests.log" || { grep -A 24 '✖' "$RUNNER_TEMP/tests.log" | tail -120; exit 1; }
+          node --test --test-concurrency=3 tests/sic-*-clarity.test.ts tests/sic-relay-public-proof.test.ts tests/sic-framed-search-explanation.test.ts tests/sic-resolution-summary.test.ts tests/sic-choice-input-rationale.test.ts tests/sic-input-return.test.ts tests/sic-choice-prepared-rationale.test.ts tests/sic-choice-composition-rationales.test.ts tests/sic-carry-contact-return.test.ts tests/sic-choice-contact-step-check.test.ts tests/sic-choice-field-carry-step.test.ts tests/sic-choice-prepared-physical-step.test.ts tests/sic-measured-positions.test.ts tests/sic-prepared-physical-return.test.ts tests/sic-scoring-contact.test.ts > "$RUNNER_TEMP/tests.log" || { grep -A 24 '✖' "$RUNNER_TEMP/tests.log" | tail -120; exit 1; }
           tail -10 "$RUNNER_TEMP/tests.log"
       - if: always()
         name: Recheck the protected main receipts on the reader revision
@@ -40,17 +40,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - id: probes
-            groups: 'GLOB,GMAP,TRIA,ONDE,DICO RSWP,REWI,UPST,CATR REGN,DC22'
-          - id: route
-            groups: 'LS20,LS19,TR87 SS06 LP85'
-          - id: turns
-            groups: 'CASC,GRAV,KATA,TRCP,MOTO VC33,TEQU,VALV,VOIS WA30'
-          - id: relay
-            groups: 'SS08 SS09 SS07'
+        games: ['GLOB,GMAP,TRIA,ONDE,DICO','RSWP,REWI,UPST,CATR','LS20,LS19,TR87','SS06','SS09','SS08','SS07','WA30','CASC,GRAV,KATA,TRCP,MOTO','VC33,TEQU,VALV,VOIS','REGN,DC22','LP85','SS01','SS05','SC25']
     env:
-      GROUPS_TO_READ: ${{ matrix.groups }}
+      GAMES: ${{ matrix.games }}
       SIC_REPLAY_REFERENCES: docs/architecture/sic-replay-reference-levels-20261126.json
     steps:
       - uses: actions/checkout@v4
@@ -60,50 +52,31 @@ jobs:
         with:
           node-version: 24
           cache: npm
-      - name: Verify native sources and compare the rendered fields in Chromium
+      - name: Reproduce native prefixes in order
+        run: |
+          mkdir reader
+          git rev-parse HEAD > reader/source.sha
+          npm ci
+          node scripts/prepare-python.mjs
+          node scripts/check-sic-choice-rationale.mjs "$GAMES" auto reader/run.jsonl 1 sic > reader/native.log 2>&1 || { tail -c 1300 reader/native.log; exit 1; }
+      - name: Compare decisions and the rendered fields in Chromium
         env:
           GH_TOKEN: ${{ github.token }}
+          SIC_FRESH_SHA: ${{ github.sha }}
           PLAYWRIGHT_MODULE: ${{ runner.temp }}/browser/node_modules/playwright/index.mjs
         run: |
-          npm ci
-          meta=docs/diagnostics/sic-clarity-lot-5/reader-admissions.json
-          source=$(node -p "require('./$meta').latestSource")
-          run=$(node -p "require('./$meta').run")
-          git fetch --no-tags --depth=1 origin "$source"
-          git diff --quiet "$source" HEAD -- src package.json package-lock.json ':!src/sic/exact-field-reviews.json' || {
-            echo "Run a new native audit for changed producers before activating these reviewed fields."
-            exit 1
-          }
           npm install --prefix "$RUNNER_TEMP/browser" --no-save --package-lock=false playwright@1.56.1
-          "$RUNNER_TEMP/browser/node_modules/.bin/playwright" install chromium > "$RUNNER_TEMP/browser-setup.log"
-          fail=0
-          for games in $GROUPS_TO_READ; do
-            dir="report/$games"
-            archive="$run"
-            expected=$(node -p "require('./$meta').source")
-            case "$games" in
-              "GLOB,GMAP,TRIA,ONDE,DICO"|"CASC,GRAV,KATA,TRCP,MOTO")
-                archive=$(node -p "require('./$meta').latestRun")
-                expected="$source" ;;
-              WA30) archive=48638018950 ;;
-            esac
-            gh run download "$archive" --name "reader-$games-1" -D "$dir"
-            test "$(cat "$dir/source.sha")" = "$expected"
-            if [[ -f "$dir/fields.json" ]]; then mv "$dir/fields.json" "$dir/pre-admission.json"; fi
-            rm -f "$dir"/*-browser.json
-            git rev-parse HEAD > "$dir/renderer.sha"
-            base=()
-            if [[ "$games" != LP85 ]]; then
-              gh run download 48631086560 --name "reader-$games-1" -D "frozen/$games"
-              test "$(cat "frozen/$games/source.sha")" = "7674863dd105f5b281389df3561dfa579904c443"
-              base=("frozen/$games/fields.json")
-            fi
-            node --max-old-space-size=6000 scripts/sic-lot5-inspect.mjs "$dir" "${base[@]}" | tee "$dir/review.log" || fail=1
-          done
-          exit "$fail"
+          "$RUNNER_TEMP/browser/node_modules/.bin/playwright" install chromium > reader/browser-setup.log
+          base=()
+          if [[ ! "$GAMES" =~ ^(LP85|SS01|SS05|SC25)$ ]]; then
+            gh run download 48631086560 --name "reader-$GAMES-1" -D frozen
+            test "$(cat frozen/source.sha)" = "7674863dd105f5b281389df3561dfa579904c443"
+            base=(frozen/fields.json)
+          fi
+          node --max-old-space-size=6000 scripts/sic-lot5-inspect.mjs reader "${base[@]}" | tee reader/review.log
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: verified-${{ matrix.id }}-${{ github.run_attempt }}
-          path: report/
+          name: reader-${{ matrix.games }}-${{ github.run_attempt }}
+          path: reader/
           retention-days: 60

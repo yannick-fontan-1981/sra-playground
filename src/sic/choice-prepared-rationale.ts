@@ -1,4 +1,7 @@
 import type { NativeBox, NativeRows } from '../logos-engine/v6-native-types.ts';
+import { contactLeg } from './contact-leg.ts';
+import { cursorMarkTest, approachPush, relayFinish } from './choice-prepared-physical-step.ts';
+import { preparedContactCheck } from './choice-contact-step-check.ts';
 import { choiceRationale } from './choice-rationale.ts';
 import { commandTerm } from './choice-input-rationale.ts';
 import { action, check, color, compareTerms, count, noun, pair, relate, sentences, site, such, termList, type Clause, type Term } from './reasoning-english.ts';
@@ -12,7 +15,7 @@ const requiredStance = (where: Term, purpose: Clause) => relate('so',
 
 /** A selection mark can sit outside the piece. Translate the actual offsets
  * from both box origins and verify the two sites on the pre-command board. */
-function cursorMarkTest(cursor: NonNullable<Experiment['cursorTrial']>, rows: NativeRows) {
+function lineCursorTest(cursor: NonNullable<Experiment['cursorTrial']>, rows: NativeRows) {
   const { source, target, offsets, point: click, ink } = cursor;
   const valid = (b: NativeBox) => b.length === 4 && b.every(Number.isSafeInteger)
     && b[0] >= 0 && b[1] >= 0 && b[2] >= b[0] && b[3] >= b[1]
@@ -70,7 +73,7 @@ function cursorMarkTest(cursor: NonNullable<Experiment['cursorTrial']>, rows: Na
 export function stationaryCursorMark(cursor: NonNullable<Experiment['cursorTrial']>, before: NativeRows,
   after: NativeRows, frames: readonly NativeRows[]) {
   if (!cursor?.source?.box || !cursor.target?.box || cursor.stage !== 'select' || !frames.length) return;
-  const mark = cursorMarkTest(cursor, before);
+  const mark = lineCursorTest(cursor, before);
   if (!mark || !cursor.offsets?.length) return;
   const { source, target, offsets, ink } = cursor;
   const matches = (rows: NativeRows) => rows.length === before.length && rows.every((row,i)=>row.length===before[i]?.length)
@@ -152,7 +155,14 @@ export function preparedChoiceRationale(experiment: Experiment, offset: number, 
     const refs = [...evidence, contact.ref,
       ...[contact.previousEntry, contact.priorContact, contact.project.landing?.witness, contact.project.passenger?.witness,
         ...(contact.project.preparations ?? []).map(preparation => preparation.observation)].filter((ref): ref is string => !!ref)];
+    const relay = relayFinish(contact, index);
+    if (relay) return emit('relay_finish', relay.why, { ...facts, scoring: null, relay: relay.proof },
+      relay.goal, [...refs, contact.relay!.witness], relay.expected);
     const goal = check(action('reach', { subject: noun('actor'), object: target }));
+    const contactCheck = preparedContactCheck(facts, refs);
+    const leg = contactLeg(contact, index, rows, contactCheck);
+    if (leg) return emit(step.role ? 'prepare_object_displacement' : 'reach_contact_stance',
+      leg.why, { ...facts, leg: leg.proof }, goal, refs, leg.expected);
     const prerequisite = (bound: typeof premise, boundary: boolean) => bound?.connectsRegions || boundary
       ? relate('so', action('divide', { subject: noun('gap'), object: count('region', 2) }),
         action('form', { subject: noun('object', { modifier: 'placed' }), object: noun('foothold'), tense: 'may' }))
@@ -181,7 +191,7 @@ export function preparedChoiceRationale(experiment: Experiment, offset: number, 
           ...(step.passenger.pushes.length ? [action('enable', { subject: noun('placement', { modifier: 'projected' }),
             object: count('push', step.passenger.pushes.length, undefined, 'reachable') })] : [])] : []),
         check(action('move', { subject: noun(step.passenger ? 'transfer' : 'contact'), object: noun('object'), destination: { preposition: 'to', term: atCell(step.placed, contact.width) } })),
-        ...comparison), facts, goal, refs);
+        ...comparison), facts, goal, refs, contactCheck);
     if (step.op === contact.transform) return emit('test_aligned_transfer',
       relate('so', action('predict', { subject: noun('alignment', { modifier: 'current' }), object: landing }),
         action('require', { subject: noun('transfer'), object: noun('test', { article: 'a' }), purpose: action('verify', { object: noun('arrival') }) })), facts, goal, refs);
@@ -197,7 +207,7 @@ export function preparedChoiceRationale(experiment: Experiment, offset: number, 
         : requiredStance(atCell(next.from, contact.width),
           check(action(next.role ? 'move' : 'transfer', { subject: noun(next.role ? 'object' : 'actor'),
             destination: { preposition: 'to', term: atCell(next.role && next.placed !== undefined ? next.placed : next.to, contact.width) } }))),
-      ...comparison), facts, goal, refs);
+      ...comparison), facts, goal, refs, contactCheck);
     const precedent = contact.scoringObservationRef || contact.previousEntry;
     return emit(precedent ? 'reuse_witnessed_access' : 'test_reachable_mark', sentences(
       precedent ? contact.scoringObservationRef ? relate('when', action('complete', { subject: such('SIC'), object: noun('level', { modifier: 'earlier', article: 'a' }), tense: 'past' }), action('reach', { subject: noun('actor'), object: noun('mark', { modifier: 'matching' }), tense: 'past' })) : action('support', { subject: noun('return', { modifier: 'earlier' }), object: noun('access'), tense: 'past' })
@@ -220,6 +230,9 @@ export function preparedChoiceRationale(experiment: Experiment, offset: number, 
       decisionEvidence: plan.decisionEvidence ?? [],
       guard, previousReturn: previous };
     const refs = [...evidence, ...(plan.witnessRefs ?? []), ...(plan.decisionEvidence ?? []), ...(guard ? [guard.observation] : []), ...(previous ? [previous.observation] : [])];
+    const approach = approachPush(mechanism, index);
+    if (approach) return emit('approach_mechanism_test', approach.why, { ...facts, approach: approach.proof },
+      approach.goal, refs, approach.expected);
     const inaccessible = action('reach', { subject: noun('route', { modifier: cause.tag === 'projected_access_limit' ? 'projected' : 'earlier' }),
       object: noun('region', { modifier: 'new' }), negative: true, tense: 'past' });
     const access = plan.arrival
@@ -304,9 +317,11 @@ export function preparedChoiceRationale(experiment: Experiment, offset: number, 
   }
   const cursor = experiment.cursorTrial;
   if (cursor) {
+    const mark = cursorMarkTest(cursor, offset, a, evidence);
+    if (mark) return emit('cursor_' + cursor.stage, mark.why, { cursor }, mark.goal, evidence, mark.expected);
     if (phase === 'selectMarkedCursor' && cursor.stage === 'select' && offset === 0 && rows
       && cursor.command === a && a === b) {
-      const mark = cursorMarkTest(cursor, rows);
+      const mark = lineCursorTest(cursor, rows);
       if (mark) return emit('cursor_select', mark.why, { cursor }, action('test', { object: noun('control') }), evidence, mark.expected);
     }
     const clause = cursor.stage === 'select' ? relate('so', action('mark', { subject: noun('mark', { modifier: 'distinctive' }), object: noun('piece') }),

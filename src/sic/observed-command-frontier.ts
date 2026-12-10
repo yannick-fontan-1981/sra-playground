@@ -2,9 +2,6 @@ import type { NativeCommand, NativeObservation } from '../logos-engine/v6-native
 
 type Transition = { action: string; destination: string | null; evidence: string };
 export type ObservedCommandGraph = Record<string, Transition[]>;
-export type ProbeOrder = {
-  readonly probes: readonly { action: string; returns: number; deferred: boolean }[];
-};
 export interface ObservedCommandChoice {
   readonly probe: string;
   readonly evidence?: readonly string[];
@@ -46,7 +43,7 @@ export function rememberCommandReturn(graph: ObservedCommandGraph, source: strin
 /** Follow only witnessed transitions to a state with an untried command. */
 export function observedCommandFrontier(graph: ObservedCommandGraph, current: string, actions: readonly string[], budget: number,
   actionsAt: (state: string) => readonly string[] = () => actions, deferProbe?: string,
-  reportChoice?: (choice: ObservedCommandChoice, order: ProbeOrder) => void) {
+  reportChoice?: (choice: ObservedCommandChoice) => void) {
   type Route = { state: string; first: Transition | null; depth: number };
   const queue: Route[] = [{ state: current, first: null, depth: 0 }];
   const seen = new Set([current]);
@@ -83,9 +80,7 @@ export function observedCommandFrontier(graph: ObservedCommandGraph, current: st
     const evidence = Object.values(graph).flatMap(edges => edges.filter(edge => edge.action === best!.probe || edge.action === alternative).map(edge => edge.evidence));
     reportChoice({ probe: best.probe, alternative, witnessedReturns, alternativeReturns, otherInputs: ranked.length, nearestAlternatives, evidence,
       criterion: !alternative ? 'only' : alternative === deferProbe ? 'deferred'
-        : witnessedReturns < alternativeReturns ? 'fewer_returns' : 'encounter_order' }, {
-      probes: [...considered].map(action => ({ action, returns: attempts.get(action) ?? 0, deferred: action === deferProbe })),
-    });
+        : witnessedReturns < alternativeReturns ? 'fewer_returns' : 'encounter_order' });
   }
   return best;
 }
