@@ -1580,8 +1580,6 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
           } : {}),
         }));
       const id = `public-input:${need.id}`, actions = steps?.map(step => step.action) ?? [command];
-      const comparisonChoice = inputChoice && (selected.id === 'compare_public_input' || selected.id === 'revisit_input_frontier' || selected.id === 'test_repeated_marker' || selected.id === 'test_repeated_target')
-        ? inputChoiceRationale(inputChoice, frontier.depth, lastChange, candidates, proof) : undefined;
       const inputExplanation = inputChoice &&
         (selected.id === 'compare_public_input' || selected.id === 'revisit_input_frontier')
         ? explainInputChoice(inputChoice, frontier.depth, lastChange, candidates, observation.palette ?? []) : undefined;
@@ -1617,6 +1615,12 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
       const repeatedProbe = box && (selected.id === 'test_repeated_marker' ? { target: box, kind: 'marker' as const }
         : selected.id === 'test_repeated_target' ? { target: box, kind: 'rectangle' as const } : undefined);
       const matchingClickSites = repeatedProbe ? repeatedClickSites(repeatedProbe, rows) : [];
+      // These are the receipts that opened this group in this state. They
+      // need not be the four commands immediately preceding the click.
+      const rectangle = repeatedProbe?.kind === 'rectangle' && !panel && stationaryCommand && matchingClickSites.length
+        ? { source, key: stationaryCommand, clicks: stationaryClicks.slice(-4), peers: matchingClickSites } : undefined;
+      const comparisonChoice = inputChoice && (selected.id === 'compare_public_input' || selected.id === 'revisit_input_frontier' || selected.id === 'test_repeated_marker' || selected.id === 'test_repeated_target')
+        ? inputChoiceRationale(inputChoice, frontier.depth, lastChange, candidates, proof, rectangle) : undefined;
       const repeatedTest = repeatedProbe && (repeatedProbe.kind === 'marker' ? {
         goal: `The mark at ${repeatedSitePosition(repeatedProbe.target)} and ${matchingClickSites.length} other marks form repeated squares. They may have related effects.`,
         question: 'Which parts of the board respond to this marked position?',
@@ -2809,12 +2813,15 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
       const inputObservation = !completion && !reviewEvidence && !resolutionFinding && !checkedAnimation
         && !accessAnimation && !visibleMovement && !walkingImage && !proposal.repeatedProbe ? measureInputReturn(inputChoice,
         before, after, command, rows, afterRows, frames ?? []) : undefined;
+      const groupObservation = repeated && inputChoice?.facts.rectangle && !resolutionFinding
+        ? measureInputReturn(inputChoice, before, after, command, rows, afterRows, frames ?? []) : undefined;
       const inputImage = inputObservation ? observedTrackedRegions(frames ?? [], afterRows, [
         { label: 'Board compared before and after the input', box: [0, 0, rows[0]!.length - 1, rows.length - 1] },
         ...(inputObservation.target ? [{ label: 'Clicked shape', box: inputObservation.target.box }] : []),
         ...(inputObservation.rectangle ? [{ label: 'Rectangle whose width changed', box: inputObservation.rectangle.before }] : []),
       ]) : undefined;
       return completion ? { ...completion, events } : { events, ...(reviewEvidence ? { reviewEvidence } : {}),
+        ...(groupObservation ? { resolutionObservation: groupObservation } : {}),
         ...(inputObservation ? { resolutionObservation: inputObservation } : {}),
         ...(inputImage ? { resolutionAnimation: inputImage } : {}),
         ...(resolutionFinding ? { resolutionFinding } : {}),

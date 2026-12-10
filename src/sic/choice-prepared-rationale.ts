@@ -1,3 +1,4 @@
+import type { NativeBox, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { choiceRationale } from './choice-rationale.ts';
 import { commandTerm } from './choice-input-rationale.ts';
 import { action, check, color, compareTerms, count, noun, pair, relate, sentences, site, such, termList, type Clause, type Term } from './reasoning-english.ts';
@@ -9,9 +10,64 @@ const requiredStance = (where: Term, purpose: Clause) => relate('so',
   action('require', { subject: noun('contact', { modifier: 'planned' }), object: noun('actor'), location: where }),
   action('prepare', { subject: noun('route', { modifier: 'measured' }), object: noun('position'), purpose }));
 
+/** A selection mark can sit outside the piece. Translate the actual offsets
+ * from both box origins and verify the two sites on the pre-command board. */
+function cursorMarkTest(cursor: NonNullable<Experiment['cursorTrial']>, rows: NativeRows) {
+  const { source, target, offsets, point: click, ink } = cursor;
+  const valid = (b: NativeBox) => b.length === 4 && b.every(Number.isSafeInteger)
+    && b[0] >= 0 && b[1] >= 0 && b[2] >= b[0] && b[3] >= b[1]
+    && b[2] < (rows[0]?.length ?? 0) && b[3] < rows.length;
+  if (!offsets?.length || cursor.basis || !valid(source.box) || !valid(target.box)
+    || !Number.isSafeInteger(ink) || ink < 0 || click?.length !== 2 || !click.every(Number.isSafeInteger)
+    || cursor.command !== 'ACTION6:' + click.join(',')) return;
+  const [l, t, r, b] = source.box, [x, y, right, bottom] = target.box;
+  if (r - l !== right - x || b - t !== bottom - y || !(r < x || right < l || b < y || bottom < t)
+    || click[0] < x || click[0] > right || click[1] < y || click[1] > bottom
+    || rows[click[1]]?.[click[0]] !== target.ink) return;
+
+  // A straight run has a definite start and length. Do not describe a
+  // disconnected or irregular mark as a line, or crop it to the piece.
+  if (!offsets.every(p => p?.length === 2 && p.every(Number.isSafeInteger))) return;
+  const ordered = [...offsets].sort(([a, b], [c, d]) => b - d || a - c);
+  const [dx, dy] = ordered[0]!;
+  const horizontal = ordered.every((p, i) => p[0] === dx + i && p[1] === dy);
+  if (!horizontal && !ordered.every((p, i) => p[0] === dx && p[1] === dy + i)) return;
+  // The mark must belong to, or touch, the selected comparison object.
+  // A distant line or a truncated run is not an identified selection mark.
+  const mask = new Set(ordered.map(([u, v]) => (t + v) + ':' + (l + u)));
+  let attached = false;
+  for (const [u, v] of ordered) {
+    const other = rows[y + v]?.[x + u];
+    if (rows[t + v]?.[l + u] !== ink || other === undefined || other === ink) return;
+    const px = l + u, py = t + v;
+    for (const [a, b0] of [[px - 1, py], [px + 1, py], [px, py - 1], [px, py + 1]] as const) {
+      if (rows[b0]?.[a] === ink && !mask.has(b0 + ':' + a)) return;
+      if (a >= l && a <= r && b0 >= t && b0 <= b && rows[b0]?.[a] === source.ink) attached = true;
+    }
+  }
+  if (!attached) return;
+  const line = ordered.length > 1;
+  const head = line ? 'line' : 'mark';
+  const start = site(l + dx + 1, t + dy + 1, 'pixel');
+  const end = site(x + dx + 1, y + dy + 1, 'pixel');
+  const lower = t > bottom, upper = b < y;
+  const marked = noun('piece', lower || upper ? { modifier: lower ? 'lower' : 'upper' }
+    : { location: site(l + 1, t + 1, 'pixel') });
+  const other = noun('piece', { modifier: 'matching', location: site(click[0] + 1, click[1] + 1, 'pixel') });
+  const follows = check(action('follow', { subject: noun(head), object: noun('selection') }));
+  const why = sentences(
+    action('distinguish', { subject: noun(head, { article: 'a', ink, location: start }), object: marked,
+      destination: { preposition: 'from', term: other } }),
+    action('use', { subject: such('SIC'), object: noun('click'), purpose: follows }));
+  const expected = check(action('move', { subject: line
+    ? noun('line', { modifier: horizontal ? 'horizontal' : 'vertical', of: { ...count('pixel', ordered.length), ink } })
+    : noun('mark', { ink }), origin: start, destination: { preposition: 'to', term: end } }));
+  return { why, expected };
+}
+
 /** The experiment is the selected source object, before the command. Each case
  * names the precondition or unresolved comparison that caused this phase. */
-export function preparedChoiceRationale(experiment: Experiment, offset: number, evidence: readonly string[], configurations?: ConfigurationMemory) {
+export function preparedChoiceRationale(experiment: Experiment, offset: number, evidence: readonly string[], configurations?: ConfigurationMemory, rows?: NativeRows) {
   const { phase, a, b } = experiment;
   const first = commandTerm(a), second = commandTerm(b);
   const base = { phase, a, b, rule: experiment.rule, refs: experiment.refs, offset };
@@ -220,6 +276,11 @@ export function preparedChoiceRationale(experiment: Experiment, offset: number, 
   }
   const cursor = experiment.cursorTrial;
   if (cursor) {
+    if (phase === 'selectMarkedCursor' && cursor.stage === 'select' && offset === 0 && rows
+      && cursor.command === a && a === b) {
+      const mark = cursorMarkTest(cursor, rows);
+      if (mark) return emit('cursor_select', mark.why, { cursor }, action('test', { object: noun('control') }), evidence, mark.expected);
+    }
     const clause = cursor.stage === 'select' ? relate('so', action('mark', { subject: noun('mark', { modifier: 'distinctive' }), object: noun('piece') }),
       action('test', { subject: noun('click'), object: noun('role', { of: noun('selection') }), tense: 'can' }))
       : cursor.stage === 'verify' ? relate('so', action('change', { subject: noun('click'), object: noun('selection'), tense: 'may' }),

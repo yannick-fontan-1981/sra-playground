@@ -7,6 +7,16 @@ on:
       - 'src/sic/arrange-turn-posts*.ts'
       - 'src/sic/field-isolation*.ts'
       - 'src/sic/program-origin*.ts'
+      - 'src/sic/recheck-*.ts'
+      - 'src/sic/observed-command-frontier.ts'
+      - 'src/sic/input-return.ts'
+      - 'src/sic/interior-shape-targets.ts'
+      - 'src/sic/choice-prepared-rationale.ts'
+      - 'src/sic/test-prepared-effects.ts'
+      - 'src/sic/choice-input-rationale.ts'
+      - 'src/sic/public-input-exploration.ts'
+      - 'src/sic/choice-composition-rationales.ts'
+      - 'src/sic/test-observed-compositions.ts'
       - 'src/sic/gated-cascade*.ts'
       - 'src/sic/chart-route*.ts'
       - 'src/sic/settle-matching-edges*.ts'
@@ -31,7 +41,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   targeted:
-    name: Lot 5 GLOB program starts and measurements
+    name: Lot 5 GLOB control comparisons and shared consumers
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     defaults:
@@ -73,7 +83,11 @@ jobs:
           mkdir -p lot5-artifacts
           git rev-parse HEAD > lot5-artifacts/source.sha
           npm run typecheck 2>&1 | tee lot5-artifacts/typecheck.log
-          test_files=(tests/sic-program-origin-clarity.test.ts tests/sic-choice-program-rationales.test.ts tests/sic-lot5-return-export.test.mjs)
+          test_files=(tests/sic-program-origin-clarity.test.ts tests/sic-choice-program-rationales.test.ts tests/sic-lot5-return-export.test.mjs
+            tests/sic-choice-input-rationale.test.ts tests/sic-input-return.test.ts tests/sic-recheck-clarity.test.ts
+            tests/sic-choice-prepared-rationale.test.ts tests/sic-composition-trials.test.ts
+            tests/sic-choice-composition-rationales.test.ts tests/sic-suffix-clarity.test.ts
+            tests/sic-cursor-mark-clarity.test.ts tests/sic-repeated-rectangle-clarity.test.ts)
           for test_file in "${test_files[@]}"; do test -f "$test_file"; done
           node --test "${test_files[@]}" 2>&1 | tee lot5-artifacts/tests.log
       - name: Check archive reader syntax
@@ -102,6 +116,21 @@ jobs:
           gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16368867565/zip" > "$RUNNER_TEMP/lot5-7f8293b2.zip"
           python3 docs/diagnostics/sic-clarity-lot-5/verify-glob-replay.py lot5-artifacts "$GITHUB_SHA" \
             --archive "$RUNNER_TEMP/lot5-7f8293b2.zip" > lot5-artifacts/verification.json 2> lot5-artifacts/verification.log
+      - name: Replay shared control and sequence consumers from L1
+        if: steps.scope.outputs.replay == 'true'
+        run: |
+          mkdir -p lot5-controls
+          cp lot5-artifacts/source.sha lot5-controls/
+          node scripts/check-sic-choice-rationale.mjs REGN,CATR,DC22 auto lot5-controls/controls.jsonl 1 sic > lot5-controls/replay.log 2>&1
+          node scripts/sic-clarity-lot-5-report.mjs lot5-controls/controls.jsonl > lot5-controls/report.log 2>&1
+      - name: Keep cross-family journals separate from the GLOB archive
+        if: always() && steps.scope.outputs.replay == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: shared-consumers-${{ github.sha }}-attempt-${{ github.run_attempt }}
+          path: lot5-controls/
+          if-no-files-found: ignore
+          retention-days: 90
       - name: Retain journals and exact-source evidence
         if: always()
         uses: actions/upload-artifact@v4
