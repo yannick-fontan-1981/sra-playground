@@ -331,7 +331,8 @@ export function createSicVerifySequenceEdits(): NativeFamily<Proposal> {
           probeSide: choice.probe?.scope === 'rule_side' ? choice.probe.side : null,
           shortestProbe: choice.probe?.scope === 'rule_side' && !!choice.probe.shortestTest,
           rules: local.layout.sides.length / 2, stages: local.layout.middleType === undefined ? 1 : 2,
-          derivation: { goal: choice.goal, dictionaries: choice.dictionaries ?? local.goals.length, probe: choice.probe ?? null } }, evidence, local.layout.sides.map(side => side.box), item.action_ref);
+          derivation: { goal: choice.goal, dictionaries: choice.dictionaries ?? local.goals.length, probe: choice.probe ?? null },
+          ruleLayout: local.layout, ...(verification ? { routeVerification: true as const } : {}) }, evidence, local.layout.sides.map(side => side.box), item.action_ref);
         return { action: item, expected_after: projected,
           resolutionExplanation: { ...(i === 0 && ruleChoiceExplanation ? { ...explanation,
             why: probeWhy ?? `${explanation.why} ${ruleChoiceExplanation.why}`, alternatives: ruleChoiceExplanation.alternatives,
@@ -416,7 +417,9 @@ export function createSicVerifySequenceEdits(): NativeFamily<Proposal> {
               goal: scene.target, nextEdit: nextEdit(planned, i + 1)?.before[1] ?? null, routeLength: path ? path.length - i : null,
               comparedRoutes: [], openCycle: openCycleProbes.includes(action), observedEdit: edits.has(action),
               unmeasured: unmeasuredCommands.length, probeSide: null, shortestProbe: false,
-              rules: scene.rule_count, stages: scene.translation_stages ?? 1, derivation: scene.derivation ?? null }, evidence, word.map((_symbol, slot) => wordSlotRegion(scene.editable, scene.cursor, slot).box), item.action_ref) };
+              rules: scene.rule_count, stages: scene.translation_stages ?? 1, derivation: scene.derivation ?? null,
+              sourceBoxes: Array.from({ length: (scene.source.box[2] - scene.source.box[0] + 1) / scene.source.size },
+                (_, slot) => wordSlotRegion(scene.source, [], slot).box) }, evidence, word.map((_symbol, slot) => wordSlotRegion(scene.editable, scene.cursor, slot).box), item.action_ref) };
           if (strategy !== 'P05' || i !== 0) {
             return { action: item, expected_after: actions.length > 1 ? leg!.after : null, resolutionExplanation: explanation };
           }

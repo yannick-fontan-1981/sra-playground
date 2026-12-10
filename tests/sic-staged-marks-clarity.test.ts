@@ -1,7 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { gunzipSync } from 'node:zlib';
+import { createSicVerifyCombinedMarks } from '../src/sic/staged-marks.ts';
 import { locatedStagedMarkChoice, locatedSpanChoice, readStagedMarksReturn, composeStagedMarksReturn, type StagedMarksReturn } from '../src/sic/staged-marks-clarity.ts';
 import { renderSentence, isReasoningClause } from '../src/sic/reasoning-english.ts';
+import { splitNativeState, hydrateNativeState } from '../src/logos-engine/v6-native-state-graph.ts';
 
 const before = 'fixture:epoch:1:revision:1:frame:aaa', after = 'fixture:epoch:1:revision:2:frame:bbb';
 const palette = ['#ffffff', '#000000', '#2765d3', '#ef4141'];
@@ -17,7 +21,9 @@ test('deposit names the selected mark, avoided alignment and an observable layer
   assert.ok(isReasoningClause(choice.clause)); assert.ok(isReasoningClause(choice.expected));
   const why = renderSentence(choice.clause, palette), expected = renderSentence(choice.expected!, palette);
   assert.match(why, /blue mark at pixel \(5, 30\)/); assert.match(why, /avoids the preparatory alignment/);
-  assert.match(expected, /new layer appears/); assert.match(expected, /carries the blue mark/);
+  assert.match(why, /horizontal span of the outline/);
+  assert.match(expected, /new layer appears/); assert.match(expected, /carries a visible mark/);
+  assert.doesNotMatch(expected, /blue mark/);
   assert.deepEqual(choice.evidence, [before]);
 });
 
@@ -65,4 +71,41 @@ test('narrowing needs an actual width reduction and preservation of the combined
   assert.ok(readStagedMarksReturn(candidate, before, after));
   assert.equal(readStagedMarksReturn({ ...candidate, marksPreserved: false }, before, after), undefined);
   assert.equal(readStagedMarksReturn({ ...candidate, width: { before: 18, after: 20, unit: 'pixel' } }, before, after), undefined);
+});
+
+test('native deposit checks leave the resulting color open and keep horizontal coverage explicit', () => {
+  const records = JSON.parse(gunzipSync(readFileSync(new URL('./fixtures/sic-staged-marks-5816893f-records.json.gz', import.meta.url))).toString());
+  for (const row of records.samples.filter((r: any) => [1, 3, 4, 5, 6, 7, 8].includes(r.action))) {
+    const facts = row.proposal.choice.choiceFacts;
+    const choice = locatedStagedMarkChoice(facts, [row.before.observation_ref], row.proposal.choice.selectedMark, 4);
+    const why = renderSentence(choice.clause, row.before.palette), check = renderSentence(choice.expected!, row.before.palette);
+    assert.doesNotMatch(why, /and check whether|so check whether/);
+    if ([1, 3].includes(row.action)) {
+      assert.match(why, /horizontal span/); assert.match(check, /a visible mark/);
+      assert.doesNotMatch(check, /dark gray|blue|purple/);
+    }
+    if ([4, 5, 7, 8].includes(row.action)) assert.match(why, /horizontal span.*reference/);
+    if (row.action === 6) { assert.match(why, /width of 28 pixels/); assert.match(why, /width of 16 pixels/); }
+  }
+});
+
+test('102 native return records preserve their measured values and distinguish reference alignment and unobserved completion', async () => {
+  const records = JSON.parse(gunzipSync(readFileSync(new URL('./fixtures/sic-staged-marks-5816893f-records.json.gz', import.meta.url))).toString());
+  assert.equal(records.sourceSha, '5816893f05203f89f96ed6cbf6d56ae3f9e5a780'); assert.equal(records.samples.length, 102);
+  for (const row of records.samples) {
+    const record = await createSicVerifyCombinedMarks().record!(row.before, row.after, row.command, row.first, row.second, row.proposal, 0, row.frames) as any;
+    const facts = readStagedMarksReturn(record.resolutionObservation, row.before.observation_ref, row.after.observation_ref);
+    assert.ok(facts, `A${row.action}: typed public return`);
+    const packed = splitNativeState(facts, 'staged-return-A' + row.action);
+    assert.deepEqual(hydrateNativeState(packed.root, packed.readFragment), facts);
+    const { stage, preparedBefore, ...unchanged } = facts;
+    assert.deepEqual(unchanged, row.oldFacts, `A${row.action}: earlier measurements stay identical`);
+    const observed = renderSentence(composeStagedMarksReturn(facts), row.before.palette);
+    if (row.action === 4) { assert.match(observed, /horizontal span.*reference/); assert.match(observed, /test the combination/); assert.doesNotMatch(observed, /test the transfer/); }
+    if (row.action === 8) {
+      assert.match(observed, /earlier layer.*carried 2 combined marks/); assert.match(observed, /horizontal span.*covered the reference/);
+      assert.match(observed, /exact effect.*remains unconfirmed/); assert.doesNotMatch(observed, /new layer.*appeared/);
+    }
+    if (facts.kind === 'span-edit' && facts.width?.before === facts.width?.after) assert.match(observed, /width of the outline stayed unchanged/);
+  }
 });

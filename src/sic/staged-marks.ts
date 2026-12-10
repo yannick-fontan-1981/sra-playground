@@ -376,7 +376,8 @@ export function createSicVerifyCombinedMarks(): NativeFamily<Proposal> {
         kind: 'completion-unobserved', beforeBox: isSpan(proposal) ? proposal.pose.box : proposal.scene.preview,
         afterBox: null, source: sourceBox && sourceColor !== undefined ? { box: sourceBox, color: sourceColor } : null,
         layer: null, beneathSource: false, remainingSources: null, marksPreserved: false, width: null,
-        stock: null, stocksUnchanged: false, completion: null, ...data,
+        stock: null, stocksUnchanged: false, completion: null,
+        stage: !isSpan(proposal) ? proposal.choice.choiceFacts?.kind ?? null : null, ...data,
       }, before.observation_ref, after.observation_ref);
       if (isSpan(proposal)) {
         if (learned && after.levels_completed > before.levels_completed) {
@@ -460,7 +461,8 @@ export function createSicVerifyCombinedMarks(): NativeFamily<Proposal> {
                 reviewEvidence: 'The winning animation shows a new layer aligned with the reference mark and carrying all the combined marks.' };
             }
             return { events: [], resolutionCompletion: { frameIndex: null, bounds },
-              resolutionObservation: retain({ kind: 'completion-unobserved', completion: { level: before.levels_completed + 1, frameIndex: null } }),
+              resolutionObservation: retain({ kind: 'completion-unobserved', completion: { level: before.levels_completed + 1, frameIndex: null },
+                preparedBefore: { layerBox: combined.box, marks: combined.marks.length, referenceBox: reference.box } }),
               reviewEvidence: 'Before the final input, one layer held all the combined marks and the outline spanned the reference.' };
           }
         }

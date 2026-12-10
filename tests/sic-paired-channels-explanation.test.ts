@@ -7,6 +7,94 @@ import { captureChoiceRationale } from '../src/sic/choice-rationale.ts';
 import { createSicVerifyChannelAccess } from '../src/sic/paired-channels.ts';
 import { pairedChannelExplanation, measurePairedChannelsReturn, readPairedChannelsReturn, composePairedChannelsReturn } from '../src/sic/paired-channels-explanation.ts';
 import { isReasoningClause, renderSentence } from '../src/sic/reasoning-english.ts';
+import { measureNativeObservation } from '../src/logos-engine/v6-native-observer.ts';
+import { executeWorkflow } from '../src/logos-engine/interpreter.ts';
+import { splitNativeState } from '../src/logos-engine/v6-native-state-graph.ts';
+
+const editorial = JSON.parse(readFileSync(new URL('./fixtures/sic-paired-channels-editorial.json', import.meta.url), 'utf8'));
+const recorded = (action: number) => editorial.cases.find((row: any) => row.action === action);
+
+test('a new connection names its actual source and destination and reuses only observed opening evidence', () => {
+  for (const action of [1, 7, 55, 104]) {
+    const row = recorded(action), f = row.choiceFacts, choice = pairedChannelExplanation(f, row.evidence.cited);
+    assert.ok(captureChoiceRationale(choice, { observationRef: row.evidence.beforeRef, sequence: action - 1,
+      level: Number(row.evidence.beforeRef.split(':epoch:')[1].split(':')[0]), stepIndex: 0 }));
+    assert.doesNotThrow(() => splitNativeState(choice.facts, 'channel-choice'));
+    const text = renderSentence(choice.clause, row.palette);
+    assert.match(text, /planned route should connect the .* source at pixel .* to the marked outlet at pixel/);
+    if (f.tested) {
+      assert.match(text, /earlier selection opened a cell, so SIC can test this connection with Click/);
+      assert.doesNotMatch(text, /earlier selection opened the cell/);
+      assert.doesNotMatch(renderSentence(pairedChannelExplanation({ ...f, tested: false }, row.evidence.cited).clause, row.palette), /earlier selection/);
+    } else assert.doesNotMatch(text, /earlier selection/);
+    if (action === 1) {
+      assert.match(text, /yellow source at pixel \(24, 25\).*marked outlet at pixel \(40, 41\)/);
+      assert.match(text, /requires 6 openings/);
+    }
+  }
+});
+
+test('real branch returns show the newly filled outlets and only a completed connection permits the next one', async () => {
+  for (const action of [100, 103]) {
+    const row = recorded(action), family = createSicVerifyChannelAccess();
+    family.restore!({ memory: row.proposal.state, recipes: [], observedEpoch: null, observedScope: null, observed: null });
+    await family.attachPrograms!({ async registerProgram(workflowId, callbacks, module) {
+      assert.ok(module);
+      return { workflowId, async run(inputs) {
+        const result = await executeWorkflow(module, workflowId, inputs, callbacks), statements = result.trace.map(item => item.statementId);
+        return { result: result.value, receipt: { workflow: workflowId, src_hash: module.source_hash, src_status: 'completed' as const,
+          executed_statements: statements, all_executed_statements: statements, instruction_quantum: 128 as const,
+          instructions: result.instructions, trace: result.trace, execution_engine: 'logos-engine.typescript' as const,
+          reference_commit: editorial.sourceSha, reference_semantic_hash: module.semantic_hash } };
+      } };
+    } });
+    const observe = (packet: any, ref: string) => measureNativeObservation({ frame_rows: packet.frame, frame_hash: ref.split(':frame:')[1]!,
+      level: packet.level, levels_completed: packet.levelsCompleted, state: packet.state, palette: packet.palette,
+      available_action_refs: packet.availableActionIds.map((id: number) => 'ACTION' + id) },
+      Number(ref.split(':revision:')[1]!.split(':')[0]), row.sessionId);
+    const before = await observe(row.before, row.evidence.beforeRef), after = await observe(row.after, row.evidence.afterRef);
+    const inputs = row.before.availableActionIds.map((id: number) => ({ action_ref: 'ACTION' + id, data: {} }));
+    const proposal = await family.propose(before, row.before.frame, inputs, 100);
+    assert.ok(proposal); assert.deepEqual(proposal.actions, row.proposal.actions);
+    const result = await family.record!(before, after, proposal.actions[0]!, row.before.frame, row.after.frame, proposal, 0, row.after.frames);
+    assert.doesNotThrow(() => splitNativeState(result.resolutionObservation, 'channel-return'));
+    const returned = readPairedChannelsReturn(result.resolutionObservation, before.observation_ref, after.observation_ref);
+    assert.ok(returned); assert.deepEqual(returned, row.returnFacts);
+    const proof = result.resolutionAnimation;
+    assert.ok(proof); assert.equal(typeof proof.frameIndex, 'number');
+    assert.deepEqual(proof.focus?.slice(1).map(focus => focus.box), returned.returned!.allOutlets.map(outlet => outlet.after.box));
+    for (const focus of proof.focus!) {
+      const [left, top, right, bottom] = focus.box;
+      for (let y = top; y <= bottom; y++) for (let x = left; x <= right; x++)
+        assert.equal(row.after.frames[proof.frameIndex!][y][x], row.after.frame[y][x]);
+    }
+    const text = renderSentence(composePairedChannelsReturn(returned), row.palette);
+    assert.match(text, /marked outlet at pixel \(48, 21\) showed pink/);
+    if (action === 100) {
+      assert.match(text, /remaining route requires 3 openings/); assert.doesNotMatch(text, /next connection/);
+    } else {
+      assert.match(text, /marked outlet at pixel \(40, 29\) showed pink/);
+      assert.match(text, /2 of 6 marked outlets showed the planned colors/);
+      assert.match(text, /SIC can test the next connection/);
+    }
+    const noFrames = await family.record!(before, after, proposal.actions[0]!, row.before.frame, row.after.frame, proposal, 0, []);
+    assert.equal(noFrames.resolutionAnimation, undefined, 'no invented frame when the animation is missing');
+  }
+});
+
+test('an unfilled outlet, changed neighbor or final level cannot authorize another connection', () => {
+  const row = recorded(103), original = row.returnFacts;
+  const partial = structuredClone(original);
+  const unfilled = partial.returned.outlets[1]; unfilled.after.ink = partial.closed;
+  partial.returned.allOutlets.find((outlet: any) => JSON.stringify(outlet.after.box) === JSON.stringify(unfilled.after.box)).after.ink = partial.closed;
+  assert.ok(readPairedChannelsReturn(partial, partial.beforeRef, partial.afterRef));
+  assert.match(renderSentence(composePairedChannelsReturn(partial)), /planned color of the outlets remains unconfirmed/);
+  assert.doesNotMatch(renderSentence(composePairedChannelsReturn(partial)), /next connection/);
+  const changed = structuredClone(original); changed.returned.neighbors[0].after.ink = changed.result;
+  assert.ok(readPairedChannelsReturn(changed, changed.beforeRef, changed.afterRef));
+  assert.doesNotMatch(renderSentence(composePairedChannelsReturn(changed)), /next connection/);
+  assert.doesNotMatch(renderSentence(composePairedChannelsReturn(recorded(240).returnFacts)), /next connection/);
+});
 
 const fixture = JSON.parse(gunzipSync(readFileSync(new URL('./fixtures/sic-paired-channels-choice-f.json.gz', import.meta.url))).toString());
 const sample = (sequence: number) => fixture.samples.find((s: any) => s.sequence === sequence);

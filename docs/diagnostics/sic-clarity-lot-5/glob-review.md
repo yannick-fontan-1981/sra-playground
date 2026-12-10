@@ -1,3 +1,15 @@
+# GLOB — reprise vérifiée au SHA 7f8293b2
+
+Source **7f8293b2ffd15077414e98a827f1f7c50bc97ba4**, run **48476838310** : six niveaux, 79 actions, parcours F exact, 35/35 tests et typage complet. [Revue source liée](glob-7f8293b2-review.md) et [ledger des 237 champs](glob-7f8293b2-field-review.json).
+
+Les six Check et six retours proposés de placement passent après séparation des formes d'instructions et des autres nœuds. Les 79 rasters, faits et preuves sont identiques au reçu b60 ; seuls ces 12 textes changent. Candidats acceptables : Why57/79, Check68/79, Observed actuel53/79 ; 12/12 retours propres proposés, sans crédit au renderer. Note actuelle3,2/5 sur les79 actions seulement. Aucune admission automatique.
+
+**Prochaine action exacte :** conserver cette revue sur la branche ; lors du rapprochement commun, intégrer les retours typés avec leurs références puis traiter les cas communs consignés ci-dessous, en gardant A74/A75 comme Why absents. Aucun nouveau rejeu propre GLOB n'est nécessaire pour ce delta déjà vérifié. Ouvrir les six placements A1/3/5/7/9/11, puis leur action Space suivante pour lire la continuité.
+
+Les notes précédentes ci-dessous restent l'historique de préparation et de revue ; leur ancien statut « à rejouer » est remplacé par le résultat ci-dessus.
+
+---
+
 # GLOB — lot 5 producer review
 
 ## Historical evidence read before replay

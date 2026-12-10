@@ -6,6 +6,7 @@ import { action, check, count, noun, reference, sentences, site, such, termList,
 const at = (box: readonly number[]) => site(Math.floor((box[0]! + box[2]! + 1) / 2) + 1,
   Math.floor((box[1]! + box[3]!) / 2) + 1, 'pixel');
 const outline = (box: readonly number[]) => noun('outline', { location: at(box) });
+const horizontalSpan = (box?: readonly number[]) => noun('span', { modifier: 'horizontal', of: box ? outline(box) : noun('outline') });
 const mark = (box: readonly number[], color?: number) => noun('mark', { location: at(box), ...(color === undefined ? {} : { ink: color }) });
 const list = (items: readonly Term[]) => items.length === 1 ? items[0]! : termList(...items);
 
@@ -17,7 +18,7 @@ export function locatedStagedMarkChoice(facts: StagedMarkFacts, evidence: readon
   let why = original.clause;
   if (facts.kind === 'deposit' || facts.kind === 'align_missing') {
     why = sentences(action('lack', { subject: noun('layer', { modifier: 'placed', plural: true }), object: selected }),
-      action('cover', { subject: outline(facts.preview), object: selected, ...(facts.kind === 'align_missing' ? { negative: true as const } : {}) }),
+      action('cover', { subject: horizontalSpan(facts.preview), object: selected, ...(facts.kind === 'align_missing' ? { negative: true as const } : {}) }),
       facts.kind === 'deposit'
         ? action('test', { object: noun('transfer', { of: selected }), destination: { preposition: 'to', term: noun('layer', { modifier: 'new' }) } })
         : action('align', { object: noun('outline'), destination: { preposition: 'with', term: selected },
@@ -26,14 +27,30 @@ export function locatedStagedMarkChoice(facts: StagedMarkFacts, evidence: readon
         ? action('avoid', { subject: noun('choice'), object: noun('alignment', { modifier: 'preparatory' }) })
         : action('rank', { subject: selected, state: 'first', destination: { preposition: 'among', term: count('mark', facts.coveredMissing || facts.missing, undefined, 'compatible') },
           instrument: noun('order', { of: noun('observation') }) })] : []));
-  }
+  } else if (facts.kind === 'align_reference') why = sentences(
+    action('appear', { subject: count('contribution', facts.contributors, facts.donors), tense: 'past' }),
+    action('require', { subject: noun('test', { of: noun('arrangement', { modifier: 'combined' }) }),
+      content: action('cover', { subject: horizontalSpan(facts.preview), object: target }) }));
+  else if (facts.kind === 'combine') why = sentences(
+    action('appear', { subject: count('contribution', facts.contributors), destination: { preposition: 'on', term: noun('layer', { modifier: 'different', plural: true }) }, tense: 'past' }),
+    action('cover', { subject: horizontalSpan(facts.preview), object: target }),
+    action('test', { subject: noun('placement', { modifier: 'next' }), object: noun('combination', { of: noun('contribution', { modifier: 'all', plural: true }) }) }));
+  else if (facts.kind === 'narrow') why = sentences(
+    action('contain', { subject: count('layer', 1), object: count('contribution', facts.contributors, facts.donors) }),
+    action('have', { subject: noun('outline'), object: noun('width', { of: count('pixel', facts.previewWidth) }) }),
+    action('have', { subject: target, object: noun('width', { of: count('pixel', facts.referenceWidth) }) }),
+    action('test', { object: noun('resize'), purpose: action('approach', { object: noun('width', { of: target }) }) }));
+  else if (facts.kind === 'advance') why = sentences(
+    action('contain', { subject: count('layer', 1), object: count('contribution', facts.contributors, facts.donors) }),
+    action('cover', { subject: horizontalSpan(facts.preview), object: target }),
+    action('test', { subject: noun('placement', { modifier: 'next' }), object: noun('completion', { of: noun('arrangement', { modifier: 'combined' }) }) }));
   const layer = noun('layer', { modifier: 'new' });
   const expected = facts.kind === 'align_missing' || facts.kind === 'align_reference'
-    ? check(action('cover', { subject: noun('outline'), object: facts.kind === 'align_missing' ? selected : target }), 'that')
+    ? check(action('cover', { subject: horizontalSpan(), object: facts.kind === 'align_missing' ? selected : target }), 'that')
     : facts.kind === 'narrow' ? sentences(check(action('narrow', { subject: noun('outline') }), 'that'),
       check(action('keep', { subject: noun('layer', { modifier: 'combined' }), object: noun('mark', { modifier: 'all', plural: true }) }), 'that'))
     : sentences(check(action('appear', { subject: layer })), check(action('carry', { subject: layer,
-      object: facts.kind === 'deposit' ? selectedColor === undefined ? noun('mark', { modifier: 'visible' }) : noun('mark', { ink: selectedColor })
+      object: facts.kind === 'deposit' ? noun('mark', { article: 'a', modifier: 'visible' })
         : noun('mark', { modifier: 'combined', plural: true }) })),
       ...(facts.kind === 'advance' ? [check(action('confirm', { subject: noun('game'), object: noun('progress', { modifier: 'official' }) }))] : []));
   return choiceRationale(original.criterion + '.located', why, { ...facts, selectedMark, selectedColor }, evidence,
@@ -51,7 +68,11 @@ export function locatedSpanChoice(facts: SpanChoiceFacts, evidence: readonly str
       : action('approach', { subject: noun('outline'), object: at(target) })),
       ...(facts.kind === 'align' ? [check(action('stay', { subject: noun('width', { of: noun('outline') }), state: 'unchanged' }), 'that')] : []),
       check(action('stay', { subject: noun('stock'), state: 'unchanged' }), 'that'));
-  const why = sentences(original.clause, action('use', { subject: noun('plan'), object: noun('placement', { location: at(target) }) }),
+  const why = sentences(...(facts.kind === 'place' ? [action('have', { subject: noun('outline'), object: noun('width', { of: count('cell', facts.width) }) })] : []),
+    original.clause, action('use', { subject: noun('plan'), object: noun('placement', { location: at(target) }),
+      purpose: action('connect', { object: noun('foundation', { modifier: 'both', plural: true }) }) }),
+    ...(facts.kind === 'resize' ? [action('require', { subject: noun('alignment', { modifier: 'following' }),
+      object: noun('width', { modifier: 'planned' }) })] : []),
     ...(facts.sharesLoad && contacts.length === 2 ? [action('share', { subject: noun('span', { modifier: 'modeled' }), object: noun('load'), tense: 'would',
       destination: { preposition: 'between', term: list(contacts.map(box => noun('contact', { location: at(box) }))) } })] : []));
   return choiceRationale(original.criterion + '.located', why, { ...facts, targetBox: target, contactBoxes: contacts }, evidence,
@@ -67,6 +88,8 @@ export type StagedMarksReturn = Readonly<Record<string, unknown>> & {
   width: { before: number; after: number; unit: 'pixel' | 'cell' } | null;
   stock: { width: number; before: number; after: number } | null;
   stocksUnchanged: boolean; completion: { level: number; frameIndex: number | null } | null;
+  stage?: StagedMarkFacts['kind'] | null;
+  preparedBefore?: { layerBox: NativeBox; marks: number; referenceBox: NativeBox } | null;
 };
 const obj = (v: unknown): Record<string, any> | undefined => v !== null && typeof v === 'object' && !Array.isArray(v) ? v as Record<string, any> : undefined;
 const nat = (v: unknown): v is number => Number.isSafeInteger(v) && (v as number) >= 0;
@@ -84,6 +107,9 @@ export function readStagedMarksReturn(value: unknown, beforeRef: string, afterRe
     || !['beneathSource', 'marksPreserved', 'stocksUnchanged'].every(key => typeof v[key] === 'boolean')
     || v.remainingSources !== null && !nat(v.remainingSources)) return undefined;
   if (v.source !== null && (!obj(v.source) || !box(v.source.box) || !nat(v.source.color))) return undefined;
+  if (v.stage != null && !['deposit', 'align_missing', 'align_reference', 'combine', 'narrow', 'advance'].includes(v.stage)) return undefined;
+  if (v.preparedBefore != null && (!obj(v.preparedBefore) || !box(v.preparedBefore.layerBox) || !box(v.preparedBefore.referenceBox)
+    || !nat(v.preparedBefore.marks) || !v.preparedBefore.marks || !covers(v.beforeBox, v.preparedBefore.referenceBox))) return undefined;
   if (v.layer !== null && (!obj(v.layer) || !box(v.layer.box) || !Array.isArray(v.layer.marks) || !v.layer.marks.length
     || !v.layer.marks.every((m: unknown) => { const x = obj(m); return x && box(x.box) && nat(x.color) && contains(v.layer.box, x.box); }))) return undefined;
   if (v.width !== null && (!obj(v.width) || !nat(v.width.before) || !nat(v.width.after) || !['pixel', 'cell'].includes(v.width.unit))) return undefined;
@@ -119,12 +145,18 @@ export function composeStagedMarksReturn(facts: StagedMarksReturn): Clause {
         destination: { preposition: 'with', term: noun('reference') }, tense: 'can' }));
   } else if (facts.kind === 'alignment' && facts.afterBox) {
     clauses.push(action('move', { subject: noun('outline'), origin: at(facts.beforeBox), destination: { preposition: 'to', term: at(facts.afterBox) }, tense: 'past' }));
-    if (facts.source && covers(facts.afterBox, facts.source.box)) clauses.push(action('cover', { subject: noun('outline'), object: mark(facts.source.box, facts.source.color) }),
-      action('test', { subject: such('SIC'), object: noun('transfer', { of: mark(facts.source.box, facts.source.color) }), tense: 'can' }));
+    if (facts.source && covers(facts.afterBox, facts.source.box)) clauses.push(action('cover', { subject: horizontalSpan(),
+      object: facts.stage === 'align_reference' ? noun('reference', { location: at(facts.source.box) }) : mark(facts.source.box, facts.source.color) }),
+      action('test', { subject: such('SIC'), object: facts.stage === 'align_reference'
+        ? noun('combination', { of: noun('contribution', { modifier: 'observed', plural: true }) })
+        : noun('transfer', { of: mark(facts.source.box, facts.source.color) }), tense: 'can' }));
   } else if ((facts.kind === 'narrowing' || facts.kind === 'span-edit') && facts.afterBox) {
     if (facts.width && facts.width.before !== facts.width.after) clauses.push(action('change', { subject: noun('width', { of: noun('outline') }),
       origin: count(facts.width.unit, facts.width.before), destination: { preposition: 'to', term: count(facts.width.unit, facts.width.after) }, tense: 'past' }));
     else clauses.push(action('move', { subject: noun('outline'), origin: at(facts.beforeBox), destination: { preposition: 'to', term: at(facts.afterBox) }, tense: 'past' }));
+    if (facts.width && facts.width.before === facts.width.after) clauses.push(action('stay', {
+      subject: noun('width', { of: noun('outline') }), state: 'unchanged', tense: 'past',
+      destination: { preposition: 'at', term: count(facts.width.unit, facts.width.after) } }));
     if (facts.marksPreserved) clauses.push(action('stay', { subject: noun('mark', { modifier: 'combined', plural: true }), state: 'visible', tense: 'past',
       location: noun('layer', { modifier: 'same' }) }));
     if (facts.stocksUnchanged) clauses.push(action('stay', { subject: noun('stock'), state: 'unchanged', tense: 'past' }));
@@ -133,8 +165,13 @@ export function composeStagedMarksReturn(facts: StagedMarksReturn): Clause {
       action('change', { subject: noun('stock', { of: noun('span', { plural: true, with: noun('width', { of: count('cell', facts.stock.width) }) }) }), origin: count('piece', facts.stock.before),
         destination: { preposition: 'to', term: count('piece', facts.stock.after) }, tense: 'past' }));
     if (!facts.completion) clauses.push(action('compare', { subject: such('SIC'), object: noun('placement', { modifier: 'next', of: noun('plan') }), tense: 'can' }));
-  } else if (facts.kind === 'completion-unobserved') clauses.push(action('remain', {
-    subject: noun('effect', { modifier: 'exact', of: noun('inputValue', { modifier: 'final' }) }), state: 'unconfirmed' }));
+  } else if (facts.kind === 'completion-unobserved') {
+    if (facts.preparedBefore) clauses.push(
+      action('carry', { subject: noun('layer', { modifier: 'earlier', location: at(facts.preparedBefore.layerBox) }),
+        object: count('mark', facts.preparedBefore.marks, undefined, 'combined'), tense: 'past' }),
+      action('cover', { subject: horizontalSpan(facts.beforeBox), object: noun('reference', { location: at(facts.preparedBefore.referenceBox) }), tense: 'past' }));
+    clauses.push(action('remain', { subject: noun('effect', { modifier: 'exact', of: noun('inputValue', { modifier: 'final' }) }), state: 'unconfirmed' }));
+  }
   if (facts.completion) clauses.push(action('confirm', { subject: noun('game'), object: noun('completion', { of: reference('level', facts.completion.level) }), tense: 'past' }));
   return sentences(...clauses);
 }

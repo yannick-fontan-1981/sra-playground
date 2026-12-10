@@ -2,7 +2,7 @@ import type { NativeBox, NativeObservation, NativePoint, NativeRows } from '../l
 import type { ChannelChoiceFacts } from './choice-navigation-rationales.ts';
 import { choiceRationale } from './choice-rationale.ts';
 import { publicCompletionFrames } from './observed-role-completion.ts';
-import { action, check, count, noun, pair, reference, sentences, site, such, termList, type Clause } from './reasoning-english.ts';
+import { action, check, count, input, noun, pair, reference, relate, sentences, site, such, termList, type Clause } from './reasoning-english.ts';
 
 export interface ChannelTile { readonly point: NativePoint; readonly box: NativeBox; readonly color: number }
 export interface ChannelPair { readonly color: number; readonly from: ChannelTile; readonly to: ChannelTile;
@@ -24,16 +24,20 @@ const dominantColor = () => noun('color', { modifier: 'same', with: noun('count'
 export function pairedChannelExplanation(f: PairedChannelChoiceFacts, evidence: readonly string[]) {
   const cell = noun('cell', { modifier: 'selected', location: middle(f.selectedBox) });
   const target = termList(...f.outletBoxes.map(box => noun('outlet', { modifier: 'marked', location: middle(box) })));
+  const sources = termList(...f.sources.map((source, i) => noun('source', { ink: source.color, location: middle(f.sourceBoxes[i]!) })));
   const why: Clause[] = [action('require', { subject: noun('route', { modifier: 'planned', of: target }), object: count('opening', f.remaining) })];
+  if (f.remaining === f.total && !f.merging) why.unshift(action('connect', { subject: noun('route', { modifier: 'planned' }),
+    object: sources, destination: { preposition: 'to', term: target }, tense: 'should' }));
   if (f.merging) {
-    why.push(action('meet', { subject: noun('route', { plural: true, of: termList(...f.sources.map((source, i) =>
-      noun('source', { ink: source.color, location: middle(f.sourceBoxes[i]!) }))) }), destination: { preposition: 'at', term: cell } }));
+    why.push(action('meet', { subject: noun('route', { plural: true, of: sources }), destination: { preposition: 'at', term: cell } }));
     if (f.recipe) why.push(action('produce', { subject: noun('test', { modifier: 'earlier' }),
       object: colored(f.recipe.result), origin: pair(noun('pigment', { ink: f.recipe.from }), noun('pigment', { ink: f.recipe.other })), tense: 'past' }));
     why.push(action('test', { subject: noun('opening', { of: cell }), object: noun('prediction', { of: noun('mixture', { ink: f.result }) }) }));
   } else if (f.remaining < f.total) why.push(action('open', { subject: noun('selection', { modifier: 'earlier', plural: true }),
     object: count('cell', f.total - f.remaining), tense: 'past' }));
-  else why.push(f.tested ? action('open', { subject: noun('selection', { modifier: 'earlier' }), object: noun('cell'), tense: 'past' })
+  else why.push(f.tested ? relate('so',
+    action('open', { subject: noun('selection', { modifier: 'earlier' }), object: noun('cell', { article: 'a' }), tense: 'past' }),
+    action('test', { subject: such('SIC'), object: noun('connection', { article: 'this' }), instrument: input(6), tense: 'can' }), 'comma')
     : action('test', { subject: noun('click'), object: noun('opening', { of: cell }) }));
   if (f.otherChannels) why.push(action('preserve', { subject: noun('route', { modifier: 'planned' }),
     object: noun('separation', { of: count('channel', f.otherChannels, undefined, 'other') }), tense: 'should' }));
@@ -201,6 +205,14 @@ export function composePairedChannelsReturn(f: PairedChannelsReturn): Clause {
     if (r.remaining.length) clauses.push(action('require', { subject: noun('route', { modifier: 'remaining' }), object: count('opening', r.remaining.length) }),
       action('test', { subject: such('SIC'), object: noun('opening', { of: noun('cell', { modifier: 'next', location: middle(r.remaining[0]!) }) }), tense: 'can' }));
     else if (reached.length !== r.outlets.length) clauses.push(action('remain', { subject: noun('color', { modifier: 'planned', of: noun('outlet', { plural: true }) }), state: 'unconfirmed' }));
+    else if (f.completedLevel === null && r.selected.before.ink === f.closed && r.selected.after.ink !== f.closed
+      && unchanged === r.neighbors.length) {
+      const filledOutlets = r.allOutlets.filter(outlet => filled(outlet, f.pitch, 'after')).length;
+      if (filledOutlets < r.allOutlets.length) clauses.push(
+        action('show', { subject: count('outlet', filledOutlets, r.allOutlets.length, 'marked'),
+          object: noun('color', { modifier: 'planned', plural: true }), tense: 'past' }),
+        action('test', { subject: such('SIC'), object: noun('connection', { modifier: 'next' }), tense: 'can' }));
+    }
   } else clauses.push(action('remain', { subject: noun('opening', { of: noun('cell', { modifier: 'selected', location: middle(f.selectedBox) }) }), state: 'unconfirmed' }),
     action('remain', { subject: noun('fill', { of: noun('outlet', { plural: true }) }), state: 'unconfirmed' }));
   if (f.completedLevel !== null) clauses.push(action('record', { subject: noun('game'), object: noun('completion', { of: reference('level', f.completedLevel) }), tense: 'past' }));
