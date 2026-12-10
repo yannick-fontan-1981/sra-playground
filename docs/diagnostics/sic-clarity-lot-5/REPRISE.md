@@ -1,0 +1,43 @@
+# SIC clarity — lot 5 — point de reprise
+
+## Base et périmètre
+
+- Branche : `codex/sic-clarity-lot-5`.
+- Base distante vérifiée : `966661d1a2537918c5bb9be20f980efafdabd2ef` (`main`, PR #318 intégrée).
+- Source historique F : `4f9d2632957dfafcb9752a870435ca91d6ac4bc4`, run `48395000648`.
+- Priorité : MOTO, VALV, GLOB. Puis CASC, DICO, GMAP, GRAV, KATA, LS20, ONDE, REWI, RSWP, SS06, SS08, SS09, TEQU, TR87, TRCP, TRIA, VC33, VOIS.
+- Intégration main, campagne complète et publication différées au rapprochement des cinq lots.
+
+## État vérifié au 10 décembre 2026
+
+Les reçus F et les notes existantes ont été lus avant tout nouveau rejeu. MOTO : 6 niveaux / 57 actions / 57 Why manquants ; VALV : 6 / 57 / 57 ; GLOB : 6 / 79 / 2. Les 116 manques signalés sont donc confirmés sur F. Ces nombres restent attachés à F.
+
+Le checkout isolé a été préparé depuis la base exacte. Le disque workspace était saturé ; le checkout a été placé dans /tmp. L’exécuteur est ensuite devenu hors ligne avant toute modification de code ou nouveau rejeu réussi. GitHub reste disponible. La suite est préparée via des objets Git et des tests ciblés sur la branche si les autorisations de workflow le permettent.
+
+Aucune note, aucune admission Why/Check/Observed et aucun résultat de campagne n’ont été améliorés sur la seule base de ce diagnostic.
+
+## Premiers défauts ancrés
+
+| Jeu / action globale | Texte composé F | Détail perdu | Producteur à corriger |
+| --- | --- | --- | --- |
+| MOTO L1 #1 | “15 pixels changed on frame 2.” | Distinguer une modification temporaire au départ d’un mouvement réellement mesuré ; conserver la limite de ce que le retour prouve. | `src/sic/arrange-turn-posts.ts` |
+| MOTO L6 #57 | “SIC completed level 6.” | Entrée de la pièce dans l’ouverture de gauche avec orientation vers l’extérieur lorsqu’un témoin d’animation l’atteste. | même producteur |
+| VALV L1 #1 | “72 pixels changed.” | Variations des champs 0→4, 0→4, 21→13 ; elles répondent à l’essai d’un réglage et doivent être conservées. | `src/sic/field-isolation.ts` |
+| VALV L6 #57 | “SIC completed level 6.” | Libération de la réserve vers les trois récepteurs, lorsque le retour public l’atteste. | même producteur |
+| GLOB L1 #1 | “312 pixels changed.” | La pièce apparaît au départ choisi et les instructions restent identiques : le programme peut ensuite être lancé pour mesurer ses effets. | `src/sic/program-origin.ts` |
+| GLOB L4 #12 | complétion seule | La position finale et l’instruction surlignée doivent répondre à l’hypothèse de redirection. | même producteur |
+| GLOB L6 #79 | complétion seule | Deux mouvements observés et incertitude conservée sur la condition gagnante exacte. | producteur commun : proposition d’intégration |
+
+Preuves réutilisées : `../sic-choice-rationale-109/candidate-f-native-receipts/{MOTO,VALV,GLOB}.json`, `candidate-f-sampled-quality-corpus.json.gz`, `candidate-f-sampled-quality-legacy.json.gz`, `candidate-f-sampled-quality-ratings.json`, et notes éditoriales F. Les localisateurs exacts des membres, octets et SHA-256 sont conservés dans ces corpus.
+
+## Prochaine action exacte
+
+1. Sauvegarder des producteurs propres à MOTO, VALV et GLOB qui capturent les faits de choix avant l’action et les retours publics après l’action, avec tests de contradiction/absence de témoin.
+2. Figer le nouveau SHA ; exécuter les trois jeux en série depuis L1, un worker, avec les budgets historiques. Conserver les journaux comme artefacts et comparer les commandes/retours et préfixes à F.
+3. Relire les actions chronologiquement, valider Why, Check et Observed séparément ; ne modifier la note que pour le périmètre réellement relu.
+4. Le routage des nouveaux résultats typés dans `resolution-reasoning.ts` est commun. Garder ce changement dans une proposition d’intégration et conserver l’ancien Observed orange tant que ce raccord n’est pas intégré.
+5. Ouvrir ensuite la série CASC, DICO, GMAP sur les preuves existantes.
+
+## Actions à examiner dans Playground
+
+Compteurs globaux de la session depuis L1 : MOTO #1–6 puis #45 et #57 ; VALV #1 puis #57 ; GLOB #1–4, #11–12 et #79. Ces repères proviennent de F et devront être revalidés sur le nouveau reçu. Aucun viewer modifié n’a encore été vérifié.
