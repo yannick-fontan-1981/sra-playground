@@ -3,14 +3,14 @@
 ## Point de reprise
 - Branche : `codex/sic-clarity-lot-2`.
 - Base imposée et vérifiée sur GitHub : `966661d1a2537918c5bb9be20f980efafdabd2ef` (main, PR #318).
-- Stade : 6 jeux rejoués avec succès, 41 niveaux et 990 actions conformes à F. Revue complète des trois priorités effectuée ; complément des preuves R11L/CATR et des trois champs UPST rejoué avec succès sur `046ec049`, delta éditorial CATR effectué (3,3/5 sur046), deltas R11L/UPST en cours de revue.
+- Stade : 6 jeux vérifiés, 41 niveaux et 990 actions conformes à F. Priorités : parcours corrigés sur046ec049, R11L3,5/5 et CATR3,3/5 après revue des deltas ; UPST3,0/5 sur5c, trois champs046 en cours de revue. AR25/BP35 : revues complètes874aeb06, notes3,0/5 et2,9/5. CATL : correction rejouée surdcbcd84b (6niveaux48actions conformes), delta éditorial en cours.
 - Sources évaluées : priorités initiales `5c4e65977e91c78c68fa8b3ecca7304e4fb63659`, complément natif `046ec049d8e29055889336e6fa86f8b0a376edd1` ; AR25/BP35/CATL `874aeb063c4f63bbbe7b9abf35fe207809b4cccb`. Les notes F restent liées à `4f9d2632957dfafcb9752a870435ca91d6ac4bc4`.
 - Intégration main, campagne complète et publication : différées jusqu'au rapprochement des cinq lots, conformément à la demande.
 
 ## Prochaine action à cette tête
-1. Comparer uniquement les champs et preuves modifiés des priorités entre 5c4e6597 et 046ec049 ; conserver les revues intégrales déjà faites.
-2. Lire le nouveau run AR25/BP35/CATL demandé dans ce commit. Leurs 700 actions sur874aeb06 ont été relues ; les corrections sont intégrées. Après succès, examiner leurs seuls deltas, sans répéter la campagne initiale.
-3. Préparer CGWL/COLM/COMB/CONN. CGWL, CWSE, MEMO et SEQN ont des producteurs spécifiques et contre-exemples locaux, sans nouvelle preuve native à ce stade.
+1. Consulter le nouveau run demandé pour AR25 et BP35 seulement, depuis L1. Le run48475070372 surdcbcd84b a vérifié CATL mais s'est arrêté sur la frontière JSON retenue pour AR25 A91 et BP35 avant A117. Les deux contre-exemples natifs reproduisent l'erreur et passent avec les corrections de ce commit. Réutiliser CATL dcb sans le rejouer.
+2. Après succès, relire les deltas AR25/BP35 par rapport aux revues complètes874aeb06. Terminer les deltas UPST046 et CATLdcb avec leurs reçus existants.
+3. Intégrer COLM, puis demander CGWL/COLM/COMB/CONN en série de quatre. CGWL/COMB/CONN sont déjà préparés sur la branche ; CWSE/MEMO/SEQN sont préparés pour les séries suivantes, sans résultat natif crédité.
 
 Les sections ci-dessous conservent l'historique ; cette section et le dernier reçu priment pour la reprise.
 
@@ -162,3 +162,13 @@ La demande de ce commit rejoue **uniquement AR25, BP35 et CATL**, depuis L1, un 
 - COMB et CONN préparés et sauvegardés. COMB distingue26cartes visitées sur27 et l'unique carte restante, montre contrôle/échantillons, décrit Check et conserve l'incertitude du cycle. CONN fournit un Check pour les32placements, situe les pièces de la ligne et distingue blocage local/réponse adverse. Leurs nouveaux rejeux restent à faire ; notesF inchangées. Trois testsCONN + typecheck ciblé réussis, sept testsCOMB nouveaux plus couverture existante à exécuter en CI.
 
 Prochaine action exacte : lire le run du présent commit avant relance. Après son succès, revoir seulement les deltas AR25/BP35/CATL. Recevoir COLM puis lancer CGWL/COLM/COMB/CONN ; producteurs CGWL/COMB/CONN sont déjà sauvegardés.
+
+
+## Arrêts JSON reproduits — source dcbcd84b
+
+- Source : `dcbcd84b121e55a51857781de9980ca40c570c91`, [run48475070372](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48475070372), artefact16368360781, empreinte `sha256:b63c8446f7408f587c6aa7fcb95867ac12d1d63ccd9170cbf660dc30d15f1bc2`.
+- Le typage complet et les tests ciblés passent. CATL termine6niveaux48actions, trace et préfixes identiques à F. AR254niveaux91actions et BP354niveaux116actions : arrêt d'état retenu, pas de réussite complète attribuée.
+- Cause AR25 : `explanationReturn: undefined` créé lors d'un retour orthogonal sans événement. Cause BP35 : `spreadingRef ??= undefined` à la reprise d'un niveau avant l'acquisition d'une propagation. Les champs absents sont désormais omis. Aucun choix, prédiction géométrique, budget ni règle de résolution n'est modifié.
+- Contre-exemples : vrai retour public AR25 A91 et frontière `retainNativeJson` ; reprise BP35 sans témoins, avec inversion seule/propagation seule et conservation des témoins existants. Échec reproduit avant,22tests AR25+R11L et18BP35 passent après. Typecheck ciblé BP35 réussi ; celui d'AR25 interrompu137 localement, typecheck complet du nouveau run requis.
+- Revue BP35 sur874 :397actions/1191comparaisons,12paires d'images, note2,9/5 ; propositions Why91,Check243,Observed0. Les corrections ultérieures ne sont pas créditées à cette note. Voir bp35-review.md et bp35-actions-review.json.gz.
+- Prochaine action exacte : lire le run au SHA de ce commit pour AR25/BP35 ; s'il passe, examiner uniquement leurs deltas et les preuves modifiées. Les journaux complets restent dans les artefacts.

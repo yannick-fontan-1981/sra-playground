@@ -711,7 +711,10 @@ export function createSicReflectedPlacement(family = reflectedPlacementId): Nati
             };
           }
         }
-        orthogonal = { ...local, world: world ?? local.world, stopped: !world, evidence: observed, explanationReturn,
+        const nextLocal = { ...local };
+        delete nextLocal.explanationReturn;
+        orthogonal = { ...nextLocal, world: world ?? local.world, stopped: !world, evidence: observed,
+          ...(explanationReturn ? { explanationReturn } : {}),
           confirmed: control && displacement ? [...new Set([...local.confirmed, control])] : local.confirmed,
           selections: world && !displacement ? [...local.selections, orthogonalFocusKey(local.world)] : [] };
         if (!world) return { events: [] };

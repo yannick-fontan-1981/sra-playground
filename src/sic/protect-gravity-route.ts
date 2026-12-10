@@ -621,9 +621,10 @@ export function createSicProtectGravityRoute(): NativeFamily<Proposal> {
       // Explanation witnesses survive the rolling navigation refs, including a
       // restored level boundary. They never select a route or an edit.
       if (reversalWitness && reversal?.epoch === reversalWitness.epoch - 1) {
-        reversalWitness.inversionRef ??= reversal.inversionRef;
-        reversalWitness.spreadingRef ??= reversal.spreadingRef;
+        if (reversal.inversionRef !== undefined) reversalWitness.inversionRef ??= reversal.inversionRef;
+        if (reversal.spreadingRef !== undefined) reversalWitness.spreadingRef ??= reversal.spreadingRef;
       }
     },
   };
 }
+

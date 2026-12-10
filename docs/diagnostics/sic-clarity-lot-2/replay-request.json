@@ -1,22 +1,21 @@
 {
   "schema": "sic.clarity-lot-2-request.v1",
-  "series": "series-2-corrected-after-full-field-review",
+  "series": "series-2-retained-json-counterexamples",
   "baseSha": "966661d1a2537918c5bb9be20f980efafdabd2ef",
   "baselineSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
   "games": [
     "AR25",
-    "BP35",
-    "CATL"
+    "BP35"
   ],
   "requestedFromLevel": 1,
   "parallelWorkers": 1,
   "reviewedSourceSha": "874aeb063c4f63bbbe7b9abf35fe207809b4cccb",
   "previousRun": {
-    "sourceSha": "ef17f7a67381dd6e271e963dfa2c1ed0a900016a",
-    "runId": 48474417311,
-    "conclusion": "failed_before_replay",
-    "reason": "Two plural property types fixed; latest module passes targeted typecheck and all 17 BP35 tests."
+    "sourceSha": "dcbcd84b121e55a51857781de9980ca40c570c91",
+    "runId": 48475070372,
+    "conclusion": "partial_failure",
+    "reason": "CATL verified; AR25 A91 and BP35 entry L5 retained explicit-JSON failures reproduced and fixed without changing choices."
   },
   "notes": "Replay corrected producers after all 700 actions were read. AR25 observed selection and newly revealed targets plus physical proof; BP35 uncertainty, persistent witnesses, located route and stationary inversion checks; CATL consecutive color groups. No admission inferred.",
-  "revision": 2
+  "revision": 3
 }

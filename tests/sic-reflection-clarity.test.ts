@@ -3,6 +3,7 @@ import test from 'node:test';
 import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import type { NativeRows } from '../src/logos-engine/v6-native-types.ts';
+import { retainNativeJson } from '../src/logos-engine/v6-native-owned.ts';
 import { measureNativeObservation } from '../src/logos-engine/v6-native-observer.ts';
 import { cropObservedAnimation } from '../src/sic/completion-evidence.ts';
 import { createSicReflectedPlacement } from '../src/sic/reflected-placement.ts';
@@ -121,7 +122,7 @@ test('orthogonal selection does not promise an unmeasured Space recipient', () =
 type NativeReturnCase = { sequence: number; level: number; beforeRef: string; afterRef: string;
   facts: ReflectionChoiceFacts; first: NativeRows; second: NativeRows };
 const returnCases = JSON.parse(gunzipSync(readFileSync(new URL('./fixtures/sic-reflection-returns-874aeb06.json.gz', import.meta.url))).toString('utf8')) as {
-  sourceSha: string; cases: NativeReturnCase[]; proofCases: NativeReturnCase[] };
+  sourceSha: string; cases: NativeReturnCase[]; proofCases: NativeReturnCase[]; serializationCases: NativeReturnCase[] };
 for (const sample of returnCases.cases) test(`native AR25 A${sample.sequence}: next Why explains a measured change without changing the chosen command`, async () => {
   const observe = async (frame_rows: NativeRows, revision: number, ref: string) => ({ ...await measureNativeObservation({ frame_rows,
     frame_hash: String(revision), level: sample.level, levels_completed: sample.level - 1,
@@ -140,6 +141,7 @@ for (const sample of returnCases.cases) test(`native AR25 A${sample.sequence}: n
   assert.equal(checked.matched, true);
   const recorded = await family.record!(before, after, command, sample.first, sample.second, proposal, 0, []);
   const saved = family.state!();
+  assert.doesNotThrow(() => retainNativeJson(saved));
   const next = await family.propose(after, sample.second, [], 20);
   assert.ok(next);
   const raw = (next.steps![0]!.resolutionExplanation as { choice: ReturnType<typeof reflectedPlacementChoice> }).choice;
@@ -210,4 +212,24 @@ for (const sample of returnCases.proofCases) test(`native AR25 A${sample.sequenc
   const [left, top, right, bottom] = result.resolutionAnimation.bounds;
   for (const point of [(sample.facts as unknown as { display: ReflectionDisplayFacts }).display.selected?.point, (sample.facts as unknown as { display: ReflectionDisplayFacts }).display.projected?.point].filter(Boolean) as number[][])
     assert.ok(left <= point[0]! && point[0]! <= right && top <= point[1]! && point[1]! <= bottom);
+});
+
+
+for (const sample of returnCases.serializationCases) test(`native AR25 A${sample.sequence}: an ordinary orthogonal return is valid retained JSON without an explanation event`, async () => {
+  const observe = (frame_rows: NativeRows, revision: number) => measureNativeObservation({ frame_rows,
+    frame_hash: String(revision), level: sample.level, levels_completed: sample.level - 1,
+    available_action_refs: ['ACTION1', 'ACTION2', 'ACTION3', 'ACTION4', 'ACTION5'], state: 'NOT_FINISHED' }, revision);
+  const before = await observe(sample.first, sample.sequence), after = await observe(sample.second, sample.sequence + 1);
+  const family = createSicReflectedPlacement();
+  family.restore!({ state: null, transfer: null, orthogonal: { epoch: before.level_epoch,
+    world: sample.facts.before, controls: sample.facts.controls, evidence: [], stopped: false, confirmed: [], selections: [] } });
+  const proposal = await family.propose(before, sample.first, [], 20);
+  assert.ok(proposal);
+  assert.equal(proposal.actions[0]!.action_ref, 'ACTION2');
+  const checked = await family.after!(proposal, 0, before, after, sample.first, sample.second);
+  assert.equal(checked.matched, true);
+  await family.record!(before, after, proposal.actions[0]!, sample.first, sample.second, proposal, 0, []);
+  const saved = family.state!() as { orthogonal: { explanationReturn?: unknown } };
+  assert.doesNotThrow(() => retainNativeJson(saved), 'the native persistence boundary must accept the whole family state');
+  assert.equal(Object.hasOwn(saved.orthogonal, 'explanationReturn'), false);
 });

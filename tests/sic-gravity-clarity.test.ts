@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { retainNativeJson } from '../src/logos-engine/v6-native-owned.ts';
 import { chooseProtectedGravityStep, createSicProtectGravityRoute } from '../src/sic/protect-gravity-route.ts';
 import { gravityChoiceSites, gravityClarityRationale, descentClarityRationale,
   type GravityClarityFacts, type DescentClarityFacts } from '../src/sic/choice-gravity-clarity.ts';
@@ -267,6 +268,34 @@ test('restoring a level boundary keeps the witnessed effect and observation toge
   assert.equal(unrelated.reversalWitness.inversionRef, undefined);
 });
 
+test('a level boundary without a propagation witness remains explicit JSON through native retention', () => {
+  const family = createSicProtectGravityRoute();
+  assert.ok(family.restore); assert.ok(family.state);
+  for (const prior of [{}, { inversionRef: earlier }, { spreadingRef: earlier }]) {
+    family.restore({ state: null,
+      reversal: { epoch: 4, refs: [ref], ...prior },
+      reversalWitness: { epoch: 5, refs: [ref] } });
+    const saved = family.state() as { reversalWitness: { inversionRef?: string; spreadingRef?: string } };
+    // JSON.stringify would silently discard undefined; native retention must see
+    // only fields backed by an acquired witness even when just one was learned.
+    assert.doesNotThrow(() => retainNativeJson(saved));
+    for (const key of ['inversionRef', 'spreadingRef'] as const) {
+      assert.equal(Object.hasOwn(saved.reversalWitness, key), Object.hasOwn(prior, key));
+      if (Object.hasOwn(prior, key)) assert.equal(saved.reversalWitness[key], earlier);
+    }
+    const retained = retainNativeJson(saved);
+    family.restore(retained);
+    assert.deepEqual(retainNativeJson(family.state()), retained);
+  }
+  family.restore({ state: null,
+    reversal: { epoch: 4, refs: [ref], inversionRef: earlier, spreadingRef: earlier },
+    reversalWitness: { epoch: 5, refs: [ref], inversionRef: ref } });
+  const existing = family.state() as { reversalWitness: { inversionRef: string; spreadingRef: string } };
+  assert.equal(existing.reversalWitness.inversionRef, ref, 'A current witness is not overwritten');
+  assert.equal(existing.reversalWitness.spreadingRef, earlier);
+  assert.doesNotThrow(() => retainNativeJson(existing));
+});
+
 test('a reversal blocked by an immediate support checks the control and stationary piece instead of promising movement now', () => {
   const facts = gravityFixture({ edit: 'invert', direction: -1, at: 63, landing: 63, inversionEvidence: [earlier] });
   const { why, check } = text(gravityClarityRationale(facts, evidence));
@@ -286,3 +315,4 @@ test('one newly projected support remains singular in both channels', () => {
   assert.match(check, /support at row 2, column 7 appears/);
   assert.doesNotMatch(check, /supports at row 2, column 7/);
 });
+
