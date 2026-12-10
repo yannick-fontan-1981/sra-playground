@@ -11,7 +11,7 @@ function distinctInk(ink: number, palette: readonly string[], contrast?: boolean
   return b > g && g > r && (b-g)/(b-r) > 0.5 ? 'blue' : name;
 }
 const nouns = {
-  train: 'train', rail: 'rail', railCell: 'rail cell', transferArm: 'transfer arm',
+  background: 'background', train: 'train', rail: 'rail', railCell: 'rail cell', transferArm: 'transfer arm',
   rear: 'rear', interior: 'interior', corner: 'corner',
   coordinate: 'coordinate', marker: 'marker', midpoint: 'midpoint', averagePosition: 'average position', quarter: 'quarter',
   cursor: 'cursor', hold: 'hold', threat: 'threat', revision: 'revision', check: 'check',
@@ -191,7 +191,7 @@ type Modifier = 'linked' | 'upper left' | 'upper right' | 'lower left' | 'lower 
   | 'observed' | 'individual' | 'alternating' | 'loaded' | 'later' | 'different' | 'untested' | 'known'
   | 'smallest' | 'highest' | 'eligible' | 'leftmost' | 'uppermost' | 'unaddressed'
   | 'nearest' | 'farthest' | 'least' | 'identical' | 'enclosed' | 'remote' | 'initial' | 'final' | 'unfilled'
-  | 'stationary' | 'horizontal' | 'vertical' | 'successful' | 'free' | 'distinct' | 'second'
+  | 'stationary' | 'diagonal' | 'horizontal' | 'vertical' | 'successful' | 'free' | 'distinct' | 'second'
   | 'unselected' | 'lower' | 'upper' | 'longer' | 'shorter' | 'lateral' | 'exposed' | 'required'
   | 'widest' | 'incoming' | 'opposite' | 'conflicting' | 'separate' | 'top' | 'total'
   | 'changed' | 'shared' | 'transferred' | 'search' | 'reference' | 'unplaced' | 'assigned' | 'placed' | 'held' | 'prepared'
@@ -210,7 +210,7 @@ type Modifier = 'linked' | 'upper left' | 'upper right' | 'lower left' | 'lower 
   | 'small' | 'large' | 'unused' | 'farther' | 'best' | 'fewest' | 'settled' | 'indicated' | 'targeted' | 'most' | 'tied'
   | 'earliest' | 'unmarked' | 'visited' | 'returned' | 'unexpected';
 export type Term = { kind: 'noun'; head: Noun; article?: 'the' | 'a' | 'this' | 'these' | 'each' | 'its' | 'their' | 'no'; modifier?: Modifier; plural?: true; ink?: number; of?: Term; with?: Term; containing?: Term; location?: Term;
-    contrast?: true; relativeTo?: { anchor: Term; dx: number; dy: number; unit: 'cell' | 'square' }; evidenceActionRef?: string }
+    rankFromLeft?: number; contrast?: true; relativeTo?: { anchor: Term; dx: number; dy: number; unit: 'cell' | 'square' }; evidenceActionRef?: string }
   | { kind: 'color'; ink: number; contrast?: true }
   | { kind: 'input'; command: number; point?: readonly [number, number] }
   | { kind: 'reference'; unit: 'level' | 'frame' | 'action' | 'step'; index: number }
@@ -297,7 +297,7 @@ export function renderTerm(value: Term, palette: readonly string[] = []): string
           : !relative.dy ? (Math.abs(relative.dx) === 1 ? 'directly ' : '') + axis(relative.dx, horizontal)
             : axis(relative.dy, vertical) + ' and ' + axis(relative.dx, horizontal)) + ' ' + renderTerm(relative.anchor, palette);
       })();
-      return [quantifier ? undefined : article, body, value.of && `of ${renderTerm(value.of, palette)}`, value.with && `with ${renderTerm(value.with, palette)}`, value.containing && `containing ${renderTerm(value.containing, palette)}`, value.location && 'at ' + renderTerm(value.location, palette), position].filter(Boolean).join(' ');
+      return [quantifier ? undefined : article, body, value.rankFromLeft && (value.rankFromLeft + ' from the left'), value.of && `of ${renderTerm(value.of, palette)}`, value.with && `with ${renderTerm(value.with, palette)}`, value.containing && `containing ${renderTerm(value.containing, palette)}`, value.location && 'at ' + renderTerm(value.location, palette), position].filter(Boolean).join(' ');
     }
   }
 }
@@ -389,6 +389,7 @@ export function isReasoningClause(value: unknown, depth = 0, validActionEvidence
       case 'color': return finite(t.ink);
       case 'noun': return typeof t.head === 'string' && Object.hasOwn(nouns, t.head)
         && (t.article === undefined || ['the', 'a', 'this', 'these', 'each', 'its', 'their', 'no'].includes(String(t.article)))
+        && (t.rankFromLeft === undefined || Number.isSafeInteger(t.rankFromLeft) && Number(t.rankFromLeft)>0)
         && (t.evidenceActionRef === undefined || typeof t.evidenceActionRef === 'string' && (!validActionEvidence || validActionEvidence(t.evidenceActionRef)))
         && (t.ink === undefined || finite(t.ink)) && (t.of === undefined || term(t.of, n + 1))
         && (t.with === undefined || term(t.with, n + 1)) && (t.containing === undefined || term(t.containing, n + 1)) && (t.location === undefined || term(t.location, n + 1))

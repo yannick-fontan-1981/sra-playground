@@ -1,35 +1,46 @@
 {
-  "series": "series-22-checked-carriers-and-reception",
+  "series": "series-23-crossings-cards-and-replies",
   "games": [
-    "WA30"
+    "PORT",
+    "SERI",
+    "TICT"
   ],
   "replay": true,
   "tests": [
-    "tests/sic-oriented-delivery-clarity.test.ts",
-    "tests/sic-oriented-revisions-lot4.test.ts",
+    "tests/sic-port-pairing-clarity.test.ts",
+    "tests/sic-visual-pattern-clarity.test.ts",
+    "tests/sic-observed-line-placement.test.ts",
     "tests/sic-lot4-series07-clarity.test.ts",
-    "tests/sic-oriented-delivery-contract.test.mjs",
-    "tests/sic-delivery-walk-return.test.ts"
+    "tests/sic-passage-and-grid-return.test.ts"
   ],
   "focus": {
-    "WA30": [
-      81,
-      379,
-      380,
-      381,
-      387,
-      403,
-      451,
-      452,
-      487,
-      512,
-      513,
-      557,
-      558,
-      559,
-      610,
-      612,
-      613
+    "PORT": [
+      26,
+      27,
+      67,
+      68,
+      71,
+      101,
+      102,
+      103,
+      104,
+      105,
+      107,
+      110,
+      111,
+      116
+    ],
+    "SERI": [
+      18,
+      29,
+      54
+    ],
+    "TICT": [
+      34,
+      40,
+      48,
+      49,
+      58
     ]
   }
 }

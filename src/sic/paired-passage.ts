@@ -606,11 +606,23 @@ export function createSicPairedPassage(family = pairedPassageId, transferObserve
       if (after.levels_completed > before.levels_completed) return { matched: true, seal_prefix: true, reason: 'official_boundary',
         sic_need: { id: proposal.needId, status: 'satisfied' } };
       const step = proposal.route.steps[index]!, crossing = step.crossing;
-      const { moved, markers, rewired } = observedStep(proposal, index, first, second);
+      const observed = observedStep(proposal,index,first,second);
+      const { moved, markers, rewired } = observed;
       const reason = moved ? rewired ? 'passage_connections_rewritten_at_landing'
         : markers ? 'paired_landing_and_remote_markers_observed' : 'expected_position_observed'
         : proposal.scene.neutral && crossing ? 'expected_transfer_or_indicators_unconfirmed' : 'expected_position_missing';
-      return { matched: moved, seal_prefix: !moved || index + 1 >= proposal.actions.length, reason,
+      const seal_prefix = !moved || index + 1 >= proposal.actions.length;
+      // An open prefix has no record callback yet. Preserve just the synchronous reading.
+      const measurement: PassageReturnFacts | undefined = seal_prefix ? undefined : {
+        schema:'sic.paired-passage-return.v1',beforeRef:before.observation_ref,afterRef:after.observation_ref,
+        start:proposal.route.steps[index-1]?.point??origin(proposal.scene.actor.bbox),landing:step.point,
+        actorInk:proposal.scene.actor.color,exit:proposal.scene.goal.point,
+        crossing:crossing?{from:crossing.from.point,to:crossing.to.point}:null,
+        stableBoard:before.level_epoch===after.level_epoch && before.state===after.state,
+        landed:observed.landed,indicatorsConfirmed:crossing?moved:null,indicatorsChanged:markers,
+        pairingChanged:rewired??null,newPair:observed.newPair??null,completedLevel:null,animationArrivalFrame:null,
+      };
+      return { matched: moved, seal_prefix, reason, ...(measurement ? {resolutionObservation:measurement}:{}),
         ...(moved && (rewired || !proposal.route.switchTest && crossing && crossing.pair.key === proposal.route.crossing?.pair.key)
         ? { sic_need: { id: proposal.needId, status: 'satisfied' as const } } : {}) };
     },

@@ -171,7 +171,8 @@ export function createSicVerifyPatternChoice(): NativeFamily<Proposal> {
       const boundary = after.levels_completed > before.levels_completed;
       const matched = boundary || fillsTarget(proposal, first, second);
       return { matched, seal_prefix: true, reason: boundary ? 'official_boundary' : matched ? 'predicted_card_observed' : 'predicted_card_unconfirmed',
-        ...(!boundary && matched ? { observed: 'The missing space now shows the chosen card. The other cards stayed the same.' } : {}),
+        ...(!boundary && matched ? { resolutionObservation: {schema:'sic.filled-card.v1',beforeRef:before.observation_ref,
+          afterRef:after.observation_ref,target:proposal.target,preserve:proposal.preserve}, observed: 'The missing space now shows the chosen card. The other cards stayed the same.' } : {}),
         ...(matched ? { sic_need: { id: proposal.needId, status: 'satisfied' } } : {}) };
     },
     record(before, after, _command, first, second, proposal, _index, frames = []) {
@@ -183,6 +184,8 @@ export function createSicVerifyPatternChoice(): NativeFamily<Proposal> {
         const resolutionCompletion = observedCompletionFrame(frames, encloseReturnRegions(proposal.target, proposal.preserve),
           frame => fillsTarget(proposal, first, frame));
         if (resolutionCompletion) return { events: [], resolutionCompletion,
+          resolutionObservation:{schema:'sic.filled-card.v1',beforeRef:before.observation_ref,afterRef:after.observation_ref,
+            frameIndex:resolutionCompletion.frameIndex,target:proposal.target,preserve:proposal.preserve},
           reviewEvidence: 'The winning animation shows the predicted card filling the gap. The other cards in the pattern stayed the same.' };
       }
       return { events: [] };
