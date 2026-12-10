@@ -26,9 +26,20 @@ async function source(row: any) {
   assert.ok(proposal);
   assert.deepEqual(proposal.actions, row.actions);
   const raw = proposal.steps[row.index]!.resolutionExplanation!.choice!;
-  assert.equal(raw.criterion, 'actors.follow_required_route');
-  assert.deepEqual(raw.facts.forecast, row.choice.facts.forecast);
-  assert.deepEqual(raw.expected, row.choice.expected);
+  assert.equal(raw.criterion, row.type === 'selected_actor' ? 'actors.relay_selection' : 'actors.follow_required_route');
+  if (row.type === 'selected_actor') {
+    // The relay certificate now carries both endpoints and the stationary
+    // bodies. Compare the endpoints to the original forecast independently.
+    const { actor, select } = raw.facts;
+    assert.deepEqual({ kind:'selection', guard:'selected_actor', selection:{ from:actor, to:select } },
+      row.choice.facts.forecast);
+    assert.deepEqual(actorRouteExpectedClause(row.choice.facts.forecast),
+      row.choice.expected);
+    assert.match(renderSentence(raw.expected!), /selection mark moves from .* to .*row 7, column 7 while both pieces stay in place/);
+  } else {
+    assert.deepEqual(raw.facts.forecast, row.choice.facts.forecast);
+    assert.deepEqual(raw.expected, row.choice.expected);
+  }
   const before = await measure(row.before, row.sequence - 1, session);
   const after = await measure(row.after, row.sequence, session);
   const captured = captureChoiceRationale(raw, { observationRef: before.observation_ref, sequence: row.sequence - 1,

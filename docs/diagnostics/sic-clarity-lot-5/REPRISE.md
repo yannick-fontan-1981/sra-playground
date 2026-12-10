@@ -2,6 +2,7 @@
 
 ## Campagne 3 · Relecture avant admission
 
+- Premier gel `024fed82`, run 48675664047. Le test sur une comparaison partielle signale une liste absente. Le second gel conserve le raisonnement de repli et vérifie aussi la sélection de relais contre les deux extrémités du témoin historique.
 - Série A. TRIA A13–15 sépare la préparation du témoin et lie chaque mesure au retour courant. GMAP A16–20 vérifie la rupture de correspondance avant l'exploration. SS08 A337–338 vérifie quand la nouvelle prévision devient justifiée.
 - Série B. SS09 A466–476, SS06 A101–107 et trajets apparentés. Vérifier la position réelle de chaque corps sur la même image et la continuité de la sélection. LS20 A345–393 distingue destination intermédiaire, réserve et arrivée.
 - Série C. RSWP A1–60, DICO A27 et A32, KATA A21–28 et CASC A67–68. Vérifier la capacité des récepteurs, l'ordre des candidats, le but du déplacement et les limites du contact observé.

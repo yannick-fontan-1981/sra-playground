@@ -108,7 +108,7 @@ export function inputChoiceRationale(choice: ObservedCommandChoice, depth: numbe
   }
   // A direction with no local target is a fresh control test. Compare the two
   // recorded alternatives only, even when additional directions are available.
-  const keys = [choice.probe, ...choice.nearestAlternatives.map(a => a.action)];
+  const keys = [choice.probe, ...(choice.nearestAlternatives ?? []).map(a => a.action)];
   if (depth === 0 && target && !target.shape && !target.box && alternate
       && choice.otherInputs === 3 && new Set(keys).size === 4 && keys.every(key => /^ACTION[1-4]$/.test(key))
       && choice.witnessedReturns === 0 && (choice.criterion === 'encounter_order' || choice.criterion === 'fewer_returns')) {
