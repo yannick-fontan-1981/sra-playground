@@ -11,8 +11,8 @@
 
 ## Prochaine action exacte
 
-1. Lire l'export4 du présent commit, uniquementSEQN source`dd6b411537fe4ed755e428055e78fee84f6d0b5d`. Ouvrir les16paires et les animations A22/A30/A46, puis finaliser les138verdicts et la note liée àceSHA.
-2. Publier les corrections propres RE86 et SNAR àréception ; rejouer uniquement les jeux concernés depuisL1, unworker, budgets inchangés. Les rejoueurs actuellement connus sont terminés.
+1. Lire l'export4 run48491658971 (commit76ec39e6), uniquementSEQN source`dd6b411537fe4ed755e428055e78fee84f6d0b5d`. Ouvrir les16paires et les animations A22/A30/A46, puis finaliser les138verdicts et la note liée àceSHA.
+2. Lire l'export5 du présent commit : SS07 a738, A347/A367/A368/A498 et animationsA347/A498. Vérifier l'identité sélectionnée/réfléchie et la portée de l'ancien appuiA25 sans rejouer. Puis publier les corrections propres RE86 et SNAR àréception ; rejouer uniquement les jeux concernés depuisL1, unworker, budgets inchangés. Les rejoueurs actuellement connus sont terminés.
 3. Finir les revues SS07/SK48 et deltasCOLM/SELE, sans rejouer ce qui a déjà des preuves suffisantes.
 4. Consolider22notes,11664verdicts, cascommuns avec tests proposés et actions exactesPlayground. Main, registre commun, campagne109jeux et publication attendent les cinq lots.
 

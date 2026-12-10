@@ -1,7 +1,7 @@
 {
   "repo": "yannick-fontan-1981/sra-playground",
   "branch": "codex/sic-clarity-lot-2",
-  "head": "dd6b411537fe4ed755e428055e78fee84f6d0b5d",
+  "head": "76ec39e61cd4121142c79996ad64c32f02d5e346",
   "base": "966661d1a2537918c5bb9be20f980efafdabd2ef",
   "baselineF": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
   "priority": {
@@ -3675,5 +3675,23 @@
       "type": "blob",
       "sha": "a0d8c2178658c5767572a3af59e882a5e78e7d12"
     }
-  ]
+  ],
+  "evidenceExport4": {
+    "source": "76ec39e61cd4121142c79996ad64c32f02d5e346",
+    "status": "in_progress",
+    "run": 48491658971
+  },
+  "evidenceExport5": {
+    "status": "requested",
+    "games": [
+      "SS07"
+    ],
+    "actions": [
+      347,
+      367,
+      368,
+      498
+    ],
+    "nativeSource": "a7382ae96a4e05159326c5b18dd4a37d1b59ea7c"
+  }
 }

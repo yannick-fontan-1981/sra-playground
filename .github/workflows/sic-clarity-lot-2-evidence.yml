@@ -21,9 +21,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - key: series9
-            run: 48491114876
-            artifact: sic-clarity-lot-2-dd6b411537fe4ed755e428055e78fee84f6d0b5d-attempt-1
+          - key: ss07extra
+            run: 48487009279
+            artifact: sic-clarity-lot-2-a7382ae96a4e05159326c5b18dd4a37d1b59ea7c-attempt-1
     env:
       SIC_LOT2_OUTPUT: /tmp/sic-lot2-evidence
     steps:
