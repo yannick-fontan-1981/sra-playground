@@ -3081,12 +3081,16 @@ export function renderResolutionSummary(panel: HTMLElement, levels: readonly Res
         row.dataset.sicResolutionStatus = 'contradicted';
       }
       if (phase.recoveryEvents?.length) {
-        for (const event of phase.recoveryEvents) {
-          showMetadata(row, 'Recovery', event.method === 'undo' ? 'Undo' : 'Reset level');
-          showField(row, 'Recovery plan', event.choice?.goal, event.choice);
-          showExplanation(row, 'Recovery why', 'reason', event.choice?.clause, event.rationale ?? phase.recovery, event.choice);
-          showExplanation(row, 'Recovery check', 'expectation', event.choice?.expected, undefined, event.choice);
-          showExplanation(row, 'Recovery observed', 'result', event.resultClause, undefined, event.choice);
+        for (const [index, event] of phase.recoveryEvents.entries()) {
+          const recovery = document.createElement('section');
+          recovery.dataset.sicResolutionRecovery = [event.method, phase.action, index + 1].join(':');
+          recovery.setAttribute('aria-label', (event.method === 'undo' ? 'Undo' : 'Reset') + ' after action ' + phase.action);
+          row.append(recovery);
+          showMetadata(recovery, 'Recovery', event.method === 'undo' ? 'Undo' : 'Reset level');
+          showField(recovery, 'Recovery plan', event.choice?.goal, event.choice);
+          showExplanation(recovery, 'Recovery why', 'reason', event.choice?.clause, event.rationale ?? phase.recovery, event.choice);
+          showExplanation(recovery, 'Recovery check', 'expectation', event.choice?.expected, undefined, event.choice);
+          showExplanation(recovery, 'Recovery observed', 'result', event.resultClause, undefined, event.choice);
           if (full && event.board) {
             const focus = recoveryBoardFocus(event.choice, event.board, knownExplanationEvidence);
             if (focus.length) {
@@ -3094,7 +3098,7 @@ export function renderResolutionSummary(panel: HTMLElement, levels: readonly Res
               locations.dataset.sicRecoveryLocations = String(phase.action);
               heading.textContent = 'Locate the retained recovery evidence';
               locations.append(heading, renderFocusedFrames([['Board before recovery', event.board]], focus, palette));
-              row.append(locations);
+              recovery.append(locations);
             }
             const details = document.createElement('details'), caption = document.createElement('summary');
             caption.textContent = 'Compare the recovery with its expected arrangement';
@@ -3108,7 +3112,7 @@ export function renderResolutionSummary(panel: HTMLElement, levels: readonly Res
               link.addEventListener('click', () => openAction(event.targetAction!, level.level));
               details.append(link);
             }
-            row.append(details);
+            recovery.append(details);
           }
           if (full && event.evidence?.length) {
             const line = document.createElement('p');
@@ -3123,7 +3127,7 @@ export function renderResolutionSummary(panel: HTMLElement, levels: readonly Res
                 link.addEventListener('click', () => openAction(action, source.level)); line.append(link);
               } else line.append(source.observationRef ?? 'Unresolved recovery evidence');
             });
-            row.append(line);
+            recovery.append(line);
           }
         }
       } else if (phase.recovery) showExplanation(row, 'Recovery', 'reason', phase.recoveryClause, phase.recovery);

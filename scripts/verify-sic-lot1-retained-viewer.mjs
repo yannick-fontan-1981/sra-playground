@@ -312,7 +312,26 @@ try {
       await page.locator('#lot-comparison').click();
       await page.locator('#lot-summary').click();
       const nativePanel = await page.locator('#lot-panel').isVisible();
-      if (action.recoveries?.length) assert.equal(nativePanel, false, 'Unkeyed recovery fields stay in the exact comparison');
+      const nearRecovery = data.actions.some(row => row.recoveries?.length
+        && row.level === action.level && sequence >= row.sequence - 1 && sequence <= row.sequence + 2);
+      if (nearRecovery) assert.equal(nativePanel, true, 'Normal summary must be accessible on both sides of a recovery');
+      if (action.recoveries?.length) {
+        const rendered = await page.locator('[data-sic-resolution-action]').evaluateAll(rows => rows.map(row => ({
+          sequence: Number(row.dataset.sicResolutionAction),
+          fields: Array.from(row.querySelectorAll('[data-sic-explanation-field]'), span => ({
+            channel: span.dataset.sicExplanationField,
+            recovery: span.closest('[data-sic-resolution-recovery]')?.dataset.sicResolutionRecovery ?? null,
+          })),
+        })));
+        const index = rendered.findIndex(row => row.sequence === sequence);
+        assert.ok(index >= 0);
+        if (index > 0) assert.equal(rendered[index - 1].sequence, sequence - 1);
+        if (index + 1 < rendered.length) assert.equal(rendered[index + 1].sequence, sequence + 1);
+        assert.deepEqual(rendered[index].fields, operations.flatMap((op, i) =>
+          ['reason', 'expectation', 'result'].map(channel => ({
+            channel, recovery: i ? [op.operation, sequence, i].join(':') : null,
+          }))));
+      }
       if (nativePanel) assert.ok(await page.locator('[data-sic-resolution-action="' + sequence + '"]').count(), 'The selected action must exist in the normal summary');
       else assert.match(await page.locator('#lot-status').textContent(), /cannot be matched to reviewed text/);
       await page.locator('#lot-comparison').click();

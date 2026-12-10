@@ -1,6 +1,7 @@
 import './styles.css';
 import './sra-agent.css';
 import './sic-g-review.css';
+import { matchesRetainedSummary, validRetainedOrder } from './sic-lot-1-summary.ts';
 import { renderResolutionSummary } from './sic/panel.ts';
 import { addressedCommandLabel } from './sic/public-command-label.ts';
 import type { AgentAction } from './runtime/contracts.ts';
@@ -122,25 +123,18 @@ function markView(mode: 'reading' | 'comparison' | 'summary'): void {
 function showComparison(): void {
   panel.hidden = true; content.hidden = false; markView(reading ? 'reading' : 'comparison');
 }
-const normalizedText = (value: string | null | undefined): string => (value ?? '').replace(/\s+/g, ' ').trim();
 function nativeFieldsMatchReview(): boolean {
   if (!active) return false;
+  const full = panel.querySelector<HTMLElement>('#sic-summary-pane')?.dataset.summaryView === 'full';
   for (const row of panel.querySelectorAll<HTMLElement>('[data-sic-resolution-action]')) {
     const sequence = Number(row.dataset.sicResolutionAction);
-    const captured = active.actions.find(item => item.sequence === sequence);
-    // The common row has repeated unkeyed Why/Check/Observed recovery spans.
-    // Keep this page in the exact comparison until those spans can be matched
-    // to independently reviewed operation IDs by the common integration.
-    if (captured?.recoveries?.length) return false;
-    for (const field of fields) {
-      const displayed = row.querySelector<HTMLElement>('[data-sic-explanation-field="' + field + '"]');
-      if (displayed?.dataset.sicExplanation !== 'composed_qualified') continue;
-      const approved = captured?.fields[field];
-      // For composed fields the common renderer's span contains the wording
-      // alone; its Why lead may be wrapped in strong but adds no status label.
-      if (approved?.verdict !== 'approved' || !approved.candidate
-          || normalizedText(displayed.textContent) !== normalizedText(approved.candidate)) return false;
-    }
+    const action = active.actions[sequence - 1];
+    if (!action || action.sequence !== sequence) return false;
+    const displayed = Array.from(row.querySelectorAll<HTMLElement>('[data-sic-explanation-field]'), span => ({
+      field: span.dataset.sicExplanationField, status: span.dataset.sicExplanation, text: span.textContent,
+      recovery: span.closest<HTMLElement>('[data-sic-resolution-recovery]')?.dataset.sicResolutionRecovery,
+    }));
+    if (!matchesRetainedSummary(active.code, action, displayed, full)) return false;
   }
   return true;
 }
@@ -163,7 +157,8 @@ function renderNative(): void {
 }
 new MutationObserver(() => {
   if (!panel.hidden && !nativeFieldsMatchReview()) rejectUnreviewedNative();
-}).observe(panel, { childList: true, subtree: true, characterData: true });
+}).observe(panel, { childList: true, subtree: true, characterData: true,
+  attributeFilter: ['data-sic-resolution-action', 'data-sic-resolution-recovery', 'data-sic-explanation', 'data-sic-explanation-field'] });
 function navigate(sequence: number): void {
   const action = active?.actions.find(row => row.sequence === sequence);
   if (!action || !active) return;
@@ -186,7 +181,7 @@ async function fetchGame(code: string): Promise<RetainedGame> {
       || !/^[a-f0-9]{40}$/.test(data.sourceSha) || data.actions.length !== data.totals.actions)
     throw new Error('The retained session has an inconsistent source or action count.');
   const recoveries = data.actions.flatMap(action => action.recoveries ?? []);
-  if (recoveries.length !== (data.totals.recoveries ?? 0)
+  if (!validRetainedOrder(data.actions) || recoveries.length !== (data.totals.recoveries ?? 0)
       || data.totals.operations !== undefined && data.totals.operations !== data.totals.actions + recoveries.length)
     throw new Error('The retained session has an inconsistent recovery count.');
   return data;
