@@ -4,6 +4,12 @@ Branche `codex/sic-clarity-lot-4`, issue de main après la PR #318 `966661d1a253
 
 [Remise et notes par jeu](delivery.md) · [Actions dans Playground](playground-actions.md) · [Index](review-index.json) · [Cas communs](common-integration.md) · [Vérification](checked.json)
 
+## Deuxième passe · [GRIL](series-18/README.md) vérifié
+
+[19e5f602](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48613939492) a reproduit les 74 gestes de GRIL et les 447 de GABA. GRIL passe à 4,2 sur 5 avec 55 Why, 60 Check et 57 Observed proposés. Le Why de A72 est résolu par A61. Prochain contrôle dans Chromium sur ces reçus exacts. Pour GABA, la mesure de chaque position intermédiaire doit être publiée dans le préfixe avant la fin du déplacement.
+
+Le typage a détecté un conflit de nom dans la lecture du badge avant tout geste sur 080f7b3d, 275a7e47, 1e5de63a et d91e959b. Correction sur a4fe005c. Les essais de reprise portent sur les mêmes jeux depuis L1.
+
 ## Deuxième passe · retours et positions
 
 [0552cd36](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48613515330) a reproduit les 259 commandes de CRAF, MIND et HANO. Le retour des trente sélections HANO attendait la fin de la paire. Il doit être consigné dès la sélection. Les assertions sur l'ordre des adjectifs de GRIL (6e655d6f) puis sur le début de séquence MIND (19b7cd9e) ont interrompu ces essais avant la première commande. [Nouvel essai GRIL et GABA](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48613939492) sur 19e5f602.

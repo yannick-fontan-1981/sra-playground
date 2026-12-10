@@ -21,8 +21,10 @@ jobs:
       - id: request
         run: |
           node - <<'JS' >> "$GITHUB_OUTPUT"
-          const {sha,run}=require('./docs/diagnostics/sic-clarity-lot-4/link-request.json')
+          const {sha,run,game}=require('./docs/diagnostics/sic-clarity-lot-4/link-request.json')
           if (!/^[a-f0-9]{40}$/.test(sha)||!Number.isSafeInteger(run)) throw Error('invalid native source')
+          if (game && !['GRIL','PIPE'].includes(game)) throw Error('unknown game')
+          console.log('game='+(game??''))
           console.log('sha='+sha)
           console.log('run='+run)
           JS
@@ -35,12 +37,13 @@ jobs:
       - name: Verify retained field colours and the sources of the prior observations
         env:
           PLAYWRIGHT_MODULE: /tmp/tools/node_modules/playwright/index.mjs
+          PICK: ${{ steps.request.outputs.game }}
           NATIVE: ${{ steps.request.outputs.sha }}
         run: |
           npm ci
           npm install --prefix /tmp/tools --no-save --package-lock=false playwright@1.56.1
           /tmp/tools/node_modules/.bin/playwright install --with-deps chromium
-          node scripts/verify-sic-lot4-links.mjs /tmp/native /tmp/review "$NATIVE"
+          node scripts/verify-sic-lot4-links.mjs /tmp/native /tmp/review "$NATIVE" "$PICK"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

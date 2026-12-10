@@ -17,7 +17,11 @@ assert.ok(archive && output, 'Pass an audit file or extracted archive directory 
 const file = statSync(archive).isDirectory() ? join(archive, 'candidate.jsonl.audit.jsonl') : archive;
 const out = resolve(output);
 mkdirSync(out, { recursive: true });
-const targets = { GRIL: [[40, 29], [41, 32], [42, 35], [72, 61]], PIPE: [[49, 42], [50, 42], [51, 42], [84, 61]] };
+const pairs = { GRIL: [[40, 29], [41, 32], [42, 35], [72, 61]], PIPE: [[49, 42], [50, 42], [51, 42], [84, 61]] };
+const only = process.argv[5];
+if (only) assert.ok(Object.hasOwn(pairs,only));
+const targets = only ? {[only]:pairs[only]} : pairs;
+const expectedLinks = Object.values(targets).reduce((n,v)=>n+v.length,0);
 const sha = content => createHash('sha256').update(content).digest('hex');
 const audit = createHash('sha256');
 const report = { schema: 'sic.lot4.primary-links.v1', nativeReplay: false,
@@ -47,8 +51,8 @@ for await (const line of createInterface({ input: createReadStream(file), crlfDe
     before: row.decisionRef, refs: row.decision?.resolutionEvidence?.choice?.evidence });
 }
 report.auditSha256 = audit.digest('hex');
-assert.equal(data.get('GRIL')?.index.size, 74);
-assert.equal(data.get('PIPE')?.index.size, 84);
+if (targets.GRIL) assert.equal(data.get('GRIL')?.index.size, 74);
+if (targets.PIPE) assert.equal(data.get('PIPE')?.index.size, 84);
 const save = () => writeFileSync(join(out, 'lot4-links.json'), JSON.stringify(report, null, 2) + '\n');
 const server = await createServer({ server: { host: '127.0.0.1', port: 5187, strictPort: true }, logLevel: 'warn' });
 let browser;
@@ -146,8 +150,8 @@ try {
     }
   }
   assert.deepEqual(report.errors, []);
-  assert.equal(report.links, 8);
-  assert.equal(report.fields, 48);
+  assert.equal(report.links, expectedLinks);
+  assert.equal(report.fields, 6*expectedLinks);
   report.verified = true;
 } finally {
   save();
