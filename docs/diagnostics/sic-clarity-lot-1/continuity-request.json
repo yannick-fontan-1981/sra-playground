@@ -1,7 +1,7 @@
 {
   "schema": "sic.clarity-lot-1-continuity-request.v1",
-  "requestId": "series-07-08-protected-continuity",
-  "referenceSha": "1815b2d2f92afdbfcd0662cadecf4dd9559d5af3",
+  "requestId": "campaign-2-physical-returns-20261210",
+  "referenceSha": "fb143164f3880149b0d3ea4199ee79388dba969f",
   "scope": "Verify the protected continuity contract on the triggering commit. The reference identifies the frozen input trees and files. This run cannot grant editorial admission.",
   "inputs": {
     "experiments": "d1d37e893cc209b1d2e80178f5ca6a753c03f86b",
@@ -14,6 +14,6 @@
     "scripts/prepare-python.mjs": "526e1780edba2548aa48722552dd36aaf92965f1",
     "scripts/python-runtime-assets.json": "4fa7a9efdb725d403c82c8686e561ddc5c8cb5c9",
     "scripts/verify-sic-continuity.mjs": "338d92b302a589b64336c0e4da2cb8ccf29ecce3",
-    "src": "f13c79f20d1c7fccbfb78d15d2d5b7d63a3116da"
+    "src": "0e4fec94f0f38f90c0e9ddc1a05431ed0c66063c"
   }
 }

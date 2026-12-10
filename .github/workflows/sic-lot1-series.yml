@@ -10,7 +10,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        series: [preparation, contact]
+        series: [pursuit, support, surfaces, routes, masks, exposure]
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     env:

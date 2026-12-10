@@ -1,5 +1,9 @@
 # SIC — clarté du lot 1
 
+## 10 décembre · Campagne 2 · Gel des quinze jeux suivants
+
+[Contrôle 48633888549](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48633888549) réussi sur `fb143164` avec typage, 17 tests du catalogue et 99 tests ciblés. Arbre source `0e4fec94f0f38f90c0e9ddc1a05431ed0c66063c` repris pour le contrôle de continuité et six nouvelles séries de deux ou trois jeux. DC22, dont la durée historique dépasse celle des autres jeux, est isolé avec REGN. Pas de relance des six premiers parcours. [Comparaisons SS03 et SS04](campaign-2/SS03-SS04.md) liées à leur source, registre commun inchangé.
+
 ## 10 décembre · Campagne 2 · 43 niveaux conformes et extension
 
 [Run 48631980656](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48631980656) sur `5fc2bedb`, 170 tests par runner, 43 niveaux et 1 494 commandes avec leur trace, leurs préfixes, les événements et les budgets conformes à F. Un reset distinct. Sur les six jeux, 495 retours mesurés. Les trois champs du reset et cinq attentes de THER exigent une revue de preuve. Voir la [revue THER et TU93](campaign-2/THER-TU93.md).
