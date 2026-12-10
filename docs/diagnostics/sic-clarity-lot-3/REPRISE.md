@@ -1,6 +1,12 @@
 # Reprise — SIC explicabilité, lot 3
 
-## Point vérifié du 10 décembre 2026
+## Rejeu LP85 vérifié le 10 décembre 2026
+
+Source **`26a616e971b3258216a4489f9d7b485e8073df65`**, [run 48562912677](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48562912677). L’artefact `16414120510` donne 8 niveaux, 189 commandes et 189 paires d’observations identiques à la série 04. Les trois champs de A61, A182 et A189 restent identiques. A12 identifie maintenant le contrôle essayé en A10. A183 rattache la nouvelle mesure au gris clair de A182. A184 explique pourquoi une deuxième mesure est utile et A185 réemploie les deux contrôles sur le chemin de cinq clics. Sur 34 actions, 20 Why et 23 Check sont proposés, 59 champs dont tous les Observed restent hérités. Ce deuxième passage remplace la revue LP85 précédente pour ces actions. Dossier des 58 inchangé.
+
+**Prochaine action exacte — série 05.** Vérifier le run du présent gel de SIGN, SMLP et SS01. Contrôler les trois reçus et la récupération de SS01 après A279 avant toute relance. Relire les 29 décisions SIGN, les 59 de SMLP et les 44 de SS01 énumérées dans `replay-request.json`. Vérifier le témoin de préparation SIGN A270–271, les pas du mouvement SMLP A59 et les deux rôles distincts SS01 A444. Le producteur partagé SS01 est inchangé.
+
+## Archives du 10 décembre 2026 avant le rejeu LP85
 
 Branche `codex/sic-clarity-lot-3`. Dernière source exécutée **`b6a4e480fb7bc05af4a810be92c9eb00b77a67b4`**, [run 48551496193](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48551496193), série 04. La revue de la série 03 est conservée au commit `ee1c4f8b02b55107066cf71d14f6e0d6e4d83b6e`. Les commits documentaires ultérieurs ne sont pas des sources rejouées.
 
@@ -37,7 +43,7 @@ Depuis la racine, exécuter `node docs/diagnostics/sic-clarity-lot-3/verify-seri
 
 Sur les séries 03 et 04, **204 actions et 612 champs relus** donnent **63 Why et 89 Check proposés**, aucun Observed proposé et 460 champs à garder en orange. Ces 152 propositions n’ont pas été ajoutées au dossier des 58 ni au registre commun. Le périmètre CAVA 02b est séparé. Aucun déploiement ni contrôle du viewer publié sur ces SHA.
 
-**Prochaine action exacte — LP85 L8 A182–185.** Partir de [A182](evidence-b6a4e4/LP85/action-182.json.gz) et [A183](evidence-b6a4e4/LP85/action-183.json.gz). Dans `src/sic/slot-permutation.ts`, conserver au moment de la révision le contrôle en cause, le pixel, les couleurs prédite et observée, la référence du retour et le nombre de permutations encore compatibles. Dans `src/sic/choice-slot-step.ts`, expliquer pourquoi la mesure reprend seulement si cette preuve préalable a effectivement écarté la projection. Préserver la raison de A182 telle qu’elle était avant le clic. Tester un retour conforme, un autre contrôle, une autre disposition et une référence absente. Vérifier aussi A12, A61 et A189. Rejouer LP85 seul depuis L1 après la correction. La prochaine série de nouveaux jeux reste [SIGN, SMLP et SS01](series-05-prereview.json).
+**Consigne de départ 04b, exécutée — LP85 L8 A182–185.** Partir de [A182](evidence-b6a4e4/LP85/action-182.json.gz) et [A183](evidence-b6a4e4/LP85/action-183.json.gz). Dans `src/sic/slot-permutation.ts`, conserver au moment de la révision le contrôle en cause, le pixel, les couleurs prédite et observée, la référence du retour et le nombre de permutations encore compatibles. Dans `src/sic/choice-slot-step.ts`, expliquer pourquoi la mesure reprend seulement si cette preuve préalable a effectivement écarté la projection. Préserver la raison de A182 telle qu’elle était avant le clic. Tester un retour conforme, un autre contrôle, une autre disposition et une référence absente. Vérifier aussi A12, A61 et A189. Rejouer LP85 seul depuis L1 après la correction. La prochaine série de nouveaux jeux reste [SIGN, SMLP et SS01](series-05-prereview.json).
 
 ## Série 03 et rapprochement de 02b
 

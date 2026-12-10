@@ -1,4 +1,5 @@
-import { latticeChoiceRationale } from './choice-route-rationales.ts';
+import { latticeChoiceRationale, type LatticeChoiceFacts } from './choice-route-rationales.ts';
+import { markerStepChoiceRationale } from './choice-marker-step-rationale.ts';
 import { geometricComponents } from '../logos-engine/v6-native-observer.ts';
 import type { NativeBox, NativeCommand, NativeFamily, NativePoint, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
@@ -77,11 +78,19 @@ function fieldExplanation(field: MarkerField, step: MarkerStep, landing: NativeP
     ...(timing ? [{ label: 'Projected pause for contact', box: box(target.point) }] : []),
     ...(sample ? [{ label: 'Selected position for sampling the track', box: box(sample.point) }] : []),
   ] : [];
-  return { why, expected, choice: latticeChoiceRationale({ phase: 'field', at: step.walk?.legs[completedMoves]?.from ?? field.at,
+  const leg = step.walk?.legs[completedMoves];
+  const facts: LatticeChoiceFacts = { phase: 'field', at: leg?.from ?? field.at,
     target: target.point, landing, targetKind: target.kind, prepared: !!field.prepared, markerChoice: step.markerChoice, movesCompleted: completedMoves,
     followsMobile: !!step.followsMobile, sample: step.mobileSample, cycle: field.mobile?.cycle, timing: step.mobileContact,
-    history: field.mobile?.history, filled: filled(field.initialCounter, field.counter), slots: field.scene.counter.length, tried: field.tried },
-    [...new Set([...evidence, ...(reference ? [reference] : []), ...(field.prepared ? [field.prepared.evidence] : [])])]), ...(reference ? { evidence: [...new Set([...field.evidence, reference])], primaryEvidence: reference } : {}),
+    history: field.mobile?.history, filled: filled(field.initialCounter, field.counter), slots: field.scene.counter.length, tried: field.tried };
+  const references = [...new Set([...evidence, ...(reference ? [reference] : [])])];
+  const choice = target.kind === 'marker' && !step.followsMobile
+    ? markerStepChoiceRationale({ ...facts, command: (leg?.command ?? step.command).action_ref, pitch: field.scene.pitch,
+      preparationSlots: field.scene.preparation?.length,
+      preparation: field.prepared && field.initialPreparation ? { point: field.prepared.point,
+        changed: filled(field.initialPreparation, field.prepared.values), evidence: field.prepared.evidence } : undefined }, references)
+    : latticeChoiceRationale(facts, references);
+  return { why, expected, choice, ...(reference ? { evidence: [...new Set([...field.evidence, reference])], primaryEvidence: reference } : {}),
     ...(focus.length ? { boardFocus: focus, retainDecisionBoard: true } : {}) };
 }
 
@@ -270,7 +279,8 @@ export function createSicVerifyMarkedLattice(family = verifyMarkedLatticeId): Na
         steps: actions.map((action, index) => {
           const landing = walk[index]?.landing ?? move?.landing;
           return { action, expected_after: walk[index]?.landing ?? null, resolutionExplanation: {
-            choice: latticeChoiceRationale({ phase: 'legacy', at: walk[index]?.from ?? local.at, target: target.at, landing: onTarget ? null : landing ?? null, prepared: false,
+            choice: markerStepChoiceRationale({ phase: 'legacy', command: action.action_ref, pitch,
+              at: walk[index]?.from ?? local.at, target: target.at, landing: onTarget ? null : landing ?? null, prepared: false,
               candidates: ordered(local.markers, walk[index]?.from ?? local.at).filter(marker => !local.visited.includes(marker.i))
                 .map(marker => ({ point: marker.at, distance: distance(walk[index]?.from ?? local.at, marker.at) / pitch })),
               distanceBefore: distance(walk[index]?.from ?? local.at, target.at) / pitch,
