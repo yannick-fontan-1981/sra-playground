@@ -10,192 +10,192 @@
     [
       "added",
       "src/sic/aligned-fall.ts",
-      null
+      "4bb3ecc8372291d6d651493c5f41aabdbe1ea53a"
     ],
     [
       "added",
       "src/sic/choice-actor-obligations.ts",
-      null
+      "f59547cbf9e021908a2aa0f37e3814e97b67a1d2"
     ],
     [
       "modified",
       "src/sic/choice-coupled-clarity.ts",
-      null
+      "e2f6e7d16e19b1c663e2ce7d513e38e82a34b2d1"
     ],
     [
       "modified",
       "src/sic/choice-gravity-clarity.ts",
-      null
+      "2b1947b89851454331935ae7f1d60eef6625a78e"
     ],
     [
       "modified",
       "src/sic/choice-input-rationale.ts",
-      null
+      "9cc2054153abe9bc30ca89481efdc89b7fca40cb"
     ],
     [
       "modified",
       "src/sic/choice-labeled-rule-rationale.ts",
-      null
+      "1fade2611f78e9e16e22cb318d85c1765da12e14"
     ],
     [
       "modified",
       "src/sic/choice-linked-marker-rationale.ts",
-      null
+      "6e2c67c40ae73da9b07243ef84c518db63bd74a2"
     ],
     [
       "modified",
       "src/sic/choice-prepared-rationale.ts",
-      null
+      "e2b97a87c88c6cd61c4bf46901eb2a4dd2b1c4da"
     ],
     [
       "modified",
       "src/sic/choice-reception-clarity.ts",
-      null
+      "9e8d5539961f3fea62dff009ca32d56c13b911a8"
     ],
     [
       "modified",
       "src/sic/choice-spatial-rationales.ts",
-      null
+      "ee6637fbc554fa2191f521ad31e5b3399e2a4104"
     ],
     [
       "modified",
       "src/sic/column-alignment.ts",
-      null
+      "dd52c152737f65f7c0721f56abb05f6ce4812d11"
     ],
     [
       "modified",
       "src/sic/compartment-growth.ts",
-      null
+      "eb89cbf27db199832e96751fa9e424721f71073d"
     ],
     [
       "modified",
       "src/sic/completion-evidence.ts",
-      null
+      "2f105377d61c93f836377b45cb58cb5091c419d2"
     ],
     [
       "added",
       "src/sic/display-physical-return.ts",
-      null
+      "b841fdc79057f44cf8e83c2ccf8e5bc78487e23e"
     ],
     [
       "added",
       "src/sic/drop-turn.ts",
-      null
+      "dbedf5a421da9bd6a2bac0d9c8f14791961f6f6b"
     ],
     [
       "added",
       "src/sic/indicator-finding.ts",
-      null
+      "a5d34d48684fd08831184011a6c39a53380faa2a"
     ],
     [
       "added",
       "src/sic/linked-finish.ts",
-      null
+      "23e69f39aa536111a674a1654d1375e2fad1b6e3"
     ],
     [
       "modified",
       "src/sic/linked-group-route.ts",
-      null
+      "6e9102bf1ecd95d19319c6a96360d5cadd16993f"
     ],
     [
       "modified",
       "src/sic/linked-midpoint.ts",
-      null
+      "a193e7413c7a9e3b8e66e5fec4d0a89eae07245e"
     ],
     [
       "modified",
       "src/sic/measured-finding.ts",
-      null
+      "8bb637dcbba39ca3b5971993a14d7cb2cd18ab0d"
     ],
     [
       "modified",
       "src/sic/navigate-revealed-grid.ts",
-      null
+      "031cdcc3a831671696f1904f67e53293ebe52b80"
     ],
     [
       "modified",
       "src/sic/observed-actor-composition.ts",
-      null
+      "f7ea1bf44f2749c407937b78395a36f7951265f9"
     ],
     [
       "added",
       "src/sic/observed-detail-confirmations.ts",
-      null
+      "4fe60bd9ab7703084cd71674e9e85f7b0303ae60"
     ],
     [
       "added",
       "src/sic/observed-relay-pose.ts",
-      null
+      "8f19013b59bed45c789da42c8eba19df7f17f022"
     ],
     [
       "modified",
       "src/sic/observed-relay-route.ts",
-      null
+      "9a49a91cdda5cb2de7f5f41e6d8ea6af36052ca7"
     ],
     [
       "modified",
       "src/sic/occurrence-recall.ts",
-      null
+      "3cc88a68ae5ad3e543437f832ef78c32d62f7c75"
     ],
     [
       "modified",
       "src/sic/ordered-replenishment.ts",
-      null
+      "1c196980c52a03dc365818d5b120162e4b4ab03b"
     ],
     [
       "added",
       "src/sic/pattern-finding.ts",
-      null
+      "7fe966cdafb88e6363ec2ee7f062a08b374a3580"
     ],
     [
       "modified",
       "src/sic/physical-results.ts",
-      null
+      "1a044cba5e8ed330b20348599f98f64b777c9466"
     ],
     [
       "added",
       "src/sic/probe-findings.ts",
-      null
+      "39a325ff87f1d16aa0ce1d465f2046354c80f457"
     ],
     [
       "modified",
       "src/sic/protect-gravity-route.ts",
-      null
+      "b5fbf3743c77157de2fdc30f65f684170a215ebc"
     ],
     [
       "modified",
       "src/sic/reasoning-english.ts",
-      null
+      "4a69bc580904f376e63d5ca3156933236d8f0217"
     ],
     [
       "added",
       "src/sic/reception-obligations.ts",
-      null
+      "fba2897012852cd01b897e99d73a6e2efab80b59"
     ],
     [
       "modified",
       "src/sic/relay-configuration.ts",
-      null
+      "eb6df643bdd249929720f34cd36879761def3cd2"
     ],
     [
       "modified",
       "src/sic/resolution-reasoning.ts",
-      null
+      "6ef0f564ffd601913cc7b71338cfb4bfdc556717"
     ],
     [
       "added",
       "src/sic/route-observation.ts",
-      null
+      "48aacbba43135a59337e2887d92784568dd24638"
     ],
     [
       "added",
       "src/sic/tracked-configuration.ts",
-      null
+      "d0b215f8da2fc1efd971a28156ae79abef5fcc2d"
     ],
     [
       "added",
       "src/sic/transport-physical-return.ts",
-      null
+      "8d09382dea856d53b7d10ed09721ee643e0d2501"
     ]
   ]
 }

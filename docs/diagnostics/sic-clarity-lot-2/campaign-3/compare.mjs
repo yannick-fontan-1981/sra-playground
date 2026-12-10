@@ -216,7 +216,9 @@ if(decisions){
   assert.deepEqual(unresolved,[]);
   assert.equal(reports.length,22);
   save('field-reviews.json',registry);
-  assert.deepEqual(read('src/sic/exact-field-reviews.json'),registry);
+  // Sparse action indices are serialized as null by JSON. Verify the two files byte for byte.
+  assert.ok(readFileSync('src/sic/exact-field-reviews.json').equals(readFileSync(join(out,'field-reviews.json'))),
+    'The rebuilt registry differs from the signed JSON');
   console.log('REGISTRY',hash(readFileSync(join(out,'field-reviews.json'))));
   save('field-review-viewer.json',{sources,cases});
 }
