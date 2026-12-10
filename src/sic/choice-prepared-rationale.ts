@@ -1,3 +1,4 @@
+import { contactLeg } from './contact-leg.ts';
 import { cursorMarkTest, approachPush, relayFinish } from './choice-prepared-physical-step.ts';
 import { previewOutline } from './preview-outline.ts';
 import type { NativeRows } from '../logos-engine/v6-native-types.ts';
@@ -78,6 +79,9 @@ export function preparedChoiceRationale(experiment: Experiment, offset: number, 
     if (relay) return emit('relay_finish', relay.why, { ...facts, scoring: null, relay: relay.proof },
       relay.goal, [...refs, contact.relay!.witness], relay.expected);
     const goal = check(action('reach', { subject: noun('actor'), object: target }));
+    const leg = contactLeg(contact, index, rows, preparedContactCheck(facts, refs));
+    if (leg) return emit(step.role ? 'prepare_object_displacement' : 'reach_contact_stance',
+      leg.why, { ...facts, leg: leg.proof }, goal, refs, leg.expected);
     const prerequisite = (bound: typeof premise, boundary: boolean) => bound?.connectsRegions || boundary
       ? relate('so', action('divide', { subject: noun('gap'), object: count('region', 2) }),
         action('form', { subject: noun('object', { modifier: 'placed' }), object: noun('foothold'), tense: 'may' }))

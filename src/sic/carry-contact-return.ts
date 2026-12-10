@@ -21,6 +21,8 @@ const same = (a: NativeRows, b: NativeRows) => a.length === b.length && a.every(
  * the approach or their disappearance from the tested cells. */
 export function observedCarryContact(choice: CapturedChoiceRationale, receipt: DirectionalReturn, won: boolean,
   boards?: Boards): Clause | undefined {
+  if (choice.criterion === 'carry.reuse_feasible_carry_route' && !won && boards)
+    return observedCarryLeg(choice, receipt, boards);
   const touch = choice.criterion === 'carry.test_joint_effect';
   if (!touch && choice.criterion !== 'carry.prepare_joint_contact') return;
   const { before: start, step, composition, grid, direction, index, details } = choice.facts as unknown as CarryFacts;
@@ -111,4 +113,53 @@ export function observedCarryContact(choice: CapturedChoiceRationale, receipt: D
       destination: { preposition: 'in', term: reference('frame', arrival) }, location: pair(at(fixed), at(to)) }),
     action('disappear', { subject: noun('pattern', { modifier: 'both' }), tense: 'past',
       origin: noun('cell', { article: 'these', plural: true }), destination: { preposition: 'by', term: reference('frame', frames.length) } }));
+}
+
+// Compare each moving tile at every substep, including the shared cell.
+// A set difference hides the second move in a pair of adjacent pieces.
+function observedCarryLeg(choice: CapturedChoiceRationale, r: DirectionalReturn, boards: Boards) {
+  const { chain, solo, witness, index, grid, before: start, step, direction } = choice.facts as unknown as
+    CarryFacts & { chain?: true; solo?: true; witness?: string };
+  const { before, after, frames } = boards, at = choice.capturedAt, native = r.nativeCheck;
+  if (!chain && !solo || chain && solo || !choice.expected || !direction?.ref || !choice.evidence.includes(direction.ref)
+    || !native?.matched || native.family !== 'sic_public_input_exploration' || native.reason !== 'local_carry_witnessed'
+    || r.gameOver || r.restart || r.fromLevel !== at.level || r.toLevel !== at.level || !r.sessionId
+    || r.sequence !== at.sequence + 1 || index !== at.stepIndex || step?.action?.action_ref !== 'ACTION' + r.command
+    || !grid || grid.pitch !== 3 || frames?.length !== grid.pitch || frames.length !== r.frameCount
+    || !same(after, frames.at(-1)!) || firstSceneChange(before, frames) >= 0) return;
+  const prefix = r.sessionId + ':epoch:' + at.level + ':revision:';
+  const revision = /:revision:(\d+):frame:[a-f0-9]+$/.exec(at.observationRef);
+  if (!revision || !at.observationRef.startsWith(prefix) || !native.boardFingerprint
+    || native.observationRef !== prefix + (Number(revision[1]) + 1) + ':frame:' + native.boardFingerprint) return;
+  const { phase, pitch } = grid, { delta } = direction, end = step.after;
+  if (!start || !end || !delta?.every(Number.isSafeInteger) || Math.abs(delta[0]) + Math.abs(delta[1]) !== 1
+    || start.bodies.length !== end.bodies.length || !phase?.every(v => natural(v) && v < pitch)
+    || solo && (index || start.bodies.length || direction.ref !== at.observationRef)
+    || chain && (!witness || !choice.evidence.includes(witness))) return;
+  const cell = (key: string) => site(1 + (point(key)[0] - phase[0]) / pitch, 1 + (point(key)[1] - phase[1]) / pitch);
+  const tile = (rows: NativeRows, [x, y]: NativePoint) => rows.slice(y, y + pitch).flatMap(row => row.slice(x, x + pitch));
+  const valid = (key: string) => /^\d+,\d+$/.test(key) && point(key).every((v, i) => natural(v) && v % pitch === phase[i]);
+  const moves: Clause[] = [], shifts: [string, string][] = [];
+  for (const [i, from] of [start.actor, ...start.bodies].entries()) {
+    const to = i === 0 ? end.actor : end.bodies[i - 1]!;
+    if (!valid(from) || !valid(to)) return;
+    const [x, y] = point(from), mask = tile(before, [x, y]);
+    if (mask.length !== pitch * pitch || new Set(mask).size < 2) return;
+    if (from === to) {
+      if (!i || frames.some(frame => tile(frame, [x, y]).join() !== mask.join())) return;
+      continue;
+    }
+    if ([x + pitch * delta[0], y + pitch * delta[1]].join() !== to) return;
+    for (const [k, frame] of frames.entries()) {
+      const current = tile(frame, [x + (k + 1) * delta[0], y + (k + 1) * delta[1]]);
+      // The directional notch may rotate when the command changes.
+      if (current.length !== mask.length || (i ? current.join() !== mask.join() :
+        current[4] !== mask[4] || current.slice().sort().join() !== mask.slice().sort().join())) return;
+    }
+    if (i) shifts.push([from, to]);
+    moves.push(action('move', { subject: i ? noun('piece', { modifier: 'movable' }) : noun('piece', { with: noun('outline') }),
+      origin: cell(from), destination: { preposition: 'to', term: cell(to) }, tense: 'past' }));
+  }
+  if (chain && (shifts.length !== 2 || !shifts.some(([, to]) => shifts.some(([from]) => from === to)))) return;
+  return sentences(...moves);
 }

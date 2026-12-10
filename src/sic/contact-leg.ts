@@ -1,0 +1,119 @@
+import type { NativeBox, NativeRows } from '../logos-engine/v6-native-types.ts';
+import { measureChangedRegions } from '../logos-engine/v6-public-return-visuals.ts';
+import { geometricComponents } from '../logos-engine/v6-native-observer.ts';
+import { symbolicDigest } from '../logos-engine/v6-hash.ts';
+import { poseFamilyKey } from './pose-families.ts';
+import { contactCellBox, type FrontierContact } from './contact-frontier.ts';
+import type { RelayStep } from './relay-transport-plan.ts';
+import type { CapturedChoiceRationale } from './choice-rationale.ts';
+import type { DirectionalReturn } from './directional-return.ts';
+import { commandTerm } from './choice-input-rationale.ts';
+import { action, check, count, noun, relate, sentences, site, type Clause } from './reasoning-english.ts';
+
+const controlled = noun('piece', { modifier: 'controlled' });
+const valid = (n: unknown): n is number => typeof n === 'number' && Number.isSafeInteger(n) && n >= 0;
+const tile = (rows: NativeRows, box: NativeBox) => rows.slice(box[1], box[3] + 1).flatMap(r => r.slice(box[0], box[2] + 1));
+
+// Capture the actual contact grid. No subsequent picture can inform this choice.
+export function contactLeg(c: FrontierContact, index: number, rows: NativeRows | undefined, expected?: Clause) {
+  const s = c.project.steps[index] as Partial<RelayStep> | undefined;
+  if (!rows?.length || !c.priorContact || !expected || !s || c.project.purpose !== 'reach_goal'
+    || !valid(s.from) || !valid(s.to) || !s.op || s.boundary || s.passenger || !c.width
+    || !c.pitch?.every(n => valid(n) && n > 0) || !c.origin?.every(valid)) return;
+  const cmd = commandTerm(s.op);
+  if (!cmd) return;
+  const at = (n: number) => site(n % c.width + 1, Math.floor(n / c.width) + 1);
+  const from = s.from, to = s.to, source = contactCellBox(c, from), target = contactCellBox(c, to);
+  const next = c.project.steps[index + 1] as RelayStep | undefined;
+  const proof = { source, target, actor: c.actor };
+  const object = noun('object', { location: at(to) });
+  if (!c.relay) {
+    if (!next?.boundary || next.from !== to || !next.role || !valid(next.placed) || s.role || !c.actor
+      || next.passenger || !c.decisionPremises?.[index + 1]?.destinationFree) return;
+    const pixels = tile(rows, source);
+    if (pixels.length < 5 || pixels.length % 2 === 0) return;
+    const ink = pixels[Math.floor(pixels.length / 2)]!;
+    if (new Set(pixels).size !== 2 || pixels.filter(v => v === ink).length !== 1) return;
+    return { proof: { ...proof, single: ink },
+      why: sentences(action('show', { subject: noun('board'), object: { ...count('pixel', 1), ink }, location: at(from) }),
+        action('require', { subject: noun('push', { modifier: 'next' }), object: controlled, location: at(to),
+          purpose: action('move', { object: noun('object', { location: at(next.to) }), destination: { preposition: 'to', term: at(next.placed) } }) })),
+      expected: check(relate('while', action('reveal', { subject: cmd, object: noun('outline', { modifier: 'complete', of: controlled }), location: at(to) }),
+        action('stay', { subject: noun('object'), location: at(next.to) }))) };
+  }
+  const { landing, remote } = c.relay.plan.design;
+  if (remote !== c.project.site || !valid(landing) || !valid(remote) || !next) return;
+  const parked = noun('piece', { location: at(landing) });
+  if (s.select && from === landing && s.peerFrom === to && s.peerTo === from && next.from === to && next.peerFrom === landing) {
+    const push = c.project.steps.slice(index + 1).find(v => v.role);
+    if (!push || !valid(push.placed)) return;
+    return { proof, expected, why: sentences(
+      action('stay', { subject: parked, manner: 'in place', tense: 'must', purpose: action('prepare', {
+        object: noun('transfer'), destination: { preposition: 'to', term: at(remote) } }) }),
+      action('select', { object: noun('piece', { location: at(to) }), purpose: action('reach', {
+        object: noun('position', { modifier: 'required', location: at(push.from) }), purpose: action('push', {
+          object: noun('object', { location: at(push.to) }), destination: { preposition: 'to', term: at(push.placed) } }) }) })) };
+  }
+  if (!s.role || !valid(s.placed) || s.peerFrom !== landing || s.peerTo !== landing || next.from !== to
+    || next.peerFrom !== landing || next.peerTo !== landing) return;
+  const dest = s.placed;
+  const again = next.role === s.role && next.to === dest && valid(next.placed);
+  const transfer = c.relay.plan.steps[index + 2];
+  if (!again && (next.role || transfer?.op !== c.relay.transfer || transfer.from !== next.to
+    || transfer.peerFrom !== landing || transfer.peerTo !== remote)) return;
+  const purpose = again ? action('prepare', { object: noun('push', { modifier: 'next' }),
+    destination: { preposition: 'to', term: at(next.placed!) } })
+    : action('reach', { object: noun('position', { location: at(next.to) }),
+      purpose: action('transfer', { object: parked, destination: { preposition: 'to', term: at(remote) } }) });
+  return { proof: { ...proof, fixed: contactCellBox(c, landing), destination: contactCellBox(c, dest) },
+    expected, why: sentences(
+      action('push', { subject: controlled, tense: 'can', origin: at(from), object, destination: { preposition: 'to', term: at(dest) } }),
+      action('free', { subject: noun('push', { article: 'this' }), object: at(to), destination: { preposition: 'for', term: controlled } }),
+      action('use', { object: noun('cell', { article: 'this' }), purpose })) };
+}
+
+type Proof = { source: NativeBox; target: NativeBox; actor: string; single?: number; fixed?: NativeBox; destination?: NativeBox };
+export function observedContactLeg(choice: CapturedChoiceRationale, r: DirectionalReturn, before: NativeRows, after: NativeRows): Clause | undefined {
+  const { leg, step: s, width, priorContact } = choice.facts as unknown as { leg?: Proof; step: RelayStep; width: number; priorContact: string };
+  if (!leg || !priorContact || !choice.evidence.includes(priorContact) || !valid(width) || !width || !s || !valid(s.from) || !valid(s.to)
+    || s.from === s.to || (s.select ? s.op !== 'ACTION6:' + r.clickPosition?.join() : s.op !== 'ACTION' + r.command)) return;
+  const { source, target, fixed, destination } = leg;
+  const good = (b: NativeBox) => b?.length === 4 && b.every(valid) && b[0] <= b[2] && b[1] <= b[3]
+    && b[2] < before[0]!.length && b[3] < before.length;
+  if (!good(source) || !good(target)) return;
+  const at = (n: number) => site(n % width + 1, Math.floor(n / width) + 1);
+  const a = tile(before, source), b = tile(after, source), c = tile(before, target), d = tile(after, target);
+  if (a.length !== d.length || c.join() === d.join() || a.join() === b.join()) return;
+  if (s.select) {
+    if (r.command !== 6 || s.peerFrom !== s.to || s.peerTo !== s.from || r.nativeCheck?.reason !== 'measure_prepared_return'
+      || measureChangedRegions(before, after).totalPixels !== 2) return;
+    const i = a.findIndex((v, k) => b[k] !== v);
+    if (i < 0 || a[i] !== d[i] || b[i] !== c[i] || a.filter(v => v === a[i]).length !== 1 || c.includes(a[i]!)
+      || b.includes(a[i]!) || d.filter(v => v === a[i]).length !== 1
+      || b.some((v, k) => (v === b[i]) !== (c[k] === c[i])) || b.filter(v => v === b[i]).length < 3) return;
+    return sentences(action('move', { subject: noun('mark', { ink: a[i], modifier: 'selection' }), tense: 'past',
+      origin: at(s.from), destination: { preposition: 'to', term: at(s.to) } }),
+      action('stay', { subject: count('piece', 2, 2), manner: 'in place', tense: 'past' }));
+  }
+  const shapes = (rows: NativeRows, box: NativeBox, id: string) => geometricComponents(rows).filter(p => p.area > 1
+    && p.bbox[0] >= box[0] && p.bbox[1] >= box[1] && p.bbox[2] <= box[2] && p.bbox[3] <= box[3]
+    && symbolicDigest(poseFamilyKey({ ...p, palette_value: p.color })).slice(0, 24) === id);
+  const actors = shapes(after, target, leg.actor);
+  if (actors.length !== 1 || shapes(before, target, leg.actor).length || b.includes(actors[0]!.color)) return;
+  if (valid(leg.single)) {
+    if (s.role || r.nativeCheck?.reason !== 'measure_prepared_return' || actors[0]!.color !== leg.single
+      || a[Math.floor(a.length / 2)] !== leg.single || a.filter(v => v === leg.single).length !== 1) return;
+    return sentences(action('show', { subject: noun('cell', { modifier: 'initial', location: at(s.from) }),
+      object: { ...count('pixel', 1), ink: leg.single }, tense: 'past' }),
+      action('appear', { subject: noun('outline', { modifier: 'complete', of: controlled }), location: at(s.to), tense: 'past' }));
+  }
+  if (!s.role || !valid(s.placed) || !valid(s.peerFrom) || s.peerTo !== s.peerFrom || !fixed || !destination
+    || !good(fixed) || !good(destination) || r.nativeCheck?.reason !== 'push_pose_confirmed' || !r.nativeCheck.matched
+    || shapes(before, source, leg.actor).length !== 1 || shapes(before, target, s.role).length !== 1
+    || shapes(after, target, s.role).length || shapes(before, destination, s.role).length
+    || shapes(after, destination, s.role).length !== 1 || tile(before, fixed).join() !== tile(after, fixed).join()
+    || tile(before, fixed).filter(v => v === actors[0]!.color).length < 3) return;
+  return sentences(action('move', { subject: noun('object'), origin: at(s.to), destination: { preposition: 'to', term: at(s.placed) }, tense: 'past' }),
+    action('enter', { subject: controlled, object: noun('cell', { modifier: 'vacated', location: at(s.to) }), tense: 'past' }),
+    action('stay', { subject: noun('piece', { modifier: 'other' }), location: at(s.peerFrom), tense: 'past' }));
+}

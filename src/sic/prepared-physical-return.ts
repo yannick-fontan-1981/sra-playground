@@ -1,3 +1,4 @@
+import { observedContactLeg } from './contact-leg.ts';
 import type { NativeBox, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { cropReturn, measureChangedRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import type { CapturedChoiceRationale } from './choice-rationale.ts';
@@ -42,7 +43,9 @@ function approachReturn(choice: CapturedChoiceRationale, r: DirectionalReturn, {
   const step = choice.facts.step as LayoutStep;
   const point = (p: unknown): p is XY => Array.isArray(p) && p.length === 2 && p.every(natural);
   if (!proof?.actor || !proof.part || proof.actor === proof.part || !point(proof.pitch) || !proof.pitch.every(Boolean)
-    || r.nativeCheck?.reason !== 'walk_confirmed' || r.nativeCheck.matched !== true || step?.stage !== 'move'
+    || !(r.nativeCheck?.matched === true && ['walk_confirmed', 'approach_pose_confirmed'].includes(r.nativeCheck.reason)
+      || r.nativeCheck?.reason === 'walk_observation_changed' && r.nativeCheck.experimentVerdict === 'supported' && proof.steps === 1)
+    || step?.stage !== 'move'
     || step.op !== 'ACTION' + r.command || !point(step.p) || !point(step.to) || !point(step.c) || !point(step.placed)
     || !same(step.c, step.placed) || same(step.to, step.p)) return;
   const positions = (rows: NativeRows, actorCell: XY) => {
@@ -67,8 +70,8 @@ function approachReturn(choice: CapturedChoiceRationale, r: DirectionalReturn, {
   if (dx === 0 || dy === 0) clauses.push(action('cover', { subject: noun('movement', {
     modifier: dx ? dx > 0 ? 'rightward' : 'leftward' : dy > 0 ? 'downward' : 'upward' }),
     object: count('pixel', Math.abs(dx || dy) / 2), tense: 'past' }));
-  if (!same(to, step.to)) clauses.push(action('reach', { subject: actor, tense: 'past',
-    object: noun('cell', { modifier: 'planned', location: pixel(step.to) }) }));
+  if (!same(to, step.to)) clauses.push(action('be', { subject: noun('center', { modifier: 'measured' }), tense: 'past',
+    destination: { preposition: 'within', term: noun('cell', { modifier: 'planned', location: pixel(step.to) }) } }));
   clauses.push(action('stay', { subject: noun('piece', { modifier: 'movable' }), location: pixel(step.c), tense: 'past' }));
   return sentences(...clauses);
 }
@@ -167,7 +170,7 @@ export function preparedPhysicalReturn(receipt: DirectionalReturn, choice: Captu
   boards?: Boards): Clause | undefined {
   const { nativeCheck, sessionId, fromLevel } = receipt, { observationRef, sequence, level } = choice.capturedAt;
   const after = nativeCheck?.observationRef;
-  if (!boards || !choice.expected || choice.facts.offset !== choice.capturedAt.stepIndex || !['prepared.cursor_select', 'prepared.relay_finish', 'prepared.approach_mechanism_test'].includes(choice.criterion)
+  if (!boards || !choice.expected || choice.facts.offset !== choice.capturedAt.stepIndex || !['prepared.reach_contact_stance', 'prepared.prepare_object_displacement', 'prepared.cursor_select', 'prepared.relay_finish', 'prepared.approach_mechanism_test'].includes(choice.criterion)
     || nativeCheck?.family !== 'sic_test_prepared_effects' || !after || !sessionId || receipt.restart || receipt.gameOver
     || fromLevel !== receipt.toLevel || fromLevel !== level || sequence + 1 !== receipt.sequence || !boards.before[0]?.length
     || boards.before.length !== boards.after.length || boards.before.some((row, y) => row.length !== boards.before[0]!.length
@@ -176,6 +179,9 @@ export function preparedPhysicalReturn(receipt: DirectionalReturn, choice: Captu
   const pre = /:revision:(\d+):frame:[a-f0-9]+$/.exec(observationRef), post = /:revision:(\d+):frame:([a-f0-9]+)$/.exec(after);
   if (!observationRef.startsWith(prefix) || !after.startsWith(prefix) || !pre || !post
     || Number(post[1]) !== Number(pre[1]) + 1 || nativeCheck.boardFingerprint && nativeCheck.boardFingerprint !== post[2]) return;
+  if (choice.criterion === 'prepared.reach_contact_stance' || choice.criterion === 'prepared.prepare_object_displacement')
+    return !won && receipt.frameCount === 1 && boards.frames?.length === 1 && identical(boards.after, boards.frames[0]!)
+      ? observedContactLeg(choice, receipt, boards.before, boards.after) : undefined;
   if (choice.criterion === 'prepared.approach_mechanism_test') return won ? undefined : approachReturn(choice, receipt, boards);
   if (choice.criterion === 'prepared.cursor_select') return won ? undefined : markReturn(choice.facts.cursor as CursorTrial, receipt, boards);
   return relayReturn(choice.facts.relay as Relay, choice.facts.width, receipt, won, boards);

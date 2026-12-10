@@ -104,6 +104,22 @@ export function fieldCarryStepChoice(plan: FieldCarryPlan, index: number,
         subject: noun('piece', { modifier: 'movable', location: at(b.from) }), object: at(b.to) }))),
         ...hazards.map(h => check(motion(noun('pattern'), h.from, h.to))));
     }
+    const chain = bodies.length === 2 && bodies.some(b => bodies.some(other => other.from === b.to));
+    const solo = index === 0 && !before.bodies.length && evidence[0] === direction.ref;
+    if ((chain || solo) && !bridge && !composition && localRoute?.purpose === 'reach_exit'
+      && plan.target === exit && localRoute.commands > index && after.actor !== exit) {
+      const why = sentences(chain
+        ? relate('so', action('be', { subject: pieces(bodies.map(b => b.from)), destination: { preposition: 'in', term: outline } }),
+          action('carry', { subject: command, object: such('them'), state: 'together', tense: 'should' }))
+        : action('show', { subject: noun('return', { of: noun('action', { modifier: 'earlier', evidenceActionRef: direction.ref }) }),
+            object: noun('piece', { article: 'no', modifier: 'movable', plural: true }), tense: 'past' }),
+        action('find', { subject: such('SIC'), object: noun('route', { article: 'a', of: count('command', localRoute.commands) }),
+          destination: { preposition: 'to', term: noun('exit', { location: at(exit) }) }, tense: 'past' }),
+        action('move', { subject: command, object: actor, destination: { preposition: 'to', term: at(after.actor) }, tense: 'would' }));
+      return choiceRationale(fallback.criterion, why,
+        { ...fallback.facts, grid, direction, ...(chain ? { radius, witness: memory.witness, chain } : { solo }) },
+        evidence, { goal: fallback.goal, expected });
+    }
     return choiceRationale(fallback.criterion, fallback.clause,
       { ...fallback.facts, grid, direction, ...(bodies.length ? { witness: memory.witness } : {}) },
       evidence, { goal: fallback.goal, expected });

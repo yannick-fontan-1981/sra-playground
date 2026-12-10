@@ -103,7 +103,7 @@ for (const code of scheduled) {
       };
       reading.push(item);
       appendFileSync(join(destination, 'chronological-reading.jsonl'), JSON.stringify(item) + '\n');
-      console.log('SIC_LOT3_READING ' + JSON.stringify(item));
+      if (request.series !== 'series-17') console.log('SIC_LOT3_READING ' + JSON.stringify(item));
       if (selected.has(row.sequence)) {
         const proposal = row.availableDecision?.proposal;
         const packet = { ...item, facts: step.choice?.facts ?? null, choice: step.choice ?? null,
@@ -112,7 +112,7 @@ for (const code of scheduled) {
             'route', 'contactFrontierForecast', 'mechanismForecast', 'layout', 'steps', 'sicSituationCard', 'actions'].filter(key => proposal[key] !== undefined)
             .map(key => [key, proposal[key]])) : null };
         writeFileSync(join(destination, 'action-' + row.sequence + '.json'), JSON.stringify(packet, null, 2) + '\n');
-        console.log('SIC_LOT3_PACKET ' + JSON.stringify(packet));
+        if (request.series !== 'series-17') console.log('SIC_LOT3_PACKET ' + JSON.stringify(packet));
       }
     }
     assert.equal(reading.length, native.actions, code + ': full chronological reading export');
@@ -135,5 +135,8 @@ for (const code of scheduled) {
 report.finishedAt = new Date().toISOString();
 report.verified = !failed;
 save();
-console.log('SIC_LOT3_REPORT ' + JSON.stringify(report));
+if (!failed && request.series === 'series-17') {
+  const { verify } = await import('../docs/diagnostics/sic-clarity-lot-3/verify-17.mjs');
+  verify(output,report);
+} else console.log('SIC_LOT3_REPORT ' + JSON.stringify(report));
 process.exitCode = failed ? 1 : 0;
