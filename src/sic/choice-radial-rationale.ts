@@ -12,6 +12,7 @@ export interface RadialTurnChoiceFacts {
   target: readonly number[];
   turn: number | null;
   rotationProofRef?: string;
+  witness?: { ref: string; point: NativePoint };
   predicted?: readonly number[];
   completesLayout: boolean;
   projected?: boolean;
@@ -81,7 +82,9 @@ export function radialTurnChoiceRationale(facts: RadialTurnChoiceFacts, evidence
       destination: { preposition: 'on', term: thisTile() } }));
   } else {
     clauses.push(relate('so', action('confirm', {
-      subject: noun('return', { of: noun('action', { modifier: 'earlier', evidenceActionRef: facts.rotationProofRef }) }),
+      subject: facts.witness && facts.witness.ref === facts.rotationProofRef && facts.witness.point.every(Number.isSafeInteger)
+        ? noun('click', {modifier:'earlier',location:site(facts.witness.point[0]+1,facts.witness.point[1]+1,'pixel')})
+        : noun('return', { of: noun('action', { modifier: 'earlier', evidenceActionRef: facts.rotationProofRef }) }),
       object: noun('rotation', { article: 'a', modifier: facts.turn === 1 ? 'clockwise' : 'counterclockwise' }), tense: 'past',
     }), action('supply', { subject: noun('turn', { article: 'this' }),
       object: radialOpenings(facts.predicted ?? []), destination: { preposition: 'to', term: thisTile() }, tense: 'should' }), 'comma'));

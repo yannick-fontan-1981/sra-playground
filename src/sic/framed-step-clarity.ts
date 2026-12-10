@@ -169,9 +169,8 @@ export function pairProbeFinding(previous: unknown, before: NativeRows, after: N
     }
   for (const src of changed) for (const dst of changed) {
     if (src === dst || !same(src.old,dst.now) || copies.get(src.old.join(',')) !== 1) continue;
-    // A revealed floor can match the old destination in reverse. Only
-    // attribute the pattern whose departure uncovered a uniform tile.
-    if (new Set(src.now).size !== 1 || src.old.includes(src.now[0]!)) continue;
+    // The departure may uncover a patterned tile. A repeated floor
+    // cannot identify a mobile actor in reverse (copies must equal one).
     const [x,y] = src.point, [u,v] = dst.point;
     if (Math.abs(u-x) + Math.abs(v-y) !== size) continue;
     candidates.push({from:src.point,target:dst.point});

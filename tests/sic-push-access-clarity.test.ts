@@ -21,6 +21,7 @@ test('Approach uses the selected push beyond the committed steps, without a futu
     const choice = bind(explainPushAccessStep(plan,0).choice);
     const why = renderSentence(choice.clause);
     assert.match(why, /directly to the left of the block at pixel \(29, 3\)/);
+    assert.match(why, /plan uses Right to push this block to pixel/);
     assert.ok(why.includes(firstPush + ' moves') && why.includes(commands + ' commands'));
     assert.match(renderSentence(choice.expected), /reaches pixel \(3, 1\) and the block stays in place/);
     assert.doesNotMatch(renderSentence(choice.expected), /31, 3/);

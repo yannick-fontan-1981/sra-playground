@@ -75,6 +75,8 @@ function transferClauses(grid: Grid, trace: readonly RailTransferEffect[], timin
         location: termList(...path.map(effect => position(grid, effect.arm))) }) },
     });
     if (timing === undefined) return clause;
+    if (typeof timing === 'number' && timing > 0 && clause.kind === 'action')
+      return { ...clause, afterMoves: { moves: timing, anchor: noun('shift',{article:'this'}) } };
     // All deadlines start at the same shift. Counting again from the first
     // reception would extend the projected route.
     return relate('when', clause, timing === 'next'

@@ -2,7 +2,7 @@ import type { NativePoint, NativeRows } from '../logos-engine/v6-native-types.ts
 import { cargoExpectedClause, type CargoStepForecast } from './choice-cargo-expectation.ts';
 import type { CapturedChoiceRationale } from './choice-rationale.ts';
 import type { DirectionalReturn } from './directional-return.ts';
-import { action, color, count, noun, pair, sentences, site, such, termList, type Clause, type Term } from './reasoning-english.ts';
+import { action, color, count, noun, pair, sentences, site, such, cellGroup, type Clause, type Term } from './reasoning-english.ts';
 
 const family = 'sic_pivot_cargo';
 const schema = 'sic.pivot-cargo.return.v1';
@@ -13,7 +13,7 @@ type Revision = { changed: Cells; resting: Cells; groups: number; commands: numb
 const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
 const ink = (i: unknown): i is number => typeof i === 'number' && Number.isInteger(i) && i >= 0 && i < 16;
 const at = ([x,y]: NativePoint) => site(x+1,y+1);
-const places = (cells: Cells) => termList(...[...cells].sort(([x,y],[u,v]) => y-v || x-u).map(at));
+const places = (cells: Cells) => cellGroup(...[...cells].sort(([x,y],[u,v]) => y-v || x-u).map(at));
 
 // Read the interior and the whole shell of each visible tile, even when
 // just one shell sample was enough for the planner's existing guard.

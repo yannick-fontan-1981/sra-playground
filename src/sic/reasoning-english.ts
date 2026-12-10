@@ -230,12 +230,12 @@ export type Term = { kind: 'noun'; head: Noun; article?: 'the' | 'a' | 'this' | 
   | { kind: 'site'; column: number; row: number; unit: 'cell' | 'pixel' }
   | { kind: 'count'; count: number; total?: number; head: Noun; modifier?: Modifier; contrast?: true | 'swatch'; ink?: number; state?: 'active'; literal?: true; quantity?: 'no' | 'at most' }
   | { kind: 'such'; value: 'SIC' | 'it' | 'them' | 'its place' | 'the same color' | 'level completion' }
-  | { kind: 'list'; items: readonly Term[] }
+  | { kind: 'list'; items: readonly Term[]; groupCells?: true }
   | { kind: 'pair'; left: Term; right: Term };
 
 type Action = {
-  kind: 'action'; subject?: Term; verb: keyof typeof verbs; object?: Term;
-  manner?: 'in place' | 'one cell' | 'elsewhere' | 'away' | 'temporarily';
+  kind: 'action'; afterMoves?: { moves: number; anchor: Term }; subject?: Term; verb: keyof typeof verbs; object?: Term;
+  manner?: 'in place' | 'one cell' | 'elsewhere' | 'away' | 'temporarily' | 'clockwise' | 'counterclockwise';
   state?: 'held' | 'together' | 'open' | 'closed' | 'unclear' | 'active' | 'complete' | 'visible' | 'first' | 'empty' | 'filled' | 'unchanged' | 'occupied' | 'unknown' | 'known' | 'unmatched' | 'farther' | 'unconfirmed' | 'vertical' | 'horizontal';
   origin?: Term;
   instrument?: Term;
@@ -274,6 +274,39 @@ export const compareTerms = (left: Term, relation: Extract<Clause, { kind: 'comp
   ({ kind: 'comparison', left, relation, right });
 export const sentences = (...clauses: readonly Clause[]): Clause => ({ kind: 'sentences', clauses });
 
+/** Unordered cell sets only. Keep every gap and never compact a route, a
+ * repeated position, or screen coordinates into an apparently solid run. */
+export const cellGroup = (...items: readonly Term[]): Term => ({ kind: 'list', items, groupCells: true });
+function groupedCells(items: readonly Term[]): string | undefined {
+  if (items.length < 3) return;
+  const cells = items.filter((p): p is Extract<Term,{kind:'site'}> => p.kind==='site' && p.unit==='cell'
+    && Number.isSafeInteger(p.row) && Number.isSafeInteger(p.column));
+  if (cells.length !== items.length || new Set(cells.map(p=>p.row+','+p.column)).size!==items.length) return;
+  const along = (axis: 'row'|'column') => {
+    const cross = axis === 'row' ? 'column' : 'row';
+    const lines = new Map<number,number[]>();
+    for (const p of cells) {
+      if (!lines.has(p[axis])) lines.set(p[axis],[]);
+      lines.get(p[axis])!.push(p[cross]);
+    }
+    const runs: string[]=[];
+    for (const [line,indices] of [...lines].sort(([a],[b])=>a-b)) {
+      indices.sort((a,b)=>a-b);
+      for (let i=0; i<indices.length; i++) {
+        const first=indices[i]!;
+        while (indices[i+1]===indices[i]!+1) i++;
+        const last=indices[i]!;
+        runs.push(first===last ? axis+' '+line+', '+cross+' '+first
+          : axis+' '+line+', '+cross+'s '+first+'–'+last);
+      }
+    }
+    return runs;
+  };
+  const rows=along('row'),columns=along('column');
+  const best=rows.length<=columns.length ? rows : columns;
+  if (best.length<cells.length) return new Intl.ListFormat('en',{type:'conjunction'}).format(best);
+}
+
 export function renderTerm(value: Term, palette: readonly string[] = []): string {
   switch (value.kind) {
     case 'color': return distinctInk(value.ink, palette, value.contrast);
@@ -284,7 +317,7 @@ export function renderTerm(value: Term, palette: readonly string[] = []): string
     }
     case 'reference': return value.unit + ' ' + value.index;
     case 'pair': return renderTerm(value.left, palette) + ' and ' + renderTerm(value.right, palette);
-    case 'list': return new Intl.ListFormat('en', { type: 'conjunction' }).format(value.items.map(item => renderTerm(item, palette)));
+    case 'list': return (value.groupCells ? groupedCells(value.items) : undefined) ?? new Intl.ListFormat('en', { type: 'conjunction' }).format(value.items.map(item => renderTerm(item, palette)));
     case 'site': return value.unit === 'cell' ? `row ${value.row}, column ${value.column}` : `pixel (${value.column}, ${value.row})`;
     case 'count': {
       const quantity = value.count === value.total && value.count > 1 ? (value.count === 2 ? 'both' : `all ${value.count}`)
@@ -353,7 +386,9 @@ export function renderClause(clause: Clause, palette: readonly string[] = []): s
     && subject.count === 1 && !subject.quantity && destination?.preposition === 'in'
     && destination.term.kind === 'noun' && destination.term.head === 'position' && destination.term.modifier === 'same';
   const actor = singleStay ? noun(subject.head, { modifier: subject.modifier, ink: subject.ink }) : subject;
-  return [actor && renderTerm(actor, palette), verb, complement, object && renderTerm(object, palette), state, manner,
+  const delay = clause.afterMoves;
+  const when = delay && renderTerm(count('move',delay.moves),palette)+' after '+renderTerm(delay.anchor,palette)+',';
+  return [when, actor && renderTerm(actor, palette), verb, complement, object && renderTerm(object, palette), state, manner,
     origin && `from ${renderTerm(origin, palette)}`,
     along && `along ${renderTerm(along, palette)}`,
     destination && `${destination.preposition} ${renderTerm(singleStay && destination.term.kind === 'noun' ? { ...destination.term, plural: undefined } : destination.term, palette)}`,
@@ -421,7 +456,7 @@ export function isReasoningClause(value: unknown, depth = 0, validActionEvidence
         && (t.quantity === undefined || t.quantity === 'at most' || t.quantity === 'no' && t.count === 0);
       case 'such': return ['SIC', 'it', 'them', 'its place', 'the same color', 'level completion'].includes(String(t.value));
       case 'pair': return term(t.left, n + 1) && term(t.right, n + 1);
-      case 'list': return Array.isArray(t.items) && t.items.length > 0 && t.items.every(item => term(item, n + 1));
+      case 'list': return (t.groupCells === undefined || t.groupCells === true) && Array.isArray(t.items) && t.items.length > 0 && t.items.every(item => term(item, n + 1));
       default: return false;
     }
   };
@@ -436,6 +471,10 @@ export function isReasoningClause(value: unknown, depth = 0, validActionEvidence
     case 'action': {
       if (typeof clause.verb !== 'string' || !Object.hasOwn(verbs, clause.verb)) return false;
       if (!['subject', 'object', 'origin', 'instrument', 'location', 'extent', 'along'].every(key => clause[key] === undefined || term(clause[key]))) return false;
+      if (clause.afterMoves !== undefined) {
+        const delay = clause.afterMoves as Record<string, unknown>;
+        if (!delay || typeof delay.moves!=='number' || !Number.isSafeInteger(delay.moves) || delay.moves < 1 || !term(delay.anchor)) return false;
+      }
       const destination = clause.destination as Record<string, unknown> | undefined;
       return (!destination || typeof destination.preposition === 'string' && term(destination.term))
         && (clause.purpose === undefined || child(clause.purpose)) && (clause.content === undefined || child(clause.content));

@@ -42,8 +42,8 @@ function effect(before: Pose, after: Pose, pushed: boolean) {
   return { delta, contact: { first: after.actor, last, size, landing, foothold: !!added.length } };
 }
 
-const arrive = (key: string, past = false) => action('reach', { subject: actor, object: at(key),
-  ...(past ? { tense: 'past' as const } : {}) });
+const arrive = (key: string) => action('reach', { subject: actor, object: at(key) });
+const keyTerm = (step: Step) => input(Number(step.command.action_ref.slice(6)));
 const still = (size: number, past = false) => action('stay', { subject: noun('block',
   size > 1 ? { plural: true } : {}), manner: 'in place', ...(past ? { tense: 'past' as const } : {}) });
 
@@ -70,24 +70,30 @@ export function explainPushRoute(base: ChoiceRationale, plan: PushAccessPlan, in
     const side = noun('square', { location: at(stance), relativeTo: { anchor: block(future.first),
       dx: Math.sign(x-u), dy: Math.sign(y-v), unit: 'square' } });
     criterion = 'push.reach_opposite_push_stance';
-    const focus = future.size === 1 ? noun('block', { article: 'this' }) : count('block', future.size);
-    why.push(action('reach', { subject: actor, object: side, tense: 'must',
-      purpose: action('push', { object: focus, destination: destination(future.landing) }) }));
-    why.push(action('require', { subject: noun('approach', { article: 'this' }), object: count('move', moves) }));
+    why.push(action('need', { subject: actor, object: count('move', moves),
+      purpose: action('reach', { object: side }) }));
+    const shift = future.size === 1 ? action('push', { object: noun('block', { article: 'this' }),
+      destination: destination(future.landing) }) : action('push', { object: count('block', future.size), manner: 'one cell' });
+    why.push(action('use', { subject: noun('plan'), object: keyTerm(push), purpose: shift }));
   } else if (contact) {
     const target = contact.foothold ? noun('foothold', { article: 'a', location: at(contact.landing) })
       : field.marks.includes(contact.landing) ? plate(contact.landing) : undefined;
-    const push = action('push', { subject: actor, object: contact.size === 1 ? block(contact.first) : count('block', contact.size),
-      destination: destination(contact.landing), tense: 'can' });
+    const push = contact.size === 1
+      ? action('push', { subject: keyTerm(step), object: block(contact.first), destination: destination(contact.landing), tense: 'can' })
+      : action('push', { subject: keyTerm(step), object: count('block', contact.size), manner: 'one cell',
+          location: at(contact.first), tense: 'can' });
     why.push(push);
     if (contact.foothold) why.push(action('form', { subject: noun('block', { location: at(contact.last) }),
       object: target, tense: 'can', destination: { preposition: 'on', term: noun('water') } }));
-    else if (target) why.push(action('keep', { subject: noun('block', { location: at(contact.last) }), object: target,
-      state: 'occupied', tense: 'can', destination: { preposition: 'after', term: noun('departure', { of: actor }) } }));
+    else if (target) why.push(relate('while', action('hold', { subject: block(contact.last), object: target,
+      tense: 'can' }), action('move', { subject: actor, manner: 'away' })), action('need', {
+      subject: noun('route'), object: noun('passage', { modifier: 'open' }) }));
     else if (step.after.actor === plan.goal) why.push(action('clear', { subject: noun('push', { article: 'this' }), object: goal }));
   } else if (selection.firstPush < 0) {
-    why.push(action('lead', { subject: noun('square', { modifier: 'clear', location: at(step.after.actor) }),
-      destination: { preposition: 'to', term: goal } }));
+    why.push(step.after.actor === plan.goal
+      ? action('reach', { subject: actor, object: goal, tense: 'can', instrument: keyTerm(step) })
+      : action('lead', { subject: noun('square', { modifier: 'clear', location: at(step.after.actor) }),
+        destination: { preposition: 'to', term: goal } }));
     if (before.bodies.length) why.push(action('need', { subject: noun('block', { article: 'no' }),
       purpose: action('move') }));
   } else return base;
@@ -101,7 +107,7 @@ export function explainPushRoute(base: ChoiceRationale, plan: PushAccessPlan, in
       purpose: action('form', { object: noun('foothold', { plural: true }) }) })));
   else if (index === 0 && selection.basis === 'retained') why.unshift(action('match', {
     subject: noun('return', { modifier: 'earlier' }), object: noun('prediction'), tense: 'past' }));
-  if (index === 0 || contact) why.push(action('require', { subject: noun('route', { modifier: 'remaining' }),
+  if ((index === 0 || contact) && left > 1) why.push(action('require', { subject: noun('route', { modifier: 'remaining' }),
     object: count('command', left), purpose: action('reach', { object: goal }) }));
 
   const arrival = arrive(step.after.actor);
@@ -111,6 +117,8 @@ export function explainPushRoute(base: ChoiceRationale, plan: PushAccessPlan, in
       article: 'a', location: at(contact.landing) }) })
     : action('move', { subject: block(contact.last), destination: destination(contact.landing) });
   const checks = [check(change ? relate('and', arrival, change) : arrival, 'that')];
+  if (contact && contact.size > 1) checks.push(check(action('advance', {
+    subject: count('block', contact.size), manner: 'one cell' }), 'that'));
   if (control) for (const key of field.gates) checks.push(check(action('open', {
     subject: noun('passage', { location: at(key) }) })));
   return choiceRationale(criterion, sentences(...why), { ...base.facts, marks: field.marks, gates: field.gates,
@@ -145,11 +153,11 @@ export function pushAccessFinding(receipt: DirectionalReturn, choice: CapturedCh
   } else if (contact.foothold) {
     const support = f.foothold;
     if (!support || support.at !== contact.landing || !support.water || !support.support || support.water === support.support
-      || !choice.evidence.includes(support.ref) || !choice.evidence.includes(support.crossingRef)) return;
+      || !support.crossingRef || !choice.evidence.includes(support.ref) || !choice.evidence.includes(support.crossingRef)) return;
     reports.push(action('form', { subject: block(contact.last), tense: 'past',
       object: noun('foothold', { article: 'a', location: at(contact.landing) }) }));
   } else {
-    reports.push(action('move', { subject: noun('block'), origin: at(contact.last), tense: 'past',
+    reports.push(action('move', { subject: noun('block', contact.size > 1 ? { modifier: 'last' } : {}), origin: at(contact.last), tense: 'past',
       destination: f.marks.includes(contact.landing) ? { preposition: 'onto', term: plate(contact.landing) }
         : { preposition: 'to', term: at(contact.landing) } }));
   }

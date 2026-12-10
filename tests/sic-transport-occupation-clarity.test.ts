@@ -73,12 +73,14 @@ test('Deposit requires both measured blocks, not just the count or agreement', (
 test('Learned access tests both positions without inferring a shortest route from induced geometry', () => {
   const a = make(true, 3, false, true);
   assert.doesNotMatch(a.why, /shortest/);
+  assert.match(a.why, /directly to the left of the block at row 6, column 6/);
   assert.match(a.check, /reaches row 6, column 5 and the blocks stay in place/);
   assert.match(renderSentence(a.observed()), /behind the block at row 6, column 6/);
   delete a.plan.resolutionEvidence.choice.facts.learnedAccess;
   assert.equal(a.observed(), undefined);
   const b = make(false, 3, true, true);
   assert.match(b.check, /moves onto the mark at row 6, column 7/);
+  assert.match(b.why, /both marks should be occupied/);
   assert.match(renderSentence(b.observed()), /both marks are occupied/);
   assert.equal(measuredFinding(b.receipt, b.plan, true), undefined);
 });

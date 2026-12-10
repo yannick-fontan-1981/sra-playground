@@ -81,7 +81,8 @@ export function explainTransportOccupation(base: ChoiceRationale, leg: Leg, mark
   const expected = push ? sentences(check(relate('and', arrival,
     action('move', { subject: block(from), destination })), 'that'), ...(fixed ? [check(still, 'that')] : []))
     : check(relate('and', arrival, still), 'that');
-  const reason = routed && minimum && !base.facts.vacates && !base.facts.onlyStart ? sentences(...why) : base.clause;
+  const routeLengthValid = minimum || learnedAccess && shortest === null;
+  const reason = routed && routeLengthValid && !base.facts.vacates && !base.facts.onlyStart ? sentences(...why) : base.clause;
   return choiceRationale(criterion, reason, { ...base.facts, before, predicted, marks,
     ...(learnedAccess ? { learnedAccess: true } : {}) }, base.evidence, { expected });
 }

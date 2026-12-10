@@ -143,7 +143,7 @@ export function createSicVerifyPatternChoice(): NativeFamily<Proposal> {
         steps: [{ action: command, expected_after: null, point_binding: binding,
           resolutionExplanation: {
             choice: visualPatternChoiceRationale({ options: options.length, missing: active.missing,
-              cards: active.boxes, target, option: choice.box,
+              cards: active.boxes, target, option: choice.box, optionBoxes: options.map(o => o.box), click: point,
               laws: patternLaws, relation: relation?.kind, orbit: relation?.orbit }, evidence),
             why: `${reading} Only one of the ${options.length} available cards fits at position ${active.missing + 1}.`,
             expected: 'The missing space should show the chosen card. The other cards should stay the same.',

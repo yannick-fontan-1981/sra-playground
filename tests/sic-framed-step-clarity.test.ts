@@ -10,6 +10,7 @@ test('fixed candidates and a unique third displacement require three independent
   const before=empty(), after=empty(), boxes=[[4,0,5,1],[8,10,9,11]];
   for(const rows of [before,after]) { paint(rows,0,4,6); paint(rows,10,8,6); }
   paint(before,4,4,3); paint(after,4,2,3);
+  after[4][4]=3; after[5][4]=7; // the vacated tile has its own pattern
   assert.match(renderSentence(pairProbeFinding(boxes,before,after)), /stayed in place.*different pattern moved from pixel \(5, 5\) to pixel \(5, 3\)/);
   paint(after,8,2,3);
   assert.equal(pairProbeFinding(boxes,before,after),undefined);

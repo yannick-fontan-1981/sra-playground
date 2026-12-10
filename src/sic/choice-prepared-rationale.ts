@@ -81,7 +81,12 @@ export function preparedChoiceRationale(experiment: Experiment, offset: number, 
           ...(step.passenger.pushes.length ? [action('enable', { subject: noun('placement', { modifier: 'projected' }),
             object: count('push', step.passenger.pushes.length, undefined, 'reachable') })] : [])] : []),
         check(action('move', { subject: noun(step.passenger ? 'transfer' : 'contact'), object: noun('object'), destination: { preposition: 'to', term: atCell(step.placed, contact.width) } })),
-        ...comparison), facts, goal, refs);
+        ...comparison), facts, goal, refs,
+      !step.boundary && !step.passenger && premise?.oppositeStance && premise.destinationFree
+        ? sentences(check(action('reach', { subject: noun('object', { modifier: 'movable', location: landing }),
+            object: atCell(step.placed, contact.width) })),
+          check(action('reach', { subject: noun('piece', { modifier: 'controlled', location: atCell(step.from, contact.width) }),
+            object: landing }))) : undefined);
     if (step.op === contact.transform) return emit('test_aligned_transfer',
       relate('so', action('predict', { subject: noun('alignment', { modifier: 'current' }), object: landing }),
         action('require', { subject: noun('transfer'), object: noun('test', { article: 'a' }), purpose: action('verify', { object: noun('arrival') }) })), facts, goal, refs);
@@ -252,7 +257,11 @@ export function preparedChoiceRationale(experiment: Experiment, offset: number, 
       : relate('when', action('complete', { subject: such('SIC'), object: noun('level', { modifier: 'earlier', article: 'a' }), tense: 'past' }),
         action('reach', { subject: noun('actor'), object: noun('mark', { modifier: 'matching' }), tense: 'past' })),
       action('have', { subject: noun('route', { modifier: 'measured' }), object: count('move', terminal.distance) })),
-      { terminal }, check(action('complete', { subject: noun('contact'), object: noun('level') })));
+      { terminal }, check(action('complete', { subject: noun('contact'), object: noun('level') })), evidence,
+      !unknown && !positioned && terminal.distance === 1 && terminal.to.every((v,i)=>v===terminal.goal[i])
+        ? sentences(check(action('reach', { subject: noun('piece', { modifier:'controlled' }),
+            object: noun('mark', { modifier:'matching', location:point(terminal.goal) }) })),
+          check(action('complete', { subject: such('SIC'), object: noun('level') }))) : undefined);
   }
   const config = experiment.configurationTrial;
   if (config && configurations) {

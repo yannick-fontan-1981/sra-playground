@@ -1,5 +1,5 @@
 {
-  "series": "30",
+  "series": "31",
   "groups": [
     [
       "AS66",
@@ -7,6 +7,20 @@
     ],
     [
       "SS02"
+    ],
+    [
+      "SKBN",
+      "SK48"
+    ],
+    [
+      "PIPE",
+      "SERI",
+      "GRIL"
+    ],
+    [
+      "SC25",
+      "GARE",
+      "GABA"
     ],
     [
       "WA30"
@@ -19,6 +33,13 @@
   "tests": [
     "tests/sic-slide-projection-clarity.test.ts",
     "tests/sic-framed-step-clarity.test.ts",
-    "tests/sic-push-access-clarity.test.ts"
+    "tests/sic-push-access-clarity.test.ts",
+    "tests/sic-transport-occupation-clarity.test.ts",
+    "tests/sic-visual-pattern-rank.test.ts",
+    "tests/sic-lot4-groups.test.ts",
+    "tests/sic-choice-radial-rationale.test.ts",
+    "tests/sic-radial-rotation-proof.test.ts",
+    "tests/sic-radial-primary-link.test.ts",
+    "tests/sic-radial-opening-finding.test.ts"
   ]
 }

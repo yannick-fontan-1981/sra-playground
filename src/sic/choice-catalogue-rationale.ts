@@ -58,9 +58,19 @@ function fitReason(scene: CatalogueDisplay, display: DisplayWitness, index: numb
   ];
 }
 const fixedField = () => action('stay', { subject: noun('shape', { modifier: 'visible', plural: true }), manner: 'in place' });
-const submissionCheck = (scene: CatalogueDisplay, index: number) => check(relate('or',
+function submissionCheck(scene: CatalogueDisplay, index: number, display: DisplayWitness, submitted: readonly number[]) {
+  const remaining = [...new Set(scene.controls.map(c=>c.palette))]
+    .filter(p=>p!==scene.palette && !submitted.includes(p) && display.visible.some(v=>v.palette===p && v.anchor));
+  const mark = action('mark', { subject: noun('game'), object: card(scene, index) });
+  if (remaining.length) {
+    return sentences(check(relate('or', mark, action('complete', { subject: such('SIC'), object: noun('level') }))),
+      ...remaining.map(p=>check(action('need', { subject: shape(display,p),
+        object: noun('comparison', { of: cards(p) }) }))));
+  }
+  return check(relate('or',
   action('mark', { subject: noun('game'), object: card(scene, index) }),
   action('complete', { subject: such('SIC'), object: noun('level') })));
+}
 
 /** Pure presentation of the branch's selected candidates and actual input order.
  * No future frame is accepted and no alternative command is selected here. */
@@ -73,7 +83,7 @@ export function singleCatalogueRationale(scene: CatalogueDisplay, rows: NativeRo
     const index = selected.candidates[0];
     if (selected.candidates.length !== 1 || index === undefined || !scene.cards[index] || !selected.backgrounds.length) return;
     why = sentences(...fitReason(scene, display, index));
-    expected = submissionCheck(scene, index);
+    expected = submissionCheck(scene, index, display, selected.submitted);
     goal = action('test', { object: noun('submission', { of: card(scene, index) }), instrument: gesture });
   } else if (selected.strategy === 'change_catalogue_subject') {
     const control = scene.controls.find(item => item.palette === selected.target);
@@ -163,7 +173,7 @@ export function jointCatalogueRationale(local: JointCatalogue, scene: SlottedCat
       action('remain',{subject:noun('card',{rankFromLeft:index+1,ink:scene.palette,contrast:true,location:pixel(scene.cards[index]!.point)}),object:noun('match',{modifier:'unique'}),
         destination:{preposition:'for',term:subject}})) : sentences(...fitReason(scene, display, index),
       action('preserve', { subject: noun('arrangement', { modifier: 'retained' }), object: noun('order', { of: noun('layer', { plural: true }) }) }));
-    expected = submissionCheck(scene, index);
+    expected = submissionCheck(scene, index, display, local.submitted);
     goal = action('test', { object: noun('submission', { of: card(scene, index) }), instrument: gesture });
   } else if (choice.kind === 'select') {
     const control = scene.controls.find(item => item.palette === choice.palette);
