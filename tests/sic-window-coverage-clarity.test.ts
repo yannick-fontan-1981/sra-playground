@@ -37,11 +37,11 @@ test('the two public clicks on receiver six retain different immediate colors an
   assert.equal(first.raw.facts.edit.desired, 14);
   assert.equal(first.raw.facts.edit.remainingAfter, 1);
   assert.equal(last.raw.facts.edit.remainingAfter, 0);
-  assert.match(first.why, /selected receiver at pixel \(54, 30\) to produce light gray/);
-  assert.match(first.why, /planned recoloring at pixel \(59, 29\) from cyan to red/);
+  assert.match(first.why, /selected receiver at pixel \(55, 31\) to produce light gray/);
+  assert.match(first.why, /planned recoloring at pixel \(60, 30\) from cyan to red/);
   assert.match(first.why, /1 remaining change after Click/);
-  assert.match(first.check, /planned recoloring at pixel \(59, 29\) changes from cyan to red/);
-  assert.match(last.check, /planned recoloring at pixel \(59, 29\) changes from red to light gray/);
+  assert.match(first.check, /planned recoloring at pixel \(60, 30\) changes from cyan to red/);
+  assert.match(last.check, /planned recoloring at pixel \(60, 30\) changes from red to light gray/);
   assert.match(last.why, /next change should reach the planned setting/);
   assert.match(first.why, /route of 3 commands includes 1 launch/);
   assert.match(first.check, /sequence.*other settings stay unchanged/);
@@ -57,7 +57,7 @@ test('changing a retained color or location changes only the corresponding words
   const entry = row(32), source = await propose(entry);
   const changed = windowCoverageChoice({ ...source.raw.facts, edit: { ...source.raw.facts.edit, expected: 15, point: [15, 13] } } as any, source.raw.evidence);
   const check = renderSentence(changed.expected!, entry.before.palette);
-  assert.match(check, /pixel \(15, 13\).*cyan to purple/);
+  assert.match(check, /pixel \(16, 14\).*cyan to purple/);
   assert.equal(changed.facts.edit.desired, source.raw.facts.edit.desired);
   assert.notEqual(check, source.check);
   const launch = windowCoverageChoice({ ...source.raw.facts, command: 'ACTION5', edit: null, cost: 1, eligibleCosts: [1] } as any, source.raw.evidence);
@@ -70,9 +70,9 @@ test('the field determines output versus filter, while the final target does not
   const facts = raw.facts as unknown as WindowCoverageFacts;
   const asFilter = windowCoverageChoice({ ...facts, edit: { ...facts.edit!, field: 'filter' } }, raw.evidence);
   const filterWhy = renderSentence(asFilter.clause, entry.before.palette);
-  assert.match(filterWhy, /light gray filter.*filter at pixel \(59, 29\) from cyan to red/);
+  assert.match(filterWhy, /light gray filter.*filter at pixel \(60, 30\) from cyan to red/);
   assert.doesNotMatch(filterWhy, /produce|planned recoloring/);
-  assert.match(renderSentence(asFilter.expected!, entry.before.palette), /filter at pixel \(59, 29\) changes from cyan to red/);
+  assert.match(renderSentence(asFilter.expected!, entry.before.palette), /filter at pixel \(60, 30\) changes from cyan to red/);
   const earlierGoal = windowCoverageChoice({ ...facts, edit: { ...facts.edit!, desired: 8, remainingAfter: 0 } }, raw.evidence);
   assert.match(renderSentence(earlierGoal.clause, entry.before.palette), /to produce red.*should reach the planned setting/);
   assert.equal(renderSentence(earlierGoal.expected!, entry.before.palette), check);

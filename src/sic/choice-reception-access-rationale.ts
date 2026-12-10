@@ -2,7 +2,7 @@ import { choiceRationale } from './choice-rationale.ts';
 import { action, check, count, input, noun, relate, sentences, site, termList, type Clause } from './reasoning-english.ts';
 type Point = readonly [number, number];
 type Box = readonly [number, number, number, number];
-const px = (p: Point) => site(p[0], p[1], 'pixel');
+const px = (p: Point) => site(p[0]+1, p[1]+1, 'pixel');
 const command = (ref: string) => input(Number(ref.replace(/^ACTION/, '')));
 
 export interface SupportChoiceFacts {

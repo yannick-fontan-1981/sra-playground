@@ -1,5 +1,5 @@
 import { choiceRationale } from './choice-rationale.ts';
-import { action, check, color, count, input, noun, pair, sentences, site, type Clause, type Term } from './reasoning-english.ts';
+import { action, check, count, input, noun, pair, sentences, site, type Clause, type Term } from './reasoning-english.ts';
 import type { NativeBox, NativePoint } from '../logos-engine/v6-native-types.ts';
 
 export interface WindowCoverageFacts {
@@ -9,7 +9,7 @@ export interface WindowCoverageFacts {
     receiver?: number; point?: NativePoint; receiverBox?: NativeBox; cycleDomain?: readonly (number | null)[];
     increment?: number; remainingAfter?: number };
 }
-const pixel = (point: readonly number[]) => site(point[0]!, point[1]!, 'pixel');
+const pixel = (point: readonly number[]) => site(point[0]!+1, point[1]!+1, 'pixel');
 const middle = (box: NativeBox): NativePoint => [Math.floor((box[0] + box[2]) / 2), Math.floor((box[1] + box[3]) / 2)];
 
 /** The next value and the remaining cycle come from the chosen edit, before
@@ -25,7 +25,7 @@ export function windowCoverageChoice(facts: WindowCoverageFacts, evidence: reado
     : edit?.field === 'filter' ? noun('filter', focus)
       : edit?.field === 'second_field' ? noun('recoloring', { modifier: 'planned', ...focus }) : noun('color', focus);
   const value = (number: number | null): Term => edit?.field === 'capacity' && number !== null ? count('slot', number)
-    : number === null ? noun('color', { modifier: 'all', plural: true }) : color(number);
+    : number === null ? noun('color', { modifier: 'all', plural: true }) : {kind:'color',ink:number,contrast:true};
   const clauses: Clause[] = [];
   const checks: Clause[] = [];
   if (edit) {
@@ -35,7 +35,7 @@ export function windowCoverageChoice(facts: WindowCoverageFacts, evidence: reado
         ? action('require', { subject: noun('arrangement', { modifier: 'modeled' }), object: receiver,
           purpose: action('produce', { object: value(edit.desired) }) })
         : action('require', { subject: noun('arrangement', { modifier: 'modeled' }), object: noun('filter', {
-          ...(edit.desired === null ? { with: noun('color', { modifier: 'all', plural: true }) } : { ink: edit.desired }), of: receiver }) }));
+          ...(edit.desired === null ? { with: noun('color', { modifier: 'all', plural: true }) } : { ink: edit.desired, contrast:true as const }), of: receiver }) }));
     clauses.push(action('change', { subject: command, object: setting, origin: value(edit.current),
       destination: { preposition: 'to', term: value(edit.expected) }, tense: 'should' }));
     if (edit.remainingAfter !== undefined) clauses.push(edit.remainingAfter === 0

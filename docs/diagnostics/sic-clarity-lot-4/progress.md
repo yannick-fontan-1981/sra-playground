@@ -4,6 +4,12 @@ Branche `codex/sic-clarity-lot-4`, issue de main après la PR #318 `966661d1a253
 
 [Remise et notes par jeu](delivery.md) · [Actions dans Playground](playground-actions.md) · [Index](review-index.json) · [Cas communs](common-integration.md) · [Vérification](checked.json)
 
+## Deuxième passe · retours et positions
+
+[0552cd36](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48613515330) a reproduit les 259 commandes de CRAF, MIND et HANO. Le retour des trente sélections HANO attendait la fin de la paire. Il doit être consigné dès la sélection. Les assertions sur l'ordre des adjectifs de GRIL (6e655d6f) puis sur le début de séquence MIND (19b7cd9e) ont interrompu ces essais avant la première commande. [Nouvel essai GRIL et GABA](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48613939492) sur 19e5f602.
+
+Les matrices de PORT (110/116/110) et SERI (7/49/33) sont déposées dans series-23. L'ordre est Why, Check, Observed. Prochaine vérification sur FOGW L6 A135–138, HPDL L6 A44–45 et ZIPP L6 A101. Contrôler le badge au retour avant de lire le choix suivant.
+
 ## Deuxième passe · contrôles en cours
 
 Le [rejeu a2a65831](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48612507907) confirme les 228 gestes de PORT, SERI et TICT. PORT A104 nomme l’entrée, la sortie et la paire active après le passage. SERI A29 situe les deux cartes. À TICT A48, revoir l’article et distinguer le rôle des deux marques avant de proposer la phrase. Sur WA30, 282 retours supplémentaires sont proposés après mesure, dont sept contradictions. Le registre de production reste intact.

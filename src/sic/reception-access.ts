@@ -479,7 +479,10 @@ export function createSicReceptionAccess(family = receptionAccessId): NativeFami
             : `The controlled piece reached ${position}.` : undefined;
         return { matched, seal_prefix: true, reason: reset ? 'crossing_restored_start' : matched ? 'carrier_projection_observed'
           : 'carrier_position_unconfirmed',
-          ...(description ? { observed: description } : {}) };
+          ...(description ? { observed: description } : {}),
+          ...(!reset && matched && observed && step.stage==='approach' ? {resolutionObservation:{
+            schema:'sic.request-return.v1',beforeRef:before.observation_ref,afterRef:after.observation_ref,
+            stage:step.stage,position:observed.anchor,pitch:local.layout.pitch}} : {}) };
       }
       const expected = proposal.route?.[index]?.to ?? proposal.choice.expected;
       const position = carrier(second, proposal.local.scene);
@@ -488,7 +491,9 @@ export function createSicReceptionAccess(family = receptionAccessId): NativeFami
       const observed = position ? equal(position, from) ? `The controlled piece stayed at ${where(position)}.`
         : `The controlled piece is visible at ${where(position)}.` : 'SIC could not identify a unique controlled piece in this return.';
       return { matched, seal_prefix: !matched || index + 1 >= proposal.actions.length,
-        reason: matched ? 'carrier_projection_observed' : 'compare_carrier_and_support_return', observed };
+        reason: matched ? 'carrier_projection_observed' : 'compare_carrier_and_support_return', observed,
+        ...(position && from ? {resolutionObservation:{schema:'sic.request-return.v1', beforeRef:before.observation_ref,
+          afterRef:after.observation_ref,stage:'simple',position,from}} : {}) };
     },
     record(before, after, issued, first, second, proposal, index, frames = []) {
       const observed = (board: NativeBox) => oldReceptionFrames(before, after, first, second, frames, board);
@@ -521,7 +526,17 @@ export function createSicReceptionAccess(family = receptionAccessId): NativeFami
           activation = { ...activation, ready: false, device: activation.firstDevice, at: activation.start,
             target: null, tick: 0, activation: 0, visible: true, evidence: sequence.evidence };
         }
-        return { events: [], ...(result.evidence ? { reviewEvidence: result.evidence } : {}) };
+        // Only the just-recorded return can establish persistence or a cleared badge.
+        const prev = proposal.sequence;
+        const reset = sequence.lastReset?.ref === after.observation_ref ? sequence.lastReset : undefined;
+        const observed = sequence.receipts.find(item=>!item.confirmed && !prev.receipts.some(p=>p.badge===item.badge));
+        const held = sequence.receipts.find(item=>item.confirmed && prev.receipts.some(p=>p.badge===item.badge&&!p.confirmed));
+        const badge = observed ?? held;
+        return { events: [], ...(result.evidence ? { reviewEvidence: result.evidence } : {}),
+          resolutionObservation:{schema:'sic.request-return.v1',beforeRef:before.observation_ref,afterRef:after.observation_ref,
+            stage:proposal.step.hold?'hold':'route',position:sequence.visible?sequence.at:null,
+            ...(reset ? {reset:{site:reset.excluded,turn:reset.turn,cleared:reset.clearedRequests}} : {}),
+            ...(badge ? {badge:prev.badges[badge.badge]!.box,confirmed:!observed} : {})} };
       }
       if (isActivation(proposal)) {
         if (after.levels_completed > before.levels_completed && remembered && proposal.activation.target) {

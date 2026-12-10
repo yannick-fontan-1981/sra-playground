@@ -43,9 +43,9 @@ test('the actual A69 arrival changes the visible corner color without changing t
   assert.deepEqual(next.actions, hold.proposal.actions, 'narration does not alter Right');
   const description = words(next, hold.before.palette);
   assert.equal(description.choice.facts.controlledInk, 0);
-  assert.match(description.why, /white controlled piece at pixel \(50, 10\)/);
-  assert.match(description.check, /white controlled piece at pixel \(50, 10\).*stays/);
-  assert.match(description.check, /moving piece approaches the blue support at pixel \(50, 10\)/);
+  assert.match(description.why, /white controlled piece at pixel \(51, 11\)/);
+  assert.match(description.check, /white controlled piece at pixel \(51, 11\).*stays/);
+  assert.match(description.check, /moving piece approaches the blue support at pixel \(51, 11\)/);
   assert.doesNotMatch(description.why + description.check, /cyan controlled|received|arrived|completed/);
   assert.ok(description.choice.evidence.includes(hold.decisionRef));
 });
@@ -90,12 +90,12 @@ test('A9 and A11 compare only the remaining unmeasured directions, including the
 
 test('the actual frontier and activated support keep distinct geometric and color references', () => {
   const frontier = row(4), raw = supportChoiceRationale(frontier.rawChoice.facts, frontier.rawChoice.evidence);
-  assert.match(renderSentence(raw.clause, frontier.before.palette), /reachable position at pixel \(50, 42\) minimizes the distance to the support at pixel \(50, 26\)/);
+  assert.match(renderSentence(raw.clause, frontier.before.palette), /reachable position at pixel \(51, 43\) minimizes the distance to the support at pixel \(51, 27\)/);
   for (const sequence of [47, 58, 70]) {
     const entry = row(sequence), raw = supportChoiceRationale(entry.rawChoice.facts, entry.rawChoice.evidence);
-    assert.match(renderSentence(raw.clause, entry.before.palette), /blue support at pixel \(50, 10\)/);
+    assert.match(renderSentence(raw.clause, entry.before.palette), /blue support at pixel \(51, 11\)/);
     const varied = supportChoiceRationale({ ...entry.rawChoice.facts, activeColor: 8 }, entry.rawChoice.evidence);
-    assert.match(renderSentence(varied.clause, entry.before.palette), /red support at pixel \(50, 10\)/);
+    assert.match(renderSentence(varied.clause, entry.before.palette), /red support at pixel \(51, 11\)/);
     assert.equal(varied.facts.command, raw.facts.command);
   }
 });
