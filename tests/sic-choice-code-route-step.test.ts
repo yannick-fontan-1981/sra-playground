@@ -124,6 +124,12 @@ test('a relay is a provisional endpoint, not a prediction of level completion', 
   const editContext = { ...ctx, command: click(4, 24) };
   const [reason, goal] = read(codeRouteStepChoice(adjust, evidence, editContext));
   assert.match(reason, /2 runs.*target.*Step 1 requires a downward move.*marked tile/);
+  assert.match(reason, /Switch 2 must be active at step 1/);
+  const combined = { ...adjust, wanted: ['5', '1', '0', '2'], remainingEdits: 2, selected: [4, 21], bit: 0,
+    effect: { ...run.effects![0]!, word: '5' }, effects: [{ ...run.effects![0]!, word: '5' }, ...run.effects!] };
+  const first = { ...ctx, command: click(4, 21) };
+  assert.match(read(codeRouteStepChoice(combined, evidence, first))[0], /Switch 1 and switch 3 must be active at step 1/);
+  base({ ...combined, wanted: ['3','1','0','2'] }, first);
   assert.match(goal, /Count 2 settings.*row 25, column 5/);
   base({ ...adjust, bit: 2 }, editContext);
   base({ ...adjust, remainingEdits: 2 }, editContext);

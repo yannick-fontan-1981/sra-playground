@@ -22,6 +22,8 @@ test('bind the previous click and the present outline to their own positions and
     assert.ok(observation);
     const observed = renderSentence(composePreparedReturn(observation), palette);
     assert.match(why, n === 50 ? /pixel \(26, 59\).*level 4/ : /pixel \(36, 59\).*level 6.*pixel \(16, 59\)/);
+    assert.match(why, /matching indicator marks the button.*so test the selection of this button with a click/);
+    assert.equal(why.match(/pixel/g)?.length, 2);
     assert.match(check, /blue outline at pixel \(6, 59\).*button.*symbols of both buttons/);
     assert.match(observed, /blue selection outline moved.*symbols of both buttons stayed in place/);
     assert.doesNotMatch(why + check + observed, /piece|matching pieces/);

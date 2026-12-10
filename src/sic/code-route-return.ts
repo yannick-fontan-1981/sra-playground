@@ -32,7 +32,7 @@ export function observedCodeReturn(choice: CapturedChoiceRationale, receipt: Dir
       if (boards.before[j]?.[i] === undefined || boards.before[j]?.[i] !== boards.after[j]?.[i]) return;
     const control = noun('switch', { location: site(x + 1, y + 1) });
     const change = f.nextOn ? action('become', { subject: control, state: 'active', tense: 'past' })
-      : action('be', { subject: control, state: 'active', negative: true, tense: 'past' });
+      : action('become', { subject: control, state: 'inactive', tense: 'past' });
     return sentences(change, action('stay', { subject: pair(noun('setting', { modifier: 'other', plural: true }), piece),
       state: 'unchanged', tense: 'past' }));
   }

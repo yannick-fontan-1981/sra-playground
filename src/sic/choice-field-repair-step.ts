@@ -93,12 +93,16 @@ export function fieldRepairStep(f: Facts, evidence: readonly string[], s: Snapsh
   else if (options.length > 1) clauses.push(action('have', { subject: noun('repair', { article: 'this' }),
     object: noun('support', { modifier: 'most' }), destination: { preposition: 'among', term: count('repair', options.length) } }));
   const oneResult = matches.length > 0 && matches.every(t => t.expected === matches[0]!.expected);
+  // Continuations use the same independent trials as the first click.
+  // Scope their count explicitly, without learning from the projected prefix.
+  const period = last ? { before: noun('repairPlan', { article: 'this' }) } : {};
+  const prior = last ? undefined : 'earlier';
   const countShown = sameColor || matches.length;
   const scopeOfCount = countShown < matches.length ? matches.length : undefined;
-  if (sameColor || oneResult) clauses.push(action('change', { subject: count('click', countShown, scopeOfCount, 'earlier'), tense: 'past',
+  if (sameColor || oneResult) clauses.push(action('change', { ...period, subject: count('click', countShown, scopeOfCount, prior), tense: 'past',
     object: noun('cell', { ink: f.before, ...(countShown === 1 ? { article: 'a' as const } : { article: undefined, plural: true as const }) }),
     destination: { preposition: 'to', term: color(sameColor ? f.expected : matches[0]!.expected) } }));
-  else if (matches.length) clauses.push(action('produce', { subject: count('click', matches.length, undefined, 'earlier'),
+  else if (matches.length) clauses.push(action('produce', { ...period, subject: count('click', matches.length, undefined, prior),
     tense: 'past', object: noun('cell', { ink: f.expected, article: 'no', plural: true }),
     origin: noun('cell', { ink: f.before, article: undefined, plural: true }) }));
   clauses.push(stepEffectKnown ? action('use', { object: noun('change', { modifier: 'measured' }),

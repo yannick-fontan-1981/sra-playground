@@ -53,6 +53,8 @@ test('a prefix does not transfer the initial certainty to a new output color', (
     assert.equal(choice.facts.stepEffectKnown, step);
     assert.equal(why.includes('This click tests'), !step);
   }
+  for (const n of [27, 31, 71]) assert.match(example(n).why, /Before this repair plan,/);
+  assert.doesNotMatch(example(1).why, /Before this repair plan,/);
   assert.match(example(27).why, /unchanged cell at pixel \(45, 27\) is blue.*yellow cell at pixel \(17, 31\)/);
   assert.match(example(78).why, /3 retained models predict blue.*6 earlier clicks produced no blue/);
 });

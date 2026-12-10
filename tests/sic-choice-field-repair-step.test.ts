@@ -40,7 +40,7 @@ test('a prefix may predict red before a blue trial without treating the previous
   assert.equal(raw.facts.effectKnown, true);
   assert.match(why, /action 4 supported the prediction.*predicted red at pixel \(1, 1\)/);
   assert.match(why, /unchanged cell at pixel \(4, 1\) is blue/);
-  assert.match(why, /2 earlier clicks changed yellow cells to red/);
+  assert.match(why, /Before this repair plan, 2 clicks changed yellow cells to red/);
   assert.match(why, /This click tests/);
   assert.match(check, /pixel \(2, 1\) changes in place from yellow to blue and the rest of the pattern stays unchanged/);
 });
@@ -50,7 +50,7 @@ test('two independent supporting returns including this color allow reuse despit
   s.facts.effectKnown = false;
   const v = render(s);
   assert.equal(v.raw.facts.stepEffectKnown, true);
-  assert.match(v.why, /2 earlier clicks changed yellow cells to blue.*Use the measured change/);
+  assert.match(v.why, /Before this repair plan, 2 clicks changed yellow cells to blue.*Use the measured change/);
   assert.doesNotMatch(v.why, /This click tests/);
 });
 test('three intact sources can predict a color that previous clicks did not establish', () => {
@@ -63,7 +63,7 @@ test('three intact sources can predict a color that previous clicks did not esta
   s.facts.candidates = [{ point: [1, 0], support: 3 }];
   const v = render(s);
   assert.match(v.why, /pixel \(4, 1\), pixel \(1, 2\), and pixel \(3, 2\) are blue/);
-  assert.match(v.why, /produced no blue cells from yellow cells/);
+  assert.match(v.why, /Before this repair plan, 2 clicks produced no blue cells from yellow cells/);
   assert.doesNotMatch(v.why, /tied repairs/);
 });
 const changes: [string, (s: Sample) => void][] = [
@@ -133,7 +133,7 @@ test('mixed prior colors count only the matching target for this step', () => {
   const s = sample();
   s.facts.priorRewrites[1] = trial(3, 1);
   const { why, raw } = render(s);
-  assert.match(why, /1 of 2 earlier clicks changed a yellow cell to blue/);
+  assert.match(why, /Before this repair plan, 1 of 2 clicks changed a yellow cell to blue/);
   assert.equal(raw.facts.stepEffectKnown, true);
   assert.deepEqual(raw.facts.effectSupportScope, { initialColor: 2, independentReturns: 2,
     matchingTargetReturns: 1, requiredIndependentReturns: 2 });

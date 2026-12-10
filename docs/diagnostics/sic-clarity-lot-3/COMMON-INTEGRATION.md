@@ -241,3 +241,7 @@ Les noms de teintes claires sont précisés uniquement si le terme demande de di
 ## Série 11 · Mesures qui ne sont pas interchangeables
 
 Les observations doivent distinguer les pixels hors silhouettes et les pixels hors cases (SS01 A444), une occupation fugitive et un maintien sur plusieurs images (POLA A38 et A40), les couches encore visibles et les couches réellement retirées (STCK A50). Les preuves de chaque retour sont indexées dans [le manifeste 11](series-11-manifest.json). Le passage au départ après A279 est une récupération comptabilisée. Aucun de ces constats ne doit apparaître dans le choix antérieur.
+
+## Série 13 · Portée temporelle et consigne mesurée
+
+Le complément temporel du composeur borne les essais cités par une continuation à ceux connus avant le plan. La clause conserve le même jeu de preuves indépendantes et l’identité de la couleur. Le nouveau repère de commutateur est numéroté à partir de 1 depuis le haut de la colonne contrôlée. Son numéro et son activation voulue viennent du même mot mesuré que le trajet. La grammaire de l’état inactif exige de confronter les deux images pour affirmer un changement. Le témoin DNOI reste exclu des propositions du lot.

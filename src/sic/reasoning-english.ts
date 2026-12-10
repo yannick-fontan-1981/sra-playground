@@ -133,6 +133,7 @@ const verbs = {
   toggle: ['toggle', 'toggles', 'toggled'], clear: ['clear', 'clears', 'cleared'],
   deliver: ['deliver', 'delivers', 'delivered'], synchronize: ['synchronize', 'synchronizes', 'synchronized'],
   reverse: ['reverse', 'reverses', 'reversed'], insert: ['insert', 'inserts', 'inserted'],
+  deactivate: ['deactivate', 'deactivates', 'deactivated'],
   activate: ['activate', 'activates', 'activated'],
   extend: ['extend', 'extends', 'extended'], shorten: ['shorten', 'shortens', 'shortened'],
   narrow: ['narrow', 'narrows', 'narrowed'], resize: ['resize', 'resizes', 'resized'],
@@ -200,7 +201,7 @@ export type Term = { kind: 'noun'; head: Noun; article?: 'the' | 'a' | 'this' | 
     relativeTo?: { anchor: Term; dx: number; dy: number; unit: 'cell' | 'square' }; evidenceActionRef?: string }
   | { kind: 'color'; ink: number; distinguishTint?: true }
   | { kind: 'input'; command: number; point?: readonly [number, number] }
-  | { kind: 'reference'; unit: 'level' | 'frame' | 'action' | 'step'; index: number }
+  | { kind: 'reference'; unit: 'level' | 'frame' | 'action' | 'step' | 'switch'; index: number }
   | { kind: 'site'; column: number; row: number; unit: 'cell' | 'pixel' }
   | { kind: 'count'; count: number; total?: number; head: Noun; modifier?: Modifier; ink?: number; distinguishTint?: true; state?: 'active'; literal?: true; quantity?: 'no' | 'at most' }
   | { kind: 'such'; value: 'SIC' | 'it' | 'them' | 'its place' | 'the same color' | 'level completion' }
@@ -210,7 +211,8 @@ export type Term = { kind: 'noun'; head: Noun; article?: 'the' | 'a' | 'this' | 
 type Action = {
   kind: 'action'; subject?: Term; verb: keyof typeof verbs; object?: Term;
   manner?: 'in place' | 'one cell' | 'elsewhere' | 'away' | 'temporarily' | 'clockwise' | 'counterclockwise';
-  state?: 'held' | 'together' | 'open' | 'closed' | 'unclear' | 'active' | 'complete' | 'visible' | 'first' | 'empty' | 'filled' | 'unchanged' | 'occupied' | 'unknown' | 'known' | 'unmatched' | 'farther' | 'unconfirmed';
+  state?: 'held' | 'together' | 'open' | 'closed' | 'unclear' | 'active' | 'inactive' | 'complete' | 'visible' | 'first' | 'empty' | 'filled' | 'unchanged' | 'occupied' | 'unknown' | 'known' | 'unmatched' | 'farther' | 'unconfirmed';
+  before?: Term;
   origin?: Term;
   instrument?: Term;
   location?: Term;
@@ -234,7 +236,7 @@ export const noun = (head: Noun, fields: Omit<Extract<Term, { kind: 'noun' }>, '
 export const input = (command: number, point?: readonly [number, number]): Term => ({ kind: 'input', command, point });
 export const color = (ink: number): Term => ({ kind: 'color', ink });
 export const tint = (ink: number): Term => ({ kind: 'color', ink, distinguishTint: true });
-export const reference = (unit: 'level' | 'frame' | 'action' | 'step', index: number): Term => ({ kind: 'reference', unit, index });
+export const reference = (unit: 'level' | 'frame' | 'action' | 'step' | 'switch', index: number): Term => ({ kind: 'reference', unit, index });
 export const site = (column: number, row: number, unit: 'cell' | 'pixel' = 'cell'): Term => ({ kind: 'site', column, row, unit });
 export const count = (head: Noun, count: number, total?: number, modifier?: Modifier, state?: 'active'): Extract<Term, { kind: 'count' }> =>
   ({ kind: 'count', head, count, total, modifier, state });
@@ -329,7 +331,8 @@ export function renderClause(clause: Clause, palette: readonly string[] = []): s
     : tense === 'may' ? `may${negative ? ' not' : ''} ${base}` : tense === 'can' ? `can${negative ? 'not' : ''} ${base}`
     : negative ? `${tense === 'past' ? 'did' : plural(subject) ? 'do' : 'does'} not ${base}`
       : tense === 'past' ? past : subject && !plural(subject) ? singular : base;
-  return [subject && renderTerm(subject, palette), verb, object && renderTerm(object, palette), state, manner,
+  return [clause.before && 'before ' + renderTerm(clause.before, palette) + ',',
+    subject && renderTerm(subject, palette), verb, object && renderTerm(object, palette), state, manner,
     origin && `from ${renderTerm(origin, palette)}`,
     along && `along ${renderTerm(along, palette)}`,
     destination && `${destination.preposition} ${renderTerm(destination.term, palette)}`,
@@ -387,7 +390,7 @@ export function isReasoningClause(value: unknown, depth = 0, validActionEvidence
             && ['cell', 'square'].includes(String(r.unit));
         })());
       case 'input': return finite(t.command) && (t.point === undefined || Array.isArray(t.point) && t.point.length === 2 && t.point.every(finite));
-      case 'reference': return ['level', 'frame', 'action', 'step'].includes(String(t.unit)) && finite(t.index);
+      case 'reference': return ['level', 'frame', 'action', 'step', 'switch'].includes(String(t.unit)) && finite(t.index);
       case 'site': return ['cell', 'pixel'].includes(String(t.unit)) && finite(t.column) && finite(t.row);
       case 'count': return typeof t.head === 'string' && Object.hasOwn(nouns, t.head) && finite(t.count)
         && (t.ink === undefined || finite(t.ink))
@@ -409,7 +412,7 @@ export function isReasoningClause(value: unknown, depth = 0, validActionEvidence
       && (clause.punctuation === undefined || ['comma', 'semicolon'].includes(String(clause.punctuation))) && child(clause.lead) && child(clause.follow);
     case 'action': {
       if (typeof clause.verb !== 'string' || !Object.hasOwn(verbs, clause.verb)) return false;
-      if (!['subject', 'object', 'origin', 'instrument', 'location', 'extent', 'along'].every(key => clause[key] === undefined || term(clause[key]))) return false;
+      if (!['subject', 'object', 'before', 'origin', 'instrument', 'location', 'extent', 'along'].every(key => clause[key] === undefined || term(clause[key]))) return false;
       const destination = clause.destination as Record<string, unknown> | undefined;
       return (!destination || typeof destination.preposition === 'string' && term(destination.term))
         && (clause.purpose === undefined || child(clause.purpose)) && (clause.content === undefined || child(clause.content));

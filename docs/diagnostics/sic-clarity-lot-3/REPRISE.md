@@ -1,5 +1,13 @@
 # Reprise — SIC explicabilité, lot 3
 
+## 10 décembre · Préparation de 13
+
+Dernière tête vérifiée `ef20ec97a0d61a4b56b2810769cd3b4d9825eaef`. Le vérificateur complet confirme 660 gestes et 883 propositions pour 1 097 champs hérités sur 03–11. Série 12 sur `004bbcd68f1dcdadb6d32a19713e1028d70c7b19`, [run 48608730316](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48608730316). La continuité de ses sources s’exécute dans une copie distincte des modifications de 13. Les résultats ne sont pas interchangeables.
+
+Deux corrections issues des revues. À chaque continuation d’une réparation de motif, dater le nombre d’essais du début du plan. Les clics intermédiaires ne doivent modifier ni la preuve initiale ni la couleur jugée démontrée. Pour les itinéraires avec obstacle, indiquer les interrupteurs requis par le déplacement à préparer, puis l’édition à réaliser. L’extinction vient du changement d’état mesuré. La position du bouton marqué est citée une fois pour le témoin et une fois pour le nouveau clic. TypeScript global et 82 tests ciblés passent localement.
+
+**Suite immédiate** — contrôler les trois jeux de 12, puis les 48 gestes TN36 et les 78 de SYME avec les 59 gestes DNOI en témoin. Reprendre 09 et 10 comme bases textuelles. Les notes de 3,7 et 4,2 restent attachées à ces sources en attendant le nouveau rejeu.
+
 ## 10 décembre · 11 relue, gel 12 demandé
 
 Dernière tête vérifiée `004bbcd68f1dcdadb6d32a19713e1028d70c7b19`, [run 48608730316](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48608730316). Producteurs de 12 sur `2110aaed7dc67669f69286ff53317d981201bf91`. Les 82 tests et le typecheck concernent ces fichiers locaux. Le rejeu de 12 reste à qualifier.

@@ -32,6 +32,8 @@ test('turning one switch on is not a movement or the effect of a future run', ()
   assert.match(render(edit)!, /switch at row 10, column 5 became active.*other settings and the piece stayed unchanged/);
   for (const patch of [{ beforeRef: 'earlier' }, { point: [4, 8] }, { afterRef: beforeRef }, { values: [7, 0] }])
     assert.equal(render({ ...edit, ...patch }), undefined);
+  assert.match(record({ ...f, nextOn: false }, edit, 'program_edit_observed', false, after, before)!,
+    /switch at row 10, column 5 became inactive/);
   after[4]![3] = 7;
   assert.equal(render(edit), undefined);
 });

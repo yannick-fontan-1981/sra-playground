@@ -171,11 +171,17 @@ function routeStep(f: CodeProgramFacts, evidence: readonly string[], { command, 
     const movement = steps[column]!;
     why.push(action('require', { subject: stage, object: movement.kind === 'noun' && movement.head === 'step'
       ? noun('move', { article: 'a', modifier: movement.modifier }) : movement,
-      purpose: action('reach', { object: destination }) }),
-      action(nextOn ? 'activate' : 'toggle', { object: control,
+      purpose: action('reach', { object: destination }) }));
+    // The first edit alone cannot explain a multi-switch instruction.
+    // Reuse the validated order and the same most-significant-bit convention.
+    const required = settings.flatMap((_, j) => Number(wanted[column]) & 2 ** (settings.length - 1 - j)
+      ? [reference('switch', j + 1)] : []);
+    why.push(action('be', { subject: required.length ? termList(...required) : noun('switch', { plural: true, modifier: 'all' }),
+      tense: 'must', state: required.length ? 'active' : 'inactive', location: stage }),
+      action(nextOn ? 'activate' : 'deactivate', { object: control,
         purpose: action('prepare', { object: noun('instruction', { article: 'this' }) }) }));
     const change = nextOn ? action('become', { subject: control, state: 'active' })
-      : action('be', { subject: control, state: 'active', negative: true });
+      : action('become', { subject: control, state: 'inactive' });
     const expected = sentences(ordinal(bit, column), check(relate('while', change,
       action('stay', { subject: pair(noun('setting', { modifier: 'other', plural: true }), piece), state: 'unchanged' })), 'that'));
     return choiceRationale('code.prepare_measured_route', sentences(...why), { ...facts, settingBox: box }, evidence, { expected });
