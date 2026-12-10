@@ -112,7 +112,7 @@ export function feedbackChoiceRationale(facts: FeedbackChoiceFacts, evidence: re
       clauses.push(relate('if', action('predict', { subject: noun('model'), object: { ...count('answer', facts.worstResidual, undefined, 'remaining'), quantity: 'at most' } }),
         action('contradict', { subject: noun('feedback', { modifier: 'positional' }), object: noun('trial', { modifier: 'complete' }),
           destination: { preposition: 'after', term: noun('submission') } })));
-      clauses.push(action('minimize', { subject: noun('trial', { modifier: 'selected' }), object: noun('count', { modifier: 'worst-case', of: noun('answer', { plural: true }) }),
+      clauses.push(action('minimize', { subject: noun('trial', { article: 'this' }), object: noun('count', { modifier: 'worst-case', of: noun('answer', { plural: true }) }),
         destination: { preposition: 'among', term: facts.evaluatedTrials === undefined
           ? noun('trial', { modifier: 'compared', plural: true }) : count('trial', facts.evaluatedTrials, undefined, 'compared') } }));
     }

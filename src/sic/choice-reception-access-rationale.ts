@@ -47,8 +47,8 @@ export function supportChoiceRationale(f:SupportChoiceFacts,evidence:readonly st
       if (f.stage === 'hold') {
         clauses.push(action('stay', { subject: controlled, tense: 'should', destination: { preposition: 'on', term: support }, purpose: check(pendingChange) }));
       } else {
-        clauses.push(action('lead', { subject: noun('route', { modifier: 'shortest', of: count('command', f.distance!) }),
-          destination: { preposition: 'to', term: noun('support', { modifier: 'unserved', ink: f.activeColor, location: px(f.target) }) } }));
+        clauses.push(action('require', { subject: noun('route', { modifier: 'shortest' }), object: count('command', f.distance!),
+          purpose: action('reach', { object: noun('support', { modifier: 'unserved', ink: f.activeColor, location: px(f.target) }) }) }));
         if (f.from && f.to && f.from[0] === f.to[0] && f.from[1] === f.to[1]) clauses.push(action('stay', {
           subject: controlled, location: px(f.to), purpose: action('change', { object: noun('timing', { of: noun('arrival') }) }) }));
         // A long approach cannot yet establish occupancy or settle a request.

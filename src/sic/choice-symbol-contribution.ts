@@ -125,14 +125,15 @@ export function symbolContributionChoiceRationale(facts: SymbolContributionChoic
   switch (facts.instruction) {
     case 'select_indicated_symbol':
       goal = action('select', { object: symbol, instrument: input(6, facts.target) });
-      clause = facts.transferred ? sentences(
-        action('be', { subject: noun('symbol', { ...(value === undefined ? {} : { ink: value }), location: target }),
-          destination: { preposition: 'in', term: noun('stock') } }),
-        ...(facts.recipeInput && row?.left_values.length && row.right_values.length && value !== undefined && row.left_values.includes(value)
-          ? [action('need', { subject: recipe, object: quantities(row.left_values), purpose: action('produce', { object: quantities(row.right_values) }) }), ...later]
-          : [action('need', { subject: facts.recipeInput ? recipe : noun('request', { modifier: 'open', ...(facts.demand ? {
+      // Put the consuming recipe before the stock location when the selected
+      // symbol is a measured operand. Keep the later demands in plan order.
+      const inStock = action('be', { subject: noun('symbol', { ...(value === undefined ? {} : { ink: value }), location: target }),
+        destination: { preposition: 'in', term: noun('stock') } });
+      clause = facts.transferred ? facts.recipeInput && row?.left_values.length && row.right_values.length && value !== undefined && row.left_values.includes(value)
+        ? sentences(action('need', { subject: recipe, object: quantities(row.left_values), purpose: action('produce', { object: quantities(row.right_values) }) }), inStock, ...later)
+        : sentences(inStock, action('need', { subject: facts.recipeInput ? recipe : noun('request', { modifier: 'open', ...(facts.demand ? {
           location: pixel([(facts.demand.box[0]+facts.demand.box[2])/2,(facts.demand.box[1]+facts.demand.box[3])/2]) } : {}) }),
-          object: noun('symbol', { article: 'this' }) })]))
+          object: noun('symbol', { article: 'this' }) }))
         : sentences(action('mark', { subject: noun('guide'), object: symbol, location: target }),
           action('select', { subject: such('SIC'), object: noun('symbol', { article: 'this' }), tense: 'must',
             purpose: action('use', { object: such('it') }) }));
