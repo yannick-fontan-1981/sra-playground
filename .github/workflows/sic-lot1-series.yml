@@ -10,7 +10,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        series: [exchange, diversion, tool]
+        series: [crossing]
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     env:

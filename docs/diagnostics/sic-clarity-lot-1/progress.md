@@ -1,5 +1,11 @@
 # SIC — clarté du lot 1
 
+## 10 décembre · Campagne 2 · Relier la préparation au précédent
+
+[Troisième installation](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48640210821) contrôlée sur `96013be6` et poussée dans `2ede2e5a222283ae0e3260b7bc24e33a75c6cd6d`. Les deux modes et les liens de SS04, TU93, CD82 et DC22 sont validés. Les [quatre catalogues](campaign-2/series-03-results.json) comptent 372, 251, 151 et 57 blancs.
+
+Sur ETAG, la revue de `195f23c1` relève 220 nouvelles observations mais seulement cinq Why déjà qualifiés. À A131, un seul essai avec le sol prolongé a été retenu, en L2 à A8. Le motif opposé a échoué à A13. Le retour ultérieur d’A83, dans cet autre contexte, ne constitue pas un deuxième précédent pour le geste considéré. La révision des observations ne représente pas une numérotation des commandes. La phrase cite le niveau du témoin et ses deux références restent dans les preuves. Le changement distingue la marche jusqu’à l’ouverture du test effectif et l’hypothèse d’une connexion de sa confirmation. Quatre tests isolés réussis avant gel. Prochain contrôle sur le parcours ETAG uniquement, puis comparaison des 822 champs et des anciennes admissions.
+
 ## 10 décembre · Campagne 2 · Quatre contre-exemples rejoués
 
 Les treize catalogues de la [deuxième installation](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48637507760) sont vérifiés à la tête `d0a420c6558e40b53ed812c382260ad7bf266dcf`. Les deux modes couvrent chacun 4 953 champs et 3 302 images. 152 actions ciblées, 52 liens et 2 019 champs blancs.
