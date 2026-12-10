@@ -309,8 +309,11 @@ export function gaugeChoiceRationale(facts: GaugeChoiceFacts, evidence: readonly
           : action('change', { subject, object: extendsBar ? noun('direction', { of: noun('extension', { modifier: 'next' }) }) : noun('orientation', { of: bar }) }));
       }
       const omitted = action('issue', { subject: such('SIC'), object: noun('press', { modifier: 'current' }), negative: true });
-      if (dependency.omission === 'misaligned') why.push(relate('if', action('leave', { subject: noun('route', { modifier: 'retained' }), object: mark,
-        location: at(dependency.without), tense: 'would' }), omitted));
+      // The alignment clause identifies this mark by its measured position.
+      // The counterfactual has only one location, the projected end of the route.
+      if (dependency.omission === 'misaligned') why.push(relate('if', action('leave', { subject: noun('route', { modifier: 'retained' }),
+        object: noun('mark', { article: 'this', ink: facts.markerInk }), location: at(dependency.without),
+        tense: dependency.conditional ? 'may' : 'would' }), omitted));
       else {
         const obstruction = dependency.omission === 'divider' ? noun('separator') : dependency.omission === 'length' ? noun('limit', { of: noun('length') })
           : dependency.omission === 'field' ? noun('border', { of: noun('field') }) : dependency.omission === 'overlap' ? noun('overlap', { of: noun('bar', { plural: true }) })

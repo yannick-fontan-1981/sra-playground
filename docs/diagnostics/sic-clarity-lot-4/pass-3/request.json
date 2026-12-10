@@ -1,12 +1,11 @@
 {
-  "series": "33",
+  "series": "37",
   "groups": [
     [
-      "WA30"
+      "S5I5"
     ]
   ],
   "tests": [
-    "tests/sic-delivery-contact-return.test.ts",
-    "tests/sic-framed-step-clarity.test.ts"
+    "tests/sic-lot4-groups.test.ts"
   ]
 }

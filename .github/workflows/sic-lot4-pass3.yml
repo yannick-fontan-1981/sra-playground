@@ -5,7 +5,6 @@ on:
     paths: ['docs/diagnostics/sic-clarity-lot-4/pass-3/request.json']
 permissions:
   contents: read
-  actions: read
 jobs:
   plan:
     runs-on: ubuntu-24.04
@@ -17,30 +16,10 @@ jobs:
           persist-credentials: false
           sparse-checkout: |
             docs/diagnostics/sic-clarity-lot-4/pass-3
-            tests
-            src/sic
       - id: plan
         run: |
           node -e "const {groups}=require('./docs/diagnostics/sic-clarity-lot-4/pass-3/request.json'); console.log('groups='+JSON.stringify(Object.keys(groups)))" >> "$GITHUB_OUTPUT"
-          git grep -lE 'width of .*pixels|all .*tiles occupy|submissionEvidence|temporary placement|moves after this shift|patterns\\.unique|rotationProofRef|test_terminal_contact' -- src/sic tests || true
-  prior:
-    if: ${{ needs.plan.outputs.groups == '["0"]' }}
-    needs: plan
-    runs-on: ubuntu-24.04
-    steps:
-      - uses: actions/download-artifact@v4
-        with:
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-          run-id: 48633819752
-          name: lot4-59a57c18af80d2e2f5abcbf2029f437d7ab4aa61-5-1
-          path: /tmp/prior
-      - name: Identify the incomplete receipt
-        run: |
-          node - <<'JS'
-          const fs=require("fs"),r=JSON.parse(fs.readFileSync('/tmp/prior/candidate.jsonl','utf8'))
-          const {code,status,reason,message,levels,actions,levelStats}=r
-          console.log('SIC_PRIOR '+JSON.stringify({code,status,reason,message,levels,actions,levelStats}))
-          JS
+
   review:
     needs: plan
     strategy:
