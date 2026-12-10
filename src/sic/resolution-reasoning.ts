@@ -1,3 +1,4 @@
+import { physicalResult } from './physical-results.ts';
 import { measuredFinding } from './measured-finding.ts';
 import type { DirectionalReturn } from './directional-return.ts';
 import type { ContactFinding } from './contact-discoveries.ts';
@@ -345,7 +346,8 @@ export function projectResolutionReasoning(receipt: DirectionalReturn, plan: Nat
     choice.capturedAt.observationRef, receipt.nativeCheck?.observationRef ?? '');
   const inputFinding = inputReturn ? composeInputReturn(inputReturn) : undefined;
   const fieldFinding = observedFieldReturn(plan, receipt, won, boards);
-  const measured = measuredFinding(receipt, plan, won, boards);
+  const measured = measuredFinding(receipt, plan, won, boards)
+    ?? (boards && plan?.family === receipt.nativeCheck?.family ? physicalResult(receipt, choice, won, boards) : undefined);
   const finding = compartment ? composeCompartmentReturn(compartment) : prepared ? composePreparedReturn(prepared)
     : inputFinding ?? routeFinding ?? fieldFinding ?? measured ?? legacy?.finding ?? observedBoardClause(receipt, won);
   return {

@@ -1,3 +1,4 @@
+import { gridRecord } from './physical-results.ts';
 import { geometricComponents } from '../logos-engine/v6-native-observer.ts';
 import type { NativeBox, NativeCommand, NativeFamily, NativeObservation, NativePoint, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { observedPatternArrival, observedSettledRegions, observedTrackedRegions } from './completion-evidence.ts';
@@ -1168,7 +1169,8 @@ export function createSicNavigateRevealedGrid(): NativeFamily<Proposal> {
               : 'The piece landed on a different tile. The next route uses the observed position.');
       const focus = navigationDetailFocus(local.grid, local.last.position, choice.entry ?? choice.target, navigationDestination(local));
       const resolutionAnimation = observedTrackedRegions(frames, second, focus) ?? observedSettledRegions(first, second, focus);
-      return { events: [], ...(reviewEvidence ? { reviewEvidence } : {}), ...(resolutionAnimation ? { resolutionAnimation } : {}) };
+      return { events: [], resolutionObservation: gridRecord(local.grid, local.last, returned, choice.target,
+        before.observation_ref, after.observation_ref), ...(reviewEvidence ? { reviewEvidence } : {}), ...(resolutionAnimation ? { resolutionAnimation } : {}) };
     },
     state: () => ({ state }),
     restore(value: NativeRecord) { state = structuredClone(value.state as State | null); },

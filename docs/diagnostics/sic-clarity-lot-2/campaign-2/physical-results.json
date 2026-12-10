@@ -1,0 +1,517 @@
+{
+  "run": 48573613590,
+  "status": "Editorial proposals on existing receipts. Grid records reconstructed for the baseline only. No admission or browser claim.",
+  "games": [
+    {
+      "code": "SNAR",
+      "source": "fb3ba5155ed0f95a2fd41c57be6899fd77dc68c5",
+      "fields": [
+        {
+          "sequence": 103,
+          "level": 5,
+          "criterion": "grid_detail.timed_route",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:103:frame:938ac9d69dd5da6b",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:104:frame:883dbf22746615f1",
+          "field": "result",
+          "legacy": "The piece stayed in place. The projected entry remains unverified.",
+          "old": [
+            "A pattern moved from pixel (23, 36) to pixel (23, 32).",
+            "The return contradicted the prediction after Up."
+          ],
+          "composed": "The controlled piece stayed at row 8, column 6. An obstacle occupied the targeted cell at row 7, column 6. The entry at row 7, column 6 remains unconfirmed.",
+          "exactFieldDigest": "9bd167a3fa830679c3e28022daa70bd9edcf0f4397547d27b8f6b3f3131cfd18"
+        },
+        {
+          "sequence": 104,
+          "level": 5,
+          "criterion": "grid_detail.wait_predicted_hazard",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:104:frame:883dbf22746615f1",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:105:frame:6a60863c9e410315",
+          "field": "result",
+          "legacy": "The pulse changed a closed passage into an opening.",
+          "old": [
+            "1131 pixels changed."
+          ],
+          "composed": "The controlled piece stayed at row 8, column 6. The crossing at row 7, column 6 remained occupied. The passage at row 8, column 7 opened after Space. The reserve changed from 3 pulses to 2 pulses.",
+          "exactFieldDigest": "7db8bd863317428ac0712c4b62b24b41b2fac6be6a0cd934768152e59e5d614a"
+        },
+        {
+          "sequence": 105,
+          "level": 5,
+          "criterion": "grid_detail.timed_route",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:105:frame:6a60863c9e410315",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:106:frame:a4c44326ec6d9c96",
+          "field": "result",
+          "legacy": "The piece reached the projected tile.",
+          "old": [
+            "654 pixels changed.",
+            "The return supported the prediction after Right."
+          ],
+          "composed": "The controlled piece moved from row 8, column 6 to row 8, column 7.",
+          "exactFieldDigest": "7c2c9a389205a307d3fe2ef00e9483748614d0906f8efec6a9dbc656761b9431"
+        },
+        {
+          "sequence": 106,
+          "level": 5,
+          "criterion": "grid_detail.timed_route",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:106:frame:a4c44326ec6d9c96",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:107:frame:d29ac692b4919765",
+          "field": "result",
+          "legacy": "The piece reached the projected tile.",
+          "old": [
+            "14 pixels changed.",
+            "The return supported the prediction after Right."
+          ],
+          "composed": "The controlled piece moved from row 8, column 7 to row 8, column 8.",
+          "exactFieldDigest": "2709c5d7cf7d55b43d25b90bdc93c1554b93c8384e5b766f3309b46e76e5f6fd"
+        },
+        {
+          "sequence": 114,
+          "level": 5,
+          "criterion": "grid_detail.wait_predicted_hazard",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:114:frame:fdbefcc10fab6cf6",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:115:frame:abcb53c4b8192c68",
+          "field": "result",
+          "legacy": "The controlled piece stayed in place as the scene changed.",
+          "old": [
+            "44 pixels changed."
+          ],
+          "composed": "The controlled piece stayed at row 6, column 12. The obstacle left the crossing at row 7, column 12. No new passage opened.",
+          "exactFieldDigest": "f35f31d1f92f41e18253f977898ab523e7a15c2358df6f7faaca2a4e3fb7d9d5"
+        },
+        {
+          "sequence": 115,
+          "level": 5,
+          "criterion": "grid_detail.timed_route",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:115:frame:abcb53c4b8192c68",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:116:frame:c63193f51d78c0a2",
+          "field": "result",
+          "legacy": "The piece reached the projected tile.",
+          "old": [
+            "644 pixels changed.",
+            "The return supported the prediction after Down."
+          ],
+          "composed": "The controlled piece moved from row 6, column 12 to row 7, column 12.",
+          "exactFieldDigest": "d4872d96002359d2a81ccb8b607b68f58798b2e65b4549c6bb802a831ab6f9f7"
+        },
+        {
+          "sequence": 158,
+          "level": 6,
+          "criterion": "grid_detail.protected_alternate",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:158:frame:8d2e7f73152a26bd",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:159:frame:aac2d39538aa5525",
+          "field": "result",
+          "legacy": "The piece reached the projected tile.",
+          "old": [
+            "125 pixels changed.",
+            "The return supported the prediction after Left."
+          ],
+          "composed": "The controlled piece moved from row 5, column 12 to row 5, column 11.",
+          "exactFieldDigest": "a1e409fa5305cd13e3f4c1a18210760e8af9ea8ab4e3cf3e8aca4d27c6face1e"
+        },
+        {
+          "sequence": 159,
+          "level": 6,
+          "criterion": "grid_detail.continue_guarded_route",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:159:frame:aac2d39538aa5525",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:160:frame:76415750c043a9f5",
+          "field": "result",
+          "legacy": "The piece reached the projected tile.",
+          "old": [
+            "12 pixels changed.",
+            "The return supported the prediction after Up."
+          ],
+          "composed": "The controlled piece moved from row 5, column 11 to row 4, column 11.",
+          "exactFieldDigest": "169f4bbcd1af9e1289ab0a08367f5a4664259cdba67cb64ef97f931328595466"
+        }
+      ]
+    },
+    {
+      "code": "RE86",
+      "source": "fb3ba5155ed0f95a2fd41c57be6899fd77dc68c5",
+      "fields": [
+        {
+          "sequence": 411,
+          "level": 8,
+          "criterion": "marker_stop.contact_shape_on_selected_route",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:411:frame:3feee920a6f0bfdb",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:412:frame:ec67387e4e855d47",
+          "field": "result",
+          "legacy": "The projected outline changed from 16 × 10 pixels to 19 × 7 pixels. The piece reached board position (42, 51) and the other shapes kept their positions. Covering the assigned markers still requires the later placement.",
+          "old": [
+            "52 pixels changed.",
+            "The return supported the prediction after Down."
+          ],
+          "composed": "The width of the orange outline changed from 16 pixels to 19 pixels. Its height changed from 10 pixels to 7 pixels. The center of the selected outline moved from pixel (42, 51) to pixel (43, 52). The other outline stayed in place. The outline requires a later placement to cover 4 assigned markers.",
+          "exactFieldDigest": "e2f84b22e7d74c78efba185fcfb3a638201335b988b5c585f2b0fe1fed69686b"
+        },
+        {
+          "sequence": 412,
+          "level": 8,
+          "criterion": "marker_stop.contact_shape_on_selected_route",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:412:frame:ec67387e4e855d47",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:413:frame:b358fe3510d4cd00",
+          "field": "result",
+          "legacy": "The projected outline changed from 19 × 7 pixels to 22 × 4 pixels. The piece reached board position (41, 53) and the other shapes kept their positions. Covering the assigned markers still requires the later placement.",
+          "old": [
+            "51 pixels changed.",
+            "The return supported the prediction after Down."
+          ],
+          "composed": "The width of the orange outline changed from 19 pixels to 22 pixels. Its height changed from 7 pixels to 4 pixels. The center of the selected outline moved from pixel (43, 52) to pixel (42, 54). The other outline stayed in place. The outline requires a later placement to cover 4 assigned markers.",
+          "exactFieldDigest": "ac88ed50dc13be09bc4307699c7fb68879794dc9fcca0979180e175530d63812"
+        },
+        {
+          "sequence": 419,
+          "level": 8,
+          "criterion": "marker_stop.contact_color_on_selected_route",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:419:frame:a061f093d668ef71",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:420:frame:4baaaf19d794c154",
+          "field": "result",
+          "legacy": "The returned positions, outline or selection differ from the projection. SIC stops the route and checks the new arrangement. The return identifies which source supplied the color, while the contour matches the projection.",
+          "old": [
+            "73 pixels changed.",
+            "The return contradicted the prediction after Up."
+          ],
+          "composed": "The center of the selected outline moved from pixel (42, 36) to pixel (42, 33). SIC predicted cyan, but the contact changed the outline from orange to green. The outline showed green at pixel (32, 31). SIC stopped the route. The other outline stayed in place.",
+          "exactFieldDigest": "7e984c53d98e0a3b73e8ef3def381a3420a573d8283d436fbc2766c425ad0ff4"
+        },
+        {
+          "sequence": 420,
+          "level": 8,
+          "criterion": "marker_stop.contact_color_on_selected_route",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:420:frame:4baaaf19d794c154",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:421:frame:b2b4f5a7598fdf1c",
+          "field": "result",
+          "legacy": "Contact changed the piece from green to cyan. The piece reached board position (41, 29) and the other shapes kept their positions.",
+          "old": [
+            "75 pixels changed.",
+            "The return supported the prediction after Up."
+          ],
+          "composed": "The contact changed the outline from green to cyan. The outline showed cyan at pixel (32, 31). The center of the selected outline moved from pixel (42, 33) to pixel (42, 30). The other outline stayed in place.",
+          "exactFieldDigest": "a692ee9a3f9371a58360576a185eef48bdf7f7a0634ec804657edbc931b12f40"
+        },
+        {
+          "sequence": 430,
+          "level": 8,
+          "criterion": "marker_stop.contact_color_on_selected_route",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:430:frame:13f3937d4982f19d",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:431:frame:b15ca91d1181a185",
+          "field": "result",
+          "legacy": "Contact changed the piece from orange to magenta. The piece reached board position (20, 20) and the other shapes kept their positions.",
+          "old": [
+            "60 pixels changed.",
+            "The return supported the prediction after Left."
+          ],
+          "composed": "The contact changed the outline from orange to magenta. The outline showed magenta at pixel (10, 21). The center of the selected outline moved from pixel (24, 21) to pixel (21, 21). The other outline stayed in place.",
+          "exactFieldDigest": "ab8be5e403780effe7bc2f714a58e5e0c6c21384c1f578c8d5ef5bf20fc1e27d"
+        },
+        {
+          "sequence": 448,
+          "level": 8,
+          "criterion": "marker_stop.contact_shape_on_selected_route",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:448:frame:1930a3657ab5964b",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:449:frame:1a5ae71c6ed37fc4",
+          "field": "result",
+          "legacy": "The projected outline changed from 16 × 10 pixels to 13 × 13 pixels. The piece reached board position (51, 9) and the other shapes kept their positions. Covering the assigned markers still requires the later placement.",
+          "old": [
+            "52 pixels changed.",
+            "The return supported the prediction after Right."
+          ],
+          "composed": "The width of the magenta outline changed from 16 pixels to 13 pixels. Its height changed from 10 pixels to 13 pixels. The center of the selected outline moved from pixel (51, 9) to pixel (52, 10). The other outline stayed in place. The outline requires a later placement to cover 4 assigned markers.",
+          "exactFieldDigest": "a4dfbdcb8169f2ed91a7d177c1e005447eb98337108423f396cbc4f1835379c2"
+        },
+        {
+          "sequence": 449,
+          "level": 8,
+          "criterion": "marker_stop.contact_shape_on_selected_route",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:449:frame:1a5ae71c6ed37fc4",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:450:frame:9b5f88aabd269121",
+          "field": "result",
+          "legacy": "The projected outline changed from 13 × 13 pixels to 10 × 16 pixels. The piece reached board position (53, 8) and the other shapes kept their positions. Covering the assigned markers still requires the later placement.",
+          "old": [
+            "52 pixels changed.",
+            "The return supported the prediction after Right."
+          ],
+          "composed": "The width of the magenta outline changed from 13 pixels to 10 pixels. Its height changed from 13 pixels to 16 pixels. The center of the selected outline moved from pixel (52, 10) to pixel (54, 9). The other outline stayed in place. The outline requires a later placement to cover 4 assigned markers.",
+          "exactFieldDigest": "fa3760f53dc664a30222fcc07fd7297ab603c322ebc21065d722862788a7281c"
+        },
+        {
+          "sequence": 450,
+          "level": 8,
+          "criterion": "marker_stop.approach_next_contact",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:450:frame:9b5f88aabd269121",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:451:frame:d01ad942b4511744",
+          "field": "result",
+          "legacy": "The outline moved 3 pixels down and the other shapes kept their positions.",
+          "old": [
+            "46 pixels changed.",
+            "The return supported the prediction after Down."
+          ],
+          "composed": "Down moved the magenta outline from pixel (54, 9) to pixel (54, 12). The movement covered 3 pixels. The other outline stayed in place.",
+          "exactFieldDigest": "4ffb155d6fb65944cf484091ab18800731768489d9daeb7cc5850f5ad3c3cd90"
+        },
+        {
+          "sequence": 451,
+          "level": 8,
+          "criterion": "marker_stop.contact_shape_on_selected_route",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:451:frame:d01ad942b4511744",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:452:frame:ace72aeddea5873b",
+          "field": "result",
+          "legacy": "The projected outline changed from 10 × 16 pixels to 7 × 19 pixels. The piece reached board position (54, 12) and the other shapes kept their positions. Covering the assigned markers still requires the later placement.",
+          "old": [
+            "52 pixels changed.",
+            "The return supported the prediction after Right."
+          ],
+          "composed": "The width of the magenta outline changed from 10 pixels to 7 pixels. Its height changed from 16 pixels to 19 pixels. The center of the selected outline moved from pixel (54, 12) to pixel (55, 13). The other outline stayed in place. The outline requires a later placement to cover 4 assigned markers.",
+          "exactFieldDigest": "e880407d3a69ec781f3d0ab08b67562a2a05aa6bf70f4dc75885ed62ad6ddc00"
+        },
+        {
+          "sequence": 452,
+          "level": 8,
+          "criterion": "marker_stop.contact_shape_on_selected_route",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:452:frame:ace72aeddea5873b",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:453:frame:cf2514ca34e09011",
+          "field": "result",
+          "legacy": "The projected outline changed from 7 × 19 pixels to 4 × 22 pixels. The piece reached board position (56, 11) and the other shapes kept their positions. Covering the assigned markers still requires the later placement.",
+          "old": [
+            "51 pixels changed.",
+            "The return supported the prediction after Right."
+          ],
+          "composed": "The width of the magenta outline changed from 7 pixels to 4 pixels. Its height changed from 19 pixels to 22 pixels. The center of the selected outline moved from pixel (55, 13) to pixel (57, 12). The other outline stayed in place. The outline requires a later placement to cover 4 assigned markers.",
+          "exactFieldDigest": "961b70e47741b329710f8b8d0ca995d55419584a07109be5044812355daa90b7"
+        },
+        {
+          "sequence": 458,
+          "level": 8,
+          "criterion": "marker_stop.approach_next_contact",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:458:frame:e956eb5340922842",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:459:frame:2f88c6f0242d9667",
+          "field": "result",
+          "legacy": "The outline moved 3 pixels down and the other shapes kept their positions.",
+          "old": [
+            "22 pixels changed.",
+            "The return supported the prediction after Down."
+          ],
+          "composed": "Down moved the magenta outline from pixel (48, 18) to pixel (48, 21). The movement covered 3 pixels. The other outline stayed in place.",
+          "exactFieldDigest": "9c9581f6231783f018a82711f499e60bc7974b7443077e4a443b8ce4f047b58a"
+        },
+        {
+          "sequence": 459,
+          "level": 8,
+          "criterion": "marker_stop.approach_next_contact",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:459:frame:2f88c6f0242d9667",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:460:frame:b053751620320290",
+          "field": "result",
+          "legacy": "The outline moved 3 pixels down and the other shapes kept their positions.",
+          "old": [
+            "22 pixels changed.",
+            "The return supported the prediction after Down."
+          ],
+          "composed": "Down moved the magenta outline from pixel (48, 21) to pixel (48, 24). The movement covered 3 pixels. The other outline stayed in place.",
+          "exactFieldDigest": "c45cec89d375145294118645e8bd4b91655d3dddd37225171ddfafe5d06e384a"
+        },
+        {
+          "sequence": 460,
+          "level": 8,
+          "criterion": "marker_stop.approach_next_contact",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:460:frame:b053751620320290",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:461:frame:8d616f8d441557a4",
+          "field": "result",
+          "legacy": "The outline moved 3 pixels down and the other shapes kept their positions.",
+          "old": [
+            "23 pixels changed.",
+            "The return supported the prediction after Down."
+          ],
+          "composed": "Down moved the magenta outline from pixel (48, 24) to pixel (48, 27). The movement covered 3 pixels. The other outline stayed in place.",
+          "exactFieldDigest": "1c0f37eb97455f1a3fb091f5f78fd4baf846d5bc05e332094f7423964ac2db68"
+        },
+        {
+          "sequence": 461,
+          "level": 8,
+          "criterion": "marker_stop.approach_next_contact",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:461:frame:8d616f8d441557a4",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:462:frame:5f06885b6865f990",
+          "field": "result",
+          "legacy": "The outline moved 3 pixels down and the other shapes kept their positions.",
+          "old": [
+            "22 pixels changed.",
+            "The return supported the prediction after Down."
+          ],
+          "composed": "Down moved the magenta outline from pixel (48, 27) to pixel (48, 30). The movement covered 3 pixels. The other outline stayed in place.",
+          "exactFieldDigest": "ae49394212c154130ee0f5055a6a5d1553149ebd510cc8cc183a14cbb675b2e8"
+        },
+        {
+          "sequence": 462,
+          "level": 8,
+          "criterion": "marker_stop.approach_next_contact",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:462:frame:5f06885b6865f990",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:463:frame:71b437781efbefa6",
+          "field": "result",
+          "legacy": "The outline moved 3 pixels down and the other shapes kept their positions.",
+          "old": [
+            "22 pixels changed.",
+            "The return supported the prediction after Down."
+          ],
+          "composed": "Down moved the magenta outline from pixel (48, 30) to pixel (48, 33). The movement covered 3 pixels. The other outline stayed in place.",
+          "exactFieldDigest": "c69dd73e4029a76eb8e8d8e2b3b844807470974eba7f3f26691cb5eb52e06c78"
+        },
+        {
+          "sequence": 463,
+          "level": 8,
+          "criterion": "marker_stop.approach_next_contact",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:463:frame:71b437781efbefa6",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:464:frame:46d9e8fb11bbf6b1",
+          "field": "result",
+          "legacy": "The outline moved 3 pixels down and the other shapes kept their positions.",
+          "old": [
+            "22 pixels changed.",
+            "The return supported the prediction after Down."
+          ],
+          "composed": "Down moved the magenta outline from pixel (48, 33) to pixel (48, 36). The movement covered 3 pixels. The other outline stayed in place.",
+          "exactFieldDigest": "9ca92c2ba5909cc5a087446d90f3cd1ed977399895ece8a0d56636125afb5975"
+        },
+        {
+          "sequence": 464,
+          "level": 8,
+          "criterion": "marker_stop.approach_next_contact",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:464:frame:46d9e8fb11bbf6b1",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:465:frame:377f319fd1adc7b5",
+          "field": "result",
+          "legacy": "The outline moved 3 pixels down and the other shapes kept their positions.",
+          "old": [
+            "22 pixels changed.",
+            "The return supported the prediction after Down."
+          ],
+          "composed": "Down moved the magenta outline from pixel (48, 36) to pixel (48, 39). The movement covered 3 pixels. The other outline stayed in place.",
+          "exactFieldDigest": "f3e466f36cc89e153076dbb4a75ed0f4fd1931e6929f9b5834006937aa6d7730"
+        },
+        {
+          "sequence": 465,
+          "level": 8,
+          "criterion": "marker_stop.approach_next_contact",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:465:frame:377f319fd1adc7b5",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:466:frame:57f7f858605d150f",
+          "field": "result",
+          "legacy": "The outline moved 3 pixels down and the other shapes kept their positions.",
+          "old": [
+            "22 pixels changed.",
+            "The return supported the prediction after Down."
+          ],
+          "composed": "Down moved the magenta outline from pixel (48, 39) to pixel (48, 42). The movement covered 3 pixels. The other outline stayed in place.",
+          "exactFieldDigest": "1ce105f075f6f53a26312a37aeae20d7b297abc79d4410a7792e5bf5efe60044"
+        },
+        {
+          "sequence": 466,
+          "level": 8,
+          "criterion": "marker_stop.approach_next_contact",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:466:frame:57f7f858605d150f",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:467:frame:79c85a47f8a82774",
+          "field": "result",
+          "legacy": "The outline moved 3 pixels down and the other shapes kept their positions.",
+          "old": [
+            "23 pixels changed.",
+            "The return supported the prediction after Down."
+          ],
+          "composed": "Down moved the magenta outline from pixel (48, 42) to pixel (48, 45). The movement covered 3 pixels. The other outline stayed in place.",
+          "exactFieldDigest": "924ada519ae96da60b9af389646d33d928fdd65f5db96afb200ea6f35608329d"
+        },
+        {
+          "sequence": 494,
+          "level": 8,
+          "criterion": "marker_stop.contact_shape_on_selected_route",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:494:frame:81b2b6fa711fc1ce",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:495:frame:2ec264bbf08ec985",
+          "field": "result",
+          "legacy": "The projected outline changed from 13 × 13 pixels to 16 × 10 pixels. The piece reached board position (53, 11) and the other shapes kept their positions. Covering the assigned markers still requires the later placement.",
+          "old": [
+            "52 pixels changed.",
+            "The return supported the prediction after Up."
+          ],
+          "composed": "The width of the cyan outline changed from 13 pixels to 16 pixels. Its height changed from 13 pixels to 10 pixels. The center of the selected outline moved from pixel (55, 13) to pixel (54, 12). The other outline stayed in place. The outline requires a later placement to cover 4 assigned markers.",
+          "exactFieldDigest": "d412cb30c9aede5be6af64a8bce55ec090f63b86d72568a6c45ad65936d53174"
+        },
+        {
+          "sequence": 495,
+          "level": 8,
+          "criterion": "marker_stop.contact_shape_on_selected_route",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:495:frame:2ec264bbf08ec985",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:496:frame:2b8d10e92b468171",
+          "field": "result",
+          "legacy": "The projected outline changed from 16 × 10 pixels to 19 × 7 pixels. The piece reached board position (54, 9) and the other shapes kept their positions. Covering the assigned markers still requires the later placement.",
+          "old": [
+            "52 pixels changed.",
+            "The return supported the prediction after Up."
+          ],
+          "composed": "The width of the cyan outline changed from 16 pixels to 19 pixels. Its height changed from 10 pixels to 7 pixels. The center of the selected outline moved from pixel (54, 12) to pixel (55, 10). The other outline stayed in place. The outline requires a later placement to cover 4 assigned markers.",
+          "exactFieldDigest": "1bc0f7f12145c5c063671673763e04e2195dfa825bf89c1a28847f6f5278bdad"
+        },
+        {
+          "sequence": 496,
+          "level": 8,
+          "criterion": "marker_stop.contact_shape_on_selected_route",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:496:frame:2b8d10e92b468171",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:497:frame:77df74115f46c556",
+          "field": "result",
+          "legacy": "The projected outline changed from 19 × 7 pixels to 22 × 4 pixels. The piece reached board position (53, 8) and the other shapes kept their positions. Covering the assigned markers still requires the later placement.",
+          "old": [
+            "51 pixels changed.",
+            "The return supported the prediction after Up."
+          ],
+          "composed": "The width of the cyan outline changed from 19 pixels to 22 pixels. Its height changed from 7 pixels to 4 pixels. The center of the selected outline moved from pixel (55, 10) to pixel (54, 9). The other outline stayed in place. The outline requires a later placement to cover 4 assigned markers.",
+          "exactFieldDigest": "f074f0f2b4bb78313229367c575aa520f07212743489c61cb3354862294e6c58"
+        },
+        {
+          "sequence": 533,
+          "level": 8,
+          "criterion": "marker_stop.contact_shape_on_selected_route",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:533:frame:ec787d2a19e1afde",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:534:frame:bd795b78d4ab4bc0",
+          "field": "result",
+          "legacy": "The projected outline changed from 7 × 19 pixels to 4 × 22 pixels. The piece reached board position (56, 11) and the other shapes kept their positions. Covering the assigned markers still requires the later placement.",
+          "old": [
+            "51 pixels changed.",
+            "The return supported the prediction after Right."
+          ],
+          "composed": "The width of the yellow outline changed from 7 pixels to 4 pixels. Its height changed from 19 pixels to 22 pixels. The center of the selected outline moved from pixel (55, 13) to pixel (57, 12). The other outline stayed in place. The outline requires a later placement to cover 4 assigned markers.",
+          "exactFieldDigest": "5ec37414f3b16347b64c2c15568919951d6d3611e31f80db5e80c9ef75040a4d"
+        }
+      ]
+    },
+    {
+      "code": "AR25",
+      "source": "fb3ba5155ed0f95a2fd41c57be6899fd77dc68c5",
+      "fields": [
+        {
+          "sequence": 225,
+          "level": 8,
+          "criterion": "reflection_detail.select_named_contributor",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:225:frame:12e1da4bc9ce9b3d",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:226:frame:5d3aea78c43eafe6",
+          "field": "result",
+          "legacy": "The selection moved to the piece. The measured pieces and lines kept their positions.",
+          "old": [
+            "30 pixels changed.",
+            "The return supported the prediction after Space."
+          ],
+          "composed": "Space selected the piece at pixel (41, 41), but it did not select the targeted piece at pixel (23, 23). The pieces and the lines stayed in place.",
+          "exactFieldDigest": "f2e5dfbb0aad1ba35c4de705fbd9a4defac2855d4b79f5f941841e247ce6e0e6"
+        },
+        {
+          "sequence": 226,
+          "level": 8,
+          "criterion": "reflection_detail.verify_named_transferred_control",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:226:frame:5d3aea78c43eafe6",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:227:frame:6550f2b3b1ffd09b",
+          "field": "result",
+          "legacy": "The selected piece reached its predicted position. The measured layout accounts for 0 of 60 marked cells under pieces or reflections.",
+          "old": [
+            "136 pixels changed.",
+            "The return supported the prediction after Left."
+          ],
+          "composed": "The selected piece moved from pixel (41, 41) to pixel (38, 41). The pieces and the reflections covered 0 of 60 marked cells.",
+          "exactFieldDigest": "60aaca5d30cbdc02c285161339a83482d3be0bd2ad45c6e5015fe39a6920c039"
+        }
+      ]
+    }
+  ]
+}
