@@ -629,7 +629,7 @@ export function createSicVerifyReferencePlacement(family = verifyReferencePlacem
             projected.delete(key(step.cell));
             projected.add(key(step.expected));
           }
-          const projectColor = <T extends { cell: Cell }>(target: T) => step.expected && projected.has(key(target.cell))
+          const projectColor = <T extends { readonly cell: Readonly<Cell> }>(target: T) => step.expected && projected.has(key(target.cell))
             ? { ...target, projectedMask: referencePopulationNeighborhood(target.cell, projected).local_direction_mask } : target;
           const entrances = step.slot ? scene.floor.filter(cell => distance(cell, step.slot!) === 1) : [];
           const candidates = unsettled.map(cell => ({ cell, distance: empty.length ? Math.min(...empty.map(slot => distance(cell, slot))) : 0 }));

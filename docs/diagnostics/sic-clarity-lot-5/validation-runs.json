@@ -1557,6 +1557,17 @@
       "archiveSha256": "afc21e4cd2fc5dedbcbb76d753086b0c49a8bf487b8b37aaea26e219cc1b2d8c",
       "testsRun": 0,
       "nativeActions": 0
+    },
+    {
+      "sha": "81536ff92d68e61736c8c5218d03ea2e95525dce",
+      "run": 48550680012,
+      "job": 149166531644,
+      "phase": "typecheck before tests and native replay",
+      "cause": "Two TS2345 diagnostics in VOIS. The projection only reads a target cell, so its generic bound now accepts a readonly tuple. No runtime change.",
+      "artifact": 16406143786,
+      "archiveSha256": "22299d80ad9bc2e7dde5a46c298135f08beb89ad04f17d3d9fcc15e3f4764392",
+      "testsRun": 0,
+      "nativeActions": 0
     }
   ],
   "testFailuresBeforeReplay": [
