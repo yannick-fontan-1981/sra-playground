@@ -1,6 +1,6 @@
 {
   "game": "TU93",
-  "sourceSha": "5fc2bedb56e2d42db65f5400a2ba16d5a442765c",
+  "sourceSha": "a20d0eae5d7b6ad74a1a34e2c06bd32942b13164",
   "baselineSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
   "officialLevels": 9,
   "actions": 205,
@@ -33,9 +33,9 @@
         "reason": "target_levels_completed",
         "location": {
           "member": "native.jsonl.audit-events.jsonl",
-          "offset": 231079237,
+          "offset": 97397614,
           "bytes": 183521,
-          "sha256": "8c1fd0b9cfac31336a7c10f84f06dd3d73be43600175d5020972e7879a8224ec"
+          "sha256": "364d10850750799fe97fccaa57e53559fd547ad77794db0fc704939082a292c1"
         }
       }
     ],
@@ -52,7 +52,7 @@
       "expectedPrefixHash": "e58c1f6d1b8809ff3ee0f739703b06e7e30fdccc2182d968b603a05cdab4f569",
       "sameActionsAndReturns": true,
       "originalBudgetPreserved": true,
-      "activeMs": 6198,
+      "activeMs": 6470,
       "budget": {
         "actions": 36,
         "activeTimeMs": 16000,
@@ -69,7 +69,7 @@
       "expectedPrefixHash": "f1010b2ec2336755015863034097e80ee33f26f90a943ba0211461b48ec8f5f6",
       "sameActionsAndReturns": true,
       "originalBudgetPreserved": true,
-      "activeMs": 3696,
+      "activeMs": 3818,
       "budget": {
         "actions": 19,
         "activeTimeMs": 11000,
@@ -86,7 +86,7 @@
       "expectedPrefixHash": "0724ca310dceb3a7d1d1b2053e897da9e30e1d0060a4bc5f101cc82a8dec70f6",
       "sameActionsAndReturns": true,
       "originalBudgetPreserved": true,
-      "activeMs": 6873,
+      "activeMs": 7181,
       "budget": {
         "actions": 24,
         "activeTimeMs": 16000,
@@ -103,7 +103,7 @@
       "expectedPrefixHash": "5162825ef923c1a65e227db314869dbe7bc19baae325ca536b98ac17d9a95287",
       "sameActionsAndReturns": true,
       "originalBudgetPreserved": true,
-      "activeMs": 7749,
+      "activeMs": 7759,
       "budget": {
         "actions": 25,
         "activeTimeMs": 17000,
@@ -120,7 +120,7 @@
       "expectedPrefixHash": "06e72bf96694ef6a733bbc338990f7ffe979ffe9c19b5eecc6dbd505c02127b2",
       "sameActionsAndReturns": true,
       "originalBudgetPreserved": true,
-      "activeMs": 13710,
+      "activeMs": 14180,
       "budget": {
         "actions": 35,
         "activeTimeMs": 27000,
@@ -137,7 +137,7 @@
       "expectedPrefixHash": "983abd997d91ea6299e4033b479151565e7d56ba3c46703ac6ab7502318d7570",
       "sameActionsAndReturns": true,
       "originalBudgetPreserved": true,
-      "activeMs": 12596,
+      "activeMs": 12841,
       "budget": {
         "actions": 34,
         "activeTimeMs": 19000,
@@ -154,7 +154,7 @@
       "expectedPrefixHash": "1e1b8bfe72c6d67dbde0cfe56162179eb94e43f34184d90910dcb5c8ebb9f842",
       "sameActionsAndReturns": true,
       "originalBudgetPreserved": true,
-      "activeMs": 5404,
+      "activeMs": 5623,
       "budget": {
         "actions": 19,
         "activeTimeMs": 11000,
@@ -171,7 +171,7 @@
       "expectedPrefixHash": "51d471902204f8c1211428ec3e68d5110133a036ec7addee0fd431cfc752461c",
       "sameActionsAndReturns": true,
       "originalBudgetPreserved": true,
-      "activeMs": 9629,
+      "activeMs": 9531,
       "budget": {
         "actions": 26,
         "activeTimeMs": 17000,
@@ -188,7 +188,7 @@
       "expectedPrefixHash": "13696000201593c382a25091dfeaa3f4ccf1ba6a08cd92c06ea440f14de2a292",
       "sameActionsAndReturns": true,
       "originalBudgetPreserved": true,
-      "activeMs": 14593,
+      "activeMs": 16241,
       "budget": {
         "actions": 35,
         "activeTimeMs": 19000,

@@ -1,9 +1,9 @@
 {
   "schema": "sic.clarity-lot-1-viewer-install.v1",
   "game": "SS04",
-  "sourceSha": "5fc2bedb56e2d42db65f5400a2ba16d5a442765c",
-  "reviewSha256": "7a452caf4602622b7cb9af2400aae2e654f53028a67c5d020975066572cd7a2f",
-  "proofSha256": "158faecb47625a5c8293128478e8fb5696b100309f1aaafcc708587e91464691",
+  "sourceSha": "a20d0eae5d7b6ad74a1a34e2c06bd32942b13164",
+  "reviewSha256": "92d8ce71f821ecda4346b4139d0da4da67719f44577cee8a00aa306ec2e4bb16",
+  "proofSha256": "6e9dea5dc5b9da43cd6e99ec46711555b46a4c57cb344c2604a3af6be33037f2",
   "counts": {
     "reason": {
       "approved": 30,
@@ -16,8 +16,8 @@
       "pending": 0
     },
     "result": {
-      "approved": 128,
-      "rejected": 316,
+      "approved": 283,
+      "rejected": 161,
       "pending": 0
     }
   },
