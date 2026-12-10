@@ -1,6 +1,15 @@
 # SIC — lot 5 — reprise du 10 décembre 2026
 
-## Dernier palier · GLOB sur 05dd2061
+## Série sur archives · LS20 et SS06
+
+À partir de `176f2148af41386e2ffa74dafca3b26d0b5b7808`, contrôle ciblé de la [source F](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48395000648) `4f9d2632957dfafcb9752a870435ca91d6ac4bc4`. Onze lignes natives, neuf comparaisons et 27 champs. Deux lectures identiques des deux archives. Dernière source native du lot inchangée, `05dd2061`. Aucun rejeu, aucune nouvelle admission.
+
+- [LS20](ls20-f-witnesses.md) · A8 et A295 sont présents dans le modèle des cinq choix relus, absents de leurs références directes. A346 prépare un contact futur. Le retour conserve le motif avec 14 mouvements restants.
+- [SS06](ss06-f-witnesses.md) · A104 sélectionne la rouge. « 2 pixels changed. » pourrait devenir « The white mark moved from the orange piece to the red piece. Both pieces stayed in place. » Cette rédaction reste une proposition. Le transfert arrive à l’image 3 d’A105. Seul le Check d’A103 est candidat à relire. Les deux notes F restent à **2,2/5**.
+
+**Prochaine action du lot** — reprendre GLOB A32, A59–61 et A69–70 sur le ZIP `16433289562` comme indiqué ci-dessous. Pour les dossiers communs, contrôler ensuite SS09 A448–450 puis SS08 A334–336 en distinguant sélection, geste, première image probante et première publication. Garder SS07 comme témoin extérieur et coordonner le producteur commun. La correction de RSWP A110 et REWI A31 reste à intégrer.
+
+## Dernier palier de production · GLOB sur 05dd2061
 
 **Branche** `codex/sic-clarity-lot-5` · **source native** `05dd20616edcbfe01aa7544df89a5c10cb199839` · [run 48604384614 réussi](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48604384614) · [vérification sans rejeu sur f7a7d385](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48607527373).
 
@@ -8,7 +17,7 @@ Les [quatre reçus](shared-05dd2061.json) retrouvent les 962 gestes, effets publ
 
 **Lecture.** A13 passe de « The distinctive mark marks the piece » à « A green line at pixel (3, 62) distinguishes the lower piece from the matching piece at pixel (3, 45). » Le Check situe la position attendue en (3,50). Le résultat reste indécis. La [revue des deux séries](glob-05dd2061-review.md) porte GLOB à **3,9/5** avec 74 Why, 74 Check et 59 Observed actifs admissibles, plus 12 propositions propres distinctes. Les 16 décisions modifiées sont liées à la proposition avant exécution. Sur les 37 champs modifiés, 23 sont admissibles. Aucune activation nouvelle. Les cadrages A14 et A32 manquent. Main vérifié sur `8ba33093`, aucune fusion ou publication du lot.
 
-**Prochaine action exacte.** Ouvrir GLOB L6 A32 puis A59–61 et A69–70 dans le [registre des champs](glob-05dd2061-field-review.json). Dans `public-input-exploration.ts`, distinguer le retour sur une configuration connue de la dernière commande sans effet. Vérifier la référence d’A32 avant de la citer et retirer cette référence en contre-épreuve. Le Why d’A70 doit distinguer le Space sans effet d’A32 de celui d’A69 qui vient de modifier le plateau. Préparer avec l’intégration commune la distinction de même taille et de même couleur en A19, A37, A39 et A61, puis la question locale ou distante en A72–73. Reprendre ensuite les [deux plus faibles notes](rswp-rewi-f-witnesses.md) au raccord commun. Vérifier RSWP A110 à l’image 18 et transmettre à REWI A31 le geste réel et la référence à A27. Pour la série suivante, reprendre LS20 A345–347 et SS06 sur les preuves existantes.
+**Prochaine action exacte.** Ouvrir GLOB L6 A32 puis A59–61 et A69–70 dans le [registre des champs](glob-05dd2061-field-review.json). Dans `public-input-exploration.ts`, distinguer le retour sur une configuration connue de la dernière commande sans effet. Vérifier la référence d’A32 avant de la citer et retirer cette référence en contre-épreuve. Le Why d’A70 doit distinguer le Space sans effet d’A32 de celui d’A69 qui vient de modifier le plateau. Préparer avec l’intégration commune la distinction de même taille et de même couleur en A19, A37, A39 et A61, puis la question locale ou distante en A72–73. Reprendre ensuite les [deux plus faibles notes](rswp-rewi-f-witnesses.md) au raccord commun. Vérifier RSWP A110 à l’image 18 et transmettre à REWI A31 le geste réel et la référence à A27. LS20 et SS06 ont depuis été relus sur F, voir la série en tête.
 
 ## Palier ba07891a · GLOB A74–79
 

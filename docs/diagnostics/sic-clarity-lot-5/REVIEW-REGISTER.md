@@ -2,6 +2,8 @@
 
 ## Compléments postérieurs au gel commun
 
+Les suppléments [LS20](ls20-f-witnesses.md) et [SS06](ss06-f-witnesses.md) contrôlent onze lignes de F. Les neuf gestes comparés conservent 26 réserves et un Check à relire sur A103 de SS06. La preuve du transfert en A105 ne peut pas compléter le choix d’A104. Les deux notes historiques sur échantillons restent à 2,2/5.
+
 La [revue 05dd2061](glob-05dd2061-review.md) remplace le palier ba07891a pour GLOB. Sur 237 champs, 207 sont admissibles et 30 gardent l’héritage. Les 12 propositions propres ne comptent pas dans la note. [Trois parcours témoins](shared-05dd2061.json) accompagnent le rejeu de GLOB, sans renotation. Les 14 jeux propres totalisent 1 587 Why, 1 595 Check et 92 Observed actifs admissibles. Aucun nouveau champ activé.
 
 Le [delta ba07891a](glob-ba07891a-review.md) s’appliquait à la revue intégrale cadbd207. 68 Why, 70 Check et 55 Observed actifs admissibles, 12 retours propres proposés, 3,7/5. Les deux raisons manquantes des jeux prioritaires sont disponibles. Le [supplément RSWP et REWI](rswp-rewi-f-witnesses.md) qualifie les preuves de 18 gestes F. Les scores restent ceux des échantillons. Ces vérifications ne modifient aucune admission de la PR 319.

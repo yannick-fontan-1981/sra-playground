@@ -1414,7 +1414,10 @@
       "fieldCandidates": null,
       "newWhiteAdmissionsActivated": 0,
       "review": "ls20-common-integration-cases.json",
-      "proofSupplements": [],
+      "proofSupplements": [
+        "ls20-f-witnesses.md",
+        "ls20-f-witnesses.json"
+      ],
       "nativeReceipt": {
         "code": "LS20",
         "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
@@ -1734,7 +1737,10 @@
       "fieldCandidates": null,
       "newWhiteAdmissionsActivated": 0,
       "review": "ss-common-cases.json",
-      "proofSupplements": [],
+      "proofSupplements": [
+        "ss06-f-witnesses.md",
+        "ss06-f-witnesses.json"
+      ],
       "nativeReceipt": {
         "code": "SS06",
         "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",

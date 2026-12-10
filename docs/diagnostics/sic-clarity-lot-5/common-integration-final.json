@@ -5514,7 +5514,8 @@
         "T06",
         "T09"
       ],
-      "open": "LS20 L1 A1–2; L7 A287/A345–347/A392–393; recover exact native return, then test WA30/LS19."
+      "open": "Bind retained references A8 and A295 to the exact fields using them. Preserve immediate approach versus projected mobile contact. Check WA30, LS19 and TR87.",
+      "measuredProof": "ls20-f-witnesses.json"
     },
     {
       "id": "C05",
@@ -6005,7 +6006,8 @@
         "T06",
         "T09"
       ],
-      "open": "SS06 A103–105; SS08 A334–336; SS09 A448–450; include SS07 outside lot."
+      "open": "SS06 selection A104 before transfer A105 frame 3. Bind the final arrival to A405 frame 3 and its own closing receipt. Check SS08 A334–336, SS09 A448–450 and SS07 outside the lot.",
+      "measuredProof": "ss06-f-witnesses.json"
     },
     {
       "id": "C08",
@@ -11458,10 +11460,6 @@
   ],
   "openNativeRequests": [
     {
-      "case": "C04",
-      "request": "LS20 A345–347/A392–393 raw return, old-board final frame and retained rule refs."
-    },
-    {
       "case": "C11",
       "request": "TR87 pair appearance and successful correspondence typed capture."
     }
@@ -11643,6 +11641,12 @@
       "request": "RSWP A110 actual stock/hot witness; expected.hot alone insufficient.",
       "proof": "rswp-rewi-f-witnesses.json",
       "scope": "Accepted witness measured on F. Wording and admission still open."
+    },
+    {
+      "case": "C04",
+      "request": "LS20 A345–347/A392–393 raw return, old-board final frame and retained rule refs.",
+      "proof": "ls20-f-witnesses.json",
+      "scope": "Recovered F returns, final arrival frame and retained rule references. Direct citation and common text remain open."
     }
   ],
   "globStartEvidence": {
@@ -11841,6 +11845,17 @@
     "newAdmissions": 0,
     "viewerChecked": false,
     "runContinuityOnIntegration": true,
-    "previousArchiveAuditRetained": true
+    "previousArchiveAuditRetained": true,
+    "lastArchiveReview": {
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "games": [
+        "LS20",
+        "SS06"
+      ],
+      "rawActions": 11,
+      "comparedActions": 9,
+      "admissions": 0,
+      "rerun": false
+    }
   }
 }

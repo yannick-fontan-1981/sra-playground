@@ -1,5 +1,11 @@
 # Lot 5 — dossier final pour l’intégration commune SIC
 
+## C04 et C07 · compléments sur F
+
+**[LS20](ls20-f-witnesses.md)** — reprendre les deux références conservées par le modèle, le retour d’A8 pour la rotation et celui d’A295 pour la cible. Elles manquent dans les citations directes des cinq choix contrôlés. L’arrivée projetée de la station mobile est distincte de l’approche. Le geste A346 est confirmé par sa propre image. Les dix-neuf mouvements de la projection suivante deviennent disponibles à A347. L’unique image d’A393 montre la pièce en (30,51) et huit mouvements disponibles. Distinguer l’arrivée mesurée et la clôture officielle.
+
+**[SS06](ss06-f-witnesses.md)** — la sélection A104 est prioritaire dans la rédaction du choix. Réserver l’effet de Space au retour d’A105, première arrivée visible à l’image 3. Le cinquième geste du dernier préfixe d’A405 part de (13,16) et rejoint (14,16). Le résultat correspondant est publié à la clôture du préfixe. Réutiliser les preuves avec SS07, SS08 et SS09. Ces mesures complètent les demandes initiales ci-dessous. Le raccord et le contrôle navigateur restent communs.
+
 ## À reprendre après la PR 319 · 05dd2061
 
 Les producteurs partagés ont évolué uniquement sur la branche du lot. Le [troisième changement de production](https://github.com/yannick-fontan-1981/sra-playground/commit/05dd20616edcbfe01aa7544df89a5c10cb199839) suit les deux changements de C13 cités plus bas. Vérifier les écarts avec la tête commune avant de reprendre les fonctions. Conserver tout raccord de rendu et d’admission déjà réalisé. Le [rejeu des quatre jeux](shared-05dd2061.json) et la [revue des 79 actions](glob-05dd2061-review.md) qualifient cette source uniquement. Reste à contrôler la continuité SIC et le rendu dans Playground sur le SHA commun. N’activer aucun champ d’après la seule couverture de 30/30.
