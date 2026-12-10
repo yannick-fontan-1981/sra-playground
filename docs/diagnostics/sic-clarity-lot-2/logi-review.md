@@ -1,212 +1,144 @@
-# Lot 2 — LOGI : revue complète b209, complément de continuité à rejouer
+# Lot 2 — LOGI : règle compatible, préparation et révision du but
 
-## Reprise
+## Résultat vérifié et reprise
 
-- Branche : `codex/sic-clarity-lot-2` ; source relue **`b2094b937aa7d163b4b596fdf704271511840e4f`**.
-- Run **48477801292**, job **148917567623**, artefact **16369423354**, SHA256 du téléchargement `a292aae87e86704cdc8255d491e22c56a3752cb9b407c46fc4428a6c907d27bf`.
-- **Résultat vérifié : six niveaux, 30 actions depuis L1, frontières 2/2/3/9/5/9, mêmes commandes que F.** Trace de comparaison b209/F : `b3c796ba0d1d3c7a9659ee41229cdc7ec884885648bbc94d30b63c228f4cda3d`. Le champ historique `eventTrace` F (`8835b83f6a931fe7a5dd01da5d2190cd8e244871cc1a9d23e347bf5411bea9c8`) appartient à un autre encodage et reste distinct.
-- **Lecture chronologique A1–30 : 90 champs comparés à leur hérité ; les 30 images de décision et les 30 preuves de retour ont été inspectées.** Aucun saut ni simple extrapolation depuis les échantillons.
-- Zéro Why manquant, choix invalide, preuve future, étrangère ou introuvable. Trente choix restent non admis ; aucune admission automatique n'est ajoutée.
-- **Note provisoire : 3,6/5 sur les 30 actions b209.** Le complément de continuité ci-dessous est testé localement, encore à rejouer, et n'est pas crédité dans cette note.
-- **Prochaine action exacte :** intégrer les trois blobs ci-dessous, figer le SHA, rejouer `node scripts/check-sic-choice-rationale.mjs LOGI 6 <artefact>/native.jsonl 1 sic`, comparer 30 commandes et six frontières à b209/F, puis relire les 23 Why de cascade modifiés (A8–30), surtout A20→21, A27→28 et A29→30. Réutiliser les Check/Observed seulement si leurs textes et preuves sont inchangés.
+**Source relue : `a988df137c8d010bb5db96f8a6dd5ba161234eb3`. Six niveaux et 30 actions depuis L1 ; commandes, préfixes et trace restent conformes à F.** Run [48483478029](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48483478029), job `148936834074`, artefact `16371950911`, SHA-256 `3f45e5a651fa5d065512a0de8b34948c8149b4f8daa525b6bcdae6c77e8206d2`.
 
-Le [JSON des 30 actions](logi-field-review-b2094b93.json) conserve chaque texte, verdict indépendant, fait, référence et position de reçu. SHA256 du JSON : `51f0064c457c87f33650d5698aaba5d20296c7f30cfdfcbd15e598b8fe577137`. Membre natif `LOGI/native.jsonl.audit.jsonl.gz`, SHA256 `94674c88fc3c421f015bf7942ec0cf7b199c81d658be4d0cff2a19ec1c79ad81` ; décompressé `aa67531c43022d26672e7e4ca7bea60f1b478b5c102af29760ceaba60567358d`. Les cinq planches d'inspection et leurs empreintes sont énumérées dans ce JSON ; les journaux restent dans les artefacts.
+Le reçu confirme les comptes 2/2/3/9/5/9 et les fins globales A2/4/7/16/21/30. Trace de comparaison `b3c796ba0d1d3c7a9659ee41229cdc7ec884885648bbc94d30b63c228f4cda3d`, identique à F ; aucun Why manquant, choix invalide, fait futur ou preuve introuvable.
 
-## Verdicts séparés
+La [revue complète b209](logi-field-review-b2094b93.json) avait couvert les 30 actions / 90 champs et les 30 couples d’images natifs. Le [delta a988 par action](logi-field-review-a988df13.json) conserve les textes, faits, choix, références et offsets actuels. **Les 23 Why modifiés, A8–30, ont été relus dans l’ordre. Les sept Why restants, les trente Check et les trente Observed sont strictement identiques à b209.** Les images avant/après et dimensions de crops sont identiques ; onze couples et l’animation A30 ont été inspectés à nouveau.
 
-| Champ | Propositions favorables | Hérité conservé | Motif |
-| --- | ---: | ---: | --- |
-| Why | 7 | 23 | A1–7 rendent explicites essai géométrique ou motif périodique. A8–30 gagnent contrôle, plan et coût, mais « compatible hypotheses » perd le lien explicite aux observations qui figurait dans l'hérité. Trois changements de plan restent particulièrement difficiles à suivre. |
-| Check | 30 | 0 | Contrôle/couleurs, autres contrôles préservés, signaux et indicateurs sont distingués ; la première étape d'une préparation ne promet pas une activation immédiate. |
-| Observed | 0 | 30 | Les chiffres de pixels, le soutien générique ou la seule complétion perdent les changements physiques utiles pourtant visibles dans les preuves natives. |
+| Champ | Favorables | Hérité orange conservé |
+| --- | ---: | ---: |
+| Why | 30 | 0 |
+| Check | 30 | 0 |
+| Observed | 0 | 30 |
 
-Les verdicts favorables sont des propositions de texte, `text_pass_pending_visual_and_common_admission`. Ils ne changent ni le registre ni les couleurs du viewer. Les alternatives Observed sont examinées **séparément** : Playground en choisit une, il ne les concatène pas.
+Ces avis restent des propositions pour l’admission commune. Aucun registre, rendu ou grammaire commun n’a changé. Les 30 Observed perdent un fait physique utile et restent orange.
 
-## Parcours relu et moments décisifs
+## Ce qui a été corrigé
 
-**L1 A1–2 : une géométrie motive un essai.** À A1, l'indicateur gris en haut à droite est la valeur la moins fréquente (1 sur 3). Le contrôle à (50,51) est à cinq pixels horizontaux de lui ; les deux alternatives neuves sont à 27 et 49 pixels. Le Why ne prétend pas qu'un fil ou une influence est prouvé par cette proximité. A1 fait passer ce contrôle du gris au vert et change deux indicateurs ; A2 conserve cette observation de couplage dans Why avant son nouvel essai. La victoire A2 montre les trois indicateurs de même valeur.
+Le premier producteur propre situait déjà les contrôles, les indicateurs finaux, les changements visés, le nombre de clics et le coût des étapes supplémentaires. Mais « compatible hypotheses » ne disait pas **compatibles avec quelles mesures**. Les 23 nouveaux Why nomment maintenant les observations conservées auxquelles les hypothèses s’ajustent.
 
-**L2–L3 A3–7 : reprendre un motif observé.** Le succès précédent soutient un contrôle actif toutes les deux positions à partir du bord droit. Le texte nomme le premier contrôle du motif, la discordance actuelle et le parcours depuis ce même bord. A3 et A5 demandent un état actif sans inventer sa couleur dans un nouveau niveau ; A4/A6/A7 peuvent nommer le vert déjà mesuré dans le niveau. Les retours intermédiaires changent le contrôle mais zéro des deux indicateurs distants, détail que les comptes de pixels perdent.
+Le deuxième manque était temporel : après un premier pas préparatoire, un nouveau score pouvait changer le but sans que le lecteur sache pourquoi ; un réglage visé pouvait aussi être atteint tout en laissant l’indicateur final gris. La famille conserve désormais le choix précédent et son retour : `goalSetting`, `nextSetting`, `distance`, `hypotheses`, `sampleCount`, `decisionRef`, `returnRef`.
 
-**L4 A8–16 : choisir un réglage et préparer ses contrôles.** Le premier modèle compare 63 réglages. A8 est réellement classé au score exact `0.27588049686698113` ; son concurrent a une projection plus élevée avant le coût, mais le coût de préparation ramène son score à `0.27411643981150136`. Le classement ne compare donc pas seulement les valeurs affichées arrondies. A14 expose pour la première fois une préparation de trois clics, A15 en garde deux, A16 atteint le but. Les Check intermédiaires ne confondent jamais le prochain contrôle avec l'activation finale.
+Le récit n’est émis que si le réglage rendu correspond au pas prévu, que le retour est cohérent, que sa référence est l’observation courante, et que la décision précédente figure dans les preuves. La baisse du nombre d’hypothèses n’est attribuée à ce retour que lorsqu’une seule observation a été ajoutée. Le classement des réglages et les commandes restent inchangés.
 
-**L5 A17–21 : trois voyants terminaux, puis un plan révisé.** Les trois emplacements terminaux sont nommés. A20 choisit le réglage 19 en quatre clics et n'en exécute que le premier, vers 29. Le retour change deux états intermédiaires et les voyants gauche/droit. A21 recalcule avec cinq hypothèses au lieu de dix, choisit le réglage 21 en un clic et termine. Le texte b209 ne relie pas explicitement ce changement de but au nouveau retour ; l'utilisateur doit reconstituer ce raccord.
+Sources propres exactes : `src/sic/choice-display-coupling-rationale.ts`, blob `9da82fe1d47564d7934c60601872a608e066872c` ; `src/sic/display-coupling.ts`, blob `1effbe288ac9046b78827d649e943de405c044df`. Le calcul inchangé dans `logic-cascade.ts`, blob `4176c2103610a21783d294ef54088abedbfb46be`, filtre chaque hypothèse par les observations et classe un score d’activation estimé moins `0.12 × (clics − 1)`. Ce score reste **interne** ; le compte des hypothèses terminales n’est pas présenté comme un nombre de circuits complets ni comme une probabilité calibrée.
 
-**L6 A22–30 : nouvelle préparation puis essai non concluant.** À A27, le modèle vise 11 en deux clics et préfère une nouvelle configuration intermédiaire à une connue. Après ce retour, A28 vise 27 en deux clics avec quatre hypothèses au lieu de huit. A29 atteint 27 mais le voyant final à (11,6) reste gris ; A30 essaie 26, avec deux hypothèses et une projection interne à 50/100. C'est une révision après un essai non concluant, et non une certitude de réussite inférée des deux derniers chiffres.
+## Lecture dans l’ordre et comparaisons
 
-## Exemple A14 : les contrôles et le calendrier de la préparation
+### L4 action 1 / globale 8 — d’où vient le score ?
 
-**Why hérité :**
+Hérité :
 
-> SIC compared 57 untested settings. This setting ranked first among those SIC could start with an available click. The rules that fit earlier observations gave it an estimated activation score of 74 out of 100 for the final indicator, before subtracting the cost of extra clicks. This click visits a new intermediate setting on the 3-click route to it.
+> SIC compared 63 untested settings. This setting ranked first among those SIC could start with an available click. The rules that fit earlier observations gave it an estimated activation score of 28 out of 100 for the final indicator, before subtracting the cost of extra clicks. This click reaches that setting.
 
-**Why composé b209 :**
+Le composé a988 commence par :
 
-> SIC compared 57 untested settings. 3 compatible hypotheses project the activation of the final indicator at pixel (11, 6) for the planned setting with an internal score of 74 of 100 points. The cost of 2 additional clicks reduces this internal score by 24 points. The comparison ranks the planned setting first with the higher score of the comparison. The plan returns the control at pixel (6, 51), the control at pixel (32, 51), and the control at pixel (50, 51) to gray. The planned setting requires 3 clicks. The rightward order of the controls ranks the control at pixel (6, 51) first among 3 available clicks. This click can reach a new setting to prepare the planned setting. The activation of the final indicator at pixel (11, 6) remains unconfirmed for the planned setting.
+> 165 hypotheses fit 1 of 1 recorded observations.
 
-Les faits sont le réglage actuel 63, le but 22, le prochain réglage 62, les contrôles 0/3/5 à désactiver, trois clics requis et le premier contrôle disponible à gauche. La projection exacte vaut `0.7383527454242927`; deux clics supplémentaires coûtent `0.24`, donc le score de comparaison vaut `0.49835274542429275`. Le concurrent 54 requiert deux clics et vaut `0.16196676425366996` après coût. Les points sont une échelle interne de classement, pas des points gagnés ni une probabilité garantie.
+Il conserve ensuite les 63 réglages comparés, le score interne 28/100, le contrôle concret à activer, l’unique clic et l’activation finale encore non confirmée. La formulation « 1 of 1 » reste lourde mais n’élargit pas la preuve. Les faits capturent le réglage initial, les ports/couleurs des signaux, 165 hypothèses retenues et le classement non arrondi.
 
-Le Why composé ajoute les contrôles à (6,51), (32,51), (50,51), le coût de 24 points et le départage du prochain clic. Il reste toutefois orange dans cette revue stricte, car « compatible » ne précise plus le lien aux observations antérieures présent dans l'hérité ; le complément ajoute ce lien à partir des échantillons effectivement consommés.
+A8 : décision `sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:8:frame:77ee50124b224019` ; faits `3100ea68e861980a4cc277ab4a472b5bb13fdb79efd78829d4f10c7926019e32` ; choix `b2f0278d3a7e90e8a83d3593e0a04457d7ecfa24daa0402d34928e00d8a2a24e`. Ligne `LOGI/native.jsonl.audit.jsonl`, offset 1355800, 254556 octets, SHA-256 `b03e5937c0b24d5c3568461ca94ad94960649ed898310b058e7a9cd04a95582c`.
 
-**Check composé :**
+### L4 actions 7–9 / globales 14–16 — préparation en trois clics
 
-> Check whether the control at pixel (6, 51) changes from green to gray. The other controls should keep the current colors. Compare the intermediate signals with their earlier values. Compare the final indicator at pixel (11, 6) with its earlier color.
+A14 part du réglage 63 vers le but 22. Les trois contrôles au pixel (6,51), (32,51) et (50,51) doivent revenir au gris. Le score d’activation interne est 74/100 ; deux clics supplémentaires coûtent 24 points. Le geste courant ne fait que 63→62, puis A15 fait 62→54 et A16 atteint 22. Le Why distingue le but et le pas immédiat ; le Check ne promet pas une activation anticipée.
 
-Le contrôle gauche passe du vert au gris ; les autres gardent leur couleur. Les entrées des signaux à la ligne 33 changent, tandis que le voyant final reste gris. La preuve native contient ensemble les contrôles, les signaux intermédiaires et le voyant final ; sa portée est suffisante pour cette comparaison.
+Le retour A13, cité par A14, avait atteint son propre but sans activer la lampe finale. A14 explique la réduction 9→3 hypothèses qui précède ce nouveau plan. Les étapes A15/A16 continuent le même but à deux puis un clic ; elles ne prétendent pas qu’il a déjà été atteint.
 
-**Observed hérité :**
+A14 : décision `sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:14:frame:835daf53a5ab1212` ; faits `342276e77d4458ad8b4b07b1905c989e3d3ea2479389d01a892377357b5077ef` ; choix `93122646b3a6ddde8bb3f3993a5e1523850e9fea457abdae166ce5b31363d503`. Ligne `LOGI/native.jsonl.audit.jsonl`, offset 2657102, 246818 octets, SHA-256 `879449942f04c2d8a6075cf6a98f277dad8bf7fc2d74f2d114c9a99519625ee5`.
 
-> Signal inputs changed color at row 33, column 8 and row 33, column 23 and 1 more. The final indicator at row 5, column 9 kept its color.
+### L5 actions 4–5 / globales 20–21 — abandonner le but préparé
 
-**Alternatives Observed composées :** « 157 pixels changed. » ou « The return supported the prediction after Click. » Chacune perd les endroits où le signal a changé et le voyant final resté identique. Elles restent refusées séparément.
+A20 prépare le but 19 en quatre clics ; le premier pas donne 28→29. Après ce retour, les hypothèses passent de 10 à 5 et le classement sélectionne le but **21**, accessible en un clic.
 
-A14 : `sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:14:frame:835daf53a5ab1212` ; ligne `14`, offset `2619067`, 239506 octets ; SHA256 `255a225f44b0bb7cedcea9e48f18cbf06257633632022ae072976049ca53edb4` ; faits `6bea2ba114cff4a4470c4851b7cb2f446e65374341788d2ab0080f743eabd48c`.
+Why a988 A21 :
 
-## Complément propre : ce qui relie le retour au nouveau choix
+> This observation reduced the count of the compatible hypotheses from 10 hypotheses to 5 hypotheses. This comparison selects a different setting. 5 hypotheses fit all 5 recorded observations. SIC compared 27 untested settings. 5 compatible hypotheses project the activation of the final indicator at pixel (11, 6), the final indicator at pixel (33, 6), and the final indicator at pixel (55, 6) for the planned setting with an internal score of all 100 points. The comparison ranks the planned setting first with the higher score of the comparison. The plan returns the control at pixel (39, 51) to gray. The planned setting requires 1 click. This click can reach the planned setting. The activation of the final indicator at pixel (11, 6), the final indicator at pixel (33, 6), and the final indicator at pixel (55, 6) remains unconfirmed for the planned setting.
 
-Le producteur possède déjà la liste `samples` passée à `chooseCascade`. Il peut donc dire combien d'observations enregistrées les hypothèses satisfont, sans ajouter une preuve future. La première nouvelle phrase sera, par exemple :
+La phrase ne reconstruit pas ce changement après la victoire : `previousChoice.goalSetting=19`, `distance=4`, `nextSetting=29`, `sampleCount=4`, puis cinq observations sont présentes dans la décision A21. L’ancienne formule sur les règles compatibles et le score est conservée ; le nouveau lien explicite pourquoi SIC change maintenant de réglage.
 
-> 3 hypotheses fit all 7 recorded observations.
+A21 : décision `sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:21:frame:8be2fa44da256f06` ; faits `cbb1950e24771696690890890a10b596b8b1112270e69eea301ebe1f4ac5c728` ; choix `09584a1b71dda8b7aa26706b80ee6bea69752a765f16d52ccde8ce5fc0d8e9f4`. Ligne `LOGI/native.jsonl.audit.jsonl`, offset 4638646, 370789 octets, SHA-256 `12ffaab9d905c28bace9c10626227bebab2b20dd88fb846a1c837245fbb3ef40`.
 
-Pour relier deux décisions, `display-coupling.ts` conserve uniquement un témoin du **choix réellement pris** : but, prochain réglage, longueur du plan, nombre d'hypothèses, nombre d'échantillons, référence de décision et référence du retour. Ce témoin reste dans l'état de la famille ; il ne modifie ni sélection, coût, règles ajustées, commandes, limites ou analyse du résultat commun.
+### L6 actions 6–9 / globales 27–30 — préparer, réviser, atteindre sans activer
 
-La narration de continuité n'est produite que si le témoin rejoint l'observation courante et les preuves présentes. Quand un but préparé change après une nouvelle mesure qui réduit effectivement les hypothèses, elle peut dire pour A21 :
+A27 prépare le but 11 en deux clics, en passant 35→43. A28 réduit 8→4 hypothèses et choisit le but **27**, toujours en deux clics ; le pas courant donne 43→59. A29 atteint enfin 27 en revenant au gris sur le contrôle (50,51). Pourtant la lampe finale (11,6) reste grise.
 
-> This observation reduced the count of the compatible hypotheses from 10 hypotheses to 5 hypotheses. This comparison selects a different setting.
+A30 ne traite plus cette arrivée comme un succès implicite :
 
-Le nouveau classement, les contrôles et la distance du nouveau but suivent immédiatement. La réduction est liée à un échantillon effectivement ajouté ; elle n'est pas déduite d'un simple changement de couleur.
+> The earlier click reached the planned setting. The final indicator at pixel (11, 6) remained gray. This observation reduced the count of the compatible hypotheses from 4 hypotheses to 2 hypotheses. 2 hypotheses fit all 9 recorded observations. SIC compared 55 untested settings. 2 compatible hypotheses project the activation of the final indicator at pixel (11, 6) for the planned setting with an internal score of 50 of 100 points. The comparison ranks the planned setting first with the higher score of the comparison. The plan returns the control at pixel (6, 51) to gray. The planned setting requires 1 click. This click can reach the planned setting. The activation of the final indicator at pixel (11, 6) remains unconfirmed for the planned setting.
 
-Quand le réglage préparé est atteint mais le voyant concerné demeure gris, la narration peut conserver pour A30 :
+Le témoin précédent contient but 27, pas 27, distance 1, quatre hypothèses et huit observations. L’état courant est bien 27 ; l’indicateur final est gris. Une neuvième observation réduit le modèle à deux hypothèses, puis le réglage 26 est choisi avec un score interne de 50/100. L’activation reste encore non confirmée avant le clic, même si son retour finit ensuite le jeu.
 
-> The earlier click reached the planned setting. The final indicator at pixel (11, 6) remained gray.
+Hérité Observed A29 :
 
-Elle poursuit par le passage de quatre à deux hypothèses, les observations auxquelles elles correspondent et le nouveau choix à 50/100. Le candidat n'annonce toujours aucune victoire ; le Check reste distinct.
+> An intermediate component changed state at row 31, column 33. The final indicator at row 5, column 9 kept its color.
 
-A21 : `sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:21:frame:8be2fa44da256f06` ; ligne `21`, offset `4562218`, 364920 octets ; SHA256 `65f7632e27d4c7b3698949d762dbaa285727fd9c47017a7c80f640e474e37cea` ; faits `40e339e8787b020c559bdf4c931f134d53ab720f7a50b5a14d6dad7f5a16e829`.
+Composé Observed A29 :
 
-A28 : `sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:28:frame:38d27b4ae94f1550` ; ligne `28`, offset `6725665`, 301433 octets ; SHA256 `de511d90dd04b181e536f4962288828d11bed8e945db46442cd7be718e3c52a9` ; faits `3c4a107f636343ba4deff6d6bf1edaeeb1d9d3b1f0cbca85bc31cbd299040b46`.
+> 66 pixels changed.
 
-A30 : `sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:30:frame:ffb61267d8faf8f0` ; ligne `30`, offset `7325499`, 371855 octets ; SHA256 `ebefab0a02fd46a18bb9366d7933c1879ff35e8d515e91e44f0f925bc5397cf5` ; faits `f9486411915f7ccb9efa594cd72c355d0d59749417663ce3815da613aca6007c`.
+L’écart demeure : le nombre de pixels ne dit pas que le dernier contrôle est revenu au gris et que la lampe finale n’a pas été activée. Le Why suivant répare une partie du lien causal, mais ne dispense pas de corriger le producteur de résultat commun.
 
-### Tests et blobs
+A29 : décision `sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:29:frame:a5e88acafedd44d4` ; faits `cee41c6158c4d562bf29695aa7aa9138e05e7a20b6710cf28139f299b930c506` ; choix `aad09c60a68c674d1757ceeb7eb3f769929b5218408e1d99b7eca2b962952695`. Ligne `LOGI/native.jsonl.audit.jsonl`, offset 7153312, 301192 octets, SHA-256 `31c7fb562767edcca8a28ea1773c15ab2ae7d14b4678cc5b5997c778e282071c`.
 
-Neuf tests locaux passent. Les sept précédents couvrent la préparation A14, le clic direct, le classement exact proche, la nouveauté d'une étape intermédiaire, la valeur rare, le motif depuis le bord et l'immuabilité. Deux ajouts couvrent un changement de but après une nouvelle observation et un réglage atteint sans activation. Les contre-exemples détachent la référence de retour ou rendent le voyant actif : aucune fausse continuité, réduction ou absence d'activation n'est alors racontée.
+A30 : décision `sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:30:frame:ffb61267d8faf8f0` ; faits `61b6ee1c790a75a840d5759b464c6339b2e6a1a5b0acb0524f0994c71283fcb5` ; choix `9c99007edf1d3e2fdaae6d7644c3e090768c284a1078ca2c1b85232f591b1c42`. Ligne `LOGI/native.jsonl.audit.jsonl`, offset 7454504, 379167 octets, SHA-256 `96caedd4fd5b177cc470e146ca500cf2cf7807dd99cfb1c346d4b53340027486`.
 
-| Chemin | Blob GitHub |
+## Validation séparée des trois champs
+
+**Why.** Les 23 nouveaux textes conservent le qualificatif hérité sur les observations utilisées. A9–14 et A23–27 rappellent les essais précédents arrivés à leur but sans activation. A18–20 nomment seulement les indicateurs terminaux encore gris, sans attribuer cette couleur aux autres. A21/A28 rendent explicite le changement d’un but préparé ; A30 expose l’arrivée au réglage visé resté insuffisant. Les scores restent internes et le classement emploie les valeurs non arrondies.
+
+**Check.** Les trente textes sont strictement inchangés. Ils demandent le changement du contrôle choisi, la comparaison des signaux intermédiaires et des indicateurs finaux ; les préparations de plusieurs clics ne sont pas traitées comme une arrivée immédiate au but. Le verdict favorable b209 est réutilisé après comparaison exacte.
+
+**Observed.** Les trente textes sont strictement inchangés et restent orange : ils omettent les couleurs du contrôle, les signaux/indicateurs changés ou préservés, ou remplacent ces faits par la seule fin officielle. Les nouvelles clauses de Why ne valent pas une admission d’Observed.
+
+## Preuves effectives
+
+Export sans nouveau replay : run [48486786372](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48486786372), job `148947548834`.
+
+Inspection nouvelle des plateaux publics avant/après et des preuves de retour pour **A1,2,7,16,20,21,26,27,28,29,30**. Les dix trames de l’animation A30 ont été vues. Le retour de A29 montre le contrôle de droite redevenu gris et le terminal de gauche toujours gris ; A30 montre son activation, indépendamment des signaux intermédiaires en haut.
+
+| Image inspectée | SHA-256 PNG |
 | --- | --- |
-| `src/sic/choice-display-coupling-rationale.ts` | `9da82fe1d47564d7934c60601872a608e066872c` |
-| `src/sic/display-coupling.ts` | `1effbe288ac9046b78827d649e943de405c044df` |
-| `tests/sic-display-coupling-clarity.test.ts` | `5daae5c95b1aedf585be626ac4d15de3ad9cedca` |
+| `LOGI-A1-16.png` | `e69d0f80b8745f99c775ec03c105a85d6b74f501b2ba63849f673a50493c7858` |
+| `LOGI-A20-27.png` | `4de03f2eb262e86f0feb4be235e6f99d9542236b4697428577b590be438f5566` |
+| `LOGI-A28-30.png` | `88ffc5f22e54692d51c3b13f86c91ebeaaf0b852c90febe70cf89722171a3bbf` |
+| `LOGI-A30-animation-0.png` | `76badc55be80ee42f3fb5c11c031203ccdb7de044fb84879a68f73a8b357d42a` |
+| `LOGI-A30-animation-8.png` | `55cf1af0899c3007c216d689b131cee9bb20fb8db9d22546cbf457ccb18285c4` |
 
-Le rejeu natif de ce complément reste requis. Cette revue et sa note ne le présentent pas comme validé.
+Les trente hashes de plateau et dimensions de preuve restent égaux à b209, dont les trente images avaient été inspectées. La relecture différentielle n’invente pas trente nouvelles inspections. Chaque ligne du JSON conserve les références aux acquisitions et les offsets actuels ; la provenance du choix précédent est ajoutée aux faits sans ajouter de référence étrangère.
 
-## Note provisoire sur b209 uniquement
+## Note sur a988
 
-| Axe | Note | Justification |
+**4,0/5** ; note historique b209 **3,6/5** conservée.
+
+| Axe | Note | Motif |
 | --- | ---: | --- |
-| Clarté | 3,5 | Le prochain contrôle, sa couleur, la destination et le nombre de clics sont concrets ; « compatible » et les replans gardent un lien implicite. |
-| Fidélité | 3 | Le classement, les coûts et les états sont exacts ; 23 Why perdent la qualification par les observations et 30 Observed perdent les faits physiques. |
-| Continuité | 2,5 | Préparation et activation immédiate sont distinguées ; changements de but A21/A28 et échec préparé A29→30 restent à raccorder. |
-| Preuves | 4 | Trente cadrages de décision et trente retours natifs relus, signaux et voyants visibles ; scores exacts et références vérifiables. |
-| Couverture décisive | 5 | 20/20 moments ont un triplet dynamique : 17 du sélecteur et A18/A19/A29 nommés pour leurs retours contrastés ; 0 admission sémantique. |
-| **Moyenne** | **3,6/5** | Périmètre A1–30 b209, aucun crédit anticipé au complément. |
+| Clarté | 3,5 | Contrôles, but et clic courant identifiables. Les longues répétitions de modèle/score et « all 100 points » restent lourdes. |
+| Fidélité | 4 | Ajustement aux observations restauré ; liaison précédente gardée par le réglage et les références acquis. Score interne, hypothèses et activation encore non confirmée restent distincts. |
+| Enchaînement | 3,5 | Les révisions A21/A28 et l’arrivée sans activation A30 sont expliquées. Observed conserve encore un trou sur les faits physiques. |
+| Preuves | 4 | Trente paires antérieures vérifiées identiques, onze nouvelles paires inspectées, animation A30 complète, références du choix précédent et du retour courant capturées. |
+| Couverture décisive | 5 | **22/22** moments avec candidats, faits source et preuves liées ; aucune admission sémantique. |
 
-La note F 2/5 portait sur A1/A14/A30. Elle reste historique, sans prétendre couvrir les actions F jamais relues dans cette note.
+Le sélecteur mécanique exact produit maintenant **20 moments**, sur quinze variantes. A18, ancien ajout éditorial, est désormais mécanique ; A9/A24 apparaissent aussi avec les nouvelles formes de clauses. On conserve en plus **A19** (changement de deux terminaux avant la préparation de quatre clics) et **A29** (but atteint mais lampe finale grise). Le dénominateur actuel est donc **22**, et non l’ancien 20. Le JSON contient la liste intégrale.
 
-## Transmission à l'intégration commune
+## Tests et prochaine action exacte
 
-**Observed :** A14 doit garder les entrées modifiées et le voyant final inchangé ; A21 le réglage choisi et les trois voyants actifs ; A30 le réglage et le voyant final actif. Le contre-exemple A29 atteint le réglage choisi tout en laissant le voyant final inactif : le résultat « supported » ne doit pas être interprété comme une activation réussie. Conserver chaque détail du texte hérité tant que le candidat ne le restitue pas.
+Les neuf tests ciblés propres couvrent les géométries et comparaisons d’origine, la fidélité du score et du coût, le but distinct du pas, l’ajustement aux observations, le but atteint sans activation, le changement de but après un pas et les contre-exemples de liaison incohérente/absente. Le typecheck et le rejeu CI confirment la compatibilité et le parcours ; les journaux restent dans l’artefact.
 
-**Grammaire du score maximal :** « internal score of all 100 points » à A15/A16/A21 est compréhensible mais moins direct que 100 sur 100. Cas et test sont consignés pour le travail commun ; ils doivent préserver la différence entre score interne, points du jeu et réussite. Aucune grammaire ni garde commune n'est modifiée ici.
+Aucun autre correctif de producteur propre n’est requis par cette revue. Le prochain travail commun porte sur le constat physique de retour. Test : mêmes pixels modifiés, mais indicateur final tantôt gris tantôt actif ; Observed doit nommer la valeur acquise. Un but atteint sans activation ne doit pas devenir une réussite. Un retour d’un autre réglage ou une référence non liée ne doit pas justifier le rappel du choix précédent.
 
-## Actions exactes dans Playground
+Dans Playground, lancer **LOGI / SIC depuis L1**, puis ouvrir :
 
-Sélectionner **LOGI**, lancer **SIC depuis L1**, ouvrir **Resolution Summary**, puis :
+| Niveau / action du niveau | Action globale | Question |
+| --- | ---: | --- |
+| L1 / 1–2 | 1–2 | Contrôle gris→vert, indicateurs distants et acquisition de la relation. |
+| L4 / 1 | 8 | Les hypothèses sont-elles reliées aux observations effectivement retenues ? |
+| L4 / 7–9 | 14–16 | Trois clics prévus, un seul maintenant, puis deux et un. |
+| L5 / 4–5 | 20–21 | Pourquoi le but de quatre clics est-il remplacé par un autre d’un clic ? |
+| L6 / 6–7 | 27–28 | Après le premier pas, pourquoi un autre but est-il classé premier ? |
+| L6 / 8–9 | 29–30 | But atteint mais terminal gris ; nouvelle observation, hypothèses réduites, nouveau geste. |
 
-| Niveau | Geste du niveau | Action globale | Question à vérifier |
-| --- | ---: | ---: | --- |
-| L1 | 1, 2 | A1, A2 | Valeur rare et distance comme raison d'essai ; couplage observé ensuite. |
-| L2 | 1, 2 | A3, A4 | Motif toutes les deux positions depuis le bord droit ; couleur active non inventée puis mesurée. |
-| L4 | 1, 7, 8, 9 | A8, A14, A15, A16 | Score après coût, contrôle maintenant, but en trois/deux/un clics. |
-| L5 | 4, 5 | A20, A21 | Pourquoi abandonner le but 19 en quatre clics pour le but 21 en un clic après le retour. |
-| L6 | 6, 7, 8, 9 | A27, A28, A29, A30 | Nouvelle cible après le retour ; réglage atteint sans activation ; nouvel essai motivé. |
-
-Après le complément, commencer par **L5 gestes4–5 (A20–21)** et **L6 gestes6–9 (A27–30)**, puis relire les autres Why modifiés dans l'ordre. Les trente Observed restent hérités jusqu'à l'intégration commune.
-
----
-
-## Archive : préparation avant le premier rejeu b209
-
-Les mentions ci-dessous de rejeu futur et sept tests appartiennent au checkpoint initial. La reprise ci-dessus décrit l'état présent.
-
-# LOGI — lot 2 : motif de commande et objectif du circuit
-
-## Statut et source
-
-Cette préparation porte sur les producteurs propres `sic_display_coupling`, à partir du source exact `966661d1a2537918c5bb9be20f980efafdabd2ef` (PR #318), fichier `src/sic/display-coupling.ts`, blob `ada599b84a58b25ca1bc30c9a0fa7a435f7a971f`. Elle ajoute `src/sic/choice-display-coupling-rationale.ts` et son test ciblé. Le SHA intégrant ces blobs et le résultat du rejeu seront inscrits dans REPRISE par le coordinateur.
-
-**Résultat vérifié localement : 7 tests ciblés passent ; le module de famille s’importe avec Node 24.22.3. Rejeu natif depuis le niveau 1 et typecheck CI encore requis.** Aucune admission blanche ni nouvelle note n’est déduite de tests synthétiques. Les décisions, leur ordre, les budgets, les gardes d’exécution et la stratégie ne changent pas. Les producteurs communs, la grammaire, le rendu, les alternatives de résultat et le registre d’admission restent à rapprocher lors de l’intégration commune.
-
-## Reçus et notes F relus avant modification
-
-Source F : `4f9d2632957dfafcb9752a870435ca91d6ac4bc4`, run `48395000648`. Le reçu `candidate-f-native-receipts/LOGI.json` indique 30 actions et 6 niveaux, répartis en 2 / 2 / 3 / 9 / 5 / 9 actions. Tous les gestes relèvent de `sic_display_coupling` : une exploration géométrique, une comparaison après couplage, cinq reprises de motif mesuré, puis 23 choix du circuit. Trace F : `8835b83f6a931fe7a5dd01da5d2190cd8e244871cc1a9d23e347bf5411bea9c8`.
-
-La note historique reste **2,0/5 sur trois actions F seulement** : clarté 2,5 ; fidélité 3 ; continuité 1,5 ; preuves 3 ; couverture décisive 0 (0/14). Empreinte de cet échantillon : `4c97060b112ddde0a422d4d3d3a0ba938834cf5314f6b7c9cefe87c74c5a6fbe`. Les textes effectivement relus sont A1, A14 et A30, avec contrôle de faits des entrées A8 et A22. Les 30 anciens Check composés sont absents. Le prochain relevé des 30 actions devra être chronologique ; le reçu complet n’est pas assimilé à une revue éditoriale complète.
-
-## Premier lien à reconstruire
-
-À A1 le composé appelle « unmatched » un indicateur dont SIC a seulement mesuré une couleur peu fréquente. L’alignement horizontal est une raison d’essayer le contrôle, pas une preuve de sa connexion. Le producteur conserve maintenant les deux rangées, les couleurs, les fréquences réellement comptées, le contrôle retenu, l’indicateur le plus proche parmi les couleurs de fréquence minimale et la distance entre centres. L’éventuel départage suit l’ordre réel des contrôles. Un résultat antérieur couplé est cité seulement lorsque l’état le conserve.
-
-À A14 la cible et l’étape immédiate portaient toutes deux le nom de « selected setting ». SIC part de la configuration 63, vise 22, puis choisit le premier clic donnant 62. Trois interrupteurs diffèrent entre 63 et 22 ; le clic courant ne peut régler que l’un d’eux. La cible a une estimation d’activation de 0,7383527454242927 ; le coût de deux clics supplémentaires vaut 0,24 ; le score utilisé pour classer cette cible est donc 0,49835274542429275. L’alternative enregistrée vaut 0,16196676425366996 après coût. Le choix immédiat est départagé entre les contrôles 0, 3 et 5, par leur ordre observé. Ces données viennent du résultat de `chooseCascade`, avant la commande.
-
-Le producteur conserve les nombres exacts dans les faits et précise que l’affichage arrondi utilise une échelle **interne de 100 points**. Il ne traduit pas le modèle en probabilité de victoire. Le classement utilise les scores non arrondis. Le modèle estime des marges pondérées à partir des entrées et sorties compatibles ; l’activation du terminal dans une configuration inédite demeure non confirmée.
-
-## Avant / après et preuves
-
-Les extraits « après » ci-dessous proviennent des tests du nouveau producteur sur les mêmes arguments numériques que F. Les coordonnées et encres supplémentaires des fixtures sont explicitement synthétiques ; elles ne valent pas lecture visuelle de la capture F. Le rejeu natif doit fournir ces nouveaux témoins avant toute admission.
-
-### A1, L1, clic natif (49,50)
-
-Hérité : « Among the controls that project a new setting, this one is closest to an indicator with a less common value, at 5 pixels horizontally. A click can test whether that alignment corresponds to an interaction. »
-
-Composé F : « The search ranks the new setting before the repeated setting and the selected control minimizes the distance of the unmatched indicator among 3 new settings over 5 pixels. »
-
-Après : le clic concret projette une configuration nouvelle ; la couleur de fréquence minimale et son indicateur sont désignés ; « This horizontal distance is 5 pixels. This click tests a possible interaction… ». Le Check compare la couleur du contrôle au retour et les valeurs de la rangée séparée. Il ne promet pas son alignement ni une victoire.
-
-Preuve de sélection F : `spacing=null`, `repeated=false`, `distance=5`, options ordonnées `(2,false,5)`, `(1,false,27)`, `(0,false,49)`, `coupled=false`. Ref `sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:93695febfcefd196`. SHA du certificat F `bb7290e68f8f97e4d7c736c53166ac010fa36efb0e722638dd6de2804a4eeda0`.
-
-### A14, L4, clic natif (5,50)
-
-Hérité : « This click visits a new intermediate setting on the 3-click route to it. »
-
-Composé F : « The selected setting requires 3 clicks so the selected click can reach the intermediate setting. The selected click ranks first with the order of the control. »
-
-Après : « The cost of 2 additional clicks reduces this internal score by 24 points. » La phrase suivante attribue sans ambiguïté le meilleur score à la configuration prévue. Les contrôles que le plan doit activer ou ramener à la couleur initiale sont nommés. « The planned setting requires 3 clicks. … This click can reach a new setting to prepare the planned setting. » Le Check nomme le contrôle de ce clic, demande de conserver les autres couleurs et de comparer les signaux intermédiaires puis l’indicateur final à leurs valeurs antérieures. Il ne demande pas encore l’activation du terminal comme résultat de l’étape intermédiaire.
-
-Preuve : `distance=3`, `goalSetting=22`, `setting=62`, `index=0`, `nextClicks=[{index:0,setting:62,seen:false},{index:3,setting:55,seen:false},{index:5,setting:31,seen:false}]`, `hypotheses=3`, `settingsCompared=57` et scores ci-dessus. Ref `sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:14:frame:835daf53a5ab1212`. SHA du certificat F `c47df3baea2f08aa60822b3eaff0da5c84a80392a650f3fa556774b49892f1c2`.
-
-### A30, L6, clic natif (5,50)
-
-Hérité : « This click reaches that setting. » Le Check hérité demande de comparer les signaux et terminaux. Le résultat hérité montre la configuration choisie et l’indicateur final actif avant la progression officielle.
-
-Après : le cas à un clic dit « This click can reach the planned setting. » Le Check demande alors si cette configuration active le terminal. L’estimation 0,5, les deux hypothèses et les 55 configurations comparées restent des faits de décision, sans transformer l’activation en résultat acquis. Ref F `sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:30:frame:ffb61267d8faf8f0` ; SHA du certificat F `56cf249fa972bc5c2632c1430d9fb88229bda84fbe593af39e6e5eeee315f64c`.
-
-## Why / Check / Observed, indépendamment
-
-**Why : proposition à relire au prochain reçu.** Les contrôles de l’objectif, le contrôle immédiat, le nombre de clics, les chiffres réellement utilisés, les alternatives et le motif temporel deviennent explicites. Le candidat conserve l’anglais hérité si sa formulation ou son échelle interne demeure moins claire. Les nouvelles phrases de motif périodique nomment le début de la séquence, la période, le bord de départ et le premier écart disponible ; elles ne confondent pas ce choix avec le contrôle géométriquement le plus proche.
-
-**Check : nouveau candidat à vérifier sur chaque action.** Les expériences géométriques confrontent contrôle et rangée distante. Les circuits confrontent le contrôle choisi, les autres couleurs conservées, les signaux intermédiaires et les lampes finales. Le cas à plusieurs clics n’affirme aucune activation immédiate. Les sources des couleurs actives proviennent exclusivement des échantillons antérieurs ; une couleur encore inconnue n’est pas inventée.
-
-**Observed : orange à conserver.** Les alternatives communes « 210 pixels changed », « 157 pixels changed », « The return supported the prediction after Click » et la complétion seule perdent encore des faits utiles : A1 gris→vert et deux indicateurs changés ; A14 entrées modifiées et terminal inchangé ; A30 configuration et terminal dans la preuve de victoire. Les alternatives sont exclusives dans Playground, pas cumulées. Ce correctif ne modifie pas leur producteur commun.
-
-## Preuves visuelles et tests communs proposés
-
-Le cadre natif du circuit inclut désormais tous les contrôles, les portes et leurs entrées/sorties, ainsi que les lampes finales. Le retour non terminal conserve une animation cadrée sur ces régions, ou un couple avant/après stabilisé lorsqu’aucune image intermédiaire ne convient. Le témoin de victoire déjà existant reste inchangé. Une commande réussie seule n’autorise pas à écrire que le terminal s’est allumé.
-
-Intégration commune proposée : (1) une quantité scalaire ou un score normalisé dont le texte expose clairement l’unité et l’arrondi, avec test d’écarts inférieurs à un point ; (2) un résultat physique distinguant couleurs locales, signaux intermédiaires, terminal inchangé et témoin de victoire ; (3) test d’admission séparée Why/Check/Observed sur A14 et A30, vérifiant qu’un bon Check ne blanchit pas un Observed générique. Aucun fichier commun n’a été modifié.
-
-Tests ciblés : A14 cible/étape ; sonde à un clic ; classement exact malgré arrondi identique ; priorité au nouvel intermédiaire ; couleur rare et distance entre centres ; motif périodique prioritaire sur la proximité ; immutabilité des échantillons et de l’objectif. Les journaux restent dans les artefacts.
-
-## Prochaine action exacte
-
-Rejouer **LOGI depuis L1 jusqu’à six niveaux** sur le SHA intégrant ces blobs, avec les trois autres jeux de sa petite série. Vérifier les 30 commandes et la trace F, puis relire A1→A30 dans l’ordre : comparer chaque Why/Check/Observed à son héritage, examiner les images des entrées de niveaux et des gestes A14–16, A20–21, A27–30, calculer les moments décisifs sur ce reçu exact et seulement ensuite attribuer une note locale. Ouvrir d’abord Playground **LOGI L1 A1**, puis **L4 A14/A15/A16** et **L6 A27/A28/A29/A30**. Conserver les reçus et hashes dans le fichier de reprise.
+Le point de reprise de LOGI est a988 avec ce résultat vérifié et ces limites communes. L’intégration sur main et la publication attendent le rapprochement des cinq lots.

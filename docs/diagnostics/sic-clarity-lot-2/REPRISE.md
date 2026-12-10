@@ -2,20 +2,21 @@
 
 ## Point de reprise actif
 
-- Branche : `codex/sic-clarity-lot-2`, base main/PR318 `966661d1a2537918c5bb9be20f980efafdabd2ef`.
-- Dernière source native vérifiée : `a988df137c8d010bb5db96f8a6dd5ba161234eb3`, run [48483478029](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48483478029), CGWL/MEMO/LOGI : 18 niveaux /257 actions, traces et préfixes F identiques. Artefact16371950911, SHA2563f45e5a651fa5d065512a0de8b34948c8149b4f8daa525b6bcdae6c77e8206d2.
-- Cumul distinct vérifié : **22 jeux /143 niveaux /3888 actions**, par les sources natives détaillées dans les reçus. Les derniers quatre sont acquis sur a7382ae9, run48487009279 ; artefact16374130584, digest1e96b406a0e73f671c03045e3f517ca878cbd78105c714409e3e25e29709e954.
-- SEQN6/46, SK488/348, SNAR6/163 et SS078/549 sont vérifiés sur `a7382ae96a4e05159326c5b18dd4a37d1b59ea7c` ; leurs28niveaux/1106actions et tous les préfixes sont conformes àF, sans erreur d'audit. Les textes attendent la fin de leur revue.
-- Notes et avis de champs sont liés à leurs sources réellement relues. Registre commun inchangé ; aucun nombre d'avis favorables ne représente des admissions blanches.
-- Main, campagne complète 109 jeux et site attendent le rapprochement des cinq lots.
+- Branche : `codex/sic-clarity-lot-2`, base main/PR318 `966661d1a2537918c5bb9be20f980efafdabd2ef`. Parent publié avant cette série : `bee01ea5c0510a125c6967a932c0a1e0af705bde`. Le SHA source de ce rejeu sera celui du présent commit, conservé dans source.sha et le reçu.
+- **22 jeux /143 niveaux /3888 actions distinctes** ont un parcours natif vérifié contreF, avec chaque préfixe de niveau. Cumul de sources identifiées, aucune campagne unique deHEAD ni campagne109jeux.
+- Dernières séries réussies : SEQN/SK48/SNAR/SS07 `a7382ae96a4e05159326c5b18dd4a37d1b59ea7c` run48487009279 ; COLM/RECR/SELE `eac52f907d0e1985727129e0da75be1443ff4f21` run48487463707 ; CGWL `b1b076c9b4acbc7933f5737bfeaee02f15d1b74f` run48488819982.
+- Export3 terminé run48489912881, quatre artefacts et empreintes dans operator-checkpoint.json. Les images SEQN/CGWL ont été ouvertes ; les faits et phrases restent liés aux sources natives.
+- Revues déposées : COMB d693 **3,7/5**, LOGI a988 **4,0/5**, RECR eac52f **3,7/5**, CWSE d693 **3,9/5**, MEMO a988 **3,8/5**. Les notes portent uniquement sur les sources/périmètres relus. Avis favorables par champ ; registre commun inchangé.
+- SEQN : ses46triplets sont lus,16paires et19frames d'animation inspectées. Le cadrage8×9 deA22 masquait la ligne qui se réinitialise ; correction propre au producteur et deux contre-épreuves ajoutées. Nouveau rejeuSEQN seul demandé.
+- RE86, SNAR, SK48, SS07 : revues chronologiques en cours. COLM/SELE : deltas des corrections déjà rejouées à finir.
 
 ## Prochaine action exacte
 
-1. Lire le nouveau run d'export déclenché par `evidence-export-request.json` : sourcea738 (SEQN/SK48/SNAR/SS07), eac52f (COLM/RECR/SELE) et b1b076 (CGWL). Les huit reçus natifs sont déjà vérifiés ; cet export ne rejoue aucun jeu.
-2. Terminer les revues SS07, SNAR, SK48, RE86 et SEQN, puis les deltas COLM/RECR/SELE/COMB/LOGI. Inspecter les planches réellement ouvertes et garder les avis par champ.
-3. CGWL : vérifier les huit images élargies sur b1b076 ; les501textes et faits restent ceux de98. Le typage, les tests et167actions sont réussis.
-4. Publier les éventuelles corrections propres RE86/SEQN après revue et demander uniquement leur petit rejeu L1. Ne pas toucher les producteurs communs.
-5. Consolider les22notes avec leurs sources, les11664verdicts, les cas communs et les actions exactes à ouvrir. Registre partagé, main,109jeux et site restent au rapprochement commun.
+1. Lire le run du présent commit pour **SEQN seul** : typage,6tests de préfixes (dont2nouveaux),46actions L1→L6 et tous les préfixesF. Ne pas créditer le nouveau cadrage avant ce résultat.
+2. Exporter ses images et comparer les138textes/46faits àa738 ; inspecterA5,A8,A21–23,A29–31,A42,A46. Finaliser la note après cette preuve.
+3. CGWL b1b076 : rédiger le delta visuel ouvert sur12paires et17frames ; conserver les501textes/faits de98 après vérification d'identité.
+4. Terminer les revues RE86/SNAR/SK48/SS07 et deltas COLM/SELE. Publier les seules corrections propres RE86 et demander son rejeuL1 séparé.
+5. Consolider les22notes liées auxSHA, les11664verdicts, les cas communs et les actions exactes àouvrir. Main, registre d'admission commun, campagne109jeux et site attendent le rapprochement des cinq lots.
 
 ## Preuves réutilisées avant tout rejeu
 Les trois reçus de `docs/diagnostics/sic-choice-rationale-109/candidate-f-native-receipts/{R11L,UPST,CATR}.json` et les revues F existantes ont été relus.

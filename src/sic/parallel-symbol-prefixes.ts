@@ -5,7 +5,7 @@ import { observedCompletionFrame } from './completion-evidence.ts';
 import { chooseLanding, landingModule } from './highlighted-route-card.ts';
 import { sicNeedId } from './need-identity.ts';
 import { parallelPrefixRationale } from './choice-program-rationales.ts';
-import { prefixClarityChoice } from './choice-prefix-clarity.ts';
+import { prefixClarityChoice, prefixRowFocus, prefixProgressComparison } from './choice-prefix-clarity.ts';
 
 export const parallelSymbolPrefixesId = 'sic_verify_parallel_symbol_prefixes';
 
@@ -241,6 +241,7 @@ export function createSicVerifyParallelSymbolPrefixes(): NativeFamily<Proposal> 
       const resets = previous.filter((rank, i) => rank > 0 && projected[i] === 0).length;
       const rowsToAdvance = affected.map(index => index + 1).join(', ');
       const resolutionExplanation = {
+        boardFocus: prefixRowFocus(panels),
         why: `This command produces the symbol needed next in ${affected.length === 1 ? 'row' : 'rows'} ${rowsToAdvance}. ${resets
           ? `The plan still completes all rows if ${resets === 1 ? 'the conflicting row loses its progress' : `${resets} conflicting rows lose their progress`}.`
           : 'The plan can keep the progress already made in the other rows.'}`,
@@ -300,7 +301,8 @@ export function createSicVerifyParallelSymbolPrefixes(): NativeFamily<Proposal> 
       state = { ...proposal.local, refs: [...proposal.local.refs.slice(-3), after.observation_ref], stopped: !ranks };
       if (!ranks) return { events: [], reviewEvidence: 'The returned symbol positions did not match the tested rule. The current plan stops.' };
       const erased = ranks.filter((rank, i) => rank === 0 && proposal.previous[i]! > 0).length;
-      return { events: [], reviewEvidence: erased ? `The matching rows advanced and ${erased === 1 ? 'one other row restarted' : `${erased} other rows restarted`}.`
+      const comparison = prefixProgressComparison(first, second, proposal.local.panels, frames ?? []);
+      return { events: [], ...(comparison ? { resolutionAnimation: comparison } : {}), reviewEvidence: erased ? `The matching rows advanced and ${erased === 1 ? 'one other row restarted' : `${erased} other rows restarted`}.`
         : 'The matching rows advanced and the other rows kept their progress.' };
     },
     state: () => ({ calibration, retained, state }),

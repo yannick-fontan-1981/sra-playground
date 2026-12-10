@@ -1,7 +1,7 @@
 {
   "repo": "yannick-fontan-1981/sra-playground",
   "branch": "codex/sic-clarity-lot-2",
-  "head": "b1b076c9b4acbc7933f5737bfeaee02f15d1b74f",
+  "head": "bee01ea5c0510a125c6967a932c0a1e0af705bde",
   "base": "966661d1a2537918c5bb9be20f980efafdabd2ef",
   "baselineF": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
   "priority": {
@@ -3422,5 +3422,105 @@
       "type": "blob",
       "sha": "e4f2fffe5ffda70c2cab5be0d676ab6f4e8ee5fe"
     }
-  ]
+  ],
+  "evidenceExport3": {
+    "source": "bee01ea5c0510a125c6967a932c0a1e0af705bde",
+    "status": "success",
+    "run": 48489912881,
+    "artifacts": [
+      {
+        "id": 16374950458,
+        "name": "sic-lot2-evidence-series6-bee01ea5c0510a125c6967a932c0a1e0af705bde-attempt-1",
+        "digest": "sha256:c8401bf664e77517b64bd34a6217fa30081bbb190fa1bcf57c6abe74146813c1"
+      },
+      {
+        "id": 16374012554,
+        "name": "sic-lot2-evidence-series8-bee01ea5c0510a125c6967a932c0a1e0af705bde-attempt-1",
+        "digest": "sha256:0ee64ae0c6bfc4ca3fc81a4e5a449a7d3ee8fa09a01d0de3ae992a63124ffe97"
+      },
+      {
+        "id": 16373683115,
+        "name": "sic-lot2-evidence-series7-bee01ea5c0510a125c6967a932c0a1e0af705bde-attempt-1",
+        "digest": "sha256:dfcbaa2e2439f97f6e2868ef379a75370f7610678b279fa05c1484496128388a"
+      },
+      {
+        "id": 16373608083,
+        "name": "sic-lot2-prior-reviews-bee01ea5c0510a125c6967a932c0a1e0af705bde",
+        "digest": "sha256:2f78e7473c838a683d630d95a8c9602f4fe9eb70cba0237cd0cab9949b50dce2"
+      }
+    ]
+  },
+  "seqnProofEntries": [
+    {
+      "path": "src/sic/choice-prefix-clarity.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "78a3c17540a532e96f889b269f46e781357c5c5f"
+    },
+    {
+      "path": "src/sic/parallel-symbol-prefixes.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1c5fa15c56b9f5466622c82423e7bfbf99c12dbd"
+    },
+    {
+      "path": "tests/sic-prefix-clarity.test.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "84435645619772b308b11c50c098905ab9087b3a"
+    }
+  ],
+  "combFinalEntries": [
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/comb-field-review-d693e563.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f797c4413cad9d6d6718ea85e9d2f553d75dcffc"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/comb-review.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cef0e02a8b8a28109f2c55eab9b36610113a57e1"
+    }
+  ],
+  "logiFinalEntries": [
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/logi-field-review-a988df13.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3b9bd6e4d967203fc88fa5c9e9d61466d17c55dd"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/logi-review.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2f0ddf473bfb84d6c440585829ac1f0b2b2f4ee8"
+    }
+  ],
+  "recrFinalEntries": [
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/recr-delta-eac52f.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cb9885352f93c1d24d9ff19a606e6ff4b544a6d9"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/recr-delta-eac52f.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "80a42086df46693a19b6594376bfc1beaf609597"
+    }
+  ],
+  "series9": {
+    "status": "requested",
+    "games": [
+      "SEQN"
+    ],
+    "expected": {
+      "levels": 6,
+      "actions": 46
+    },
+    "reason": "Show every observed symbol strip in the proof, including reset or already-complete rows; words and decision unchanged."
+  }
 }

@@ -1,8 +1,9 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { prefixClarityChoice, type PrefixRowDisplay } from '../src/sic/choice-prefix-clarity.ts';
+import { prefixClarityChoice, prefixProgressComparison, type PrefixRowDisplay } from '../src/sic/choice-prefix-clarity.ts';
 import { captureChoiceRationale } from '../src/sic/choice-rationale.ts';
 import { renderSentence } from '../src/sic/reasoning-english.ts';
+import { cropObservedAnimation } from '../src/sic/completion-evidence.ts';
 
 const ref='prefix-review:epoch:4:revision:22:frame:aa22';
 const f={command:'ACTION4',glyph:'3,1/2,2/3,2',previous:[0,3,1],projected:[1,4,0],lengths:[4,5,3],
@@ -43,4 +44,31 @@ test('the displayed plan is a captured description, not a new search or a claim 
  assert.doesNotMatch(renderSentence(raw.clause),/only route|unique route/);
  assert.equal(captureChoiceRationale({...raw,evidence:['prefix-review:epoch:4:revision:23:frame:aa23']},
   {observationRef:ref,sequence:21,level:4,stepIndex:0}),undefined);
+});
+
+test('the native comparison retains the row that loses progress beside the two advancing strips (A22 geometry)',()=>{
+ const panels=[[9,7,53,15],[9,23,53,31],[9,39,53,47]] as const;
+ const before=Array.from({length:64},()=>Array(64).fill(0));
+ const after=before.map(row=>[...row]);
+ before[45]![15]=8;
+ after[13]![15]=14;after[29]![39]=14;
+ const comparison=prefixProgressComparison(before,after,panels,[after]);
+ assert.ok(comparison);assert.deepEqual(comparison.bounds,[9,7,53,47]);
+ const proof=cropObservedAnimation(comparison,before,[after]);
+ assert.ok(proof?.before&&proof.after);
+ assert.ok(proof.before.some(row=>row.includes(8)));
+ assert.ok(proof.after.some(row=>row.includes(14)));
+ assert.equal(proof.after.some(row=>row.includes(8)),false);
+ assert.equal(comparison.focus?.length,3);
+});
+
+test('without animation the comparison keeps the settled strips, and rejects an unobservable strip',()=>{
+ const board=Array.from({length:64},()=>Array(64).fill(0));
+ const panels=[[9,7,53,15],[9,23,53,31],[9,39,53,47]] as const;
+ const before=JSON.stringify([board,panels]);
+ const comparison=prefixProgressComparison(board,board,panels,[]);
+ assert.ok(comparison);assert.equal(comparison.frameIndex,null);
+ assert.equal(comparison.comparison,'settled_board');
+ assert.equal(prefixProgressComparison(board,board,[[9,7,70,15]],[]),undefined);
+ assert.equal(JSON.stringify([board,panels]),before);
 });

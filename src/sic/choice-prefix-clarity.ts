@@ -1,10 +1,22 @@
-import type { NativePoint } from '../logos-engine/v6-native-types.ts';
+import type { NativePoint, NativeBox, NativeRows } from '../logos-engine/v6-native-types.ts';
 import type { ParallelPrefixFacts } from './choice-program-rationales.ts';
 import { choiceRationale } from './choice-rationale.ts';
+import { observedTrackedRegions, observedSettledRegions } from './completion-evidence.ts';
 import { action, check, count, input, noun, relate, sentences, site, type Clause } from './reasoning-english.ts';
 
 export type PrefixRowDisplay = { readonly point: NativePoint; readonly nextSymbol?: NativePoint };
 const at = ([x,y]: NativePoint) => site(x + 1,y + 1,'pixel');
+
+/** Preserve every inspected strip, including the row that resets and the
+ * already completed rows. Evidence only: no search or progression is changed. */
+export const prefixRowFocus = (panels: readonly NativeBox[]) => panels.map((box,index) => ({
+  label: 'Symbol sequence ' + (index + 1), box,
+}));
+export function prefixProgressComparison(before: NativeRows, after: NativeRows,
+  panels: readonly NativeBox[], frames: readonly NativeRows[]) {
+  const focus = prefixRowFocus(panels);
+  return observedTrackedRegions(frames,after,focus) ?? observedSettledRegions(before,after,focus);
+}
 
 /** Adds the visible row and next-symbol locations to the selected BFS plan. */
 export function prefixClarityChoice(f: ParallelPrefixFacts, rows: readonly PrefixRowDisplay[], evidence: readonly string[]) {
