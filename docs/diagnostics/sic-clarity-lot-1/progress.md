@@ -1,5 +1,13 @@
 # SIC — clarté du lot 1
 
+## Contre-lecture des séries 03 à 06 du 10 décembre 2026
+
+Reprise sur `14c40c51863719234489e9920c8a83a3134d1849`, seize commits après `1cbf184b`. Les quatre ZIP natifs 03 à 06 ont à nouveau leurs empreintes GitHub. Les quatre contrôles des reçus et les quatre audits éditoriaux reproduisent les rapports archivés à l’octet près. **75 niveaux, 2 114 commandes, aucun rejeu.** Les 178 Why, 734 Check et 12 Observed admis restent distincts. Les 5 418 autres champs gardent la formulation héritée en orange.
+
+[Contrôles ajoutés sur 1887322b](https://github.com/yannick-fontan-1981/sra-playground/commit/1887322bb58da0d2965f23af6474cb287d6d58bb). Les [matrices de 03](reviews-42e7cd34/observations.json) confirment les deux projections de CD82 A21, le transport conjoint à DC22 A569–570 et le seul témoin comparable d’ETAG A131. Les [mesures de 04 et 05](cross-check-03-06/observations-04-05.json) séparent les 16 images de traversée du cycle de 160 à EVAS A86 et les arrêts précoces de FITE des trajets complets. Les [observations de 06](reviews-73aa8ed0/observations.json) ont été reproduites.
+
+**Prochaine action exacte pour 03–06** — Vérifier le run du viewer demandé dans ce commit. Contrôler les 6 342 champs dans l’ordre en lecture simple et les deux versions sur 62 actions, puis rattacher ce résultat à son SHA. Aucune demande de rejeu natif.
+
 ## Séries 07 et 08 — contrôle natif du 10 décembre 2026
 
 Source 07 vérifiée `9cd99f85155c81c634eeffa58b0069ca8324604b`, [run 48573161532](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48573161532), [empreintes et lien des journaux](native-9cd99f85/artifact-index.json). Le contrôle indépendant a relu les [3 134 emplacements natifs](native-9cd99f85/independent-verification.json). Les préfixes et budgets des 22 niveaux et les deux traces de chaque jeu correspondent à F. Les 100 tests ciblés passent. SP80 termine en 110 commandes, SS03 en 491 et SS04 en 443 avec un reset supplémentaire après A130. La preuve du reset contient deux événements. Son examen porte sur trois champs distincts comme pour les autres opérations.

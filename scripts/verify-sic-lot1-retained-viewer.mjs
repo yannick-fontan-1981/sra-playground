@@ -19,6 +19,67 @@ let browser;
 const report = { schema: 'sic.clarity-lot-1-browser-review.v1', viewerSha, nativeReplay: false, fields: 0, images: 0, actions: [], links: [], errors: [],
   reading: { approved: 0, inherited: 0 } };
 const digest = value => createHash('sha256').update(value).digest('hex');
+// Exercise the reading view in order, independently of the screenshot sample.
+// Limit consecutive history changes per document. Check the current URL and
+// the durable link, including at the boundaries between levels.
+async function verifyReadingOrder(page, game, data) {
+  const result = { game, nativeSourceSha: data.sourceSha, actions: 0, levels: 0, approved: 0, inherited: 0 };
+  const chunkSize = 60;
+  let level;
+  for (let start = 0; start < data.actions.length; start += chunkSize) {
+    const chunk = data.actions.slice(start, start + chunkSize);
+    await page.goto(origin + '/sic-lot-1-review.html?game=' + game + '&action=' + (start + 1) + '&view=reading');
+    await page.waitForSelector('#lot-reading[aria-pressed="true"]');
+    const rows = await page.evaluate(length => {
+      const el = selector => document.querySelector(selector);
+      return Array.from({ length }, (_, i) => {
+        if (i) el('#lot-next').click();
+        return {
+          href: location.href, link: el('#lot-link').href, action: Number(el('#lot-action').value),
+          heading: el('#lot-content h2').textContent, pressed: el('#lot-reading').getAttribute('aria-pressed'),
+          fields: Array.from(document.querySelectorAll('#lot-content > section'), section => {
+            const lines = section.querySelectorAll('p');
+            return [section.querySelector('h3').innerText, lines.length, lines[0].innerText,
+              getComputedStyle(lines[0]).color, Boolean(lines[0].getClientRects().length)];
+          }),
+        };
+      });
+    }, chunk.length);
+    for (const [i, action] of chunk.entries()) {
+      const row = rows[i], id = game + ' A' + action.sequence;
+      assert.equal(action.sequence, start + i + 1);
+      assert.equal(row.action, action.sequence, id);
+      assert.equal(row.link, row.href, id);
+      const params = new URL(row.href).searchParams;
+      assert.deepEqual([params.get('game'), params.get('action'), params.get('view'), row.pressed],
+        [game, String(action.sequence), 'reading', 'true'], id);
+      assert.equal(row.heading.split(' · ').slice(0, 3).join(' · '),
+        game + ' · Level ' + action.level + ' · Action ' + action.sequence, id);
+      if (action.level !== level) {
+        ++result.levels;
+        assert.equal(action.level, result.levels, id);
+        level = action.level;
+      }
+      const fields = [action, ...action.recoveries ?? []].flatMap(op =>
+        ['reason', 'expectation', 'result'].map(key => op.fields[key]));
+      assert.equal(row.fields.length, fields.length, id);
+      for (const [j, field] of fields.entries()) {
+        const white = field.verdict === 'approved';
+        assert.ok(white || field.verdict === 'rejected', id);
+        if (white) assert.ok(field.candidate?.trim(), id);
+        const text = white ? field.candidate : 'Prewritten explanation: ' + (field.legacy ?? 'No inherited explanation is available.');
+        assert.deepEqual(row.fields[j], [['Why', 'Check', 'Observed'][j % 3], 1, text,
+          white ? 'rgb(245, 245, 245)' : 'rgb(255, 181, 107)', true], id + ' ' + field.id);
+        ++result[white ? 'approved' : 'inherited'];
+      }
+      ++result.actions;
+    }
+  }
+  assert.equal(result.levels, data.totals.levels);
+  assert.equal(result.actions, data.totals.actions);
+  assert.equal(result.approved + result.inherited, data.totals.fields);
+  return result;
+}
 try {
   for (let i = 0; ; i++) {
     try { const r = await fetch(origin); if (r.ok) break; } catch {}
@@ -31,6 +92,10 @@ try {
   for (const [game, sequences] of Object.entries(request.actions)) {
     const data = JSON.parse(gunzipSync(readFileSync('public/sic-lot-1-review/viewer/' + game.toLowerCase() + '.json.gz')));
     assert.equal(data.sourceSha, request.nativeSources[game]);
+    if (request.checkReadingOrder === true) {
+      report.readingOrder ??= [];
+      report.readingOrder.push(await verifyReadingOrder(page, game, data));
+    }
     for (const [name, file] of Object.entries(data.artifacts)) {
       const response = await page.request.get(origin + '/sic-lot-1-review/' + file);
       assert.equal(response.status(), 200, game + ' ' + name + ' link');
