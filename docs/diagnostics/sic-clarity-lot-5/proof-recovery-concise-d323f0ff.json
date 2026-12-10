@@ -1,0 +1,120 @@
+{
+  "schema": "sic.lot5-proof-recovery.v1",
+  "rawAnchorsVerified": 506,
+  "comparisons": [
+    {
+      "game": "VALV",
+      "oldSource": "8c8add9f485006b1a4569ab78b6042096802424a",
+      "newSource": "d323f0ff0994394f952bd898262b1dfb336c31d5",
+      "actions": 57,
+      "rawHashesVerified": 114,
+      "changes": {
+        "proofBeforeAfter": [],
+        "publicFramesPalette": [],
+        "command": [],
+        "proofMetadata": []
+      }
+    },
+    {
+      "game": "VOIS",
+      "oldSource": "db10012306fd4073935c873605ff823b8c02942f",
+      "newSource": "d323f0ff0994394f952bd898262b1dfb336c31d5",
+      "actions": 196,
+      "rawHashesVerified": 392,
+      "changes": {
+        "proofBeforeAfter": [],
+        "publicFramesPalette": [],
+        "command": [],
+        "proofMetadata": []
+      }
+    }
+  ],
+  "images": [
+    {
+      "path": "lot5-artifacts/review-images/valv-concise-threshold.png",
+      "filename": "valv-concise-threshold.png",
+      "sourceSha": "d323f0ff0994394f952bd898262b1dfb336c31d5",
+      "game": "VALV",
+      "actions": [
+        21,
+        24,
+        25,
+        26,
+        34,
+        35
+      ],
+      "sha256": "87c0acd75c82c81bbb8bc034b464eed6471d780e6a6465f3670be9ccc18769da",
+      "bytes": 44915,
+      "parts": 3
+    },
+    {
+      "path": "lot5-artifacts/review-images/valv-concise-gates.png",
+      "filename": "valv-concise-gates.png",
+      "sourceSha": "d323f0ff0994394f952bd898262b1dfb336c31d5",
+      "game": "VALV",
+      "actions": [
+        41,
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "sha256": "4838253fdf0a8e80309fb2b22f0deb007b62757b10795ed9aacb1a9c2c4a80de",
+      "bytes": 46935,
+      "parts": 3
+    },
+    {
+      "path": "lot5-artifacts/review-images/valv-concise-retry.png",
+      "filename": "valv-concise-retry.png",
+      "sourceSha": "d323f0ff0994394f952bd898262b1dfb336c31d5",
+      "game": "VALV",
+      "actions": [
+        47,
+        49,
+        50,
+        51,
+        56,
+        57
+      ],
+      "sha256": "e7fba85c9d84f938b7e0b310efa0555722fb35a2b54089ad251edcecd4d282bd",
+      "bytes": 48142,
+      "parts": 3
+    },
+    {
+      "path": "lot5-artifacts/review-images/vois-concise-witness.png",
+      "filename": "vois-concise-witness.png",
+      "sourceSha": "d323f0ff0994394f952bd898262b1dfb336c31d5",
+      "game": "VOIS",
+      "actions": [
+        126,
+        152,
+        170,
+        179,
+        180,
+        181
+      ],
+      "sha256": "6e3406cdf882ebb2020a283a8eab97e8e1d33cda6655ae7cf4d790cc44d810ff",
+      "bytes": 41901,
+      "parts": 3
+    },
+    {
+      "path": "lot5-artifacts/review-images/vois-concise-reuse.png",
+      "filename": "vois-concise-reuse.png",
+      "sourceSha": "d323f0ff0994394f952bd898262b1dfb336c31d5",
+      "game": "VOIS",
+      "actions": [
+        182,
+        183,
+        184,
+        185,
+        195,
+        196
+      ],
+      "sha256": "1cbdd2f00974884527cc6d4c9376022b4108fc5c84ca5174d158f7839d2a0c9a",
+      "bytes": 43100,
+      "parts": 3
+    }
+  ],
+  "policy": "Exact archived public data; visual inspection and sentence admission remain separate."
+}

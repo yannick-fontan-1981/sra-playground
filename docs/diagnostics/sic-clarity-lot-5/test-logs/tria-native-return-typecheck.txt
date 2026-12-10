@@ -1,0 +1,3 @@
+Command: node --max-old-space-size=320 node_modules/typescript/bin/tsc --project /tmp/sic-tria-targeted-tsconfig.json
+Inputs: src/sic/observed-actuator-arrangement.ts; src/sic/observed-actuator-explanation.ts (and their imports).
+Exit code: 137. Process killed before diagnostics; no local typing verdict. Root CI must typecheck the final freeze.

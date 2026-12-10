@@ -2,6 +2,7 @@ import { colorName } from './contact-discoveries.ts';
 import { publicActionLabels } from './public-command-label.ts';
 
 const nouns = {
+  coordinate: 'coordinate', marker: 'marker', midpoint: 'midpoint', averagePosition: 'average position', quarter: 'quarter',
   cursor: 'cursor', hold: 'hold', threat: 'threat', revision: 'revision', check: 'check',
   relationship: 'relationship', colorReference: 'color reference', rest: 'rest', type: 'type', reuse: 'reuse', batch: 'batch',
   answerCell: 'possible answer cell', groupTest: 'group test', testOrder: 'test order', pixelDensity: 'number of filled pixels per column',
@@ -78,6 +79,7 @@ const nouns = {
 } as const;
 
 const verbs = {
+  roundDown: ['round down', 'rounds down', 'rounded down'],
   be: ['be', 'is', 'was'],
   belong: ['belong to', 'belongs to', 'belonged to'],
   process: ['process', 'processes', 'processed'],
@@ -168,7 +170,7 @@ const nounPlurals: Partial<Record<keyof typeof nouns, string>> = {
 const pluralNoun = (head: keyof typeof nouns) => nounPlurals[head] ?? nouns[head] + 's';
 
 type Noun = keyof typeof nouns;
-type Modifier = 'active' | 'adjacent' | 'brightest' | 'closed' | 'expected' | 'marked' | 'matching' | 'movable'
+type Modifier = 'linked' | 'upper left' | 'upper right' | 'lower left' | 'lower right' | 'active' | 'adjacent' | 'brightest' | 'closed' | 'expected' | 'marked' | 'matching' | 'movable'
   | 'nearby' | 'open' | 'paired' | 'planned' | 'repeated' | 'reserved' | 'selected' | 'visible' | 'highlighted'
   | 'both' | 'all' | 'upper-right' | 'verified' | 'earlier' | 'lost' | 'preparatory' | 'new' | 'unmeasured' | 'first' | 'projected'
   | 'available' | 'compatible' | 'connected' | 'distinctive' | 'empty' | 'filled' | 'fitted' | 'intermediate'
@@ -273,7 +275,7 @@ export function renderTerm(value: Term, palette: readonly string[] = []): string
         || value.modifier === 'larger' || value.modifier === 'smaller' || value.modifier === 'largest' || value.modifier === 'smallest';
       const body = [earlyModifier ? value.modifier : undefined, ink, earlyModifier ? undefined : value.modifier,
         value.plural || quantifier ? pluralNoun(value.head) : nouns[value.head]].filter(Boolean).join(' ');
-      const article = value.article === 'a' && /^[aeiou]/i.test(body) ? 'an' : value.article;
+      const article = value.article === 'a' && /^[aeiou]/i.test(body) && !/^unique\b/i.test(body) ? 'an' : value.article;
       const relative = value.relativeTo;
       const position = relative && (() => {
         const vertical = relative.dy < 0 ? 'above' : relative.dy > 0 ? 'below' : '';
@@ -312,12 +314,26 @@ export function renderClause(clause: Clause, palette: readonly string[] = []): s
     : tense === 'may' ? `may${negative ? ' not' : ''} ${base}` : tense === 'can' ? `can${negative ? 'not' : ''} ${base}`
     : negative ? `${tense === 'past' ? 'did' : plural(subject) ? 'do' : 'does'} not ${base}`
       : tense === 'past' ? past : subject && !plural(subject) ? singular : base;
-  return [subject && renderTerm(subject, palette), verb, object && renderTerm(object, palette), state, manner,
+  // A finite modal cannot follow an infinitive marker. Keep the source
+  // subject and uncertainty, rather than silently turning "may" into a fact.
+  const modalPurpose = purpose?.kind === 'action' && purpose.tense
+    && ['can','may','must','would','should'].includes(purpose.tense);
+  const aim = purpose && (modalPurpose && purpose.kind === 'action'
+    ? 'so that ' + renderClause({ ...purpose, subject: purpose.subject ?? subject ?? such('SIC') }, palette)
+    : 'to ' + renderClause(purpose, palette));
+  const complement = object && (clause.verb === 'agree' ? 'on' : clause.verb === 'differ' ? 'from' : undefined);
+  // A single stationary mark has one position. Keep quantified comparisons
+  // and multi-mark observations unchanged.
+  const singleStay = clause.verb === 'stay' && subject?.kind === 'count' && subject.total === 1
+    && subject.count === 1 && !subject.quantity && destination?.preposition === 'in'
+    && destination.term.kind === 'noun' && destination.term.head === 'position' && destination.term.modifier === 'same';
+  const actor = singleStay ? noun(subject.head, { modifier: subject.modifier, ink: subject.ink }) : subject;
+  return [actor && renderTerm(actor, palette), verb, complement, object && renderTerm(object, palette), state, manner,
     origin && `from ${renderTerm(origin, palette)}`,
     along && `along ${renderTerm(along, palette)}`,
-    destination && `${destination.preposition} ${renderTerm(destination.term, palette)}`,
+    destination && `${destination.preposition} ${renderTerm(singleStay && destination.term.kind === 'noun' ? { ...destination.term, plural: undefined } : destination.term, palette)}`,
     extent && 'over ' + renderTerm(extent, palette), location && 'at ' + renderTerm(location, palette), instrument && 'with ' + renderTerm(instrument, palette),
-    content && 'that ' + renderClause(content, palette), purpose && 'to ' + renderClause(purpose, palette)].filter(Boolean).join(' ');
+    content && 'that ' + renderClause(content, palette), aim].filter(Boolean).join(' ');
 }
 
 export function renderSentence(clause: Clause, palette: readonly string[] = []): string {

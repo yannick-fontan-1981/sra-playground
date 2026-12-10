@@ -1,0 +1,1485 @@
+{
+  "sourceReceipt": "efef857a2c3e5262a097c8e59e67a1f1099460f9",
+  "status": "draft-projection-not-native-replay",
+  "cases": [
+    {
+      "game": "GRAV",
+      "action": 44,
+      "level": 3,
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:44:frame:bb4e0a794eea44dd",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:45:frame:8f0a87680ed4afad",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:44:frame:bb4e0a794eea44dd",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:42:frame:62a4663227bdd0cb",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:43:frame:26da8933d6ece8de",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:33:frame:d94079a3e74b01f6",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:34:frame:47b83eaa4ac39ed7",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:39:frame:351686e5da6dbfe7",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:40:frame:3b9bc734eb96d146",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:36:frame:b4a6e958d17e1fcb",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:37:frame:351686e5da6dbfe7"
+        ],
+        "file": "lot5-artifacts/series-3b.jsonl.audit.jsonl",
+        "offset": 12598206,
+        "bytes": 398379,
+        "sha256": "b437e62d5b0a4bb68df36fbfb41d716b43343a81bc2f2745c1f4a5f7568ce6de"
+      },
+      "before": {
+        "why": "The model predicts that the red piece at pixel (49, 37) moves to pixel (49, 9). The plan projects that the red piece at pixel (49, 37) touches the red top edge after 1 move at pixel (49, 9). The modeled gravity of Up moves 5 pieces. The model projects 2 new contacts. The model projects 3 of 5 matching contacts without the current step. The search found the shortest route of 6 commands to preserve all 5 matching contacts.",
+        "check": "Check whether the red piece appears at pixel (49, 9). Check whether 2 of 5 pieces touch the matching edges.",
+        "observed": "A pattern moved from pixel (37, 45) to pixel (37, 9).",
+        "candidateObserved": "The yellow piece at pixel (29, 13) moved to pixel (29, 9) at frame 5. The blue piece at pixel (29, 29) moved to pixel (29, 13) at frame 5. 2 of 5 pieces touch the matching edges. The confirmed positions allow the next step of the planned route."
+      },
+      "draft": {
+        "why": "The model predicts that the red piece at pixel (49, 37) moves to pixel (49, 9). The plan projects that the red piece at pixel (49, 37) touches the red top edge after 1 move at pixel (49, 9). The modeled gravity of Up moves 5 pieces. The model projects 2 new contacts. The model projects 3 of 5 matching contacts without the current step. The search found the shortest route of 6 commands to preserve all 5 matching contacts.",
+        "check": "Check whether the red piece appears at pixel (49, 9). Check whether 2 of 5 pieces touch the matching edges.",
+        "candidateObserved": "The yellow piece at pixel (29, 13) moved to pixel (29, 9) at frame 5. The blue piece at pixel (29, 29) moved to pixel (29, 13) at frame 5. The red piece at pixel (49, 37) moved to pixel (49, 9) at frame 5. The red piece at pixel (49, 9) touches the red top edge. 2 of 5 pieces touch the matching edges. The confirmed positions allow the next step of the planned route."
+      },
+      "proposedRegions": [
+        {
+          "label": "Earlier piece position",
+          "box": [
+            28,
+            12,
+            31,
+            15
+          ]
+        },
+        {
+          "label": "Observed piece position",
+          "box": [
+            28,
+            8,
+            31,
+            11
+          ]
+        },
+        {
+          "label": "Earlier piece position",
+          "box": [
+            28,
+            28,
+            31,
+            31
+          ]
+        },
+        {
+          "label": "Observed piece position",
+          "box": [
+            28,
+            12,
+            31,
+            15
+          ]
+        },
+        {
+          "label": "Earlier piece position",
+          "box": [
+            48,
+            36,
+            51,
+            39
+          ]
+        },
+        {
+          "label": "Observed piece position",
+          "box": [
+            48,
+            8,
+            51,
+            11
+          ]
+        }
+      ]
+    },
+    {
+      "game": "GRAV",
+      "action": 45,
+      "level": 3,
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:45:frame:8f0a87680ed4afad",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:46:frame:39f5ef29f73a4310",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:45:frame:8f0a87680ed4afad",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:44:frame:bb4e0a794eea44dd",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:33:frame:d94079a3e74b01f6",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:34:frame:47b83eaa4ac39ed7",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:39:frame:351686e5da6dbfe7",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:40:frame:3b9bc734eb96d146",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:36:frame:b4a6e958d17e1fcb",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:37:frame:351686e5da6dbfe7"
+        ],
+        "file": "lot5-artifacts/series-3b.jsonl.audit.jsonl",
+        "offset": 12996585,
+        "bytes": 388264,
+        "sha256": "44a950747f405436e51e886dc41b45c3b0eb3dcc989e618e644d4012651bc541"
+      },
+      "before": {
+        "why": "The model predicts that the blue piece at pixel (29, 13) moves to pixel (53, 13). The plan projects that the blue piece at pixel (29, 13) touches the blue rightmost edge after 1 move at pixel (53, 13). The modeled gravity of Right moves 3 pieces. The attachment preserves 2 matching contacts. The model projects 1 new contact. The model projects 2 of 5 matching contacts without the current step. The search found the shortest route of 5 commands to preserve all 5 matching contacts.",
+        "check": "Check whether the blue piece appears at pixel (53, 13). Check whether 3 of 5 pieces touch the matching edges. Check whether 2 earlier contacts stay in place.",
+        "observed": "100 pixels changed.",
+        "candidateObserved": "The yellow piece at pixel (29, 9) moved to pixel (41, 9) at frame 4. The green piece at pixel (37, 9) moved to pixel (45, 9) at frame 4. 3 of 5 pieces touch the matching edges. 2 earlier contacts stayed in place. The confirmed positions allow the next step of the planned route."
+      },
+      "draft": {
+        "why": "The model predicts that the blue piece at pixel (29, 13) moves to pixel (53, 13). The plan projects that the blue piece at pixel (29, 13) touches the blue rightmost edge after 1 move at pixel (53, 13). The modeled gravity of Right moves 3 pieces. The attachment preserves 2 matching contacts. The model projects 1 new contact. The model projects 2 of 5 matching contacts without the current step. The search found the shortest route of 5 commands to preserve all 5 matching contacts.",
+        "check": "Check whether the blue piece appears at pixel (53, 13). Check whether 3 of 5 pieces touch the matching edges. Check whether 2 earlier contacts stay in place.",
+        "candidateObserved": "The yellow piece at pixel (29, 9) moved to pixel (41, 9) at frame 4. The green piece at pixel (37, 9) moved to pixel (45, 9) at frame 4. The blue piece at pixel (29, 13) moved to pixel (53, 13) at frame 4. The blue piece at pixel (53, 13) touches the blue rightmost edge. 3 of 5 pieces touch the matching edges. 2 earlier contacts stayed in place. The confirmed positions allow the next step of the planned route."
+      },
+      "proposedRegions": [
+        {
+          "label": "Earlier piece position",
+          "box": [
+            28,
+            8,
+            31,
+            11
+          ]
+        },
+        {
+          "label": "Observed piece position",
+          "box": [
+            40,
+            8,
+            43,
+            11
+          ]
+        },
+        {
+          "label": "Earlier piece position",
+          "box": [
+            36,
+            8,
+            39,
+            11
+          ]
+        },
+        {
+          "label": "Observed piece position",
+          "box": [
+            44,
+            8,
+            47,
+            11
+          ]
+        },
+        {
+          "label": "Earlier piece position",
+          "box": [
+            28,
+            12,
+            31,
+            15
+          ]
+        },
+        {
+          "label": "Observed piece position",
+          "box": [
+            52,
+            12,
+            55,
+            15
+          ]
+        }
+      ]
+    },
+    {
+      "game": "GRAV",
+      "action": 53,
+      "level": 4,
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:53:frame:880d954b19d3ec62",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:54:frame:b35455c2e9914b7f",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:53:frame:880d954b19d3ec62",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:52:frame:23e02a897238cd0a",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:46:frame:39f5ef29f73a4310",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:47:frame:0cb45969876f5d29",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:51:frame:7b191c4b51fd3a14",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:50:frame:cd6bbf37236cefb8"
+        ],
+        "file": "lot5-artifacts/series-3b.jsonl.audit.jsonl",
+        "offset": 16323090,
+        "bytes": 408033,
+        "sha256": "45dc0b34513284c71321b7544e7061fd6b8e15438b51f3c81164a5307f1b8e9a"
+      },
+      "before": {
+        "why": "The model predicts that the red piece at pixel (9, 29) moves to pixel (25, 29). The plan projects that the yellow piece at pixel (9, 33) touches the yellow lower edge after 2 moves at pixel (25, 53). The modeled gravity of Right moves 3 pieces. The attachment preserves 3 matching contacts. The model projects 3 of 6 matching contacts without the current step. The search found the shortest route of 5 commands to preserve all 6 matching contacts.",
+        "check": "Check whether the red piece appears at pixel (25, 29). Check whether 3 of 6 pieces touch the matching edges. Check whether 3 earlier contacts stay in place.",
+        "observed": "100 pixels changed.",
+        "candidateObserved": "The red piece at pixel (9, 29) moved to pixel (25, 29) at frame 5. The yellow piece at pixel (9, 33) moved to pixel (25, 33) at frame 5. 3 of 6 pieces touch the matching edges. 3 earlier contacts stayed in place. The confirmed positions allow the next step of the planned route."
+      },
+      "draft": {
+        "why": "The model predicts that the yellow piece at pixel (9, 33) moves to pixel (25, 33). The plan projects that the yellow piece at pixel (9, 33) touches the yellow lower edge after 2 moves at pixel (25, 53). The modeled gravity of Right moves 3 pieces. The attachment preserves 3 matching contacts. The model projects 3 of 6 matching contacts without the current step. The search found the shortest route of 5 commands to preserve all 6 matching contacts.",
+        "check": "Check whether the yellow piece appears at pixel (25, 33). Check whether 3 of 6 pieces touch the matching edges. Check whether 3 earlier contacts stay in place.",
+        "candidateObserved": "The red piece at pixel (9, 29) moved to pixel (25, 29) at frame 5. The yellow piece at pixel (9, 33) moved to pixel (25, 33) at frame 5. 3 of 6 pieces touch the matching edges. 3 earlier contacts stayed in place. The confirmed positions allow the next step of the planned route."
+      },
+      "proposedRegions": [
+        {
+          "label": "Earlier piece position",
+          "box": [
+            8,
+            28,
+            11,
+            31
+          ]
+        },
+        {
+          "label": "Observed piece position",
+          "box": [
+            24,
+            28,
+            27,
+            31
+          ]
+        },
+        {
+          "label": "Earlier piece position",
+          "box": [
+            8,
+            32,
+            11,
+            35
+          ]
+        },
+        {
+          "label": "Observed piece position",
+          "box": [
+            24,
+            32,
+            27,
+            35
+          ]
+        }
+      ]
+    },
+    {
+      "game": "GRAV",
+      "action": 64,
+      "level": 5,
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:64:frame:6483262348a1abf1",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:65:frame:82b4330adeb2fbd5",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:64:frame:6483262348a1abf1",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:58:frame:30a39ba4e0b60553",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:59:frame:63355221a4cade69",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:60:frame:3c43c362306868dd",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:61:frame:6511bc0af21165bb",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:62:frame:8de837fc78188c2d",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:63:frame:c5ad88c45a24706e"
+        ],
+        "file": "lot5-artifacts/series-3b.jsonl.audit.jsonl",
+        "offset": 21084588,
+        "bytes": 421110,
+        "sha256": "3cbd096a225ba81740a7176066cf646d46973ee5a40db6313532c2b03c3d7434"
+      },
+      "before": {
+        "why": "The model predicts that the blue piece at pixel (49, 9) moves to pixel (49, 49). The plan projects that the green piece at pixel (53, 13) touches the green leftmost edge after 2 moves at pixel (9, 45). The modeled gravity of Down moves 2 pieces. The attachment preserves 1 matching contact. The model projects 4 of 6 matching contacts without the current step. The search found the shortest route of 7 commands to preserve all 6 matching contacts.",
+        "check": "Check whether the blue piece appears at pixel (49, 49). Check whether 1 of 6 pieces touches the matching edges. Check whether 1 earlier contact stays in place.",
+        "observed": "68 pixels changed.",
+        "candidateObserved": "The blue piece at pixel (49, 9) moved to pixel (49, 49) at frame 11. The green piece at pixel (53, 13) moved to pixel (53, 45) at frame 11. 1 of 6 pieces touches the matching edges. 1 earlier contact stayed in place. The confirmed positions allow the next step of the planned route."
+      },
+      "draft": {
+        "why": "The model predicts that the green piece at pixel (53, 13) moves to pixel (53, 45). The plan projects that the green piece at pixel (53, 13) touches the green leftmost edge after 2 moves at pixel (9, 45). The modeled gravity of Down moves 2 pieces. The attachment preserves 1 matching contact. The model projects 4 of 6 matching contacts without the current step. The search found the shortest route of 7 commands to preserve all 6 matching contacts.",
+        "check": "Check whether the green piece appears at pixel (53, 45). Check whether 1 of 6 pieces touches the matching edges. Check whether 1 earlier contact stays in place.",
+        "candidateObserved": "The blue piece at pixel (49, 9) moved to pixel (49, 49) at frame 11. The green piece at pixel (53, 13) moved to pixel (53, 45) at frame 11. 1 of 6 pieces touches the matching edges. 1 earlier contact stayed in place. The confirmed positions allow the next step of the planned route."
+      },
+      "proposedRegions": [
+        {
+          "label": "Earlier piece position",
+          "box": [
+            48,
+            8,
+            51,
+            11
+          ]
+        },
+        {
+          "label": "Observed piece position",
+          "box": [
+            48,
+            48,
+            51,
+            51
+          ]
+        },
+        {
+          "label": "Earlier piece position",
+          "box": [
+            52,
+            12,
+            55,
+            15
+          ]
+        },
+        {
+          "label": "Observed piece position",
+          "box": [
+            52,
+            44,
+            55,
+            47
+          ]
+        }
+      ]
+    },
+    {
+      "game": "GRAV",
+      "action": 66,
+      "level": 5,
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:66:frame:dcf5a787790b8457",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:67:frame:720e2fa9bc209f09",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:64:frame:6483262348a1abf1",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:58:frame:30a39ba4e0b60553",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:59:frame:63355221a4cade69",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:60:frame:3c43c362306868dd",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:61:frame:6511bc0af21165bb",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:62:frame:8de837fc78188c2d",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:63:frame:c5ad88c45a24706e"
+        ],
+        "file": "lot5-artifacts/series-3b.jsonl.audit.jsonl",
+        "offset": 22020079,
+        "bytes": 510652,
+        "sha256": "a8db33e77f033b2fecbc81745e460bc2ff82835725b2ba1cf63cd8652e913666"
+      },
+      "before": {
+        "why": "The return of action 65 supported the prediction. The model predicts that the yellow piece at pixel (13, 49) moves to pixel (13, 9). The plan projects that the blue piece at pixel (9, 49) touches the blue rightmost edge after 2 moves at pixel (53, 49). The modeled gravity of Up moves 2 pieces. The attachment preserves 2 matching contacts. The model projects 2 of 6 matching contacts without the current step. The search found the shortest route of 5 commands to preserve all 6 matching contacts.",
+        "check": "Check whether the yellow piece appears at pixel (13, 9). Check whether 2 of 6 pieces touch the matching edges. Check whether 2 earlier contacts stay in place.",
+        "observed": "A pattern moved from pixel (13, 49) to pixel (13, 9).",
+        "candidateObserved": "The yellow piece at pixel (13, 49) moved to pixel (13, 9) at frame 11. The red piece at pixel (13, 53) moved to pixel (13, 13) at frame 11. 2 of 6 pieces touch the matching edges. 2 earlier contacts stayed in place. The confirmed positions allow the next step of the planned route."
+      },
+      "draft": {
+        "why": "The model predicts that the yellow piece at pixel (13, 49) moves to pixel (13, 9). The projected movement of the yellow piece at pixel (13, 49) can clear the route of the blue piece at pixel (9, 49). The plan projects that the blue piece at pixel (9, 49) touches the blue rightmost edge after 2 moves at pixel (53, 49). The modeled gravity of Up moves 2 pieces. The attachment preserves 2 matching contacts. The model projects 2 of 6 matching contacts without the current step. The search found the shortest route of 5 commands to preserve all 6 matching contacts.",
+        "check": "Check whether the yellow piece appears at pixel (13, 9). Check whether 2 of 6 pieces touch the matching edges. Check whether 2 earlier contacts stay in place.",
+        "candidateObserved": "The yellow piece at pixel (13, 49) moved to pixel (13, 9) at frame 11. The red piece at pixel (13, 53) moved to pixel (13, 13) at frame 11. 2 of 6 pieces touch the matching edges. 2 earlier contacts stayed in place. The movement of the yellow piece at pixel (13, 49) cleared the route of the blue piece at pixel (9, 49). The confirmed positions allow the next step of the planned route."
+      },
+      "proposedRegions": [
+        {
+          "label": "Earlier piece position",
+          "box": [
+            12,
+            48,
+            15,
+            51
+          ]
+        },
+        {
+          "label": "Observed piece position",
+          "box": [
+            12,
+            8,
+            15,
+            11
+          ]
+        },
+        {
+          "label": "Earlier piece position",
+          "box": [
+            12,
+            52,
+            15,
+            55
+          ]
+        },
+        {
+          "label": "Observed piece position",
+          "box": [
+            12,
+            12,
+            15,
+            15
+          ]
+        },
+        {
+          "label": "Corridor for the following slide",
+          "box": [
+            8,
+            48,
+            55,
+            51
+          ]
+        }
+      ]
+    },
+    {
+      "game": "GRAV",
+      "action": 71,
+      "level": 6,
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:71:frame:690cc44ac6a83c7d",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:72:frame:eb7f1b602b7f7239",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:71:frame:690cc44ac6a83c7d",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:70:frame:38557fda48127e76",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:68:frame:cfc72dfa18605f8f",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:69:frame:fc6c3114eb218b9a",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:67:frame:720e2fa9bc209f09",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:63:frame:c5ad88c45a24706e",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:64:frame:6483262348a1abf1",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:62:frame:8de837fc78188c2d"
+        ],
+        "file": "lot5-artifacts/series-3b.jsonl.audit.jsonl",
+        "offset": 24582580,
+        "bytes": 490017,
+        "sha256": "39cd4860b3d8d1d8971512b2eee4c54999241bd2096a2b673685eb859e2c4956"
+      },
+      "before": {
+        "why": "The model predicts that the red piece at pixel (29, 21) moves to pixel (29, 9). The plan projects that the red piece at pixel (29, 21) touches the red top edge after 1 move at pixel (29, 9). The modeled gravity of Up moves 4 pieces. The attachment preserves 2 matching contacts. The model projects 1 new contact. The model projects 5 of 8 matching contacts without the current step. The search found the shortest route of 10 commands to preserve all 8 matching contacts.",
+        "check": "Check whether the red piece appears at pixel (29, 9). Check whether 3 of 8 pieces touch the matching edges. Check whether 2 earlier contacts stay in place.",
+        "observed": "A pattern moved from pixel (45, 13) to pixel (45, 9).",
+        "candidateObserved": "The yellow piece at pixel (33, 13) moved to pixel (33, 9) at frame 2. The yellow piece at pixel (45, 13) moved to pixel (45, 9) at frame 2. 3 of 8 pieces touch the matching edges. 2 earlier contacts stayed in place. The confirmed positions allow the next step of the planned route."
+      },
+      "draft": {
+        "why": "The model predicts that the red piece at pixel (29, 21) moves to pixel (29, 9). The plan projects that the red piece at pixel (29, 21) touches the red top edge after 1 move at pixel (29, 9). The modeled gravity of Up moves 4 pieces. The attachment preserves 2 matching contacts. The model projects 1 new contact. The model projects 5 of 8 matching contacts without the current step. The search found the shortest route of 10 commands to preserve all 8 matching contacts.",
+        "check": "Check whether the red piece appears at pixel (29, 9). Check whether 3 of 8 pieces touch the matching edges. Check whether 2 earlier contacts stay in place.",
+        "candidateObserved": "The yellow piece at pixel (33, 13) moved to pixel (33, 9) at frame 2. The yellow piece at pixel (45, 13) moved to pixel (45, 9) at frame 2. The red piece at pixel (29, 21) moved to pixel (29, 9) at frame 2. The red piece at pixel (29, 9) touches the red top edge. 3 of 8 pieces touch the matching edges. 2 earlier contacts stayed in place. The confirmed positions allow the next step of the planned route."
+      },
+      "proposedRegions": [
+        {
+          "label": "Earlier piece position",
+          "box": [
+            32,
+            12,
+            35,
+            15
+          ]
+        },
+        {
+          "label": "Observed piece position",
+          "box": [
+            32,
+            8,
+            35,
+            11
+          ]
+        },
+        {
+          "label": "Earlier piece position",
+          "box": [
+            44,
+            12,
+            47,
+            15
+          ]
+        },
+        {
+          "label": "Observed piece position",
+          "box": [
+            44,
+            8,
+            47,
+            11
+          ]
+        },
+        {
+          "label": "Earlier piece position",
+          "box": [
+            28,
+            20,
+            31,
+            23
+          ]
+        },
+        {
+          "label": "Observed piece position",
+          "box": [
+            28,
+            8,
+            31,
+            11
+          ]
+        }
+      ]
+    },
+    {
+      "game": "GRAV",
+      "action": 72,
+      "level": 6,
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:72:frame:eb7f1b602b7f7239",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:73:frame:49c0c84541fee57a",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:71:frame:690cc44ac6a83c7d",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:70:frame:38557fda48127e76",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:68:frame:cfc72dfa18605f8f",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:69:frame:fc6c3114eb218b9a",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:67:frame:720e2fa9bc209f09",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:63:frame:c5ad88c45a24706e",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:64:frame:6483262348a1abf1",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:62:frame:8de837fc78188c2d"
+        ],
+        "file": "lot5-artifacts/series-3b.jsonl.audit.jsonl",
+        "offset": 25072597,
+        "bytes": 452314,
+        "sha256": "5f0df6602f0801f58f20002b38b13fed9128894c2c6a69dbc9736390395bf4fc"
+      },
+      "before": {
+        "why": "The return of action 71 supported the prediction. The model predicts that the blue piece at pixel (29, 41) moves to pixel (53, 41). The plan projects that the blue piece at pixel (29, 41) touches the blue rightmost edge after 1 move at pixel (53, 41). The modeled gravity of Right moves 4 pieces. The attachment preserves 3 matching contacts. The model projects 1 new contact. The model projects 7 of 8 matching contacts without the current step. The search found the shortest route of 9 commands to preserve all 8 matching contacts.",
+        "check": "Check whether the blue piece appears at pixel (53, 41). Check whether 4 of 8 pieces touch the matching edges. Check whether 3 earlier contacts stay in place.",
+        "observed": "100 pixels changed.",
+        "candidateObserved": "The yellow piece at pixel (33, 9) moved to pixel (45, 9) at frame 4. The yellow piece at pixel (45, 9) moved to pixel (53, 9) at frame 4. 4 of 8 pieces touch the matching edges. 3 earlier contacts stayed in place. The confirmed positions allow the next step of the planned route."
+      },
+      "draft": {
+        "why": "The model predicts that the blue piece at pixel (29, 41) moves to pixel (53, 41). The plan projects that the blue piece at pixel (29, 41) touches the blue rightmost edge after 1 move at pixel (53, 41). The modeled gravity of Right moves 4 pieces. The attachment preserves 3 matching contacts. The model projects 1 new contact. The model projects 7 of 8 matching contacts without the current step. The search found the shortest route of 9 commands to preserve all 8 matching contacts.",
+        "check": "Check whether the blue piece appears at pixel (53, 41). Check whether 4 of 8 pieces touch the matching edges. Check whether 3 earlier contacts stay in place.",
+        "candidateObserved": "The yellow piece at pixel (33, 9) moved to pixel (45, 9) at frame 4. The yellow piece at pixel (45, 9) moved to pixel (53, 9) at frame 4. The blue piece at pixel (29, 41) moved to pixel (53, 41) at frame 4. The blue piece at pixel (53, 41) touches the blue rightmost edge. 4 of 8 pieces touch the matching edges. 3 earlier contacts stayed in place. The confirmed positions allow the next step of the planned route."
+      },
+      "proposedRegions": [
+        {
+          "label": "Earlier piece position",
+          "box": [
+            32,
+            8,
+            35,
+            11
+          ]
+        },
+        {
+          "label": "Observed piece position",
+          "box": [
+            44,
+            8,
+            47,
+            11
+          ]
+        },
+        {
+          "label": "Earlier piece position",
+          "box": [
+            44,
+            8,
+            47,
+            11
+          ]
+        },
+        {
+          "label": "Observed piece position",
+          "box": [
+            52,
+            8,
+            55,
+            11
+          ]
+        },
+        {
+          "label": "Earlier piece position",
+          "box": [
+            28,
+            40,
+            31,
+            43
+          ]
+        },
+        {
+          "label": "Observed piece position",
+          "box": [
+            52,
+            40,
+            55,
+            43
+          ]
+        }
+      ]
+    },
+    {
+      "game": "GRAV",
+      "action": 74,
+      "level": 6,
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:74:frame:925a886770ca8037",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:75:frame:24f6043daf9c4ba2",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:71:frame:690cc44ac6a83c7d",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:70:frame:38557fda48127e76",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:68:frame:cfc72dfa18605f8f",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:69:frame:fc6c3114eb218b9a",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:67:frame:720e2fa9bc209f09",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:63:frame:c5ad88c45a24706e",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:64:frame:6483262348a1abf1",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:62:frame:8de837fc78188c2d"
+        ],
+        "file": "lot5-artifacts/series-3b.jsonl.audit.jsonl",
+        "offset": 26037915,
+        "bytes": 563065,
+        "sha256": "23149a945a8ebd11722f5cbb36f7f62f27a9095bf0d24b285293b63e46b5655b"
+      },
+      "before": {
+        "why": "The return of action 73 supported the prediction. The model predicts that the green piece at pixel (9, 13) moves to pixel (9, 53). The plan projects that the red piece at pixel (13, 9) touches the red top edge after 4 moves at pixel (41, 9). The attachment prevents the movement of 5 matching pieces. The measured release can enable the following slide. The model projects 0 of 8 matching contacts without the current step. The search found the shortest route of 7 commands to preserve all 8 matching contacts.",
+        "check": "Check whether the green piece appears at pixel (9, 53). Check whether 3 of 8 pieces touch the matching edges. Check whether the control of the attachment releases the attachment.",
+        "observed": "207 pixels changed.",
+        "candidateObserved": "The blue piece at pixel (9, 9) moved to pixel (9, 49) at frame 12. The red piece at pixel (13, 9) moved to pixel (13, 53) at frame 12. 3 of 8 pieces touch the matching edges. The control released the attachment. The confirmed positions allow the next step of the planned route."
+      },
+      "draft": {
+        "why": "The model predicts that the red piece at pixel (13, 9) moves to pixel (13, 53). The plan projects the held contact of the red piece at pixel (13, 9) with the red top edge at pixel (41, 9) after 4 moves. The attachment prevents the movement of 5 matching pieces. The measured release can enable the following slide. The model projects 0 of 8 matching contacts without the current step. The search found the shortest route of 7 commands to preserve all 8 matching contacts.",
+        "check": "Check whether the red piece appears at pixel (13, 53). Check whether 3 of 8 pieces touch the matching edges. Check whether the control of the attachment releases the attachment.",
+        "candidateObserved": "The blue piece at pixel (9, 9) moved to pixel (9, 49) at frame 12. The red piece at pixel (13, 9) moved to pixel (13, 53) at frame 12. 3 of 8 pieces touch the matching edges. The control released the attachment. The confirmed positions allow the next step of the planned route."
+      },
+      "proposedRegions": [
+        {
+          "label": "Earlier piece position",
+          "box": [
+            8,
+            8,
+            11,
+            11
+          ]
+        },
+        {
+          "label": "Observed piece position",
+          "box": [
+            8,
+            48,
+            11,
+            51
+          ]
+        },
+        {
+          "label": "Earlier piece position",
+          "box": [
+            12,
+            8,
+            15,
+            11
+          ]
+        },
+        {
+          "label": "Observed piece position",
+          "box": [
+            12,
+            52,
+            15,
+            55
+          ]
+        }
+      ]
+    },
+    {
+      "game": "GRAV",
+      "action": 75,
+      "level": 6,
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:75:frame:24f6043daf9c4ba2",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:76:frame:571d348426b0e791",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:71:frame:690cc44ac6a83c7d",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:70:frame:38557fda48127e76",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:68:frame:cfc72dfa18605f8f",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:69:frame:fc6c3114eb218b9a",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:67:frame:720e2fa9bc209f09",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:63:frame:c5ad88c45a24706e",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:64:frame:6483262348a1abf1",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:62:frame:8de837fc78188c2d"
+        ],
+        "file": "lot5-artifacts/series-3b.jsonl.audit.jsonl",
+        "offset": 26600980,
+        "bytes": 542981,
+        "sha256": "98e9954e2ca0e67fc58ae0376a0782afa8c74c13660373df229fe9505a6be0c8"
+      },
+      "before": {
+        "why": "The return of action 74 supported the prediction. The model predicts that the blue piece at pixel (9, 49) moves to pixel (49, 49). The plan projects that the red piece at pixel (13, 53) touches the red top edge after 3 moves at pixel (41, 9). The modeled gravity of Right moves 4 pieces. The model projects 5 of 8 matching contacts without the current step. The search found the shortest route of 6 commands to preserve all 8 matching contacts.",
+        "check": "Check whether the blue piece appears at pixel (49, 49). Check whether 2 of 8 pieces touch the matching edges.",
+        "observed": "A pattern moved from pixel (29, 21) to pixel (53, 21).",
+        "candidateObserved": "The blue piece at pixel (9, 49) moved to pixel (49, 49) at frame 11. The red piece at pixel (13, 53) moved to pixel (41, 53) at frame 11. 2 of 8 pieces touch the matching edges. The confirmed positions allow the next step of the planned route."
+      },
+      "draft": {
+        "why": "The model predicts that the red piece at pixel (13, 53) moves to pixel (41, 53). The plan projects the held contact of the red piece at pixel (13, 53) with the red top edge at pixel (41, 9) after 3 moves. The modeled gravity of Right moves 4 pieces. The model projects 5 of 8 matching contacts without the current step. The search found the shortest route of 6 commands to preserve all 8 matching contacts.",
+        "check": "Check whether the red piece appears at pixel (41, 53). Check whether 2 of 8 pieces touch the matching edges. Check whether the attachment is not active.",
+        "candidateObserved": "The blue piece at pixel (9, 49) moved to pixel (49, 49) at frame 11. The red piece at pixel (13, 53) moved to pixel (41, 53) at frame 11. 2 of 8 pieces touch the matching edges. The attachment was not active. The confirmed positions allow the next step of the planned route."
+      },
+      "proposedRegions": [
+        {
+          "label": "Earlier piece position",
+          "box": [
+            8,
+            48,
+            11,
+            51
+          ]
+        },
+        {
+          "label": "Observed piece position",
+          "box": [
+            48,
+            48,
+            51,
+            51
+          ]
+        },
+        {
+          "label": "Earlier piece position",
+          "box": [
+            12,
+            52,
+            15,
+            55
+          ]
+        },
+        {
+          "label": "Observed piece position",
+          "box": [
+            40,
+            52,
+            43,
+            55
+          ]
+        }
+      ]
+    },
+    {
+      "game": "GRAV",
+      "action": 76,
+      "level": 6,
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:76:frame:571d348426b0e791",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:77:frame:b8e23ffe89dbe8dc",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:71:frame:690cc44ac6a83c7d",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:70:frame:38557fda48127e76",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:68:frame:cfc72dfa18605f8f",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:69:frame:fc6c3114eb218b9a",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:67:frame:720e2fa9bc209f09",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:63:frame:c5ad88c45a24706e",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:64:frame:6483262348a1abf1",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:62:frame:8de837fc78188c2d"
+        ],
+        "file": "lot5-artifacts/series-3b.jsonl.audit.jsonl",
+        "offset": 27143961,
+        "bytes": 541802,
+        "sha256": "61204ede8f86d5303efb0f9aeb206d33d19dea5e2bb138dc58b8fa3438e9585b"
+      },
+      "before": {
+        "why": "The return of action 75 supported the prediction. The model predicts that the red piece at pixel (41, 53) moves to pixel (41, 9). The plan projects that the red piece at pixel (41, 53) touches the red top edge after 2 moves at pixel (41, 9). The modeled gravity of Up moves 8 pieces. The model projects 3 of 8 matching contacts without the current step. The search found the shortest route of 5 commands to preserve all 8 matching contacts.",
+        "check": "Check whether the red piece appears at pixel (41, 9). Check whether 3 of 8 pieces touch the matching edges.",
+        "observed": "260 pixels changed.",
+        "candidateObserved": "The blue piece at pixel (49, 49) moved to pixel (49, 9) at frame 12. The red piece at pixel (41, 53) moved to pixel (41, 9) at frame 12. The red piece at pixel (41, 9) touches the red top edge. 3 of 8 pieces touch the matching edges. The confirmed positions allow the next step of the planned route."
+      },
+      "draft": {
+        "why": "The model predicts that the red piece at pixel (41, 53) moves to pixel (41, 9). The model predicts that the red piece at pixel (41, 9) touches the red top edge. The plan requires the attachment to preserve the matching contact. The modeled gravity of Up moves 8 pieces. The model projects 3 of 8 matching contacts without the current step. The search found the shortest route of 5 commands to preserve all 8 matching contacts.",
+        "check": "Check whether the red piece appears at pixel (41, 9). Check whether 3 of 8 pieces touch the matching edges. Check whether the attachment is not active.",
+        "candidateObserved": "The blue piece at pixel (49, 49) moved to pixel (49, 9) at frame 12. The red piece at pixel (41, 53) moved to pixel (41, 9) at frame 12. The red piece at pixel (41, 9) touches the red top edge. 3 of 8 pieces touch the matching edges. The attachment was not active. SIC can enable the attachment to preserve the matching contact. The confirmed positions allow the next step of the planned route."
+      },
+      "proposedRegions": [
+        {
+          "label": "Earlier piece position",
+          "box": [
+            48,
+            48,
+            51,
+            51
+          ]
+        },
+        {
+          "label": "Observed piece position",
+          "box": [
+            48,
+            8,
+            51,
+            11
+          ]
+        },
+        {
+          "label": "Earlier piece position",
+          "box": [
+            40,
+            52,
+            43,
+            55
+          ]
+        },
+        {
+          "label": "Observed piece position",
+          "box": [
+            40,
+            8,
+            43,
+            11
+          ]
+        }
+      ]
+    },
+    {
+      "game": "GRAV",
+      "action": 77,
+      "level": 6,
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:77:frame:b8e23ffe89dbe8dc",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:78:frame:f56ec42c37f57bcb",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:71:frame:690cc44ac6a83c7d",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:70:frame:38557fda48127e76",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:68:frame:cfc72dfa18605f8f",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:69:frame:fc6c3114eb218b9a",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:67:frame:720e2fa9bc209f09",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:63:frame:c5ad88c45a24706e",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:64:frame:6483262348a1abf1",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:62:frame:8de837fc78188c2d"
+        ],
+        "file": "lot5-artifacts/series-3b.jsonl.audit.jsonl",
+        "offset": 27685763,
+        "bytes": 454667,
+        "sha256": "fb495f5c6ab06705a82d89a359fe4ddce6f1ea75b7005e56ef9f8ed0a1dbd72e"
+      },
+      "before": {
+        "why": "The return of action 76 supported the prediction. The plan projects that the red piece at pixel (41, 9) touches the red top edge after 1 move at pixel (41, 9). 3 of 8 pieces touch the matching edges. The measured attachment can preserve the matching contacts. The model projects 0 of 8 matching contacts without the current step. The search found the shortest route of 4 commands to preserve all 8 matching contacts.",
+        "check": "Check whether 3 of 8 pieces touch the matching edges. Check whether 3 earlier contacts stay in place. Check whether the control of the attachment enables the attachment.",
+        "observed": "17 pixels changed.",
+        "candidateObserved": "3 of 8 pieces touch the matching edges. 3 earlier contacts stayed in place. The control enabled the attachment. The confirmed positions allow the next step of the planned route."
+      },
+      "draft": {
+        "why": "3 of 8 pieces touch the matching edges. The measured attachment can preserve the matching contacts. The model projects 0 of 8 matching contacts without the current step. The search found the shortest route of 4 commands to preserve all 8 matching contacts.",
+        "check": "Check whether 3 of 8 pieces touch the matching edges. Check whether 3 earlier contacts stay in place. Check whether the control of the attachment enables the attachment.",
+        "candidateObserved": "3 of 8 pieces touch the matching edges. 3 earlier contacts stayed in place. The control enabled the attachment. The confirmed positions allow the next step of the planned route."
+      },
+      "proposedRegions": []
+    },
+    {
+      "game": "KATA",
+      "action": 3,
+      "level": 1,
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:a9fb9ec3b2ba4f6d",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:507da414ca5ee176",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:a9fb9ec3b2ba4f6d",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:b7f31470f8fb9aab"
+        ],
+        "file": "lot5-artifacts/series-3b.jsonl.audit.jsonl",
+        "offset": 29886347,
+        "bytes": 102973,
+        "sha256": "afc7f8ec7a1e9dd50aaa5ee1fab26da8131bb63e4cc1a8ddebbcbe132017733a"
+      },
+      "before": {
+        "why": "The effect of Down remains unknown at pixel (28, 3). Down ranks first among 4 untested controls with the observed order. Test Down to find the movement for the assigned space at pixel (8, 3).",
+        "check": "Check whether Down changes the position of the selected outline at pixel (28, 3). Check whether Down changes the shape of the selected outline at pixel (28, 3).",
+        "observed": "101 pixels changed.",
+        "candidateObserved": "The selected outline moved from pixel (28, 3) to pixel (28, 8). The shape of the outline remained unchanged. The return supported the measured control of Down."
+      },
+      "draft": {
+        "why": "SIC tested Up with the same arrangement at pixel (28, 3). The effect of Down remains unknown at pixel (28, 3). Down ranks first among 4 untested controls with the observed order. Test Down to find the movement for the assigned space at pixel (8, 3).",
+        "check": "Check whether Down changes the position of the selected outline at pixel (28, 3). Check whether Down changes the shape of the selected outline at pixel (28, 3).",
+        "candidateObserved": "The selected outline moved one cell from pixel (28, 3) to pixel (28, 8). The shape of the outline remained unchanged. The return supported the measured control of Down."
+      }
+    },
+    {
+      "game": "KATA",
+      "action": 4,
+      "level": 1,
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:507da414ca5ee176",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:5:frame:1fde6d15df9a7e07",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:507da414ca5ee176",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:b7f31470f8fb9aab",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:a9fb9ec3b2ba4f6d"
+        ],
+        "file": "lot5-artifacts/series-3b.jsonl.audit.jsonl",
+        "offset": 29989320,
+        "bytes": 117006,
+        "sha256": "6540b6da54f727f48746c8c5ae6f20ea36668e81b61b30309caa3dfdc6d758d6"
+      },
+      "before": {
+        "why": "SIC tested Up with the different arrangement. The effect of Up remains unknown at pixel (28, 8). Up ranks first among 4 untested controls with the observed order. Test Up to find the movement for the assigned space at pixel (8, 3).",
+        "check": "Check whether Up changes the position of the selected outline at pixel (28, 8). Check whether Up changes the shape of the selected outline at pixel (28, 8).",
+        "observed": "101 pixels changed.",
+        "candidateObserved": "The selected outline moved from pixel (28, 8) to pixel (28, 3). The shape of the outline remained unchanged. The return supported the measured control of Up."
+      },
+      "draft": {
+        "why": "SIC tested Up with the different arrangement. The effect of Up remains unknown at pixel (28, 8). Up ranks first among 4 untested controls with the observed order. Test Up to find the movement for the assigned space at pixel (8, 3).",
+        "check": "Check whether Up changes the position of the selected outline at pixel (28, 8). Check whether Up changes the shape of the selected outline at pixel (28, 8).",
+        "candidateObserved": "The selected outline moved one cell from pixel (28, 8) to pixel (28, 3). The shape of the outline remained unchanged. The return supported the measured control of Up."
+      }
+    },
+    {
+      "game": "KATA",
+      "action": 7,
+      "level": 1,
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:7:frame:55df0cddb88704a0",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:8:frame:de48c1b096f3e586",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:6:frame:981db07346650948",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:b7f31470f8fb9aab",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:a9fb9ec3b2ba4f6d",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:507da414ca5ee176",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:5:frame:1fde6d15df9a7e07"
+        ],
+        "file": "lot5-artifacts/series-3b.jsonl.audit.jsonl",
+        "offset": 30384934,
+        "bytes": 150461,
+        "sha256": "b2a4544df8d3cc44e45aebf27f09202593d95c1cfde97ffcbe63367669575fc7"
+      },
+      "before": {
+        "why": "The return of action 6 supported the prediction. The model predicts that the selected outline at pixel (18, 3) reaches pixel (13, 3) with Left. The route requires 1 remaining input. The shortest route uses the measured control of Left.",
+        "check": "Check whether the selected outline appears at pixel (13, 3). Check whether the shape of the returned outline matches the projected shape. Check whether the placed pieces stay in place.",
+        "observed": "201 pixels changed.",
+        "candidateObserved": "The selected outline moved from pixel (18, 3) to pixel (13, 3). The shape of the outline remained unchanged. The return supported the measured control of Left."
+      },
+      "draft": {
+        "why": "The model predicts that the selected outline at pixel (18, 3) reaches pixel (13, 3) with Left. The route requires 1 remaining input. The shortest route uses the measured control of Left.",
+        "check": "Check whether the selected outline appears at pixel (13, 3). Check whether the shape of the returned outline matches the projected shape. Check whether the placed pieces stay in place.",
+        "candidateObserved": "The selected outline moved one cell from pixel (18, 3) to pixel (13, 3). The shape of the outline remained unchanged. The positions of the placed pieces remain unconfirmed. The return supported the measured control of Left."
+      }
+    },
+    {
+      "game": "KATA",
+      "action": 15,
+      "level": 2,
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:15:frame:3bf5b27d051ee462",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:16:frame:0b5f611ec131d304",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:15:frame:3bf5b27d051ee462",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:11:frame:a9637e04502a0b9f",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:12:frame:d669d193a05519cc",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:13:frame:36b03fad667a441c",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:14:frame:f3d2a747807392b9"
+        ],
+        "file": "lot5-artifacts/series-3b.jsonl.audit.jsonl",
+        "offset": 32088699,
+        "bytes": 232512,
+        "sha256": "186270c41468d2e43bfee9aa58db139fff68d3a86ca1753ceb4dc1bad97d1750"
+      },
+      "before": {
+        "why": "The effect of Space remains unknown at pixel (28, 3). Space ranks first among 1 untested control with the observed order. Test Space to find the movement for the assigned space at pixel (8, 3).",
+        "check": "Check whether Space changes the position of the selected outline at pixel (28, 3). Check whether Space changes the shape of the selected outline at pixel (28, 3).",
+        "observed": "201 pixels changed.",
+        "candidateObserved": "The outline rotated by 1 quarter turn with the clockwise direction. The anchor of the outline stayed in place. The return supported the measured control of Space."
+      },
+      "draft": {
+        "why": "The effect of Space remains unknown at pixel (28, 3). Space ranks first among 1 untested control with the observed order. Test Space to find the movement for the assigned space at pixel (8, 3).",
+        "check": "Check whether Space changes the position of the selected outline at pixel (28, 3). Check whether Space changes the shape of the selected outline at pixel (28, 3).",
+        "candidateObserved": "The outline rotated by 1 quarter turn with the clockwise direction. The anchor of the outline stayed in place. The return supported the measured control of Space."
+      }
+    },
+    {
+      "game": "KATA",
+      "action": 20,
+      "level": 3,
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:20:frame:f22405c9db372f3a",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:21:frame:cbc164798c6921de",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:20:frame:f22405c9db372f3a",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:16:frame:0b5f611ec131d304",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:17:frame:493ee63692109543",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:18:frame:1cfd22e93fd687d1",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:19:frame:b731f5f7ff880c19"
+        ],
+        "file": "lot5-artifacts/series-3b.jsonl.audit.jsonl",
+        "offset": 33501655,
+        "bytes": 409421,
+        "sha256": "aa57a525aaa3800d59f962b764145eea80dba10c737c6e8a171193ee1dde8444"
+      },
+      "before": {
+        "why": "The planned layout requires the outline of 5 cells at pixel (33, 3) for the assigned space at pixel (3, 13). Select the blue piece at pixel (33, 3) so SIC can prepare the placement of the selected outline into the assigned space at pixel (3, 13). The search compared 2 compatible partitions. The initial plan of 2 pieces minimized the cost over 17 commands.",
+        "check": "Check whether the color of the piece at pixel (33, 3) changes to the selection color. Check whether the outline at pixel (33, 3) stays in place. Check whether the shape of the outline remains unchanged.",
+        "observed": "125 pixels changed.",
+        "candidateObserved": "The piece at pixel (33, 3) changed to the white selection color. The outline remained unchanged. The selected piece stayed in place. The confirmed selection prepares the placement into the assigned space at pixel (3, 13)."
+      },
+      "draft": {
+        "why": "The planned layout requires the outline of 5 cells at pixel (33, 3) for the assigned space at pixel (3, 13). Select the blue piece at pixel (33, 3) so SIC can prepare the placement of the selected outline into the assigned space at pixel (3, 13). The plan uses the retained controls of level 2 to prepare the new layout. The search compared 2 compatible partitions. The initial plan of 2 pieces minimized the cost over 17 commands.",
+        "check": "Check whether the color of the piece at pixel (33, 3) changes to the selection color. Check whether the outline at pixel (33, 3) stays in place. Check whether the shape of the outline remains unchanged.",
+        "candidateObserved": "The piece at pixel (33, 3) changed to the white selection color. The outline remained unchanged. The selected piece stayed in place. The confirmed selection prepares the placement into the assigned space at pixel (3, 13)."
+      }
+    },
+    {
+      "game": "KATA",
+      "action": 37,
+      "level": 4,
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:37:frame:404bdd84093a0319",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:38:frame:90505cfdd8d6f52c",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:37:frame:404bdd84093a0319",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:33:frame:5d84ebdcff996dfb",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:34:frame:ee707c9b896affb6",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:35:frame:d83d654ddc6b8284",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:36:frame:d33a6cc12414723d"
+        ],
+        "file": "lot5-artifacts/series-3b.jsonl.audit.jsonl",
+        "offset": 39081350,
+        "bytes": 442790,
+        "sha256": "4c6c1fe4af32395dd301a2f3cbfd6c88407ce88705e412c186a5df7b06eb035f"
+      },
+      "before": {
+        "why": "The planned layout requires the outline of 5 cells at pixel (33, 3) for the assigned space at pixel (8, 13). Select the blue piece at pixel (33, 3) so SIC can prepare the placement of the selected outline into the assigned space at pixel (8, 13). The search compared 2 compatible partitions. The initial plan of 3 pieces minimized the cost over 33 commands.",
+        "check": "Check whether the color of the piece at pixel (33, 3) changes to the selection color. Check whether the outline at pixel (33, 3) stays in place. Check whether the shape of the outline remains unchanged.",
+        "observed": "125 pixels changed.",
+        "candidateObserved": "The piece at pixel (33, 3) changed to the white selection color. The outline remained unchanged. The selected piece stayed in place. The confirmed selection prepares the placement into the assigned space at pixel (8, 13)."
+      },
+      "draft": {
+        "why": "The planned layout requires the outline of 5 cells at pixel (33, 3) for the assigned space at pixel (8, 13). Select the blue piece at pixel (33, 3) so SIC can prepare the placement of the selected outline into the assigned space at pixel (8, 13). The plan uses the retained controls of level 3 to prepare the new layout. The search compared 2 compatible partitions. The initial plan of 3 pieces minimized the cost over 33 commands.",
+        "check": "Check whether the color of the piece at pixel (33, 3) changes to the selection color. Check whether the outline at pixel (33, 3) stays in place. Check whether the shape of the outline remains unchanged.",
+        "candidateObserved": "The piece at pixel (33, 3) changed to the white selection color. The outline remained unchanged. The selected piece stayed in place. The confirmed selection prepares the placement into the assigned space at pixel (8, 13)."
+      }
+    },
+    {
+      "game": "KATA",
+      "action": 45,
+      "level": 4,
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:45:frame:585056c17b42ce3c",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:46:frame:15e412e4faa553ce",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:45:frame:585056c17b42ce3c",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:41:frame:0bd71d0b90cbf1f7",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:42:frame:91a84d19f465fd1a",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:43:frame:5a1f567c78630d57",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:44:frame:3dded7ff837c305d"
+        ],
+        "file": "lot5-artifacts/series-3b.jsonl.audit.jsonl",
+        "offset": 41876716,
+        "bytes": 325040,
+        "sha256": "e654532696dc7812919d33b280c741745cee8aa11be7cdd22f47683e162292c0"
+      },
+      "before": {
+        "why": "The model predicts that the selected outline at pixel (8, 13) reaches pixel (8, 13) with Space. The route requires 1 remaining input. The shortest route uses the measured control of Space.",
+        "check": "Check whether the selected outline appears at pixel (8, 13). Check whether the shape of the returned outline matches the projected shape. Check whether the placed pieces stay in place.",
+        "observed": "101 pixels changed.",
+        "candidateObserved": "The shape of the outline changed. The effect of Space remains unconfirmed."
+      },
+      "draft": {
+        "why": "The model predicts that the selected outline at pixel (8, 13) rotates by 1 quarter turn with the clockwise direction. The anchor of the projected outline stays in place. The route requires 1 remaining input. The shortest route uses the measured control of Space.",
+        "check": "Check whether the anchor of the selected outline stays in place. Check whether the returned outline covers the cell at pixel (18, 18). Check whether the shape of the returned outline matches the projected shape. Check whether the placed pieces stay in place.",
+        "candidateObserved": "The shape of the outline changed within the same region with 3 columns and 3 rows at pixel (8, 13). The returned outline covers the cell at pixel (18, 18). The exact transform of the outline remains unconfirmed. The returned shape matched the projected shape. SIC can continue the route of the placement. The placed pieces stayed in place."
+      }
+    },
+    {
+      "game": "KATA",
+      "action": 46,
+      "level": 4,
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:46:frame:15e412e4faa553ce",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:47:frame:eaf41f05880b4891",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:46:frame:15e412e4faa553ce",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:42:frame:91a84d19f465fd1a",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:43:frame:5a1f567c78630d57",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:44:frame:3dded7ff837c305d",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:45:frame:585056c17b42ce3c"
+        ],
+        "file": "lot5-artifacts/series-3b.jsonl.audit.jsonl",
+        "offset": 42201756,
+        "bytes": 329267,
+        "sha256": "cde8201388112351d12648ccc5454ea1df6be1fb8460e89b980bfc7e5d11d477"
+      },
+      "before": {
+        "why": "The model predicts that the selected outline at pixel (8, 13) reaches pixel (8, 13) with Space. The projected placement fills the assigned space at pixel (8, 13). The plan requires 2 remaining placements. The shortest route uses the measured control of Space.",
+        "check": "Check whether the selected outline appears at pixel (8, 13). Check whether the shape of the returned outline matches the projected shape. Check whether the selected outline fills the assigned space at pixel (8, 13). Check whether the placed pieces stay in place.",
+        "observed": "100 pixels changed.",
+        "candidateObserved": "The shape of the outline changed. The selected outline fills the assigned space at pixel (8, 13). The placed pieces stayed in place. The plan requires 2 remaining placements. SIC can select the next piece."
+      },
+      "draft": {
+        "why": "The model predicts that the selected outline at pixel (8, 13) rotates by 1 quarter turn with the clockwise direction. The anchor of the projected outline stays in place. The projected placement fills the assigned space at pixel (8, 13). The plan requires 2 remaining placements. The shortest route uses the measured control of Space.",
+        "check": "Check whether the anchor of the selected outline stays in place. Check whether the returned outline covers the cell at pixel (8, 23). Check whether the shape of the returned outline matches the projected shape. Check whether the selected outline fills the assigned space at pixel (8, 13). Check whether the placed pieces stay in place.",
+        "candidateObserved": "The shape of the outline changed within the same region with 3 columns and 3 rows at pixel (8, 13). The returned outline covers the cell at pixel (8, 23). The exact transform of the outline remains unconfirmed. The returned shape matched the projected shape. The placed pieces stayed in place. The selected outline fills the assigned space at pixel (8, 13). The plan requires 2 remaining placements. SIC can select the next piece."
+      }
+    },
+    {
+      "game": "KATA",
+      "action": 59,
+      "level": 4,
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:59:frame:a800fb431d005dff",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:60:frame:76ad5a8e484ce355",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:59:frame:a800fb431d005dff",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:55:frame:6c72093237cae60b",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:56:frame:2cb7517174f4cdd1",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:57:frame:0e297d66be35d88a",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:58:frame:c677a2881cae6713"
+        ],
+        "file": "lot5-artifacts/series-3b.jsonl.audit.jsonl",
+        "offset": 46810737,
+        "bytes": 331009,
+        "sha256": "2f867ba6a4af44478a8f4e2b77f407e306c1e8e38ba484a921ff775c3ca9a6b2"
+      },
+      "before": {
+        "why": "The model predicts that the selected outline at pixel (3, 8) reaches pixel (3, 8) with Space. The projected placement fills the assigned space at pixel (3, 8). The plan requires 1 remaining placement. The shortest route uses the measured control of Space.",
+        "check": "Check whether the selected outline appears at pixel (3, 8). Check whether the shape of the returned outline matches the projected shape. Check whether the selected outline fills the assigned space at pixel (3, 8). Check whether the placed pieces stay in place.",
+        "observed": "101 pixels changed.",
+        "candidateObserved": "The outline rotated by 1 quarter turn with the clockwise direction. The anchor of the outline stayed in place. The selected outline fills the assigned space at pixel (3, 8). The placed pieces stayed in place. The plan requires 1 remaining placement. SIC can select the next piece."
+      },
+      "draft": {
+        "why": "The model predicts that the selected outline at pixel (3, 8) rotates by 1 quarter turn with the clockwise direction. The anchor of the projected outline stays in place. The projected placement fills the assigned space at pixel (3, 8). The plan requires 1 remaining placement. The shortest route uses the measured control of Space.",
+        "check": "Check whether the anchor of the selected outline stays in place. Check whether the returned outline covers the cell at pixel (13, 8). Check whether the shape of the returned outline matches the projected shape. Check whether the selected outline fills the assigned space at pixel (3, 8). Check whether the placed pieces stay in place.",
+        "candidateObserved": "The outline rotated by 1 quarter turn with the clockwise direction. The anchor of the outline stayed in place. The placed pieces stayed in place. The selected outline fills the assigned space at pixel (3, 8). The plan requires 1 remaining placement. SIC can select the next piece."
+      }
+    },
+    {
+      "game": "KATA",
+      "action": 68,
+      "level": 4,
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:68:frame:a523c00185059143",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:69:frame:af10cdb013f43261",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:61:frame:5915e5be2a806259",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:57:frame:0e297d66be35d88a",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:58:frame:c677a2881cae6713",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:59:frame:a800fb431d005dff",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:60:frame:76ad5a8e484ce355"
+        ],
+        "file": "lot5-artifacts/series-3b.jsonl.audit.jsonl",
+        "offset": 49952390,
+        "bytes": 353380,
+        "sha256": "37fa6cd44b9400dd4b2dd869808b5181595223a1401a6cb1da1dcacc995ac23c"
+      },
+      "before": {
+        "why": "The return of action 67 supported the prediction. The model predicts that the selected outline at pixel (8, 13) reaches pixel (3, 13) with Left. The route requires 1 remaining input. The shortest route uses the measured control of Left.",
+        "check": "Check whether the selected outline appears at pixel (3, 13). Check whether the shape of the returned outline matches the projected shape. Check whether the placed pieces stay in place.",
+        "observed": "A pattern moved from pixel (13, 13) to pixel (8, 13).",
+        "candidateObserved": "The selected outline moved from pixel (8, 13) to pixel (3, 13). The shape of the outline remained unchanged. The return supported the measured control of Left."
+      },
+      "draft": {
+        "why": "The model predicts that the selected outline at pixel (8, 13) reaches pixel (3, 13) with Left. The route requires 1 remaining input. The shortest route uses the measured control of Left.",
+        "check": "Check whether the selected outline appears at pixel (3, 13). Check whether the shape of the returned outline matches the projected shape. Check whether the placed pieces stay in place.",
+        "candidateObserved": "The selected outline moved one cell from pixel (8, 13) to pixel (3, 13). The shape of the outline remained unchanged. The positions of the placed pieces remain unconfirmed. The return supported the measured control of Left."
+      }
+    },
+    {
+      "game": "KATA",
+      "action": 69,
+      "level": 4,
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:69:frame:af10cdb013f43261",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:70:frame:33c1d8cbff6bf53a",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:69:frame:af10cdb013f43261",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:65:frame:d2afc95953597521",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:66:frame:06b63182cb96843f",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:67:frame:6262775ae19d5eef",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:68:frame:a523c00185059143"
+        ],
+        "file": "lot5-artifacts/series-3b.jsonl.audit.jsonl",
+        "offset": 50305770,
+        "bytes": 464106,
+        "sha256": "e0e9bc9bf0995b6af2d929ac1290b8b3ac5b70df74baea2b9dea8d41decb6874"
+      },
+      "before": {
+        "why": "The model predicts that the selected outline at pixel (3, 13) reaches pixel (3, 13) with Space. The projected placement fills the assigned space at pixel (3, 13). The projected placement fills the last region of the frame. The shortest route uses the measured control of Space.",
+        "check": "Check whether the selected outline appears at pixel (3, 13). Check whether the shape of the returned outline matches the projected shape. Check whether the selected outline fills the assigned space at pixel (3, 13). Check whether the placed pieces stay in place.",
+        "observed": "SIC completed level 4.",
+        "candidateObserved": "The shape of the outline changed. The selected outline fills the assigned space at pixel (3, 13). The placed pieces stayed in place. The selected outline fills the last region of the frame at frame 1. SIC completed level 4."
+      },
+      "draft": {
+        "why": "The model predicts that the selected outline at pixel (3, 13) rotates by 1 quarter turn with the clockwise direction. The anchor of the projected outline stays in place. The projected placement fills the assigned space at pixel (3, 13). The projected placement fills the last region of the frame. The shortest route uses the measured control of Space.",
+        "check": "Check whether the anchor of the selected outline stays in place. Check whether the returned outline covers the cell at pixel (3, 13). Check whether the shape of the returned outline matches the projected shape. Check whether the selected outline fills the assigned space at pixel (3, 13). Check whether the placed pieces stay in place.",
+        "candidateObserved": "The shape of the outline changed within the same region with 3 columns and 3 rows at pixel (3, 13). The returned outline covers the cell at pixel (3, 13). The exact transform of the outline remains unconfirmed. The returned shape matched the projected shape. The placed pieces stayed in place. The selected outline fills the assigned space at pixel (3, 13). The selected outline fills the last region of the frame at frame 1. SIC completed level 4."
+      }
+    },
+    {
+      "game": "KATA",
+      "action": 75,
+      "level": 5,
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:75:frame:a0db645df2a9cb57",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:76:frame:f80eb3e9dda7d868",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:75:frame:a0db645df2a9cb57",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:71:frame:045cacc2ba6cd8cc",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:72:frame:ac725e2376f28f4e",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:73:frame:4f7a6fc08d00031c",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:74:frame:815cdb2071f60e96"
+        ],
+        "file": "lot5-artifacts/series-3b.jsonl.audit.jsonl",
+        "offset": 52628627,
+        "bytes": 329507,
+        "sha256": "e4f24a6ca96bea3e92290f7786b6c4d4dded31c3a98348f34f3993a36984ceba"
+      },
+      "before": {
+        "why": "The model predicts that the selected outline at pixel (13, 3) reaches pixel (13, 3) with Space. The projected placement fills the assigned space at pixel (13, 3). The plan requires 3 remaining placements. The shortest route uses the measured control of Space.",
+        "check": "Check whether the selected outline appears at pixel (13, 3). Check whether the shape of the returned outline matches the projected shape. Check whether the selected outline fills the assigned space at pixel (13, 3). Check whether the placed pieces stay in place.",
+        "observed": "100 pixels changed.",
+        "candidateObserved": "The shape of the outline changed. The selected outline fills the assigned space at pixel (13, 3). The placed pieces stayed in place. The plan requires 3 remaining placements. SIC can select the next piece."
+      },
+      "draft": {
+        "why": "The model predicts that the selected outline at pixel (13, 3) rotates by 1 quarter turn with the clockwise direction. The anchor of the projected outline stays in place. The projected placement fills the assigned space at pixel (13, 3). The plan requires 3 remaining placements. The shortest route uses the measured control of Space.",
+        "check": "Check whether the anchor of the selected outline stays in place. Check whether the returned outline covers the cell at pixel (23, 8). Check whether the shape of the returned outline matches the projected shape. Check whether the selected outline fills the assigned space at pixel (13, 3). Check whether the placed pieces stay in place.",
+        "candidateObserved": "The shape of the outline changed within the same region with 3 columns and 3 rows at pixel (13, 3). The returned outline covers the cell at pixel (23, 8). The exact transform of the outline remains unconfirmed. The returned shape matched the projected shape. The placed pieces stayed in place. The selected outline fills the assigned space at pixel (13, 3). The plan requires 3 remaining placements. SIC can select the next piece."
+      }
+    },
+    {
+      "game": "KATA",
+      "action": 80,
+      "level": 5,
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:80:frame:dcb8bc9737b4d361",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:81:frame:9823a0ad014e0d89",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:77:frame:3c3f195b0b49d959",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:73:frame:4f7a6fc08d00031c",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:74:frame:815cdb2071f60e96",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:75:frame:a0db645df2a9cb57",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:76:frame:f80eb3e9dda7d868"
+        ],
+        "file": "lot5-artifacts/series-3b.jsonl.audit.jsonl",
+        "offset": 54422708,
+        "bytes": 373769,
+        "sha256": "5c579e88bbc2edaaace582e00732d170f15fe534725d0459f995d6818d22d35d"
+      },
+      "before": {
+        "why": "The return of action 79 supported the prediction. The model predicts that the selected outline at pixel (33, 28) reaches pixel (33, 23) with Up. The route requires 10 remaining inputs. The shortest route uses the measured control of Up.",
+        "check": "Check whether the selected outline appears at pixel (33, 23). Check whether the shape of the returned outline matches the projected shape. Check whether the placed pieces stay in place.",
+        "observed": "A pattern moved from pixel (33, 33) to pixel (33, 28).",
+        "candidateObserved": "The selected outline moved from pixel (33, 28) to pixel (33, 23). The shape of the outline remained unchanged. The return supported the measured control of Up."
+      },
+      "draft": {
+        "why": "The model predicts that the selected outline at pixel (33, 28) reaches pixel (33, 23) with Up. The route requires 10 remaining inputs. The shortest route uses the measured control of Up.",
+        "check": "Check whether the selected outline appears at pixel (33, 23). Check whether the shape of the returned outline matches the projected shape. Check whether the placed pieces stay in place.",
+        "candidateObserved": "The selected outline moved one cell from pixel (33, 28) to pixel (33, 23). The shape of the outline remained unchanged. The placed pieces stayed in place. The return supported the measured control of Up."
+      }
+    },
+    {
+      "game": "KATA",
+      "action": 90,
+      "level": 5,
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:90:frame:caacd76a139ee8f7",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:91:frame:84e38585398da011",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:90:frame:caacd76a139ee8f7",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:86:frame:99330e5c68289925",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:87:frame:aa76440b8c1da091",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:88:frame:9a49b43938e6a8b4",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:89:frame:d07187a04aa7bb32"
+        ],
+        "file": "lot5-artifacts/series-3b.jsonl.audit.jsonl",
+        "offset": 58163384,
+        "bytes": 329888,
+        "sha256": "b223e277fe0df54c8617c3a786805a309e713e93777ec515fa7d984dc312d6a8"
+      },
+      "before": {
+        "why": "The model predicts that the selected outline at pixel (8, 3) reaches pixel (8, 3) with Space. The projected placement fills the assigned space at pixel (8, 3). The plan requires 2 remaining placements. The shortest route uses the measured control of Space.",
+        "check": "Check whether the selected outline appears at pixel (8, 3). Check whether the shape of the returned outline matches the projected shape. Check whether the selected outline fills the assigned space at pixel (8, 3). Check whether the placed pieces stay in place.",
+        "observed": "150 pixels changed.",
+        "candidateObserved": "The outline rotated by 1 quarter turn with the clockwise direction. The anchor of the outline stayed in place. The selected outline fills the assigned space at pixel (8, 3). The placed pieces stayed in place. The plan requires 2 remaining placements. SIC can select the next piece."
+      },
+      "draft": {
+        "why": "The model predicts that the selected outline at pixel (8, 3) rotates by 1 quarter turn with the clockwise direction. The anchor of the projected outline stays in place. The projected placement fills the assigned space at pixel (8, 3). The plan requires 2 remaining placements. The shortest route uses the measured control of Space.",
+        "check": "Check whether the anchor of the selected outline stays in place. Check whether the returned outline covers the cell at pixel (8, 3). Check whether the shape of the returned outline matches the projected shape. Check whether the selected outline fills the assigned space at pixel (8, 3). Check whether the placed pieces stay in place.",
+        "candidateObserved": "The outline rotated by 1 quarter turn with the clockwise direction. The anchor of the outline stayed in place. The placed pieces stayed in place. The selected outline fills the assigned space at pixel (8, 3). The plan requires 2 remaining placements. SIC can select the next piece."
+      }
+    },
+    {
+      "game": "KATA",
+      "action": 102,
+      "level": 5,
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:102:frame:7584cec8a6ba2969",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:103:frame:c2ccd784a2b73838",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:102:frame:7584cec8a6ba2969",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:98:frame:c512dc519af9b7bf",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:99:frame:76ba241e6eceffcc",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:100:frame:d56179dd9025ab8b",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:101:frame:4d356b6d23712b88"
+        ],
+        "file": "lot5-artifacts/series-3b.jsonl.audit.jsonl",
+        "offset": 62216265,
+        "bytes": 326597,
+        "sha256": "e26d91f799a8b672921487dfe6784b10d1cd637d4e15c36950c2cfeca77660e2"
+      },
+      "before": {
+        "why": "The model predicts that the selected outline at pixel (13, 8) reaches pixel (13, 8) with Space. The route requires 1 remaining input. The shortest route uses the measured control of Space.",
+        "check": "Check whether the selected outline appears at pixel (13, 8). Check whether the shape of the returned outline matches the projected shape. Check whether the placed pieces stay in place.",
+        "observed": "150 pixels changed.",
+        "candidateObserved": "The outline rotated by 1 quarter turn with the clockwise direction. The anchor of the outline stayed in place. The return supported the measured control of Space."
+      },
+      "draft": {
+        "why": "The model predicts that the selected outline at pixel (13, 8) rotates by 1 quarter turn with the clockwise direction. The anchor of the projected outline stays in place. The route requires 1 remaining input. The shortest route uses the measured control of Space.",
+        "check": "Check whether the anchor of the selected outline stays in place. Check whether the returned outline covers the cell at pixel (13, 13). Check whether the shape of the returned outline matches the projected shape. Check whether the placed pieces stay in place.",
+        "candidateObserved": "The outline rotated by 1 quarter turn with the clockwise direction. The anchor of the outline stayed in place. The positions of the placed pieces remain unconfirmed. The return supported the measured control of Space."
+      }
+    },
+    {
+      "game": "KATA",
+      "action": 103,
+      "level": 5,
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:103:frame:c2ccd784a2b73838",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:104:frame:5bd5ed7ccb27020a",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:103:frame:c2ccd784a2b73838",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:99:frame:76ba241e6eceffcc",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:100:frame:d56179dd9025ab8b",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:101:frame:4d356b6d23712b88",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:102:frame:7584cec8a6ba2969"
+        ],
+        "file": "lot5-artifacts/series-3b.jsonl.audit.jsonl",
+        "offset": 62542862,
+        "bytes": 468546,
+        "sha256": "50b1a9bbc21e740e43a1553623ac8225804818420304da9cb9b2223fb8debd52"
+      },
+      "before": {
+        "why": "The model predicts that the selected outline at pixel (13, 8) reaches pixel (13, 8) with Space. The projected placement fills the assigned space at pixel (13, 8). The projected placement fills the last region of the frame. The shortest route uses the measured control of Space.",
+        "check": "Check whether the selected outline appears at pixel (13, 8). Check whether the shape of the returned outline matches the projected shape. Check whether the selected outline fills the assigned space at pixel (13, 8). Check whether the placed pieces stay in place.",
+        "observed": "SIC completed level 5.",
+        "candidateObserved": "The shape of the outline changed. The selected outline fills the assigned space at pixel (13, 8). The placed pieces stayed in place. The selected outline fills the last region of the frame at frame 1. SIC completed level 5."
+      },
+      "draft": {
+        "why": "The model predicts that the selected outline at pixel (13, 8) rotates by 1 quarter turn with the clockwise direction. The anchor of the projected outline stays in place. The projected placement fills the assigned space at pixel (13, 8). The projected placement fills the last region of the frame. The shortest route uses the measured control of Space.",
+        "check": "Check whether the anchor of the selected outline stays in place. Check whether the returned outline covers the cell at pixel (18, 8). Check whether the shape of the returned outline matches the projected shape. Check whether the selected outline fills the assigned space at pixel (13, 8). Check whether the placed pieces stay in place.",
+        "candidateObserved": "The shape of the outline changed within the same region with 3 columns and 3 rows at pixel (13, 8). The returned outline covers the cell at pixel (18, 8). The exact transform of the outline remains unconfirmed. The returned shape matched the projected shape. The placed pieces stayed in place. The selected outline fills the assigned space at pixel (13, 8). The selected outline fills the last region of the frame at frame 1. SIC completed level 5."
+      }
+    },
+    {
+      "game": "KATA",
+      "action": 104,
+      "level": 6,
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:104:frame:5bd5ed7ccb27020a",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:105:frame:6fae0ca06e9e12ae",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:104:frame:5bd5ed7ccb27020a",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:100:frame:d56179dd9025ab8b",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:101:frame:4d356b6d23712b88",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:102:frame:7584cec8a6ba2969",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:103:frame:c2ccd784a2b73838"
+        ],
+        "file": "lot5-artifacts/series-3b.jsonl.audit.jsonl",
+        "offset": 63011408,
+        "bytes": 462193,
+        "sha256": "f264dad6817faa442708fa86ae122539bdc02db7ab50f3f02785c91ede482d02"
+      },
+      "before": {
+        "why": "The planned layout requires the outline of 5 cells at pixel (3, 33) for the assigned space at pixel (3, 23). Select the yellow piece at pixel (3, 33) so SIC can prepare the placement of the selected outline into the assigned space at pixel (3, 23). The search compared 5 compatible partitions. The initial plan of 5 pieces minimized the cost over 41 commands.",
+        "check": "Check whether the color of the piece at pixel (3, 33) changes to the selection color. Check whether the outline at pixel (3, 33) stays in place. Check whether the shape of the outline remains unchanged.",
+        "observed": "125 pixels changed.",
+        "candidateObserved": "The piece at pixel (3, 33) changed to the white selection color. The outline remained unchanged. The selected piece stayed in place. The confirmed selection prepares the placement into the assigned space at pixel (3, 23)."
+      },
+      "draft": {
+        "why": "The planned layout requires the outline of 5 cells at pixel (3, 33) for the assigned space at pixel (3, 23). Select the yellow piece at pixel (3, 33) so SIC can prepare the placement of the selected outline into the assigned space at pixel (3, 23). The plan uses the retained controls of level 5 to prepare the new layout. The search compared 5 compatible partitions. The initial plan of 5 pieces minimized the cost over 41 commands.",
+        "check": "Check whether the color of the piece at pixel (3, 33) changes to the selection color. Check whether the outline at pixel (3, 33) stays in place. Check whether the shape of the outline remains unchanged.",
+        "candidateObserved": "The piece at pixel (3, 33) changed to the white selection color. The outline remained unchanged. The selected piece stayed in place. The confirmed selection prepares the placement into the assigned space at pixel (3, 23)."
+      }
+    },
+    {
+      "game": "KATA",
+      "action": 106,
+      "level": 6,
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:106:frame:e53a85af9030539b",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:107:frame:27bd69a68c47cee8",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:105:frame:6fae0ca06e9e12ae",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:101:frame:4d356b6d23712b88",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:102:frame:7584cec8a6ba2969",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:103:frame:c2ccd784a2b73838",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:104:frame:5bd5ed7ccb27020a"
+        ],
+        "file": "lot5-artifacts/series-3b.jsonl.audit.jsonl",
+        "offset": 63802423,
+        "bytes": 333105,
+        "sha256": "93acdfbeee072da73826a656001a4e65c7b3bb1e497c1d19f1bf67ccb66a21d0"
+      },
+      "before": {
+        "why": "The return of action 105 supported the prediction. The model predicts that the selected outline at pixel (3, 28) reaches pixel (3, 23) with Up. The projected placement fills the assigned space at pixel (3, 23). The plan requires 4 remaining placements. The shortest route uses the measured control of Up.",
+        "check": "Check whether the selected outline appears at pixel (3, 23). Check whether the shape of the returned outline matches the projected shape. Check whether the selected outline fills the assigned space at pixel (3, 23).",
+        "observed": "250 pixels changed.",
+        "candidateObserved": "The selected outline moved from pixel (3, 28) to pixel (3, 23). The shape of the outline remained unchanged. The selected outline fills the assigned space at pixel (3, 23). The plan requires 4 remaining placements. SIC can select the next piece."
+      },
+      "draft": {
+        "why": "The model predicts that the selected outline at pixel (3, 28) reaches pixel (3, 23) with Up. The projected placement fills the assigned space at pixel (3, 23). The plan requires 4 remaining placements. The shortest route uses the measured control of Up.",
+        "check": "Check whether the selected outline appears at pixel (3, 23). Check whether the shape of the returned outline matches the projected shape. Check whether the selected outline fills the assigned space at pixel (3, 23).",
+        "candidateObserved": "The selected outline moved one cell from pixel (3, 28) to pixel (3, 23). The shape of the outline remained unchanged. The selected outline fills the assigned space at pixel (3, 23). The plan requires 4 remaining placements. SIC can select the next piece."
+      }
+    },
+    {
+      "game": "KATA",
+      "action": 112,
+      "level": 6,
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:112:frame:f89f1dfbe41e5964",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:113:frame:b92425b520589b56",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:112:frame:f89f1dfbe41e5964",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:108:frame:db9d1b1752e346d3",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:109:frame:43581d450d235902",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:110:frame:87f4bf7943f07ef1",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:111:frame:a16a132efe16ea90"
+        ],
+        "file": "lot5-artifacts/series-3b.jsonl.audit.jsonl",
+        "offset": 65870535,
+        "bytes": 352991,
+        "sha256": "890a4c37ea4d697cdb5461f83ac8fb12b7412dbc28b044ae95f25de54902f096"
+      },
+      "before": {
+        "why": "The model predicts that the selected outline at pixel (13, 3) reaches pixel (13, 3) with Space. The route requires 1 remaining input. The shortest route uses the measured control of Space.",
+        "check": "Check whether the selected outline appears at pixel (13, 3). Check whether the shape of the returned outline matches the projected shape. Check whether the placed pieces stay in place.",
+        "observed": "150 pixels changed.",
+        "candidateObserved": "The outline rotated by 1 quarter turn with the clockwise direction. The anchor of the outline stayed in place. The return supported the measured control of Space."
+      },
+      "draft": {
+        "why": "The model predicts that the selected outline at pixel (13, 3) rotates by 1 quarter turn with the clockwise direction. The anchor of the projected outline stays in place. The route requires 1 remaining input. The shortest route uses the measured control of Space.",
+        "check": "Check whether the anchor of the selected outline stays in place. Check whether the returned outline covers the cell at pixel (18, 3). Check whether the shape of the returned outline matches the projected shape. Check whether the placed pieces stay in place.",
+        "candidateObserved": "The outline rotated by 1 quarter turn with the clockwise direction. The anchor of the outline stayed in place. The placed pieces stayed in place. The return supported the measured control of Space."
+      }
+    },
+    {
+      "game": "KATA",
+      "action": 113,
+      "level": 6,
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:113:frame:b92425b520589b56",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:114:frame:658d278d7d74372f",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:113:frame:b92425b520589b56",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:109:frame:43581d450d235902",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:110:frame:87f4bf7943f07ef1",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:111:frame:a16a132efe16ea90",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:112:frame:f89f1dfbe41e5964"
+        ],
+        "file": "lot5-artifacts/series-3b.jsonl.audit.jsonl",
+        "offset": 66223526,
+        "bytes": 340929,
+        "sha256": "6a438475a13ef13b9eda44140b5b9b025072bfd32410fd4de357ec602592cfd5"
+      },
+      "before": {
+        "why": "The model predicts that the selected outline at pixel (13, 3) reaches pixel (13, 3) with Space. The projected placement fills the assigned space at pixel (13, 3). The plan requires 3 remaining placements. The shortest route uses the measured control of Space.",
+        "check": "Check whether the selected outline appears at pixel (13, 3). Check whether the shape of the returned outline matches the projected shape. Check whether the selected outline fills the assigned space at pixel (13, 3). Check whether the placed pieces stay in place.",
+        "observed": "101 pixels changed.",
+        "candidateObserved": "The outline rotated by 1 quarter turn with the clockwise direction. The anchor of the outline stayed in place. The selected outline fills the assigned space at pixel (13, 3). The placed pieces stayed in place. The plan requires 3 remaining placements. SIC can select the next piece."
+      },
+      "draft": {
+        "why": "The model predicts that the selected outline at pixel (13, 3) rotates by 1 quarter turn with the clockwise direction. The anchor of the projected outline stays in place. The projected placement fills the assigned space at pixel (13, 3). The plan requires 3 remaining placements. The shortest route uses the measured control of Space.",
+        "check": "Check whether the anchor of the selected outline stays in place. Check whether the returned outline covers the cell at pixel (23, 3). Check whether the shape of the returned outline matches the projected shape. Check whether the selected outline fills the assigned space at pixel (13, 3). Check whether the placed pieces stay in place.",
+        "candidateObserved": "The outline rotated by 1 quarter turn with the clockwise direction. The anchor of the outline stayed in place. The placed pieces stayed in place. The selected outline fills the assigned space at pixel (13, 3). The plan requires 3 remaining placements. SIC can select the next piece."
+      }
+    },
+    {
+      "game": "KATA",
+      "action": 144,
+      "level": 6,
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:144:frame:dc681805a7ec7b0a",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:145:frame:56053453cd3e0b5e",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:132:frame:05be914fa6d9d07e",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:128:frame:d45a6bfe096bca02",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:129:frame:f94c4026f0267c18",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:130:frame:03d6f2872add1691",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:131:frame:a5304fe686a04949"
+        ],
+        "file": "lot5-artifacts/series-3b.jsonl.audit.jsonl",
+        "offset": 77115209,
+        "bytes": 512731,
+        "sha256": "055c65e66ae106f26c29eb717bee9e3e10e00a5c7d6f67c403c98fdbd0f68ad5"
+      },
+      "before": {
+        "why": "The return of action 143 supported the prediction. The model predicts that the selected outline at pixel (8, 3) reaches pixel (3, 3) with Left. The projected placement fills the assigned space at pixel (3, 3). The projected placement fills the last region of the frame. The shortest route uses the measured control of Left.",
+        "check": "Check whether the selected outline appears at pixel (3, 3). Check whether the shape of the returned outline matches the projected shape. Check whether the selected outline fills the assigned space at pixel (3, 3). Check whether the placed pieces stay in place.",
+        "observed": "SIC completed level 6.",
+        "candidateObserved": "The selected outline moved from pixel (8, 3) to pixel (3, 3). The shape of the outline remained unchanged. The selected outline fills the assigned space at pixel (3, 3). The placed pieces stayed in place. The selected outline fills the last region of the frame at frame 1. SIC completed level 6."
+      },
+      "draft": {
+        "why": "The model predicts that the selected outline at pixel (8, 3) reaches pixel (3, 3) with Left. The projected placement fills the assigned space at pixel (3, 3). The projected placement fills the last region of the frame. The shortest route uses the measured control of Left.",
+        "check": "Check whether the selected outline appears at pixel (3, 3). Check whether the shape of the returned outline matches the projected shape. Check whether the selected outline fills the assigned space at pixel (3, 3). Check whether the placed pieces stay in place.",
+        "candidateObserved": "The selected outline moved one cell from pixel (8, 3) to pixel (3, 3). The shape of the outline remained unchanged. The placed pieces stayed in place. The selected outline fills the assigned space at pixel (3, 3). The selected outline fills the last region of the frame at frame 1. SIC completed level 6."
+      }
+    }
+  ]
+}

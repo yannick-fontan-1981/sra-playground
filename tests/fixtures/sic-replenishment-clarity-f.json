@@ -1,0 +1,364 @@
+{
+  "schema": "sic.replenishment.clarity-test-facts.v1",
+  "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+  "eventTrace": "4be4de76c6c24bedf078832d5615149b4a0558ee6783abaa817c8b349eaf6b04",
+  "scope": "Three frozen F choice facts. Tests add explicitly synthetic geometry and palette mapping; these are not new native receipts.",
+  "samples": [
+    {
+      "id": "RECR:L1:action:1",
+      "level": 1,
+      "sequence": 1,
+      "facts": {
+        "engage": true,
+        "known": false,
+        "final": false,
+        "selectedInk": null,
+        "selectedType": null,
+        "quota": null,
+        "own": [
+          2,
+          2
+        ],
+        "enemy": [
+          0
+        ],
+        "forecast": {
+          "room": 0,
+          "phase": "RECRUIT",
+          "quota": 1,
+          "queue": [
+            2,
+            2
+          ],
+          "enemy": []
+        },
+        "cost": 3,
+        "survivors": 1,
+        "offers": 1,
+        "candidates": [
+          {
+            "cost": 3,
+            "survivors": 1,
+            "type": null,
+            "kind": "engage"
+          }
+        ],
+        "buttons": 3,
+        "trace": [
+          {
+            "consumed_occurrence_refs": [
+              "enemy:0"
+            ],
+            "duel_cursor": 0,
+            "law_evidence_ref": "hypothesis:current_legend:7e6e329fbb37024e70c14d37aada07d1b3765df5a199b5ea9ddcab01ad61547c",
+            "left_head_ref": "ally:0",
+            "outcome": "LEFT",
+            "right_head_ref": "enemy:0"
+          },
+          {
+            "consumed_occurrence_refs": [
+              "ally:0"
+            ],
+            "duel_cursor": 0,
+            "law_evidence_ref": "hypothesis:current_legend:7e6e329fbb37024e70c14d37aada07d1b3765df5a199b5ea9ddcab01ad61547c",
+            "left_head_ref": "ally:0",
+            "outcome": "RIGHT",
+            "right_head_ref": "enemy:0"
+          },
+          {
+            "consumed_occurrence_refs": [
+              "ally:1"
+            ],
+            "duel_cursor": 1,
+            "law_evidence_ref": "hypothesis:current_legend:7e6e329fbb37024e70c14d37aada07d1b3765df5a199b5ea9ddcab01ad61547c",
+            "left_head_ref": "ally:1",
+            "outcome": "RIGHT",
+            "right_head_ref": "enemy:0"
+          },
+          {
+            "consumed_occurrence_refs": [
+              "enemy:0"
+            ],
+            "duel_cursor": 2,
+            "law_evidence_ref": "hypothesis:current_legend:7e6e329fbb37024e70c14d37aada07d1b3765df5a199b5ea9ddcab01ad61547c",
+            "left_head_ref": "ally:2",
+            "outcome": "LEFT",
+            "right_head_ref": "enemy:0"
+          },
+          {
+            "consumed_occurrence_refs": [
+              "enemy:1"
+            ],
+            "duel_cursor": 3,
+            "law_evidence_ref": "hypothesis:current_legend:7e6e329fbb37024e70c14d37aada07d1b3765df5a199b5ea9ddcab01ad61547c",
+            "left_head_ref": "ally:2",
+            "outcome": "LEFT",
+            "right_head_ref": "enemy:1"
+          }
+        ],
+        "followingTypes": [
+          0
+        ],
+        "hypotheses": {
+          "queue_order_hypothesis": "front_spiral_inward",
+          "append_hypothesis": "tail",
+          "winner_hypothesis": "KEEP",
+          "tie_hypothesis": "REMOVE_BOTH",
+          "search_bound": 4096,
+          "quota_bound": 8,
+          "engage_prior": "ACTION5",
+          "point_action": "ACTION6",
+          "hypotheses": [
+            "paired_legend_colors_may_be_camp_equivalent_types",
+            "calibrated_legend_direction_may_extend_to_other_rows",
+            "front_anchored_spiral_order_not_private_path",
+            "equal_types_may_remove_both_alternatives_retained",
+            "button_may_append_one_occurrence_and_exhaust_quota",
+            "engagement_may_reduce_heads_to_closure",
+            "all_visible_rooms_contribute_to_terminal_survival"
+          ]
+        },
+        "remaining": 32
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:9c659d0462f191ba",
+      "knownCitedEvidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:9c659d0462f191ba"
+      ],
+      "texts": {
+        "reason": "The conditional model compares 2 controlled pieces and 1 opposing piece and the conditional model projects 1 remaining piece after the final encounter and check whether the encounter may preserve the projected order.",
+        "expectation": null,
+        "result": "269 pixels changed. The return supported the prediction after Space."
+      }
+    },
+    {
+      "id": "RECR:L6:action:134",
+      "level": 6,
+      "sequence": 134,
+      "facts": {
+        "engage": true,
+        "known": false,
+        "final": true,
+        "selectedInk": null,
+        "selectedType": null,
+        "quota": null,
+        "own": [
+          1,
+          0,
+          2
+        ],
+        "enemy": [
+          2,
+          2,
+          2,
+          1
+        ],
+        "forecast": null,
+        "cost": 1,
+        "survivors": 2,
+        "offers": 1,
+        "candidates": [
+          {
+            "cost": 1,
+            "survivors": 2,
+            "type": null,
+            "kind": "engage"
+          }
+        ],
+        "buttons": 3,
+        "trace": [
+          {
+            "consumed_occurrence_refs": [
+              "enemy:0"
+            ],
+            "duel_cursor": 0,
+            "law_evidence_ref": "hypothesis:current_legend:7e6e329fbb37024e70c14d37aada07d1b3765df5a199b5ea9ddcab01ad61547c",
+            "left_head_ref": "ally:0",
+            "outcome": "LEFT",
+            "right_head_ref": "enemy:0"
+          },
+          {
+            "consumed_occurrence_refs": [
+              "enemy:1"
+            ],
+            "duel_cursor": 1,
+            "law_evidence_ref": "hypothesis:current_legend:7e6e329fbb37024e70c14d37aada07d1b3765df5a199b5ea9ddcab01ad61547c",
+            "left_head_ref": "ally:0",
+            "outcome": "LEFT",
+            "right_head_ref": "enemy:1"
+          },
+          {
+            "consumed_occurrence_refs": [
+              "enemy:2"
+            ],
+            "duel_cursor": 2,
+            "law_evidence_ref": "hypothesis:current_legend:7e6e329fbb37024e70c14d37aada07d1b3765df5a199b5ea9ddcab01ad61547c",
+            "left_head_ref": "ally:0",
+            "outcome": "LEFT",
+            "right_head_ref": "enemy:2"
+          },
+          {
+            "consumed_occurrence_refs": [
+              "ally:0",
+              "enemy:3"
+            ],
+            "duel_cursor": 3,
+            "law_evidence_ref": "hypothesis:current_legend:7e6e329fbb37024e70c14d37aada07d1b3765df5a199b5ea9ddcab01ad61547c",
+            "left_head_ref": "ally:0",
+            "outcome": "BOTH",
+            "right_head_ref": "enemy:3"
+          }
+        ],
+        "followingTypes": [],
+        "hypotheses": {
+          "queue_order_hypothesis": "front_spiral_inward",
+          "append_hypothesis": "tail",
+          "winner_hypothesis": "KEEP",
+          "tie_hypothesis": "REMOVE_BOTH",
+          "search_bound": 4096,
+          "quota_bound": 8,
+          "engage_prior": "ACTION5",
+          "point_action": "ACTION6",
+          "hypotheses": [
+            "paired_legend_colors_may_be_camp_equivalent_types",
+            "calibrated_legend_direction_may_extend_to_other_rows",
+            "front_anchored_spiral_order_not_private_path",
+            "equal_types_may_remove_both_alternatives_retained",
+            "button_may_append_one_occurrence_and_exhaust_quota",
+            "engagement_may_reduce_heads_to_closure",
+            "all_visible_rooms_contribute_to_terminal_survival"
+          ]
+        },
+        "remaining": 24
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:134:frame:a3efdef1b0825325",
+      "knownCitedEvidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:134:frame:a3efdef1b0825325",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:117:frame:684317379334725b",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:125:frame:46d63a78f33f7c8f",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:126:frame:1a9af0a616a0fee1",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:127:frame:5095e044f2d9e984"
+      ],
+      "texts": {
+        "reason": "The conditional model compares 3 controlled pieces and 4 opposing pieces and the conditional model projects 2 remaining pieces after the final encounter and check whether the encounter may preserve the projected order.",
+        "expectation": null,
+        "result": "SIC completed level 6."
+      }
+    },
+    {
+      "id": "RECR:L1:action:2",
+      "level": 1,
+      "sequence": 2,
+      "facts": {
+        "engage": false,
+        "known": false,
+        "final": false,
+        "selectedInk": 15,
+        "selectedType": 0,
+        "quota": 1,
+        "own": [
+          2,
+          2
+        ],
+        "enemy": [],
+        "forecast": {
+          "room": 1,
+          "phase": "COMBAT",
+          "quota": null,
+          "queue": [
+            2,
+            2,
+            0
+          ],
+          "enemy": [
+            1,
+            1
+          ]
+        },
+        "cost": 2,
+        "survivors": 1,
+        "offers": 1,
+        "candidates": [
+          {
+            "cost": 2,
+            "survivors": 1,
+            "type": 0,
+            "kind": "assign"
+          }
+        ],
+        "buttons": 3,
+        "trace": [
+          {
+            "consumed_occurrence_refs": [
+              "ally:0"
+            ],
+            "duel_cursor": 0,
+            "law_evidence_ref": "hypothesis:current_legend:7e6e329fbb37024e70c14d37aada07d1b3765df5a199b5ea9ddcab01ad61547c",
+            "left_head_ref": "ally:0",
+            "outcome": "RIGHT",
+            "right_head_ref": "enemy:0"
+          },
+          {
+            "consumed_occurrence_refs": [
+              "ally:1"
+            ],
+            "duel_cursor": 1,
+            "law_evidence_ref": "hypothesis:current_legend:7e6e329fbb37024e70c14d37aada07d1b3765df5a199b5ea9ddcab01ad61547c",
+            "left_head_ref": "ally:1",
+            "outcome": "RIGHT",
+            "right_head_ref": "enemy:0"
+          },
+          {
+            "consumed_occurrence_refs": [
+              "enemy:0"
+            ],
+            "duel_cursor": 2,
+            "law_evidence_ref": "hypothesis:current_legend:7e6e329fbb37024e70c14d37aada07d1b3765df5a199b5ea9ddcab01ad61547c",
+            "left_head_ref": "ally:2",
+            "outcome": "LEFT",
+            "right_head_ref": "enemy:0"
+          },
+          {
+            "consumed_occurrence_refs": [
+              "enemy:1"
+            ],
+            "duel_cursor": 3,
+            "law_evidence_ref": "hypothesis:current_legend:7e6e329fbb37024e70c14d37aada07d1b3765df5a199b5ea9ddcab01ad61547c",
+            "left_head_ref": "ally:2",
+            "outcome": "LEFT",
+            "right_head_ref": "enemy:1"
+          }
+        ],
+        "followingTypes": [],
+        "hypotheses": {
+          "queue_order_hypothesis": "front_spiral_inward",
+          "append_hypothesis": "tail",
+          "winner_hypothesis": "KEEP",
+          "tie_hypothesis": "REMOVE_BOTH",
+          "search_bound": 4096,
+          "quota_bound": 8,
+          "engage_prior": "ACTION5",
+          "point_action": "ACTION6",
+          "hypotheses": [
+            "paired_legend_colors_may_be_camp_equivalent_types",
+            "calibrated_legend_direction_may_extend_to_other_rows",
+            "front_anchored_spiral_order_not_private_path",
+            "equal_types_may_remove_both_alternatives_retained",
+            "button_may_append_one_occurrence_and_exhaust_quota",
+            "engagement_may_reduce_heads_to_closure",
+            "all_visible_rooms_contribute_to_terminal_survival"
+          ]
+        },
+        "remaining": 31
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:ab64dbea5804edba",
+      "knownCitedEvidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:ab64dbea5804edba"
+      ],
+      "texts": {
+        "reason": "The visible quota permits the purple reinforcement so the purple reinforcement preserves the modeled route of the visible encounters. The search finds 1 viable reinforcement within 31 available commands.",
+        "expectation": null,
+        "result": "409 pixels changed. The return supported the prediction after Click."
+      }
+    }
+  ]
+}

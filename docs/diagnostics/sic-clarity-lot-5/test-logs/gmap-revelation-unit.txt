@@ -1,0 +1,25 @@
+✔ all 22 retained native returns keep the original position, opened-link and visit state (217.276424ms)
+✔ A3 names cyan consumption and the measured right-border reaction which makes the recorded link available (6.713172ms)
+✔ all ten native consumptions preserve their actual color, boundary side and previous gain reference (63.998577ms)
+✔ A4 preserves both possible rooms and A5 states which one can finish on the current move (7.385057ms)
+✔ all eight registered charts preserve correspondence, unique current position and retained acquisitions (45.591508ms)
+✔ the five native map revelations answer the unfinished-level question and expose the test allowed next (33.145315ms)
+✔ ordinary registered views retain their sites without inventing an extension or a new exploration (15.361868ms)
+✔ revelation readers preserve structural facts through canonical serialization and reject invented continuation (24.993921ms)
+✔ missing frames, unchanged inventory, another level and an unrelated scene change cannot certify a consumption (7.297726ms)
+✔ an ambiguous scene or changed chart cannot acquire a location just because a candidate position was supplied (18.146755ms)
+✔ continuation readers reject invented witnesses, malformed arrays and collapsed possible origins (15.335579ms)
+✔ F actions 1, 67 and 69 compose a separate Why and Check from retained choice facts (7.631379ms)
+✔ a measured slot gain names the changed slot, its prior absence, and the test it permits (11.717973ms)
+✔ slot gain requires a new color inside the same measured slot on the same board (1.347025ms)
+✔ changed room pixels preserve the inferred position used by the next decision (1.721932ms)
+✔ official completion with no landing frames keeps prediction and observation separate (0.829123ms)
+✔ the family reader rejects inconsistent proof, false arrival and malformed arrays (0.592085ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 703.305179

@@ -1,0 +1,2897 @@
+{
+  "schema": "sic.common-candidate.examples.v1",
+  "productionConnected": false,
+  "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+  "renderPaletteSourceSha": "b2094b937aa7d163b4b596fdf704271511840e4f",
+  "rows": [
+    {
+      "id": "DNOI:L1:action:1",
+      "level": 1,
+      "sequence": 1,
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:fe8185baa681f8b6",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "sourceChoiceSha256": "f7163ab72a6d54e6d5b6db30e66f75aab5b89394a28f014bb11101b09b184fc3",
+      "priorEvidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:fe8185baa681f8b6"
+      ],
+      "composedF": {
+        "reason": "5 retained models agree the red color at the selected cell. The yellow color differs the red color. 1 corresponding cell shows the red color. 2 eligible repairs have the equal support. The column-then-row order ranks the selected repair first among 2 eligible repairs. Check whether the click restores the correspondence in place.",
+        "expectation": null,
+        "result": "28 pixels changed. The return supported the prediction after Click."
+      },
+      "isolatedCandidate": {
+        "productionConnected": false,
+        "why": "The cell at pixel (24, 4) is yellow. 5 retained models predict red at the cell at pixel (24, 4). The corresponding cell at pixel (36, 4) is red. The selected repair has 1 corresponding source. 2 eligible repairs have equal support. The column-then-row order ranks the selected repair first among 2 tied repairs. Check whether the click restores the correspondence in place at the cell at pixel (24, 4).",
+        "check": "Check whether the cell at pixel (24, 4) changes in place from yellow to red and the rest of the pattern stays unchanged.",
+        "observed": null,
+        "criterion": "field_candidate.first_local_test",
+        "facts": {
+          "point": [
+            23,
+            3
+          ],
+          "before": 11,
+          "expected": 8,
+          "fits": 5,
+          "support": 1,
+          "sources": [
+            {
+              "point": [
+                35,
+                3
+              ],
+              "value": 8
+            }
+          ],
+          "effectKnown": false,
+          "priorRewrites": [],
+          "candidates": [
+            {
+              "point": [
+                23,
+                3
+              ],
+              "support": 1
+            },
+            {
+              "point": [
+                47,
+                9
+              ],
+              "support": 1
+            }
+          ],
+          "continuation": false,
+          "unchangedSources": true,
+          "modelInputs": {
+            "policy": {
+              "exclude_observed_control_interface": true,
+              "isometries": [
+                "horizontal",
+                "vertical",
+                "half_turn",
+                "diagonal",
+                "antidiagonal"
+              ],
+              "maximum_hypothetically_omitted_values": 2,
+              "question": "Can this cell be repaired by a local intervention so that its value agrees with the unanimous geometric or repeated-pattern correspondences while intact distinctions are preserved?"
+            },
+            "fields": [
+              {
+                "xs": [
+                  5,
+                  11,
+                  17,
+                  23,
+                  29,
+                  35,
+                  41,
+                  47,
+                  53
+                ],
+                "ys": [
+                  3,
+                  9,
+                  15,
+                  21,
+                  27,
+                  33,
+                  39,
+                  45,
+                  51
+                ],
+                "size": [
+                  5,
+                  5
+                ],
+                "values": [
+                  [
+                    "5,3",
+                    8
+                  ],
+                  [
+                    "5,9",
+                    9
+                  ],
+                  [
+                    "5,15",
+                    9
+                  ],
+                  [
+                    "5,21",
+                    8
+                  ],
+                  [
+                    "5,27",
+                    9
+                  ],
+                  [
+                    "5,33",
+                    9
+                  ],
+                  [
+                    "5,39",
+                    8
+                  ],
+                  [
+                    "5,45",
+                    9
+                  ],
+                  [
+                    "5,51",
+                    9
+                  ],
+                  [
+                    "11,3",
+                    8
+                  ],
+                  [
+                    "11,9",
+                    9
+                  ],
+                  [
+                    "11,15",
+                    9
+                  ],
+                  [
+                    "11,21",
+                    8
+                  ],
+                  [
+                    "11,27",
+                    9
+                  ],
+                  [
+                    "11,33",
+                    9
+                  ],
+                  [
+                    "11,39",
+                    8
+                  ],
+                  [
+                    "11,45",
+                    9
+                  ],
+                  [
+                    "11,51",
+                    9
+                  ],
+                  [
+                    "17,3",
+                    8
+                  ],
+                  [
+                    "17,9",
+                    9
+                  ],
+                  [
+                    "17,15",
+                    9
+                  ],
+                  [
+                    "17,21",
+                    8
+                  ],
+                  [
+                    "17,27",
+                    9
+                  ],
+                  [
+                    "17,33",
+                    9
+                  ],
+                  [
+                    "17,39",
+                    8
+                  ],
+                  [
+                    "17,45",
+                    9
+                  ],
+                  [
+                    "17,51",
+                    9
+                  ],
+                  [
+                    "23,3",
+                    11
+                  ],
+                  [
+                    "23,9",
+                    9
+                  ],
+                  [
+                    "23,15",
+                    9
+                  ],
+                  [
+                    "23,21",
+                    8
+                  ],
+                  [
+                    "23,27",
+                    9
+                  ],
+                  [
+                    "23,33",
+                    9
+                  ],
+                  [
+                    "23,39",
+                    8
+                  ],
+                  [
+                    "23,45",
+                    9
+                  ],
+                  [
+                    "23,51",
+                    9
+                  ],
+                  [
+                    "29,3",
+                    8
+                  ],
+                  [
+                    "29,9",
+                    9
+                  ],
+                  [
+                    "29,15",
+                    9
+                  ],
+                  [
+                    "29,21",
+                    8
+                  ],
+                  [
+                    "29,27",
+                    9
+                  ],
+                  [
+                    "29,33",
+                    11
+                  ],
+                  [
+                    "29,39",
+                    8
+                  ],
+                  [
+                    "29,45",
+                    9
+                  ],
+                  [
+                    "29,51",
+                    9
+                  ],
+                  [
+                    "35,3",
+                    8
+                  ],
+                  [
+                    "35,9",
+                    9
+                  ],
+                  [
+                    "35,15",
+                    9
+                  ],
+                  [
+                    "35,21",
+                    8
+                  ],
+                  [
+                    "35,27",
+                    9
+                  ],
+                  [
+                    "35,33",
+                    9
+                  ],
+                  [
+                    "35,39",
+                    8
+                  ],
+                  [
+                    "35,45",
+                    9
+                  ],
+                  [
+                    "35,51",
+                    9
+                  ],
+                  [
+                    "41,3",
+                    8
+                  ],
+                  [
+                    "41,9",
+                    9
+                  ],
+                  [
+                    "41,15",
+                    9
+                  ],
+                  [
+                    "41,21",
+                    8
+                  ],
+                  [
+                    "41,27",
+                    9
+                  ],
+                  [
+                    "41,33",
+                    9
+                  ],
+                  [
+                    "41,39",
+                    8
+                  ],
+                  [
+                    "41,45",
+                    9
+                  ],
+                  [
+                    "41,51",
+                    9
+                  ],
+                  [
+                    "47,3",
+                    8
+                  ],
+                  [
+                    "47,9",
+                    11
+                  ],
+                  [
+                    "47,15",
+                    9
+                  ],
+                  [
+                    "47,21",
+                    8
+                  ],
+                  [
+                    "47,27",
+                    9
+                  ],
+                  [
+                    "47,33",
+                    9
+                  ],
+                  [
+                    "47,39",
+                    8
+                  ],
+                  [
+                    "47,45",
+                    9
+                  ],
+                  [
+                    "47,51",
+                    9
+                  ],
+                  [
+                    "53,3",
+                    8
+                  ],
+                  [
+                    "53,9",
+                    9
+                  ],
+                  [
+                    "53,15",
+                    9
+                  ],
+                  [
+                    "53,21",
+                    8
+                  ],
+                  [
+                    "53,27",
+                    9
+                  ],
+                  [
+                    "53,33",
+                    9
+                  ],
+                  [
+                    "53,39",
+                    8
+                  ],
+                  [
+                    "53,45",
+                    9
+                  ],
+                  [
+                    "53,51",
+                    9
+                  ]
+                ]
+              }
+            ]
+          },
+          "candidateOnly": true,
+          "effectSupportScope": {
+            "initialColor": 11,
+            "independentReturns": 0,
+            "matchingTargetReturns": 0,
+            "requiredIndependentReturns": 2
+          }
+        }
+      },
+      "review": {
+        "why": "Candidate review only: explicit target/source and initial-color evidence scope. Not an admission.",
+        "check": "Candidate review only: original before/after colors, physical cell position and unchanged rest of pattern.",
+        "observed": "No new Observed candidate. Preserve inherited output: generic F alternatives lose actual recoloring, unaffected field and peripheral changes."
+      }
+    },
+    {
+      "id": "DNOI:L6:action:48",
+      "level": 6,
+      "sequence": 48,
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:48:frame:8dd794903c56ecf1",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "sourceChoiceSha256": "2272fa486643cfd496e6a690585f51b4577a8d52834d5fa9bc2f8bc7d7ac88a1",
+      "priorEvidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:48:frame:8dd794903c56ecf1"
+      ],
+      "composedF": {
+        "reason": "3 retained models agree the cyan color at the selected cell. The red color differs the cyan color. 15 corresponding cells show the cyan color. 6 eligible repairs have the equal support. The column-then-row order ranks the selected repair first among 6 eligible repairs. Check whether the click restores the correspondence in place.",
+        "expectation": null,
+        "result": "12 pixels changed. The return supported the prediction after Click."
+      },
+      "isolatedCandidate": {
+        "productionConnected": false,
+        "why": "The cell at pixel (17, 15) is red. 3 retained models predict cyan at the cell at pixel (17, 15). The corresponding cell at pixel (17, 27) is cyan. The corresponding cell at pixel (17, 39) is cyan. 15 corresponding cells show cyan. The selected repair has 15 corresponding sources. 6 eligible repairs have equal support. The column-then-row order ranks the selected repair first among 6 tied repairs. Check whether the click restores the correspondence in place at the cell at pixel (17, 15).",
+        "check": "Check whether the cell at pixel (17, 15) changes in place from red to cyan and the rest of the pattern stays unchanged.",
+        "observed": null,
+        "criterion": "field_candidate.first_local_test",
+        "facts": {
+          "point": [
+            16,
+            14
+          ],
+          "before": 8,
+          "expected": 10,
+          "fits": 3,
+          "support": 15,
+          "sources": [
+            {
+              "point": [
+                16,
+                26
+              ],
+              "value": 10
+            },
+            {
+              "point": [
+                16,
+                38
+              ],
+              "value": 10
+            },
+            {
+              "point": [
+                16,
+                50
+              ],
+              "value": 10
+            },
+            {
+              "point": [
+                28,
+                14
+              ],
+              "value": 10
+            },
+            {
+              "point": [
+                28,
+                26
+              ],
+              "value": 10
+            },
+            {
+              "point": [
+                28,
+                38
+              ],
+              "value": 10
+            },
+            {
+              "point": [
+                28,
+                50
+              ],
+              "value": 10
+            },
+            {
+              "point": [
+                40,
+                14
+              ],
+              "value": 10
+            },
+            {
+              "point": [
+                40,
+                26
+              ],
+              "value": 10
+            },
+            {
+              "point": [
+                40,
+                38
+              ],
+              "value": 10
+            },
+            {
+              "point": [
+                40,
+                50
+              ],
+              "value": 10
+            },
+            {
+              "point": [
+                52,
+                14
+              ],
+              "value": 10
+            },
+            {
+              "point": [
+                52,
+                26
+              ],
+              "value": 10
+            },
+            {
+              "point": [
+                52,
+                38
+              ],
+              "value": 10
+            },
+            {
+              "point": [
+                52,
+                50
+              ],
+              "value": 10
+            }
+          ],
+          "effectKnown": false,
+          "priorRewrites": [],
+          "candidates": [
+            {
+              "point": [
+                16,
+                14
+              ],
+              "support": 15
+            },
+            {
+              "point": [
+                24,
+                22
+              ],
+              "support": 15
+            },
+            {
+              "point": [
+                40,
+                30
+              ],
+              "support": 15
+            },
+            {
+              "point": [
+                44,
+                30
+              ],
+              "support": 15
+            },
+            {
+              "point": [
+                48,
+                38
+              ],
+              "support": 15
+            },
+            {
+              "point": [
+                52,
+                34
+              ],
+              "support": 15
+            },
+            {
+              "point": [
+                12,
+                6
+              ],
+              "support": 13
+            },
+            {
+              "point": [
+                20,
+                34
+              ],
+              "support": 13
+            },
+            {
+              "point": [
+                36,
+                30
+              ],
+              "support": 13
+            },
+            {
+              "point": [
+                44,
+                10
+              ],
+              "support": 13
+            },
+            {
+              "point": [
+                44,
+                22
+              ],
+              "support": 13
+            },
+            {
+              "point": [
+                48,
+                6
+              ],
+              "support": 13
+            }
+          ],
+          "continuation": false,
+          "unchangedSources": true,
+          "modelInputs": {
+            "policy": {
+              "exclude_observed_control_interface": true,
+              "isometries": [
+                "horizontal",
+                "vertical",
+                "half_turn",
+                "diagonal",
+                "antidiagonal"
+              ],
+              "maximum_hypothetically_omitted_values": 2,
+              "question": "Can this cell be repaired by a local intervention so that its value agrees with the unanimous geometric or repeated-pattern correspondences while intact distinctions are preserved?"
+            },
+            "fields": [
+              {
+                "xs": [
+                  8,
+                  12,
+                  16,
+                  20,
+                  24,
+                  28,
+                  32,
+                  36,
+                  40,
+                  44,
+                  48,
+                  52
+                ],
+                "ys": [
+                  6,
+                  10,
+                  14,
+                  18,
+                  22,
+                  26,
+                  30,
+                  34,
+                  38,
+                  42,
+                  46,
+                  50
+                ],
+                "size": [
+                  3,
+                  3
+                ],
+                "values": [
+                  [
+                    "8,6",
+                    10
+                  ],
+                  [
+                    "8,10",
+                    10
+                  ],
+                  [
+                    "8,14",
+                    10
+                  ],
+                  [
+                    "8,18",
+                    10
+                  ],
+                  [
+                    "8,22",
+                    10
+                  ],
+                  [
+                    "8,26",
+                    10
+                  ],
+                  [
+                    "8,30",
+                    10
+                  ],
+                  [
+                    "8,34",
+                    10
+                  ],
+                  [
+                    "8,38",
+                    10
+                  ],
+                  [
+                    "8,42",
+                    10
+                  ],
+                  [
+                    "8,46",
+                    10
+                  ],
+                  [
+                    "8,50",
+                    10
+                  ],
+                  [
+                    "12,6",
+                    14
+                  ],
+                  [
+                    "12,10",
+                    8
+                  ],
+                  [
+                    "12,14",
+                    10
+                  ],
+                  [
+                    "12,18",
+                    8
+                  ],
+                  [
+                    "12,22",
+                    8
+                  ],
+                  [
+                    "12,26",
+                    10
+                  ],
+                  [
+                    "12,30",
+                    8
+                  ],
+                  [
+                    "12,34",
+                    8
+                  ],
+                  [
+                    "12,38",
+                    10
+                  ],
+                  [
+                    "12,42",
+                    8
+                  ],
+                  [
+                    "12,46",
+                    8
+                  ],
+                  [
+                    "12,50",
+                    10
+                  ],
+                  [
+                    "16,6",
+                    8
+                  ],
+                  [
+                    "16,10",
+                    14
+                  ],
+                  [
+                    "16,14",
+                    8
+                  ],
+                  [
+                    "16,18",
+                    8
+                  ],
+                  [
+                    "16,22",
+                    14
+                  ],
+                  [
+                    "16,26",
+                    10
+                  ],
+                  [
+                    "16,30",
+                    8
+                  ],
+                  [
+                    "16,34",
+                    14
+                  ],
+                  [
+                    "16,38",
+                    10
+                  ],
+                  [
+                    "16,42",
+                    8
+                  ],
+                  [
+                    "16,46",
+                    14
+                  ],
+                  [
+                    "16,50",
+                    10
+                  ],
+                  [
+                    "20,6",
+                    10
+                  ],
+                  [
+                    "20,10",
+                    10
+                  ],
+                  [
+                    "20,14",
+                    10
+                  ],
+                  [
+                    "20,18",
+                    10
+                  ],
+                  [
+                    "20,22",
+                    10
+                  ],
+                  [
+                    "20,26",
+                    10
+                  ],
+                  [
+                    "20,30",
+                    10
+                  ],
+                  [
+                    "20,34",
+                    14
+                  ],
+                  [
+                    "20,38",
+                    10
+                  ],
+                  [
+                    "20,42",
+                    10
+                  ],
+                  [
+                    "20,46",
+                    10
+                  ],
+                  [
+                    "20,50",
+                    10
+                  ],
+                  [
+                    "24,6",
+                    8
+                  ],
+                  [
+                    "24,10",
+                    8
+                  ],
+                  [
+                    "24,14",
+                    10
+                  ],
+                  [
+                    "24,18",
+                    8
+                  ],
+                  [
+                    "24,22",
+                    14
+                  ],
+                  [
+                    "24,26",
+                    10
+                  ],
+                  [
+                    "24,30",
+                    8
+                  ],
+                  [
+                    "24,34",
+                    8
+                  ],
+                  [
+                    "24,38",
+                    10
+                  ],
+                  [
+                    "24,42",
+                    8
+                  ],
+                  [
+                    "24,46",
+                    8
+                  ],
+                  [
+                    "24,50",
+                    10
+                  ],
+                  [
+                    "28,6",
+                    8
+                  ],
+                  [
+                    "28,10",
+                    14
+                  ],
+                  [
+                    "28,14",
+                    10
+                  ],
+                  [
+                    "28,18",
+                    8
+                  ],
+                  [
+                    "28,22",
+                    14
+                  ],
+                  [
+                    "28,26",
+                    10
+                  ],
+                  [
+                    "28,30",
+                    8
+                  ],
+                  [
+                    "28,34",
+                    14
+                  ],
+                  [
+                    "28,38",
+                    10
+                  ],
+                  [
+                    "28,42",
+                    8
+                  ],
+                  [
+                    "28,46",
+                    14
+                  ],
+                  [
+                    "28,50",
+                    10
+                  ],
+                  [
+                    "32,6",
+                    10
+                  ],
+                  [
+                    "32,10",
+                    10
+                  ],
+                  [
+                    "32,14",
+                    10
+                  ],
+                  [
+                    "32,18",
+                    10
+                  ],
+                  [
+                    "32,22",
+                    10
+                  ],
+                  [
+                    "32,26",
+                    10
+                  ],
+                  [
+                    "32,30",
+                    10
+                  ],
+                  [
+                    "32,34",
+                    10
+                  ],
+                  [
+                    "32,38",
+                    10
+                  ],
+                  [
+                    "32,42",
+                    10
+                  ],
+                  [
+                    "32,46",
+                    10
+                  ],
+                  [
+                    "32,50",
+                    10
+                  ],
+                  [
+                    "36,6",
+                    8
+                  ],
+                  [
+                    "36,10",
+                    8
+                  ],
+                  [
+                    "36,14",
+                    10
+                  ],
+                  [
+                    "36,18",
+                    8
+                  ],
+                  [
+                    "36,22",
+                    8
+                  ],
+                  [
+                    "36,26",
+                    10
+                  ],
+                  [
+                    "36,30",
+                    14
+                  ],
+                  [
+                    "36,34",
+                    8
+                  ],
+                  [
+                    "36,38",
+                    10
+                  ],
+                  [
+                    "36,42",
+                    8
+                  ],
+                  [
+                    "36,46",
+                    8
+                  ],
+                  [
+                    "36,50",
+                    10
+                  ],
+                  [
+                    "40,6",
+                    8
+                  ],
+                  [
+                    "40,10",
+                    14
+                  ],
+                  [
+                    "40,14",
+                    10
+                  ],
+                  [
+                    "40,18",
+                    8
+                  ],
+                  [
+                    "40,22",
+                    14
+                  ],
+                  [
+                    "40,26",
+                    10
+                  ],
+                  [
+                    "40,30",
+                    9
+                  ],
+                  [
+                    "40,34",
+                    14
+                  ],
+                  [
+                    "40,38",
+                    10
+                  ],
+                  [
+                    "40,42",
+                    8
+                  ],
+                  [
+                    "40,46",
+                    14
+                  ],
+                  [
+                    "40,50",
+                    10
+                  ],
+                  [
+                    "44,6",
+                    10
+                  ],
+                  [
+                    "44,10",
+                    14
+                  ],
+                  [
+                    "44,14",
+                    10
+                  ],
+                  [
+                    "44,18",
+                    10
+                  ],
+                  [
+                    "44,22",
+                    9
+                  ],
+                  [
+                    "44,26",
+                    10
+                  ],
+                  [
+                    "44,30",
+                    9
+                  ],
+                  [
+                    "44,34",
+                    10
+                  ],
+                  [
+                    "44,38",
+                    10
+                  ],
+                  [
+                    "44,42",
+                    10
+                  ],
+                  [
+                    "44,46",
+                    10
+                  ],
+                  [
+                    "44,50",
+                    10
+                  ],
+                  [
+                    "48,6",
+                    9
+                  ],
+                  [
+                    "48,10",
+                    8
+                  ],
+                  [
+                    "48,14",
+                    10
+                  ],
+                  [
+                    "48,18",
+                    8
+                  ],
+                  [
+                    "48,22",
+                    8
+                  ],
+                  [
+                    "48,26",
+                    10
+                  ],
+                  [
+                    "48,30",
+                    8
+                  ],
+                  [
+                    "48,34",
+                    8
+                  ],
+                  [
+                    "48,38",
+                    9
+                  ],
+                  [
+                    "48,42",
+                    8
+                  ],
+                  [
+                    "48,46",
+                    8
+                  ],
+                  [
+                    "48,50",
+                    10
+                  ],
+                  [
+                    "52,6",
+                    8
+                  ],
+                  [
+                    "52,10",
+                    14
+                  ],
+                  [
+                    "52,14",
+                    10
+                  ],
+                  [
+                    "52,18",
+                    8
+                  ],
+                  [
+                    "52,22",
+                    14
+                  ],
+                  [
+                    "52,26",
+                    10
+                  ],
+                  [
+                    "52,30",
+                    8
+                  ],
+                  [
+                    "52,34",
+                    8
+                  ],
+                  [
+                    "52,38",
+                    10
+                  ],
+                  [
+                    "52,42",
+                    8
+                  ],
+                  [
+                    "52,46",
+                    14
+                  ],
+                  [
+                    "52,50",
+                    10
+                  ]
+                ]
+              }
+            ]
+          },
+          "candidateOnly": true,
+          "effectSupportScope": {
+            "initialColor": 8,
+            "independentReturns": 0,
+            "matchingTargetReturns": 0,
+            "requiredIndependentReturns": 2
+          }
+        }
+      },
+      "review": {
+        "why": "Candidate review only: explicit target/source and initial-color evidence scope. Not an admission.",
+        "check": "Candidate review only: original before/after colors, physical cell position and unchanged rest of pattern.",
+        "observed": "No new Observed candidate. Preserve inherited output: generic F alternatives lose actual recoloring, unaffected field and peripheral changes."
+      }
+    },
+    {
+      "id": "DNOI:L6:action:59",
+      "level": 6,
+      "sequence": 59,
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:59:frame:3d40b932222148b6",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "sourceChoiceSha256": "70b310cfe2cb85bc6e8cf043f15949f08fe391f25f0a979ddc1f1b7380d0bcf0",
+      "priorEvidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:59:frame:3d40b932222148b6",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:51:frame:4690e71d9bdadf9b",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:52:frame:4948075134f96eb2",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:53:frame:fe89d2c7f098eee1",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:57:frame:7d493542b33d3f51"
+      ],
+      "composedF": {
+        "reason": "5 retained models agree the cyan color at the selected cell. The blue color differs the cyan color. 1 corresponding cell shows the cyan color. 4 independent returns supported the local cell rewrite.",
+        "expectation": null,
+        "result": "SIC completed level 6."
+      },
+      "isolatedCandidate": {
+        "productionConnected": false,
+        "why": "The cell at pixel (45, 23) is blue. 5 retained models predict cyan at the cell at pixel (45, 23). The corresponding cell at pixel (37, 15) is cyan. 4 independent returns supported the local cell rewrite from blue. 2 of 4 independent returns showed cyan. Use the observed cell rewrite to restore the correspondence at the cell at pixel (45, 23).",
+        "check": "Check whether the cell at pixel (45, 23) changes in place from blue to cyan and the rest of the pattern stays unchanged.",
+        "observed": null,
+        "criterion": "field_candidate.reuse_same_initial_color",
+        "facts": {
+          "point": [
+            44,
+            22
+          ],
+          "before": 9,
+          "expected": 10,
+          "fits": 5,
+          "support": 1,
+          "sources": [
+            {
+              "point": [
+                36,
+                14
+              ],
+              "value": 10
+            }
+          ],
+          "effectKnown": true,
+          "priorRewrites": [
+            {
+              "address": "40,30",
+              "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:51:frame:4690e71d9bdadf9b",
+              "expected": 8,
+              "actual": 8,
+              "hypotheses": [
+                "observed_local_rewrite"
+              ]
+            },
+            {
+              "address": "44,30",
+              "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:52:frame:4948075134f96eb2",
+              "expected": 10,
+              "actual": 10,
+              "hypotheses": [
+                "observed_local_rewrite"
+              ]
+            },
+            {
+              "address": "48,38",
+              "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:53:frame:fe89d2c7f098eee1",
+              "expected": 10,
+              "actual": 10,
+              "hypotheses": [
+                "observed_local_rewrite"
+              ]
+            },
+            {
+              "address": "48,6",
+              "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:57:frame:7d493542b33d3f51",
+              "expected": 8,
+              "actual": 8,
+              "hypotheses": [
+                "observed_local_rewrite"
+              ]
+            }
+          ],
+          "candidates": [
+            {
+              "point": [
+                44,
+                22
+              ],
+              "support": 1
+            }
+          ],
+          "continuation": false,
+          "unchangedSources": true,
+          "modelInputs": {
+            "policy": {
+              "exclude_observed_control_interface": true,
+              "isometries": [
+                "horizontal",
+                "vertical",
+                "half_turn",
+                "diagonal",
+                "antidiagonal"
+              ],
+              "maximum_hypothetically_omitted_values": 2,
+              "question": "Can this cell be repaired by a local intervention so that its value agrees with the unanimous geometric or repeated-pattern correspondences while intact distinctions are preserved?"
+            },
+            "fields": [
+              {
+                "xs": [
+                  8,
+                  12,
+                  16,
+                  20,
+                  24,
+                  28,
+                  32,
+                  36,
+                  40,
+                  44,
+                  48,
+                  52
+                ],
+                "ys": [
+                  6,
+                  10,
+                  14,
+                  18,
+                  22,
+                  26,
+                  30,
+                  34,
+                  38,
+                  42,
+                  46,
+                  50
+                ],
+                "size": [
+                  3,
+                  3
+                ],
+                "values": [
+                  [
+                    "8,6",
+                    10
+                  ],
+                  [
+                    "8,10",
+                    10
+                  ],
+                  [
+                    "8,14",
+                    10
+                  ],
+                  [
+                    "8,18",
+                    10
+                  ],
+                  [
+                    "8,22",
+                    10
+                  ],
+                  [
+                    "8,26",
+                    10
+                  ],
+                  [
+                    "8,30",
+                    10
+                  ],
+                  [
+                    "8,34",
+                    10
+                  ],
+                  [
+                    "8,38",
+                    10
+                  ],
+                  [
+                    "8,42",
+                    10
+                  ],
+                  [
+                    "8,46",
+                    10
+                  ],
+                  [
+                    "8,50",
+                    10
+                  ],
+                  [
+                    "12,6",
+                    8
+                  ],
+                  [
+                    "12,10",
+                    8
+                  ],
+                  [
+                    "12,14",
+                    10
+                  ],
+                  [
+                    "12,18",
+                    8
+                  ],
+                  [
+                    "12,22",
+                    8
+                  ],
+                  [
+                    "12,26",
+                    10
+                  ],
+                  [
+                    "12,30",
+                    8
+                  ],
+                  [
+                    "12,34",
+                    8
+                  ],
+                  [
+                    "12,38",
+                    10
+                  ],
+                  [
+                    "12,42",
+                    8
+                  ],
+                  [
+                    "12,46",
+                    8
+                  ],
+                  [
+                    "12,50",
+                    10
+                  ],
+                  [
+                    "16,6",
+                    8
+                  ],
+                  [
+                    "16,10",
+                    14
+                  ],
+                  [
+                    "16,14",
+                    10
+                  ],
+                  [
+                    "16,18",
+                    8
+                  ],
+                  [
+                    "16,22",
+                    14
+                  ],
+                  [
+                    "16,26",
+                    10
+                  ],
+                  [
+                    "16,30",
+                    8
+                  ],
+                  [
+                    "16,34",
+                    14
+                  ],
+                  [
+                    "16,38",
+                    10
+                  ],
+                  [
+                    "16,42",
+                    8
+                  ],
+                  [
+                    "16,46",
+                    14
+                  ],
+                  [
+                    "16,50",
+                    10
+                  ],
+                  [
+                    "20,6",
+                    10
+                  ],
+                  [
+                    "20,10",
+                    10
+                  ],
+                  [
+                    "20,14",
+                    10
+                  ],
+                  [
+                    "20,18",
+                    10
+                  ],
+                  [
+                    "20,22",
+                    10
+                  ],
+                  [
+                    "20,26",
+                    10
+                  ],
+                  [
+                    "20,30",
+                    10
+                  ],
+                  [
+                    "20,34",
+                    10
+                  ],
+                  [
+                    "20,38",
+                    10
+                  ],
+                  [
+                    "20,42",
+                    10
+                  ],
+                  [
+                    "20,46",
+                    10
+                  ],
+                  [
+                    "20,50",
+                    10
+                  ],
+                  [
+                    "24,6",
+                    8
+                  ],
+                  [
+                    "24,10",
+                    8
+                  ],
+                  [
+                    "24,14",
+                    10
+                  ],
+                  [
+                    "24,18",
+                    8
+                  ],
+                  [
+                    "24,22",
+                    8
+                  ],
+                  [
+                    "24,26",
+                    10
+                  ],
+                  [
+                    "24,30",
+                    8
+                  ],
+                  [
+                    "24,34",
+                    8
+                  ],
+                  [
+                    "24,38",
+                    10
+                  ],
+                  [
+                    "24,42",
+                    8
+                  ],
+                  [
+                    "24,46",
+                    8
+                  ],
+                  [
+                    "24,50",
+                    10
+                  ],
+                  [
+                    "28,6",
+                    8
+                  ],
+                  [
+                    "28,10",
+                    14
+                  ],
+                  [
+                    "28,14",
+                    10
+                  ],
+                  [
+                    "28,18",
+                    8
+                  ],
+                  [
+                    "28,22",
+                    14
+                  ],
+                  [
+                    "28,26",
+                    10
+                  ],
+                  [
+                    "28,30",
+                    8
+                  ],
+                  [
+                    "28,34",
+                    14
+                  ],
+                  [
+                    "28,38",
+                    10
+                  ],
+                  [
+                    "28,42",
+                    8
+                  ],
+                  [
+                    "28,46",
+                    14
+                  ],
+                  [
+                    "28,50",
+                    10
+                  ],
+                  [
+                    "32,6",
+                    10
+                  ],
+                  [
+                    "32,10",
+                    10
+                  ],
+                  [
+                    "32,14",
+                    10
+                  ],
+                  [
+                    "32,18",
+                    10
+                  ],
+                  [
+                    "32,22",
+                    10
+                  ],
+                  [
+                    "32,26",
+                    10
+                  ],
+                  [
+                    "32,30",
+                    10
+                  ],
+                  [
+                    "32,34",
+                    10
+                  ],
+                  [
+                    "32,38",
+                    10
+                  ],
+                  [
+                    "32,42",
+                    10
+                  ],
+                  [
+                    "32,46",
+                    10
+                  ],
+                  [
+                    "32,50",
+                    10
+                  ],
+                  [
+                    "36,6",
+                    8
+                  ],
+                  [
+                    "36,10",
+                    8
+                  ],
+                  [
+                    "36,14",
+                    10
+                  ],
+                  [
+                    "36,18",
+                    8
+                  ],
+                  [
+                    "36,22",
+                    8
+                  ],
+                  [
+                    "36,26",
+                    10
+                  ],
+                  [
+                    "36,30",
+                    8
+                  ],
+                  [
+                    "36,34",
+                    8
+                  ],
+                  [
+                    "36,38",
+                    10
+                  ],
+                  [
+                    "36,42",
+                    8
+                  ],
+                  [
+                    "36,46",
+                    8
+                  ],
+                  [
+                    "36,50",
+                    10
+                  ],
+                  [
+                    "40,6",
+                    8
+                  ],
+                  [
+                    "40,10",
+                    14
+                  ],
+                  [
+                    "40,14",
+                    10
+                  ],
+                  [
+                    "40,18",
+                    8
+                  ],
+                  [
+                    "40,22",
+                    14
+                  ],
+                  [
+                    "40,26",
+                    10
+                  ],
+                  [
+                    "40,30",
+                    8
+                  ],
+                  [
+                    "40,34",
+                    14
+                  ],
+                  [
+                    "40,38",
+                    10
+                  ],
+                  [
+                    "40,42",
+                    8
+                  ],
+                  [
+                    "40,46",
+                    14
+                  ],
+                  [
+                    "40,50",
+                    10
+                  ],
+                  [
+                    "44,6",
+                    10
+                  ],
+                  [
+                    "44,10",
+                    10
+                  ],
+                  [
+                    "44,14",
+                    10
+                  ],
+                  [
+                    "44,18",
+                    10
+                  ],
+                  [
+                    "44,22",
+                    9
+                  ],
+                  [
+                    "44,26",
+                    10
+                  ],
+                  [
+                    "44,30",
+                    10
+                  ],
+                  [
+                    "44,34",
+                    10
+                  ],
+                  [
+                    "44,38",
+                    10
+                  ],
+                  [
+                    "44,42",
+                    10
+                  ],
+                  [
+                    "44,46",
+                    10
+                  ],
+                  [
+                    "44,50",
+                    10
+                  ],
+                  [
+                    "48,6",
+                    8
+                  ],
+                  [
+                    "48,10",
+                    8
+                  ],
+                  [
+                    "48,14",
+                    10
+                  ],
+                  [
+                    "48,18",
+                    8
+                  ],
+                  [
+                    "48,22",
+                    8
+                  ],
+                  [
+                    "48,26",
+                    10
+                  ],
+                  [
+                    "48,30",
+                    8
+                  ],
+                  [
+                    "48,34",
+                    8
+                  ],
+                  [
+                    "48,38",
+                    10
+                  ],
+                  [
+                    "48,42",
+                    8
+                  ],
+                  [
+                    "48,46",
+                    8
+                  ],
+                  [
+                    "48,50",
+                    10
+                  ],
+                  [
+                    "52,6",
+                    8
+                  ],
+                  [
+                    "52,10",
+                    14
+                  ],
+                  [
+                    "52,14",
+                    10
+                  ],
+                  [
+                    "52,18",
+                    8
+                  ],
+                  [
+                    "52,22",
+                    14
+                  ],
+                  [
+                    "52,26",
+                    10
+                  ],
+                  [
+                    "52,30",
+                    8
+                  ],
+                  [
+                    "52,34",
+                    14
+                  ],
+                  [
+                    "52,38",
+                    10
+                  ],
+                  [
+                    "52,42",
+                    8
+                  ],
+                  [
+                    "52,46",
+                    14
+                  ],
+                  [
+                    "52,50",
+                    10
+                  ]
+                ]
+              }
+            ]
+          },
+          "candidateOnly": true,
+          "effectSupportScope": {
+            "initialColor": 9,
+            "independentReturns": 4,
+            "matchingTargetReturns": 2,
+            "requiredIndependentReturns": 2
+          }
+        }
+      },
+      "review": {
+        "why": "Candidate review only: explicit target/source and initial-color evidence scope. Not an admission.",
+        "check": "Candidate review only: original before/after colors, physical cell position and unchanged rest of pattern.",
+        "observed": "No new Observed candidate. Preserve inherited output: generic F alternatives lose actual recoloring, unaffected field and peripheral changes."
+      }
+    },
+    {
+      "id": "DNOI:L3:action:12",
+      "level": 3,
+      "sequence": 12,
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:12:frame:9147f0cfa4a74be2",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "sourceChoiceSha256": "62026ad1fdfe9dec06c3fb22be86e398d6795e13592069be41bc29e22eec6614",
+      "priorEvidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:11:frame:0b9d52e1abf622db",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:12:frame:9147f0cfa4a74be2"
+      ],
+      "composedF": {
+        "reason": "The return of action 11 supported the prediction. 4 retained models agree the orange color at the selected cell. The yellow color differs the orange color. 15 corresponding cells show the orange color. 2 eligible repairs have the equal support. The column-then-row order ranks the selected repair first among 2 eligible repairs. Check whether the click restores the correspondence in place. The next prediction uses the unchanged source without the edited cell.",
+        "expectation": null,
+        "result": "12 pixels changed. The return supported the prediction after Click."
+      },
+      "isolatedCandidate": {
+        "productionConnected": false,
+        "why": "The cell at pixel (45, 23) is yellow. 4 retained models predict orange at the cell at pixel (45, 23). The corresponding cell at pixel (9, 11) is orange. The corresponding cell at pixel (9, 23) is orange. 15 corresponding cells show orange. The selected repair has 15 corresponding sources. 2 eligible repairs have equal support. The column-then-row order ranks the selected repair first among 2 tied repairs. 1 independent return supported the local cell rewrite from yellow. Check whether the click restores the correspondence in place at the cell at pixel (45, 23). The next prediction uses the unchanged cells of the source without the edited cells.",
+        "check": "Check whether the cell at pixel (45, 23) changes in place from yellow to orange and the rest of the pattern stays unchanged.",
+        "observed": null,
+        "criterion": "field_candidate.guarded_continuation",
+        "facts": {
+          "point": [
+            44,
+            22
+          ],
+          "before": 11,
+          "expected": 12,
+          "fits": 4,
+          "support": 15,
+          "sources": [
+            {
+              "point": [
+                8,
+                10
+              ],
+              "value": 12
+            },
+            {
+              "point": [
+                8,
+                22
+              ],
+              "value": 12
+            },
+            {
+              "point": [
+                8,
+                34
+              ],
+              "value": 12
+            },
+            {
+              "point": [
+                8,
+                46
+              ],
+              "value": 12
+            },
+            {
+              "point": [
+                20,
+                10
+              ],
+              "value": 12
+            },
+            {
+              "point": [
+                20,
+                22
+              ],
+              "value": 12
+            },
+            {
+              "point": [
+                20,
+                34
+              ],
+              "value": 12
+            },
+            {
+              "point": [
+                20,
+                46
+              ],
+              "value": 12
+            },
+            {
+              "point": [
+                32,
+                10
+              ],
+              "value": 12
+            },
+            {
+              "point": [
+                32,
+                22
+              ],
+              "value": 12
+            },
+            {
+              "point": [
+                32,
+                34
+              ],
+              "value": 12
+            },
+            {
+              "point": [
+                32,
+                46
+              ],
+              "value": 12
+            },
+            {
+              "point": [
+                44,
+                10
+              ],
+              "value": 12
+            },
+            {
+              "point": [
+                44,
+                34
+              ],
+              "value": 12
+            },
+            {
+              "point": [
+                44,
+                46
+              ],
+              "value": 12
+            }
+          ],
+          "effectKnown": false,
+          "priorRewrites": [
+            {
+              "address": "12,50",
+              "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:11:frame:0b9d52e1abf622db",
+              "expected": 12,
+              "actual": 12,
+              "hypotheses": [
+                "observed_local_rewrite"
+              ]
+            }
+          ],
+          "candidates": [
+            {
+              "point": [
+                44,
+                22
+              ],
+              "support": 15
+            },
+            {
+              "point": [
+                44,
+                42
+              ],
+              "support": 15
+            },
+            {
+              "point": [
+                8,
+                50
+              ],
+              "support": 14
+            },
+            {
+              "point": [
+                12,
+                46
+              ],
+              "support": 14
+            },
+            {
+              "point": [
+                44,
+                14
+              ],
+              "support": 14
+            },
+            {
+              "point": [
+                48,
+                10
+              ],
+              "support": 14
+            }
+          ],
+          "continuation": true,
+          "unchangedSources": true,
+          "modelInputs": {
+            "policy": {
+              "exclude_observed_control_interface": true,
+              "isometries": [
+                "horizontal",
+                "vertical",
+                "half_turn",
+                "diagonal",
+                "antidiagonal"
+              ],
+              "maximum_hypothetically_omitted_values": 2,
+              "question": "Can this cell be repaired by a local intervention so that its value agrees with the unanimous geometric or repeated-pattern correspondences while intact distinctions are preserved?"
+            },
+            "fields": [
+              {
+                "xs": [
+                  8,
+                  12,
+                  16,
+                  20,
+                  24,
+                  28,
+                  32,
+                  36,
+                  40,
+                  44,
+                  48,
+                  52
+                ],
+                "ys": [
+                  6,
+                  10,
+                  14,
+                  18,
+                  22,
+                  26,
+                  30,
+                  34,
+                  38,
+                  42,
+                  46,
+                  50
+                ],
+                "size": [
+                  3,
+                  3
+                ],
+                "values": [
+                  [
+                    "8,6",
+                    12
+                  ],
+                  [
+                    "8,10",
+                    12
+                  ],
+                  [
+                    "8,14",
+                    12
+                  ],
+                  [
+                    "8,18",
+                    12
+                  ],
+                  [
+                    "8,22",
+                    12
+                  ],
+                  [
+                    "8,26",
+                    12
+                  ],
+                  [
+                    "8,30",
+                    12
+                  ],
+                  [
+                    "8,34",
+                    12
+                  ],
+                  [
+                    "8,38",
+                    12
+                  ],
+                  [
+                    "8,42",
+                    12
+                  ],
+                  [
+                    "8,46",
+                    12
+                  ],
+                  [
+                    "8,50",
+                    14
+                  ],
+                  [
+                    "12,6",
+                    8
+                  ],
+                  [
+                    "12,10",
+                    12
+                  ],
+                  [
+                    "12,14",
+                    12
+                  ],
+                  [
+                    "12,18",
+                    8
+                  ],
+                  [
+                    "12,22",
+                    12
+                  ],
+                  [
+                    "12,26",
+                    12
+                  ],
+                  [
+                    "12,30",
+                    8
+                  ],
+                  [
+                    "12,34",
+                    12
+                  ],
+                  [
+                    "12,38",
+                    12
+                  ],
+                  [
+                    "12,42",
+                    8
+                  ],
+                  [
+                    "12,46",
+                    11
+                  ],
+                  [
+                    "12,50",
+                    12
+                  ],
+                  [
+                    "16,6",
+                    8
+                  ],
+                  [
+                    "16,10",
+                    12
+                  ],
+                  [
+                    "16,14",
+                    12
+                  ],
+                  [
+                    "16,18",
+                    8
+                  ],
+                  [
+                    "16,22",
+                    12
+                  ],
+                  [
+                    "16,26",
+                    12
+                  ],
+                  [
+                    "16,30",
+                    8
+                  ],
+                  [
+                    "16,34",
+                    12
+                  ],
+                  [
+                    "16,38",
+                    12
+                  ],
+                  [
+                    "16,42",
+                    8
+                  ],
+                  [
+                    "16,46",
+                    12
+                  ],
+                  [
+                    "16,50",
+                    12
+                  ],
+                  [
+                    "20,6",
+                    12
+                  ],
+                  [
+                    "20,10",
+                    12
+                  ],
+                  [
+                    "20,14",
+                    12
+                  ],
+                  [
+                    "20,18",
+                    12
+                  ],
+                  [
+                    "20,22",
+                    12
+                  ],
+                  [
+                    "20,26",
+                    12
+                  ],
+                  [
+                    "20,30",
+                    12
+                  ],
+                  [
+                    "20,34",
+                    12
+                  ],
+                  [
+                    "20,38",
+                    12
+                  ],
+                  [
+                    "20,42",
+                    12
+                  ],
+                  [
+                    "20,46",
+                    12
+                  ],
+                  [
+                    "20,50",
+                    12
+                  ],
+                  [
+                    "24,6",
+                    8
+                  ],
+                  [
+                    "24,10",
+                    12
+                  ],
+                  [
+                    "24,14",
+                    12
+                  ],
+                  [
+                    "24,18",
+                    8
+                  ],
+                  [
+                    "24,22",
+                    12
+                  ],
+                  [
+                    "24,26",
+                    12
+                  ],
+                  [
+                    "24,30",
+                    8
+                  ],
+                  [
+                    "24,34",
+                    12
+                  ],
+                  [
+                    "24,38",
+                    12
+                  ],
+                  [
+                    "24,42",
+                    8
+                  ],
+                  [
+                    "24,46",
+                    12
+                  ],
+                  [
+                    "24,50",
+                    12
+                  ],
+                  [
+                    "28,6",
+                    8
+                  ],
+                  [
+                    "28,10",
+                    12
+                  ],
+                  [
+                    "28,14",
+                    12
+                  ],
+                  [
+                    "28,18",
+                    8
+                  ],
+                  [
+                    "28,22",
+                    12
+                  ],
+                  [
+                    "28,26",
+                    12
+                  ],
+                  [
+                    "28,30",
+                    8
+                  ],
+                  [
+                    "28,34",
+                    12
+                  ],
+                  [
+                    "28,38",
+                    12
+                  ],
+                  [
+                    "28,42",
+                    8
+                  ],
+                  [
+                    "28,46",
+                    12
+                  ],
+                  [
+                    "28,50",
+                    12
+                  ],
+                  [
+                    "32,6",
+                    12
+                  ],
+                  [
+                    "32,10",
+                    12
+                  ],
+                  [
+                    "32,14",
+                    12
+                  ],
+                  [
+                    "32,18",
+                    12
+                  ],
+                  [
+                    "32,22",
+                    12
+                  ],
+                  [
+                    "32,26",
+                    12
+                  ],
+                  [
+                    "32,30",
+                    12
+                  ],
+                  [
+                    "32,34",
+                    12
+                  ],
+                  [
+                    "32,38",
+                    12
+                  ],
+                  [
+                    "32,42",
+                    12
+                  ],
+                  [
+                    "32,46",
+                    12
+                  ],
+                  [
+                    "32,50",
+                    12
+                  ],
+                  [
+                    "36,6",
+                    8
+                  ],
+                  [
+                    "36,10",
+                    12
+                  ],
+                  [
+                    "36,14",
+                    12
+                  ],
+                  [
+                    "36,18",
+                    8
+                  ],
+                  [
+                    "36,22",
+                    12
+                  ],
+                  [
+                    "36,26",
+                    12
+                  ],
+                  [
+                    "36,30",
+                    8
+                  ],
+                  [
+                    "36,34",
+                    12
+                  ],
+                  [
+                    "36,38",
+                    12
+                  ],
+                  [
+                    "36,42",
+                    8
+                  ],
+                  [
+                    "36,46",
+                    12
+                  ],
+                  [
+                    "36,50",
+                    12
+                  ],
+                  [
+                    "40,6",
+                    8
+                  ],
+                  [
+                    "40,10",
+                    12
+                  ],
+                  [
+                    "40,14",
+                    12
+                  ],
+                  [
+                    "40,18",
+                    8
+                  ],
+                  [
+                    "40,22",
+                    12
+                  ],
+                  [
+                    "40,26",
+                    12
+                  ],
+                  [
+                    "40,30",
+                    8
+                  ],
+                  [
+                    "40,34",
+                    12
+                  ],
+                  [
+                    "40,38",
+                    12
+                  ],
+                  [
+                    "40,42",
+                    8
+                  ],
+                  [
+                    "40,46",
+                    12
+                  ],
+                  [
+                    "40,50",
+                    12
+                  ],
+                  [
+                    "44,6",
+                    12
+                  ],
+                  [
+                    "44,10",
+                    12
+                  ],
+                  [
+                    "44,14",
+                    14
+                  ],
+                  [
+                    "44,18",
+                    12
+                  ],
+                  [
+                    "44,22",
+                    11
+                  ],
+                  [
+                    "44,26",
+                    12
+                  ],
+                  [
+                    "44,30",
+                    12
+                  ],
+                  [
+                    "44,34",
+                    12
+                  ],
+                  [
+                    "44,38",
+                    12
+                  ],
+                  [
+                    "44,42",
+                    11
+                  ],
+                  [
+                    "44,46",
+                    12
+                  ],
+                  [
+                    "44,50",
+                    12
+                  ],
+                  [
+                    "48,6",
+                    8
+                  ],
+                  [
+                    "48,10",
+                    14
+                  ],
+                  [
+                    "48,14",
+                    12
+                  ],
+                  [
+                    "48,18",
+                    8
+                  ],
+                  [
+                    "48,22",
+                    12
+                  ],
+                  [
+                    "48,26",
+                    12
+                  ],
+                  [
+                    "48,30",
+                    8
+                  ],
+                  [
+                    "48,34",
+                    12
+                  ],
+                  [
+                    "48,38",
+                    12
+                  ],
+                  [
+                    "48,42",
+                    8
+                  ],
+                  [
+                    "48,46",
+                    12
+                  ],
+                  [
+                    "48,50",
+                    12
+                  ],
+                  [
+                    "52,6",
+                    8
+                  ],
+                  [
+                    "52,10",
+                    12
+                  ],
+                  [
+                    "52,14",
+                    12
+                  ],
+                  [
+                    "52,18",
+                    8
+                  ],
+                  [
+                    "52,22",
+                    12
+                  ],
+                  [
+                    "52,26",
+                    12
+                  ],
+                  [
+                    "52,30",
+                    8
+                  ],
+                  [
+                    "52,34",
+                    12
+                  ],
+                  [
+                    "52,38",
+                    12
+                  ],
+                  [
+                    "52,42",
+                    8
+                  ],
+                  [
+                    "52,46",
+                    12
+                  ],
+                  [
+                    "52,50",
+                    12
+                  ]
+                ]
+              }
+            ]
+          },
+          "candidateOnly": true,
+          "effectSupportScope": {
+            "initialColor": 11,
+            "independentReturns": 1,
+            "matchingTargetReturns": 1,
+            "requiredIndependentReturns": 2
+          }
+        }
+      },
+      "review": {
+        "why": "Candidate review only: explicit target/source and initial-color evidence scope. Not an admission.",
+        "check": "Candidate review only: original before/after colors, physical cell position and unchanged rest of pattern.",
+        "observed": "No new Observed candidate. Preserve inherited output: generic F alternatives lose actual recoloring, unaffected field and peripheral changes."
+      }
+    }
+  ]
+}

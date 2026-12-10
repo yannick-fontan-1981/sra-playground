@@ -1,0 +1,73 @@
+{
+  "schema": "sic.lot5-comparison.v1",
+  "comparisons": [
+    {
+      "code": "ONDE",
+      "sourceSha": "72ce3f1fafd481640a036b3a843b289280abccb0",
+      "referenceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "checks": {
+        "source": true,
+        "cleanSource": true,
+        "fromL1": true,
+        "completed": true,
+        "actions": true,
+        "publicEffects": true,
+        "levelPrefixes": true,
+        "budgets": true,
+        "auditComplete": true
+      },
+      "levels": 6,
+      "actions": 44,
+      "levelActions": [
+        7,
+        16,
+        3,
+        6,
+        6,
+        6
+      ],
+      "missingWhy": 0,
+      "invalidChoice": 0,
+      "futureEvidence": 0,
+      "foreignEvidence": 0,
+      "untraceableEvidence": 0,
+      "sourceTreeFingerprint": "d216feb8769f4d45902d5519ae3bc88343c857e54c7aa3fdd1a60f9bac824282",
+      "trace": "4726ae331e4ae3dfb7a0e084d8b4577e2754384724a1f191fa507b56b79afc59",
+      "verified": true
+    },
+    {
+      "code": "TRIA",
+      "sourceSha": "72ce3f1fafd481640a036b3a843b289280abccb0",
+      "referenceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "checks": {
+        "source": true,
+        "cleanSource": true,
+        "fromL1": true,
+        "completed": true,
+        "actions": true,
+        "publicEffects": true,
+        "levelPrefixes": true,
+        "budgets": true,
+        "auditComplete": true
+      },
+      "levels": 6,
+      "actions": 119,
+      "levelActions": [
+        15,
+        14,
+        4,
+        31,
+        23,
+        32
+      ],
+      "missingWhy": 0,
+      "invalidChoice": 0,
+      "futureEvidence": 0,
+      "foreignEvidence": 0,
+      "untraceableEvidence": 0,
+      "sourceTreeFingerprint": "d216feb8769f4d45902d5519ae3bc88343c857e54c7aa3fdd1a60f9bac824282",
+      "trace": "a9caf95fb7ff83ca12b79cd6cec12221b434193de9fbbe1c3106a6c144f145b6",
+      "verified": true
+    }
+  ]
+}

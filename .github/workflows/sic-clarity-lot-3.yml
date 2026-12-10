@@ -1,0 +1,46 @@
+name: SIC clarity lot 3 targeted review
+on:
+  push:
+    branches: [codex/sic-clarity-lot-3]
+    paths:
+      - .github/workflows/sic-clarity-lot-3.yml
+      - docs/diagnostics/sic-clarity-lot-3/replay-request.json
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: sic-clarity-lot-3-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  priority-review:
+    name: Lot 3 producer tests and chronological evidence
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Check the source and targeted producer contracts
+        run: |
+          mkdir -p "$RUNNER_TEMP/sic-clarity-lot-3/validation"
+          npm run typecheck > "$RUNNER_TEMP/sic-clarity-lot-3/validation/typescript.log" 2>&1
+          node --test tests/sic-choice-linked-opening-rationale.test.ts tests/sic-choice-basic-link-rationale.test.ts tests/sic-choice-support-link-rationale.test.ts tests/sic-visible-reduction-clarity.test.ts tests/sic-contact-prefix-causality.test.ts tests/sic-periodic-relay-dependency.test.ts tests/sic-choice-route-rationales.test.ts tests/sic-plate-link.test.ts tests/sic-choice-indicated-jump-rationale.test.ts tests/sic-highlighted-transfer-clarity.test.ts tests/sic-layered-fit-action-rationale.test.ts tests/sic-choice-relay-link-rationale.test.ts tests/sic-invited-capture-clarity.test.ts tests/sic-pattern-step-rationale.test.ts tests/sic-material-assembly-clarity.test.ts tests/sic-material-route-patrol.test.ts > "$RUNNER_TEMP/sic-clarity-lot-3/validation/producer-tests.log" 2>&1
+          node scripts/validate-sic-clarity-lot-3-admissions.mjs "$RUNNER_TEMP/sic-clarity-lot-3/validation/admission-validation.json" > "$RUNNER_TEMP/sic-clarity-lot-3/validation/admission-validation.log" 2>&1
+      - name: Prepare the game backends
+        run: node scripts/prepare-python.mjs
+      - name: Replay the requested series and its explicit priority witness serially from L1
+        run: node scripts/run-sic-clarity-lot-3.mjs "$RUNNER_TEMP/sic-clarity-lot-3"
+      - name: Preserve exact native receipts, summaries and public observations
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sic-clarity-lot-3-${{ github.sha }}-attempt-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/sic-clarity-lot-3/
+          if-no-files-found: warn
+          retention-days: 30
+          compression-level: 9

@@ -1,0 +1,16 @@
+{
+  "sourceSha": "17ead5ea26d49f15c37a1e45d2ae9bf143feacda",
+  "games": [
+    "EVAS",
+    "FITE",
+    "FUIT"
+  ],
+  "startedAt": "2026-12-10T04:39:23.056Z",
+  "finishedAt": "2026-12-10T04:41:44.849Z",
+  "exitCode": 0,
+  "signal": null,
+  "error": null,
+  "startLevel": 1,
+  "workers": 1,
+  "serial": true
+}

@@ -1,0 +1,486 @@
+{
+  "sourceSha": "73aa8ed06f3bfdcf2d64e071d6ae750c8faf2817",
+  "baselineSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+  "games": [
+    {
+      "game": "ISOS",
+      "sourceSha": "73aa8ed06f3bfdcf2d64e071d6ae750c8faf2817",
+      "baselineSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "officialLevels": 6,
+      "actions": 33,
+      "trace": "ea3baf915647f9f03c096f4dc90706a06966ef7307f462bd4b9c1263796db9b8",
+      "expectedTrace": "ea3baf915647f9f03c096f4dc90706a06966ef7307f462bd4b9c1263796db9b8",
+      "sameTrace": true,
+      "sameLevelCounts": true,
+      "sameActionCounts": true,
+      "reason": "target_levels_completed",
+      "operationComparison": {
+        "actions": 33,
+        "operations": 33,
+        "recoveries": {
+          "reset": 0,
+          "undo": 0
+        },
+        "eventTrace": "3f5e32f74e9ccbc04b330a3a580e98dd65a27b06b49a2f232e215d0653a45c8a",
+        "expectedEventTrace": "3f5e32f74e9ccbc04b330a3a580e98dd65a27b06b49a2f232e215d0653a45c8a",
+        "sameEventTrace": true,
+        "expectedRecoveries": {
+          "reset": 0,
+          "undo": 0
+        },
+        "sameRecoveries": true,
+        "expectedOperations": 33,
+        "stops": [
+          {
+            "sequence": 33,
+            "level": 6,
+            "reason": "target_levels_completed",
+            "location": {
+              "member": "native.jsonl.audit-events.jsonl",
+              "offset": 6905847,
+              "bytes": 80993,
+              "sha256": "e35591be8c482311dbbb90937aca0c2743cfca3c9cac95817ad2d7e829cdd94f"
+            }
+          }
+        ],
+        "sameOperations": true,
+        "verified": true
+      },
+      "levels": [
+        {
+          "level": 1,
+          "won": true,
+          "actions": 3,
+          "prefixHash": "cfa123ebda88519e2a5678023784a2449be6381ccec41e40b4ade48ef515d39a",
+          "expectedActions": 3,
+          "expectedPrefixHash": "cfa123ebda88519e2a5678023784a2449be6381ccec41e40b4ade48ef515d39a",
+          "sameActionsAndReturns": true,
+          "originalBudgetPreserved": true,
+          "activeMs": 2190,
+          "budget": {
+            "actions": 8,
+            "activeTimeMs": 10000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=ISOS; level=1; won=true",
+            "timeBasis": "measured"
+          }
+        },
+        {
+          "level": 2,
+          "won": true,
+          "actions": 4,
+          "prefixHash": "91041f9c253597406e2aea456c90067be36b71b7f788f256cd75e3ffdc585d22",
+          "expectedActions": 4,
+          "expectedPrefixHash": "91041f9c253597406e2aea456c90067be36b71b7f788f256cd75e3ffdc585d22",
+          "sameActionsAndReturns": true,
+          "originalBudgetPreserved": true,
+          "activeMs": 1770,
+          "budget": {
+            "actions": 9,
+            "activeTimeMs": 9000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=ISOS; level=2; won=true",
+            "timeBasis": "measured"
+          }
+        },
+        {
+          "level": 3,
+          "won": true,
+          "actions": 5,
+          "prefixHash": "5ff4400086ac0b08ba79ed68a3c530250b3bbab1d32003930ab45288b8404527",
+          "expectedActions": 5,
+          "expectedPrefixHash": "5ff4400086ac0b08ba79ed68a3c530250b3bbab1d32003930ab45288b8404527",
+          "sameActionsAndReturns": true,
+          "originalBudgetPreserved": true,
+          "activeMs": 2195,
+          "budget": {
+            "actions": 10,
+            "activeTimeMs": 10000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=ISOS; level=3; won=true",
+            "timeBasis": "measured"
+          }
+        },
+        {
+          "level": 4,
+          "won": true,
+          "actions": 5,
+          "prefixHash": "b28d897249b258fcdd751f30448b7282e2c7931922b69dd875897bc76130e456",
+          "expectedActions": 5,
+          "expectedPrefixHash": "b28d897249b258fcdd751f30448b7282e2c7931922b69dd875897bc76130e456",
+          "sameActionsAndReturns": true,
+          "originalBudgetPreserved": true,
+          "activeMs": 2693,
+          "budget": {
+            "actions": 10,
+            "activeTimeMs": 11000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=ISOS; level=4; won=true",
+            "timeBasis": "measured"
+          }
+        },
+        {
+          "level": 5,
+          "won": true,
+          "actions": 7,
+          "prefixHash": "ed3c7c728839d5c496d4d0172a75a127e77218c113378e0d7997ee749dd1f695",
+          "expectedActions": 7,
+          "expectedPrefixHash": "ed3c7c728839d5c496d4d0172a75a127e77218c113378e0d7997ee749dd1f695",
+          "sameActionsAndReturns": true,
+          "originalBudgetPreserved": true,
+          "activeMs": 3597,
+          "budget": {
+            "actions": 12,
+            "activeTimeMs": 14000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=ISOS; level=5; won=true",
+            "timeBasis": "measured"
+          }
+        },
+        {
+          "level": 6,
+          "won": true,
+          "actions": 9,
+          "prefixHash": "ea3baf915647f9f03c096f4dc90706a06966ef7307f462bd4b9c1263796db9b8",
+          "expectedActions": 9,
+          "expectedPrefixHash": "ea3baf915647f9f03c096f4dc90706a06966ef7307f462bd4b9c1263796db9b8",
+          "sameActionsAndReturns": true,
+          "originalBudgetPreserved": true,
+          "activeMs": 8635,
+          "budget": {
+            "actions": 14,
+            "activeTimeMs": 16000,
+            "source": "docs/architecture/sic-v8-validation.md :: ISOS niveau 6, borner la croissance par les dimensions de la référence",
+            "timeBasis": "measured"
+          }
+        }
+      ],
+      "verified": true
+    },
+    {
+      "game": "KEYD",
+      "sourceSha": "73aa8ed06f3bfdcf2d64e071d6ae750c8faf2817",
+      "baselineSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "officialLevels": 6,
+      "actions": 153,
+      "trace": "c62b1a59130ce9841ca5237b33b1925c56e4cfbaf7aee8de293f6e2608542514",
+      "expectedTrace": "c62b1a59130ce9841ca5237b33b1925c56e4cfbaf7aee8de293f6e2608542514",
+      "sameTrace": true,
+      "sameLevelCounts": true,
+      "sameActionCounts": true,
+      "reason": "target_levels_completed",
+      "operationComparison": {
+        "actions": 153,
+        "operations": 153,
+        "recoveries": {
+          "reset": 0,
+          "undo": 0
+        },
+        "eventTrace": "b8b1e835b077884aab82d69b7f13ba251364e4f2d91c92e64e7bb71deece2c3c",
+        "expectedEventTrace": "b8b1e835b077884aab82d69b7f13ba251364e4f2d91c92e64e7bb71deece2c3c",
+        "sameEventTrace": true,
+        "expectedRecoveries": {
+          "reset": 0,
+          "undo": 0
+        },
+        "sameRecoveries": true,
+        "expectedOperations": 153,
+        "stops": [
+          {
+            "sequence": 153,
+            "level": 6,
+            "reason": "target_levels_completed",
+            "location": {
+              "member": "native.jsonl.audit-events.jsonl",
+              "offset": 52146507,
+              "bytes": 89021,
+              "sha256": "8d93b73c17459ee128d494d30d3938e217e548464c93ae873d16798686975f60"
+            }
+          }
+        ],
+        "sameOperations": true,
+        "verified": true
+      },
+      "levels": [
+        {
+          "level": 1,
+          "won": true,
+          "actions": 34,
+          "prefixHash": "6ee4ae61454cadfc972c34a77b81f66985e06bdb52ffe00d9dc045b0351059bb",
+          "expectedActions": 34,
+          "expectedPrefixHash": "6ee4ae61454cadfc972c34a77b81f66985e06bdb52ffe00d9dc045b0351059bb",
+          "sameActionsAndReturns": true,
+          "originalBudgetPreserved": true,
+          "activeMs": 11610,
+          "budget": {
+            "actions": 41,
+            "activeTimeMs": 27000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=KEYD; level=1; won=true",
+            "timeBasis": "measured"
+          }
+        },
+        {
+          "level": 2,
+          "won": true,
+          "actions": 6,
+          "prefixHash": "49731e0d72035fd9ce7d00035b39c1a3d7ae7cfa90e1b0398c8efebf2b96acff",
+          "expectedActions": 6,
+          "expectedPrefixHash": "49731e0d72035fd9ce7d00035b39c1a3d7ae7cfa90e1b0398c8efebf2b96acff",
+          "sameActionsAndReturns": true,
+          "originalBudgetPreserved": true,
+          "activeMs": 2986,
+          "budget": {
+            "actions": 11,
+            "activeTimeMs": 10000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=KEYD; level=2; won=true",
+            "timeBasis": "measured"
+          }
+        },
+        {
+          "level": 3,
+          "won": true,
+          "actions": 30,
+          "prefixHash": "cf23326e5680c2f33afc8c889492ae067829f6e06a294caa7426403c2bc9c009",
+          "expectedActions": 30,
+          "expectedPrefixHash": "cf23326e5680c2f33afc8c889492ae067829f6e06a294caa7426403c2bc9c009",
+          "sameActionsAndReturns": true,
+          "originalBudgetPreserved": true,
+          "activeMs": 13816,
+          "budget": {
+            "actions": 36,
+            "activeTimeMs": 23000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=KEYD; level=3; won=true",
+            "timeBasis": "measured"
+          }
+        },
+        {
+          "level": 4,
+          "won": true,
+          "actions": 26,
+          "prefixHash": "e3b03f074f6552860b357221129f6d6447a12ccecef7241f6f5188d103be6fb9",
+          "expectedActions": 26,
+          "expectedPrefixHash": "e3b03f074f6552860b357221129f6d6447a12ccecef7241f6f5188d103be6fb9",
+          "sameActionsAndReturns": true,
+          "originalBudgetPreserved": true,
+          "activeMs": 11761,
+          "budget": {
+            "actions": 32,
+            "activeTimeMs": 18000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=KEYD; level=4; won=true",
+            "timeBasis": "measured"
+          }
+        },
+        {
+          "level": 5,
+          "won": true,
+          "actions": 26,
+          "prefixHash": "4c5b4f63ffe264660475813478f879323b95a401d6aed3a5e40891154782de24",
+          "expectedActions": 26,
+          "expectedPrefixHash": "4c5b4f63ffe264660475813478f879323b95a401d6aed3a5e40891154782de24",
+          "sameActionsAndReturns": true,
+          "originalBudgetPreserved": true,
+          "activeMs": 13290,
+          "budget": {
+            "actions": 32,
+            "activeTimeMs": 18000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=KEYD; level=5; won=true",
+            "timeBasis": "measured"
+          }
+        },
+        {
+          "level": 6,
+          "won": true,
+          "actions": 31,
+          "prefixHash": "c62b1a59130ce9841ca5237b33b1925c56e4cfbaf7aee8de293f6e2608542514",
+          "expectedActions": 31,
+          "expectedPrefixHash": "c62b1a59130ce9841ca5237b33b1925c56e4cfbaf7aee8de293f6e2608542514",
+          "sameActionsAndReturns": true,
+          "originalBudgetPreserved": true,
+          "activeMs": 15116,
+          "budget": {
+            "actions": 38,
+            "activeTimeMs": 17000,
+            "source": "docs/architecture/sic-v8-validation.md :: KEYD niveau 6, vérifier les objets d'un inventaire opaque",
+            "timeBasis": "measured"
+          }
+        }
+      ],
+      "verified": true
+    },
+    {
+      "game": "SB26",
+      "sourceSha": "73aa8ed06f3bfdcf2d64e071d6ae750c8faf2817",
+      "baselineSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "officialLevels": 8,
+      "actions": 124,
+      "trace": "f3277035290297a66c05ed209b7b84e743dc9c06ef151bb27ff3dd5c058dfe8c",
+      "expectedTrace": "f3277035290297a66c05ed209b7b84e743dc9c06ef151bb27ff3dd5c058dfe8c",
+      "sameTrace": true,
+      "sameLevelCounts": true,
+      "sameActionCounts": true,
+      "reason": "target_levels_completed",
+      "operationComparison": {
+        "actions": 124,
+        "operations": 124,
+        "recoveries": {
+          "reset": 0,
+          "undo": 0
+        },
+        "eventTrace": "e926963b82a309d7062f53bc8af655282b5eced4b66ca38c38a117a55bea703a",
+        "expectedEventTrace": "e926963b82a309d7062f53bc8af655282b5eced4b66ca38c38a117a55bea703a",
+        "sameEventTrace": true,
+        "expectedRecoveries": {
+          "reset": 0,
+          "undo": 0
+        },
+        "sameRecoveries": true,
+        "expectedOperations": 124,
+        "stops": [
+          {
+            "sequence": 124,
+            "level": 8,
+            "reason": "target_levels_completed",
+            "location": {
+              "member": "native.jsonl.audit-events.jsonl",
+              "offset": 156157547,
+              "bytes": 80374,
+              "sha256": "ea384eecdffab377b80dfb1a8947ec29a44f77dfb1c98ab8f45b374c6ec482d3"
+            }
+          }
+        ],
+        "sameOperations": true,
+        "verified": true
+      },
+      "levels": [
+        {
+          "level": 1,
+          "won": true,
+          "actions": 9,
+          "prefixHash": "f8a01c6e6c57dab7a60bd01309dfbef6df4743c5de8c9869ed4ea2dfa4cdb326",
+          "expectedActions": 9,
+          "expectedPrefixHash": "f8a01c6e6c57dab7a60bd01309dfbef6df4743c5de8c9869ed4ea2dfa4cdb326",
+          "sameActionsAndReturns": true,
+          "originalBudgetPreserved": true,
+          "activeMs": 3473,
+          "budget": {
+            "actions": 80,
+            "activeTimeMs": 90000,
+            "source": "no_level_reference"
+          }
+        },
+        {
+          "level": 2,
+          "won": true,
+          "actions": 15,
+          "prefixHash": "6936f8d27b9ebbb066c67bb5c333ae4f66f7fca624596128466c68789916cbb6",
+          "expectedActions": 15,
+          "expectedPrefixHash": "6936f8d27b9ebbb066c67bb5c333ae4f66f7fca624596128466c68789916cbb6",
+          "sameActionsAndReturns": true,
+          "originalBudgetPreserved": true,
+          "activeMs": 4920,
+          "budget": {
+            "actions": 80,
+            "activeTimeMs": 90000,
+            "source": "no_level_reference"
+          }
+        },
+        {
+          "level": 3,
+          "won": true,
+          "actions": 15,
+          "prefixHash": "65841875e0ff120228107112652f05c342e553f2e2a9d921dd5041ed0f87111a",
+          "expectedActions": 15,
+          "expectedPrefixHash": "65841875e0ff120228107112652f05c342e553f2e2a9d921dd5041ed0f87111a",
+          "sameActionsAndReturns": true,
+          "originalBudgetPreserved": true,
+          "activeMs": 5601,
+          "budget": {
+            "actions": 80,
+            "activeTimeMs": 90000,
+            "source": "no_level_reference"
+          }
+        },
+        {
+          "level": 4,
+          "won": true,
+          "actions": 15,
+          "prefixHash": "14dd5cc328147b2b0bdf13b2d7ee26d419c590cb847d28403d883b5bc6db8dbe",
+          "expectedActions": 15,
+          "expectedPrefixHash": "14dd5cc328147b2b0bdf13b2d7ee26d419c590cb847d28403d883b5bc6db8dbe",
+          "sameActionsAndReturns": true,
+          "originalBudgetPreserved": true,
+          "activeMs": 5867,
+          "budget": {
+            "actions": 80,
+            "activeTimeMs": 90000,
+            "source": "no_level_reference"
+          }
+        },
+        {
+          "level": 5,
+          "won": true,
+          "actions": 17,
+          "prefixHash": "2b4fbd9abf98a36cb76087f2381110c7ce59f9879525a5503aa22a1b3f2d868a",
+          "expectedActions": 17,
+          "expectedPrefixHash": "2b4fbd9abf98a36cb76087f2381110c7ce59f9879525a5503aa22a1b3f2d868a",
+          "sameActionsAndReturns": true,
+          "originalBudgetPreserved": true,
+          "activeMs": 7050,
+          "budget": {
+            "actions": 80,
+            "activeTimeMs": 90000,
+            "source": "no_level_reference"
+          }
+        },
+        {
+          "level": 6,
+          "won": true,
+          "actions": 19,
+          "prefixHash": "31b4c82dc34aedbf0375c4fdfdc8ecc3c5d2ef6159627a8428216a561576a4fa",
+          "expectedActions": 19,
+          "expectedPrefixHash": "31b4c82dc34aedbf0375c4fdfdc8ecc3c5d2ef6159627a8428216a561576a4fa",
+          "sameActionsAndReturns": true,
+          "originalBudgetPreserved": true,
+          "activeMs": 8797,
+          "budget": {
+            "actions": 80,
+            "activeTimeMs": 90000,
+            "source": "no_level_reference"
+          }
+        },
+        {
+          "level": 7,
+          "won": true,
+          "actions": 17,
+          "prefixHash": "6a2de5ca3ff5cefa0dbe6444703d01e829e6c66af13a6a527ef9c88f413df6d4",
+          "expectedActions": 17,
+          "expectedPrefixHash": "6a2de5ca3ff5cefa0dbe6444703d01e829e6c66af13a6a527ef9c88f413df6d4",
+          "sameActionsAndReturns": true,
+          "originalBudgetPreserved": true,
+          "activeMs": 7303,
+          "budget": {
+            "actions": 22,
+            "activeTimeMs": 17000,
+            "source": "docs/architecture/sic-v8-validation.md :: SB26 niveau 7, départager les programmes qui produisent le même mot",
+            "timeBasis": "measured"
+          }
+        },
+        {
+          "level": 8,
+          "won": true,
+          "actions": 17,
+          "prefixHash": "f3277035290297a66c05ed209b7b84e743dc9c06ef151bb27ff3dd5c058dfe8c",
+          "expectedActions": 17,
+          "expectedPrefixHash": "f3277035290297a66c05ed209b7b84e743dc9c06ef151bb27ff3dd5c058dfe8c",
+          "sameActionsAndReturns": true,
+          "originalBudgetPreserved": true,
+          "activeMs": 7980,
+          "budget": {
+            "actions": 22,
+            "activeTimeMs": 17000,
+            "source": "docs/architecture/sic-v8-validation.md :: SB26 niveau 8, fermer deux appels pour produire la répétition",
+            "timeBasis": "measured"
+          }
+        }
+      ],
+      "verified": true
+    }
+  ],
+  "verified": true,
+  "editorialApproval": false
+}

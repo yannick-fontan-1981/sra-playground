@@ -1,0 +1,764 @@
+{
+  "schema": "sic.clarity-lot-baseline.v1",
+  "lot": 3,
+  "branch": "codex/sic-clarity-lot-3",
+  "baseSha": "966661d1a2537918c5bb9be20f980efafdabd2ef",
+  "basePullRequest": 318,
+  "sourceF": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+  "runF": 48395000648,
+  "priorities": [
+    "PRTL",
+    "KA59",
+    "LF52"
+  ],
+  "remaining": [
+    "AMZE",
+    "CAVA",
+    "CLRS",
+    "DAME",
+    "ELAS",
+    "LIFE",
+    "LKEY",
+    "LP85",
+    "POLA",
+    "SIGN",
+    "SMLP",
+    "SS01",
+    "SS05",
+    "STCK",
+    "SU15",
+    "SYME",
+    "TN36",
+    "WEAV"
+  ],
+  "priorityMissingReasons": [
+    {
+      "code": "PRTL",
+      "missingWhy": 100,
+      "actions": 108,
+      "levels": 6,
+      "counts": [
+        6,
+        19,
+        13,
+        15,
+        21,
+        34
+      ],
+      "trace": "471de06c8cf7d194607e2215f6fa4cd79a875489175e2b2da61dfbd439d0bf55",
+      "receipt": "../sic-choice-rationale-109/candidate-f-native-receipts/PRTL.json"
+    },
+    {
+      "code": "KA59",
+      "missingWhy": 11,
+      "actions": 311,
+      "levels": 7,
+      "counts": [
+        15,
+        43,
+        37,
+        38,
+        20,
+        51,
+        107
+      ],
+      "trace": "bbe0c97e3aa2f1df0a8f12dea8dd970fcd84b0559b8ee275df8f53a9c58c5c70",
+      "receipt": "../sic-choice-rationale-109/candidate-f-native-receipts/KA59.json"
+    },
+    {
+      "code": "LF52",
+      "missingWhy": 8,
+      "actions": 713,
+      "levels": 10,
+      "counts": [
+        8,
+        40,
+        46,
+        54,
+        99,
+        91,
+        148,
+        68,
+        112,
+        47
+      ],
+      "trace": "d19704a5589bbb009ece09a686749e27eecc63e027cbe3061566c6c34c779e5a",
+      "receipt": "../sic-choice-rationale-109/candidate-f-native-receipts/LF52.json"
+    }
+  ],
+  "historicalRatings": {
+    "PRTL": {
+      "score": 2.2,
+      "provisional": true,
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "reviewedSamples": [
+        "PRTL:L1:action:1",
+        "PRTL:L2:action:7",
+        "PRTL:L6:action:108"
+      ],
+      "questionsRemaining": [
+        "Why must both symbols be placed at those openings?",
+        "Which retained loads keep the passage open during the final approach?"
+      ],
+      "channelReview": {
+        "reason": {
+          "reviewed": 3,
+          "composedInReviewedSamples": 1,
+          "finding": "A7 is present and source-bound; both sampled boundary reasons are absent."
+        },
+        "expectation": {
+          "reviewed": 3,
+          "composedInReviewedSamples": 1,
+          "finding": "A7 tests the indicated destination; the boundary expectations are absent."
+        },
+        "result": {
+          "reviewed": 3,
+          "composedInReviewedSamples": 3,
+          "finding": "A7 names the tracked arrival; A1 counts pixels and A108 drops the visible exit overlap."
+        }
+      }
+    },
+    "KA59": {
+      "score": 2.1,
+      "provisional": true,
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "reviewedSamples": [
+        "KA59:L1:action:1",
+        "KA59:L7:action:311",
+        "KA59:L5:action:145"
+      ],
+      "questionsRemaining": [
+        "Which piece should I select, and which visible separator makes the detour necessary?",
+        "Which moving-edge phase and simultaneous opening fits were actually observed?"
+      ],
+      "channelReview": {
+        "reason": {
+          "reviewed": 3,
+          "composedInReviewedSamples": 3,
+          "finding": "Three sampled reasons are present. The detour adds causal information; selection and fitting still lack useful visual landmarks."
+        },
+        "expectation": {
+          "reviewed": 3,
+          "composedInReviewedSamples": 0,
+          "finding": "All three sampled Check fields are absent, although the older text specifies selection, three-pixel displacement and moving-edge advancement."
+        },
+        "result": {
+          "reviewed": 3,
+          "composedInReviewedSamples": 3,
+          "finding": "A1 reduces a selection mark to three pixels, A145 retains only a translated pattern, and A311 drops physical fit for official completion."
+        }
+      }
+    },
+    "LF52": {
+      "score": 1.7,
+      "provisional": true,
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "reviewedSamples": [
+        "LF52:L1:action:1",
+        "LF52:L10:action:713",
+        "LF52:L8:action:521"
+      ],
+      "questionsRemaining": [
+        "Which piece is selected, which piece will it jump over, and where will it land?",
+        "How do the seven rail moves rearrange all four supports so this jump becomes possible?"
+      ],
+      "channelReview": {
+        "reason": {
+          "reviewed": 3,
+          "composedInReviewedSamples": 2,
+          "finding": "Two of three sampled reasons present; the first selection/jump preparation has none."
+        },
+        "expectation": {
+          "reviewed": 3,
+          "composedInReviewedSamples": 0,
+          "finding": "All three absent; old text names selection outline, jointly moving rails, jumping destination and crossed-piece disappearance."
+        },
+        "result": {
+          "reviewed": 3,
+          "composedInReviewedSamples": 3,
+          "finding": "A1 is a pixel count, A521 an anonymous translated pattern, A713 completion-only instead of the one remaining piece."
+        }
+      }
+    },
+    "AMZE": {
+      "score": 2,
+      "provisional": true,
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "reviewedSamples": [
+        "AMZE:L1:action:1",
+        "AMZE:L6:action:26",
+        "AMZE:L6:action:34",
+        "AMZE:L1:action:3",
+        "AMZE:L3:action:12"
+      ],
+      "questionsRemaining": [
+        "Quelle flèche visible donne la direction après cette arrivée ?",
+        "Quel déplacement du contour doit confirmer le saut, et quel retour autorise le suivant ?"
+      ],
+      "channelReview": {
+        "reason": {
+          "reviewed": 5,
+          "composed": 5,
+          "absent": 0,
+          "finding": "5/5 Why présents ; comparaison de longueur utile aux actions 1 et 26, mais la direction du prochain saut et le repère visuel restent appauvris."
+        },
+        "expectation": {
+          "reviewed": 5,
+          "composed": 0,
+          "absent": 5,
+          "finding": "0/5 Check composés. Les anciens Check demandaient explicitement le déplacement du contour et la direction de la flèche ; ce contenu n’a pas été recomposé."
+        },
+        "result": {
+          "reviewed": 5,
+          "composed": 5,
+          "absent": 0,
+          "finding": "5/5 Observed présents ; 1 et 26 comptent les pixels, 3/12/34 donnent seulement le niveau terminé. Les arrivées et directions de l’ancien résultat sont perdues."
+        }
+      }
+    },
+    "CAVA": {
+      "score": 2.4,
+      "provisional": true,
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "reviewedSamples": [
+        "CAVA:L1:action:1",
+        "CAVA:L6:action:64",
+        "CAVA:L6:action:83",
+        "CAVA:L2:action:8",
+        "CAVA:L6:action:74"
+      ],
+      "questionsRemaining": [
+        "Quelle marque faut-il quitter ou quel support éviter de revisiter sur ce geste ?",
+        "Où doit sortir la pièce à 74, et quel retour vérifie ce transfert ?",
+        "À 83, quelle partie de l’arrivée est réellement visible malgré la victoire officielle ?"
+      ],
+      "channelReview": {
+        "reason": {
+          "reviewed": 5,
+          "composed": 5,
+          "absent": 0,
+          "finding": "5/5 Why présents ; transfert inter-niveaux de 8 explicite, mais lieux et sous-buts des longues routes restent trop implicites."
+        },
+        "expectation": {
+          "reviewed": 5,
+          "composed": 1,
+          "absent": 4,
+          "finding": "1/5 Check composé : position indiquée à 8. Les quatre autres attentes d’arrivée et de nouvelles surbrillances manquent."
+        },
+        "result": {
+          "reviewed": 5,
+          "composed": 5,
+          "absent": 0,
+          "finding": "5/5 Observed présents ; 8 rapporte la pièce et l’indicateur précis, trois comptent des pixels, 83 ne garde que la fin du niveau et perd l’arrivée physique encore partielle."
+        }
+      }
+    },
+    "CLRS": {
+      "score": 1.7,
+      "provisional": true,
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "reviewedSamples": [
+        "CLRS:L1:action:1",
+        "CLRS:L6:action:84",
+        "CLRS:L5:action:60"
+      ],
+      "questionsRemaining": [
+        "Which red layer moves now, and what does Space or Right change?",
+        "Which ten occluded pixels were checked, and which overlap colors did the winning frame actually show?"
+      ],
+      "channelReview": {
+        "reason": {
+          "reviewed": 3,
+          "composedInReviewedSamples": 3,
+          "finding": "Three reasons read: selection, clipped final fit and shared final fit. Numeric and model vocabulary dominates the current action."
+        },
+        "expectation": {
+          "reviewed": 3,
+          "composedInReviewedSamples": 0,
+          "finding": "Three absent composed Check fields; their legacy checks preserve selection marks, layer transforms and overlap colors."
+        },
+        "result": {
+          "reviewed": 3,
+          "composedInReviewedSamples": 3,
+          "finding": "A1 loses the mark's position; A60/A84 lose the physically assembled colors and return only completed levels."
+        }
+      }
+    },
+    "DAME": {
+      "score": 2,
+      "provisional": true,
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "reviewedSamples": [
+        "DAME:L1:action:1",
+        "DAME:L6:action:65"
+      ],
+      "questionsRemaining": [
+        "Which highlighted landing was revealed, and which selected piece should I follow?",
+        "Where did the final capture land, and which survivor proves the blue-color goal?"
+      ],
+      "channelReview": {
+        "reason": {
+          "reviewed": 2,
+          "composedInReviewedSamples": 2,
+          "finding": "The two reasons distinguish exploratory selection from planned color-preserving capture, with awkward route ranking and insufficient visual landmarks."
+        },
+        "expectation": {
+          "reviewed": 2,
+          "composedInReviewedSamples": 0,
+          "finding": "Neither sampled Check is composed; highlighted landings and final arrival/color comparison exist only in the inherited fields."
+        },
+        "result": {
+          "reviewed": 2,
+          "composedInReviewedSamples": 2,
+          "finding": "A1 gives 97 changed pixels and supported prediction, dropping the two landings. A65 gives official completion without the physical surviving-piece result."
+        }
+      }
+    },
+    "ELAS": {
+      "score": 2.1,
+      "provisional": true,
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "reviewedSamples": [
+        "ELAS:L1:action:1",
+        "ELAS:L6:action:268",
+        "ELAS:L5:action:92"
+      ],
+      "questionsRemaining": [
+        "At A92, which square is the next landing and which is the final parking square?",
+        "Which observed frame establishes that every piece matches the example?"
+      ],
+      "channelReview": {
+        "reason": {
+          "reviewed": 3,
+          "composedInReviewedSamples": 3,
+          "finding": "Useful source/target matching remains; parking must distinguish the current square, the next square and the later covering purpose."
+        },
+        "expectation": {
+          "reviewed": 3,
+          "composedInReviewedSamples": 0,
+          "finding": "All three composed expectations are absent."
+        },
+        "result": {
+          "reviewed": 3,
+          "composedInReviewedSamples": 3,
+          "finding": "Selection and the intermediate orange placement are not described; final completion omits all sixteen color/cell matches."
+        }
+      }
+    },
+    "LIFE": {
+      "score": 1.8,
+      "provisional": true,
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "reviewedSamples": [
+        "LIFE:L1:action:1",
+        "LIFE:L6:action:139",
+        "LIFE:L1:action:2"
+      ],
+      "questionsRemaining": [
+        "Which two pieces have matching edge colors, and which new marks prove they combined?",
+        "Which frame accepts the final piece without rotation, and where do its internal marks appear after delivery?"
+      ],
+      "channelReview": {
+        "reason": {
+          "reviewed": 3,
+          "composedInReviewedSamples": 3,
+          "finding": "The relevant families are selection, matching edges and delivery without rotation, but the particular piece/frame and immediate purpose need plain wording."
+        },
+        "expectation": {
+          "reviewed": 3,
+          "composedInReviewedSamples": 0,
+          "finding": "All three composed checks are absent; the old checks distinguish a selection outline, the two-to-one combination and marks transferred into a frame."
+        },
+        "result": {
+          "reviewed": 3,
+          "composedInReviewedSamples": 3,
+          "finding": "A1/A2 become pixel counts with supported labels. A139 becomes completion without the transferred internal marks and unchanged previously filled frames."
+        }
+      }
+    },
+    "LKEY": {
+      "score": 2.1,
+      "provisional": true,
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "reviewedSamples": [
+        "LKEY:L1:action:1",
+        "LKEY:L6:action:119",
+        "LKEY:L2:action:15"
+      ],
+      "questionsRemaining": [
+        "Which receiver row has the same ordered tooth heights?",
+        "What grip mark confirms carrying, and is the final insertion itself physically observed?"
+      ],
+      "channelReview": {
+        "reason": {
+          "reviewed": 3,
+          "composedInReviewedSamples": 3,
+          "finding": "Matching and holding explain the purpose; receiver row and height sequence are needed to show why this profile fits here."
+        },
+        "expectation": {
+          "reviewed": 3,
+          "composedInReviewedSamples": 0,
+          "finding": "All three dynamic expectations are absent."
+        },
+        "result": {
+          "reviewed": 3,
+          "composedInReviewedSamples": 3,
+          "finding": "40 pixels/one pixel replace selection and the grip mark. Completion loses the distinction between matched/filled receivers and the unverified final effect."
+        }
+      }
+    },
+    "LP85": {
+      "score": 2.5,
+      "provisional": true,
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "reviewedSamples": [
+        "LP85:L1:action:1",
+        "LP85:L8:action:189",
+        "LP85:L8:action:110"
+      ],
+      "questionsRemaining": [
+        "What rearrangement of the 18 slots did the first control test establish?",
+        "After the blue-control no-response, why do all 12 answers remain possible, and which control is tested next?"
+      ],
+      "channelReview": {
+        "reason": {
+          "reviewed": 3,
+          "composedInReviewedSamples": 3,
+          "finding": "The three samples cover control measurement, testing a group and a shortest final rearrangement. Their main ideas are present but need shorter wording and a clearer distinction between an unknown effect and a measured route."
+        },
+        "expectation": {
+          "reviewed": 3,
+          "composedInReviewedSamples": 1,
+          "finding": "A110 explicitly distinguishes three observable branches. A1 and A189 lack composed checks for the color permutation and three target matches."
+        },
+        "result": {
+          "reviewed": 3,
+          "composedInReviewedSamples": 3,
+          "finding": "A110 says the board stayed unchanged but omits the retained 12 possibilities. A1 is a pixel count; A189 is completion without all three target colors in place."
+        }
+      }
+    },
+    "POLA": {
+      "score": 1.6,
+      "provisional": true,
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "reviewedSamples": [
+        "POLA:L1:action:1",
+        "POLA:L1:action:2",
+        "POLA:L6:action:40"
+      ],
+      "questionsRemaining": [
+        "Which unaligned piece and marked face should I watch?",
+        "Which returned orientation and target occupancy confirmed the turn?"
+      ],
+      "channelReview": {
+        "reason": {
+          "reviewed": 3,
+          "composedInReviewedSamples": 3,
+          "finding": "The initial preparation and hypothesis are present, while their visible piece and face landmarks remain weak."
+        },
+        "expectation": {
+          "reviewed": 3,
+          "composedInReviewedSamples": 0,
+          "finding": "All three sampled Check fields are absent."
+        },
+        "result": {
+          "reviewed": 3,
+          "composedInReviewedSamples": 3,
+          "finding": "One-pixel change and generic completion replace selected-mark, quarter-turn and marked-cell observations."
+        }
+      }
+    },
+    "SIGN": {
+      "score": 1.9,
+      "provisional": true,
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "reviewedSamples": [
+        "SIGN:L1:action:1",
+        "SIGN:L6:action:271",
+        "SIGN:L3:action:105"
+      ],
+      "questionsRemaining": [
+        "Which marker is the cursor approaching, and how many moves remain before testing it?",
+        "Which preparation indicator changed, and which returned counter slot demonstrates that the second press worked?"
+      ],
+      "channelReview": {
+        "reason": {
+          "reviewed": 3,
+          "composedInReviewedSamples": 3,
+          "finding": "Nearest-test and prepared-contact criteria are recognizable, but each needs the selected marker and immediate step, rather than repeated abstract route terminology."
+        },
+        "expectation": {
+          "reviewed": 3,
+          "composedInReviewedSamples": 0,
+          "finding": "All three composed checks are absent, including the distinction between cursor motion, unchanged counter and an added slot."
+        },
+        "result": {
+          "reviewed": 3,
+          "composedInReviewedSamples": 3,
+          "finding": "A1/A105 are pixel counts with supported labels. A271 is completion without the final counter slot filling while the cursor remains on the marker."
+        }
+      }
+    },
+    "SMLP": {
+      "score": 2.7,
+      "provisional": true,
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "reviewedSamples": [
+        "SMLP:L1:action:1",
+        "SMLP:L6:action:59",
+        "SMLP:L2:action:13"
+      ],
+      "questionsRemaining": [
+        "Which measured arrival frames disagree initially, and how do they constrain the route orders?",
+        "At the final launch, which frame shows all five pieces approaching together at the predicted motion step 24?"
+      ],
+      "channelReview": {
+        "reason": {
+          "reviewed": 3,
+          "composedInReviewedSamples": 3,
+          "finding": "The first measurement purpose and probe tie-break are clear; the launch reason needs the predicted shared-arrival time before its count of compatible orders."
+        },
+        "expectation": {
+          "reviewed": 3,
+          "composedInReviewedSamples": 1,
+          "finding": "A13 distinguishes local/remote, animation/settled and command changes. A1/A59 lack composed checks of when each piece reaches the receiver's approach."
+        },
+        "result": {
+          "reviewed": 3,
+          "composedInReviewedSamples": 3,
+          "finding": "A13 gives a bounded no-response observation. A1 loses the two different arrival frames; A59 loses the five colors near the receiver before they clear."
+        }
+      }
+    },
+    "SS01": {
+      "score": 1.9,
+      "provisional": true,
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "reviewedSamples": [
+        "SS01:L1:action:1",
+        "SS01:L8:action:444",
+        "SS01:L2:action:39",
+        "SS01:L6:reset:279"
+      ],
+      "questionsRemaining": [
+        "Which part is moved to open which new region at A39, and which observation tests that access model?",
+        "Why did A444 win despite the previously stated route, and what remains uncertain about the winning condition?",
+        "Which deadlocked piece and push are excluded from the plan after the level-6 reset?"
+      ],
+      "channelReview": {
+        "reason": {
+          "reviewed": 4,
+          "composedInReviewedSamples": 4,
+          "finding": "Action reasons need the immediate physical experiment first. The recovery correctly says why reset is needed but still needs the blocked-piece landmark and the failed push's exact evidence link."
+        },
+        "expectation": {
+          "reviewed": 4,
+          "composedInReviewedSamples": 1,
+          "finding": "All three action checks are absent. The reset explicitly checks restoration of the initial level-6 arrangement."
+        },
+        "result": {
+          "reviewed": 4,
+          "composedInReviewedSamples": 4,
+          "finding": "Action returns reduce selection and motion to pixel counts, then completion. The reset states restoration; it does not explain which arrangement detail proves it or how the next plan avoids the same push."
+        }
+      }
+    },
+    "SS05": {
+      "score": 2,
+      "provisional": true,
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "reviewedSamples": [
+        "SS05:L1:action:1",
+        "SS05:L8:action:393",
+        "SS05:L3:action:103"
+      ],
+      "questionsRemaining": [
+        "Which two pieces should meet, and what effect is still unmeasured?",
+        "How many commands remain now, and which occupied controls must stay held during the exit crossing?"
+      ],
+      "channelReview": {
+        "reason": {
+          "reviewed": 3,
+          "composedInReviewedSamples": 3,
+          "finding": "The new exploratory purpose is useful; name the two pieces and label total versus remaining route commands."
+        },
+        "expectation": {
+          "reviewed": 3,
+          "composedInReviewedSamples": 0,
+          "finding": "All three composed expectations are absent."
+        },
+        "result": {
+          "reviewed": 3,
+          "composedInReviewedSamples": 3,
+          "finding": "Two pattern movements are concrete but lose actor identity, stationary peers and control uncertainty; the final result gives only completion."
+        }
+      }
+    },
+    "STCK": {
+      "score": 2.3,
+      "provisional": true,
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "reviewedSamples": [
+        "STCK:L1:action:1",
+        "STCK:L6:action:52",
+        "STCK:L2:action:5"
+      ],
+      "questionsRemaining": [
+        "Which instruction is added at A5, and what visible instruction-display change confirms the edit without moving the stack?",
+        "Which returned frame shows no other stack and the controlled stack back at its editing site?"
+      ],
+      "channelReview": {
+        "reason": {
+          "reviewed": 3,
+          "composedInReviewedSamples": 3,
+          "finding": "Removal test, economical program preparation and worst-case reduction are intelligible. Each edit needs its concrete instruction before the plan totals."
+        },
+        "expectation": {
+          "reviewed": 3,
+          "composedInReviewedSamples": 0,
+          "finding": "All three composed checks are absent, including 4-to-3 layers, the two-layer instruction display and a stationary editing stack, and the final zero remaining stacks."
+        },
+        "result": {
+          "reviewed": 3,
+          "composedInReviewedSamples": 3,
+          "finding": "A1/A5 become pixel counts with supported labels. A52 becomes completion instead of the controlled stack returning and other layers dropping from 2 to 0."
+        }
+      }
+    },
+    "SU15": {
+      "score": 1.7,
+      "provisional": true,
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "reviewedSamples": [
+        "SU15:L1:action:1",
+        "SU15:L9:action:122",
+        "SU15:L2:action:9"
+      ],
+      "questionsRemaining": [
+        "Which colored input pair produces which requested piece, and what measured range permits this click?",
+        "Does the final frame establish full placement or only overlap with a receiver?"
+      ],
+      "channelReview": {
+        "reason": {
+          "reviewed": 3,
+          "composedInReviewedSamples": 3,
+          "finding": "State the measured colored merge and the requested material before ranking/gap details; distinguish full occupancy prediction from observed overlap."
+        },
+        "expectation": {
+          "reviewed": 3,
+          "composedInReviewedSamples": 0,
+          "finding": "All three dynamic expectations are absent."
+        },
+        "result": {
+          "reviewed": 3,
+          "composedInReviewedSamples": 3,
+          "finding": "20/7 pixels omit reserve cost and the produced magenta square; completion omits partial-overlap evidence and its uncertainty."
+        }
+      }
+    },
+    "SYME": {
+      "score": 1.7,
+      "provisional": true,
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "reviewedSamples": [
+        "SYME:L1:action:1",
+        "SYME:L6:action:78",
+        "SYME:L3:action:27"
+      ],
+      "questionsRemaining": [
+        "Which blue source cells correspond to the selected wrong-color cell, and by which visible symmetry or repetition?",
+        "Did only that field cell change to blue, and which unchanged sources remain valid for the next repair?"
+      ],
+      "channelReview": {
+        "reason": {
+          "reviewed": 3,
+          "composedInReviewedSamples": 3,
+          "finding": "Consensus and equal-support tie-break are stated, but the geometric relationship and identifiable selected cell are missing."
+        },
+        "expectation": {
+          "reviewed": 3,
+          "composedInReviewedSamples": 0,
+          "finding": "All three composed checks are absent; the old checks name yellow/green-to-blue changes and preserved surrounding pattern."
+        },
+        "result": {
+          "reviewed": 3,
+          "composedInReviewedSamples": 3,
+          "finding": "A1/A27 report only changed pixels and support. A78 reports completion without the selected blue cell and unchanged other field cells."
+        }
+      }
+    },
+    "TN36": {
+      "score": 2.1,
+      "provisional": true,
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "reviewedSamples": [
+        "TN36:L1:action:1",
+        "TN36:L7:action:138",
+        "TN36:L5:action:65"
+      ],
+      "questionsRemaining": [
+        "Which instruction and setting change now, and how does that enable the later color change?",
+        "What effects were observed at each highlighted stage before SIC reused the program?"
+      ],
+      "channelReview": {
+        "reason": {
+          "reviewed": 3,
+          "composedInReviewedSamples": 3,
+          "finding": "The route criterion is useful; the editing step should lead with the actual switch mismatch and the measured color effect."
+        },
+        "expectation": {
+          "reviewed": 3,
+          "composedInReviewedSamples": 0,
+          "finding": "All three dynamic expectations are absent."
+        },
+        "result": {
+          "reviewed": 3,
+          "composedInReviewedSamples": 3,
+          "finding": "A1 gives one pixel instead of two observed downward stages; A65 gives four pixels instead of off-to-on; A138 only completion instead of target arrival."
+        }
+      }
+    },
+    "WEAV": {
+      "score": 2.1,
+      "provisional": true,
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "reviewedSamples": [
+        "WEAV:L1:action:1",
+        "WEAV:L6:action:199"
+      ],
+      "questionsRemaining": [
+        "After the first click, what will confirm that row 1 was selected?",
+        "Which row and column colors are being compared at the first crossing?",
+        "At A199, has column 4 reached the crossing and does that square match its green reference?"
+      ],
+      "channelReview": {
+        "reason": {
+          "reviewed": 2,
+          "composedInReviewedSamples": 2,
+          "finding": "Show the immediate purpose of selecting row 1 before explaining the crossing experiment; at A199 distinguish the acquired color-owner rule from the current projected result."
+        },
+        "expectation": {
+          "reviewed": 2,
+          "composedInReviewedSamples": 0,
+          "finding": "Both selected dynamic Check fields are absent. The inherited next-direction verification and final crossing-color comparison are materially useful."
+        },
+        "result": {
+          "reviewed": 2,
+          "composedInReviewedSamples": 2,
+          "finding": "A1 accurately says the board did not change but does not interpret what remains untested. A199 is completion-only and drops all 16 matching square centers in the same animation frame."
+        }
+      }
+    }
+  },
+  "admission": {
+    "newlyAdmitted": 0,
+    "scope": "No new native replay or editorial admission. Existing white/orange decisions remain unchanged."
+  },
+  "environment": {
+    "executor": "offline",
+    "github": "available",
+    "replay": "not-started"
+  },
+  "nextAction": "Implement the independently reviewed lot-owned PRTL and LF52 producers, retain KA59 L7 gaps until actual pre-command route facts are inspected, then run a branch-only targeted chronological replay of PRTL, KA59 and LF52 with the frozen reference budgets."
+}

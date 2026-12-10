@@ -1,0 +1,96 @@
+{
+  "viewerSha": "e1545e657a9ec4716249ec9e7bef8017f582d6b2",
+  "runId": 48550766163,
+  "artifactId": 16407088934,
+  "archiveSha256": "855efcf13d066bd59e53eaed8c45aa3c9924ebf53161058d59bd8b4da353fa88",
+  "rawLogs": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48550766163/artifacts/16407088934",
+  "verified": true,
+  "nativeReplay": false,
+  "actions": 15,
+  "fields": 45,
+  "images": 30,
+  "links": 12,
+  "summaryOpened": 15,
+  "files": [
+    {
+      "path": "viewer-check.json",
+      "sha256": "1cdaba6fda7cec62fd58e82ca5ea54293379cbe4a2b1f988685a5df5601e671e",
+      "bytes": 9039
+    },
+    {
+      "path": "CD82-A1.png",
+      "sha256": "c33617e973c8d9dd24f93b6bb05e14cab563196b2db54609311b808be5d1890d",
+      "bytes": 273340
+    },
+    {
+      "path": "CD82-A88.png",
+      "sha256": "59e2bcea116d17e9af4c24b23af779c5bc929934ae3effb365e136e8fcead55f",
+      "bytes": 214556
+    },
+    {
+      "path": "CD82-A89.png",
+      "sha256": "441de2cf58327294a7db4a4943109c17f8b28a3eaa2fe755ad168d947af224f8",
+      "bytes": 224557
+    },
+    {
+      "path": "CD82-A90.png",
+      "sha256": "e47c77e0fe1985064c07ec2559c7480a552498600ceeabd5f967db0408e726cd",
+      "bytes": 211133
+    },
+    {
+      "path": "CD82-A111.png",
+      "sha256": "ad6ff058e2f98e0927bd3d68f7077ec8969095d6bf4de0e8fc9e3415ab282c4a",
+      "bytes": 221486
+    },
+    {
+      "path": "DC22-A1.png",
+      "sha256": "f32872c59bee7edcb31fb54a1c2bd4138040557d16658dffd5321acc483ba19b",
+      "bytes": 181075
+    },
+    {
+      "path": "DC22-A389.png",
+      "sha256": "09a273881b3c17309f99392ad68bf550706a5d35f79d27ce678013bd19a6bf2b",
+      "bytes": 256177
+    },
+    {
+      "path": "DC22-A502.png",
+      "sha256": "f926e18059691a9775868ff41ec3a506589c5a892111514daad07414d4dff0c1",
+      "bytes": 183903
+    },
+    {
+      "path": "DC22-A553.png",
+      "sha256": "87e3d0a9005f3cc9867b7fb60983df230cf1fa81e4a1cef98b6518461686271d",
+      "bytes": 192598
+    },
+    {
+      "path": "DC22-A570.png",
+      "sha256": "28a626e621c440f1b6775140f86910ef2f0ccd8984ec95b068e782fb4bbb3b4b",
+      "bytes": 193471
+    },
+    {
+      "path": "DC22-A630.png",
+      "sha256": "ca3a00563f42621b55a6706a4ce4fb2d30daa6c8a22a29bb44237e18c770848d",
+      "bytes": 185354
+    },
+    {
+      "path": "ETAG-A1.png",
+      "sha256": "3454efb4b005949d59a917da112e2fc3f59362fbeb2213671600edf9e4bc77ce",
+      "bytes": 209138
+    },
+    {
+      "path": "ETAG-A14.png",
+      "sha256": "b6b462dea811eac50a0f21f9922b6eb1f435c653a06ab13ee7b7993f374a6114",
+      "bytes": 226942
+    },
+    {
+      "path": "ETAG-A131.png",
+      "sha256": "4720f033dd225a42b62424aad1b37f6ad97de58ad3b5fccd44fe31431734b7c7",
+      "bytes": 233240
+    },
+    {
+      "path": "ETAG-A274.png",
+      "sha256": "161e6e4aaac9807b976c449a4cdbaacb8168eb001ab31e3cc89424db166e46df",
+      "bytes": 212165
+    }
+  ]
+}

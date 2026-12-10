@@ -1,4 +1,5 @@
 import { patternLayoutRationale } from './choice-structure-rationales.ts';
+import { patternStepChoiceRationale } from './choice-pattern-step-rationale.ts';
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import { measuredMetricScene, measuredMetricTransfer } from '../logos-engine/v6-metric-composition.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
@@ -89,12 +90,16 @@ function previewStepExplanation(intent: PatternStep['intent'], chosen: PatternMo
 
 function structuredPatternChoice(intent: PatternStep['intent'], chosen: PatternMove, evidence: readonly string[],
   goals: unknown, stack: boolean, piles?: PatternPiles, covered?: Piece, alternative?: PatternMove, controlEvidence?: ControlEvidence,
-  knownBuried = false) {
+  knownBuried = false, controls?: Moves) {
   const { piece, move, goal } = chosen, controlRef = controlEvidence?.[move.command];
-  return patternLayoutRationale({ intent, color: piece.color, selected: piece.selected, from: piece.cell, goal, next: move.step,
+  const facts = { intent, color: piece.color, selected: piece.selected, from: piece.cell, goal, next: move.step,
     routeLength: move.length, covered: covered ? { color: covered.color, cell: covered.cell } : undefined, stack, knownBuried,
     alternative: alternative ? { color: alternative.piece.color, selected: alternative.piece.selected, routeLength: alternative.move.length } : undefined,
-    controlRef, goals, piles }, controlRef ? [...new Set([...evidence, controlRef])] : evidence);
+    controlRef, goals, piles };
+  const refs = controlRef ? [...new Set([...evidence, controlRef])] : evidence;
+  return patternStepChoiceRationale({ ...facts, command: move.command, controlDelta: controls?.[move.command],
+    alternativeFrom: alternative?.piece.cell, alternativeGoal: alternative?.goal }, refs)
+    ?? patternLayoutRationale(facts, refs);
 }
 
 function runStarts(values: readonly number[], offset: number): number[] {
@@ -372,7 +377,7 @@ export function createSicObservedPatternLayout(): NativeFamily<Proposal> {
       steps: [{ action, ...(point ? { point_binding: point } : {}), expected_after: destination,
         resolutionExplanation: { ...previewStepExplanation(intent, choice, covered, alternative, retained.controlEvidence),
           choice: structuredPatternChoice(intent, choice, evidence, goals, true, stack.piles, covered, alternative, retained.controlEvidence,
-            !!stack.piles[key(piece.cell)]?.colors.slice(1).some(color => goals.filter(goal => goal.color === color).length > pieces.filter(item => item.color === color).length)) } }],
+            !!stack.piles[key(piece.cell)]?.colors.slice(1).some(color => goals.filter(goal => goal.color === color).length > pieces.filter(item => item.color === color).length), controls) } }],
       sicSituationCard: { strategy, need: 'Match the visible pieces to the example', situation: label,
         mode: intent === 'uncover' ? 'exploration' : piece.selected ? 'solving' : 'assimilation', evidence, agenda: [], focus,
         destination: cellBox(grid, choice.goal), example: goals.find(sample => same(sample.cell, choice.goal))?.box ?? null,
@@ -468,7 +473,7 @@ export function createSicObservedPatternLayout(): NativeFamily<Proposal> {
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         steps: [{ action, ...(binding ? { point_binding: binding } : {}), expected_after: destination,
           resolutionExplanation: { ...previewStepExplanation(scene.goals[piece.color] ? 'align' : 'park', next, covered, alternative,
-            witness.controlEvidence), choice: structuredPatternChoice(scene.goals[piece.color] ? 'align' : 'park', next, evidence, scene.goals, false, undefined, covered, alternative, witness.controlEvidence) } }],
+            witness.controlEvidence), choice: structuredPatternChoice(scene.goals[piece.color] ? 'align' : 'park', next, evidence, scene.goals, false, undefined, covered, alternative, witness.controlEvidence, false, controls) } }],
         sicSituationCard: { strategy, need: 'Match the arrangement shown in the example', situation: label,
           mode: piece.selected ? covered ? 'exploration' : 'solving' : 'assimilation', evidence, agenda: [], focus,
           destination: cellBox(scene.grid, target), example: scene.preview.find(sample => sample.color === piece.color)?.box ?? null,

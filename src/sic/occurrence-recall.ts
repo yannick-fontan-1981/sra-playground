@@ -1,4 +1,5 @@
 import { occurrenceRecallChoice } from './choice-visual-rationales.ts';
+import { occurrenceClarityChoice } from './choice-occurrence-clarity.ts';
 import { measureOccurrenceScene } from '../logos-engine/v6-occurrence-scene.ts';
 import { normalizeCodeMask } from '../logos-engine/v6-code-program.ts';
 import { ObservedInputDomain, rotateMask } from '../logos-engine/v6-native-observer.ts';
@@ -22,7 +23,7 @@ type Indicator = { bbox: NativeBox; value: number };
 type Calibration = NativeRecord & { foreground_scale?: number };
 type Scene = { occurrences: Occurrence[]; indicators: Indicator[]; calibration: Calibration; key: string };
 type Rule = { supports: string[]; contradicted: boolean; changedOrientation?: string; changedScale?: string };
-type Context = { chosen: Occurrence; peers: Occurrence[] };
+type Context = { chosen: Occurrence; peers: Occurrence[]; observationRef?: string };
 type State = { epoch: number; context: Context | null; seen: Appearance[]; rules: Record<string, Rule>;
   calibration: NativeRecord | null; visited: string[]; stopped: boolean; singletonStart?: string };
 export type OccurrenceTransfer = { epoch: number; calibration: NativeRecord; rules: Record<string, Rule>; start: string; victory: string };
@@ -172,7 +173,7 @@ function supportedOccurrenceChoices(local: State, predictions: Prediction[]) {
   return supported;
 }
 
-function learnOccurrenceChoice(local: State, scene: Scene, chosen: Occurrence, predictions: Prediction[], after: NativeObservation): State {
+function learnOccurrenceChoice(local: State, scene: Scene, chosen: Occurrence, predictions: Prediction[], after: NativeObservation, beforeRef?: string): State {
   const rules = { ...local.rules };
   for (const { key, candidates, turned, resized } of predictions) {
     const previous = rules[key] ?? { supports: [], contradicted: false };
@@ -189,7 +190,7 @@ function learnOccurrenceChoice(local: State, scene: Scene, chosen: Occurrence, p
     [`${shape}:${color}`, { shape, color, ...(rotationClass ? { rotationClass } : {}),
       ...(scale && scaledShape && scaledRotationClass ? { scale, scaledShape, scaledRotationClass } : {}) }]));
   const singletonStart = local.singletonStart ?? (!local.context && scene.occurrences.length === 1 ? after.observation_ref : undefined);
-  return { ...local, rules, context: { chosen, peers: scene.occurrences }, seen: [...seen.values()],
+  return { ...local, rules, context: { chosen, peers: scene.occurrences, ...(beforeRef ? { observationRef: beforeRef } : {}) }, seen: [...seen.values()],
     calibration: scene.calibration, visited: [...local.visited, scene.key], ...(singletonStart ? { singletonStart } : {}) };
 }
 
@@ -321,11 +322,28 @@ export function createSicVerifyOccurrenceChoice(): NativeFamily<Proposal> {
       const selectedPrediction = explainingPrediction(selectedPredictions, chosen);
       const relationFields = selectedPrediction?.key.split(':');
       const relation = relationFields?.[1];
-      const choice = occurrenceRecallChoice({ mode: strategy === 'P02' ? 'supported' : visible ? 'framed' : start ? 'transferred_start'
+      // Locate a matching reference from the same retained context used by
+      // predict(). This metadata does not participate in selecting an action.
+      const referencePeers = relation === 'chosen' ? local.context ? [local.context.chosen] : []
+        : relation === 'unchosen' ? local.context?.peers.filter(part => part.id !== local.context!.chosen.id) ?? []
+        : relation === 'seen' ? [] : local.context?.peers ?? [];
+      const rotationAllowed = relationFields?.includes('rotation') ?? false;
+      const scaleAllowed = relationFields?.includes('scale') ?? false;
+      const comparisonFeature = scaleAllowed ? rotationAllowed ? 'scaledRotationClass' : 'scaledShape'
+        : rotationAllowed ? 'rotationClass' : 'shape';
+      const reference = referencePeers.find(part => !!part[comparisonFeature] && part[comparisonFeature] === chosen[comparisonFeature]
+        && (relationFields?.[2] !== 'true' || part.color === chosen.color));
+      const referenceRef = reference ? local.context?.observationRef : undefined;
+      if (referenceRef && !evidence.includes(referenceRef)) evidence.push(referenceRef);
+      const choice = occurrenceClarityChoice({ mode: strategy === 'P02' ? 'supported' : visible ? 'framed' : start ? 'transferred_start'
           : rotationTest ? 'rotation_test' : 'scale_test', minimum: selectedPrediction?.minimum ?? 1,
         relation: relation === 'chosen' || relation === 'unchosen' || relation === 'seen' ? relation : 'previous',
         withColor: relationFields?.[2] === 'true', candidates: visible ? scene.occurrences.length : selectedPrediction?.candidates.length ?? 1,
-        rules: selectedPredictions.length, supports: proof.length, rotationVerified, scaleVerified, color: chosen.color }, evidence);
+        rules: selectedPredictions.length, supports: proof.length, rotationVerified, scaleVerified, color: chosen.color },
+      { chosen: { point: chosen.point, color: chosen.color }, total: scene.occurrences.length,
+        ...(reference && referenceRef ? { reference: { point: reference.point, color: reference.color,
+          clicked: reference.id === local.context!.chosen.id }, referenceRef } : {}),
+        rotationAllowed, scaleAllowed, recalibratedSize, indicatorCount: scene.indicators.length }, evidence);
       return { status: 'proposed', kind: verifyOccurrenceChoiceId, actions, local, scene, chosen, predictions, needId: need.id,
         ...(rotationTest ? { rotationTest: true } : {}), ...(scaleTest ? { scaleTest: true } : {}),
         steps: [{ action: command, expected_after: null, point_binding: binding,
@@ -380,14 +398,13 @@ export function createSicVerifyOccurrenceChoice(): NativeFamily<Proposal> {
         state = { ...local, stopped: true };
         return { events: [] };
       }
-      state = learnOccurrenceChoice(local, scene, chosen, predictions, after);
+      state = learnOccurrenceChoice(local, scene, chosen, predictions, after, before.observation_ref);
       const finding = occurrenceFinding(proposal, state);
-      if (!finding) return { events: [] };
       const witness = observedCompletionFrame(frames, encloseReturnRegions(chosen.bbox, scene.indicators.map(({ bbox }) => bbox)), frame => {
         const returned = measureOccurrenceScene(frame, after, scene.calibration, occurrenceMeasurement) as Scene | null;
         return returned?.key === next.key;
       });
-      return { events: [], reviewEvidence: finding,
+      return { events: [], ...(finding ? { reviewEvidence: finding } : {}),
         ...(witness?.frameIndex != null ? { resolutionAnimation: { frameIndex: witness.frameIndex, bounds: witness.bounds } } : {}) };
     },
     state: () => ({ ...state, transfer }),

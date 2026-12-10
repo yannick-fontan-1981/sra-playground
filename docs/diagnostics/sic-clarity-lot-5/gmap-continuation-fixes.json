@@ -1,0 +1,2883 @@
+{
+  "schema": "sic.lot5-gmap-continuation-fixes.v1",
+  "nativeEvidenceSource": "899b8ac5ebb04846ad000d3fe9f085180d71cbe1",
+  "sourceOfPatch": "pending atomic branch freeze",
+  "run": 48471697282,
+  "method": "Offline explanation reprocessing of 22 retained public returns; not a new gameplay replay. Core native position/open-link/visit state checked against next 899b8ac5 proposal.",
+  "tests": {
+    "passed": 14,
+    "failed": 0,
+    "log": "sic-gmap-continuation-tests.log",
+    "typecheck": "parent final gate; not run concurrently"
+  },
+  "rating": "899b8ac5 rating remains source-scoped; no new score or white admission before native replay",
+  "rows": [
+    {
+      "action": 3,
+      "level": 1,
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:865a59b976616de7",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:df00c3bd79810681",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:865a59b976616de7",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:2bcae799f4729d87",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:813ce56b08ec745e"
+        ],
+        "file": "lot5-artifacts/series-2.jsonl.audit.jsonl",
+        "offset": 63822145,
+        "bytes": 422561,
+        "sha256": "f3fea1a5dc067b5ae183fd834f04d4574918e716a2399741dedbeebaaf568bff"
+      },
+      "inherited": {
+        "why": "Down starts the shortest usable route of 3 moves to the yellow marker matching the start from the room inferred at row 23, column 30 on the chart.",
+        "check": "Compare the returned room and any visible position mark with the next link in the chart.",
+        "observed": "The cyan mark disappeared from the inventory. The animation shows the same color disappear from part of the right boundary. The earlier test at the marker had added this color to a visible slot."
+      },
+      "composed899": {
+        "why": "Down begins the shortest route of 3 moves from the inferred room at pixel (30, 23) toward the yellow mark at pixel (42, 29). The yellow mark at pixel (42, 29) matches the initial mark.",
+        "check": "Compare the returned room with the next connection of the map. Check whether a visible position cue confirms the predicted room.",
+        "observed": "1219 pixels changed."
+      },
+      "proposed899": null,
+      "patched": {
+        "why": "Down begins the shortest route of 3 moves from the inferred room at pixel (30, 23) toward the yellow mark at pixel (42, 29). The yellow mark at pixel (42, 29) matches the initial mark.",
+        "check": "Compare the returned room with the next connection of the map. Check whether a visible position cue confirms the predicted room.",
+        "observed": "Cyan disappeared from the slot at pixel (22, 57). The count of the cyan pixels at the rightmost border changed from 66 pixels to 0 pixels. The comparison of frame 1 and frame 23 showed the same change. The earlier test confirmed the appearance of cyan at the slot. The change of the rightmost border supports the opening of the cyan connection. The next route can include the cyan connection between the room at pixel (30, 29) and the room at pixel (36, 29)."
+      },
+      "returnFacts": {
+        "schema": "sic.chart-route-return.v1",
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:865a59b976616de7",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:df00c3bd79810681",
+        "input": "ACTION2",
+        "width": 64,
+        "height": 64,
+        "kind": "slot_consumption",
+        "ink": 10,
+        "fieldBottom": 53,
+        "slots": [
+          {
+            "box": [
+              18,
+              53,
+              24,
+              59
+            ],
+            "before": [
+              10
+            ],
+            "after": []
+          }
+        ],
+        "beforeInventory": [
+          10
+        ],
+        "afterInventory": [],
+        "link": {
+          "from": [
+            29,
+            28
+          ],
+          "to": [
+            35,
+            28
+          ]
+        },
+        "boundary": {
+          "box": [
+            54,
+            0,
+            63,
+            52
+          ],
+          "side": "right",
+          "thickness": 10,
+          "beforePixels": 66,
+          "afterPixels": 0,
+          "beforeFrameIndex": 0,
+          "frameIndex": 22
+        },
+        "acquiredMarkRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:865a59b976616de7",
+        "connectionRecorded": true
+      }
+    },
+    {
+      "action": 4,
+      "level": 1,
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:df00c3bd79810681",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:5:frame:598a1ac7396e63af",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:df00c3bd79810681",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:2bcae799f4729d87",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:813ce56b08ec745e",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:865a59b976616de7"
+        ],
+        "file": "lot5-artifacts/series-2.jsonl.audit.jsonl",
+        "offset": 64244706,
+        "bytes": 325919,
+        "sha256": "2347a8fdf30487e53ccfca882522f7355c5fda6661edf3ac1e9a807f3ef25cc0"
+      },
+      "inherited": {
+        "why": "Right starts the shortest usable route of 2 moves to the yellow marker matching the start from the room inferred at row 29, column 30 on the chart.",
+        "check": "Compare the returned room and any visible position mark with the next link in the chart.",
+        "observed": "The room display stayed the same. SIC keeps 2 possible positions because this view cannot confirm whether the move crossed the chart link."
+      },
+      "composed899": {
+        "why": "Right begins the shortest route of 2 moves from the inferred room at pixel (30, 29) toward the yellow mark at pixel (42, 29). The yellow mark at pixel (42, 29) matches the initial mark.",
+        "check": "Compare the returned room with the next connection of the map. Check whether a visible position cue confirms the predicted room.",
+        "observed": "1 pixel changed."
+      },
+      "proposed899": null,
+      "patched": {
+        "why": "Right begins the shortest route of 2 moves from the inferred room at pixel (30, 29) toward the yellow mark at pixel (42, 29). The yellow mark at pixel (42, 29) matches the initial mark.",
+        "check": "Compare the returned room with the next connection of the map. Check whether a visible position cue confirms the predicted room.",
+        "observed": "The view of the room remained unchanged. The returned view does not confirm the crossing of the connection. SIC keeps the possible room at pixel (30, 29) and the possible room at pixel (36, 29) for the next route."
+      },
+      "returnFacts": {
+        "schema": "sic.chart-route-return.v1",
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:df00c3bd79810681",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:5:frame:598a1ac7396e63af",
+        "input": "ACTION4",
+        "width": 64,
+        "height": 64,
+        "kind": "unchanged_room",
+        "fieldBottom": 53,
+        "previousRooms": [
+          [
+            29,
+            28
+          ]
+        ],
+        "attemptedRooms": [
+          [
+            35,
+            28
+          ]
+        ],
+        "possibleRooms": [
+          [
+            29,
+            28
+          ],
+          [
+            35,
+            28
+          ]
+        ]
+      }
+    },
+    {
+      "action": 5,
+      "level": 1,
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:5:frame:598a1ac7396e63af",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:6:frame:16e36c6a9f479c39",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:5:frame:598a1ac7396e63af",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:2bcae799f4729d87",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:813ce56b08ec745e",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:865a59b976616de7",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:df00c3bd79810681"
+        ],
+        "file": "lot5-artifacts/series-2.jsonl.audit.jsonl",
+        "offset": 64570625,
+        "bytes": 233873,
+        "sha256": "f260c2f968411a28308c7969770d0594cd8483af7ea3af7d2ede4a6488e9f2a5"
+      },
+      "inherited": {
+        "why": "The return leaves 2 possible rooms. Right is the first move on a shortest usable route from each room. It can reach the yellow marker matching the start now from 1 of the 2 possible locations.",
+        "check": "This move reaches the yellow marker matching the start on the chart only from the chart room at row 29, column 36. Check for a position mark at the destination or an advance to the next level.",
+        "observed": "The chart predicted that Right would reach the marker matching the start from 1 of the 2 plausible positions. If the marker triggered the advance, SIC was likely in the chart room at row 29, column 36 before the move. The transition animation alternates two views without showing where the move ended. The game recorded another completed level."
+      },
+      "composed899": {
+        "why": "2 possible rooms agree on Right. Right begins the shortest route of 2 moves from 2 possible rooms toward the yellow mark at pixel (42, 29). The yellow mark at pixel (42, 29) matches the initial mark.",
+        "check": "The map predicts the arrival at the yellow mark at pixel (42, 29) from the room at pixel (36, 29). Check whether the game records level completion. Check whether a visible position cue confirms the landing at the yellow mark at pixel (42, 29).",
+        "observed": "SIC completed level 1."
+      },
+      "proposed899": "The map predicted that Right would reach the yellow mark at pixel (42, 29) from the room at pixel (36, 29). The game recorded the completion of level 1. The official advance suggests that the arrival at the yellow mark at pixel (42, 29) can complete level 1. The returned animation showed 2 alternating views. The return does not confirm the landing at the yellow mark at pixel (42, 29).",
+      "patched": {
+        "why": "2 possible rooms agree on Right. Right begins the shortest route of 2 moves from the possible room at pixel (30, 29) toward the yellow mark at pixel (42, 29). The current move can reach the yellow mark at pixel (42, 29) from the possible room at pixel (36, 29). The yellow mark at pixel (42, 29) matches the initial mark.",
+        "check": "The map predicts the arrival at the yellow mark at pixel (42, 29) from the room at pixel (36, 29). Check whether the game records level completion. Check whether a visible position cue confirms the landing at the yellow mark at pixel (42, 29).",
+        "observed": "The map predicted the arrival at the yellow mark at pixel (42, 29) from 1 of 2 possible rooms. The map predicted that Right would reach the yellow mark at pixel (42, 29) from the room at pixel (36, 29). The game recorded the completion of level 1. The official advance suggests that the arrival at the yellow mark at pixel (42, 29) can complete level 1. The official advance supports the inferred origin at the room at pixel (36, 29) if the arrival at the yellow mark at pixel (42, 29) produced the official advance. The returned animation showed 2 alternating views. The return does not confirm the landing at the yellow mark at pixel (42, 29)."
+      },
+      "returnFacts": {
+        "schema": "sic.chart-route-return.v1",
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:5:frame:598a1ac7396e63af",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:6:frame:16e36c6a9f479c39",
+        "input": "ACTION4",
+        "kind": "completion",
+        "completedLevel": 1,
+        "beforeCompleted": 0,
+        "afterCompleted": 1,
+        "target": [
+          41,
+          28
+        ],
+        "targetInk": 11,
+        "finishingOrigins": [
+          [
+            35,
+            28
+          ]
+        ],
+        "possibleOrigins": [
+          [
+            29,
+            28
+          ],
+          [
+            35,
+            28
+          ]
+        ],
+        "alternatingViews": true,
+        "landingConfirmed": false
+      }
+    },
+    {
+      "action": 11,
+      "level": 2,
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:11:frame:22c4ed7e39408650",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:12:frame:a9aef7df6dcdca87",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:11:frame:22c4ed7e39408650",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:6:frame:16e36c6a9f479c39",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:8:frame:772f464036704130",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:9:frame:bd8389cd430d697d",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:10:frame:9e31fa9bf1d953c6",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:7:frame:e087d5c36f4f40f2"
+        ],
+        "file": "lot5-artifacts/series-2.jsonl.audit.jsonl",
+        "offset": 65925068,
+        "bytes": 387865,
+        "sha256": "72bd1ec2ea68c886c336aae74b13f743133d35c55e1bda2b6c8e0208e254bee9"
+      },
+      "inherited": {
+        "why": "Right starts the shortest usable route of 2 moves to the yellow marker matching the start from the room inferred at row 26, column 33 on the chart.",
+        "check": "Compare the returned room and any visible position mark with the next link in the chart.",
+        "observed": "The magenta mark disappeared from the inventory. The animation shows the same color disappear from part of the right boundary. The earlier test at the marker had added this color to a visible slot."
+      },
+      "composed899": {
+        "why": "Right begins the shortest route of 2 moves from the inferred room at pixel (33, 26) toward the yellow mark at pixel (45, 26). The yellow mark at pixel (45, 26) matches the initial mark.",
+        "check": "Compare the returned room with the next connection of the map. Check whether a visible position cue confirms the predicted room.",
+        "observed": "771 pixels changed."
+      },
+      "proposed899": null,
+      "patched": {
+        "why": "Right begins the shortest route of 2 moves from the inferred room at pixel (33, 26) toward the yellow mark at pixel (45, 26). The yellow mark at pixel (45, 26) matches the initial mark.",
+        "check": "Compare the returned room with the next connection of the map. Check whether a visible position cue confirms the predicted room.",
+        "observed": "Magenta disappeared from the slot at pixel (30, 57). The count of the magenta pixels at the rightmost border changed from 64 pixels to 0 pixels. The comparison of frame 1 and frame 23 showed the same change. The earlier test confirmed the appearance of magenta at the slot. The change of the rightmost border supports the opening of the magenta connection. The next route can include the magenta connection between the room at pixel (39, 26) and the room at pixel (45, 26)."
+      },
+      "returnFacts": {
+        "schema": "sic.chart-route-return.v1",
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:11:frame:22c4ed7e39408650",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:12:frame:a9aef7df6dcdca87",
+        "input": "ACTION4",
+        "width": 64,
+        "height": 64,
+        "kind": "slot_consumption",
+        "ink": 6,
+        "fieldBottom": 53,
+        "slots": [
+          {
+            "box": [
+              26,
+              53,
+              32,
+              59
+            ],
+            "before": [
+              6
+            ],
+            "after": []
+          }
+        ],
+        "beforeInventory": [
+          6
+        ],
+        "afterInventory": [],
+        "link": {
+          "from": [
+            38,
+            25
+          ],
+          "to": [
+            44,
+            25
+          ]
+        },
+        "boundary": {
+          "box": [
+            54,
+            0,
+            63,
+            52
+          ],
+          "side": "right",
+          "thickness": 10,
+          "beforePixels": 64,
+          "afterPixels": 0,
+          "beforeFrameIndex": 0,
+          "frameIndex": 22
+        },
+        "acquiredMarkRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:10:frame:9e31fa9bf1d953c6",
+        "connectionRecorded": true
+      }
+    },
+    {
+      "action": 25,
+      "level": 3,
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:25:frame:b0d1ff8e9f48754a",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:26:frame:81ecf762f8ea2d2d",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:25:frame:b0d1ff8e9f48754a",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:22:frame:cb2aba3b30ca816e",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:23:frame:8acf5408c336cf1f",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:24:frame:f0bcdc079b4716f4"
+        ],
+        "file": "lot5-artifacts/series-2.jsonl.audit.jsonl",
+        "offset": 70820577,
+        "bytes": 443248,
+        "sha256": "61ffe9c7642a1d250ade81494409592f41b47f25b01bee6e5f96f789c133c7e7"
+      },
+      "inherited": {
+        "why": "Visit the orange marker before the destination. Its color matches a link and is absent from the visible slots. Right starts the 3-move route to the marker.",
+        "check": "Look for a position mark on this step. The planned arrival at the marker should add orange to a visible slot.",
+        "observed": "The cyan mark disappeared from the inventory. The animation shows the same color disappear from part of the right boundary. The earlier test at the marker had added this color to a visible slot."
+      },
+      "composed899": {
+        "why": "The color of the orange mark at pixel (39, 23) matches the color of the unverified connection. The visible slots do not contain orange. Right begins the shortest route of 3 moves toward the orange mark at pixel (39, 23) to test the matching mark before the destination.",
+        "check": "Check whether a visible position cue confirms the next room on the map. A visible slot should contain orange after the planned arrival at the orange mark at pixel (39, 23).",
+        "observed": "23 pixels changed."
+      },
+      "proposed899": null,
+      "patched": {
+        "why": "The color of the orange mark at pixel (39, 23) matches the color of the unverified connection. The visible slots do not contain orange. Right begins the shortest route of 3 moves toward the orange mark at pixel (39, 23) to test the matching mark before the destination.",
+        "check": "Check whether a visible position cue confirms the next room on the map. A visible slot should contain orange after the planned arrival at the orange mark at pixel (39, 23).",
+        "observed": "Cyan disappeared from the slot at pixel (22, 57). The count of the cyan pixels at the rightmost border changed from 66 pixels to 0 pixels. The comparison of frame 1 and frame 23 showed the same change. The earlier test confirmed the appearance of cyan at the slot. The change of the rightmost border supports the opening of the cyan connection. The next route can include the cyan connection between the room at pixel (33, 29) and the room at pixel (39, 29)."
+      },
+      "returnFacts": {
+        "schema": "sic.chart-route-return.v1",
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:25:frame:b0d1ff8e9f48754a",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:26:frame:81ecf762f8ea2d2d",
+        "input": "ACTION4",
+        "width": 64,
+        "height": 64,
+        "kind": "slot_consumption",
+        "ink": 10,
+        "fieldBottom": 53,
+        "slots": [
+          {
+            "box": [
+              18,
+              53,
+              24,
+              59
+            ],
+            "before": [
+              10
+            ],
+            "after": []
+          }
+        ],
+        "beforeInventory": [
+          10
+        ],
+        "afterInventory": [],
+        "link": {
+          "from": [
+            32,
+            28
+          ],
+          "to": [
+            38,
+            28
+          ]
+        },
+        "boundary": {
+          "box": [
+            54,
+            0,
+            63,
+            52
+          ],
+          "side": "right",
+          "thickness": 10,
+          "beforePixels": 66,
+          "afterPixels": 0,
+          "beforeFrameIndex": 0,
+          "frameIndex": 22
+        },
+        "acquiredMarkRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:24:frame:f0bcdc079b4716f4",
+        "connectionRecorded": true
+      }
+    },
+    {
+      "action": 28,
+      "level": 3,
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:28:frame:d07e1b4a2cf44849",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:29:frame:93661c57cd1a34e8",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:28:frame:d07e1b4a2cf44849",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:22:frame:cb2aba3b30ca816e",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:25:frame:b0d1ff8e9f48754a",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:26:frame:81ecf762f8ea2d2d",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:27:frame:d74b7dfdddb81abc",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:23:frame:8acf5408c336cf1f"
+        ],
+        "file": "lot5-artifacts/series-2.jsonl.audit.jsonl",
+        "offset": 72052559,
+        "bytes": 547610,
+        "sha256": "b83c2016374e45568c256df6d759396777f8f6aaffba087557bc9d44c76bcda7"
+      },
+      "inherited": {
+        "why": "Right starts the shortest usable route of 2 moves to the yellow marker matching the start from the room inferred at row 23, column 39 on the chart.",
+        "check": "Compare the returned room and any visible position mark with the next link in the chart.",
+        "observed": "The orange mark disappeared from the inventory. The animation shows the same color disappear from part of the top boundary. The earlier test at the marker had added this color to a visible slot."
+      },
+      "composed899": {
+        "why": "Right begins the shortest route of 2 moves from the inferred room at pixel (39, 23) toward the yellow mark at pixel (45, 17). The yellow mark at pixel (45, 17) matches the initial mark.",
+        "check": "Compare the returned room with the next connection of the map. Check whether a visible position cue confirms the predicted room.",
+        "observed": "845 pixels changed."
+      },
+      "proposed899": null,
+      "patched": {
+        "why": "Right begins the shortest route of 2 moves from the inferred room at pixel (39, 23) toward the yellow mark at pixel (45, 17). The yellow mark at pixel (45, 17) matches the initial mark.",
+        "check": "Compare the returned room with the next connection of the map. Check whether a visible position cue confirms the predicted room.",
+        "observed": "Orange disappeared from the slot at pixel (38, 57). The count of the orange pixels at the top border changed from 59 pixels to 0 pixels. The comparison of frame 1 and frame 23 showed the same change. The earlier test confirmed the appearance of orange at the slot. The change of the top border supports the opening of the orange connection. The next route can include the orange connection between the room at pixel (45, 23) and the room at pixel (45, 17)."
+      },
+      "returnFacts": {
+        "schema": "sic.chart-route-return.v1",
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:28:frame:d07e1b4a2cf44849",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:29:frame:93661c57cd1a34e8",
+        "input": "ACTION4",
+        "width": 64,
+        "height": 64,
+        "kind": "slot_consumption",
+        "ink": 12,
+        "fieldBottom": 53,
+        "slots": [
+          {
+            "box": [
+              34,
+              53,
+              40,
+              59
+            ],
+            "before": [
+              12
+            ],
+            "after": []
+          }
+        ],
+        "beforeInventory": [
+          12
+        ],
+        "afterInventory": [],
+        "link": {
+          "from": [
+            44,
+            22
+          ],
+          "to": [
+            44,
+            16
+          ]
+        },
+        "boundary": {
+          "box": [
+            0,
+            0,
+            63,
+            9
+          ],
+          "side": "top",
+          "thickness": 10,
+          "beforePixels": 59,
+          "afterPixels": 0,
+          "beforeFrameIndex": 0,
+          "frameIndex": 22
+        },
+        "acquiredMarkRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:28:frame:d07e1b4a2cf44849",
+        "connectionRecorded": true
+      }
+    },
+    {
+      "action": 33,
+      "level": 4,
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:33:frame:a3793e6cb06877a5",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:34:frame:5ae46fbb151cc489",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:33:frame:a3793e6cb06877a5",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:30:frame:a7061e1ba65f2fd5",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:31:frame:6cc7d9beab116b18",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:32:frame:1de6d05eef68d181"
+        ],
+        "file": "lot5-artifacts/series-2.jsonl.audit.jsonl",
+        "offset": 73913040,
+        "bytes": 230262,
+        "sha256": "7ef18f5b622b48b84b576682edadb49b5457e5b66a05134b97e07f35e3cb983d"
+      },
+      "inherited": {
+        "why": "Up leads to the yellow marker matching the start on the chart from the room inferred at row 26, column 39 on the chart.",
+        "check": "Check whether this last connection advances the game, and look for a position mark that confirms the landing.",
+        "observed": "Aligning the charts on the starting mark at row 35, column 18 matches 6 visible connections. The position mark confirms the room at row 23, column 30 on the returned chart. This is the room previously projected at row 20, column 39 on the earlier chart."
+      },
+      "composed899": {
+        "why": "The map predicts that Up would reach the yellow mark at pixel (39, 20) from the inferred room at pixel (39, 26). The yellow mark at pixel (39, 20) matches the initial mark.",
+        "check": "Check whether the game records level completion. Check whether a visible position cue confirms the landing at the yellow mark at pixel (39, 20).",
+        "observed": "1127 pixels changed."
+      },
+      "proposed899": null,
+      "patched": {
+        "why": "The map predicts that Up would reach the yellow mark at pixel (39, 20) from the inferred room at pixel (39, 26). The yellow mark at pixel (39, 20) matches the initial mark.",
+        "check": "Check whether the game records level completion. Check whether a visible position cue confirms the landing at the yellow mark at pixel (39, 20).",
+        "observed": "The alignment of the maps at the initial mark at pixel (18, 35) matches 6 visible connections. The returned position cue confirms the room at pixel (30, 23). The room at pixel (30, 23) matches the projected room at pixel (39, 20) on the earlier map. The next route can begin from the room at pixel (30, 23)."
+      },
+      "returnFacts": {
+        "schema": "sic.chart-route-return.v1",
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:33:frame:a3793e6cb06877a5",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:34:frame:5ae46fbb151cc489",
+        "input": "ACTION1",
+        "width": 64,
+        "height": 64,
+        "kind": "registered_chart",
+        "earlierOrigin": [
+          26,
+          31
+        ],
+        "returnedOrigin": [
+          17,
+          34
+        ],
+        "earlierPitch": 6,
+        "returnedPitch": 6,
+        "earlierCandidates": [
+          [
+            38,
+            19
+          ]
+        ],
+        "earlierPosition": [
+          38,
+          19
+        ],
+        "currentPosition": [
+          29,
+          22
+        ],
+        "currentBox": [
+          27,
+          20,
+          31,
+          24
+        ],
+        "sharedConnections": [
+          {
+            "from": [
+              29,
+              28
+            ],
+            "to": [
+              29,
+              22
+            ]
+          },
+          {
+            "from": [
+              29,
+              28
+            ],
+            "to": [
+              23,
+              28
+            ]
+          },
+          {
+            "from": [
+              23,
+              34
+            ],
+            "to": [
+              23,
+              28
+            ]
+          },
+          {
+            "from": [
+              29,
+              34
+            ],
+            "to": [
+              29,
+              28
+            ]
+          },
+          {
+            "from": [
+              23,
+              34
+            ],
+            "to": [
+              17,
+              34
+            ]
+          },
+          {
+            "from": [
+              29,
+              34
+            ],
+            "to": [
+              23,
+              34
+            ]
+          }
+        ],
+        "retainedOpen": [],
+        "retainedVisits": []
+      }
+    },
+    {
+      "action": 37,
+      "level": 4,
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:37:frame:e05e1ba97e74ad0f",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:38:frame:accc2e5754c48b19",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:37:frame:e05e1ba97e74ad0f",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:30:frame:a7061e1ba65f2fd5",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:34:frame:5ae46fbb151cc489",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:35:frame:47ae145bb88c1bfc",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:36:frame:436e8315d2f0f662",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:31:frame:6cc7d9beab116b18"
+        ],
+        "file": "lot5-artifacts/series-2.jsonl.audit.jsonl",
+        "offset": 75132626,
+        "bytes": 448034,
+        "sha256": "bb977d995e61ef03c81257caf6a23804c82313774f9dd7e52895a7b8be95e975"
+      },
+      "inherited": {
+        "why": "Right starts the shortest usable route of 2 moves to the yellow marker matching the start from the room inferred at row 23, column 36 on the chart.",
+        "check": "Compare the returned room and any visible position mark with the next link in the chart.",
+        "observed": "The magenta mark disappeared from the inventory. The animation shows the same color disappear from part of the right boundary. The earlier test at the marker had added this color to a visible slot."
+      },
+      "composed899": {
+        "why": "Right begins the shortest route of 2 moves from the inferred room at pixel (36, 23) toward the yellow mark at pixel (48, 23). The yellow mark at pixel (48, 23) matches the initial mark.",
+        "check": "Compare the returned room with the next connection of the map. Check whether a visible position cue confirms the predicted room.",
+        "observed": "483 pixels changed."
+      },
+      "proposed899": null,
+      "patched": {
+        "why": "Right begins the shortest route of 2 moves from the inferred room at pixel (36, 23) toward the yellow mark at pixel (48, 23). The yellow mark at pixel (48, 23) matches the initial mark.",
+        "check": "Compare the returned room with the next connection of the map. Check whether a visible position cue confirms the predicted room.",
+        "observed": "Magenta disappeared from the slot at pixel (30, 57). The count of the magenta pixels at the rightmost border changed from 64 pixels to 0 pixels. The comparison of frame 1 and frame 23 showed the same change. The earlier test confirmed the appearance of magenta at the slot. The change of the rightmost border supports the opening of the magenta connection. The next route can include the magenta connection between the room at pixel (42, 23) and the room at pixel (48, 23)."
+      },
+      "returnFacts": {
+        "schema": "sic.chart-route-return.v1",
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:37:frame:e05e1ba97e74ad0f",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:38:frame:accc2e5754c48b19",
+        "input": "ACTION4",
+        "width": 64,
+        "height": 64,
+        "kind": "slot_consumption",
+        "ink": 6,
+        "fieldBottom": 53,
+        "slots": [
+          {
+            "box": [
+              26,
+              53,
+              32,
+              59
+            ],
+            "before": [
+              6
+            ],
+            "after": []
+          }
+        ],
+        "beforeInventory": [
+          6
+        ],
+        "afterInventory": [],
+        "link": {
+          "from": [
+            41,
+            22
+          ],
+          "to": [
+            47,
+            22
+          ]
+        },
+        "boundary": {
+          "box": [
+            54,
+            0,
+            63,
+            52
+          ],
+          "side": "right",
+          "thickness": 10,
+          "beforePixels": 64,
+          "afterPixels": 0,
+          "beforeFrameIndex": 0,
+          "frameIndex": 22
+        },
+        "acquiredMarkRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:36:frame:436e8315d2f0f662",
+        "connectionRecorded": true
+      }
+    },
+    {
+      "action": 42,
+      "level": 5,
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:42:frame:3c18a81223c7a00e",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:43:frame:daac470d8191727c",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:42:frame:3c18a81223c7a00e",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:39:frame:f1ebc5cac04d10c5",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:40:frame:674575ad7a8a5046",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:41:frame:8dd9b5826e8dd74d"
+        ],
+        "file": "lot5-artifacts/series-2.jsonl.audit.jsonl",
+        "offset": 76938912,
+        "bytes": 240326,
+        "sha256": "24d38f34257f4097f8de235fafcbe98b6d1317464b1d274259641cf2730f2eb9"
+      },
+      "inherited": {
+        "why": "Up leads to the yellow marker matching the start on the chart from the room inferred at row 26, column 39 on the chart.",
+        "check": "Check whether this last connection advances the game, and look for a position mark that confirms the landing.",
+        "observed": "Aligning the charts on the starting mark at row 35, column 21 matches 6 visible connections. The position mark confirms the room at row 23, column 33 on the returned chart. This is the room previously projected at row 20, column 39 on the earlier chart."
+      },
+      "composed899": {
+        "why": "The map predicts that Up would reach the yellow mark at pixel (39, 20) from the inferred room at pixel (39, 26). The yellow mark at pixel (39, 20) matches the initial mark.",
+        "check": "Check whether the game records level completion. Check whether a visible position cue confirms the landing at the yellow mark at pixel (39, 20).",
+        "observed": "688 pixels changed."
+      },
+      "proposed899": null,
+      "patched": {
+        "why": "The map predicts that Up would reach the yellow mark at pixel (39, 20) from the inferred room at pixel (39, 26). The yellow mark at pixel (39, 20) matches the initial mark.",
+        "check": "Check whether the game records level completion. Check whether a visible position cue confirms the landing at the yellow mark at pixel (39, 20).",
+        "observed": "The alignment of the maps at the initial mark at pixel (21, 35) matches 6 visible connections. The returned position cue confirms the room at pixel (33, 23). The room at pixel (33, 23) matches the projected room at pixel (39, 20) on the earlier map. The next route can begin from the room at pixel (33, 23)."
+      },
+      "returnFacts": {
+        "schema": "sic.chart-route-return.v1",
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:42:frame:3c18a81223c7a00e",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:43:frame:daac470d8191727c",
+        "input": "ACTION1",
+        "width": 64,
+        "height": 64,
+        "kind": "registered_chart",
+        "earlierOrigin": [
+          26,
+          31
+        ],
+        "returnedOrigin": [
+          20,
+          34
+        ],
+        "earlierPitch": 6,
+        "returnedPitch": 6,
+        "earlierCandidates": [
+          [
+            38,
+            19
+          ]
+        ],
+        "earlierPosition": [
+          38,
+          19
+        ],
+        "currentPosition": [
+          32,
+          22
+        ],
+        "currentBox": [
+          30,
+          20,
+          34,
+          24
+        ],
+        "sharedConnections": [
+          {
+            "from": [
+              32,
+              28
+            ],
+            "to": [
+              32,
+              22
+            ]
+          },
+          {
+            "from": [
+              32,
+              28
+            ],
+            "to": [
+              26,
+              28
+            ]
+          },
+          {
+            "from": [
+              26,
+              34
+            ],
+            "to": [
+              26,
+              28
+            ]
+          },
+          {
+            "from": [
+              32,
+              34
+            ],
+            "to": [
+              32,
+              28
+            ]
+          },
+          {
+            "from": [
+              26,
+              34
+            ],
+            "to": [
+              20,
+              34
+            ]
+          },
+          {
+            "from": [
+              32,
+              34
+            ],
+            "to": [
+              26,
+              34
+            ]
+          }
+        ],
+        "retainedOpen": [],
+        "retainedVisits": []
+      }
+    },
+    {
+      "action": 44,
+      "level": 5,
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:44:frame:518e306fba0de724",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:45:frame:9946ebb9bea93159",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:44:frame:518e306fba0de724",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:39:frame:f1ebc5cac04d10c5",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:41:frame:8dd9b5826e8dd74d",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:42:frame:3c18a81223c7a00e",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:43:frame:daac470d8191727c",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:40:frame:674575ad7a8a5046"
+        ],
+        "file": "lot5-artifacts/series-2.jsonl.audit.jsonl",
+        "offset": 77551420,
+        "bytes": 366333,
+        "sha256": "a0b215b1f4d245df14366604d5cf5949a6ba693cc315521dd0f2fd61649bbfe6"
+      },
+      "inherited": {
+        "why": "Down starts the shortest usable route of 4 moves to the yellow marker matching the start from the room inferred at row 17, column 33 on the chart.",
+        "check": "Compare the returned room and any visible position mark with the next link in the chart.",
+        "observed": "Aligning the charts on the starting mark at row 35, column 21 matches 12 visible connections. The position mark confirms the room at row 23, column 33 on the returned chart."
+      },
+      "composed899": {
+        "why": "Down begins the shortest route of 4 moves from the inferred room at pixel (33, 17) toward the yellow mark at pixel (45, 17). The yellow mark at pixel (45, 17) matches the initial mark.",
+        "check": "Compare the returned room with the next connection of the map. Check whether a visible position cue confirms the predicted room.",
+        "observed": "1031 pixels changed."
+      },
+      "proposed899": null,
+      "patched": {
+        "why": "Down begins the shortest route of 4 moves from the inferred room at pixel (33, 17) toward the yellow mark at pixel (45, 17). The yellow mark at pixel (45, 17) matches the initial mark.",
+        "check": "Compare the returned room with the next connection of the map. Check whether a visible position cue confirms the predicted room.",
+        "observed": "The alignment of the maps at the initial mark at pixel (21, 35) matches 12 visible connections. The returned position cue confirms the room at pixel (33, 23). SIC keeps 1 recorded visit. The next route can begin from the room at pixel (33, 23)."
+      },
+      "returnFacts": {
+        "schema": "sic.chart-route-return.v1",
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:44:frame:518e306fba0de724",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:45:frame:9946ebb9bea93159",
+        "input": "ACTION2",
+        "width": 64,
+        "height": 64,
+        "kind": "registered_chart",
+        "earlierOrigin": [
+          20,
+          34
+        ],
+        "returnedOrigin": [
+          20,
+          34
+        ],
+        "earlierPitch": 6,
+        "returnedPitch": 6,
+        "earlierCandidates": [
+          [
+            32,
+            22
+          ]
+        ],
+        "earlierPosition": [
+          32,
+          22
+        ],
+        "currentPosition": [
+          32,
+          22
+        ],
+        "currentBox": [
+          30,
+          20,
+          34,
+          24
+        ],
+        "sharedConnections": [
+          {
+            "from": [
+              32,
+              22
+            ],
+            "to": [
+              32,
+              16
+            ]
+          },
+          {
+            "from": [
+              44,
+              22
+            ],
+            "to": [
+              44,
+              16
+            ]
+          },
+          {
+            "from": [
+              38,
+              22
+            ],
+            "to": [
+              32,
+              22
+            ]
+          },
+          {
+            "from": [
+              32,
+              28
+            ],
+            "to": [
+              32,
+              22
+            ]
+          },
+          {
+            "from": [
+              44,
+              22
+            ],
+            "to": [
+              38,
+              22
+            ]
+          },
+          {
+            "from": [
+              38,
+              28
+            ],
+            "to": [
+              38,
+              22
+            ]
+          },
+          {
+            "from": [
+              32,
+              28
+            ],
+            "to": [
+              26,
+              28
+            ]
+          },
+          {
+            "from": [
+              26,
+              34
+            ],
+            "to": [
+              26,
+              28
+            ]
+          },
+          {
+            "from": [
+              38,
+              28
+            ],
+            "to": [
+              32,
+              28
+            ]
+          },
+          {
+            "from": [
+              32,
+              34
+            ],
+            "to": [
+              32,
+              28
+            ]
+          },
+          {
+            "from": [
+              26,
+              34
+            ],
+            "to": [
+              20,
+              34
+            ]
+          },
+          {
+            "from": [
+              32,
+              34
+            ],
+            "to": [
+              26,
+              34
+            ]
+          }
+        ],
+        "retainedOpen": [],
+        "retainedVisits": [
+          [
+            32,
+            16
+          ]
+        ]
+      }
+    },
+    {
+      "action": 45,
+      "level": 5,
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:45:frame:9946ebb9bea93159",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:46:frame:7a6324c71a26f469",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:45:frame:9946ebb9bea93159",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:39:frame:f1ebc5cac04d10c5",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:42:frame:3c18a81223c7a00e",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:43:frame:daac470d8191727c",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:44:frame:518e306fba0de724",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:40:frame:674575ad7a8a5046"
+        ],
+        "file": "lot5-artifacts/series-2.jsonl.audit.jsonl",
+        "offset": 77917753,
+        "bytes": 454390,
+        "sha256": "377df2b8decacde195340f11faff1b7054a811aedffcc95138afd53b94526c5e"
+      },
+      "inherited": {
+        "why": "Right starts the shortest usable route of 3 moves to the yellow marker matching the start from the room marked at row 23, column 33 on the returned chart.",
+        "check": "Compare the returned room and any visible position mark with the next link in the chart.",
+        "observed": "The cyan mark disappeared from the inventory. The animation shows the same color disappear from part of the right boundary. The earlier test at the marker had added this color to a visible slot."
+      },
+      "composed899": {
+        "why": "Right begins the shortest route of 3 moves from the marked room at pixel (33, 23) toward the yellow mark at pixel (45, 17). The yellow mark at pixel (45, 17) matches the initial mark.",
+        "check": "Compare the returned room with the next connection of the map. Check whether a visible position cue confirms the predicted room.",
+        "observed": "1043 pixels changed."
+      },
+      "proposed899": null,
+      "patched": {
+        "why": "Right begins the shortest route of 3 moves from the marked room at pixel (33, 23) toward the yellow mark at pixel (45, 17). The yellow mark at pixel (45, 17) matches the initial mark.",
+        "check": "Compare the returned room with the next connection of the map. Check whether a visible position cue confirms the predicted room.",
+        "observed": "Cyan disappeared from the slot at pixel (22, 57). The count of the cyan pixels at the rightmost border changed from 66 pixels to 0 pixels. The comparison of frame 1 and frame 23 showed the same change. The earlier test confirmed the appearance of cyan at the slot. The change of the rightmost border supports the opening of the cyan connection. The next route can include the cyan connection between the room at pixel (39, 23) and the room at pixel (45, 23)."
+      },
+      "returnFacts": {
+        "schema": "sic.chart-route-return.v1",
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:45:frame:9946ebb9bea93159",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:46:frame:7a6324c71a26f469",
+        "input": "ACTION4",
+        "width": 64,
+        "height": 64,
+        "kind": "slot_consumption",
+        "ink": 10,
+        "fieldBottom": 53,
+        "slots": [
+          {
+            "box": [
+              18,
+              53,
+              24,
+              59
+            ],
+            "before": [
+              10
+            ],
+            "after": []
+          }
+        ],
+        "beforeInventory": [
+          10
+        ],
+        "afterInventory": [],
+        "link": {
+          "from": [
+            38,
+            22
+          ],
+          "to": [
+            44,
+            22
+          ]
+        },
+        "boundary": {
+          "box": [
+            54,
+            0,
+            63,
+            52
+          ],
+          "side": "right",
+          "thickness": 10,
+          "beforePixels": 66,
+          "afterPixels": 0,
+          "beforeFrameIndex": 0,
+          "frameIndex": 22
+        },
+        "acquiredMarkRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:44:frame:518e306fba0de724",
+        "connectionRecorded": true
+      }
+    },
+    {
+      "action": 47,
+      "level": 5,
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:47:frame:1f755b6a210370e3",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:48:frame:c632cc8536aabc2a",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:47:frame:1f755b6a210370e3",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:39:frame:f1ebc5cac04d10c5",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:44:frame:518e306fba0de724",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:45:frame:9946ebb9bea93159",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:46:frame:7a6324c71a26f469",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:40:frame:674575ad7a8a5046"
+        ],
+        "file": "lot5-artifacts/series-2.jsonl.audit.jsonl",
+        "offset": 78818774,
+        "bytes": 253766,
+        "sha256": "c025453a7ba24e2b651c5fce31289e2176897069b78ac9c88a81688b06f03984"
+      },
+      "inherited": {
+        "why": "Up leads to the yellow marker matching the start on the chart from the room inferred at row 23, column 45 on the chart.",
+        "check": "Check whether this last connection advances the game, and look for a position mark that confirms the landing.",
+        "observed": "Aligning the charts on the starting mark at row 38, column 15 matches 12 visible connections. The position mark confirms the room at row 20, column 39 on the returned chart. This is the room previously projected at row 17, column 45 on the earlier chart."
+      },
+      "composed899": {
+        "why": "The map predicts that Up would reach the yellow mark at pixel (45, 17) from the inferred room at pixel (45, 23). The yellow mark at pixel (45, 17) matches the initial mark.",
+        "check": "Check whether the game records level completion. Check whether a visible position cue confirms the landing at the yellow mark at pixel (45, 17).",
+        "observed": "1211 pixels changed."
+      },
+      "proposed899": null,
+      "patched": {
+        "why": "The map predicts that Up would reach the yellow mark at pixel (45, 17) from the inferred room at pixel (45, 23). The yellow mark at pixel (45, 17) matches the initial mark.",
+        "check": "Check whether the game records level completion. Check whether a visible position cue confirms the landing at the yellow mark at pixel (45, 17).",
+        "observed": "The alignment of the maps at the initial mark at pixel (15, 38) matches 12 visible connections. The returned position cue confirms the room at pixel (39, 20). The room at pixel (39, 20) matches the projected room at pixel (45, 17) on the earlier map. SIC keeps 1 open connection for the next route. SIC keeps 1 recorded visit. The next route can begin from the room at pixel (39, 20)."
+      },
+      "returnFacts": {
+        "schema": "sic.chart-route-return.v1",
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:47:frame:1f755b6a210370e3",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:48:frame:c632cc8536aabc2a",
+        "input": "ACTION1",
+        "width": 64,
+        "height": 64,
+        "kind": "registered_chart",
+        "earlierOrigin": [
+          20,
+          34
+        ],
+        "returnedOrigin": [
+          14,
+          37
+        ],
+        "earlierPitch": 6,
+        "returnedPitch": 6,
+        "earlierCandidates": [
+          [
+            44,
+            16
+          ]
+        ],
+        "earlierPosition": [
+          44,
+          16
+        ],
+        "currentPosition": [
+          38,
+          19
+        ],
+        "currentBox": [
+          36,
+          17,
+          40,
+          21
+        ],
+        "sharedConnections": [
+          {
+            "from": [
+              26,
+              25
+            ],
+            "to": [
+              26,
+              19
+            ]
+          },
+          {
+            "from": [
+              38,
+              25
+            ],
+            "to": [
+              38,
+              19
+            ]
+          },
+          {
+            "from": [
+              32,
+              25
+            ],
+            "to": [
+              26,
+              25
+            ]
+          },
+          {
+            "from": [
+              26,
+              31
+            ],
+            "to": [
+              26,
+              25
+            ]
+          },
+          {
+            "from": [
+              38,
+              25
+            ],
+            "to": [
+              32,
+              25
+            ]
+          },
+          {
+            "from": [
+              32,
+              31
+            ],
+            "to": [
+              32,
+              25
+            ]
+          },
+          {
+            "from": [
+              26,
+              31
+            ],
+            "to": [
+              20,
+              31
+            ]
+          },
+          {
+            "from": [
+              20,
+              37
+            ],
+            "to": [
+              20,
+              31
+            ]
+          },
+          {
+            "from": [
+              32,
+              31
+            ],
+            "to": [
+              26,
+              31
+            ]
+          },
+          {
+            "from": [
+              26,
+              37
+            ],
+            "to": [
+              26,
+              31
+            ]
+          },
+          {
+            "from": [
+              20,
+              37
+            ],
+            "to": [
+              14,
+              37
+            ]
+          },
+          {
+            "from": [
+              26,
+              37
+            ],
+            "to": [
+              20,
+              37
+            ]
+          }
+        ],
+        "retainedOpen": [
+          {
+            "from": [
+              32,
+              25
+            ],
+            "to": [
+              38,
+              25
+            ]
+          }
+        ],
+        "retainedVisits": [
+          [
+            26,
+            19
+          ]
+        ]
+      }
+    },
+    {
+      "action": 49,
+      "level": 5,
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:49:frame:75275bf168d3c2b3",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:50:frame:bd0276d1e567aa28",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:49:frame:75275bf168d3c2b3",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:39:frame:f1ebc5cac04d10c5",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:46:frame:7a6324c71a26f469",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:47:frame:1f755b6a210370e3",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:48:frame:c632cc8536aabc2a",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:40:frame:674575ad7a8a5046"
+        ],
+        "file": "lot5-artifacts/series-2.jsonl.audit.jsonl",
+        "offset": 79455709,
+        "bytes": 379264,
+        "sha256": "706974922fcdff56e52f22ae60a29d3c3e2ebd3516506c94bd00504b5768130e"
+      },
+      "inherited": {
+        "why": "Down starts the shortest usable route of 4 moves to the yellow marker matching the start from the room inferred at row 14, column 39 on the chart.",
+        "check": "Compare the returned room and any visible position mark with the next link in the chart.",
+        "observed": "Aligning the charts on the starting mark at row 38, column 15 matches 20 visible connections. The position mark confirms the room at row 20, column 39 on the returned chart."
+      },
+      "composed899": {
+        "why": "Down begins the shortest route of 4 moves from the inferred room at pixel (39, 14) toward the yellow mark at pixel (51, 14). The yellow mark at pixel (51, 14) matches the initial mark.",
+        "check": "Compare the returned room with the next connection of the map. Check whether a visible position cue confirms the predicted room.",
+        "observed": "1178 pixels changed."
+      },
+      "proposed899": null,
+      "patched": {
+        "why": "Down begins the shortest route of 4 moves from the inferred room at pixel (39, 14) toward the yellow mark at pixel (51, 14). The yellow mark at pixel (51, 14) matches the initial mark.",
+        "check": "Compare the returned room with the next connection of the map. Check whether a visible position cue confirms the predicted room.",
+        "observed": "The alignment of the maps at the initial mark at pixel (15, 38) matches 20 visible connections. The returned position cue confirms the room at pixel (39, 20). SIC keeps 1 open connection for the next route. SIC keeps 2 recorded visits. The next route can begin from the room at pixel (39, 20)."
+      },
+      "returnFacts": {
+        "schema": "sic.chart-route-return.v1",
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:49:frame:75275bf168d3c2b3",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:50:frame:bd0276d1e567aa28",
+        "input": "ACTION2",
+        "width": 64,
+        "height": 64,
+        "kind": "registered_chart",
+        "earlierOrigin": [
+          14,
+          37
+        ],
+        "returnedOrigin": [
+          14,
+          37
+        ],
+        "earlierPitch": 6,
+        "returnedPitch": 6,
+        "earlierCandidates": [
+          [
+            38,
+            19
+          ]
+        ],
+        "earlierPosition": [
+          38,
+          19
+        ],
+        "currentPosition": [
+          38,
+          19
+        ],
+        "currentBox": [
+          36,
+          17,
+          40,
+          21
+        ],
+        "sharedConnections": [
+          {
+            "from": [
+              38,
+              19
+            ],
+            "to": [
+              38,
+              13
+            ]
+          },
+          {
+            "from": [
+              50,
+              19
+            ],
+            "to": [
+              50,
+              13
+            ]
+          },
+          {
+            "from": [
+              26,
+              25
+            ],
+            "to": [
+              26,
+              19
+            ]
+          },
+          {
+            "from": [
+              44,
+              19
+            ],
+            "to": [
+              38,
+              19
+            ]
+          },
+          {
+            "from": [
+              38,
+              25
+            ],
+            "to": [
+              38,
+              19
+            ]
+          },
+          {
+            "from": [
+              50,
+              19
+            ],
+            "to": [
+              44,
+              19
+            ]
+          },
+          {
+            "from": [
+              44,
+              25
+            ],
+            "to": [
+              44,
+              19
+            ]
+          },
+          {
+            "from": [
+              50,
+              25
+            ],
+            "to": [
+              50,
+              19
+            ]
+          },
+          {
+            "from": [
+              32,
+              25
+            ],
+            "to": [
+              26,
+              25
+            ]
+          },
+          {
+            "from": [
+              26,
+              31
+            ],
+            "to": [
+              26,
+              25
+            ]
+          },
+          {
+            "from": [
+              38,
+              25
+            ],
+            "to": [
+              32,
+              25
+            ]
+          },
+          {
+            "from": [
+              32,
+              31
+            ],
+            "to": [
+              32,
+              25
+            ]
+          },
+          {
+            "from": [
+              44,
+              25
+            ],
+            "to": [
+              38,
+              25
+            ]
+          },
+          {
+            "from": [
+              50,
+              25
+            ],
+            "to": [
+              44,
+              25
+            ]
+          },
+          {
+            "from": [
+              26,
+              31
+            ],
+            "to": [
+              20,
+              31
+            ]
+          },
+          {
+            "from": [
+              20,
+              37
+            ],
+            "to": [
+              20,
+              31
+            ]
+          },
+          {
+            "from": [
+              32,
+              31
+            ],
+            "to": [
+              26,
+              31
+            ]
+          },
+          {
+            "from": [
+              26,
+              37
+            ],
+            "to": [
+              26,
+              31
+            ]
+          },
+          {
+            "from": [
+              20,
+              37
+            ],
+            "to": [
+              14,
+              37
+            ]
+          },
+          {
+            "from": [
+              26,
+              37
+            ],
+            "to": [
+              20,
+              37
+            ]
+          }
+        ],
+        "retainedOpen": [
+          {
+            "from": [
+              32,
+              25
+            ],
+            "to": [
+              38,
+              25
+            ]
+          }
+        ],
+        "retainedVisits": [
+          [
+            38,
+            13
+          ],
+          [
+            26,
+            19
+          ]
+        ]
+      }
+    },
+    {
+      "action": 51,
+      "level": 5,
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:51:frame:bb5fd67ca16be346",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:52:frame:56bde0fd1f8e1c86",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:51:frame:bb5fd67ca16be346",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:39:frame:f1ebc5cac04d10c5",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:48:frame:c632cc8536aabc2a",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:49:frame:75275bf168d3c2b3",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:50:frame:bd0276d1e567aa28",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:40:frame:674575ad7a8a5046"
+        ],
+        "file": "lot5-artifacts/series-2.jsonl.audit.jsonl",
+        "offset": 80101335,
+        "bytes": 463358,
+        "sha256": "18f659576f8b962aece124d70fe68fee6a117aad46c4abb6fbb2c0c75164dc5a"
+      },
+      "inherited": {
+        "why": "Right starts the shortest usable route of 2 moves to the yellow marker matching the start from the room inferred at row 20, column 45 on the chart.",
+        "check": "Compare the returned room and any visible position mark with the next link in the chart.",
+        "observed": "The orange mark disappeared from the inventory. The animation shows the same color disappear from part of the top boundary. The earlier test at the marker had added this color to a visible slot."
+      },
+      "composed899": {
+        "why": "Right begins the shortest route of 2 moves from the inferred room at pixel (45, 20) toward the yellow mark at pixel (51, 14). The yellow mark at pixel (51, 14) matches the initial mark.",
+        "check": "Compare the returned room with the next connection of the map. Check whether a visible position cue confirms the predicted room.",
+        "observed": "845 pixels changed."
+      },
+      "proposed899": null,
+      "patched": {
+        "why": "Right begins the shortest route of 2 moves from the inferred room at pixel (45, 20) toward the yellow mark at pixel (51, 14). The yellow mark at pixel (51, 14) matches the initial mark.",
+        "check": "Compare the returned room with the next connection of the map. Check whether a visible position cue confirms the predicted room.",
+        "observed": "Orange disappeared from the slot at pixel (38, 57). The count of the orange pixels at the top border changed from 59 pixels to 0 pixels. The comparison of frame 1 and frame 23 showed the same change. The earlier test confirmed the appearance of orange at the slot. The change of the top border supports the opening of the orange connection. The next route can include the orange connection between the room at pixel (51, 20) and the room at pixel (51, 14)."
+      },
+      "returnFacts": {
+        "schema": "sic.chart-route-return.v1",
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:51:frame:bb5fd67ca16be346",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:52:frame:56bde0fd1f8e1c86",
+        "input": "ACTION4",
+        "width": 64,
+        "height": 64,
+        "kind": "slot_consumption",
+        "ink": 12,
+        "fieldBottom": 53,
+        "slots": [
+          {
+            "box": [
+              34,
+              53,
+              40,
+              59
+            ],
+            "before": [
+              12
+            ],
+            "after": []
+          }
+        ],
+        "beforeInventory": [
+          12
+        ],
+        "afterInventory": [],
+        "link": {
+          "from": [
+            50,
+            19
+          ],
+          "to": [
+            50,
+            13
+          ]
+        },
+        "boundary": {
+          "box": [
+            0,
+            0,
+            63,
+            9
+          ],
+          "side": "top",
+          "thickness": 10,
+          "beforePixels": 59,
+          "afterPixels": 0,
+          "beforeFrameIndex": 0,
+          "frameIndex": 22
+        },
+        "acquiredMarkRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:49:frame:75275bf168d3c2b3",
+        "connectionRecorded": true
+      }
+    },
+    {
+      "action": 56,
+      "level": 6,
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:56:frame:8514c2a081a825a8",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:57:frame:afd1bca0f4518feb",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:56:frame:8514c2a081a825a8",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:53:frame:e407a593b514e466",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:54:frame:15be9cd8e9e08192",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:55:frame:3fa516031584be16"
+        ],
+        "file": "lot5-artifacts/series-2.jsonl.audit.jsonl",
+        "offset": 81925168,
+        "bytes": 241710,
+        "sha256": "812914ea22dd265246270c5b3917e8ba979bac7ce47a5153c7e5c69848ac6423"
+      },
+      "inherited": {
+        "why": "Up leads to the yellow marker matching the start on the chart from the room inferred at row 26, column 39 on the chart.",
+        "check": "Check whether this last connection advances the game, and look for a position mark that confirms the landing.",
+        "observed": "Aligning the charts on the starting mark at row 38, column 12 matches 6 visible connections. The position mark confirms the room at row 26, column 24 on the returned chart. This is the room previously projected at row 20, column 39 on the earlier chart."
+      },
+      "composed899": {
+        "why": "The map predicts that Up would reach the yellow mark at pixel (39, 20) from the inferred room at pixel (39, 26). The yellow mark at pixel (39, 20) matches the initial mark.",
+        "check": "Check whether the game records level completion. Check whether a visible position cue confirms the landing at the yellow mark at pixel (39, 20).",
+        "observed": "1199 pixels changed."
+      },
+      "proposed899": null,
+      "patched": {
+        "why": "The map predicts that Up would reach the yellow mark at pixel (39, 20) from the inferred room at pixel (39, 26). The yellow mark at pixel (39, 20) matches the initial mark.",
+        "check": "Check whether the game records level completion. Check whether a visible position cue confirms the landing at the yellow mark at pixel (39, 20).",
+        "observed": "The alignment of the maps at the initial mark at pixel (12, 38) matches 6 visible connections. The returned position cue confirms the room at pixel (24, 26). The room at pixel (24, 26) matches the projected room at pixel (39, 20) on the earlier map. The next route can begin from the room at pixel (24, 26)."
+      },
+      "returnFacts": {
+        "schema": "sic.chart-route-return.v1",
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:56:frame:8514c2a081a825a8",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:57:frame:afd1bca0f4518feb",
+        "input": "ACTION1",
+        "width": 64,
+        "height": 64,
+        "kind": "registered_chart",
+        "earlierOrigin": [
+          26,
+          31
+        ],
+        "returnedOrigin": [
+          11,
+          37
+        ],
+        "earlierPitch": 6,
+        "returnedPitch": 6,
+        "earlierCandidates": [
+          [
+            38,
+            19
+          ]
+        ],
+        "earlierPosition": [
+          38,
+          19
+        ],
+        "currentPosition": [
+          23,
+          25
+        ],
+        "currentBox": [
+          21,
+          23,
+          25,
+          27
+        ],
+        "sharedConnections": [
+          {
+            "from": [
+              23,
+              31
+            ],
+            "to": [
+              23,
+              25
+            ]
+          },
+          {
+            "from": [
+              23,
+              31
+            ],
+            "to": [
+              17,
+              31
+            ]
+          },
+          {
+            "from": [
+              17,
+              37
+            ],
+            "to": [
+              17,
+              31
+            ]
+          },
+          {
+            "from": [
+              23,
+              37
+            ],
+            "to": [
+              23,
+              31
+            ]
+          },
+          {
+            "from": [
+              17,
+              37
+            ],
+            "to": [
+              11,
+              37
+            ]
+          },
+          {
+            "from": [
+              23,
+              37
+            ],
+            "to": [
+              17,
+              37
+            ]
+          }
+        ],
+        "retainedOpen": [],
+        "retainedVisits": []
+      }
+    },
+    {
+      "action": 58,
+      "level": 6,
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:58:frame:fe9e6a1b52076c6f",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:59:frame:98006c162e39933a",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:58:frame:fe9e6a1b52076c6f",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:53:frame:e407a593b514e466",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:55:frame:3fa516031584be16",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:56:frame:8514c2a081a825a8",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:57:frame:afd1bca0f4518feb",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:54:frame:15be9cd8e9e08192"
+        ],
+        "file": "lot5-artifacts/series-2.jsonl.audit.jsonl",
+        "offset": 82542593,
+        "bytes": 376900,
+        "sha256": "7d396e3cf5d9fba3e4126e4cafee347adbfcd2cde2e8ba3f061b77b838b8a929"
+      },
+      "inherited": {
+        "why": "Visit the magenta marker before the destination. Its color matches a link and is absent from the visible slots. Down starts the 6-move route to the marker.",
+        "check": "Look for a position mark on this step. The planned arrival at the marker should add magenta to a visible slot.",
+        "observed": "Aligning the charts on the starting mark at row 38, column 12 matches 18 visible connections. The position mark confirms the room at row 26, column 24 on the returned chart."
+      },
+      "composed899": {
+        "why": "The color of the magenta mark at pixel (42, 14) matches the color of the unverified connection. The visible slots do not contain magenta. Down begins the shortest route of 6 moves toward the magenta mark at pixel (42, 14) to test the matching mark before the destination.",
+        "check": "Check whether a visible position cue confirms the next room on the map. A visible slot should contain magenta after the planned arrival at the magenta mark at pixel (42, 14).",
+        "observed": "801 pixels changed."
+      },
+      "proposed899": null,
+      "patched": {
+        "why": "The color of the magenta mark at pixel (42, 14) matches the color of the unverified connection. The visible slots do not contain magenta. Down begins the shortest route of 6 moves toward the magenta mark at pixel (42, 14) to test the matching mark before the destination.",
+        "check": "Check whether a visible position cue confirms the next room on the map. A visible slot should contain magenta after the planned arrival at the magenta mark at pixel (42, 14).",
+        "observed": "The alignment of the maps at the initial mark at pixel (12, 38) matches 18 visible connections. The returned position cue confirms the room at pixel (24, 26). SIC keeps 1 recorded visit. The next route can begin from the room at pixel (24, 26)."
+      },
+      "returnFacts": {
+        "schema": "sic.chart-route-return.v1",
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:58:frame:fe9e6a1b52076c6f",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:59:frame:98006c162e39933a",
+        "input": "ACTION2",
+        "width": 64,
+        "height": 64,
+        "kind": "registered_chart",
+        "earlierOrigin": [
+          11,
+          37
+        ],
+        "returnedOrigin": [
+          11,
+          37
+        ],
+        "earlierPitch": 6,
+        "returnedPitch": 6,
+        "earlierCandidates": [
+          [
+            23,
+            25
+          ]
+        ],
+        "earlierPosition": [
+          23,
+          25
+        ],
+        "currentPosition": [
+          23,
+          25
+        ],
+        "currentBox": [
+          21,
+          23,
+          25,
+          27
+        ],
+        "sharedConnections": [
+          {
+            "from": [
+              41,
+              19
+            ],
+            "to": [
+              41,
+              13
+            ]
+          },
+          {
+            "from": [
+              29,
+              19
+            ],
+            "to": [
+              23,
+              19
+            ]
+          },
+          {
+            "from": [
+              23,
+              25
+            ],
+            "to": [
+              23,
+              19
+            ]
+          },
+          {
+            "from": [
+              35,
+              19
+            ],
+            "to": [
+              29,
+              19
+            ]
+          },
+          {
+            "from": [
+              29,
+              25
+            ],
+            "to": [
+              29,
+              19
+            ]
+          },
+          {
+            "from": [
+              41,
+              19
+            ],
+            "to": [
+              35,
+              19
+            ]
+          },
+          {
+            "from": [
+              35,
+              25
+            ],
+            "to": [
+              35,
+              19
+            ]
+          },
+          {
+            "from": [
+              47,
+              19
+            ],
+            "to": [
+              41,
+              19
+            ]
+          },
+          {
+            "from": [
+              53,
+              19
+            ],
+            "to": [
+              47,
+              19
+            ]
+          },
+          {
+            "from": [
+              29,
+              25
+            ],
+            "to": [
+              23,
+              25
+            ]
+          },
+          {
+            "from": [
+              23,
+              31
+            ],
+            "to": [
+              23,
+              25
+            ]
+          },
+          {
+            "from": [
+              35,
+              25
+            ],
+            "to": [
+              29,
+              25
+            ]
+          },
+          {
+            "from": [
+              35,
+              31
+            ],
+            "to": [
+              35,
+              25
+            ]
+          },
+          {
+            "from": [
+              23,
+              31
+            ],
+            "to": [
+              17,
+              31
+            ]
+          },
+          {
+            "from": [
+              17,
+              37
+            ],
+            "to": [
+              17,
+              31
+            ]
+          },
+          {
+            "from": [
+              23,
+              37
+            ],
+            "to": [
+              23,
+              31
+            ]
+          },
+          {
+            "from": [
+              17,
+              37
+            ],
+            "to": [
+              11,
+              37
+            ]
+          },
+          {
+            "from": [
+              23,
+              37
+            ],
+            "to": [
+              17,
+              37
+            ]
+          }
+        ],
+        "retainedOpen": [],
+        "retainedVisits": [
+          [
+            23,
+            19
+          ]
+        ]
+      }
+    },
+    {
+      "action": 59,
+      "level": 6,
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:59:frame:98006c162e39933a",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:60:frame:6b6851ad0556f71b",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:59:frame:98006c162e39933a",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:53:frame:e407a593b514e466",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:56:frame:8514c2a081a825a8",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:57:frame:afd1bca0f4518feb",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:58:frame:fe9e6a1b52076c6f",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:54:frame:15be9cd8e9e08192"
+        ],
+        "file": "lot5-artifacts/series-2.jsonl.audit.jsonl",
+        "offset": 82919493,
+        "bytes": 469490,
+        "sha256": "9704fc829497265a6d3cd3b2da049a8ef1434e4fbd17f5c25c682046b2ed25d9"
+      },
+      "inherited": {
+        "why": "Visit the magenta marker before the destination. Its color matches a link and is absent from the visible slots. Right starts the 5-move route to the marker.",
+        "check": "Look for a position mark on this step. The planned arrival at the marker should add magenta to a visible slot.",
+        "observed": "The cyan mark disappeared from the inventory. The animation shows the same color disappear from part of the right boundary. The earlier test at the marker had added this color to a visible slot."
+      },
+      "composed899": {
+        "why": "The color of the magenta mark at pixel (42, 14) matches the color of the unverified connection. The visible slots do not contain magenta. Right begins the shortest route of 5 moves toward the magenta mark at pixel (42, 14) to test the matching mark before the destination.",
+        "check": "Check whether a visible position cue confirms the next room on the map. A visible slot should contain magenta after the planned arrival at the magenta mark at pixel (42, 14).",
+        "observed": "1202 pixels changed."
+      },
+      "proposed899": null,
+      "patched": {
+        "why": "The color of the magenta mark at pixel (42, 14) matches the color of the unverified connection. The visible slots do not contain magenta. Right begins the shortest route of 5 moves toward the magenta mark at pixel (42, 14) to test the matching mark before the destination.",
+        "check": "Check whether a visible position cue confirms the next room on the map. A visible slot should contain magenta after the planned arrival at the magenta mark at pixel (42, 14).",
+        "observed": "Cyan disappeared from the slot at pixel (22, 57). The count of the cyan pixels at the rightmost border changed from 66 pixels to 0 pixels. The comparison of frame 1 and frame 23 showed the same change. The earlier test confirmed the appearance of cyan at the slot. The change of the rightmost border supports the opening of the cyan connection. The next route can include the cyan connection between the room at pixel (30, 26) and the room at pixel (36, 26)."
+      },
+      "returnFacts": {
+        "schema": "sic.chart-route-return.v1",
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:59:frame:98006c162e39933a",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:60:frame:6b6851ad0556f71b",
+        "input": "ACTION4",
+        "width": 64,
+        "height": 64,
+        "kind": "slot_consumption",
+        "ink": 10,
+        "fieldBottom": 53,
+        "slots": [
+          {
+            "box": [
+              18,
+              53,
+              24,
+              59
+            ],
+            "before": [
+              10
+            ],
+            "after": []
+          }
+        ],
+        "beforeInventory": [
+          10
+        ],
+        "afterInventory": [],
+        "link": {
+          "from": [
+            29,
+            25
+          ],
+          "to": [
+            35,
+            25
+          ]
+        },
+        "boundary": {
+          "box": [
+            54,
+            0,
+            63,
+            52
+          ],
+          "side": "right",
+          "thickness": 10,
+          "beforePixels": 66,
+          "afterPixels": 0,
+          "beforeFrameIndex": 0,
+          "frameIndex": 22
+        },
+        "acquiredMarkRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:58:frame:fe9e6a1b52076c6f",
+        "connectionRecorded": true
+      }
+    },
+    {
+      "action": 65,
+      "level": 6,
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:65:frame:94cba11edcbb0011",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:66:frame:5c0c6ea84d9f4d7b",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:65:frame:94cba11edcbb0011",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:53:frame:e407a593b514e466",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:62:frame:34c3843701fcba11",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:63:frame:1d822d67d5c26501",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:64:frame:82bd384b83b7a0b6",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:54:frame:15be9cd8e9e08192"
+        ],
+        "file": "lot5-artifacts/series-2.jsonl.audit.jsonl",
+        "offset": 85134061,
+        "bytes": 459235,
+        "sha256": "ba7480b3118c4d6cf3f554027d59b6eb89ef5b1d4c0bcbbe0af8641e7c7e1c6b"
+      },
+      "inherited": {
+        "why": "Right starts the shortest usable route of 2 moves to the yellow marker matching the start from the room inferred at row 20, column 42 on the chart.",
+        "check": "Compare the returned room and any visible position mark with the next link in the chart.",
+        "observed": "The magenta mark disappeared from the inventory. The animation shows the same color disappear from part of the right boundary. The earlier test at the marker had added this color to a visible slot."
+      },
+      "composed899": {
+        "why": "Right begins the shortest route of 2 moves from the inferred room at pixel (42, 20) toward the yellow mark at pixel (54, 20). The yellow mark at pixel (54, 20) matches the initial mark.",
+        "check": "Compare the returned room with the next connection of the map. Check whether a visible position cue confirms the predicted room.",
+        "observed": "483 pixels changed."
+      },
+      "proposed899": null,
+      "patched": {
+        "why": "Right begins the shortest route of 2 moves from the inferred room at pixel (42, 20) toward the yellow mark at pixel (54, 20). The yellow mark at pixel (54, 20) matches the initial mark.",
+        "check": "Compare the returned room with the next connection of the map. Check whether a visible position cue confirms the predicted room.",
+        "observed": "Magenta disappeared from the slot at pixel (30, 57). The count of the magenta pixels at the rightmost border changed from 64 pixels to 0 pixels. The comparison of frame 1 and frame 23 showed the same change. The earlier test confirmed the appearance of magenta at the slot. The change of the rightmost border supports the opening of the magenta connection. The next route can include the magenta connection between the room at pixel (48, 20) and the room at pixel (54, 20)."
+      },
+      "returnFacts": {
+        "schema": "sic.chart-route-return.v1",
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:65:frame:94cba11edcbb0011",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:66:frame:5c0c6ea84d9f4d7b",
+        "input": "ACTION4",
+        "width": 64,
+        "height": 64,
+        "kind": "slot_consumption",
+        "ink": 6,
+        "fieldBottom": 53,
+        "slots": [
+          {
+            "box": [
+              26,
+              53,
+              32,
+              59
+            ],
+            "before": [
+              6
+            ],
+            "after": []
+          }
+        ],
+        "beforeInventory": [
+          6
+        ],
+        "afterInventory": [],
+        "link": {
+          "from": [
+            47,
+            19
+          ],
+          "to": [
+            53,
+            19
+          ]
+        },
+        "boundary": {
+          "box": [
+            54,
+            0,
+            63,
+            52
+          ],
+          "side": "right",
+          "thickness": 10,
+          "beforePixels": 64,
+          "afterPixels": 0,
+          "beforeFrameIndex": 0,
+          "frameIndex": 22
+        },
+        "acquiredMarkRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:64:frame:82bd384b83b7a0b6",
+        "connectionRecorded": true
+      }
+    },
+    {
+      "action": 66,
+      "level": 6,
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:66:frame:5c0c6ea84d9f4d7b",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:67:frame:2d9bf7c54a09cfdf",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:66:frame:5c0c6ea84d9f4d7b",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:53:frame:e407a593b514e466",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:63:frame:1d822d67d5c26501",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:64:frame:82bd384b83b7a0b6",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:65:frame:94cba11edcbb0011",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:54:frame:15be9cd8e9e08192"
+        ],
+        "file": "lot5-artifacts/series-2.jsonl.audit.jsonl",
+        "offset": 85593296,
+        "bytes": 455325,
+        "sha256": "048369f15b367bc941808039ff5bb277c3399bdf088f2962a21427a895ec4265"
+      },
+      "inherited": {
+        "why": "Right leads to the yellow marker matching the start on the chart from the room inferred at row 20, column 48 on the chart.",
+        "check": "Check whether this last connection advances the game, and look for a position mark that confirms the landing.",
+        "observed": "Aligning the charts on the starting mark at row 36, column 13 matches 18 visible connections. The position mark confirms the room at row 21, column 48 on the returned chart. This is the room previously projected at row 20, column 54 on the earlier chart."
+      },
+      "composed899": {
+        "why": "The map predicts that Right would reach the yellow mark at pixel (54, 20) from the inferred room at pixel (48, 20). The yellow mark at pixel (54, 20) matches the initial mark.",
+        "check": "Check whether the game records level completion. Check whether a visible position cue confirms the landing at the yellow mark at pixel (54, 20).",
+        "observed": "1048 pixels changed."
+      },
+      "proposed899": null,
+      "patched": {
+        "why": "The map predicts that Right would reach the yellow mark at pixel (54, 20) from the inferred room at pixel (48, 20). The yellow mark at pixel (54, 20) matches the initial mark.",
+        "check": "Check whether the game records level completion. Check whether a visible position cue confirms the landing at the yellow mark at pixel (54, 20).",
+        "observed": "The alignment of the maps at the initial mark at pixel (13, 36) matches 18 visible connections. The returned position cue confirms the room at pixel (48, 21). The room at pixel (48, 21) matches the projected room at pixel (54, 20) on the earlier map. SIC keeps 2 open connections for the next route. SIC keeps 2 recorded visits. The next route can begin from the room at pixel (48, 21)."
+      },
+      "returnFacts": {
+        "schema": "sic.chart-route-return.v1",
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:66:frame:5c0c6ea84d9f4d7b",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:67:frame:2d9bf7c54a09cfdf",
+        "input": "ACTION4",
+        "width": 64,
+        "height": 64,
+        "kind": "registered_chart",
+        "earlierOrigin": [
+          11,
+          37
+        ],
+        "returnedOrigin": [
+          12,
+          35
+        ],
+        "earlierPitch": 6,
+        "returnedPitch": 5,
+        "earlierCandidates": [
+          [
+            53,
+            19
+          ]
+        ],
+        "earlierPosition": [
+          53,
+          19
+        ],
+        "currentPosition": [
+          47,
+          20
+        ],
+        "currentBox": [
+          45,
+          18,
+          49,
+          22
+        ],
+        "sharedConnections": [
+          {
+            "from": [
+              37,
+              20
+            ],
+            "to": [
+              37,
+              15
+            ]
+          },
+          {
+            "from": [
+              27,
+              20
+            ],
+            "to": [
+              22,
+              20
+            ]
+          },
+          {
+            "from": [
+              22,
+              25
+            ],
+            "to": [
+              22,
+              20
+            ]
+          },
+          {
+            "from": [
+              32,
+              20
+            ],
+            "to": [
+              27,
+              20
+            ]
+          },
+          {
+            "from": [
+              27,
+              25
+            ],
+            "to": [
+              27,
+              20
+            ]
+          },
+          {
+            "from": [
+              37,
+              20
+            ],
+            "to": [
+              32,
+              20
+            ]
+          },
+          {
+            "from": [
+              32,
+              25
+            ],
+            "to": [
+              32,
+              20
+            ]
+          },
+          {
+            "from": [
+              42,
+              20
+            ],
+            "to": [
+              37,
+              20
+            ]
+          },
+          {
+            "from": [
+              47,
+              20
+            ],
+            "to": [
+              42,
+              20
+            ]
+          },
+          {
+            "from": [
+              27,
+              25
+            ],
+            "to": [
+              22,
+              25
+            ]
+          },
+          {
+            "from": [
+              22,
+              30
+            ],
+            "to": [
+              22,
+              25
+            ]
+          },
+          {
+            "from": [
+              32,
+              25
+            ],
+            "to": [
+              27,
+              25
+            ]
+          },
+          {
+            "from": [
+              32,
+              30
+            ],
+            "to": [
+              32,
+              25
+            ]
+          },
+          {
+            "from": [
+              22,
+              30
+            ],
+            "to": [
+              17,
+              30
+            ]
+          },
+          {
+            "from": [
+              17,
+              35
+            ],
+            "to": [
+              17,
+              30
+            ]
+          },
+          {
+            "from": [
+              22,
+              35
+            ],
+            "to": [
+              22,
+              30
+            ]
+          },
+          {
+            "from": [
+              17,
+              35
+            ],
+            "to": [
+              12,
+              35
+            ]
+          },
+          {
+            "from": [
+              22,
+              35
+            ],
+            "to": [
+              17,
+              35
+            ]
+          }
+        ],
+        "retainedOpen": [
+          {
+            "from": [
+              42,
+              20
+            ],
+            "to": [
+              47,
+              20
+            ]
+          },
+          {
+            "from": [
+              27,
+              25
+            ],
+            "to": [
+              32,
+              25
+            ]
+          }
+        ],
+        "retainedVisits": [
+          [
+            37,
+            15
+          ],
+          [
+            22,
+            20
+          ]
+        ]
+      }
+    },
+    {
+      "action": 67,
+      "level": 6,
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:67:frame:2d9bf7c54a09cfdf",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:68:frame:01e8cbae9b8d9b98",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:67:frame:2d9bf7c54a09cfdf",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:53:frame:e407a593b514e466",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:64:frame:82bd384b83b7a0b6",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:65:frame:94cba11edcbb0011",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:66:frame:5c0c6ea84d9f4d7b",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:54:frame:15be9cd8e9e08192"
+        ],
+        "file": "lot5-artifacts/series-2.jsonl.audit.jsonl",
+        "offset": 86048621,
+        "bytes": 384754,
+        "sha256": "68fea57af3071779f2fb5788f494b12f85e370b5636b20157c673eb0ca3b3551"
+      },
+      "inherited": {
+        "why": "Visit the orange marker before the destination. Its color matches a link and is absent from the visible slots. Up starts the one-move route to the marker.",
+        "check": "Check whether this direction really leads through the suggested connection.",
+        "observed": "A visible slot gained orange, the color predicted from the chosen marker."
+      },
+      "composed899": {
+        "why": "The color of the orange mark at pixel (48, 16) matches the color of the unverified connection. The visible slots do not contain orange. Up begins the shortest route of 1 move toward the orange mark at pixel (48, 16) to test the matching mark before the destination.",
+        "check": "Check whether Up crosses the unconfirmed connection. Check whether orange appears in a visible slot.",
+        "observed": "1101 pixels changed."
+      },
+      "proposed899": "Orange appeared in the slot at pixel (38, 57). The appearance of orange supports the predicted arrival at the orange mark at pixel (48, 16). SIC can test the orange connection between the room at pixel (48, 21) and the room at pixel (53, 21). The return does not confirm that the orange connection is open.",
+      "patched": {
+        "why": "The color of the orange mark at pixel (48, 16) matches the color of the unverified connection. The visible slots do not contain orange. Up begins the shortest route of 1 move toward the orange mark at pixel (48, 16) to test the matching mark before the destination.",
+        "check": "Check whether Up crosses the unconfirmed connection. Check whether orange appears in a visible slot.",
+        "observed": "Orange appeared in the slot at pixel (38, 57). The appearance of orange supports the predicted arrival at the orange mark at pixel (48, 16). SIC can test the orange connection between the room at pixel (48, 21) and the room at pixel (53, 21). The return does not confirm that the orange connection is open."
+      },
+      "returnFacts": {
+        "schema": "sic.chart-route-return.v1",
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:67:frame:2d9bf7c54a09cfdf",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:68:frame:01e8cbae9b8d9b98",
+        "input": "ACTION1",
+        "kind": "slot_gain",
+        "ink": 12,
+        "marker": [
+          47,
+          15
+        ],
+        "width": 64,
+        "height": 64,
+        "slots": [
+          {
+            "box": [
+              34,
+              53,
+              40,
+              59
+            ],
+            "before": [],
+            "after": [
+              12
+            ]
+          }
+        ],
+        "beforeInventory": [],
+        "afterInventory": [
+          12
+        ],
+        "matchingLinks": [
+          {
+            "from": [
+              47,
+              20
+            ],
+            "to": [
+              52,
+              20
+            ]
+          }
+        ],
+        "intermediatePositionUnconfirmed": false
+      }
+    },
+    {
+      "action": 68,
+      "level": 6,
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:68:frame:01e8cbae9b8d9b98",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:69:frame:b3b89cc4f3fe1c2d",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:68:frame:01e8cbae9b8d9b98",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:53:frame:e407a593b514e466",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:65:frame:94cba11edcbb0011",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:66:frame:5c0c6ea84d9f4d7b",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:67:frame:2d9bf7c54a09cfdf",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:54:frame:15be9cd8e9e08192"
+        ],
+        "file": "lot5-artifacts/series-2.jsonl.audit.jsonl",
+        "offset": 86433375,
+        "bytes": 573613,
+        "sha256": "f042d1ac22b021828695f184510a08a4dde5a9863e610811445166a95263d1b7"
+      },
+      "inherited": {
+        "why": "Down starts the shortest usable route of 2 moves to the yellow marker matching the start from the room inferred at row 16, column 48 on the chart.",
+        "check": "Check whether this direction really leads through the suggested connection.",
+        "observed": "The orange mark disappeared from the inventory. The animation shows the same color disappear from part of the right boundary. The earlier test at the marker had added this color to a visible slot."
+      },
+      "composed899": {
+        "why": "Down begins the shortest route of 2 moves from the inferred room at pixel (48, 16) toward the yellow mark at pixel (53, 21). The yellow mark at pixel (53, 21) matches the initial mark.",
+        "check": "Check whether Down crosses the unconfirmed connection. Compare the returned room with the next connection of the map. Check whether a visible position cue confirms the predicted room.",
+        "observed": "1028 pixels changed."
+      },
+      "proposed899": null,
+      "patched": {
+        "why": "Down begins the shortest route of 2 moves from the inferred room at pixel (48, 16) toward the yellow mark at pixel (53, 21). The yellow mark at pixel (53, 21) matches the initial mark.",
+        "check": "Check whether Down crosses the unconfirmed connection. Compare the returned room with the next connection of the map. Check whether a visible position cue confirms the predicted room.",
+        "observed": "Orange disappeared from the slot at pixel (38, 57). The count of the orange pixels at the rightmost border changed from 61 pixels to 0 pixels. The comparison of frame 1 and frame 23 showed the same change. The earlier test confirmed the appearance of orange at the slot. The change of the rightmost border supports the opening of the orange connection. The next route can include the orange connection between the room at pixel (48, 21) and the room at pixel (53, 21)."
+      },
+      "returnFacts": {
+        "schema": "sic.chart-route-return.v1",
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:68:frame:01e8cbae9b8d9b98",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:69:frame:b3b89cc4f3fe1c2d",
+        "input": "ACTION2",
+        "width": 64,
+        "height": 64,
+        "kind": "slot_consumption",
+        "ink": 12,
+        "fieldBottom": 53,
+        "slots": [
+          {
+            "box": [
+              34,
+              53,
+              40,
+              59
+            ],
+            "before": [
+              12
+            ],
+            "after": []
+          }
+        ],
+        "beforeInventory": [
+          12
+        ],
+        "afterInventory": [],
+        "link": {
+          "from": [
+            47,
+            20
+          ],
+          "to": [
+            52,
+            20
+          ]
+        },
+        "boundary": {
+          "box": [
+            54,
+            0,
+            63,
+            52
+          ],
+          "side": "right",
+          "thickness": 10,
+          "beforePixels": 61,
+          "afterPixels": 0,
+          "beforeFrameIndex": 0,
+          "frameIndex": 22
+        },
+        "acquiredMarkRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:68:frame:01e8cbae9b8d9b98",
+        "connectionRecorded": true
+      }
+    },
+    {
+      "action": 69,
+      "level": 6,
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:69:frame:b3b89cc4f3fe1c2d",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:70:frame:df0d4e692085a2c4",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:69:frame:b3b89cc4f3fe1c2d",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:53:frame:e407a593b514e466",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:66:frame:5c0c6ea84d9f4d7b",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:67:frame:2d9bf7c54a09cfdf",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:68:frame:01e8cbae9b8d9b98",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:54:frame:15be9cd8e9e08192"
+        ],
+        "file": "lot5-artifacts/series-2.jsonl.audit.jsonl",
+        "offset": 87006988,
+        "bytes": 546337,
+        "sha256": "aeecbc6bea694c021a2212e31c625c1bdf6fe683108bfb93acb78c35e1be7a1f"
+      },
+      "inherited": {
+        "why": "Right leads to the yellow marker matching the start on the chart from the room marked at row 21, column 48 on the returned chart.",
+        "check": "Check whether this last connection advances the game, and look for a position mark that confirms the landing.",
+        "observed": "The chart predicted that Right would reach the marker matching the start from every plausible position. The advance supports the hypothesis that reaching this marker completes the level. The transition animation alternates two views without showing where the move ended. The game recorded another completed level."
+      },
+      "composed899": {
+        "why": "The map predicts that Right would reach the yellow mark at pixel (53, 21) from the marked room at pixel (48, 21). The yellow mark at pixel (53, 21) matches the initial mark.",
+        "check": "Check whether the game records level completion. Check whether a visible position cue confirms the landing at the yellow mark at pixel (53, 21).",
+        "observed": "SIC completed level 6."
+      },
+      "proposed899": "The map predicted that Right would reach the yellow mark at pixel (53, 21) from the room at pixel (48, 21). The game recorded the completion of level 6. The official advance suggests that the arrival at the yellow mark at pixel (53, 21) can complete level 6. The returned animation showed 2 alternating views. The return does not confirm the landing at the yellow mark at pixel (53, 21).",
+      "patched": {
+        "why": "The map predicts that Right would reach the yellow mark at pixel (53, 21) from the marked room at pixel (48, 21). The yellow mark at pixel (53, 21) matches the initial mark.",
+        "check": "Check whether the game records level completion. Check whether a visible position cue confirms the landing at the yellow mark at pixel (53, 21).",
+        "observed": "The map predicted that Right would reach the yellow mark at pixel (53, 21) from the room at pixel (48, 21). The game recorded the completion of level 6. The official advance suggests that the arrival at the yellow mark at pixel (53, 21) can complete level 6. The returned animation showed 2 alternating views. The return does not confirm the landing at the yellow mark at pixel (53, 21)."
+      },
+      "returnFacts": {
+        "schema": "sic.chart-route-return.v1",
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:69:frame:b3b89cc4f3fe1c2d",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:70:frame:df0d4e692085a2c4",
+        "input": "ACTION4",
+        "kind": "completion",
+        "completedLevel": 6,
+        "beforeCompleted": 5,
+        "afterCompleted": 6,
+        "target": [
+          52,
+          20
+        ],
+        "targetInk": 11,
+        "finishingOrigins": [
+          [
+            47,
+            20
+          ]
+        ],
+        "possibleOrigins": [
+          [
+            47,
+            20
+          ]
+        ],
+        "alternatingViews": true,
+        "landingConfirmed": false
+      }
+    }
+  ]
+}

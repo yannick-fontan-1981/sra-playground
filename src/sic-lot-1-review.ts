@@ -1,0 +1,186 @@
+import './styles.css';
+import './sra-agent.css';
+import './sic-g-review.css';
+import { renderResolutionSummary } from './sic/panel.ts';
+import type { ResolutionLevel } from './sic/resolution-summary.ts';
+
+type Field = 'reason' | 'expectation' | 'result';
+type Verdict = 'pending' | 'approved' | 'rejected';
+interface Comparison { readonly id: string; readonly legacy: string | null; readonly candidate: string | null; readonly verdict: Verdict; readonly reviewNotes: string; }
+interface ReviewAction {
+  readonly sequence: number; readonly level: number; readonly fields: Readonly<Record<Field, Comparison>>;
+  readonly before: readonly (readonly number[])[]; readonly after: readonly (readonly number[])[];
+  readonly facts: unknown; readonly evidence: readonly string[]; readonly locations: unknown;
+  readonly recoveries?: readonly ReviewRecovery[];
+}
+interface ReviewRecovery extends Omit<ReviewAction, 'recoveries'> { readonly operation: 'reset' | 'undo'; readonly occurrence: number; readonly operationIndex: number; }
+interface RetainedGame {
+  readonly schema: 'sic.clarity-lot-1-viewer.v1'; readonly sourceSha: string; readonly code: string;
+  readonly nativeReplay: false; readonly routeVerified: boolean; readonly palette: readonly string[];
+  readonly totals: { readonly levels: number; readonly actions: number; readonly operations?: number; readonly recoveries?: number; readonly fields: number };
+  readonly levels: readonly ResolutionLevel[]; readonly actions: readonly ReviewAction[];
+  readonly scope: string; readonly artifacts: Readonly<Record<string, string>>;
+}
+const fields: readonly Field[] = ['reason', 'expectation', 'result'];
+const names: Record<Field, string> = { reason: 'Why', expectation: 'Check', result: 'Observed' };
+const allowed = ['KLOT','GORI','REGN','CD82','DC22','ETAG','EVAS','FITE','FUIT','G50T','GIGO','HOLE','ISOS','KEYD','SB26','SP80','SS03','SS04','SWCH','THER','TU93'];
+const dataRoot = '/sic-lot-1-review/';
+const app = document.querySelector<HTMLDivElement>('#app')!;
+app.innerHTML = '<main class="g-review-wrap"><header class="g-review-header"><a class="brand" href="/">SRA Playground</a></header>'
+  + '<section class="g-review-intro"><p class="eyebrow">Lot 1 · retained native sessions</p><h1>Read each choice in order</h1>'
+  + '<p>Compare the inherited explanation with the candidate, then inspect the board before and after the command.</p>'
+  + '<p class="g-review-scope">A pending candidate does not replace the inherited text. Opening this page does not run SIC.</p></section>'
+  + '<form id="lot-form" class="g-review-navigation"><label>Game <select id="lot-game"></select></label>'
+  + '<label>Action <input id="lot-action" type="number" min="1" step="1" required></label><button>Open action</button>'
+  + '<button id="lot-previous" type="button">Previous</button><button id="lot-next" type="button">Next</button></form>'
+  + '<p id="lot-status" role="status"></p><div class="g-review-modes"><button id="lot-comparison" type="button">Before / candidate</button>'
+  + '<button id="lot-summary" type="button">Resolution Summary</button><a id="lot-link">Link to this action</a></div>'
+  + '<section id="lot-content" class="g-review-comparison"></section>'
+  + '<section id="lot-panel" class="sic-panel" hidden><div id="sic-summary-pane" data-summary-view="full"><div data-sic-summary-content></div></div></section>'
+  + '<details class="g-review-provenance"><summary>Session provenance and captured evidence</summary><div id="lot-proof"></div></details></main>';
+const el = <T extends HTMLElement>(selector: string) => document.querySelector<T>(selector)!;
+const select = el<HTMLSelectElement>('#lot-game'), input = el<HTMLInputElement>('#lot-action');
+const status = el<HTMLElement>('#lot-status'), content = el<HTMLElement>('#lot-content'), panel = el<HTMLElement>('#lot-panel');
+let active: RetainedGame | undefined, selected = 1, loading = 0;
+const cache = new Map<string, Promise<RetainedGame>>();
+const paragraph = (value: string) => { const node = document.createElement('p'); node.textContent = value; return node; };
+function actionUrl(game: string, action: number): string {
+  const url = new URL('/sic-lot-1-review.html', location.origin);
+  url.searchParams.set('game', game); url.searchParams.set('action', String(action)); return url.pathname + url.search;
+}
+function link(label: string, href: string): HTMLAnchorElement {
+  const node = document.createElement('a'); node.textContent = label; node.href = href; return node;
+}
+function board(rows: readonly (readonly number[])[], palette: readonly string[], title: string): HTMLElement {
+  const box = document.createElement('figure'), canvas = document.createElement('canvas'), caption = document.createElement('figcaption');
+  canvas.width = rows[0]?.length ?? 64; canvas.height = rows.length;
+  canvas.style.width = 'min(100%, 384px)'; canvas.style.height = 'auto'; canvas.style.imageRendering = 'pixelated';
+  canvas.setAttribute('aria-label', title); const ctx = canvas.getContext('2d')!;
+  rows.forEach((row, y) => row.forEach((color, x) => { ctx.fillStyle = palette[color] ?? '#777'; ctx.fillRect(x, y, 1, 1); }));
+  caption.textContent = title + ' · pixel coordinates begin at the upper left'; box.append(canvas, caption); return box;
+}
+function compare(action: ReviewAction): void {
+  content.replaceChildren();
+  const heading = document.createElement('h2'); heading.textContent = active!.code + ' · Level ' + action.level + ' · Action ' + action.sequence; content.append(heading);
+  const showFields = (record: ReviewAction) => { for (const field of fields) {
+    const value = record.fields[field], section = document.createElement('section'), title = document.createElement('h3');
+    title.textContent = names[field]; section.append(title);
+    const inherited = paragraph('Prewritten explanation: ' + (value.legacy ?? 'No inherited explanation is available.'));
+    inherited.style.color = '#ffb56b'; section.append(inherited);
+    const candidate = paragraph('Candidate (' + value.verdict + '): ' + (value.candidate ?? 'No composed explanation is available.'));
+    candidate.style.color = value.verdict === 'approved' ? '#f5f5f5' : '#c3c6cf'; section.append(candidate);
+    if (value.reviewNotes) section.append(paragraph(value.reviewNotes));
+    content.append(section);
+  } };
+  showFields(action);
+  const boards = document.createElement('div'); boards.style.display = 'flex'; boards.style.flexWrap = 'wrap'; boards.style.gap = '1rem';
+  boards.append(board(action.before, active!.palette, 'Before the command'), board(action.after, active!.palette, 'After the command'));
+  content.append(boards);
+  for (const recovery of action.recoveries ?? []) {
+    const title = document.createElement('h2'); title.id = recovery.operation + '-' + recovery.occurrence;
+    title.textContent = (recovery.operation === 'reset' ? 'Reset' : 'Undo') + ' after action ' + action.sequence;
+    content.append(title, paragraph('This is a separate recovery operation. The next command remains action ' + (action.sequence + 1) + '.'));
+    showFields(recovery);
+    const frames = document.createElement('div'); frames.style.display = 'flex'; frames.style.flexWrap = 'wrap'; frames.style.gap = '1rem';
+    frames.append(board(recovery.before, active!.palette, 'Before recovery'), board(recovery.after, active!.palette, 'After recovery'));
+    content.append(frames);
+  }
+  const proof = el<HTMLElement>('#lot-proof'); proof.replaceChildren();
+  proof.append(paragraph(active!.scope), paragraph('Source: ' + active!.sourceSha),
+    paragraph('Route comparison with F: ' + (active!.routeVerified ? 'verified' : 'not verified')),
+    link('Open frozen source', 'https://github.com/yannick-fontan-1981/sra-playground/tree/' + active!.sourceSha));
+  const artifacts = document.createElement('ul');
+  for (const [label, path] of Object.entries(active!.artifacts)) { const item = document.createElement('li'); item.append(link(label, dataRoot + path)); artifacts.append(item); }
+  proof.append(artifacts);
+  const details = document.createElement('pre'); details.textContent = JSON.stringify({ facts: action.facts, knownEvidence: action.evidence, locations: action.locations,
+    recoveries: action.recoveries?.map(row => ({ operation: row.operation, occurrence: row.occurrence, facts: row.facts, evidence: row.evidence, locations: row.locations })) }, null, 2);
+  details.style.whiteSpace = 'pre-wrap'; proof.append(details);
+}
+function showComparison(): void { panel.hidden = true; content.hidden = false; }
+const normalizedText = (value: string | null | undefined): string => (value ?? '').replace(/\s+/g, ' ').trim();
+function nativeFieldsMatchReview(): boolean {
+  if (!active) return false;
+  for (const row of panel.querySelectorAll<HTMLElement>('[data-sic-resolution-action]')) {
+    const sequence = Number(row.dataset.sicResolutionAction);
+    const captured = active.actions.find(item => item.sequence === sequence);
+    // The common row has repeated unkeyed Why/Check/Observed recovery spans.
+    // Keep this page in the exact comparison until those spans can be matched
+    // to independently reviewed operation IDs by the common integration.
+    if (captured?.recoveries?.length) return false;
+    for (const field of fields) {
+      const displayed = row.querySelector<HTMLElement>('[data-sic-explanation-field="' + field + '"]');
+      if (displayed?.dataset.sicExplanation !== 'composed_qualified') continue;
+      const approved = captured?.fields[field];
+      // For composed fields the common renderer's span contains the wording
+      // alone; its Why lead may be wrapped in strong but adds no status label.
+      if (approved?.verdict !== 'approved' || !approved.candidate
+          || normalizedText(displayed.textContent) !== normalizedText(approved.candidate)) return false;
+    }
+  }
+  return true;
+}
+function rejectUnreviewedNative(): void {
+  showComparison();
+  status.textContent = 'The normal renderer admits a field without the same independently approved wording. The exact comparison and boards remain available below.';
+}
+function renderNative(): void {
+  if (!active) return;
+  const action = active.actions.find(row => row.sequence === selected)!;
+  const host = panel.querySelector<HTMLElement>('#sic-summary-pane')!;
+  const level = active.levels.find(row => row.level === action.level)!;
+  host.dataset.reviewLevel = String(action.level); host.dataset.summaryView = 'full';
+  host.dataset.summaryPage = String(Math.floor(level.timeline.findIndex(row => row.action === selected) / 40));
+  renderResolutionSummary(panel, active.levels, active.palette, active.code, active.sourceSha);
+  // The common renderer's gate cannot replace the exact lot-specific review.
+  if (!nativeFieldsMatchReview()) { rejectUnreviewedNative(); return; }
+  content.hidden = true; panel.hidden = false;
+  panel.querySelector<HTMLElement>('[data-sic-resolution-action="' + selected + '"]')?.scrollIntoView({ block: 'center' });
+}
+new MutationObserver(() => {
+  if (!panel.hidden && !nativeFieldsMatchReview()) rejectUnreviewedNative();
+}).observe(panel, { childList: true, subtree: true, characterData: true });
+function navigate(sequence: number): void {
+  const action = active?.actions.find(row => row.sequence === sequence);
+  if (!action || !active) return;
+  selected = sequence; input.value = String(sequence); input.max = String(active.totals.actions);
+  select.value = active.code; compare(action); showComparison();
+  const url = actionUrl(active.code, sequence); history.replaceState(null, '', url);
+  el<HTMLAnchorElement>('#lot-link').href = url;
+  status.textContent = active.code + ' · ' + active.totals.actions + ' retained actions'
+    + (active.totals.recoveries ? ' + ' + active.totals.recoveries + ' recovery operations' : '')
+    + ' · Level ' + action.level + ' · source ' + active.sourceSha.slice(0, 8);
+}
+async function fetchGame(code: string): Promise<RetainedGame> {
+  const response = await fetch(dataRoot + 'viewer/' + code.toLowerCase() + '.json.gz');
+  if (!response.ok) throw new Error('No retained session is installed for ' + code + '.');
+  const bytes = new Uint8Array(await response.arrayBuffer());
+  const text = bytes[0] === 0x1f && bytes[1] === 0x8b
+    ? await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).text() : new TextDecoder().decode(bytes);
+  const data = JSON.parse(text) as RetainedGame;
+  if (data.schema !== 'sic.clarity-lot-1-viewer.v1' || data.nativeReplay !== false || data.code !== code
+      || !/^[a-f0-9]{40}$/.test(data.sourceSha) || data.actions.length !== data.totals.actions)
+    throw new Error('The retained session has an inconsistent source or action count.');
+  const recoveries = data.actions.flatMap(action => action.recoveries ?? []);
+  if (recoveries.length !== (data.totals.recoveries ?? 0)
+      || data.totals.operations !== undefined && data.totals.operations !== data.totals.actions + recoveries.length)
+    throw new Error('The retained session has an inconsistent recovery count.');
+  return data;
+}
+async function loadGame(code: string, sequence: number): Promise<void> {
+  const request = ++loading; status.textContent = 'Loading ' + code + '…';
+  try {
+    if (!allowed.includes(code)) throw new Error('This game is outside lot 1.');
+    if (!cache.has(code)) cache.set(code, fetchGame(code).catch(error => { cache.delete(code); throw error; }));
+    const data = await cache.get(code)!; if (request !== loading) return;
+    if (!data.actions.some(row => row.sequence === sequence)) throw new Error('This action is outside the retained session.');
+    active = data; navigate(sequence);
+  } catch (error) { status.textContent = String(error); }
+}
+for (const code of allowed) { const option = document.createElement('option'); option.value = code; option.textContent = code; select.append(option); }
+el<HTMLFormElement>('#lot-form').addEventListener('submit', event => { event.preventDefault(); void loadGame(select.value, input.valueAsNumber); });
+el<HTMLButtonElement>('#lot-previous').addEventListener('click', () => navigate(selected - 1));
+el<HTMLButtonElement>('#lot-next').addEventListener('click', () => navigate(selected + 1));
+el<HTMLButtonElement>('#lot-comparison').addEventListener('click', showComparison);
+el<HTMLButtonElement>('#lot-summary').addEventListener('click', renderNative);
+const query = new URL(location.href).searchParams;
+void loadGame(query.get('game')?.toUpperCase() ?? 'KLOT', Number(query.get('action') ?? 1));

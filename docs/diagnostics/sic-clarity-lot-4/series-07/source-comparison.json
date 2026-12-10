@@ -1,0 +1,38 @@
+[
+  {
+    "path": "src/sic/choice-delivery-rationales.ts",
+    "blob": "65a610143b08710e8d80136de35fa32ecbd05cc9",
+    "Fblob": "65a610143b08710e8d80136de35fa32ecbd05cc9",
+    "unchanged": true
+  },
+  {
+    "path": "src/sic/choice-structure-rationales.ts",
+    "blob": "a130e421e8e18bdda82b1cd851aa3d29a79ee28e",
+    "Fblob": "a130e421e8e18bdda82b1cd851aa3d29a79ee28e",
+    "unchanged": true
+  },
+  {
+    "path": "src/sic/choice-spatial-rationales.ts",
+    "blob": "f90462ca2c1967588b1fb9e4a24c48d7ae971f70",
+    "Fblob": "f90462ca2c1967588b1fb9e4a24c48d7ae971f70",
+    "unchanged": true
+  },
+  {
+    "path": "src/sic/observed-line-placement.ts",
+    "blob": "16daafe01e9db3c20a4f3ff16c0a7bcaa426cca1",
+    "Fblob": "16daafe01e9db3c20a4f3ff16c0a7bcaa426cca1",
+    "unchanged": true
+  },
+  {
+    "path": "src/sic/oriented-delivery.ts",
+    "blob": "13682335958a624816bd4d42749644a80da8560a",
+    "Fblob": "13682335958a624816bd4d42749644a80da8560a",
+    "unchanged": true
+  },
+  {
+    "path": "src/sic/trace-coverage.ts",
+    "blob": "bd0baa831187d18c9bff43fe0a5d52ccc3e6aa3e",
+    "Fblob": "bd0baa831187d18c9bff43fe0a5d52ccc3e6aa3e",
+    "unchanged": true
+  }
+]

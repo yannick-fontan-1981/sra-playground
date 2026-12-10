@@ -1,0 +1,137 @@
+{
+  "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+  "globalAction": 91,
+  "level": 6,
+  "facts": {
+    "kind": "walk",
+    "actor": [
+      39,
+      52,
+      41,
+      53
+    ],
+    "target": [
+      31,
+      47,
+      31,
+      54
+    ],
+    "command": 3,
+    "plan": {
+      "actorRoom": [
+        32,
+        11,
+        54,
+        54
+      ],
+      "destinationRoom": [
+        18,
+        11,
+        29,
+        54
+      ],
+      "carried": false,
+      "freeLoad": [
+        23,
+        52,
+        25,
+        54
+      ],
+      "emptyPlates": [
+        [
+          36,
+          54,
+          41,
+          54
+        ]
+      ],
+      "occupiedPlates": [
+        [
+          46,
+          54,
+          51,
+          54
+        ]
+      ],
+      "selected": 1,
+      "buttons": [
+        {
+          "button": [
+            4,
+            2,
+            11,
+            4
+          ],
+          "color": 9
+        },
+        {
+          "button": [
+            17,
+            2,
+            24,
+            4
+          ],
+          "color": 12
+        }
+      ],
+      "links": [
+        [
+          31,
+          47,
+          31,
+          54
+        ],
+        [
+          20,
+          10,
+          27,
+          10
+        ]
+      ],
+      "entry": {
+        "box": [
+          31,
+          47,
+          31,
+          54
+        ],
+        "normal": [
+          1,
+          0
+        ],
+        "slot": 0,
+        "index": 3
+      },
+      "exit": {
+        "box": [
+          20,
+          10,
+          27,
+          10
+        ],
+        "slot": 1,
+        "index": 0
+      },
+      "pending": [],
+      "routeCost": 3.5,
+      "eligibleRoutes": 4
+    }
+  },
+  "evidence": [
+    "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:91:frame:2274923da0ff8c25",
+    "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:87:frame:99f4cb8b8f965712",
+    "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:88:frame:34a40a72b9c8d08b",
+    "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:89:frame:cdb40fce0fa5eb29",
+    "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:90:frame:a2d67ab8acbdd31c"
+  ],
+  "gateOpenBefore": true,
+  "proof": {
+    "file": "PRTL/native.jsonl.audit.jsonl",
+    "byteOffset": 25793050,
+    "bytes": 346073,
+    "summarySha256": "834012423ab75ef2775d6a1c63e9757df3fa9f75547149c4c6675ed499552656",
+    "beforeSha256": "3831f2670f55bd434539b892fb32dfed7710a15be9f8791d6949f80a81145107",
+    "afterSha256": "23a8f7f06c7b54139ef5a418c55e45a6800734aaeb73201e33e819ed7f5e95c2",
+    "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f"
+  }
+}

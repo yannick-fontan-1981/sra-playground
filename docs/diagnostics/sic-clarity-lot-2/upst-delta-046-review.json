@@ -1,0 +1,782 @@
+{
+  "schema": "sic.clarity-lot-2.field-delta-review.v1",
+  "game": "UPST",
+  "reviewDate": "2026-12-10",
+  "sourceSha": "046ec049d8e29055889336e6fa86f8b0a376edd1",
+  "baselineReviewSourceSha": "5c4e65977e91c78c68fa8b3ecca7304e4fb63659",
+  "baselineReviewPath": "upst-actions-review.json",
+  "scope": {
+    "changedFields": 3,
+    "reviewedChangedFields": 3,
+    "identityChecks": {
+      "commands": 72,
+      "facts": 72,
+      "beforeFrames": 72,
+      "afterFrames": 72,
+      "unchangedComposedFields": 213
+    },
+    "fullChronologicalReviewRepeated": false
+  },
+  "replay": {
+    "runId": "48470168870",
+    "artifactId": "16365213889",
+    "startLevel": 1,
+    "code": "UPST",
+    "sourceSha": "046ec049d8e29055889336e6fa86f8b0a376edd1",
+    "status": "verified",
+    "problems": [],
+    "levels": 6,
+    "actions": 72,
+    "commandsByLevel": [
+      19,
+      4,
+      11,
+      7,
+      14,
+      17
+    ],
+    "trace": "eb53670dec4cedd4802ed4e627590c9d9c71e197d82179fa03bfc0a6acd5f091",
+    "baselineTrace": "eb53670dec4cedd4802ed4e627590c9d9c71e197d82179fa03bfc0a6acd5f091",
+    "sameFTrace": true,
+    "audit": {
+      "actions": 72,
+      "unavailable": 0,
+      "missingWhy": 0,
+      "restatedPlan": 0,
+      "missingChoice": 0,
+      "invalidChoice": 0,
+      "untraceableEvidence": 0,
+      "futureEvidence": 0,
+      "foreignEvidence": 0,
+      "unreviewed": 72,
+      "qualified": 0,
+      "gaps": 72,
+      "operations": 72,
+      "recoveryEvents": 0,
+      "recoveryGaps": 0,
+      "timelineActions": 72,
+      "coverageComplete": true,
+      "levelCoverage": [
+        {
+          "level": 1,
+          "actions": 19,
+          "timeline": 19,
+          "completedAt": 19
+        },
+        {
+          "level": 2,
+          "actions": 4,
+          "timeline": 4,
+          "completedAt": 23
+        },
+        {
+          "level": 3,
+          "actions": 11,
+          "timeline": 11,
+          "completedAt": 34
+        },
+        {
+          "level": 4,
+          "actions": 7,
+          "timeline": 7,
+          "completedAt": 41
+        },
+        {
+          "level": 5,
+          "actions": 14,
+          "timeline": 14,
+          "completedAt": 55
+        },
+        {
+          "level": 6,
+          "actions": 17,
+          "timeline": 17,
+          "completedAt": 72
+        }
+      ]
+    },
+    "wallMs": 40021,
+    "series": [],
+    "baselineSeries": [],
+    "rawPath": "UPST/native.jsonl.audit.jsonl.gz",
+    "rawFileSha256": "f9b20e2f8dab35ab4cb4906cf9e45f2db24394cc9a6b454ebd683a17e821aa51"
+  },
+  "verdict": "The three corrected fields are white proposals. No common admission change.",
+  "cumulativeFieldProposalsByIdentityCarryForward": {
+    "why": 50,
+    "check": 59,
+    "observed": 14,
+    "denominator": 72,
+    "allThree": 8,
+    "note": "Prior judgments carried forward only where text, facts, commands and full before/after frames are identical. Only the three changed fields were reread editorially at source046."
+  },
+  "rating": {
+    "sourceSha": "5c4e65977e91c78c68fa8b3ecca7304e4fb63659",
+    "score": 3,
+    "changed": false,
+    "reason": "The whole-run score remains attached to its 5c review. A three-field delta is not a new whole-game rating."
+  },
+  "actions": [
+    {
+      "sequence": 28,
+      "level": 3,
+      "field": "check",
+      "oldComposed": "Check whether the passage at pixel (50, 35) opens. Check whether the red tracked piece at pixel (32, 35) reaches the other pieces. Check whether the reserve changes from 9 turns to 8 turns.",
+      "newComposed": "Check whether the passage at pixel (50, 35) opens. Check whether the red tracked piece at pixel (32, 35) can reach the other pieces. Check whether the reserve changes from 9 turns to 8 turns.",
+      "inherited": "Check whether the passage at column 50, row 35 opens and whether the opening makes another group reachable.",
+      "previousVerdict": {
+        "verdict": "orange_retain_legacy",
+        "reason": "Le candidat demande si la pièce « reaches the other pieces », alors que la preuve consommée par le vérificateur est l'accessibilité des compartiments et non une arrivée physique. L'ancien Check demande si l'ouverture rend un groupe atteignable. Le patch remet « can reach » ; sur 5c ce champ reste orange.",
+        "sourceFactPaths": [
+          "gate",
+          "newlyReachable",
+          "reachableBefore",
+          "companions"
+        ],
+        "issue": "UPST-ACCESS-NOT-CONTACT",
+        "admission": "retain_legacy"
+      },
+      "row": {
+        "game": "UPST",
+        "sourceSha": "046ec049d8e29055889336e6fa86f8b0a376edd1",
+        "sequence": 28,
+        "level": 3,
+        "command": {
+          "id": 6,
+          "data": {
+            "x": 49,
+            "y": 34
+          }
+        },
+        "family": "sic_verify_compartment_growth",
+        "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:28:frame:235a74c64496857b",
+        "criterion": "growth_compartment.join_candidates",
+        "capturedAt": {
+          "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:28:frame:235a74c64496857b",
+          "sequence": 27,
+          "level": 3,
+          "stepIndex": 0
+        },
+        "evidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:28:frame:235a74c64496857b",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:26:frame:cf50cb92271d201d",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:16:frame:28dbfb60e730bebb",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:19:frame:375b4c66bb570bae",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:20:frame:1d975dc69973a304",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:23:frame:21c34005928109c6",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:24:frame:fdb417adfa749b9a"
+        ],
+        "facts": {
+          "phase": "join_candidates",
+          "gate": [
+            49,
+            34
+          ],
+          "opens": true,
+          "tracked": {
+            "box": [
+              30,
+              33,
+              32,
+              35
+            ],
+            "area": 5,
+            "color": 8,
+            "room": 5
+          },
+          "reference": {
+            "box": [
+              51,
+              40,
+              53,
+              42
+            ],
+            "area": 9,
+            "color": 15,
+            "room": 11
+          },
+          "companions": [
+            {
+              "box": [
+                59,
+                27,
+                59,
+                27
+              ],
+              "area": 1,
+              "color": 11,
+              "room": 7
+            },
+            {
+              "box": [
+                59,
+                34,
+                59,
+                34
+              ],
+              "area": 1,
+              "color": 11,
+              "room": 7
+            }
+          ],
+          "route": [
+            {
+              "point": [
+                49,
+                34
+              ],
+              "open": false
+            }
+          ],
+          "boundary": null,
+          "connectedBefore": false,
+          "connectedAfter": false,
+          "reachableBefore": 0,
+          "newlyReachable": 2,
+          "preservesAccess": true,
+          "preservesApproach": true,
+          "turns": 9,
+          "reusesClock": false,
+          "matchingShape": false,
+          "learningEvidence": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:16:frame:28dbfb60e730bebb",
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:19:frame:375b4c66bb570bae",
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:20:frame:1d975dc69973a304",
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:23:frame:21c34005928109c6",
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:24:frame:fdb417adfa749b9a"
+          ],
+          "feeding": []
+        },
+        "factsSha256": "bfea6b8af43d806a727438b2212689fe558a271eb7f196cd0a39b2fbb712c9b4",
+        "composed": {
+          "why": "The red tracked piece at pixel (32, 35) covers 5 pixels. The purple reference piece at pixel (53, 42) covers 9 pixels. 5 pixels are less than 9 pixels. Open the passage at pixel (50, 35) to prepare the route from the red tracked piece at pixel (32, 35) to 2 other pieces. This click preserves the separation of the reference piece. The reserve has 9 remaining turns.",
+          "check": "Check whether the passage at pixel (50, 35) opens. Check whether the red tracked piece at pixel (32, 35) can reach the other pieces. Check whether the reserve changes from 9 turns to 8 turns.",
+          "observed": [
+            "30 pixels changed.",
+            "30 pixels changed.",
+            "The return supported the prediction after Click."
+          ]
+        },
+        "observedCandidatePolicy": "Exclusive alternatives; Playground selects one admitted candidate or keeps the inherited text. These strings are never concatenated by the native viewer.",
+        "inherited": {
+          "why": "The tracked piece covers 5 pixels and the reference piece covers 9. The passage at column 50, row 35 starts a route from the growing piece to the other small pieces while keeping the reference isolated. The reserve shows 9 turns left.",
+          "check": "Check whether the passage at column 50, row 35 opens and whether the opening makes another group reachable.",
+          "observed": "The passage at column 50, row 35 opened. The reserve went from 9 to 8 turns. The measured passages now reach 1 additional compartment where a targeted piece was seen before the click."
+        },
+        "check": {
+          "matched": true,
+          "reason": "door_changed_and_turn_spent"
+        },
+        "audit": {
+          "status": "gap",
+          "qualified": false,
+          "reasons": [
+            "criterion_semantics_not_reviewed"
+          ],
+          "plan": "Issue Click at pixel (50, 35).",
+          "why": "The red tracked piece at pixel (32, 35) covers 5 pixels. The purple reference piece at pixel (53, 42) covers 9 pixels. 5 pixels are less than 9 pixels. Open the passage at pixel (50, 35) to prepare the route from the red tracked piece at pixel (32, 35) to 2 other pieces. This click preserves the separation of the reference piece. The reserve has 9 remaining turns.",
+          "criterion": "growth_compartment.join_candidates",
+          "review": null,
+          "unavailable": false,
+          "missingWhy": false,
+          "restatedPlan": false,
+          "missingChoice": false,
+          "invalidChoice": false,
+          "untraceableEvidence": false,
+          "futureEvidence": false,
+          "foreignEvidence": false,
+          "unreviewed": true
+        },
+        "proof": {
+          "beforeSha256": "235a74c64496857b588c9ad29b22edf290d9084256cd25f9a31b3e3f6b218162",
+          "afterSha256": "0d5162616acf4de978f96354bcc17af9a33cd31f9f6984cb24a71eb48f3b7954",
+          "beforeLevel": 3,
+          "afterLevel": 3,
+          "acquired": true,
+          "caption": "Observed comparison",
+          "cropBeforeShape": [
+            32,
+            36
+          ],
+          "cropAfterShape": [
+            32,
+            36
+          ]
+        },
+        "admission": "unchanged_pending_independent_field_review"
+      },
+      "rawLine": 28,
+      "proof": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:28:frame:235a74c64496857b",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:29:frame:0d5162616acf4de9",
+        "beforeSha256": "235a74c64496857b588c9ad29b22edf290d9084256cd25f9a31b3e3f6b218162",
+        "afterSha256": "0d5162616acf4de978f96354bcc17af9a33cd31f9f6984cb24a71eb48f3b7954",
+        "factsSha256": "bfea6b8af43d806a727438b2212689fe558a271eb7f196cd0a39b2fbb712c9b4",
+        "choiceSha256": "c22aaf2e3e3f33422e5e5fcf6d5e93e7d08fc9a28cd07e9a0b2aabd6e8146d24",
+        "trackedPixelsCountedInBeforeFrame": 5,
+        "companionPixelsCountedInBeforeFrame": [
+          1,
+          1
+        ],
+        "referencePixelsCountedInBeforeFrame": 9,
+        "allReferencesAcquired": true
+      },
+      "verdict": "white_proposed",
+      "reason": "« can reach » vérifie l'accessibilité des deux autres pièces (newlyReachable=2, un compartiment supplémentaire), pas leur contact physique immédiat. L'ouverture, les positions et la réserve 9→8 restent explicites. Le Check hérité demandait déjà cette accessibilité.",
+      "admission": "proposal_only_common_registry_unchanged",
+      "observedVerdictUnchanged": "orange_retain_legacy",
+      "observedReason": "Les alternatives pixels/verdict ne conservent pas l’ouverture, la réserve et l’accès ou la croissance de l’hérité."
+    },
+    {
+      "sequence": 38,
+      "level": 4,
+      "field": "why",
+      "oldComposed": "The red tracked piece at pixel (39, 7) covers 4 pixels. The purple reference piece at pixel (60, 42) covers 13 pixels. The planned route has 3 closed passages. The passage at pixel (39, 18) is the next passage on the planned approach. Open the passage at pixel (39, 18) to reach 1 smaller piece. The passage at pixel (50, 42) remains closed to preserve the separation of the reference piece. The reserve has 14 remaining turns.",
+      "newComposed": "The red tracked piece at pixel (39, 7) covers 4 pixels. The purple reference piece at pixel (60, 42) covers 13 pixels. The planned route has 3 closed passages. The passage at pixel (39, 18) is the next passage on the planned approach. Open the passage at pixel (39, 18) to reach 1 other piece. The passage at pixel (50, 42) remains closed to preserve the separation of the reference piece. The reserve has 14 remaining turns.",
+      "inherited": "The tracked piece covers 4 pixels and the reference piece covers 13. The next passage on the approach reaches 1 smaller piece while keeping the reference isolated. The reserve shows 14 turns left.",
+      "previousVerdict": {
+        "verdict": "orange_retain_legacy",
+        "reason": "Les repères, tailles 4/13, les 3 passages fermés et l'isolement sont utiles. Mais « 1 smaller piece » peut comparer cette pièce au tracked (4), alors que companions[0].area=4 : ils sont égaux. La condition source autorise <=, pas seulement <. Patch dédié fourni ; pas d'admission de la phrase 5c.",
+        "sourceFactPaths": [
+          "phase",
+          "gate",
+          "opens",
+          "tracked",
+          "reference",
+          "route",
+          "boundary",
+          "turns",
+          "companions[0].area"
+        ],
+        "issue": "UPST-EQUAL-COMPANION",
+        "admission": "retain_legacy"
+      },
+      "row": {
+        "game": "UPST",
+        "sourceSha": "046ec049d8e29055889336e6fa86f8b0a376edd1",
+        "sequence": 38,
+        "level": 4,
+        "command": {
+          "id": 6,
+          "data": {
+            "x": 38,
+            "y": 17
+          }
+        },
+        "family": "sic_verify_compartment_growth",
+        "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:38:frame:78098997fdb77101",
+        "criterion": "growth_compartment.stage_growth",
+        "capturedAt": {
+          "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:38:frame:78098997fdb77101",
+          "sequence": 37,
+          "level": 4,
+          "stepIndex": 0
+        },
+        "evidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:38:frame:78098997fdb77101",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:36:frame:fb3adcb8ff114a4d",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:37:frame:78098997fdb77101",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:16:frame:28dbfb60e730bebb",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:19:frame:375b4c66bb570bae",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:20:frame:1d975dc69973a304",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:23:frame:21c34005928109c6",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:24:frame:fdb417adfa749b9a",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:34:frame:dcbe80165df358ed",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:35:frame:9a560dade1a97b17"
+        ],
+        "facts": {
+          "phase": "stage_growth",
+          "gate": [
+            38,
+            17
+          ],
+          "opens": true,
+          "tracked": {
+            "box": [
+              38,
+              6,
+              39,
+              7
+            ],
+            "area": 4,
+            "color": 8,
+            "room": 2
+          },
+          "reference": {
+            "box": [
+              57,
+              39,
+              61,
+              43
+            ],
+            "area": 13,
+            "color": 15,
+            "room": 11
+          },
+          "companions": [
+            {
+              "box": [
+                45,
+                27,
+                46,
+                28
+              ],
+              "area": 4,
+              "color": 11,
+              "room": 6
+            }
+          ],
+          "route": [
+            {
+              "point": [
+                38,
+                17
+              ],
+              "open": false
+            },
+            {
+              "point": [
+                38,
+                31
+              ],
+              "open": false
+            },
+            {
+              "point": [
+                49,
+                41
+              ],
+              "open": false
+            }
+          ],
+          "boundary": [
+            49,
+            41
+          ],
+          "connectedBefore": false,
+          "connectedAfter": false,
+          "reachableBefore": 0,
+          "newlyReachable": 1,
+          "preservesAccess": true,
+          "preservesApproach": true,
+          "turns": 14,
+          "reusesClock": false,
+          "matchingShape": false,
+          "learningEvidence": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:16:frame:28dbfb60e730bebb",
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:19:frame:375b4c66bb570bae",
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:20:frame:1d975dc69973a304",
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:23:frame:21c34005928109c6",
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:24:frame:fdb417adfa749b9a",
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:34:frame:dcbe80165df358ed",
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:35:frame:9a560dade1a97b17"
+          ],
+          "feeding": []
+        },
+        "factsSha256": "33bdf09d20cdd281ef30a912435a8d33792807d5c1e598408940c433ab6bae04",
+        "composed": {
+          "why": "The red tracked piece at pixel (39, 7) covers 4 pixels. The purple reference piece at pixel (60, 42) covers 13 pixels. The planned route has 3 closed passages. The passage at pixel (39, 18) is the next passage on the planned approach. Open the passage at pixel (39, 18) to reach 1 other piece. The passage at pixel (50, 42) remains closed to preserve the separation of the reference piece. The reserve has 14 remaining turns.",
+          "check": "Check whether the passage at pixel (39, 18) opens. Check whether the size of the red tracked piece at pixel (39, 7) increases beyond 4 pixels. Check whether the reserve changes from 14 turns to 13 turns.",
+          "observed": [
+            "31 pixels changed.",
+            "31 pixels changed.",
+            "The return supported the prediction after Click."
+          ]
+        },
+        "observedCandidatePolicy": "Exclusive alternatives; Playground selects one admitted candidate or keeps the inherited text. These strings are never concatenated by the native viewer.",
+        "inherited": {
+          "why": "The tracked piece covers 4 pixels and the reference piece covers 13. The next passage on the approach reaches 1 smaller piece while keeping the reference isolated. The reserve shows 14 turns left.",
+          "check": "Check whether the passage at column 39, row 18 opens and whether the tracked piece grows beyond 4 pixels.",
+          "observed": "The passage at column 39, row 18 opened. The reserve went from 14 to 13 turns. The largest piece in the tracked growth state now covers 5 pixels, up from 4."
+        },
+        "check": {
+          "matched": true,
+          "reason": "door_changed_and_turn_spent"
+        },
+        "audit": {
+          "status": "gap",
+          "qualified": false,
+          "reasons": [
+            "criterion_semantics_not_reviewed"
+          ],
+          "plan": "Issue Click at pixel (39, 18).",
+          "why": "The red tracked piece at pixel (39, 7) covers 4 pixels. The purple reference piece at pixel (60, 42) covers 13 pixels. The planned route has 3 closed passages. The passage at pixel (39, 18) is the next passage on the planned approach. Open the passage at pixel (39, 18) to reach 1 other piece. The passage at pixel (50, 42) remains closed to preserve the separation of the reference piece. The reserve has 14 remaining turns.",
+          "criterion": "growth_compartment.stage_growth",
+          "review": null,
+          "unavailable": false,
+          "missingWhy": false,
+          "restatedPlan": false,
+          "missingChoice": false,
+          "invalidChoice": false,
+          "untraceableEvidence": false,
+          "futureEvidence": false,
+          "foreignEvidence": false,
+          "unreviewed": true
+        },
+        "proof": {
+          "beforeSha256": "78098997fdb771015f49b5878fff995a407adc64d8bcc7ef94fd6b7e687520e2",
+          "afterSha256": "6c9fcbe29374e866d572397e6e356aa5da28467c4d29ca42a966b4a86395d8fc",
+          "beforeLevel": 4,
+          "afterLevel": 4,
+          "acquired": true,
+          "caption": "Observed comparison",
+          "cropBeforeShape": [
+            13,
+            17
+          ],
+          "cropAfterShape": [
+            13,
+            17
+          ]
+        },
+        "admission": "unchanged_pending_independent_field_review"
+      },
+      "rawLine": 38,
+      "proof": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:38:frame:78098997fdb77101",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:39:frame:6c9fcbe29374e866",
+        "beforeSha256": "78098997fdb771015f49b5878fff995a407adc64d8bcc7ef94fd6b7e687520e2",
+        "afterSha256": "6c9fcbe29374e866d572397e6e356aa5da28467c4d29ca42a966b4a86395d8fc",
+        "factsSha256": "33bdf09d20cdd281ef30a912435a8d33792807d5c1e598408940c433ab6bae04",
+        "choiceSha256": "366447e83f68123535f1ca286647a80484033c9fdee853a7edb683d3783e6ae0",
+        "trackedPixelsCountedInBeforeFrame": 4,
+        "companionPixelsCountedInBeforeFrame": [
+          4
+        ],
+        "referencePixelsCountedInBeforeFrame": 13,
+        "allReferencesAcquired": true
+      },
+      "verdict": "white_proposed",
+      "reason": "La pièce compagne et la pièce suivie ont chacune 4 pixels dans les faits et dans le cadre acquis. « other » remplace une comparaison stricte fausse ; tous les repères, le prochain passage, les 3 passages fermés, l'isolement de la référence et la réserve sont conservés. L'hérité « smaller » n'est pas un détail vrai à préserver.",
+      "admission": "proposal_only_common_registry_unchanged",
+      "observedVerdictUnchanged": "orange_retain_legacy",
+      "observedReason": "Les alternatives pixels/verdict ne conservent pas l’ouverture, la réserve et l’accès ou la croissance de l’hérité."
+    },
+    {
+      "sequence": 39,
+      "level": 4,
+      "field": "why",
+      "oldComposed": "The red tracked piece at pixel (32, 7) covers 5 pixels. The purple reference piece at pixel (60, 42) covers 13 pixels. The planned route has 2 closed passages. The passage at pixel (39, 32) is the next passage on the planned approach. Open the passage at pixel (39, 32) to reach 1 smaller piece. The passage at pixel (50, 42) remains closed to preserve the separation of the reference piece. The reserve has 13 remaining turns.",
+      "newComposed": "The red tracked piece at pixel (32, 7) covers 5 pixels. The purple reference piece at pixel (60, 42) covers 13 pixels. The planned route has 2 closed passages. The passage at pixel (39, 32) is the next passage on the planned approach. Open the passage at pixel (39, 32) to reach 1 other piece. The passage at pixel (50, 42) remains closed to preserve the separation of the reference piece. The reserve has 13 remaining turns.",
+      "inherited": "The tracked piece covers 5 pixels and the reference piece covers 13. The next passage on the approach reaches 1 smaller piece while keeping the reference isolated. The reserve shows 13 turns left.",
+      "previousVerdict": {
+        "verdict": "orange_retain_legacy",
+        "reason": "Les repères, tailles 5/13, les 2 passages fermés et l'isolement sont utiles. Mais « 1 smaller piece » peut comparer cette pièce au tracked (5), alors que companions[0].area=5 : ils sont égaux. La condition source autorise <=, pas seulement <. Patch dédié fourni ; pas d'admission de la phrase 5c.",
+        "sourceFactPaths": [
+          "phase",
+          "gate",
+          "opens",
+          "tracked",
+          "reference",
+          "route",
+          "boundary",
+          "turns",
+          "companions[0].area"
+        ],
+        "issue": "UPST-EQUAL-COMPANION",
+        "admission": "retain_legacy"
+      },
+      "row": {
+        "game": "UPST",
+        "sourceSha": "046ec049d8e29055889336e6fa86f8b0a376edd1",
+        "sequence": 39,
+        "level": 4,
+        "command": {
+          "id": 6,
+          "data": {
+            "x": 38,
+            "y": 31
+          }
+        },
+        "family": "sic_verify_compartment_growth",
+        "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:39:frame:6c9fcbe29374e866",
+        "criterion": "growth_compartment.stage_growth",
+        "capturedAt": {
+          "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:39:frame:6c9fcbe29374e866",
+          "sequence": 38,
+          "level": 4,
+          "stepIndex": 0
+        },
+        "evidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:39:frame:6c9fcbe29374e866",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:36:frame:fb3adcb8ff114a4d",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:37:frame:78098997fdb77101",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:16:frame:28dbfb60e730bebb",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:19:frame:375b4c66bb570bae",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:20:frame:1d975dc69973a304",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:23:frame:21c34005928109c6",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:24:frame:fdb417adfa749b9a",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:34:frame:dcbe80165df358ed",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:35:frame:9a560dade1a97b17"
+        ],
+        "facts": {
+          "phase": "stage_growth",
+          "gate": [
+            38,
+            31
+          ],
+          "opens": true,
+          "tracked": {
+            "box": [
+              30,
+              5,
+              32,
+              7
+            ],
+            "area": 5,
+            "color": 8,
+            "room": 2
+          },
+          "reference": {
+            "box": [
+              57,
+              39,
+              61,
+              43
+            ],
+            "area": 13,
+            "color": 15,
+            "room": 11
+          },
+          "companions": [
+            {
+              "box": [
+                37,
+                40,
+                39,
+                42
+              ],
+              "area": 5,
+              "color": 11,
+              "room": 10
+            }
+          ],
+          "route": [
+            {
+              "point": [
+                38,
+                17
+              ],
+              "open": true
+            },
+            {
+              "point": [
+                38,
+                31
+              ],
+              "open": false
+            },
+            {
+              "point": [
+                49,
+                41
+              ],
+              "open": false
+            }
+          ],
+          "boundary": [
+            49,
+            41
+          ],
+          "connectedBefore": false,
+          "connectedAfter": false,
+          "reachableBefore": 0,
+          "newlyReachable": 1,
+          "preservesAccess": true,
+          "preservesApproach": true,
+          "turns": 13,
+          "reusesClock": false,
+          "matchingShape": false,
+          "learningEvidence": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:16:frame:28dbfb60e730bebb",
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:19:frame:375b4c66bb570bae",
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:20:frame:1d975dc69973a304",
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:23:frame:21c34005928109c6",
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:24:frame:fdb417adfa749b9a",
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:34:frame:dcbe80165df358ed",
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:35:frame:9a560dade1a97b17"
+          ],
+          "feeding": []
+        },
+        "factsSha256": "f91a8548cdd87e702c97acfbf3b009df1c1f33172f0dfbd362df0983a12a207f",
+        "composed": {
+          "why": "The red tracked piece at pixel (32, 7) covers 5 pixels. The purple reference piece at pixel (60, 42) covers 13 pixels. The planned route has 2 closed passages. The passage at pixel (39, 32) is the next passage on the planned approach. Open the passage at pixel (39, 32) to reach 1 other piece. The passage at pixel (50, 42) remains closed to preserve the separation of the reference piece. The reserve has 13 remaining turns.",
+          "check": "Check whether the passage at pixel (39, 32) opens. Check whether the size of the red tracked piece at pixel (32, 7) increases beyond 5 pixels. Check whether the reserve changes from 13 turns to 12 turns.",
+          "observed": [
+            "37 pixels changed.",
+            "37 pixels changed.",
+            "The return supported the prediction after Click."
+          ]
+        },
+        "observedCandidatePolicy": "Exclusive alternatives; Playground selects one admitted candidate or keeps the inherited text. These strings are never concatenated by the native viewer.",
+        "inherited": {
+          "why": "The tracked piece covers 5 pixels and the reference piece covers 13. The next passage on the approach reaches 1 smaller piece while keeping the reference isolated. The reserve shows 13 turns left.",
+          "check": "Check whether the passage at column 39, row 32 opens and whether the tracked piece grows beyond 5 pixels.",
+          "observed": "The passage at column 39, row 32 opened. The reserve went from 13 to 12 turns. The largest piece in the tracked growth state now covers 9 pixels, up from 5."
+        },
+        "check": {
+          "matched": true,
+          "reason": "door_changed_and_turn_spent"
+        },
+        "audit": {
+          "status": "gap",
+          "qualified": false,
+          "reasons": [
+            "criterion_semantics_not_reviewed"
+          ],
+          "plan": "Issue Click at pixel (39, 32).",
+          "why": "The red tracked piece at pixel (32, 7) covers 5 pixels. The purple reference piece at pixel (60, 42) covers 13 pixels. The planned route has 2 closed passages. The passage at pixel (39, 32) is the next passage on the planned approach. Open the passage at pixel (39, 32) to reach 1 other piece. The passage at pixel (50, 42) remains closed to preserve the separation of the reference piece. The reserve has 13 remaining turns.",
+          "criterion": "growth_compartment.stage_growth",
+          "review": null,
+          "unavailable": false,
+          "missingWhy": false,
+          "restatedPlan": false,
+          "missingChoice": false,
+          "invalidChoice": false,
+          "untraceableEvidence": false,
+          "futureEvidence": false,
+          "foreignEvidence": false,
+          "unreviewed": true
+        },
+        "proof": {
+          "beforeSha256": "6c9fcbe29374e866d572397e6e356aa5da28467c4d29ca42a966b4a86395d8fc",
+          "afterSha256": "cff3c8f0a144be9e32e359e216161cfbed6b9c554093fcefa660a4fee298fdba",
+          "beforeLevel": 4,
+          "afterLevel": 4,
+          "acquired": true,
+          "caption": "Observed comparison",
+          "cropBeforeShape": [
+            15,
+            31
+          ],
+          "cropAfterShape": [
+            15,
+            31
+          ]
+        },
+        "admission": "unchanged_pending_independent_field_review"
+      },
+      "rawLine": 39,
+      "proof": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:39:frame:6c9fcbe29374e866",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:40:frame:cff3c8f0a144be9e",
+        "beforeSha256": "6c9fcbe29374e866d572397e6e356aa5da28467c4d29ca42a966b4a86395d8fc",
+        "afterSha256": "cff3c8f0a144be9e32e359e216161cfbed6b9c554093fcefa660a4fee298fdba",
+        "factsSha256": "f91a8548cdd87e702c97acfbf3b009df1c1f33172f0dfbd362df0983a12a207f",
+        "choiceSha256": "01603431ee7782c0499795876caaed944680742ebaada687b748189a3ff2b906",
+        "trackedPixelsCountedInBeforeFrame": 5,
+        "companionPixelsCountedInBeforeFrame": [
+          5
+        ],
+        "referencePixelsCountedInBeforeFrame": 13,
+        "allReferencesAcquired": true
+      },
+      "verdict": "white_proposed",
+      "reason": "La pièce compagne et la pièce suivie ont chacune 5 pixels dans les faits et dans le cadre acquis. « other » remplace une comparaison stricte fausse ; tous les repères, le prochain passage, les 2 passages fermés, l'isolement de la référence et la réserve sont conservés. L'hérité « smaller » n'est pas un détail vrai à préserver.",
+      "admission": "proposal_only_common_registry_unchanged",
+      "observedVerdictUnchanged": "orange_retain_legacy",
+      "observedReason": "Les alternatives pixels/verdict ne conservent pas l’ouverture, la réserve et l’accès ou la croissance de l’hérité."
+    }
+  ],
+  "nextAction": "Carry these three field proposals into the common reconciliation; keep their Observed orange. Continue the assigned series with M0R0; do not replay UPST again for this delta."
+}

@@ -1,0 +1,17 @@
+✔ F choices retain both route destination and immediate landing and compose Check independently (5.400996ms)
+✔ public piece and panel measurements confirm the immediate landing, preserve other pieces and leave the route goal open (8.41642ms)
+✔ a selection exposes controls while leaving every piece in its observed position (6.207577ms)
+✔ a measured learning return preserves the origin and does not assert a route destination (2.096154ms)
+✔ an unexpected second-piece displacement blocks identity and remaining-route claims (1.796369ms)
+✔ an old-board witness establishes the relation independently of the official counter and preserves original frame ordinal (4.411098ms)
+✔ missing, small or next-board frames leave the individual landing and reference match unconfirmed (11.956789ms)
+✔ the return reader refuses contradictory identities, evidence references and unsupported terminal claims (2.052837ms)
+✔ the native record preserves measured return facts while its planner acquisition stays unchanged (4.815869ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 242.106655

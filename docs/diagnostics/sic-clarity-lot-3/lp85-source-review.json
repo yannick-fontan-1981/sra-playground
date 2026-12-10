@@ -1,0 +1,386 @@
+{
+  "schema": "sic.clarity-lot-source-review.v1",
+  "lot": 3,
+  "series": "04",
+  "game": "LP85",
+  "basis": {
+    "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+    "runId": 48395000648,
+    "artifact": "choice-rationale-lot-09-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+    "id": 16332685366,
+    "sha256": "cd092811b70a843d8eb593c74f54545f4abd5b36510c14cd2c66f5525217c0d5",
+    "member": "candidate.jsonl.audit.jsonl",
+    "sourceReview": "series-04-prereview.json",
+    "existingReceipt": "docs/diagnostics/sic-choice-rationale-109/candidate-f-native-receipts/LP85.json",
+    "existingTrace": "81489e6173ef277917d6facc42d8a08a11c33db880ce90638d47a7fb04e1469b",
+    "readActions": 189,
+    "levels": 8
+  },
+  "scope": "Aperçu hors ligne sur les choix antérieurs F. Aucun nouveau rejeu natif ni verdict d’admission. Les textes composés restent candidats et l’hérité reste affiché.",
+  "sources": [
+    {
+      "path": "src/sic/slot-permutation.ts",
+      "sha256": "b584f6316d7777c2828666623688502da1df716ab6c3b000c1cf9740eb4ffedd"
+    },
+    {
+      "path": "src/sic/choice-slot-step.ts",
+      "sha256": "5dc2f9ca6b19c234528da0820873b4a768ca2c7fc86b637b019ecdf274afa3e0"
+    },
+    {
+      "path": "tests/sic-choice-slot-step.test.ts",
+      "sha256": "ccd6096c27f0cac71f2267f138bbf6a8f9e53a09ac757a03d3ec5ede90534778"
+    }
+  ],
+  "changes": [
+    "La sélection d’un essai utilise le rang parmi les contrôles inconnus, le départage vertical et l’alignement nouveau. Aucune mesure ni route n’est attribuée à une commande encore inconnue.",
+    "Le contrôle d’une ambiguïté nomme les deux couleurs possibles sur la case discriminante.",
+    "Les trajets conservent la preuve du modèle, la couleur de départ, la prédiction immédiate, le prochain succès et les trois valeurs utiles de chaque marque. Une projection incompatible renvoie à la composition antérieure. La commande et ses conditions d’exécution restent inchangées."
+  ],
+  "validation": {
+    "offline": "Lecture des propositions de F. Reconstitution des chemins avec orbitRoute et les modèles déjà présents. Réexécution de explainSlotMove, capture et rendu avec la palette d’origine. Vérification des faits F et de la commande projetée. Aucun résultat de l’action courante ne sert à composer le motif.",
+    "offlineSteps": 119,
+    "stepsWithWhyCheck": 119,
+    "measure": 29,
+    "distinguish": 1,
+    "route": 89,
+    "otherProducers": 70,
+    "typescriptTargeted": true,
+    "tests": "node --test tests/sic-choice-slot-step.test.ts tests/sic-slot-milestone.test.ts tests/sic-slot-field-transforms.test.ts tests/sic-choice-family-rationales.test.ts",
+    "passed": 26,
+    "failed": 0,
+    "added": 7,
+    "newAdmissions": 0
+  },
+  "examples": [
+    {
+      "action": 1,
+      "level": 1,
+      "packet": {
+        "offset": 157587630,
+        "bytes": 63545,
+        "sha256": "34822f0546a9229dfe312d3770e3664d758a455aee956a46d35ffad7cba7961e"
+      },
+      "criterion": "slots.measure",
+      "legacy": {
+        "Why": "The mark at row 19, column 12 needs yellow. SIC tries the leftmost of the untested controls, using the uppermost to break ties. Testing it can reveal a way to move colors toward their marks.",
+        "Check": "Compare the position of each color before and after the click.",
+        "Observed": "The click changed the colors at 18 slots. One of the tested rearrangements fits all the observed positions."
+      },
+      "fCandidate": {
+        "reason": "The mark at pixel (13, 20) needs the yellow color and the projected route requires the measured effect of Click at pixel (5, 33) and Click at pixel (5, 33) ranks first among 2 untested controls with the leftmost order and the uppermost order.",
+        "expectation": null,
+        "result": "293 pixels changed. The return supported the prediction after Click."
+      },
+      "preview": {
+        "why": "The mark at pixel (13, 20) needs yellow. The control at pixel (5, 33) ranks first among 2 untested controls because it is in the leftmost column. Test this control to measure the movement of the colors.",
+        "check": "Compare the position of each color after the click at pixel (5, 33) with its initial position."
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:10d339c4ff95d67f",
+      "sourceEvidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:10d339c4ff95d67f"
+      ],
+      "comment": "La première mesure doit expliquer le choix du contrôle gauche parmi deux et comparer les couleurs avant et après. F présente 18 cases modifiées sur 20. Un total de pixels ne restitue pas la permutation."
+    },
+    {
+      "action": 2,
+      "level": 1,
+      "packet": {
+        "offset": 157651175,
+        "bytes": 81515,
+        "sha256": "0302d74241e06007701ca0124526c4cd9ecf29709b00bdb570e16f6e28fa5f19"
+      },
+      "criterion": "slots.route",
+      "legacy": {
+        "Why": "The shortest route using measured controls is projected to match the yellow mark at row 19, column 12 in 4 clicks, counting this one. This click brings yellow from row 19, column 36 to row 19, column 30.",
+        "Check": "Check for yellow at row 19, column 30. SIC expects 0 of 1 target colors in place after this click.",
+        "Observed": "The slot at row 19, column 30 changed from purple to yellow. The marked slots show 0 of 1 target colors, as before. Colors changed at 18 slots as projected."
+      },
+      "fCandidate": {
+        "Why": "The shortest route can match 1 mark within 4 clicks and Click at pixel (5, 33) may move the yellow color from pixel (37, 20) to pixel (31, 20) to reach the mark at pixel (13, 20)."
+      },
+      "preview": {
+        "why": "The shortest route with the measured controls can match 1 mark in 4 clicks. This click may move yellow from pixel (37, 20) to pixel (31, 20). Yellow may reach the mark at pixel (13, 20) in 4 clicks.",
+        "check": "Check whether the slot at pixel (31, 20) contains yellow. Check whether the mark at pixel (13, 20) remains unmatched."
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:cb6cb5c8b8c6e0b3",
+      "sourceEvidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:cb6cb5c8b8c6e0b3"
+      ],
+      "comment": "Le jaune doit passer par (31,20) avant la marque en (13,20). Le contrôle porte sur la prochaine case et laisse la marque ouverte."
+    },
+    {
+      "action": 12,
+      "level": 2,
+      "packet": {
+        "offset": 158683953,
+        "bytes": 144536,
+        "sha256": "cb9d1fc5f943b170b1b810e4e0f80245893b87732dc819bc485b09e4ec4e003a"
+      },
+      "criterion": "slots.distinguish",
+      "legacy": {
+        "Why": "2 rearrangements fit the earlier return for this control. They predict different colors at row 26, column 17 in the current layout.",
+        "Check": "Check the color at row 26, column 17. The candidate rearrangements predict light gray or gray there.",
+        "Observed": "The slot at row 26, column 17 changed from light gray to gray. The click changed the colors at 8 slots. One of the tested rearrangements fits all the observed positions."
+      },
+      "fCandidate": {
+        "Why": "2 arrangements fit the earlier return and 2 arrangements predict 2 different colors at pixel (18, 27)."
+      },
+      "preview": {
+        "why": "2 arrangements fit the earlier return. The arrangements predict 2 different colors at pixel (18, 27). Test the control at pixel (49, 27) to distinguish the arrangements.",
+        "check": "Check whether the slot at pixel (18, 27) contains light gray or it contains gray."
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:12:frame:d3aa2f050f74a30a",
+      "sourceEvidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:12:frame:d3aa2f050f74a30a",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:7:frame:ce279fb176e825d8",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:8:frame:0e679b9392b4246c",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:9:frame:8ca260de6fe64639",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:10:frame:874657aafe2ef04a",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:11:frame:d05aa04152e44c92"
+      ],
+      "comment": "Deux arrangements sont encore compatibles. Le contrôle demande de distinguer gris clair et gris en (18,27). Le retour F tranche en faveur du gris, huit cases ont changé."
+    },
+    {
+      "action": 19,
+      "level": 2,
+      "packet": {
+        "offset": 160123536,
+        "bytes": 218519,
+        "sha256": "c72a0dd4da71aeadf621b00057ee31ef6455535373e03eabd9ca609323deb815"
+      },
+      "criterion": "slots.route",
+      "legacy": {
+        "Why": "The shortest route using measured controls is projected to match the yellow mark at row 35, column 35 in 6 clicks, counting this one. This click is projected to change row 26, column 26 from blue to yellow. With only the later clicks, the model would leave blue at row 26, column 35, which needs yellow.",
+        "Check": "Check for yellow at row 26, column 26. SIC expects 0 of 2 target colors in place after this click.",
+        "Observed": "The slot at row 26, column 26 changed from blue to yellow. The marked slots show 0 of 2 target colors, as before. Colors changed at 8 slots as projected."
+      },
+      "fCandidate": {
+        "Why": "The return of action 18 supported the prediction. The shortest route can match 2 marks within 7 clicks because the remaining sequence may leave the blue color without Click at pixel (49, 27) at pixel (36, 27)."
+      },
+      "preview": {
+        "why": "The return of action 18 supported the prediction. The shortest route with the measured controls can match both marks in 7 clicks. This click may change the slot at pixel (27, 27) from blue to yellow. The yellow mark at pixel (36, 27) would contain blue if SIC excluded this click. Yellow may reach the mark at pixel (36, 36) in 6 clicks.",
+        "check": "Check whether the slot at pixel (27, 27) contains yellow. SIC expects 0 matches among 2 marked slots."
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:19:frame:b8ae6029deca0086",
+      "sourceEvidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:13:frame:9bc7c4f05e18814c",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:7:frame:ce279fb176e825d8",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:8:frame:0e679b9392b4246c",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:9:frame:8ca260de6fe64639",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:10:frame:874657aafe2ef04a",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:12:frame:d3aa2f050f74a30a"
+      ],
+      "comment": "Le décalage immédiat et le risque sans ce clic concernent la marque (36,27). La première marque qui devrait se remplir est différente et se situe en (36,36)."
+    },
+    {
+      "action": 44,
+      "level": 4,
+      "packet": {
+        "offset": 166321723,
+        "bytes": 237705,
+        "sha256": "1fd4ee130e778e5747738c1a6a3f719c2ee68de7e8b7cc8ab0489a8f6555ac76"
+      },
+      "criterion": "slots.measure",
+      "legacy": {
+        "Why": "The mark at row 45, column 45 needs yellow. This control lines up with a row of slots. SIC is starting with an alignment it has yet to test. Testing it can reveal a way to move colors toward their marks.",
+        "Check": "Compare the position of each color before and after the click.",
+        "Observed": "The click changed the colors at 18 slots. One of the tested rearrangements fits all the observed positions."
+      },
+      "fCandidate": {
+        "Why": "The mark at pixel (46, 46) needs the yellow color and the projected route requires the measured effect of Click at pixel (7, 16) and Click at pixel (7, 16) aligns with the untested row of the slots."
+      },
+      "preview": {
+        "why": "The mark at pixel (46, 46) needs yellow. The control at pixel (7, 16) aligns with an untested row of the slots. The uppermost position resolves the tie in this column. Test this control to measure the movement of the colors.",
+        "check": "Compare the position of each color after the click at pixel (7, 16) with its initial position."
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:44:frame:9cd442096ed2d71f",
+      "sourceEvidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:44:frame:9cd442096ed2d71f"
+      ],
+      "comment": "L’essai privilégie une ligne encore non testée. A45 passe à un alignement de colonne."
+    },
+    {
+      "action": 61,
+      "level": 5,
+      "packet": {
+        "offset": 170678827,
+        "bytes": 281387,
+        "sha256": "dca5b3bc03dc3dd02c3cc9fa647a91230c60fccda3a21747a837fe4e9aba5433"
+      },
+      "criterion": "slots.route",
+      "legacy": {
+        "Why": "The shortest route using measured controls is projected to match the yellow mark at row 6, column 17 in 4 clicks, counting this one. This click brings yellow from row 6, column 41 to row 6, column 35. The route temporarily reduces the number of matches from 1 to 0.",
+        "Check": "Check for yellow at row 6, column 35. SIC expects 0 of 2 target colors in place after this click.",
+        "Observed": "The slot at row 6, column 35 changed from light gray to yellow. The marked slots show 0 of 2 target colors, compared with 1 before the click. Colors changed at 19 slots as projected."
+      },
+      "fCandidate": {
+        "Why": "The return of action 60 supported the prediction. The shortest route can match 2 marks within 14 clicks and Click at pixel (12, 38) may move the yellow color from pixel (42, 7) to pixel (36, 7) to reach the mark at pixel (18, 7) and the projected step reduces the matches from 1 mark to 0 marks."
+      },
+      "preview": {
+        "why": "The return of action 60 supported the prediction. The shortest route with the measured controls can match both marks in 14 clicks. This click may move yellow from pixel (42, 7) to pixel (36, 7). Yellow may reach the mark at pixel (18, 7) in 4 clicks. This click may reduce the matches temporarily from 1 match to 0 matches.",
+        "check": "Check whether the slot at pixel (36, 7) contains yellow. SIC expects 0 matches among 2 marked slots."
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:61:frame:8915d3b7d1e33575",
+      "sourceEvidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:59:frame:191672bdd68208d6",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:58:frame:754eeee47b5d0434"
+      ],
+      "comment": "Le passage du jaune en (36,7) défait provisoirement une correspondance. La marque de destination (18,7) reste à quatre clics."
+    },
+    {
+      "action": 82,
+      "level": 6,
+      "packet": {
+        "offset": 176063282,
+        "bytes": 294985,
+        "sha256": "55149e50c730cbccfe1b82b1fbd9ac2cf3df28aee79560770241c8a7c5594ee0"
+      },
+      "criterion": "slots.route",
+      "legacy": {
+        "Why": "The shortest route using measured controls is projected to match the yellow mark at row 27, column 26 in 13 clicks, counting this one. This click is projected to change row 6, column 44 from blue to yellow. With only the later clicks, the model would leave blue at row 27, column 32, which needs yellow.",
+        "Check": "Check for yellow at row 6, column 44. SIC expects 0 of 3 target colors in place after this click.",
+        "Observed": "The slot at row 6, column 44 changed from blue to yellow. The marked slots show 0 of 3 target colors, as before. Colors changed at 18 slots as projected."
+      },
+      "fCandidate": {
+        "Why": "The shortest route can match 3 marks within 13 clicks and Click at pixel (58, 16) ranks first among 4 shortest openings because the remaining sequence may leave the blue color without Click at pixel (58, 16) at pixel (33, 28)."
+      },
+      "preview": {
+        "why": "The shortest route with the measured controls can match all 3 marks in 13 clicks. The search found this route first among 4 tied routes. This click may change the slot at pixel (45, 7) from blue to yellow. The yellow mark at pixel (33, 28) would contain blue if SIC excluded this click. Yellow may reach the mark at pixel (27, 28) in 13 clicks.",
+        "check": "Check whether the slot at pixel (45, 7) contains yellow. SIC expects 0 matches among 3 marked slots."
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:82:frame:896db0eb73cfb2ea",
+      "sourceEvidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:82:frame:896db0eb73cfb2ea",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:76:frame:3b3af0830f739851",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:77:frame:83229b1dbf642e83",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:78:frame:485c9138b7e70b93",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:79:frame:2c86428e01dadfb3",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:80:frame:d7831dac8548ecfd",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:81:frame:4e962049a8618537"
+      ],
+      "comment": "Trois autres départs comparés ont la même durée. La recherche a trouvé celui-ci en premier. Il faut éviter de présenter cet ordre comme un avantage de coût."
+    },
+    {
+      "action": 110,
+      "level": 8,
+      "packet": {
+        "offset": 183654824,
+        "bytes": 251862,
+        "sha256": "7ffb0fb984b5ddd2efaf15486636549202be77080ab8dd80cc0007b19dd76c5b"
+      },
+      "criterion": "scope.dense_probe",
+      "legacy": {
+        "Why": "SIC is looking for the cell that could trigger a response across the board. The mark at row 10, column 25 is linked by color to a group containing 2 of 12 possible answers. SIC tries this mark first because it has the most filled pixels per column among the untested marks linked to groups that divide the possibilities.",
+        "Check": "If the cells respond in an animation, this control can test a group. If it changes which cells are visible, it can change the view. Check which effect appears before ruling out any answers.",
+        "Observed": "The returned images have the same pixels as the board before the click. SIC keeps 12 possible answers open."
+      },
+      "fCandidate": {
+        "reason": "The current hypothesis is that 1 cell can produce a response from all 12 cells. SIC must find this cell. The selected blue control at pixel (25, 10) shares the same color with a group containing 2 of 12 possible answer cells. The effect of this control is unknown. The current test order ranks this control first because its mark has the highest number of filled pixels per column among 21 untested controls. The current test order resolves the tie.",
+        "expectation": "Check whether the click changes the visible group or the selected group responds. SIC keeps all 12 possible answer cells when the click changes the view. SIC keeps 2 possible answer cells within the selected group when the response reaches all 12 cells. SIC keeps 10 possible answer cells outside the selected group when the response stays within the selected group.",
+        "result": "The board did not change after Click at pixel (25, 10)."
+      },
+      "preview": null,
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:110:frame:d99131cd6f7e95e0",
+      "sourceEvidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:110:frame:d99131cd6f7e95e0"
+      ],
+      "comment": "Producteur commun scope.dense_probe. Le tableau reste inchangé dans toutes les images. A111 conserve les douze possibilités. Le résultat composé de F omet cette conséquence. Conserver les trois champs hérités et demander la branche de non-réponse au producteur commun."
+    },
+    {
+      "action": 185,
+      "level": 8,
+      "packet": {
+        "offset": 199222460,
+        "bytes": 228710,
+        "sha256": "f0c3276460d6251695d843d5cdd1eeb3da2e3f5de83b486e38d07d7f68351d3f"
+      },
+      "criterion": "slots.route",
+      "legacy": {
+        "Why": "The shortest route using measured controls is projected to match the yellow mark at row 51, column 24 in 5 clicks, counting this one. This click brings yellow from row 21, column 12 to row 18, column 9.",
+        "Check": "Check for yellow at row 18, column 9. SIC expects 0 of 3 target colors in place after this click.",
+        "Observed": "The slot at row 18, column 9 changed from blue to yellow. The marked slots show 0 of 3 target colors, as before. Colors changed at 7 slots as projected."
+      },
+      "fCandidate": {
+        "Why": "The shortest route can match 3 marks within 5 clicks and Click at pixel (50, 35) ranks first among 3 shortest openings and Click at pixel (50, 35) may move the yellow color from pixel (13, 22) to pixel (10, 19) to reach the mark at pixel (25, 52)."
+      },
+      "preview": {
+        "why": "The shortest route with the measured controls can match all 3 marks in 5 clicks. The search found this route first among 3 tied routes. This click may move yellow from pixel (13, 22) to pixel (10, 19). Yellow may reach the mark at pixel (25, 52) in 5 clicks.",
+        "check": "Check whether the slot at pixel (10, 19) contains yellow. SIC expects 0 matches among 3 marked slots."
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:185:frame:9d3fe96f066e0e71",
+      "sourceEvidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:185:frame:9d3fe96f066e0e71",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:182:frame:aa374b6e77dbd183",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:180:frame:06efcecaf3a7c32e",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:183:frame:142e6b3e8119fa07",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:184:frame:75fa5b58ce1be27d"
+      ],
+      "comment": "Deux des trois autres départs comparés sont à égalité à cinq clics. Le premier pas est distinct de la destination finale."
+    },
+    {
+      "action": 187,
+      "level": 8,
+      "packet": {
+        "offset": 199677481,
+        "bytes": 225554,
+        "sha256": "7c4fb23bdff28c5bb880f82bc7b9a3431f876dc0ba2421471e92774131d2028d"
+      },
+      "criterion": "slots.route",
+      "legacy": {
+        "Why": "The shortest route using measured controls is projected to match the yellow mark at row 51, column 24 in 3 clicks, counting this one. This click is projected to change row 9, column 9 from light gray to yellow. With only the later clicks, the model would leave light gray at row 51, column 30, which needs yellow.",
+        "Check": "Check for yellow at row 9, column 9. SIC expects 0 of 3 target colors in place after this click.",
+        "Observed": "The slot at row 9, column 9 changed from light gray to yellow. The marked slots show 0 of 3 target colors, as before. Colors changed at 6 slots as projected."
+      },
+      "fCandidate": {
+        "Why": "The return of action 186 supported the prediction. The shortest route can match 3 marks within 3 clicks because the remaining sequence may leave the light gray color without Click at pixel (50, 30) at pixel (31, 52)."
+      },
+      "preview": {
+        "why": "The return of action 186 supported the prediction. The shortest route with the measured controls can match all 3 marks in 3 clicks. This click may change the slot at pixel (10, 10) from light gray to yellow. The yellow mark at pixel (31, 52) would contain light gray if SIC excluded this click. Yellow may reach the mark at pixel (25, 52) in 3 clicks.",
+        "check": "Check whether the slot at pixel (10, 10) contains yellow. SIC expects 0 matches among 3 marked slots."
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:187:frame:fb3a2f76dc5998a6",
+      "sourceEvidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:185:frame:9d3fe96f066e0e71",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:182:frame:aa374b6e77dbd183",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:180:frame:06efcecaf3a7c32e",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:183:frame:142e6b3e8119fa07",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:184:frame:75fa5b58ce1be27d"
+      ],
+      "comment": "La couleur immédiatement prédite en (10,10) prépare la cible (31,52). La prochaine marque prévue est (25,52)."
+    },
+    {
+      "action": 189,
+      "level": 8,
+      "packet": {
+        "offset": 200132459,
+        "bytes": 234251,
+        "sha256": "5efe685fb3a8b63ba5c42baf61100ee36e09ed6f19c4e8c1676f1c07383a83ba"
+      },
+      "criterion": "slots.route",
+      "legacy": {
+        "Why": "The shortest route using measured controls is projected to match the yellow mark at row 51, column 24 in 1 click, counting this one. This click brings yellow from row 12, column 3 to row 51, column 24.",
+        "Check": "Check for yellow at row 51, column 24. SIC expects 3 of 3 target colors in place after this click.",
+        "Observed": "All 3 marked slots reached their displayed target colors after the rearrangement. The game recorded another completed level."
+      },
+      "fCandidate": {
+        "reason": "The return of action 188 supported the prediction. The shortest route can match 3 marks within 1 click and Click at pixel (32, 58) may move the yellow color from pixel (4, 13) to pixel (25, 52) to reach the mark at pixel (25, 52).",
+        "expectation": null,
+        "result": "SIC completed level 8."
+      },
+      "preview": {
+        "why": "The return of action 188 supported the prediction. The shortest route with the measured controls can match all 3 marks in 1 click. This click may move yellow from pixel (4, 13) to the mark at pixel (25, 52).",
+        "check": "Check whether all 3 marked slots contain yellow at pixel (25, 52), pixel (31, 52), and pixel (37, 52)."
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:189:frame:650bef7d26818912",
+      "sourceEvidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:185:frame:9d3fe96f066e0e71",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:182:frame:aa374b6e77dbd183",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:180:frame:06efcecaf3a7c32e",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:183:frame:142e6b3e8119fa07",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:184:frame:75fa5b58ce1be27d"
+      ],
+      "comment": "La commande choisie permet de projeter un passage du jaune de (4,13) à (25,52). Le contrôle identifie les trois marques du modèle. Dans la dernière image F les trois régions de 2 × 2 pixels portent toutes le jaune. Le résultat dynamique de F conserve seulement la réussite officielle."
+    }
+  ],
+  "nextExactAction": "Rejouer LP85 depuis L1 sur un SHA figé, comparer les 189 actions de F, relire A1–5, A11–13, A19, A44–46, A61, A82, A98, A108–110 et A178–189 avec les retours réels. Vérifier en particulier les trois marques de A189 avant tout changement du champ Observed."
+}

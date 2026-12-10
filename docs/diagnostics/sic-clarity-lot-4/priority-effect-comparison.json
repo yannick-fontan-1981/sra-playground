@@ -1,0 +1,718 @@
+[
+  {
+    "game": "GRIL",
+    "sourceSha": "6148e78ed7574c5b6a00d4ff17d9d289f8783249",
+    "referenceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+    "sameActionCount": true,
+    "sameTrace": true,
+    "changedRows": 0,
+    "indices": {},
+    "differences": []
+  },
+  {
+    "game": "GARE",
+    "sourceSha": "6148e78ed7574c5b6a00d4ff17d9d289f8783249",
+    "referenceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+    "sameActionCount": true,
+    "sameTrace": true,
+    "changedRows": 25,
+    "indices": {
+      "9": 25
+    },
+    "differences": [
+      {
+        "sequence": 20,
+        "differences": [
+          {
+            "index": 9,
+            "before": 6,
+            "after": 7
+          }
+        ]
+      },
+      {
+        "sequence": 22,
+        "differences": [
+          {
+            "index": 9,
+            "before": 6,
+            "after": 7
+          }
+        ]
+      },
+      {
+        "sequence": 23,
+        "differences": [
+          {
+            "index": 9,
+            "before": 6,
+            "after": 7
+          }
+        ]
+      },
+      {
+        "sequence": 24,
+        "differences": [
+          {
+            "index": 9,
+            "before": 6,
+            "after": 7
+          }
+        ]
+      },
+      {
+        "sequence": 26,
+        "differences": [
+          {
+            "index": 9,
+            "before": 6,
+            "after": 7
+          }
+        ]
+      },
+      {
+        "sequence": 27,
+        "differences": [
+          {
+            "index": 9,
+            "before": 6,
+            "after": 7
+          }
+        ]
+      },
+      {
+        "sequence": 29,
+        "differences": [
+          {
+            "index": 9,
+            "before": 6,
+            "after": 7
+          }
+        ]
+      },
+      {
+        "sequence": 30,
+        "differences": [
+          {
+            "index": 9,
+            "before": 6,
+            "after": 7
+          }
+        ]
+      },
+      {
+        "sequence": 31,
+        "differences": [
+          {
+            "index": 9,
+            "before": 6,
+            "after": 7
+          }
+        ]
+      },
+      {
+        "sequence": 33,
+        "differences": [
+          {
+            "index": 9,
+            "before": 6,
+            "after": 7
+          }
+        ]
+      },
+      {
+        "sequence": 34,
+        "differences": [
+          {
+            "index": 9,
+            "before": 6,
+            "after": 7
+          }
+        ]
+      },
+      {
+        "sequence": 38,
+        "differences": [
+          {
+            "index": 9,
+            "before": 6,
+            "after": 7
+          }
+        ]
+      },
+      {
+        "sequence": 40,
+        "differences": [
+          {
+            "index": 9,
+            "before": 6,
+            "after": 7
+          }
+        ]
+      },
+      {
+        "sequence": 41,
+        "differences": [
+          {
+            "index": 9,
+            "before": 6,
+            "after": 7
+          }
+        ]
+      },
+      {
+        "sequence": 42,
+        "differences": [
+          {
+            "index": 9,
+            "before": 6,
+            "after": 7
+          }
+        ]
+      },
+      {
+        "sequence": 43,
+        "differences": [
+          {
+            "index": 9,
+            "before": 6,
+            "after": 7
+          }
+        ]
+      },
+      {
+        "sequence": 45,
+        "differences": [
+          {
+            "index": 9,
+            "before": 6,
+            "after": 7
+          }
+        ]
+      },
+      {
+        "sequence": 46,
+        "differences": [
+          {
+            "index": 9,
+            "before": 6,
+            "after": 7
+          }
+        ]
+      },
+      {
+        "sequence": 47,
+        "differences": [
+          {
+            "index": 9,
+            "before": 6,
+            "after": 7
+          }
+        ]
+      },
+      {
+        "sequence": 48,
+        "differences": [
+          {
+            "index": 9,
+            "before": 6,
+            "after": 7
+          }
+        ]
+      },
+      {
+        "sequence": 49,
+        "differences": [
+          {
+            "index": 9,
+            "before": 6,
+            "after": 7
+          }
+        ]
+      },
+      {
+        "sequence": 50,
+        "differences": [
+          {
+            "index": 9,
+            "before": 6,
+            "after": 7
+          }
+        ]
+      },
+      {
+        "sequence": 53,
+        "differences": [
+          {
+            "index": 9,
+            "before": 6,
+            "after": 7
+          }
+        ]
+      },
+      {
+        "sequence": 54,
+        "differences": [
+          {
+            "index": 9,
+            "before": 6,
+            "after": 7
+          }
+        ]
+      },
+      {
+        "sequence": 56,
+        "differences": [
+          {
+            "index": 9,
+            "before": 6,
+            "after": 7
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "game": "PIPE",
+    "sourceSha": "6148e78ed7574c5b6a00d4ff17d9d289f8783249",
+    "referenceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+    "sameActionCount": true,
+    "sameTrace": true,
+    "changedRows": 43,
+    "indices": {
+      "9": 43
+    },
+    "differences": [
+      {
+        "sequence": 12,
+        "differences": [
+          {
+            "index": 9,
+            "before": 5,
+            "after": 6
+          }
+        ]
+      },
+      {
+        "sequence": 21,
+        "differences": [
+          {
+            "index": 9,
+            "before": 5,
+            "after": 6
+          }
+        ]
+      },
+      {
+        "sequence": 22,
+        "differences": [
+          {
+            "index": 9,
+            "before": 5,
+            "after": 6
+          }
+        ]
+      },
+      {
+        "sequence": 23,
+        "differences": [
+          {
+            "index": 9,
+            "before": 5,
+            "after": 6
+          }
+        ]
+      },
+      {
+        "sequence": 24,
+        "differences": [
+          {
+            "index": 9,
+            "before": 5,
+            "after": 6
+          }
+        ]
+      },
+      {
+        "sequence": 25,
+        "differences": [
+          {
+            "index": 9,
+            "before": 5,
+            "after": 6
+          }
+        ]
+      },
+      {
+        "sequence": 26,
+        "differences": [
+          {
+            "index": 9,
+            "before": 5,
+            "after": 6
+          }
+        ]
+      },
+      {
+        "sequence": 27,
+        "differences": [
+          {
+            "index": 9,
+            "before": 5,
+            "after": 6
+          }
+        ]
+      },
+      {
+        "sequence": 36,
+        "differences": [
+          {
+            "index": 9,
+            "before": 5,
+            "after": 6
+          }
+        ]
+      },
+      {
+        "sequence": 37,
+        "differences": [
+          {
+            "index": 9,
+            "before": 5,
+            "after": 6
+          }
+        ]
+      },
+      {
+        "sequence": 38,
+        "differences": [
+          {
+            "index": 9,
+            "before": 5,
+            "after": 6
+          }
+        ]
+      },
+      {
+        "sequence": 39,
+        "differences": [
+          {
+            "index": 9,
+            "before": 5,
+            "after": 6
+          }
+        ]
+      },
+      {
+        "sequence": 40,
+        "differences": [
+          {
+            "index": 9,
+            "before": 5,
+            "after": 6
+          }
+        ]
+      },
+      {
+        "sequence": 41,
+        "differences": [
+          {
+            "index": 9,
+            "before": 5,
+            "after": 6
+          }
+        ]
+      },
+      {
+        "sequence": 49,
+        "differences": [
+          {
+            "index": 9,
+            "before": 5,
+            "after": 6
+          }
+        ]
+      },
+      {
+        "sequence": 50,
+        "differences": [
+          {
+            "index": 9,
+            "before": 5,
+            "after": 6
+          }
+        ]
+      },
+      {
+        "sequence": 51,
+        "differences": [
+          {
+            "index": 9,
+            "before": 5,
+            "after": 6
+          }
+        ]
+      },
+      {
+        "sequence": 52,
+        "differences": [
+          {
+            "index": 9,
+            "before": 5,
+            "after": 6
+          }
+        ]
+      },
+      {
+        "sequence": 53,
+        "differences": [
+          {
+            "index": 9,
+            "before": 5,
+            "after": 6
+          }
+        ]
+      },
+      {
+        "sequence": 54,
+        "differences": [
+          {
+            "index": 9,
+            "before": 5,
+            "after": 6
+          }
+        ]
+      },
+      {
+        "sequence": 55,
+        "differences": [
+          {
+            "index": 9,
+            "before": 5,
+            "after": 6
+          }
+        ]
+      },
+      {
+        "sequence": 56,
+        "differences": [
+          {
+            "index": 9,
+            "before": 5,
+            "after": 6
+          }
+        ]
+      },
+      {
+        "sequence": 57,
+        "differences": [
+          {
+            "index": 9,
+            "before": 5,
+            "after": 6
+          }
+        ]
+      },
+      {
+        "sequence": 58,
+        "differences": [
+          {
+            "index": 9,
+            "before": 5,
+            "after": 6
+          }
+        ]
+      },
+      {
+        "sequence": 59,
+        "differences": [
+          {
+            "index": 9,
+            "before": 5,
+            "after": 6
+          }
+        ]
+      },
+      {
+        "sequence": 60,
+        "differences": [
+          {
+            "index": 9,
+            "before": 5,
+            "after": 6
+          }
+        ]
+      },
+      {
+        "sequence": 68,
+        "differences": [
+          {
+            "index": 9,
+            "before": 5,
+            "after": 6
+          }
+        ]
+      },
+      {
+        "sequence": 69,
+        "differences": [
+          {
+            "index": 9,
+            "before": 5,
+            "after": 6
+          }
+        ]
+      },
+      {
+        "sequence": 70,
+        "differences": [
+          {
+            "index": 9,
+            "before": 5,
+            "after": 6
+          }
+        ]
+      },
+      {
+        "sequence": 71,
+        "differences": [
+          {
+            "index": 9,
+            "before": 5,
+            "after": 6
+          }
+        ]
+      },
+      {
+        "sequence": 72,
+        "differences": [
+          {
+            "index": 9,
+            "before": 5,
+            "after": 6
+          }
+        ]
+      },
+      {
+        "sequence": 73,
+        "differences": [
+          {
+            "index": 9,
+            "before": 5,
+            "after": 6
+          }
+        ]
+      },
+      {
+        "sequence": 74,
+        "differences": [
+          {
+            "index": 9,
+            "before": 5,
+            "after": 6
+          }
+        ]
+      },
+      {
+        "sequence": 75,
+        "differences": [
+          {
+            "index": 9,
+            "before": 5,
+            "after": 6
+          }
+        ]
+      },
+      {
+        "sequence": 76,
+        "differences": [
+          {
+            "index": 9,
+            "before": 5,
+            "after": 6
+          }
+        ]
+      },
+      {
+        "sequence": 77,
+        "differences": [
+          {
+            "index": 9,
+            "before": 5,
+            "after": 6
+          }
+        ]
+      },
+      {
+        "sequence": 78,
+        "differences": [
+          {
+            "index": 9,
+            "before": 5,
+            "after": 6
+          }
+        ]
+      },
+      {
+        "sequence": 79,
+        "differences": [
+          {
+            "index": 9,
+            "before": 5,
+            "after": 6
+          }
+        ]
+      },
+      {
+        "sequence": 80,
+        "differences": [
+          {
+            "index": 9,
+            "before": 5,
+            "after": 6
+          }
+        ]
+      },
+      {
+        "sequence": 81,
+        "differences": [
+          {
+            "index": 9,
+            "before": 5,
+            "after": 6
+          }
+        ]
+      },
+      {
+        "sequence": 82,
+        "differences": [
+          {
+            "index": 9,
+            "before": 5,
+            "after": 6
+          }
+        ]
+      },
+      {
+        "sequence": 83,
+        "differences": [
+          {
+            "index": 9,
+            "before": 5,
+            "after": 6
+          }
+        ]
+      },
+      {
+        "sequence": 84,
+        "differences": [
+          {
+            "index": 9,
+            "before": 5,
+            "after": 6
+          }
+        ]
+      }
+    ]
+  }
+]

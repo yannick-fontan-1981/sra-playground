@@ -1,0 +1,4703 @@
+{
+  "schema": "sic.clarity-lot-1.pre-native-source-review.v1",
+  "sourceStatus": "Uncommitted source preview on 8c95f6a033e5b41f72640f8c63cdb3983c13fcc4; native replay and exact channel review still required",
+  "nativeReference": {
+    "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+    "runId": 48395000648,
+    "corpusPath": "docs/diagnostics/sic-choice-rationale-109/candidate-f-sampled-quality-corpus.json.gz",
+    "corpusSha256": "9c4f8fcab5295608d511f1acb2233a584293095ef639f0c5f943b49c279468d2",
+    "legacyPath": "docs/diagnostics/sic-choice-rationale-109/candidate-f-sampled-quality-legacy.json.gz",
+    "legacySha256": "066278e058e138fc6d30edb50d847480a5a423c63ebbf888e7e6c91133513b91"
+  },
+  "sourceHashes": {
+    "src/sic/choice-route-rationales.ts": "df7a27a9ce65a9f6477e41bf5674e37674b653dce339347beab0e193e8300224",
+    "src/sic/choice-motion-rationales.ts": "7f406d7a1f993651af78b7dfcf51f0203b35aff07b62efdfd2229851219df60e",
+    "src/sic/cavity-access.ts": "4928d613a7674a747c0cd8581cde33593b0ebb8bb437200f2a55df51e847078c",
+    "scripts/sic-clarity-lot-1-evidence.mjs": "e2e57f7c9e7a9477a2ad13b3151a21c215bbae61e70223a6a40f1ca7d66cc735"
+  },
+  "approval": "none",
+  "scope": {
+    "game": "ETAG",
+    "actions": [
+      1,
+      195,
+      274,
+      2,
+      131
+    ],
+    "completeChronologyReviewed": false,
+    "newNativeReceipt": false
+  },
+  "examples": [
+    {
+      "id": "ETAG:L1:action:1",
+      "sequence": 1,
+      "level": 1,
+      "nativeBefore": {
+        "reason": "The selected opening minimizes the distance of the visible destination among the adjacent openings.",
+        "expectation": null,
+        "result": "605 pixels changed. The return supported the prediction after Up."
+      },
+      "inherited": {
+        "reason": "Of the adjacent openings, this one is nearest to the visible destination marker.",
+        "expectation": "Compare the surface and the position of the controlled piece after entering the opening.",
+        "result": "The controlled piece is at board position (12, 27). The destination marker left view."
+      },
+      "facts": {
+        "kind": "initial",
+        "targetVisible": true,
+        "contact": false,
+        "gate": true,
+        "nearRememberedTarget": false,
+        "floor": false,
+        "from": [
+          12,
+          32
+        ],
+        "target": [
+          22,
+          32
+        ],
+        "expected": [
+          12,
+          27
+        ],
+        "route": [
+          {
+            "direction": [
+              "ACTION1",
+              0,
+              -1
+            ],
+            "at": [
+              12,
+              27
+            ],
+            "floor": false
+          }
+        ],
+        "remaining": 1,
+        "model": {
+          "epoch": 1,
+          "actor": {
+            "point": [
+              12,
+              32
+            ],
+            "color": 10,
+            "box": [
+              12,
+              32,
+              13,
+              33
+            ]
+          },
+          "peer": {
+            "point": [
+              22,
+              32
+            ],
+            "color": 14,
+            "box": [
+              22,
+              32,
+              23,
+              33
+            ]
+          },
+          "ground": 13,
+          "pitch": 5,
+          "gates": [
+            [
+              12,
+              17
+            ],
+            [
+              12,
+              27
+            ],
+            [
+              22,
+              27
+            ],
+            [
+              47,
+              37
+            ],
+            [
+              12,
+              42
+            ]
+          ],
+          "refs": [],
+          "blocked": [],
+          "entry": null,
+          "count": 0
+        }
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:bf64cd6cbf5bc15a"
+      ],
+      "previewAfter": {
+        "reason": "The selection compares the adjacent openings. The opening at pixel (13, 28) minimizes the distance to the visible destination at pixel (23, 33). Up tests the opening at pixel (13, 28) to identify the next surface. The route must reach the visible destination at pixel (23, 33).",
+        "expectation": "Check whether the piece at pixel (13, 33) reaches pixel (13, 28). Compare the surface and the position of the piece after the crossing.",
+        "result": null
+      },
+      "resultPolicy": "No common Observed producer modified; legacy remains pending review",
+      "draft": {
+        "schema": "sic.choice.v1",
+        "criterion": "surfaces.nearest_adjacent_opening",
+        "clause": {
+          "kind": "sentences",
+          "clauses": [
+            {
+              "kind": "sentences",
+              "clauses": [
+                {
+                  "kind": "action",
+                  "verb": "compare",
+                  "subject": {
+                    "kind": "noun",
+                    "head": "selection",
+                    "article": "the"
+                  },
+                  "object": {
+                    "kind": "noun",
+                    "head": "opening",
+                    "article": "the",
+                    "modifier": "adjacent",
+                    "plural": true
+                  }
+                },
+                {
+                  "kind": "action",
+                  "verb": "minimize",
+                  "subject": {
+                    "kind": "noun",
+                    "head": "opening",
+                    "article": "the",
+                    "location": {
+                      "kind": "site",
+                      "column": 13,
+                      "row": 28,
+                      "unit": "pixel"
+                    }
+                  },
+                  "object": {
+                    "kind": "noun",
+                    "head": "distance",
+                    "article": "the"
+                  },
+                  "destination": {
+                    "preposition": "to",
+                    "term": {
+                      "kind": "noun",
+                      "head": "destination",
+                      "article": "the",
+                      "modifier": "visible",
+                      "location": {
+                        "kind": "site",
+                        "column": 23,
+                        "row": 33,
+                        "unit": "pixel"
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "action",
+              "verb": "test",
+              "subject": {
+                "kind": "input",
+                "command": 1
+              },
+              "object": {
+                "kind": "noun",
+                "head": "opening",
+                "article": "the",
+                "location": {
+                  "kind": "site",
+                  "column": 13,
+                  "row": 28,
+                  "unit": "pixel"
+                }
+              },
+              "purpose": {
+                "kind": "action",
+                "verb": "identify",
+                "object": {
+                  "kind": "noun",
+                  "head": "surface",
+                  "article": "the",
+                  "modifier": "next"
+                }
+              }
+            },
+            {
+              "kind": "action",
+              "verb": "reach",
+              "subject": {
+                "kind": "noun",
+                "head": "route",
+                "article": "the"
+              },
+              "object": {
+                "kind": "noun",
+                "head": "destination",
+                "article": "the",
+                "modifier": "visible",
+                "location": {
+                  "kind": "site",
+                  "column": 23,
+                  "row": 33,
+                  "unit": "pixel"
+                }
+              },
+              "tense": "must"
+            }
+          ]
+        },
+        "facts": {
+          "kind": "initial",
+          "targetVisible": true,
+          "contact": false,
+          "gate": true,
+          "nearRememberedTarget": false,
+          "floor": false,
+          "from": [
+            12,
+            32
+          ],
+          "target": [
+            22,
+            32
+          ],
+          "expected": [
+            12,
+            27
+          ],
+          "route": [
+            {
+              "direction": [
+                "ACTION1",
+                0,
+                -1
+              ],
+              "at": [
+                12,
+                27
+              ],
+              "floor": false
+            }
+          ],
+          "remaining": 1,
+          "model": {
+            "epoch": 1,
+            "actor": {
+              "point": [
+                12,
+                32
+              ],
+              "color": 10,
+              "box": [
+                12,
+                32,
+                13,
+                33
+              ]
+            },
+            "peer": {
+              "point": [
+                22,
+                32
+              ],
+              "color": 14,
+              "box": [
+                22,
+                32,
+                23,
+                33
+              ]
+            },
+            "ground": 13,
+            "pitch": 5,
+            "gates": [
+              [
+                12,
+                17
+              ],
+              [
+                12,
+                27
+              ],
+              [
+                22,
+                27
+              ],
+              [
+                47,
+                37
+              ],
+              [
+                12,
+                42
+              ]
+            ],
+            "refs": [],
+            "blocked": [],
+            "entry": null,
+            "count": 0
+          }
+        },
+        "evidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:bf64cd6cbf5bc15a"
+        ],
+        "expected": {
+          "kind": "sentences",
+          "clauses": [
+            {
+              "kind": "test",
+              "prediction": {
+                "kind": "action",
+                "verb": "reach",
+                "subject": {
+                  "kind": "noun",
+                  "head": "piece",
+                  "article": "the",
+                  "location": {
+                    "kind": "site",
+                    "column": 13,
+                    "row": 33,
+                    "unit": "pixel"
+                  },
+                  "ink": 10
+                },
+                "object": {
+                  "kind": "site",
+                  "column": 13,
+                  "row": 28,
+                  "unit": "pixel"
+                }
+              },
+              "certainty": "whether"
+            },
+            {
+              "kind": "action",
+              "verb": "compare",
+              "object": {
+                "kind": "pair",
+                "left": {
+                  "kind": "noun",
+                  "head": "surface",
+                  "article": "the"
+                },
+                "right": {
+                  "kind": "noun",
+                  "head": "position",
+                  "article": "the",
+                  "of": {
+                    "kind": "noun",
+                    "head": "piece",
+                    "article": "the"
+                  }
+                }
+              },
+              "destination": {
+                "preposition": "after",
+                "term": {
+                  "kind": "noun",
+                  "head": "crossing",
+                  "article": "the"
+                }
+              }
+            }
+          ]
+        },
+        "goal": {
+          "kind": "test",
+          "prediction": {
+            "kind": "action",
+            "verb": "reach",
+            "subject": {
+              "kind": "noun",
+              "head": "piece",
+              "article": "the",
+              "location": {
+                "kind": "site",
+                "column": 13,
+                "row": 33,
+                "unit": "pixel"
+              },
+              "ink": 10
+            },
+            "object": {
+              "kind": "noun",
+              "head": "destination",
+              "article": "the",
+              "modifier": "visible",
+              "location": {
+                "kind": "site",
+                "column": 23,
+                "row": 33,
+                "unit": "pixel"
+              }
+            }
+          },
+          "certainty": "whether"
+        }
+      }
+    },
+    {
+      "id": "ETAG:L6:action:195",
+      "sequence": 195,
+      "level": 6,
+      "nativeBefore": {
+        "reason": "The selected route minimizes the length among 1 untested crossing.",
+        "expectation": null,
+        "result": "910 pixels changed. The return supported the prediction after Up."
+      },
+      "facts": {
+        "kind": "probe",
+        "from": {
+          "floor": "573f65de6f88e14c891fc7d2339c92dd80f8abe7749b90757c93f7bdbd27702f",
+          "cell": [
+            1,
+            9
+          ]
+        },
+        "target": {
+          "floor": "573f65de6f88e14c891fc7d2339c92dd80f8abe7749b90757c93f7bdbd27702f",
+          "cell": [
+            1,
+            8
+          ]
+        },
+        "expected": null,
+        "route": {
+          "steps": [
+            {
+              "direction": 0,
+              "expected": null,
+              "focus": {
+                "floor": "573f65de6f88e14c891fc7d2339c92dd80f8abe7749b90757c93f7bdbd27702f",
+                "cell": [
+                  1,
+                  8
+                ]
+              },
+              "kind": "probe"
+            }
+          ],
+          "length": 1,
+          "goal": false,
+          "probe": {
+            "direction": 0,
+            "expected": null,
+            "focus": {
+              "floor": "573f65de6f88e14c891fc7d2339c92dd80f8abe7749b90757c93f7bdbd27702f",
+              "cell": [
+                1,
+                8
+              ]
+            },
+            "kind": "probe"
+          },
+          "preferred": false,
+          "probeChoice": {
+            "crossings": 1,
+            "tied": 1,
+            "preferred": 0,
+            "reversals": 0
+          },
+          "preferredContext": true
+        },
+        "remaining": 1,
+        "model": {
+          "floors": {
+            "573f65de6f88e14c891fc7d2339c92dd80f8abe7749b90757c93f7bdbd27702f": {
+              "gates": {
+                "1,3": 1,
+                "10,3": 1,
+                "1,8": 1,
+                "10,8": 1
+              },
+              "free": [
+                "1,1",
+                "2,1",
+                "3,1",
+                "4,1",
+                "5,1",
+                "1,2",
+                "2,2",
+                "3,2",
+                "4,2",
+                "5,2",
+                "2,3",
+                "3,3",
+                "4,3",
+                "5,3",
+                "1,4",
+                "2,4",
+                "3,4",
+                "4,4",
+                "5,4",
+                "10,4",
+                "4,5",
+                "5,5",
+                "4,6",
+                "5,6",
+                "3,7",
+                "4,7",
+                "5,7",
+                "6,7",
+                "7,7",
+                "8,7",
+                "9,7",
+                "10,7",
+                "3,8",
+                "4,8",
+                "5,8",
+                "6,8",
+                "7,8",
+                "8,8",
+                "9,8",
+                "1,9",
+                "2,9",
+                "4,9",
+                "5,9",
+                "6,9",
+                "7,9",
+                "8,9",
+                "9,9",
+                "10,9",
+                "1,10",
+                "5,10",
+                "6,10",
+                "7,10",
+                "8,10",
+                "9,10",
+                "10,10"
+              ],
+              "goal": [
+                10,
+                4
+              ]
+            }
+          },
+          "steps": {},
+          "links": {},
+          "blocked": []
+        },
+        "goal": false,
+        "probe": {
+          "direction": 0,
+          "expected": null,
+          "focus": {
+            "floor": "573f65de6f88e14c891fc7d2339c92dd80f8abe7749b90757c93f7bdbd27702f",
+            "cell": [
+              1,
+              8
+            ]
+          },
+          "kind": "probe"
+        },
+        "preferred": false,
+        "preferredContext": true,
+        "probeChoice": {
+          "crossings": 1,
+          "tied": 1,
+          "preferred": 0,
+          "reversals": 0
+        },
+        "preferenceEvidence": [
+          {
+            "onward": true,
+            "refs": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:8:frame:9a1d423e6d3d197b",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:9:frame:ab45170ab4084182"
+            ],
+            "throughSupport": true
+          },
+          {
+            "onward": false,
+            "refs": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:13:frame:78ebac8d21b30b81",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:14:frame:43a7813e7c0d4dd7"
+            ],
+            "throughSupport": false
+          },
+          {
+            "onward": true,
+            "refs": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:83:frame:a95f60ce774062e0",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:84:frame:99fdc57274589b9e"
+            ],
+            "throughSupport": false
+          }
+        ]
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:195:frame:b25d54c5da8ca3f2",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:192:frame:9e36b631a4a82a14",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:193:frame:6e532ec1be6e7c96",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:194:frame:b749a68cf38ccf28",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:8:frame:9a1d423e6d3d197b",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:9:frame:ab45170ab4084182",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:13:frame:78ebac8d21b30b81",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:14:frame:43a7813e7c0d4dd7",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:83:frame:a95f60ce774062e0",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:84:frame:99fdc57274589b9e"
+      ],
+      "previewAfter": {
+        "reason": "The untested opening at row 9, column 2 has an unmeasured arrival. Up tests the crossing at row 9, column 2 to identify the next surface. The map has 1 untested crossing.",
+        "expectation": "Check whether the controlled piece at row 10, column 2 appears on a different surface. Compare the position of the piece and the reachable cells after the crossing.",
+        "result": null
+      },
+      "resultPolicy": "No common Observed producer modified; legacy remains pending review",
+      "draft": {
+        "schema": "sic.choice.v1",
+        "criterion": "surfaces.shortest_untested_crossing",
+        "clause": {
+          "kind": "sentences",
+          "clauses": [
+            {
+              "kind": "action",
+              "verb": "have",
+              "subject": {
+                "kind": "noun",
+                "head": "opening",
+                "article": "the",
+                "modifier": "untested",
+                "location": {
+                  "kind": "site",
+                  "column": 2,
+                  "row": 9,
+                  "unit": "cell"
+                }
+              },
+              "object": {
+                "kind": "noun",
+                "head": "arrival",
+                "article": "a",
+                "modifier": "unmeasured"
+              }
+            },
+            {
+              "kind": "action",
+              "verb": "test",
+              "subject": {
+                "kind": "input",
+                "command": 1
+              },
+              "object": {
+                "kind": "noun",
+                "head": "crossing",
+                "article": "the",
+                "location": {
+                  "kind": "site",
+                  "column": 2,
+                  "row": 9,
+                  "unit": "cell"
+                }
+              },
+              "purpose": {
+                "kind": "action",
+                "verb": "identify",
+                "object": {
+                  "kind": "noun",
+                  "head": "surface",
+                  "article": "the",
+                  "modifier": "next"
+                }
+              }
+            },
+            {
+              "kind": "action",
+              "verb": "have",
+              "subject": {
+                "kind": "noun",
+                "head": "map",
+                "article": "the"
+              },
+              "object": {
+                "kind": "count",
+                "head": "crossing",
+                "count": 1,
+                "modifier": "untested"
+              }
+            }
+          ]
+        },
+        "facts": {
+          "kind": "probe",
+          "from": {
+            "floor": "573f65de6f88e14c891fc7d2339c92dd80f8abe7749b90757c93f7bdbd27702f",
+            "cell": [
+              1,
+              9
+            ]
+          },
+          "target": {
+            "floor": "573f65de6f88e14c891fc7d2339c92dd80f8abe7749b90757c93f7bdbd27702f",
+            "cell": [
+              1,
+              8
+            ]
+          },
+          "expected": null,
+          "route": {
+            "steps": [
+              {
+                "direction": 0,
+                "expected": null,
+                "focus": {
+                  "floor": "573f65de6f88e14c891fc7d2339c92dd80f8abe7749b90757c93f7bdbd27702f",
+                  "cell": [
+                    1,
+                    8
+                  ]
+                },
+                "kind": "probe"
+              }
+            ],
+            "length": 1,
+            "goal": false,
+            "probe": {
+              "direction": 0,
+              "expected": null,
+              "focus": {
+                "floor": "573f65de6f88e14c891fc7d2339c92dd80f8abe7749b90757c93f7bdbd27702f",
+                "cell": [
+                  1,
+                  8
+                ]
+              },
+              "kind": "probe"
+            },
+            "preferred": false,
+            "probeChoice": {
+              "crossings": 1,
+              "tied": 1,
+              "preferred": 0,
+              "reversals": 0
+            },
+            "preferredContext": true
+          },
+          "remaining": 1,
+          "model": {
+            "floors": {
+              "573f65de6f88e14c891fc7d2339c92dd80f8abe7749b90757c93f7bdbd27702f": {
+                "gates": {
+                  "1,3": 1,
+                  "10,3": 1,
+                  "1,8": 1,
+                  "10,8": 1
+                },
+                "free": [
+                  "1,1",
+                  "2,1",
+                  "3,1",
+                  "4,1",
+                  "5,1",
+                  "1,2",
+                  "2,2",
+                  "3,2",
+                  "4,2",
+                  "5,2",
+                  "2,3",
+                  "3,3",
+                  "4,3",
+                  "5,3",
+                  "1,4",
+                  "2,4",
+                  "3,4",
+                  "4,4",
+                  "5,4",
+                  "10,4",
+                  "4,5",
+                  "5,5",
+                  "4,6",
+                  "5,6",
+                  "3,7",
+                  "4,7",
+                  "5,7",
+                  "6,7",
+                  "7,7",
+                  "8,7",
+                  "9,7",
+                  "10,7",
+                  "3,8",
+                  "4,8",
+                  "5,8",
+                  "6,8",
+                  "7,8",
+                  "8,8",
+                  "9,8",
+                  "1,9",
+                  "2,9",
+                  "4,9",
+                  "5,9",
+                  "6,9",
+                  "7,9",
+                  "8,9",
+                  "9,9",
+                  "10,9",
+                  "1,10",
+                  "5,10",
+                  "6,10",
+                  "7,10",
+                  "8,10",
+                  "9,10",
+                  "10,10"
+                ],
+                "goal": [
+                  10,
+                  4
+                ]
+              }
+            },
+            "steps": {},
+            "links": {},
+            "blocked": []
+          },
+          "goal": false,
+          "probe": {
+            "direction": 0,
+            "expected": null,
+            "focus": {
+              "floor": "573f65de6f88e14c891fc7d2339c92dd80f8abe7749b90757c93f7bdbd27702f",
+              "cell": [
+                1,
+                8
+              ]
+            },
+            "kind": "probe"
+          },
+          "preferred": false,
+          "preferredContext": true,
+          "probeChoice": {
+            "crossings": 1,
+            "tied": 1,
+            "preferred": 0,
+            "reversals": 0
+          },
+          "preferenceEvidence": [
+            {
+              "onward": true,
+              "refs": [
+                "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:8:frame:9a1d423e6d3d197b",
+                "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:9:frame:ab45170ab4084182"
+              ],
+              "throughSupport": true
+            },
+            {
+              "onward": false,
+              "refs": [
+                "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:13:frame:78ebac8d21b30b81",
+                "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:14:frame:43a7813e7c0d4dd7"
+              ],
+              "throughSupport": false
+            },
+            {
+              "onward": true,
+              "refs": [
+                "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:83:frame:a95f60ce774062e0",
+                "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:84:frame:99fdc57274589b9e"
+              ],
+              "throughSupport": false
+            }
+          ]
+        },
+        "evidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:195:frame:b25d54c5da8ca3f2",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:192:frame:9e36b631a4a82a14",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:193:frame:6e532ec1be6e7c96",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:194:frame:b749a68cf38ccf28",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:8:frame:9a1d423e6d3d197b",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:9:frame:ab45170ab4084182",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:13:frame:78ebac8d21b30b81",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:14:frame:43a7813e7c0d4dd7",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:83:frame:a95f60ce774062e0",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:84:frame:99fdc57274589b9e"
+        ],
+        "expected": {
+          "kind": "sentences",
+          "clauses": [
+            {
+              "kind": "test",
+              "prediction": {
+                "kind": "action",
+                "verb": "appear",
+                "subject": {
+                  "kind": "noun",
+                  "head": "piece",
+                  "article": "the",
+                  "modifier": "controlled",
+                  "location": {
+                    "kind": "site",
+                    "column": 2,
+                    "row": 10,
+                    "unit": "cell"
+                  }
+                },
+                "destination": {
+                  "preposition": "on",
+                  "term": {
+                    "kind": "noun",
+                    "head": "surface",
+                    "article": "a",
+                    "modifier": "different"
+                  }
+                }
+              },
+              "certainty": "whether"
+            },
+            {
+              "kind": "action",
+              "verb": "compare",
+              "object": {
+                "kind": "pair",
+                "left": {
+                  "kind": "noun",
+                  "head": "position",
+                  "article": "the",
+                  "of": {
+                    "kind": "noun",
+                    "head": "piece",
+                    "article": "the"
+                  }
+                },
+                "right": {
+                  "kind": "noun",
+                  "head": "cell",
+                  "article": "the",
+                  "modifier": "reachable",
+                  "plural": true
+                }
+              },
+              "destination": {
+                "preposition": "after",
+                "term": {
+                  "kind": "noun",
+                  "head": "crossing",
+                  "article": "the"
+                }
+              }
+            }
+          ]
+        },
+        "goal": {
+          "kind": "test",
+          "prediction": {
+            "kind": "action",
+            "verb": "reach",
+            "subject": {
+              "kind": "noun",
+              "head": "piece",
+              "article": "the",
+              "modifier": "controlled",
+              "location": {
+                "kind": "site",
+                "column": 2,
+                "row": 10,
+                "unit": "cell"
+              }
+            },
+            "object": {
+              "kind": "noun",
+              "head": "opening",
+              "article": "the",
+              "modifier": "untested",
+              "location": {
+                "kind": "site",
+                "column": 2,
+                "row": 9,
+                "unit": "cell"
+              }
+            }
+          },
+          "certainty": "whether"
+        }
+      }
+    },
+    {
+      "id": "ETAG:L6:action:274",
+      "sequence": 274,
+      "level": 6,
+      "nativeBefore": {
+        "reason": "The selected route minimizes the count of the moves among the mapped routes.",
+        "expectation": null,
+        "result": "SIC completed level 6."
+      },
+      "inherited": {
+        "reason": "The shortest mapped route to the destination has 1 move left. This step stays on the current surface.",
+        "expectation": "The controlled piece should reach row 5, column 11 on the current surface.",
+        "result": "The winning animation shows the controlled piece on the destination square at row 5, column 11 on the surface where the marker was observed. The game recorded another completed level."
+      },
+      "facts": {
+        "kind": "move",
+        "from": {
+          "floor": "573f65de6f88e14c891fc7d2339c92dd80f8abe7749b90757c93f7bdbd27702f",
+          "cell": [
+            10,
+            3
+          ]
+        },
+        "target": {
+          "floor": "573f65de6f88e14c891fc7d2339c92dd80f8abe7749b90757c93f7bdbd27702f",
+          "cell": [
+            10,
+            4
+          ]
+        },
+        "expected": {
+          "floor": "573f65de6f88e14c891fc7d2339c92dd80f8abe7749b90757c93f7bdbd27702f",
+          "cell": [
+            10,
+            4
+          ]
+        },
+        "route": {
+          "steps": [
+            {
+              "direction": 1,
+              "expected": {
+                "floor": "573f65de6f88e14c891fc7d2339c92dd80f8abe7749b90757c93f7bdbd27702f",
+                "cell": [
+                  10,
+                  4
+                ]
+              },
+              "focus": {
+                "floor": "573f65de6f88e14c891fc7d2339c92dd80f8abe7749b90757c93f7bdbd27702f",
+                "cell": [
+                  10,
+                  4
+                ]
+              },
+              "kind": "move"
+            }
+          ],
+          "length": 1,
+          "goal": true,
+          "preferred": false,
+          "preferredContext": true
+        },
+        "remaining": 1,
+        "model": {
+          "blocked": [],
+          "floors": {
+            "0bbb5d7a640923e10efc16d0a3674816e99f9d5a00ce0b1fb327f83c278e0f0c": {
+              "free": [
+                "4,1",
+                "5,1",
+                "6,1",
+                "7,1",
+                "3,2",
+                "4,2",
+                "5,2",
+                "6,2",
+                "7,2",
+                "8,2",
+                "5,3",
+                "6,3",
+                "3,4",
+                "4,4",
+                "5,4",
+                "6,4",
+                "7,4",
+                "8,4",
+                "2,6",
+                "3,7",
+                "4,7",
+                "5,7",
+                "6,7",
+                "7,7",
+                "8,7",
+                "9,7",
+                "1,8",
+                "5,8",
+                "6,8",
+                "3,9",
+                "4,9",
+                "5,9",
+                "6,9",
+                "7,9",
+                "8,9",
+                "4,10",
+                "5,10",
+                "6,10",
+                "7,10"
+              ],
+              "gates": {
+                "1,7": 1,
+                "2,5": 1,
+                "4,3": 0,
+                "4,8": 0,
+                "7,3": 0,
+                "7,8": 0,
+                "9,6": 1
+              },
+              "goal": null
+            },
+            "573f65de6f88e14c891fc7d2339c92dd80f8abe7749b90757c93f7bdbd27702f": {
+              "gates": {
+                "1,3": 1,
+                "1,8": 1,
+                "10,3": 1,
+                "10,8": 1
+              },
+              "free": [
+                "1,1",
+                "2,1",
+                "3,1",
+                "4,1",
+                "5,1",
+                "1,2",
+                "2,2",
+                "3,2",
+                "4,2",
+                "5,2",
+                "2,3",
+                "3,3",
+                "4,3",
+                "5,3",
+                "1,4",
+                "2,4",
+                "3,4",
+                "4,4",
+                "5,4",
+                "10,4",
+                "4,5",
+                "5,5",
+                "4,6",
+                "5,6",
+                "3,7",
+                "4,7",
+                "5,7",
+                "6,7",
+                "7,7",
+                "8,7",
+                "9,7",
+                "10,7",
+                "3,8",
+                "4,8",
+                "5,8",
+                "6,8",
+                "7,8",
+                "8,8",
+                "9,8",
+                "1,9",
+                "2,9",
+                "4,9",
+                "5,9",
+                "6,9",
+                "7,9",
+                "8,9",
+                "9,9",
+                "10,9",
+                "1,10",
+                "5,10",
+                "6,10",
+                "7,10",
+                "8,10",
+                "9,10",
+                "10,10"
+              ],
+              "goal": [
+                10,
+                4
+              ]
+            },
+            "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a": {
+              "free": [
+                "1,1",
+                "2,1",
+                "3,1",
+                "7,1",
+                "8,1",
+                "9,1",
+                "10,1",
+                "1,2",
+                "2,2",
+                "3,2",
+                "4,2",
+                "7,2",
+                "8,2",
+                "9,2",
+                "10,2",
+                "2,3",
+                "7,3",
+                "8,3",
+                "1,4",
+                "2,4",
+                "3,4",
+                "4,4",
+                "7,4",
+                "8,4",
+                "9,4",
+                "10,4",
+                "1,7",
+                "2,7",
+                "3,7",
+                "4,7",
+                "7,7",
+                "8,7",
+                "9,7",
+                "10,7",
+                "2,8",
+                "7,8",
+                "8,8",
+                "1,9",
+                "2,9",
+                "3,9",
+                "4,9",
+                "7,9",
+                "8,9",
+                "9,9",
+                "10,9",
+                "1,10",
+                "2,10",
+                "3,10",
+                "8,10",
+                "9,10",
+                "10,10"
+              ],
+              "gates": {
+                "1,3": 0,
+                "1,8": 0,
+                "10,3": 0,
+                "10,8": 0,
+                "3,3": 1,
+                "3,8": 1,
+                "9,3": 1,
+                "9,8": 1
+              },
+              "goal": null
+            },
+            "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780": {
+              "free": [
+                "2,1",
+                "3,1",
+                "4,1",
+                "7,1",
+                "8,1",
+                "9,1",
+                "1,2",
+                "2,2",
+                "3,2",
+                "4,2",
+                "7,2",
+                "8,2",
+                "9,2",
+                "10,2",
+                "1,3",
+                "2,3",
+                "8,3",
+                "1,4",
+                "2,4",
+                "3,4",
+                "4,4",
+                "7,4",
+                "8,4",
+                "9,4",
+                "10,4",
+                "1,7",
+                "2,7",
+                "3,7",
+                "4,7",
+                "7,7",
+                "8,7",
+                "9,7",
+                "10,7",
+                "1,8",
+                "2,8",
+                "8,8",
+                "1,9",
+                "2,9",
+                "3,9",
+                "4,9",
+                "7,9",
+                "8,9",
+                "9,9",
+                "10,9",
+                "2,10",
+                "3,10",
+                "4,10",
+                "7,10",
+                "8,10",
+                "9,10"
+              ],
+              "gates": {
+                "3,3": 0,
+                "3,8": 0,
+                "4,3": 1,
+                "4,8": 1,
+                "7,3": 1,
+                "7,8": 1,
+                "9,3": 0,
+                "9,8": 0
+              },
+              "goal": null
+            }
+          },
+          "links": {
+            "0bbb5d7a640923e10efc16d0a3674816e99f9d5a00ce0b1fb327f83c278e0f0c/4,3": {
+              "cell": [
+                4,
+                3
+              ],
+              "floor": "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780"
+            },
+            "0bbb5d7a640923e10efc16d0a3674816e99f9d5a00ce0b1fb327f83c278e0f0c/4,8": {
+              "cell": [
+                4,
+                8
+              ],
+              "floor": "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780"
+            },
+            "0bbb5d7a640923e10efc16d0a3674816e99f9d5a00ce0b1fb327f83c278e0f0c/7,3": {
+              "cell": [
+                7,
+                3
+              ],
+              "floor": "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780"
+            },
+            "0bbb5d7a640923e10efc16d0a3674816e99f9d5a00ce0b1fb327f83c278e0f0c/7,8": {
+              "cell": [
+                7,
+                8
+              ],
+              "floor": "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780"
+            },
+            "573f65de6f88e14c891fc7d2339c92dd80f8abe7749b90757c93f7bdbd27702f/1,3": {
+              "cell": [
+                1,
+                3
+              ],
+              "floor": "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a"
+            },
+            "573f65de6f88e14c891fc7d2339c92dd80f8abe7749b90757c93f7bdbd27702f/1,8": {
+              "cell": [
+                1,
+                8
+              ],
+              "floor": "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a"
+            },
+            "573f65de6f88e14c891fc7d2339c92dd80f8abe7749b90757c93f7bdbd27702f/10,3": {
+              "cell": [
+                10,
+                3
+              ],
+              "floor": "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a"
+            },
+            "573f65de6f88e14c891fc7d2339c92dd80f8abe7749b90757c93f7bdbd27702f/10,8": {
+              "cell": [
+                10,
+                8
+              ],
+              "floor": "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a"
+            },
+            "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a/1,3": {
+              "cell": [
+                1,
+                3
+              ],
+              "floor": "573f65de6f88e14c891fc7d2339c92dd80f8abe7749b90757c93f7bdbd27702f"
+            },
+            "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a/1,8": {
+              "cell": [
+                1,
+                8
+              ],
+              "floor": "573f65de6f88e14c891fc7d2339c92dd80f8abe7749b90757c93f7bdbd27702f"
+            },
+            "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a/10,3": {
+              "cell": [
+                10,
+                3
+              ],
+              "floor": "573f65de6f88e14c891fc7d2339c92dd80f8abe7749b90757c93f7bdbd27702f"
+            },
+            "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a/10,8": {
+              "cell": [
+                10,
+                8
+              ],
+              "floor": "573f65de6f88e14c891fc7d2339c92dd80f8abe7749b90757c93f7bdbd27702f"
+            },
+            "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a/3,3": {
+              "cell": [
+                3,
+                3
+              ],
+              "floor": "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780"
+            },
+            "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a/3,8": {
+              "cell": [
+                3,
+                8
+              ],
+              "floor": "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780"
+            },
+            "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a/9,3": {
+              "cell": [
+                9,
+                3
+              ],
+              "floor": "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780"
+            },
+            "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a/9,8": {
+              "cell": [
+                9,
+                8
+              ],
+              "floor": "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780"
+            },
+            "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780/3,3": {
+              "cell": [
+                3,
+                3
+              ],
+              "floor": "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a"
+            },
+            "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780/3,8": {
+              "cell": [
+                3,
+                8
+              ],
+              "floor": "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a"
+            },
+            "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780/4,3": {
+              "cell": [
+                4,
+                3
+              ],
+              "floor": "0bbb5d7a640923e10efc16d0a3674816e99f9d5a00ce0b1fb327f83c278e0f0c"
+            },
+            "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780/4,8": {
+              "cell": [
+                4,
+                8
+              ],
+              "floor": "0bbb5d7a640923e10efc16d0a3674816e99f9d5a00ce0b1fb327f83c278e0f0c"
+            },
+            "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780/7,3": {
+              "cell": [
+                7,
+                3
+              ],
+              "floor": "0bbb5d7a640923e10efc16d0a3674816e99f9d5a00ce0b1fb327f83c278e0f0c"
+            },
+            "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780/7,8": {
+              "cell": [
+                7,
+                8
+              ],
+              "floor": "0bbb5d7a640923e10efc16d0a3674816e99f9d5a00ce0b1fb327f83c278e0f0c"
+            },
+            "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780/9,3": {
+              "cell": [
+                9,
+                3
+              ],
+              "floor": "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a"
+            },
+            "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780/9,8": {
+              "cell": [
+                9,
+                8
+              ],
+              "floor": "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a"
+            }
+          },
+          "steps": {
+            "0bbb5d7a640923e10efc16d0a3674816e99f9d5a00ce0b1fb327f83c278e0f0c/4,2/3": {
+              "cell": [
+                5,
+                2
+              ],
+              "floor": "0bbb5d7a640923e10efc16d0a3674816e99f9d5a00ce0b1fb327f83c278e0f0c"
+            },
+            "0bbb5d7a640923e10efc16d0a3674816e99f9d5a00ce0b1fb327f83c278e0f0c/4,3/0": {
+              "cell": [
+                4,
+                2
+              ],
+              "floor": "0bbb5d7a640923e10efc16d0a3674816e99f9d5a00ce0b1fb327f83c278e0f0c"
+            },
+            "0bbb5d7a640923e10efc16d0a3674816e99f9d5a00ce0b1fb327f83c278e0f0c/4,7/3": {
+              "cell": [
+                5,
+                7
+              ],
+              "floor": "0bbb5d7a640923e10efc16d0a3674816e99f9d5a00ce0b1fb327f83c278e0f0c"
+            },
+            "0bbb5d7a640923e10efc16d0a3674816e99f9d5a00ce0b1fb327f83c278e0f0c/4,8/0": {
+              "cell": [
+                4,
+                7
+              ],
+              "floor": "0bbb5d7a640923e10efc16d0a3674816e99f9d5a00ce0b1fb327f83c278e0f0c"
+            },
+            "0bbb5d7a640923e10efc16d0a3674816e99f9d5a00ce0b1fb327f83c278e0f0c/5,2/3": {
+              "cell": [
+                6,
+                2
+              ],
+              "floor": "0bbb5d7a640923e10efc16d0a3674816e99f9d5a00ce0b1fb327f83c278e0f0c"
+            },
+            "0bbb5d7a640923e10efc16d0a3674816e99f9d5a00ce0b1fb327f83c278e0f0c/5,7/3": {
+              "cell": [
+                6,
+                7
+              ],
+              "floor": "0bbb5d7a640923e10efc16d0a3674816e99f9d5a00ce0b1fb327f83c278e0f0c"
+            },
+            "0bbb5d7a640923e10efc16d0a3674816e99f9d5a00ce0b1fb327f83c278e0f0c/6,2/3": {
+              "cell": [
+                7,
+                2
+              ],
+              "floor": "0bbb5d7a640923e10efc16d0a3674816e99f9d5a00ce0b1fb327f83c278e0f0c"
+            },
+            "0bbb5d7a640923e10efc16d0a3674816e99f9d5a00ce0b1fb327f83c278e0f0c/6,7/3": {
+              "cell": [
+                7,
+                7
+              ],
+              "floor": "0bbb5d7a640923e10efc16d0a3674816e99f9d5a00ce0b1fb327f83c278e0f0c"
+            },
+            "0bbb5d7a640923e10efc16d0a3674816e99f9d5a00ce0b1fb327f83c278e0f0c/7,2/1": {
+              "cell": [
+                7,
+                3
+              ],
+              "floor": "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780"
+            },
+            "0bbb5d7a640923e10efc16d0a3674816e99f9d5a00ce0b1fb327f83c278e0f0c/7,7/1": {
+              "cell": [
+                7,
+                8
+              ],
+              "floor": "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780"
+            },
+            "573f65de6f88e14c891fc7d2339c92dd80f8abe7749b90757c93f7bdbd27702f/1,4/0": {
+              "cell": [
+                1,
+                3
+              ],
+              "floor": "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a"
+            },
+            "573f65de6f88e14c891fc7d2339c92dd80f8abe7749b90757c93f7bdbd27702f/1,9/0": {
+              "cell": [
+                1,
+                8
+              ],
+              "floor": "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a"
+            },
+            "573f65de6f88e14c891fc7d2339c92dd80f8abe7749b90757c93f7bdbd27702f/10,8/1": {
+              "cell": [
+                10,
+                9
+              ],
+              "floor": "573f65de6f88e14c891fc7d2339c92dd80f8abe7749b90757c93f7bdbd27702f"
+            },
+            "573f65de6f88e14c891fc7d2339c92dd80f8abe7749b90757c93f7bdbd27702f/10,9/2": {
+              "cell": [
+                9,
+                9
+              ],
+              "floor": "573f65de6f88e14c891fc7d2339c92dd80f8abe7749b90757c93f7bdbd27702f"
+            },
+            "573f65de6f88e14c891fc7d2339c92dd80f8abe7749b90757c93f7bdbd27702f/2,4/2": {
+              "cell": [
+                1,
+                4
+              ],
+              "floor": "573f65de6f88e14c891fc7d2339c92dd80f8abe7749b90757c93f7bdbd27702f"
+            },
+            "573f65de6f88e14c891fc7d2339c92dd80f8abe7749b90757c93f7bdbd27702f/3,4/2": {
+              "cell": [
+                2,
+                4
+              ],
+              "floor": "573f65de6f88e14c891fc7d2339c92dd80f8abe7749b90757c93f7bdbd27702f"
+            },
+            "573f65de6f88e14c891fc7d2339c92dd80f8abe7749b90757c93f7bdbd27702f/4,4/2": {
+              "cell": [
+                3,
+                4
+              ],
+              "floor": "573f65de6f88e14c891fc7d2339c92dd80f8abe7749b90757c93f7bdbd27702f"
+            },
+            "573f65de6f88e14c891fc7d2339c92dd80f8abe7749b90757c93f7bdbd27702f/5,4/2": {
+              "cell": [
+                4,
+                4
+              ],
+              "floor": "573f65de6f88e14c891fc7d2339c92dd80f8abe7749b90757c93f7bdbd27702f"
+            },
+            "573f65de6f88e14c891fc7d2339c92dd80f8abe7749b90757c93f7bdbd27702f/5,5/0": {
+              "cell": [
+                5,
+                4
+              ],
+              "floor": "573f65de6f88e14c891fc7d2339c92dd80f8abe7749b90757c93f7bdbd27702f"
+            },
+            "573f65de6f88e14c891fc7d2339c92dd80f8abe7749b90757c93f7bdbd27702f/5,6/0": {
+              "cell": [
+                5,
+                5
+              ],
+              "floor": "573f65de6f88e14c891fc7d2339c92dd80f8abe7749b90757c93f7bdbd27702f"
+            },
+            "573f65de6f88e14c891fc7d2339c92dd80f8abe7749b90757c93f7bdbd27702f/5,7/0": {
+              "cell": [
+                5,
+                6
+              ],
+              "floor": "573f65de6f88e14c891fc7d2339c92dd80f8abe7749b90757c93f7bdbd27702f"
+            },
+            "573f65de6f88e14c891fc7d2339c92dd80f8abe7749b90757c93f7bdbd27702f/6,7/2": {
+              "cell": [
+                5,
+                7
+              ],
+              "floor": "573f65de6f88e14c891fc7d2339c92dd80f8abe7749b90757c93f7bdbd27702f"
+            },
+            "573f65de6f88e14c891fc7d2339c92dd80f8abe7749b90757c93f7bdbd27702f/7,7/2": {
+              "cell": [
+                6,
+                7
+              ],
+              "floor": "573f65de6f88e14c891fc7d2339c92dd80f8abe7749b90757c93f7bdbd27702f"
+            },
+            "573f65de6f88e14c891fc7d2339c92dd80f8abe7749b90757c93f7bdbd27702f/8,7/2": {
+              "cell": [
+                7,
+                7
+              ],
+              "floor": "573f65de6f88e14c891fc7d2339c92dd80f8abe7749b90757c93f7bdbd27702f"
+            },
+            "573f65de6f88e14c891fc7d2339c92dd80f8abe7749b90757c93f7bdbd27702f/9,7/2": {
+              "cell": [
+                8,
+                7
+              ],
+              "floor": "573f65de6f88e14c891fc7d2339c92dd80f8abe7749b90757c93f7bdbd27702f"
+            },
+            "573f65de6f88e14c891fc7d2339c92dd80f8abe7749b90757c93f7bdbd27702f/9,8/0": {
+              "cell": [
+                9,
+                7
+              ],
+              "floor": "573f65de6f88e14c891fc7d2339c92dd80f8abe7749b90757c93f7bdbd27702f"
+            },
+            "573f65de6f88e14c891fc7d2339c92dd80f8abe7749b90757c93f7bdbd27702f/9,9/0": {
+              "cell": [
+                9,
+                8
+              ],
+              "floor": "573f65de6f88e14c891fc7d2339c92dd80f8abe7749b90757c93f7bdbd27702f"
+            },
+            "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a/1,2/3": {
+              "cell": [
+                2,
+                2
+              ],
+              "floor": "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a"
+            },
+            "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a/1,3/0": {
+              "cell": [
+                1,
+                2
+              ],
+              "floor": "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a"
+            },
+            "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a/1,7/3": {
+              "cell": [
+                2,
+                7
+              ],
+              "floor": "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a"
+            },
+            "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a/1,8/0": {
+              "cell": [
+                1,
+                7
+              ],
+              "floor": "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a"
+            },
+            "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a/10,2/1": {
+              "cell": [
+                10,
+                3
+              ],
+              "floor": "573f65de6f88e14c891fc7d2339c92dd80f8abe7749b90757c93f7bdbd27702f"
+            },
+            "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a/10,7/1": {
+              "cell": [
+                10,
+                8
+              ],
+              "floor": "573f65de6f88e14c891fc7d2339c92dd80f8abe7749b90757c93f7bdbd27702f"
+            },
+            "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a/2,2/1": {
+              "cell": [
+                2,
+                3
+              ],
+              "floor": "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a"
+            },
+            "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a/2,3/1": {
+              "cell": [
+                2,
+                4
+              ],
+              "floor": "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a"
+            },
+            "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a/2,4/3": {
+              "cell": [
+                3,
+                4
+              ],
+              "floor": "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a"
+            },
+            "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a/2,7/1": {
+              "cell": [
+                2,
+                8
+              ],
+              "floor": "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a"
+            },
+            "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a/2,8/1": {
+              "cell": [
+                2,
+                9
+              ],
+              "floor": "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a"
+            },
+            "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a/2,9/3": {
+              "cell": [
+                3,
+                9
+              ],
+              "floor": "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a"
+            },
+            "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a/3,4/0": {
+              "cell": [
+                3,
+                3
+              ],
+              "floor": "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780"
+            },
+            "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a/3,9/0": {
+              "cell": [
+                3,
+                8
+              ],
+              "floor": "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780"
+            },
+            "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a/8,2/3": {
+              "cell": [
+                9,
+                2
+              ],
+              "floor": "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a"
+            },
+            "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a/8,3/0": {
+              "cell": [
+                8,
+                2
+              ],
+              "floor": "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a"
+            },
+            "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a/8,4/0": {
+              "cell": [
+                8,
+                3
+              ],
+              "floor": "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a"
+            },
+            "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a/8,7/3": {
+              "cell": [
+                9,
+                7
+              ],
+              "floor": "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a"
+            },
+            "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a/8,8/0": {
+              "cell": [
+                8,
+                7
+              ],
+              "floor": "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a"
+            },
+            "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a/8,9/0": {
+              "cell": [
+                8,
+                8
+              ],
+              "floor": "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a"
+            },
+            "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a/9,2/3": {
+              "cell": [
+                10,
+                2
+              ],
+              "floor": "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a"
+            },
+            "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a/9,3/1": {
+              "cell": [
+                9,
+                4
+              ],
+              "floor": "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a"
+            },
+            "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a/9,4/2": {
+              "cell": [
+                8,
+                4
+              ],
+              "floor": "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a"
+            },
+            "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a/9,7/3": {
+              "cell": [
+                10,
+                7
+              ],
+              "floor": "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a"
+            },
+            "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a/9,8/1": {
+              "cell": [
+                9,
+                9
+              ],
+              "floor": "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a"
+            },
+            "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a/9,9/2": {
+              "cell": [
+                8,
+                9
+              ],
+              "floor": "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a"
+            },
+            "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780/2,2/1": {
+              "cell": [
+                2,
+                3
+              ],
+              "floor": "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780"
+            },
+            "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780/2,3/1": {
+              "cell": [
+                2,
+                4
+              ],
+              "floor": "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780"
+            },
+            "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780/2,4/3": {
+              "cell": [
+                3,
+                4
+              ],
+              "floor": "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780"
+            },
+            "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780/2,7/1": {
+              "cell": [
+                2,
+                8
+              ],
+              "floor": "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780"
+            },
+            "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780/2,8/1": {
+              "cell": [
+                2,
+                9
+              ],
+              "floor": "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780"
+            },
+            "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780/2,9/3": {
+              "cell": [
+                3,
+                9
+              ],
+              "floor": "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780"
+            },
+            "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780/3,2/2": {
+              "cell": [
+                2,
+                2
+              ],
+              "floor": "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780"
+            },
+            "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780/3,3/0": {
+              "cell": [
+                3,
+                2
+              ],
+              "floor": "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780"
+            },
+            "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780/3,4/3": {
+              "cell": [
+                4,
+                4
+              ],
+              "floor": "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780"
+            },
+            "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780/3,7/2": {
+              "cell": [
+                2,
+                7
+              ],
+              "floor": "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780"
+            },
+            "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780/3,8/0": {
+              "cell": [
+                3,
+                7
+              ],
+              "floor": "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780"
+            },
+            "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780/3,9/3": {
+              "cell": [
+                4,
+                9
+              ],
+              "floor": "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780"
+            },
+            "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780/4,4/0": {
+              "cell": [
+                4,
+                3
+              ],
+              "floor": "0bbb5d7a640923e10efc16d0a3674816e99f9d5a00ce0b1fb327f83c278e0f0c"
+            },
+            "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780/4,9/0": {
+              "cell": [
+                4,
+                8
+              ],
+              "floor": "0bbb5d7a640923e10efc16d0a3674816e99f9d5a00ce0b1fb327f83c278e0f0c"
+            },
+            "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780/7,3/1": {
+              "cell": [
+                7,
+                4
+              ],
+              "floor": "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780"
+            },
+            "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780/7,4/3": {
+              "cell": [
+                8,
+                4
+              ],
+              "floor": "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780"
+            },
+            "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780/7,8/1": {
+              "cell": [
+                7,
+                9
+              ],
+              "floor": "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780"
+            },
+            "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780/7,9/3": {
+              "cell": [
+                8,
+                9
+              ],
+              "floor": "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780"
+            },
+            "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780/8,2/3": {
+              "cell": [
+                9,
+                2
+              ],
+              "floor": "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780"
+            },
+            "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780/8,3/0": {
+              "cell": [
+                8,
+                2
+              ],
+              "floor": "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780"
+            },
+            "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780/8,4/0": {
+              "cell": [
+                8,
+                3
+              ],
+              "floor": "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780"
+            },
+            "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780/8,7/3": {
+              "cell": [
+                9,
+                7
+              ],
+              "floor": "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780"
+            },
+            "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780/8,8/0": {
+              "cell": [
+                8,
+                7
+              ],
+              "floor": "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780"
+            },
+            "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780/8,9/0": {
+              "cell": [
+                8,
+                8
+              ],
+              "floor": "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780"
+            },
+            "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780/9,2/1": {
+              "cell": [
+                9,
+                3
+              ],
+              "floor": "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a"
+            },
+            "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780/9,7/1": {
+              "cell": [
+                9,
+                8
+              ],
+              "floor": "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a"
+            }
+          }
+        },
+        "goal": true,
+        "preferred": false,
+        "preferredContext": true,
+        "preferenceEvidence": [
+          {
+            "onward": true,
+            "refs": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:8:frame:9a1d423e6d3d197b",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:9:frame:ab45170ab4084182"
+            ],
+            "throughSupport": true
+          },
+          {
+            "onward": false,
+            "refs": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:13:frame:78ebac8d21b30b81",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:14:frame:43a7813e7c0d4dd7"
+            ],
+            "throughSupport": false
+          },
+          {
+            "onward": true,
+            "refs": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:83:frame:a95f60ce774062e0",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:84:frame:99fdc57274589b9e"
+            ],
+            "throughSupport": false
+          }
+        ]
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:274:frame:0b59a2ea05558356",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:270:frame:33ad0c8a0929c82a",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:271:frame:643e4b927591194a",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:272:frame:1a7edaa63a60cc91",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:273:frame:9c6fda32eed6f37d",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:8:frame:9a1d423e6d3d197b",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:9:frame:ab45170ab4084182",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:13:frame:78ebac8d21b30b81",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:14:frame:43a7813e7c0d4dd7",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:83:frame:a95f60ce774062e0",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:84:frame:99fdc57274589b9e"
+      ],
+      "previewAfter": {
+        "reason": "The shortest route reaches the destination at row 5, column 11 over 1 remaining move. The controlled piece at row 4, column 11 should stay on the current surface. Down tests the contact with the destination at row 5, column 11 to check whether the contact completes the level.",
+        "expectation": "Check whether the controlled piece at row 4, column 11 reaches row 5, column 11 on the current surface. Check whether the level is complete.",
+        "result": null
+      },
+      "resultPolicy": "No common Observed producer modified; legacy remains pending review",
+      "draft": {
+        "schema": "sic.choice.v1",
+        "criterion": "surfaces.shortest_mapped_goal_route",
+        "clause": {
+          "kind": "sentences",
+          "clauses": [
+            {
+              "kind": "action",
+              "verb": "reach",
+              "subject": {
+                "kind": "noun",
+                "head": "route",
+                "article": "the",
+                "modifier": "shortest"
+              },
+              "object": {
+                "kind": "noun",
+                "head": "destination",
+                "article": "the",
+                "location": {
+                  "kind": "site",
+                  "column": 11,
+                  "row": 5,
+                  "unit": "cell"
+                }
+              },
+              "extent": {
+                "kind": "count",
+                "head": "move",
+                "count": 1,
+                "modifier": "remaining"
+              }
+            },
+            {
+              "kind": "action",
+              "verb": "stay",
+              "subject": {
+                "kind": "noun",
+                "head": "piece",
+                "article": "the",
+                "modifier": "controlled",
+                "location": {
+                  "kind": "site",
+                  "column": 11,
+                  "row": 4,
+                  "unit": "cell"
+                }
+              },
+              "tense": "should",
+              "destination": {
+                "preposition": "on",
+                "term": {
+                  "kind": "noun",
+                  "head": "surface",
+                  "article": "the",
+                  "modifier": "current"
+                }
+              }
+            },
+            {
+              "kind": "action",
+              "verb": "test",
+              "subject": {
+                "kind": "input",
+                "command": 2
+              },
+              "object": {
+                "kind": "noun",
+                "head": "contact",
+                "article": "the",
+                "with": {
+                  "kind": "noun",
+                  "head": "destination",
+                  "article": "the",
+                  "location": {
+                    "kind": "site",
+                    "column": 11,
+                    "row": 5,
+                    "unit": "cell"
+                  }
+                }
+              },
+              "purpose": {
+                "kind": "test",
+                "prediction": {
+                  "kind": "action",
+                  "verb": "complete",
+                  "subject": {
+                    "kind": "noun",
+                    "head": "contact",
+                    "article": "the"
+                  },
+                  "object": {
+                    "kind": "noun",
+                    "head": "level",
+                    "article": "the"
+                  }
+                },
+                "certainty": "whether"
+              }
+            }
+          ]
+        },
+        "facts": {
+          "kind": "move",
+          "from": {
+            "floor": "573f65de6f88e14c891fc7d2339c92dd80f8abe7749b90757c93f7bdbd27702f",
+            "cell": [
+              10,
+              3
+            ]
+          },
+          "target": {
+            "floor": "573f65de6f88e14c891fc7d2339c92dd80f8abe7749b90757c93f7bdbd27702f",
+            "cell": [
+              10,
+              4
+            ]
+          },
+          "expected": {
+            "floor": "573f65de6f88e14c891fc7d2339c92dd80f8abe7749b90757c93f7bdbd27702f",
+            "cell": [
+              10,
+              4
+            ]
+          },
+          "route": {
+            "steps": [
+              {
+                "direction": 1,
+                "expected": {
+                  "floor": "573f65de6f88e14c891fc7d2339c92dd80f8abe7749b90757c93f7bdbd27702f",
+                  "cell": [
+                    10,
+                    4
+                  ]
+                },
+                "focus": {
+                  "floor": "573f65de6f88e14c891fc7d2339c92dd80f8abe7749b90757c93f7bdbd27702f",
+                  "cell": [
+                    10,
+                    4
+                  ]
+                },
+                "kind": "move"
+              }
+            ],
+            "length": 1,
+            "goal": true,
+            "preferred": false,
+            "preferredContext": true
+          },
+          "remaining": 1,
+          "model": {
+            "blocked": [],
+            "floors": {
+              "0bbb5d7a640923e10efc16d0a3674816e99f9d5a00ce0b1fb327f83c278e0f0c": {
+                "free": [
+                  "4,1",
+                  "5,1",
+                  "6,1",
+                  "7,1",
+                  "3,2",
+                  "4,2",
+                  "5,2",
+                  "6,2",
+                  "7,2",
+                  "8,2",
+                  "5,3",
+                  "6,3",
+                  "3,4",
+                  "4,4",
+                  "5,4",
+                  "6,4",
+                  "7,4",
+                  "8,4",
+                  "2,6",
+                  "3,7",
+                  "4,7",
+                  "5,7",
+                  "6,7",
+                  "7,7",
+                  "8,7",
+                  "9,7",
+                  "1,8",
+                  "5,8",
+                  "6,8",
+                  "3,9",
+                  "4,9",
+                  "5,9",
+                  "6,9",
+                  "7,9",
+                  "8,9",
+                  "4,10",
+                  "5,10",
+                  "6,10",
+                  "7,10"
+                ],
+                "gates": {
+                  "1,7": 1,
+                  "2,5": 1,
+                  "4,3": 0,
+                  "4,8": 0,
+                  "7,3": 0,
+                  "7,8": 0,
+                  "9,6": 1
+                },
+                "goal": null
+              },
+              "573f65de6f88e14c891fc7d2339c92dd80f8abe7749b90757c93f7bdbd27702f": {
+                "gates": {
+                  "1,3": 1,
+                  "1,8": 1,
+                  "10,3": 1,
+                  "10,8": 1
+                },
+                "free": [
+                  "1,1",
+                  "2,1",
+                  "3,1",
+                  "4,1",
+                  "5,1",
+                  "1,2",
+                  "2,2",
+                  "3,2",
+                  "4,2",
+                  "5,2",
+                  "2,3",
+                  "3,3",
+                  "4,3",
+                  "5,3",
+                  "1,4",
+                  "2,4",
+                  "3,4",
+                  "4,4",
+                  "5,4",
+                  "10,4",
+                  "4,5",
+                  "5,5",
+                  "4,6",
+                  "5,6",
+                  "3,7",
+                  "4,7",
+                  "5,7",
+                  "6,7",
+                  "7,7",
+                  "8,7",
+                  "9,7",
+                  "10,7",
+                  "3,8",
+                  "4,8",
+                  "5,8",
+                  "6,8",
+                  "7,8",
+                  "8,8",
+                  "9,8",
+                  "1,9",
+                  "2,9",
+                  "4,9",
+                  "5,9",
+                  "6,9",
+                  "7,9",
+                  "8,9",
+                  "9,9",
+                  "10,9",
+                  "1,10",
+                  "5,10",
+                  "6,10",
+                  "7,10",
+                  "8,10",
+                  "9,10",
+                  "10,10"
+                ],
+                "goal": [
+                  10,
+                  4
+                ]
+              },
+              "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a": {
+                "free": [
+                  "1,1",
+                  "2,1",
+                  "3,1",
+                  "7,1",
+                  "8,1",
+                  "9,1",
+                  "10,1",
+                  "1,2",
+                  "2,2",
+                  "3,2",
+                  "4,2",
+                  "7,2",
+                  "8,2",
+                  "9,2",
+                  "10,2",
+                  "2,3",
+                  "7,3",
+                  "8,3",
+                  "1,4",
+                  "2,4",
+                  "3,4",
+                  "4,4",
+                  "7,4",
+                  "8,4",
+                  "9,4",
+                  "10,4",
+                  "1,7",
+                  "2,7",
+                  "3,7",
+                  "4,7",
+                  "7,7",
+                  "8,7",
+                  "9,7",
+                  "10,7",
+                  "2,8",
+                  "7,8",
+                  "8,8",
+                  "1,9",
+                  "2,9",
+                  "3,9",
+                  "4,9",
+                  "7,9",
+                  "8,9",
+                  "9,9",
+                  "10,9",
+                  "1,10",
+                  "2,10",
+                  "3,10",
+                  "8,10",
+                  "9,10",
+                  "10,10"
+                ],
+                "gates": {
+                  "1,3": 0,
+                  "1,8": 0,
+                  "10,3": 0,
+                  "10,8": 0,
+                  "3,3": 1,
+                  "3,8": 1,
+                  "9,3": 1,
+                  "9,8": 1
+                },
+                "goal": null
+              },
+              "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780": {
+                "free": [
+                  "2,1",
+                  "3,1",
+                  "4,1",
+                  "7,1",
+                  "8,1",
+                  "9,1",
+                  "1,2",
+                  "2,2",
+                  "3,2",
+                  "4,2",
+                  "7,2",
+                  "8,2",
+                  "9,2",
+                  "10,2",
+                  "1,3",
+                  "2,3",
+                  "8,3",
+                  "1,4",
+                  "2,4",
+                  "3,4",
+                  "4,4",
+                  "7,4",
+                  "8,4",
+                  "9,4",
+                  "10,4",
+                  "1,7",
+                  "2,7",
+                  "3,7",
+                  "4,7",
+                  "7,7",
+                  "8,7",
+                  "9,7",
+                  "10,7",
+                  "1,8",
+                  "2,8",
+                  "8,8",
+                  "1,9",
+                  "2,9",
+                  "3,9",
+                  "4,9",
+                  "7,9",
+                  "8,9",
+                  "9,9",
+                  "10,9",
+                  "2,10",
+                  "3,10",
+                  "4,10",
+                  "7,10",
+                  "8,10",
+                  "9,10"
+                ],
+                "gates": {
+                  "3,3": 0,
+                  "3,8": 0,
+                  "4,3": 1,
+                  "4,8": 1,
+                  "7,3": 1,
+                  "7,8": 1,
+                  "9,3": 0,
+                  "9,8": 0
+                },
+                "goal": null
+              }
+            },
+            "links": {
+              "0bbb5d7a640923e10efc16d0a3674816e99f9d5a00ce0b1fb327f83c278e0f0c/4,3": {
+                "cell": [
+                  4,
+                  3
+                ],
+                "floor": "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780"
+              },
+              "0bbb5d7a640923e10efc16d0a3674816e99f9d5a00ce0b1fb327f83c278e0f0c/4,8": {
+                "cell": [
+                  4,
+                  8
+                ],
+                "floor": "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780"
+              },
+              "0bbb5d7a640923e10efc16d0a3674816e99f9d5a00ce0b1fb327f83c278e0f0c/7,3": {
+                "cell": [
+                  7,
+                  3
+                ],
+                "floor": "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780"
+              },
+              "0bbb5d7a640923e10efc16d0a3674816e99f9d5a00ce0b1fb327f83c278e0f0c/7,8": {
+                "cell": [
+                  7,
+                  8
+                ],
+                "floor": "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780"
+              },
+              "573f65de6f88e14c891fc7d2339c92dd80f8abe7749b90757c93f7bdbd27702f/1,3": {
+                "cell": [
+                  1,
+                  3
+                ],
+                "floor": "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a"
+              },
+              "573f65de6f88e14c891fc7d2339c92dd80f8abe7749b90757c93f7bdbd27702f/1,8": {
+                "cell": [
+                  1,
+                  8
+                ],
+                "floor": "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a"
+              },
+              "573f65de6f88e14c891fc7d2339c92dd80f8abe7749b90757c93f7bdbd27702f/10,3": {
+                "cell": [
+                  10,
+                  3
+                ],
+                "floor": "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a"
+              },
+              "573f65de6f88e14c891fc7d2339c92dd80f8abe7749b90757c93f7bdbd27702f/10,8": {
+                "cell": [
+                  10,
+                  8
+                ],
+                "floor": "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a"
+              },
+              "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a/1,3": {
+                "cell": [
+                  1,
+                  3
+                ],
+                "floor": "573f65de6f88e14c891fc7d2339c92dd80f8abe7749b90757c93f7bdbd27702f"
+              },
+              "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a/1,8": {
+                "cell": [
+                  1,
+                  8
+                ],
+                "floor": "573f65de6f88e14c891fc7d2339c92dd80f8abe7749b90757c93f7bdbd27702f"
+              },
+              "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a/10,3": {
+                "cell": [
+                  10,
+                  3
+                ],
+                "floor": "573f65de6f88e14c891fc7d2339c92dd80f8abe7749b90757c93f7bdbd27702f"
+              },
+              "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a/10,8": {
+                "cell": [
+                  10,
+                  8
+                ],
+                "floor": "573f65de6f88e14c891fc7d2339c92dd80f8abe7749b90757c93f7bdbd27702f"
+              },
+              "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a/3,3": {
+                "cell": [
+                  3,
+                  3
+                ],
+                "floor": "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780"
+              },
+              "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a/3,8": {
+                "cell": [
+                  3,
+                  8
+                ],
+                "floor": "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780"
+              },
+              "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a/9,3": {
+                "cell": [
+                  9,
+                  3
+                ],
+                "floor": "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780"
+              },
+              "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a/9,8": {
+                "cell": [
+                  9,
+                  8
+                ],
+                "floor": "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780"
+              },
+              "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780/3,3": {
+                "cell": [
+                  3,
+                  3
+                ],
+                "floor": "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a"
+              },
+              "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780/3,8": {
+                "cell": [
+                  3,
+                  8
+                ],
+                "floor": "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a"
+              },
+              "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780/4,3": {
+                "cell": [
+                  4,
+                  3
+                ],
+                "floor": "0bbb5d7a640923e10efc16d0a3674816e99f9d5a00ce0b1fb327f83c278e0f0c"
+              },
+              "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780/4,8": {
+                "cell": [
+                  4,
+                  8
+                ],
+                "floor": "0bbb5d7a640923e10efc16d0a3674816e99f9d5a00ce0b1fb327f83c278e0f0c"
+              },
+              "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780/7,3": {
+                "cell": [
+                  7,
+                  3
+                ],
+                "floor": "0bbb5d7a640923e10efc16d0a3674816e99f9d5a00ce0b1fb327f83c278e0f0c"
+              },
+              "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780/7,8": {
+                "cell": [
+                  7,
+                  8
+                ],
+                "floor": "0bbb5d7a640923e10efc16d0a3674816e99f9d5a00ce0b1fb327f83c278e0f0c"
+              },
+              "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780/9,3": {
+                "cell": [
+                  9,
+                  3
+                ],
+                "floor": "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a"
+              },
+              "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780/9,8": {
+                "cell": [
+                  9,
+                  8
+                ],
+                "floor": "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a"
+              }
+            },
+            "steps": {
+              "0bbb5d7a640923e10efc16d0a3674816e99f9d5a00ce0b1fb327f83c278e0f0c/4,2/3": {
+                "cell": [
+                  5,
+                  2
+                ],
+                "floor": "0bbb5d7a640923e10efc16d0a3674816e99f9d5a00ce0b1fb327f83c278e0f0c"
+              },
+              "0bbb5d7a640923e10efc16d0a3674816e99f9d5a00ce0b1fb327f83c278e0f0c/4,3/0": {
+                "cell": [
+                  4,
+                  2
+                ],
+                "floor": "0bbb5d7a640923e10efc16d0a3674816e99f9d5a00ce0b1fb327f83c278e0f0c"
+              },
+              "0bbb5d7a640923e10efc16d0a3674816e99f9d5a00ce0b1fb327f83c278e0f0c/4,7/3": {
+                "cell": [
+                  5,
+                  7
+                ],
+                "floor": "0bbb5d7a640923e10efc16d0a3674816e99f9d5a00ce0b1fb327f83c278e0f0c"
+              },
+              "0bbb5d7a640923e10efc16d0a3674816e99f9d5a00ce0b1fb327f83c278e0f0c/4,8/0": {
+                "cell": [
+                  4,
+                  7
+                ],
+                "floor": "0bbb5d7a640923e10efc16d0a3674816e99f9d5a00ce0b1fb327f83c278e0f0c"
+              },
+              "0bbb5d7a640923e10efc16d0a3674816e99f9d5a00ce0b1fb327f83c278e0f0c/5,2/3": {
+                "cell": [
+                  6,
+                  2
+                ],
+                "floor": "0bbb5d7a640923e10efc16d0a3674816e99f9d5a00ce0b1fb327f83c278e0f0c"
+              },
+              "0bbb5d7a640923e10efc16d0a3674816e99f9d5a00ce0b1fb327f83c278e0f0c/5,7/3": {
+                "cell": [
+                  6,
+                  7
+                ],
+                "floor": "0bbb5d7a640923e10efc16d0a3674816e99f9d5a00ce0b1fb327f83c278e0f0c"
+              },
+              "0bbb5d7a640923e10efc16d0a3674816e99f9d5a00ce0b1fb327f83c278e0f0c/6,2/3": {
+                "cell": [
+                  7,
+                  2
+                ],
+                "floor": "0bbb5d7a640923e10efc16d0a3674816e99f9d5a00ce0b1fb327f83c278e0f0c"
+              },
+              "0bbb5d7a640923e10efc16d0a3674816e99f9d5a00ce0b1fb327f83c278e0f0c/6,7/3": {
+                "cell": [
+                  7,
+                  7
+                ],
+                "floor": "0bbb5d7a640923e10efc16d0a3674816e99f9d5a00ce0b1fb327f83c278e0f0c"
+              },
+              "0bbb5d7a640923e10efc16d0a3674816e99f9d5a00ce0b1fb327f83c278e0f0c/7,2/1": {
+                "cell": [
+                  7,
+                  3
+                ],
+                "floor": "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780"
+              },
+              "0bbb5d7a640923e10efc16d0a3674816e99f9d5a00ce0b1fb327f83c278e0f0c/7,7/1": {
+                "cell": [
+                  7,
+                  8
+                ],
+                "floor": "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780"
+              },
+              "573f65de6f88e14c891fc7d2339c92dd80f8abe7749b90757c93f7bdbd27702f/1,4/0": {
+                "cell": [
+                  1,
+                  3
+                ],
+                "floor": "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a"
+              },
+              "573f65de6f88e14c891fc7d2339c92dd80f8abe7749b90757c93f7bdbd27702f/1,9/0": {
+                "cell": [
+                  1,
+                  8
+                ],
+                "floor": "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a"
+              },
+              "573f65de6f88e14c891fc7d2339c92dd80f8abe7749b90757c93f7bdbd27702f/10,8/1": {
+                "cell": [
+                  10,
+                  9
+                ],
+                "floor": "573f65de6f88e14c891fc7d2339c92dd80f8abe7749b90757c93f7bdbd27702f"
+              },
+              "573f65de6f88e14c891fc7d2339c92dd80f8abe7749b90757c93f7bdbd27702f/10,9/2": {
+                "cell": [
+                  9,
+                  9
+                ],
+                "floor": "573f65de6f88e14c891fc7d2339c92dd80f8abe7749b90757c93f7bdbd27702f"
+              },
+              "573f65de6f88e14c891fc7d2339c92dd80f8abe7749b90757c93f7bdbd27702f/2,4/2": {
+                "cell": [
+                  1,
+                  4
+                ],
+                "floor": "573f65de6f88e14c891fc7d2339c92dd80f8abe7749b90757c93f7bdbd27702f"
+              },
+              "573f65de6f88e14c891fc7d2339c92dd80f8abe7749b90757c93f7bdbd27702f/3,4/2": {
+                "cell": [
+                  2,
+                  4
+                ],
+                "floor": "573f65de6f88e14c891fc7d2339c92dd80f8abe7749b90757c93f7bdbd27702f"
+              },
+              "573f65de6f88e14c891fc7d2339c92dd80f8abe7749b90757c93f7bdbd27702f/4,4/2": {
+                "cell": [
+                  3,
+                  4
+                ],
+                "floor": "573f65de6f88e14c891fc7d2339c92dd80f8abe7749b90757c93f7bdbd27702f"
+              },
+              "573f65de6f88e14c891fc7d2339c92dd80f8abe7749b90757c93f7bdbd27702f/5,4/2": {
+                "cell": [
+                  4,
+                  4
+                ],
+                "floor": "573f65de6f88e14c891fc7d2339c92dd80f8abe7749b90757c93f7bdbd27702f"
+              },
+              "573f65de6f88e14c891fc7d2339c92dd80f8abe7749b90757c93f7bdbd27702f/5,5/0": {
+                "cell": [
+                  5,
+                  4
+                ],
+                "floor": "573f65de6f88e14c891fc7d2339c92dd80f8abe7749b90757c93f7bdbd27702f"
+              },
+              "573f65de6f88e14c891fc7d2339c92dd80f8abe7749b90757c93f7bdbd27702f/5,6/0": {
+                "cell": [
+                  5,
+                  5
+                ],
+                "floor": "573f65de6f88e14c891fc7d2339c92dd80f8abe7749b90757c93f7bdbd27702f"
+              },
+              "573f65de6f88e14c891fc7d2339c92dd80f8abe7749b90757c93f7bdbd27702f/5,7/0": {
+                "cell": [
+                  5,
+                  6
+                ],
+                "floor": "573f65de6f88e14c891fc7d2339c92dd80f8abe7749b90757c93f7bdbd27702f"
+              },
+              "573f65de6f88e14c891fc7d2339c92dd80f8abe7749b90757c93f7bdbd27702f/6,7/2": {
+                "cell": [
+                  5,
+                  7
+                ],
+                "floor": "573f65de6f88e14c891fc7d2339c92dd80f8abe7749b90757c93f7bdbd27702f"
+              },
+              "573f65de6f88e14c891fc7d2339c92dd80f8abe7749b90757c93f7bdbd27702f/7,7/2": {
+                "cell": [
+                  6,
+                  7
+                ],
+                "floor": "573f65de6f88e14c891fc7d2339c92dd80f8abe7749b90757c93f7bdbd27702f"
+              },
+              "573f65de6f88e14c891fc7d2339c92dd80f8abe7749b90757c93f7bdbd27702f/8,7/2": {
+                "cell": [
+                  7,
+                  7
+                ],
+                "floor": "573f65de6f88e14c891fc7d2339c92dd80f8abe7749b90757c93f7bdbd27702f"
+              },
+              "573f65de6f88e14c891fc7d2339c92dd80f8abe7749b90757c93f7bdbd27702f/9,7/2": {
+                "cell": [
+                  8,
+                  7
+                ],
+                "floor": "573f65de6f88e14c891fc7d2339c92dd80f8abe7749b90757c93f7bdbd27702f"
+              },
+              "573f65de6f88e14c891fc7d2339c92dd80f8abe7749b90757c93f7bdbd27702f/9,8/0": {
+                "cell": [
+                  9,
+                  7
+                ],
+                "floor": "573f65de6f88e14c891fc7d2339c92dd80f8abe7749b90757c93f7bdbd27702f"
+              },
+              "573f65de6f88e14c891fc7d2339c92dd80f8abe7749b90757c93f7bdbd27702f/9,9/0": {
+                "cell": [
+                  9,
+                  8
+                ],
+                "floor": "573f65de6f88e14c891fc7d2339c92dd80f8abe7749b90757c93f7bdbd27702f"
+              },
+              "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a/1,2/3": {
+                "cell": [
+                  2,
+                  2
+                ],
+                "floor": "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a"
+              },
+              "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a/1,3/0": {
+                "cell": [
+                  1,
+                  2
+                ],
+                "floor": "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a"
+              },
+              "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a/1,7/3": {
+                "cell": [
+                  2,
+                  7
+                ],
+                "floor": "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a"
+              },
+              "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a/1,8/0": {
+                "cell": [
+                  1,
+                  7
+                ],
+                "floor": "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a"
+              },
+              "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a/10,2/1": {
+                "cell": [
+                  10,
+                  3
+                ],
+                "floor": "573f65de6f88e14c891fc7d2339c92dd80f8abe7749b90757c93f7bdbd27702f"
+              },
+              "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a/10,7/1": {
+                "cell": [
+                  10,
+                  8
+                ],
+                "floor": "573f65de6f88e14c891fc7d2339c92dd80f8abe7749b90757c93f7bdbd27702f"
+              },
+              "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a/2,2/1": {
+                "cell": [
+                  2,
+                  3
+                ],
+                "floor": "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a"
+              },
+              "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a/2,3/1": {
+                "cell": [
+                  2,
+                  4
+                ],
+                "floor": "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a"
+              },
+              "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a/2,4/3": {
+                "cell": [
+                  3,
+                  4
+                ],
+                "floor": "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a"
+              },
+              "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a/2,7/1": {
+                "cell": [
+                  2,
+                  8
+                ],
+                "floor": "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a"
+              },
+              "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a/2,8/1": {
+                "cell": [
+                  2,
+                  9
+                ],
+                "floor": "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a"
+              },
+              "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a/2,9/3": {
+                "cell": [
+                  3,
+                  9
+                ],
+                "floor": "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a"
+              },
+              "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a/3,4/0": {
+                "cell": [
+                  3,
+                  3
+                ],
+                "floor": "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780"
+              },
+              "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a/3,9/0": {
+                "cell": [
+                  3,
+                  8
+                ],
+                "floor": "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780"
+              },
+              "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a/8,2/3": {
+                "cell": [
+                  9,
+                  2
+                ],
+                "floor": "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a"
+              },
+              "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a/8,3/0": {
+                "cell": [
+                  8,
+                  2
+                ],
+                "floor": "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a"
+              },
+              "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a/8,4/0": {
+                "cell": [
+                  8,
+                  3
+                ],
+                "floor": "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a"
+              },
+              "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a/8,7/3": {
+                "cell": [
+                  9,
+                  7
+                ],
+                "floor": "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a"
+              },
+              "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a/8,8/0": {
+                "cell": [
+                  8,
+                  7
+                ],
+                "floor": "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a"
+              },
+              "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a/8,9/0": {
+                "cell": [
+                  8,
+                  8
+                ],
+                "floor": "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a"
+              },
+              "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a/9,2/3": {
+                "cell": [
+                  10,
+                  2
+                ],
+                "floor": "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a"
+              },
+              "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a/9,3/1": {
+                "cell": [
+                  9,
+                  4
+                ],
+                "floor": "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a"
+              },
+              "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a/9,4/2": {
+                "cell": [
+                  8,
+                  4
+                ],
+                "floor": "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a"
+              },
+              "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a/9,7/3": {
+                "cell": [
+                  10,
+                  7
+                ],
+                "floor": "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a"
+              },
+              "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a/9,8/1": {
+                "cell": [
+                  9,
+                  9
+                ],
+                "floor": "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a"
+              },
+              "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a/9,9/2": {
+                "cell": [
+                  8,
+                  9
+                ],
+                "floor": "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a"
+              },
+              "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780/2,2/1": {
+                "cell": [
+                  2,
+                  3
+                ],
+                "floor": "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780"
+              },
+              "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780/2,3/1": {
+                "cell": [
+                  2,
+                  4
+                ],
+                "floor": "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780"
+              },
+              "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780/2,4/3": {
+                "cell": [
+                  3,
+                  4
+                ],
+                "floor": "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780"
+              },
+              "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780/2,7/1": {
+                "cell": [
+                  2,
+                  8
+                ],
+                "floor": "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780"
+              },
+              "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780/2,8/1": {
+                "cell": [
+                  2,
+                  9
+                ],
+                "floor": "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780"
+              },
+              "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780/2,9/3": {
+                "cell": [
+                  3,
+                  9
+                ],
+                "floor": "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780"
+              },
+              "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780/3,2/2": {
+                "cell": [
+                  2,
+                  2
+                ],
+                "floor": "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780"
+              },
+              "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780/3,3/0": {
+                "cell": [
+                  3,
+                  2
+                ],
+                "floor": "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780"
+              },
+              "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780/3,4/3": {
+                "cell": [
+                  4,
+                  4
+                ],
+                "floor": "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780"
+              },
+              "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780/3,7/2": {
+                "cell": [
+                  2,
+                  7
+                ],
+                "floor": "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780"
+              },
+              "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780/3,8/0": {
+                "cell": [
+                  3,
+                  7
+                ],
+                "floor": "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780"
+              },
+              "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780/3,9/3": {
+                "cell": [
+                  4,
+                  9
+                ],
+                "floor": "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780"
+              },
+              "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780/4,4/0": {
+                "cell": [
+                  4,
+                  3
+                ],
+                "floor": "0bbb5d7a640923e10efc16d0a3674816e99f9d5a00ce0b1fb327f83c278e0f0c"
+              },
+              "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780/4,9/0": {
+                "cell": [
+                  4,
+                  8
+                ],
+                "floor": "0bbb5d7a640923e10efc16d0a3674816e99f9d5a00ce0b1fb327f83c278e0f0c"
+              },
+              "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780/7,3/1": {
+                "cell": [
+                  7,
+                  4
+                ],
+                "floor": "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780"
+              },
+              "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780/7,4/3": {
+                "cell": [
+                  8,
+                  4
+                ],
+                "floor": "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780"
+              },
+              "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780/7,8/1": {
+                "cell": [
+                  7,
+                  9
+                ],
+                "floor": "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780"
+              },
+              "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780/7,9/3": {
+                "cell": [
+                  8,
+                  9
+                ],
+                "floor": "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780"
+              },
+              "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780/8,2/3": {
+                "cell": [
+                  9,
+                  2
+                ],
+                "floor": "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780"
+              },
+              "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780/8,3/0": {
+                "cell": [
+                  8,
+                  2
+                ],
+                "floor": "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780"
+              },
+              "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780/8,4/0": {
+                "cell": [
+                  8,
+                  3
+                ],
+                "floor": "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780"
+              },
+              "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780/8,7/3": {
+                "cell": [
+                  9,
+                  7
+                ],
+                "floor": "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780"
+              },
+              "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780/8,8/0": {
+                "cell": [
+                  8,
+                  7
+                ],
+                "floor": "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780"
+              },
+              "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780/8,9/0": {
+                "cell": [
+                  8,
+                  8
+                ],
+                "floor": "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780"
+              },
+              "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780/9,2/1": {
+                "cell": [
+                  9,
+                  3
+                ],
+                "floor": "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a"
+              },
+              "829dcb6be41a1b088783b70cbcb9dad926870f78486fae431d911a3ae0239780/9,7/1": {
+                "cell": [
+                  9,
+                  8
+                ],
+                "floor": "80121085ecf3199416543068bd02cc66e759755310ff3080c133d7b841dea70a"
+              }
+            }
+          },
+          "goal": true,
+          "preferred": false,
+          "preferredContext": true,
+          "preferenceEvidence": [
+            {
+              "onward": true,
+              "refs": [
+                "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:8:frame:9a1d423e6d3d197b",
+                "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:9:frame:ab45170ab4084182"
+              ],
+              "throughSupport": true
+            },
+            {
+              "onward": false,
+              "refs": [
+                "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:13:frame:78ebac8d21b30b81",
+                "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:14:frame:43a7813e7c0d4dd7"
+              ],
+              "throughSupport": false
+            },
+            {
+              "onward": true,
+              "refs": [
+                "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:83:frame:a95f60ce774062e0",
+                "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:84:frame:99fdc57274589b9e"
+              ],
+              "throughSupport": false
+            }
+          ]
+        },
+        "evidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:274:frame:0b59a2ea05558356",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:270:frame:33ad0c8a0929c82a",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:271:frame:643e4b927591194a",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:272:frame:1a7edaa63a60cc91",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:273:frame:9c6fda32eed6f37d",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:8:frame:9a1d423e6d3d197b",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:9:frame:ab45170ab4084182",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:13:frame:78ebac8d21b30b81",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:14:frame:43a7813e7c0d4dd7",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:83:frame:a95f60ce774062e0",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:84:frame:99fdc57274589b9e"
+        ],
+        "expected": {
+          "kind": "sentences",
+          "clauses": [
+            {
+              "kind": "test",
+              "prediction": {
+                "kind": "action",
+                "verb": "reach",
+                "subject": {
+                  "kind": "noun",
+                  "head": "piece",
+                  "article": "the",
+                  "modifier": "controlled",
+                  "location": {
+                    "kind": "site",
+                    "column": 11,
+                    "row": 4,
+                    "unit": "cell"
+                  }
+                },
+                "object": {
+                  "kind": "site",
+                  "column": 11,
+                  "row": 5,
+                  "unit": "cell"
+                },
+                "destination": {
+                  "preposition": "on",
+                  "term": {
+                    "kind": "noun",
+                    "head": "surface",
+                    "article": "the",
+                    "modifier": "current"
+                  }
+                }
+              },
+              "certainty": "whether"
+            },
+            {
+              "kind": "test",
+              "prediction": {
+                "kind": "action",
+                "verb": "be",
+                "subject": {
+                  "kind": "noun",
+                  "head": "level",
+                  "article": "the"
+                },
+                "state": "complete"
+              },
+              "certainty": "whether"
+            }
+          ]
+        },
+        "goal": {
+          "kind": "test",
+          "prediction": {
+            "kind": "action",
+            "verb": "reach",
+            "subject": {
+              "kind": "noun",
+              "head": "piece",
+              "article": "the",
+              "modifier": "controlled",
+              "location": {
+                "kind": "site",
+                "column": 11,
+                "row": 4,
+                "unit": "cell"
+              }
+            },
+            "object": {
+              "kind": "noun",
+              "head": "destination",
+              "article": "the",
+              "location": {
+                "kind": "site",
+                "column": 11,
+                "row": 5,
+                "unit": "cell"
+              }
+            }
+          },
+          "certainty": "whether"
+        }
+      }
+    },
+    {
+      "id": "ETAG:L1:action:2",
+      "sequence": 2,
+      "level": 1,
+      "nativeBefore": {
+        "reason": "The visible cells supply the access of the next opening.",
+        "expectation": null,
+        "result": "2 pixels changed. The return contradicted the prediction after Right."
+      },
+      "facts": {
+        "kind": "initial",
+        "targetVisible": false,
+        "contact": false,
+        "gate": false,
+        "nearRememberedTarget": false,
+        "floor": true,
+        "from": [
+          12,
+          27
+        ],
+        "target": [
+          22,
+          32
+        ],
+        "expected": [
+          17,
+          27
+        ],
+        "route": [
+          {
+            "direction": [
+              "ACTION4",
+              1,
+              0
+            ],
+            "at": [
+              17,
+              27
+            ],
+            "floor": true
+          },
+          {
+            "direction": [
+              "ACTION1",
+              0,
+              -1
+            ],
+            "at": [
+              17,
+              22
+            ],
+            "floor": true
+          },
+          {
+            "direction": [
+              "ACTION4",
+              1,
+              0
+            ],
+            "at": [
+              22,
+              22
+            ],
+            "floor": true
+          },
+          {
+            "direction": [
+              "ACTION2",
+              0,
+              1
+            ],
+            "at": [
+              22,
+              27
+            ],
+            "floor": false
+          }
+        ],
+        "remaining": 4,
+        "model": {
+          "actor": {
+            "box": [
+              12,
+              32,
+              13,
+              33
+            ],
+            "color": 10,
+            "point": [
+              12,
+              32
+            ]
+          },
+          "blocked": [],
+          "count": 1,
+          "entry": {
+            "gate": [
+              12,
+              27
+            ],
+            "outside": [
+              12,
+              32
+            ]
+          },
+          "epoch": 1,
+          "gates": [
+            [
+              12,
+              17
+            ],
+            [
+              12,
+              27
+            ],
+            [
+              22,
+              27
+            ],
+            [
+              47,
+              37
+            ],
+            [
+              12,
+              42
+            ]
+          ],
+          "ground": 13,
+          "peer": {
+            "box": [
+              22,
+              32,
+              23,
+              33
+            ],
+            "color": 14,
+            "point": [
+              22,
+              32
+            ]
+          },
+          "pitch": 5,
+          "refs": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:1f27553bd315777a"
+          ]
+        }
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:1f27553bd315777a"
+      ],
+      "previewAfter": {
+        "reason": "Right follows the visible cells to approach the opening at pixel (23, 28). The piece at pixel (13, 28) should stay on the current surface.",
+        "expectation": "Check whether the piece at pixel (13, 28) reaches pixel (18, 28).",
+        "result": null
+      },
+      "resultPolicy": "No common Observed producer modified; legacy remains pending review",
+      "draft": {
+        "schema": "sic.choice.v1",
+        "criterion": "surfaces.follow_visible_approach",
+        "clause": {
+          "kind": "sentences",
+          "clauses": [
+            {
+              "kind": "action",
+              "verb": "follow",
+              "subject": {
+                "kind": "input",
+                "command": 4
+              },
+              "object": {
+                "kind": "noun",
+                "head": "cell",
+                "article": "the",
+                "modifier": "visible",
+                "plural": true
+              },
+              "purpose": {
+                "kind": "action",
+                "verb": "approach",
+                "object": {
+                  "kind": "noun",
+                  "head": "opening",
+                  "article": "the",
+                  "location": {
+                    "kind": "site",
+                    "column": 23,
+                    "row": 28,
+                    "unit": "pixel"
+                  }
+                }
+              }
+            },
+            {
+              "kind": "action",
+              "verb": "stay",
+              "subject": {
+                "kind": "noun",
+                "head": "piece",
+                "article": "the",
+                "location": {
+                  "kind": "site",
+                  "column": 13,
+                  "row": 28,
+                  "unit": "pixel"
+                },
+                "ink": 10
+              },
+              "tense": "should",
+              "destination": {
+                "preposition": "on",
+                "term": {
+                  "kind": "noun",
+                  "head": "surface",
+                  "article": "the",
+                  "modifier": "current"
+                }
+              }
+            }
+          ]
+        },
+        "facts": {
+          "kind": "initial",
+          "targetVisible": false,
+          "contact": false,
+          "gate": false,
+          "nearRememberedTarget": false,
+          "floor": true,
+          "from": [
+            12,
+            27
+          ],
+          "target": [
+            22,
+            32
+          ],
+          "expected": [
+            17,
+            27
+          ],
+          "route": [
+            {
+              "direction": [
+                "ACTION4",
+                1,
+                0
+              ],
+              "at": [
+                17,
+                27
+              ],
+              "floor": true
+            },
+            {
+              "direction": [
+                "ACTION1",
+                0,
+                -1
+              ],
+              "at": [
+                17,
+                22
+              ],
+              "floor": true
+            },
+            {
+              "direction": [
+                "ACTION4",
+                1,
+                0
+              ],
+              "at": [
+                22,
+                22
+              ],
+              "floor": true
+            },
+            {
+              "direction": [
+                "ACTION2",
+                0,
+                1
+              ],
+              "at": [
+                22,
+                27
+              ],
+              "floor": false
+            }
+          ],
+          "remaining": 4,
+          "model": {
+            "actor": {
+              "box": [
+                12,
+                32,
+                13,
+                33
+              ],
+              "color": 10,
+              "point": [
+                12,
+                32
+              ]
+            },
+            "blocked": [],
+            "count": 1,
+            "entry": {
+              "gate": [
+                12,
+                27
+              ],
+              "outside": [
+                12,
+                32
+              ]
+            },
+            "epoch": 1,
+            "gates": [
+              [
+                12,
+                17
+              ],
+              [
+                12,
+                27
+              ],
+              [
+                22,
+                27
+              ],
+              [
+                47,
+                37
+              ],
+              [
+                12,
+                42
+              ]
+            ],
+            "ground": 13,
+            "peer": {
+              "box": [
+                22,
+                32,
+                23,
+                33
+              ],
+              "color": 14,
+              "point": [
+                22,
+                32
+              ]
+            },
+            "pitch": 5,
+            "refs": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:1f27553bd315777a"
+            ]
+          }
+        },
+        "evidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:1f27553bd315777a"
+        ],
+        "expected": {
+          "kind": "sentences",
+          "clauses": [
+            {
+              "kind": "test",
+              "prediction": {
+                "kind": "action",
+                "verb": "reach",
+                "subject": {
+                  "kind": "noun",
+                  "head": "piece",
+                  "article": "the",
+                  "location": {
+                    "kind": "site",
+                    "column": 13,
+                    "row": 28,
+                    "unit": "pixel"
+                  },
+                  "ink": 10
+                },
+                "object": {
+                  "kind": "site",
+                  "column": 18,
+                  "row": 28,
+                  "unit": "pixel"
+                }
+              },
+              "certainty": "whether"
+            }
+          ]
+        },
+        "goal": {
+          "kind": "test",
+          "prediction": {
+            "kind": "action",
+            "verb": "reach",
+            "subject": {
+              "kind": "noun",
+              "head": "piece",
+              "article": "the",
+              "location": {
+                "kind": "site",
+                "column": 13,
+                "row": 28,
+                "unit": "pixel"
+              },
+              "ink": 10
+            },
+            "object": {
+              "kind": "noun",
+              "head": "destination",
+              "article": "the",
+              "modifier": "remembered",
+              "location": {
+                "kind": "site",
+                "column": 23,
+                "row": 33,
+                "unit": "pixel"
+              }
+            }
+          },
+          "certainty": "whether"
+        }
+      }
+    },
+    {
+      "id": "ETAG:L5:action:131",
+      "sequence": 131,
+      "level": 5,
+      "nativeBefore": {
+        "reason": "The return of action 130 supported the prediction. The earlier crossings revealed the new exit at the opening of the following floor so the selected approach preserves the same context.",
+        "expectation": null,
+        "result": "8 pixels changed. The return supported the prediction after Right."
+      },
+      "inherited": {
+        "reason": "Follow the mapped cells toward the untested opening at row 4, column 5, 5 moves away including the crossing. Earlier crossings with mapped floor immediately beyond the opening revealed another exit or the destination. SIC gives this kind of approach priority. This is the only reachable crossing with that approach.",
+        "expectation": "The controlled piece should reach row 5, column 4 on the current surface.",
+        "result": "The controlled piece reached row 5, column 4 on the same surface."
+      },
+      "facts": {
+        "kind": "move",
+        "from": {
+          "floor": "3b1c2ef83a3d0276d607cff82eed022c0bb425a58afaf45a67c9f493043e4b28",
+          "cell": [
+            2,
+            4
+          ]
+        },
+        "target": {
+          "floor": "3b1c2ef83a3d0276d607cff82eed022c0bb425a58afaf45a67c9f493043e4b28",
+          "cell": [
+            3,
+            4
+          ]
+        },
+        "expected": {
+          "floor": "3b1c2ef83a3d0276d607cff82eed022c0bb425a58afaf45a67c9f493043e4b28",
+          "cell": [
+            3,
+            4
+          ]
+        },
+        "route": {
+          "steps": [
+            {
+              "direction": 1,
+              "expected": {
+                "floor": "3b1c2ef83a3d0276d607cff82eed022c0bb425a58afaf45a67c9f493043e4b28",
+                "cell": [
+                  2,
+                  4
+                ]
+              },
+              "focus": {
+                "floor": "3b1c2ef83a3d0276d607cff82eed022c0bb425a58afaf45a67c9f493043e4b28",
+                "cell": [
+                  2,
+                  4
+                ]
+              },
+              "kind": "move"
+            },
+            {
+              "direction": 3,
+              "expected": {
+                "floor": "3b1c2ef83a3d0276d607cff82eed022c0bb425a58afaf45a67c9f493043e4b28",
+                "cell": [
+                  3,
+                  4
+                ]
+              },
+              "focus": {
+                "floor": "3b1c2ef83a3d0276d607cff82eed022c0bb425a58afaf45a67c9f493043e4b28",
+                "cell": [
+                  3,
+                  4
+                ]
+              },
+              "kind": "move"
+            },
+            {
+              "direction": 0,
+              "expected": {
+                "floor": "3b1c2ef83a3d0276d607cff82eed022c0bb425a58afaf45a67c9f493043e4b28",
+                "cell": [
+                  3,
+                  3
+                ]
+              },
+              "focus": {
+                "floor": "3b1c2ef83a3d0276d607cff82eed022c0bb425a58afaf45a67c9f493043e4b28",
+                "cell": [
+                  3,
+                  3
+                ]
+              },
+              "kind": "move"
+            },
+            {
+              "direction": 0,
+              "expected": {
+                "floor": "3b1c2ef83a3d0276d607cff82eed022c0bb425a58afaf45a67c9f493043e4b28",
+                "cell": [
+                  3,
+                  2
+                ]
+              },
+              "focus": {
+                "floor": "3b1c2ef83a3d0276d607cff82eed022c0bb425a58afaf45a67c9f493043e4b28",
+                "cell": [
+                  3,
+                  2
+                ]
+              },
+              "kind": "move"
+            },
+            {
+              "direction": 3,
+              "expected": {
+                "floor": "3b1c2ef83a3d0276d607cff82eed022c0bb425a58afaf45a67c9f493043e4b28",
+                "cell": [
+                  4,
+                  2
+                ]
+              },
+              "focus": {
+                "floor": "3b1c2ef83a3d0276d607cff82eed022c0bb425a58afaf45a67c9f493043e4b28",
+                "cell": [
+                  4,
+                  2
+                ]
+              },
+              "kind": "move"
+            },
+            {
+              "direction": 1,
+              "expected": null,
+              "focus": {
+                "floor": "3b1c2ef83a3d0276d607cff82eed022c0bb425a58afaf45a67c9f493043e4b28",
+                "cell": [
+                  4,
+                  3
+                ]
+              },
+              "kind": "probe"
+            }
+          ],
+          "length": 6,
+          "goal": false,
+          "probe": {
+            "direction": 1,
+            "expected": null,
+            "focus": {
+              "floor": "3b1c2ef83a3d0276d607cff82eed022c0bb425a58afaf45a67c9f493043e4b28",
+              "cell": [
+                4,
+                3
+              ]
+            },
+            "kind": "probe"
+          },
+          "preferred": true,
+          "probeChoice": {
+            "crossings": 2,
+            "tied": 1,
+            "preferred": 1,
+            "reversals": 0
+          },
+          "preferredContext": true
+        },
+        "remaining": 5,
+        "model": {
+          "blocked": [],
+          "floors": {
+            "3b1c2ef83a3d0276d607cff82eed022c0bb425a58afaf45a67c9f493043e4b28": {
+              "gates": {
+                "2,3": 1,
+                "2,5": 0,
+                "4,3": 0,
+                "5,6": 1,
+                "6,9": 1,
+                "7,5": 0,
+                "7,8": 0,
+                "9,8": 1
+              },
+              "free": [
+                "2,1",
+                "3,1",
+                "4,1",
+                "10,1",
+                "1,2",
+                "2,2",
+                "3,2",
+                "4,2",
+                "8,2",
+                "10,2",
+                "3,3",
+                "7,3",
+                "9,3",
+                "1,4",
+                "2,4",
+                "3,4",
+                "4,4",
+                "7,4",
+                "5,7",
+                "7,7",
+                "8,7",
+                "9,7",
+                "10,7",
+                "8,8",
+                "7,9",
+                "8,9",
+                "9,9",
+                "10,9",
+                "6,10",
+                "7,10",
+                "8,10",
+                "9,10"
+              ],
+              "goal": null
+            },
+            "41aa4717a506b1038712628e9f827621836f97493da049ec18701be68af968bf": {
+              "free": [
+                "2,1",
+                "1,2",
+                "2,2",
+                "5,5",
+                "6,7",
+                "9,7",
+                "1,8",
+                "2,8",
+                "3,8",
+                "6,8",
+                "1,9",
+                "3,9",
+                "2,10",
+                "8,10"
+              ],
+              "gates": {
+                "2,3": 0,
+                "5,6": 0,
+                "6,9": 0,
+                "9,8": 0
+              },
+              "goal": [
+                9,
+                7
+              ]
+            }
+          },
+          "links": {
+            "3b1c2ef83a3d0276d607cff82eed022c0bb425a58afaf45a67c9f493043e4b28/2,3": {
+              "cell": [
+                2,
+                3
+              ],
+              "floor": "41aa4717a506b1038712628e9f827621836f97493da049ec18701be68af968bf"
+            },
+            "41aa4717a506b1038712628e9f827621836f97493da049ec18701be68af968bf/2,3": {
+              "cell": [
+                2,
+                3
+              ],
+              "floor": "3b1c2ef83a3d0276d607cff82eed022c0bb425a58afaf45a67c9f493043e4b28"
+            }
+          },
+          "steps": {
+            "41aa4717a506b1038712628e9f827621836f97493da049ec18701be68af968bf/2,2/1": {
+              "cell": [
+                2,
+                3
+              ],
+              "floor": "3b1c2ef83a3d0276d607cff82eed022c0bb425a58afaf45a67c9f493043e4b28"
+            }
+          }
+        },
+        "goal": false,
+        "probe": {
+          "direction": 1,
+          "expected": null,
+          "focus": {
+            "floor": "3b1c2ef83a3d0276d607cff82eed022c0bb425a58afaf45a67c9f493043e4b28",
+            "cell": [
+              4,
+              3
+            ]
+          },
+          "kind": "probe"
+        },
+        "preferred": true,
+        "preferredContext": true,
+        "probeChoice": {
+          "crossings": 2,
+          "tied": 1,
+          "preferred": 1,
+          "reversals": 0
+        },
+        "preferenceEvidence": [
+          {
+            "onward": true,
+            "refs": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:8:frame:9a1d423e6d3d197b",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:9:frame:ab45170ab4084182"
+            ],
+            "throughSupport": true
+          },
+          {
+            "onward": false,
+            "refs": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:13:frame:78ebac8d21b30b81",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:14:frame:43a7813e7c0d4dd7"
+            ],
+            "throughSupport": false
+          },
+          {
+            "onward": true,
+            "refs": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:83:frame:a95f60ce774062e0",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:84:frame:99fdc57274589b9e"
+            ],
+            "throughSupport": false
+          }
+        ]
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:130:frame:0dfbc28f5ffe8b17",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:126:frame:cade9170e65ca3d3",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:127:frame:69f0b8b4a6c29319",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:128:frame:e64ccdcdd2bd7d9d",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:129:frame:ba75b96c7eee480e",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:8:frame:9a1d423e6d3d197b",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:9:frame:ab45170ab4084182",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:13:frame:78ebac8d21b30b81",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:14:frame:43a7813e7c0d4dd7",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:83:frame:a95f60ce774062e0",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:84:frame:99fdc57274589b9e",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:131:frame:0cf7c28505543353"
+      ],
+      "previewAfter": {
+        "reason": "Right prepares the crossing at row 4, column 5. The route requires 4 preparatory moves before the crossing. The controlled piece at row 5, column 3 should stay on the current surface. The mapped floor continues beyond the opening at row 4, column 5. The earlier crossings with the same context revealed a new exit or revealed the destination. The comparison of 2 reachable crossings has 1 matching crossing.",
+        "expectation": "Check whether the controlled piece at row 5, column 3 reaches row 5, column 4 on the current surface.",
+        "result": null
+      },
+      "resultPolicy": "No common Observed producer modified; legacy remains pending review",
+      "draft": {
+        "schema": "sic.choice.v1",
+        "criterion": "surfaces.prefer_successful_approach_context",
+        "clause": {
+          "kind": "sentences",
+          "clauses": [
+            {
+              "kind": "action",
+              "verb": "prepare",
+              "subject": {
+                "kind": "input",
+                "command": 4
+              },
+              "object": {
+                "kind": "noun",
+                "head": "crossing",
+                "article": "the",
+                "location": {
+                  "kind": "site",
+                  "column": 5,
+                  "row": 4,
+                  "unit": "cell"
+                }
+              }
+            },
+            {
+              "kind": "action",
+              "verb": "require",
+              "subject": {
+                "kind": "noun",
+                "head": "route",
+                "article": "the"
+              },
+              "object": {
+                "kind": "count",
+                "head": "move",
+                "count": 4,
+                "modifier": "preparatory"
+              },
+              "destination": {
+                "preposition": "before",
+                "term": {
+                  "kind": "noun",
+                  "head": "crossing",
+                  "article": "the"
+                }
+              }
+            },
+            {
+              "kind": "action",
+              "verb": "stay",
+              "subject": {
+                "kind": "noun",
+                "head": "piece",
+                "article": "the",
+                "modifier": "controlled",
+                "location": {
+                  "kind": "site",
+                  "column": 3,
+                  "row": 5,
+                  "unit": "cell"
+                }
+              },
+              "tense": "should",
+              "destination": {
+                "preposition": "on",
+                "term": {
+                  "kind": "noun",
+                  "head": "surface",
+                  "article": "the",
+                  "modifier": "current"
+                }
+              }
+            },
+            {
+              "kind": "action",
+              "verb": "continue",
+              "subject": {
+                "kind": "noun",
+                "head": "floor",
+                "article": "the",
+                "modifier": "mapped"
+              },
+              "destination": {
+                "preposition": "beyond",
+                "term": {
+                  "kind": "noun",
+                  "head": "opening",
+                  "article": "the",
+                  "location": {
+                    "kind": "site",
+                    "column": 5,
+                    "row": 4,
+                    "unit": "cell"
+                  }
+                }
+              }
+            },
+            {
+              "kind": "link",
+              "relation": "or",
+              "lead": {
+                "kind": "action",
+                "verb": "reveal",
+                "subject": {
+                  "kind": "noun",
+                  "head": "crossing",
+                  "article": "the",
+                  "modifier": "earlier",
+                  "plural": true,
+                  "with": {
+                    "kind": "noun",
+                    "head": "context",
+                    "article": "the",
+                    "modifier": "same"
+                  }
+                },
+                "object": {
+                  "kind": "noun",
+                  "head": "exit",
+                  "article": "a",
+                  "modifier": "new"
+                },
+                "tense": "past"
+              },
+              "follow": {
+                "kind": "action",
+                "verb": "reveal",
+                "object": {
+                  "kind": "noun",
+                  "head": "destination",
+                  "article": "the"
+                },
+                "tense": "past"
+              }
+            },
+            {
+              "kind": "action",
+              "verb": "have",
+              "subject": {
+                "kind": "noun",
+                "head": "comparison",
+                "article": "the",
+                "of": {
+                  "kind": "count",
+                  "head": "crossing",
+                  "count": 2,
+                  "modifier": "reachable"
+                }
+              },
+              "object": {
+                "kind": "count",
+                "head": "crossing",
+                "count": 1,
+                "modifier": "matching"
+              }
+            }
+          ]
+        },
+        "facts": {
+          "kind": "move",
+          "from": {
+            "floor": "3b1c2ef83a3d0276d607cff82eed022c0bb425a58afaf45a67c9f493043e4b28",
+            "cell": [
+              2,
+              4
+            ]
+          },
+          "target": {
+            "floor": "3b1c2ef83a3d0276d607cff82eed022c0bb425a58afaf45a67c9f493043e4b28",
+            "cell": [
+              3,
+              4
+            ]
+          },
+          "expected": {
+            "floor": "3b1c2ef83a3d0276d607cff82eed022c0bb425a58afaf45a67c9f493043e4b28",
+            "cell": [
+              3,
+              4
+            ]
+          },
+          "route": {
+            "steps": [
+              {
+                "direction": 1,
+                "expected": {
+                  "floor": "3b1c2ef83a3d0276d607cff82eed022c0bb425a58afaf45a67c9f493043e4b28",
+                  "cell": [
+                    2,
+                    4
+                  ]
+                },
+                "focus": {
+                  "floor": "3b1c2ef83a3d0276d607cff82eed022c0bb425a58afaf45a67c9f493043e4b28",
+                  "cell": [
+                    2,
+                    4
+                  ]
+                },
+                "kind": "move"
+              },
+              {
+                "direction": 3,
+                "expected": {
+                  "floor": "3b1c2ef83a3d0276d607cff82eed022c0bb425a58afaf45a67c9f493043e4b28",
+                  "cell": [
+                    3,
+                    4
+                  ]
+                },
+                "focus": {
+                  "floor": "3b1c2ef83a3d0276d607cff82eed022c0bb425a58afaf45a67c9f493043e4b28",
+                  "cell": [
+                    3,
+                    4
+                  ]
+                },
+                "kind": "move"
+              },
+              {
+                "direction": 0,
+                "expected": {
+                  "floor": "3b1c2ef83a3d0276d607cff82eed022c0bb425a58afaf45a67c9f493043e4b28",
+                  "cell": [
+                    3,
+                    3
+                  ]
+                },
+                "focus": {
+                  "floor": "3b1c2ef83a3d0276d607cff82eed022c0bb425a58afaf45a67c9f493043e4b28",
+                  "cell": [
+                    3,
+                    3
+                  ]
+                },
+                "kind": "move"
+              },
+              {
+                "direction": 0,
+                "expected": {
+                  "floor": "3b1c2ef83a3d0276d607cff82eed022c0bb425a58afaf45a67c9f493043e4b28",
+                  "cell": [
+                    3,
+                    2
+                  ]
+                },
+                "focus": {
+                  "floor": "3b1c2ef83a3d0276d607cff82eed022c0bb425a58afaf45a67c9f493043e4b28",
+                  "cell": [
+                    3,
+                    2
+                  ]
+                },
+                "kind": "move"
+              },
+              {
+                "direction": 3,
+                "expected": {
+                  "floor": "3b1c2ef83a3d0276d607cff82eed022c0bb425a58afaf45a67c9f493043e4b28",
+                  "cell": [
+                    4,
+                    2
+                  ]
+                },
+                "focus": {
+                  "floor": "3b1c2ef83a3d0276d607cff82eed022c0bb425a58afaf45a67c9f493043e4b28",
+                  "cell": [
+                    4,
+                    2
+                  ]
+                },
+                "kind": "move"
+              },
+              {
+                "direction": 1,
+                "expected": null,
+                "focus": {
+                  "floor": "3b1c2ef83a3d0276d607cff82eed022c0bb425a58afaf45a67c9f493043e4b28",
+                  "cell": [
+                    4,
+                    3
+                  ]
+                },
+                "kind": "probe"
+              }
+            ],
+            "length": 6,
+            "goal": false,
+            "probe": {
+              "direction": 1,
+              "expected": null,
+              "focus": {
+                "floor": "3b1c2ef83a3d0276d607cff82eed022c0bb425a58afaf45a67c9f493043e4b28",
+                "cell": [
+                  4,
+                  3
+                ]
+              },
+              "kind": "probe"
+            },
+            "preferred": true,
+            "probeChoice": {
+              "crossings": 2,
+              "tied": 1,
+              "preferred": 1,
+              "reversals": 0
+            },
+            "preferredContext": true
+          },
+          "remaining": 5,
+          "model": {
+            "blocked": [],
+            "floors": {
+              "3b1c2ef83a3d0276d607cff82eed022c0bb425a58afaf45a67c9f493043e4b28": {
+                "gates": {
+                  "2,3": 1,
+                  "2,5": 0,
+                  "4,3": 0,
+                  "5,6": 1,
+                  "6,9": 1,
+                  "7,5": 0,
+                  "7,8": 0,
+                  "9,8": 1
+                },
+                "free": [
+                  "2,1",
+                  "3,1",
+                  "4,1",
+                  "10,1",
+                  "1,2",
+                  "2,2",
+                  "3,2",
+                  "4,2",
+                  "8,2",
+                  "10,2",
+                  "3,3",
+                  "7,3",
+                  "9,3",
+                  "1,4",
+                  "2,4",
+                  "3,4",
+                  "4,4",
+                  "7,4",
+                  "5,7",
+                  "7,7",
+                  "8,7",
+                  "9,7",
+                  "10,7",
+                  "8,8",
+                  "7,9",
+                  "8,9",
+                  "9,9",
+                  "10,9",
+                  "6,10",
+                  "7,10",
+                  "8,10",
+                  "9,10"
+                ],
+                "goal": null
+              },
+              "41aa4717a506b1038712628e9f827621836f97493da049ec18701be68af968bf": {
+                "free": [
+                  "2,1",
+                  "1,2",
+                  "2,2",
+                  "5,5",
+                  "6,7",
+                  "9,7",
+                  "1,8",
+                  "2,8",
+                  "3,8",
+                  "6,8",
+                  "1,9",
+                  "3,9",
+                  "2,10",
+                  "8,10"
+                ],
+                "gates": {
+                  "2,3": 0,
+                  "5,6": 0,
+                  "6,9": 0,
+                  "9,8": 0
+                },
+                "goal": [
+                  9,
+                  7
+                ]
+              }
+            },
+            "links": {
+              "3b1c2ef83a3d0276d607cff82eed022c0bb425a58afaf45a67c9f493043e4b28/2,3": {
+                "cell": [
+                  2,
+                  3
+                ],
+                "floor": "41aa4717a506b1038712628e9f827621836f97493da049ec18701be68af968bf"
+              },
+              "41aa4717a506b1038712628e9f827621836f97493da049ec18701be68af968bf/2,3": {
+                "cell": [
+                  2,
+                  3
+                ],
+                "floor": "3b1c2ef83a3d0276d607cff82eed022c0bb425a58afaf45a67c9f493043e4b28"
+              }
+            },
+            "steps": {
+              "41aa4717a506b1038712628e9f827621836f97493da049ec18701be68af968bf/2,2/1": {
+                "cell": [
+                  2,
+                  3
+                ],
+                "floor": "3b1c2ef83a3d0276d607cff82eed022c0bb425a58afaf45a67c9f493043e4b28"
+              }
+            }
+          },
+          "goal": false,
+          "probe": {
+            "direction": 1,
+            "expected": null,
+            "focus": {
+              "floor": "3b1c2ef83a3d0276d607cff82eed022c0bb425a58afaf45a67c9f493043e4b28",
+              "cell": [
+                4,
+                3
+              ]
+            },
+            "kind": "probe"
+          },
+          "preferred": true,
+          "preferredContext": true,
+          "probeChoice": {
+            "crossings": 2,
+            "tied": 1,
+            "preferred": 1,
+            "reversals": 0
+          },
+          "preferenceEvidence": [
+            {
+              "onward": true,
+              "refs": [
+                "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:8:frame:9a1d423e6d3d197b",
+                "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:9:frame:ab45170ab4084182"
+              ],
+              "throughSupport": true
+            },
+            {
+              "onward": false,
+              "refs": [
+                "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:13:frame:78ebac8d21b30b81",
+                "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:14:frame:43a7813e7c0d4dd7"
+              ],
+              "throughSupport": false
+            },
+            {
+              "onward": true,
+              "refs": [
+                "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:83:frame:a95f60ce774062e0",
+                "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:84:frame:99fdc57274589b9e"
+              ],
+              "throughSupport": false
+            }
+          ]
+        },
+        "evidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:130:frame:0dfbc28f5ffe8b17",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:126:frame:cade9170e65ca3d3",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:127:frame:69f0b8b4a6c29319",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:128:frame:e64ccdcdd2bd7d9d",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:129:frame:ba75b96c7eee480e",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:8:frame:9a1d423e6d3d197b",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:9:frame:ab45170ab4084182",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:13:frame:78ebac8d21b30b81",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:14:frame:43a7813e7c0d4dd7",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:83:frame:a95f60ce774062e0",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:84:frame:99fdc57274589b9e",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:131:frame:0cf7c28505543353"
+        ],
+        "expected": {
+          "kind": "test",
+          "prediction": {
+            "kind": "action",
+            "verb": "reach",
+            "subject": {
+              "kind": "noun",
+              "head": "piece",
+              "article": "the",
+              "modifier": "controlled",
+              "location": {
+                "kind": "site",
+                "column": 3,
+                "row": 5,
+                "unit": "cell"
+              }
+            },
+            "object": {
+              "kind": "site",
+              "column": 4,
+              "row": 5,
+              "unit": "cell"
+            },
+            "destination": {
+              "preposition": "on",
+              "term": {
+                "kind": "noun",
+                "head": "surface",
+                "article": "the",
+                "modifier": "current"
+              }
+            }
+          },
+          "certainty": "whether"
+        },
+        "goal": {
+          "kind": "test",
+          "prediction": {
+            "kind": "action",
+            "verb": "reach",
+            "subject": {
+              "kind": "noun",
+              "head": "piece",
+              "article": "the",
+              "modifier": "controlled",
+              "location": {
+                "kind": "site",
+                "column": 3,
+                "row": 5,
+                "unit": "cell"
+              }
+            },
+            "object": {
+              "kind": "noun",
+              "head": "opening",
+              "article": "the",
+              "modifier": "untested",
+              "location": {
+                "kind": "site",
+                "column": 5,
+                "row": 4,
+                "unit": "cell"
+              }
+            }
+          },
+          "certainty": "whether"
+        }
+      }
+    }
+  ],
+  "previewRendering": "Producer draft only; common continuation is not applied in these previews. Native extraction must compare the complete captured choice including continuation."
+}

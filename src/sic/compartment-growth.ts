@@ -1,3 +1,4 @@
+import { composeCompartmentGrowthChoice } from './choice-compartment-growth-rationale.ts';
 import { geometricComponents, ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import type { NativeBox, NativeCommand, NativeFamily, NativeObservation, NativePoint, NativeProgramHandle, NativeProposal, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
@@ -345,6 +346,36 @@ export function recalledCompartmentChoiceRationale(choice: Choice, model: Pick<R
 }
 
 type CompartmentChoice = Choice | TimedCompartmentChoice;
+
+/** Snapshot the selected branch before issuing the click. This metadata cannot
+ * change the chosen gate, search order, clock policy or native guards. */
+export function compartmentGrowthChoiceRationale(choice: CompartmentChoice, layout: CompartmentLayout,
+  rows: NativeRows, turns: number | null, evidence: readonly string[], learningEvidence: readonly string[] = []) {
+  const tracked = choice.focus[0];
+  if (!tracked) return;
+  const open = openGates(layout, rows), opens = !open.includes(choice.gate);
+  const after = opens ? [...open, choice.gate] : open.filter(gate => gate !== choice.gate);
+  const route = 'route' in choice ? choice.route : [];
+  const protectedRegion = gateRegion(choice.threshold.room, open);
+  const boundary = route.find(gate => !open.includes(gate) && gate.rooms.some(room => protectedRegion.has(room)));
+  const beforeRegion = gateRegion(tracked.room, open), afterRegion = gateRegion(tracked.room, after);
+  const companions = choice.focus.slice(1);
+  return composeCompartmentGrowthChoice({
+    phase: choice.phase, gate: choice.gate.point, opens, tracked, reference: choice.threshold, companions,
+    route: route.map(gate => ({ point: gate.point, open: open.includes(gate) })),
+    boundary: boundary?.point ?? null,
+    connectedBefore: beforeRegion.has(choice.threshold.room), connectedAfter: afterRegion.has(choice.threshold.room),
+    reachableBefore: companions.filter(piece => beforeRegion.has(piece.room)).length,
+    newlyReachable: companions.filter(piece => !beforeRegion.has(piece.room) && afterRegion.has(piece.room)).length,
+    preservesAccess: companions.filter(piece => beforeRegion.has(piece.room)).every(piece => afterRegion.has(piece.room)),
+    preservesApproach: route.filter(gate => open.includes(gate)).every(gate => after.includes(gate)),
+    turns, reusesClock: 'reusesClock' in choice && choice.reusesClock === true,
+    matchingShape: inhabitantShape(rows, tracked) === inhabitantShape(rows, choice.threshold), learningEvidence,
+    feeding: (choice.feeding ?? []).map(option => ({ point: option.gate.point, participants: option.participants,
+      resources: option.resources, links: option.links, score: option.score })),
+  }, evidence);
+}
+
 const gateLocation = ({ point: [x, y] }: Gate) => `column ${x + 1}, row ${y + 1}`;
 const quantity = (count: number, unit: string) => `${count} ${unit}${count === 1 ? '' : 's'}`;
 const feedingCounts = (option: CompartmentFeedingOption) =>
@@ -479,7 +510,8 @@ export function assessCompartmentInteraction(proposal: Pick<Proposal, 'local' | 
   return null;
 }
 
-function timedPassageReturn(proposal: Proposal, first: NativeRows, second: NativeRows, frames: readonly NativeRows[]) {
+function timedPassageReturn(proposal: Proposal, first: NativeRows, second: NativeRows, frames: readonly NativeRows[],
+  before: NativeObservation, after: NativeObservation) {
   const { choice, timing, local: { layout } } = proposal;
   if (!timing || !('expectedOpen' in choice)) return { events: [] };
   const { gate, expectedOpen, phase } = choice, { meter, turns } = timing;
@@ -491,6 +523,7 @@ function timedPassageReturn(proposal: Proposal, first: NativeRows, second: Nativ
     openGates(layout, frame).includes(gate) === expectedOpen && readMeter(frame, meter) === turns - 1);
   let extra = '';
   let unresolved = false;
+  let resolutionObservation: Readonly<Record<string, unknown>> | undefined;
   if (phase === 'stage_growth' || phase === 'advance_growth' || phase === 'prepare_route') {
     const size = choice.focus[0]?.area ?? 0;
     const largest = Math.max(0, ...readInhabitants(layout, second).filter(sprite => sprite.color === proposal.grower).map(sprite => sprite.area));
@@ -501,6 +534,26 @@ function timedPassageReturn(proposal: Proposal, first: NativeRows, second: Nativ
     const from = choice.focus[0].room;
     const prior = gateRegion(from, openGates(layout, first)), current = gateRegion(from, openGates(layout, second));
     const rooms = new Set(choice.focus.slice(1).map(sprite => sprite.room).filter(room => !prior.has(room) && current.has(room)));
+    // Access to a compartment is observable without assuming contact, feeding
+    // or a unique identity for two otherwise indistinguishable inhabitants.
+    const measuredBefore = readMeter(first, meter), measuredAfter = readMeter(second, meter);
+    if (rooms.size && expectedOpen && measuredBefore === turns && measuredAfter === turns - 1) {
+      const tracked = choice.focus[0];
+      const candidates = choice.focus.slice(1).filter(sprite => rooms.has(sprite.room));
+      const identify = (rows: NativeRows) => readInhabitants(layout, rows)
+        .filter(item => item.color === tracked.color && item.area === tracked.area);
+      const original = identify(first), returned = identify(second);
+      resolutionObservation = {
+        schema: 'sic.growth-access-return.v1', kind: 'joined_compartments',
+        beforeObservationRef: before.observation_ref, afterObservationRef: after.observation_ref,
+        gate: gate.point, opened: true, turnsBefore: measuredBefore, turnsAfter: measuredAfter,
+        priorRooms: [...prior], reachableRooms: [...current], targetRooms: [...rooms],
+        targetsBefore: candidates.map(({ room, color, box }) => ({ room, color, box })),
+        ...(original.length === 1 && returned.length === 1 ? {
+          tracked: { color: tracked.color, from: original[0]!.box, to: returned[0]!.box },
+        } : {}),
+      };
+    }
     if (rooms.size) extra = ` The measured passages now reach ${quantity(rooms.size, 'additional compartment')} where a targeted piece was seen before the click.`;
   } else if (phase === 'feed_route') {
     const count = (rows: NativeRows) => readInhabitants(layout, rows).filter(sprite => sprite.color === proposal.food).length;
@@ -511,6 +564,7 @@ function timedPassageReturn(proposal: Proposal, first: NativeRows, second: Nativ
   }
   const observed = `The passage at ${gateLocation(gate)} ${expectedOpen ? 'opened' : 'closed'}. The reserve went from ${turns} to ${turns - 1} turns.${extra}`;
   return { events: [], reviewEvidence: observed,
+    ...(resolutionObservation ? { resolutionObservation } : {}),
     ...(unresolved ? { resolutionFinding: { verdict: 'undecided' as const, observed } } : {}),
     ...(animation ? { resolutionAnimation: { ...animation, comparison: 'tracked_sites' as const, focus: [
       { label: expectedOpen ? 'Opened passage' : 'Closed passage', box: passage },
@@ -732,7 +786,8 @@ export function createSicVerifyCompartmentGrowth(): NativeFamily<Proposal> {
         grower: reusable?.grower ?? acquiring!.encounter!.color, actions: [action],
         ...((timed || encounter) && meter && turns !== null ? { timing: { meter, turns } } : {}),
         binding: { observation_ref: ref, level_epoch: observation.level_epoch }, steps: [{ action, point_binding: target, expected_after: null,
-          resolutionExplanation: { ...explainCompartmentExperiment(choice, reason, turns, { layout, rows }), evidence } }],
+          resolutionExplanation: { ...explainCompartmentExperiment(choice, reason, turns, { layout, rows }), evidence,
+            choice: compartmentGrowthChoiceRationale(choice, layout, rows, turns, evidence, learned) } }],
         sicSituationCard: { strategy, need: encounter ? 'Test an encounter made reachable by an observed opening' : 'Grow a sprite before opening access to the isolated reference', situation: reason,
           evidence, agenda: [], mode, triggerCard: chooseLanding, target: [x, y, x, y], focus: choice.focus.map(sprite => sprite.box),
           threshold: choice.threshold.box, ...(timed ? { turnsLeft: turns, gateOpens: timed.expectedOpen,
@@ -776,7 +831,7 @@ export function createSicVerifyCompartmentGrowth(): NativeFamily<Proposal> {
         local = { ...proposal.local, evidence: [...proposal.local.evidence, after.observation_ref].slice(-4),
           stopped: !confirmed, stagedGrowth: !!confirmed && stagedGrowth,
           ...(phase === 'advance_encounter' ? { clockGate: proposal.choice.gate } : {}) };
-        if (confirmed === 'door_changed_and_turn_spent') return timedPassageReturn(proposal, first, second, frames ?? []);
+        if (confirmed === 'door_changed_and_turn_spent') return timedPassageReturn(proposal, first, second, frames ?? [], before, after);
         if (confirmed === 'gate_opened_and_observed_resource_consumed') return {
           events: [], reviewEvidence: 'The passage opened and the accessible resource count went down.',
         };

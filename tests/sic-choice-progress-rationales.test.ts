@@ -70,7 +70,7 @@ test('ordered supports explain selection as a prerequisite and empty versus wide
   const f: SupportChoiceFacts = { selection: true, source: 0, destination: 1, target: 2, extent: 5, receiving: null, nextExposed: 7,
     configuration: [[9, 7, 5], [], []], expected: [[9, 7], [5], []], route: [1, 2, 3], traversalOrder: 0,
     traversalOrders: [[0, 1, 2]], stateBound: 2048, depthBound: 8, known: false };
-  contrasts(supportChoiceRationale, f, { ...f, receiving: 9, selection: false }, /receiving support remains empty.*selection.*enables.*next transfer/, /5 exposed pixels are less than 9 receiving pixels.*placement preserves.*widths/);
+  contrasts(supportChoiceRationale, f, { ...f, receiving: 9, selection: false }, /receiving support is empty.*selects.*top piece.*transfer it/, /width of 5 pixels can fit on the wider piece with a width of 9 pixels.*move the selected piece.*preserve.*widths/);
   contrasts(supportChoiceRationale, f, { ...f, nextExposed: 9 }, /exposes.*7 pixels/, /exposes.*9 pixels/);
   rendered(supportChoiceRationale({ ...f, nextExposed: null }, evidence));
 });
@@ -92,8 +92,8 @@ test('survival explains static-position exposure, continuation tradeoffs and gua
     ranked: [{ input: 'ACTION4', to: [2, 1], immediate: 0.1, cost: 0.2 }, { input: 'ACTION2', to: [1, 2], immediate: 0.3, cost: 0.5 }],
     horizon: 4, discount: 0.45, deadEndCost: 20 };
   contrasts(survivalChoiceRationale, f, { ...f, ranked: [{ ...f.ranked[0]!, immediate: 0.4 }, f.ranked[1]!] },
-    /Right reduces.*immediate exposure.*current position.*rivals/, /selected landing has.*higher exposure.*0.2 costs are less than 0.5 costs/);
-  contrasts(survivalChoiceRationale, f, { ...f, ranked: [f.ranked[0]!, { ...f.ranked[1]!, cost: 0.2 }] }, /0.2 costs are less than 0.5 costs/, /equal cost.*tie uses.*fixed order/);
+    /Right reduces.*immediate exposure.*current position.*rivals/, /selected landing has.*higher exposure.*continuation of Right has the lower exposure/);
+  contrasts(survivalChoiceRationale, f, { ...f, ranked: [f.ranked[0]!, { ...f.ranked[1]!, cost: 0.2 }] }, /Right reduces the immediate exposure against Down/, /equal cost.*tie uses.*fixed order/);
   rendered(survivalChoiceRationale({ ...f, ranked: [f.ranked[0]!] }, evidence));
   contrasts(survivalChoiceRationale, { ...f, kind: 'corridor', rivalNext: [4, 1], projectedGap: 2, ranked: [] },
     { ...f, kind: 'corridor', rivalNext: [6, 1], projectedGap: 4, ranked: [] }, /1 cell is less than 2 cells.*preserves.*open gap/, /1 cell is less than 4 cells.*preserves.*open gap/);

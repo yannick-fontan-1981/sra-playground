@@ -1,0 +1,304 @@
+{
+  "archive": "validation-local-04b-05.zip",
+  "sha256": "53472759a23df9eb9f4e35bf8b32ff6b37e52599b172a4afec3bc98d02990361",
+  "entries": [
+    {
+      "path": "continuity.sh",
+      "bytes": 813,
+      "sha256": "6e03dfd718d69073519df3c940aac3593fd4fd9b548b92dd93b6b229565a8cd1"
+    },
+    {
+      "path": "controls.sh",
+      "bytes": 273,
+      "sha256": "fe4e071ab7132064197442692d080532e8d7fe77e470d479acaf2777e8d03d66"
+    },
+    {
+      "path": "control-fragment",
+      "bytes": 1812,
+      "sha256": "6657f0d10e782f100c157b97015aa8d97f97843c82961283a1e1ca3d92bd5ffa"
+    },
+    {
+      "path": "verify.mjs",
+      "bytes": 5889,
+      "sha256": "26c7def9d26a0e6225fb4ba5f590170486b54e41e034c5b5025425f634fa3924"
+    },
+    {
+      "path": "supplement.py",
+      "bytes": 1960,
+      "sha256": "3ea5fd7e2b71cbc9db8ae4956f46d1e53997dbcbb87619249024cadec24d1682"
+    },
+    {
+      "path": "verifys04b.log",
+      "bytes": 59,
+      "sha256": "0e67b9a89787dc4de414114b83f1a6b8d777c5dc4a627271283f7163bd0bfe1c"
+    },
+    {
+      "path": "verifys05.log",
+      "bytes": 168,
+      "sha256": "491233d238215bdd8267d1ff4d1080fd925b5c0c407cb4518aaf1fafc90464ef"
+    },
+    {
+      "path": "valid04b/offline.log",
+      "bytes": 267,
+      "sha256": "d611c761936d31c2b71a77c9990643a627ea778261e18a3b562c1fb038137e48"
+    },
+    {
+      "path": "valid04b/review.log",
+      "bytes": 127,
+      "sha256": "38a56010ff9c8c7320f29ccfde9da298b6edfb5422df4588e4de393af942d735"
+    },
+    {
+      "path": "valid04b/slot-tests.log",
+      "bytes": 1851,
+      "sha256": "08ad3247cee48069b84ee7ca31bdfe15d196c28315e54b1b1fa4901dd88ebecf"
+    },
+    {
+      "path": "valid04b/typecheck.log",
+      "bytes": 200,
+      "sha256": "fae6f2a6e6a58abce2d4697cfcc4af50796b7cc696ea816de0db1e68302d53f4"
+    },
+    {
+      "path": "valid05/SIGN-continuity.json",
+      "bytes": 1553,
+      "sha256": "bcf46ff098eedd709f345a8c9b0fbcf291abbb644fdf806fe9cbe4d6e19c71c1"
+    },
+    {
+      "path": "valid05/SIGN.jsonl",
+      "bytes": 197559,
+      "sha256": "df0c568d758f9f903d3f3cd9a34a6c38890c63137165896ed0190293955d7934"
+    },
+    {
+      "path": "valid05/SIGN.log",
+      "bytes": 104,
+      "sha256": "4bccae12092b9fa5962b4fc12fc563b60846bbc026e8fa8e58aefdcd67be70e0"
+    },
+    {
+      "path": "valid05/SS01-continuity.json",
+      "bytes": 1597,
+      "sha256": "af4a21ee2d9b923fb69a5c5c1e5c4e6a85bbb800a59ecee9d78e4b0c4b6d54c3"
+    },
+    {
+      "path": "valid05/SS01.jsonl",
+      "bytes": 455693,
+      "sha256": "89a4fb33c6b5cc80c736d682db79be427a077db800cd732e1e5dc2cdaf793fb3"
+    },
+    {
+      "path": "valid05/SS01.log",
+      "bytes": 137,
+      "sha256": "d2c99c22de3b4fa4bc6d2d96865d78165246cecbc64cf1397e6f3f37683ce78c"
+    },
+    {
+      "path": "valid05/admissions.json",
+      "bytes": 47929,
+      "sha256": "caca391b27ae4a1cbe98e2d26982dcb38467d81e3b0bfa787dd8f045da0f8561"
+    },
+    {
+      "path": "valid05/admissions.log",
+      "bytes": 87,
+      "sha256": "2c55898d1b5b94f2a25912158a3e751ef5665f35c61a77a438814cb082858cd8"
+    },
+    {
+      "path": "valid05/continuity-source.log",
+      "bytes": 41,
+      "sha256": "de0b9411ab27c602611c8798d16a0aea476e3941278b21558ea013a27a7724a7"
+    },
+    {
+      "path": "valid05/counterexamples.log",
+      "bytes": 287,
+      "sha256": "85ab30a1c38349c99201fb1ee6be99c3319c46fc970d1be492049c4f6cc4abfa"
+    },
+    {
+      "path": "valid05/early-offline.log",
+      "bytes": 267,
+      "sha256": "d611c761936d31c2b71a77c9990643a627ea778261e18a3b562c1fb038137e48"
+    },
+    {
+      "path": "valid05/excluded/SIGN.jsonl",
+      "bytes": 42128,
+      "sha256": "7d65bf75a52973db3d1e0fec96a7aecf4538482bb9134ffaa4197098237ca6ba"
+    },
+    {
+      "path": "valid05/excluded/SIGN.log",
+      "bytes": 1021,
+      "sha256": "313a3bdd868b8fee3e39bc46ded3c902eea8d13ac69ada76949029ccf84d8bcc"
+    },
+    {
+      "path": "valid05/offline.log",
+      "bytes": 357,
+      "sha256": "8592815bea699a60f368028b557cfe35f531b6bb41a7321b9ec56ce990f883ee"
+    },
+    {
+      "path": "valid05/recovery-tests.log",
+      "bytes": 2408,
+      "sha256": "7a35dcbf4ded183556d1d77d244d84fb0a26590e0b390bcfffa85384fc43550a"
+    },
+    {
+      "path": "valid05/summary.log",
+      "bytes": 272,
+      "sha256": "d1bd0d1764bef48a346fa13bd020ca5eb9ce04743bd65b70d90c4c9ce6537a72"
+    },
+    {
+      "path": "valid05/targeted.tap",
+      "bytes": 4135,
+      "sha256": "04c56b84d87023e9dc02ac6cd063f10b6cf013a68b62f6f4adbaea7d08ca78c3"
+    },
+    {
+      "path": "valid05/test-reset.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "valid05/typescript.log",
+      "bytes": 200,
+      "sha256": "fae6f2a6e6a58abce2d4697cfcc4af50796b7cc696ea816de0db1e68302d53f4"
+    },
+    {
+      "path": "sign05/public.log",
+      "bytes": 58,
+      "sha256": "ae9109e9dbe5ed5baedfa4db3edcf6417c83551d9425c2dd1665a5865bd0273d"
+    },
+    {
+      "path": "sign05/review-verification.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "sign05/review.log",
+      "bytes": 792,
+      "sha256": "6308611d295b05e6fbf453ee93fbd271c8d78b2564a5283c560db802941c95bb"
+    },
+    {
+      "path": "sign05/sheets.log",
+      "bytes": 6636,
+      "sha256": "9585c059ebd3f92b066453114831dfd1c36ffe93bb109def2d5d89f627e67a56"
+    },
+    {
+      "path": "sign05/tests.log",
+      "bytes": 958,
+      "sha256": "2dd5221cdf7666986aac2783585a512d1a5ea77de4c2481096af49d780ea25bc"
+    },
+    {
+      "path": "sign05/tsc.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "sign05/typecheck.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "sign05/verdicts.log",
+      "bytes": 58,
+      "sha256": "ae9109e9dbe5ed5baedfa4db3edcf6417c83551d9425c2dd1665a5865bd0273d"
+    },
+    {
+      "path": "sign05/verified.log",
+      "bytes": 41,
+      "sha256": "1f3da8360b50fe44f668ea12560260cd4b822bfd1bb5530db77b2514e844c061"
+    },
+    {
+      "path": "smlp05/inspect.log",
+      "bytes": 6406,
+      "sha256": "f42e6af8e6c9e0bb1989940ac59cad0d005169424dd8987cdc766352bde8af6d"
+    },
+    {
+      "path": "smlp05/native.log",
+      "bytes": 165,
+      "sha256": "eb81618a946bd7a38a0d42cb7900b47bcfa62b83a14aaaa9d20844a69ff586c1"
+    },
+    {
+      "path": "smlp05/rate.log",
+      "bytes": 242,
+      "sha256": "07fbb91e7b8e90c4e89bfe1dd1875da864ca3cbec37a0e1c16092b3a65614153"
+    },
+    {
+      "path": "smlp05/review.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "smlp05/show.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "smlp05/tests.log",
+      "bytes": 3308,
+      "sha256": "9d02e0355820eb935efa1bf7d8a97e0a03812ef318ab38d61c2d12c03d927865"
+    },
+    {
+      "path": "smlp05/typecheck.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "smlp05/validate.log",
+      "bytes": 67,
+      "sha256": "c5a3d0f2f40de1a0901198313c8400fdb0de5402d3818a84f8a3ffa08c453d3f"
+    },
+    {
+      "path": "ss0105/patch-check.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "ss0105/preview.log",
+      "bytes": 55,
+      "sha256": "de6261e66bace749f2f21c07c3a030b55d5ec75a950728a42a00c15bcd30c712"
+    },
+    {
+      "path": "ss0105/review.log",
+      "bytes": 124,
+      "sha256": "a3a517acf854241bd8b153b6f7dc748a077b1a4b09a80698bb7540a23486488c"
+    },
+    {
+      "path": "ss0105/tests.log",
+      "bytes": 8063,
+      "sha256": "3d6755e9d4220599cb186e72bedf2bbd081339cf1a195391b154c55a2b04e141"
+    },
+    {
+      "path": "ss0105/tsc.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "ss0105/validate.log",
+      "bytes": 139,
+      "sha256": "e8260399e71888cba6fbe69c87e4c0a1cfbcf72b3dfb53b00b0fe6d341f7b258"
+    },
+    {
+      "path": "sign05/public.json",
+      "bytes": 15711,
+      "sha256": "bfd7fd750ba410ba8df34fac951426d7b9cd6a64896d27987982db176f090225"
+    },
+    {
+      "path": "smlp05/checks.json",
+      "bytes": 21518,
+      "sha256": "596109bce4d07e18f9ec21296b459b2b7cfcb76846a30840ea0dfef1b958de2d"
+    },
+    {
+      "path": "smlp05/decisive.json",
+      "bytes": 188,
+      "sha256": "e00025efa8e9ae06582f8742ad9ff8f5043249a752bb26d475b168960d65e587"
+    },
+    {
+      "path": "ss0105/check.sh",
+      "bytes": 525,
+      "sha256": "0e4b78289b8f7cd8c9220f93efe082ce14cd2ec9a839663c0758cd155aeced0d"
+    }
+  ],
+  "sources": {
+    "04b": "26a616e971b3258216a4489f9d7b485e8073df65",
+    "05": "804e4edd7e6b09ebf88bf7788dabdab68be0bf8d",
+    "localContinuityHead": "83267da0ab7d4f746be781d45afb8211d2fcc8bd"
+  },
+  "scope": {
+    "valid04b": "18 tests de permutations, comparaison au rejeu précédent et contrôle hors ligne. Le TypeScript de la source figée est archivé avec la CI.",
+    "valid05": "TypeScript, 40 tests ciblés et 22 tests de récupération et de présentation. Les huit contre-épreuves du vérificateur ont toutes été rejetées. Les vérifications locales des reçus valident la recomposition et les empreintes sur les journaux natifs. Les deux scripts de contrôle utilisent les chemins relatifs du poste de revue.",
+    "continuity": "Les sources src et scripts de 83267da0 sont identiques à celles du gel 804e4edd. compare-source100 et checkRun pour SIGN puis SS01, en SIC seul, un processus et tickets exécutés. Le contrôle complet reste à faire avant intégration.",
+    "valid05/excluded": "Premier essai local SIGN en sic-fallback rejeté par checkRun. Aucun chiffre de ce sous-dossier ne contribue au bilan SIC.",
+    "sign05, smlp05": "Comparaisons et contrôles publics issus des paquets 05. Les tests locaux de préparation recoupent en partie la suite ciblée et ne sont pas additionnés.",
+    "ss0105": "Les tests du patch isolé sont distincts du rejeu distant. Les journaux preview, review et validate portent sur les preuves du run 48563648553 sans patch."
+  }
+}

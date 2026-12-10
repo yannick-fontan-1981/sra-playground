@@ -1,0 +1,988 @@
+{
+  "schema": "sic.lot5-trcp-review.v1",
+  "baseSha": "966661d1a2537918c5bb9be20f980efafdabd2ef",
+  "sourceF": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+  "runF": 48395000648,
+  "scope": {
+    "reviewedHistoricalPairs": [
+      1,
+      143,
+      240
+    ],
+    "additionalChoiceFacts": [
+      2,
+      192
+    ],
+    "nativeReplayPending": true,
+    "rating": 1.9,
+    "ratingScope": "Historical three paired actions only; unchanged"
+  },
+  "comparisonPairs": [
+    {
+      "game": "TRCP",
+      "level": 1,
+      "sequence": 1,
+      "kind": "action",
+      "operation": null,
+      "old": {
+        "reason": "6 closed cells remain on the planned route to the outlet at column 38, row 39. Selecting this cell tests whether the planned connection can be opened.",
+        "expectation": "The selected cell at column 22, row 27 should open. The plan then has 5 closed cells left before the outlet at column 38, row 39.",
+        "result": "The selected cell at column 22, row 27 opened. The planned route has 5 closed cells left. The next one is at column 22, row 31."
+      },
+      "composed": {
+        "reason": "The connection of 1 matching outlet requires 6 openings. Check whether the click opens the cell at pixel (22, 27). The selected route preserves the separation of 2 other channels. The selected layout minimizes the count of the openings among the compared layouts. The selected layout requires 24 openings.",
+        "expectation": null,
+        "result": "18 pixels changed. The return supported the prediction after Click."
+      },
+      "locations": {
+        "detail": {
+          "artifact": "choice-rationale-lot-15-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "2703967d499175048e4131863070bc6af737b6beb0a31ba856a022376c68e55f",
+          "member": "candidate.jsonl.audit.jsonl",
+          "offset": 0,
+          "bytes": 102916,
+          "sha256": "291baafe8311e755ed071c2f8443c08c62cfdcc34509a034ad698db9f029d1ff"
+        },
+        "executed": {
+          "artifact": "choice-rationale-lot-15-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "2703967d499175048e4131863070bc6af737b6beb0a31ba856a022376c68e55f",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 0,
+          "bytes": 77048,
+          "sha256": "4c3668c601db788f91df57d463842ff213642de7a8cd6d76aeeaed90a1290059"
+        },
+        "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:03590df58a79831a",
+        "sourceChoiceSha256": "ad97dc49416aa5171eecc868e0baf8c8433c433e8ccfe617784b21fdae533b82",
+        "knownCitedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:03590df58a79831a"
+        ],
+        "citedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:03590df58a79831a"
+        ],
+        "beforeSha256": "5fd4f9aff316ad75ee0935054f49ada11218214672d80edfd5258c5047204670",
+        "publicCommandSha256": "f7a47cbaaee105aebda21c50700215fcaf94dc1b5ff118e3e6084d2f1e79316d",
+        "acquired": {
+          "artifact": "choice-rationale-lot-15-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "2703967d499175048e4131863070bc6af737b6beb0a31ba856a022376c68e55f",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 77048,
+          "bytes": 12191,
+          "sha256": "520195c00e98991f86d78d2366fd80f98148add721df89d02385b58c71dc2a6f"
+        }
+      }
+    },
+    {
+      "game": "TRCP",
+      "level": 5,
+      "sequence": 143,
+      "kind": "action",
+      "operation": null,
+      "old": {
+        "reason": "The light gray and cyan source paths meet at this cell. 2 closed cells remain on the planned route to the outlet at column 30, row 20.",
+        "expectation": "Check whether the selected cell opens and the predicted cyan mixture appears. Check whether the other outlets keep their colors.",
+        "result": "The selected cell at column 30, row 35 opened. The opened cell shows cyan, the predicted mixture. The other 5 outlets kept their dominant colors. The planned route has 1 closed cell left. The next one is at column 30, row 23."
+      },
+      "composed": {
+        "reason": "The mixture of 2 sources requires the opening at pixel (30, 35). The cyan pigment and the light gray pigment produced the cyan color. The selected route preserves the separation of 4 other channels. The selected layout minimizes the count of the openings among the compared layouts. The selected layout requires 54 openings.",
+        "expectation": null,
+        "result": "73 pixels changed. The return supported the prediction after Click."
+      },
+      "locations": {
+        "detail": {
+          "artifact": "choice-rationale-lot-15-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "2703967d499175048e4131863070bc6af737b6beb0a31ba856a022376c68e55f",
+          "member": "candidate.jsonl.audit.jsonl",
+          "offset": 41673628,
+          "bytes": 367303,
+          "sha256": "58ea30b220cd083ffccf02dc2c33409943f5ef1adf06769bbef5e16144ff4f6e"
+        },
+        "executed": {
+          "artifact": "choice-rationale-lot-15-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "2703967d499175048e4131863070bc6af737b6beb0a31ba856a022376c68e55f",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 40410092,
+          "bytes": 264766,
+          "sha256": "d2f8888d535fc57613c2ef9b38124b64edd78ed035245c0c42e648eac653d012"
+        },
+        "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:143:frame:7f93301c32ac0773",
+        "sourceChoiceSha256": "38b797ec8a0eaebcc461107fdda96d7779b8a93605c02da499de2d6bc81a595c",
+        "knownCitedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:143:frame:7f93301c32ac0773",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:139:frame:b7a1ef858fd7c79a",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:140:frame:ccf3855fe8549a4d",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:141:frame:f7c5b26ecc7d9a67",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:142:frame:12fbee029fd2cacc",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:132:frame:1b7c000ac8785e88",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:131:frame:debc32bc76f46388"
+        ],
+        "citedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:143:frame:7f93301c32ac0773",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:139:frame:b7a1ef858fd7c79a",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:140:frame:ccf3855fe8549a4d",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:141:frame:f7c5b26ecc7d9a67",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:142:frame:12fbee029fd2cacc",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:132:frame:1b7c000ac8785e88",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:131:frame:debc32bc76f46388"
+        ],
+        "beforeSha256": "b69ad1b81d62be61adb85e1601bd3c53695348e5b6edcd999938945e4fea4e96",
+        "publicCommandSha256": "a1c7116d7d20bbb8962ec059b5d866066259600d3ea1566432d869139f5798fe",
+        "acquired": {
+          "artifact": "choice-rationale-lot-15-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "2703967d499175048e4131863070bc6af737b6beb0a31ba856a022376c68e55f",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 40674858,
+          "bytes": 96306,
+          "sha256": "a487173ba64412a4cb947ba6d2ea8033b477ec2390a966369d98b7c5c686e982"
+        }
+      }
+    },
+    {
+      "game": "TRCP",
+      "level": 6,
+      "sequence": 240,
+      "kind": "action",
+      "operation": null,
+      "old": {
+        "reason": "This is the last closed cell on the planned route to the outlet at column 45, row 47. Earlier openings established the connection up to this point.",
+        "expectation": "The selected cell should open and the outlet at column 45, row 47 should turn yellow.",
+        "result": "The winning animation shows all 7 marked outlets filled with their planned colors after this cell opened. The game recorded another completed level."
+      },
+      "composed": {
+        "reason": "The connection of 1 matching outlet requires 1 opening. The earlier selections opened 4 cells. The selected route preserves the separation of 5 other channels. The selected layout minimizes the count of the openings among the compared layouts. The selected layout requires 49 openings.",
+        "expectation": null,
+        "result": "SIC completed level 6."
+      },
+      "locations": {
+        "detail": {
+          "artifact": "choice-rationale-lot-15-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "2703967d499175048e4131863070bc6af737b6beb0a31ba856a022376c68e55f",
+          "member": "candidate.jsonl.audit.jsonl",
+          "offset": 73192964,
+          "bytes": 393027,
+          "sha256": "04452e7e96475a1375a74b0493de0463914370879a8f547433a361dc59fccf00"
+        },
+        "executed": {
+          "artifact": "choice-rationale-lot-15-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "2703967d499175048e4131863070bc6af737b6beb0a31ba856a022376c68e55f",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 72056372,
+          "bytes": 296804,
+          "sha256": "cef448170fabc187da90b915473f6ec0f1290cc4b1e17da4cd5514db0c34276a"
+        },
+        "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:240:frame:a086ad3cdb7a3366",
+        "sourceChoiceSha256": "5200bf2efe5eeb867bc3229c37212a48fde078141e107bbb1599feef4eb3271a",
+        "knownCitedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:240:frame:a086ad3cdb7a3366",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:236:frame:8fa52a9bdb8edc82",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:237:frame:aa2779462bcb4142",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:238:frame:aa428f6e288305d3",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:239:frame:7e7045ca9476f8a5"
+        ],
+        "citedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:240:frame:a086ad3cdb7a3366",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:236:frame:8fa52a9bdb8edc82",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:237:frame:aa2779462bcb4142",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:238:frame:aa428f6e288305d3",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:239:frame:7e7045ca9476f8a5"
+        ],
+        "beforeSha256": "be9ffc0cc141316edcee90b72ea8a741a03bf3f87051c093ce2264629c3220d8",
+        "publicCommandSha256": "a279064fa8acceb7c6ca7355344563afdb99c8bc6cceafe37f6ea7a3a34bd9c5",
+        "acquired": {
+          "artifact": "choice-rationale-lot-15-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "2703967d499175048e4131863070bc6af737b6beb0a31ba856a022376c68e55f",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 72353176,
+          "bytes": 93647,
+          "sha256": "d4ada426b8cec39a263dee810bb237a753a2694f6e5d3b611bbb78628f73a7d9"
+        }
+      }
+    }
+  ],
+  "nativeFacts": [
+    {
+      "id": "TRCP:L1:action:1",
+      "game": "TRCP",
+      "level": 1,
+      "sequence": 1,
+      "kind": "action",
+      "operation": null,
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 23,
+          "y": 28
+        }
+      },
+      "criterion": "channels.test_separated_connection",
+      "variant": "channels.test_separated_connection:d3c1211d43bfb0f97cdc5116706bf63a221804897495440fcb31637ef8431e26",
+      "selection": [
+        "first_action"
+      ],
+      "texts": {
+        "reason": "The connection of 1 matching outlet requires 6 openings. Check whether the click opens the cell at pixel (22, 27). The selected route preserves the separation of 2 other channels. The selected layout minimizes the count of the openings among the compared layouts. The selected layout requires 24 openings.",
+        "expectation": null,
+        "result": "18 pixels changed. The return supported the prediction after Click."
+      },
+      "displayCategories": {
+        "reason": "prewritten",
+        "expectation": "prewritten",
+        "result": "prewritten"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:03590df58a79831a",
+      "knownCitedEvidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:03590df58a79831a"
+      ],
+      "facts": {
+        "point": [
+          22,
+          27
+        ],
+        "sources": [
+          {
+            "point": [
+              22,
+              23
+            ],
+            "color": 11
+          }
+        ],
+        "outlets": [
+          {
+            "point": [
+              38,
+              39
+            ],
+            "color": 5
+          }
+        ],
+        "remaining": 6,
+        "total": 6,
+        "merging": false,
+        "result": 11,
+        "tested": false,
+        "otherChannels": 2,
+        "selection": {
+          "cost": 24,
+          "support": 0,
+          "compared": [
+            {
+              "cost": 24,
+              "support": 0
+            }
+          ],
+          "seedLimit": 0
+        }
+      },
+      "audit": {
+        "status": "gap",
+        "qualified": false,
+        "reasons": [
+          "criterion_semantics_not_reviewed"
+        ],
+        "plan": "Issue Click at pixel (24, 29).",
+        "why": "The connection of 1 matching outlet requires 6 openings. Check whether the click opens the cell at pixel (22, 27). The selected route preserves the separation of 2 other channels. The selected layout minimizes the count of the openings among the compared layouts. The selected layout requires 24 openings.",
+        "criterion": "channels.test_separated_connection",
+        "review": null,
+        "unavailable": false,
+        "missingWhy": false,
+        "restatedPlan": false,
+        "missingChoice": false,
+        "invalidChoice": false,
+        "untraceableEvidence": false,
+        "futureEvidence": false,
+        "foreignEvidence": false,
+        "unreviewed": true
+      },
+      "locations": {
+        "detail": {
+          "artifact": "choice-rationale-lot-15-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "2703967d499175048e4131863070bc6af737b6beb0a31ba856a022376c68e55f",
+          "member": "candidate.jsonl.audit.jsonl",
+          "offset": 0,
+          "bytes": 102916,
+          "sha256": "291baafe8311e755ed071c2f8443c08c62cfdcc34509a034ad698db9f029d1ff"
+        },
+        "executed": {
+          "artifact": "choice-rationale-lot-15-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "2703967d499175048e4131863070bc6af737b6beb0a31ba856a022376c68e55f",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 0,
+          "bytes": 77048,
+          "sha256": "4c3668c601db788f91df57d463842ff213642de7a8cd6d76aeeaed90a1290059"
+        },
+        "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:03590df58a79831a",
+        "sourceChoiceSha256": "ad97dc49416aa5171eecc868e0baf8c8433c433e8ccfe617784b21fdae533b82",
+        "knownCitedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:03590df58a79831a"
+        ],
+        "citedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:03590df58a79831a"
+        ],
+        "beforeSha256": "5fd4f9aff316ad75ee0935054f49ada11218214672d80edfd5258c5047204670",
+        "publicCommandSha256": "f7a47cbaaee105aebda21c50700215fcaf94dc1b5ff118e3e6084d2f1e79316d",
+        "acquired": {
+          "artifact": "choice-rationale-lot-15-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "2703967d499175048e4131863070bc6af737b6beb0a31ba856a022376c68e55f",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 77048,
+          "bytes": 12191,
+          "sha256": "520195c00e98991f86d78d2366fd80f98148add721df89d02385b58c71dc2a6f"
+        }
+      },
+      "legacyExcludedFromQualityScore": true
+    },
+    {
+      "id": "TRCP:L6:action:192",
+      "game": "TRCP",
+      "level": 6,
+      "sequence": 192,
+      "kind": "action",
+      "operation": null,
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 31,
+          "y": 12
+        }
+      },
+      "criterion": "channels.test_separated_connection",
+      "variant": "channels.test_separated_connection:d3c1211d43bfb0f97cdc5116706bf63a221804897495440fcb31637ef8431e26",
+      "selection": [
+        "last_reached_level_entry"
+      ],
+      "texts": {
+        "reason": "The connection of 1 matching outlet requires 5 openings. Check whether the click opens the cell at pixel (30, 11). The selected route preserves the separation of 5 other channels. The selected layout minimizes the count of the openings among the compared layouts. The selected layout requires 49 openings.",
+        "expectation": null,
+        "result": "20 pixels changed. The return supported the prediction after Click."
+      },
+      "displayCategories": {
+        "reason": "prewritten",
+        "expectation": "prewritten",
+        "result": "prewritten"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:192:frame:844bd3676c887661",
+      "knownCitedEvidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:192:frame:844bd3676c887661",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:77:frame:15a7b1d0cdbf529b",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:78:frame:5a715d819495c2a6",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:97:frame:0347d74e76aebd25",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:98:frame:34dd6e03b3d6da5a",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:131:frame:debc32bc76f46388",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:132:frame:1b7c000ac8785e88",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:169:frame:6dae67d0f81f83a3",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:170:frame:2f55a75b6c9b3186",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:38:frame:cb51ded85fc07f29",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:37:frame:15779aabef1e464f"
+      ],
+      "facts": {
+        "point": [
+          30,
+          11
+        ],
+        "sources": [
+          {
+            "point": [
+              33,
+              11
+            ],
+            "color": 11
+          },
+          {
+            "point": [
+              15,
+              17
+            ],
+            "color": 8
+          }
+        ],
+        "outlets": [
+          {
+            "point": [
+              9,
+              17
+            ],
+            "color": 5
+          }
+        ],
+        "remaining": 5,
+        "total": 5,
+        "merging": false,
+        "result": 12,
+        "tested": false,
+        "otherChannels": 5,
+        "recipe": {
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:37:frame:15779aabef1e464f",
+          "control": {
+            "box": [
+              26,
+              35,
+              29,
+              38
+            ],
+            "point": [
+              27,
+              36
+            ]
+          },
+          "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:38:frame:cb51ded85fc07f29",
+          "from": 8,
+          "other": 11,
+          "result": 12
+        },
+        "selection": {
+          "cost": 49,
+          "support": 28,
+          "compared": [
+            {
+              "cost": 49,
+              "support": 28
+            }
+          ],
+          "seedLimit": 1
+        }
+      },
+      "audit": {
+        "status": "gap",
+        "qualified": false,
+        "reasons": [
+          "criterion_semantics_not_reviewed"
+        ],
+        "plan": "Issue Click at pixel (32, 13).",
+        "why": "The connection of 1 matching outlet requires 5 openings. Check whether the click opens the cell at pixel (30, 11). The selected route preserves the separation of 5 other channels. The selected layout minimizes the count of the openings among the compared layouts. The selected layout requires 49 openings.",
+        "criterion": "channels.test_separated_connection",
+        "review": null,
+        "unavailable": false,
+        "missingWhy": false,
+        "restatedPlan": false,
+        "missingChoice": false,
+        "invalidChoice": false,
+        "untraceableEvidence": false,
+        "futureEvidence": false,
+        "foreignEvidence": false,
+        "unreviewed": true
+      },
+      "locations": {
+        "detail": {
+          "artifact": "choice-rationale-lot-15-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "2703967d499175048e4131863070bc6af737b6beb0a31ba856a022376c68e55f",
+          "member": "candidate.jsonl.audit.jsonl",
+          "offset": 57465410,
+          "bytes": 392117,
+          "sha256": "d873366580abbc3591299c9a23c28fc2fcd6bdefa3eeba23e80c95a6e4dac932"
+        },
+        "executed": {
+          "artifact": "choice-rationale-lot-15-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "2703967d499175048e4131863070bc6af737b6beb0a31ba856a022376c68e55f",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 56165166,
+          "bytes": 298284,
+          "sha256": "4a17c940c55749500555c0af5489ec4fc684d2a344d3bdff242c85abe1162db2"
+        },
+        "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:192:frame:844bd3676c887661",
+        "sourceChoiceSha256": "5c6230076b09bf85d9e0c85c3aadea31107c472d9d17020f4565d659b176ccb0",
+        "knownCitedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:192:frame:844bd3676c887661",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:77:frame:15a7b1d0cdbf529b",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:78:frame:5a715d819495c2a6",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:97:frame:0347d74e76aebd25",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:98:frame:34dd6e03b3d6da5a",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:131:frame:debc32bc76f46388",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:132:frame:1b7c000ac8785e88",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:169:frame:6dae67d0f81f83a3",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:170:frame:2f55a75b6c9b3186",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:38:frame:cb51ded85fc07f29",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:37:frame:15779aabef1e464f"
+        ],
+        "citedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:192:frame:844bd3676c887661",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:77:frame:15a7b1d0cdbf529b",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:78:frame:5a715d819495c2a6",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:97:frame:0347d74e76aebd25",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:98:frame:34dd6e03b3d6da5a",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:131:frame:debc32bc76f46388",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:132:frame:1b7c000ac8785e88",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:169:frame:6dae67d0f81f83a3",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:170:frame:2f55a75b6c9b3186",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:38:frame:cb51ded85fc07f29",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:37:frame:15779aabef1e464f"
+        ],
+        "beforeSha256": "67d1cf6c44c717e6dfae855e1f371f2f1e75cba4b520eeb0b869c5242b96bd73",
+        "publicCommandSha256": "1dd293cbf638eadc1bc841505b761e1964a2cb8a6cccc95b3f87d4fcaa99133c",
+        "acquired": {
+          "artifact": "choice-rationale-lot-15-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "2703967d499175048e4131863070bc6af737b6beb0a31ba856a022376c68e55f",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 56463450,
+          "bytes": 94726,
+          "sha256": "246a00e06d3332ac927f7e0ad938ba8bb6698d346c332c666a25ccc451ae2633"
+        }
+      },
+      "legacyExcludedFromQualityScore": true
+    },
+    {
+      "id": "TRCP:L6:action:240",
+      "game": "TRCP",
+      "level": 6,
+      "sequence": 240,
+      "kind": "action",
+      "operation": null,
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 46,
+          "y": 51
+        }
+      },
+      "criterion": "channels.extend_confirmed_openings",
+      "variant": "channels.extend_confirmed_openings:57f6059def40b7b69a7f1e6ef540e55d14f63007698c9aee2a853d89130bedae",
+      "selection": [
+        "last_action"
+      ],
+      "texts": {
+        "reason": "The connection of 1 matching outlet requires 1 opening. The earlier selections opened 4 cells. The selected route preserves the separation of 5 other channels. The selected layout minimizes the count of the openings among the compared layouts. The selected layout requires 49 openings.",
+        "expectation": null,
+        "result": "SIC completed level 6."
+      },
+      "displayCategories": {
+        "reason": "prewritten",
+        "expectation": "prewritten",
+        "result": "prewritten"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:240:frame:a086ad3cdb7a3366",
+      "knownCitedEvidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:240:frame:a086ad3cdb7a3366",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:236:frame:8fa52a9bdb8edc82",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:237:frame:aa2779462bcb4142",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:238:frame:aa428f6e288305d3",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:239:frame:7e7045ca9476f8a5"
+      ],
+      "facts": {
+        "point": [
+          45,
+          50
+        ],
+        "sources": [
+          {
+            "point": [
+              33,
+              47
+            ],
+            "color": 11
+          }
+        ],
+        "outlets": [
+          {
+            "point": [
+              45,
+              47
+            ],
+            "color": 5
+          }
+        ],
+        "remaining": 1,
+        "total": 5,
+        "merging": false,
+        "result": 11,
+        "tested": true,
+        "otherChannels": 5,
+        "selection": {
+          "compared": [
+            {
+              "cost": 49,
+              "support": 28
+            }
+          ],
+          "cost": 49,
+          "seedLimit": 1,
+          "support": 28
+        }
+      },
+      "audit": {
+        "status": "gap",
+        "qualified": false,
+        "reasons": [
+          "criterion_semantics_not_reviewed"
+        ],
+        "plan": "Issue Click at pixel (47, 52).",
+        "why": "The connection of 1 matching outlet requires 1 opening. The earlier selections opened 4 cells. The selected route preserves the separation of 5 other channels. The selected layout minimizes the count of the openings among the compared layouts. The selected layout requires 49 openings.",
+        "criterion": "channels.extend_confirmed_openings",
+        "review": null,
+        "unavailable": false,
+        "missingWhy": false,
+        "restatedPlan": false,
+        "missingChoice": false,
+        "invalidChoice": false,
+        "untraceableEvidence": false,
+        "futureEvidence": false,
+        "foreignEvidence": false,
+        "unreviewed": true
+      },
+      "locations": {
+        "detail": {
+          "artifact": "choice-rationale-lot-15-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "2703967d499175048e4131863070bc6af737b6beb0a31ba856a022376c68e55f",
+          "member": "candidate.jsonl.audit.jsonl",
+          "offset": 73192964,
+          "bytes": 393027,
+          "sha256": "04452e7e96475a1375a74b0493de0463914370879a8f547433a361dc59fccf00"
+        },
+        "executed": {
+          "artifact": "choice-rationale-lot-15-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "2703967d499175048e4131863070bc6af737b6beb0a31ba856a022376c68e55f",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 72056372,
+          "bytes": 296804,
+          "sha256": "cef448170fabc187da90b915473f6ec0f1290cc4b1e17da4cd5514db0c34276a"
+        },
+        "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:240:frame:a086ad3cdb7a3366",
+        "sourceChoiceSha256": "5200bf2efe5eeb867bc3229c37212a48fde078141e107bbb1599feef4eb3271a",
+        "knownCitedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:240:frame:a086ad3cdb7a3366",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:236:frame:8fa52a9bdb8edc82",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:237:frame:aa2779462bcb4142",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:238:frame:aa428f6e288305d3",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:239:frame:7e7045ca9476f8a5"
+        ],
+        "citedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:240:frame:a086ad3cdb7a3366",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:236:frame:8fa52a9bdb8edc82",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:237:frame:aa2779462bcb4142",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:238:frame:aa428f6e288305d3",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:239:frame:7e7045ca9476f8a5"
+        ],
+        "beforeSha256": "be9ffc0cc141316edcee90b72ea8a741a03bf3f87051c093ce2264629c3220d8",
+        "publicCommandSha256": "a279064fa8acceb7c6ca7355344563afdb99c8bc6cceafe37f6ea7a3a34bd9c5",
+        "acquired": {
+          "artifact": "choice-rationale-lot-15-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "2703967d499175048e4131863070bc6af737b6beb0a31ba856a022376c68e55f",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 72353176,
+          "bytes": 93647,
+          "sha256": "d4ada426b8cec39a263dee810bb237a753a2694f6e5d3b611bbb78628f73a7d9"
+        }
+      },
+      "legacyExcludedFromQualityScore": true
+    },
+    {
+      "id": "TRCP:L1:action:2",
+      "game": "TRCP",
+      "level": 1,
+      "sequence": 2,
+      "kind": "action",
+      "operation": null,
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 23,
+          "y": 32
+        }
+      },
+      "criterion": "channels.extend_confirmed_openings",
+      "variant": "channels.extend_confirmed_openings:57f6059def40b7b69a7f1e6ef540e55d14f63007698c9aee2a853d89130bedae",
+      "selection": [
+        "first_different_criterion"
+      ],
+      "texts": {
+        "reason": "The connection of 1 matching outlet requires 5 openings. The earlier selections opened 1 cell. The selected route preserves the separation of 2 other channels. The selected layout minimizes the count of the openings among the compared layouts. The selected layout requires 24 openings.",
+        "expectation": null,
+        "result": "18 pixels changed. The return supported the prediction after Click."
+      },
+      "displayCategories": {
+        "reason": "prewritten",
+        "expectation": "prewritten",
+        "result": "prewritten"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:a93d1b081ef1456c",
+      "knownCitedEvidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:a93d1b081ef1456c"
+      ],
+      "facts": {
+        "point": [
+          22,
+          31
+        ],
+        "sources": [
+          {
+            "point": [
+              22,
+              23
+            ],
+            "color": 11
+          }
+        ],
+        "outlets": [
+          {
+            "point": [
+              38,
+              39
+            ],
+            "color": 5
+          }
+        ],
+        "remaining": 5,
+        "total": 6,
+        "merging": false,
+        "result": 11,
+        "tested": true,
+        "otherChannels": 2,
+        "selection": {
+          "compared": [
+            {
+              "cost": 24,
+              "support": 0
+            }
+          ],
+          "cost": 24,
+          "seedLimit": 0,
+          "support": 0
+        }
+      },
+      "audit": {
+        "status": "gap",
+        "qualified": false,
+        "reasons": [
+          "criterion_semantics_not_reviewed"
+        ],
+        "plan": "Issue Click at pixel (24, 33).",
+        "why": "The connection of 1 matching outlet requires 5 openings. The earlier selections opened 1 cell. The selected route preserves the separation of 2 other channels. The selected layout minimizes the count of the openings among the compared layouts. The selected layout requires 24 openings.",
+        "criterion": "channels.extend_confirmed_openings",
+        "review": null,
+        "unavailable": false,
+        "missingWhy": false,
+        "restatedPlan": false,
+        "missingChoice": false,
+        "invalidChoice": false,
+        "untraceableEvidence": false,
+        "futureEvidence": false,
+        "foreignEvidence": false,
+        "unreviewed": true
+      },
+      "locations": {
+        "detail": {
+          "artifact": "choice-rationale-lot-15-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "2703967d499175048e4131863070bc6af737b6beb0a31ba856a022376c68e55f",
+          "member": "candidate.jsonl.audit.jsonl",
+          "offset": 102916,
+          "bytes": 126172,
+          "sha256": "00633b9ff0880fccafda3900aa53d116a12571546deb8dbb67be8fa1e684f360"
+        },
+        "executed": {
+          "artifact": "choice-rationale-lot-15-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "2703967d499175048e4131863070bc6af737b6beb0a31ba856a022376c68e55f",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 89239,
+          "bytes": 97324,
+          "sha256": "4041eca53c726121c26a3d2f3e599ae4d67971f81d2455021966b610bf9109a3"
+        },
+        "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:a93d1b081ef1456c",
+        "sourceChoiceSha256": "1e68e9bcb456e470aa1c727ca4d765d17b2288d252aaeb74e1385d1a9df0f33f",
+        "knownCitedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:a93d1b081ef1456c"
+        ],
+        "citedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:a93d1b081ef1456c"
+        ],
+        "beforeSha256": "f6cc8a9e98df37281e77c978ad350c7c4e8ba8d893eea71fafd94ddc366e9e9a",
+        "publicCommandSha256": "7e9ef45acfbfb3c925b79528d7a29eed039c8d158bae6b39e4f3d355af0dc20d",
+        "acquired": {
+          "artifact": "choice-rationale-lot-15-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "2703967d499175048e4131863070bc6af737b6beb0a31ba856a022376c68e55f",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 186563,
+          "bytes": 15420,
+          "sha256": "6ba493ccffd3faa8c29feecc70fcd9ebb8f839d4b489efdb5a19f6b9841c02e2"
+        }
+      },
+      "legacyExcludedFromQualityScore": true
+    },
+    {
+      "id": "TRCP:L5:action:143",
+      "game": "TRCP",
+      "level": 5,
+      "sequence": 143,
+      "kind": "action",
+      "operation": null,
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 31,
+          "y": 36
+        }
+      },
+      "criterion": "channels.verify_source_mixture",
+      "variant": "channels.verify_source_mixture:ad291d255f41ad90b1214ea75c566d5fc08f0ea7d25bf10dc6d12e7694525d1a",
+      "selection": [
+        "longest_reason"
+      ],
+      "texts": {
+        "reason": "The mixture of 2 sources requires the opening at pixel (30, 35). The cyan pigment and the light gray pigment produced the cyan color. The selected route preserves the separation of 4 other channels. The selected layout minimizes the count of the openings among the compared layouts. The selected layout requires 54 openings.",
+        "expectation": null,
+        "result": "73 pixels changed. The return supported the prediction after Click."
+      },
+      "displayCategories": {
+        "reason": "prewritten",
+        "expectation": "prewritten",
+        "result": "prewritten"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:143:frame:7f93301c32ac0773",
+      "knownCitedEvidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:143:frame:7f93301c32ac0773",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:139:frame:b7a1ef858fd7c79a",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:140:frame:ccf3855fe8549a4d",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:141:frame:f7c5b26ecc7d9a67",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:142:frame:12fbee029fd2cacc",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:132:frame:1b7c000ac8785e88",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:131:frame:debc32bc76f46388"
+      ],
+      "facts": {
+        "point": [
+          30,
+          35
+        ],
+        "sources": [
+          {
+            "point": [
+              42,
+              26
+            ],
+            "color": 14
+          },
+          {
+            "point": [
+              30,
+              38
+            ],
+            "color": 9
+          }
+        ],
+        "outlets": [
+          {
+            "point": [
+              30,
+              20
+            ],
+            "color": 5
+          }
+        ],
+        "remaining": 2,
+        "total": 7,
+        "merging": true,
+        "result": 10,
+        "tested": true,
+        "otherChannels": 4,
+        "recipe": {
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:131:frame:debc32bc76f46388",
+          "control": {
+            "box": [
+              26,
+              51,
+              29,
+              54
+            ],
+            "point": [
+              28,
+              53
+            ]
+          },
+          "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:132:frame:1b7c000ac8785e88",
+          "from": 9,
+          "other": 14,
+          "result": 10
+        },
+        "selection": {
+          "compared": [
+            {
+              "cost": 54,
+              "support": 18
+            }
+          ],
+          "cost": 54,
+          "seedLimit": 1,
+          "support": 18
+        }
+      },
+      "audit": {
+        "status": "gap",
+        "qualified": false,
+        "reasons": [
+          "criterion_semantics_not_reviewed"
+        ],
+        "plan": "Issue Click at pixel (32, 37).",
+        "why": "The mixture of 2 sources requires the opening at pixel (30, 35). The cyan pigment and the light gray pigment produced the cyan color. The selected route preserves the separation of 4 other channels. The selected layout minimizes the count of the openings among the compared layouts. The selected layout requires 54 openings.",
+        "criterion": "channels.verify_source_mixture",
+        "review": null,
+        "unavailable": false,
+        "missingWhy": false,
+        "restatedPlan": false,
+        "missingChoice": false,
+        "invalidChoice": false,
+        "untraceableEvidence": false,
+        "futureEvidence": false,
+        "foreignEvidence": false,
+        "unreviewed": true
+      },
+      "locations": {
+        "detail": {
+          "artifact": "choice-rationale-lot-15-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "2703967d499175048e4131863070bc6af737b6beb0a31ba856a022376c68e55f",
+          "member": "candidate.jsonl.audit.jsonl",
+          "offset": 41673628,
+          "bytes": 367303,
+          "sha256": "58ea30b220cd083ffccf02dc2c33409943f5ef1adf06769bbef5e16144ff4f6e"
+        },
+        "executed": {
+          "artifact": "choice-rationale-lot-15-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "2703967d499175048e4131863070bc6af737b6beb0a31ba856a022376c68e55f",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 40410092,
+          "bytes": 264766,
+          "sha256": "d2f8888d535fc57613c2ef9b38124b64edd78ed035245c0c42e648eac653d012"
+        },
+        "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:143:frame:7f93301c32ac0773",
+        "sourceChoiceSha256": "38b797ec8a0eaebcc461107fdda96d7779b8a93605c02da499de2d6bc81a595c",
+        "knownCitedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:143:frame:7f93301c32ac0773",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:139:frame:b7a1ef858fd7c79a",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:140:frame:ccf3855fe8549a4d",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:141:frame:f7c5b26ecc7d9a67",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:142:frame:12fbee029fd2cacc",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:132:frame:1b7c000ac8785e88",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:131:frame:debc32bc76f46388"
+        ],
+        "citedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:143:frame:7f93301c32ac0773",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:139:frame:b7a1ef858fd7c79a",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:140:frame:ccf3855fe8549a4d",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:141:frame:f7c5b26ecc7d9a67",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:142:frame:12fbee029fd2cacc",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:132:frame:1b7c000ac8785e88",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:131:frame:debc32bc76f46388"
+        ],
+        "beforeSha256": "b69ad1b81d62be61adb85e1601bd3c53695348e5b6edcd999938945e4fea4e96",
+        "publicCommandSha256": "a1c7116d7d20bbb8962ec059b5d866066259600d3ea1566432d869139f5798fe",
+        "acquired": {
+          "artifact": "choice-rationale-lot-15-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "2703967d499175048e4131863070bc6af737b6beb0a31ba856a022376c68e55f",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 40674858,
+          "bytes": 96306,
+          "sha256": "a487173ba64412a4cb947ba6d2ea8033b477ec2390a966369d98b7c5c686e982"
+        }
+      },
+      "legacyExcludedFromQualityScore": true
+    }
+  ],
+  "validation": {
+    "targetedTests": {
+      "passed": 16,
+      "exit": 0
+    },
+    "finalWordingTests": {
+      "passed": 8,
+      "exit": 0
+    },
+    "typecheck": "not run concurrently; parent final gate",
+    "qualification": "no admission"
+  },
+  "next": "Freeze SHA then replay TRCP from L1; open L1 A1-A2, L5 A142-A144, L6 A191-A193 and A239-A240; inspect 3 channels independently."
+}

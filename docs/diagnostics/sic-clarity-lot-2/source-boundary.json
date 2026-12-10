@@ -1,0 +1,456 @@
+{
+  "schema": "sic.clarity-lot-2.boundary-check.v1",
+  "base": "966661d1a2537918c5bb9be20f980efafdabd2ef",
+  "source": "cb1edceabd04ab5cf431d932367d3a9a02271fd6",
+  "branch": "codex/sic-clarity-lot-2",
+  "scope": "Git tree object identity, not behavioural equivalence. Source-bound runs cover the games named in review-index.json. No external game or browser coverage is claimed.",
+  "unchanged": [
+    {
+      "path": "src/sic/reasoning-english.ts",
+      "base": "7a1e737e05ef60f88c4d56e7d05a99256c8df53e",
+      "source": "7a1e737e05ef60f88c4d56e7d05a99256c8df53e"
+    },
+    {
+      "path": "src/sic/resolution-language-en.ts",
+      "base": "cda2875e64f54a20cafb0459259bf1b9740d034d",
+      "source": "cda2875e64f54a20cafb0459259bf1b9740d034d"
+    },
+    {
+      "path": "src/sic/resolution-reasoning.ts",
+      "base": "8858a786cf9d0960f1b43cada88656d4baf62c4c",
+      "source": "8858a786cf9d0960f1b43cada88656d4baf62c4c"
+    },
+    {
+      "path": "src/sic/resolution-summary.ts",
+      "base": "c03bb4695fbcf12f437159e519f7eab72a99a030",
+      "source": "c03bb4695fbcf12f437159e519f7eab72a99a030"
+    },
+    {
+      "path": "src/sic/native-resolution.ts",
+      "base": "83b962caa64962b2132750020d7b807069a82839",
+      "source": "83b962caa64962b2132750020d7b807069a82839"
+    },
+    {
+      "path": "src/sic/completion-evidence.ts",
+      "base": "6fdaae7179313ab0c2a8644335b055a22b64379a",
+      "source": "6fdaae7179313ab0c2a8644335b055a22b64379a"
+    },
+    {
+      "path": "src/sic/choice-rationale-reviewed.json",
+      "base": "8c92978c36e471ad7cb8d97183d55a7b8bf97b0b",
+      "source": "8c92978c36e471ad7cb8d97183d55a7b8bf97b0b"
+    },
+    {
+      "path": "src/sic/observed-actor-composition.ts",
+      "base": "fd148a4368518de197cc4380a25ae22fc7365e1d",
+      "source": "fd148a4368518de197cc4380a25ae22fc7365e1d"
+    },
+    {
+      "path": "src/sic/choice-actor-rationales.ts",
+      "base": "c1580ab2c6a15b6f40577347b0bff2f1c84d5c01",
+      "source": "c1580ab2c6a15b6f40577347b0bff2f1c84d5c01"
+    },
+    {
+      "path": "src/sic/coupled-motion.ts",
+      "base": "f4ed259bd58ba8042cfd75262cea8332c44ad986",
+      "source": "f4ed259bd58ba8042cfd75262cea8332c44ad986"
+    },
+    {
+      "path": "src/sic/choice-route-rationales.ts",
+      "base": "1995a597b3241b1470cbfcf91a5e9739b2ca9c63",
+      "source": "1995a597b3241b1470cbfcf91a5e9739b2ca9c63"
+    },
+    {
+      "path": "src/sic/field-repair.ts",
+      "base": "10c4cfbdee7f132306f2c35b372a7aea11baa84a",
+      "source": "10c4cfbdee7f132306f2c35b372a7aea11baa84a"
+    },
+    {
+      "path": "src/sic/public-input-exploration.ts",
+      "base": "c978acb806653202eb07dfe7075303675306dcbd",
+      "source": "c978acb806653202eb07dfe7075303675306dcbd"
+    },
+    {
+      "path": "src/sic/test-prepared-effects.ts",
+      "base": "f0e9da9f4490e1a4760d3ddbbf96918076e35201",
+      "source": "f0e9da9f4490e1a4760d3ddbbf96918076e35201"
+    },
+    {
+      "path": "src/sic/resolution-explanation-migration.ts",
+      "base": "f439367dcd328d62eb1a32090ba40c83223622e0",
+      "source": "f439367dcd328d62eb1a32090ba40c83223622e0"
+    },
+    {
+      "path": "src/sic/explanation-quality.ts",
+      "base": "e3c4f58e5fb838513fbad8628382ca65a3fa5663",
+      "source": "e3c4f58e5fb838513fbad8628382ca65a3fa5663"
+    },
+    {
+      "path": "src/sic/panel.ts",
+      "base": "512df1a2d46600b4c1407496bae3e6b4068103fa",
+      "source": "512df1a2d46600b4c1407496bae3e6b4068103fa"
+    },
+    {
+      "path": "public/essais",
+      "base": "2bd4e7ce68a33e2f2d9fe9aae46905139ddf17f9",
+      "source": "2bd4e7ce68a33e2f2d9fe9aae46905139ddf17f9"
+    },
+    {
+      "path": "public/favicon.svg",
+      "base": "1d475c012cd42552086bbd7ec442ab14bcba21cf",
+      "source": "1d475c012cd42552086bbd7ec442ab14bcba21cf"
+    },
+    {
+      "path": "public/gallery",
+      "base": "d1c2744add2125ef75f3eea630920f097ee624ff",
+      "source": "d1c2744add2125ef75f3eea630920f097ee624ff"
+    },
+    {
+      "path": "public/game-mosaic.png",
+      "base": "c1692c4fc43f1ff1022373a44df68711aa3242f5",
+      "source": "c1692c4fc43f1ff1022373a44df68711aa3242f5"
+    },
+    {
+      "path": "public/licenses",
+      "base": "c154331b83dacf4a3d584cc66985050ae30b81db",
+      "source": "c154331b83dacf4a3d584cc66985050ae30b81db"
+    },
+    {
+      "path": "public/provenance.json",
+      "base": "9d7d9bfe23ebb57c91e3f6f2058082fa66549269",
+      "source": "9d7d9bfe23ebb57c91e3f6f2058082fa66549269"
+    },
+    {
+      "path": "public/python",
+      "base": "a5ff8c0ba6a25478a74d09b937697e624e40073f",
+      "source": "a5ff8c0ba6a25478a74d09b937697e624e40073f"
+    },
+    {
+      "path": "public/sic-explainability-progress.json",
+      "base": "67d3466805e3cb7a754b5ef45f265c97a55daf55",
+      "source": "67d3466805e3cb7a754b5ef45f265c97a55daf55"
+    },
+    {
+      "path": "public/sic-explainability-ratings-summary.json",
+      "base": "34091e3bbbf69730bb442428438c6ff67b5f4d52",
+      "source": "34091e3bbbf69730bb442428438c6ff67b5f4d52"
+    },
+    {
+      "path": "public/sic-explainability-ratings.json",
+      "base": "d4d19cfa9dbbde5f205fa7739181713b5d11e0be",
+      "source": "d4d19cfa9dbbde5f205fa7739181713b5d11e0be"
+    },
+    {
+      "path": "public/sic-g-review",
+      "base": "292f2578ebd7423b8b6cba69493533c363283dd5",
+      "source": "292f2578ebd7423b8b6cba69493533c363283dd5"
+    },
+    {
+      "path": "public/videos",
+      "base": "3d6166030408812d2792ce3e9d467eaa1fbac876",
+      "source": "3d6166030408812d2792ce3e9d467eaa1fbac876"
+    },
+    {
+      "path": "scripts/sic-choice-rationale-reviewed.json",
+      "base": "fe1ee497cdc982611dd1a38a0ed3f60db78805d2",
+      "source": "fe1ee497cdc982611dd1a38a0ed3f60db78805d2"
+    },
+    {
+      "path": "src/main.ts",
+      "base": "e81c8244f490b25aea356fe845cf7aa9575447ac",
+      "source": "e81c8244f490b25aea356fe845cf7aa9575447ac"
+    }
+  ],
+  "srcSicChanges": [
+    {
+      "path": "src/sic/actor-composition-clarity-candidate.ts",
+      "before": null,
+      "after": "7ffa81449ae46773dcd5c1915abcc81b35a46863"
+    },
+    {
+      "path": "src/sic/carry-to-frame.ts",
+      "before": "4325a782a83d0128649538905da13e9f38f6f89b",
+      "after": "7efdf99d1b39a23c32b1fa1f408399b748c556ff"
+    },
+    {
+      "path": "src/sic/choice-column-clarity.ts",
+      "before": null,
+      "after": "5fc8dcd6d32b344154d4c125b71cf78614a4a543"
+    },
+    {
+      "path": "src/sic/choice-compartment-growth-rationale.ts",
+      "before": null,
+      "after": "c1bef4d734b0efe6f5f1935deb70d0b320c5e8a6"
+    },
+    {
+      "path": "src/sic/choice-coupled-clarity.ts",
+      "before": null,
+      "after": "76a4a5db577f223a7587c3714ee84fd4e487e8c4"
+    },
+    {
+      "path": "src/sic/choice-display-coupling-rationale.ts",
+      "before": null,
+      "after": "9da82fe1d47564d7934c60601872a608e066872c"
+    },
+    {
+      "path": "src/sic/choice-gravity-clarity.ts",
+      "before": null,
+      "after": "070886039a52c41d8cc7ab107408bb0bb598f3c8"
+    },
+    {
+      "path": "src/sic/choice-guarded-carry-clarity.ts",
+      "before": null,
+      "after": "826cd415a842b064ce41f59cf21bc7fde6c4dae0"
+    },
+    {
+      "path": "src/sic/choice-labeled-rule-rationale.ts",
+      "before": null,
+      "after": "2b3b86f4e00cf42309332262f0f3e55dbacfbbf6"
+    },
+    {
+      "path": "src/sic/choice-linked-marker-rationale.ts",
+      "before": null,
+      "after": "5d06492cb4018c2aae0cb6705f831f0766946d53"
+    },
+    {
+      "path": "src/sic/choice-marker-placement-rationale.ts",
+      "before": null,
+      "after": "80d72d08a808bdd2aeb7b5d399fcbcfa178b8d79"
+    },
+    {
+      "path": "src/sic/choice-observed-relay-rationale.ts",
+      "before": null,
+      "after": "100061046522f93d9287a768d78a4797bf624c09"
+    },
+    {
+      "path": "src/sic/choice-occurrence-clarity.ts",
+      "before": null,
+      "after": "b3ab45a4c09a58d7fa819b82cdf32dc38f1ecaac"
+    },
+    {
+      "path": "src/sic/choice-ordered-contact-rationale.ts",
+      "before": null,
+      "after": "7774d136c0034f5fa50ed4d9bc1d73e5b57916b3"
+    },
+    {
+      "path": "src/sic/choice-prefix-clarity.ts",
+      "before": null,
+      "after": "78a3c17540a532e96f889b269f46e781357c5c5f"
+    },
+    {
+      "path": "src/sic/choice-queued-group-rationale.ts",
+      "before": null,
+      "after": "5d18afa381f901d6c9444cf5662baab64990e1a4"
+    },
+    {
+      "path": "src/sic/choice-reception-clarity.ts",
+      "before": null,
+      "after": "0dbf742b2e0930a0569daa3125d8f1f6c2661e0b"
+    },
+    {
+      "path": "src/sic/choice-reflected-placement-rationale.ts",
+      "before": null,
+      "after": "5e5e1af170ded64425ee9378bd89af45ce5a02b7"
+    },
+    {
+      "path": "src/sic/choice-repeated-linear-rationale.ts",
+      "before": null,
+      "after": "24e8cac74646c53a5ee091373fb3a16e918e4dc4"
+    },
+    {
+      "path": "src/sic/choice-replenishment-clarity.ts",
+      "before": null,
+      "after": "2ba4385ce28a5d30abbb1a788e776c28f350a680"
+    },
+    {
+      "path": "src/sic/choice-revealed-grid-rationale.ts",
+      "before": null,
+      "after": "8c5f8a651ecc0f17bdb19156278249bd9d01712d"
+    },
+    {
+      "path": "src/sic/choice-sequential-carry-clarity.ts",
+      "before": null,
+      "after": "a90390d0454c2aa7e6dcf3c7db071db59fd6fef2"
+    },
+    {
+      "path": "src/sic/choice-shared-relation-rationale.ts",
+      "before": null,
+      "after": "c05432f16c998a4c93d624ddd3e4a7f3f95cfe53"
+    },
+    {
+      "path": "src/sic/choice-visible-configuration-rationale.ts",
+      "before": null,
+      "after": "22d9cc9b7b33d28e16ac485307c41db21e0da600"
+    },
+    {
+      "path": "src/sic/column-alignment.ts",
+      "before": "40d9c29db7c2737edfa02a9b370512be5d57b8fa",
+      "after": "04332c17bc6b5401327898eb784e55e0c5b92a02"
+    },
+    {
+      "path": "src/sic/compartment-growth.ts",
+      "before": "66022d3f5d3e48fdf0d3fb9ad606d6d1d6b93960",
+      "after": "b0abc93c3e8b4a5753009413ef8d5efe4eef382b"
+    },
+    {
+      "path": "src/sic/directional-reception.ts",
+      "before": "99ed090f03c72dd0b133f19f4fd3d092842c739e",
+      "after": "a4dba34c24f826efea6ffa8c7e7a05731176a9f9"
+    },
+    {
+      "path": "src/sic/display-coupling.ts",
+      "before": "ada599b84a58b25ca1bc30c9a0fa7a435f7a971f",
+      "after": "1effbe288ac9046b78827d649e943de405c044df"
+    },
+    {
+      "path": "src/sic/excavate-descent.ts",
+      "before": "51afe3e01423e4b21c4cab8a4c82eaf50ce29789",
+      "after": "f5696737ae14fac36f81f52a15da0584eeee72a8"
+    },
+    {
+      "path": "src/sic/labeled-sequence.ts",
+      "before": "f43e3e656eeeaf83acc462ac13cc95b7d99b9049",
+      "after": "81e866608987fbbf560f24523f104c68b7f2570b"
+    },
+    {
+      "path": "src/sic/linked-group-route.ts",
+      "before": "ace6c4b8c65e3a394ec83a1927d2521240ecb098",
+      "after": "ca4da28cedd2f729668cb3b75177fe5faf960bea"
+    },
+    {
+      "path": "src/sic/linked-midpoint.ts",
+      "before": "cde028169376ca9d0f81dcdd17cd59d52d0a7b29",
+      "after": "e70b347870bca1929a6743d0d659a167c74028e7"
+    },
+    {
+      "path": "src/sic/marker-coverage.ts",
+      "before": "29fc11aeacbf3b370f37a4e6c6daf01398f2cbea",
+      "after": "054aeed51512b0af269e9cbccbca6221b22c7597"
+    },
+    {
+      "path": "src/sic/marker-proof-focus.ts",
+      "before": null,
+      "after": "5dd96015b24f012d78c975302d679a20f9ceed63"
+    },
+    {
+      "path": "src/sic/marker-stop-planning.ts",
+      "before": "bd4ebfa2e45a3aec180a7cedaba3275cb0b0599b",
+      "after": "9d91bf15ce5faff8d723e04d84a0ca1f877c5c59"
+    },
+    {
+      "path": "src/sic/marker-stop-shape-purpose.ts",
+      "before": null,
+      "after": "71d38fa9b63c45f101476073971bc18f18f33918"
+    },
+    {
+      "path": "src/sic/navigate-revealed-grid.ts",
+      "before": "26cded87692a4d5a3f92b2937a553da11b274c04",
+      "after": "c92594d9e18ab400fc43b28a382b9c0828473692"
+    },
+    {
+      "path": "src/sic/observed-relay-route.ts",
+      "before": "ce1ddbe48ed2e6739f866a10ad5196d0bb397826",
+      "after": "c123379ec9736d80eda12361350cce58c8cfa638"
+    },
+    {
+      "path": "src/sic/observed-shared-relations.ts",
+      "before": "b50d068b42a50693e3f7e47881defdf26d954719",
+      "after": "76133b8d9cf3e238f5a31c264d98bba2e55f346b"
+    },
+    {
+      "path": "src/sic/occurrence-recall.ts",
+      "before": "59ed12ec8f1ad1ef435378cadef447c7a10859e8",
+      "after": "480dba29ce2594b223c404ff3fe407c715684960"
+    },
+    {
+      "path": "src/sic/ordered-contact-evidence.ts",
+      "before": null,
+      "after": "10c1ecf142afa452634ee286c8fe5016d9e95857"
+    },
+    {
+      "path": "src/sic/ordered-contact.ts",
+      "before": "6ed4d1b38fc348cf72acb9832b36fb7bab18f0cd",
+      "after": "03e1a29ff64301629d42e6b28e3e657c974597db"
+    },
+    {
+      "path": "src/sic/ordered-replenishment.ts",
+      "before": "8b6c85fb63a05c171262bdfcd23183babebe643f",
+      "after": "03d35f6d8341f572b38a5b08cfab2d4cf0a3dd1c"
+    },
+    {
+      "path": "src/sic/parallel-symbol-prefixes.ts",
+      "before": "aaed102f64648e7a19e613d86733d78836ae20e7",
+      "after": "1c5fa15c56b9f5466622c82423e7bfbf99c12dbd"
+    },
+    {
+      "path": "src/sic/protect-gravity-route.ts",
+      "before": "010ec7dbc46fa0465730526f64b53524af403709",
+      "after": "c1faf9985f2af137f606f22ce0d2a3d87e4b2c05"
+    },
+    {
+      "path": "src/sic/queued-placement.ts",
+      "before": "b5d2d962ddbdc34ee384be2f8f24b89465c9779c",
+      "after": "0c5213fb1519c4740095e0bd66c88f059ba57eeb"
+    },
+    {
+      "path": "src/sic/reception-clarity-focus.ts",
+      "before": null,
+      "after": "a251f4e456facc2f45574dcae7df0e6d126e64f4"
+    },
+    {
+      "path": "src/sic/reflected-placement.ts",
+      "before": "f58d81259b9cde39bd85715c41e0917a01cc81a0",
+      "after": "4de3310c65fcd8a3578480a52cc129753a1cc25f"
+    },
+    {
+      "path": "src/sic/shared-relation-clarity.ts",
+      "before": null,
+      "after": "d7a160bfd93f277c1035be6f6b8b36a7fcec473e"
+    },
+    {
+      "path": "src/sic/trial-repeated-linear-controls.ts",
+      "before": "bbf283829fa2ef6855e9892b8b732d6892fa848a",
+      "after": "365c82226358eecc9100ce5b9a2dbff2351ab443"
+    },
+    {
+      "path": "src/sic/visible-configuration-coverage.ts",
+      "before": "5fae9ce77d9bb9c731f6aae00787afe44bae83f4",
+      "after": "ac3210cc3bec34e8d3015649c512e763ffe74c27"
+    }
+  ],
+  "srcSicDeleted": [],
+  "evidenceExtractorFiles": [
+    {
+      "name": "sic-clarity-lot-2-export-evidence.mjs",
+      "match": true,
+      "contentSha256": "6a8d027592c077b6733e15890b239546bfab09c1c657e08f5b04b5738384302e",
+      "source": "f6bc4eccaa781d4b71637197d700b81f3f3aeef7",
+      "blobSha": "66402996673140ba59cf3b73b25ffd2c3474f0a7"
+    },
+    {
+      "name": "sic-choice-rationale-review.mjs",
+      "match": true,
+      "contentSha256": "609b719ea41a00ed6efbe9ed3da786957322680f30dd89789f9b71aac99b6fec",
+      "source": "f6bc4eccaa781d4b71637197d700b81f3f3aeef7",
+      "blobSha": "a76207059aa09064fbfa03b284a191431a1bf4cc"
+    },
+    {
+      "name": "sic-explainability-rating.mjs",
+      "match": true,
+      "contentSha256": "988943eaec43e51ca410f2194aefd965b8d3abe7b3577916d192e97822bb09c3",
+      "source": "f6bc4eccaa781d4b71637197d700b81f3f3aeef7",
+      "blobSha": "3208b27e799d251f6eb20da5e69240bce658df8f"
+    }
+  ],
+  "precedingSource": "24cb204382dd0c488c9b8b882632b2e168dcea8f",
+  "followupPaths": [
+    "src/sic/choice-marker-placement-rationale.ts",
+    "src/sic/choice-revealed-grid-rationale.ts",
+    "src/sic/compartment-growth.ts",
+    "src/sic/linked-group-route.ts",
+    "src/sic/marker-stop-planning.ts",
+    "src/sic/marker-stop-shape-purpose.ts",
+    "src/sic/navigate-revealed-grid.ts",
+    "src/sic/observed-shared-relations.ts"
+  ]
+}

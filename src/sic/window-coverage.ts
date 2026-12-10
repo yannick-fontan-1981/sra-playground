@@ -1,4 +1,4 @@
-import { windowCoverageChoice } from './choice-visual-rationales.ts';
+import { windowCoverageChoice } from './choice-window-coverage-rationale.ts';
 import { measure, plansCooperative } from '../logos-engine/v6-window-question-geometry.ts';
 import { geometricComponents, ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import type { NativeBox, NativeCommand, NativeFamily, NativePoint, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
@@ -173,13 +173,19 @@ export function createSicWindowCoverage(family = windowCoverageId): NativeFamily
       const edit = (goal.edits[0] ?? null) as Edit | null;
       let expected: Value = null;
       let reused: CapacityControl | null = null;
+      let cycle: { cycleDomain: readonly Value[]; increment: number; remainingAfter: number } | undefined;
       if (edit) {
         const box = measurement.boxes[edit.box]!, domain = fieldDomain(box, edit.field);
         const at = domain.findIndex(item => item === value(box, edit.field));
         if (at < 0 || domain.length < 2) return null;
         reused = reuseCapacity(local.control, box, edit, at, domain);
         if (reused && !observation.available_action_refs.includes(reused.command)) reused = null;
-        expected = domain[cyclicIndex(at + (reused?.increment ?? 1), domain.length)]!;
+        const increment = reused?.increment ?? 1;
+        const next = cyclicIndex(at + increment, domain.length);
+        expected = domain[next]!;
+        const desired = domain.findIndex(item => item === edit.desired);
+        if (desired >= 0) cycle = { cycleDomain: domain, increment,
+          remainingAfter: cyclicIndex((desired - next) * increment, domain.length) };
       }
       const command: NativeCommand = reused ? { action_ref: reused.command, data: {} }
         : edit ? { action_ref: 'ACTION6', data: { x: edit.point[0], y: edit.point[1] } }
@@ -204,17 +210,23 @@ export function createSicWindowCoverage(family = windowCoverageId): NativeFamily
       const actions = [command];
       const binding = edit && !reused && await ObservedInputDomain.makeLocusWitness(observation, rows, edit.point, { reason: label, evidence });
       const word = measurement.word.map(unit => unit.bbox);
-      const sequence = [word[0]![0], word[0]![1], word.at(-1)![2], word.at(-1)![3]];
+      const sequence: NativeBox = [word[0]![0], word[0]![1], word.at(-1)![2], word.at(-1)![3]];
       const palette = observation.palette ?? [];
       const captures = goal.coverage.filter((event: NativeRecord) => (event.action ?? event.operation_hypothesis) === 'CAPTURE').length;
       const paints = goal.coverage.filter((event: NativeRecord) => (event.action ?? event.operation_hypothesis) === 'PAINT').length;
       const choice = windowCoverageChoice({ units: word.length, captures, paints, cost: goal.cost,
         eligibleCosts: choices.filter(candidate => candidate.cost <= remaining).map(candidate => candidate.cost), linked,
+        command: command.action_ref, sequenceBox: sequence,
         edit: edit ? { field: edit.field, current: value(measurement.boxes[edit.box]!, edit.field), desired: edit.desired,
-          expected, reused: !!reused } : null }, evidence);
+          expected, reused: !!reused, receiver: edit.box, point: edit.point,
+          receiverBox: measurement.boxes[edit.box]!.bbox, ...cycle } : null }, evidence);
       const resolutionExplanation = edit ? {
         why: `The projected arrangement covers all ${word.length} units. It needs receiver ${edit.box + 1} to use ${fieldNames[edit.field]} ${fieldLabel(edit.field, edit.desired, palette)}.`,
         expected: `The ${fieldNames[edit.field]} should change from ${fieldLabel(edit.field, value(measurement.boxes[edit.box]!, edit.field), palette)} to ${fieldLabel(edit.field, expected, palette)}. The sequence and the other settings should stay in place.`,
+        boardFocus: [
+          { label: `Receiver ${edit.box + 1}`, box: measurement.boxes[edit.box]!.bbox },
+          { label: fieldNames[edit.field], box: [edit.point[0], edit.point[1], edit.point[0], edit.point[1]] as NativeBox },
+        ],
       } : {
         why: `The model covers all ${word.length} units with ${captures} ${captures === 1 ? 'capture' : 'captures'}${paints ? ` and ${paints} color ${paints === 1 ? 'change' : 'changes'}` : ''} using the current settings. Launch tests that prediction.`,
         expected: 'Watch whether the sequence is processed completely and whether the level advances.',

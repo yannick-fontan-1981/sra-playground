@@ -1,0 +1,3090 @@
+{
+  "schema": "sic.clarity-lot1.remainder-inventory.v1",
+  "baseSha": "966661d1a2537918c5bb9be20f980efafdabd2ef",
+  "nativeSourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+  "runId": 48395000648,
+  "branch": "codex/sic-clarity-lot-1",
+  "scope": "Read existing F receipts, ratings and sampled editorial reviews. This is preparation for new chronological reviews; not a replay, new rating, channel admission, or full-level reading.",
+  "sampleReviewPath": "docs/diagnostics/sic-choice-rationale-109/candidate-f-sampled-quality-review.json",
+  "ratingPath": "docs/diagnostics/sic-choice-rationale-109/candidate-f-explainability-update.json",
+  "orderedSeries": [
+    [
+      "CD82",
+      "DC22",
+      "ETAG"
+    ],
+    [
+      "EVAS",
+      "FITE",
+      "FUIT"
+    ],
+    [
+      "G50T",
+      "GIGO",
+      "HOLE"
+    ],
+    [
+      "ISOS",
+      "KEYD",
+      "SB26"
+    ],
+    [
+      "SP80",
+      "SS03",
+      "SS04"
+    ],
+    [
+      "SWCH",
+      "THER",
+      "TU93"
+    ]
+  ],
+  "games": [
+    {
+      "code": "CD82",
+      "existingRating": 1.8,
+      "reviewExtent": "sampled",
+      "reviewedSamples": [
+        "CD82:L1:action:1",
+        "CD82:L6:action:90",
+        "CD82:L6:action:111",
+        "CD82:L5:action:88"
+      ],
+      "reviewCoverage": {
+        "reviewedSamples": 4,
+        "totalOperations": 111,
+        "sampledVariants": 4,
+        "observedVariants": 6,
+        "completedLevels": 6,
+        "targetLevels": 6
+      },
+      "nativeReceipt": {
+        "kind": "github_actions_native_replay",
+        "runId": 48395000648,
+        "receiptPath": "docs/diagnostics/sic-choice-rationale-109/candidate-f-native-receipts/CD82.json",
+        "receiptSha256": "b12f8065842ca7360681c6926b8a0e7babeeb1cfffb9ba565b0ff10cb5bf5219",
+        "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+        "sourceDirty": false,
+        "sourceTreeFingerprint": "27c8a9cb42c9cf3ce60cabf6d2b2a971bfa94d062b6e56ac9c84398cbdfb3f16",
+        "startLevel": 1,
+        "parallelWorkers": 1,
+        "levels": 6,
+        "target": 6,
+        "actions": 111,
+        "recoveries": {
+          "reset": 0,
+          "undo": 0
+        },
+        "status": "stopped",
+        "reason": "target_levels_completed"
+      },
+      "focus": "CD82:L5:action:88",
+      "producer": "surface-copy.ts → choice-visual-rationales.ts::surfaceCopyChoice",
+      "producerScope": "Family-specific semantic constructor in a shared source file; changes affecting generic control selection, grammar, rendering, shared return composition or other families need common integration.",
+      "lostLink": "Outil en bas à droite avant la prochaine marque orange ; le Why composé remplace cette préparation par un classement de scores et un modèle unique.",
+      "proposedTest": "Injecter le fait next-pose/next-mark dans Why et Check ; conserver l'absence de peinture pendant un positionnement. Tester swatch, control puis stamp séparément.",
+      "exactFTextsAndProofs": [
+        {
+          "id": "CD82:L1:action:1",
+          "level": 1,
+          "sequence": 1,
+          "kind": "action",
+          "texts": {
+            "reason": "The search ranks the selected control first among 5 available controls with the projected fit and the remaining distance and the observed order ranks the selected control first among the same score and the test can distinguish 4 different predictions.",
+            "expectation": null,
+            "result": "1 pixel changed."
+          },
+          "locations": {
+            "detail": {
+              "artifact": "choice-rationale-lot-23-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "18f5379eb4b5fcb4d817bafeac69d37c50e9e4b3f18fa2d2c237b99df192758c",
+              "member": "candidate.jsonl.audit.jsonl",
+              "offset": 92983111,
+              "bytes": 103024,
+              "sha256": "15022819383280aa709fa22cf62398038fad3e5ce1a93934d9afb46f50c46cd6"
+            },
+            "executed": {
+              "artifact": "choice-rationale-lot-23-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "18f5379eb4b5fcb4d817bafeac69d37c50e9e4b3f18fa2d2c237b99df192758c",
+              "member": "candidate.jsonl.audit-events.jsonl",
+              "offset": 183226816,
+              "bytes": 86751,
+              "sha256": "b972723831ed34f52c16e2c89da577393388c002d5ca91387c87296916090dd7"
+            },
+            "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:824ef203a4308533",
+            "sourceChoiceSha256": "e5b7f553b9618f5b15772518f576055f6c0f7ca2232099bbe071b69bf5c8ab23",
+            "knownCitedEvidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:824ef203a4308533"
+            ],
+            "citedEvidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:824ef203a4308533"
+            ],
+            "beforeSha256": "2eadc33e738add9f655248430e1ef5adb4b20e233aa5960945d9a2cd55f3c091",
+            "publicCommandSha256": "037c9214eef74cc3887f3a4f085b4e17d76280dafd273b0ee160c09c4ba1cfd4",
+            "acquired": {
+              "artifact": "choice-rationale-lot-23-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "18f5379eb4b5fcb4d817bafeac69d37c50e9e4b3f18fa2d2c237b99df192758c",
+              "member": "candidate.jsonl.audit-events.jsonl",
+              "offset": 183313567,
+              "bytes": 6517,
+              "sha256": "6bd7b841514aaee1ce319b0179b2fcec6db0c88af30a2e283a181611524b89fa"
+            }
+          }
+        },
+        {
+          "id": "CD82:L5:action:88",
+          "level": 5,
+          "sequence": 88,
+          "kind": "action",
+          "texts": {
+            "reason": "The return of action 87 supported the prediction. The search ranks the selected control first among 5 available controls with the projected fit and the remaining distance and 1 selected score exceeds 0 other scores and 1 of 1 models agrees on the projected effect.",
+            "expectation": null,
+            "result": "229 pixels changed. The return supported the prediction after Right."
+          },
+          "locations": {
+            "detail": {
+              "artifact": "choice-rationale-lot-23-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "18f5379eb4b5fcb4d817bafeac69d37c50e9e4b3f18fa2d2c237b99df192758c",
+              "member": "candidate.jsonl.audit.jsonl",
+              "offset": 114858733,
+              "bytes": 236599,
+              "sha256": "aee7b91417f551876a7f38889258420f70c05e227aa2192284933aabd7c6387f"
+            },
+            "executed": {
+              "artifact": "choice-rationale-lot-23-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "18f5379eb4b5fcb4d817bafeac69d37c50e9e4b3f18fa2d2c237b99df192758c",
+              "member": "candidate.jsonl.audit-events.jsonl",
+              "offset": 204169894,
+              "bytes": 150681,
+              "sha256": "7dcca4fd59762445cf3cf95182fc26d6cb8c0e6ae35b8879e72387dc3a5add69"
+            },
+            "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:88:frame:b114648c63024e22",
+            "sourceChoiceSha256": "52eef9987944197e6b8cc2691e5b0bcdbc65a18050d62ecd3cc5eba9b8f50443",
+            "knownCitedEvidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:87:frame:240135b0fb54f169",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:83:frame:62a09d6907afb3c8",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:84:frame:d57665405903b21f",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:85:frame:d834188c4e089268",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:86:frame:e807cdd67cc5dcee",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:88:frame:b114648c63024e22"
+            ],
+            "citedEvidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:87:frame:240135b0fb54f169",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:83:frame:62a09d6907afb3c8",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:84:frame:d57665405903b21f",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:85:frame:d834188c4e089268",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:86:frame:e807cdd67cc5dcee",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:88:frame:b114648c63024e22"
+            ],
+            "beforeSha256": "bfe98d4c536b60a26f925183d466899d4106e56a08e6009c785b7af21eb33446",
+            "publicCommandSha256": "fe94ccbd074bb18b213f513152e3e3d0503e3746292df1d92bdd30aa4aaaee76",
+            "acquired": {
+              "artifact": "choice-rationale-lot-23-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "18f5379eb4b5fcb4d817bafeac69d37c50e9e4b3f18fa2d2c237b99df192758c",
+              "member": "candidate.jsonl.audit-events.jsonl",
+              "offset": 204320575,
+              "bytes": 78339,
+              "sha256": "9aef28b3ef25e49541446c79d93bff69ce9c8fe4af8401fbc839370258aeedeb"
+            }
+          }
+        }
+      ],
+      "existingFieldReview": {
+        "reason": {
+          "reviewed": 4,
+          "composed": 4,
+          "absent": 0,
+          "finding": "4/4 Why présents ; pigment concret à 90, mais scores et consensus remplacent outil, coin requis et alternatives observables aux autres gestes."
+        },
+        "expectation": {
+          "reviewed": 4,
+          "composed": 0,
+          "absent": 4,
+          "finding": "0/4 Check composés ; position de l’outil, absence de peinture et douze pixels attendus ne sont plus explicités."
+        },
+        "result": {
+          "reviewed": 4,
+          "composed": 4,
+          "absent": 0,
+          "finding": "4/4 Observed présents ; trois comptes de pixels et une fin officielle, sans distinguer l’outil du dessin ni décrire la copie complète."
+        }
+      },
+      "existingQuestions": [
+        "Où l’outil doit-il se placer sans peindre, puis quelle marque doit-il déposer ?",
+        "Quel retour élimine quelles hypothèses de commande ?"
+      ]
+    },
+    {
+      "code": "DC22",
+      "existingRating": 1.9,
+      "reviewExtent": "sampled",
+      "reviewedSamples": [
+        "DC22:L1:action:1",
+        "DC22:L6:action:630",
+        "DC22:L6:action:389"
+      ],
+      "reviewCoverage": {
+        "reviewedSamples": 3,
+        "totalOperations": 630,
+        "sampledVariants": 3,
+        "observedVariants": 44,
+        "completedLevels": 6,
+        "targetLevels": 6
+      },
+      "nativeReceipt": {
+        "kind": "github_actions_native_replay",
+        "runId": 48395000648,
+        "receiptPath": "docs/diagnostics/sic-choice-rationale-109/candidate-f-native-receipts/DC22.json",
+        "receiptSha256": "d78e59db1cf69a289caceafac4c83fb5a600594f59c36e66119b8ac01d9ba52b",
+        "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+        "sourceDirty": false,
+        "sourceTreeFingerprint": "27c8a9cb42c9cf3ce60cabf6d2b2a971bfa94d062b6e56ac9c84398cbdfb3f16",
+        "startLevel": 1,
+        "parallelWorkers": 1,
+        "levels": 6,
+        "target": 6,
+        "actions": 630,
+        "recoveries": {
+          "reset": 0,
+          "undo": 0
+        },
+        "status": "stopped",
+        "reason": "target_levels_completed"
+      },
+      "focus": "DC22:L6:action:389",
+      "producer": "cavity-access.ts → choice-motion-rationales.ts::cavityAccessChoice ; branches communes de contrôle/contact",
+      "producerScope": "Family-specific semantic constructor in a shared source file; changes affecting generic control selection, grammar, rendering, shared return composition or other families need common integration.",
+      "lostLink": "Le test de Left est situé dans quatorze ouvertures candidates sans identifier la pièce à déplacer ni celle déjà reconnue à A1.",
+      "proposedTest": "Rejouer la décision et garder le repère visuel des deux pièces, la réponse réelle et l'ouverture testée ; une absence de mouvement ne doit pas établir le rôle d'une pièce.",
+      "exactFTextsAndProofs": [
+        {
+          "id": "DC22:L1:action:1",
+          "level": 1,
+          "sequence": 1,
+          "kind": "action",
+          "texts": {
+            "reason": "The visible floor supports 2 candidate landings so the selected direction can distinguish the controlled piece.",
+            "expectation": null,
+            "result": "9 pixels changed. The return supported the prediction after Up."
+          },
+          "locations": {
+            "detail": {
+              "artifact": "choice-rationale-lot-01-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "2c51d41b93f30d56377ea174010ae074e866750732a62d8bd2763fc209542bfa",
+              "member": "candidate.jsonl.audit.jsonl",
+              "offset": 0,
+              "bytes": 70144,
+              "sha256": "ffbd9a048fcbe4c0b14465ea5a73aa44ac8add79d1df897a6bfdb7dd5fb345be"
+            },
+            "executed": {
+              "artifact": "choice-rationale-lot-01-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "2c51d41b93f30d56377ea174010ae074e866750732a62d8bd2763fc209542bfa",
+              "member": "candidate.jsonl.audit-events.jsonl",
+              "offset": 0,
+              "bytes": 51159,
+              "sha256": "c849bbbd82fb88ea33343668c7b4b0b81cbff4186ad46538356a326c347d151d"
+            },
+            "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:3882264d7cb6462e",
+            "sourceChoiceSha256": "dd99c43d24571e4f13a071a5dee4e65abdb6e483202298654a41fc8aeaaea92b",
+            "knownCitedEvidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:3882264d7cb6462e"
+            ],
+            "citedEvidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:3882264d7cb6462e"
+            ],
+            "beforeSha256": "d2d88bc9774e7df95c933bc7e9c1a435b48ff1077068e463f2becb1c41d874f1",
+            "publicCommandSha256": "037c9214eef74cc3887f3a4f085b4e17d76280dafd273b0ee160c09c4ba1cfd4",
+            "acquired": {
+              "artifact": "choice-rationale-lot-01-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "2c51d41b93f30d56377ea174010ae074e866750732a62d8bd2763fc209542bfa",
+              "member": "candidate.jsonl.audit-events.jsonl",
+              "offset": 51159,
+              "bytes": 6079,
+              "sha256": "64c8af4ec366b18afb9dcd272bc1d021f45d2a42511a907abfe8d310f2845143"
+            }
+          }
+        },
+        {
+          "id": "DC22:L6:action:389",
+          "level": 6,
+          "sequence": 389,
+          "kind": "action",
+          "texts": {
+            "reason": "The paired border marks 14 candidate openings so check whether the piece enters the candidate opening. The effect of Left is unknown in this arrangement. Left and Right have no recorded test in this comparison. The test order ranks Left first. This comparison has 2 other inputs to test. The earlier return repeated the known arrangement.",
+            "expectation": null,
+            "result": "9 pixels changed."
+          },
+          "locations": {
+            "detail": {
+              "artifact": "choice-rationale-lot-01-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "2c51d41b93f30d56377ea174010ae074e866750732a62d8bd2763fc209542bfa",
+              "member": "candidate.jsonl.audit.jsonl",
+              "offset": 121523001,
+              "bytes": 338706,
+              "sha256": "6188dff8a9810580f1c69a92cf1fcd29f84de45e2fa48d75ca061f7b583e45ab"
+            },
+            "executed": {
+              "artifact": "choice-rationale-lot-01-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "2c51d41b93f30d56377ea174010ae074e866750732a62d8bd2763fc209542bfa",
+              "member": "candidate.jsonl.audit-events.jsonl",
+              "offset": 119337128,
+              "bytes": 222415,
+              "sha256": "a08f3986f89bd3ae5bb922ab64bd2805fe08fbd9751b4d06aef4f33c825ce248"
+            },
+            "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:389:frame:8e1203a56cc12313",
+            "sourceChoiceSha256": "1995254cd5d748e81d56ca159b132bbb18e95942d3d5048c787031c44a241c73",
+            "knownCitedEvidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:389:frame:8e1203a56cc12313",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:387:frame:8e1203a56cc12313"
+            ],
+            "citedEvidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:389:frame:8e1203a56cc12313",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:387:frame:8e1203a56cc12313"
+            ],
+            "beforeSha256": "29a930bac6430bcbb1be5499d8df5b621734b1ed428282ee4b99775a70fa6eb1",
+            "publicCommandSha256": "a22883e93273fa52419f3f34bb7e1125f2cd14a1f32561e419adc15324916c4b",
+            "acquired": {
+              "artifact": "choice-rationale-lot-01-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "2c51d41b93f30d56377ea174010ae074e866750732a62d8bd2763fc209542bfa",
+              "member": "candidate.jsonl.audit-events.jsonl",
+              "offset": 119559543,
+              "bytes": 134202,
+              "sha256": "4963659f55dbb0c24b2271f91be491940e0736ab1267e5b2619161d03a4f55ac"
+            }
+          }
+        }
+      ],
+      "existingFieldReview": {
+        "reason": {
+          "reviewed": 3,
+          "composedInReviewedSamples": 3,
+          "finding": "The test purposes survive; object identity and useful spatial landmarks do not."
+        },
+        "expectation": {
+          "reviewed": 3,
+          "composedInReviewedSamples": 0,
+          "finding": "All three dynamic expectations are absent."
+        },
+        "result": {
+          "reviewed": 3,
+          "composedInReviewedSamples": 3,
+          "finding": "A1/A389 reduce the response to nine pixels. A630 drops the physical arrival and remaining uncertainty for official completion."
+        }
+      },
+      "existingQuestions": [
+        "Which of the two pieces moved first, establishing the controlled piece?",
+        "Which visible contact demonstrates access, and what remains uncertain despite completion?"
+      ]
+    },
+    {
+      "code": "ETAG",
+      "existingRating": 1.9,
+      "reviewExtent": "sampled",
+      "reviewedSamples": [
+        "ETAG:L1:action:1",
+        "ETAG:L6:action:274",
+        "ETAG:L5:action:131"
+      ],
+      "reviewCoverage": {
+        "reviewedSamples": 3,
+        "totalOperations": 274,
+        "sampledVariants": 3,
+        "observedVariants": 10,
+        "completedLevels": 6,
+        "targetLevels": 6
+      },
+      "nativeReceipt": {
+        "kind": "github_actions_native_replay",
+        "runId": 48395000648,
+        "receiptPath": "docs/diagnostics/sic-choice-rationale-109/candidate-f-native-receipts/ETAG.json",
+        "receiptSha256": "7ae15db3b8180e18c895b423aa4d2bd9624a3a9c5333ab94f86eed0d0e71b23f",
+        "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+        "sourceDirty": false,
+        "sourceTreeFingerprint": "27c8a9cb42c9cf3ce60cabf6d2b2a971bfa94d062b6e56ac9c84398cbdfb3f16",
+        "startLevel": 1,
+        "parallelWorkers": 1,
+        "levels": 6,
+        "target": 6,
+        "actions": 274,
+        "recoveries": {
+          "reset": 0,
+          "undo": 0
+        },
+        "status": "stopped",
+        "reason": "target_levels_completed"
+      },
+      "focus": "ETAG:L5:action:131",
+      "producer": "switched-surface.ts → choice-route-rationales.ts::surfaceChoiceRationale",
+      "producerScope": "Family-specific semantic constructor in a shared source file; changes affecting generic control selection, grammar, rendering, shared return composition or other families need common integration.",
+      "lostLink": "La conservation d'un contexte réussi ne dit plus qu'il reste cinq gestes d'approche, quelle ouverture est visée ni quelles cases connues se trouvent au-delà.",
+      "proposedTest": "Lire A130→A131 puis jusqu'au passage ; distinguer marche sur la même surface, entrée et arrivée sur une autre surface, avec preuve du franchissement antérieur.",
+      "exactFTextsAndProofs": [
+        {
+          "id": "ETAG:L1:action:1",
+          "level": 1,
+          "sequence": 1,
+          "kind": "action",
+          "texts": {
+            "reason": "The selected opening minimizes the distance of the visible destination among the adjacent openings.",
+            "expectation": null,
+            "result": "605 pixels changed. The return supported the prediction after Up."
+          },
+          "locations": {
+            "detail": {
+              "artifact": "choice-rationale-lot-11-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "887b6f44d58aa7a865951c80cde50454d5e08b0640f75b99e718be00034b572d",
+              "member": "candidate.jsonl.audit.jsonl",
+              "offset": 0,
+              "bytes": 74483,
+              "sha256": "7b2820850e59776dba287f322e5b4f678e8d55a7ff6eea172be9237c6903e0e7"
+            },
+            "executed": {
+              "artifact": "choice-rationale-lot-11-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "887b6f44d58aa7a865951c80cde50454d5e08b0640f75b99e718be00034b572d",
+              "member": "candidate.jsonl.audit-events.jsonl",
+              "offset": 0,
+              "bytes": 54483,
+              "sha256": "18f3cee1d8b95e9257b68a7759044fe2f5c93a7526c1917bdaf62828313f969f"
+            },
+            "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:bf64cd6cbf5bc15a",
+            "sourceChoiceSha256": "e8a7fa738735d6ec1ed103919dc014c43de4537aca35a76a027eb651c1acbfa6",
+            "knownCitedEvidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:bf64cd6cbf5bc15a"
+            ],
+            "citedEvidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:bf64cd6cbf5bc15a"
+            ],
+            "beforeSha256": "999638ae4deca01b6ee06277c6b8a619fa3f16babee049a7ee748aafd65e8848",
+            "publicCommandSha256": "037c9214eef74cc3887f3a4f085b4e17d76280dafd273b0ee160c09c4ba1cfd4",
+            "acquired": {
+              "artifact": "choice-rationale-lot-11-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "887b6f44d58aa7a865951c80cde50454d5e08b0640f75b99e718be00034b572d",
+              "member": "candidate.jsonl.audit-events.jsonl",
+              "offset": 54483,
+              "bytes": 6501,
+              "sha256": "68b073261a997e86fe0345913c4ddac41add765fa3185684739bb5515f767383"
+            }
+          }
+        },
+        {
+          "id": "ETAG:L5:action:131",
+          "level": 5,
+          "sequence": 131,
+          "kind": "action",
+          "texts": {
+            "reason": "The return of action 130 supported the prediction. The earlier crossings revealed the new exit at the opening of the following floor so the selected approach preserves the same context.",
+            "expectation": null,
+            "result": "8 pixels changed. The return supported the prediction after Right."
+          },
+          "locations": {
+            "detail": {
+              "artifact": "choice-rationale-lot-11-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "887b6f44d58aa7a865951c80cde50454d5e08b0640f75b99e718be00034b572d",
+              "member": "candidate.jsonl.audit.jsonl",
+              "offset": 40072098,
+              "bytes": 290120,
+              "sha256": "3043ff495c4fa23220ed736e7755aa85b14ce67f6a752ab4efb087a2f292e159"
+            },
+            "executed": {
+              "artifact": "choice-rationale-lot-11-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "887b6f44d58aa7a865951c80cde50454d5e08b0640f75b99e718be00034b572d",
+              "member": "candidate.jsonl.audit-events.jsonl",
+              "offset": 37685280,
+              "bytes": 201382,
+              "sha256": "162f315118d30c9fec6aff419f1e57e6b4e10a357f3580a1bfbbefd100787a88"
+            },
+            "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:131:frame:0cf7c28505543353",
+            "sourceChoiceSha256": "b0a2a95417fa91af5188bfcac33cdb88a3f3994366df82b016ea5a505a15fac4",
+            "knownCitedEvidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:130:frame:0dfbc28f5ffe8b17",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:126:frame:cade9170e65ca3d3",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:127:frame:69f0b8b4a6c29319",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:128:frame:e64ccdcdd2bd7d9d",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:129:frame:ba75b96c7eee480e",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:8:frame:9a1d423e6d3d197b",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:9:frame:ab45170ab4084182",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:13:frame:78ebac8d21b30b81",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:14:frame:43a7813e7c0d4dd7",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:83:frame:a95f60ce774062e0",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:84:frame:99fdc57274589b9e",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:131:frame:0cf7c28505543353"
+            ],
+            "citedEvidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:130:frame:0dfbc28f5ffe8b17",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:126:frame:cade9170e65ca3d3",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:127:frame:69f0b8b4a6c29319",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:128:frame:e64ccdcdd2bd7d9d",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:129:frame:ba75b96c7eee480e",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:8:frame:9a1d423e6d3d197b",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:9:frame:ab45170ab4084182",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:13:frame:78ebac8d21b30b81",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:14:frame:43a7813e7c0d4dd7",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:83:frame:a95f60ce774062e0",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:84:frame:99fdc57274589b9e",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:131:frame:0cf7c28505543353"
+            ],
+            "beforeSha256": "923716069567144aad729dfe8313b40f21bb392eba4c27de9da6fb9be062c047",
+            "publicCommandSha256": "fe94ccbd074bb18b213f513152e3e3d0503e3746292df1d92bdd30aa4aaaee76",
+            "acquired": {
+              "artifact": "choice-rationale-lot-11-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "887b6f44d58aa7a865951c80cde50454d5e08b0640f75b99e718be00034b572d",
+              "member": "candidate.jsonl.audit-events.jsonl",
+              "offset": 37886662,
+              "bytes": 79537,
+              "sha256": "dc03f9d4e31d808c50ca1080fd8b0def74518ee3dab007f4707cde5190742e9d"
+            }
+          }
+        }
+      ],
+      "existingFieldReview": {
+        "reason": {
+          "reviewed": 3,
+          "composedInReviewedSamples": 3,
+          "finding": "Three reasons read: adjacent opening, preferred exploration context and shortest goal route. They omit destination and preparation details."
+        },
+        "expectation": {
+          "reviewed": 3,
+          "composedInReviewedSamples": 0,
+          "finding": "Three composed checks absent; legacy checks distinguish entering an opening, remaining on a surface and the exact next cell."
+        },
+        "result": {
+          "reviewed": 3,
+          "composedInReviewedSamples": 3,
+          "finding": "A1 loses the destination marker leaving view, A131 loses the same-surface move and A274 loses the destination-square occupancy."
+        }
+      },
+      "existingQuestions": [
+        "Which opening is selected, and what lies immediately beyond it?",
+        "When did the surface change, and which earlier crossing makes this approach promising?"
+      ]
+    },
+    {
+      "code": "EVAS",
+      "existingRating": 1.8,
+      "reviewExtent": "sampled",
+      "reviewedSamples": [
+        "EVAS:L1:action:1",
+        "EVAS:L6:action:86",
+        "EVAS:L5:action:50"
+      ],
+      "reviewCoverage": {
+        "reviewedSamples": 3,
+        "totalOperations": 86,
+        "sampledVariants": 3,
+        "observedVariants": 11,
+        "completedLevels": 6,
+        "targetLevels": 6
+      },
+      "nativeReceipt": {
+        "kind": "github_actions_native_replay",
+        "runId": 48395000648,
+        "receiptPath": "docs/diagnostics/sic-choice-rationale-109/candidate-f-native-receipts/EVAS.json",
+        "receiptSha256": "e65724616d4062da3d64e9d274c6d60bc01cd7afb42f584916c9f51a61273520",
+        "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+        "sourceDirty": false,
+        "sourceTreeFingerprint": "27c8a9cb42c9cf3ce60cabf6d2b2a971bfa94d062b6e56ac9c84398cbdfb3f16",
+        "startLevel": 1,
+        "parallelWorkers": 1,
+        "levels": 6,
+        "target": 6,
+        "actions": 86,
+        "recoveries": {
+          "reset": 0,
+          "undo": 0
+        },
+        "status": "stopped",
+        "reason": "target_levels_completed"
+      },
+      "focus": "EVAS:L6:action:86",
+      "producer": "lit-route.ts → choice-spatial-rationales.ts::lightRouteChoice",
+      "producerScope": "Family-specific semantic constructor in a shared source file; changes affecting generic control selection, grammar, rendering, shared return composition or other families need common integration.",
+      "lostLink": "Le cycle mesuré de 160 frames est présenté comme une arrivée « over 160 frames » ; l'emplacement d'arrêt et la fenêtre d'arrivée restent implicites.",
+      "proposedTest": "Dissocier période et décalage d'arrivée ; tracer l'exposition aux cases traversées et vérifier que l'exposition est classée avant la distance à A1.",
+      "exactFTextsAndProofs": [
+        {
+          "id": "EVAS:L1:action:1",
+          "level": 1,
+          "sequence": 1,
+          "kind": "action",
+          "texts": {
+            "reason": "The selected destination reduces the distance of the exit and the selected route minimizes the distance among 122 compared routes and the selected route has 0 exposed pixels.",
+            "expectation": null,
+            "result": "210 pixels changed. The return supported the prediction after Click."
+          },
+          "locations": {
+            "detail": {
+              "artifact": "choice-rationale-lot-13-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "c1f59bc758387c0475aecda57cde9d2449b9045ebfb30cd1a7a026aa617c195c",
+              "member": "candidate.jsonl.audit.jsonl",
+              "offset": 173567962,
+              "bytes": 484127,
+              "sha256": "4df74695fa53d7b6391e8394921286ac0867ffedc7cd6d8dc49d0eba2ff07069"
+            },
+            "executed": {
+              "artifact": "choice-rationale-lot-13-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "c1f59bc758387c0475aecda57cde9d2449b9045ebfb30cd1a7a026aa617c195c",
+              "member": "candidate.jsonl.audit-events.jsonl",
+              "offset": 345019096,
+              "bytes": 448077,
+              "sha256": "439e3ebfd93184c3ec2352984689eb057424fac2415a36b7b7df4a78c8ad305e"
+            },
+            "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:ceac639fe38e32de",
+            "sourceChoiceSha256": "c0e5903dbf9e3c751d76df24e6529a8c729735cb7265d11a38290be96c2a7154",
+            "knownCitedEvidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:ceac639fe38e32de"
+            ],
+            "citedEvidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:ceac639fe38e32de"
+            ],
+            "beforeSha256": "15333f41677391f96ae6e3253a20e01223cf74d5ac5974233ec715a1d419577c",
+            "publicCommandSha256": "c75b8d7539237c1c9b776ada12aa490dbc811ce82d8e24d58f34c0935fe92c53",
+            "acquired": {
+              "artifact": "choice-rationale-lot-13-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "c1f59bc758387c0475aecda57cde9d2449b9045ebfb30cd1a7a026aa617c195c",
+              "member": "candidate.jsonl.audit-events.jsonl",
+              "offset": 345467173,
+              "bytes": 15437,
+              "sha256": "4f7f7128d1f5ac31b2468e07a25515df454d935ddce678a414b9a2011c295417"
+            }
+          }
+        },
+        {
+          "id": "EVAS:L6:action:86",
+          "level": 6,
+          "sequence": 86,
+          "kind": "action",
+          "texts": {
+            "reason": "The crossing uses the safe window because the measured cycle predicts the clear tile during the projected arrival over 160 frames.",
+            "expectation": null,
+            "result": "SIC completed level 6."
+          },
+          "locations": {
+            "detail": {
+              "artifact": "choice-rationale-lot-13-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "c1f59bc758387c0475aecda57cde9d2449b9045ebfb30cd1a7a026aa617c195c",
+              "member": "candidate.jsonl.audit.jsonl",
+              "offset": 244759130,
+              "bytes": 1077987,
+              "sha256": "02c471c3ad7c6069b53ecef414ce889214d40dea82e9eee86f96a84f8e573f91"
+            },
+            "executed": {
+              "artifact": "choice-rationale-lot-13-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "c1f59bc758387c0475aecda57cde9d2449b9045ebfb30cd1a7a026aa617c195c",
+              "member": "candidate.jsonl.audit-events.jsonl",
+              "offset": 411002362,
+              "bytes": 876479,
+              "sha256": "ed54cf790197cc235b8ec5ecf4de3376021626f9cfb152d73208772abc47feb9"
+            },
+            "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:86:frame:72108a6fbe61c9cd",
+            "sourceChoiceSha256": "f162604310a8c6e2f663d88a2d5256a96b3151233dc51b6c0b493d99a782c000",
+            "knownCitedEvidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:86:frame:72108a6fbe61c9cd",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:82:frame:93ecdb00c415f46a",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:83:frame:280227b9759afd9d",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:84:frame:dc30b76e148539c1",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:85:frame:7c66c5c614122984",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:68:frame:73ad52e0578eb512",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:69:frame:531ff4051e32bbde",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:73:frame:73ad52e0578eb512",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:74:frame:93ecdb00c415f46a"
+            ],
+            "citedEvidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:86:frame:72108a6fbe61c9cd",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:82:frame:93ecdb00c415f46a",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:83:frame:280227b9759afd9d",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:84:frame:dc30b76e148539c1",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:85:frame:7c66c5c614122984",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:68:frame:73ad52e0578eb512",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:69:frame:531ff4051e32bbde",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:73:frame:73ad52e0578eb512",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:74:frame:93ecdb00c415f46a"
+            ],
+            "beforeSha256": "420e2a0fc364dcd20456e5d7c6893d4c89a42dcf025c923ae3a4c797a185a345",
+            "publicCommandSha256": "64ecafbac263a21c0fbfb74549054c72eb16cf5f94189ac7370f4ba78c9af73b",
+            "acquired": {
+              "artifact": "choice-rationale-lot-13-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "c1f59bc758387c0475aecda57cde9d2449b9045ebfb30cd1a7a026aa617c195c",
+              "member": "candidate.jsonl.audit-events.jsonl",
+              "offset": 411878841,
+              "bytes": 87097,
+              "sha256": "3c8c75f0d503fe15b9a5e5a8df9d24774fabdb32b3dbcb9c1381641973e4e11d"
+            }
+          }
+        }
+      ],
+      "existingFieldReview": {
+        "reason": {
+          "reviewed": 3,
+          "composedInReviewedSamples": 3,
+          "finding": "Exposure and timing principles are recognizable; destination, ranking priority and the exact safe arrival window remain unclear."
+        },
+        "expectation": {
+          "reviewed": 3,
+          "composedInReviewedSamples": 0,
+          "finding": "No sampled Check states the expected stop or striped exit while lighting changes."
+        },
+        "result": {
+          "reviewed": 3,
+          "composedInReviewedSamples": 3,
+          "finding": "A1/A50 report changed pixels and support; A86 reports completion instead of the piece's horizontal stripes replacing the vertical exit stripes."
+        }
+      },
+      "existingQuestions": [
+        "Which stopping tile is safest, and is exposure ranked before distance?",
+        "When will each route tile be clear within the 160-frame cycle, and where did the piece actually stop?"
+      ]
+    },
+    {
+      "code": "FITE",
+      "existingRating": 2,
+      "reviewExtent": "sampled",
+      "reviewedSamples": [
+        "FITE:L1:action:1",
+        "FITE:L6:action:64",
+        "FITE:L2:action:15"
+      ],
+      "reviewCoverage": {
+        "reviewedSamples": 3,
+        "totalOperations": 64,
+        "sampledVariants": 3,
+        "observedVariants": 18,
+        "completedLevels": 6,
+        "targetLevels": 6
+      },
+      "nativeReceipt": {
+        "kind": "github_actions_native_replay",
+        "runId": 48395000648,
+        "receiptPath": "docs/diagnostics/sic-choice-rationale-109/candidate-f-native-receipts/FITE.json",
+        "receiptSha256": "928c8c27e3930c805d5d1bf3e041b15fe07edcfa3d2477cc2d848db684b9b3ff",
+        "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+        "sourceDirty": false,
+        "sourceTreeFingerprint": "27c8a9cb42c9cf3ce60cabf6d2b2a971bfa94d062b6e56ac9c84398cbdfb3f16",
+        "startLevel": 1,
+        "parallelWorkers": 1,
+        "levels": 6,
+        "target": 6,
+        "actions": 64,
+        "recoveries": {
+          "reset": 0,
+          "undo": 0
+        },
+        "status": "stopped",
+        "reason": "target_levels_completed"
+      },
+      "focus": "FITE:L6:action:64",
+      "producer": "observed-survival.ts → choice-progress-rationales.ts::survivalChoiceRationale",
+      "producerScope": "Family-specific semantic constructor in a shared source file; changes affecting generic control selection, grammar, rendering, shared return composition or other families need common integration.",
+      "lostLink": "Les coûts 0.638533... et 10.507830... cachent le motif physique de Right : le rival le plus proche reste à deux cases plutôt qu'une après Down.",
+      "proposedTest": "Produire la séparation des rivaux depuis les projections retenues ; vérifier le compteur d'un tour restant et la position survivante. Ne pas arrondir le score en lui inventant une unité physique.",
+      "exactFTextsAndProofs": [
+        {
+          "id": "FITE:L1:action:1",
+          "level": 1,
+          "sequence": 1,
+          "kind": "action",
+          "texts": {
+            "reason": "The effect of Up is unknown in this arrangement. Up and Down have no recorded test in this comparison. The test order ranks Up first. This comparison has 3 other inputs to test.",
+            "expectation": "Check whether Up changes the board. Compare the animation with the settled board. Check whether the available commands change.",
+            "result": "The settled board stayed unchanged after Up. The board stayed unchanged in 1 observed frame. All 5 available commands stayed unchanged. This test did not show a visible response in this arrangement. 3 other inputs have no recorded test in this arrangement."
+          },
+          "locations": {
+            "detail": {
+              "artifact": "choice-rationale-lot-22-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "f9e1d32edd164a0e6e314f33e9761c2d41e67677b185a5087a1cb3d843fee12b",
+              "member": "candidate.jsonl.audit.jsonl",
+              "offset": 223548229,
+              "bytes": 89474,
+              "sha256": "507a79bbe3c126f3bc10d028b0f0ab17ccf40f00d4b8e76ead55e62d3f3237ab"
+            },
+            "executed": {
+              "artifact": "choice-rationale-lot-22-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "f9e1d32edd164a0e6e314f33e9761c2d41e67677b185a5087a1cb3d843fee12b",
+              "member": "candidate.jsonl.audit-events.jsonl",
+              "offset": 440585430,
+              "bytes": 61467,
+              "sha256": "3da6c6c194e4ede9df21e0caa858daaa3a21a0a7650bd5418704cd792f58ff67"
+            },
+            "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:d87fbc49803097ac",
+            "sourceChoiceSha256": "f62cfb0c6c7644df0733624a3e6720b5471e4f4908932b71bb44d962dc54b0ab",
+            "knownCitedEvidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:d87fbc49803097ac"
+            ],
+            "citedEvidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:d87fbc49803097ac"
+            ],
+            "beforeSha256": "71f841879cefdcbfb227996e9a76fc6ea0cd088f2125ce972b3f443fa5e3df19",
+            "publicCommandSha256": "037c9214eef74cc3887f3a4f085b4e17d76280dafd273b0ee160c09c4ba1cfd4",
+            "acquired": {
+              "artifact": "choice-rationale-lot-22-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "f9e1d32edd164a0e6e314f33e9761c2d41e67677b185a5087a1cb3d843fee12b",
+              "member": "candidate.jsonl.audit-events.jsonl",
+              "offset": 440646897,
+              "bytes": 9483,
+              "sha256": "c01d715451117016da2f2a233461ee91ca484803bc6f974e1b1444d29fc7bd96"
+            }
+          }
+        },
+        {
+          "id": "FITE:L6:action:64",
+          "level": 6,
+          "sequence": 64,
+          "kind": "action",
+          "texts": {
+            "reason": "The visible counter shows 1 remaining round. Right reduces the immediate exposure against Down. The model compares 1 move with the current position of the rivals so 0.6385331632653062 costs are less than 10.507830215419501 costs.",
+            "expectation": null,
+            "result": "SIC completed level 6."
+          },
+          "locations": {
+            "detail": {
+              "artifact": "choice-rationale-lot-22-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "f9e1d32edd164a0e6e314f33e9761c2d41e67677b185a5087a1cb3d843fee12b",
+              "member": "candidate.jsonl.audit.jsonl",
+              "offset": 284417668,
+              "bytes": 1242217,
+              "sha256": "20cc1f9d16fe15c06ad650a22c5f8a2f0ea7e4274cf7f2cfdca9d12731091636"
+            },
+            "executed": {
+              "artifact": "choice-rationale-lot-22-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "f9e1d32edd164a0e6e314f33e9761c2d41e67677b185a5087a1cb3d843fee12b",
+              "member": "candidate.jsonl.audit-events.jsonl",
+              "offset": 500611822,
+              "bytes": 1149547,
+              "sha256": "1391c6d535f935dbb558a3bdd735fb99e3130511fa1ab2a3548778dab6375639"
+            },
+            "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:64:frame:f9d9a2aef5d62575",
+            "sourceChoiceSha256": "f4ef6a657dee0aa3d1c410c9475095852a7ccb17d71df99a6aad177ae310a011",
+            "knownCitedEvidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:64:frame:f9d9a2aef5d62575",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:60:frame:acff36df275d574f",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:61:frame:c68ff127e1f7e987",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:62:frame:8d8c0683ec90e25d",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:63:frame:e61c9fbfceb001fc"
+            ],
+            "citedEvidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:64:frame:f9d9a2aef5d62575",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:60:frame:acff36df275d574f",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:61:frame:c68ff127e1f7e987",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:62:frame:8d8c0683ec90e25d",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:63:frame:e61c9fbfceb001fc"
+            ],
+            "beforeSha256": "cf3e0e4d153ba3c5230d0682281e059ece0707d3220e7635d347a50b9a21538b",
+            "publicCommandSha256": "fe94ccbd074bb18b213f513152e3e3d0503e3746292df1d92bdd30aa4aaaee76",
+            "acquired": {
+              "artifact": "choice-rationale-lot-22-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "f9e1d32edd164a0e6e314f33e9761c2d41e67677b185a5087a1cb3d843fee12b",
+              "member": "candidate.jsonl.audit-events.jsonl",
+              "offset": 501761369,
+              "bytes": 79468,
+              "sha256": "7bfe2f4709eb6d8dcde350297c65d2384b9393f1c1cfc7c9bb71d1af93e16892"
+            }
+          }
+        }
+      ],
+      "existingFieldReview": {
+        "reason": {
+          "reviewed": 3,
+          "composedInReviewedSamples": 3,
+          "finding": "The exploratory tie is readable; the survival choice needs the concrete separation from rivals before its model cost."
+        },
+        "expectation": {
+          "reviewed": 3,
+          "composedInReviewedSamples": 1,
+          "finding": "The first probe has an animation/board/commands Check; the other two sampled fields are absent."
+        },
+        "result": {
+          "reviewed": 3,
+          "composedInReviewedSamples": 3,
+          "finding": "A1 scopes a negative result well. A15 counts219 pixels, and A64 gives completion without the surviving piece and final marker."
+        }
+      },
+      "existingQuestions": [
+        "Why does Right leave the piece safer than Down on this board?",
+        "Which piece position and last-round marker verify survival?"
+      ]
+    },
+    {
+      "code": "FUIT",
+      "existingRating": 1.7,
+      "reviewExtent": "sampled",
+      "reviewedSamples": [
+        "FUIT:L1:action:1",
+        "FUIT:L6:action:190",
+        "FUIT:L6:action:174"
+      ],
+      "reviewCoverage": {
+        "reviewedSamples": 3,
+        "totalOperations": 190,
+        "sampledVariants": 3,
+        "observedVariants": 15,
+        "completedLevels": 6,
+        "targetLevels": 6
+      },
+      "nativeReceipt": {
+        "kind": "github_actions_native_replay",
+        "runId": 48395000648,
+        "receiptPath": "docs/diagnostics/sic-choice-rationale-109/candidate-f-native-receipts/FUIT.json",
+        "receiptSha256": "997479173e684fe629437ced33cbeb9f9297bfe80ca6bdcd54bef16d868024eb",
+        "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+        "sourceDirty": false,
+        "sourceTreeFingerprint": "27c8a9cb42c9cf3ce60cabf6d2b2a971bfa94d062b6e56ac9c84398cbdfb3f16",
+        "startLevel": 1,
+        "parallelWorkers": 1,
+        "levels": 6,
+        "target": 6,
+        "actions": 190,
+        "recoveries": {
+          "reset": 0,
+          "undo": 0
+        },
+        "status": "stopped",
+        "reason": "target_levels_completed"
+      },
+      "focus": "FUIT:L6:action:174",
+      "producer": "gripped-pursuit.ts / famille reactive target → choice-motion-rationales.ts::reactiveApproachChoice",
+      "producerScope": "Family-specific semantic constructor in a shared source file; changes affecting generic control selection, grammar, rendering, shared return composition or other families need common integration.",
+      "lostLink": "Le jalon pickup devient « next capture » ; le ramassage d'un obstacle dans quatorze commandes, utile à la fermeture des retraites, disparaît.",
+      "proposedTest": "Cas commun à rapprocher : dans reactiveApproachChoice, milestone === 'pickup' est actuellement rendu par noun('capture'). Tester que pickup désigne la prise de l'obstacle et le bénéfice projeté, tandis qu'un contact final conserve son autre sens.",
+      "exactFTextsAndProofs": [
+        {
+          "id": "FUIT:L1:action:1",
+          "level": 1,
+          "sequence": 1,
+          "kind": "action",
+          "texts": {
+            "reason": "The current hypothesis supports the shortest route. The modeled route may reach the contact over 17 commands.",
+            "expectation": null,
+            "result": "36 pixels changed. The return contradicted the prediction after Down."
+          },
+          "locations": {
+            "detail": {
+              "artifact": "choice-rationale-lot-24-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "02b46ecf8bc20705b9cdf0a398e5ccb067109aab693a0accc00a4170df7ea4e7",
+              "member": "candidate.jsonl.audit.jsonl",
+              "offset": 131949402,
+              "bytes": 86094,
+              "sha256": "4527470dcb532ad4b9d5307784c7663f8cd7f889e7b3788b63af15b73ff0632a"
+            },
+            "executed": {
+              "artifact": "choice-rationale-lot-24-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "02b46ecf8bc20705b9cdf0a398e5ccb067109aab693a0accc00a4170df7ea4e7",
+              "member": "candidate.jsonl.audit-events.jsonl",
+              "offset": 260645550,
+              "bytes": 60997,
+              "sha256": "ec73b879cc3719bca8a1956562bfc2c9b3ef09be839438f8e28efb8ca8225a63"
+            },
+            "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:17c5c4147e162332",
+            "sourceChoiceSha256": "61c61fb47c5846aa9555bb745b3118fea2e9a9d49293ac049ae6a863e6eab06d",
+            "knownCitedEvidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:17c5c4147e162332"
+            ],
+            "citedEvidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:17c5c4147e162332"
+            ],
+            "beforeSha256": "fc56911763c5294d245cf6635d49e53d923b14348e7bb6a7eeebd502220764a0",
+            "publicCommandSha256": "9e7e65453739bbc64ba155eed18a37bd5fb1196c7f29ded1da660b94414d7ad8",
+            "acquired": {
+              "artifact": "choice-rationale-lot-24-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "02b46ecf8bc20705b9cdf0a398e5ccb067109aab693a0accc00a4170df7ea4e7",
+              "member": "candidate.jsonl.audit-events.jsonl",
+              "offset": 260706547,
+              "bytes": 7163,
+              "sha256": "2be81dc6d30b01682826455b46fb0fbc506be4d76c9ed0ab6b24121efb102200"
+            }
+          }
+        },
+        {
+          "id": "FUIT:L6:action:174",
+          "level": 6,
+          "sequence": 174,
+          "kind": "action",
+          "texts": {
+            "reason": "The return of action 173 supported the prediction. The measured pattern supports the shortest route. The modeled route may reach 2 remaining sprites over 17 commands. 11 projected cells are less than 12 observed cells. The selected movement prepares the next capture.",
+            "expectation": null,
+            "result": "27 pixels changed. The return supported the prediction after Right."
+          },
+          "locations": {
+            "detail": {
+              "artifact": "choice-rationale-lot-24-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "02b46ecf8bc20705b9cdf0a398e5ccb067109aab693a0accc00a4170df7ea4e7",
+              "member": "candidate.jsonl.audit.jsonl",
+              "offset": 175404511,
+              "bytes": 392150,
+              "sha256": "b54ca067d3869083318d280c714892c6bf9accb79e733a3fdbcd34024848b8a0"
+            },
+            "executed": {
+              "artifact": "choice-rationale-lot-24-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "02b46ecf8bc20705b9cdf0a398e5ccb067109aab693a0accc00a4170df7ea4e7",
+              "member": "candidate.jsonl.audit-events.jsonl",
+              "offset": 302488336,
+              "bytes": 304951,
+              "sha256": "2f7cebf78c94a2b4623bef92a30ca5227c281eb5546e22460d4149a3866b559f"
+            },
+            "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:174:frame:6471bca06c366877",
+            "sourceChoiceSha256": "d3e8d135d98e61930961942a5bc320df36030a6e4be080993aace81435154899",
+            "knownCitedEvidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:165:frame:8bc91c0741c751f0",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:161:frame:5ab6e1a48cb35c73",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:162:frame:71cbcb9a3424349c",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:163:frame:ea704245b90dda37",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:164:frame:3ea151e9685a525d",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:174:frame:6471bca06c366877"
+            ],
+            "citedEvidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:165:frame:8bc91c0741c751f0",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:161:frame:5ab6e1a48cb35c73",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:162:frame:71cbcb9a3424349c",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:163:frame:ea704245b90dda37",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:164:frame:3ea151e9685a525d",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:174:frame:6471bca06c366877"
+            ],
+            "beforeSha256": "df98e32a08dcaefa32fea0415b6325d60f81d4fa6aa2f15622cfd9c0771f8692",
+            "publicCommandSha256": "fe94ccbd074bb18b213f513152e3e3d0503e3746292df1d92bdd30aa4aaaee76",
+            "acquired": {
+              "artifact": "choice-rationale-lot-24-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "02b46ecf8bc20705b9cdf0a398e5ccb067109aab693a0accc00a4170df7ea4e7",
+              "member": "candidate.jsonl.audit-events.jsonl",
+              "offset": 302793287,
+              "bytes": 81805,
+              "sha256": "8f6f92a69f6d2b0c056028b6a0950b84e3bfb8585747977a5c427257870d7a17"
+            }
+          }
+        }
+      ],
+      "existingFieldReview": {
+        "reason": {
+          "reviewed": 3,
+          "composedInReviewedSamples": 3,
+          "finding": "The reasons preserve planning uncertainty and movement purpose but omit the chosen forecast, concrete obstacle preparation and final capture location."
+        },
+        "expectation": {
+          "reviewed": 3,
+          "composedInReviewedSamples": 0,
+          "finding": "All three sampled Check fields are absent, including the alternative response test and final no-moving-target expectation."
+        },
+        "result": {
+          "reviewed": 3,
+          "composedInReviewedSamples": 3,
+          "finding": "The dynamic results preserve supported/refuted labels but not actual actor/target positions. A190 is completion without the last target gone from the occupied tile."
+        }
+      },
+      "existingQuestions": [
+        "Which target response contradicted the initial hypothesis, and why does SIC now favor another direction order?",
+        "Which obstacle will be picked up next, and which final blockers leave the last target no retreat?"
+      ]
+    },
+    {
+      "code": "G50T",
+      "existingRating": 2,
+      "reviewExtent": "sampled",
+      "reviewedSamples": [
+        "G50T:L1:action:1",
+        "G50T:L7:action:301",
+        "G50T:L2:action:28"
+      ],
+      "reviewCoverage": {
+        "reviewedSamples": 3,
+        "totalOperations": 301,
+        "sampledVariants": 3,
+        "observedVariants": 15,
+        "completedLevels": 7,
+        "targetLevels": 7
+      },
+      "nativeReceipt": {
+        "kind": "github_actions_native_replay",
+        "runId": 48395000648,
+        "receiptPath": "docs/diagnostics/sic-choice-rationale-109/candidate-f-native-receipts/G50T.json",
+        "receiptSha256": "fc0162b4546dbebb4951e14e3efa6b03edaebc251e38cc6d23fd14335085122c",
+        "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+        "sourceDirty": false,
+        "sourceTreeFingerprint": "27c8a9cb42c9cf3ce60cabf6d2b2a971bfa94d062b6e56ac9c84398cbdfb3f16",
+        "startLevel": 1,
+        "parallelWorkers": 1,
+        "levels": 7,
+        "target": 7,
+        "actions": 301,
+        "recoveries": {
+          "reset": 0,
+          "undo": 0
+        },
+        "status": "stopped",
+        "reason": "target_levels_completed"
+      },
+      "focus": "G50T:L7:action:301",
+      "producer": "replay-access.ts → choice-route-rationales.ts::replayChoiceRationale ; contrôle réutilisé commun",
+      "producerScope": "Family-specific semantic constructor in a shared source file; changes affecting generic control selection, grammar, rendering, shared return composition or other families need common integration.",
+      "lostLink": "Un contact lié à une obstruction remplace la traversée finale enregistrée, ses deux contacts maintenus et sa destination.",
+      "proposedTest": "Reprendre le pas de rejeu 17 dans la preuve native, les deux appuis simultanés et le transfert observé ; distinguer préparation, maintien et traversée.",
+      "exactFTextsAndProofs": [
+        {
+          "id": "G50T:L1:action:1",
+          "level": 1,
+          "sequence": 1,
+          "kind": "action",
+          "texts": {
+            "reason": "The approach requires the unmeasured displacement so Up ranks first among 5 untested commands to measure the movement.",
+            "expectation": null,
+            "result": "The board did not change after Up."
+          },
+          "locations": {
+            "detail": {
+              "artifact": "choice-rationale-lot-07-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "0052d42992b9fac1e974da4931636c75b16a5a662b50adee401baaede6801281",
+              "member": "candidate.jsonl.audit.jsonl",
+              "offset": 0,
+              "bytes": 70672,
+              "sha256": "654ad1f5759e7e1ba0782100e2d9aa6d6bc8a489f4827aa6c5a61361b7e5eabe"
+            },
+            "executed": {
+              "artifact": "choice-rationale-lot-07-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "0052d42992b9fac1e974da4931636c75b16a5a662b50adee401baaede6801281",
+              "member": "candidate.jsonl.audit-events.jsonl",
+              "offset": 0,
+              "bytes": 51571,
+              "sha256": "257165c9e07f5141ba2e4254d6ab368e1b4f1abd1a551ac2dd2a390662ae99a5"
+            },
+            "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:f79ab0e9d856fdf8",
+            "sourceChoiceSha256": "921443fb93a9063fdb3c8f687be63757397cfb021d64c077b8907d695e7cc278",
+            "knownCitedEvidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:f79ab0e9d856fdf8"
+            ],
+            "citedEvidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:f79ab0e9d856fdf8"
+            ],
+            "beforeSha256": "067f8086ce47981ee50ba576ecb08c231c0ad4134665e6e1af0078689a4536db",
+            "publicCommandSha256": "037c9214eef74cc3887f3a4f085b4e17d76280dafd273b0ee160c09c4ba1cfd4",
+            "acquired": {
+              "artifact": "choice-rationale-lot-07-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "0052d42992b9fac1e974da4931636c75b16a5a662b50adee401baaede6801281",
+              "member": "candidate.jsonl.audit-events.jsonl",
+              "offset": 51571,
+              "bytes": 5771,
+              "sha256": "ae38c92aed31061fffaeac7301550222b9ffa0514a762a40d5500c6a76b80eb6"
+            }
+          }
+        },
+        {
+          "id": "G50T:L7:action:301",
+          "level": 7,
+          "sequence": 301,
+          "kind": "action",
+          "texts": {
+            "reason": "The visible line connects the contact and the remote obstruction so check whether the contact may change the remote obstruction.",
+            "expectation": null,
+            "result": "SIC completed level 7."
+          },
+          "locations": {
+            "detail": {
+              "artifact": "choice-rationale-lot-07-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "0052d42992b9fac1e974da4931636c75b16a5a662b50adee401baaede6801281",
+              "member": "candidate.jsonl.audit.jsonl",
+              "offset": 149841690,
+              "bytes": 472305,
+              "sha256": "6de9f600019103fe6f86bcc22943740ed8368980b0892d3ac02b69e30741dd17"
+            },
+            "executed": {
+              "artifact": "choice-rationale-lot-07-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "0052d42992b9fac1e974da4931636c75b16a5a662b50adee401baaede6801281",
+              "member": "candidate.jsonl.audit-events.jsonl",
+              "offset": 146815738,
+              "bytes": 351567,
+              "sha256": "071fd50094fd4ef30c7913a8bf994fb5e10f5abc2e8e155334c7164ab6073ca9"
+            },
+            "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:301:frame:db85b233eb4816c9",
+            "sourceChoiceSha256": "105f46cff0fc062d53fc73cdf9fd61a988b0ef4ee0c82f99e7833b500f561d1c",
+            "knownCitedEvidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:301:frame:db85b233eb4816c9",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:262:frame:8fe052d49271b652",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:269:frame:4178ab75224e638d",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:270:frame:8e3b6062503e6359",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:284:frame:0a0fe3516d895779",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:285:frame:14dd760e7848ffda",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:296:frame:43b40204df5e3523",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:297:frame:9b67460898e77588",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:298:frame:b7ab3fdbf71e936e",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:299:frame:83cc87038a162b22",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:300:frame:6f40481ad9c3ab31",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:293:frame:4920921e3e3e9d9d",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:295:frame:934cee823c5e96fb"
+            ],
+            "citedEvidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:301:frame:db85b233eb4816c9",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:262:frame:8fe052d49271b652",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:269:frame:4178ab75224e638d",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:270:frame:8e3b6062503e6359",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:284:frame:0a0fe3516d895779",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:285:frame:14dd760e7848ffda",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:296:frame:43b40204df5e3523",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:297:frame:9b67460898e77588",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:298:frame:b7ab3fdbf71e936e",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:299:frame:83cc87038a162b22",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:300:frame:6f40481ad9c3ab31",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:293:frame:4920921e3e3e9d9d",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:295:frame:934cee823c5e96fb"
+            ],
+            "beforeSha256": "d02ff194f239e5912a564ebfdf793ef2abd1268eb6c540e20da55464d9478823",
+            "publicCommandSha256": "a22883e93273fa52419f3f34bb7e1125f2cd14a1f32561e419adc15324916c4b",
+            "acquired": {
+              "artifact": "choice-rationale-lot-07-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "0052d42992b9fac1e974da4931636c75b16a5a662b50adee401baaede6801281",
+              "member": "candidate.jsonl.audit-events.jsonl",
+              "offset": 147167305,
+              "bytes": 122214,
+              "sha256": "c948acecda53067dc209cf7294916ed0a65a4adbec4be745b658ceba4ef03bcf"
+            }
+          }
+        }
+      ],
+      "existingFieldReview": {
+        "reason": {
+          "reviewed": 3,
+          "composedInReviewedSamples": 3,
+          "finding": "A28 is a clear transfer test; A301 must explain the actual recorded crossing sequence rather than generic linked contact."
+        },
+        "expectation": {
+          "reviewed": 3,
+          "composedInReviewedSamples": 1,
+          "finding": "Only A28 has a composed Check, and it omits the older peer-stability check."
+        },
+        "result": {
+          "reviewed": 3,
+          "composedInReviewedSamples": 3,
+          "finding": "A28 explicitly rejects a new arrival. A1 reports unchanged board; A301 states only completion."
+        }
+      },
+      "existingQuestions": [
+        "Which two contacts must remain held when the controlled piece crosses?",
+        "How did the observed transfer establish the destination for replay step17?"
+      ]
+    },
+    {
+      "code": "GIGO",
+      "existingRating": 2.1,
+      "reviewExtent": "sampled",
+      "reviewedSamples": [
+        "GIGO:L1:action:1",
+        "GIGO:L6:action:70",
+        "GIGO:L4:action:27"
+      ],
+      "reviewCoverage": {
+        "reviewedSamples": 3,
+        "totalOperations": 70,
+        "sampledVariants": 3,
+        "observedVariants": 21,
+        "completedLevels": 6,
+        "targetLevels": 6
+      },
+      "nativeReceipt": {
+        "kind": "github_actions_native_replay",
+        "runId": 48395000648,
+        "receiptPath": "docs/diagnostics/sic-choice-rationale-109/candidate-f-native-receipts/GIGO.json",
+        "receiptSha256": "70feba092f4f69c60969edd4044ea385293e7a4f4e889e8b24c0613ac0900ea7",
+        "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+        "sourceDirty": false,
+        "sourceTreeFingerprint": "27c8a9cb42c9cf3ce60cabf6d2b2a971bfa94d062b6e56ac9c84398cbdfb3f16",
+        "startLevel": 1,
+        "parallelWorkers": 1,
+        "levels": 6,
+        "target": 6,
+        "actions": 70,
+        "recoveries": {
+          "reset": 0,
+          "undo": 0
+        },
+        "status": "stopped",
+        "reason": "target_levels_completed"
+      },
+      "focus": "GIGO:L4:action:27",
+      "producer": "nested-passage.ts → choice-spatial-rationales.ts::nestedPassageChoice",
+      "producerScope": "Family-specific semantic constructor in a shared source file; changes affecting generic control selection, grammar, rendering, shared return composition or other families need common integration.",
+      "lostLink": "L'écart 3→2 pixels et quatre salles emportées ne localisent ni la salle choisie ni l'ouverture actuelle et celle obtenue par la suite.",
+      "proposedTest": "Comparer emplacement immédiat et arrangement final ; attacher dimensions/ouverture/source/sortie aux faits géométriques retenus et vérifier la ligne finale à A70.",
+      "exactFTextsAndProofs": [
+        {
+          "id": "GIGO:L1:action:1",
+          "level": 1,
+          "sequence": 1,
+          "kind": "action",
+          "texts": {
+            "reason": "The projected passage requires the aligned opening and the projected gap of 4 pixels is less than the current gap of 6 pixels. The same movement carries 2 enclosed rooms. The current model excludes the other shift.",
+            "expectation": null,
+            "result": "584 pixels changed. The return supported the prediction after Down."
+          },
+          "locations": {
+            "detail": {
+              "artifact": "choice-rationale-lot-19-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "6232269d0d9b08436a46c0169096fa9ec99453e96f00cd2ea2e08adb4cf346d8",
+              "member": "candidate.jsonl.audit.jsonl",
+              "offset": 231049042,
+              "bytes": 103884,
+              "sha256": "6aa08f33544b5ba3c58253d7efd73f617ed08ff36fd295dada2f8cecb2cf33d8"
+            },
+            "executed": {
+              "artifact": "choice-rationale-lot-19-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "6232269d0d9b08436a46c0169096fa9ec99453e96f00cd2ea2e08adb4cf346d8",
+              "member": "candidate.jsonl.audit-events.jsonl",
+              "offset": 458570390,
+              "bytes": 79195,
+              "sha256": "b00c573af04735e58aa7b9ee5cf5a65ecfb99a5f8c572aa55c2308de9f9c8187"
+            },
+            "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:7e07e56969825161",
+            "sourceChoiceSha256": "2b62b78124898d4e1c02118cb585fe5f1c3a8797b5a28ae9295a2fb0f2403592",
+            "knownCitedEvidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:7e07e56969825161"
+            ],
+            "citedEvidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:7e07e56969825161"
+            ],
+            "beforeSha256": "5e5e54e39a81fefa8281c8d96aef8b3aa15de700d23f47017f6bc605cdcf9c87",
+            "publicCommandSha256": "9e7e65453739bbc64ba155eed18a37bd5fb1196c7f29ded1da660b94414d7ad8",
+            "acquired": {
+              "artifact": "choice-rationale-lot-19-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "6232269d0d9b08436a46c0169096fa9ec99453e96f00cd2ea2e08adb4cf346d8",
+              "member": "candidate.jsonl.audit-events.jsonl",
+              "offset": 458649585,
+              "bytes": 14023,
+              "sha256": "ad4825052f4011ad915287fa078b5e1e78486f4df1e3ad971fc5af43dd2564da"
+            }
+          }
+        },
+        {
+          "id": "GIGO:L4:action:27",
+          "level": 4,
+          "sequence": 27,
+          "kind": "action",
+          "texts": {
+            "reason": "The projected passage requires the aligned opening and the projected gap of 2 pixels is less than the current gap of 3 pixels. The same movement carries 4 enclosed rooms. The search found the complete route over 11 commands.",
+            "expectation": null,
+            "result": "371 pixels changed. The return supported the prediction after Left."
+          },
+          "locations": {
+            "detail": {
+              "artifact": "choice-rationale-lot-19-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "6232269d0d9b08436a46c0169096fa9ec99453e96f00cd2ea2e08adb4cf346d8",
+              "member": "candidate.jsonl.audit.jsonl",
+              "offset": 238316000,
+              "bytes": 498300,
+              "sha256": "292b036d84bca2248b6fe27324f83f0f21072d37afd867a05321036e930fadf2"
+            },
+            "executed": {
+              "artifact": "choice-rationale-lot-19-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "6232269d0d9b08436a46c0169096fa9ec99453e96f00cd2ea2e08adb4cf346d8",
+              "member": "candidate.jsonl.audit-events.jsonl",
+              "offset": 465557225,
+              "bytes": 348861,
+              "sha256": "506f4e581a88713f12f278a0741765f0484464f29e533e547de0ac3142435c6d"
+            },
+            "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:27:frame:ecf48aa040b0b50b",
+            "sourceChoiceSha256": "73d8250f6fb337f63e008199862280167d7e9bd70013d738c5cb565ec40e0509",
+            "knownCitedEvidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:27:frame:ecf48aa040b0b50b"
+            ],
+            "citedEvidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:27:frame:ecf48aa040b0b50b"
+            ],
+            "beforeSha256": "54e21934362f2d10bfd20976f98dd3afff9ab8c758b336156e2561f4593f3e97",
+            "publicCommandSha256": "a22883e93273fa52419f3f34bb7e1125f2cd14a1f32561e419adc15324916c4b",
+            "acquired": {
+              "artifact": "choice-rationale-lot-19-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "6232269d0d9b08436a46c0169096fa9ec99453e96f00cd2ea2e08adb4cf346d8",
+              "member": "candidate.jsonl.audit-events.jsonl",
+              "offset": 465906086,
+              "bytes": 95544,
+              "sha256": "eee3ec8d0ba1713bb62a53e733d4c9421008dd740798c1c2c34b972cf10019f1"
+            }
+          }
+        }
+      ],
+      "existingFieldReview": {
+        "reason": {
+          "reviewed": 3,
+          "composedInReviewedSamples": 3,
+          "finding": "Gap reduction is useful; name the selected room and distinguish immediate opening movement from the final crossing."
+        },
+        "expectation": {
+          "reviewed": 3,
+          "composedInReviewedSamples": 0,
+          "finding": "All three composed expectations are absent."
+        },
+        "result": {
+          "reviewed": 3,
+          "composedInReviewedSamples": 3,
+          "finding": "584/371 pixels with a generic supported prediction replace wall/opening/source changes. The final continuous source-to-exit line is omitted."
+        }
+      },
+      "existingQuestions": [
+        "Which room and opening should I watch during the shift?",
+        "Where is the opening now, where will later moves put it, and did the final line pass through it?"
+      ]
+    },
+    {
+      "code": "HOLE",
+      "existingRating": 2.1,
+      "reviewExtent": "sampled",
+      "reviewedSamples": [
+        "HOLE:L1:action:1",
+        "HOLE:L6:action:78",
+        "HOLE:L5:action:43"
+      ],
+      "reviewCoverage": {
+        "reviewedSamples": 3,
+        "totalOperations": 78,
+        "sampledVariants": 3,
+        "observedVariants": 9,
+        "completedLevels": 6,
+        "targetLevels": 6
+      },
+      "nativeReceipt": {
+        "kind": "github_actions_native_replay",
+        "runId": 48395000648,
+        "receiptPath": "docs/diagnostics/sic-choice-rationale-109/candidate-f-native-receipts/HOLE.json",
+        "receiptSha256": "209a0b5d4e0ac1d7fc155ed5c67d59dc6e643fa97372ca955e4f0ba1258d4616",
+        "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+        "sourceDirty": false,
+        "sourceTreeFingerprint": "27c8a9cb42c9cf3ce60cabf6d2b2a971bfa94d062b6e56ac9c84398cbdfb3f16",
+        "startLevel": 1,
+        "parallelWorkers": 1,
+        "levels": 6,
+        "target": 6,
+        "actions": 78,
+        "recoveries": {
+          "reset": 0,
+          "undo": 0
+        },
+        "status": "stopped",
+        "reason": "target_levels_completed"
+      },
+      "focus": "HOLE:L5:action:43",
+      "producer": "legend-recolor.ts → choice-visual-rationales.ts::legendRecolorChoice",
+      "producerScope": "Family-specific semantic constructor in a shared source file; changes affecting generic control selection, grammar, rendering, shared return composition or other families need common integration.",
+      "lostLink": "La région partiellement coupée avec cinq poches et l'exemple correspondant ne sont pas identifiables ; cinq propositions sont accumulées.",
+      "proposedTest": "Nommer un repère unique de région et d'exemple ; distinguer sélection de la couleur, coloration et conservation de la légende. Tester particulièrement le contour tronqué.",
+      "exactFTextsAndProofs": [
+        {
+          "id": "HOLE:L1:action:1",
+          "level": 1,
+          "sequence": 1,
+          "kind": "action",
+          "texts": {
+            "reason": "The selected region and the matching example have 0 pockets and the enclosed region ranks first among 3 unfilled regions and the active pigment differs from the blue pigment so the blue swatch can prepare the matching mark.",
+            "expectation": null,
+            "result": "44 pixels changed. The return supported the prediction after Click."
+          },
+          "locations": {
+            "detail": {
+              "artifact": "choice-rationale-lot-25-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "6ccfed6397a3f15209876933c62c02f1f85581c2dc33a8099c26502556df52cf",
+              "member": "candidate.jsonl.audit.jsonl",
+              "offset": 152735413,
+              "bytes": 77303,
+              "sha256": "08e2f70c4a9a409ac87e8ebfa15d0e00ddd40339cba40e40bcd64f15605d0bf8"
+            },
+            "executed": {
+              "artifact": "choice-rationale-lot-25-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "6ccfed6397a3f15209876933c62c02f1f85581c2dc33a8099c26502556df52cf",
+              "member": "candidate.jsonl.audit-events.jsonl",
+              "offset": 300692853,
+              "bytes": 56306,
+              "sha256": "0c40587f2ec67f96049727b66cb9dcb9b961f204d4835f962dfe50ca1a3809a7"
+            },
+            "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:e4e1a575a19b1589",
+            "sourceChoiceSha256": "226d46dc0679e8ca739937b287c5f5cbb0ba23aa1d175db6cc29e48d9a8f35d7",
+            "knownCitedEvidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:e4e1a575a19b1589"
+            ],
+            "citedEvidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:e4e1a575a19b1589"
+            ],
+            "beforeSha256": "022c0f22a51ee73e04d132e8ac1e0e000a5d9859131ae5e5b277eecf6d619862",
+            "publicCommandSha256": "e6c9bc8e9e08abd98dede3a21f1725685965ed40dee36751a06a8e925e9f625b",
+            "acquired": {
+              "artifact": "choice-rationale-lot-25-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "6ccfed6397a3f15209876933c62c02f1f85581c2dc33a8099c26502556df52cf",
+              "member": "candidate.jsonl.audit-events.jsonl",
+              "offset": 300749159,
+              "bytes": 7276,
+              "sha256": "382f83810169c19e6644a65e08f6dae2ba1b804ebecae223b59b326fadcb177a"
+            }
+          }
+        },
+        {
+          "id": "HOLE:L5:action:43",
+          "level": 5,
+          "sequence": 43,
+          "kind": "action",
+          "texts": {
+            "reason": "The selected region and the matching example have 5 pockets and the outline reaches the border and the enclosed region ranks first among 8 unfilled regions and the active pigment matches the magenta color of the example so the command can paint the unfilled region.",
+            "expectation": null,
+            "result": "340 pixels changed. The return supported the prediction after Click."
+          },
+          "locations": {
+            "detail": {
+              "artifact": "choice-rationale-lot-25-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "6ccfed6397a3f15209876933c62c02f1f85581c2dc33a8099c26502556df52cf",
+              "member": "candidate.jsonl.audit.jsonl",
+              "offset": 162368758,
+              "bytes": 266327,
+              "sha256": "592e1d683563579ee095ba3cfaa2e2d373ae34a4df1b8646780b5095a8a0557a"
+            },
+            "executed": {
+              "artifact": "choice-rationale-lot-25-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "6ccfed6397a3f15209876933c62c02f1f85581c2dc33a8099c26502556df52cf",
+              "member": "candidate.jsonl.audit-events.jsonl",
+              "offset": 309732938,
+              "bytes": 174728,
+              "sha256": "bf03e12460895a70dacfc70471b7aec4e5707c28776d665eef78ed56ae1c4e3d"
+            },
+            "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:43:frame:5dbaa7cf660671f5",
+            "sourceChoiceSha256": "5286a430406d51c2d89b46293d6a874af3c6d9c93a069384e6aa17dd6025609e",
+            "knownCitedEvidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:43:frame:5dbaa7cf660671f5",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:39:frame:878ac792a0ff41be",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:40:frame:b1d157d48e4cc2c1",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:41:frame:0c046100db3de5a8",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:42:frame:58b072ae32ac8cdd"
+            ],
+            "citedEvidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:43:frame:5dbaa7cf660671f5",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:39:frame:878ac792a0ff41be",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:40:frame:b1d157d48e4cc2c1",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:41:frame:0c046100db3de5a8",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:42:frame:58b072ae32ac8cdd"
+            ],
+            "beforeSha256": "590ff1ea6349c06c9b2ac7fe7a2a5c91b51e804a7373daf8a8094d4449da30df",
+            "publicCommandSha256": "6311dc3275c54a77badf67a39377c9ff62acaa2eb7f9ef5ecdedab52e4c640ad",
+            "acquired": {
+              "artifact": "choice-rationale-lot-25-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "6ccfed6397a3f15209876933c62c02f1f85581c2dc33a8099c26502556df52cf",
+              "member": "candidate.jsonl.audit-events.jsonl",
+              "offset": 309907666,
+              "bytes": 79953,
+              "sha256": "99a28b213928ff3d1cefdcb73ff94ea0b43e3a6ac614c81275a08de09201316e"
+            }
+          }
+        }
+      ],
+      "existingFieldReview": {
+        "reason": {
+          "reviewed": 3,
+          "composedInReviewedSamples": 3,
+          "finding": "Three reasons read: blue-swatch preparation, clipped five-pocket painting and final yellow pocket. Their object references are not unique."
+        },
+        "expectation": {
+          "reviewed": 3,
+          "composedInReviewedSamples": 0,
+          "finding": "All three absent although legacy checks name selection border, target color and preservation of differently assigned regions."
+        },
+        "result": {
+          "reviewed": 3,
+          "composedInReviewedSamples": 3,
+          "finding": "A1/A43 reduce selection/painting to 44/340 changed pixels; A78 loses the simultaneous region-to-example match and unchanged legend."
+        }
+      },
+      "existingQuestions": [
+        "Which outlined region and which example have the same number of pockets?",
+        "Did only regions assigned this color change, and did the legend stay unchanged?"
+      ]
+    },
+    {
+      "code": "ISOS",
+      "existingRating": 2,
+      "reviewExtent": "sampled",
+      "reviewedSamples": [
+        "ISOS:L1:action:1",
+        "ISOS:L6:action:33",
+        "ISOS:L1:action:2"
+      ],
+      "reviewCoverage": {
+        "reviewedSamples": 3,
+        "totalOperations": 33,
+        "sampledVariants": 3,
+        "observedVariants": 8,
+        "completedLevels": 6,
+        "targetLevels": 6
+      },
+      "nativeReceipt": {
+        "kind": "github_actions_native_replay",
+        "runId": 48395000648,
+        "receiptPath": "docs/diagnostics/sic-choice-rationale-109/candidate-f-native-receipts/ISOS.json",
+        "receiptSha256": "2168cd06373434c157792fd7b36798943b6f342038016ed87431227ca6189e3e",
+        "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+        "sourceDirty": false,
+        "sourceTreeFingerprint": "27c8a9cb42c9cf3ce60cabf6d2b2a971bfa94d062b6e56ac9c84398cbdfb3f16",
+        "startLevel": 1,
+        "parallelWorkers": 1,
+        "levels": 6,
+        "target": 6,
+        "actions": 33,
+        "recoveries": {
+          "reset": 0,
+          "undo": 0
+        },
+        "status": "stopped",
+        "reason": "target_levels_completed"
+      },
+      "focus": "ISOS:L1:action:2",
+      "producer": "facet-growth.ts → choice-structure-rationales.ts::facetGrowthRationale",
+      "producerScope": "Family-specific semantic constructor in a shared source file; changes affecting generic control selection, grammar, rendering, shared return composition or other families need common integration.",
+      "lostLink": "L'essai d'extension est raisonnable mais le retour en 89 pixels ne dit pas quelle hauteur a changé ni ce qui est resté fixe.",
+      "proposedTest": "Relire A1→A2 ; Check doit cibler sommet/faces/bases et Observed doit rendre la hauteur mesurée avant réemploi. À A33 identifier la dernière face au lieu de « 1 remaining piece ».",
+      "exactFTextsAndProofs": [
+        {
+          "id": "ISOS:L1:action:1",
+          "level": 1,
+          "sequence": 1,
+          "kind": "action",
+          "texts": {
+            "reason": "The shape of the example fits the empty region and the initial placement can preserve the free region for the lateral faces.",
+            "expectation": null,
+            "result": "76 pixels changed. The return supported the prediction after Click."
+          },
+          "locations": {
+            "detail": {
+              "artifact": "choice-rationale-lot-18-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "72a14b5df901b1b53108f6ed062c7604b2391d99af17d7ed44783419c8f9b3ca",
+              "member": "candidate.jsonl.audit.jsonl",
+              "offset": 145383153,
+              "bytes": 83220,
+              "sha256": "acad133254ae2a83c3d6080448e17f47e03674ea642fabc5d0b69cfd4c13f4ca"
+            },
+            "executed": {
+              "artifact": "choice-rationale-lot-18-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "72a14b5df901b1b53108f6ed062c7604b2391d99af17d7ed44783419c8f9b3ca",
+              "member": "candidate.jsonl.audit-events.jsonl",
+              "offset": 286028582,
+              "bytes": 59777,
+              "sha256": "1f15c14c4ced5bacd0fed334d6e4f26ea7a546110698f1b34a36f289b5bee1ce"
+            },
+            "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:2213b32effda75e6",
+            "sourceChoiceSha256": "ce305dfd09df431b181e9b619f003b34a76cd2d219e46f9a79daef119ede3d92",
+            "knownCitedEvidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:2213b32effda75e6"
+            ],
+            "citedEvidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:2213b32effda75e6"
+            ],
+            "beforeSha256": "763df6c6b7d3cb9928a1233a874a1661e4da7d611f073ec5e806d3034c4708e5",
+            "publicCommandSha256": "309681d1521defdf45f4fd376c29aedd3133b3cd5ab5f43230bdebd5564d636a",
+            "acquired": {
+              "artifact": "choice-rationale-lot-18-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "72a14b5df901b1b53108f6ed062c7604b2391d99af17d7ed44783419c8f9b3ca",
+              "member": "candidate.jsonl.audit-events.jsonl",
+              "offset": 286088359,
+              "bytes": 8747,
+              "sha256": "f73b984e74ac1a281ed89357440e3488580d1a92aa6efb2fb56aa16d76e6277f"
+            }
+          }
+        },
+        {
+          "id": "ISOS:L1:action:2",
+          "level": 1,
+          "sequence": 2,
+          "kind": "action",
+          "texts": {
+            "reason": "The matching face appeared and the observed height is less than the height of the reference and check whether the next click can extend the lateral faces.",
+            "expectation": null,
+            "result": "89 pixels changed. The return supported the prediction after Click."
+          },
+          "locations": {
+            "detail": {
+              "artifact": "choice-rationale-lot-18-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "72a14b5df901b1b53108f6ed062c7604b2391d99af17d7ed44783419c8f9b3ca",
+              "member": "candidate.jsonl.audit.jsonl",
+              "offset": 145466373,
+              "bytes": 89847,
+              "sha256": "9fa7a3a6072d896a7ef2dab91e8cf697ce061d9e6e6e4710036bc52d9c5c4770"
+            },
+            "executed": {
+              "artifact": "choice-rationale-lot-18-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "72a14b5df901b1b53108f6ed062c7604b2391d99af17d7ed44783419c8f9b3ca",
+              "member": "candidate.jsonl.audit-events.jsonl",
+              "offset": 286097106,
+              "bytes": 63536,
+              "sha256": "3277ff6515acfe1ee16d05f103ca512661096948b1d891e8e2e3e513d3c7d445"
+            },
+            "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:8f2c3fe42e94f45b",
+            "sourceChoiceSha256": "44bfaf86226ab5f56f6a492964f6d4cbd1f2071d1345b2427e19840d225e35e0",
+            "knownCitedEvidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:8f2c3fe42e94f45b"
+            ],
+            "citedEvidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:8f2c3fe42e94f45b"
+            ],
+            "beforeSha256": "8e951bcba3dc1a82cf9cf1c9c7e46062be52a07ee0f2b66f9ddee9367789da78",
+            "publicCommandSha256": "309681d1521defdf45f4fd376c29aedd3133b3cd5ab5f43230bdebd5564d636a",
+            "acquired": {
+              "artifact": "choice-rationale-lot-18-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "72a14b5df901b1b53108f6ed062c7604b2391d99af17d7ed44783419c8f9b3ca",
+              "member": "candidate.jsonl.audit-events.jsonl",
+              "offset": 286160642,
+              "bytes": 11283,
+              "sha256": "aa934a404118f8799a50789001b8b9b15a708f09a035a3c9858ee4ba6453434f"
+            }
+          }
+        }
+      ],
+      "existingFieldReview": {
+        "reason": {
+          "reviewed": 3,
+          "composedInReviewedSamples": 3,
+          "finding": "Seed placement and height testing have a purpose; the final repeated extension needs the particular missing face."
+        },
+        "expectation": {
+          "reviewed": 3,
+          "composedInReviewedSamples": 0,
+          "finding": "All sampled composed expectations are absent."
+        },
+        "result": {
+          "reviewed": 3,
+          "composedInReviewedSamples": 3,
+          "finding": "76/89 pixels plus supported prediction lose top-face appearance and measured extension; completion omits final faces/colors."
+        }
+      },
+      "existingQuestions": [
+        "Which top face and sides should I compare with the reference?",
+        "How far did the top rise, and did the bases and widths remain fixed?"
+      ]
+    },
+    {
+      "code": "KEYD",
+      "existingRating": 2,
+      "reviewExtent": "sampled",
+      "reviewedSamples": [
+        "KEYD:L1:action:1",
+        "KEYD:L6:action:153"
+      ],
+      "reviewCoverage": {
+        "reviewedSamples": 2,
+        "totalOperations": 153,
+        "sampledVariants": 2,
+        "observedVariants": 18,
+        "completedLevels": 6,
+        "targetLevels": 6
+      },
+      "nativeReceipt": {
+        "kind": "github_actions_native_replay",
+        "runId": 48395000648,
+        "receiptPath": "docs/diagnostics/sic-choice-rationale-109/candidate-f-native-receipts/KEYD.json",
+        "receiptSha256": "454aa45b2a2222a6fdde993533437eb8941b59c71e845c1a15d3f4c166a570f5",
+        "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+        "sourceDirty": false,
+        "sourceTreeFingerprint": "27c8a9cb42c9cf3ce60cabf6d2b2a971bfa94d062b6e56ac9c84398cbdfb3f16",
+        "startLevel": 1,
+        "parallelWorkers": 1,
+        "levels": 6,
+        "target": 6,
+        "actions": 153,
+        "recoveries": {
+          "reset": 0,
+          "undo": 0
+        },
+        "status": "stopped",
+        "reason": "target_levels_completed"
+      },
+      "focus": "KEYD:L1:action:1",
+      "producer": "inventory-access.ts → choice-access-rationales.ts::inventoryAccessChoice",
+      "producerScope": "Family-specific semantic constructor in a shared source file; changes affecting generic control selection, grammar, rendering, shared return composition or other families need common integration.",
+      "lostLink": "Le motif qui relie objet et passage est annoncé sans identifier leurs formes ni l'approche de quatre commandes.",
+      "proposedTest": "Distinguer marche préparatoire, contact de prise et transfert confirmé ; l'inventaire opaque ne doit pas devenir une acquisition certaine avant son retour.",
+      "exactFTextsAndProofs": [
+        {
+          "id": "KEYD:L1:action:1",
+          "level": 1,
+          "sequence": 1,
+          "kind": "action",
+          "texts": {
+            "reason": "The shape of the selected object matches the mark of the closed passage and the test of the transfer needs the contact so check whether the unmeasured control moves the piece toward the selected object.",
+            "expectation": null,
+            "result": "A pattern moved from pixel (11, 8) to pixel (16, 8)."
+          },
+          "locations": {
+            "detail": {
+              "artifact": "choice-rationale-lot-23-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "18f5379eb4b5fcb4d817bafeac69d37c50e9e4b3f18fa2d2c237b99df192758c",
+              "member": "candidate.jsonl.audit.jsonl",
+              "offset": 55134444,
+              "bytes": 86032,
+              "sha256": "161e6457b6558a33d6015f7688a3927d6fa44980577cfcc203eab7851a7e12db"
+            },
+            "executed": {
+              "artifact": "choice-rationale-lot-23-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "18f5379eb4b5fcb4d817bafeac69d37c50e9e4b3f18fa2d2c237b99df192758c",
+              "member": "candidate.jsonl.audit-events.jsonl",
+              "offset": 108648233,
+              "bytes": 67893,
+              "sha256": "41fe6d0ff5d0e7868b71f392b9b8d787ae6bf09e66b8914efd9afea7d4e96518"
+            },
+            "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:1968dffaf6bef933",
+            "sourceChoiceSha256": "cc23f9605e799bb335231898ae95232cb7db38d94dc7e7b62f57c3c8ad5b6c6d",
+            "knownCitedEvidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:1968dffaf6bef933"
+            ],
+            "citedEvidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:1968dffaf6bef933"
+            ],
+            "beforeSha256": "e1b94bc534e2c5a629b5ad73686786ac63bfafccfb69a5ea12ea10abec063e46",
+            "publicCommandSha256": "fe94ccbd074bb18b213f513152e3e3d0503e3746292df1d92bdd30aa4aaaee76",
+            "acquired": {
+              "artifact": "choice-rationale-lot-23-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "18f5379eb4b5fcb4d817bafeac69d37c50e9e4b3f18fa2d2c237b99df192758c",
+              "member": "candidate.jsonl.audit-events.jsonl",
+              "offset": 108716126,
+              "bytes": 5088,
+              "sha256": "6a929d110f356202b542f946b45f06ae95f787bd1a4ba6e5561bc613fd2d7f74"
+            }
+          }
+        }
+      ],
+      "existingFieldReview": {
+        "reason": {
+          "reviewed": 2,
+          "composedInReviewedSamples": 2,
+          "finding": "The role of a matching object is understandable, but the shape, location and immediate approach step need to be made concrete."
+        },
+        "expectation": {
+          "reviewed": 2,
+          "composedInReviewedSamples": 0,
+          "finding": "Both composed checks are absent; the old text asks what the command moves and whether the piece reaches the marked exit."
+        },
+        "result": {
+          "reviewed": 2,
+          "composedInReviewedSamples": 2,
+          "finding": "A1 names a translated pattern but not its appearance. A153 is official completion without the controlled piece at the marked exit and its vacated tile."
+        }
+      },
+      "existingQuestions": [
+        "Which object's shape matches which closed passage, and what will contact test about taking it?",
+        "Where is the final exit, and which returned piece position and reserve confirm this arrival?"
+      ]
+    },
+    {
+      "code": "SB26",
+      "existingRating": 2,
+      "reviewExtent": "sampled",
+      "reviewedSamples": [
+        "SB26:L6:action:86",
+        "SB26:L8:action:124"
+      ],
+      "reviewCoverage": {
+        "reviewedSamples": 2,
+        "totalOperations": 124,
+        "sampledVariants": 2,
+        "observedVariants": 7,
+        "completedLevels": 8,
+        "targetLevels": 8
+      },
+      "nativeReceipt": {
+        "kind": "github_actions_native_replay",
+        "runId": 48395000648,
+        "receiptPath": "docs/diagnostics/sic-choice-rationale-109/candidate-f-native-receipts/SB26.json",
+        "receiptSha256": "f29d42dab974c73ac7694383882a367e679ac81b270fb0d5154d0d7676d841a5",
+        "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+        "sourceDirty": false,
+        "sourceTreeFingerprint": "27c8a9cb42c9cf3ce60cabf6d2b2a971bfa94d062b6e56ac9c84398cbdfb3f16",
+        "startLevel": 1,
+        "parallelWorkers": 1,
+        "levels": 8,
+        "target": 8,
+        "actions": 124,
+        "recoveries": {
+          "reset": 0,
+          "undo": 0
+        },
+        "status": "stopped",
+        "reason": "target_levels_completed"
+      },
+      "focus": "SB26:L6:action:86",
+      "producer": "slot-transfer.ts → choice-structure-rationales.ts::slotTransferRationale",
+      "producerScope": "Family-specific semantic constructor in a shared source file; changes affecting generic control selection, grammar, rendering, shared return composition or other families need common integration.",
+      "lostLink": "Sélection du jeton magenta répétée quatre fois, mais case vide numéro 8 perdue.",
+      "proposedTest": "Exposer la case cible et sa référence ; Check de sélection conserve les contenus de cases, puis Check de placement les distingue. A124 garde les huit correspondances avant soumission.",
+      "exactFTextsAndProofs": [
+        {
+          "id": "SB26:L6:action:86",
+          "level": 6,
+          "sequence": 86,
+          "kind": "action",
+          "texts": {
+            "reason": "The magenta available tile matches the reference of the empty slot and the selected slot ranks first among the empty slots and the transfer of the magenta available tile requires the selection and the magenta available tile ranks first among 2 matching tiles with the order of the stock.",
+            "expectation": null,
+            "result": "20 pixels changed. The return supported the prediction after Click."
+          },
+          "locations": {
+            "detail": {
+              "artifact": "choice-rationale-lot-22-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "f9e1d32edd164a0e6e314f33e9761c2d41e67677b185a5087a1cb3d843fee12b",
+              "member": "candidate.jsonl.audit.jsonl",
+              "offset": 133153253,
+              "bytes": 280359,
+              "sha256": "98ca36adc28bbff077a47bb5ce62b06a1bcbda9c040fe71ce48bcf09a250c88a"
+            },
+            "executed": {
+              "artifact": "choice-rationale-lot-22-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "f9e1d32edd164a0e6e314f33e9761c2d41e67677b185a5087a1cb3d843fee12b",
+              "member": "candidate.jsonl.audit-events.jsonl",
+              "offset": 220471139,
+              "bytes": 194139,
+              "sha256": "e4cea51a5ed4001c9fe010e447b3de2e4da81cb75ca65267a0dee72644fcf379"
+            },
+            "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:86:frame:9caebdd28b5f32a1",
+            "sourceChoiceSha256": "4a9cd1930510206fbf8ab355bf5d01f515e5a813ef1931ee253678820332bb7c",
+            "knownCitedEvidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:86:frame:9caebdd28b5f32a1",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:72:frame:50d0a56e7e63954c",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:84:frame:5484e121c5ce3f3b",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:85:frame:15a9679388c243a7"
+            ],
+            "citedEvidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:86:frame:9caebdd28b5f32a1",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:72:frame:50d0a56e7e63954c",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:84:frame:5484e121c5ce3f3b",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:85:frame:15a9679388c243a7"
+            ],
+            "beforeSha256": "cf9900a674693bdc0c670dd65917481af35dd997c0e4c1a5d9b2b03d481c76c3",
+            "publicCommandSha256": "5c7ab6b9b22413a78a4c41122611cd96cb37014f35307b9f8373d4da8cd8775d",
+            "acquired": {
+              "artifact": "choice-rationale-lot-22-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "f9e1d32edd164a0e6e314f33e9761c2d41e67677b185a5087a1cb3d843fee12b",
+              "member": "candidate.jsonl.audit-events.jsonl",
+              "offset": 220665278,
+              "bytes": 79349,
+              "sha256": "98c9e5f0664a5a2bf41e13c3857287fa8555276c601c6bfdc3bda1122ef59110"
+            }
+          }
+        }
+      ],
+      "existingFieldReview": {
+        "reason": {
+          "reviewed": 2,
+          "composedInReviewedSamples": 2,
+          "finding": "Token/slot match and test of submission are present, with repetition and a missing slot identifier."
+        },
+        "expectation": {
+          "reviewed": 2,
+          "composedInReviewedSamples": 0,
+          "finding": "Both reviewed expectations are absent."
+        },
+        "result": {
+          "reviewed": 2,
+          "composedInReviewedSamples": 2,
+          "finding": "A86 counts pixels; A124 gives completion without the submitted matching sequence."
+        }
+      },
+      "existingQuestions": [
+        "Which empty slot requires the selected magenta token?",
+        "Did only the token selection change before placement, and did all eight submitted slots match?"
+      ]
+    },
+    {
+      "code": "SP80",
+      "existingRating": 1.9,
+      "reviewExtent": "sampled",
+      "reviewedSamples": [
+        "SP80:L1:action:1",
+        "SP80:L6:action:110",
+        "SP80:L6:action:82"
+      ],
+      "reviewCoverage": {
+        "reviewedSamples": 3,
+        "totalOperations": 110,
+        "sampledVariants": 3,
+        "observedVariants": 15,
+        "completedLevels": 6,
+        "targetLevels": 6
+      },
+      "nativeReceipt": {
+        "kind": "github_actions_native_replay",
+        "runId": 48395000648,
+        "receiptPath": "docs/diagnostics/sic-choice-rationale-109/candidate-f-native-receipts/SP80.json",
+        "receiptSha256": "326197a1531f5b08b0242be01eecf044a8dfe02720036bbc6f2b21d2d0ed673b",
+        "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+        "sourceDirty": false,
+        "sourceTreeFingerprint": "27c8a9cb42c9cf3ce60cabf6d2b2a971bfa94d062b6e56ac9c84398cbdfb3f16",
+        "startLevel": 1,
+        "parallelWorkers": 1,
+        "levels": 6,
+        "target": 6,
+        "actions": 110,
+        "recoveries": {
+          "reset": 0,
+          "undo": 0
+        },
+        "status": "stopped",
+        "reason": "target_levels_completed"
+      },
+      "focus": "SP80:L6:action:82",
+      "producer": "branch-alignment.ts → choice-motion-rationales.ts::branchAlignmentChoice",
+      "producerScope": "Family-specific semantic constructor in a shared source file; changes affecting generic control selection, grammar, rendering, shared return composition or other families need common integration.",
+      "lostLink": "Douze mouvements restent pour la barre ; zéro ouverture sur quatre après ce geste paraît contradictoire si le lecteur ignore que la préparation continue avant émission.",
+      "proposedTest": "Identifier barre droite, position prévue, deux branches déviées et accès gardé pour deux pièces ; séparer le prochain mouvement du lancement A110.",
+      "exactFTextsAndProofs": [
+        {
+          "id": "SP80:L1:action:1",
+          "level": 1,
+          "sequence": 1,
+          "kind": "action",
+          "texts": {
+            "reason": "The alignment requires the measured movement so the observed order ranks the untested control first among 5 untested controls.",
+            "expectation": null,
+            "result": "162 pixels changed. The return supported the prediction after Up."
+          },
+          "locations": {
+            "detail": {
+              "artifact": "choice-rationale-lot-19-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "6232269d0d9b08436a46c0169096fa9ec99453e96f00cd2ea2e08adb4cf346d8",
+              "member": "candidate.jsonl.audit.jsonl",
+              "offset": 268074718,
+              "bytes": 87564,
+              "sha256": "abcc4d30da64d4093ea3211b4ed27d7ab2608e3cfdadd3fd63bf3d983143cdf1"
+            },
+            "executed": {
+              "artifact": "choice-rationale-lot-19-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "6232269d0d9b08436a46c0169096fa9ec99453e96f00cd2ea2e08adb4cf346d8",
+              "member": "candidate.jsonl.audit-events.jsonl",
+              "offset": 528764312,
+              "bytes": 63604,
+              "sha256": "3a86cd16f0bf3fed09d890eff426286766772b49fec1580970fb874923d44baf"
+            },
+            "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:0ba719661c41cd3d",
+            "sourceChoiceSha256": "50fcbfad3049af1b873f0c410ebeca6151d2495ca626f81bbc7bd60f29148ff5",
+            "knownCitedEvidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:0ba719661c41cd3d"
+            ],
+            "citedEvidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:0ba719661c41cd3d"
+            ],
+            "beforeSha256": "3a7f809e3b361ed555501335ccdc3e1451f6a668283fe94a2511623b1d289e98",
+            "publicCommandSha256": "037c9214eef74cc3887f3a4f085b4e17d76280dafd273b0ee160c09c4ba1cfd4",
+            "acquired": {
+              "artifact": "choice-rationale-lot-19-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "6232269d0d9b08436a46c0169096fa9ec99453e96f00cd2ea2e08adb4cf346d8",
+              "member": "candidate.jsonl.audit-events.jsonl",
+              "offset": 528827916,
+              "bytes": 7195,
+              "sha256": "6284c96677071570610e3a41901cd9b00facb04e9356a3fc7e5f696324c59ff4"
+            }
+          }
+        },
+        {
+          "id": "SP80:L6:action:82",
+          "level": 6,
+          "sequence": 82,
+          "kind": "action",
+          "texts": {
+            "reason": "The return of action 81 supported the prediction. The selected piece may redirect the flow toward the lateral opening. The selected order preserves the access for 2 remaining pieces. The planned placement requires 12 remaining moves. The projected flow reaches 0 of 4 openings after the selected move.",
+            "expectation": null,
+            "result": "19 pixels changed. The return supported the prediction after Down."
+          },
+          "locations": {
+            "detail": {
+              "artifact": "choice-rationale-lot-19-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "6232269d0d9b08436a46c0169096fa9ec99453e96f00cd2ea2e08adb4cf346d8",
+              "member": "candidate.jsonl.audit.jsonl",
+              "offset": 290503629,
+              "bytes": 336157,
+              "sha256": "df68929223aa5f75399f447afcf4e2c4839bb0e6de5802a35e7f0c6eea89f3fc"
+            },
+            "executed": {
+              "artifact": "choice-rationale-lot-19-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "6232269d0d9b08436a46c0169096fa9ec99453e96f00cd2ea2e08adb4cf346d8",
+              "member": "candidate.jsonl.audit-events.jsonl",
+              "offset": 550001709,
+              "bytes": 231848,
+              "sha256": "29a9ee4c1e9d4d57ccf0cf28047264281520d728eb28d80e30029d68190317d8"
+            },
+            "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:82:frame:e6ca21076e984f2b",
+            "sourceChoiceSha256": "c63e21adafdcaa1f09b93ae1d807fc4689811bf4736110e41e5ca1463ed160d4",
+            "knownCitedEvidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:81:frame:3c5770191bcb6b00",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:76:frame:769bbd232240fa50",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:77:frame:cf4ad83a22af3ecb",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:78:frame:c9d7dd2ea7d565df",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:79:frame:f329dd30b2f3a32d",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:80:frame:67b7edef8dcf8e5f",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:82:frame:e6ca21076e984f2b"
+            ],
+            "citedEvidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:81:frame:3c5770191bcb6b00",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:76:frame:769bbd232240fa50",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:77:frame:cf4ad83a22af3ecb",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:78:frame:c9d7dd2ea7d565df",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:79:frame:f329dd30b2f3a32d",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:80:frame:67b7edef8dcf8e5f",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:82:frame:e6ca21076e984f2b"
+            ],
+            "beforeSha256": "4de46cdfa71652dc98e0f88a87ee1a1c48257764cc49cdd6b322e47ae6049760",
+            "publicCommandSha256": "9e7e65453739bbc64ba155eed18a37bd5fb1196c7f29ded1da660b94414d7ad8",
+            "acquired": {
+              "artifact": "choice-rationale-lot-19-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "6232269d0d9b08436a46c0169096fa9ec99453e96f00cd2ea2e08adb4cf346d8",
+              "member": "candidate.jsonl.audit-events.jsonl",
+              "offset": 550233557,
+              "bytes": 91002,
+              "sha256": "8951876d5acb338d88b8df670011e85c170557308e31e0236704b62b6e1505a8"
+            }
+          }
+        }
+      ],
+      "existingFieldReview": {
+        "reason": {
+          "reviewed": 3,
+          "composedInReviewedSamples": 3,
+          "finding": "Three sampled reasons across learning, directed placement and launch. Their roles are recognizable but spatial identities are missing."
+        },
+        "expectation": {
+          "reviewed": 3,
+          "composedInReviewedSamples": 0,
+          "finding": "All absent although legacy checks name highlighted bar, next cell, continued preparation and four flow-entry observations."
+        },
+        "result": {
+          "reviewed": 3,
+          "composedInReviewedSamples": 3,
+          "finding": "Counts replace the Up/Down movements; final completion replaces the witnessed flow filling the openings."
+        }
+      },
+      "existingQuestions": [
+        "Which straight bar must move twelve times, and which two branches will it redirect?",
+        "Why is zero-of-four coverage acceptable now, and when is the arrangement ready to release the flow?"
+      ]
+    },
+    {
+      "code": "SS03",
+      "existingRating": 2.5,
+      "reviewExtent": "sampled",
+      "reviewedSamples": [
+        "SS03:L1:action:1",
+        "SS03:L8:action:491",
+        "SS03:L8:action:343"
+      ],
+      "reviewCoverage": {
+        "reviewedSamples": 3,
+        "totalOperations": 491,
+        "sampledVariants": 3,
+        "observedVariants": 42,
+        "completedLevels": 8,
+        "targetLevels": 8
+      },
+      "nativeReceipt": {
+        "kind": "github_actions_native_replay",
+        "runId": 48395000648,
+        "receiptPath": "docs/diagnostics/sic-choice-rationale-109/candidate-f-native-receipts/SS03.json",
+        "receiptSha256": "21531ee2280899b1843fdc97fc4b9d9a50c5a7a6d7e2398d60fc4af14021b897",
+        "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+        "sourceDirty": false,
+        "sourceTreeFingerprint": "27c8a9cb42c9cf3ce60cabf6d2b2a971bfa94d062b6e56ac9c84398cbdfb3f16",
+        "startLevel": 1,
+        "parallelWorkers": 1,
+        "levels": 8,
+        "target": 8,
+        "actions": 491,
+        "recoveries": {
+          "reset": 0,
+          "undo": 0
+        },
+        "status": "stopped",
+        "reason": "target_levels_completed"
+      },
+      "focus": "SS03:L8:action:343",
+      "producer": "pull-circuit famille → choice-transport-rationales.ts::pullCircuitChoice",
+      "producerScope": "Family-specific semantic constructor in a shared source file; changes affecting generic control selection, grammar, rendering, shared return composition or other families need common integration.",
+      "lostLink": "Le Why donne les passages ouvert/fermé mais mélange la marche d'approche actuelle et la traction ultérieure ; le retour efface cinq changements physiques.",
+      "proposedTest": "Lire la séquence d'approche jusqu'à libération ; Check et Observed doivent conserver position de l'acteur, charge, appui relâché, passage ouvert et passage fermé.",
+      "exactFTextsAndProofs": [
+        {
+          "id": "SS03:L1:action:1",
+          "level": 1,
+          "sequence": 1,
+          "kind": "action",
+          "texts": {
+            "reason": "The effect of Up is unknown in this arrangement. Up and Down have no recorded test in this comparison. The test order ranks Up first. This comparison has 3 other inputs to test.",
+            "expectation": "Check whether Up changes the board. Compare the animation with the settled board. Check whether the available commands change.",
+            "result": "2 pixels changed."
+          },
+          "locations": {
+            "detail": {
+              "artifact": "choice-rationale-lot-16-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "3cbbd243be5fd043b7d88ab62a713cfa9b28afaaacd1258bd3e2ce02cce0925c",
+              "member": "candidate.jsonl.audit.jsonl",
+              "offset": 0,
+              "bytes": 88283,
+              "sha256": "50faaf4410091a3cfdede19e0b06943ff55e9d666be4e571743810ba6b4cfc47"
+            },
+            "executed": {
+              "artifact": "choice-rationale-lot-16-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "3cbbd243be5fd043b7d88ab62a713cfa9b28afaaacd1258bd3e2ce02cce0925c",
+              "member": "candidate.jsonl.audit-events.jsonl",
+              "offset": 0,
+              "bytes": 61414,
+              "sha256": "6c2b8d7e5c8e0bf3e5700849dc39e052aa61a112606722c7b955f832a5f2e85f"
+            },
+            "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:6f98abeead39c4e0",
+            "sourceChoiceSha256": "8d416ca9ba6a29f7ef4a9936084c6e7dc8cd2231f538ee4c4a81f105ffdd8131",
+            "knownCitedEvidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:6f98abeead39c4e0"
+            ],
+            "citedEvidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:6f98abeead39c4e0"
+            ],
+            "beforeSha256": "cd66c92aa2bcbf8c01a9e21bf199d74c4d01b738ab07ffce6878f8d50601c1fd",
+            "publicCommandSha256": "037c9214eef74cc3887f3a4f085b4e17d76280dafd273b0ee160c09c4ba1cfd4",
+            "acquired": {
+              "artifact": "choice-rationale-lot-16-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "3cbbd243be5fd043b7d88ab62a713cfa9b28afaaacd1258bd3e2ce02cce0925c",
+              "member": "candidate.jsonl.audit-events.jsonl",
+              "offset": 61414,
+              "bytes": 9514,
+              "sha256": "d8e3ea308f6dd216d07afd99bb9a7126ad40971b2c9bea077920bc0495c0bf57"
+            }
+          }
+        },
+        {
+          "id": "SS03:L8:action:343",
+          "level": 8,
+          "sequence": 343,
+          "kind": "action",
+          "texts": {
+            "reason": "The return of action 342 supported the prediction. The measured pull requires the adjacent piece at pixel (21, 27) and the free landing at pixel (27, 27). The current approach prepares the position at pixel (24, 27) to pull the piece to pixel (24, 27). The passage at pixel (27, 30) can open. The passage at pixel (36, 18) can close when the piece releases the control at pixel (21, 30). The later crossing requires the open passage at pixel (27, 30).",
+            "expectation": null,
+            "result": "27 pixels changed. The return supported the prediction after Up."
+          },
+          "locations": {
+            "detail": {
+              "artifact": "choice-rationale-lot-16-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "3cbbd243be5fd043b7d88ab62a713cfa9b28afaaacd1258bd3e2ce02cce0925c",
+              "member": "candidate.jsonl.audit.jsonl",
+              "offset": 96393906,
+              "bytes": 330285,
+              "sha256": "2863387d3d07644c16bf490a1ac643e7d6131e412dca20f777742b0597b5de9f"
+            },
+            "executed": {
+              "artifact": "choice-rationale-lot-16-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "3cbbd243be5fd043b7d88ab62a713cfa9b28afaaacd1258bd3e2ce02cce0925c",
+              "member": "candidate.jsonl.audit-events.jsonl",
+              "offset": 96382586,
+              "bytes": 265605,
+              "sha256": "c102de21b27427e39e22b1e9bd6e1bbfa6fe55cc7b178c3d1ab9af164b8108e6"
+            },
+            "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:343:frame:e16aa69ec4137661",
+            "sourceChoiceSha256": "d2bb4b6e65e8d9c49873e64515bdc9041db13bbba44ebf0feb8a9433dc6cdd9e",
+            "knownCitedEvidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:332:frame:69e2ee87d95a79ad",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:39:frame:8742fbe32459fa38",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:6:frame:95c88a880a6cb985",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:8a55b6e12475e2dd",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:f0b161688f7d4805",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:5:frame:8016eeb79ddc2d83",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:64:frame:96408d107eec5384",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:343:frame:e16aa69ec4137661"
+            ],
+            "citedEvidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:332:frame:69e2ee87d95a79ad",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:39:frame:8742fbe32459fa38",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:6:frame:95c88a880a6cb985",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:8a55b6e12475e2dd",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:f0b161688f7d4805",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:5:frame:8016eeb79ddc2d83",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:64:frame:96408d107eec5384",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:343:frame:e16aa69ec4137661"
+            ],
+            "beforeSha256": "0d75fa6e0f81da35011176014ab77eee2eecca08b84dbfa3ee66c1fd370dc736",
+            "publicCommandSha256": "037c9214eef74cc3887f3a4f085b4e17d76280dafd273b0ee160c09c4ba1cfd4",
+            "acquired": {
+              "artifact": "choice-rationale-lot-16-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "3cbbd243be5fd043b7d88ab62a713cfa9b28afaaacd1258bd3e2ce02cce0925c",
+              "member": "candidate.jsonl.audit-events.jsonl",
+              "offset": 96648191,
+              "bytes": 76110,
+              "sha256": "9aefeb8a20ab0d67745ac5563ba372bd108f875296ca88a405196e0e116498bc"
+            }
+          }
+        }
+      ],
+      "existingFieldReview": {
+        "reason": {
+          "reviewed": 3,
+          "composedInReviewedSamples": 3,
+          "finding": "Three reasons read, with a substantially more detailed release-and-passage explanation at A343 than the inherited sentence."
+        },
+        "expectation": {
+          "reviewed": 3,
+          "composedInReviewedSamples": 1,
+          "finding": "A1 composed check present; A343 and final A491 absent despite old checks naming actor, load and both opening/closing gates."
+        },
+        "result": {
+          "reviewed": 3,
+          "composedInReviewedSamples": 3,
+          "finding": "A343 reduces five concrete physical changes to 27 pixels and generic support; A491 drops the exit arrival with one still-held control."
+        }
+      },
+      "existingQuestions": [
+        "Which passage opens and which closes when this particular control is released?",
+        "Is this command moving the actor toward a later pull, and does a load still hold the necessary control when the exit is reached?"
+      ]
+    },
+    {
+      "code": "SS04",
+      "existingRating": 2.4,
+      "reviewExtent": "sampled",
+      "reviewedSamples": [
+        "SS04:L1:action:1",
+        "SS04:L8:action:443",
+        "SS04:L8:action:364",
+        "SS04:L4:reset:130"
+      ],
+      "reviewCoverage": {
+        "reviewedSamples": 4,
+        "totalOperations": 444,
+        "sampledVariants": 4,
+        "observedVariants": 23,
+        "completedLevels": 8,
+        "targetLevels": 8
+      },
+      "nativeReceipt": {
+        "kind": "github_actions_native_replay",
+        "runId": 48395000648,
+        "receiptPath": "docs/diagnostics/sic-choice-rationale-109/candidate-f-native-receipts/SS04.json",
+        "receiptSha256": "4f3cbbd2623480d97a36f0e04a2cc6b7bcfcb3902d51a1dd014793f716694a8e",
+        "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+        "sourceDirty": false,
+        "sourceTreeFingerprint": "27c8a9cb42c9cf3ce60cabf6d2b2a971bfa94d062b6e56ac9c84398cbdfb3f16",
+        "startLevel": 1,
+        "parallelWorkers": 1,
+        "levels": 8,
+        "target": 8,
+        "actions": 443,
+        "recoveries": {
+          "reset": 1,
+          "undo": 0
+        },
+        "status": "stopped",
+        "reason": "target_levels_completed"
+      },
+      "focus": "SS04:L8:action:443",
+      "producer": "bound-exchange famille → choice-transport-rationales.ts::boundExchangeChoice",
+      "producerScope": "Family-specific semantic constructor in a shared source file; changes affecting generic control selection, grammar, rendering, shared return composition or other families need common integration.",
+      "lostLink": "La dernière action parle d'un appui à maintenir alors que les faits indiquent l'arrivée de l'acteur à la sortie.",
+      "proposedTest": "Tester la priorité explicative du but terminal et la conservation réelle de l'appui ; à A364 relier le nouvel appui/passage à l'expérience, sans confondre prévision et retour.",
+      "exactFTextsAndProofs": [
+        {
+          "id": "SS04:L1:action:1",
+          "level": 1,
+          "sequence": 1,
+          "kind": "action",
+          "texts": {
+            "reason": "The effect of Up is unknown in this arrangement. Up and Down have no recorded test in this comparison. The test order ranks Up first. This comparison has 3 other inputs to test.",
+            "expectation": "Check whether Up changes the board. Compare the animation with the settled board. Check whether the available commands change.",
+            "result": "A pattern moved from pixel (15, 36) to pixel (15, 33)."
+          },
+          "locations": {
+            "detail": {
+              "artifact": "choice-rationale-lot-21-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "744e991e40ce0437cd5795a86b8b05b7e6d5575e3f71bc21e74949da4002a666",
+              "member": "candidate.jsonl.audit.jsonl",
+              "offset": 0,
+              "bytes": 88421,
+              "sha256": "b44d037972d4c3cecf85fbf543da7b85e2b0a1ec2328df1a21aaace1ad72c06f"
+            },
+            "executed": {
+              "artifact": "choice-rationale-lot-21-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "744e991e40ce0437cd5795a86b8b05b7e6d5575e3f71bc21e74949da4002a666",
+              "member": "candidate.jsonl.audit-events.jsonl",
+              "offset": 0,
+              "bytes": 61398,
+              "sha256": "b84576a9b5ecba57f0dd022f425707bf85ecce88d4d75618f5589a90885e1b48"
+            },
+            "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:93e2bd8bd7b3b193",
+            "sourceChoiceSha256": "6163d5146668f36e0a9d9018dc6ca2e666d5050ad7e3b9336713062fbf69b885",
+            "knownCitedEvidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:93e2bd8bd7b3b193"
+            ],
+            "citedEvidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:93e2bd8bd7b3b193"
+            ],
+            "beforeSha256": "02d0f9bb1fdedfe5eaceafc602c61b021e7c1880eb62564814e4ea5cb11c1ec1",
+            "publicCommandSha256": "037c9214eef74cc3887f3a4f085b4e17d76280dafd273b0ee160c09c4ba1cfd4",
+            "acquired": {
+              "artifact": "choice-rationale-lot-21-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "744e991e40ce0437cd5795a86b8b05b7e6d5575e3f71bc21e74949da4002a666",
+              "member": "candidate.jsonl.audit-events.jsonl",
+              "offset": 61398,
+              "bytes": 8922,
+              "sha256": "18214dd4422a0d7bd461715d3e3258aa06604c781c7a7c40d6eb87d701922271"
+            }
+          }
+        },
+        {
+          "id": "SS04:L8:action:443",
+          "level": 8,
+          "sequence": 443,
+          "kind": "action",
+          "texts": {
+            "reason": "The return of action 442 supported the prediction. The passage requires the held control at pixel (15, 33).",
+            "expectation": null,
+            "result": "SIC completed level 8."
+          },
+          "locations": {
+            "detail": {
+              "artifact": "choice-rationale-lot-21-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "744e991e40ce0437cd5795a86b8b05b7e6d5575e3f71bc21e74949da4002a666",
+              "member": "candidate.jsonl.audit.jsonl",
+              "offset": 151576521,
+              "bytes": 354894,
+              "sha256": "31a99a0c3b835848c339a35622bf38d1504902a14a8dedc267f441d7f80f1fec"
+            },
+            "executed": {
+              "artifact": "choice-rationale-lot-21-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "744e991e40ce0437cd5795a86b8b05b7e6d5575e3f71bc21e74949da4002a666",
+              "member": "candidate.jsonl.audit-events.jsonl",
+              "offset": 152729602,
+              "bytes": 272657,
+              "sha256": "1f86a18f132fccabc1009d9fd12158e22239856f29c42b655ff1725f7d5b44ef"
+            },
+            "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:444:frame:698a3fb7b14dcadc",
+            "sourceChoiceSha256": "3304bf797b08b33a461f17db28cd5118df6163a311d9a80a838e833b01c3a55c",
+            "knownCitedEvidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:430:frame:46d4b2a2f8c5a060",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:47:frame:bafd31714e252de9",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:52:frame:bbd7f61944709634",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:2f9c6293531dd791",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:e3a8b2c09e18d8f7",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:93d6cc86d381386c",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:5:frame:622def3e3367e76e",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:130:frame:a7c0bdf3c029f576",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:131:frame:073080b385d4d3fd",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:37:frame:5965b541a3411cb0",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:46:frame:d1ed3337d606bf7e",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:366:frame:a1a3980c25a4521d",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:444:frame:698a3fb7b14dcadc"
+            ],
+            "citedEvidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:430:frame:46d4b2a2f8c5a060",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:47:frame:bafd31714e252de9",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:52:frame:bbd7f61944709634",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:2f9c6293531dd791",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:e3a8b2c09e18d8f7",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:93d6cc86d381386c",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:5:frame:622def3e3367e76e",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:130:frame:a7c0bdf3c029f576",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:131:frame:073080b385d4d3fd",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:37:frame:5965b541a3411cb0",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:46:frame:d1ed3337d606bf7e",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:366:frame:a1a3980c25a4521d",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:444:frame:698a3fb7b14dcadc"
+            ],
+            "beforeSha256": "d37f31c29aae0f362315e987c366daed9eca0e7644bfc32d1b0de07692f163eb",
+            "publicCommandSha256": "9e7e65453739bbc64ba155eed18a37bd5fb1196c7f29ded1da660b94414d7ad8",
+            "acquired": {
+              "artifact": "choice-rationale-lot-21-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "744e991e40ce0437cd5795a86b8b05b7e6d5575e3f71bc21e74949da4002a666",
+              "member": "candidate.jsonl.audit-events.jsonl",
+              "offset": 153002259,
+              "bytes": 105882,
+              "sha256": "674974ea450c99dfce5b532b10aba737874c7bf3a10d6ce7b5cb8905b240a09f"
+            }
+          }
+        }
+      ],
+      "existingFieldReview": {
+        "reason": {
+          "reviewed": 4,
+          "composedInReviewedSamples": 4,
+          "finding": "The sample includes useful unknown-input and official-loss reasoning. The final action needs its exit-reaching purpose, and the pressure probe needs the part of the mechanism being tested."
+        },
+        "expectation": {
+          "reviewed": 4,
+          "composedInReviewedSamples": 2,
+          "finding": "A1 checks board/animation/commands and the reset checks the initial arrangement. A364/A443 lack composed checks for holding the control and reaching the exit."
+        },
+        "result": {
+          "reviewed": 4,
+          "composedInReviewedSamples": 4,
+          "finding": "A1 gives a translation but omits the matching purple shape and remaining control uncertainty. A364 loses the new foothold; A443 loses the exit arrival. The reset explicitly reports restoration."
+        }
+      },
+      "existingQuestions": [
+        "Which foothold appeared when the unresolved control was held, and what passage relation was learned?",
+        "Why does the final action explain a pressure control rather than the controlled piece reaching the recorded exit?",
+        "Which fatal Right choice will the restarted plan avoid?"
+      ]
+    },
+    {
+      "code": "SWCH",
+      "existingRating": 2.1,
+      "reviewExtent": "sampled",
+      "reviewedSamples": [
+        "SWCH:L1:action:1",
+        "SWCH:L6:action:198",
+        "SWCH:L6:action:160"
+      ],
+      "reviewCoverage": {
+        "reviewedSamples": 3,
+        "totalOperations": 198,
+        "sampledVariants": 3,
+        "observedVariants": 10,
+        "completedLevels": 6,
+        "targetLevels": 6
+      },
+      "nativeReceipt": {
+        "kind": "github_actions_native_replay",
+        "runId": 48395000648,
+        "receiptPath": "docs/diagnostics/sic-choice-rationale-109/candidate-f-native-receipts/SWCH.json",
+        "receiptSha256": "7c525411defdac8dd2468447a4df00015aabe559df26b63d35478a5a784e300e",
+        "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+        "sourceDirty": false,
+        "sourceTreeFingerprint": "27c8a9cb42c9cf3ce60cabf6d2b2a971bfa94d062b6e56ac9c84398cbdfb3f16",
+        "startLevel": 1,
+        "parallelWorkers": 1,
+        "levels": 6,
+        "target": 6,
+        "actions": 198,
+        "recoveries": {
+          "reset": 0,
+          "undo": 0
+        },
+        "status": "stopped",
+        "reason": "target_levels_completed"
+      },
+      "focus": "SWCH:L6:action:160",
+      "producer": "framed-contact.ts → choice-route-rationales.ts::framedChoiceRationale",
+      "producerScope": "Family-specific semantic constructor in a shared source file; changes affecting generic control selection, grammar, rendering, shared return composition or other families need common integration.",
+      "lostLink": "Le classement abstrait « farthest step » remplace la case sombre, la lumière atteinte en quatre commandes et la réserve de 39 déplacements.",
+      "proposedTest": "Avant : identifier case sombre, lumière et accès ouvert ; après : dire que cette nouvelle case est traversable si le retour l'établit. A198 conserve le test d'entrée après échec de simple contact.",
+      "exactFTextsAndProofs": [
+        {
+          "id": "SWCH:L1:action:1",
+          "level": 1,
+          "sequence": 1,
+          "kind": "action",
+          "texts": {
+            "reason": "The width of the piece and the color of the piece match the width of the frame and the color of the frame so check whether the selected control moves the piece over 1 cell.",
+            "expectation": null,
+            "result": "A pattern moved from pixel (15, 18) to pixel (20, 18). The return supported the prediction after Right."
+          },
+          "locations": {
+            "detail": {
+              "artifact": "choice-rationale-lot-26-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "b931d0142e8a4eb79043e6c5ff279cbf37d2debe176a3981fdb93fff9b768be8",
+              "member": "candidate.jsonl.audit.jsonl",
+              "offset": 65854675,
+              "bytes": 124513,
+              "sha256": "ea8f60f471db763585016d7e66364cf053f881b483dd85542e8fc2daca4813f1"
+            },
+            "executed": {
+              "artifact": "choice-rationale-lot-26-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "b931d0142e8a4eb79043e6c5ff279cbf37d2debe176a3981fdb93fff9b768be8",
+              "member": "candidate.jsonl.audit-events.jsonl",
+              "offset": 131461440,
+              "bytes": 105694,
+              "sha256": "04b27fafc3cacb0d7307a27b21c278d7c75b3d939d222b367d79ed6c9c2e55cf"
+            },
+            "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:2a01379c598b3d70",
+            "sourceChoiceSha256": "d04ac05558814418d5bc001d978bd1e3e0a17d4dc3265f8f6974a922803e8300",
+            "knownCitedEvidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:2a01379c598b3d70"
+            ],
+            "citedEvidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:2a01379c598b3d70"
+            ],
+            "beforeSha256": "231e7728743d4e0c53cdfb717a58f81b59aca4f26301d65b483010eb49fd961c",
+            "publicCommandSha256": "fe94ccbd074bb18b213f513152e3e3d0503e3746292df1d92bdd30aa4aaaee76",
+            "acquired": {
+              "artifact": "choice-rationale-lot-26-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "b931d0142e8a4eb79043e6c5ff279cbf37d2debe176a3981fdb93fff9b768be8",
+              "member": "candidate.jsonl.audit-events.jsonl",
+              "offset": 131567134,
+              "bytes": 5705,
+              "sha256": "7760944b1d71c8145bde56de2a6a614647d65209fbacee3965ba74727d5e1e2e"
+            }
+          }
+        },
+        {
+          "id": "SWCH:L6:action:160",
+          "level": 6,
+          "sequence": 160,
+          "kind": "action",
+          "texts": {
+            "reason": "Check whether the piece enters the unmeasured cell because the projected route requires the unmeasured floor to reach the selected control and the search ranks the farthest step first among the same route.",
+            "expectation": null,
+            "result": "A pattern moved from pixel (20, 28) to pixel (20, 33)."
+          },
+          "locations": {
+            "detail": {
+              "artifact": "choice-rationale-lot-26-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "b931d0142e8a4eb79043e6c5ff279cbf37d2debe176a3981fdb93fff9b768be8",
+              "member": "candidate.jsonl.audit.jsonl",
+              "offset": 110109745,
+              "bytes": 299238,
+              "sha256": "c0aee8660e3a2eda6b298c826bf8b625ce3026090e6673cbab03902c848e483a"
+            },
+            "executed": {
+              "artifact": "choice-rationale-lot-26-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "b931d0142e8a4eb79043e6c5ff279cbf37d2debe176a3981fdb93fff9b768be8",
+              "member": "candidate.jsonl.audit-events.jsonl",
+              "offset": 175640552,
+              "bytes": 216045,
+              "sha256": "3ad6cd3d7b7c7d31c261ff5f64e1f5831080528b169f4239bb534be1fa5c8b68"
+            },
+            "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:160:frame:a9e8746c25aabbf3",
+            "sourceChoiceSha256": "9676dc426b6c0c898baac39bbfc54add0ce752c9d76819a1107ee1a723661f74",
+            "knownCitedEvidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:160:frame:a9e8746c25aabbf3",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:155:frame:17c1814abe8f50e0",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:156:frame:0a7ffcface2a1d4f",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:157:frame:aff074150c20d354",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:158:frame:8957965cdf4e8d59",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:159:frame:9e47bc9a6cbc61bd",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:152:frame:db863a408619383b"
+            ],
+            "citedEvidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:160:frame:a9e8746c25aabbf3",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:155:frame:17c1814abe8f50e0",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:156:frame:0a7ffcface2a1d4f",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:157:frame:aff074150c20d354",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:158:frame:8957965cdf4e8d59",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:159:frame:9e47bc9a6cbc61bd",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:152:frame:db863a408619383b"
+            ],
+            "beforeSha256": "3f179db07870fe8ce7fa40a7df2e692b9afe68b3a5ea544efe1078f6ef0a11d9",
+            "publicCommandSha256": "9e7e65453739bbc64ba155eed18a37bd5fb1196c7f29ded1da660b94414d7ad8",
+            "acquired": {
+              "artifact": "choice-rationale-lot-26-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "b931d0142e8a4eb79043e6c5ff279cbf37d2debe176a3981fdb93fff9b768be8",
+              "member": "candidate.jsonl.audit-events.jsonl",
+              "offset": 175856597,
+              "bytes": 89652,
+              "sha256": "e97f28028fee9ae590d4add64d4f5e1b7d26a2a1b0c5e76ad51c96fd5317e01d"
+            }
+          }
+        }
+      ],
+      "existingFieldReview": {
+        "reason": {
+          "reviewed": 3,
+          "composedInReviewedSamples": 3,
+          "finding": "The final contact-to-entry hypothesis is useful; survey preparation and choice among dark tiles remain abstract."
+        },
+        "expectation": {
+          "reviewed": 3,
+          "composedInReviewedSamples": 0,
+          "finding": "All three selected Check fields are absent. The old dark-tile enter-or-stay comparison and frame-entry test remain necessary."
+        },
+        "result": {
+          "reviewed": 3,
+          "composedInReviewedSamples": 3,
+          "finding": "The two movements are named, but A160 omits the learned traversability and A198 only reports completion."
+        }
+      },
+      "existingQuestions": [
+        "Which dark tile should I watch, and which light is the four-command approach trying to reach?",
+        "After A160, which new connection can SIC now use?",
+        "At A198, did the piece enter the matching frame, and what visible pattern confirms that?"
+      ]
+    },
+    {
+      "code": "THER",
+      "existingRating": 2.5,
+      "reviewExtent": "sampled",
+      "reviewedSamples": [
+        "THER:L1:action:1",
+        "THER:L6:action:47",
+        "THER:L1:action:10"
+      ],
+      "reviewCoverage": {
+        "reviewedSamples": 3,
+        "totalOperations": 47,
+        "sampledVariants": 3,
+        "observedVariants": 6,
+        "completedLevels": 6,
+        "targetLevels": 6
+      },
+      "nativeReceipt": {
+        "kind": "github_actions_native_replay",
+        "runId": 48395000648,
+        "receiptPath": "docs/diagnostics/sic-choice-rationale-109/candidate-f-native-receipts/THER.json",
+        "receiptSha256": "d771c9a83f26549a9f1ac746dc71f05858805f11f4ff54ebcbeef50d92cc6e9e",
+        "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+        "sourceDirty": false,
+        "sourceTreeFingerprint": "27c8a9cb42c9cf3ce60cabf6d2b2a971bfa94d062b6e56ac9c84398cbdfb3f16",
+        "startLevel": 1,
+        "parallelWorkers": 1,
+        "levels": 6,
+        "target": 6,
+        "actions": 47,
+        "recoveries": {
+          "reset": 0,
+          "undo": 0
+        },
+        "status": "stopped",
+        "reason": "target_levels_completed"
+      },
+      "focus": "THER:L6:action:47",
+      "producer": "observed-prefix-quotas.ts → choice-structure-rationales.ts::prefixQuotaRationale",
+      "producerScope": "Family-specific semantic constructor in a shared source file; changes affecting generic control selection, grammar, rendering, shared return composition or other families need common integration.",
+      "lostLink": "La solution unique et le tube à étendre de zéro à quatre cases sont noyés dans une chaîne de comptes sans repère du tube.",
+      "proposedTest": "Commencer par l'unique longueur compatible avec les quotas, localiser le tube et relier l'édition à son effet déjà observé ; vérifier tous les comptes, pas seulement la complétion.",
+      "exactFTextsAndProofs": [
+        {
+          "id": "THER:L1:action:1",
+          "level": 1,
+          "sequence": 1,
+          "kind": "action",
+          "texts": {
+            "reason": "The unmeasured direction requires the measurement so check whether the selected command moves the matching piece. The selected command ranks first among 4 unmeasured directions with the order of the input.",
+            "expectation": null,
+            "result": "12 pixels changed."
+          },
+          "locations": {
+            "detail": {
+              "artifact": "choice-rationale-lot-14-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "58672acba3c4df584d3e764104d0ba82b0587103ac472495cda33f3e4a8f5e0b",
+              "member": "candidate.jsonl.audit.jsonl",
+              "offset": 209863651,
+              "bytes": 64980,
+              "sha256": "3d96fbe9f8eaa593f5180feb002db8c47e7e2da9cbfd9884f59594b4566f89d2"
+            },
+            "executed": {
+              "artifact": "choice-rationale-lot-14-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "58672acba3c4df584d3e764104d0ba82b0587103ac472495cda33f3e4a8f5e0b",
+              "member": "candidate.jsonl.audit-events.jsonl",
+              "offset": 411256133,
+              "bytes": 47079,
+              "sha256": "4e2187e4eca58fb0fe259dfd5916f4736e5847319d91cbf750481f351fc2a01c"
+            },
+            "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:e4949964e4d02658",
+            "sourceChoiceSha256": "ec70a5a08c2b46d6fb88e7e5e8eacb1361b1603dad13f632c1cf6991e82b91da",
+            "knownCitedEvidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:e4949964e4d02658"
+            ],
+            "citedEvidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:e4949964e4d02658"
+            ],
+            "beforeSha256": "b6d2db1e59473627f8fea569273be2a4dccb2dcbb424f56c6c878967a821f03e",
+            "publicCommandSha256": "037c9214eef74cc3887f3a4f085b4e17d76280dafd273b0ee160c09c4ba1cfd4",
+            "acquired": {
+              "artifact": "choice-rationale-lot-14-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "58672acba3c4df584d3e764104d0ba82b0587103ac472495cda33f3e4a8f5e0b",
+              "member": "candidate.jsonl.audit-events.jsonl",
+              "offset": 411303212,
+              "bytes": 4760,
+              "sha256": "2d809e8b43e973d988a63e691c4709090471cac7272bbd6c9593957b6a980e08"
+            }
+          }
+        },
+        {
+          "id": "THER:L6:action:47",
+          "level": 6,
+          "sequence": 47,
+          "kind": "action",
+          "texts": {
+            "reason": "1 compatible arrangement satisfies the count of the rows and the count of the columns and the first tube of the mismatch has 0 filled cells and the compatible arrangement requires 4 filled cells for the selected tube and the observed edit can extend the selected tube to 4 cells.",
+            "expectation": null,
+            "result": "SIC completed level 6."
+          },
+          "locations": {
+            "detail": {
+              "artifact": "choice-rationale-lot-14-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "58672acba3c4df584d3e764104d0ba82b0587103ac472495cda33f3e4a8f5e0b",
+              "member": "candidate.jsonl.audit.jsonl",
+              "offset": 218986348,
+              "bytes": 280667,
+              "sha256": "83bacac6d54ed7b252baf09bc8e18389097c04a2951b17c7f2d1d39559f49084"
+            },
+            "executed": {
+              "artifact": "choice-rationale-lot-14-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "58672acba3c4df584d3e764104d0ba82b0587103ac472495cda33f3e4a8f5e0b",
+              "member": "candidate.jsonl.audit-events.jsonl",
+              "offset": 419608299,
+              "bytes": 164950,
+              "sha256": "d2ddb3f9d002ff4428a60c8a9a30a8bae3f5e2023f2f1a3b40dffbfe5a11dfd7"
+            },
+            "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:47:frame:e39f24572c58dbee",
+            "sourceChoiceSha256": "ce21b4c75c0092d6db263cbc0e95d55478cb3e4ae55ece5084df8ef3a48d6267",
+            "knownCitedEvidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:47:frame:e39f24572c58dbee",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:42:frame:653011db2f1c3b20",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:22:frame:3f23c9027f8feb04",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:23:frame:8f3aa566e218fcad",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:24:frame:08dfe42ac665fdc8",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:25:frame:f2abff496929eb0e"
+            ],
+            "citedEvidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:47:frame:e39f24572c58dbee",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:42:frame:653011db2f1c3b20",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:22:frame:3f23c9027f8feb04",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:23:frame:8f3aa566e218fcad",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:24:frame:08dfe42ac665fdc8",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:25:frame:f2abff496929eb0e"
+            ],
+            "beforeSha256": "f09e03cd3433d37634a935566ea0d2a5a44aa47c1a9105ae2c8b6b3a1abfa481",
+            "publicCommandSha256": "6fc2ee186d4d3907c28fd3dfe727fed791ba92a530703441c4f1d3fa0328f2b1",
+            "acquired": {
+              "artifact": "choice-rationale-lot-14-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "58672acba3c4df584d3e764104d0ba82b0587103ac472495cda33f3e4a8f5e0b",
+              "member": "candidate.jsonl.audit-events.jsonl",
+              "offset": 419773249,
+              "bytes": 87664,
+              "sha256": "d6122c3811629b7190d98f8d7816210970dec654149c050a5182c7a62c919fed"
+            }
+          }
+        }
+      ],
+      "existingFieldReview": {
+        "reason": {
+          "reviewed": 3,
+          "composedInReviewedSamples": 3,
+          "finding": "A10 has a concrete comparison; A47 needs the unique lengths first, then the particular tube and edit. A1 should explain what information the probe can establish."
+        },
+        "expectation": {
+          "reviewed": 3,
+          "composedInReviewedSamples": 1,
+          "finding": "A10 has an actionable local/other-region and animation/settled-board check. A1 and A47 have no dynamic Check."
+        },
+        "result": {
+          "reviewed": 3,
+          "composedInReviewedSamples": 3,
+          "finding": "The initial and exploratory returns are reduced to 12 and 42 changed pixels; final A47 only reports completion instead of the tube lengths matching all row and column marks."
+        }
+      },
+      "existingQuestions": [
+        "Which tube needs four filled cells, and where are its row and column count marks?",
+        "What did the A10 click actually change, locally or elsewhere?",
+        "After the initial control test, had SIC identified a movable piece or was that still unknown?"
+      ]
+    },
+    {
+      "code": "TU93",
+      "existingRating": 2.4,
+      "reviewExtent": "sampled",
+      "reviewedSamples": [
+        "TU93:L1:action:1",
+        "TU93:L9:action:205",
+        "TU93:L2:action:31"
+      ],
+      "reviewCoverage": {
+        "reviewedSamples": 3,
+        "totalOperations": 205,
+        "sampledVariants": 3,
+        "observedVariants": 16,
+        "completedLevels": 9,
+        "targetLevels": 9
+      },
+      "nativeReceipt": {
+        "kind": "github_actions_native_replay",
+        "runId": 48395000648,
+        "receiptPath": "docs/diagnostics/sic-choice-rationale-109/candidate-f-native-receipts/TU93.json",
+        "receiptSha256": "19017a9ac3431acfa2c3b849a21b2690f2acdb2d39078d11141a7644eef14c9f",
+        "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+        "sourceDirty": false,
+        "sourceTreeFingerprint": "27c8a9cb42c9cf3ce60cabf6d2b2a971bfa94d062b6e56ac9c84398cbdfb3f16",
+        "startLevel": 1,
+        "parallelWorkers": 1,
+        "levels": 9,
+        "target": 9,
+        "actions": 205,
+        "recoveries": {
+          "reset": 0,
+          "undo": 0
+        },
+        "status": "stopped",
+        "reason": "target_levels_completed"
+      },
+      "focus": "TU93:L9:action:205",
+      "producer": "material-route.ts → choice-motion-rationales.ts::connectedMaterialChoice",
+      "producerScope": "Family-specific semantic constructor in a shared source file; changes affecting generic control selection, grammar, rendering, shared return composition or other families need common integration.",
+      "lostLink": "« avoids the projected position of the guard » ne nomme ni arrivée, ni moment, ni patrouilles/poursuivant distincts.",
+      "proposedTest": "Conserver les positions temporelles projetées des menaces et le repère de destination ; Check doit distinguer arrivée sûre et observations qui invalident la prévision.",
+      "exactFTextsAndProofs": [
+        {
+          "id": "TU93:L1:action:1",
+          "level": 1,
+          "sequence": 1,
+          "kind": "action",
+          "texts": {
+            "reason": "The effect of the selected input requires the measurement at the current tile so check whether the current tile connects the adjacent tile.",
+            "expectation": null,
+            "result": "1 pixel changed."
+          },
+          "locations": {
+            "detail": {
+              "artifact": "choice-rationale-lot-24-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "02b46ecf8bc20705b9cdf0a398e5ccb067109aab693a0accc00a4170df7ea4e7",
+              "member": "candidate.jsonl.audit.jsonl",
+              "offset": 0,
+              "bytes": 62329,
+              "sha256": "5086becabfc4842e85aaa099a107d064fd480af98a0e797190c630ea97273d43"
+            },
+            "executed": {
+              "artifact": "choice-rationale-lot-24-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "02b46ecf8bc20705b9cdf0a398e5ccb067109aab693a0accc00a4170df7ea4e7",
+              "member": "candidate.jsonl.audit-events.jsonl",
+              "offset": 0,
+              "bytes": 46150,
+              "sha256": "6adfc1be9c3dcaf14012d2f22f530221f62c03a0a00676e7c6d87624a2694769"
+            },
+            "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:23357766b7528ba5",
+            "sourceChoiceSha256": "79bd3a0ddc1e95017c6d9fec031502a18e9ead09d4328d6fea85019ac3dc8b23",
+            "knownCitedEvidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:23357766b7528ba5"
+            ],
+            "citedEvidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:23357766b7528ba5"
+            ],
+            "beforeSha256": "3116b099cd4965acb4e369701c3021853378c657f691d645b04e7a0e9799df3e",
+            "publicCommandSha256": "037c9214eef74cc3887f3a4f085b4e17d76280dafd273b0ee160c09c4ba1cfd4",
+            "acquired": {
+              "artifact": "choice-rationale-lot-24-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "02b46ecf8bc20705b9cdf0a398e5ccb067109aab693a0accc00a4170df7ea4e7",
+              "member": "candidate.jsonl.audit-events.jsonl",
+              "offset": 46150,
+              "bytes": 4395,
+              "sha256": "c4ae3dfb898ccb7046f54f08628f37ec09daca0d19e349e7973d24b26904417e"
+            }
+          }
+        },
+        {
+          "id": "TU93:L9:action:205",
+          "level": 9,
+          "sequence": 205,
+          "kind": "action",
+          "texts": {
+            "reason": "The selected landing avoids the projected position of the guard.",
+            "expectation": null,
+            "result": "SIC completed level 9."
+          },
+          "locations": {
+            "detail": {
+              "artifact": "choice-rationale-lot-24-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "02b46ecf8bc20705b9cdf0a398e5ccb067109aab693a0accc00a4170df7ea4e7",
+              "member": "candidate.jsonl.audit.jsonl",
+              "offset": 97259522,
+              "bytes": 693306,
+              "sha256": "5dcc9c8ff64f9d440fe5c0c292ef46b2fae361e0c18d2b377d385339eada6cfd"
+            },
+            "executed": {
+              "artifact": "choice-rationale-lot-24-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "02b46ecf8bc20705b9cdf0a398e5ccb067109aab693a0accc00a4170df7ea4e7",
+              "member": "candidate.jsonl.audit-events.jsonl",
+              "offset": 95562527,
+              "bytes": 502726,
+              "sha256": "27e1b68209691f3aa0334a74dc1a0ea750af8690aa09fb970af35d075d684dc0"
+            },
+            "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:9:revision:205:frame:56d762e26e9c673b",
+            "sourceChoiceSha256": "67f3e76ee893a73371c32e4f887ff00f2f0ab9c8ac4f72380ae4470579286b9c",
+            "knownCitedEvidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:9:revision:205:frame:56d762e26e9c673b",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:136:frame:c0b78ec207d0a79c",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:137:frame:9b317a3a435965ba",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:138:frame:72e9f252609910c6",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:139:frame:c217c4c18914d124",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:140:frame:092fc3fde0553635",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:141:frame:4326bd04e2e961dc",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:142:frame:01942922efb00383",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:156:frame:d733b7882de76550",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:9:revision:177:frame:688b0b07b65b73a2",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:9:revision:200:frame:09402c3c906dde9f",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:9:revision:201:frame:b43440b2f62504d4",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:9:revision:202:frame:1b0190259ad6c6fc",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:9:revision:203:frame:12238c2fafafe12e",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:9:revision:204:frame:b6a3c5bf692fe2bc",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:144:frame:dab8864e71fc37e2",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:151:frame:fe03140138017f6a",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:152:frame:669f103bf3088568",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:153:frame:a7e64204b87c5da1",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:154:frame:7029e0ac5a180039",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:155:frame:1673c5378b7da7b3",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:55:frame:0d8310ed1276561f",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:56:frame:7e0f4681c06e46d3",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:57:frame:1a64682071a074a7",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:58:frame:2d0b2ba1affae128",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:61:frame:8549e25579f5ae63",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:62:frame:e0557e9dfc96a24f",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:63:frame:5f7a60964dcd37a1"
+            ],
+            "citedEvidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:9:revision:205:frame:56d762e26e9c673b",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:136:frame:c0b78ec207d0a79c",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:137:frame:9b317a3a435965ba",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:138:frame:72e9f252609910c6",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:139:frame:c217c4c18914d124",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:140:frame:092fc3fde0553635",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:141:frame:4326bd04e2e961dc",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:142:frame:01942922efb00383",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:156:frame:d733b7882de76550",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:9:revision:177:frame:688b0b07b65b73a2",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:9:revision:200:frame:09402c3c906dde9f",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:9:revision:201:frame:b43440b2f62504d4",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:9:revision:202:frame:1b0190259ad6c6fc",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:9:revision:203:frame:12238c2fafafe12e",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:9:revision:204:frame:b6a3c5bf692fe2bc",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:144:frame:dab8864e71fc37e2",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:151:frame:fe03140138017f6a",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:152:frame:669f103bf3088568",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:153:frame:a7e64204b87c5da1",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:154:frame:7029e0ac5a180039",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:155:frame:1673c5378b7da7b3",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:55:frame:0d8310ed1276561f",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:56:frame:7e0f4681c06e46d3",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:57:frame:1a64682071a074a7",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:58:frame:2d0b2ba1affae128",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:61:frame:8549e25579f5ae63",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:62:frame:e0557e9dfc96a24f",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:63:frame:5f7a60964dcd37a1"
+            ],
+            "beforeSha256": "d2fd1c6554b799f33af49ebe5a64babfae59f53918c0cd48b6b8d5f45330fef3",
+            "publicCommandSha256": "fe94ccbd074bb18b213f513152e3e3d0503e3746292df1d92bdd30aa4aaaee76",
+            "acquired": {
+              "artifact": "choice-rationale-lot-24-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "02b46ecf8bc20705b9cdf0a398e5ccb067109aab693a0accc00a4170df7ea4e7",
+              "member": "candidate.jsonl.audit-events.jsonl",
+              "offset": 96065253,
+              "bytes": 188289,
+              "sha256": "02967184bd39ce250c592cff3e0197d25ea1f600cfed22a332372d271c7dcab5"
+            }
+          }
+        }
+      ],
+      "existingFieldReview": {
+        "reason": {
+          "reviewed": 3,
+          "composedInReviewedSamples": 3,
+          "finding": "A31 gives a useful temporal reason for reuse. A205 needs the selected landing and when it will be clear, not only the generic avoidance claim."
+        },
+        "expectation": {
+          "reviewed": 3,
+          "composedInReviewedSamples": 1,
+          "finding": "A31 checks the piece against the indicated position. A1 and A205 lack a dynamic Check; the final forecast positions present in the old text are lost."
+        },
+        "result": {
+          "reviewed": 3,
+          "composedInReviewedSamples": 3,
+          "finding": "A31 names the tracked movement and covered indicator. A1 gives only one changed pixel; A205 only completion instead of confirming the arrival and vacated origin."
+        }
+      },
+      "existingQuestions": [
+        "At A205, which landing is being chosen and where are the patrols and pursuer expected when the command runs?",
+        "At A1, did the one-pixel change establish a usable connection?",
+        "Which earlier arrival is the evidence for the indicator rule reused at A31?"
+      ]
+    }
+  ],
+  "commonIntegration": [
+    {
+      "case": "FUIT:L6:action:174",
+      "producer": "src/sic/choice-motion-rationales.ts::reactiveApproachChoice",
+      "issue": "pickup milestone is rendered as capture",
+      "test": "Given retained milestone='pickup', show the preparatory acquisition of the obstacle and its projected use; do not relabel it as capture of a target."
+    },
+    {
+      "case": "DC22:L6:action:389; FITE:L2:action:15; THER:L1:action:1",
+      "producer": "src/sic/choice-motion-rationales.ts::cavityAccessChoice and src/sic/choice-input-rationale.ts",
+      "issue": "Common exploratory constructors lack the unique visible moving piece and expected physical contrast.",
+      "test": "Two matched candidate shapes and an unchanged response must remain distinguishable; a negative response must not promote an unconfirmed controlled-piece identity."
+    },
+    {
+      "case": "All reviewed terminal samples except scoped inherited details",
+      "producer": "src/sic/resolution-language-en.ts::resultClauses and upstream native observation producers",
+      "issue": "Common result assembly retains completion or pixel count without the domain observation needed to understand the next step.",
+      "test": "A terminal result keeps physical arrival/held-contact/shape-count evidence in addition to completion; missing evidence must not invent it. Review Why/Check/Observed independently."
+    }
+  ],
+  "nextAction": "After the priority trio is verified and saved, begin series CD82/DC22/ETAG: read retained action contexts chronologically around CD82 L5 A88, DC22 L6 A389, ETAG L5 A131, trace selecting facts, then edit only their owned producers. Native cases modified must replay from L1 before white admission or new ratings."
+}

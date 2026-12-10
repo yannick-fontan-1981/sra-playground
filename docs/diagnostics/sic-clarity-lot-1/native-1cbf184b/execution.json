@@ -1,0 +1,16 @@
+{
+  "sourceSha": "1cbf184b1993db969491a811fd242a7ecadd962f",
+  "games": [
+    "G50T",
+    "GIGO",
+    "HOLE"
+  ],
+  "startedAt": "2026-12-10T04:47:44.263Z",
+  "finishedAt": "2026-12-10T04:52:00.431Z",
+  "exitCode": 0,
+  "signal": null,
+  "error": null,
+  "startLevel": 1,
+  "workers": 1,
+  "serial": true
+}

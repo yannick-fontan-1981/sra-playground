@@ -1,0 +1,346 @@
+{
+  "schema": "sic.clarity-lot-4.f-projection-reception.v1",
+  "nativeSourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+  "nativeRunId": 48395000648,
+  "extractionOnly": true,
+  "firstProjection": {
+    "sourceSha": "39330396121c8d322cb6ffcaf6de0dc1632b4a01",
+    "runId": 48485820610,
+    "jobId": 148944312980,
+    "status": "success",
+    "artifactId": 16372778463,
+    "artifactSha256": "d6a359935b6e07b197a702445d4b482e0f69929288e266a6a720bd410141e288",
+    "artifactBytes": 6875110,
+    "logRetrieval": "Two Transport closed responses; full successful artifact retained."
+  },
+  "readableProjection": {
+    "sourceSha": "317f13628e4b0f74bcfb005d0f81a5d75990ff23",
+    "runId": 48486931521,
+    "jobId": 148948029476,
+    "status": "success",
+    "artifactId": 16372332825,
+    "artifactSha256": "5c03ff20433a66b3b83661d1cfc2a28692fd3372a0e8b355ce69608b42799515",
+    "artifactBytes": 6875983,
+    "outputArchiveDigestVerification": "GitHub artifact metadata agrees with upload log digest. Archive not downloaded locally during executor outage."
+  },
+  "nativeInputVerification": "The projection streamed the two exact F ZIP archives, checked bytes/SHA256 and native source/receipts, then checked three original journal members against their receipt hashes. No game or new source decision was executed.",
+  "integrity": {
+    "exactSource": true,
+    "exactScopes": true,
+    "localNumbers": true,
+    "completeNativeRefs": true,
+    "allFieldsHaveManualNotes": true,
+    "missingComposedChecks": 84,
+    "fieldHashChecks": 504,
+    "fieldHashMismatches": 0,
+    "projectionLogSha256": "eb99582f11fef89287563a91f15d8cb6eea8e1513a6bec2abcca50f4f0c008d1",
+    "projectionArtifactDigestAgreement": true,
+    "projectionArtifactDownloadedLocally": false,
+    "nonNullTextHashesChecked": 420,
+    "nullSlotsChecked": 84
+  },
+  "receipt": {
+    "schema": "sic.clarity-lot-4.f-matrix-projection-receipt.v1",
+    "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+    "sourceRunId": 48395000648,
+    "projectionSha": "317f13628e4b0f74bcfb005d0f81a5d75990ff23",
+    "projectionRunId": "48486931521",
+    "replayed": false,
+    "renderedFromFrozenSource": true,
+    "archiveEvidenceRegenerated": false,
+    "startedAt": "2026-12-10T06:25:06.927Z",
+    "archives": [
+      {
+        "game": "AS66",
+        "id": 16333265704,
+        "name": "choice-rationale-lot-25-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+        "sha256": "6ccfed6397a3f15209876933c62c02f1f85581c2dc33a8099c26502556df52cf",
+        "bytes": 34535714,
+        "sourceRunId": 48395000648,
+        "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+        "lotReceipt": {
+          "schema": "sic.choice-rationale-lot.v1",
+          "label": "25",
+          "games": [
+            "S5I5",
+            "AS66",
+            "HOLE",
+            "CLRS",
+            "POLA"
+          ],
+          "candidateSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+          "baselineSha": "0fd59fb43e7c613a619e1eee74c2c8197c44210c",
+          "instrumentationSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+          "instrumentation": [
+            {
+              "path": "scripts/check-sic-choice-rationale.mjs",
+              "sha256": "d534c18334a5d48b1720a9e016c7afa29ab30b85a9c3abca73d1d40f79963444"
+            },
+            {
+              "path": "scripts/sic-choice-rationale-audit.mjs",
+              "sha256": "0add2017abb8d090157df4b0ff1cf7256f850bcdd29865c04bba47385d4478be"
+            },
+            {
+              "path": "scripts/sic-choice-rationale-review.mjs",
+              "sha256": "609b719ea41a00ed6efbe9ed3da786957322680f30dd89789f9b71aac99b6fec"
+            },
+            {
+              "path": "scripts/sic-choice-rationale-reviewed.json",
+              "sha256": "18208cb5fe128deb025fb33c39d86d046ae151d7cc7ef1335f1c5788d8e1ee3b"
+            },
+            {
+              "path": "scripts/sic-frozen-source-identity.mjs",
+              "sha256": "1fcec800487c570b1f91c36cf67f307e9df61d17525311323e0103b913d47241"
+            }
+          ],
+          "runId": "48395000648",
+          "attempt": 1,
+          "startedAt": "2026-12-09T20:22:50.706Z",
+          "sides": {
+            "candidate": {
+              "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "startedAt": "2026-12-09T20:22:50.706Z",
+              "finishedAt": "2026-12-09T20:26:36.605Z",
+              "exitCode": 0,
+              "signal": null,
+              "files": {
+                "candidate.jsonl": {
+                  "sha256": "d1402f0c2bc1004aa3eec360bc52c7556dcdc85404e5f3ddad6a125eadf6ea05",
+                  "bytes": 123586
+                },
+                "candidate.jsonl.levels": {
+                  "sha256": "d123f508be68c8812d5fbd8655919845dbc5cda298f346ba924f1dadb8212745",
+                  "bytes": 22404
+                },
+                "candidate.jsonl.audit.jsonl": {
+                  "sha256": "e22e6f9bb990df2faa7bc197325765b12fca568832ebf0344711b986721c2501",
+                  "bytes": 207041649
+                },
+                "candidate.jsonl.audit-events.jsonl": {
+                  "sha256": "7be0dfa4af9e8caf2f9c880f91730eae74e9ba568536d073e1a195f10e260b74",
+                  "bytes": 405514863
+                },
+                "candidate.log": {
+                  "sha256": "fd940327bae7101fe0568e09f2e9a551a26ee58553ba3766b263c8fab56e2c29",
+                  "bytes": 2871
+                }
+              }
+            }
+          },
+          "finishedAt": "2026-12-09T20:26:36.605Z"
+        }
+      },
+      {
+        "game": "LS19",
+        "id": 16333041245,
+        "name": "choice-rationale-lot-22-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+        "sha256": "f9e1d32edd164a0e6e314f33e9761c2d41e67677b185a5087a1cb3d843fee12b",
+        "bytes": 43291191,
+        "sourceRunId": 48395000648,
+        "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+        "lotReceipt": {
+          "schema": "sic.choice-rationale-lot.v1",
+          "label": "22",
+          "games": [
+            "LS19",
+            "SB26",
+            "AR25",
+            "FITE",
+            "CATL"
+          ],
+          "candidateSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+          "baselineSha": "0fd59fb43e7c613a619e1eee74c2c8197c44210c",
+          "instrumentationSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+          "instrumentation": [
+            {
+              "path": "scripts/check-sic-choice-rationale.mjs",
+              "sha256": "d534c18334a5d48b1720a9e016c7afa29ab30b85a9c3abca73d1d40f79963444"
+            },
+            {
+              "path": "scripts/sic-choice-rationale-audit.mjs",
+              "sha256": "0add2017abb8d090157df4b0ff1cf7256f850bcdd29865c04bba47385d4478be"
+            },
+            {
+              "path": "scripts/sic-choice-rationale-review.mjs",
+              "sha256": "609b719ea41a00ed6efbe9ed3da786957322680f30dd89789f9b71aac99b6fec"
+            },
+            {
+              "path": "scripts/sic-choice-rationale-reviewed.json",
+              "sha256": "18208cb5fe128deb025fb33c39d86d046ae151d7cc7ef1335f1c5788d8e1ee3b"
+            },
+            {
+              "path": "scripts/sic-frozen-source-identity.mjs",
+              "sha256": "1fcec800487c570b1f91c36cf67f307e9df61d17525311323e0103b913d47241"
+            }
+          ],
+          "runId": "48395000648",
+          "attempt": 1,
+          "startedAt": "2026-12-09T20:22:47.340Z",
+          "sides": {
+            "candidate": {
+              "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "startedAt": "2026-12-09T20:22:47.340Z",
+              "finishedAt": "2026-12-09T20:26:47.275Z",
+              "exitCode": 0,
+              "signal": null,
+              "files": {
+                "candidate.jsonl": {
+                  "sha256": "fa3c00e19c51072af93a00567f5dec7adad20ffe36b459b37959d778de52424f",
+                  "bytes": 159966
+                },
+                "candidate.jsonl.levels": {
+                  "sha256": "b33dc999b2ff6da9380b3ed458a90ab3188e573812420f5928dfcc8ac23bb953",
+                  "bytes": 22095
+                },
+                "candidate.jsonl.audit.jsonl": {
+                  "sha256": "44524b733b051a92df6876d28d4a56367a643413e2cbf3031306bb71fad42ef2",
+                  "bytes": 297350274
+                },
+                "candidate.jsonl.audit-events.jsonl": {
+                  "sha256": "4f34cd9178ef6b6cc9e7faf128b2167587d9e2f8e2614cd195d725b5a89fef4f",
+                  "bytes": 586622404
+                },
+                "candidate.log": {
+                  "sha256": "94e045b18eb5a20d5cdc802916cd4e5e42ad4504b7c08cbd6ab3e3257b2e27f7",
+                  "bytes": 3122
+                }
+              }
+            }
+          },
+          "finishedAt": "2026-12-09T20:26:47.275Z"
+        }
+      }
+    ],
+    "games": [
+      {
+        "game": "AS66",
+        "nativeActions": 161,
+        "nativeLevels": 9,
+        "actionsExtracted": 25,
+        "sequences": [
+          1,
+          13,
+          14,
+          15,
+          16,
+          32,
+          33,
+          34,
+          35,
+          36,
+          147,
+          148,
+          149,
+          150,
+          151,
+          152,
+          153,
+          154,
+          155,
+          156,
+          157,
+          158,
+          159,
+          160,
+          161
+        ],
+        "levelFirstSequences": {
+          "1": 1,
+          "2": 5,
+          "3": 14,
+          "4": 30,
+          "5": 61,
+          "6": 80,
+          "7": 117,
+          "8": 130,
+          "9": 147
+        },
+        "sourceJsonSha256": "d24a111727d90f1979490fe791829dc2a4bec89cc86bbb95f2c34217c1f432a0",
+        "independentFieldJudgmentsRequired": 75
+      },
+      {
+        "game": "LS19",
+        "nativeActions": 332,
+        "nativeLevels": 8,
+        "actionsExtracted": 59,
+        "sequences": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          279,
+          280,
+          281,
+          282,
+          283,
+          284,
+          285,
+          286,
+          287,
+          288,
+          289,
+          290,
+          291,
+          292,
+          293,
+          294,
+          295,
+          296,
+          297,
+          298,
+          299,
+          300,
+          301,
+          302,
+          303,
+          304,
+          305,
+          306,
+          307,
+          308,
+          309,
+          310,
+          311,
+          312,
+          313,
+          314,
+          315,
+          316,
+          317,
+          318,
+          319,
+          320,
+          321,
+          322,
+          323,
+          324,
+          325,
+          326,
+          327,
+          328,
+          329,
+          330,
+          331,
+          332
+        ],
+        "levelFirstSequences": {
+          "1": 1,
+          "2": 6,
+          "3": 37,
+          "4": 79,
+          "5": 144,
+          "6": 174,
+          "7": 221,
+          "8": 279
+        },
+        "sourceJsonSha256": "e86ec6e294b499eaccd0f5168f4043ea684c087f6564d639c14a84641ef14723",
+        "independentFieldJudgmentsRequired": 177
+      }
+    ],
+    "editorialJudgments": 0,
+    "qualification": "Read-only source extraction. No new native result, editorial admission, or rating.",
+    "finishedAt": "2026-12-10T06:25:27.936Z",
+    "complete": true
+  }
+}

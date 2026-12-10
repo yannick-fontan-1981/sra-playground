@@ -1,0 +1,2096 @@
+{
+  "sourceSha": "d2bb9230ca263f06a019e71bf52acae5dee4c097",
+  "kind": "archived-public-observation-verification",
+  "assertionsPassed": true,
+  "rows": [
+    {
+      "sequence": 1,
+      "criterion": "support.nominal_direction_toward_receiver",
+      "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:68605777340ade0d",
+      "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:01876ad4252ddcfd",
+      "sourceLocation": {
+        "file": "candidate.jsonl.audit.jsonl",
+        "offset": 0,
+        "bytes": 125326,
+        "sha256": "f5357e81fa19faa5ceda7d23edec1d2470ad89dabadacfe347b3b7cb0d67b352"
+      },
+      "from": [
+        30,
+        42
+      ],
+      "to": null,
+      "target": [
+        50,
+        26
+      ],
+      "controlledInk": 10,
+      "measuredCarrier": {
+        "anchor": [
+          30,
+          42
+        ],
+        "color": 10
+      },
+      "comparison": {
+        "unmeasured": [
+          {
+            "command": "ACTION1",
+            "distance": 32
+          },
+          {
+            "command": "ACTION4",
+            "distance": 32
+          },
+          {
+            "command": "ACTION2",
+            "distance": 40
+          },
+          {
+            "command": "ACTION3",
+            "distance": 40
+          }
+        ],
+        "selected": "ACTION1",
+        "currentDistance": 36,
+        "nominalDistance": 32,
+        "allCandidatesUnmeasured": true,
+        "selectedHasMinimum": true
+      }
+    },
+    {
+      "sequence": 2,
+      "criterion": "support.locate_after_ambiguous_return",
+      "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:01876ad4252ddcfd",
+      "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:28a8ee9b7d3a76f2",
+      "sourceLocation": {
+        "file": "candidate.jsonl.audit.jsonl",
+        "offset": 125326,
+        "bytes": 131273,
+        "sha256": "36c309cf4a9d87f7d7fb7a92f7abefcad1192ae9d4d11deac03b31c8a0f8d63a"
+      },
+      "from": null,
+      "to": null,
+      "target": [
+        50,
+        26
+      ],
+      "controlledInk": null,
+      "measuredCarrier": null
+    },
+    {
+      "sequence": 3,
+      "criterion": "support.nominal_direction_toward_receiver",
+      "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:28a8ee9b7d3a76f2",
+      "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:2ef366caf5b05817",
+      "sourceLocation": {
+        "file": "candidate.jsonl.audit.jsonl",
+        "offset": 256599,
+        "bytes": 118789,
+        "sha256": "8a00cd0fe8998eaa94650bc826cc5d7e5670e2d9e88a5abf9e13bb6e08973691"
+      },
+      "from": [
+        30,
+        42
+      ],
+      "to": null,
+      "target": [
+        50,
+        26
+      ],
+      "controlledInk": 10,
+      "measuredCarrier": {
+        "anchor": [
+          30,
+          42
+        ],
+        "color": 10
+      },
+      "comparison": {
+        "unmeasured": [
+          {
+            "command": "ACTION4",
+            "distance": 32
+          },
+          {
+            "command": "ACTION2",
+            "distance": 40
+          },
+          {
+            "command": "ACTION3",
+            "distance": 40
+          }
+        ],
+        "selected": "ACTION4",
+        "currentDistance": 36,
+        "nominalDistance": 32,
+        "allCandidatesUnmeasured": true,
+        "selectedHasMinimum": true
+      }
+    },
+    {
+      "sequence": 4,
+      "criterion": "support.closest_measured_frontier",
+      "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:2ef366caf5b05817",
+      "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:5:frame:eea80bfb52627fe6",
+      "sourceLocation": {
+        "file": "candidate.jsonl.audit.jsonl",
+        "offset": 375388,
+        "bytes": 133356,
+        "sha256": "5c2fa96fa4c6617b0005e4360e5e9d3ec5c563691569933f3fc2d16d29b54e88"
+      },
+      "from": [
+        34,
+        42
+      ],
+      "to": [
+        38,
+        42
+      ],
+      "target": [
+        50,
+        26
+      ],
+      "controlledInk": 10,
+      "measuredCarrier": {
+        "anchor": [
+          34,
+          42
+        ],
+        "color": 10
+      },
+      "frontier": {
+        "routeEnd": [
+          50,
+          42
+        ],
+        "target": [
+          50,
+          26
+        ],
+        "routeLength": 4,
+        "knownTarget": false
+      }
+    },
+    {
+      "sequence": 5,
+      "criterion": "support.closest_measured_frontier",
+      "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:5:frame:eea80bfb52627fe6",
+      "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:6:frame:11d75f265a96fcfe",
+      "sourceLocation": {
+        "file": "candidate.jsonl.audit.jsonl",
+        "offset": 508744,
+        "bytes": 135794,
+        "sha256": "2ce5568d6a4d7ef49bff7fe8ba6640cf60951850b794d78805a0ab0fe87cf8ed"
+      },
+      "from": [
+        38,
+        42
+      ],
+      "to": [
+        42,
+        42
+      ],
+      "target": [
+        50,
+        26
+      ],
+      "controlledInk": 10,
+      "measuredCarrier": {
+        "anchor": [
+          38,
+          42
+        ],
+        "color": 10
+      },
+      "frontier": {
+        "routeEnd": [
+          50,
+          42
+        ],
+        "target": [
+          50,
+          26
+        ],
+        "routeLength": 3,
+        "knownTarget": false
+      }
+    },
+    {
+      "sequence": 6,
+      "criterion": "support.closest_measured_frontier",
+      "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:6:frame:11d75f265a96fcfe",
+      "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:7:frame:e973d638f564c789",
+      "sourceLocation": {
+        "file": "candidate.jsonl.audit.jsonl",
+        "offset": 644538,
+        "bytes": 137217,
+        "sha256": "bda94f011c6fbc93d5f607f713900b9f36e883b378657008ef3bf05f5b509ab6"
+      },
+      "from": [
+        42,
+        42
+      ],
+      "to": [
+        46,
+        42
+      ],
+      "target": [
+        50,
+        26
+      ],
+      "controlledInk": 10,
+      "measuredCarrier": {
+        "anchor": [
+          42,
+          42
+        ],
+        "color": 10
+      },
+      "frontier": {
+        "routeEnd": [
+          50,
+          42
+        ],
+        "target": [
+          50,
+          26
+        ],
+        "routeLength": 2,
+        "knownTarget": false
+      }
+    },
+    {
+      "sequence": 7,
+      "criterion": "support.closest_measured_frontier",
+      "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:7:frame:e973d638f564c789",
+      "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:8:frame:d9ba93956fad1fe6",
+      "sourceLocation": {
+        "file": "candidate.jsonl.audit.jsonl",
+        "offset": 781755,
+        "bytes": 138517,
+        "sha256": "c751a45c6367bb319347430908dbb8ef79702f05157a55f40ae990455432fb60"
+      },
+      "from": [
+        46,
+        42
+      ],
+      "to": [
+        50,
+        42
+      ],
+      "target": [
+        50,
+        26
+      ],
+      "controlledInk": 10,
+      "measuredCarrier": {
+        "anchor": [
+          46,
+          42
+        ],
+        "color": 10
+      },
+      "frontier": {
+        "routeEnd": [
+          50,
+          42
+        ],
+        "target": [
+          50,
+          26
+        ],
+        "routeLength": 1,
+        "knownTarget": false
+      }
+    },
+    {
+      "sequence": 8,
+      "criterion": "support.nominal_direction_toward_receiver",
+      "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:8:frame:d9ba93956fad1fe6",
+      "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:9:frame:1d0dcfbf5ed863d6",
+      "sourceLocation": {
+        "file": "candidate.jsonl.audit.jsonl",
+        "offset": 920272,
+        "bytes": 141683,
+        "sha256": "1e50a206ee4ec879b189650ac9fb4749fd4edbeacb77d7262b3a6b103a216c78"
+      },
+      "from": [
+        50,
+        42
+      ],
+      "to": null,
+      "target": [
+        50,
+        26
+      ],
+      "controlledInk": 10,
+      "measuredCarrier": {
+        "anchor": [
+          50,
+          42
+        ],
+        "color": 10
+      },
+      "comparison": {
+        "unmeasured": [
+          {
+            "command": "ACTION1",
+            "distance": 12
+          },
+          {
+            "command": "ACTION2",
+            "distance": 20
+          },
+          {
+            "command": "ACTION3",
+            "distance": 20
+          }
+        ],
+        "selected": "ACTION1",
+        "currentDistance": 16,
+        "nominalDistance": 12,
+        "allCandidatesUnmeasured": true,
+        "selectedHasMinimum": true
+      }
+    },
+    {
+      "sequence": 9,
+      "criterion": "support.nominal_direction_toward_receiver",
+      "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:9:frame:1d0dcfbf5ed863d6",
+      "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:10:frame:61dfa74fc4074fbb",
+      "sourceLocation": {
+        "file": "candidate.jsonl.audit.jsonl",
+        "offset": 1061955,
+        "bytes": 177403,
+        "sha256": "2dc66b89c88b9b03fc7d52cd90cd5cade0f18c3c3be29d4da8035b9f51670548"
+      },
+      "from": [
+        50,
+        38
+      ],
+      "to": null,
+      "target": [
+        50,
+        26
+      ],
+      "controlledInk": 10,
+      "measuredCarrier": {
+        "anchor": [
+          50,
+          38
+        ],
+        "color": 10
+      },
+      "comparison": {
+        "unmeasured": [
+          {
+            "command": "ACTION2",
+            "distance": 16
+          },
+          {
+            "command": "ACTION3",
+            "distance": 16
+          }
+        ],
+        "selected": "ACTION2",
+        "currentDistance": 12,
+        "nominalDistance": 16,
+        "allCandidatesUnmeasured": true,
+        "selectedHasMinimum": true
+      }
+    },
+    {
+      "sequence": 10,
+      "criterion": "support.closest_measured_frontier",
+      "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:10:frame:61dfa74fc4074fbb",
+      "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:11:frame:613913343304b695",
+      "sourceLocation": {
+        "file": "candidate.jsonl.audit.jsonl",
+        "offset": 1239358,
+        "bytes": 207528,
+        "sha256": "edb4a493d3ed48686c3480b82fba164160208c7e26ccac5ef786e2e2b755f999"
+      },
+      "from": [
+        50,
+        42
+      ],
+      "to": [
+        50,
+        38
+      ],
+      "target": [
+        50,
+        26
+      ],
+      "controlledInk": 10,
+      "measuredCarrier": {
+        "anchor": [
+          50,
+          42
+        ],
+        "color": 10
+      },
+      "frontier": {
+        "routeEnd": [
+          50,
+          38
+        ],
+        "target": [
+          50,
+          26
+        ],
+        "routeLength": 1,
+        "knownTarget": false
+      }
+    },
+    {
+      "sequence": 11,
+      "criterion": "support.nominal_direction_toward_receiver",
+      "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:11:frame:613913343304b695",
+      "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:12:frame:7534ab15b1e42593",
+      "sourceLocation": {
+        "file": "candidate.jsonl.audit.jsonl",
+        "offset": 1446886,
+        "bytes": 187806,
+        "sha256": "57f861e6d64fb2c8ce17fee09c791b4d5d7a62be3ea04b995722137aef14c929"
+      },
+      "from": [
+        50,
+        38
+      ],
+      "to": null,
+      "target": [
+        50,
+        26
+      ],
+      "controlledInk": 10,
+      "measuredCarrier": {
+        "anchor": [
+          50,
+          38
+        ],
+        "color": 10
+      },
+      "comparison": {
+        "unmeasured": [
+          {
+            "command": "ACTION3",
+            "distance": 16
+          }
+        ],
+        "selected": "ACTION3",
+        "currentDistance": 12,
+        "nominalDistance": 16,
+        "allCandidatesUnmeasured": true,
+        "selectedHasMinimum": true
+      }
+    },
+    {
+      "sequence": 12,
+      "criterion": "support.follow_complete_measured_route",
+      "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:12:frame:7534ab15b1e42593",
+      "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:13:frame:adfb866c686ec064",
+      "sourceLocation": {
+        "file": "candidate.jsonl.audit.jsonl",
+        "offset": 1634692,
+        "bytes": 197850,
+        "sha256": "0baa4a17e0b21ba9e1ce55d78101aea8edfee8e543b841573db31f6609b354d4"
+      },
+      "from": [
+        46,
+        38
+      ],
+      "to": [
+        46,
+        34
+      ],
+      "target": [
+        50,
+        26
+      ],
+      "controlledInk": 10,
+      "measuredCarrier": {
+        "anchor": [
+          46,
+          38
+        ],
+        "color": 10
+      }
+    },
+    {
+      "sequence": 13,
+      "criterion": "support.follow_complete_measured_route",
+      "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:13:frame:adfb866c686ec064",
+      "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:14:frame:11ac0bee170a3a82",
+      "sourceLocation": {
+        "file": "candidate.jsonl.audit.jsonl",
+        "offset": 1832542,
+        "bytes": 198002,
+        "sha256": "be60646dd9f854b07642420ab56390f3aaf8f2ab60f2a99daed255e47e87b4a4"
+      },
+      "from": [
+        46,
+        34
+      ],
+      "to": [
+        46,
+        30
+      ],
+      "target": [
+        50,
+        26
+      ],
+      "controlledInk": 10,
+      "measuredCarrier": {
+        "anchor": [
+          46,
+          34
+        ],
+        "color": 10
+      }
+    },
+    {
+      "sequence": 14,
+      "criterion": "support.follow_complete_measured_route",
+      "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:14:frame:11ac0bee170a3a82",
+      "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:62cc152f1384343b",
+      "sourceLocation": {
+        "file": "candidate.jsonl.audit.jsonl",
+        "offset": 2030544,
+        "bytes": 172423,
+        "sha256": "6ec883f9bd78ed5f40c44245dc80372582267bb0c33678900b731068453957f8"
+      },
+      "from": [
+        46,
+        30
+      ],
+      "to": [
+        46,
+        26
+      ],
+      "target": [
+        50,
+        26
+      ],
+      "controlledInk": 10,
+      "measuredCarrier": {
+        "anchor": [
+          46,
+          30
+        ],
+        "color": 10
+      }
+    },
+    {
+      "sequence": 15,
+      "criterion": "support.follow_complete_measured_route",
+      "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:62cc152f1384343b",
+      "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:16:frame:a4a8e757fdba9374",
+      "sourceLocation": {
+        "file": "candidate.jsonl.audit.jsonl",
+        "offset": 2202967,
+        "bytes": 173577,
+        "sha256": "f547307482174dd67ce5229240ee60cd6efb730bd02206ec1233b6d2fa88d8b6"
+      },
+      "from": [
+        46,
+        26
+      ],
+      "to": [
+        50,
+        26
+      ],
+      "target": [
+        50,
+        26
+      ],
+      "controlledInk": 10,
+      "measuredCarrier": {
+        "anchor": [
+          46,
+          26
+        ],
+        "color": 10
+      }
+    },
+    {
+      "sequence": 16,
+      "criterion": "support.hold_without_leaving_receiver",
+      "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:16:frame:a4a8e757fdba9374",
+      "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:17:frame:566adb081a50f24c",
+      "sourceLocation": {
+        "file": "candidate.jsonl.audit.jsonl",
+        "offset": 2376544,
+        "bytes": 173721,
+        "sha256": "0677331e603e3f2c13615655a455c9e3d0603465c31bf71708808fe0b8a95919"
+      },
+      "from": [
+        50,
+        26
+      ],
+      "to": [
+        50,
+        26
+      ],
+      "target": [
+        50,
+        26
+      ],
+      "controlledInk": 0,
+      "measuredCarrier": {
+        "anchor": [
+          50,
+          26
+        ],
+        "color": 0
+      }
+    },
+    {
+      "sequence": 17,
+      "criterion": "support.hold_without_leaving_receiver",
+      "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:17:frame:566adb081a50f24c",
+      "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:18:frame:9fd34a523e1baeff",
+      "sourceLocation": {
+        "file": "candidate.jsonl.audit.jsonl",
+        "offset": 2550265,
+        "bytes": 180346,
+        "sha256": "01cf8c6cf873b7290c17dfea6675c4f0d8f8dcb61133160e2b53b75424d50c83"
+      },
+      "from": [
+        50,
+        26
+      ],
+      "to": [
+        50,
+        26
+      ],
+      "target": [
+        50,
+        26
+      ],
+      "controlledInk": 0,
+      "measuredCarrier": {
+        "anchor": [
+          50,
+          26
+        ],
+        "color": 0
+      }
+    },
+    {
+      "sequence": 18,
+      "criterion": "support.hold_without_leaving_receiver",
+      "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:18:frame:9fd34a523e1baeff",
+      "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:19:frame:38e108c1df1b5026",
+      "sourceLocation": {
+        "file": "candidate.jsonl.audit.jsonl",
+        "offset": 2730611,
+        "bytes": 272589,
+        "sha256": "852ef40e4501d2a331a0c388caa6b0a23f8389f71a4be2dab9ba0bd83053a627"
+      },
+      "from": [
+        50,
+        26
+      ],
+      "to": [
+        50,
+        26
+      ],
+      "target": [
+        50,
+        26
+      ],
+      "controlledInk": 0,
+      "measuredCarrier": {
+        "anchor": [
+          50,
+          26
+        ],
+        "color": 0
+      }
+    },
+    {
+      "sequence": 44,
+      "criterion": "support.approach_activation",
+      "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:44:frame:823777616c9b12f7",
+      "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:45:frame:ac236af84422d56b",
+      "sourceLocation": {
+        "file": "candidate.jsonl.audit.jsonl",
+        "offset": 9400394,
+        "bytes": 339610,
+        "sha256": "382d1acefc54af3b43ac56bbb98e03b1aff4e99c850ec11df3765133942464ee"
+      },
+      "from": [
+        34,
+        42
+      ],
+      "to": [
+        38,
+        42
+      ],
+      "target": [
+        42,
+        42
+      ],
+      "controlledInk": 10,
+      "measuredCarrier": {
+        "anchor": [
+          34,
+          42
+        ],
+        "color": 10
+      }
+    },
+    {
+      "sequence": 45,
+      "criterion": "support.contact_activation",
+      "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:45:frame:ac236af84422d56b",
+      "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:46:frame:b642c0a48182653c",
+      "sourceLocation": {
+        "file": "candidate.jsonl.audit.jsonl",
+        "offset": 9740004,
+        "bytes": 261041,
+        "sha256": "ddb129795bcd59e416746e8236c3cf5df5e90c5d29509f8b09390be85e947b18"
+      },
+      "from": [
+        38,
+        42
+      ],
+      "to": [
+        42,
+        42
+      ],
+      "target": [
+        42,
+        42
+      ],
+      "controlledInk": 10,
+      "measuredCarrier": {
+        "anchor": [
+          38,
+          42
+        ],
+        "color": 10
+      }
+    },
+    {
+      "sequence": 46,
+      "criterion": "support.contact_activation",
+      "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:46:frame:b642c0a48182653c",
+      "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:47:frame:81b7ce9d8168a0d6",
+      "sourceLocation": {
+        "file": "candidate.jsonl.audit.jsonl",
+        "offset": 10001045,
+        "bytes": 248082,
+        "sha256": "55484e016b4720fe5ffa5b1c28c5f83bc7f4706242180ea34453ffdbf8a0f56a"
+      },
+      "from": [
+        42,
+        42
+      ],
+      "to": [
+        46,
+        42
+      ],
+      "target": [
+        46,
+        42
+      ],
+      "controlledInk": 10,
+      "measuredCarrier": {
+        "anchor": [
+          42,
+          42
+        ],
+        "color": 10
+      }
+    },
+    {
+      "sequence": 47,
+      "criterion": "support.route_activation",
+      "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:47:frame:81b7ce9d8168a0d6",
+      "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:48:frame:2c19a01cbd59d8f3",
+      "sourceLocation": {
+        "file": "candidate.jsonl.audit.jsonl",
+        "offset": 10249127,
+        "bytes": 240424,
+        "sha256": "e7599efae83be055e2758605fb76cd49143c06bc5ac951f254fec6015184abd4"
+      },
+      "from": [
+        46,
+        42
+      ],
+      "to": [
+        46,
+        38
+      ],
+      "target": [
+        50,
+        10
+      ],
+      "controlledInk": 10,
+      "measuredCarrier": {
+        "anchor": [
+          46,
+          42
+        ],
+        "color": 10
+      },
+      "activation": {
+        "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:47:frame:81b7ce9d8168a0d6",
+        "establishedBefore": 47,
+        "activeColor": 9,
+        "publicMarkVerified": true,
+        "timing": {
+          "tick": 3,
+          "activation": 3,
+          "excluded": []
+        }
+      }
+    },
+    {
+      "sequence": 48,
+      "criterion": "support.route_activation",
+      "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:48:frame:2c19a01cbd59d8f3",
+      "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:49:frame:823777616c9b12f7",
+      "sourceLocation": {
+        "file": "candidate.jsonl.audit.jsonl",
+        "offset": 10489551,
+        "bytes": 306033,
+        "sha256": "f2d6f70fb62b8d3e57aff8dce7c88781f1a8a2cfb93c847dac78f10321d9111f"
+      },
+      "from": [
+        46,
+        38
+      ],
+      "to": [
+        46,
+        34
+      ],
+      "target": [
+        50,
+        10
+      ],
+      "controlledInk": 10,
+      "measuredCarrier": {
+        "anchor": [
+          46,
+          38
+        ],
+        "color": 10
+      },
+      "activation": {
+        "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:47:frame:81b7ce9d8168a0d6",
+        "establishedBefore": 47,
+        "activeColor": 9,
+        "publicMarkVerified": true,
+        "timing": {
+          "tick": 4,
+          "activation": 3,
+          "excluded": []
+        }
+      }
+    },
+    {
+      "sequence": 49,
+      "criterion": "support.approach_activation",
+      "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:49:frame:823777616c9b12f7",
+      "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:50:frame:ac236af84422d56b",
+      "sourceLocation": {
+        "file": "candidate.jsonl.audit.jsonl",
+        "offset": 10795584,
+        "bytes": 342412,
+        "sha256": "8160455f0962dac767492d22e5d0432b5e86b3e6bf25400261fc43fe8e1f8388"
+      },
+      "from": [
+        34,
+        42
+      ],
+      "to": [
+        38,
+        42
+      ],
+      "target": [
+        42,
+        42
+      ],
+      "controlledInk": 10,
+      "measuredCarrier": {
+        "anchor": [
+          34,
+          42
+        ],
+        "color": 10
+      }
+    },
+    {
+      "sequence": 50,
+      "criterion": "support.contact_activation",
+      "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:50:frame:ac236af84422d56b",
+      "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:51:frame:b642c0a48182653c",
+      "sourceLocation": {
+        "file": "candidate.jsonl.audit.jsonl",
+        "offset": 11137996,
+        "bytes": 272711,
+        "sha256": "f3060253cfbacef033fb011aaf035cfe714e1e47bbc64ca25b403e22b01afc52"
+      },
+      "from": [
+        38,
+        42
+      ],
+      "to": [
+        42,
+        42
+      ],
+      "target": [
+        42,
+        42
+      ],
+      "controlledInk": 10,
+      "measuredCarrier": {
+        "anchor": [
+          38,
+          42
+        ],
+        "color": 10
+      }
+    },
+    {
+      "sequence": 51,
+      "criterion": "support.contact_activation",
+      "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:51:frame:b642c0a48182653c",
+      "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:52:frame:81b7ce9d8168a0d6",
+      "sourceLocation": {
+        "file": "candidate.jsonl.audit.jsonl",
+        "offset": 11410707,
+        "bytes": 258519,
+        "sha256": "5b3a9f2b001373c88545a5f2308614db87de25d0ea4f39860e070660c4c04a8e"
+      },
+      "from": [
+        42,
+        42
+      ],
+      "to": [
+        46,
+        42
+      ],
+      "target": [
+        46,
+        42
+      ],
+      "controlledInk": 10,
+      "measuredCarrier": {
+        "anchor": [
+          42,
+          42
+        ],
+        "color": 10
+      }
+    },
+    {
+      "sequence": 52,
+      "criterion": "support.route_activation",
+      "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:52:frame:81b7ce9d8168a0d6",
+      "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:53:frame:2c19a01cbd59d8f3",
+      "sourceLocation": {
+        "file": "candidate.jsonl.audit.jsonl",
+        "offset": 11669226,
+        "bytes": 249517,
+        "sha256": "a2527fc2dbc88058f87dc233966c3999fc237de1e700496737c73fa1b8318d34"
+      },
+      "from": [
+        46,
+        42
+      ],
+      "to": [
+        46,
+        38
+      ],
+      "target": [
+        50,
+        10
+      ],
+      "controlledInk": 10,
+      "measuredCarrier": {
+        "anchor": [
+          46,
+          42
+        ],
+        "color": 10
+      },
+      "activation": {
+        "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:52:frame:81b7ce9d8168a0d6",
+        "establishedBefore": 52,
+        "activeColor": 9,
+        "publicMarkVerified": true,
+        "timing": {
+          "tick": 3,
+          "activation": 3,
+          "excluded": [
+            {
+              "tick": 5,
+              "site": [
+                46,
+                34
+              ],
+              "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:49:frame:823777616c9b12f7"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "sequence": 53,
+      "criterion": "support.route_activation",
+      "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:53:frame:2c19a01cbd59d8f3",
+      "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:54:frame:a699069568d1126f",
+      "sourceLocation": {
+        "file": "candidate.jsonl.audit.jsonl",
+        "offset": 11918743,
+        "bytes": 242976,
+        "sha256": "d4f6208d055173feea3218dfefa58927a10bc44d22ef10f42bc36908be681746"
+      },
+      "from": [
+        46,
+        38
+      ],
+      "to": [
+        42,
+        38
+      ],
+      "target": [
+        50,
+        10
+      ],
+      "controlledInk": 10,
+      "measuredCarrier": {
+        "anchor": [
+          46,
+          38
+        ],
+        "color": 10
+      },
+      "activation": {
+        "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:52:frame:81b7ce9d8168a0d6",
+        "establishedBefore": 52,
+        "activeColor": 9,
+        "publicMarkVerified": true,
+        "timing": {
+          "tick": 4,
+          "activation": 3,
+          "excluded": [
+            {
+              "tick": 5,
+              "site": [
+                46,
+                34
+              ],
+              "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:49:frame:823777616c9b12f7"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "sequence": 54,
+      "criterion": "support.route_activation",
+      "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:54:frame:a699069568d1126f",
+      "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:55:frame:823777616c9b12f7",
+      "sourceLocation": {
+        "file": "candidate.jsonl.audit.jsonl",
+        "offset": 12161719,
+        "bytes": 314374,
+        "sha256": "8f39925951a7990f8da19c2a03943149f3fcb5b0ffba20df843bd8e59771f0e1"
+      },
+      "from": [
+        42,
+        38
+      ],
+      "to": [
+        42,
+        34
+      ],
+      "target": [
+        50,
+        10
+      ],
+      "controlledInk": 10,
+      "measuredCarrier": {
+        "anchor": [
+          42,
+          38
+        ],
+        "color": 10
+      },
+      "activation": {
+        "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:52:frame:81b7ce9d8168a0d6",
+        "establishedBefore": 52,
+        "activeColor": 9,
+        "publicMarkVerified": true,
+        "timing": {
+          "tick": 5,
+          "activation": 3,
+          "excluded": [
+            {
+              "tick": 5,
+              "site": [
+                46,
+                34
+              ],
+              "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:49:frame:823777616c9b12f7"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "sequence": 55,
+      "criterion": "support.approach_activation",
+      "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:55:frame:823777616c9b12f7",
+      "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:56:frame:ac236af84422d56b",
+      "sourceLocation": {
+        "file": "candidate.jsonl.audit.jsonl",
+        "offset": 12476093,
+        "bytes": 350795,
+        "sha256": "9747dcf81ea2552b462fa674d7d748dfb4cb43797e33b2587efb7e13a45e5fdb"
+      },
+      "from": [
+        34,
+        42
+      ],
+      "to": [
+        38,
+        42
+      ],
+      "target": [
+        42,
+        42
+      ],
+      "controlledInk": 10,
+      "measuredCarrier": {
+        "anchor": [
+          34,
+          42
+        ],
+        "color": 10
+      }
+    },
+    {
+      "sequence": 56,
+      "criterion": "support.contact_activation",
+      "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:56:frame:ac236af84422d56b",
+      "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:57:frame:b642c0a48182653c",
+      "sourceLocation": {
+        "file": "candidate.jsonl.audit.jsonl",
+        "offset": 12826888,
+        "bytes": 283306,
+        "sha256": "32a39a027662168e0329872b9360a828534348af743bc7ed1595a135523eff49"
+      },
+      "from": [
+        38,
+        42
+      ],
+      "to": [
+        42,
+        42
+      ],
+      "target": [
+        42,
+        42
+      ],
+      "controlledInk": 10,
+      "measuredCarrier": {
+        "anchor": [
+          38,
+          42
+        ],
+        "color": 10
+      }
+    },
+    {
+      "sequence": 57,
+      "criterion": "support.contact_activation",
+      "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:57:frame:b642c0a48182653c",
+      "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:58:frame:81b7ce9d8168a0d6",
+      "sourceLocation": {
+        "file": "candidate.jsonl.audit.jsonl",
+        "offset": 13110194,
+        "bytes": 273264,
+        "sha256": "4b35ab7b7646cf9dded6eeb462eae5b39ca39f2f964a6f9c7671bb1fc74fc92a"
+      },
+      "from": [
+        42,
+        42
+      ],
+      "to": [
+        46,
+        42
+      ],
+      "target": [
+        46,
+        42
+      ],
+      "controlledInk": 10,
+      "measuredCarrier": {
+        "anchor": [
+          42,
+          42
+        ],
+        "color": 10
+      }
+    },
+    {
+      "sequence": 58,
+      "criterion": "support.route_activation",
+      "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:58:frame:81b7ce9d8168a0d6",
+      "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:59:frame:58f9a802387c0d8a",
+      "sourceLocation": {
+        "file": "candidate.jsonl.audit.jsonl",
+        "offset": 13383458,
+        "bytes": 266192,
+        "sha256": "231a8b969cff1898a5220936e278dfc166a1fbfffe34238d848fb554328c157c"
+      },
+      "from": [
+        46,
+        42
+      ],
+      "to": [
+        46,
+        42
+      ],
+      "target": [
+        50,
+        10
+      ],
+      "controlledInk": 10,
+      "measuredCarrier": {
+        "anchor": [
+          46,
+          42
+        ],
+        "color": 10
+      },
+      "activation": {
+        "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:58:frame:81b7ce9d8168a0d6",
+        "establishedBefore": 58,
+        "activeColor": 9,
+        "publicMarkVerified": true,
+        "timing": {
+          "tick": 3,
+          "activation": 3,
+          "excluded": [
+            {
+              "tick": 5,
+              "site": [
+                46,
+                34
+              ],
+              "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:49:frame:823777616c9b12f7"
+            },
+            {
+              "tick": 6,
+              "site": [
+                42,
+                34
+              ],
+              "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:55:frame:823777616c9b12f7"
+            }
+          ]
+        }
+      },
+      "stationaryChangesArrivalTiming": true
+    },
+    {
+      "sequence": 59,
+      "criterion": "support.route_activation",
+      "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:59:frame:58f9a802387c0d8a",
+      "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:60:frame:1ffe36879efc025a",
+      "sourceLocation": {
+        "file": "candidate.jsonl.audit.jsonl",
+        "offset": 13649650,
+        "bytes": 256025,
+        "sha256": "ac19eaeedc4da60f988978844646c3d8669b582a81d19ce6d8838d7b612f94b2"
+      },
+      "from": [
+        46,
+        42
+      ],
+      "to": [
+        46,
+        38
+      ],
+      "target": [
+        50,
+        10
+      ],
+      "controlledInk": 10,
+      "measuredCarrier": {
+        "anchor": [
+          46,
+          42
+        ],
+        "color": 10
+      },
+      "activation": {
+        "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:58:frame:81b7ce9d8168a0d6",
+        "establishedBefore": 58,
+        "activeColor": 9,
+        "publicMarkVerified": true,
+        "timing": {
+          "tick": 4,
+          "activation": 3,
+          "excluded": [
+            {
+              "tick": 5,
+              "site": [
+                46,
+                34
+              ],
+              "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:49:frame:823777616c9b12f7"
+            },
+            {
+              "tick": 6,
+              "site": [
+                42,
+                34
+              ],
+              "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:55:frame:823777616c9b12f7"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "sequence": 60,
+      "criterion": "support.route_activation",
+      "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:60:frame:1ffe36879efc025a",
+      "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:61:frame:23461856cb9cf9ff",
+      "sourceLocation": {
+        "file": "candidate.jsonl.audit.jsonl",
+        "offset": 13905675,
+        "bytes": 256455,
+        "sha256": "741a403b6688f6719527101dff3eb957829ed3a1065b8df3f6b06613dd8532d7"
+      },
+      "from": [
+        46,
+        38
+      ],
+      "to": [
+        46,
+        34
+      ],
+      "target": [
+        50,
+        10
+      ],
+      "controlledInk": 10,
+      "measuredCarrier": {
+        "anchor": [
+          46,
+          38
+        ],
+        "color": 10
+      },
+      "activation": {
+        "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:58:frame:81b7ce9d8168a0d6",
+        "establishedBefore": 58,
+        "activeColor": 9,
+        "publicMarkVerified": true,
+        "timing": {
+          "tick": 5,
+          "activation": 3,
+          "excluded": [
+            {
+              "tick": 5,
+              "site": [
+                46,
+                34
+              ],
+              "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:49:frame:823777616c9b12f7"
+            },
+            {
+              "tick": 6,
+              "site": [
+                42,
+                34
+              ],
+              "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:55:frame:823777616c9b12f7"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "sequence": 61,
+      "criterion": "support.route_activation",
+      "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:61:frame:23461856cb9cf9ff",
+      "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:62:frame:f5dece99f0edeafe",
+      "sourceLocation": {
+        "file": "candidate.jsonl.audit.jsonl",
+        "offset": 14162130,
+        "bytes": 257457,
+        "sha256": "00c784f8f15a0c9d1a52d691869617b93427d6fbb86fd91d0cf360e8adb4db90"
+      },
+      "from": [
+        46,
+        34
+      ],
+      "to": [
+        46,
+        30
+      ],
+      "target": [
+        50,
+        10
+      ],
+      "controlledInk": 10,
+      "measuredCarrier": {
+        "anchor": [
+          46,
+          34
+        ],
+        "color": 10
+      },
+      "activation": {
+        "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:58:frame:81b7ce9d8168a0d6",
+        "establishedBefore": 58,
+        "activeColor": 9,
+        "publicMarkVerified": true,
+        "timing": {
+          "tick": 6,
+          "activation": 3,
+          "excluded": [
+            {
+              "tick": 5,
+              "site": [
+                46,
+                34
+              ],
+              "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:49:frame:823777616c9b12f7"
+            },
+            {
+              "tick": 6,
+              "site": [
+                42,
+                34
+              ],
+              "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:55:frame:823777616c9b12f7"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "sequence": 62,
+      "criterion": "support.route_activation",
+      "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:62:frame:f5dece99f0edeafe",
+      "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:63:frame:863e0bf42b756f5c",
+      "sourceLocation": {
+        "file": "candidate.jsonl.audit.jsonl",
+        "offset": 14419587,
+        "bytes": 257815,
+        "sha256": "6bfb456c378c87b75982098dd65603cb5e9e2ba425f79991c9e1b9b2e5ec7bf7"
+      },
+      "from": [
+        46,
+        30
+      ],
+      "to": [
+        46,
+        26
+      ],
+      "target": [
+        50,
+        10
+      ],
+      "controlledInk": 10,
+      "measuredCarrier": {
+        "anchor": [
+          46,
+          30
+        ],
+        "color": 10
+      },
+      "activation": {
+        "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:58:frame:81b7ce9d8168a0d6",
+        "establishedBefore": 58,
+        "activeColor": 9,
+        "publicMarkVerified": true,
+        "timing": {
+          "tick": 7,
+          "activation": 3,
+          "excluded": [
+            {
+              "tick": 5,
+              "site": [
+                46,
+                34
+              ],
+              "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:49:frame:823777616c9b12f7"
+            },
+            {
+              "tick": 6,
+              "site": [
+                42,
+                34
+              ],
+              "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:55:frame:823777616c9b12f7"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "sequence": 63,
+      "criterion": "support.route_activation",
+      "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:63:frame:863e0bf42b756f5c",
+      "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:64:frame:5f45e68fc4aaf77d",
+      "sourceLocation": {
+        "file": "candidate.jsonl.audit.jsonl",
+        "offset": 14677402,
+        "bytes": 287624,
+        "sha256": "3b7afc61409348d0849cc8598446c85aa06ace117c3d1c591db6bca8c98a72c5"
+      },
+      "from": [
+        46,
+        26
+      ],
+      "to": [
+        46,
+        22
+      ],
+      "target": [
+        50,
+        10
+      ],
+      "controlledInk": 10,
+      "measuredCarrier": {
+        "anchor": [
+          46,
+          26
+        ],
+        "color": 10
+      },
+      "activation": {
+        "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:58:frame:81b7ce9d8168a0d6",
+        "establishedBefore": 58,
+        "activeColor": 9,
+        "publicMarkVerified": true,
+        "timing": {
+          "tick": 8,
+          "activation": 3,
+          "excluded": [
+            {
+              "tick": 5,
+              "site": [
+                46,
+                34
+              ],
+              "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:49:frame:823777616c9b12f7"
+            },
+            {
+              "tick": 6,
+              "site": [
+                42,
+                34
+              ],
+              "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:55:frame:823777616c9b12f7"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "sequence": 64,
+      "criterion": "support.route_activation",
+      "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:64:frame:5f45e68fc4aaf77d",
+      "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:65:frame:a01bbbdbf8537bad",
+      "sourceLocation": {
+        "file": "candidate.jsonl.audit.jsonl",
+        "offset": 14965026,
+        "bytes": 315678,
+        "sha256": "49804fb6415bda9b4e7082b39316bb67232f39c64f9705c252a81a4566749d2e"
+      },
+      "from": [
+        46,
+        22
+      ],
+      "to": [
+        42,
+        22
+      ],
+      "target": [
+        50,
+        10
+      ],
+      "controlledInk": 10,
+      "measuredCarrier": {
+        "anchor": [
+          46,
+          22
+        ],
+        "color": 10
+      },
+      "activation": {
+        "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:58:frame:81b7ce9d8168a0d6",
+        "establishedBefore": 58,
+        "activeColor": 9,
+        "publicMarkVerified": true,
+        "timing": {
+          "tick": 9,
+          "activation": 3,
+          "excluded": [
+            {
+              "tick": 5,
+              "site": [
+                46,
+                34
+              ],
+              "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:49:frame:823777616c9b12f7"
+            },
+            {
+              "tick": 6,
+              "site": [
+                42,
+                34
+              ],
+              "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:55:frame:823777616c9b12f7"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "sequence": 65,
+      "criterion": "support.route_activation",
+      "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:65:frame:a01bbbdbf8537bad",
+      "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:66:frame:9f14d70b34ebaddd",
+      "sourceLocation": {
+        "file": "candidate.jsonl.audit.jsonl",
+        "offset": 15280704,
+        "bytes": 285742,
+        "sha256": "bb63ee770680af67fd3aa0cf9668ddddedd246678f88c36568ea1423655ae4fc"
+      },
+      "from": [
+        42,
+        22
+      ],
+      "to": [
+        42,
+        18
+      ],
+      "target": [
+        50,
+        10
+      ],
+      "controlledInk": 10,
+      "measuredCarrier": {
+        "anchor": [
+          42,
+          22
+        ],
+        "color": 10
+      },
+      "activation": {
+        "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:58:frame:81b7ce9d8168a0d6",
+        "establishedBefore": 58,
+        "activeColor": 9,
+        "publicMarkVerified": true,
+        "timing": {
+          "tick": 10,
+          "activation": 3,
+          "excluded": [
+            {
+              "tick": 5,
+              "site": [
+                46,
+                34
+              ],
+              "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:49:frame:823777616c9b12f7"
+            },
+            {
+              "tick": 6,
+              "site": [
+                42,
+                34
+              ],
+              "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:55:frame:823777616c9b12f7"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "sequence": 66,
+      "criterion": "support.route_activation",
+      "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:66:frame:9f14d70b34ebaddd",
+      "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:67:frame:c430be30efbc10ee",
+      "sourceLocation": {
+        "file": "candidate.jsonl.audit.jsonl",
+        "offset": 15566446,
+        "bytes": 287895,
+        "sha256": "d4c48f417d8e26ec801531b6dbc9ff7633b437608478ae584691800550708126"
+      },
+      "from": [
+        42,
+        18
+      ],
+      "to": [
+        42,
+        14
+      ],
+      "target": [
+        50,
+        10
+      ],
+      "controlledInk": 10,
+      "measuredCarrier": {
+        "anchor": [
+          42,
+          18
+        ],
+        "color": 10
+      },
+      "activation": {
+        "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:58:frame:81b7ce9d8168a0d6",
+        "establishedBefore": 58,
+        "activeColor": 9,
+        "publicMarkVerified": true,
+        "timing": {
+          "tick": 11,
+          "activation": 3,
+          "excluded": [
+            {
+              "tick": 5,
+              "site": [
+                46,
+                34
+              ],
+              "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:49:frame:823777616c9b12f7"
+            },
+            {
+              "tick": 6,
+              "site": [
+                42,
+                34
+              ],
+              "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:55:frame:823777616c9b12f7"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "sequence": 67,
+      "criterion": "support.route_activation",
+      "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:67:frame:c430be30efbc10ee",
+      "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:68:frame:7df034042adbac8e",
+      "sourceLocation": {
+        "file": "candidate.jsonl.audit.jsonl",
+        "offset": 15854341,
+        "bytes": 284753,
+        "sha256": "2271ff8662e29221f077cfb3dc4086b8b0e77a3ac517b89eb3bbfec19f3c9d57"
+      },
+      "from": [
+        42,
+        14
+      ],
+      "to": [
+        42,
+        10
+      ],
+      "target": [
+        50,
+        10
+      ],
+      "controlledInk": 10,
+      "measuredCarrier": {
+        "anchor": [
+          42,
+          14
+        ],
+        "color": 10
+      },
+      "activation": {
+        "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:58:frame:81b7ce9d8168a0d6",
+        "establishedBefore": 58,
+        "activeColor": 9,
+        "publicMarkVerified": true,
+        "timing": {
+          "tick": 12,
+          "activation": 3,
+          "excluded": [
+            {
+              "tick": 5,
+              "site": [
+                46,
+                34
+              ],
+              "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:49:frame:823777616c9b12f7"
+            },
+            {
+              "tick": 6,
+              "site": [
+                42,
+                34
+              ],
+              "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:55:frame:823777616c9b12f7"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "sequence": 68,
+      "criterion": "support.route_activation",
+      "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:68:frame:7df034042adbac8e",
+      "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:69:frame:53480dd37ff74f0b",
+      "sourceLocation": {
+        "file": "candidate.jsonl.audit.jsonl",
+        "offset": 16139094,
+        "bytes": 256396,
+        "sha256": "2579fd54fde065f661073d08eb3f45c960aa5c1702cc3ff740b0b09296009ce1"
+      },
+      "from": [
+        42,
+        10
+      ],
+      "to": [
+        46,
+        10
+      ],
+      "target": [
+        50,
+        10
+      ],
+      "controlledInk": 10,
+      "measuredCarrier": {
+        "anchor": [
+          42,
+          10
+        ],
+        "color": 10
+      },
+      "activation": {
+        "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:58:frame:81b7ce9d8168a0d6",
+        "establishedBefore": 58,
+        "activeColor": 9,
+        "publicMarkVerified": true,
+        "timing": {
+          "tick": 13,
+          "activation": 3,
+          "excluded": [
+            {
+              "tick": 5,
+              "site": [
+                46,
+                34
+              ],
+              "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:49:frame:823777616c9b12f7"
+            },
+            {
+              "tick": 6,
+              "site": [
+                42,
+                34
+              ],
+              "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:55:frame:823777616c9b12f7"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "sequence": 69,
+      "criterion": "support.route_activation",
+      "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:69:frame:53480dd37ff74f0b",
+      "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:70:frame:7f8a63fc6d85944d",
+      "sourceLocation": {
+        "file": "candidate.jsonl.audit.jsonl",
+        "offset": 16395490,
+        "bytes": 256333,
+        "sha256": "64fa466beb2de867b8d6ae59b19f85ba4afd5e3eaaf2cc33cabf328b61263080"
+      },
+      "from": [
+        46,
+        10
+      ],
+      "to": [
+        50,
+        10
+      ],
+      "target": [
+        50,
+        10
+      ],
+      "controlledInk": 10,
+      "measuredCarrier": {
+        "anchor": [
+          46,
+          10
+        ],
+        "color": 10
+      },
+      "activation": {
+        "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:58:frame:81b7ce9d8168a0d6",
+        "establishedBefore": 58,
+        "activeColor": 9,
+        "publicMarkVerified": true,
+        "timing": {
+          "tick": 14,
+          "activation": 3,
+          "excluded": [
+            {
+              "tick": 5,
+              "site": [
+                46,
+                34
+              ],
+              "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:49:frame:823777616c9b12f7"
+            },
+            {
+              "tick": 6,
+              "site": [
+                42,
+                34
+              ],
+              "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:55:frame:823777616c9b12f7"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "sequence": 70,
+      "criterion": "support.hold_activation",
+      "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:70:frame:7f8a63fc6d85944d",
+      "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:71:frame:75fa2ca3cb34eb11",
+      "sourceLocation": {
+        "file": "candidate.jsonl.audit.jsonl",
+        "offset": 16651823,
+        "bytes": 261031,
+        "sha256": "8ba8e92ec2f1dc0fc3c7dc6bced08e9d58240b994bd6ae5e813115f99799eed0"
+      },
+      "from": [
+        50,
+        10
+      ],
+      "to": [
+        50,
+        10
+      ],
+      "target": [
+        50,
+        10
+      ],
+      "controlledInk": 0,
+      "measuredCarrier": {
+        "anchor": [
+          50,
+          10
+        ],
+        "color": 0
+      },
+      "activation": {
+        "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:58:frame:81b7ce9d8168a0d6",
+        "establishedBefore": 58,
+        "activeColor": 9,
+        "publicMarkVerified": true,
+        "timing": {
+          "tick": 15,
+          "activation": 3,
+          "excluded": []
+        }
+      },
+      "currentWhiteCorners": true
+    },
+    {
+      "sequence": 71,
+      "criterion": "support.hold_activation",
+      "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:71:frame:75fa2ca3cb34eb11",
+      "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:72:frame:94d38a1a2455558d",
+      "sourceLocation": {
+        "file": "candidate.jsonl.audit.jsonl",
+        "offset": 16912854,
+        "bytes": 262367,
+        "sha256": "11c5da058595ac479b656dd5467732e94dade6906a5af3e8de4dc836e07de038"
+      },
+      "from": [
+        50,
+        10
+      ],
+      "to": [
+        50,
+        10
+      ],
+      "target": [
+        50,
+        10
+      ],
+      "controlledInk": 0,
+      "measuredCarrier": {
+        "anchor": [
+          50,
+          10
+        ],
+        "color": 0
+      },
+      "activation": {
+        "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:58:frame:81b7ce9d8168a0d6",
+        "establishedBefore": 58,
+        "activeColor": 9,
+        "publicMarkVerified": true,
+        "timing": {
+          "tick": 16,
+          "activation": 3,
+          "excluded": []
+        }
+      },
+      "currentWhiteCorners": true
+    },
+    {
+      "sequence": 72,
+      "criterion": "support.hold_activation",
+      "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:72:frame:94d38a1a2455558d",
+      "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:73:frame:ec7547f37448eac1",
+      "sourceLocation": {
+        "file": "candidate.jsonl.audit.jsonl",
+        "offset": 17175221,
+        "bytes": 341421,
+        "sha256": "efbbc9ed14e5c7beaea4bfd54b1a00db6c3db4f6943bafdf608ef6177bf90564"
+      },
+      "from": [
+        50,
+        10
+      ],
+      "to": [
+        50,
+        10
+      ],
+      "target": [
+        50,
+        10
+      ],
+      "controlledInk": 0,
+      "measuredCarrier": {
+        "anchor": [
+          50,
+          10
+        ],
+        "color": 0
+      },
+      "activation": {
+        "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:58:frame:81b7ce9d8168a0d6",
+        "establishedBefore": 58,
+        "activeColor": 9,
+        "publicMarkVerified": true,
+        "timing": {
+          "tick": 17,
+          "activation": 3,
+          "excluded": []
+        }
+      },
+      "currentWhiteCorners": true
+    }
+  ]
+}

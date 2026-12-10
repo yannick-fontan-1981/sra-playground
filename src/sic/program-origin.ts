@@ -10,7 +10,7 @@ import { sicNeedId } from './need-identity.ts';
 import { compileStrategyGraph, resolveStrategyGraph } from './strategy-agenda.ts';
 import { planNodeEffect, readProgramReturn, type NodeEffectPlan, type PortAlternatives, type PortSamples } from './program-node-effects.ts';
 import { planNeighborProgram, reflectedInstruction, type NeighborProgramPlan } from './program-neighbor-effect.ts';
-import { programOriginRationale, type OriginChoiceFacts } from './choice-program-rationales.ts';
+import { programOriginExplanation, measureProgramOriginReturn, type ProgramOriginFacts } from './program-origin-explanation.ts';
 
 export const programOriginId = 'sic_program_origin';
 export const learnProgramOriginId = 'sic_learn_program_origin';
@@ -50,7 +50,7 @@ type State = { epoch: number; layoutKey: string; pending: Placement | null; rule
   attempted: number[]; evidence: string[]; stopped: boolean; transferredTarget?: number;
   measuredPorts?: PortSamples; blockedFills?: number[]; reflectedDirection?: -1 | 1 };
 type Proposal = NativeProposal & { layout: Layout; local: State; strategy: Strategy; node: number; solving: boolean;
-  target: number; fills: (number | null)[]; needId: string; effect?: NodeEffectPlan; neighbor?: NeighborProgramPlan };
+  target: number; fills: (number | null)[]; needId: string; launch: number; effect?: NodeEffectPlan; neighbor?: NeighborProgramPlan };
 type ScoredProgram = { epoch: number; score: number; target: number; rules: State['rules']; evidence: string[]; blockedFills?: number[] };
 const empty = (epoch: number, layoutKey: string): State =>
   ({ epoch, layoutKey, pending: null, rules: {}, attempted: [], evidence: [], stopped: false });
@@ -334,8 +334,9 @@ export function createSicProgramOrigin(family = programOriginId): NativeFamily<P
       const expected = command === click ? `Check that the piece appears at ${start} while the displayed instructions stay the same.`
         : solving ? 'Follow the piece as the instructions light up and look for it at the marked destination.'
           : 'Compare the instruction that lights up with the node the piece reaches at that step.';
-      const rationaleFacts: OriginChoiceFacts = { strategy, origin: center(layout.nodes[node]!), target: center(layout.nodes[target]!),
+      const rationaleFacts: ProgramOriginFacts = { strategy, origin: center(layout.nodes[node]!), target: center(layout.nodes[target]!),
         instructions: layout.word.length, placed: !!local.pending, word: layout.word,
+        nodes: layout.nodes.map(center), instructionBoxes: layout.boxes.map(box), launch: Number(run.action_ref.slice(6)),
         ruleCounts: [...new Set(layout.word)].map(symbol => ({ symbol, count: applicableRules(local.rules[symbol] ?? []).length })),
         rules: Object.fromEntries([...new Set(layout.word)].map(symbol => [symbol, applicableRules(local.rules[symbol] ?? [])])),
         measuredPorts: local.measuredPorts,
@@ -343,10 +344,10 @@ export function createSicProgramOrigin(family = programOriginId): NativeFamily<P
         ...(effect ? { repeat: { nodes: effect.repeat, blocked: effect.blocked, ...effect.selection } } : {}),
         ...(neighbor ? { neighbor: { repellers: neighbor.repellers, arrivals: neighbor.arrivals, ...neighbor.selection } } : {}),
         ...(local.reflectedDirection === undefined ? {} : { reflectedDirection: local.reflectedDirection }) };
-      return { status: 'proposed', kind: family, actions, strategy, layout, local, node, target, solving, fills, needId: need.id,
+      return { status: 'proposed', kind: family, actions, strategy, layout, local, node, target, solving, fills, needId: need.id, launch: Number(run.action_ref.slice(6)),
         ...(effect ? { effect } : {}), ...(neighbor ? { neighbor } : {}),
         steps: [{ action: command, expected_after: null, ...(binding ? { point_binding: binding } : {}),
-          resolutionExplanation: { why, expected, evidence, choice: programOriginRationale(rationaleFacts, evidence) } }],
+          resolutionExplanation: { why, expected, evidence, choice: programOriginExplanation(rationaleFacts, evidence) } }],
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         sicSituationCard: { strategy, need: 'Find where the displayed program can start and reach the marked destination',
           mode: solving ? 'solving' : 'exploration', situation: label, agenda: entries, evidence,
@@ -377,6 +378,9 @@ export function createSicProgramOrigin(family = programOriginId): NativeFamily<P
     record(before, after, _command, first, second, proposal, _index, frames) {
       const { local, node, solving, layout, target, fills, effect, neighbor } = proposal;
       const won = after.levels_completed > before.levels_completed;
+      const resolutionObservation = measureProgramOriginReturn({ layout, origin: node, target, color: local.pending?.color ?? null,
+        launch: proposal.launch,
+        before, after, first, second, frames });
       if (won && local.pending && fills[target] != null
         && Object.values(local.rules).some(rules => rules.length > 0)
         && frames.some(frame => fixedActive(frame, layout) === layout.word.length - 1
@@ -392,17 +396,17 @@ export function createSicProgramOrigin(family = programOriginId): NativeFamily<P
         const visible = new Set(publicCompletionFrames(before, after, second, frames));
         const witness = observedCompletionFrame(frames, bounds, frame => visible.has(frame) && fixedActive(frame, layout) === end
           && fixedFill(frame, layout.nodes[target]!) === color && fixedFill(frame, layout.nodes[node]!) !== color);
-        if (witness) return { events: [], resolutionCompletion: witness,
+        if (witness) return { events: [], resolutionObservation, resolutionCompletion: witness,
           reviewEvidence: 'The winning animation shows the piece at the marked destination while the last displayed instruction is highlighted.' };
       }
       if (before.level_epoch !== after.level_epoch || before.state !== after.state) {
         if (won && local.pending && neighbor) {
           const samples = fixedProgramSamples({ layout, trace: programTrace(proposal, first, frames) })[layout.word[0]!] as number[][] | undefined;
           if (samples?.length === neighbor.arrivals.length && neighbor.arrivals.every((site, index) => samples[index]![1] === site)) {
-            return { events: [], reviewEvidence: 'The animation shows the predicted arrival after every instruction, and the game accepts the final position.' };
+            return { events: [], resolutionObservation, reviewEvidence: 'The animation shows the predicted arrival after every instruction, and the game accepts the final position.' };
           }
         }
-        return { events: [] };
+        return { events: [], resolutionObservation };
       }
       const evidence = [...local.evidence.slice(-4), after.observation_ref];
       if (!local.pending) {
@@ -412,7 +416,7 @@ export function createSicProgramOrigin(family = programOriginId): NativeFamily<P
         if (color !== null) {
           const proof = observedTrackedRegions(frames, second, [{ label: 'Selected starting node', box: box(layout.nodes[node]!) },
             { label: 'First displayed instruction', box: box(layout.boxes[0]!) }]);
-          if (proof) return { events: [], resolutionAnimation: proof };
+          if (proof) return { events: [], resolutionObservation, resolutionAnimation: proof };
         }
       } else {
         const trace = programTrace(proposal, first, frames);
@@ -431,9 +435,9 @@ export function createSicProgramOrigin(family = programOriginId): NativeFamily<P
             state.measuredPorts[symbol] = [...new Map(combined.map(sample => [key(sample), sample])).values()];
           }
         }
-        return { events: [], ...observedProgramMovement(proposal, trace, second, frames) };
+        return { events: [], resolutionObservation, ...observedProgramMovement(proposal, trace, second, frames) };
       }
-      return { events: [] };
+      return { events: [], resolutionObservation };
     },
     state: () => ({ state, scored }),
     restore(value: NativeRecord) {

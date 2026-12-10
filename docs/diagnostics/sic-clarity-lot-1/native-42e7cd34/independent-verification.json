@@ -1,0 +1,47 @@
+{
+  "sourceSha": "42e7cd34789dd5807f255b8952930dd635c1bd3d",
+  "baselineSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+  "checks": [
+    {
+      "code": "CD82",
+      "levels": 6,
+      "actions": 111,
+      "verifiedNativeLocations": 333,
+      "baselineReceiptSha256": "b12f8065842ca7360681c6926b8a0e7babeeb1cfffb9ba565b0ff10cb5bf5219",
+      "trace": "c57275d5e07b7b408beed7eef9ad330ad6d1081e23dddb6022394c9c1d534380",
+      "eventTrace": "5a27a69097809fc1d40cedfc19ba787d8879dec94b481f8b56a1aec490ee13cd",
+      "prefixesAndBudgetsMatchF": true,
+      "resets": 0,
+      "undos": 0,
+      "pendingFields": 333
+    },
+    {
+      "code": "DC22",
+      "levels": 6,
+      "actions": 630,
+      "verifiedNativeLocations": 1890,
+      "baselineReceiptSha256": "d78e59db1cf69a289caceafac4c83fb5a600594f59c36e66119b8ac01d9ba52b",
+      "trace": "854ad877ba896c78a9a63fb3e30bf49d1a8778c164861f1fb935abce3c706e36",
+      "eventTrace": "8cb7b68347f15e48a2ac02979ed0608fae9233c363768d2cf858da7859e4479f",
+      "prefixesAndBudgetsMatchF": true,
+      "resets": 0,
+      "undos": 0,
+      "pendingFields": 1890
+    },
+    {
+      "code": "ETAG",
+      "levels": 6,
+      "actions": 274,
+      "verifiedNativeLocations": 822,
+      "baselineReceiptSha256": "7ae15db3b8180e18c895b423aa4d2bd9624a3a9c5333ab94f86eed0d0e71b23f",
+      "trace": "07b73e6e24a00c5f06ad367675c145e59bac9681d2e1911becb12e7dfb537baa",
+      "eventTrace": "5403450124ae3742a92b50926400edeab77f7fd14a6cc71a0e3781b30b498666",
+      "prefixesAndBudgetsMatchF": true,
+      "resets": 0,
+      "undos": 0,
+      "pendingFields": 822
+    }
+  ],
+  "verified": true,
+  "editorialApproval": false
+}

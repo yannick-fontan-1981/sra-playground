@@ -1,0 +1,50 @@
+[
+  {
+    "sequence": 1,
+    "nativeDetail": {
+      "artifact": "choice-rationale-lot-20-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+      "artifactSha256": "79b431e5cad0f14b55787c17899d6030db0aed75e49bd887fb1ca59db8879a76",
+      "member": "candidate.jsonl.audit.jsonl",
+      "offset": 0,
+      "bytes": 89346,
+      "sha256": "7c7036f0c29852ea547c4ffb5186ec981e809f7f1dc159f59d3434479250c8b4"
+    },
+    "extractedJsonSha256": "7c7036f0c29852ea547c4ffb5186ec981e809f7f1dc159f59d3434479250c8b4",
+    "image": "A1.png",
+    "imageSha256": "e78e8650dbeea2081e3eba12e247f37821da7f57f84ceabb2fdeb9ace30c8a84",
+    "imageDerivation": "Nearest-neighbour display of public before/after frames from the hash-verified native detail. No inferred overlays.",
+    "observedByReviewer": "Attachment color change, cyan actor stationary, two other groups stationary"
+  },
+  {
+    "sequence": 9,
+    "nativeDetail": {
+      "artifact": "choice-rationale-lot-20-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+      "artifactSha256": "79b431e5cad0f14b55787c17899d6030db0aed75e49bd887fb1ca59db8879a76",
+      "member": "candidate.jsonl.audit.jsonl",
+      "offset": 980310,
+      "bytes": 125015,
+      "sha256": "a6578c3faff0788b79c5701ece1a59bdebb084f6cf7e322f18e857f2c10a1790"
+    },
+    "extractedJsonSha256": "a6578c3faff0788b79c5701ece1a59bdebb084f6cf7e322f18e857f2c10a1790",
+    "image": "A9.png",
+    "imageSha256": "1d1ed14009703591f1debb0fc8c8b5196cc104c75dab4a7ff444512ebbdfb53e",
+    "imageDerivation": "Nearest-neighbour display of public before/after frames from the hash-verified native detail. No inferred overlays.",
+    "observedByReviewer": "Clockwise rotation of all three attached tiles around stationary cyan actor; two other groups stationary"
+  },
+  {
+    "sequence": 14,
+    "nativeDetail": {
+      "artifact": "choice-rationale-lot-20-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+      "artifactSha256": "79b431e5cad0f14b55787c17899d6030db0aed75e49bd887fb1ca59db8879a76",
+      "member": "candidate.jsonl.audit.jsonl",
+      "offset": 1746105,
+      "bytes": 146580,
+      "sha256": "7520850f39e74f4a1687aadaa13d1e2f78aa6523028919215221c7b1fb079200"
+    },
+    "extractedJsonSha256": "7520850f39e74f4a1687aadaa13d1e2f78aa6523028919215221c7b1fb079200",
+    "image": "A14.png",
+    "imageSha256": "e014924a42e23f617fd357b92192e014cd22698b33ae362b350126035c0eb932",
+    "imageDerivation": "Nearest-neighbour display of public before/after frames from the hash-verified native detail. No inferred overlays.",
+    "observedByReviewer": "Release to original yellow at row1/columns2\u20134, cyan actor stationary; two other groups stationary"
+  }
+]

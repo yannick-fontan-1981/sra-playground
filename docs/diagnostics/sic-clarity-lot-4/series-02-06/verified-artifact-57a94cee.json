@@ -1,0 +1,14 @@
+{
+  "sourceSha": "57a94cee059e66d9b3ff5651528bef8e57ebbb93",
+  "runId": 48478834894,
+  "artifactId": 16369541323,
+  "bytes": 12370513,
+  "sha256": "43e15be9da7a9c371658baed0e5bc2c270c861badd5f916a90baaaf69df3f2f2",
+  "downloadDigestVerified": true,
+  "globalValidationPassed": false,
+  "individuallyMatchedGames": [
+    "CRAF",
+    "SERI"
+  ],
+  "failedGame": "CN04"
+}

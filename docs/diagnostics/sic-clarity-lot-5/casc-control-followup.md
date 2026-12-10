@@ -1,0 +1,29 @@
+# CASC — two remaining control-to-plan links
+
+Status: **source prepared, no new native replay or score credit**. The completed review remains bound to `7f8293b2ffd15077414e98a827f1f7c50bc97ba4`, run `48476838310`, in [casc-7f-review.md](casc-7f-review.md) and its JSON ledger. The source proposals below are composed offline from that receipt; [casc-control-followup.json](casc-control-followup.json) preserves all 32 changed Why comparisons and their exact pre-action facts and audit locators.
+
+## What changes
+
+**L2 A7–17: control permits inspecting the covered connection.** The previous sentence said only that the planned preparation needed control of the outlined piece. The replacement connects that control to moving the same piece away and testing the direction of the possible connection. It keeps the incoming edge, possible continuation to the target and uncertainty. The actual BFS approach on the measured grid retains its shortest criterion; the setup planner is still described only as a planned approach.
+
+At A7, before: “The planned preparation needs the control of the piece with an outline at pixel (53, 22). The planned approach uses 11 commands.” After: “SIC needs the control of the piece with an outline at pixel (53, 22) to move it away to test the direction of the possible connection at pixel (53, 22). The shortest approach uses 11 commands on the measured grid.” The remaining sentences retain the measured incoming connection at (53,18), possible direction toward target (57,22), and current Right command. The source fact is the same `layout.channel.covered`, selected goal, `cursorPath` result and retained route that selected the action, before execution.
+
+**L3 A33–37, L4 A43–54, L5 A63–64, L6 A82–83: the selected piece is the planner's actual relay.** The unique outlined piece with center mark different from the learned guard mark is already used by `placeCascadePeers` as its relay candidate. The own producer now retains its location and center mark, together with the guard mark, when the selected focus/contact goal is that exact piece. The explanation relates gaining control to moving it to the planned gap or shared junction. Existing measured incoming/outgoing relay facts then explain what that placement should achieve.
+
+At A33, before: “The planned preparation needs the control of the piece with an outline at pixel (37, 26).” After: “SIC needs the control of the piece with an outline at pixel (37, 26) to move it to the gap at pixel (37, 22). The relay at pixel (37, 22) would carry the arrival from pixel (33, 22) to pixel (41, 22).” The five-command approach and immediate Down command remain. At A63 the same relationship connects selected piece (33,42) to junction (29,30) and the two outgoing connections (33,30)/(29,34). It does not claim that the selection has already reached that piece; the independent Check and measured intermediate selection return remain unchanged.
+
+The historical guard identity is not guessed from the later move. At L1 A6, the producer records the outlined square at zero-based `(20,13)`, whose 3×3 sample is `[10,10,10,10,13,10,10,10,10]`. This gives guard mark13, retained through the existing knowledge path and its observation reference `sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:6:frame:aa6e920a9a1257de`. Each affected setup action already cites that reference. Its desired relay has measured center6 and is the unique non-guard peer. A33's selected goal `(36,25)`, for example, matches that measured peer; the planned gap is `(36,21)`, with incoming `(32,21)` and outgoing `(40,21)`. All coordinates in the stored facts are zero-based; English uses one-based pixels.
+
+## Boundaries and verification
+
+Only `gated-cascade.ts`, `gated-cascade-clarity.ts` and their family test change. No planner, matcher, command, inherited sentence, common grammar, shared producer or renderer changes. The new optional facts are `relayPiece` and `shortestApproach`; older receipts remain readable. A mere `preparedRelay` field cannot give an unrelated guard or intermediate piece a relay role.
+
+The return reader rejects a relay identity bound to another goal, a relay carrying the guard's mark, a missing or non-outlined measured piece, or a center that contradicts the retained mark. New tests distinguish a covered selected piece from another contacted piece, a genuine selected relay from a generic prepared relay, a shared junction from a simple gap, and matching versus wrong identity evidence.
+
+**17/17 family tests pass.** A strict targeted production typecheck with `noUncheckedIndexedAccess` passes, as does `git diff --check`. The offline comparison of the exact source7f receipts changes **32 own Why clauses**, with **93/93 independent Checks and 93/93 typed Observed candidates unchanged**. The unchanged common prefix on A3 is outside the family composer comparison. This offline check does not replace a new native receipt or a full frozen CI gate. Logs remain `/tmp/sic-casc-control-tests.log` and `/tmp/sic-casc-control-targeted-tsc.log`; definitive CI logs belong in the next artifact.
+
+## Next exact action
+
+Coordinator: freeze these three family source/test blobs on `codex/sic-clarity-lot-5`, record the new SHA, run full gates and CASC from L1 with one worker. Compare six levels, 95 commands, public effects and prefixes with F. Recheck A7–17, A33–37, A43–54, A63–64 and A82–83 against the inherited Why and source7f ledger, including the retained identity's before-frame center and historical guard reference. Confirm independent Check and typed results remain unchanged. Only then revise eligibility and the score for those modified fields. Keep A67/A68 and the Observed display hook assigned to common integration.
+
+Exact Playground openings for this follow-up are **CASC L2 A7→A17, L3 A33→A38, L4 A43→A55, L5 A63→A65 and L6 A82→A84**. These ranges show the selection purpose, actual transfer and subsequent placement in order.

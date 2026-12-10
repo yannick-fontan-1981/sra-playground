@@ -204,6 +204,26 @@ function rememberRoomReturn(before: RoomRoute, after: RoomRoute, ref: string, re
     survey: reason === 'remote_room_map_acquired_from_wall_control' || reason === 'distant_room_exposed_and_capacity_used' } : undefined;
 }
 
+// Values already used by explainRoomApproach and by the selected room route.
+// Capture their geometry and observation references before the command, without
+// recovering facts from either English text or a later return.
+function roomChoiceFacts(local: State, step: RoomStep | null, from: NativePoint) {
+  if (!local.roomRoute || !step) return {};
+  const evidence = local.roomEvidence ?? [], passages = observedPassages(local.roomRoute);
+  const entry = step.probe ? passages.find(point => same(point, from)) ?? passages[0] : undefined;
+  const floor = evidence.find(item => item.floor.includes(key(step.at)));
+  const landings = (step.path ?? []).slice(1);
+  const openings = passages.flatMap(point => {
+    const index = landings.findIndex(tile => same(tile, point));
+    return index < 0 ? [] : [{ point, moves: index + 1,
+      evidence: evidence.find(item => item.openings.includes(key(point)))?.ref ?? null }];
+  }).sort((a, b) => a.moves - b.moves);
+  return { entry: entry ?? null, entryEvidence: entry ? evidence.find(item => item.openings.includes(key(entry)))?.ref ?? null : null,
+    floorOrigin: !step.probe && !step.contact && floor && !openings.some(opening => opening.moves === 1)
+      ? floor.survey ? 'survey' as const : 'move' as const : null,
+    floorEvidence: floor?.ref ?? null, openings, freeCapacity: local.roomRoute.resources?.free ?? null };
+}
+
 function explainRoomApproach(local: State, step: RoomStep, intent: RoomIntent) {
   const room = local.roomRoute!, { side } = room.grid;
   const purpose = roomExperiment[intent], position = tilePosition(step.target);
@@ -408,7 +428,9 @@ export function createSicVerifyFrameContact(family = verifyFrameContactId, trans
                 knownRooms: local.roomRoute?.rooms.length ?? 0, reserve: local.roomRoute?.resources?.reserve ?? null,
                 routeLength: roomStep?.commands ?? remaining,
                 refusals: local.blocked.filter(entry => entry.context === '' && same(entry.at, from)).map(entry => entry.input),
-                contactEvidence: local.contactRef ?? null, darkProbe: !!roomStep?.probe, target: roomStep?.target ?? goal }, evidence),
+                contactEvidence: local.contactRef ?? null, darkProbe: !!roomStep?.probe, target: roomStep?.target ?? goal,
+                command: leg.direction[0], origin: from, landing: leg.at, frame: goal, contactTarget: planned!.at(-1)!.at,
+                contact: roomStep?.contact ?? false, ...roomChoiceFacts(local, roomStep, from) }, evidence),
               alternatives } };
         }),
         sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,

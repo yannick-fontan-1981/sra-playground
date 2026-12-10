@@ -1,0 +1,870 @@
+{
+  "baselineSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+  "coverage": "106 available F receipts; absence outside this set is not a general exclusivity proof",
+  "sources": {
+    "4f9d2632957dfafcb9752a870435ca91d6ac4bc4": 106
+  },
+  "families": {
+    "sic_adjust_observed_shared_relations": {
+      "usage": {
+        "CATR": 41
+      },
+      "outsideLot": []
+    },
+    "sic_carry_to_frame": {
+      "usage": {
+        "CGWL": 164
+      },
+      "outsideLot": []
+    },
+    "sic_configure_observed_relay_route": {
+      "usage": {
+        "SELE": 81
+      },
+      "outsideLot": []
+    },
+    "sic_cover_visible_configurations": {
+      "usage": {
+        "COMB": 82
+      },
+      "outsideLot": []
+    },
+    "sic_defend_or_complete_observed_line": {
+      "usage": {
+        "CONN": 32
+      },
+      "outsideLot": []
+    },
+    "sic_directional_reception": {
+      "usage": {
+        "CWSE": 193
+      },
+      "outsideLot": []
+    },
+    "sic_display_coupling": {
+      "usage": {
+        "LOGI": 30
+      },
+      "outsideLot": []
+    },
+    "sic_field_repair": {
+      "usage": {
+        "DNOI": 59,
+        "TRIA": 1,
+        "SYME": 78
+      },
+      "outsideLot": [
+        "SYME",
+        "TRIA"
+      ]
+    },
+    "sic_follow_stable_reference": {
+      "usage": {
+        "REWI": 31,
+        "CATR": 1,
+        "UPST": 3
+      },
+      "outsideLot": [
+        "REWI"
+      ]
+    },
+    "sic_labeled_sequence": {
+      "usage": {
+        "CATL": 48
+      },
+      "outsideLot": []
+    },
+    "sic_learn_transport_access": {
+      "usage": {
+        "SKBN": 2,
+        "SK48": 1
+      },
+      "outsideLot": [
+        "SKBN"
+      ]
+    },
+    "sic_navigate_revealed_grid": {
+      "usage": {
+        "SNAR": 163
+      },
+      "outsideLot": []
+    },
+    "sic_observed_actor_composition": {
+      "usage": {
+        "SS08": 463,
+        "SS06": 405,
+        "SS09": 739,
+        "SS07": 549
+      },
+      "outsideLot": [
+        "SS06",
+        "SS08",
+        "SS09"
+      ]
+    },
+    "sic_ordered_replenishment": {
+      "usage": {
+        "RECR": 38
+      },
+      "outsideLot": []
+    },
+    "sic_protect_gravity_route": {
+      "usage": {
+        "BP35": 334
+      },
+      "outsideLot": []
+    },
+    "sic_public_input_exploration": {
+      "usage": {
+        "CONN": 29,
+        "SEQN": 4,
+        "DC22": 237,
+        "REGN": 66,
+        "COMB": 8,
+        "ONDE": 23,
+        "GMAP": 5,
+        "FITE": 8,
+        "RECR": 86,
+        "LF52": 2,
+        "SS04": 432,
+        "SELE": 36,
+        "SS03": 491,
+        "SMLP": 28,
+        "SS01": 54,
+        "SS02": 546,
+        "CATR": 64,
+        "TRIA": 4,
+        "GORI": 14,
+        "SERI": 33,
+        "GLOB": 58,
+        "GRAV": 48,
+        "THER": 21,
+        "SS05": 393,
+        "LS20": 1,
+        "TRCP": 54,
+        "UPST": 28
+      },
+      "outsideLot": [
+        "DC22",
+        "FITE",
+        "GLOB",
+        "GMAP",
+        "GORI",
+        "GRAV",
+        "LF52",
+        "LS20",
+        "ONDE",
+        "REGN",
+        "SERI",
+        "SMLP",
+        "SS01",
+        "SS02",
+        "SS03",
+        "SS04",
+        "SS05",
+        "THER",
+        "TRCP",
+        "TRIA"
+      ]
+    },
+    "sic_queued_placement": {
+      "usage": {
+        "COLM": 94
+      },
+      "outsideLot": []
+    },
+    "sic_reflected_placement": {
+      "usage": {
+        "AR25": 255
+      },
+      "outsideLot": []
+    },
+    "sic_route_by_linked_groups": {
+      "usage": {
+        "R11L": 94
+      },
+      "outsideLot": []
+    },
+    "sic_test_observed_compositions": {
+      "usage": {
+        "DC22": 1,
+        "REGN": 3,
+        "CATR": 2,
+        "GLOB": 1
+      },
+      "outsideLot": [
+        "DC22",
+        "GLOB",
+        "REGN"
+      ]
+    },
+    "sic_test_prepared_effects": {
+      "usage": {
+        "PORT": 6,
+        "CONN": 5,
+        "DC22": 14,
+        "REGN": 52,
+        "TN36": 4,
+        "CGWL": 3,
+        "TU93": 1,
+        "RECR": 10,
+        "GIGO": 2,
+        "LF52": 2,
+        "HOLE": 1,
+        "PRTL": 8,
+        "SS04": 10,
+        "GRIL": 3,
+        "WA30": 6,
+        "SS01": 389,
+        "ETAG": 2,
+        "CATR": 12,
+        "TRIA": 1,
+        "CASC": 2,
+        "SK48": 6,
+        "G50T": 6,
+        "GLOB": 6,
+        "GABA": 2,
+        "ZIPP": 1,
+        "COLM": 3,
+        "TICT": 4,
+        "SC25": 2,
+        "CAVA": 2,
+        "CWSE": 2,
+        "TEQU": 4,
+        "LKEY": 3
+      },
+      "outsideLot": [
+        "CASC",
+        "CAVA",
+        "DC22",
+        "ETAG",
+        "G50T",
+        "GABA",
+        "GIGO",
+        "GLOB",
+        "GRIL",
+        "HOLE",
+        "LF52",
+        "LKEY",
+        "PORT",
+        "PRTL",
+        "REGN",
+        "SC25",
+        "SS01",
+        "SS04",
+        "TEQU",
+        "TICT",
+        "TN36",
+        "TRIA",
+        "TU93",
+        "WA30",
+        "ZIPP"
+      ]
+    },
+    "sic_trial_repeated_linear_controls": {
+      "usage": {
+        "CATR": 1
+      },
+      "outsideLot": []
+    },
+    "sic_verify_compartment_growth": {
+      "usage": {
+        "UPST": 41
+      },
+      "outsideLot": []
+    },
+    "sic_verify_contact_order": {
+      "usage": {
+        "SK48": 341
+      },
+      "outsideLot": []
+    },
+    "sic_verify_coupled_route": {
+      "usage": {
+        "TR87": 4,
+        "M0R0": 210,
+        "LS19": 1,
+        "GMAP": 4,
+        "TU93": 8,
+        "AS66": 13,
+        "SS04": 1,
+        "SS01": 1,
+        "CN04": 17,
+        "COLM": 6
+      },
+      "outsideLot": [
+        "AS66",
+        "CN04",
+        "GMAP",
+        "LS19",
+        "SS01",
+        "SS04",
+        "TR87",
+        "TU93"
+      ]
+    },
+    "sic_verify_linked_motion": {
+      "usage": {
+        "R11L": 3
+      },
+      "outsideLot": []
+    },
+    "sic_verify_marker_placement": {
+      "usage": {
+        "RE86": 561
+      },
+      "outsideLot": []
+    },
+    "sic_verify_occurrence_from_feedback": {
+      "usage": {
+        "MEMO": 60
+      },
+      "outsideLot": []
+    },
+    "sic_verify_parallel_symbol_prefixes": {
+      "usage": {
+        "SEQN": 42
+      },
+      "outsideLot": []
+    },
+    "sic_verify_removable_support": {
+      "usage": {
+        "BP35": 63
+      },
+      "outsideLot": []
+    }
+  },
+  "receiptHashes": [
+    {
+      "game": "PORT",
+      "sha256": "fff097703ec012309982aa94aac10e64fe8700adb17c073b9e093afa16d60415",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4"
+    },
+    {
+      "game": "CONN",
+      "sha256": "f683b843e82ece6eed10f749df16adae95b4e995b9ab81ec6d403e88d50be55e",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4"
+    },
+    {
+      "game": "SEQN",
+      "sha256": "ca56f0e477ae5ed10a94e8f1a07a2e71b2576a319d7412061996a4ac8ae0253b",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4"
+    },
+    {
+      "game": "LIFE",
+      "sha256": "88334fc9e4af7c51fcaeae56da8c431fa985988b81f339bd5ef554395eb82f4c",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4"
+    },
+    {
+      "game": "DC22",
+      "sha256": "d78e59db1cf69a289caceafac4c83fb5a600594f59c36e66119b8ac01d9ba52b",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4"
+    },
+    {
+      "game": "REGN",
+      "sha256": "9889c87b24cc791fdc7484c7ad0d1f6a21c7be989a9d89f37c528dbc07ec2292",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4"
+    },
+    {
+      "game": "MOTO",
+      "sha256": "25c98892513ff3e9f6da2064acc4617f409f42260300261efe94b244f62816b2",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4"
+    },
+    {
+      "game": "TR87",
+      "sha256": "13debdaf4788797976363859bbabf57b60eaf7373efcfac48cb114247ebaa2a0",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4"
+    },
+    {
+      "game": "RE86",
+      "sha256": "a7f91bb7cc14b697b02e3d6f85cae0aab7e2e49d9a7ed49062c7dcf431240b73",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4"
+    },
+    {
+      "game": "TN36",
+      "sha256": "1a99c6eb47519a335d78138cfa9adda1bc0be0eb2c02a5b6712a628b6e37ead0",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4"
+    },
+    {
+      "game": "REWI",
+      "sha256": "5c64a23869f5700a38361514c0a1c76de1263f1dfd2d45fd41314b99f3e0ad2f",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4"
+    },
+    {
+      "game": "SKBN",
+      "sha256": "0a3c90cefb9343f1286f9c407ff22dee38ae14c8c2316066a63fb0bc6381f8e0",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4"
+    },
+    {
+      "game": "M0R0",
+      "sha256": "5c4782dc52b05728bae14473db411f03ad51c911110b771f22306475442062fc",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4"
+    },
+    {
+      "game": "CGWL",
+      "sha256": "134721dd1c25fa63b4dd17d7df2d5e89499d791daea6a7ded324a9c28af954b7",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4"
+    },
+    {
+      "game": "LS19",
+      "sha256": "dd6443bb4804f3e5d27b0004ec71b1c02b387b6cdbcf405b55cad3dbc354fade",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4"
+    },
+    {
+      "game": "SS08",
+      "sha256": "3c8c19785782d917b41284b9ba288ca22182221a0cb12e1e21a64d87fcf55af7",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4"
+    },
+    {
+      "game": "COMB",
+      "sha256": "4bf3e6d6f10cd9e2e006d90a11b6a5519a378f1b8bd35790d1431b2dd12ef213",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4"
+    },
+    {
+      "game": "CRAF",
+      "sha256": "d0dc8c8f457c0d2d35d83ca8d007436133f5b609c680cab0e5db0be08fcfda4d",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4"
+    },
+    {
+      "game": "GARE",
+      "sha256": "333ede0ca61f8b9df9fbd5652f445380249d6e9a1c69aee626bf3325fdf773c9",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4"
+    },
+    {
+      "game": "ONDE",
+      "sha256": "76c9d14521767f4ca03cbda239c551153c2cb8177b93c67302e2c6cffbffc50a",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4"
+    },
+    {
+      "game": "KA59",
+      "sha256": "bc79bf2ed758569b567624c53567a28257c95a2b6cb7a7d82068481e24bfec41",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4"
+    },
+    {
+      "game": "SS06",
+      "sha256": "499161a630d239c144dbcc5a9a9a109adad31bfee5a7aa0bc4804ee048805fa5",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4"
+    },
+    {
+      "game": "GMAP",
+      "sha256": "8f69fd317e2b98990aec79b9dfc6b5863b444f5e1cda18f88fc7c3e6fc5dd1b5",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4"
+    },
+    {
+      "game": "TU93",
+      "sha256": "19017a9ac3431acfa2c3b849a21b2690f2acdb2d39078d11141a7644eef14c9f",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4"
+    },
+    {
+      "game": "FITE",
+      "sha256": "928c8c27e3930c805d5d1bf3e041b15fe07edcfa3d2477cc2d848db684b9b3ff",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4"
+    },
+    {
+      "game": "RECR",
+      "sha256": "1190f322be9942774ae2d1d54a3c8f7e3d94d27a192f70bd2cf69058c6ff65d6",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4"
+    },
+    {
+      "game": "GIGO",
+      "sha256": "70feba092f4f69c60969edd4044ea385293e7a4f4e889e8b24c0613ac0900ea7",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4"
+    },
+    {
+      "game": "MEMO",
+      "sha256": "3349ab964c358f56db527a10928001675929fe14643ba5d75caf7773c74c1f0e",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4"
+    },
+    {
+      "game": "LF52",
+      "sha256": "e642fcedfe9cebb11ad9c570fb22f7e412202f97a3e5807381b7e5a646d44fa7",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4"
+    },
+    {
+      "game": "POLA",
+      "sha256": "2734879bad4de09eed33f84b97cad957dfe78d41d99b21130a8b634033181552",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4"
+    },
+    {
+      "game": "RSWP",
+      "sha256": "b9e1c2b69bdebb3fccbe682aaf2868ceee27518e248e701d8fcdf44339d6a23e",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4"
+    },
+    {
+      "game": "HOLE",
+      "sha256": "209a0b5d4e0ac1d7fc155ed5c67d59dc6e643fa97372ca955e4f0ba1258d4616",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4"
+    },
+    {
+      "game": "ISOS",
+      "sha256": "2168cd06373434c157792fd7b36798943b6f342038016ed87431227ca6189e3e",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4"
+    },
+    {
+      "game": "PRTL",
+      "sha256": "81f7bede078ff8cbc777e54471d8e061e269174fad0fa882cfee0cec6b79d768",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4"
+    },
+    {
+      "game": "AS66",
+      "sha256": "bd38abca4dbf772d7c37dfa56cefddbcf287dc63cf393a58b2ce6a3880486aa4",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4"
+    },
+    {
+      "game": "LOGI",
+      "sha256": "4c9ce8254b1674d3fdf6b7ccc32424081e7aae3e1455d8ea75858496c654a3cc",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4"
+    },
+    {
+      "game": "SS04",
+      "sha256": "4f3cbbd2623480d97a36f0e04a2cc6b7bcfcb3902d51a1dd014793f716694a8e",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4"
+    },
+    {
+      "game": "SELE",
+      "sha256": "70ab749f589a16cae976447fdb73a650794fafb02d5f7708d5146f33afe6a57a",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4"
+    },
+    {
+      "game": "SU15",
+      "sha256": "f329653713ed68820b77dc777127bea303d56a3eba52003b46aceb11f4bf3d8e",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4"
+    },
+    {
+      "game": "HPDL",
+      "sha256": "4a0a1e2cf9617f4b70acdd8deaace786d2ab2cb6f1e842f362aeeed9b0e8e23d",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4"
+    },
+    {
+      "game": "SS03",
+      "sha256": "21531ee2280899b1843fdc97fc4b9d9a50c5a7a6d7e2398d60fc4af14021b897",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4"
+    },
+    {
+      "game": "AMZE",
+      "sha256": "f139151d7631db47c9f781e59feefd225ec9fbbde6b217507333fdd6a2dfed45",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4"
+    },
+    {
+      "game": "HANO",
+      "sha256": "10e19498708ea30c13867f1f2437e9dcbfa403ef32fda9e10dd4a650caae6738",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4"
+    },
+    {
+      "game": "GRIL",
+      "sha256": "99077d952627f09252050815705c956a4c2136ce4ae86d32727c29bb19a97d88",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4"
+    },
+    {
+      "game": "SMLP",
+      "sha256": "472c4d641fdea3129b552bf61592c493d412921a8bd385b12d6c3b0a9d3fcb72",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4"
+    },
+    {
+      "game": "SS09",
+      "sha256": "475d3fbea6bffa6897c1ac68202599674dfcf77d7f28cf41fe32950df6ddee9f",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4"
+    },
+    {
+      "game": "DNOI",
+      "sha256": "b8034e5f982bc76015cd482374935cde1e6efe4d2ca7dd6affc95915c56f9e84",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4"
+    },
+    {
+      "game": "WA30",
+      "sha256": "1a8add2ea7da2a5efa1cea7719655bf24d4f2dbaa8af47eb386c3f178a470bf2",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4"
+    },
+    {
+      "game": "SB26",
+      "sha256": "f29d42dab974c73ac7694383882a367e679ac81b270fb0d5154d0d7676d841a5",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4"
+    },
+    {
+      "game": "KLOT",
+      "sha256": "03ed5e566298485cddab3005c7d5a466cbf2a6f39a73cd40e5da27f42ef85ec2",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4"
+    },
+    {
+      "game": "SS01",
+      "sha256": "4fd7e02c1fc36d02dec82c1bd77f1dc8f04b3f7f557b3f80e27c33347089776e",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4"
+    },
+    {
+      "game": "ETAG",
+      "sha256": "7ae15db3b8180e18c895b423aa4d2bd9624a3a9c5333ab94f86eed0d0e71b23f",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4"
+    },
+    {
+      "game": "FOGW",
+      "sha256": "d3bc5674291287eefa4a51dc2bb9f45745d9c926bc885ac09d7e032be576c0be",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4"
+    },
+    {
+      "game": "SS02",
+      "sha256": "9442358cca12ab00dd9ec97c0a6ea3381731046187f0a95c525210ce71d9540c",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4"
+    },
+    {
+      "game": "CATR",
+      "sha256": "485b7939d0bbb7fef710f30bac7d506ddf94599d5098e488d2bde38d7ba20de1",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4"
+    },
+    {
+      "game": "CD82",
+      "sha256": "b12f8065842ca7360681c6926b8a0e7babeeb1cfffb9ba565b0ff10cb5bf5219",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4"
+    },
+    {
+      "game": "BP35",
+      "sha256": "d084fe6626fce3b5c8f465537b6c1456cda6ab56564a3d1316443f71ad7c5346",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4"
+    },
+    {
+      "game": "TRIA",
+      "sha256": "556fcd2c0a4e90aaeac10f7fd37dafedc6e6e656516c8507d4a431cdce97cb2b",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4"
+    },
+    {
+      "game": "CASC",
+      "sha256": "1b4bcd23228d42fd8b4311c8d59e7ebddb6a193fae16ff2a6388e8e53e5dc4f8",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4"
+    },
+    {
+      "game": "SK48",
+      "sha256": "71467e012504f0defbbf6f92ff3418948898296928f9daeee379f0f0f35a7199",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4"
+    },
+    {
+      "game": "VOIS",
+      "sha256": "ce2f5a54d6cad6cf3a2077e12041addb8c082bf03869a297523027a2e26a7cbf",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4"
+    },
+    {
+      "game": "KATA",
+      "sha256": "77910850c57179c3c253ab2a8dff1a07152c16f44929d3b5cad854b048fb5953",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4"
+    },
+    {
+      "game": "GORI",
+      "sha256": "6c5e2ffb9c02a2417e221dd3a3709854a3bc44c088e1d538e14a7c29bb218b16",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4"
+    },
+    {
+      "game": "SERI",
+      "sha256": "5e5cae3376c1d1f68a369d73a5d6799e5045abd26ed925b6cf2f0cff200fc33f",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4"
+    },
+    {
+      "game": "EVAS",
+      "sha256": "e65724616d4062da3d64e9d274c6d60bc01cd7afb42f584916c9f51a61273520",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4"
+    },
+    {
+      "game": "G50T",
+      "sha256": "fc0162b4546dbebb4951e14e3efa6b03edaebc251e38cc6d23fd14335085122c",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4"
+    },
+    {
+      "game": "SS07",
+      "sha256": "9c674d5a6e84cd15a5d2162233fad1245cdd165ca27b2aed28f1a8536b13ea49",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4"
+    },
+    {
+      "game": "GLOB",
+      "sha256": "7ba4281e20f5932dd70f98659c3ab9f845b8bb0e517e245bd7f14b5fb98b8bf6",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4"
+    },
+    {
+      "game": "STCK",
+      "sha256": "8f3876da177c1a7a3230a77f35e6cd7d34b26d66f7dd0c87e67f8f028572e320",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4"
+    },
+    {
+      "game": "GABA",
+      "sha256": "1b838155d8a986cbb0631f90bcbe3c9e4098193f23348cbdd908167a8cef62dc",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4"
+    },
+    {
+      "game": "ELAS",
+      "sha256": "99f4145c6bc14a3d6394c3983257150e2798d897a4dfac9308bd25a4d1d2d91a",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4"
+    },
+    {
+      "game": "CN04",
+      "sha256": "41b5340beb9da4a56c130c930c4e66ee85c7e29c398af9377ac848c7ebe31fd3",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4"
+    },
+    {
+      "game": "SNAR",
+      "sha256": "ad5864bee6091f1e14755f94c6e19fffe86afddeb863408b20ecc31f2884066c",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4"
+    },
+    {
+      "game": "GRAV",
+      "sha256": "52412cfa0426ee177484b97f706637acab92c987d4f70d4d6e1884b2205568a8",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4"
+    },
+    {
+      "game": "CATL",
+      "sha256": "2880f7bfba1298e6f2e45c73708843a1effb6dec219cf4c13ead52edbd1c035b",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4"
+    },
+    {
+      "game": "AR25",
+      "sha256": "f2886409d689f6f5c010f6964e7a59ae7a7364f1da802ff562af611e8d8642e5",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4"
+    },
+    {
+      "game": "KEYD",
+      "sha256": "454aa45b2a2222a6fdde993533437eb8941b59c71e845c1a15d3f4c166a570f5",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4"
+    },
+    {
+      "game": "ZIPP",
+      "sha256": "05a26ae1c77c4eced4c81c6fc77bd003d476d536991c736f6b778f764ad75b9f",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4"
+    },
+    {
+      "game": "THER",
+      "sha256": "d771c9a83f26549a9f1ac746dc71f05858805f11f4ff54ebcbeef50d92cc6e9e",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4"
+    },
+    {
+      "game": "R11L",
+      "sha256": "4130f5fd85b885fee08d525e96cda5e2da1b606cc43725974d838ccc77689740",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4"
+    },
+    {
+      "game": "SS05",
+      "sha256": "8838ce482a43fb47046923406488eb32039bc33b4480c7af02c4cf38ce975202",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4"
+    },
+    {
+      "game": "LS20",
+      "sha256": "3cfe3281e70a37634ae32e9dd2034cb8f8aa664b5f751307c96376eca799ffa0",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4"
+    },
+    {
+      "game": "SWCH",
+      "sha256": "7c525411defdac8dd2468447a4df00015aabe559df26b63d35478a5a784e300e",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4"
+    },
+    {
+      "game": "LP85",
+      "sha256": "6c74de3ebb3f5e5a96928efc510681939c8fc767b792255544decad1d4033ea0",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4"
+    },
+    {
+      "game": "COLM",
+      "sha256": "9643fba37a5b8dadff0725a96313f5cab285b69ad2cc5238de41f588b2e07794",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4"
+    },
+    {
+      "game": "S5I5",
+      "sha256": "91c6daf686752d7b8a7f3840523338f51921145f985c5e58b0326fdf67bdfaec",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4"
+    },
+    {
+      "game": "TRCP",
+      "sha256": "da9999c9478482cc84ade65852fe8fc1b51943922dd42804437e3286a286cc5d",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4"
+    },
+    {
+      "game": "WEAV",
+      "sha256": "ae48abb18f590dce6a837731859ae537e0a67184c84cd2141fa769cd9fa9ee44",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4"
+    },
+    {
+      "game": "TICT",
+      "sha256": "3b3a8df048132860484aaeef0842b90428787b81b940c85198dc2d7e68d21f3a",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4"
+    },
+    {
+      "game": "SC25",
+      "sha256": "6a92ed852d1de3b47bb602a11db65cff6abb13e218214f4b8fa5bedd0f2768c4",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4"
+    },
+    {
+      "game": "CAVA",
+      "sha256": "80b6a41945422375d23731ec1dcfaef71d49aafe2c87907c2ddf31f875a08347",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4"
+    },
+    {
+      "game": "FUIT",
+      "sha256": "997479173e684fe629437ced33cbeb9f9297bfe80ca6bdcd54bef16d868024eb",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4"
+    },
+    {
+      "game": "DICO",
+      "sha256": "a5db59f4dabe9e87e5cd36f916baec6884bb3614c726611824353f81da49eb77",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4"
+    },
+    {
+      "game": "PIPE",
+      "sha256": "c59bdc952f46b9d926e16626427f867e75434dc96700295d468dc9dd6e408b65",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4"
+    },
+    {
+      "game": "CWSE",
+      "sha256": "a81f46cd7c691ce4e5bc6cbdd514f1877ddd70d828d8402eecb9ee5a9d7aa585",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4"
+    },
+    {
+      "game": "MIND",
+      "sha256": "e9df8de7c13a247dcc8826f48da773a30c16ad26292ce27893bada811ebb5037",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4"
+    },
+    {
+      "game": "VALV",
+      "sha256": "7c49d65336a1b345b67de038a14288138ee3375a051ffd5890d6e539ca88bf3e",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4"
+    },
+    {
+      "game": "SYME",
+      "sha256": "8ab1cb44d5ce8a475f8f299af22f732d5b4877f76d0c0a0fe86c1debf6db42f2",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4"
+    },
+    {
+      "game": "VC33",
+      "sha256": "82c105e077ccdd30706932bd31106147cc60c1c335f92fa5618c60974ca7d92e",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4"
+    },
+    {
+      "game": "SIGN",
+      "sha256": "ec0a9eabead46880cccf8c894d0444672702c347fd46229ca9fcb54708ad5e8c",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4"
+    },
+    {
+      "game": "SP80",
+      "sha256": "326197a1531f5b08b0242be01eecf044a8dfe02720036bbc6f2b21d2d0ed673b",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4"
+    },
+    {
+      "game": "CLRS",
+      "sha256": "be69f7be0c1aec94e71ec74e2a80ccf4cba0c1b7650198ffab45b65b6972e361",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4"
+    },
+    {
+      "game": "TEQU",
+      "sha256": "ce68312c1147532178987c240c40aa866575aaa58cdec5eb2385007249a36545",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4"
+    },
+    {
+      "game": "UPST",
+      "sha256": "875d09c66cbd7e47a604906a500595d77ae6dc1efb076ecfd091e30c31088afc",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4"
+    },
+    {
+      "game": "DAME",
+      "sha256": "271e8484c5e1953e9d34dc1ec156625b74fb3d7044fa42b0f76900c52e555e5c",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4"
+    },
+    {
+      "game": "LKEY",
+      "sha256": "fafd85ba4637ab9a431a2eca7939bfcdaa207b3231896539759e437a53be3e05",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4"
+    }
+  ],
+  "decision": "Do not modify coupled-route, observed-actor-composition, field-repair or generic exploration/prepared-effects producers in this lot. Candidates and tests remain disconnected until common integration."
+}

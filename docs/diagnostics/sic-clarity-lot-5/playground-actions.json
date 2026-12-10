@@ -1,0 +1,1550 @@
+{
+  "schema": "sic.lot5-playground-actions.v1",
+  "branch": "codex/sic-clarity-lot-5",
+  "status": "Source-bound guide for completed own reviews and common handoffs",
+  "policy": "Replay each stated source from L1; g is level-local command; A is receipt action. New white admissions remain a separate shared integration step.",
+  "games": [
+    {
+      "game": "MOTO",
+      "sourceSha": "b60b274e7b1fc3c1fc09e63a52a676ab9ffd6e36",
+      "runId": 48471166084,
+      "levelActions": [
+        6,
+        7,
+        9,
+        11,
+        11,
+        13
+      ],
+      "anchors": [
+        {
+          "level": 1,
+          "gesture": 3,
+          "action": 3
+        },
+        {
+          "level": 2,
+          "gesture": 1,
+          "action": 7
+        },
+        {
+          "level": 2,
+          "gesture": 3,
+          "action": 9
+        },
+        {
+          "level": 3,
+          "gesture": 1,
+          "action": 14
+        },
+        {
+          "level": 4,
+          "gesture": 2,
+          "action": 24
+        },
+        {
+          "level": 6,
+          "gesture": 12,
+          "action": 56
+        },
+        {
+          "level": 6,
+          "gesture": 13,
+          "action": 57
+        }
+      ],
+      "question": "Pièce sélectionnée, plots préservés, trajet du véhicule et dernier placement.",
+      "review": "moto-b60b274e-field-review.json",
+      "scope": "Full chronological baseline review plus independently checked final source deltas."
+    },
+    {
+      "game": "VALV",
+      "sourceSha": "a59347e0cfd97cff345e0896a72583728bb5d618",
+      "runId": 48553580133,
+      "levelActions": [
+        10,
+        8,
+        8,
+        3,
+        13,
+        15
+      ],
+      "anchors": [
+        {
+          "level": 1,
+          "gesture": 1,
+          "action": 1
+        },
+        {
+          "level": 1,
+          "gesture": 2,
+          "action": 2
+        },
+        {
+          "level": 1,
+          "gesture": 3,
+          "action": 3
+        },
+        {
+          "level": 1,
+          "gesture": 4,
+          "action": 4
+        },
+        {
+          "level": 1,
+          "gesture": 5,
+          "action": 5
+        },
+        {
+          "level": 1,
+          "gesture": 6,
+          "action": 6
+        },
+        {
+          "level": 1,
+          "gesture": 7,
+          "action": 7
+        },
+        {
+          "level": 1,
+          "gesture": 8,
+          "action": 8
+        },
+        {
+          "level": 1,
+          "gesture": 9,
+          "action": 9
+        },
+        {
+          "level": 1,
+          "gesture": 10,
+          "action": 10
+        },
+        {
+          "level": 2,
+          "gesture": 1,
+          "action": 11
+        },
+        {
+          "level": 2,
+          "gesture": 3,
+          "action": 13
+        },
+        {
+          "level": 2,
+          "gesture": 4,
+          "action": 14
+        },
+        {
+          "level": 2,
+          "gesture": 8,
+          "action": 18
+        },
+        {
+          "level": 3,
+          "gesture": 1,
+          "action": 19
+        },
+        {
+          "level": 3,
+          "gesture": 2,
+          "action": 20
+        },
+        {
+          "level": 3,
+          "gesture": 3,
+          "action": 21
+        },
+        {
+          "level": 3,
+          "gesture": 6,
+          "action": 24
+        },
+        {
+          "level": 3,
+          "gesture": 7,
+          "action": 25
+        },
+        {
+          "level": 3,
+          "gesture": 8,
+          "action": 26
+        },
+        {
+          "level": 5,
+          "gesture": 4,
+          "action": 33
+        },
+        {
+          "level": 5,
+          "gesture": 5,
+          "action": 34
+        },
+        {
+          "level": 5,
+          "gesture": 6,
+          "action": 35
+        },
+        {
+          "level": 5,
+          "gesture": 11,
+          "action": 40
+        },
+        {
+          "level": 5,
+          "gesture": 12,
+          "action": 41
+        },
+        {
+          "level": 5,
+          "gesture": 13,
+          "action": 42
+        },
+        {
+          "level": 6,
+          "gesture": 1,
+          "action": 43
+        },
+        {
+          "level": 6,
+          "gesture": 2,
+          "action": 44
+        },
+        {
+          "level": 6,
+          "gesture": 3,
+          "action": 45
+        },
+        {
+          "level": 6,
+          "gesture": 4,
+          "action": 46
+        },
+        {
+          "level": 6,
+          "gesture": 5,
+          "action": 47
+        },
+        {
+          "level": 6,
+          "gesture": 6,
+          "action": 48
+        },
+        {
+          "level": 6,
+          "gesture": 7,
+          "action": 49
+        },
+        {
+          "level": 6,
+          "gesture": 8,
+          "action": 50
+        },
+        {
+          "level": 6,
+          "gesture": 9,
+          "action": 51
+        },
+        {
+          "level": 6,
+          "gesture": 13,
+          "action": 55
+        },
+        {
+          "level": 6,
+          "gesture": 14,
+          "action": 56
+        },
+        {
+          "level": 6,
+          "gesture": 15,
+          "action": 57
+        }
+      ],
+      "question": "Repérer les trois champs, puis celui à préserver. Comparer le seuil de libération aux gains réels dans les récepteurs.",
+      "review": "valv-a59347e0-field-review.json",
+      "scope": "Full chronological baseline review plus independently checked final source deltas."
+    },
+    {
+      "game": "GLOB",
+      "sourceSha": "7f8293b2ffd15077414e98a827f1f7c50bc97ba4",
+      "runId": 48476838310,
+      "levelActions": [
+        4,
+        2,
+        4,
+        2,
+        19,
+        48
+      ],
+      "anchors": [
+        {
+          "level": 1,
+          "gesture": 1,
+          "action": 1
+        },
+        {
+          "level": 1,
+          "gesture": 2,
+          "action": 2
+        },
+        {
+          "level": 1,
+          "gesture": 3,
+          "action": 3
+        },
+        {
+          "level": 1,
+          "gesture": 4,
+          "action": 4
+        },
+        {
+          "level": 4,
+          "gesture": 1,
+          "action": 11
+        },
+        {
+          "level": 4,
+          "gesture": 2,
+          "action": 12
+        },
+        {
+          "level": 6,
+          "gesture": 43,
+          "action": 74
+        },
+        {
+          "level": 6,
+          "gesture": 44,
+          "action": 75
+        },
+        {
+          "level": 6,
+          "gesture": 48,
+          "action": 79
+        }
+      ],
+      "question": "Forme d'instruction distincte du surlignage ; origine choisie ; relecture commune A74–75 ; composition finale.",
+      "review": "glob-7f8293b2-field-review.json",
+      "scope": "Full chronological baseline review plus independently checked final source deltas."
+    },
+    {
+      "game": "CASC",
+      "sourceSha": "2d56bdb4a55e144d15b8ce7b8aa3588c0d9d1343",
+      "runId": 48482008654,
+      "levelActions": [
+        6,
+        14,
+        22,
+        20,
+        11,
+        22
+      ],
+      "anchors": [
+        {
+          "level": 1,
+          "gesture": 1,
+          "action": 1
+        },
+        {
+          "level": 1,
+          "gesture": 2,
+          "action": 2
+        },
+        {
+          "level": 1,
+          "gesture": 3,
+          "action": 3
+        },
+        {
+          "level": 2,
+          "gesture": 1,
+          "action": 7
+        },
+        {
+          "level": 2,
+          "gesture": 11,
+          "action": 17
+        },
+        {
+          "level": 2,
+          "gesture": 12,
+          "action": 18
+        },
+        {
+          "level": 3,
+          "gesture": 13,
+          "action": 33
+        },
+        {
+          "level": 3,
+          "gesture": 18,
+          "action": 38
+        },
+        {
+          "level": 4,
+          "gesture": 1,
+          "action": 43
+        },
+        {
+          "level": 4,
+          "gesture": 13,
+          "action": 55
+        },
+        {
+          "level": 5,
+          "gesture": 1,
+          "action": 63
+        },
+        {
+          "level": 5,
+          "gesture": 5,
+          "action": 67
+        },
+        {
+          "level": 5,
+          "gesture": 6,
+          "action": 68
+        },
+        {
+          "level": 6,
+          "gesture": 9,
+          "action": 82
+        },
+        {
+          "level": 6,
+          "gesture": 10,
+          "action": 83
+        },
+        {
+          "level": 6,
+          "gesture": 22,
+          "action": 95
+        }
+      ],
+      "question": "Prendre le contrôle de cette pièce pour dévoiler une connexion, combler un trou ou préparer une jonction ; vérifier la sélection obtenue.",
+      "review": "casc-2d56-review.json",
+      "scope": "Full chronological baseline review plus independently checked final source deltas."
+    },
+    {
+      "game": "DICO",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "runId": 48395000648,
+      "levelActions": [
+        5,
+        6,
+        8,
+        8,
+        7,
+        37
+      ],
+      "anchors": [
+        {
+          "level": 1,
+          "gesture": 1,
+          "action": 1
+        },
+        {
+          "level": 5,
+          "gesture": 2,
+          "action": 29
+        },
+        {
+          "level": 6,
+          "gesture": 37,
+          "action": 71
+        }
+      ],
+      "question": "Relier l'ensemble visible retiré aux candidats éliminés ; séparer apparition de la fin et plein effet.",
+      "review": "dico-review.md",
+      "scope": "Historical F receipt; sampled/common-case review, not a new full native review."
+    },
+    {
+      "game": "GMAP",
+      "sourceSha": "db10012306fd4073935c873605ff823b8c02942f",
+      "runId": 48486866050,
+      "levelActions": [
+        5,
+        7,
+        17,
+        9,
+        14,
+        17
+      ],
+      "anchors": [
+        {
+          "level": 1,
+          "gesture": 3,
+          "action": 3
+        },
+        {
+          "level": 1,
+          "gesture": 4,
+          "action": 4
+        },
+        {
+          "level": 1,
+          "gesture": 5,
+          "action": 5
+        },
+        {
+          "level": 3,
+          "gesture": 1,
+          "action": 13
+        },
+        {
+          "level": 3,
+          "gesture": 9,
+          "action": 21
+        },
+        {
+          "level": 4,
+          "gesture": 4,
+          "action": 33
+        },
+        {
+          "level": 5,
+          "gesture": 4,
+          "action": 42
+        },
+        {
+          "level": 5,
+          "gesture": 6,
+          "action": 44
+        },
+        {
+          "level": 5,
+          "gesture": 9,
+          "action": 47
+        },
+        {
+          "level": 5,
+          "gesture": 11,
+          "action": 49
+        },
+        {
+          "level": 6,
+          "gesture": 4,
+          "action": 56
+        },
+        {
+          "level": 6,
+          "gesture": 6,
+          "action": 58
+        },
+        {
+          "level": 6,
+          "gesture": 13,
+          "action": 65
+        },
+        {
+          "level": 6,
+          "gesture": 14,
+          "action": 66
+        },
+        {
+          "level": 6,
+          "gesture": 15,
+          "action": 67
+        },
+        {
+          "level": 6,
+          "gesture": 17,
+          "action": 69
+        }
+      ],
+      "question": "Acquis conservés et fragment de carte ajouté ; à A66, une connexion mesurée et neuf possibles, puis décision A67.",
+      "review": "gmap-db100123-field-review.json",
+      "scope": "Full chronological baseline review plus independently checked final source deltas."
+    },
+    {
+      "game": "GRAV",
+      "sourceSha": "599f4c6785c1e1cefb8dbe58b7fac452e008109e",
+      "runId": 48478941113,
+      "levelActions": [
+        11,
+        32,
+        6,
+        8,
+        13,
+        10
+      ],
+      "anchors": [
+        {
+          "level": 3,
+          "gesture": 1,
+          "action": 44
+        },
+        {
+          "level": 3,
+          "gesture": 2,
+          "action": 45
+        },
+        {
+          "level": 4,
+          "gesture": 4,
+          "action": 53
+        },
+        {
+          "level": 5,
+          "gesture": 7,
+          "action": 64
+        },
+        {
+          "level": 5,
+          "gesture": 9,
+          "action": 66
+        },
+        {
+          "level": 5,
+          "gesture": 13,
+          "action": 70
+        },
+        {
+          "level": 6,
+          "gesture": 1,
+          "action": 71
+        },
+        {
+          "level": 6,
+          "gesture": 2,
+          "action": 72
+        },
+        {
+          "level": 6,
+          "gesture": 4,
+          "action": 74
+        },
+        {
+          "level": 6,
+          "gesture": 5,
+          "action": 75
+        },
+        {
+          "level": 6,
+          "gesture": 6,
+          "action": 76
+        },
+        {
+          "level": 6,
+          "gesture": 7,
+          "action": 77
+        },
+        {
+          "level": 6,
+          "gesture": 10,
+          "action": 80
+        }
+      ],
+      "question": "La pièce jaune libère le couloir de la bleue ; garder les contacts acquis. Le retour A66 est publié à A70.",
+      "review": "grav-599f4c67-field-review.json",
+      "scope": "Full chronological baseline review plus independently checked final source deltas."
+    },
+    {
+      "game": "KATA",
+      "sourceSha": "2d56bdb4a55e144d15b8ce7b8aa3588c0d9d1343",
+      "runId": 48482008654,
+      "levelActions": [
+        8,
+        11,
+        17,
+        33,
+        34,
+        41
+      ],
+      "anchors": [
+        {
+          "level": 1,
+          "gesture": 2,
+          "action": 2
+        },
+        {
+          "level": 1,
+          "gesture": 3,
+          "action": 3
+        },
+        {
+          "level": 2,
+          "gesture": 7,
+          "action": 15
+        },
+        {
+          "level": 3,
+          "gesture": 1,
+          "action": 20
+        },
+        {
+          "level": 4,
+          "gesture": 9,
+          "action": 45
+        },
+        {
+          "level": 4,
+          "gesture": 10,
+          "action": 46
+        },
+        {
+          "level": 4,
+          "gesture": 32,
+          "action": 68
+        },
+        {
+          "level": 4,
+          "gesture": 33,
+          "action": 69
+        },
+        {
+          "level": 5,
+          "gesture": 6,
+          "action": 75
+        },
+        {
+          "level": 5,
+          "gesture": 11,
+          "action": 80
+        },
+        {
+          "level": 5,
+          "gesture": 34,
+          "action": 103
+        },
+        {
+          "level": 6,
+          "gesture": 3,
+          "action": 106
+        },
+        {
+          "level": 6,
+          "gesture": 41,
+          "action": 144
+        }
+      ],
+      "question": "Bonne position de test, rotation attendue et reflet encore compatible ; incertitude conservée à A45–46 et A75.",
+      "review": "kata-2d56bdb4-field-review.json",
+      "scope": "Full chronological baseline review plus independently checked final source deltas."
+    },
+    {
+      "game": "LS20",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "runId": 48395000648,
+      "levelActions": [
+        15,
+        45,
+        41,
+        43,
+        48,
+        94,
+        107
+      ],
+      "anchors": [
+        {
+          "level": 1,
+          "gesture": 1,
+          "action": 1
+        },
+        {
+          "level": 1,
+          "gesture": 8,
+          "action": 8
+        },
+        {
+          "level": 7,
+          "gesture": 60,
+          "action": 346
+        },
+        {
+          "level": 7,
+          "gesture": 107,
+          "action": 393
+        }
+      ],
+      "question": "Rotation acquise en L1 ; arrivée immédiate (9,35), station future (54,35), réserve 15→14 et recharge préparée.",
+      "review": "ls20-common-integration-cases.json",
+      "scope": "Historical F receipt; sampled/common-case review, not a new full native review."
+    },
+    {
+      "game": "ONDE",
+      "sourceSha": "72ce3f1fafd481640a036b3a843b289280abccb0",
+      "runId": 48485082391,
+      "levelActions": [
+        7,
+        16,
+        3,
+        6,
+        6,
+        6
+      ],
+      "anchors": [
+        {
+          "level": 3,
+          "gesture": 1,
+          "action": 24
+        },
+        {
+          "level": 3,
+          "gesture": 2,
+          "action": 25
+        },
+        {
+          "level": 3,
+          "gesture": 3,
+          "action": 26
+        },
+        {
+          "level": 6,
+          "gesture": 3,
+          "action": 41
+        },
+        {
+          "level": 6,
+          "gesture": 5,
+          "action": 43
+        },
+        {
+          "level": 6,
+          "gesture": 6,
+          "action": 44
+        }
+      ],
+      "question": "Déplacement partagé, sélection seule, écart temporairement accru et condition d'inversion avant les trois jauges prédites.",
+      "review": "onde-72ce3f1f-field-review.json",
+      "scope": "Full chronological baseline review plus independently checked final source deltas."
+    },
+    {
+      "game": "REWI",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "runId": 48395000648,
+      "levelActions": [
+        3,
+        5,
+        3,
+        8,
+        7,
+        5
+      ],
+      "anchors": [
+        {
+          "level": 1,
+          "gesture": 2,
+          "action": 2
+        },
+        {
+          "level": 6,
+          "gesture": 5,
+          "action": 31
+        }
+      ],
+      "question": "La fenêtre concordante autorise la sélection ; elle ne vaut pas encore confirmation officielle de fin.",
+      "review": "series-onde-rewi-rswp-review.json",
+      "scope": "Historical F receipt; sampled/common-case review, not a new full native review."
+    },
+    {
+      "game": "RSWP",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "runId": 48395000648,
+      "levelActions": [
+        3,
+        8,
+        8,
+        11,
+        30,
+        50
+      ],
+      "anchors": [
+        {
+          "level": 6,
+          "gesture": 7,
+          "action": 67
+        },
+        {
+          "level": 6,
+          "gesture": 50,
+          "action": 110
+        }
+      ],
+      "question": "Nommer les trois activités, matériaux et salles ; à la fin, vérifier ready/cooling sur la même image.",
+      "review": "series-onde-rewi-rswp-review.json",
+      "scope": "Historical F receipt; sampled/common-case review, not a new full native review."
+    },
+    {
+      "game": "SS06",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "runId": 48395000648,
+      "levelActions": [
+        36,
+        41,
+        89,
+        37,
+        45,
+        33,
+        63,
+        61
+      ],
+      "anchors": [
+        {
+          "level": 1,
+          "gesture": 1,
+          "action": 1
+        },
+        {
+          "level": 3,
+          "gesture": 26,
+          "action": 103
+        },
+        {
+          "level": 3,
+          "gesture": 27,
+          "action": 104
+        },
+        {
+          "level": 3,
+          "gesture": 28,
+          "action": 105
+        },
+        {
+          "level": 8,
+          "gesture": 61,
+          "action": 405
+        }
+      ],
+      "question": "Plan, sélection, puis Space : A104 ne s'attribue pas le déplacement de l'action suivante.",
+      "review": "ss-common-cases.json",
+      "scope": "Historical F receipt; sampled/common-case review, not a new full native review."
+    },
+    {
+      "game": "SS08",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "runId": 48395000648,
+      "levelActions": [
+        42,
+        51,
+        59,
+        66,
+        95,
+        46,
+        66,
+        38
+      ],
+      "anchors": [
+        {
+          "level": 1,
+          "gesture": 1,
+          "action": 1
+        },
+        {
+          "level": 6,
+          "gesture": 21,
+          "action": 334
+        },
+        {
+          "level": 6,
+          "gesture": 22,
+          "action": 335
+        },
+        {
+          "level": 6,
+          "gesture": 23,
+          "action": 336
+        },
+        {
+          "level": 8,
+          "gesture": 37,
+          "action": 462
+        },
+        {
+          "level": 8,
+          "gesture": 38,
+          "action": 463
+        }
+      ],
+      "question": "Sélection avant départ de l'appui ; préserver l'acteur déjà placé ; vérifier l'occupation simultanée à la fin.",
+      "review": "ss-common-cases.json",
+      "scope": "Historical F receipt; sampled/common-case review, not a new full native review."
+    },
+    {
+      "game": "SS09",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "runId": 48395000648,
+      "levelActions": [
+        133,
+        35,
+        49,
+        117,
+        22,
+        120,
+        128,
+        135
+      ],
+      "anchors": [
+        {
+          "level": 1,
+          "gesture": 1,
+          "action": 1
+        },
+        {
+          "level": 6,
+          "gesture": 92,
+          "action": 448
+        },
+        {
+          "level": 6,
+          "gesture": 93,
+          "action": 449
+        },
+        {
+          "level": 6,
+          "gesture": 94,
+          "action": 450
+        },
+        {
+          "level": 8,
+          "gesture": 134,
+          "action": 738
+        },
+        {
+          "level": 8,
+          "gesture": 135,
+          "action": 739
+        }
+      ],
+      "question": "Sélection avant effet du relais ; lois acquises conservées aux reprises ; destinations dans une même image finale.",
+      "review": "ss-common-cases.json",
+      "scope": "Historical F receipt; sampled/common-case review, not a new full native review."
+    },
+    {
+      "game": "TEQU",
+      "sourceSha": "8c289c99fb7b31258f3e5cf169e4ba15d622db12",
+      "runId": 48481924547,
+      "levelActions": [
+        8,
+        18,
+        23,
+        22,
+        15,
+        20
+      ],
+      "anchors": [
+        {
+          "level": 1,
+          "gesture": 1,
+          "action": 1
+        },
+        {
+          "level": 1,
+          "gesture": 2,
+          "action": 2
+        },
+        {
+          "level": 1,
+          "gesture": 3,
+          "action": 3
+        },
+        {
+          "level": 1,
+          "gesture": 4,
+          "action": 4
+        },
+        {
+          "level": 1,
+          "gesture": 5,
+          "action": 5
+        },
+        {
+          "level": 1,
+          "gesture": 6,
+          "action": 6
+        },
+        {
+          "level": 1,
+          "gesture": 7,
+          "action": 7
+        },
+        {
+          "level": 1,
+          "gesture": 8,
+          "action": 8
+        },
+        {
+          "level": 2,
+          "gesture": 4,
+          "action": 12
+        },
+        {
+          "level": 3,
+          "gesture": 1,
+          "action": 27
+        },
+        {
+          "level": 3,
+          "gesture": 2,
+          "action": 28
+        },
+        {
+          "level": 3,
+          "gesture": 15,
+          "action": 41
+        },
+        {
+          "level": 4,
+          "gesture": 1,
+          "action": 50
+        },
+        {
+          "level": 4,
+          "gesture": 2,
+          "action": 51
+        },
+        {
+          "level": 6,
+          "gesture": 20,
+          "action": 106
+        }
+      ],
+      "question": "Couverture horizontale, couleur effectivement déposée, combinaison et deux appuis du modèle ; effet final A8 non confirmé visuellement.",
+      "review": "tequ-8c289c99-field-review.json",
+      "scope": "Full chronological baseline review plus independently checked final source deltas."
+    },
+    {
+      "game": "TR87",
+      "sourceSha": "8c289c99fb7b31258f3e5cf169e4ba15d622db12",
+      "runId": 48481924547,
+      "levelActions": [
+        26,
+        37,
+        28,
+        30,
+        29,
+        49
+      ],
+      "anchors": [
+        {
+          "level": 1,
+          "gesture": 9,
+          "action": 9
+        },
+        {
+          "level": 1,
+          "gesture": 10,
+          "action": 10
+        },
+        {
+          "level": 2,
+          "gesture": 17,
+          "action": 43
+        },
+        {
+          "level": 5,
+          "gesture": 11,
+          "action": 132
+        },
+        {
+          "level": 6,
+          "gesture": 1,
+          "action": 151
+        },
+        {
+          "level": 6,
+          "gesture": 20,
+          "action": 170
+        },
+        {
+          "level": 6,
+          "gesture": 47,
+          "action": 197
+        },
+        {
+          "level": 6,
+          "gesture": 48,
+          "action": 198
+        },
+        {
+          "level": 6,
+          "gesture": 49,
+          "action": 199
+        }
+      ],
+      "question": "Modifier un symbole correct pour apprendre son cycle ; dériver la cible des règles ; séparer préparation immédiate et test ultérieur.",
+      "review": "tr87-8c289c99-field-review.json",
+      "scope": "Full chronological baseline review plus independently checked final source deltas."
+    },
+    {
+      "game": "TRCP",
+      "sourceSha": "8c289c99fb7b31258f3e5cf169e4ba15d622db12",
+      "runId": 48481924547,
+      "levelActions": [
+        24,
+        30,
+        37,
+        46,
+        54,
+        49
+      ],
+      "anchors": [
+        {
+          "level": 1,
+          "gesture": 1,
+          "action": 1
+        },
+        {
+          "level": 1,
+          "gesture": 19,
+          "action": 19
+        },
+        {
+          "level": 4,
+          "gesture": 9,
+          "action": 100
+        },
+        {
+          "level": 4,
+          "gesture": 12,
+          "action": 103
+        },
+        {
+          "level": 4,
+          "gesture": 13,
+          "action": 104
+        },
+        {
+          "level": 5,
+          "gesture": 6,
+          "action": 143
+        },
+        {
+          "level": 6,
+          "gesture": 49,
+          "action": 240
+        }
+      ],
+      "question": "Activation utile au circuit suivant, sorties remplies et frame gagnante ; collision des noms de couleur A143.",
+      "review": "trcp-8c289c99-field-review.json",
+      "scope": "Full chronological baseline review plus independently checked final source deltas."
+    },
+    {
+      "game": "TRIA",
+      "sourceSha": "72ce3f1fafd481640a036b3a843b289280abccb0",
+      "runId": 48485082391,
+      "levelActions": [
+        15,
+        14,
+        4,
+        31,
+        23,
+        32
+      ],
+      "anchors": [
+        {
+          "level": 2,
+          "gesture": 1,
+          "action": 16
+        },
+        {
+          "level": 2,
+          "gesture": 2,
+          "action": 17
+        },
+        {
+          "level": 2,
+          "gesture": 10,
+          "action": 25
+        },
+        {
+          "level": 2,
+          "gesture": 11,
+          "action": 26
+        },
+        {
+          "level": 3,
+          "gesture": 4,
+          "action": 33
+        },
+        {
+          "level": 4,
+          "gesture": 1,
+          "action": 34
+        },
+        {
+          "level": 4,
+          "gesture": 2,
+          "action": 35
+        },
+        {
+          "level": 4,
+          "gesture": 31,
+          "action": 64
+        },
+        {
+          "level": 5,
+          "gesture": 23,
+          "action": 87
+        },
+        {
+          "level": 6,
+          "gesture": 10,
+          "action": 97
+        },
+        {
+          "level": 6,
+          "gesture": 11,
+          "action": 98
+        },
+        {
+          "level": 6,
+          "gesture": 17,
+          "action": 104
+        },
+        {
+          "level": 6,
+          "gesture": 23,
+          "action": 110
+        },
+        {
+          "level": 6,
+          "gesture": 24,
+          "action": 111
+        },
+        {
+          "level": 6,
+          "gesture": 32,
+          "action": 119
+        }
+      ],
+      "question": "Sélection et indicateur de commande distincts ; premier départage réel ; nouveau plan A110→111 depuis les positions retournées.",
+      "review": "tria-72ce3f1f-field-review.json",
+      "scope": "Full chronological baseline review plus independently checked final source deltas."
+    },
+    {
+      "game": "VC33",
+      "sourceSha": "8c8add9f485006b1a4569ab78b6042096802424a",
+      "runId": 48494141710,
+      "levelActions": [
+        5,
+        9,
+        23,
+        21,
+        65,
+        20,
+        49
+      ],
+      "anchors": [
+        {
+          "level": 3,
+          "gesture": 12,
+          "action": 26
+        },
+        {
+          "level": 4,
+          "gesture": 1,
+          "action": 38
+        },
+        {
+          "level": 4,
+          "gesture": 3,
+          "action": 40
+        },
+        {
+          "level": 4,
+          "gesture": 9,
+          "action": 46
+        },
+        {
+          "level": 5,
+          "gesture": 40,
+          "action": 98
+        },
+        {
+          "level": 5,
+          "gesture": 41,
+          "action": 99
+        },
+        {
+          "level": 5,
+          "gesture": 42,
+          "action": 100
+        },
+        {
+          "level": 5,
+          "gesture": 43,
+          "action": 101
+        },
+        {
+          "level": 5,
+          "gesture": 46,
+          "action": 104
+        },
+        {
+          "level": 5,
+          "gesture": 47,
+          "action": 105
+        },
+        {
+          "level": 5,
+          "gesture": 56,
+          "action": 114
+        },
+        {
+          "level": 7,
+          "gesture": 35,
+          "action": 178
+        },
+        {
+          "level": 7,
+          "gesture": 49,
+          "action": 192
+        }
+      ],
+      "question": "Seuil temporaire et cible finale ; approvisionner avant retrait ; refus limité au transfert dans cette disposition ; alignement final.",
+      "review": "vc33-8c8add9f-field-review.json",
+      "scope": "Full chronological baseline review plus independently checked final source deltas."
+    },
+    {
+      "game": "VOIS",
+      "sourceSha": "a59347e0cfd97cff345e0896a72583728bb5d618",
+      "runId": 48553580133,
+      "levelActions": [
+        14,
+        18,
+        34,
+        23,
+        36,
+        71
+      ],
+      "anchors": [
+        {
+          "level": 2,
+          "gesture": 13,
+          "action": 27
+        },
+        {
+          "level": 3,
+          "gesture": 27,
+          "action": 59
+        },
+        {
+          "level": 4,
+          "gesture": 4,
+          "action": 70
+        },
+        {
+          "level": 5,
+          "gesture": 26,
+          "action": 115
+        },
+        {
+          "level": 5,
+          "gesture": 27,
+          "action": 116
+        },
+        {
+          "level": 5,
+          "gesture": 36,
+          "action": 125
+        },
+        {
+          "level": 6,
+          "gesture": 1,
+          "action": 126
+        },
+        {
+          "level": 6,
+          "gesture": 2,
+          "action": 127
+        },
+        {
+          "level": 6,
+          "gesture": 9,
+          "action": 134
+        },
+        {
+          "level": 6,
+          "gesture": 14,
+          "action": 139
+        },
+        {
+          "level": 6,
+          "gesture": 25,
+          "action": 150
+        },
+        {
+          "level": 6,
+          "gesture": 26,
+          "action": 151
+        },
+        {
+          "level": 6,
+          "gesture": 27,
+          "action": 152
+        },
+        {
+          "level": 6,
+          "gesture": 34,
+          "action": 159
+        },
+        {
+          "level": 6,
+          "gesture": 35,
+          "action": 160
+        },
+        {
+          "level": 6,
+          "gesture": 44,
+          "action": 169
+        },
+        {
+          "level": 6,
+          "gesture": 45,
+          "action": 170
+        },
+        {
+          "level": 6,
+          "gesture": 54,
+          "action": 179
+        },
+        {
+          "level": 6,
+          "gesture": 55,
+          "action": 180
+        },
+        {
+          "level": 6,
+          "gesture": 56,
+          "action": 181
+        },
+        {
+          "level": 6,
+          "gesture": 57,
+          "action": 182
+        },
+        {
+          "level": 6,
+          "gesture": 58,
+          "action": 183
+        },
+        {
+          "level": 6,
+          "gesture": 59,
+          "action": 184
+        },
+        {
+          "level": 6,
+          "gesture": 60,
+          "action": 185
+        },
+        {
+          "level": 6,
+          "gesture": 70,
+          "action": 195
+        },
+        {
+          "level": 6,
+          "gesture": 71,
+          "action": 196
+        }
+      ],
+      "question": "Suivre la case libérée pour la prochaine pièce. Comparer la couleur de la pièce (5,10) quand le voisin de droite arrive, part et revient.",
+      "review": "vois-a59347e0-field-review.json",
+      "scope": "Full chronological baseline review plus independently checked final source deltas."
+    }
+  ],
+  "anchorCount": 231
+}

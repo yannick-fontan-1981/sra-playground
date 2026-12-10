@@ -1,4 +1,4 @@
-import { glyphEditingChoice } from './choice-access-rationales.ts';
+import { locatedGlyphEditingChoice, retainGlyphReturn } from './glyph-editing-clarity.ts';
 import { measureWordScene, wordFocus, wordGlyphs, wordVisitPlan, type WordRecord, type WordRuleUse, type WordState } from '../logos-engine/v6-word-interface.ts';
 import type { NativeBoardFocus, NativeBox, NativeCommand, NativeExecution, NativeFamily, NativeObservation, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
@@ -324,14 +324,15 @@ export function createSicVerifySequenceEdits(): NativeFamily<Proposal> {
         const testedPattern = testedSide !== undefined && choice.goal[testedSide] !== prior[0][testedSide]
           ? explainRulePattern(local.layout, choice.goal, prior[0], testedSide) : '';
         const probeWhy = probe ? probe + testedPattern : verification;
-        const sourceChoice = glyphEditingChoice({ mode: 'rule', before: prior[0], focus: prior[1], expected: projected?.[0] ?? null,
+        const sourceChoice = locatedGlyphEditingChoice({ mode: 'rule', before: prior[0], focus: prior[1], expected: projected?.[0] ?? null,
           nextFocus: projected?.[1] ?? null, goal: choice.goal, nextEdit: nextEdit(ruleLegs, i + 1)?.before[1] ?? null,
           routeLength: choice.actions.length - i, comparedRoutes: choice.comparedRoutes?.map(route => route.count) ?? [],
           openCycle: false, observedEdit: false, unmeasured: choice.survey?.length ?? keys.filter(input => !projectRuleEdit(local, prior, input)).length,
           probeSide: choice.probe?.scope === 'rule_side' ? choice.probe.side : null,
           shortestProbe: choice.probe?.scope === 'rule_side' && !!choice.probe.shortestTest,
           rules: local.layout.sides.length / 2, stages: local.layout.middleType === undefined ? 1 : 2,
-          derivation: { goal: choice.goal, dictionaries: choice.dictionaries ?? local.goals.length, probe: choice.probe ?? null } }, evidence);
+          derivation: { goal: choice.goal, dictionaries: choice.dictionaries ?? local.goals.length, probe: choice.probe ?? null },
+          ruleLayout: local.layout, ...(verification ? { routeVerification: true as const } : {}) }, evidence, local.layout.sides.map(side => side.box), item.action_ref);
         return { action: item, expected_after: projected,
           resolutionExplanation: { ...(i === 0 && ruleChoiceExplanation ? { ...explanation,
             why: probeWhy ?? `${explanation.why} ${ruleChoiceExplanation.why}`, alternatives: ruleChoiceExplanation.alternatives,
@@ -411,12 +412,14 @@ export function createSicVerifySequenceEdits(): NativeFamily<Proposal> {
         steps: actions.map((item, i) => {
           const leg = planned[i], projected = leg?.after ?? expected;
           const explanation = { ...explainGlyphStep(leg?.before ?? current, projected, scene.target, symbolSlot, nextEdit(planned, i + 1),
-            targetReason, edits.has(action)), choice: glyphEditingChoice({ mode: 'word', before: (leg?.before ?? current)[0],
+            targetReason, edits.has(action)), choice: locatedGlyphEditingChoice({ mode: 'word', before: (leg?.before ?? current)[0],
               focus: (leg?.before ?? current)[1], expected: projected?.[0] ?? null, nextFocus: projected?.[1] ?? null,
               goal: scene.target, nextEdit: nextEdit(planned, i + 1)?.before[1] ?? null, routeLength: path ? path.length - i : null,
               comparedRoutes: [], openCycle: openCycleProbes.includes(action), observedEdit: edits.has(action),
               unmeasured: unmeasuredCommands.length, probeSide: null, shortestProbe: false,
-              rules: scene.rule_count, stages: scene.translation_stages ?? 1, derivation: scene.derivation ?? null }, evidence) };
+              rules: scene.rule_count, stages: scene.translation_stages ?? 1, derivation: scene.derivation ?? null,
+              sourceBoxes: Array.from({ length: (scene.source.box[2] - scene.source.box[0] + 1) / scene.source.size },
+                (_, slot) => wordSlotRegion(scene.source, [], slot).box) }, evidence, word.map((_symbol, slot) => wordSlotRegion(scene.editable, scene.cursor, slot).box), item.action_ref) };
           if (strategy !== 'P05' || i !== 0) {
             return { action: item, expected_after: actions.length > 1 ? leg!.after : null, resolutionExplanation: explanation };
           }
@@ -497,11 +500,30 @@ export function createSicVerifySequenceEdits(): NativeFamily<Proposal> {
     async record(before, after, issued, first, second, proposal, index, frames = []) {
       const scored = after.levels_completed > before.levels_completed;
       const completion = scored ? await verifyFinalGlyphArrangement(proposal, index, first, frames) : undefined;
+      const returnMode = isRuleEdit(proposal) ? 'rule' as const : 'word' as const;
+      const returnBefore = isRuleEdit(proposal) ? proposal.ruleLegs[index]?.before ?? proposal.current
+        : proposal.route?.[index]?.before ?? proposal.current;
+      const returnGoal = isRuleEdit(proposal) ? proposal.goal : proposal.local.scene.target;
+      const returnBoxes = isRuleEdit(proposal) ? proposal.ruleEditor.layout.sides.map(side => side.box)
+        : returnBefore[0].map((_glyph, slot) => wordSlotRegion(proposal.local.scene.editable, proposal.local.scene.cursor, slot).box);
+      const examples = isRuleEdit(proposal) ? proposal.ruleEditor.layout.examples.map(side => side.box)
+        : [proposal.local.scene.source.box, ...(proposal.local.scene.ruleBoxes ?? [])];
+      const preservedExamples = (rows: NativeRows) => examples.every(([l, t, r, b]) => {
+        for (let y = t; y <= b; y++) for (let x = l; x <= r; x++) if (first[y]?.[x] === undefined || rows[y]?.[x] !== first[y]?.[x]) return false;
+        return true;
+      });
+      const retain = (next: WordState | null, extra: Parameters<typeof retainGlyphReturn>[7] = {}) => retainGlyphReturn(
+        returnMode, returnBoxes, returnBefore, next, returnGoal, before.observation_ref, after.observation_ref,
+        { examplesPreserved: next ? preservedExamples(second) : null, ...extra });
+      const frameIndex = completion?.resolutionCompletion.frameIndex ?? null;
+      const completionFacts = scored ? retain(null, { completion: { level: before.levels_completed + 1, frameIndex },
+        after: frameIndex !== null && returnGoal ? returnGoal : null, focusAfter: null,
+        examplesPreserved: frameIndex !== null ? preservedExamples(frames[frameIndex]!) : null }) : undefined;
       if (isRuleEdit(proposal)) {
         const local = index > 0 && ruleEditor?.epoch === before.level_epoch ? ruleEditor : proposal.ruleEditor;
         if (scored) {
           ruleEditor = { ...local, evidence: [...local.evidence.slice(-5), after.observation_ref] };
-          return { events: [], ...completion };
+          return { events: [], ...completion, resolutionObservation: completionFacts };
         }
         if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
         const prior = proposal.ruleLegs[index]?.before ?? proposal.current;
@@ -513,10 +535,10 @@ export function createSicVerifySequenceEdits(): NativeFamily<Proposal> {
           const [left, top, right, bottom] = entry.box;
           return { label: ruleSide(side), box: [left, top - bracket.above, right, bottom + bracket.above] };
         });
-        return { events: [], ...(resolutionAnimation ? { resolutionAnimation,
+        return { events: [], resolutionObservation: retain(next), ...(resolutionAnimation ? { resolutionAnimation,
           reviewEvidence: describeGlyphReturn(prior, next, proposal.goal, ruleEntry) } : {}) };
       }
-      if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [], ...completion };
+      if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [], ...completion, resolutionObservation: completionFacts };
       const local = index > 0 && state?.epoch === proposal.local.epoch ? state : proposal.local;
       const current = proposal.route?.[index]?.before ?? proposal.current, next = await read(second, local.scene), action = issued.action_ref;
       const edits = { ...local.edits }, directions = { ...local.directions }, blocked = [...local.blocked];
@@ -560,10 +582,10 @@ export function createSicVerifySequenceEdits(): NativeFamily<Proposal> {
             : measured === 'symbol' ? 'This measures one symbol change for the edit cycle.'
               : 'This return leaves the command’s effect on the focused symbol undecided.';
         const reviewEvidence = `${observed} ${finding}`;
-        return { events: [], reviewEvidence, resolutionFinding: { verdict: measured ? 'supported' : 'undecided', observed: reviewEvidence },
+        return { events: [], resolutionObservation: retain(next, { measured: measured ?? null, completedCycle }), reviewEvidence, resolutionFinding: { verdict: measured ? 'supported' : 'undecided', observed: reviewEvidence },
           ...(resolutionAnimation ? { resolutionAnimation } : {}) };
       }
-      return { events: [], ...completion, ...(resolutionAnimation ? { resolutionAnimation,
+      return { events: [], ...completion, resolutionObservation: scored ? completionFacts : retain(next), ...(resolutionAnimation ? { resolutionAnimation,
         reviewEvidence: observed } : {}) };
     },
     state: () => ({ state, ...(ruleEditor ? { ruleEditor } : {}) }),

@@ -1,0 +1,62 @@
+{
+  "game": "GRAV",
+  "sourceSha": "599f4c6785c1e1cefb8dbe58b7fac452e008109e",
+  "score": 3.7,
+  "scope": "All 80 actions and 240 active composed fields. Complete efef chronological review reused only for identical texts and base facts; all new 599 fields and decisive proof changes reviewed. The 32 proposed returns are excluded from the active-display score.",
+  "axes": {
+    "clarity": {
+      "score": 3.5,
+      "reason": "Own preparations now follow the piece needed by the plan; shared early exploration still leaves the response question implicit."
+    },
+    "fidelity": {
+      "score": 3.5,
+      "reason": "All own Why and Check retain decisive details; 59 active Observed fields still omit useful results. Proposed returns are not credited here."
+    },
+    "continuity": {
+      "score": 3,
+      "reason": "Own links now explain preparation, clearance, physical contact and subsequent attachment; common probes and active return dispatch remain incomplete."
+    },
+    "evidence": {
+      "score": 3.5,
+      "reason": "All 80 raw anchors and 15 later-published pointers verified. Twelve image pairs inspected; decisive actors and the cleared corridor are visible. Common early facts and return integration remain open."
+    },
+    "decisiveCoverage": {
+      "score": 4.8,
+      "numerator": 27,
+      "denominator": 28,
+      "variants": 20,
+      "method": "Exact existing selectDecisiveMoments on 599 native rows; presence is not admission."
+    }
+  },
+  "history": [
+    {
+      "sourceSha": "F",
+      "score": 2.8,
+      "scope": "Historical limited F review preserved"
+    },
+    {
+      "sourceSha": "efef857a2c3e5262a097c8e59e67a1f1099460f9",
+      "score": 3.3,
+      "scope": "Only the active composed triplets at efef on the full reviewed chronological route; excludes inherited orange text and proposed return composers. Provisional, not automatic admission."
+    }
+  ],
+  "automaticAdmission": false,
+  "counts": {
+    "why": {
+      "orange": 22,
+      "pass": 58
+    },
+    "check": {
+      "orange": 22,
+      "pass": 58
+    },
+    "observed": {
+      "orange": 59,
+      "pass": 21
+    },
+    "proposedObserved": {
+      "pass": 32
+    }
+  },
+  "nativeBoundary": "GRAV completed 6/6 in 80 commands, exact F. The same 599 run stopped KATA after A2; that failure remains distinct."
+}

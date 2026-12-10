@@ -1,0 +1,1493 @@
+{
+  "schema": "sic.lot5-decisive-coverage.v1",
+  "sourceSha": "899b8ac5ebb04846ad000d3fe9f085180d71cbe1",
+  "method": "Existing selectDecisiveMoments; result alternatives kept separate; known cited refs use the native temporal audit. Presence is not semantic admission.",
+  "games": {
+    "CASC": {
+      "operations": 95,
+      "sourceTreeFingerprint": "c0d5f1c8a436474ab663fdc89f7a88ebd143894901bc8867c00375ee9ec58fef",
+      "variants": 26,
+      "decisiveCoverage": {
+        "numerator": 28,
+        "denominator": 30,
+        "score": 4.7
+      },
+      "moments": [
+        {
+          "id": "CASC:L1:action:1",
+          "level": 1,
+          "sequence": 1,
+          "kind": "action",
+          "reasons": [
+            "first_observed_decision_variant",
+            "level_entry"
+          ],
+          "hasDynamicTriplet": true,
+          "sourceChoiceRetained": true,
+          "priorEvidenceLinked": true,
+          "allChannelsQualified": false
+        },
+        {
+          "id": "CASC:L1:action:4",
+          "level": 1,
+          "sequence": 4,
+          "kind": "action",
+          "reasons": [
+            "first_observed_decision_variant"
+          ],
+          "hasDynamicTriplet": true,
+          "sourceChoiceRetained": true,
+          "priorEvidenceLinked": true,
+          "allChannelsQualified": false
+        },
+        {
+          "id": "CASC:L1:action:5",
+          "level": 1,
+          "sequence": 5,
+          "kind": "action",
+          "reasons": [
+            "first_observed_decision_variant"
+          ],
+          "hasDynamicTriplet": true,
+          "sourceChoiceRetained": true,
+          "priorEvidenceLinked": true,
+          "allChannelsQualified": false
+        },
+        {
+          "id": "CASC:L1:action:6",
+          "level": 1,
+          "sequence": 6,
+          "kind": "action",
+          "reasons": [
+            "first_observed_decision_variant",
+            "level_completion"
+          ],
+          "hasDynamicTriplet": true,
+          "sourceChoiceRetained": true,
+          "priorEvidenceLinked": true,
+          "allChannelsQualified": false
+        },
+        {
+          "id": "CASC:L2:action:7",
+          "level": 2,
+          "sequence": 7,
+          "kind": "action",
+          "reasons": [
+            "first_observed_decision_variant",
+            "level_entry"
+          ],
+          "hasDynamicTriplet": true,
+          "sourceChoiceRetained": true,
+          "priorEvidenceLinked": true,
+          "allChannelsQualified": false
+        },
+        {
+          "id": "CASC:L2:action:18",
+          "level": 2,
+          "sequence": 18,
+          "kind": "action",
+          "reasons": [
+            "first_observed_decision_variant"
+          ],
+          "hasDynamicTriplet": true,
+          "sourceChoiceRetained": true,
+          "priorEvidenceLinked": true,
+          "allChannelsQualified": false
+        },
+        {
+          "id": "CASC:L2:action:19",
+          "level": 2,
+          "sequence": 19,
+          "kind": "action",
+          "reasons": [
+            "first_observed_decision_variant"
+          ],
+          "hasDynamicTriplet": true,
+          "sourceChoiceRetained": true,
+          "priorEvidenceLinked": true,
+          "allChannelsQualified": false
+        },
+        {
+          "id": "CASC:L2:action:20",
+          "level": 2,
+          "sequence": 20,
+          "kind": "action",
+          "reasons": [
+            "first_observed_decision_variant",
+            "level_completion"
+          ],
+          "hasDynamicTriplet": true,
+          "sourceChoiceRetained": true,
+          "priorEvidenceLinked": true,
+          "allChannelsQualified": false
+        },
+        {
+          "id": "CASC:L3:action:38",
+          "level": 3,
+          "sequence": 38,
+          "kind": "action",
+          "reasons": [
+            "first_observed_decision_variant"
+          ],
+          "hasDynamicTriplet": true,
+          "sourceChoiceRetained": true,
+          "priorEvidenceLinked": true,
+          "allChannelsQualified": false
+        },
+        {
+          "id": "CASC:L3:action:39",
+          "level": 3,
+          "sequence": 39,
+          "kind": "action",
+          "reasons": [
+            "first_observed_decision_variant"
+          ],
+          "hasDynamicTriplet": true,
+          "sourceChoiceRetained": true,
+          "priorEvidenceLinked": true,
+          "allChannelsQualified": false
+        },
+        {
+          "id": "CASC:L3:action:40",
+          "level": 3,
+          "sequence": 40,
+          "kind": "action",
+          "reasons": [
+            "first_observed_decision_variant"
+          ],
+          "hasDynamicTriplet": true,
+          "sourceChoiceRetained": true,
+          "priorEvidenceLinked": true,
+          "allChannelsQualified": false
+        },
+        {
+          "id": "CASC:L4:action:55",
+          "level": 4,
+          "sequence": 55,
+          "kind": "action",
+          "reasons": [
+            "first_observed_decision_variant"
+          ],
+          "hasDynamicTriplet": true,
+          "sourceChoiceRetained": true,
+          "priorEvidenceLinked": true,
+          "allChannelsQualified": false
+        },
+        {
+          "id": "CASC:L4:action:60",
+          "level": 4,
+          "sequence": 60,
+          "kind": "action",
+          "reasons": [
+            "first_observed_decision_variant"
+          ],
+          "hasDynamicTriplet": true,
+          "sourceChoiceRetained": true,
+          "priorEvidenceLinked": true,
+          "allChannelsQualified": false
+        },
+        {
+          "id": "CASC:L4:action:61",
+          "level": 4,
+          "sequence": 61,
+          "kind": "action",
+          "reasons": [
+            "first_observed_decision_variant"
+          ],
+          "hasDynamicTriplet": true,
+          "sourceChoiceRetained": true,
+          "priorEvidenceLinked": true,
+          "allChannelsQualified": false
+        },
+        {
+          "id": "CASC:L4:action:62",
+          "level": 4,
+          "sequence": 62,
+          "kind": "action",
+          "reasons": [
+            "first_observed_decision_variant",
+            "level_completion"
+          ],
+          "hasDynamicTriplet": true,
+          "sourceChoiceRetained": true,
+          "priorEvidenceLinked": true,
+          "allChannelsQualified": false
+        },
+        {
+          "id": "CASC:L5:action:63",
+          "level": 5,
+          "sequence": 63,
+          "kind": "action",
+          "reasons": [
+            "first_observed_decision_variant",
+            "level_entry"
+          ],
+          "hasDynamicTriplet": true,
+          "sourceChoiceRetained": true,
+          "priorEvidenceLinked": true,
+          "allChannelsQualified": false
+        },
+        {
+          "id": "CASC:L5:action:65",
+          "level": 5,
+          "sequence": 65,
+          "kind": "action",
+          "reasons": [
+            "first_observed_decision_variant"
+          ],
+          "hasDynamicTriplet": true,
+          "sourceChoiceRetained": true,
+          "priorEvidenceLinked": true,
+          "allChannelsQualified": false
+        },
+        {
+          "id": "CASC:L5:action:67",
+          "level": 5,
+          "sequence": 67,
+          "kind": "action",
+          "reasons": [
+            "first_observed_decision_variant"
+          ],
+          "hasDynamicTriplet": false,
+          "sourceChoiceRetained": true,
+          "priorEvidenceLinked": true,
+          "allChannelsQualified": false
+        },
+        {
+          "id": "CASC:L5:action:68",
+          "level": 5,
+          "sequence": 68,
+          "kind": "action",
+          "reasons": [
+            "first_observed_decision_variant"
+          ],
+          "hasDynamicTriplet": false,
+          "sourceChoiceRetained": true,
+          "priorEvidenceLinked": true,
+          "allChannelsQualified": false
+        },
+        {
+          "id": "CASC:L5:action:71",
+          "level": 5,
+          "sequence": 71,
+          "kind": "action",
+          "reasons": [
+            "first_observed_decision_variant"
+          ],
+          "hasDynamicTriplet": true,
+          "sourceChoiceRetained": true,
+          "priorEvidenceLinked": true,
+          "allChannelsQualified": false
+        },
+        {
+          "id": "CASC:L5:action:72",
+          "level": 5,
+          "sequence": 72,
+          "kind": "action",
+          "reasons": [
+            "first_observed_decision_variant"
+          ],
+          "hasDynamicTriplet": true,
+          "sourceChoiceRetained": true,
+          "priorEvidenceLinked": true,
+          "allChannelsQualified": false
+        },
+        {
+          "id": "CASC:L5:action:73",
+          "level": 5,
+          "sequence": 73,
+          "kind": "action",
+          "reasons": [
+            "first_observed_decision_variant",
+            "level_completion"
+          ],
+          "hasDynamicTriplet": true,
+          "sourceChoiceRetained": true,
+          "priorEvidenceLinked": true,
+          "allChannelsQualified": false
+        },
+        {
+          "id": "CASC:L6:action:74",
+          "level": 6,
+          "sequence": 74,
+          "kind": "action",
+          "reasons": [
+            "first_observed_decision_variant",
+            "level_entry"
+          ],
+          "hasDynamicTriplet": true,
+          "sourceChoiceRetained": true,
+          "priorEvidenceLinked": true,
+          "allChannelsQualified": false
+        },
+        {
+          "id": "CASC:L6:action:79",
+          "level": 6,
+          "sequence": 79,
+          "kind": "action",
+          "reasons": [
+            "first_observed_decision_variant"
+          ],
+          "hasDynamicTriplet": true,
+          "sourceChoiceRetained": true,
+          "priorEvidenceLinked": true,
+          "allChannelsQualified": false
+        },
+        {
+          "id": "CASC:L6:action:93",
+          "level": 6,
+          "sequence": 93,
+          "kind": "action",
+          "reasons": [
+            "first_observed_decision_variant"
+          ],
+          "hasDynamicTriplet": true,
+          "sourceChoiceRetained": true,
+          "priorEvidenceLinked": true,
+          "allChannelsQualified": false
+        },
+        {
+          "id": "CASC:L6:action:94",
+          "level": 6,
+          "sequence": 94,
+          "kind": "action",
+          "reasons": [
+            "first_observed_decision_variant"
+          ],
+          "hasDynamicTriplet": true,
+          "sourceChoiceRetained": true,
+          "priorEvidenceLinked": true,
+          "allChannelsQualified": false
+        },
+        {
+          "id": "CASC:L3:action:21",
+          "level": 3,
+          "sequence": 21,
+          "kind": "action",
+          "reasons": [
+            "level_entry"
+          ],
+          "hasDynamicTriplet": true,
+          "sourceChoiceRetained": true,
+          "priorEvidenceLinked": true,
+          "allChannelsQualified": false
+        },
+        {
+          "id": "CASC:L3:action:42",
+          "level": 3,
+          "sequence": 42,
+          "kind": "action",
+          "reasons": [
+            "level_completion"
+          ],
+          "hasDynamicTriplet": true,
+          "sourceChoiceRetained": true,
+          "priorEvidenceLinked": true,
+          "allChannelsQualified": false
+        },
+        {
+          "id": "CASC:L4:action:43",
+          "level": 4,
+          "sequence": 43,
+          "kind": "action",
+          "reasons": [
+            "level_entry"
+          ],
+          "hasDynamicTriplet": true,
+          "sourceChoiceRetained": true,
+          "priorEvidenceLinked": true,
+          "allChannelsQualified": false
+        },
+        {
+          "id": "CASC:L6:action:95",
+          "level": 6,
+          "sequence": 95,
+          "kind": "action",
+          "reasons": [
+            "level_completion"
+          ],
+          "hasDynamicTriplet": true,
+          "sourceChoiceRetained": true,
+          "priorEvidenceLinked": true,
+          "allChannelsQualified": false
+        }
+      ],
+      "texts": [
+        {
+          "action": 1,
+          "level": 1,
+          "sha256": "1f2bfa98234c9cd03ec852c8748167b2f120d58db9f19d209fa1d78e36603672"
+        },
+        {
+          "action": 2,
+          "level": 1,
+          "sha256": "dd8a09255e6678e5d2a6066c4c548f92f03dc2f688349f864e11a39ffc56268b"
+        },
+        {
+          "action": 3,
+          "level": 1,
+          "sha256": "5b077157fd4f059b4f6eea557286ab0d1f9fbee27b2d05d0ef67c8de0c8dcb12"
+        },
+        {
+          "action": 4,
+          "level": 1,
+          "sha256": "ef1499b45e9d058ec34e6c6d21f60caededa030616a3ac7ba1fcea622caebc3f"
+        },
+        {
+          "action": 5,
+          "level": 1,
+          "sha256": "78bae92c09dc545aaa0e75186743c46bf16a2dc33428b43002862b6f8375934c"
+        },
+        {
+          "action": 6,
+          "level": 1,
+          "sha256": "9e4b4b66639e095392821af730cbc7bc09986446838bd515ab242a67c090797c"
+        },
+        {
+          "action": 7,
+          "level": 2,
+          "sha256": "ca0370b372f1a24e288f6b98af83190fd6fd6b20db3b8a4a5d5b6b2c1be0232e"
+        },
+        {
+          "action": 8,
+          "level": 2,
+          "sha256": "57ab32e1022482136c8e32fcf7abdef760930386de1f10fa022c06d46c1e3b49"
+        },
+        {
+          "action": 9,
+          "level": 2,
+          "sha256": "8670a5e48ef21a6895c859340c18764afe077a35233335f7fad65821ecddafe3"
+        },
+        {
+          "action": 10,
+          "level": 2,
+          "sha256": "9c21de15dbe7e8b9fab468ebb5e3a63401c920eb874572a88601eb87eac78d99"
+        },
+        {
+          "action": 11,
+          "level": 2,
+          "sha256": "9d828d47c8c30ac273c93549bd91ab4c93ca724f0e522cccabd964cf373f5dcb"
+        },
+        {
+          "action": 12,
+          "level": 2,
+          "sha256": "3daab19256ab1c1c0161b8176934d36d18986b02d91409aa1f3cd7ceab90d932"
+        },
+        {
+          "action": 13,
+          "level": 2,
+          "sha256": "6bd6a825010265e22f008cbd01417013c5c895519f72b4b7f6dec1decd083a3f"
+        },
+        {
+          "action": 14,
+          "level": 2,
+          "sha256": "d5c0eb9d0baae192986b70b977adddfc1816ae3ae39d3cd963761fde976b23ca"
+        },
+        {
+          "action": 15,
+          "level": 2,
+          "sha256": "8f1a6de14faa47e0eae6b4da47519817e8db2e7fb82235147cac4f3b43e53696"
+        },
+        {
+          "action": 16,
+          "level": 2,
+          "sha256": "3c67513d0530eab8cbf32c68979f1f2e47be328e7126af376a15fbcd0a697206"
+        },
+        {
+          "action": 17,
+          "level": 2,
+          "sha256": "f169675ecd1af2bd30be6e388e7375218c3e0b4d0b8aa83971cb25f970650595"
+        },
+        {
+          "action": 18,
+          "level": 2,
+          "sha256": "1c92a1e1c037e7539da5c784c5f420fd3c6fd3c64522039c767487f15e0bd3a9"
+        },
+        {
+          "action": 19,
+          "level": 2,
+          "sha256": "dc0f225ea44b86f0d2663139dafd39d4d268d0e6ce7de0c66c9fa71d4bc8c031"
+        },
+        {
+          "action": 20,
+          "level": 2,
+          "sha256": "83c10cb886301b62835ec1f330b82b1259fc7cecf9f8bbb47e1266c4b94fc3c8"
+        },
+        {
+          "action": 21,
+          "level": 3,
+          "sha256": "12a2ba7660dcf85a6aed010e4396eacaa3c6bd39b5997002cf9d5bb25c5b05a5"
+        },
+        {
+          "action": 22,
+          "level": 3,
+          "sha256": "fc8493c9d6677a41630a1f488b611ae5a435f3187bac7384d8c582b0f798e6b4"
+        },
+        {
+          "action": 23,
+          "level": 3,
+          "sha256": "b15e9411ae77231ba921b7270405950f42fcd5fc24ae6ffcd043adf6b23b2a80"
+        },
+        {
+          "action": 24,
+          "level": 3,
+          "sha256": "d082bdb7c367e4ee65ec2dc57953247264d870e85f83113848578b89b42cf66f"
+        },
+        {
+          "action": 25,
+          "level": 3,
+          "sha256": "1c36e40ab143073df02b7b1518a6d651c4cee1bbd6768615db09681242caff56"
+        },
+        {
+          "action": 26,
+          "level": 3,
+          "sha256": "2417b9672ba166a0d7eb5df0f5ddb48805d750ea98e8d9c0602a5752e256a2ef"
+        },
+        {
+          "action": 27,
+          "level": 3,
+          "sha256": "0a6470b316ef58264aacb574bc2e786b59b2ce9e3846b74f4dd968adb27639e3"
+        },
+        {
+          "action": 28,
+          "level": 3,
+          "sha256": "d0d1ecb3db3f2c639e917fc1452f99c9cd5f807df31849b28fffd578e51df44a"
+        },
+        {
+          "action": 29,
+          "level": 3,
+          "sha256": "b79a98bda8d256f9b5b44fb36a0891484926fcdd5a25050214980a9fa6c07331"
+        },
+        {
+          "action": 30,
+          "level": 3,
+          "sha256": "488027e5d06c36bcf79f6b634c0ac9963352051f10fef4e4f334bee50ff45464"
+        },
+        {
+          "action": 31,
+          "level": 3,
+          "sha256": "dc3a2f3d18522dd30b6e87a3332ac0ddf744e549f53d5b3942bc66cbd498225a"
+        },
+        {
+          "action": 32,
+          "level": 3,
+          "sha256": "f542269c05a00d3b3e5b2580657ae75957d23f9478d057d62872b9890661a556"
+        },
+        {
+          "action": 33,
+          "level": 3,
+          "sha256": "689ccba360be861e071bcc8ed697315f6ee58955ca2e1e631771d9f8dff0f34b"
+        },
+        {
+          "action": 34,
+          "level": 3,
+          "sha256": "2525d0502b105955b9b520561f778cf2a3a38de8bba3d965dc23c0f9c01353b5"
+        },
+        {
+          "action": 35,
+          "level": 3,
+          "sha256": "b6f76a8e1e4aa7a530228951d375398ae7e1fb669425d1ba795f1a1ce1a7864d"
+        },
+        {
+          "action": 36,
+          "level": 3,
+          "sha256": "fac0c3d88b90aee1769f8f7b4bd27563af82408755618d59f48e0263f83e24e7"
+        },
+        {
+          "action": 37,
+          "level": 3,
+          "sha256": "6610b9827f982190fb115ac2c85feb5f3e547b5f248af9b5326a6a44ca654aeb"
+        },
+        {
+          "action": 38,
+          "level": 3,
+          "sha256": "a0eb717c9539dd405588962acce03db4f23c73d052bbe4309df41493fe68dd50"
+        },
+        {
+          "action": 39,
+          "level": 3,
+          "sha256": "36f5a35bbc14d138f5be2c8a50bae2204e4a569c6f7e75802fdfc429b61bb3b7"
+        },
+        {
+          "action": 40,
+          "level": 3,
+          "sha256": "753585932f2df62e038af90d6bfa941c653b28d652d5c4e5ea14c1f592f89b19"
+        },
+        {
+          "action": 41,
+          "level": 3,
+          "sha256": "bce0c54b2a62781a18b79a45224578651c1fa213a5ce9f8873fb30b00fb0212c"
+        },
+        {
+          "action": 42,
+          "level": 3,
+          "sha256": "29a2ae3cfaed619417145070dcd0b49bcfe48480ee925b40b0d61a1f7929aaca"
+        },
+        {
+          "action": 43,
+          "level": 4,
+          "sha256": "9d782bf34aed437a2994eb568732679edc8263caa3ce7e3db17c6c91ea39aba5"
+        },
+        {
+          "action": 44,
+          "level": 4,
+          "sha256": "462d5531a8a674f047e75ac99f2b6f23383e6c0e85ef0225b19efbe5678431fd"
+        },
+        {
+          "action": 45,
+          "level": 4,
+          "sha256": "ac7a129c84d595476d2cc8fdd71c0ec246d314419e92b0b92a2dafe935a030e6"
+        },
+        {
+          "action": 46,
+          "level": 4,
+          "sha256": "6f356bfa939c393bace3bb42ebca6bdcfef3b009619d6343b80236fce962bc1d"
+        },
+        {
+          "action": 47,
+          "level": 4,
+          "sha256": "830740bbb6e1a2079710e2ee8fd8c60f12f1c19d8fb4d5aca76538ce67e10953"
+        },
+        {
+          "action": 48,
+          "level": 4,
+          "sha256": "919fb0803b5eb5c4a620fa1e7a1fccebc0f4d731205c865b1404d259dd57f87f"
+        },
+        {
+          "action": 49,
+          "level": 4,
+          "sha256": "29170b6a9f60faf3293bdfecb0fce5043c458d5687cea2caab7bed786001bdb1"
+        },
+        {
+          "action": 50,
+          "level": 4,
+          "sha256": "d599befda9245ee649d526ca1149b066c464ab01f0e60e735ebd58e134583f2e"
+        },
+        {
+          "action": 51,
+          "level": 4,
+          "sha256": "53929a7189e3cbe187882c0ce5cd3de6f0a856397ec7eea41182c27999da5721"
+        },
+        {
+          "action": 52,
+          "level": 4,
+          "sha256": "4f1bebbe101fcf7a0b5c1ddc1c80a23c09d8541015335dfb03769e34ac2d4922"
+        },
+        {
+          "action": 53,
+          "level": 4,
+          "sha256": "b5f375d318c841410113827aa4668e19e4d72f03491ab86a82c6f9d3143d4ae3"
+        },
+        {
+          "action": 54,
+          "level": 4,
+          "sha256": "49be38644bdeed139803025c1e924bd6f90702c344c6c6df36989e1ee74e31da"
+        },
+        {
+          "action": 55,
+          "level": 4,
+          "sha256": "ccb677762323d3cf0b6d7330f8d20a263f7f05000f09f00bbd9d31a6330ace26"
+        },
+        {
+          "action": 56,
+          "level": 4,
+          "sha256": "ae59100f0f04e7d373424d92ef8c9525432fcfb51609cd362ca7dfa84c5130d7"
+        },
+        {
+          "action": 57,
+          "level": 4,
+          "sha256": "9749ca68de382b3a0efdf6b4900d741ee2bc834e66e8ed4056941fe6f609ec27"
+        },
+        {
+          "action": 58,
+          "level": 4,
+          "sha256": "8344a6a2d61c42d313d46b83c0c1c116eea2dea689f31e334b850431dd60e9ed"
+        },
+        {
+          "action": 59,
+          "level": 4,
+          "sha256": "bff541b29ebb0be32bb4066cae20382a3a3d044e7cc97e7dbd3d2c8652eafb6e"
+        },
+        {
+          "action": 60,
+          "level": 4,
+          "sha256": "69f5f4cbb96259f45c4448a4e4905909ae433cf95768e695dc9bb8fc20ea2e2d"
+        },
+        {
+          "action": 61,
+          "level": 4,
+          "sha256": "c665602525802ebdaea2f32a366179b7748f30938b6b7438f7be230e401df757"
+        },
+        {
+          "action": 62,
+          "level": 4,
+          "sha256": "87243a36bb5c7d0520e4ceafc9202cccae426a34a0f6b7c60880a31597e68d14"
+        },
+        {
+          "action": 63,
+          "level": 5,
+          "sha256": "48a2c025e1a5e4b00bcfd6325d4b5d6e4e352f09a5b41d103a7dd270ca633d06"
+        },
+        {
+          "action": 64,
+          "level": 5,
+          "sha256": "48a2c025e1a5e4b00bcfd6325d4b5d6e4e352f09a5b41d103a7dd270ca633d06"
+        },
+        {
+          "action": 65,
+          "level": 5,
+          "sha256": "ca623b76e0343b2c8f9191fc9e72a56a40761d7ef57f99a33fcd1b3e735cfe89"
+        },
+        {
+          "action": 66,
+          "level": 5,
+          "sha256": "880a219d46e0a12f50c4e4c56e779591ec8aabd9846415695ad10db73806b282"
+        },
+        {
+          "action": 67,
+          "level": 5,
+          "sha256": "b06d2a0fc2ef7b3bd3348c2216c8a9f0f9b86a1d569ff0ca94d1ab36fbf2d134"
+        },
+        {
+          "action": 68,
+          "level": 5,
+          "sha256": "7b6c8bd5569061f91fd1dd0c4c97956262a1da126bbccb68258d82fab32eb715"
+        },
+        {
+          "action": 69,
+          "level": 5,
+          "sha256": "e7e1f95fff4774061f12a367f634fbd6d7540dc9e7f2c6c26dfb7958684d6d0c"
+        },
+        {
+          "action": 70,
+          "level": 5,
+          "sha256": "f4b08debacf710a4ebfc75a879e5ab587ce883011355cf35ace922b9ee4ab6cd"
+        },
+        {
+          "action": 71,
+          "level": 5,
+          "sha256": "ab802421182f612b5aa7b9ab8fe4a53d1f54419aa5639ab323c003a8b5452715"
+        },
+        {
+          "action": 72,
+          "level": 5,
+          "sha256": "a63b20ee9d27cc0121718e6cda51bdb4c4428bc5488cfaddbda4248d0d52df0e"
+        },
+        {
+          "action": 73,
+          "level": 5,
+          "sha256": "f77ac1ca716b9dfb7145be14c2c74c99030ccf5e024988ae3806781d005b4587"
+        },
+        {
+          "action": 74,
+          "level": 6,
+          "sha256": "f09ef10f5d8eff9b0a8b1605b31a2f3fe8c41b8ef94b0b449c573b0c824a2d34"
+        },
+        {
+          "action": 75,
+          "level": 6,
+          "sha256": "e67f6f9207f90dbc29004a667e33c911e8f84971a998104dfbee00a07d06bdc1"
+        },
+        {
+          "action": 76,
+          "level": 6,
+          "sha256": "ee2a2292fc9da600f98082c0a708a9f0bb19f576af8bf72e1b6706ea7bf326c4"
+        },
+        {
+          "action": 77,
+          "level": 6,
+          "sha256": "fc14d56e838856ec5d791a0a674de7eacfae41badcaebe0a1883cf7afc1d595c"
+        },
+        {
+          "action": 78,
+          "level": 6,
+          "sha256": "de33a9c64dd0add810d7ff5b92a58b3ca492abfc2d87964104a043b6f60cbf41"
+        },
+        {
+          "action": 79,
+          "level": 6,
+          "sha256": "41b4165a9bedf0ef89181abfbe71fa00954adf381f9e5a91c0bfabdc8fd7e0de"
+        },
+        {
+          "action": 80,
+          "level": 6,
+          "sha256": "59c493ceca8829e2374490c39dca5e4d64e527bf40ca4dba47fb7716222498ae"
+        },
+        {
+          "action": 81,
+          "level": 6,
+          "sha256": "53b2bb5b770b694b551dc6af0ff57d29e7bd035ccca8ac2f4cfe60ca9e83a551"
+        },
+        {
+          "action": 82,
+          "level": 6,
+          "sha256": "1554b1d47115478c4d7fd6612f6e8507e75ba901bd6783fb76899bba58d58126"
+        },
+        {
+          "action": 83,
+          "level": 6,
+          "sha256": "1554b1d47115478c4d7fd6612f6e8507e75ba901bd6783fb76899bba58d58126"
+        },
+        {
+          "action": 84,
+          "level": 6,
+          "sha256": "6b8bb61384cd541021e61ccbc0e876159e7ea488f7e298d06f1fcbb8afa43340"
+        },
+        {
+          "action": 85,
+          "level": 6,
+          "sha256": "48795f2b1804cbc3387d1389992dc02c201837e947cabb5fefa3d83e59cc1146"
+        },
+        {
+          "action": 86,
+          "level": 6,
+          "sha256": "85d3fd0e48ea114bcd9771bcdf54795e35dec9571ccf1f6d4234508444e20d8c"
+        },
+        {
+          "action": 87,
+          "level": 6,
+          "sha256": "fc38de57d862fe0a8805697969ee4c5b4363719d7bd2dfdc5f1229e54cd61592"
+        },
+        {
+          "action": 88,
+          "level": 6,
+          "sha256": "714fd6205e993f76196db6a89fa7334167c33a1f76b344f7fcea41609cca3d80"
+        },
+        {
+          "action": 89,
+          "level": 6,
+          "sha256": "73a8108bc9aea7a6146f54303fb15937ef39d0d2dc41a7b29845fce99bd72241"
+        },
+        {
+          "action": 90,
+          "level": 6,
+          "sha256": "268b69a0814cb5a5c1f304e18eb36883aba72036b0cf1a81ce2ae4c5c984cbb4"
+        },
+        {
+          "action": 91,
+          "level": 6,
+          "sha256": "ac6e280a18dd1ee87f2397c9d22cdfdc070a75808def1012285b9aeda4be7463"
+        },
+        {
+          "action": 92,
+          "level": 6,
+          "sha256": "d29a693d56e8b212b20a9e965c0c3b0699cc8710d08291cc773f89c1764106a7"
+        },
+        {
+          "action": 93,
+          "level": 6,
+          "sha256": "e545f02f3e46b05200aba80dd6368db554d8bf02643b06f6c77e6ce090f8a24d"
+        },
+        {
+          "action": 94,
+          "level": 6,
+          "sha256": "1327bae785d8d96c0d023567bffa784d62c462c1b174650cd72b74496ae167de"
+        },
+        {
+          "action": 95,
+          "level": 6,
+          "sha256": "03279dc7900815b35bf464d8c1d2a6eebba458b17dbbfb70e875d71e83ac1fc2"
+        }
+      ]
+    },
+    "GMAP": {
+      "operations": 69,
+      "sourceTreeFingerprint": "c0d5f1c8a436474ab663fdc89f7a88ebd143894901bc8867c00375ee9ec58fef",
+      "variants": 12,
+      "decisiveCoverage": {
+        "numerator": 17,
+        "denominator": 18,
+        "score": 4.7
+      },
+      "moments": [
+        {
+          "id": "GMAP:L1:action:1",
+          "level": 1,
+          "sequence": 1,
+          "kind": "action",
+          "reasons": [
+            "first_observed_decision_variant",
+            "level_entry"
+          ],
+          "hasDynamicTriplet": true,
+          "sourceChoiceRetained": true,
+          "priorEvidenceLinked": true,
+          "allChannelsQualified": false
+        },
+        {
+          "id": "GMAP:L1:action:3",
+          "level": 1,
+          "sequence": 3,
+          "kind": "action",
+          "reasons": [
+            "first_observed_decision_variant"
+          ],
+          "hasDynamicTriplet": true,
+          "sourceChoiceRetained": true,
+          "priorEvidenceLinked": true,
+          "allChannelsQualified": false
+        },
+        {
+          "id": "GMAP:L1:action:5",
+          "level": 1,
+          "sequence": 5,
+          "kind": "action",
+          "reasons": [
+            "first_observed_decision_variant",
+            "level_completion"
+          ],
+          "hasDynamicTriplet": true,
+          "sourceChoiceRetained": true,
+          "priorEvidenceLinked": true,
+          "allChannelsQualified": false
+        },
+        {
+          "id": "GMAP:L2:action:12",
+          "level": 2,
+          "sequence": 12,
+          "kind": "action",
+          "reasons": [
+            "first_observed_decision_variant",
+            "level_completion"
+          ],
+          "hasDynamicTriplet": true,
+          "sourceChoiceRetained": true,
+          "priorEvidenceLinked": true,
+          "allChannelsQualified": false
+        },
+        {
+          "id": "GMAP:L3:action:13",
+          "level": 3,
+          "sequence": 13,
+          "kind": "action",
+          "reasons": [
+            "first_observed_decision_variant",
+            "level_entry"
+          ],
+          "hasDynamicTriplet": false,
+          "sourceChoiceRetained": true,
+          "priorEvidenceLinked": true,
+          "allChannelsQualified": false
+        },
+        {
+          "id": "GMAP:L3:action:17",
+          "level": 3,
+          "sequence": 17,
+          "kind": "action",
+          "reasons": [
+            "first_observed_decision_variant"
+          ],
+          "hasDynamicTriplet": true,
+          "sourceChoiceRetained": true,
+          "priorEvidenceLinked": true,
+          "allChannelsQualified": false
+        },
+        {
+          "id": "GMAP:L3:action:19",
+          "level": 3,
+          "sequence": 19,
+          "kind": "action",
+          "reasons": [
+            "first_observed_decision_variant"
+          ],
+          "hasDynamicTriplet": true,
+          "sourceChoiceRetained": true,
+          "priorEvidenceLinked": true,
+          "allChannelsQualified": false
+        },
+        {
+          "id": "GMAP:L3:action:21",
+          "level": 3,
+          "sequence": 21,
+          "kind": "action",
+          "reasons": [
+            "first_observed_decision_variant"
+          ],
+          "hasDynamicTriplet": true,
+          "sourceChoiceRetained": true,
+          "priorEvidenceLinked": true,
+          "allChannelsQualified": false
+        },
+        {
+          "id": "GMAP:L4:action:30",
+          "level": 4,
+          "sequence": 30,
+          "kind": "action",
+          "reasons": [
+            "first_observed_decision_variant",
+            "level_entry"
+          ],
+          "hasDynamicTriplet": true,
+          "sourceChoiceRetained": true,
+          "priorEvidenceLinked": true,
+          "allChannelsQualified": false
+        },
+        {
+          "id": "GMAP:L5:action:45",
+          "level": 5,
+          "sequence": 45,
+          "kind": "action",
+          "reasons": [
+            "first_observed_decision_variant"
+          ],
+          "hasDynamicTriplet": true,
+          "sourceChoiceRetained": true,
+          "priorEvidenceLinked": true,
+          "allChannelsQualified": false
+        },
+        {
+          "id": "GMAP:L6:action:68",
+          "level": 6,
+          "sequence": 68,
+          "kind": "action",
+          "reasons": [
+            "first_observed_decision_variant"
+          ],
+          "hasDynamicTriplet": true,
+          "sourceChoiceRetained": true,
+          "priorEvidenceLinked": true,
+          "allChannelsQualified": false
+        },
+        {
+          "id": "GMAP:L6:action:69",
+          "level": 6,
+          "sequence": 69,
+          "kind": "action",
+          "reasons": [
+            "first_observed_decision_variant",
+            "level_completion"
+          ],
+          "hasDynamicTriplet": true,
+          "sourceChoiceRetained": true,
+          "priorEvidenceLinked": true,
+          "allChannelsQualified": false
+        },
+        {
+          "id": "GMAP:L2:action:6",
+          "level": 2,
+          "sequence": 6,
+          "kind": "action",
+          "reasons": [
+            "level_entry"
+          ],
+          "hasDynamicTriplet": true,
+          "sourceChoiceRetained": true,
+          "priorEvidenceLinked": true,
+          "allChannelsQualified": false
+        },
+        {
+          "id": "GMAP:L3:action:29",
+          "level": 3,
+          "sequence": 29,
+          "kind": "action",
+          "reasons": [
+            "level_completion"
+          ],
+          "hasDynamicTriplet": true,
+          "sourceChoiceRetained": true,
+          "priorEvidenceLinked": true,
+          "allChannelsQualified": false
+        },
+        {
+          "id": "GMAP:L4:action:38",
+          "level": 4,
+          "sequence": 38,
+          "kind": "action",
+          "reasons": [
+            "level_completion"
+          ],
+          "hasDynamicTriplet": true,
+          "sourceChoiceRetained": true,
+          "priorEvidenceLinked": true,
+          "allChannelsQualified": false
+        },
+        {
+          "id": "GMAP:L5:action:39",
+          "level": 5,
+          "sequence": 39,
+          "kind": "action",
+          "reasons": [
+            "level_entry"
+          ],
+          "hasDynamicTriplet": true,
+          "sourceChoiceRetained": true,
+          "priorEvidenceLinked": true,
+          "allChannelsQualified": false
+        },
+        {
+          "id": "GMAP:L5:action:52",
+          "level": 5,
+          "sequence": 52,
+          "kind": "action",
+          "reasons": [
+            "level_completion"
+          ],
+          "hasDynamicTriplet": true,
+          "sourceChoiceRetained": true,
+          "priorEvidenceLinked": true,
+          "allChannelsQualified": false
+        },
+        {
+          "id": "GMAP:L6:action:53",
+          "level": 6,
+          "sequence": 53,
+          "kind": "action",
+          "reasons": [
+            "level_entry"
+          ],
+          "hasDynamicTriplet": true,
+          "sourceChoiceRetained": true,
+          "priorEvidenceLinked": true,
+          "allChannelsQualified": false
+        }
+      ],
+      "texts": [
+        {
+          "action": 1,
+          "level": 1,
+          "sha256": "10a9a69f520d82d30cb261fa352c2ff5efe81e5d266cac1cb366d0c7a7cf292e"
+        },
+        {
+          "action": 2,
+          "level": 1,
+          "sha256": "7eaeaa5df6d82e05b1abc05b0a0afef705e90298d3012a47e99dd74b5e1addc9"
+        },
+        {
+          "action": 3,
+          "level": 1,
+          "sha256": "eace89e0b98ef92febfff4a12681f022b316eb8dab635fbaab6a8869f42b1c22"
+        },
+        {
+          "action": 4,
+          "level": 1,
+          "sha256": "f375fd1b4238010c35174e4a1791c2f6b718653b62b0b7af60db3522a2a1c68e"
+        },
+        {
+          "action": 5,
+          "level": 1,
+          "sha256": "b0b6a31463e45350b86bba1c756cde3861751f5b192f5bd331a1f22c6f3f4378"
+        },
+        {
+          "action": 6,
+          "level": 2,
+          "sha256": "acfc08d75c1e581c3c372260040d13fa92d0880795622042b44b6396e0e8f041"
+        },
+        {
+          "action": 7,
+          "level": 2,
+          "sha256": "9a312536bba3d88e12df213f285dfcfe49e6139cfa085def085adfb7f23e23e7"
+        },
+        {
+          "action": 8,
+          "level": 2,
+          "sha256": "925ecb08892aa346f51e8dd872f3a749cceb279c5da2c3955cf8957b490b9668"
+        },
+        {
+          "action": 9,
+          "level": 2,
+          "sha256": "b07ad6a55898db2105f66697edab4b4d49245ebca8fd5356c7b20e116538516f"
+        },
+        {
+          "action": 10,
+          "level": 2,
+          "sha256": "66f99301f5ab45361ba5e41972e01276c051a5c3014ae4e5bf5d7678b281d7af"
+        },
+        {
+          "action": 11,
+          "level": 2,
+          "sha256": "6221c0c439321f98937182c3f21ba79b76eda07adb8d30549be2ce7304c65dcd"
+        },
+        {
+          "action": 12,
+          "level": 2,
+          "sha256": "6a9876ec04c4f376e0413453d28391eae4d78b5c6b92f27e736a87b0ffcae21a"
+        },
+        {
+          "action": 13,
+          "level": 3,
+          "sha256": "d0cad73c0f4798611b8b6944e8d222ca2d081d5e777bfb9516d374e4415109ea"
+        },
+        {
+          "action": 14,
+          "level": 3,
+          "sha256": "6d98de68a248ee490361c927bbbf6f55b8e66413ae0cfd624e4cb31758ba3c98"
+        },
+        {
+          "action": 15,
+          "level": 3,
+          "sha256": "c1258aa87cbc5d3bfe964fa841e79fa7cdcb8b9f6d9ef9cc4508f3aa38231427"
+        },
+        {
+          "action": 16,
+          "level": 3,
+          "sha256": "ec6ad5d9058ee67fa4260fd0c040b30f7c30f38eb194a6a40ca4956259728d61"
+        },
+        {
+          "action": 17,
+          "level": 3,
+          "sha256": "8c059fc74fd7018eec04c27113f72c44e24b08aa22a4bff9f1dcae5201225267"
+        },
+        {
+          "action": 18,
+          "level": 3,
+          "sha256": "02ae3291ae78cc263e7f40ef77fc1bf8d1b2a95720b110e37600fe7d39557dbb"
+        },
+        {
+          "action": 19,
+          "level": 3,
+          "sha256": "694eb37fe38b0278f65cbf872b2c7140b51208d815379bad428950576b92af1c"
+        },
+        {
+          "action": 20,
+          "level": 3,
+          "sha256": "df3732bb8fb83e7fd414fa311391395854dabaf6141d2d4c2d95ca151884fefa"
+        },
+        {
+          "action": 21,
+          "level": 3,
+          "sha256": "53454197c7050bb4be528b7c5bc9dbbda4abbaafa549ca60138a8728f6bf02df"
+        },
+        {
+          "action": 22,
+          "level": 3,
+          "sha256": "775d15e74a8636b994814a0ed899b3063ed7eeb783201c1b1cbf42a6de944c49"
+        },
+        {
+          "action": 23,
+          "level": 3,
+          "sha256": "49a9533bea77912c75da1901c60d1a68e80dea90162419c9f1030f9e6682c61b"
+        },
+        {
+          "action": 24,
+          "level": 3,
+          "sha256": "973e7eb55caf6dd58faaf085b768a1e17ebd5ed35e21b278ade679b9b0a8b172"
+        },
+        {
+          "action": 25,
+          "level": 3,
+          "sha256": "84ee7376bf90fe1c29755a39824e9a269d7d718b65144228a218b83f65f80a8e"
+        },
+        {
+          "action": 26,
+          "level": 3,
+          "sha256": "bb69ff581e2784baf20f13ca535a2256e0d96c4a800d647c10b702c919d380fb"
+        },
+        {
+          "action": 27,
+          "level": 3,
+          "sha256": "535914860d5ca9f544c6ea15e23f812ed4220d094d177e0f08fe4be18ce99f39"
+        },
+        {
+          "action": 28,
+          "level": 3,
+          "sha256": "ff707676d50925f74e66419fc355d490db9f5b790fdc96afc4c13bca10c127a2"
+        },
+        {
+          "action": 29,
+          "level": 3,
+          "sha256": "b780d30b3cf89cb0d606c4d1e54347b2a1a3e117f32f2f267a8832af15b7ff02"
+        },
+        {
+          "action": 30,
+          "level": 4,
+          "sha256": "0bbd6ab521e9c6e59b977b420b2e29997d0e7f6687a67094b4b727b1b586da06"
+        },
+        {
+          "action": 31,
+          "level": 4,
+          "sha256": "5a2cb2ca462144700ab761a0faac07ef5c5046636a1c53c9a11d964a8b36f86f"
+        },
+        {
+          "action": 32,
+          "level": 4,
+          "sha256": "eb73ddb69aeb70a5ee29bf9cd4347fe371fa0f8da30f36fdb239850abf58a62f"
+        },
+        {
+          "action": 33,
+          "level": 4,
+          "sha256": "0844832b082bb63eee14f8953ff45c92978002455418a0bf528c718f4e06dda1"
+        },
+        {
+          "action": 34,
+          "level": 4,
+          "sha256": "8c0f873abad853e5502bc8c2307d236adbe293867da63ebe126b6b4736d97e1a"
+        },
+        {
+          "action": 35,
+          "level": 4,
+          "sha256": "2a9f77aa9737e8e7169189a7ca52063a4deca6cdc484f3635c4efd8a4150fe9b"
+        },
+        {
+          "action": 36,
+          "level": 4,
+          "sha256": "d564c1fab56b24f5f86cc6ae3818c84c78e2f2915c85692908ebbcc19eb0864c"
+        },
+        {
+          "action": 37,
+          "level": 4,
+          "sha256": "0c1a0204d6a6b73660dee26d47f903b0ecc14fe1b41d47a5d16c34fd6c6268e1"
+        },
+        {
+          "action": 38,
+          "level": 4,
+          "sha256": "45a71ca6c81676478dccf9a3da21e5524c31f4f7a66369f533cc5166ffe441f6"
+        },
+        {
+          "action": 39,
+          "level": 5,
+          "sha256": "0bbd6ab521e9c6e59b977b420b2e29997d0e7f6687a67094b4b727b1b586da06"
+        },
+        {
+          "action": 40,
+          "level": 5,
+          "sha256": "5a2cb2ca462144700ab761a0faac07ef5c5046636a1c53c9a11d964a8b36f86f"
+        },
+        {
+          "action": 41,
+          "level": 5,
+          "sha256": "eb73ddb69aeb70a5ee29bf9cd4347fe371fa0f8da30f36fdb239850abf58a62f"
+        },
+        {
+          "action": 42,
+          "level": 5,
+          "sha256": "ce6e1e88b1fb75b102c241f4e84799f8c8fb6089037fb1de7af8376cb9440c3a"
+        },
+        {
+          "action": 43,
+          "level": 5,
+          "sha256": "786327746d6b8af0d63484a61a33ef2e037fb63a8d2f19b6b9fc495375a73570"
+        },
+        {
+          "action": 44,
+          "level": 5,
+          "sha256": "5add310ea465ec5c99869644018b638fe4743330082b9e7f5b9fb8c16e6adc5f"
+        },
+        {
+          "action": 45,
+          "level": 5,
+          "sha256": "4488fd520204e7701a6f8372aba718342b6ee6fd3636f1f63e0e759ccd3dddc3"
+        },
+        {
+          "action": 46,
+          "level": 5,
+          "sha256": "24064fa245136b0b29e4afdbfcd5ec1d2bdb2e03d9ed2da29b10958b1235e699"
+        },
+        {
+          "action": 47,
+          "level": 5,
+          "sha256": "3dd2cd3bcd0cd9ae0faf0c4e1e01e778702cd93b6cdc198dbe0d1346c5e9adb4"
+        },
+        {
+          "action": 48,
+          "level": 5,
+          "sha256": "ca329c8c4913d5424a32c2694b59eb537fc975c68bb77a64885ef8307ec32038"
+        },
+        {
+          "action": 49,
+          "level": 5,
+          "sha256": "4ecc871a73558a27bbe6ddf902cf5475cc0db3f1a75343eaf1ecae1ff470dce1"
+        },
+        {
+          "action": 50,
+          "level": 5,
+          "sha256": "2f8aea0109d7216a7727cccfea11c06a043870e62625fdfd30beb0a18013508d"
+        },
+        {
+          "action": 51,
+          "level": 5,
+          "sha256": "e9433e0047b86fac0d2c829e36b0cd867cfe1339885ca5a06493da126637bdbd"
+        },
+        {
+          "action": 52,
+          "level": 5,
+          "sha256": "08b1a7dcb5493c3289461685e92045f870f56c73eab24273ea79b7e8362e164d"
+        },
+        {
+          "action": 53,
+          "level": 6,
+          "sha256": "0bbd6ab521e9c6e59b977b420b2e29997d0e7f6687a67094b4b727b1b586da06"
+        },
+        {
+          "action": 54,
+          "level": 6,
+          "sha256": "5a2cb2ca462144700ab761a0faac07ef5c5046636a1c53c9a11d964a8b36f86f"
+        },
+        {
+          "action": 55,
+          "level": 6,
+          "sha256": "3a52141c4fb30f2578d5b6ccb39d7a8524d1f00fa239431e5995ca671fb8ddc4"
+        },
+        {
+          "action": 56,
+          "level": 6,
+          "sha256": "c3ec2ad573a879be6ac5cbc84a9e049198e23f97903bc8d99d5cfe093bc1dee2"
+        },
+        {
+          "action": 57,
+          "level": 6,
+          "sha256": "469ee78f64577a35172f07bcf4ceb58ffbd2e15c17681968fa44f2820cf35e59"
+        },
+        {
+          "action": 58,
+          "level": 6,
+          "sha256": "fdc17de7f527a9206ea30f9c9e23be87edb250e0dac2b90b32d8b1a91fe01600"
+        },
+        {
+          "action": 59,
+          "level": 6,
+          "sha256": "5ec85a7a0aa562a53eb84bd80d07a3d10c18e73500da50deaff3f3db83467d9e"
+        },
+        {
+          "action": 60,
+          "level": 6,
+          "sha256": "ef92a3ab393f09dc3422bf21fb1002a3188e551bd306fdc3676aeef1820871c9"
+        },
+        {
+          "action": 61,
+          "level": 6,
+          "sha256": "b3f26c686b0fca7417d43fe888265db771858bd0b4b70c78d18a3026f806eb81"
+        },
+        {
+          "action": 62,
+          "level": 6,
+          "sha256": "690069d5aa588ba22e4d0b0c0e9adfd35b34250d7de36e5a5a5b7f1cc6270ad8"
+        },
+        {
+          "action": 63,
+          "level": 6,
+          "sha256": "cf897d107b85293415ea96237ec0cc417089963254350dc700763a4b3c309b1c"
+        },
+        {
+          "action": 64,
+          "level": 6,
+          "sha256": "50f4e141cb909760b061e42eedc7404bd59c3764dba1185afa7e8ce6a099e497"
+        },
+        {
+          "action": 65,
+          "level": 6,
+          "sha256": "c47bce042ed9fcbc21fb0d65d667575e17ffbefe0931489d2faa92ba38e5f227"
+        },
+        {
+          "action": 66,
+          "level": 6,
+          "sha256": "9df8ad485987bfb2189b14503101d25d0efd209565fe71205453c2043201e27a"
+        },
+        {
+          "action": 67,
+          "level": 6,
+          "sha256": "f2cf78a9a91cc4cb86d40b8647d6905c255f8b9d7c27ba0f1b33e66f384e2e6e"
+        },
+        {
+          "action": 68,
+          "level": 6,
+          "sha256": "02672007b6dc6b8b99a232e761a72aeaa4ab7cdb543608bc78cc7f306fe992a3"
+        },
+        {
+          "action": 69,
+          "level": 6,
+          "sha256": "dd4bc8fced1b0e3f7c9f42163a5a856ceeea45a781b8751c75991d90f7ea8e41"
+        }
+      ]
+    }
+  }
+}

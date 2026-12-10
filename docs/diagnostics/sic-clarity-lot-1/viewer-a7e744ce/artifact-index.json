@@ -1,0 +1,559 @@
+{
+  "viewerSha": "a7e744ce453a2206f1c03f5b35c2cc4e4afaef67",
+  "runId": 48563555357,
+  "artifactId": 16414061218,
+  "archiveSha256": "15ad2747563f02dea863c8bf3c73ee324cb30064474dec83700352ca48b650ca",
+  "rawLogs": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48563555357/artifacts/16414061218",
+  "verified": true,
+  "nativeReplay": false,
+  "actions": 31,
+  "fields": 93,
+  "images": 62,
+  "links": 12,
+  "summaryOpened": 31,
+  "files": [
+    {
+      "path": "viewer-check.json",
+      "sha256": "38403a86d96905950411a559de6e91f27fc340a3a831748a712fa54df52c92fb",
+      "bytes": 14429
+    },
+    {
+      "path": "ISOS-A1.png",
+      "sha256": "e0dc21938d38093a3095cffb9da1310e7f33039cd9b0918d563cca4b72931c9e",
+      "bytes": 207826
+    },
+    {
+      "path": "ISOS-A2.png",
+      "sha256": "2204042d5517e6cf9bf2c827f24f61913acdab91584c5be6c1ac6cea3d6804f4",
+      "bytes": 233797
+    },
+    {
+      "path": "ISOS-A3.png",
+      "sha256": "62a3027617abeb488d8f7836a9af86be3a1da7c52325a571dc9e3d619a3a447a",
+      "bytes": 225133
+    },
+    {
+      "path": "ISOS-A6.png",
+      "sha256": "238249a308441219f0c0e6e495c63338de7b55a7f6d944bdd0caa3cfabfbd05e",
+      "bytes": 216042
+    },
+    {
+      "path": "ISOS-A7.png",
+      "sha256": "5f85f1404d5c0b55dbdffeed2286f01ffeb55037e1c2d72e1b688f7e51469b36",
+      "bytes": 212799
+    },
+    {
+      "path": "ISOS-A12.png",
+      "sha256": "9e248a9a0aee12f9390624d076036964902f213e4d003bdd8b663a1881769aad",
+      "bytes": 211534
+    },
+    {
+      "path": "ISOS-A20.png",
+      "sha256": "f0fc10b9afbcb61a8a9864d92aef0f0c5e505aecf3c346572ae14d857bc6d27f",
+      "bytes": 219855
+    },
+    {
+      "path": "ISOS-A24.png",
+      "sha256": "7664de1a87a38307e93703e1b4d244d0261dff4cc6bf5d01d2b43e9320bd6cc6",
+      "bytes": 210119
+    },
+    {
+      "path": "ISOS-A32.png",
+      "sha256": "5f0bad12105d6495452b24af9574b55b790543b9367dc84aa6f588fed4654198",
+      "bytes": 216946
+    },
+    {
+      "path": "ISOS-A33.png",
+      "sha256": "dfbabd601696e4f466cf8381af731660991ba1ae205f6b59a8bcd62da0790759",
+      "bytes": 217645
+    },
+    {
+      "path": "KEYD-A1.png",
+      "sha256": "29588f3e1142feeab932adb8c29a09076b5ea57dde3d70a7132f46cd92ad67da",
+      "bytes": 201734
+    },
+    {
+      "path": "KEYD-A6.png",
+      "sha256": "1a91377cdb8512f8e91d279bf1e7d37c4bafa0c2b8845219338501bb6be634ad",
+      "bytes": 192407
+    },
+    {
+      "path": "KEYD-A19.png",
+      "sha256": "29a91eebed438a3e870e6e8ba0622b438b5d2b2b2c475240fa1afd64704f4dd8",
+      "bytes": 179270
+    },
+    {
+      "path": "KEYD-A38.png",
+      "sha256": "7af0565b660a5a096df7f8917159e87fc03d9d99390d6864c28df0239843d97a",
+      "bytes": 211529
+    },
+    {
+      "path": "KEYD-A60.png",
+      "sha256": "39676cd3a62b44921db9647f7b4be3e21eda234c908063725dae6e6fc04aaea1",
+      "bytes": 211905
+    },
+    {
+      "path": "KEYD-A66.png",
+      "sha256": "94d9c35b2909126640dead1471f13ed64027a2af4e1646bf5088df859dc2bf73",
+      "bytes": 213054
+    },
+    {
+      "path": "KEYD-A81.png",
+      "sha256": "a51848814f089185589b805934bec7e0b46fa45a9dd24ed23f38495df53e9c1d",
+      "bytes": 197329
+    },
+    {
+      "path": "KEYD-A117.png",
+      "sha256": "dbc84a624105a91b875abdf9dca0ce208dfb4f5416cc2f81946146e908626efb",
+      "bytes": 211772
+    },
+    {
+      "path": "KEYD-A132.png",
+      "sha256": "b4fb4ee4f335ab6197bfdb4fa34675855f2325d1c41ddd5732e95a965b3b643c",
+      "bytes": 212917
+    },
+    {
+      "path": "KEYD-A133.png",
+      "sha256": "7b440f8dffe54f3c121c9d957601a1552e472068975c050cc8c69bf5e142a7f6",
+      "bytes": 200585
+    },
+    {
+      "path": "KEYD-A153.png",
+      "sha256": "0496d7b2d9d1385b95b43b914cc2ad9d63602bbfe2c8874acd2c5dcea5c31495",
+      "bytes": 204661
+    },
+    {
+      "path": "SB26-A1.png",
+      "sha256": "5a8e9cd14fd933ecfb24c3e02852c91b9d4f90496f0f2c90108757f87e21d21c",
+      "bytes": 207691
+    },
+    {
+      "path": "SB26-A2.png",
+      "sha256": "80c8f9c99648070494bf6a40f586e0741c4a1751e15a9b9a7447fd90325782af",
+      "bytes": 212464
+    },
+    {
+      "path": "SB26-A9.png",
+      "sha256": "31a79b68753cde7bb739c2a170e1a92b01a28bb2d4998669875fd72e9e669979",
+      "bytes": 186452
+    },
+    {
+      "path": "SB26-A44.png",
+      "sha256": "7a96b141d736766be1fd1efc6d20b341a47542877dc12a17935327be8e42e5ce",
+      "bytes": 220916
+    },
+    {
+      "path": "SB26-A45.png",
+      "sha256": "e8221bd2ba1ebcf5b813d0d3616253e5717e2b053ba77b8eaf7bcd0363231a26",
+      "bytes": 221820
+    },
+    {
+      "path": "SB26-A57.png",
+      "sha256": "87ca9f9549b1f7e3d9d29c32a2e1a59bc189fd3bd39f0604ee4b3401e64517f3",
+      "bytes": 242126
+    },
+    {
+      "path": "SB26-A86.png",
+      "sha256": "34e7e0eab4b4b1e3e21084b52a0c0721c5e71fc5a9f2360f081c6a538ca04af7",
+      "bytes": 235401
+    },
+    {
+      "path": "SB26-A87.png",
+      "sha256": "03bcbd9e751aeb71d53e968b941f5fa4a85e490836a8a5f06fac6b5fa58dfade",
+      "bytes": 219004
+    },
+    {
+      "path": "SB26-A123.png",
+      "sha256": "3d744f1de4aa17c1b032f531fa0d3a2e272ffd6cd285bc28a11399aadb2903ff",
+      "bytes": 225810
+    },
+    {
+      "path": "SB26-A124.png",
+      "sha256": "9453e2aa630b8baa95a10384ff81eaff936d6f948ba7d75d54cff90d3e343e69",
+      "bytes": 191429
+    }
+  ],
+  "screenshotVerification": {
+    "method": "The entire 384 × 384 RGB crop equals the retained palette applied to the native 64 × 64 frame at 6× integer scale. Coordinates give the upper left corner in the PNG, counting from zero.",
+    "columns": [
+      "file",
+      "frame",
+      "x",
+      "y"
+    ],
+    "regions": [
+      [
+        "ISOS-A1.png",
+        "before",
+        205,
+        1270
+      ],
+      [
+        "ISOS-A1.png",
+        "after",
+        205,
+        1743
+      ],
+      [
+        "ISOS-A2.png",
+        "before",
+        205,
+        1351
+      ],
+      [
+        "ISOS-A2.png",
+        "after",
+        205,
+        1824
+      ],
+      [
+        "ISOS-A3.png",
+        "before",
+        205,
+        1351
+      ],
+      [
+        "ISOS-A3.png",
+        "after",
+        205,
+        1824
+      ],
+      [
+        "ISOS-A6.png",
+        "before",
+        205,
+        1270
+      ],
+      [
+        "ISOS-A6.png",
+        "after",
+        205,
+        1743
+      ],
+      [
+        "ISOS-A7.png",
+        "before",
+        205,
+        1324
+      ],
+      [
+        "ISOS-A7.png",
+        "after",
+        205,
+        1797
+      ],
+      [
+        "ISOS-A12.png",
+        "before",
+        205,
+        1324
+      ],
+      [
+        "ISOS-A12.png",
+        "after",
+        205,
+        1797
+      ],
+      [
+        "ISOS-A20.png",
+        "before",
+        205,
+        1351
+      ],
+      [
+        "ISOS-A20.png",
+        "after",
+        205,
+        1824
+      ],
+      [
+        "ISOS-A24.png",
+        "before",
+        205,
+        1297
+      ],
+      [
+        "ISOS-A24.png",
+        "after",
+        205,
+        1770
+      ],
+      [
+        "ISOS-A32.png",
+        "before",
+        205,
+        1297
+      ],
+      [
+        "ISOS-A32.png",
+        "after",
+        205,
+        1770
+      ],
+      [
+        "ISOS-A33.png",
+        "before",
+        205,
+        1351
+      ],
+      [
+        "ISOS-A33.png",
+        "after",
+        205,
+        1824
+      ],
+      [
+        "KEYD-A1.png",
+        "before",
+        205,
+        1243
+      ],
+      [
+        "KEYD-A1.png",
+        "after",
+        205,
+        1716
+      ],
+      [
+        "KEYD-A6.png",
+        "before",
+        205,
+        1243
+      ],
+      [
+        "KEYD-A6.png",
+        "after",
+        205,
+        1716
+      ],
+      [
+        "KEYD-A19.png",
+        "before",
+        205,
+        1216
+      ],
+      [
+        "KEYD-A19.png",
+        "after",
+        205,
+        1689
+      ],
+      [
+        "KEYD-A38.png",
+        "before",
+        205,
+        1297
+      ],
+      [
+        "KEYD-A38.png",
+        "after",
+        205,
+        1770
+      ],
+      [
+        "KEYD-A60.png",
+        "before",
+        205,
+        1270
+      ],
+      [
+        "KEYD-A60.png",
+        "after",
+        205,
+        1743
+      ],
+      [
+        "KEYD-A66.png",
+        "before",
+        205,
+        1270
+      ],
+      [
+        "KEYD-A66.png",
+        "after",
+        205,
+        1743
+      ],
+      [
+        "KEYD-A81.png",
+        "before",
+        205,
+        1270
+      ],
+      [
+        "KEYD-A81.png",
+        "after",
+        205,
+        1743
+      ],
+      [
+        "KEYD-A117.png",
+        "before",
+        205,
+        1270
+      ],
+      [
+        "KEYD-A117.png",
+        "after",
+        205,
+        1743
+      ],
+      [
+        "KEYD-A132.png",
+        "before",
+        205,
+        1297
+      ],
+      [
+        "KEYD-A132.png",
+        "after",
+        205,
+        1770
+      ],
+      [
+        "KEYD-A133.png",
+        "before",
+        205,
+        1216
+      ],
+      [
+        "KEYD-A133.png",
+        "after",
+        205,
+        1689
+      ],
+      [
+        "KEYD-A153.png",
+        "before",
+        205,
+        1324
+      ],
+      [
+        "KEYD-A153.png",
+        "after",
+        205,
+        1797
+      ],
+      [
+        "SB26-A1.png",
+        "before",
+        205,
+        1270
+      ],
+      [
+        "SB26-A1.png",
+        "after",
+        205,
+        1743
+      ],
+      [
+        "SB26-A2.png",
+        "before",
+        205,
+        1297
+      ],
+      [
+        "SB26-A2.png",
+        "after",
+        205,
+        1770
+      ],
+      [
+        "SB26-A9.png",
+        "before",
+        205,
+        1243
+      ],
+      [
+        "SB26-A9.png",
+        "after",
+        205,
+        1716
+      ],
+      [
+        "SB26-A44.png",
+        "before",
+        205,
+        1351
+      ],
+      [
+        "SB26-A44.png",
+        "after",
+        205,
+        1824
+      ],
+      [
+        "SB26-A45.png",
+        "before",
+        205,
+        1324
+      ],
+      [
+        "SB26-A45.png",
+        "after",
+        205,
+        1797
+      ],
+      [
+        "SB26-A57.png",
+        "before",
+        205,
+        1378
+      ],
+      [
+        "SB26-A57.png",
+        "after",
+        205,
+        1851
+      ],
+      [
+        "SB26-A86.png",
+        "before",
+        205,
+        1324
+      ],
+      [
+        "SB26-A86.png",
+        "after",
+        205,
+        1797
+      ],
+      [
+        "SB26-A87.png",
+        "before",
+        205,
+        1324
+      ],
+      [
+        "SB26-A87.png",
+        "after",
+        205,
+        1797
+      ],
+      [
+        "SB26-A123.png",
+        "before",
+        205,
+        1324
+      ],
+      [
+        "SB26-A123.png",
+        "after",
+        205,
+        1797
+      ],
+      [
+        "SB26-A124.png",
+        "before",
+        205,
+        1243
+      ],
+      [
+        "SB26-A124.png",
+        "after",
+        205,
+        1716
+      ]
+    ]
+  }
+}

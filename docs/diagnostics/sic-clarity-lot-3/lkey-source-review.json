@@ -1,0 +1,72 @@
+{
+  "schema": "sic.clarity-lot-source-review.v1",
+  "lot": 3,
+  "game": "LKEY",
+  "series": "04",
+  "reference": {
+    "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+    "runId": 48395000648,
+    "artifactId": 16331725842,
+    "sha256": "58672acba3c4df584d3e764104d0ba82b0587103ac472495cda33f3e4a8f5e0b",
+    "member": "candidate.jsonl.audit.jsonl",
+    "actions": 119,
+    "levels": 6,
+    "referenceComparisons": "series-04-prereview.json"
+  },
+  "changes": [
+    "Le producteur conserve les profils ordonnés, les récepteurs, la commande et la bande sélectionnée au moment de la décision. La suite projetée utilise la bande de son propre pas.",
+    "Les hauteurs sont en pixels. La sélection vérifie la nouvelle ligne sans déplacement des profils. La prise attend la nouvelle marque, le transport vérifie la conservation des hauteurs et l’insertion doit correspondre au côté du récepteur.",
+    "La comparaison exige les hauteurs dans le bon ordre. Une preuve manquante, une commande contradictoire ou un essai d’outil conserve le producteur commun. Le résultat physique et le comportement SIC restent inchangés."
+  ],
+  "previewOnly": "Recomposition du corps de Why et de Check sur les données de décision F avant ajout des éventuelles phrases de continuité. Les 33 occurrences ne constituent pas des admissions. Le reçu de la série 04 prévaut après le gel.",
+  "examples": [
+    {
+      "a": 1,
+      "why": "The open receiver needs heights of 3 pixels, 1 pixel, and 4 pixels in the first row. Use Down to select the matching profile in the second row.",
+      "check": "Check whether the selection moves to the second row while all profiles stay in place.",
+      "prior": "The profile in row 2 from the top has the same tooth heights as the open receiver, 3, 1, 4."
+    },
+    {
+      "a": 2,
+      "why": "The open receiver needs heights of 3 pixels, 1 pixel, and 4 pixels in the first row. The selected profile matches the required heights, so use Space to hold the profile for the transfer.",
+      "check": "Check whether a new mark appears on the selected profile while the heights stay unchanged.",
+      "prior": "Pick up the profile with heights 3, 1, 4 so it can be moved or fitted."
+    },
+    {
+      "a": 3,
+      "why": "The open receiver needs heights of 3 pixels, 1 pixel, and 4 pixels in the first row. Use Up to carry the matching profile to the first row.",
+      "check": "Check whether the held profile moves to the first row while the heights stay unchanged.",
+      "prior": "The held profile has the required heights, 3, 1, 4. Carry it to row 1 from the top toward its receiver."
+    },
+    {
+      "a": 4,
+      "why": "The held profile and the open receiver share heights of 3 pixels, 1 pixel, and 4 pixels in the first row. Use Right to insert the profile into the receiver.",
+      "check": "Check whether the gaps disappear in the first row when the profile fills the receiver.",
+      "prior": "The held profile and the open receiver in row 1 from the top have matching heights, 3, 1, 4. Insert the profile from the side."
+    },
+    {
+      "a": 15,
+      "why": "The open receiver needs heights of 3 pixels, 1 pixel, and 2 pixels in the first row. The selected profile matches the required heights, so use Space to hold the profile for the fit. The projected route reaches the fit in 2 commands.",
+      "check": "Check whether a new mark appears on the selected profile while the heights stay unchanged.",
+      "prior": "Pick up the profile with heights 3, 1, 2 so it can be moved or fitted. The projected route reaches a fit in 2 commands at the open receiver in row 1 from the top, which needs heights 3, 1, 2."
+    },
+    {
+      "a": 20,
+      "why": "The open receiver needs heights of 2 pixels, 3 pixels, 2 pixels, and 4 pixels in the last row. Use Down to carry the matching profile to the second row to approach the receiver.",
+      "check": "Check whether the held profile moves to the second row while the heights stay unchanged.",
+      "prior": "The held profile has the required heights, 2, 3, 2, 4. Carry it to row 2 from the top toward its receiver."
+    },
+    {
+      "a": 119,
+      "why": "The held profile and the open receiver share heights of 1 pixel, 1 pixel, 2 pixels, 4 pixels, and 4 pixels in the row directly above the last row. Use Right to insert the profile into the receiver.",
+      "check": "Check whether the gaps disappear in the row directly above the last row when the profile fills the receiver.",
+      "prior": "The held profile and the open receiver in row 3 from the top have matching heights, 1, 1, 2, 4, 4. Insert the profile from the side."
+    }
+  ],
+  "counterexamples": [
+    "Hauteurs permutées à nombre identique, sélection impossible, absence de référence, expérience sans correspondance",
+    "Projection de prise modifiée ou trop courte, mouvement qui éloigne de la cible",
+    "Récepteur de l’autre côté, contour absent ou simple support"
+  ],
+  "reviewAfterReplay": "L1 A1–8, A15, A20–22 et A118–119. Vérifier la prise dans le retour, la direction du transport et le résultat terminal, sans déduire une insertion d’une victoire."
+}

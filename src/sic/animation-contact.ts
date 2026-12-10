@@ -6,6 +6,7 @@ import { supportParts } from '../logos-engine/v6-support-measurements.ts';
 import { observedCompletionFrame } from './completion-evidence.ts';
 import { measureAnimatedContact, type AnimatedContact } from './observed-animation.ts';
 import { boardPixelLocation, publicActionLabels } from './public-command-label.ts';
+import { animationContactChoiceRationale, regulatedContactChoiceRationale } from './choice-animation-contact-rationale.ts';
 import { sicNeedId } from './need-identity.ts';
 import { compileStrategyGraph, observedMechanicsGroup, resolveStrategyGraph } from './strategy-agenda.ts';
 import { chooseRegulatedContact, learnCurveWitness, mayRegulateContact, measureRegulatedAdjustment, regulatedContactStrategies, retainRegulatedReturn,
@@ -176,15 +177,18 @@ function observeWinningContact(first: NativeRows, frames: readonly NativeRows[],
   }
   return undefined;
 }
-function hasUniquePairBelowAim(entities: readonly NativeEntity[], [x, y]: NativePoint): boolean {
-  const compact = entities.flatMap(({ bbox: [l, t, r, b], area }) => {
+function uniquePairBelowAim(entities: readonly NativeEntity[], [x, y]: NativePoint): readonly [NativeBox, NativeBox] | null {
+  const compact = entities.flatMap(({ bbox, area }) => {
+    const [l, t, r, b] = bbox;
     const width = r - l + 1, height = b - t + 1;
     return Math.min(width, height) >= 3 && Math.max(width, height) <= 2 * Math.min(width, height)
-      && area >= width * height / 2 ? [{ area, extent: Math.max(width, height), l, t, r }] : [];
+      && area >= width * height / 2 ? [{ area, extent: Math.max(width, height), l, t, r, bbox }] : [];
   });
+  // Retain the exact pair already admitted by the existing uniqueness guard.
   const pairs = compact.flatMap((a, i) => compact.slice(i + 1).filter(b => Math.abs(a.area - b.area) <= Math.max(a.extent, b.extent)
-    && y < Math.min(a.t, b.t) && (a.r < x && x < b.l || b.r < x && x < a.l)));
-  return pairs.length === 1;
+    && y < Math.min(a.t, b.t) && (a.r < x && x < b.l || b.r < x && x < a.l))
+    .map(b => [a.bbox, b.bbox] as const));
+  return pairs.length === 1 ? pairs[0]! : null;
 }
 
 async function regulatedProposal(observation: NativeObservation, rows: NativeRows, choice: RegulatedChoice, witness: CurveWitness,
@@ -201,10 +205,12 @@ async function regulatedProposal(observation: NativeObservation, rows: NativeRow
     satisfactionContract: 'official_progress_after_regulated_trajectory' };
   const need = { ...objective, id: sicNeedId(objective), status: 'assigned', evidence };
   const id = 'animation-contact:' + need.id;
+  const rationale = regulatedContactChoiceRationale(choice, witness, observation, evidence);
   return { status: 'proposed', kind: family, regulated: choice, actions, needId: need.id,
     binding: { observation_ref: ref, level_epoch: observation.level_epoch },
     steps: [{ action, ...(pointBinding ? { point_binding: pointBinding } : {}), expected_after: null,
-      resolutionExplanation: regulatedExplanation(choice, witness, observation) }],
+      resolutionExplanation: { ...regulatedExplanation(choice, witness, observation),
+        ...(rationale ? { choice: rationale } : {}) } }],
     sicSituationCard: { strategy: choice.strategy, need: 'Find a trajectory that reaches the stationary piece',
       situation: label, evidence, agenda: [], mode: choice.shot && !['extend_trajectory_measurement', 'compare_nearby_trajectory'].includes(choice.strategy) ? 'solving' : 'exploration',
       source: choice.source, peer: choice.peer, meter: choice.meter, point: choice.projected ? [...choice.projected, ...choice.projected] : null,
@@ -260,7 +266,8 @@ export function createSicAnimationContact(family = animationContactId, transferO
       const canCompareLaterally = ['ACTION3', 'ACTION4'].every(input => observation.available_action_refs.includes(input));
       const offer = !prior && canCompareLaterally ? animatedCrossInvitation(observation) : null;
       const point: NativePoint | null = offer ? [offer.point.x, offer.point.y] : null;
-      const invitation = point && hasUniquePairBelowAim(observation.entities, point) ? point : null;
+      const invitationPair = point && uniquePairBelowAim(observation.entities, point);
+      const invitation = invitationPair ? point : null;
       const ref = observation.observation_ref, evidence: [string, ...string[]] = [ref, ...local.evidence.filter(value => value !== ref)];
       const { selected, entries } = resolveStrategyGraph({
         graph, mode: 'active',
@@ -285,9 +292,13 @@ export function createSicAnimationContact(family = animationContactId, transferO
             expected: 'Compare the length and end of this path with the earlier animation.' }
           : { why: 'This visible point is above the gap between a single pair of comparable pieces. Test whether it controls motion between them.',
             expected: 'Look for a moving object and track where it starts and ends in the animation.' };
+      const rationale = animationContactChoiceRationale({ strategy, point: target, source: local.source,
+        peer: local.peer, measuredFrameCount: local.frames, tried: local.tried,
+        ...(invitationPair ? { invitationPair } : {}) }, evidence);
       return { status: 'proposed', kind: family, local, target, actions, needId: need.id,
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
-        steps: [{ action, point_binding: pointBinding, expected_after: null, resolutionExplanation: explanation }],
+        steps: [{ action, point_binding: pointBinding, expected_after: null,
+          resolutionExplanation: { ...explanation, ...(rationale ? { choice: rationale } : {}) } }],
         sicSituationCard: { strategy, need: 'Find whether the moving piece can reach a stationary piece', situation: label, evidence, agenda: entries,
           mode: strategy === 'test_transient_contact' ? 'solving' : 'exploration',
           point: [...target, ...target], source: local.source, peer: local.peer, measuredFrameCount: local.frames },

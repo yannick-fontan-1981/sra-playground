@@ -1,0 +1,532 @@
+{
+  "schema": "sic.clarity-lot-4.series.v1",
+  "sourceSha": "57a94cee059e66d9b3ff5651528bef8e57ebbb93",
+  "baseSha": "966661d1a2537918c5bb9be20f980efafdabd2ef",
+  "runId": "48478834894",
+  "series": "series-02-06-private-producers",
+  "games": [
+    "CN04",
+    "CRAF",
+    "SERI"
+  ],
+  "request": {
+    "series": "series-02-06-private-producers",
+    "games": [
+      "CN04",
+      "CRAF",
+      "SERI"
+    ],
+    "replay": true,
+    "tests": [
+      "tests/sic-port-pairing-clarity.test.ts",
+      "tests/sic-symbol-contribution-clarity.test.ts",
+      "tests/sic-visual-pattern-clarity.test.ts",
+      "tests/sic-choice-family-rationales.test.ts"
+    ],
+    "focus": {
+      "CN04": [
+        28,
+        29,
+        30,
+        31,
+        39,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        202,
+        203,
+        239,
+        240
+      ],
+      "CRAF": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        91,
+        94,
+        99,
+        104,
+        106
+      ],
+      "SERI": [
+        1,
+        4,
+        11,
+        12,
+        16,
+        18,
+        20,
+        21,
+        23,
+        29
+      ]
+    }
+  },
+  "baseline": {
+    "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+    "runId": 48395000648
+  },
+  "startedAt": "2026-12-10T05:22:41.008Z",
+  "validation": {
+    "typecheck": {
+      "exitCode": 0,
+      "signal": null
+    },
+    "targeted-tests": {
+      "exitCode": 0,
+      "signal": null
+    },
+    "native-replay": {
+      "exitCode": 0,
+      "signal": null
+    }
+  },
+  "results": [
+    {
+      "game": "CN04",
+      "sourceSha": "57a94cee059e66d9b3ff5651528bef8e57ebbb93",
+      "sourceDirty": false,
+      "startLevel": 1,
+      "workers": 1,
+      "actions": 1,
+      "levels": 0,
+      "target": 6,
+      "reason": null,
+      "trace": "818d4444a816ad3f6ea85c8d16c9a55642906615f7ccbd35335df09bad05ca96",
+      "sameTrace": false,
+      "sameEffects": false,
+      "sameLevelPrefixes": false,
+      "sameBudgets": false,
+      "nativeCounts": {
+        "actions": 1,
+        "unavailable": 0,
+        "missingWhy": 1,
+        "restatedPlan": 0,
+        "missingChoice": 0,
+        "invalidChoice": 0,
+        "untraceableEvidence": 0,
+        "futureEvidence": 0,
+        "foreignEvidence": 0,
+        "unreviewed": 1,
+        "qualified": 0,
+        "gaps": 1,
+        "operations": 1,
+        "recoveryEvents": 0,
+        "recoveryGaps": 0,
+        "timelineActions": 1,
+        "coverageComplete": true,
+        "levelCoverage": [
+          {
+            "level": 1,
+            "actions": 1,
+            "timeline": 1
+          }
+        ]
+      },
+      "perLevel": [
+        {
+          "level": 1,
+          "won": false,
+          "actions": 1,
+          "activeMs": 695,
+          "prefixHash": "818d4444a816ad3f6ea85c8d16c9a55642906615f7ccbd35335df09bad05ca96"
+        }
+      ]
+    },
+    {
+      "game": "CRAF",
+      "sourceSha": "57a94cee059e66d9b3ff5651528bef8e57ebbb93",
+      "sourceDirty": false,
+      "startLevel": 1,
+      "workers": 1,
+      "actions": 106,
+      "levels": 6,
+      "target": 6,
+      "reason": "target_levels_completed",
+      "trace": "35ede3d950cc656d021d22f93eee9d75aafd29b6cbff327f1c993883bea7da58",
+      "sameTrace": true,
+      "sameEffects": true,
+      "sameLevelPrefixes": true,
+      "sameBudgets": true,
+      "nativeCounts": {
+        "actions": 106,
+        "unavailable": 0,
+        "missingWhy": 0,
+        "restatedPlan": 0,
+        "missingChoice": 0,
+        "invalidChoice": 0,
+        "untraceableEvidence": 0,
+        "futureEvidence": 0,
+        "foreignEvidence": 0,
+        "unreviewed": 106,
+        "qualified": 0,
+        "gaps": 106,
+        "operations": 106,
+        "recoveryEvents": 0,
+        "recoveryGaps": 0,
+        "timelineActions": 106,
+        "coverageComplete": true,
+        "levelCoverage": [
+          {
+            "level": 1,
+            "actions": 9,
+            "timeline": 9,
+            "completedAt": 9
+          },
+          {
+            "level": 2,
+            "actions": 11,
+            "timeline": 11,
+            "completedAt": 20
+          },
+          {
+            "level": 3,
+            "actions": 16,
+            "timeline": 16,
+            "completedAt": 36
+          },
+          {
+            "level": 4,
+            "actions": 19,
+            "timeline": 19,
+            "completedAt": 55
+          },
+          {
+            "level": 5,
+            "actions": 24,
+            "timeline": 24,
+            "completedAt": 79
+          },
+          {
+            "level": 6,
+            "actions": 27,
+            "timeline": 27,
+            "completedAt": 106
+          }
+        ]
+      },
+      "perLevel": [
+        {
+          "level": 1,
+          "won": true,
+          "actions": 9,
+          "activeMs": 3550,
+          "prefixHash": "7c16581499aadaa9539c60d2d6a687e5fd72adc937576a4011ef7380c991a331"
+        },
+        {
+          "level": 2,
+          "won": true,
+          "actions": 11,
+          "activeMs": 3996,
+          "prefixHash": "a703cec0517ee2962ded618b6f7d9df8215f73fc617d58d5eb549478592e3a68"
+        },
+        {
+          "level": 3,
+          "won": true,
+          "actions": 16,
+          "activeMs": 6326,
+          "prefixHash": "ef28b1a8cb65763bda159d74ffed05741cdc95251c9c9b8aa80813508c56a10c"
+        },
+        {
+          "level": 4,
+          "won": true,
+          "actions": 19,
+          "activeMs": 8051,
+          "prefixHash": "8a8648f4279395cb97b26684582a7c278dfa1e7e3c28a39aea3d70a07dfe2eb4"
+        },
+        {
+          "level": 5,
+          "won": true,
+          "actions": 24,
+          "activeMs": 10383,
+          "prefixHash": "5adef232b5500e842b1ac15433d1ee35a2c63abd9046b2d52ec17c8c44f6b63a"
+        },
+        {
+          "level": 6,
+          "won": true,
+          "actions": 27,
+          "activeMs": 11677,
+          "prefixHash": "35ede3d950cc656d021d22f93eee9d75aafd29b6cbff327f1c993883bea7da58"
+        }
+      ]
+    },
+    {
+      "game": "SERI",
+      "sourceSha": "57a94cee059e66d9b3ff5651528bef8e57ebbb93",
+      "sourceDirty": false,
+      "startLevel": 1,
+      "workers": 1,
+      "actions": 54,
+      "levels": 6,
+      "target": 6,
+      "reason": "target_levels_completed",
+      "trace": "3e865b1df0dff88893c6d06110b7e75feddb88fda39f83a40e9955c1e5210529",
+      "sameTrace": true,
+      "sameEffects": true,
+      "sameLevelPrefixes": true,
+      "sameBudgets": true,
+      "nativeCounts": {
+        "actions": 54,
+        "unavailable": 0,
+        "missingWhy": 0,
+        "restatedPlan": 0,
+        "missingChoice": 0,
+        "invalidChoice": 0,
+        "untraceableEvidence": 0,
+        "futureEvidence": 0,
+        "foreignEvidence": 0,
+        "unreviewed": 54,
+        "qualified": 0,
+        "gaps": 54,
+        "operations": 54,
+        "recoveryEvents": 0,
+        "recoveryGaps": 0,
+        "timelineActions": 54,
+        "coverageComplete": true,
+        "levelCoverage": [
+          {
+            "level": 1,
+            "actions": 4,
+            "timeline": 4,
+            "completedAt": 4
+          },
+          {
+            "level": 2,
+            "actions": 4,
+            "timeline": 4,
+            "completedAt": 8
+          },
+          {
+            "level": 3,
+            "actions": 4,
+            "timeline": 4,
+            "completedAt": 12
+          },
+          {
+            "level": 4,
+            "actions": 4,
+            "timeline": 4,
+            "completedAt": 16
+          },
+          {
+            "level": 5,
+            "actions": 4,
+            "timeline": 4,
+            "completedAt": 20
+          },
+          {
+            "level": 6,
+            "actions": 34,
+            "timeline": 34,
+            "completedAt": 54
+          }
+        ]
+      },
+      "perLevel": [
+        {
+          "level": 1,
+          "won": true,
+          "actions": 4,
+          "activeMs": 1538,
+          "prefixHash": "e327a63ace9a61f555be390a32afada20bce326a81e975542d70fc383278e13a"
+        },
+        {
+          "level": 2,
+          "won": true,
+          "actions": 4,
+          "activeMs": 1020,
+          "prefixHash": "f43af08f6dd5bb8e2baa18dc5dd249bbe4aceb88864d304a722b35c0335aa2ff"
+        },
+        {
+          "level": 3,
+          "won": true,
+          "actions": 4,
+          "activeMs": 896,
+          "prefixHash": "cbe6f4b21d5ed1679807629cc5dd9d19c350d53cfec6d1269a047775ef417a7c"
+        },
+        {
+          "level": 4,
+          "won": true,
+          "actions": 4,
+          "activeMs": 943,
+          "prefixHash": "a58316949bc07b7ba831f456eb9b3fdf2a5c39afaf944fe61cb7fdf49e866302"
+        },
+        {
+          "level": 5,
+          "won": true,
+          "actions": 4,
+          "activeMs": 914,
+          "prefixHash": "2cea533e9779d07a0d14e30da3c8b1e5ca0600cbd7d97689959acfc4bfe7271b"
+        },
+        {
+          "level": 6,
+          "won": true,
+          "actions": 34,
+          "activeMs": 16106,
+          "prefixHash": "3e865b1df0dff88893c6d06110b7e75feddb88fda39f83a40e9955c1e5210529"
+        }
+      ]
+    }
+  ],
+  "qualification": "No automatic editorial admission or rating.",
+  "source": {
+    "sourceSha": "57a94cee059e66d9b3ff5651528bef8e57ebbb93",
+    "sourceTreeFingerprint": "9a4b2efc8e8419db2cae2fb66b3e487357e391502f9c8fcc577e903460ba9d8c",
+    "files": 1783,
+    "paths": [
+      "src",
+      "scripts",
+      "package.json",
+      "package-lock.json"
+    ]
+  },
+  "compositionCounts": {
+    "CN04": {
+      "actions": 1,
+      "reason": 0,
+      "expectation": 0,
+      "result": 0,
+      "decisiveCoverage": {
+        "moments": [
+          1
+        ],
+        "complete": [],
+        "score": 0,
+        "qualification": "Mechanical content coverage only; no channel admission or human quality inferred."
+      }
+    },
+    "CRAF": {
+      "actions": 106,
+      "reason": 106,
+      "expectation": 106,
+      "result": 106,
+      "decisiveCoverage": {
+        "moments": [
+          1,
+          2,
+          5,
+          7,
+          9,
+          10,
+          11,
+          14,
+          15,
+          18,
+          20,
+          21,
+          27,
+          32,
+          36,
+          37,
+          48,
+          55,
+          56,
+          79,
+          80,
+          84,
+          104,
+          106
+        ],
+        "complete": [
+          1,
+          2,
+          5,
+          7,
+          9,
+          10,
+          11,
+          14,
+          15,
+          18,
+          20,
+          21,
+          27,
+          32,
+          36,
+          37,
+          48,
+          55,
+          56,
+          79,
+          80,
+          84,
+          104,
+          106
+        ],
+        "score": 5,
+        "qualification": "Mechanical content coverage only; no channel admission or human quality inferred."
+      }
+    },
+    "SERI": {
+      "actions": 54,
+      "reason": 54,
+      "expectation": 54,
+      "result": 54,
+      "decisiveCoverage": {
+        "moments": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          15,
+          16,
+          17,
+          18,
+          20,
+          21,
+          25,
+          26,
+          27,
+          29,
+          54
+        ],
+        "complete": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          15,
+          16,
+          17,
+          18,
+          20,
+          21,
+          25,
+          26,
+          27,
+          29,
+          54
+        ],
+        "score": 5,
+        "qualification": "Mechanical content coverage only; no channel admission or human quality inferred."
+      }
+    }
+  },
+  "finishedAt": "2026-12-10T05:24:38.398Z",
+  "validationPassed": false
+}
+

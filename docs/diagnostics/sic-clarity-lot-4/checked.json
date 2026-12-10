@@ -1,0 +1,251 @@
+{
+  "totals": {
+    "Why": 2126,
+    "Check": 2578,
+    "Observed": 23,
+    "reviewedActions": 3882,
+    "reviewedFields": 11646,
+    "totalLevels": 136,
+    "playgroundAnchors": 444
+  },
+  "open": [
+    [
+      "GRIL",
+      72,
+      "Why"
+    ]
+  ],
+  "matrices": [
+    {
+      "game": "GRIL",
+      "sha256": "356618306d525e73a6704cc71e82a5c7c8e96af00d38f23b4b396ce060de7a79",
+      "actions": 74,
+      "proposals": {
+        "Why": 31,
+        "Check": 48,
+        "Observed": 0
+      },
+      "anchors": 24
+    },
+    {
+      "game": "GARE",
+      "sha256": "d9a0771b4ebdf49cd88fdbb80e1cbb7ee6069ba04c3bf583e9e346efb35bfab9",
+      "actions": 56,
+      "proposals": {
+        "Why": 0,
+        "Check": 0,
+        "Observed": 0
+      },
+      "anchors": 20
+    },
+    {
+      "game": "PIPE",
+      "sha256": "6c5e65ae82f80451898b9a8483d463f0cda39571c674491277b07e1ca210c193",
+      "actions": 84,
+      "proposals": {
+        "Why": 12,
+        "Check": 83,
+        "Observed": 0
+      },
+      "anchors": 8
+    },
+    {
+      "game": "AS66",
+      "sha256": "9a7757214c320049f231e6421cd7b110d0d620b499cb5ac0be72c22ac839f819",
+      "actions": 161,
+      "proposals": {
+        "Why": 0,
+        "Check": 0,
+        "Observed": 0
+      },
+      "anchors": 8
+    },
+    {
+      "game": "CN04",
+      "sha256": "46f73543b3b51d32d5d0a3b74afa337b5593acb2f7fda427e981b364e33687cf",
+      "actions": 240,
+      "proposals": {
+        "Why": 215,
+        "Check": 222,
+        "Observed": 0
+      },
+      "anchors": 25
+    },
+    {
+      "game": "CRAF",
+      "sha256": "37f78796165a419c8b65206758f6b088ab4431746f7605e452ceed90c80101a3",
+      "actions": 106,
+      "proposals": {
+        "Why": 106,
+        "Check": 106,
+        "Observed": 0
+      },
+      "anchors": 16
+    },
+    {
+      "game": "FOGW",
+      "sha256": "ac1a15dadf4c7e92d1616843b5caf8b3df0c62cdf581c320a54bc86b39b8da2e",
+      "actions": 173,
+      "proposals": {
+        "Why": 167,
+        "Check": 167,
+        "Observed": 0
+      },
+      "anchors": 32
+    },
+    {
+      "game": "GABA",
+      "sha256": "8c5dbb3208180ac9a6f56db6c66f9b568709d6f4ec9f1dd1d6c943efdd238783",
+      "actions": 447,
+      "proposals": {
+        "Why": 219,
+        "Check": 447,
+        "Observed": 2
+      },
+      "anchors": 43
+    },
+    {
+      "game": "HANO",
+      "sha256": "3765b5f637e067c2f15a3a5afbb3af413434753d1d0e78980126835d7f6b7337",
+      "actions": 60,
+      "proposals": {
+        "Check": 60,
+        "Observed": 0,
+        "Why": 60
+      },
+      "anchors": 26
+    },
+    {
+      "game": "HPDL",
+      "sha256": "f4204c245ce6270f3590886c2bc239708d9bad25c7402dfffc7531e447cfaec9",
+      "actions": 54,
+      "proposals": {
+        "Why": 35,
+        "Check": 38,
+        "Observed": 0
+      },
+      "anchors": 12
+    },
+    {
+      "game": "LS19",
+      "sha256": "52352bf9a5aa67ba2da4d5709ef4d560528a715236177415ca1ad527d310a949",
+      "actions": 332,
+      "proposals": {
+        "Why": 0,
+        "Check": 0,
+        "Observed": 0
+      },
+      "anchors": 17
+    },
+    {
+      "game": "MIND",
+      "sha256": "5fa04c0b9229cf7a24f11963b32f28cd61699bf81957ed3328c50ee69b79ec32",
+      "actions": 93,
+      "proposals": {
+        "Why": 93,
+        "Check": 93,
+        "Observed": 0
+      },
+      "anchors": 18
+    },
+    {
+      "game": "PORT",
+      "sha256": "df21d998a29fb7da424af2edc6e61281320f7e7517dcaef0834cef86ec5a2daf",
+      "actions": 116,
+      "proposals": {
+        "Why": 110,
+        "Check": 116,
+        "Observed": 0
+      },
+      "anchors": 11
+    },
+    {
+      "game": "S5I5",
+      "sha256": "05b8eaa6e94dfb2b9e3ae6f7edc62c212568ac136cad80b7b02d255fde4a3c14",
+      "actions": 252,
+      "proposals": {
+        "Why": 252,
+        "Check": 252,
+        "Observed": 3
+      },
+      "anchors": 19
+    },
+    {
+      "game": "SC25",
+      "sha256": "1c44b988d875035e6f89c3a01ab4e1fdf5abd882528634f6912d90118328b8a8",
+      "actions": 153,
+      "proposals": {
+        "Why": 151,
+        "Check": 151,
+        "Observed": 0
+      },
+      "anchors": 19
+    },
+    {
+      "game": "SERI",
+      "sha256": "07109d5ced9463528a7848bff638b3213effffd0da53d569d7cc6be552f3399e",
+      "actions": 54,
+      "proposals": {
+        "Why": 7,
+        "Check": 49,
+        "Observed": 12
+      },
+      "anchors": 3
+    },
+    {
+      "game": "SKBN",
+      "sha256": "78a1daec802704f0d0f11744554e3cea698964cd2035b5bb3645491f5dc3865c",
+      "actions": 109,
+      "proposals": {
+        "Why": 0,
+        "Check": 0,
+        "Observed": 0
+      },
+      "anchors": 18
+    },
+    {
+      "game": "SS02",
+      "sha256": "6ac59ae458a6a82d2f57a060ba177c165e2e2b3f680fcf6a3447918328675fee",
+      "actions": 546,
+      "proposals": {
+        "Why": 0,
+        "Check": 0,
+        "Observed": 0
+      },
+      "anchors": 5
+    },
+    {
+      "game": "TICT",
+      "sha256": "b7f487f5e29cc36472e752826238c4e3690cb7cea565e766807f82b1b0bf0301",
+      "actions": 58,
+      "proposals": {
+        "Why": 51,
+        "Check": 54,
+        "Observed": 0
+      },
+      "anchors": 4
+    },
+    {
+      "game": "WA30",
+      "sha256": "49cf2fd3ac8bd27e4f44641cc9685ab3baed1bc0e5daf1495d528cfb950bff02",
+      "actions": 613,
+      "proposals": {
+        "Why": 517,
+        "Check": 592,
+        "Observed": 6
+      },
+      "anchors": 101
+    },
+    {
+      "game": "ZIPP",
+      "sha256": "3b7225465ac4d44f90a4d8284b1c1fdb298a388a75c31598d94499ca4b41dabf",
+      "actions": 101,
+      "proposals": {
+        "Why": 100,
+        "Check": 100,
+        "Observed": 0
+      },
+      "anchors": 15
+    }
+  ]
+}

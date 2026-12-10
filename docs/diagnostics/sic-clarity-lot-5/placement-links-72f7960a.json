@@ -1,0 +1,212 @@
+{
+  "sourceSha": "72f7960ac2127f86618bf490b428fe3197739a7a",
+  "archiveSha256": "7dfdec2171c3fd58c25e03bd5243fb1f3fe9e1f6455938998e56849b6fbf5dbd",
+  "rawChoicesVerified": 253,
+  "coordinates": "Zero-based [row,column] for VOIS. VALV raw points are zero-based [x,y].",
+  "planPath": "/availableDecision/proposal/local/ordered",
+  "links": [
+    {
+      "action": 115,
+      "cleared": [
+        3,
+        6
+      ],
+      "neededBy": [
+        5,
+        12
+      ],
+      "plannedSteps": 8,
+      "rawSha256": "d939dcfc6124b95395e398a3d442de846c6078366cdbca5be570491ff00ebb08"
+    },
+    {
+      "action": 116,
+      "cleared": [
+        3,
+        6
+      ],
+      "neededBy": [
+        5,
+        12
+      ],
+      "plannedSteps": 8,
+      "rawSha256": "ad491487c42d6a2150b3c586746e0ac4513df777506fc875ce75740681d1a6ef"
+    },
+    {
+      "action": 151,
+      "cleared": [
+        5,
+        9
+      ],
+      "neededBy": [
+        7,
+        6
+      ],
+      "plannedSteps": 5,
+      "rawSha256": "851f7f3634b83a74709568a1b79088c8d0a3f502cb5621ce6aee25e839cd8cd3"
+    },
+    {
+      "action": 152,
+      "cleared": [
+        5,
+        9
+      ],
+      "neededBy": [
+        7,
+        6
+      ],
+      "plannedSteps": 5,
+      "rawSha256": "4394beaec6e1f34edcef4f9ddb11f6065bd1ffa5a9f49fb878efa0dd3547d9f7"
+    },
+    {
+      "action": 159,
+      "cleared": [
+        3,
+        9
+      ],
+      "neededBy": [
+        0,
+        5
+      ],
+      "plannedSteps": 7,
+      "rawSha256": "2308e73f31ecec3da2cc06627c6334d8697cce69d3198b321dcc51662f51cc91"
+    },
+    {
+      "action": 160,
+      "cleared": [
+        3,
+        9
+      ],
+      "neededBy": [
+        0,
+        5
+      ],
+      "plannedSteps": 7,
+      "rawSha256": "d58fd71cb8197f141dac99e1491598d03c625e29b1f99e486d3f2b8bca760356"
+    },
+    {
+      "action": 169,
+      "cleared": [
+        4,
+        9
+      ],
+      "neededBy": [
+        5,
+        1
+      ],
+      "plannedSteps": 9,
+      "rawSha256": "dcabda0e6a1cb7936aa1b81c6f6e243ea61895b95e59d91229e2690d426446a9"
+    },
+    {
+      "action": 170,
+      "cleared": [
+        4,
+        9
+      ],
+      "neededBy": [
+        5,
+        1
+      ],
+      "plannedSteps": 9,
+      "rawSha256": "a86a8c3d0c6ebcd1a0d70c35ba461aa5c749aec5a771c05f57dc3ed3d33ef506"
+    },
+    {
+      "action": 181,
+      "cleared": [
+        4,
+        10
+      ],
+      "neededBy": [
+        4,
+        9
+      ],
+      "plannedSteps": 1,
+      "rawSha256": "94b28e400a37dcad0bc86fb161bb192c878cc31b6bc51f687a2dca8073601a40"
+    },
+    {
+      "action": 182,
+      "cleared": [
+        4,
+        10
+      ],
+      "neededBy": [
+        4,
+        9
+      ],
+      "plannedSteps": 1,
+      "rawSha256": "ce606a4c75eddb8857c3c59361e71d7b6b97871511c3a2e65f5292707ced22b1"
+    },
+    {
+      "action": 183,
+      "cleared": [
+        4,
+        9
+      ],
+      "neededBy": [
+        10,
+        4
+      ],
+      "plannedSteps": 11,
+      "rawSha256": "487a0e36fd1f268ebfccba203d45310fdfde31231243dd818ced1dfe624145f1"
+    },
+    {
+      "action": 184,
+      "cleared": [
+        4,
+        9
+      ],
+      "neededBy": [
+        10,
+        4
+      ],
+      "plannedSteps": 11,
+      "rawSha256": "6103882dec2e4357957efe7708f24333db957a9440bb842fd6a6860d42007d03"
+    }
+  ],
+  "neighborhoodPath": "/availableDecision/proposal/local/neighborhood/11",
+  "witnessedAt": 180,
+  "alreadyKnownAtChoice": [
+    181,
+    182,
+    183,
+    184,
+    185,
+    186,
+    187,
+    188,
+    189,
+    190,
+    191,
+    192,
+    193,
+    194,
+    195,
+    196
+  ],
+  "purpleChecks": [
+    180,
+    196
+  ],
+  "centerAfter": {
+    "180": 15,
+    "182": 12,
+    "184": null,
+    "196": 15
+  },
+  "alignedControl": {
+    "point": [
+      50,
+      33
+    ],
+    "field": [
+      47,
+      20,
+      53,
+      27
+    ]
+  },
+  "releaseTrial": {
+    "charge": 25,
+    "limit": 9,
+    "test": 26
+  }
+}

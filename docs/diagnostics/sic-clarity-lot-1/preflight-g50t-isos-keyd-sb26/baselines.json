@@ -1,0 +1,143 @@
+{
+  "source": "candidate F receipts and sampled notes read before any new replay",
+  "newNativeReplay": false,
+  "newRating": null,
+  "records": [
+    {
+      "game": "G50T",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "levels": 7,
+      "actions": 301,
+      "perLevelActions": [
+        27,
+        32,
+        65,
+        32,
+        51,
+        50,
+        44
+      ],
+      "trace": "3439182e859d557cbabe18d6955270bde6036bf1ad888c418617571f827f182c",
+      "prefixHashes": [
+        "39d192be6d253d0c6bf1dc86b618dcd286f068fed5f926d6f6e45a3b9ef2d05b",
+        "8afc6730d4fccdce365a3570d12368ff1a522386cafc3744a9ba0b6b752edc7f",
+        "ba9832a00b6176e340dca60fc4721c8915d750445abea8194030b5cf64e211b6",
+        "7110f6c63a6fbd56307976047fcb408a3c44aca76f25e42902524dde9fba6884",
+        "be976a649bea94a406bca2742e4e3fac5967f8b0a2cd9612de8dcf6c851dc95e",
+        "641c615c440e021854be0ea448c3f5d15362b590189c7870a280c8fb10d5b8b7",
+        "3439182e859d557cbabe18d6955270bde6036bf1ad888c418617571f827f182c"
+      ],
+      "historicalRating": {
+        "score": 2.0,
+        "provisional": true,
+        "scope": [
+          1,
+          28,
+          301
+        ]
+      },
+      "nextExactAction": "Freeze the four producers; replay G50T from level 1 with its existing budget; compare every prefix and trace to F; read the new actions in order and judge Why/Check/Observed independently."
+    },
+    {
+      "game": "ISOS",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "levels": 6,
+      "actions": 33,
+      "perLevelActions": [
+        3,
+        4,
+        5,
+        5,
+        7,
+        9
+      ],
+      "trace": "ea3baf915647f9f03c096f4dc90706a06966ef7307f462bd4b9c1263796db9b8",
+      "prefixHashes": [
+        "cfa123ebda88519e2a5678023784a2449be6381ccec41e40b4ade48ef515d39a",
+        "91041f9c253597406e2aea456c90067be36b71b7f788f256cd75e3ffdc585d22",
+        "5ff4400086ac0b08ba79ed68a3c530250b3bbab1d32003930ab45288b8404527",
+        "b28d897249b258fcdd751f30448b7282e2c7931922b69dd875897bc76130e456",
+        "ed3c7c728839d5c496d4d0172a75a127e77218c113378e0d7997ee749dd1f695",
+        "ea3baf915647f9f03c096f4dc90706a06966ef7307f462bd4b9c1263796db9b8"
+      ],
+      "historicalRating": {
+        "score": 2.0,
+        "provisional": true,
+        "scope": [
+          1,
+          2,
+          33
+        ]
+      },
+      "nextExactAction": "Freeze the four producers; replay ISOS from level 1 with its existing budget; compare every prefix and trace to F; read the new actions in order and judge Why/Check/Observed independently."
+    },
+    {
+      "game": "KEYD",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "levels": 6,
+      "actions": 153,
+      "perLevelActions": [
+        34,
+        6,
+        30,
+        26,
+        26,
+        31
+      ],
+      "trace": "c62b1a59130ce9841ca5237b33b1925c56e4cfbaf7aee8de293f6e2608542514",
+      "prefixHashes": [
+        "6ee4ae61454cadfc972c34a77b81f66985e06bdb52ffe00d9dc045b0351059bb",
+        "49731e0d72035fd9ce7d00035b39c1a3d7ae7cfa90e1b0398c8efebf2b96acff",
+        "cf23326e5680c2f33afc8c889492ae067829f6e06a294caa7426403c2bc9c009",
+        "e3b03f074f6552860b357221129f6d6447a12ccecef7241f6f5188d103be6fb9",
+        "4c5b4f63ffe264660475813478f879323b95a401d6aed3a5e40891154782de24",
+        "c62b1a59130ce9841ca5237b33b1925c56e4cfbaf7aee8de293f6e2608542514"
+      ],
+      "historicalRating": {
+        "score": 2.0,
+        "provisional": true,
+        "scope": [
+          1,
+          153
+        ]
+      },
+      "nextExactAction": "Freeze the four producers; replay KEYD from level 1 with its existing budget; compare every prefix and trace to F; read the new actions in order and judge Why/Check/Observed independently."
+    },
+    {
+      "game": "SB26",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "levels": 8,
+      "actions": 124,
+      "perLevelActions": [
+        9,
+        15,
+        15,
+        15,
+        17,
+        19,
+        17,
+        17
+      ],
+      "trace": "f3277035290297a66c05ed209b7b84e743dc9c06ef151bb27ff3dd5c058dfe8c",
+      "prefixHashes": [
+        "f8a01c6e6c57dab7a60bd01309dfbef6df4743c5de8c9869ed4ea2dfa4cdb326",
+        "6936f8d27b9ebbb066c67bb5c333ae4f66f7fca624596128466c68789916cbb6",
+        "65841875e0ff120228107112652f05c342e553f2e2a9d921dd5041ed0f87111a",
+        "14dd5cc328147b2b0bdf13b2d7ee26d419c590cb847d28403d883b5bc6db8dbe",
+        "2b4fbd9abf98a36cb76087f2381110c7ce59f9879525a5503aa22a1b3f2d868a",
+        "31b4c82dc34aedbf0375c4fdfdc8ecc3c5d2ef6159627a8428216a561576a4fa",
+        "6a2de5ca3ff5cefa0dbe6444703d01e829e6c66af13a6a527ef9c88f413df6d4",
+        "f3277035290297a66c05ed209b7b84e743dc9c06ef151bb27ff3dd5c058dfe8c"
+      ],
+      "historicalRating": {
+        "score": 2.0,
+        "provisional": true,
+        "scope": [
+          86,
+          124
+        ]
+      },
+      "nextExactAction": "Freeze the four producers; replay SB26 from level 1 with its existing budget; compare every prefix and trace to F; read the new actions in order and judge Why/Check/Observed independently."
+    }
+  ]
+}

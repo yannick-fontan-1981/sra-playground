@@ -1,0 +1,160 @@
+{
+  "sourceSha": "ed3accf70678e8e32a7cafe601a9e7b56dbef820",
+  "comparisonSource": "822f7bb72ed008baf0704e9d6761283b1546147c",
+  "actions": 56,
+  "sameEffects822": true,
+  "sameTrace822": true,
+  "FphysicalChanges": [],
+  "FproofCountChanges": [
+    {
+      "action": 20,
+      "index": 9,
+      "before": 6,
+      "after": 7
+    },
+    {
+      "action": 22,
+      "index": 9,
+      "before": 6,
+      "after": 7
+    },
+    {
+      "action": 23,
+      "index": 9,
+      "before": 6,
+      "after": 7
+    },
+    {
+      "action": 24,
+      "index": 9,
+      "before": 6,
+      "after": 7
+    },
+    {
+      "action": 26,
+      "index": 9,
+      "before": 6,
+      "after": 7
+    },
+    {
+      "action": 27,
+      "index": 9,
+      "before": 6,
+      "after": 7
+    },
+    {
+      "action": 29,
+      "index": 9,
+      "before": 6,
+      "after": 7
+    },
+    {
+      "action": 30,
+      "index": 9,
+      "before": 6,
+      "after": 7
+    },
+    {
+      "action": 31,
+      "index": 9,
+      "before": 6,
+      "after": 7
+    },
+    {
+      "action": 33,
+      "index": 9,
+      "before": 6,
+      "after": 7
+    },
+    {
+      "action": 34,
+      "index": 9,
+      "before": 6,
+      "after": 7
+    },
+    {
+      "action": 38,
+      "index": 9,
+      "before": 6,
+      "after": 7
+    },
+    {
+      "action": 40,
+      "index": 9,
+      "before": 6,
+      "after": 7
+    },
+    {
+      "action": 41,
+      "index": 9,
+      "before": 6,
+      "after": 7
+    },
+    {
+      "action": 42,
+      "index": 9,
+      "before": 6,
+      "after": 7
+    },
+    {
+      "action": 43,
+      "index": 9,
+      "before": 6,
+      "after": 7
+    },
+    {
+      "action": 45,
+      "index": 9,
+      "before": 6,
+      "after": 7
+    },
+    {
+      "action": 46,
+      "index": 9,
+      "before": 6,
+      "after": 7
+    },
+    {
+      "action": 47,
+      "index": 9,
+      "before": 6,
+      "after": 7
+    },
+    {
+      "action": 48,
+      "index": 9,
+      "before": 6,
+      "after": 7
+    },
+    {
+      "action": 49,
+      "index": 9,
+      "before": 6,
+      "after": 7
+    },
+    {
+      "action": 50,
+      "index": 9,
+      "before": 6,
+      "after": 7
+    },
+    {
+      "action": 53,
+      "index": 9,
+      "before": 6,
+      "after": 7
+    },
+    {
+      "action": 54,
+      "index": 9,
+      "before": 6,
+      "after": 7
+    },
+    {
+      "action": 56,
+      "index": 9,
+      "before": 6,
+      "after": 7
+    }
+  ]
+}

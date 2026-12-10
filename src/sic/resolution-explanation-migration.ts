@@ -2,6 +2,7 @@ import { sha256Bytes } from '../logos-engine/v6-hash.ts';
 import { captureChoiceRationale, choiceReasonClause, type CapturedChoiceRationale } from './choice-rationale.ts';
 import { resolutionSentence } from './resolution-language-en.ts';
 import type { Clause } from './reasoning-english.ts';
+import fieldSignatures from './exact-field-reviews.json' with { type: 'json' };
 import reviews from './choice-rationale-reviewed.json' with { type: 'json' };
 
 export type ExplanationStatus = 'composed_qualified' | 'prewritten' | 'absent';
@@ -113,14 +114,18 @@ function exactEditorialText(review: ReviewedText | undefined, field: Explanation
 
 /** The preceding observation must still resolve to a retained public board/return.
  * A valid-looking reference, or a clause with coordinates, is insufficient. */
+function validChoiceEvidence(choice: CapturedChoiceRationale, knownEvidence: ReadonlySet<string>): boolean {
+  if (!choice?.capturedAt || !captureChoiceRationale(choice, choice.capturedAt, choice.continuation)) return false;
+  if (choice.capturedAt.stepIndex > 0 && !choice.continuation) return false;
+  const current = choice.capturedAt.observationRef;
+  if (!knownEvidence.has(current)) return false;
+  const cited = [...choice.evidence, ...(choice.continuation ? [choice.continuation.observationRef] : [])];
+  if (!cited.every(ref => knownEvidence.has(ref))) return false;
+  return true;
+}
 function reviewedExplanationChoices(choice: CapturedChoiceRationale | undefined,
   knownEvidence: ReadonlySet<string>, criteria: BrowserReviewCriteria): readonly ReviewedVariant[] {
-  if (!choice?.capturedAt || !captureChoiceRationale(choice, choice.capturedAt, choice.continuation)) return [];
-  if (choice.capturedAt.stepIndex > 0 && !choice.continuation) return [];
-  const current = choice.capturedAt.observationRef;
-  if (!knownEvidence.has(current)) return [];
-  const cited = [...choice.evidence, ...(choice.continuation ? [choice.continuation.observationRef] : [])];
-  if (!cited.every(ref => knownEvidence.has(ref))) return [];
+  if (!choice || !validChoiceEvidence(choice, knownEvidence)) return [];
   const shape = explanationClauseShapeSha256(choice.clause);
   return criteria[choice.criterion]?.variants.filter(variant => matchesExplanationFacts(choice.facts, variant.match)
     && (!variant.clauseShapeSha256 || variant.clauseShapeSha256 === shape)) ?? [];
@@ -130,10 +135,7 @@ export function reviewedExplanationChoice(choice: CapturedChoiceRationale | unde
   return reviewedExplanationChoices(choice, knownEvidence, criteria).find(variant => variant.reasonReviewed !== false);
 }
 
-/** Legacy prose remains visible until this exact source branch and field have an
- * independent review. Structured-but-pending wording never receives approval. */
-export function explanationPresentation({ field, clause, legacy, choice, knownEvidence = new Set<string>(), palette = [],
-  criteria = browserCriteria }: {
+export interface FieldInput {
   readonly field: ExplanationField;
   readonly clause?: Clause;
   readonly legacy?: string;
@@ -141,7 +143,58 @@ export function explanationPresentation({ field, clause, legacy, choice, knownEv
   readonly knownEvidence?: ReadonlySet<string>;
   readonly palette?: readonly string[];
   readonly criteria?: BrowserReviewCriteria;
-}): ExplanationPresentation {
+  readonly gameCode?: string;
+  readonly returnedRef?: string;
+}
+
+export type ExactFieldSignatures = Readonly<Record<string, Partial<Record<ExplanationField, readonly (string | null)[]>>>>;
+const signatures = fieldSignatures as unknown as ExactFieldSignatures;
+
+/** An exact admission is tied to the decision, the rendered sentence and its
+ * own legacy counterpart. Session identifiers vary between replays; strip
+ * only the validated local prefix, retaining epoch, revision and board hash.
+ * Why and Check must not depend on the subsequent result. */
+export function exactFieldDigest(input: FieldInput): string | undefined {
+  const { gameCode, choice, field, clause, palette, knownEvidence, returnedRef } = input;
+  if (!gameCode || !clause || !knownEvidence || !choice?.capturedAt
+    || !validChoiceEvidence(choice, knownEvidence)) return;
+  const at = choice.capturedAt;
+  const scope = /^(.+):epoch:(\d+):revision:(\d+):frame:[0-9a-f]{16}$/.exec(at.observationRef);
+  if (!scope || Number(scope[2]) !== at.level || !Number.isSafeInteger(at.sequence) || at.sequence < 0) return;
+  if (field === 'result') {
+    const next = /^(.+):epoch:(\d+):revision:(\d+):frame:[0-9a-f]{16}$/.exec(returnedRef ?? '');
+    if (!returnedRef || !knownEvidence.has(returnedRef) || !next || next[1] !== scope[1]
+      || Number(next[3]) !== Number(scope[3]) + 1) return;
+  } else {
+    if (field === 'reason' && choice.goal && equal(explanationClauseShape(choice.clause), explanationClauseShape(choice.goal))) return;
+    if (!equal(clause, field === 'reason' ? choiceReasonClause(choice) : choice.expected)) return;
+  }
+  const text = resolutionSentence(clause, palette, choice);
+  if (!text || text === input.legacy) return;
+  const session = scope[1] + ':epoch:';
+  const encoded = JSON.stringify(['exact-field.v1', gameCode, field, choice, clause, text, input.legacy ?? null,
+    field === 'result' ? returnedRef : null], (_key, value: unknown) =>
+    typeof value === 'string' && value.startsWith(session) ? value.slice(scope[1]!.length) : value);
+  return sha256Bytes(new TextEncoder().encode(encoded));
+}
+
+export function exactFieldPresentation(input: FieldInput, registry: ExactFieldSignatures): ExplanationPresentation | undefined {
+  const { gameCode, field, choice } = input;
+  if (!gameCode || !choice?.capturedAt || !Object.hasOwn(registry, gameCode)) return;
+  const token = registry[gameCode]?.[field]?.[choice.capturedAt.sequence];
+  if (!token || token !== exactFieldDigest(input)) return;
+  return { status: 'composed_qualified', text: resolutionSentence(input.clause, input.palette, choice)!,
+    variant: 'exact-' + token };
+}
+
+/** Legacy prose remains visible until this exact source branch and field have an
+ * independent review. Structured-but-pending wording never receives approval. */
+export function explanationPresentation(input: FieldInput): ExplanationPresentation {
+  const { field, clause, legacy, choice, knownEvidence = new Set<string>(), palette = [], criteria = browserCriteria } = input;
+  if (!input.criteria) {
+    const exact = exactFieldPresentation(input, signatures);
+    if (exact) return exact;
+  }
   const text = clause && resolutionSentence(clause, palette, choice);
   const variant = text && reviewedExplanationChoices(choice, knownEvidence, criteria).find(variant => field === 'reason'
     ? variant.reasonReviewed !== false && exactEditorialText(variant, field, text)

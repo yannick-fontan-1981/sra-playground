@@ -1,0 +1,16 @@
+{
+  "AS66-review.json.gz": {
+    "blob": "6c27a8a71ba9c1cec10c365e3da81825ae0c3f21",
+    "rawSha256": "d688fcf27a6fd11cd79602a216b773bac4b6a7afd3b0f2123108bce54c29808f",
+    "gzipSha256": "f8e50dafdad11093be2158bfe9ce10478e976dcf1cc8c56aeac71b527e3c3032",
+    "rawBytes": 318105,
+    "bytes": 21111
+  },
+  "AS66-common-cases.json.gz": {
+    "blob": "53473f5a09036f1df1016c34f1bdb4db463ddb51",
+    "rawSha256": "7d5bcfe0928c0e5cdaaf2b3fd04661b759e93d7a751b30e76ffaf8f21d7f3541",
+    "gzipSha256": "39f1b320d4410f1a0ca8ca121996e7f2d4897d4a2a2968fb7a0da8092bf6695c",
+    "rawBytes": 71266,
+    "bytes": 5731
+  }
+}

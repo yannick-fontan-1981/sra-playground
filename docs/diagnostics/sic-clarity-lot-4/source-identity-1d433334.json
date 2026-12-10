@@ -1,0 +1,234 @@
+{
+  "schema": "sic.lot4.source-identity-addendum.v1",
+  "headAuditedSha": "1d433334430e6531bba4949b8f08673cb2d48821",
+  "baseAudit": "source-identity-78666b51.json",
+  "baseAuditSha": "78666b5195d8e41e6f8d094ecdf0677781bf1d03",
+  "method": "The prior 39-file native-source audit is retained. The intervening commits and GitHub comparison contain exactly two modified src paths; their new blobs were read at the final code freeze. Other previously audited private files, the 33 boundary files and five aggregators retain the prior source identities.",
+  "comparison": {
+    "base": "78666b5195d8e41e6f8d094ecdf0677781bf1d03",
+    "head": "1d433334430e6531bba4949b8f08673cb2d48821",
+    "status": "ahead",
+    "totalCommits": 10,
+    "reportedFiles": 45,
+    "tooLarge": null,
+    "sourceFiles": [
+      {
+        "filename": "src/sic/choice-oriented-delivery-rationale.ts",
+        "status": "modified",
+        "additions": 21,
+        "deletions": 4,
+        "changes": 25,
+        "previous_filename": null
+      },
+      {
+        "filename": "src/sic/oriented-delivery.ts",
+        "status": "modified",
+        "additions": 2,
+        "deletions": 2,
+        "changes": 4,
+        "previous_filename": null
+      }
+    ]
+  },
+  "changedSourceBlobs": [
+    {
+      "path": "src/sic/choice-oriented-delivery-rationale.ts",
+      "previous": "8b55222c712b0e93aa10e9fd8c38bfffe1020992",
+      "current": "6d903909e10d87be508245452aded131976a85f5",
+      "scope": "WA30 private English clauses"
+    },
+    {
+      "path": "src/sic/oriented-delivery.ts",
+      "previous": "ed69fb730c79b8d34adef867c317ee9f4426f067",
+      "current": "59f5fddc3532000b55b7c35ecc483d74915e32b9",
+      "scope": "Optional receivingContact field and selected sector receiving contact capture; two changed lines"
+    }
+  ],
+  "newNativeReceipt": {
+    "file": "series-07/native-receipt-1d433334.json",
+    "sourceSha": "1d433334430e6531bba4949b8f08673cb2d48821",
+    "runId": 48487371366,
+    "game": "WA30",
+    "actions": 613,
+    "levels": 9,
+    "startLevel": 1,
+    "workers": 1,
+    "sameTrace": true,
+    "sameEffects": true,
+    "sameLevelPrefixes": true,
+    "sameBudgets": true,
+    "recoveryEvents": 0,
+    "validation": {
+      "typecheck": {
+        "exitCode": 0,
+        "signal": null
+      },
+      "targeted-tests": {
+        "exitCode": 0,
+        "signal": null
+      },
+      "native-replay": {
+        "exitCode": 0,
+        "signal": null
+      }
+    }
+  },
+  "artifact": {
+    "schema": "sic.lot4.artifact-integrity.v1",
+    "sourceSha": "1d433334430e6531bba4949b8f08673cb2d48821",
+    "runId": 48487371366,
+    "jobId": 148949497168,
+    "artifactId": 16374740258,
+    "artifactName": "sic-clarity-lot-4-1d433334430e6531bba4949b8f08673cb2d48821-1",
+    "bytes": 44080982,
+    "sha256": "2fc147fb9642023ce20b58b30dbde342f37e4690308298e8466d440391edd504",
+    "digestAuthority": "GitHub artifact metadata",
+    "independentArchiveDownloadAndHash": false,
+    "reason": "Local executor offline; artifact metadata read from GitHub API and exact final receipt recovered from successful job log.",
+    "receiptMarker": "SIC_SERIES",
+    "reviewRowsInLog": 613,
+    "validation": {
+      "typecheck": {
+        "exitCode": 0,
+        "signal": null
+      },
+      "targeted-tests": {
+        "exitCode": 0,
+        "signal": null
+      },
+      "native-replay": {
+        "exitCode": 0,
+        "signal": null
+      }
+    }
+  },
+  "otherGameSourceAttribution": [
+    {
+      "game": "GRIL",
+      "sourceSha": "2c1678a3163b142d6ca0745f90e015c555adef61",
+      "runId": 48470656875,
+      "historicalF": false
+    },
+    {
+      "game": "GARE",
+      "sourceSha": "ed3accf70678e8e32a7cafe601a9e7b56dbef820",
+      "runId": 48471529024,
+      "historicalF": false
+    },
+    {
+      "game": "PIPE",
+      "sourceSha": "822f7bb72ed008baf0704e9d6761283b1546147c",
+      "runId": 48469574987,
+      "historicalF": false
+    },
+    {
+      "game": "AS66",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "runId": 48395000648,
+      "historicalF": true
+    },
+    {
+      "game": "CN04",
+      "sourceSha": "1bdb93530c95b7e3d682f3fb0fdefb2969759214",
+      "runId": 48479980776,
+      "historicalF": false
+    },
+    {
+      "game": "CRAF",
+      "sourceSha": "78666b5195d8e41e6f8d094ecdf0677781bf1d03",
+      "runId": 48482958716,
+      "historicalF": false
+    },
+    {
+      "game": "FOGW",
+      "sourceSha": "d2bb9230ca263f06a019e71bf52acae5dee4c097",
+      "runId": 48481898597,
+      "historicalF": false
+    },
+    {
+      "game": "GABA",
+      "sourceSha": "745d9eb4618e91b1188c01d86f503f8eb59ace42",
+      "runId": 48475744479,
+      "historicalF": false
+    },
+    {
+      "game": "HANO",
+      "sourceSha": "745d9eb4618e91b1188c01d86f503f8eb59ace42",
+      "runId": 48475744479,
+      "historicalF": false
+    },
+    {
+      "game": "HPDL",
+      "sourceSha": "1bdb93530c95b7e3d682f3fb0fdefb2969759214",
+      "runId": 48479980776,
+      "historicalF": false
+    },
+    {
+      "game": "LS19",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "runId": 48395000648,
+      "historicalF": true
+    },
+    {
+      "game": "MIND",
+      "sourceSha": "78666b5195d8e41e6f8d094ecdf0677781bf1d03",
+      "runId": 48482958716,
+      "historicalF": false
+    },
+    {
+      "game": "PORT",
+      "sourceSha": "b525faabad37ac45a63c6fc51a8fb4ca7983f799",
+      "runId": 48479717980,
+      "historicalF": false
+    },
+    {
+      "game": "S5I5",
+      "sourceSha": "b525faabad37ac45a63c6fc51a8fb4ca7983f799",
+      "runId": 48479717980,
+      "historicalF": false
+    },
+    {
+      "game": "SC25",
+      "sourceSha": "b525faabad37ac45a63c6fc51a8fb4ca7983f799",
+      "runId": 48479717980,
+      "historicalF": false
+    },
+    {
+      "game": "SERI",
+      "sourceSha": "57a94cee059e66d9b3ff5651528bef8e57ebbb93",
+      "runId": 48478834894,
+      "historicalF": false
+    },
+    {
+      "game": "SKBN",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "runId": 48395000648,
+      "historicalF": true
+    },
+    {
+      "game": "SS02",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "runId": 48395000648,
+      "historicalF": true
+    },
+    {
+      "game": "TICT",
+      "sourceSha": "f12a6fb95fee7a6fc53da59ca81f8b7ea83c6def",
+      "runId": 48479074026,
+      "historicalF": false
+    },
+    {
+      "game": "ZIPP",
+      "sourceSha": "f12a6fb95fee7a6fc53da59ca81f8b7ea83c6def",
+      "runId": 48479074026,
+      "historicalF": false
+    }
+  ],
+  "qualification": {
+    "combinedCampaign": false,
+    "editorialAdmission": false,
+    "publishedSite": false,
+    "sourceEqualityDoesNotRelabelReceipts": true
+  },
+  "nextAction": "Use final per-field WA30 review, retain all other reviews on their exact sources, and reconcile common changes across five lots."
+}

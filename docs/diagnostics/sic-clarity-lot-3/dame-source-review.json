@@ -1,0 +1,2108 @@
+{
+  "schema": "sic.clarity-lot-source-review.v1",
+  "lot": 3,
+  "series": "03",
+  "game": "DAME",
+  "reviewDate": "2026-12-10",
+  "reviewer": "/root/review_lf52",
+  "branch": "codex/sic-clarity-lot-3",
+  "baselineMainSha": "966661d1a2537918c5bb9be20f980efafdabd2ef",
+  "nativeEvidenceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+  "nativeEvidenceRunId": "48395000648",
+  "priorReview": "docs/diagnostics/sic-clarity-lot-3/series-03-prereview.json",
+  "receipt": {
+    "path": "docs/diagnostics/sic-clarity-lot-3/dame-f-receipt.json",
+    "sha256": "271e8484c5e1953e9d34dc1ec156625b74fb3d7044fa42b0f76900c52e555e5c",
+    "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+    "actions": 65,
+    "levels": 6,
+    "trace": "d256314cd4cc2950e999bc9204ea6e35e5eacca329b6f80e70ed069c3cad3156",
+    "eventTrace": "ad04ca036bf86010d5add1135f040b8e42988a930ac4aa616bb6497117abcaf3",
+    "perLevel": [
+      7,
+      11,
+      12,
+      10,
+      11,
+      14
+    ],
+    "recoveries": {
+      "reset": 0,
+      "undo": 0
+    }
+  },
+  "scope": {
+    "ownProducerChanged": true,
+    "dedicatedHelper": true,
+    "sharedProducerChanged": false,
+    "grammarChanged": false,
+    "rendererChanged": false,
+    "nativeReplayAfterChange": false,
+    "newAdmissions": 0,
+    "newQualityRating": false,
+    "correctedBranches": "Untried selection, offered landing trial, planned nonportal source selection/capture, recoloring and matching survivors. Current portal-transfer legs or insufficient bindings fail closed to unchanged common producer.",
+    "unchanged": "Commands, search, selection order, execution prefixes, acquisition, before/after checks and legacy physical return producer are unchanged."
+  },
+  "correction": {
+    "sourceGap": "The common capture helper displayed logical cells as public rows/columns. The actual click uses reductionPoint(scene,...). No composed Check preserved selection/landing/capture/color controls.",
+    "realFactsUsed": [
+      "Measured scene origin, pitch and cells used for the actual click",
+      "Leg before population and measured source color",
+      "Current exposed and untried landing cells",
+      "Actual selected route and its command_count versus capture_depth ordering",
+      "Selected focus, target, crossed piece and survivor-color predicate"
+    ],
+    "newBindings": "Retain these pre-command board bindings in choice.facts.board. Convert logical cells with the same measured geometry to one-based public pixels; retain decision-board focus boxes for source, required/offered landing, victim and displayed color.",
+    "uncertainty": "A1 explicitly keeps the selection effect unknown. It cannot name the two later offers. A2 names the actual two offers and tests an unknown capture; it does not invent a victim. Modeled captures and recoloring use may.",
+    "structuralGuard": "Before describing a complete planned route, simulate its declared suffix over the pre-command population, including declared paired arrivals and goal recoloring. Reject missing/occupied endpoints, wrong crossed geometry, missing selections, or a suffix that does not reach the stated population/color goal.",
+    "orderingLimit": "Describe command-count or capture-count minimization only for the exact producer method among searched routes. Do not invent compared alternatives or a tie winner."
+  },
+  "files": [
+    {
+      "path": "src/sic/choice-invited-capture.ts",
+      "sha256": "1ecbb18b97b2f0abf8333d5c45f5793cf72a72c9d7257a0b17d181fe491d745d"
+    },
+    {
+      "path": "src/sic/invited-capture.ts",
+      "sha256": "57967b3d6ccadca05cc507dac8bd368c404d6a8dcdc02f5c697028857937bb0d"
+    },
+    {
+      "path": "tests/sic-invited-capture-clarity.test.ts",
+      "sha256": "212971f4dde4fd7e20b509cb2e3310af0047c20a8d76149bec3c319aa94fc43f"
+    },
+    {
+      "path": "tests/fixtures/sic-invited-capture-dame-f.json",
+      "sha256": "5bbfd085ea3e9f3d0778a257e2ced6ce04a19ce20288ccf787073fd2fbd20b77"
+    }
+  ],
+  "examples": [
+    {
+      "id": "DAME:L1:action:1",
+      "action": 1,
+      "level": 1,
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 31,
+          "y": 19
+        }
+      },
+      "legacy": {
+        "reason": "The effects of selecting the piece at board position (31, 19) are still unknown in this arrangement. It is the first untested selection in the current scan order.",
+        "expectation": "Look for highlighted landings while the pieces stay in their current positions.",
+        "result": "The click exposed 2 landings. The pieces stayed in place."
+      },
+      "legacyAvailability": "Exact retained F inherited text",
+      "composedF": {
+        "reason": "The piece at row 1, column 3 ranks first among 5 untested pieces with the fixed scan so check whether the selection may reveal the available landings.",
+        "expectation": null,
+        "result": "97 pixels changed. The return supported the prediction after Click."
+      },
+      "sourceOnlyAfter": {
+        "Why": "The effect of the selection of the piece at pixel (32, 20) is unknown in the current arrangement. The piece at pixel (32, 20) ranks first among 5 untested pieces with the fixed scan. Select the piece at pixel (32, 20) to reveal the highlighted landings.",
+        "Check": "Check whether the highlighted landings appear while all 5 pieces stay in place.",
+        "Observed": "97 pixels changed. The return supported the prediction after Click."
+      },
+      "renderingScope": "No palette supplied in this source-only grammar rendering. Measured ink values remain in the clause and will render with the native palette during replay.",
+      "proof": {
+        "detail": {
+          "artifact": "choice-rationale-lot-03-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "b49ae2f25dab125ae65d355880c5c476a5b3cc5dc3daab8a5b1c6d9d7c9d97e4",
+          "member": "candidate.jsonl.audit.jsonl",
+          "offset": 185664833,
+          "bytes": 66928,
+          "sha256": "745f49893c74ec3088082f0320361447d4830ff0467c138541d1d359d6e1440a"
+        },
+        "executed": {
+          "artifact": "choice-rationale-lot-03-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "b49ae2f25dab125ae65d355880c5c476a5b3cc5dc3daab8a5b1c6d9d7c9d97e4",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 370483520,
+          "bytes": 48482,
+          "sha256": "399fee4ec2569830e43b70c34ecf2987c494ec718fec66d7c042b22643a5e611"
+        },
+        "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:1f154e9b119b149c",
+        "sourceChoiceSha256": "9ebd7afe290e2d2ab690f5aa80dbcaf19a1313604e0c8804367ba210748975ec",
+        "knownCitedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:1f154e9b119b149c"
+        ],
+        "citedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:1f154e9b119b149c"
+        ],
+        "beforeSha256": "611da8e78513e39c7157aab4a89d32371a2aca8ec55dfbcad3cd1483c927b9e3",
+        "publicCommandSha256": "cc16f29f8d351f2a227f6481904e000fd4095f3cb0353e110cf680ee261dcaa2",
+        "acquired": {
+          "artifact": "choice-rationale-lot-03-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "b49ae2f25dab125ae65d355880c5c476a5b3cc5dc3daab8a5b1c6d9d7c9d97e4",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 370532002,
+          "bytes": 6201,
+          "sha256": "19e3cff74c7d5c709af4fd519e932fac1573656b5546f46b1be0edb152bae638"
+        }
+      },
+      "facts": {
+        "selection": true,
+        "planned": false,
+        "known": false,
+        "index": 0,
+        "target": [
+          2,
+          0
+        ],
+        "focus": [
+          2,
+          0
+        ],
+        "victim": null,
+        "population": 5,
+        "sourceInk": 0,
+        "exposed": [],
+        "pending": [
+          [
+            2,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        "route": null,
+        "routeMethod": "capture_depth",
+        "remaining": 12,
+        "jumps": {},
+        "goalMatch": false,
+        "portalConfirmed": false
+      },
+      "boardBindings": {
+        "origin": [
+          14,
+          16
+        ],
+        "pitch": 7,
+        "dimensions": [
+          64,
+          64
+        ],
+        "cells": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            4
+          ]
+        ],
+        "bodies": [
+          {
+            "cell": [
+              2,
+              0
+            ],
+            "ink": 0
+          },
+          {
+            "cell": [
+              1,
+              1
+            ],
+            "ink": 0
+          },
+          {
+            "cell": [
+              3,
+              1
+            ],
+            "ink": 0
+          },
+          {
+            "cell": [
+              2,
+              2
+            ],
+            "ink": 0
+          },
+          {
+            "cell": [
+              1,
+              3
+            ],
+            "ink": 0
+          }
+        ],
+        "click": [
+          31,
+          19
+        ],
+        "untriedLandings": []
+      },
+      "bindingProvenance": "Measured independently from retained public initial frame with exact F frame hash. A2 facts supply the actually observed offers, without adding them to A1.",
+      "verdict": {
+        "Why": "source_only_pending_native",
+        "Check": "source_only_pending_native",
+        "Observed": "hold_legacy"
+      }
+    },
+    {
+      "id": "DAME:L1:action:2",
+      "action": 2,
+      "level": 1,
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 17,
+          "y": 33
+        }
+      },
+      "legacy": null,
+      "legacyAvailability": "Not in retained legacy sample file; do not reconstruct and label as a native legacy text.",
+      "composedF": {
+        "reason": "The earlier selection revealed the highlighted landing at row 3, column 1 so the jump tests the unknown capture to identify the affected piece.",
+        "expectation": null,
+        "result": "192 pixels changed. The return supported the prediction after Click."
+      },
+      "sourceOnlyAfter": {
+        "Why": "The earlier selection of the selected piece at pixel (32, 20) revealed 2 highlighted landings at pixel (18, 34) and pixel (46, 34). The highlighted landing at pixel (18, 34) ranks first among 2 untested landings with the fixed scan. Click at pixel (18, 34) tests the unknown capture to identify the affected pieces.",
+        "Check": "Check whether the selected piece at pixel (32, 20) reaches the highlighted landing at pixel (18, 34). Compare the count of the remaining pieces with the initial count of 5 pieces.",
+        "Observed": "192 pixels changed. The return supported the prediction after Click."
+      },
+      "renderingScope": "No palette supplied in this source-only grammar rendering. Measured ink values remain in the clause and will render with the native palette during replay.",
+      "proof": {
+        "detail": {
+          "artifact": "choice-rationale-lot-03-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "b49ae2f25dab125ae65d355880c5c476a5b3cc5dc3daab8a5b1c6d9d7c9d97e4",
+          "member": "candidate.jsonl.audit.jsonl",
+          "offset": 185731761,
+          "bytes": 138065,
+          "sha256": "ae007dd3ae93407201d69b8af9aac8d1099244e08b0cddb4ff0904cdaab20f38"
+        },
+        "executed": {
+          "artifact": "choice-rationale-lot-03-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "b49ae2f25dab125ae65d355880c5c476a5b3cc5dc3daab8a5b1c6d9d7c9d97e4",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 370538203,
+          "bytes": 110069,
+          "sha256": "d43f2f287f84dd0071d0e39898e7f564b47e83a6e0f767556dad5152ede17ba6"
+        },
+        "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:d35d14cb649e4032",
+        "sourceChoiceSha256": "5da7327b52ab7bddcf82dc63e46353181a9a0621401a531878a734f6509ab8ff",
+        "knownCitedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:d35d14cb649e4032"
+        ],
+        "citedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:d35d14cb649e4032"
+        ],
+        "beforeSha256": "1e11ba911bf4ad2f3b1f89d21b07654ff9df849853727be2df67f9c30a0fc6a0",
+        "publicCommandSha256": "9ca22497a6475b7fc401d02345f33500659921b5b6476b87c2a07aac026d9554",
+        "acquired": {
+          "artifact": "choice-rationale-lot-03-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "b49ae2f25dab125ae65d355880c5c476a5b3cc5dc3daab8a5b1c6d9d7c9d97e4",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 370648272,
+          "bytes": 15877,
+          "sha256": "6e2aa78c065fbb7e3a8913e7883d1226d03b574b360e6d9e76f5a0e230ef7459"
+        }
+      },
+      "facts": {
+        "selection": false,
+        "planned": false,
+        "known": false,
+        "index": 0,
+        "target": [
+          0,
+          2
+        ],
+        "focus": [
+          2,
+          0
+        ],
+        "victim": null,
+        "population": 5,
+        "sourceInk": 0,
+        "exposed": [
+          [
+            0,
+            2
+          ],
+          [
+            4,
+            2
+          ]
+        ],
+        "pending": [
+          [
+            1,
+            1
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        "route": null,
+        "routeMethod": "capture_depth",
+        "remaining": 11,
+        "jumps": {},
+        "goalMatch": false,
+        "portalConfirmed": false
+      },
+      "boardBindings": {
+        "origin": [
+          14,
+          16
+        ],
+        "pitch": 7,
+        "dimensions": [
+          64,
+          64
+        ],
+        "cells": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            4
+          ]
+        ],
+        "bodies": [
+          {
+            "cell": [
+              2,
+              0
+            ],
+            "ink": 0
+          },
+          {
+            "cell": [
+              1,
+              1
+            ],
+            "ink": 0
+          },
+          {
+            "cell": [
+              3,
+              1
+            ],
+            "ink": 0
+          },
+          {
+            "cell": [
+              2,
+              2
+            ],
+            "ink": 0
+          },
+          {
+            "cell": [
+              1,
+              3
+            ],
+            "ink": 0
+          }
+        ],
+        "click": [
+          17,
+          33
+        ],
+        "untriedLandings": [
+          [
+            0,
+            2
+          ],
+          [
+            4,
+            2
+          ]
+        ]
+      },
+      "bindingProvenance": "Measured independently from retained public initial frame with exact F frame hash. A2 facts supply the actually observed offers, without adding them to A1.",
+      "verdict": {
+        "Why": "source_only_pending_native",
+        "Check": "source_only_pending_native",
+        "Observed": "hold_legacy"
+      }
+    },
+    {
+      "id": "DAME:L6:action:52",
+      "action": 52,
+      "level": 6,
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 35,
+          "y": 37
+        }
+      },
+      "legacy": null,
+      "legacyAvailability": "Not in retained legacy sample file; do not reconstruct and label as a native legacy text.",
+      "composedF": {
+        "reason": "The next capture requires the piece at row 4, column 4 so the selection may reveal the required landing. The selected route ranks first among the searched routes with the count of the commands.",
+        "expectation": null,
+        "result": "83 pixels changed. The return supported the prediction after Click."
+      },
+      "sourceOnlyAfter": {
+        "Why": "The modeled capture may move the piece at pixel (36, 38) to the required landing at pixel (50, 24) over the piece at pixel (43, 31). Select the piece at pixel (36, 38) to reveal the required landing at pixel (50, 24). The search minimizes the count of the commands among the searched routes. The selected route uses 14 modeled commands to leave the remaining pieces with the displayed color.",
+        "Check": "Check whether the highlight at pixel (50, 24) appears while all 9 pieces stay in place.",
+        "Observed": "83 pixels changed. The return supported the prediction after Click."
+      },
+      "renderingScope": "No palette supplied in this source-only grammar rendering. Measured ink values remain in the clause and will render with the native palette during replay.",
+      "proof": {
+        "detail": {
+          "artifact": "choice-rationale-lot-03-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "b49ae2f25dab125ae65d355880c5c476a5b3cc5dc3daab8a5b1c6d9d7c9d97e4",
+          "member": "candidate.jsonl.audit.jsonl",
+          "offset": 199222930,
+          "bytes": 341892,
+          "sha256": "9373d9d410931ca68f51b24d6cd92557201bbf16f5ee046ef7c458feac90f83a"
+        },
+        "executed": {
+          "artifact": "choice-rationale-lot-03-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "b49ae2f25dab125ae65d355880c5c476a5b3cc5dc3daab8a5b1c6d9d7c9d97e4",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 383427718,
+          "bytes": 250134,
+          "sha256": "5ed545fffe870f093a525c2da2f7187ad8750dcb25e3b1bed06574343d72194a"
+        },
+        "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:52:frame:a5fd0bb2c019c94d",
+        "sourceChoiceSha256": "aba400be329d5dcddc6bc87bd27882267d2e7a7d46f25aeb9d07a75100fe87c4",
+        "knownCitedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:52:frame:a5fd0bb2c019c94d",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:48:frame:87f70670bccf6d47",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:49:frame:35792a192b4d2191",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:50:frame:21ef79c8151a0018",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:51:frame:4c46dd547816af19"
+        ],
+        "citedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:52:frame:a5fd0bb2c019c94d",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:48:frame:87f70670bccf6d47",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:49:frame:35792a192b4d2191",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:50:frame:21ef79c8151a0018",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:51:frame:4c46dd547816af19"
+        ],
+        "beforeSha256": "070f90608616097f926ca388b7c840ddcaf911865d0978bef0103c855ed03fed",
+        "publicCommandSha256": "1366ff1bd29cdd272b94fb6f8ffbec387a46c288c9b6b42ac54ca32e81b1bbcb",
+        "acquired": {
+          "artifact": "choice-rationale-lot-03-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "b49ae2f25dab125ae65d355880c5c476a5b3cc5dc3daab8a5b1c6d9d7c9d97e4",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 383677852,
+          "bytes": 81093,
+          "sha256": "a6d3101c47a0c2c1b049cfe121eb15869fb68394d0159ec14010eca2c077d50c"
+        }
+      },
+      "facts": {
+        "selection": true,
+        "planned": true,
+        "known": true,
+        "index": 0,
+        "target": [
+          3,
+          3
+        ],
+        "focus": [
+          3,
+          3
+        ],
+        "victim": null,
+        "population": 9,
+        "sourceInk": 12,
+        "exposed": [],
+        "pending": [
+          [
+            2,
+            0
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            5,
+            5
+          ]
+        ],
+        "route": [
+          {
+            "target": [
+              3,
+              3
+            ],
+            "focus": [
+              3,
+              3
+            ],
+            "victim": null
+          },
+          {
+            "target": [
+              5,
+              1
+            ],
+            "focus": [
+              3,
+              3
+            ],
+            "victim": [
+              4,
+              2
+            ]
+          },
+          {
+            "target": [
+              3,
+              5
+            ],
+            "focus": [
+              3,
+              5
+            ],
+            "victim": null
+          },
+          {
+            "target": [
+              1,
+              3
+            ],
+            "focus": [
+              3,
+              5
+            ],
+            "victim": [
+              2,
+              4
+            ]
+          },
+          {
+            "target": [
+              4,
+              0
+            ],
+            "focus": [
+              4,
+              0
+            ],
+            "victim": null
+          },
+          {
+            "target": [
+              2,
+              2
+            ],
+            "focus": [
+              4,
+              0
+            ],
+            "victim": [
+              3,
+              1
+            ],
+            "arrival": [
+              4,
+              4
+            ]
+          },
+          {
+            "target": [
+              5,
+              5
+            ],
+            "focus": [
+              5,
+              5
+            ],
+            "victim": null
+          },
+          {
+            "target": [
+              3,
+              3
+            ],
+            "focus": [
+              5,
+              5
+            ],
+            "victim": [
+              4,
+              4
+            ]
+          },
+          {
+            "target": [
+              2,
+              0
+            ],
+            "focus": [
+              2,
+              0
+            ],
+            "victim": null
+          },
+          {
+            "target": [
+              0,
+              2
+            ],
+            "focus": [
+              2,
+              0
+            ],
+            "victim": [
+              1,
+              1
+            ]
+          },
+          {
+            "target": [
+              2,
+              4
+            ],
+            "focus": [
+              0,
+              2
+            ],
+            "victim": [
+              1,
+              3
+            ]
+          },
+          {
+            "target": [
+              4,
+              2
+            ],
+            "focus": [
+              2,
+              4
+            ],
+            "victim": [
+              3,
+              3
+            ]
+          },
+          {
+            "target": [
+              5,
+              1
+            ],
+            "focus": [
+              5,
+              1
+            ],
+            "victim": null
+          },
+          {
+            "target": [
+              3,
+              3
+            ],
+            "focus": [
+              5,
+              1
+            ],
+            "victim": [
+              4,
+              2
+            ]
+          }
+        ],
+        "routeMethod": "command_count",
+        "remaining": 19,
+        "jumps": {
+          "077d2cdc8946": [
+            {
+              "by": [
+                -4,
+                4
+              ],
+              "over": [
+                -2,
+                2
+              ]
+            }
+          ],
+          "78c31cec6c37": [
+            {
+              "by": [
+                -2,
+                2
+              ],
+              "over": [
+                -1,
+                1
+              ]
+            },
+            {
+              "by": [
+                2,
+                2
+              ],
+              "over": [
+                1,
+                1
+              ]
+            },
+            {
+              "by": [
+                -2,
+                -2
+              ],
+              "over": [
+                -1,
+                -1
+              ]
+            },
+            {
+              "by": [
+                -2,
+                -2
+              ],
+              "over": [
+                -1,
+                -1
+              ]
+            },
+            {
+              "by": [
+                -2,
+                2
+              ],
+              "over": [
+                -1,
+                1
+              ]
+            },
+            {
+              "by": [
+                2,
+                2
+              ],
+              "over": [
+                1,
+                1
+              ]
+            },
+            {
+              "by": [
+                -2,
+                -2
+              ],
+              "over": [
+                -1,
+                -1
+              ]
+            },
+            {
+              "by": [
+                2,
+                -2
+              ],
+              "over": [
+                1,
+                -1
+              ]
+            },
+            {
+              "by": [
+                -2,
+                -2
+              ],
+              "over": [
+                -1,
+                -1
+              ]
+            },
+            {
+              "by": [
+                2,
+                -2
+              ],
+              "over": [
+                1,
+                -1
+              ]
+            },
+            {
+              "by": [
+                -2,
+                -2
+              ],
+              "over": [
+                -1,
+                -1
+              ]
+            },
+            {
+              "by": [
+                2,
+                2
+              ],
+              "over": [
+                1,
+                1
+              ]
+            },
+            {
+              "by": [
+                2,
+                -2
+              ],
+              "over": [
+                1,
+                -1
+              ]
+            },
+            {
+              "by": [
+                -2,
+                -2
+              ],
+              "over": [
+                -1,
+                -1
+              ]
+            },
+            {
+              "by": [
+                -2,
+                -2
+              ],
+              "over": [
+                -1,
+                -1
+              ]
+            },
+            {
+              "by": [
+                2,
+                -2
+              ],
+              "over": [
+                1,
+                -1
+              ]
+            },
+            {
+              "by": [
+                2,
+                -2
+              ],
+              "over": [
+                1,
+                -1
+              ]
+            },
+            {
+              "by": [
+                2,
+                2
+              ],
+              "over": [
+                1,
+                1
+              ]
+            },
+            {
+              "by": [
+                2,
+                -2
+              ],
+              "over": [
+                1,
+                -1
+              ]
+            },
+            {
+              "by": [
+                -2,
+                -2
+              ],
+              "over": [
+                -1,
+                -1
+              ]
+            }
+          ]
+        },
+        "goal": {
+          "cell": [
+            5,
+            1
+          ],
+          "color": 9,
+          "confirmed": false
+        },
+        "goalMatch": false,
+        "portalConfirmed": false
+      },
+      "boardBindings": {
+        "origin": [
+          11,
+          13
+        ],
+        "pitch": 7,
+        "dimensions": [
+          64,
+          64
+        ],
+        "cells": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            5,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            3
+          ],
+          [
+            5,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            5,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            5,
+            5
+          ]
+        ],
+        "bodies": [
+          {
+            "cell": [
+              2,
+              0
+            ],
+            "ink": null
+          },
+          {
+            "cell": [
+              4,
+              0
+            ],
+            "ink": null
+          },
+          {
+            "cell": [
+              1,
+              1
+            ],
+            "ink": null
+          },
+          {
+            "cell": [
+              3,
+              1
+            ],
+            "ink": null
+          },
+          {
+            "cell": [
+              4,
+              2
+            ],
+            "ink": null
+          },
+          {
+            "cell": [
+              3,
+              3
+            ],
+            "ink": 12
+          },
+          {
+            "cell": [
+              2,
+              4
+            ],
+            "ink": null
+          },
+          {
+            "cell": [
+              3,
+              5
+            ],
+            "ink": null
+          },
+          {
+            "cell": [
+              5,
+              5
+            ],
+            "ink": null
+          }
+        ],
+        "click": [
+          35,
+          37
+        ],
+        "untriedLandings": []
+      },
+      "bindingProvenance": "Pitch/origin derived from the preserved F public click (35,37) at logical(3,3) and inherited victim (42,30) at logical(4,2); a minimal 6x6 test domain covers retained route cells. Unknown non-source colors remain null. This is a source fixture, not a new native scene measurement.",
+      "verdict": {
+        "Why": "source_only_pending_native",
+        "Check": "source_only_pending_native",
+        "Observed": "hold_legacy"
+      }
+    },
+    {
+      "id": "DAME:L6:action:65",
+      "action": 65,
+      "level": 6,
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 35,
+          "y": 37
+        }
+      },
+      "legacy": {
+        "reason": "This capture should remove the piece at board position (42, 30) and keep the selected piece’s color. Every remaining piece should then match the goal.",
+        "expectation": "Check the arrival at board position (35, 37) and compare all remaining pieces with the displayed color.",
+        "result": "The winning animation shows the planned landing and every remaining piece matching the displayed goal color. The game recorded another completed level."
+      },
+      "legacyAvailability": "Exact retained F inherited text",
+      "composedF": {
+        "reason": "The model projects 1 remaining piece to match the blue required color so the modeled capture removes the piece at row 3, column 5 to preserve the blue color of the remaining pieces. The selected route ranks first among the searched routes with the count of the commands.",
+        "expectation": null,
+        "result": "SIC completed level 6."
+      },
+      "sourceOnlyAfter": {
+        "Why": "The modeled capture may move the selected piece at pixel (50, 24) to the highlighted landing at pixel (36, 38) over the piece at pixel (43, 31). The modeled capture may remove the piece at pixel (43, 31). The modeled capture may preserve the color. The model projects 1 remaining piece to match the displayed color. The search minimizes the count of the commands among the searched routes. The selected route uses 1 modeled command to leave the remaining pieces with the displayed color.",
+        "Check": "Check whether the selected piece at pixel (50, 24) reaches the highlighted landing at pixel (36, 38). Check whether the piece at pixel (43, 31) disappears. Compare the remaining piece with the displayed color.",
+        "Observed": "SIC completed level 6."
+      },
+      "renderingScope": "No palette supplied in this source-only grammar rendering. Measured ink values remain in the clause and will render with the native palette during replay.",
+      "proof": {
+        "detail": {
+          "artifact": "choice-rationale-lot-03-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "b49ae2f25dab125ae65d355880c5c476a5b3cc5dc3daab8a5b1c6d9d7c9d97e4",
+          "member": "candidate.jsonl.audit.jsonl",
+          "offset": 203288819,
+          "bytes": 349541,
+          "sha256": "982070ae8139d16b10eb2ddc6d1c462a5f8273f28782d6f5f42ca949327f3747"
+        },
+        "executed": {
+          "artifact": "choice-rationale-lot-03-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "b49ae2f25dab125ae65d355880c5c476a5b3cc5dc3daab8a5b1c6d9d7c9d97e4",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 387363723,
+          "bytes": 252033,
+          "sha256": "174c4e03c82aa08149a4d64d0fd53a505950678e7c8f7c5ccb00614ed99a460e"
+        },
+        "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:65:frame:d075a7d9ac0446df",
+        "sourceChoiceSha256": "ec3d1a49f6048824bbf8f567db2c4a0737b0fcb867738915ac84d4425462cecc",
+        "knownCitedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:65:frame:d075a7d9ac0446df",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:61:frame:f49d8b9ee9d7f1f8",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:62:frame:854d027b2ecfde53",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:63:frame:fc210c8ee4ef614b",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:64:frame:d1a1120621aab70c"
+        ],
+        "citedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:65:frame:d075a7d9ac0446df",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:61:frame:f49d8b9ee9d7f1f8",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:62:frame:854d027b2ecfde53",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:63:frame:fc210c8ee4ef614b",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:64:frame:d1a1120621aab70c"
+        ],
+        "beforeSha256": "d31354014c1fb3ff4b58c41ef49af930939a6b4fa0b75f2ed08d02f47fe99ffd",
+        "publicCommandSha256": "1366ff1bd29cdd272b94fb6f8ffbec387a46c288c9b6b42ac54ca32e81b1bbcb",
+        "acquired": {
+          "artifact": "choice-rationale-lot-03-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "b49ae2f25dab125ae65d355880c5c476a5b3cc5dc3daab8a5b1c6d9d7c9d97e4",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 387615756,
+          "bytes": 85973,
+          "sha256": "f87ed6b5b2325dab7e5d4d591ffac469fae214eb73582e3fd79be5c8c11965d3"
+        }
+      },
+      "facts": {
+        "selection": false,
+        "planned": true,
+        "known": true,
+        "index": 0,
+        "target": [
+          3,
+          3
+        ],
+        "focus": [
+          5,
+          1
+        ],
+        "victim": [
+          4,
+          2
+        ],
+        "population": 2,
+        "sourceInk": 9,
+        "exposed": [
+          [
+            3,
+            3
+          ]
+        ],
+        "pending": [
+          [
+            4,
+            2
+          ]
+        ],
+        "route": [
+          {
+            "target": [
+              3,
+              3
+            ],
+            "focus": [
+              5,
+              1
+            ],
+            "victim": [
+              4,
+              2
+            ]
+          }
+        ],
+        "routeMethod": "command_count",
+        "remaining": 6,
+        "jumps": {
+          "077d2cdc8946": [
+            {
+              "by": [
+                -4,
+                4
+              ],
+              "over": [
+                -2,
+                2
+              ]
+            }
+          ],
+          "78c31cec6c37": [
+            {
+              "by": [
+                -2,
+                2
+              ],
+              "over": [
+                -1,
+                1
+              ]
+            },
+            {
+              "by": [
+                2,
+                2
+              ],
+              "over": [
+                1,
+                1
+              ]
+            },
+            {
+              "by": [
+                -2,
+                -2
+              ],
+              "over": [
+                -1,
+                -1
+              ]
+            },
+            {
+              "by": [
+                -2,
+                -2
+              ],
+              "over": [
+                -1,
+                -1
+              ]
+            },
+            {
+              "by": [
+                -2,
+                2
+              ],
+              "over": [
+                -1,
+                1
+              ]
+            },
+            {
+              "by": [
+                2,
+                2
+              ],
+              "over": [
+                1,
+                1
+              ]
+            },
+            {
+              "by": [
+                -2,
+                -2
+              ],
+              "over": [
+                -1,
+                -1
+              ]
+            },
+            {
+              "by": [
+                2,
+                -2
+              ],
+              "over": [
+                1,
+                -1
+              ]
+            },
+            {
+              "by": [
+                -2,
+                -2
+              ],
+              "over": [
+                -1,
+                -1
+              ]
+            },
+            {
+              "by": [
+                2,
+                -2
+              ],
+              "over": [
+                1,
+                -1
+              ]
+            },
+            {
+              "by": [
+                -2,
+                -2
+              ],
+              "over": [
+                -1,
+                -1
+              ]
+            },
+            {
+              "by": [
+                2,
+                2
+              ],
+              "over": [
+                1,
+                1
+              ]
+            },
+            {
+              "by": [
+                2,
+                -2
+              ],
+              "over": [
+                1,
+                -1
+              ]
+            },
+            {
+              "by": [
+                -2,
+                -2
+              ],
+              "over": [
+                -1,
+                -1
+              ]
+            },
+            {
+              "by": [
+                -2,
+                -2
+              ],
+              "over": [
+                -1,
+                -1
+              ]
+            },
+            {
+              "by": [
+                2,
+                -2
+              ],
+              "over": [
+                1,
+                -1
+              ]
+            },
+            {
+              "by": [
+                2,
+                -2
+              ],
+              "over": [
+                1,
+                -1
+              ]
+            },
+            {
+              "by": [
+                2,
+                2
+              ],
+              "over": [
+                1,
+                1
+              ]
+            },
+            {
+              "by": [
+                2,
+                -2
+              ],
+              "over": [
+                1,
+                -1
+              ]
+            },
+            {
+              "by": [
+                -2,
+                -2
+              ],
+              "over": [
+                -1,
+                -1
+              ]
+            },
+            {
+              "by": [
+                2,
+                -2
+              ],
+              "over": [
+                1,
+                -1
+              ]
+            },
+            {
+              "by": [
+                -2,
+                -2
+              ],
+              "over": [
+                -1,
+                -1
+              ]
+            },
+            {
+              "by": [
+                -2,
+                2
+              ],
+              "over": [
+                -1,
+                1
+              ]
+            },
+            {
+              "by": [
+                -2,
+                -2
+              ],
+              "over": [
+                -1,
+                -1
+              ]
+            },
+            {
+              "by": [
+                -2,
+                2
+              ],
+              "over": [
+                -1,
+                1
+              ]
+            },
+            {
+              "by": [
+                2,
+                2
+              ],
+              "over": [
+                1,
+                1
+              ]
+            },
+            {
+              "by": [
+                2,
+                -2
+              ],
+              "over": [
+                1,
+                -1
+              ]
+            }
+          ]
+        },
+        "goal": {
+          "cell": [
+            5,
+            1
+          ],
+          "color": 9,
+          "confirmed": true
+        },
+        "goalMatch": true,
+        "portalConfirmed": false
+      },
+      "boardBindings": {
+        "origin": [
+          11,
+          13
+        ],
+        "pitch": 7,
+        "dimensions": [
+          64,
+          64
+        ],
+        "cells": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            5,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            3
+          ],
+          [
+            5,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            5,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            5,
+            5
+          ]
+        ],
+        "bodies": [
+          {
+            "cell": [
+              5,
+              1
+            ],
+            "ink": 9
+          },
+          {
+            "cell": [
+              4,
+              2
+            ],
+            "ink": null
+          }
+        ],
+        "click": [
+          35,
+          37
+        ],
+        "untriedLandings": [
+          [
+            3,
+            3
+          ]
+        ]
+      },
+      "bindingProvenance": "Pitch/origin derived from the preserved F public click (35,37) at logical(3,3) and inherited victim (42,30) at logical(4,2); a minimal 6x6 test domain covers retained route cells. Unknown non-source colors remain null. This is a source fixture, not a new native scene measurement.",
+      "verdict": {
+        "Why": "source_only_pending_native",
+        "Check": "source_only_pending_native",
+        "Observed": "hold_legacy"
+      }
+    }
+  ],
+  "tests": {
+    "command": "node --test tests/sic-invited-capture-clarity.test.ts",
+    "exitCode": 0,
+    "passed": 7,
+    "log": "docs/diagnostics/sic-clarity-lot-3/dame-invited-capture-tests.tap",
+    "sourceTypecheck": {
+      "command": "node --max-old-space-size=1024 node_modules/typescript/bin/tsc --noEmit --skipLibCheck --target ES2022 --module ESNext --moduleResolution Bundler --allowImportingTsExtensions --strict --noUncheckedIndexedAccess src/sic/choice-invited-capture.ts src/sic/invited-capture.ts",
+      "exitCode": 0,
+      "log": "docs/diagnostics/sic-clarity-lot-3/dame-source-typecheck.log"
+    },
+    "meaningfulCounterfacts": [
+      "Same public five-piece population with different actually offered cells must name the different offers without changing A1 wording.",
+      "A displaced click, omitted cell, occupied landing, invalid frame geometry or absent proof fails closed.",
+      "Changing measured origin and pitch moves source and both offers consistently.",
+      "Changing the final source away from the required color refutes the all-survivors-match premise.",
+      "Shortening the real L6 route after its first capture cannot announce the final color goal.",
+      "A crossed piece outside the source/target segment and a future observation reference are rejected."
+    ]
+  },
+  "commonIntegrationCases": [
+    {
+      "channel": "Observed",
+      "actions": [
+        1,
+        2
+      ],
+      "source": "src/sic/invited-capture.ts::after; shared returned-observation language",
+      "case": "F A1 says two landings exposed and pieces stationary, but dynamic Observed says 97 changed pixels. A2 facts retain offers logical(0,2)/(4,2), corresponding to raw(17,33)/(45,33) under the measured L1 geometry.",
+      "test": "Build two public returns with identical piece occupancy and different offered cells. Compose each actual offer list only after the return and preserve the unchanged-position check. Never inject those future offers into A1 Why."
+    },
+    {
+      "channel": "Observed",
+      "actions": [
+        65
+      ],
+      "source": "src/sic/invited-capture.ts::observeCaptureFinish; shared completion composition",
+      "case": "The winning animation shows the planned landing and every remaining piece matching the displayed goal color. The game recorded another completed level.",
+      "test": "A level increment without a frame witnessing the planned landing and survivor colors cannot assert that physical result. A wrong-color survivor must keep the color condition open."
+    },
+    {
+      "channel": "Why",
+      "source": "src/sic/choice-progress-rationales.ts::captureChoiceRationale",
+      "case": "Current portal capture legs still use the shared helper and therefore keep inherited wording until the paired target/arrival bindings and relevant portal proof are carried by a scoped correction.",
+      "test": "Distinct logical entry/exit with two grid origins must map both public positions; absent pairing evidence or arrival binding must not produce a concrete transfer claim."
+    },
+    {
+      "channel": "grammar",
+      "source": "src/sic/reasoning-english.ts::renderClause purpose composition",
+      "case": "Source-only grammar witness: a purpose clause containing its own finite subject renders as \"to the remaining pieces match ...\". The dedicated producer avoids that construct by using \"to leave the remaining pieces with ...\"; no common grammar edit was made.",
+      "test": "A purpose clause with an explicit subject must either be rejected as an invalid infinitive or rendered with an appropriate finite connector. Preserve existing subjectless infinitive purposes."
+    },
+    {
+      "channel": "grammar",
+      "source": "src/sic/reasoning-english.ts::renderTerm count",
+      "case": "Source-only count( piece, 1, 1, remaining ) renders \"1 of 1 remaining pieces\". The dedicated producer uses a singular remaining-piece term for this one-survivor check.",
+      "test": "Exercise one-of-one, both-of-two and all-of-many counts separately; retain exact count semantics and singular agreement."
+    }
+  ],
+  "historicalScore": {
+    "outOf5": 2,
+    "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+    "scope": "Historical sampled F review A1/A65 only",
+    "unchanged": true
+  },
+  "nextAction": "Parent freezes series03, then replay DAME from L1 through all six levels at that SHA. Require the same 65 actions, [7,11,12,10,11,14] per-level counts, no recovery and original budgets. Read L1 A1–A7 in order, inspect A52 and A64–A65 with physical return frames, compare each Why/Check/Observed independently. Keep all fields orange pending that exact native review; do not update any unreviewed level rating.",
+  "playgroundActions": [
+    {
+      "game": "DAME",
+      "mode": "SIC",
+      "startLevel": 1,
+      "level": 1,
+      "globalAction": 1,
+      "actionWithinLevel": 1,
+      "thenOpen": 2,
+      "focus": "unknown selection, two offered cells, stationary population"
+    },
+    {
+      "game": "DAME",
+      "mode": "SIC",
+      "startLevel": 1,
+      "level": 6,
+      "globalAction": 52,
+      "actionWithinLevel": 1,
+      "focus": "planned selection and required recoloring landing"
+    },
+    {
+      "game": "DAME",
+      "mode": "SIC",
+      "startLevel": 1,
+      "level": 6,
+      "globalAction": 65,
+      "actionWithinLevel": 14,
+      "precedingGlobalAction": 64,
+      "focus": "source, crossed piece, landing, final survivor color and winning animation"
+    }
+  ]
+}

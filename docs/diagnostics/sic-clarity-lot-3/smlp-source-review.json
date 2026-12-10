@@ -1,0 +1,252 @@
+{
+  "schema": "sic.clarity-lot-source-review.v1",
+  "lot": 3,
+  "series": "05",
+  "game": "SMLP",
+  "basis": {
+    "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+    "runId": 48395000648,
+    "artifact": "choice-rationale-lot-11-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+    "id": 16331960488,
+    "sha256": "887b6f44d58aa7a865951c80cde50454d5e08b0640f75b99e718be00034b572d",
+    "member": "candidate.jsonl.audit.jsonl",
+    "sourceReview": "series-05-prereview.json",
+    "sourceReviewSha256": "6229dc0577456b2e9584b5753dda2242acd25f6f976e987714fd8853218869bd",
+    "corpus": {
+      "path": "docs/diagnostics/sic-choice-rationale-109/candidate-f-sampled-quality-corpus.json.gz",
+      "gitBlob": "98acacd611cfeb62a1a5b2a6f0c03cfecc2ac824",
+      "sha256": "9c4f8fcab5295608d511f1acb2233a584293095ef639f0c5f943b49c279468d2"
+    },
+    "existingReceipt": "docs/diagnostics/sic-choice-rationale-109/candidate-f-native-receipts/SMLP.json",
+    "existingTrace": "33d7136b5bea083f7c96ea319990fa6a64258eb902eaf9b583cc658a47719d24",
+    "readActions": 3,
+    "levels": 6
+  },
+  "scope": "Lecture des trois échantillons F et du reçu. Les positions des pièces, les couleurs et les cycles des tests sont synthétiques. Aucun nouveau rejeu ni aucune admission à cette étape. Affichage hérité orange conservé.",
+  "sources": [
+    {
+      "path": "src/sic/shared-arrival.ts",
+      "sha256": "51b12d8a78b39924b782167286b183244697402917d26187854ebab20e7cbe30"
+    },
+    {
+      "path": "src/sic/choice-shared-arrival-step.ts",
+      "sha256": "31898e9fc5dcf028e7ec5d8146e6d43cd014dae0d91cef095509e8eb3ab1bd73"
+    },
+    {
+      "path": "tests/sic-shared-arrival-step.test.ts",
+      "sha256": "5d060efd267fecc555d086045f8a37377eed0753d8393c3df54f96517ff4ddd9"
+    }
+  ],
+  "changes": [
+    "Le producteur transmet les pièces, le récepteur et les références des mesures au choix déjà effectué. La stratégie, les commandes, les conditions et les retours restent identiques.",
+    "La raison du premier lancement reste antérieure à toute mesure. La modification unique de deux routes peut ensuite citer leurs images d’approche. Le lancement qui suit teste si les longueurs égales suffisent.",
+    "Le lancement sans changement de commande exige des modèles unanimes, une seule date prévue et une mesure citée. Les clics sur les portes, les dates multiples et les cas sans preuve suffisante conservent le certificat antérieur.",
+    "A13 relève du choix générique. Le résultat composé des lancements relève de la composition commune. Ces deux traitements restent inchangés."
+  ],
+  "validation": {
+    "offline": "Concordance des faits, références et emplacements avec le corpus F échantillonné. Tests de composition, capture et rendu hors rejeu sur des situations synthétiques, avec contrôles négatifs.",
+    "typescriptTargeted": true,
+    "tests": "node --test tests/sic-shared-arrival-step.test.ts tests/sic-shared-arrival-timing.test.ts tests/sic-choice-visual-rationales.test.ts",
+    "passed": 29,
+    "failed": 0,
+    "added": 6,
+    "newAdmissions": 0
+  },
+  "examples": [
+    {
+      "action": 1,
+      "level": 1,
+      "criterionF": "shared-arrival.timing-support-and-edit-cost.v1",
+      "expectedCriterion": "shared-arrival.measure",
+      "packet": {
+        "artifact": "choice-rationale-lot-11-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+        "artifactSha256": "887b6f44d58aa7a865951c80cde50454d5e08b0640f75b99e718be00034b572d",
+        "member": "candidate.jsonl.audit.jsonl",
+        "offset": 98122115,
+        "bytes": 687179,
+        "sha256": "28a1c7807d38d244f6da91be61e376e2cd4fd1dcfaeb01a48258304a0fc9a9c5"
+      },
+      "acquired": {
+        "artifact": "choice-rationale-lot-11-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+        "artifactSha256": "887b6f44d58aa7a865951c80cde50454d5e08b0640f75b99e718be00034b572d",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 192800502,
+        "bytes": 11985,
+        "sha256": "34e04bfe2b2db10bc777dc004f660e2d13746d5fd77b3000385be056a42abf33"
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:63772d1746311d0c"
+      ],
+      "fields": {
+        "Why": {
+          "legacy": "The pieces share a receiver. Watch one launch to measure how quickly each piece approaches it before changing the routes.",
+          "composedF": "Both actors share the receiver so the launch can reveal the timing of both actors.",
+          "proof": [
+            "facts.timed",
+            "facts.observed",
+            "facts.lengths",
+            "src/sic/shared-arrival.ts proposal.actors and proposal.receiver"
+          ],
+          "review": "Les deux pièces ont un récepteur commun. Les routes de 13 et 17 pas ne renseignent pas sur la vitesse. Lancer sans toucher aux routes permet de comparer les temps. Vérifier les centres des deux pièces et du récepteur sur la vue avant.",
+          "disposition": "candidate_pending_native_review",
+          "newAdmission": false
+        },
+        "Check": {
+          "legacy": "Track when each piece reaches the receiver’s approach in the animation and whether the game advances.",
+          "composedF": null,
+          "proof": [
+            "legacy.expectation",
+            "facts.observed"
+          ],
+          "review": "Comparer les images où chaque pièce atteint le voisinage du récepteur. Vérifier séparément leur arrivée ensemble et la progression officielle. Aucune image du retour ne doit être citée avant le lancement.",
+          "disposition": "candidate_pending_native_review",
+          "newAdmission": false
+        },
+        "Observed": {
+          "legacy": "The pieces reached the receiver’s approach in different animation frames (49, 65).",
+          "composedF": "207 pixels changed.",
+          "proof": [
+            "legacy.result",
+            "locations.acquired",
+            "src/sic/shared-arrival.ts record/observeApproaches"
+          ],
+          "review": "Conserver les images 49 et 65 héritées tant que la composition se limite aux 207 pixels modifiés. Vérifier chaque trajet dans les images acquises. Une seule trajectoire ne suffit pas à affirmer deux dates.",
+          "disposition": "hold_legacy",
+          "newAdmission": false
+        }
+      }
+    },
+    {
+      "action": 13,
+      "level": 2,
+      "criterionF": "input.encounter_order.larger_shape",
+      "expectedCriterion": "input.encounter_order.larger_shape",
+      "packet": {
+        "artifact": "choice-rationale-lot-11-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+        "artifactSha256": "887b6f44d58aa7a865951c80cde50454d5e08b0640f75b99e718be00034b572d",
+        "member": "candidate.jsonl.audit.jsonl",
+        "offset": 104772991,
+        "bytes": 179718,
+        "sha256": "fff1cc3020c38d7f87dcc157d6bc8af1322f75f926486aa9a5110c5e62d68f1a"
+      },
+      "acquired": {
+        "artifact": "choice-rationale-lot-11-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+        "artifactSha256": "887b6f44d58aa7a865951c80cde50454d5e08b0640f75b99e718be00034b572d",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 198676783,
+        "bytes": 49809,
+        "sha256": "b4b36c41079aaa8463202788c5c49ed2711f2a0fbeca20667d61fdb20795a1ff"
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:13:frame:25d648e87fb8f86a"
+      ],
+      "fields": {
+        "Why": {
+          "legacy": "A click on the dark gray shape at row 22, column 44 tests whether that spot responds on its own or affects another part of the board. This comparison has no recorded tests of Click at row 22, column 44 or Click at row 18, column 52. The test order puts the larger visible shape first (47 versus 16 pixels). There are 22 other inputs to test on this board.",
+          "composedF": "The effect of Click at the dark gray shape at pixel (44, 22) is unknown in this arrangement. Click at pixel (44, 22) and Click at pixel (52, 18) have no recorded test in this comparison. The larger dark gray shape at pixel (44, 22) ranks before the dark gray shape at pixel (52, 18) because 47 pixels exceed 16 pixels. This comparison has 22 other inputs to test.",
+          "proof": [
+            "facts.comparison",
+            "facts.target",
+            "facts.peer"
+          ],
+          "review": "La sonde générique compare deux formes gris foncé de 47 et 16 pixels aux pixels (44, 22) et (52, 18). Le rang de la plus grande organise les essais sans garantir son effet. Vérifier les 22 autres entrées.",
+          "disposition": "candidate_pending_native_review",
+          "newAdmission": false
+        },
+        "Check": {
+          "legacy": "Compare the clicked area with the rest of the board. Check for a local change, a change elsewhere, or a change in available commands.",
+          "composedF": "Check whether the dark gray shape at pixel (44, 22) changes or a different region changes. Compare the animation with the settled board. Check whether the available commands change.",
+          "proof": [
+            "legacy.expectation",
+            "facts.target",
+            "locations.detail"
+          ],
+          "review": "Conserver la distinction entre un effet local, un effet ailleurs, le retour au repos et la liste de commandes. Contrôler la cible sur la vue avant.",
+          "disposition": "candidate_pending_native_review",
+          "newAdmission": false
+        },
+        "Observed": {
+          "legacy": "After the click at row 22, column 44 in this arrangement, the final board and available inputs matched those before the test.",
+          "composedF": "The selected dark gray shape at pixel (44, 22) stayed unchanged in the settled board. The settled board stayed unchanged after Click at pixel (44, 22). The board stayed unchanged in 1 observed frame. All 3 available commands stayed unchanged. This test did not show a visible response in this arrangement. 22 other inputs have no recorded test in this arrangement.",
+          "proof": [
+            "legacy.result",
+            "locations.acquired",
+            "facts.comparison"
+          ],
+          "review": "Résultat limité à cette disposition. Vérifier sur la vue après, sur la seule image observée et sur les trois commandes l’absence de réponse visible. Aucune conclusion permanente sur la commande.",
+          "disposition": "candidate_pending_native_review",
+          "newAdmission": false
+        }
+      }
+    },
+    {
+      "action": 59,
+      "level": 6,
+      "criterionF": "shared-arrival.timing-support-and-edit-cost.v1",
+      "expectedCriterion": "shared-arrival.test-timing",
+      "packet": {
+        "artifact": "choice-rationale-lot-11-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+        "artifactSha256": "887b6f44d58aa7a865951c80cde50454d5e08b0640f75b99e718be00034b572d",
+        "member": "candidate.jsonl.audit.jsonl",
+        "offset": 126346919,
+        "bytes": 939665,
+        "sha256": "a260e61e14b7221c554684a544e2f0db87fd6db7ebf390ed8dca18f4459b628d"
+      },
+      "acquired": {
+        "artifact": "choice-rationale-lot-11-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+        "artifactSha256": "887b6f44d58aa7a865951c80cde50454d5e08b0640f75b99e718be00034b572d",
+        "member": "candidate.jsonl.audit-events.jsonl",
+        "offset": 220311303,
+        "bytes": 93680,
+        "sha256": "f41d20543602186f1a5c83bf337e43f24e0db2fa6a112696e8988bd663a0f273"
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:59:frame:62389517bd2f2676",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:52:frame:312f5ad88b815ad3",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:46:frame:eb97875385374710",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:51:frame:ebdea767051f06e4"
+      ],
+      "fields": {
+        "Why": {
+          "legacy": "8 of 8 route orders compatible with the animation predict a shared arrival with the current controls. The projected arrival is at motion step 24 after launch, including measured stops and periodic admission.",
+          "composedF": "All 8 compatible orders predict the shared arrival after 0 changes and 8 selected orders equal 8 initial orders and the search ranks the highest support before the least cost.",
+          "proof": [
+            "facts.matchingOrders",
+            "facts.orders",
+            "facts.edits",
+            "facts.baselineMatching",
+            "facts.ticks"
+          ],
+          "review": "Les huit modèles compatibles prévoient la même arrivée des cinq pièces au pas 24. Le plan conserve les réglages actuels. Vérifier sur le rejeu les pauses, les ouvertures périodiques et le récepteur. Deux temps individuels manquent dans la mesure préalable.",
+          "disposition": "candidate_pending_native_review",
+          "newAdmission": false
+        },
+        "Check": {
+          "legacy": "Track when each piece reaches the receiver’s approach in the animation and whether the game advances.",
+          "composedF": null,
+          "proof": [
+            "legacy.expectation",
+            "facts.ticks",
+            "src/sic/shared-arrival.ts proposal.actors and proposal.receiver"
+          ],
+          "review": "Comparer le voisinage du récepteur image par image, puis confronter le mouvement au pas prévu et vérifier la progression. Le pas 24 ne désigne pas une image 24. Aucun instant individuel manquant ne devient observé.",
+          "disposition": "candidate_pending_native_review",
+          "newAdmission": false
+        },
+        "Observed": {
+          "legacy": "The last approach frame shows the colors of all 5 moving pieces within one grid step of the receiver. The next image clears those colors around the receiver. The game recorded another completed level.",
+          "composedF": "SIC completed level 6.",
+          "proof": [
+            "legacy.result",
+            "locations.acquired",
+            "src/sic/shared-arrival.ts observeReceiverApproach"
+          ],
+          "review": "Conserver les cinq couleurs à un pas du récepteur, leur disparition sur l’image suivante et le niveau officiellement terminé. Le seul niveau terminé ne prouve ni la simultanéité exacte ni le pas 24.",
+          "disposition": "hold_legacy",
+          "newAdmission": false
+        }
+      }
+    }
+  ],
+  "nextAction": "Relire les lancements et leurs retours depuis L1. Pour A1–3 suivre les images mesurées jusque dans la décision suivante. À A13 vérifier les deux surfaces et la portée du retour. À A59 distinguer le pas prévu, le dernier voisinage coloré, sa disparition et le score."
+}

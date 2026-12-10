@@ -1,0 +1,161 @@
+{
+  "schema": "sic.lot5-proof-recovery.v1",
+  "rawAnchorsVerified": 506,
+  "comparisons": [
+    {
+      "game": "VALV",
+      "oldSource": "72f7960ac2127f86618bf490b428fe3197739a7a",
+      "newSource": "a59347e0cfd97cff345e0896a72583728bb5d618",
+      "actions": 57,
+      "rawHashesVerified": 114,
+      "changes": {
+        "proofBeforeAfter": [],
+        "publicFramesPalette": [],
+        "command": [],
+        "proofMetadata": []
+      }
+    },
+    {
+      "game": "VOIS",
+      "oldSource": "72f7960ac2127f86618bf490b428fe3197739a7a",
+      "newSource": "a59347e0cfd97cff345e0896a72583728bb5d618",
+      "actions": 196,
+      "rawHashesVerified": 392,
+      "changes": {
+        "proofBeforeAfter": [],
+        "publicFramesPalette": [],
+        "command": [],
+        "proofMetadata": []
+      }
+    }
+  ],
+  "images": [
+    {
+      "path": "lot5-artifacts/review-images/valv-concise-threshold.png",
+      "filename": "valv-concise-threshold.png",
+      "sourceSha": "a59347e0cfd97cff345e0896a72583728bb5d618",
+      "game": "VALV",
+      "actions": [
+        21,
+        24,
+        25,
+        26,
+        34,
+        35
+      ],
+      "sha256": "5c67286358ec5d655bf826c6c2a75278a48cd72c32ee4048a241925ba3e2daf8",
+      "bytes": 45339,
+      "parts": 3,
+      "repositoryPath": "docs/diagnostics/sic-clarity-lot-5/images/valv-concise-threshold.png"
+    },
+    {
+      "path": "lot5-artifacts/review-images/valv-concise-gates.png",
+      "filename": "valv-concise-gates.png",
+      "sourceSha": "a59347e0cfd97cff345e0896a72583728bb5d618",
+      "game": "VALV",
+      "actions": [
+        41,
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "sha256": "c44f83a96f703355b5a4fe3b4776d87476eabc1b829c0375aeadd359ac5c77a6",
+      "bytes": 47345,
+      "parts": 3,
+      "repositoryPath": "docs/diagnostics/sic-clarity-lot-5/images/valv-concise-gates.png"
+    },
+    {
+      "path": "lot5-artifacts/review-images/valv-concise-retry.png",
+      "filename": "valv-concise-retry.png",
+      "sourceSha": "a59347e0cfd97cff345e0896a72583728bb5d618",
+      "game": "VALV",
+      "actions": [
+        47,
+        49,
+        50,
+        51,
+        56,
+        57
+      ],
+      "sha256": "4c0c377bcef334b4430cb4bf10ec4b19cde9cdf3ec4bff8bcd287155181a7e28",
+      "bytes": 48568,
+      "parts": 3,
+      "repositoryPath": "docs/diagnostics/sic-clarity-lot-5/images/valv-concise-retry.png"
+    },
+    {
+      "path": "lot5-artifacts/review-images/vois-concise-witness.png",
+      "filename": "vois-concise-witness.png",
+      "sourceSha": "a59347e0cfd97cff345e0896a72583728bb5d618",
+      "game": "VOIS",
+      "actions": [
+        126,
+        152,
+        170,
+        179,
+        180,
+        181
+      ],
+      "sha256": "6d210d820810f9d453d0f2af341d83cfd924332c8c63c6f366f28a9ff34e7583",
+      "bytes": 42328,
+      "parts": 3,
+      "repositoryPath": "docs/diagnostics/sic-clarity-lot-5/images/vois-concise-witness.png"
+    },
+    {
+      "path": "lot5-artifacts/review-images/vois-concise-reuse.png",
+      "filename": "vois-concise-reuse.png",
+      "sourceSha": "a59347e0cfd97cff345e0896a72583728bb5d618",
+      "game": "VOIS",
+      "actions": [
+        182,
+        183,
+        184,
+        185,
+        195,
+        196
+      ],
+      "sha256": "141e033b91de8d7c4f239c3298e50b43f3ba3c26ff2d6a73ed7d0c4ab16c1e05",
+      "bytes": 43501,
+      "parts": 3,
+      "repositoryPath": "docs/diagnostics/sic-clarity-lot-5/images/vois-concise-reuse.png"
+    },
+    {
+      "path": "lot5-artifacts/review-images/valv-fields.png",
+      "filename": "valv-fields.png",
+      "sourceSha": "a59347e0cfd97cff345e0896a72583728bb5d618",
+      "game": "VALV",
+      "actions": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "sha256": "dd2c5cefa64a1e07c1e29f5beed63f691337dd47bdf01e81fed1604a15d094a5",
+      "bytes": 41629,
+      "parts": 3,
+      "repositoryPath": "docs/diagnostics/sic-clarity-lot-5/images/valv-fields.png"
+    },
+    {
+      "path": "lot5-artifacts/review-images/vois-vacancies.png",
+      "filename": "vois-vacancies.png",
+      "sourceSha": "a59347e0cfd97cff345e0896a72583728bb5d618",
+      "game": "VOIS",
+      "actions": [
+        115,
+        116,
+        134,
+        139,
+        169,
+        170
+      ],
+      "sha256": "b68206f46ff99cb1a5dd3b90b4e7e012acfade4406ca5b04d3061e5cbbc952d5",
+      "bytes": 42007,
+      "parts": 3,
+      "repositoryPath": "docs/diagnostics/sic-clarity-lot-5/images/vois-vacancies.png"
+    }
+  ],
+  "policy": "Exact archived public data; visual inspection and sentence admission remain separate."
+}

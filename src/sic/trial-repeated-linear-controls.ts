@@ -1,3 +1,4 @@
+import { repeatedLinearChoiceRationale } from './choice-repeated-linear-rationale.ts';
 import { geometricComponents, ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import type { NativeBox, NativeFamily, NativePoint, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { chooseLanding, landingModule } from './highlighted-route-card.ts';
@@ -6,6 +7,7 @@ import { explainInputChoice } from './observed-command-explanation.ts';
 import { observedCommandFrontier, observedCommandState, rememberCommandReturn, type ObservedCommandChoice, type ObservedCommandGraph } from './observed-command-frontier.ts';
 import { boardPixelLocation } from './public-command-label.ts';
 import { observedRepeatedInputChange } from './repeated-input-targets.ts';
+import { observedSettledRegions, observedTrackedRegions } from './completion-evidence.ts';
 
 export const trialRepeatedLinearControlsId = 'sic_trial_repeated_linear_controls';
 export const trialRepeatedLinearControlsStrategies = {
@@ -81,8 +83,14 @@ export function createSicTrialRepeatedLinearControls(): NativeFamily<Proposal> {
         alternative: choice.alternative ? `ACTION6:${choice.alternative}` : undefined,
         nearestAlternatives: choice.nearestAlternatives.map(peer => ({ ...peer, action: `ACTION6:${peer.action}` })) };
       const comparison = addressedChoice && explainInputChoice(addressedChoice, frontier.depth, null, undefined, observation.palette ?? []);
+      const rationale = addressedChoice && repeatedLinearChoiceRationale(addressedChoice, frontier.depth,
+        { point: target.point, box: target.box, length: target.length, comparableSites }, evidence);
       const resolutionExplanation = {
         ...comparison, purpose: label, evidence,
+        boardFocus: [{ label: 'Selected repeated line', box: target.box },
+          { label: 'Other repeated lines and the rest of the board', box: [0, 0, rows[0]!.length - 1, rows.length - 1] as NativeBox }],
+        retainDecisionBoard: true,
+        ...(rationale ? { choice: rationale } : {}),
         why: routeSupported ? comparison?.why ?? 'A measured click reaches an arrangement with an untested line.'
           : ['Several visible lines have the same length.', comparison?.why].filter(Boolean).join(' '),
         expected: routeSupported ? 'Check whether the previous change repeats before testing the next line.'
@@ -121,16 +129,20 @@ export function createSicTrialRepeatedLinearControls(): NativeFamily<Proposal> {
           box => boardPixelLocation(...lineCenter(box)))?.observed : undefined;
       return { matched, seal_prefix: true, reason, ...(observed ? { observed } : {}) };
     },
-    record(before, after, _command, _first, _second, proposal) {
+    record(before, after, _command, first, second, proposal, _index, frames) {
       if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
       const local = state?.epoch === before.level_epoch ? state : initialize(before.level_epoch);
       local.tested++;
       local.options[proposal.source] = proposal.keys;
       rememberCommandReturn(local.transitions, proposal.source, observedCommandState(after), proposal.target.key, after.observation_ref);
       state = local;
-      return { events: [] };
+      const focus = [{ label: 'Selected repeated line', box: proposal.target.box },
+        { label: 'Other repeated lines and the rest of the board', box: [0, 0, first[0]!.length - 1, first.length - 1] as NativeBox }];
+      const animation = observedTrackedRegions(frames ?? [], second, focus) ?? observedSettledRegions(first, second, focus);
+      return { events: [], ...(animation ? { resolutionAnimation: animation } : {}) };
     },
     state: () => ({ state }),
     restore(value: NativeRecord) { state = structuredClone(value.state as State | null); },
   };
 }
+

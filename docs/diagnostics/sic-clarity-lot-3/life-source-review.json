@@ -1,0 +1,3931 @@
+{
+  "schema": "sic.clarity-lot-owned-source-review.v1",
+  "lot": 3,
+  "series": "03",
+  "game": "LIFE",
+  "branch": "codex/sic-clarity-lot-3",
+  "baseSourceSha": "150118b7dbe828c7945341929228fd9991abbf41",
+  "candidateSourceSha": null,
+  "status": "owned_source_and_component_checks_ready_native_replay_pending",
+  "historicalSource": {
+    "game": "LIFE",
+    "kind": "github_actions_native_replay",
+    "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+    "runId": 48395000648,
+    "receiptPath": "docs/diagnostics/sic-choice-rationale-109/candidate-f-native-receipts/LIFE.json",
+    "receiptSha256": "88334fc9e4af7c51fcaeae56da8c431fa985988b81f339bd5ef554395eb82f4c",
+    "receiptBytes": 26793,
+    "sourceDirty": false,
+    "checkoutDirty": true,
+    "sourceTreeFingerprint": "27c8a9cb42c9cf3ce60cabf6d2b2a971bfa94d062b6e56ac9c84398cbdfb3f16",
+    "archive": {
+      "sha256": "3cbbd243be5fd043b7d88ab62a713cfa9b28afaaacd1258bd3e2ce02cce0925c",
+      "bytes": 49489956,
+      "id": 16331176162,
+      "name": "choice-rationale-lot-16-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1"
+    },
+    "member": "candidate.jsonl",
+    "memberDigest": {
+      "sha256": "77a08da914eaa0d04e4afd50d79b55e84508ba5d4829d32494da2d8b38325753",
+      "bytes": 186271
+    },
+    "index": {
+      "path": "by-game/LIFE.jsonl.gz",
+      "rows": 139,
+      "sha256": "ef715fe0f231c2cf466869675269867ad1d2d5bfcfafbd4d7fa5d7ef50c45708",
+      "bytes": 113646
+    },
+    "artifact": {
+      "sha256": "3cbbd243be5fd043b7d88ab62a713cfa9b28afaaacd1258bd3e2ce02cce0925c",
+      "bytes": 49489956,
+      "id": 16331176162,
+      "name": "choice-rationale-lot-16-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1"
+    },
+    "receiptMember": "candidate.jsonl"
+  },
+  "scope": {
+    "historical": "Existing F samples A1, A2, A139 and series-03 prereview reread before changes.",
+    "currentSource": "Complete material-assembly.ts function context read; shared materialAssemblyChoice read but unmodified.",
+    "component": "28 actual public commands from the first two original-source levels recomputed by createSicMaterialAssembly; all commands match the F receipt.",
+    "wordingRead": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      18,
+      19
+    ],
+    "nativeReplay": false,
+    "fullGameReview": false
+  },
+  "changes": [
+    {
+      "path": "src/sic/material-assembly.ts",
+      "change": "Retain the actual confirmed material/child selection witness with its identity and before/after observations. Pass current chosen piece, marked peer, replacement lineage, visible frames and actual retained delivery receipt to the dedicated narrative helper. No action, strategy ordering, graph precondition, measured recipe or return verifier was changed."
+    },
+    {
+      "path": "src/sic/choice-material-assembly.ts",
+      "change": "Narrow current-scene checks for selection, unique equal border-color counts, two-source replacement with embedded marks, and current selected-child delivery. All unknown effects remain tests. Each supported branch produces an independent Check and concrete public pixel anchors."
+    }
+  ],
+  "preservedPreconditions": [
+    "A marking witness is emitted only after confirmsMark or typedLocalChildMark accepts the actual return, or after acquireMark returns its real prior-click receipt.",
+    "Combination requires the selected marked identity still visible, the cited marking observations, and exactly one different currently measured peer with identical per-color border counts. Spatial border identity is never asserted.",
+    "Opening requires exactly two removed source pieces and each retained internal-mark pattern found at a retained possible anchor inside the current replacement. A missing mark or evidence declines the new certificate.",
+    "A learned delivery requires the current child marks digest to equal the actual retained recipe core, the frame descriptor to match that recipe, the frame to be currently visible and unique, the click to name the current frame, and an acquired selection of that same child.",
+    "An unknown color match stays an experiment; a retained recipe does not turn the present delivery into an observed physical success.",
+    "The previous shared composer remains the fallback outside the dedicated guarded cases; no common grammar or Observed renderer changed."
+  ],
+  "verification": {
+    "testCommand": "node --test tests/sic-material-assembly-clarity.test.ts tests/sic-choice-access-rationales.test.ts",
+    "tests": 20,
+    "passed": 20,
+    "failed": 0,
+    "log": "life-clarity-tests.log",
+    "publicComponentActions": 28,
+    "FCommandPrefixMatches": 28,
+    "FReceiptSha256": "88334fc9e4af7c51fcaeae56da8c431fa985988b81f339bd5ef554395eb82f4c",
+    "FReceiptArchive": {
+      "sha256": "3cbbd243be5fd043b7d88ab62a713cfa9b28afaaacd1258bd3e2ce02cce0925c",
+      "bytes": 49489956,
+      "id": 16331176162,
+      "name": "choice-rationale-lot-16-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1"
+    },
+    "typedCheck": {
+      "status": "passed",
+      "command": "./node_modules/.bin/tsc --noEmit --pretty false --target ES2022 --lib ES2022,DOM,DOM.Iterable --module ESNext --moduleResolution Bundler --allowImportingTsExtensions --verbatimModuleSyntax --isolatedModules --skipLibCheck --strict --noUncheckedIndexedAccess --noFallthroughCasesInSwitch src/sic/material-assembly.ts src/sic/choice-material-assembly.ts",
+      "exitCode": 0,
+      "log": "life-scoped-typecheck.log",
+      "note": "Scoped producer and dedicated helper checked with repository compiler options. Earlier global check was killed with exit 137; the scoped TS7006 was corrected by typing the retained anchor as NativePoint."
+    },
+    "testContradictions": [
+      "Different click, missing selection witness, wrong selected identity, missing before reference.",
+      "A second compatible peer or changed border count removes the unique-match explanation.",
+      "Equal counts with different fringe positions retain only a count comparison.",
+      "Changed internal mark or another piece changed rejects selection acquisition.",
+      "Missing embedded source mark or replacement evidence rejects the release explanation.",
+      "Wrong retained recipe, wrong frame descriptor, absent selected child or missing cited delivery return rejects learned delivery.",
+      "No actual replacement prevents the next release experiment while captured Why/Check remain unchanged."
+    ]
+  },
+  "historicalRating": {
+    "value": 1.8,
+    "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+    "provisional": true,
+    "scope": [
+      "LIFE:L1:action:1",
+      "LIFE:L6:action:139",
+      "LIFE:L1:action:2"
+    ],
+    "changed": false,
+    "decisiveCoverage": 0,
+    "moments": 19,
+    "note": "No new score before native same-action and chronological review."
+  },
+  "sourceFingerprints": [
+    {
+      "path": "src/sic/material-assembly.ts",
+      "sha256": "32db768df88ff5347d06e599e6ae2fbf21ce8dc4e77f4644e35f965b02077479"
+    },
+    {
+      "path": "src/sic/choice-material-assembly.ts",
+      "sha256": "156436db6d334e3e7a5093165e003cc9346f198aded51252b65aae52a13a4cc5"
+    },
+    {
+      "path": "tests/sic-material-assembly-clarity.test.ts",
+      "sha256": "b56e29b6c3fc230d7940fad38cabc8f0b9e3400d5999200b1452dcbd1ed815df"
+    },
+    {
+      "path": "tests/fixtures/sic-material-discovery-public.json.gz",
+      "sha256": "30d2320e9e6442375c57d80212917badc47396ed1e5cd36cd8a2abf1ec9e6ff3"
+    }
+  ],
+  "fixture": {
+    "originalFixture": "tests/fixtures/v6-typed-material-original-public.json.gz",
+    "sha256": "3b8447ca844aacecd3c088307f7ba0d3fffd6eac26101915cc4e38da5451a1da",
+    "sourceCommit": "786dcf51ca57773d8e3a8948ce9ea3655e7baf8e",
+    "originalScope": "Unchanged original TypedMaterialConstraint provider through a limited component coordinator. Not original full common caller selection or Kernel authorization.",
+    "scope": "First 28 public actions (two source levels), to recompute the current material producer against public returns. This is a component replay, not a native caller or F replay.",
+    "matchingHistoricalFDecisionFrames": {
+      "LIFE:L1:action:1": "9cf0321c97cd4ec7",
+      "LIFE:L1:action:2": "56245e0145509046"
+    }
+  },
+  "paletteCaveat": "Explicit standard palette for rendering tests; reread the actual native LIFE palette before admission.",
+  "componentPrefix": [
+    {
+      "sequence": 1,
+      "level": 1,
+      "strategy": "test_marked_material",
+      "command": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 6,
+          "y": 48
+        }
+      },
+      "sameAsFReceipt": true,
+      "decisionFrame": "9cf0321c97cd4ec7",
+      "afterFrame": "56245e0145509046",
+      "criterion": "material-assembly.bound-selection-and-marks.v1",
+      "ownPhysicalReturn": "A mark appeared around the clicked piece. Its internal marks and the other pieces stayed in place."
+    },
+    {
+      "sequence": 2,
+      "level": 1,
+      "strategy": "combine_compatible_material",
+      "command": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 41,
+          "y": 48
+        }
+      },
+      "sameAsFReceipt": true,
+      "decisionFrame": "56245e0145509046",
+      "afterFrame": "fac29c0c53137b37",
+      "criterion": "material-assembly.bound-selection-and-marks.v1",
+      "ownPhysicalReturn": "2 pieces disappeared. A new piece contained the marks from each of them."
+    },
+    {
+      "sequence": 3,
+      "level": 1,
+      "strategy": "open_replacement_material",
+      "command": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 16,
+          "y": 34
+        }
+      },
+      "sameAsFReceipt": true,
+      "decisionFrame": "fac29c0c53137b37",
+      "afterFrame": "688f1dc8e8401919",
+      "criterion": "material-assembly.bound-selection-and-marks.v1",
+      "ownPhysicalReturn": "2 smaller pieces were matched to marks from the combined piece."
+    },
+    {
+      "sequence": 4,
+      "level": 1,
+      "strategy": "select_produced_piece",
+      "command": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 12,
+          "y": 21
+        }
+      },
+      "sameAsFReceipt": true,
+      "decisionFrame": "688f1dc8e8401919",
+      "afterFrame": "13a34cbb674ceb63",
+      "criterion": "material-assembly.bound-selection-and-marks.v1",
+      "ownPhysicalReturn": "The change was confined to the area around the selected piece. Its internal marks stayed in place."
+    },
+    {
+      "sequence": 5,
+      "level": 1,
+      "strategy": "deliver_produced_piece",
+      "command": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 24,
+          "y": 7
+        }
+      },
+      "sameAsFReceipt": true,
+      "decisionFrame": "13a34cbb674ceb63",
+      "afterFrame": "14048333521ab8dd",
+      "criterion": "material-assembly.bound-selection-and-marks.v1",
+      "ownPhysicalReturn": "The piece’s internal marks appear inside the targeted frame and disappear from their original position. SIC records this pairing for later pieces with the same marks."
+    },
+    {
+      "sequence": 6,
+      "level": 1,
+      "strategy": "select_produced_piece",
+      "command": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 19,
+          "y": 21
+        }
+      },
+      "sameAsFReceipt": true,
+      "decisionFrame": "14048333521ab8dd",
+      "afterFrame": "2e9d9f2241532207",
+      "criterion": "material-assembly.bound-selection-and-marks.v1",
+      "ownPhysicalReturn": "The change was confined to the area around the selected piece. Its internal marks stayed in place."
+    },
+    {
+      "sequence": 7,
+      "level": 1,
+      "strategy": "deliver_produced_piece",
+      "command": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 56,
+          "y": 7
+        }
+      },
+      "sameAsFReceipt": true,
+      "decisionFrame": "2e9d9f2241532207",
+      "afterFrame": "e39e08b3441b4a9c",
+      "criterion": "material-assembly.bound-selection-and-marks.v1",
+      "ownPhysicalReturn": "The piece’s internal marks appear inside the targeted frame and disappear from their original position. Previously filled frames stay the same. SIC records this pairing for later pieces with the same marks."
+    },
+    {
+      "sequence": 8,
+      "level": 1,
+      "strategy": "test_marked_material",
+      "command": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 23,
+          "y": 48
+        }
+      },
+      "sameAsFReceipt": true,
+      "decisionFrame": "e39e08b3441b4a9c",
+      "afterFrame": "637458ce545806d4",
+      "criterion": "material-assembly.bound-selection-and-marks.v1",
+      "ownPhysicalReturn": "A mark appeared around the clicked piece. Its internal marks and the other pieces stayed in place."
+    },
+    {
+      "sequence": 9,
+      "level": 1,
+      "strategy": "combine_compatible_material",
+      "command": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 58,
+          "y": 48
+        }
+      },
+      "sameAsFReceipt": true,
+      "decisionFrame": "637458ce545806d4",
+      "afterFrame": "d99cb2656e7e25a6",
+      "criterion": "material-assembly.bound-selection-and-marks.v1",
+      "ownPhysicalReturn": "2 pieces disappeared. A new piece contained the marks from each of them."
+    },
+    {
+      "sequence": 10,
+      "level": 1,
+      "strategy": "open_replacement_material",
+      "command": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 48,
+          "y": 34
+        }
+      },
+      "sameAsFReceipt": true,
+      "decisionFrame": "d99cb2656e7e25a6",
+      "afterFrame": "74c0c78d531d3b38",
+      "criterion": "material-assembly.bound-selection-and-marks.v1",
+      "ownPhysicalReturn": "2 smaller pieces were matched to marks from the combined piece."
+    },
+    {
+      "sequence": 11,
+      "level": 1,
+      "strategy": "select_produced_piece",
+      "command": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 44,
+          "y": 21
+        }
+      },
+      "sameAsFReceipt": true,
+      "decisionFrame": "74c0c78d531d3b38",
+      "afterFrame": "5c6e6f32b8c72a1c",
+      "criterion": "material-assembly.bound-selection-and-marks.v1",
+      "ownPhysicalReturn": "The change was confined to the area around the selected piece. Its internal marks stayed in place."
+    },
+    {
+      "sequence": 12,
+      "level": 1,
+      "strategy": "deliver_produced_piece",
+      "command": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 40,
+          "y": 7
+        }
+      },
+      "sameAsFReceipt": true,
+      "decisionFrame": "5c6e6f32b8c72a1c",
+      "afterFrame": "5ea8fd0bde0792e4",
+      "criterion": "material-assembly.bound-selection-and-marks.v1",
+      "ownPhysicalReturn": "The piece’s internal marks appear inside the targeted frame and disappear from their original position. Previously filled frames stay the same. SIC records this pairing for later pieces with the same marks."
+    },
+    {
+      "sequence": 13,
+      "level": 1,
+      "strategy": "select_produced_piece",
+      "command": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 52,
+          "y": 22
+        }
+      },
+      "sameAsFReceipt": true,
+      "decisionFrame": "5ea8fd0bde0792e4",
+      "afterFrame": "ae4db12bb1a06764",
+      "criterion": "material-assembly.bound-selection-and-marks.v1",
+      "ownPhysicalReturn": "The change was confined to the area around the selected piece. Its internal marks stayed in place."
+    },
+    {
+      "sequence": 14,
+      "level": 1,
+      "strategy": "deliver_produced_piece",
+      "command": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 6,
+          "y": 7
+        }
+      },
+      "sameAsFReceipt": true,
+      "decisionFrame": "ae4db12bb1a06764",
+      "afterFrame": "6503700ce136a4ae",
+      "criterion": "material-assembly.bound-selection-and-marks.v1",
+      "ownPhysicalReturn": "The winning animation shows the piece’s internal marks move from the original position into the targeted frame. The previously filled frames stayed the same."
+    },
+    {
+      "sequence": 15,
+      "level": 2,
+      "strategy": "test_marked_material",
+      "command": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 6,
+          "y": 48
+        }
+      },
+      "sameAsFReceipt": true,
+      "decisionFrame": "6503700ce136a4ae",
+      "afterFrame": "06a7719fa5f56ff2",
+      "criterion": "material-assembly.bound-selection-and-marks.v1",
+      "ownPhysicalReturn": "A mark appeared around the clicked piece. Its internal marks and the other pieces stayed in place."
+    },
+    {
+      "sequence": 16,
+      "level": 2,
+      "strategy": "combine_compatible_material",
+      "command": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 41,
+          "y": 48
+        }
+      },
+      "sameAsFReceipt": true,
+      "decisionFrame": "06a7719fa5f56ff2",
+      "afterFrame": "9867cb552f5725d5",
+      "criterion": "material-assembly.bound-selection-and-marks.v1",
+      "ownPhysicalReturn": "2 pieces disappeared. A new piece contained the marks from each of them."
+    },
+    {
+      "sequence": 17,
+      "level": 2,
+      "strategy": "open_replacement_material",
+      "command": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 48,
+          "y": 34
+        }
+      },
+      "sameAsFReceipt": true,
+      "decisionFrame": "9867cb552f5725d5",
+      "afterFrame": "fbdb1aba2e8ab343",
+      "criterion": "material-assembly.bound-selection-and-marks.v1",
+      "ownPhysicalReturn": "2 smaller pieces were matched to marks from the combined piece."
+    },
+    {
+      "sequence": 18,
+      "level": 2,
+      "strategy": "select_produced_piece",
+      "command": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 43,
+          "y": 21
+        }
+      },
+      "sameAsFReceipt": true,
+      "decisionFrame": "fbdb1aba2e8ab343",
+      "afterFrame": "c4d26cd223b4b73a",
+      "criterion": "material-assembly.bound-selection-and-marks.v1",
+      "ownPhysicalReturn": "The change was confined to the area around the selected piece. Its internal marks stayed in place."
+    },
+    {
+      "sequence": 19,
+      "level": 2,
+      "strategy": "deliver_produced_piece",
+      "command": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 24,
+          "y": 7
+        }
+      },
+      "sameAsFReceipt": true,
+      "decisionFrame": "c4d26cd223b4b73a",
+      "afterFrame": "dd61abeb389388da",
+      "criterion": "material-assembly.bound-selection-and-marks.v1",
+      "ownPhysicalReturn": "The piece’s internal marks appear inside the targeted frame and disappear from their original position. SIC records this pairing for later pieces with the same marks."
+    },
+    {
+      "sequence": 20,
+      "level": 2,
+      "strategy": "select_produced_piece",
+      "command": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 52,
+          "y": 20
+        }
+      },
+      "sameAsFReceipt": true,
+      "decisionFrame": "dd61abeb389388da",
+      "afterFrame": "4e30bc8e7c1ed146",
+      "criterion": "material-assembly.bound-selection-and-marks.v1",
+      "ownPhysicalReturn": "The change was confined to the area around the selected piece. Its internal marks stayed in place."
+    },
+    {
+      "sequence": 21,
+      "level": 2,
+      "strategy": "deliver_produced_piece",
+      "command": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 56,
+          "y": 7
+        }
+      },
+      "sameAsFReceipt": true,
+      "decisionFrame": "4e30bc8e7c1ed146",
+      "afterFrame": "38c44a172a8a8cb5",
+      "criterion": "material-assembly.bound-selection-and-marks.v1",
+      "ownPhysicalReturn": "The piece’s internal marks appear inside the targeted frame and disappear from their original position. Previously filled frames stay the same. SIC records this pairing for later pieces with the same marks."
+    },
+    {
+      "sequence": 22,
+      "level": 2,
+      "strategy": "test_marked_material",
+      "command": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 23,
+          "y": 48
+        }
+      },
+      "sameAsFReceipt": true,
+      "decisionFrame": "38c44a172a8a8cb5",
+      "afterFrame": "1229d6fe3442606d",
+      "criterion": "material-assembly.bound-selection-and-marks.v1",
+      "ownPhysicalReturn": "A mark appeared around the clicked piece. Its internal marks and the other pieces stayed in place."
+    },
+    {
+      "sequence": 23,
+      "level": 2,
+      "strategy": "combine_compatible_material",
+      "command": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 58,
+          "y": 48
+        }
+      },
+      "sameAsFReceipt": true,
+      "decisionFrame": "1229d6fe3442606d",
+      "afterFrame": "114dd06ed3779bb4",
+      "criterion": "material-assembly.bound-selection-and-marks.v1",
+      "ownPhysicalReturn": "2 pieces disappeared. A new piece contained the marks from each of them."
+    },
+    {
+      "sequence": 24,
+      "level": 2,
+      "strategy": "open_replacement_material",
+      "command": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 16,
+          "y": 34
+        }
+      },
+      "sameAsFReceipt": true,
+      "decisionFrame": "114dd06ed3779bb4",
+      "afterFrame": "81efceafb3cd4316",
+      "criterion": "material-assembly.bound-selection-and-marks.v1",
+      "ownPhysicalReturn": "2 smaller pieces were matched to marks from the combined piece."
+    },
+    {
+      "sequence": 25,
+      "level": 2,
+      "strategy": "select_produced_piece",
+      "command": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 11,
+          "y": 21
+        }
+      },
+      "sameAsFReceipt": true,
+      "decisionFrame": "81efceafb3cd4316",
+      "afterFrame": "97ebe4b6c997c917",
+      "criterion": "material-assembly.bound-selection-and-marks.v1",
+      "ownPhysicalReturn": "The change was confined to the area around the selected piece. Its internal marks stayed in place."
+    },
+    {
+      "sequence": 26,
+      "level": 2,
+      "strategy": "deliver_produced_piece",
+      "command": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 40,
+          "y": 7
+        }
+      },
+      "sameAsFReceipt": true,
+      "decisionFrame": "97ebe4b6c997c917",
+      "afterFrame": "307f3787470c7c66",
+      "criterion": "material-assembly.bound-selection-and-marks.v1",
+      "ownPhysicalReturn": "The piece’s internal marks appear inside the targeted frame and disappear from their original position. Previously filled frames stay the same. SIC records this pairing for later pieces with the same marks."
+    },
+    {
+      "sequence": 27,
+      "level": 2,
+      "strategy": "select_produced_piece",
+      "command": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 19,
+          "y": 21
+        }
+      },
+      "sameAsFReceipt": true,
+      "decisionFrame": "307f3787470c7c66",
+      "afterFrame": "bd3a1c3d8ba1527b",
+      "criterion": "material-assembly.bound-selection-and-marks.v1",
+      "ownPhysicalReturn": "The change was confined to the area around the selected piece. Its internal marks stayed in place."
+    },
+    {
+      "sequence": 28,
+      "level": 2,
+      "strategy": "deliver_produced_piece",
+      "command": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 6,
+          "y": 7
+        }
+      },
+      "sameAsFReceipt": true,
+      "decisionFrame": "bd3a1c3d8ba1527b",
+      "afterFrame": "7978b68385a22d49",
+      "criterion": "material-assembly.bound-selection-and-marks.v1",
+      "ownPhysicalReturn": "The winning animation shows the piece’s internal marks move from the original position into the targeted frame. The previously filled frames stayed the same."
+    }
+  ],
+  "comparisons": [
+    {
+      "id": "LIFE:L1:component-action:1",
+      "sequence": 1,
+      "level": 1,
+      "strategy": "test_marked_material",
+      "sourceScope": "Current producer recomputed on retained public component frames. The 28 commands match F; only the A1/A2 public decision-frame hashes were separately checked against the F sample corpus. This is not a new native replay.",
+      "command": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 6,
+          "y": 48
+        }
+      },
+      "decisionRef": "typed-material-reference:epoch:1:revision:1:frame:9cf0321c97cd4ec7",
+      "proof": {
+        "fixture": "tests/fixtures/sic-material-discovery-public.json.gz",
+        "packetIndex": 0,
+        "decisionFrame": "9cf0321c97cd4ec7",
+        "afterFrame": "56245e0145509046"
+      },
+      "retainedEvidence": [
+        "typed-material-reference:epoch:1:revision:1:frame:9cf0321c97cd4ec7"
+      ],
+      "retainedFacts": {
+        "strategy": "test_marked_material",
+        "marked": false,
+        "replacement": false,
+        "fringe": null,
+        "carriers": 4,
+        "recalled": false,
+        "reorient": false,
+        "measuredTurn": null,
+        "totalTurns": null,
+        "pieceTurns": null,
+        "source": false,
+        "targetColor": null,
+        "openRequests": 4,
+        "marks": null,
+        "material": {
+          "selectedPiece": {
+            "id": "5c9b297173c354c946d421c998cb9b38f6cabd04882ec013542366f331e3335e",
+            "bbox": [
+              4,
+              46,
+              8,
+              50
+            ],
+            "center": [
+              6,
+              48
+            ],
+            "point": [
+              6,
+              48
+            ],
+            "body_palette": 10,
+            "marks": [
+              [
+                0,
+                -1,
+                -1
+              ],
+              [
+                5,
+                1,
+                1
+              ]
+            ],
+            "signature": "f01fb444b02b5d01694dee73167fc851010b6fd96446b4cd08e13390ff7a58c9",
+            "fringe": [
+              [
+                -3,
+                -3,
+                15
+              ],
+              [
+                -2,
+                -3,
+                15
+              ],
+              [
+                -1,
+                -3,
+                15
+              ],
+              [
+                0,
+                -3,
+                15
+              ],
+              [
+                1,
+                -3,
+                15
+              ],
+              [
+                2,
+                -3,
+                15
+              ],
+              [
+                3,
+                -3,
+                15
+              ],
+              [
+                -3,
+                -2,
+                15
+              ],
+              [
+                3,
+                -2,
+                15
+              ],
+              [
+                -3,
+                -1,
+                15
+              ],
+              [
+                3,
+                -1,
+                0
+              ],
+              [
+                -3,
+                0,
+                15
+              ],
+              [
+                3,
+                0,
+                0
+              ],
+              [
+                -3,
+                1,
+                15
+              ],
+              [
+                3,
+                1,
+                0
+              ],
+              [
+                -3,
+                2,
+                15
+              ],
+              [
+                3,
+                2,
+                15
+              ],
+              [
+                -3,
+                3,
+                15
+              ],
+              [
+                -2,
+                3,
+                15
+              ],
+              [
+                -1,
+                3,
+                15
+              ],
+              [
+                0,
+                3,
+                15
+              ],
+              [
+                1,
+                3,
+                15
+              ],
+              [
+                2,
+                3,
+                15
+              ],
+              [
+                3,
+                3,
+                15
+              ]
+            ],
+            "fringe_signature": "67272dbe1b8badc79aed11842c94fa7802c8a6ac0e02fb241d9c31981684cd25",
+            "body_ref": "component-25",
+            "support_source": "component",
+            "calibration_refs": []
+          },
+          "alternatives": [
+            {
+              "id": "459562d6ee2beb16df6a2dda8f3ae1a532b56b794204c3dbbf964ebefd23d518",
+              "bbox": [
+                21,
+                46,
+                25,
+                50
+              ],
+              "center": [
+                23,
+                48
+              ],
+              "point": [
+                23,
+                48
+              ],
+              "body_palette": 6,
+              "marks": [
+                [
+                  0,
+                  0,
+                  -1
+                ],
+                [
+                  5,
+                  0,
+                  1
+                ]
+              ],
+              "signature": "34ec64398e4e1f52528cc7da1443d864d4c25fae5bfb7475563899906fb72955",
+              "fringe": [
+                [
+                  -3,
+                  -3,
+                  10
+                ],
+                [
+                  -2,
+                  -3,
+                  10
+                ],
+                [
+                  -1,
+                  -3,
+                  10
+                ],
+                [
+                  0,
+                  -3,
+                  10
+                ],
+                [
+                  1,
+                  -3,
+                  10
+                ],
+                [
+                  2,
+                  -3,
+                  10
+                ],
+                [
+                  3,
+                  -3,
+                  10
+                ],
+                [
+                  -3,
+                  -2,
+                  10
+                ],
+                [
+                  3,
+                  -2,
+                  10
+                ],
+                [
+                  -3,
+                  -1,
+                  10
+                ],
+                [
+                  3,
+                  -1,
+                  0
+                ],
+                [
+                  -3,
+                  0,
+                  10
+                ],
+                [
+                  3,
+                  0,
+                  0
+                ],
+                [
+                  -3,
+                  1,
+                  10
+                ],
+                [
+                  3,
+                  1,
+                  0
+                ],
+                [
+                  -3,
+                  2,
+                  10
+                ],
+                [
+                  3,
+                  2,
+                  10
+                ],
+                [
+                  -3,
+                  3,
+                  10
+                ],
+                [
+                  -2,
+                  3,
+                  10
+                ],
+                [
+                  -1,
+                  3,
+                  10
+                ],
+                [
+                  0,
+                  3,
+                  10
+                ],
+                [
+                  1,
+                  3,
+                  10
+                ],
+                [
+                  2,
+                  3,
+                  10
+                ],
+                [
+                  3,
+                  3,
+                  10
+                ]
+              ],
+              "fringe_signature": "bed67946af0bed2de72e153888cc236fc7928e057f4f76e6c7c133bc5c2b9d94",
+              "body_ref": "component-26",
+              "support_source": "component",
+              "calibration_refs": []
+            },
+            {
+              "id": "567440b1035185188920d633394f8340b2e85dab305c8a589f19afe00b7b8ffc",
+              "bbox": [
+                39,
+                46,
+                43,
+                50
+              ],
+              "center": [
+                41,
+                48
+              ],
+              "point": [
+                41,
+                48
+              ],
+              "body_palette": 12,
+              "marks": [
+                [
+                  0,
+                  1,
+                  -1
+                ],
+                [
+                  5,
+                  -1,
+                  1
+                ]
+              ],
+              "signature": "20403372c5db7ef02d9c76f8d94b8d3c786fb96a3d4009a920521fcfd71f203f",
+              "fringe": [
+                [
+                  -3,
+                  -3,
+                  15
+                ],
+                [
+                  -2,
+                  -3,
+                  15
+                ],
+                [
+                  -1,
+                  -3,
+                  15
+                ],
+                [
+                  0,
+                  -3,
+                  15
+                ],
+                [
+                  1,
+                  -3,
+                  15
+                ],
+                [
+                  2,
+                  -3,
+                  15
+                ],
+                [
+                  3,
+                  -3,
+                  15
+                ],
+                [
+                  -3,
+                  -2,
+                  15
+                ],
+                [
+                  3,
+                  -2,
+                  15
+                ],
+                [
+                  -3,
+                  -1,
+                  0
+                ],
+                [
+                  3,
+                  -1,
+                  15
+                ],
+                [
+                  -3,
+                  0,
+                  0
+                ],
+                [
+                  3,
+                  0,
+                  15
+                ],
+                [
+                  -3,
+                  1,
+                  0
+                ],
+                [
+                  3,
+                  1,
+                  15
+                ],
+                [
+                  -3,
+                  2,
+                  15
+                ],
+                [
+                  3,
+                  2,
+                  15
+                ],
+                [
+                  -3,
+                  3,
+                  15
+                ],
+                [
+                  -2,
+                  3,
+                  15
+                ],
+                [
+                  -1,
+                  3,
+                  15
+                ],
+                [
+                  0,
+                  3,
+                  15
+                ],
+                [
+                  1,
+                  3,
+                  15
+                ],
+                [
+                  2,
+                  3,
+                  15
+                ],
+                [
+                  3,
+                  3,
+                  15
+                ]
+              ],
+              "fringe_signature": "470e84cd136a52faba3445a0f016099670582e19cd91fda28b4b98a58f9648bf",
+              "body_ref": "component-27",
+              "support_source": "component",
+              "calibration_refs": []
+            },
+            {
+              "id": "fe04cec8a7949b44e2523a3dc5a475afbfe4f4bb3c84d6536d44a867a3603ea6",
+              "bbox": [
+                56,
+                46,
+                60,
+                50
+              ],
+              "center": [
+                58,
+                48
+              ],
+              "point": [
+                58,
+                48
+              ],
+              "body_palette": 14,
+              "marks": [
+                [
+                  0,
+                  -1,
+                  0
+                ],
+                [
+                  5,
+                  1,
+                  0
+                ]
+              ],
+              "signature": "3a3f118e80a5acefc15c93186612b86c14b26a4b63b89cccbf1268c7ea4129a9",
+              "fringe": [
+                [
+                  -3,
+                  -3,
+                  10
+                ],
+                [
+                  -2,
+                  -3,
+                  10
+                ],
+                [
+                  -1,
+                  -3,
+                  10
+                ],
+                [
+                  0,
+                  -3,
+                  10
+                ],
+                [
+                  1,
+                  -3,
+                  10
+                ],
+                [
+                  2,
+                  -3,
+                  10
+                ],
+                [
+                  3,
+                  -3,
+                  10
+                ],
+                [
+                  -3,
+                  -2,
+                  10
+                ],
+                [
+                  3,
+                  -2,
+                  10
+                ],
+                [
+                  -3,
+                  -1,
+                  0
+                ],
+                [
+                  3,
+                  -1,
+                  10
+                ],
+                [
+                  -3,
+                  0,
+                  0
+                ],
+                [
+                  3,
+                  0,
+                  10
+                ],
+                [
+                  -3,
+                  1,
+                  0
+                ],
+                [
+                  3,
+                  1,
+                  10
+                ],
+                [
+                  -3,
+                  2,
+                  10
+                ],
+                [
+                  3,
+                  2,
+                  10
+                ],
+                [
+                  -3,
+                  3,
+                  10
+                ],
+                [
+                  -2,
+                  3,
+                  10
+                ],
+                [
+                  -1,
+                  3,
+                  10
+                ],
+                [
+                  0,
+                  3,
+                  10
+                ],
+                [
+                  1,
+                  3,
+                  10
+                ],
+                [
+                  2,
+                  3,
+                  10
+                ],
+                [
+                  3,
+                  3,
+                  10
+                ]
+              ],
+              "fringe_signature": "e66b56b5324a307ed7adc7867cd1d9f0f70fad15823a46db61e4c0779fde583f",
+              "body_ref": "component-28",
+              "support_source": "component",
+              "calibration_refs": []
+            }
+          ],
+          "effect": "unmeasured_selection",
+          "order": "uppermost_then_leftmost"
+        }
+      },
+      "channels": {
+        "Why": {
+          "legacy": "Several pieces have small marks inside. SIC starts with the uppermost one and tests whether clicking it singles it out.",
+          "previousComposed": "4 visible pieces have the internal mark so the uppermost order ranks the selected piece first.",
+          "candidate": "4 visible pieces have the internal marks. The leftmost order ranks the piece at pixel (7, 49) first among 4 uppermost pieces. Click at pixel (7, 49) tests the selection of the piece at pixel (7, 49).",
+          "candidateSha256": "347dec0e29d970af17ebcd98951e7baaf88c9ebda9791df489121b404a0dcfd6",
+          "disposition": "pending_native_same_action_review"
+        },
+        "Check": {
+          "legacy": "Look for a change around this piece while its marks and the other pieces stay in place.",
+          "previousComposed": null,
+          "candidate": "Check whether a mark appears around the piece at pixel (7, 49). Check whether the internal marks of the piece at pixel (7, 49) stay in place. Check whether the piece at pixel (7, 49) stays at pixel (7, 49). Check whether the piece at pixel (24, 49) stays at pixel (24, 49). Check whether the piece at pixel (42, 49) stays at pixel (42, 49). Check whether the piece at pixel (59, 49) stays at pixel (59, 49).",
+          "candidateSha256": "2223268fa529404578c7b6d23480d03a640a2f19aeecb9a1b587ca7d9e9102dc",
+          "disposition": "pending_native_same_action_review"
+        },
+        "Observed": {
+          "sourcePhysicalReturn": "A mark appeared around the clicked piece. Its internal marks and the other pieces stayed in place.",
+          "producerChanged": false,
+          "disposition": "common_renderer_hold_preserved"
+        }
+      }
+    },
+    {
+      "id": "LIFE:L1:component-action:2",
+      "sequence": 2,
+      "level": 1,
+      "strategy": "combine_compatible_material",
+      "sourceScope": "Current producer recomputed on retained public component frames. The 28 commands match F; only the A1/A2 public decision-frame hashes were separately checked against the F sample corpus. This is not a new native replay.",
+      "command": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 41,
+          "y": 48
+        }
+      },
+      "decisionRef": "typed-material-reference:epoch:1:revision:2:frame:56245e0145509046",
+      "proof": {
+        "fixture": "tests/fixtures/sic-material-discovery-public.json.gz",
+        "packetIndex": 1,
+        "decisionFrame": "56245e0145509046",
+        "afterFrame": "fac29c0c53137b37"
+      },
+      "retainedEvidence": [
+        "typed-material-reference:epoch:1:revision:2:frame:56245e0145509046",
+        "typed-material-reference:epoch:1:revision:1:frame:9cf0321c97cd4ec7"
+      ],
+      "retainedFacts": {
+        "strategy": "combine_compatible_material",
+        "marked": true,
+        "replacement": false,
+        "fringe": {
+          "0": 3,
+          "15": 21
+        },
+        "carriers": 4,
+        "recalled": false,
+        "reorient": false,
+        "measuredTurn": null,
+        "totalTurns": null,
+        "pieceTurns": null,
+        "source": false,
+        "targetColor": null,
+        "openRequests": 4,
+        "marks": null,
+        "material": {
+          "selection": {
+            "kind": "material",
+            "pieceId": "5c9b297173c354c946d421c998cb9b38f6cabd04882ec013542366f331e3335e",
+            "box": [
+              4,
+              46,
+              8,
+              50
+            ],
+            "beforeRef": "typed-material-reference:epoch:1:revision:1:frame:9cf0321c97cd4ec7",
+            "afterRef": "typed-material-reference:epoch:1:revision:2:frame:56245e0145509046"
+          },
+          "selectedPiece": {
+            "id": "5c9b297173c354c946d421c998cb9b38f6cabd04882ec013542366f331e3335e",
+            "bbox": [
+              4,
+              46,
+              8,
+              50
+            ],
+            "center": [
+              6,
+              48
+            ],
+            "point": [
+              6,
+              48
+            ],
+            "body_palette": 10,
+            "marks": [
+              [
+                0,
+                -1,
+                -1
+              ],
+              [
+                5,
+                1,
+                1
+              ]
+            ],
+            "signature": "f01fb444b02b5d01694dee73167fc851010b6fd96446b4cd08e13390ff7a58c9",
+            "fringe": [
+              [
+                -3,
+                -3,
+                15
+              ],
+              [
+                -2,
+                -3,
+                15
+              ],
+              [
+                -1,
+                -3,
+                15
+              ],
+              [
+                0,
+                -3,
+                15
+              ],
+              [
+                1,
+                -3,
+                15
+              ],
+              [
+                2,
+                -3,
+                15
+              ],
+              [
+                3,
+                -3,
+                15
+              ],
+              [
+                -3,
+                -2,
+                15
+              ],
+              [
+                3,
+                -2,
+                15
+              ],
+              [
+                -3,
+                -1,
+                15
+              ],
+              [
+                3,
+                -1,
+                0
+              ],
+              [
+                -3,
+                0,
+                15
+              ],
+              [
+                3,
+                0,
+                0
+              ],
+              [
+                -3,
+                1,
+                15
+              ],
+              [
+                3,
+                1,
+                0
+              ],
+              [
+                -3,
+                2,
+                15
+              ],
+              [
+                3,
+                2,
+                15
+              ],
+              [
+                -3,
+                3,
+                15
+              ],
+              [
+                -2,
+                3,
+                15
+              ],
+              [
+                -1,
+                3,
+                15
+              ],
+              [
+                0,
+                3,
+                15
+              ],
+              [
+                1,
+                3,
+                15
+              ],
+              [
+                2,
+                3,
+                15
+              ],
+              [
+                3,
+                3,
+                15
+              ]
+            ],
+            "fringe_signature": "67272dbe1b8badc79aed11842c94fa7802c8a6ac0e02fb241d9c31981684cd25",
+            "body_ref": "component-25",
+            "support_source": "component",
+            "calibration_refs": []
+          },
+          "clickedPartner": {
+            "id": "567440b1035185188920d633394f8340b2e85dab305c8a589f19afe00b7b8ffc",
+            "bbox": [
+              39,
+              46,
+              43,
+              50
+            ],
+            "center": [
+              41,
+              48
+            ],
+            "point": [
+              41,
+              48
+            ],
+            "body_palette": 12,
+            "marks": [
+              [
+                0,
+                1,
+                -1
+              ],
+              [
+                5,
+                -1,
+                1
+              ]
+            ],
+            "signature": "20403372c5db7ef02d9c76f8d94b8d3c786fb96a3d4009a920521fcfd71f203f",
+            "fringe": [
+              [
+                -3,
+                -3,
+                15
+              ],
+              [
+                -2,
+                -3,
+                15
+              ],
+              [
+                -1,
+                -3,
+                15
+              ],
+              [
+                0,
+                -3,
+                15
+              ],
+              [
+                1,
+                -3,
+                15
+              ],
+              [
+                2,
+                -3,
+                15
+              ],
+              [
+                3,
+                -3,
+                15
+              ],
+              [
+                -3,
+                -2,
+                15
+              ],
+              [
+                3,
+                -2,
+                15
+              ],
+              [
+                -3,
+                -1,
+                0
+              ],
+              [
+                3,
+                -1,
+                15
+              ],
+              [
+                -3,
+                0,
+                0
+              ],
+              [
+                3,
+                0,
+                15
+              ],
+              [
+                -3,
+                1,
+                0
+              ],
+              [
+                3,
+                1,
+                15
+              ],
+              [
+                -3,
+                2,
+                15
+              ],
+              [
+                3,
+                2,
+                15
+              ],
+              [
+                -3,
+                3,
+                15
+              ],
+              [
+                -2,
+                3,
+                15
+              ],
+              [
+                -1,
+                3,
+                15
+              ],
+              [
+                0,
+                3,
+                15
+              ],
+              [
+                1,
+                3,
+                15
+              ],
+              [
+                2,
+                3,
+                15
+              ],
+              [
+                3,
+                3,
+                15
+              ]
+            ],
+            "fringe_signature": "470e84cd136a52faba3445a0f016099670582e19cd91fda28b4b98a58f9648bf",
+            "body_ref": "component-28",
+            "support_source": "component",
+            "calibration_refs": []
+          },
+          "matchingCount": 1,
+          "comparedPieces": [
+            {
+              "id": "459562d6ee2beb16df6a2dda8f3ae1a532b56b794204c3dbbf964ebefd23d518",
+              "bbox": [
+                21,
+                46,
+                25,
+                50
+              ],
+              "center": [
+                23,
+                48
+              ],
+              "point": [
+                23,
+                48
+              ],
+              "body_palette": 6,
+              "marks": [
+                [
+                  0,
+                  0,
+                  -1
+                ],
+                [
+                  5,
+                  0,
+                  1
+                ]
+              ],
+              "signature": "34ec64398e4e1f52528cc7da1443d864d4c25fae5bfb7475563899906fb72955",
+              "fringe": [
+                [
+                  -3,
+                  -3,
+                  10
+                ],
+                [
+                  -2,
+                  -3,
+                  10
+                ],
+                [
+                  -1,
+                  -3,
+                  10
+                ],
+                [
+                  0,
+                  -3,
+                  10
+                ],
+                [
+                  1,
+                  -3,
+                  10
+                ],
+                [
+                  2,
+                  -3,
+                  10
+                ],
+                [
+                  3,
+                  -3,
+                  10
+                ],
+                [
+                  -3,
+                  -2,
+                  10
+                ],
+                [
+                  3,
+                  -2,
+                  10
+                ],
+                [
+                  -3,
+                  -1,
+                  10
+                ],
+                [
+                  3,
+                  -1,
+                  0
+                ],
+                [
+                  -3,
+                  0,
+                  10
+                ],
+                [
+                  3,
+                  0,
+                  0
+                ],
+                [
+                  -3,
+                  1,
+                  10
+                ],
+                [
+                  3,
+                  1,
+                  0
+                ],
+                [
+                  -3,
+                  2,
+                  10
+                ],
+                [
+                  3,
+                  2,
+                  10
+                ],
+                [
+                  -3,
+                  3,
+                  10
+                ],
+                [
+                  -2,
+                  3,
+                  10
+                ],
+                [
+                  -1,
+                  3,
+                  10
+                ],
+                [
+                  0,
+                  3,
+                  10
+                ],
+                [
+                  1,
+                  3,
+                  10
+                ],
+                [
+                  2,
+                  3,
+                  10
+                ],
+                [
+                  3,
+                  3,
+                  10
+                ]
+              ],
+              "fringe_signature": "bed67946af0bed2de72e153888cc236fc7928e057f4f76e6c7c133bc5c2b9d94",
+              "body_ref": "component-27",
+              "support_source": "component",
+              "calibration_refs": []
+            },
+            {
+              "id": "567440b1035185188920d633394f8340b2e85dab305c8a589f19afe00b7b8ffc",
+              "bbox": [
+                39,
+                46,
+                43,
+                50
+              ],
+              "center": [
+                41,
+                48
+              ],
+              "point": [
+                41,
+                48
+              ],
+              "body_palette": 12,
+              "marks": [
+                [
+                  0,
+                  1,
+                  -1
+                ],
+                [
+                  5,
+                  -1,
+                  1
+                ]
+              ],
+              "signature": "20403372c5db7ef02d9c76f8d94b8d3c786fb96a3d4009a920521fcfd71f203f",
+              "fringe": [
+                [
+                  -3,
+                  -3,
+                  15
+                ],
+                [
+                  -2,
+                  -3,
+                  15
+                ],
+                [
+                  -1,
+                  -3,
+                  15
+                ],
+                [
+                  0,
+                  -3,
+                  15
+                ],
+                [
+                  1,
+                  -3,
+                  15
+                ],
+                [
+                  2,
+                  -3,
+                  15
+                ],
+                [
+                  3,
+                  -3,
+                  15
+                ],
+                [
+                  -3,
+                  -2,
+                  15
+                ],
+                [
+                  3,
+                  -2,
+                  15
+                ],
+                [
+                  -3,
+                  -1,
+                  0
+                ],
+                [
+                  3,
+                  -1,
+                  15
+                ],
+                [
+                  -3,
+                  0,
+                  0
+                ],
+                [
+                  3,
+                  0,
+                  15
+                ],
+                [
+                  -3,
+                  1,
+                  0
+                ],
+                [
+                  3,
+                  1,
+                  15
+                ],
+                [
+                  -3,
+                  2,
+                  15
+                ],
+                [
+                  3,
+                  2,
+                  15
+                ],
+                [
+                  -3,
+                  3,
+                  15
+                ],
+                [
+                  -2,
+                  3,
+                  15
+                ],
+                [
+                  -1,
+                  3,
+                  15
+                ],
+                [
+                  0,
+                  3,
+                  15
+                ],
+                [
+                  1,
+                  3,
+                  15
+                ],
+                [
+                  2,
+                  3,
+                  15
+                ],
+                [
+                  3,
+                  3,
+                  15
+                ]
+              ],
+              "fringe_signature": "470e84cd136a52faba3445a0f016099670582e19cd91fda28b4b98a58f9648bf",
+              "body_ref": "component-28",
+              "support_source": "component",
+              "calibration_refs": []
+            },
+            {
+              "id": "fe04cec8a7949b44e2523a3dc5a475afbfe4f4bb3c84d6536d44a867a3603ea6",
+              "bbox": [
+                56,
+                46,
+                60,
+                50
+              ],
+              "center": [
+                58,
+                48
+              ],
+              "point": [
+                58,
+                48
+              ],
+              "body_palette": 14,
+              "marks": [
+                [
+                  0,
+                  -1,
+                  0
+                ],
+                [
+                  5,
+                  1,
+                  0
+                ]
+              ],
+              "signature": "3a3f118e80a5acefc15c93186612b86c14b26a4b63b89cccbf1268c7ea4129a9",
+              "fringe": [
+                [
+                  -3,
+                  -3,
+                  10
+                ],
+                [
+                  -2,
+                  -3,
+                  10
+                ],
+                [
+                  -1,
+                  -3,
+                  10
+                ],
+                [
+                  0,
+                  -3,
+                  10
+                ],
+                [
+                  1,
+                  -3,
+                  10
+                ],
+                [
+                  2,
+                  -3,
+                  10
+                ],
+                [
+                  3,
+                  -3,
+                  10
+                ],
+                [
+                  -3,
+                  -2,
+                  10
+                ],
+                [
+                  3,
+                  -2,
+                  10
+                ],
+                [
+                  -3,
+                  -1,
+                  0
+                ],
+                [
+                  3,
+                  -1,
+                  10
+                ],
+                [
+                  -3,
+                  0,
+                  0
+                ],
+                [
+                  3,
+                  0,
+                  10
+                ],
+                [
+                  -3,
+                  1,
+                  0
+                ],
+                [
+                  3,
+                  1,
+                  10
+                ],
+                [
+                  -3,
+                  2,
+                  10
+                ],
+                [
+                  3,
+                  2,
+                  10
+                ],
+                [
+                  -3,
+                  3,
+                  10
+                ],
+                [
+                  -2,
+                  3,
+                  10
+                ],
+                [
+                  -1,
+                  3,
+                  10
+                ],
+                [
+                  0,
+                  3,
+                  10
+                ],
+                [
+                  1,
+                  3,
+                  10
+                ],
+                [
+                  2,
+                  3,
+                  10
+                ],
+                [
+                  3,
+                  3,
+                  10
+                ]
+              ],
+              "fringe_signature": "e66b56b5324a307ed7adc7867cd1d9f0f70fad15823a46db61e4c0779fde583f",
+              "body_ref": "component-29",
+              "support_source": "component",
+              "calibration_refs": []
+            }
+          ],
+          "borderCounts": {
+            "0": 3,
+            "15": 21
+          },
+          "matchScope": "color_counts_only_not_spatial_border_arrangement",
+          "effect": "unmeasured_combination"
+        }
+      },
+      "channels": {
+        "Why": {
+          "legacy": "The previous click marked one piece. Only this other piece has the same colors in the same amounts along its edges. Test whether the two pieces combine.",
+          "previousComposed": "The earlier click marked the selected piece and the count of the color of the border of the selected piece matches the count of the color of the border of the other piece between 2 pieces and check whether 2 pieces combine the internal mark.",
+          "candidate": "Action 1 showed a mark around the piece at pixel (7, 49). The comparison of the borders finds 1 matching piece at pixel (42, 49). Each border contains 3 white pixels and 21 purple pixels. Click at pixel (42, 49) tests the combination of 2 pieces.",
+          "candidateSha256": "7621a44f7a7a7f1752431cf4e08e94ccee5abc70b914facfa1f9f069d9e13b0e",
+          "disposition": "pending_native_same_action_review"
+        },
+        "Check": {
+          "legacy": "Check whether the two original pieces disappear and a new piece carries their marks.",
+          "previousComposed": null,
+          "candidate": "Check whether the piece at pixel (7, 49) and the piece at pixel (42, 49) disappear. Check whether a new piece contains the internal marks of both pieces.",
+          "candidateSha256": "9bb77b777b21609e60cc8320f4b68456420c6e0acbc5104742214a2c3691bc86",
+          "disposition": "pending_native_same_action_review"
+        },
+        "Observed": {
+          "sourcePhysicalReturn": "2 pieces disappeared. A new piece contained the marks from each of them.",
+          "producerChanged": false,
+          "disposition": "common_renderer_hold_preserved"
+        }
+      }
+    },
+    {
+      "id": "LIFE:L1:component-action:3",
+      "sequence": 3,
+      "level": 1,
+      "strategy": "open_replacement_material",
+      "sourceScope": "Current producer recomputed on retained public component frames. The 28 commands match F; only the A1/A2 public decision-frame hashes were separately checked against the F sample corpus. This is not a new native replay.",
+      "command": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 16,
+          "y": 34
+        }
+      },
+      "decisionRef": "typed-material-reference:epoch:1:revision:3:frame:fac29c0c53137b37",
+      "proof": {
+        "fixture": "tests/fixtures/sic-material-discovery-public.json.gz",
+        "packetIndex": 2,
+        "decisionFrame": "fac29c0c53137b37",
+        "afterFrame": "688f1dc8e8401919"
+      },
+      "retainedEvidence": [
+        "typed-material-reference:epoch:1:revision:3:frame:fac29c0c53137b37",
+        "typed-material-reference:epoch:1:revision:2:frame:56245e0145509046"
+      ],
+      "retainedFacts": {
+        "strategy": "open_replacement_material",
+        "marked": false,
+        "replacement": true,
+        "fringe": null,
+        "carriers": 2,
+        "recalled": false,
+        "reorient": false,
+        "measuredTurn": null,
+        "totalTurns": null,
+        "pieceTurns": null,
+        "source": false,
+        "targetColor": null,
+        "openRequests": 4,
+        "marks": null,
+        "material": {
+          "replacement": {
+            "selected": {
+              "id": "f4c9304f918eb74f776880f81427ac15d0a229a4787c293f895165f0872ea1e9",
+              "bbox": [
+                12,
+                31,
+                20,
+                37
+              ],
+              "center": [
+                16,
+                34
+              ],
+              "point": [
+                16,
+                34
+              ],
+              "body_palette": 15,
+              "marks": [],
+              "signature": "25d2c331e323419e87b17f0f3169d2f2c7820b7ebc6c6ceef850b6ce8b4c6cfa",
+              "fringe": [],
+              "fringe_signature": null,
+              "body_ref": "component-20",
+              "embedded_substructures": [
+                {
+                  "source_signature": "f01fb444b02b5d01694dee73167fc851010b6fd96446b4cd08e13390ff7a58c9",
+                  "source_id": "5c9b297173c354c946d421c998cb9b38f6cabd04882ec013542366f331e3335e",
+                  "possible_anchors": [
+                    [
+                      14,
+                      34
+                    ]
+                  ]
+                },
+                {
+                  "source_signature": "20403372c5db7ef02d9c76f8d94b8d3c786fb96a3d4009a920521fcfd71f203f",
+                  "source_id": "567440b1035185188920d633394f8340b2e85dab305c8a589f19afe00b7b8ffc",
+                  "possible_anchors": [
+                    [
+                      18,
+                      34
+                    ]
+                  ]
+                }
+              ]
+            },
+            "removed": [
+              {
+                "id": "5c9b297173c354c946d421c998cb9b38f6cabd04882ec013542366f331e3335e",
+                "bbox": [
+                  4,
+                  46,
+                  8,
+                  50
+                ],
+                "center": [
+                  6,
+                  48
+                ],
+                "point": [
+                  6,
+                  48
+                ],
+                "body_palette": 10,
+                "marks": [
+                  [
+                    0,
+                    -1,
+                    -1
+                  ],
+                  [
+                    5,
+                    1,
+                    1
+                  ]
+                ],
+                "signature": "f01fb444b02b5d01694dee73167fc851010b6fd96446b4cd08e13390ff7a58c9",
+                "fringe": [
+                  [
+                    -3,
+                    -3,
+                    15
+                  ],
+                  [
+                    -2,
+                    -3,
+                    15
+                  ],
+                  [
+                    -1,
+                    -3,
+                    15
+                  ],
+                  [
+                    0,
+                    -3,
+                    15
+                  ],
+                  [
+                    1,
+                    -3,
+                    15
+                  ],
+                  [
+                    2,
+                    -3,
+                    15
+                  ],
+                  [
+                    3,
+                    -3,
+                    15
+                  ],
+                  [
+                    -3,
+                    -2,
+                    15
+                  ],
+                  [
+                    3,
+                    -2,
+                    15
+                  ],
+                  [
+                    -3,
+                    -1,
+                    15
+                  ],
+                  [
+                    3,
+                    -1,
+                    0
+                  ],
+                  [
+                    -3,
+                    0,
+                    15
+                  ],
+                  [
+                    3,
+                    0,
+                    0
+                  ],
+                  [
+                    -3,
+                    1,
+                    15
+                  ],
+                  [
+                    3,
+                    1,
+                    0
+                  ],
+                  [
+                    -3,
+                    2,
+                    15
+                  ],
+                  [
+                    3,
+                    2,
+                    15
+                  ],
+                  [
+                    -3,
+                    3,
+                    15
+                  ],
+                  [
+                    -2,
+                    3,
+                    15
+                  ],
+                  [
+                    -1,
+                    3,
+                    15
+                  ],
+                  [
+                    0,
+                    3,
+                    15
+                  ],
+                  [
+                    1,
+                    3,
+                    15
+                  ],
+                  [
+                    2,
+                    3,
+                    15
+                  ],
+                  [
+                    3,
+                    3,
+                    15
+                  ]
+                ],
+                "fringe_signature": "67272dbe1b8badc79aed11842c94fa7802c8a6ac0e02fb241d9c31981684cd25",
+                "body_ref": "component-26",
+                "support_source": "component",
+                "calibration_refs": []
+              },
+              {
+                "id": "567440b1035185188920d633394f8340b2e85dab305c8a589f19afe00b7b8ffc",
+                "bbox": [
+                  39,
+                  46,
+                  43,
+                  50
+                ],
+                "center": [
+                  41,
+                  48
+                ],
+                "point": [
+                  41,
+                  48
+                ],
+                "body_palette": 12,
+                "marks": [
+                  [
+                    0,
+                    1,
+                    -1
+                  ],
+                  [
+                    5,
+                    -1,
+                    1
+                  ]
+                ],
+                "signature": "20403372c5db7ef02d9c76f8d94b8d3c786fb96a3d4009a920521fcfd71f203f",
+                "fringe": [
+                  [
+                    -3,
+                    -3,
+                    15
+                  ],
+                  [
+                    -2,
+                    -3,
+                    15
+                  ],
+                  [
+                    -1,
+                    -3,
+                    15
+                  ],
+                  [
+                    0,
+                    -3,
+                    15
+                  ],
+                  [
+                    1,
+                    -3,
+                    15
+                  ],
+                  [
+                    2,
+                    -3,
+                    15
+                  ],
+                  [
+                    3,
+                    -3,
+                    15
+                  ],
+                  [
+                    -3,
+                    -2,
+                    15
+                  ],
+                  [
+                    3,
+                    -2,
+                    15
+                  ],
+                  [
+                    -3,
+                    -1,
+                    0
+                  ],
+                  [
+                    3,
+                    -1,
+                    15
+                  ],
+                  [
+                    -3,
+                    0,
+                    0
+                  ],
+                  [
+                    3,
+                    0,
+                    15
+                  ],
+                  [
+                    -3,
+                    1,
+                    0
+                  ],
+                  [
+                    3,
+                    1,
+                    15
+                  ],
+                  [
+                    -3,
+                    2,
+                    15
+                  ],
+                  [
+                    3,
+                    2,
+                    15
+                  ],
+                  [
+                    -3,
+                    3,
+                    15
+                  ],
+                  [
+                    -2,
+                    3,
+                    15
+                  ],
+                  [
+                    -1,
+                    3,
+                    15
+                  ],
+                  [
+                    0,
+                    3,
+                    15
+                  ],
+                  [
+                    1,
+                    3,
+                    15
+                  ],
+                  [
+                    2,
+                    3,
+                    15
+                  ],
+                  [
+                    3,
+                    3,
+                    15
+                  ]
+                ],
+                "fringe_signature": "470e84cd136a52faba3445a0f016099670582e19cd91fda28b4b98a58f9648bf",
+                "body_ref": "component-28",
+                "support_source": "component",
+                "calibration_refs": []
+              }
+            ],
+            "evidence": [
+              "typed-material-reference:epoch:1:revision:2:frame:56245e0145509046",
+              "typed-material-reference:epoch:1:revision:3:frame:fac29c0c53137b37"
+            ],
+            "status": "material_replacement_with_compatible_embedded_marks"
+          },
+          "effect": "unmeasured_release",
+          "openFrames": [
+            {
+              "id": "a4989311541b223af3e08b5f43e27b87d8c6fb4a945ce0a6f59f7381349f5a74",
+              "bbox": [
+                3,
+                3,
+                11,
+                11
+              ],
+              "point": [
+                6,
+                7
+              ],
+              "descriptor": {
+                "palette": 14,
+                "width": 3,
+                "height": 3,
+                "mask": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    1,
+                    2
+                  ],
+                  [
+                    2,
+                    2
+                  ]
+                ]
+              },
+              "source_ref": "typed-material-reference:epoch:1:revision:3:frame:fac29c0c53137b37"
+            },
+            {
+              "id": "fc914b89a931a4a7424d9ce0592edd9acc3c34140cc2cfb8c3aca0a3115c5f01",
+              "bbox": [
+                20,
+                3,
+                28,
+                11
+              ],
+              "point": [
+                24,
+                7
+              ],
+              "descriptor": {
+                "palette": 10,
+                "width": 3,
+                "height": 3,
+                "mask": [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    1,
+                    1
+                  ],
+                  [
+                    1,
+                    2
+                  ],
+                  [
+                    2,
+                    1
+                  ]
+                ]
+              },
+              "source_ref": "typed-material-reference:epoch:1:revision:3:frame:fac29c0c53137b37"
+            },
+            {
+              "id": "335785dfb0948cb4d5b0b761316e4199f0892739fc93689a2c7e163bfcfa3d68",
+              "bbox": [
+                36,
+                3,
+                44,
+                11
+              ],
+              "point": [
+                40,
+                7
+              ],
+              "descriptor": {
+                "palette": 6,
+                "width": 3,
+                "height": 3,
+                "mask": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    1,
+                    1
+                  ],
+                  [
+                    1,
+                    2
+                  ],
+                  [
+                    2,
+                    0
+                  ]
+                ]
+              },
+              "source_ref": "typed-material-reference:epoch:1:revision:3:frame:fac29c0c53137b37"
+            },
+            {
+              "id": "a15bd29f43b5f0254fe951862e23d5e97d6e35e7c8422e4532138ee5c6ef299b",
+              "bbox": [
+                53,
+                3,
+                61,
+                11
+              ],
+              "point": [
+                56,
+                7
+              ],
+              "descriptor": {
+                "palette": 12,
+                "width": 3,
+                "height": 3,
+                "mask": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    1,
+                    2
+                  ],
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    2,
+                    2
+                  ]
+                ]
+              },
+              "source_ref": "typed-material-reference:epoch:1:revision:3:frame:fac29c0c53137b37"
+            }
+          ]
+        }
+      },
+      "channels": {
+        "Why": {
+          "legacy": "A new piece appeared after the original pieces disappeared. It contains their marks, so SIC tests whether it releases pieces for the frames.",
+          "previousComposed": "The new piece contains the mark of the earlier piece so check whether the new piece releases the smaller piece.",
+          "candidate": "Action 2 showed the new piece at pixel (17, 35). 2 earlier pieces disappeared. The piece at pixel (17, 35) contains the internal marks of both pieces. 4 open frames need the pieces. Click at pixel (17, 35) tests the release of the smaller pieces.",
+          "candidateSha256": "1fd61d6034ab56bf1256fe1ac7be42708d3a61787e1bd47c27165ad537b9f890",
+          "disposition": "pending_native_same_action_review"
+        },
+        "Check": {
+          "legacy": "Look for smaller pieces that retain the earlier marks.",
+          "previousComposed": null,
+          "candidate": "Check whether the smaller pieces contain the internal marks of the earlier pieces.",
+          "candidateSha256": "fa59c87ab6025e1d7cc6eaf8a66e7945a93647763bbbeb8a0a45b217d157b699",
+          "disposition": "pending_native_same_action_review"
+        },
+        "Observed": {
+          "sourcePhysicalReturn": "2 smaller pieces were matched to marks from the combined piece.",
+          "producerChanged": false,
+          "disposition": "common_renderer_hold_preserved"
+        }
+      }
+    },
+    {
+      "id": "LIFE:L1:component-action:4",
+      "sequence": 4,
+      "level": 1,
+      "strategy": "select_produced_piece",
+      "sourceScope": "Current producer recomputed on retained public component frames. The 28 commands match F; only the A1/A2 public decision-frame hashes were separately checked against the F sample corpus. This is not a new native replay.",
+      "command": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 12,
+          "y": 21
+        }
+      },
+      "decisionRef": "typed-material-reference:epoch:1:revision:4:frame:688f1dc8e8401919",
+      "proof": {
+        "fixture": "tests/fixtures/sic-material-discovery-public.json.gz",
+        "packetIndex": 3,
+        "decisionFrame": "688f1dc8e8401919",
+        "afterFrame": "13a34cbb674ceb63"
+      },
+      "retainedEvidence": [
+        "typed-material-reference:epoch:1:revision:4:frame:688f1dc8e8401919",
+        "typed-material-reference:epoch:1:revision:2:frame:56245e0145509046",
+        "typed-material-reference:epoch:1:revision:3:frame:fac29c0c53137b37"
+      ],
+      "retainedFacts": {
+        "strategy": "select_produced_piece",
+        "marked": false,
+        "replacement": false,
+        "fringe": null,
+        "carriers": 2,
+        "recalled": false,
+        "reorient": false,
+        "measuredTurn": null,
+        "totalTurns": null,
+        "pieceTurns": null,
+        "source": false,
+        "targetColor": 10,
+        "openRequests": 4,
+        "marks": [
+          [
+            0,
+            -1,
+            -1
+          ],
+          [
+            5,
+            1,
+            1
+          ]
+        ],
+        "material": {
+          "selectedPiece": {
+            "id": "00243f61211c118092766400bb86f046cf2fea032a87b1b21b16ab6cf40413ec",
+            "bbox": [
+              11,
+              20,
+              13,
+              22
+            ],
+            "center": [
+              12,
+              21
+            ],
+            "point": [
+              12,
+              21
+            ],
+            "marks": [
+              [
+                0,
+                -1,
+                -1
+              ],
+              [
+                5,
+                1,
+                1
+              ]
+            ],
+            "core_signature": "f01fb444b02b5d01694dee73167fc851010b6fd96446b4cd08e13390ff7a58c9",
+            "body_palette": 10,
+            "source_ref": "typed-material-reference:epoch:1:revision:4:frame:688f1dc8e8401919",
+            "source_occurrence": "5c9b297173c354c946d421c998cb9b38f6cabd04882ec013542366f331e3335e",
+            "compatible_source_occurrences": [
+              "5c9b297173c354c946d421c998cb9b38f6cabd04882ec013542366f331e3335e"
+            ],
+            "lineage_status": "unique_observed_match"
+          },
+          "matchingFrame": {
+            "id": "fc914b89a931a4a7424d9ce0592edd9acc3c34140cc2cfb8c3aca0a3115c5f01",
+            "bbox": [
+              20,
+              3,
+              28,
+              11
+            ],
+            "point": [
+              24,
+              7
+            ],
+            "descriptor": {
+              "palette": 10,
+              "width": 3,
+              "height": 3,
+              "mask": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  1
+                ]
+              ]
+            },
+            "source_ref": "typed-material-reference:epoch:1:revision:4:frame:688f1dc8e8401919"
+          },
+          "recipe": null,
+          "selection": null,
+          "assignment": null,
+          "alreadyFilled": [],
+          "effect": "selection_test"
+        }
+      },
+      "channels": {
+        "Why": {
+          "legacy": "Only one open frame shows the same color as the body of this piece. SIC tests that match. The candidate frame is at row 8, column 25.",
+          "previousComposed": "The cyan color of the piece matches 1 open frame.",
+          "candidate": "The color of the piece at pixel (13, 22) matches 1 open frame. The matching frame is at pixel (25, 8). Click at pixel (13, 22) tests the selection of the piece at pixel (13, 22).",
+          "candidateSha256": "7afb8b1206f4af0eef983277387819251731524463d328e6d3ccee8f9c5923b5",
+          "disposition": "pending_native_same_action_review"
+        },
+        "Check": {
+          "legacy": "Check for a selection mark around this piece while the piece itself stays in place.",
+          "previousComposed": null,
+          "candidate": "Check whether a mark appears around the piece at pixel (13, 22). Check whether the internal marks of the piece at pixel (13, 22) stay in place. Check whether the piece at pixel (13, 22) stays at pixel (13, 22).",
+          "candidateSha256": "7864029c7d4c5a039e996b7bab4cea22870d87d24742cd374ee2689f83e995a3",
+          "disposition": "pending_native_same_action_review"
+        },
+        "Observed": {
+          "sourcePhysicalReturn": "The change was confined to the area around the selected piece. Its internal marks stayed in place.",
+          "producerChanged": false,
+          "disposition": "common_renderer_hold_preserved"
+        }
+      }
+    },
+    {
+      "id": "LIFE:L1:component-action:5",
+      "sequence": 5,
+      "level": 1,
+      "strategy": "deliver_produced_piece",
+      "sourceScope": "Current producer recomputed on retained public component frames. The 28 commands match F; only the A1/A2 public decision-frame hashes were separately checked against the F sample corpus. This is not a new native replay.",
+      "command": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 24,
+          "y": 7
+        }
+      },
+      "decisionRef": "typed-material-reference:epoch:1:revision:5:frame:13a34cbb674ceb63",
+      "proof": {
+        "fixture": "tests/fixtures/sic-material-discovery-public.json.gz",
+        "packetIndex": 4,
+        "decisionFrame": "13a34cbb674ceb63",
+        "afterFrame": "14048333521ab8dd"
+      },
+      "retainedEvidence": [
+        "typed-material-reference:epoch:1:revision:5:frame:13a34cbb674ceb63",
+        "typed-material-reference:epoch:1:revision:2:frame:56245e0145509046",
+        "typed-material-reference:epoch:1:revision:3:frame:fac29c0c53137b37",
+        "typed-material-reference:epoch:1:revision:4:frame:688f1dc8e8401919"
+      ],
+      "retainedFacts": {
+        "strategy": "deliver_produced_piece",
+        "marked": false,
+        "replacement": false,
+        "fringe": null,
+        "carriers": 2,
+        "recalled": false,
+        "reorient": false,
+        "measuredTurn": null,
+        "totalTurns": null,
+        "pieceTurns": null,
+        "source": false,
+        "targetColor": 10,
+        "openRequests": 4,
+        "marks": [
+          [
+            0,
+            -1,
+            -1
+          ],
+          [
+            5,
+            1,
+            1
+          ]
+        ],
+        "material": {
+          "selectedPiece": {
+            "id": "00243f61211c118092766400bb86f046cf2fea032a87b1b21b16ab6cf40413ec",
+            "bbox": [
+              11,
+              20,
+              13,
+              22
+            ],
+            "center": [
+              12,
+              21
+            ],
+            "point": [
+              12,
+              21
+            ],
+            "marks": [
+              [
+                0,
+                -1,
+                -1
+              ],
+              [
+                5,
+                1,
+                1
+              ]
+            ],
+            "core_signature": "f01fb444b02b5d01694dee73167fc851010b6fd96446b4cd08e13390ff7a58c9",
+            "body_palette": 10,
+            "source_ref": "typed-material-reference:epoch:1:revision:4:frame:688f1dc8e8401919",
+            "source_occurrence": "5c9b297173c354c946d421c998cb9b38f6cabd04882ec013542366f331e3335e",
+            "compatible_source_occurrences": [
+              "5c9b297173c354c946d421c998cb9b38f6cabd04882ec013542366f331e3335e"
+            ],
+            "lineage_status": "unique_observed_match"
+          },
+          "matchingFrame": {
+            "id": "fc914b89a931a4a7424d9ce0592edd9acc3c34140cc2cfb8c3aca0a3115c5f01",
+            "bbox": [
+              20,
+              3,
+              28,
+              11
+            ],
+            "point": [
+              24,
+              7
+            ],
+            "descriptor": {
+              "palette": 10,
+              "width": 3,
+              "height": 3,
+              "mask": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  1
+                ]
+              ]
+            },
+            "source_ref": "typed-material-reference:epoch:1:revision:5:frame:13a34cbb674ceb63"
+          },
+          "recipe": null,
+          "selection": {
+            "kind": "child",
+            "pieceId": "00243f61211c118092766400bb86f046cf2fea032a87b1b21b16ab6cf40413ec",
+            "box": [
+              11,
+              20,
+              13,
+              22
+            ],
+            "beforeRef": "typed-material-reference:epoch:1:revision:4:frame:688f1dc8e8401919",
+            "afterRef": "typed-material-reference:epoch:1:revision:5:frame:13a34cbb674ceb63"
+          },
+          "assignment": null,
+          "alreadyFilled": [],
+          "effect": "delivery_test"
+        }
+      },
+      "channels": {
+        "Why": {
+          "legacy": "Only one open frame shows the same color as the body of this piece. SIC tests that match. The candidate frame is at row 8, column 25.",
+          "previousComposed": "The cyan color of the piece matches 1 open frame.",
+          "candidate": "The color of the piece at pixel (13, 22) matches 1 open frame. The matching frame is at pixel (25, 8). Action 4 showed a mark around the piece at pixel (13, 22). Click at pixel (25, 8) tests the delivery of the piece at pixel (13, 22) to the matching frame at pixel (25, 8).",
+          "candidateSha256": "7574a8ca22f7f15a5092005dbe6f4fbfef3d57c2352d2ce6d0c491bf454f8143",
+          "disposition": "pending_native_same_action_review"
+        },
+        "Check": {
+          "legacy": "Check whether the piece’s marks leave its original position and appear inside the selected frame.",
+          "previousComposed": null,
+          "candidate": "Check whether the internal marks of the piece at pixel (13, 22) disappear. Check whether the same marks appear in the matching frame at pixel (25, 8).",
+          "candidateSha256": "d4ecc47c5453f79b1be9877b7b88c883216b00d61cee37d4cb7634ec0ae0dcac",
+          "disposition": "pending_native_same_action_review"
+        },
+        "Observed": {
+          "sourcePhysicalReturn": "The piece’s internal marks appear inside the targeted frame and disappear from their original position. SIC records this pairing for later pieces with the same marks.",
+          "producerChanged": false,
+          "disposition": "common_renderer_hold_preserved"
+        }
+      }
+    },
+    {
+      "id": "LIFE:L1:component-action:6",
+      "sequence": 6,
+      "level": 1,
+      "strategy": "select_produced_piece",
+      "sourceScope": "Current producer recomputed on retained public component frames. The 28 commands match F; only the A1/A2 public decision-frame hashes were separately checked against the F sample corpus. This is not a new native replay.",
+      "command": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 19,
+          "y": 21
+        }
+      },
+      "decisionRef": "typed-material-reference:epoch:1:revision:6:frame:14048333521ab8dd",
+      "proof": {
+        "fixture": "tests/fixtures/sic-material-discovery-public.json.gz",
+        "packetIndex": 5,
+        "decisionFrame": "14048333521ab8dd",
+        "afterFrame": "2e9d9f2241532207"
+      },
+      "retainedEvidence": [
+        "typed-material-reference:epoch:1:revision:6:frame:14048333521ab8dd",
+        "typed-material-reference:epoch:1:revision:2:frame:56245e0145509046",
+        "typed-material-reference:epoch:1:revision:3:frame:fac29c0c53137b37",
+        "typed-material-reference:epoch:1:revision:4:frame:688f1dc8e8401919",
+        "typed-material-reference:epoch:1:revision:5:frame:13a34cbb674ceb63"
+      ],
+      "retainedFacts": {
+        "strategy": "select_produced_piece",
+        "marked": false,
+        "replacement": false,
+        "fringe": null,
+        "carriers": 2,
+        "recalled": false,
+        "reorient": false,
+        "measuredTurn": null,
+        "totalTurns": null,
+        "pieceTurns": null,
+        "source": false,
+        "targetColor": 12,
+        "openRequests": 3,
+        "marks": [
+          [
+            0,
+            1,
+            -1
+          ],
+          [
+            5,
+            -1,
+            1
+          ]
+        ],
+        "material": {
+          "selectedPiece": {
+            "id": "f7be100150174612d8a2fc86b5699634136f29e42d42e9f47ea5abc82f97cbca",
+            "bbox": [
+              19,
+              20,
+              21,
+              22
+            ],
+            "center": [
+              20,
+              21
+            ],
+            "point": [
+              19,
+              21
+            ],
+            "marks": [
+              [
+                0,
+                1,
+                -1
+              ],
+              [
+                5,
+                -1,
+                1
+              ]
+            ],
+            "core_signature": "20403372c5db7ef02d9c76f8d94b8d3c786fb96a3d4009a920521fcfd71f203f",
+            "body_palette": 12,
+            "source_ref": "typed-material-reference:epoch:1:revision:4:frame:688f1dc8e8401919",
+            "source_occurrence": "567440b1035185188920d633394f8340b2e85dab305c8a589f19afe00b7b8ffc",
+            "compatible_source_occurrences": [
+              "567440b1035185188920d633394f8340b2e85dab305c8a589f19afe00b7b8ffc"
+            ],
+            "lineage_status": "unique_observed_match"
+          },
+          "matchingFrame": {
+            "id": "a15bd29f43b5f0254fe951862e23d5e97d6e35e7c8422e4532138ee5c6ef299b",
+            "bbox": [
+              53,
+              3,
+              61,
+              11
+            ],
+            "point": [
+              56,
+              7
+            ],
+            "descriptor": {
+              "palette": 12,
+              "width": 3,
+              "height": 3,
+              "mask": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  0
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ]
+            },
+            "source_ref": "typed-material-reference:epoch:1:revision:6:frame:14048333521ab8dd"
+          },
+          "recipe": null,
+          "selection": null,
+          "assignment": null,
+          "alreadyFilled": [
+            [
+              20,
+              3,
+              28,
+              11
+            ]
+          ],
+          "effect": "selection_test"
+        }
+      },
+      "channels": {
+        "Why": {
+          "legacy": "Only one open frame shows the same color as the body of this piece. SIC tests that match. The candidate frame is at row 8, column 57.",
+          "previousComposed": "The orange color of the piece matches 1 open frame.",
+          "candidate": "The color of the piece at pixel (20, 22) matches 1 open frame. The matching frame is at pixel (57, 8). Click at pixel (20, 22) tests the selection of the piece at pixel (20, 22).",
+          "candidateSha256": "674548a905de52e21cde59984069d08bc307a4a162b9a95f6367b1dbbc895289",
+          "disposition": "pending_native_same_action_review"
+        },
+        "Check": {
+          "legacy": "Check for a selection mark around this piece while the piece itself stays in place.",
+          "previousComposed": null,
+          "candidate": "Check whether a mark appears around the piece at pixel (20, 22). Check whether the internal marks of the piece at pixel (20, 22) stay in place. Check whether the piece at pixel (20, 22) stays at pixel (20, 22).",
+          "candidateSha256": "7ed1d65d8ea96c07881260c91877a4be2dee4b1c14d82134973300a51b54b162",
+          "disposition": "pending_native_same_action_review"
+        },
+        "Observed": {
+          "sourcePhysicalReturn": "The change was confined to the area around the selected piece. Its internal marks stayed in place.",
+          "producerChanged": false,
+          "disposition": "common_renderer_hold_preserved"
+        }
+      }
+    },
+    {
+      "id": "LIFE:L1:component-action:7",
+      "sequence": 7,
+      "level": 1,
+      "strategy": "deliver_produced_piece",
+      "sourceScope": "Current producer recomputed on retained public component frames. The 28 commands match F; only the A1/A2 public decision-frame hashes were separately checked against the F sample corpus. This is not a new native replay.",
+      "command": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 56,
+          "y": 7
+        }
+      },
+      "decisionRef": "typed-material-reference:epoch:1:revision:7:frame:2e9d9f2241532207",
+      "proof": {
+        "fixture": "tests/fixtures/sic-material-discovery-public.json.gz",
+        "packetIndex": 6,
+        "decisionFrame": "2e9d9f2241532207",
+        "afterFrame": "e39e08b3441b4a9c"
+      },
+      "retainedEvidence": [
+        "typed-material-reference:epoch:1:revision:7:frame:2e9d9f2241532207",
+        "typed-material-reference:epoch:1:revision:3:frame:fac29c0c53137b37",
+        "typed-material-reference:epoch:1:revision:4:frame:688f1dc8e8401919",
+        "typed-material-reference:epoch:1:revision:5:frame:13a34cbb674ceb63",
+        "typed-material-reference:epoch:1:revision:6:frame:14048333521ab8dd"
+      ],
+      "retainedFacts": {
+        "strategy": "deliver_produced_piece",
+        "marked": false,
+        "replacement": false,
+        "fringe": null,
+        "carriers": 2,
+        "recalled": false,
+        "reorient": false,
+        "measuredTurn": null,
+        "totalTurns": null,
+        "pieceTurns": null,
+        "source": false,
+        "targetColor": 12,
+        "openRequests": 3,
+        "marks": [
+          [
+            0,
+            1,
+            -1
+          ],
+          [
+            5,
+            -1,
+            1
+          ]
+        ],
+        "material": {
+          "selectedPiece": {
+            "id": "f7be100150174612d8a2fc86b5699634136f29e42d42e9f47ea5abc82f97cbca",
+            "bbox": [
+              19,
+              20,
+              21,
+              22
+            ],
+            "center": [
+              20,
+              21
+            ],
+            "point": [
+              19,
+              21
+            ],
+            "marks": [
+              [
+                0,
+                1,
+                -1
+              ],
+              [
+                5,
+                -1,
+                1
+              ]
+            ],
+            "core_signature": "20403372c5db7ef02d9c76f8d94b8d3c786fb96a3d4009a920521fcfd71f203f",
+            "body_palette": 12,
+            "source_ref": "typed-material-reference:epoch:1:revision:4:frame:688f1dc8e8401919",
+            "source_occurrence": "567440b1035185188920d633394f8340b2e85dab305c8a589f19afe00b7b8ffc",
+            "compatible_source_occurrences": [
+              "567440b1035185188920d633394f8340b2e85dab305c8a589f19afe00b7b8ffc"
+            ],
+            "lineage_status": "unique_observed_match"
+          },
+          "matchingFrame": {
+            "id": "a15bd29f43b5f0254fe951862e23d5e97d6e35e7c8422e4532138ee5c6ef299b",
+            "bbox": [
+              53,
+              3,
+              61,
+              11
+            ],
+            "point": [
+              56,
+              7
+            ],
+            "descriptor": {
+              "palette": 12,
+              "width": 3,
+              "height": 3,
+              "mask": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  0
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ]
+            },
+            "source_ref": "typed-material-reference:epoch:1:revision:7:frame:2e9d9f2241532207"
+          },
+          "recipe": null,
+          "selection": {
+            "kind": "child",
+            "pieceId": "f7be100150174612d8a2fc86b5699634136f29e42d42e9f47ea5abc82f97cbca",
+            "box": [
+              19,
+              20,
+              21,
+              22
+            ],
+            "beforeRef": "typed-material-reference:epoch:1:revision:6:frame:14048333521ab8dd",
+            "afterRef": "typed-material-reference:epoch:1:revision:7:frame:2e9d9f2241532207"
+          },
+          "assignment": null,
+          "alreadyFilled": [
+            [
+              20,
+              3,
+              28,
+              11
+            ]
+          ],
+          "effect": "delivery_test"
+        }
+      },
+      "channels": {
+        "Why": {
+          "legacy": "Only one open frame shows the same color as the body of this piece. SIC tests that match. The candidate frame is at row 8, column 57.",
+          "previousComposed": "The orange color of the piece matches 1 open frame.",
+          "candidate": "The color of the piece at pixel (20, 22) matches 1 open frame. The matching frame is at pixel (57, 8). Action 6 showed a mark around the piece at pixel (20, 22). Click at pixel (57, 8) tests the delivery of the piece at pixel (20, 22) to the matching frame at pixel (57, 8).",
+          "candidateSha256": "a40a90bcc23365a61e506576cee2faaf737e82a7d7119cbe2872ad9974cf019b",
+          "disposition": "pending_native_same_action_review"
+        },
+        "Check": {
+          "legacy": "Check whether the piece’s marks leave its original position and appear inside the selected frame.",
+          "previousComposed": null,
+          "candidate": "Check whether the internal marks of the piece at pixel (20, 22) disappear. Check whether the same marks appear in the matching frame at pixel (57, 8). Check whether the filled frame at pixel (21, 4) stays unchanged.",
+          "candidateSha256": "e909ac06a0ea955174ef7b96f1b4060d9a4795ce600cf86c00b36ad929141277",
+          "disposition": "pending_native_same_action_review"
+        },
+        "Observed": {
+          "sourcePhysicalReturn": "The piece’s internal marks appear inside the targeted frame and disappear from their original position. Previously filled frames stay the same. SIC records this pairing for later pieces with the same marks.",
+          "producerChanged": false,
+          "disposition": "common_renderer_hold_preserved"
+        }
+      }
+    },
+    {
+      "id": "LIFE:L2:component-action:18",
+      "sequence": 18,
+      "level": 2,
+      "strategy": "select_produced_piece",
+      "sourceScope": "Current producer recomputed on retained public component frames. The 28 commands match F; only the A1/A2 public decision-frame hashes were separately checked against the F sample corpus. This is not a new native replay.",
+      "command": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 43,
+          "y": 21
+        }
+      },
+      "decisionRef": "typed-material-reference:epoch:2:revision:18:frame:fbdb1aba2e8ab343",
+      "proof": {
+        "fixture": "tests/fixtures/sic-material-discovery-public.json.gz",
+        "packetIndex": 17,
+        "decisionFrame": "fbdb1aba2e8ab343",
+        "afterFrame": "c4d26cd223b4b73a"
+      },
+      "retainedEvidence": [
+        "typed-material-reference:epoch:2:revision:18:frame:fbdb1aba2e8ab343",
+        "typed-material-reference:epoch:2:revision:16:frame:06a7719fa5f56ff2",
+        "typed-material-reference:epoch:2:revision:17:frame:9867cb552f5725d5",
+        "typed-material-reference:epoch:1:revision:11:frame:74c0c78d531d3b38",
+        "typed-material-reference:epoch:1:revision:12:frame:5c6e6f32b8c72a1c",
+        "typed-material-reference:epoch:1:revision:13:frame:5ea8fd0bde0792e4"
+      ],
+      "retainedFacts": {
+        "strategy": "select_produced_piece",
+        "marked": false,
+        "replacement": false,
+        "fringe": null,
+        "carriers": 2,
+        "recalled": true,
+        "reorient": false,
+        "measuredTurn": null,
+        "totalTurns": null,
+        "pieceTurns": null,
+        "source": false,
+        "targetColor": 2,
+        "openRequests": 4,
+        "marks": [
+          [
+            0,
+            0,
+            -1
+          ],
+          [
+            5,
+            0,
+            1
+          ]
+        ],
+        "material": {
+          "selectedPiece": {
+            "id": "ac4156cc03ad2d46e5d95cdb2b76d699e8d844660e309d7368f0f2d54ed04bbe",
+            "bbox": [
+              43,
+              20,
+              45,
+              22
+            ],
+            "center": [
+              44,
+              21
+            ],
+            "point": [
+              43,
+              21
+            ],
+            "marks": [
+              [
+                0,
+                0,
+                -1
+              ],
+              [
+                5,
+                0,
+                1
+              ]
+            ],
+            "core_signature": "34ec64398e4e1f52528cc7da1443d864d4c25fae5bfb7475563899906fb72955",
+            "body_palette": 2,
+            "source_ref": "typed-material-reference:epoch:2:revision:18:frame:fbdb1aba2e8ab343",
+            "source_occurrence": "ab42e8118be8a11e87bb3d44ca2eed1513b97fc1898f628019abc59b5c599b56",
+            "compatible_source_occurrences": [
+              "ab42e8118be8a11e87bb3d44ca2eed1513b97fc1898f628019abc59b5c599b56"
+            ],
+            "lineage_status": "unique_observed_match"
+          },
+          "matchingFrame": {
+            "id": "c3614d05b5de179ebf53c5e02283184a55fad86a6e2c69e618349dc57d26d8fd",
+            "bbox": [
+              20,
+              3,
+              28,
+              11
+            ],
+            "point": [
+              24,
+              7
+            ],
+            "descriptor": {
+              "palette": 6,
+              "width": 3,
+              "height": 3,
+              "mask": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  0
+                ]
+              ]
+            },
+            "source_ref": "typed-material-reference:epoch:2:revision:18:frame:fbdb1aba2e8ab343"
+          },
+          "recipe": {
+            "core": "6ffbe12dad97c84ac5aed8311563af34647c92d6c8321580bd2ec71c737aeb59",
+            "destination": {
+              "palette": 6,
+              "width": 3,
+              "height": 3,
+              "mask": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  0
+                ]
+              ]
+            },
+            "evidence": [
+              "typed-material-reference:epoch:1:revision:11:frame:74c0c78d531d3b38",
+              "typed-material-reference:epoch:1:revision:12:frame:5c6e6f32b8c72a1c",
+              "typed-material-reference:epoch:1:revision:13:frame:5ea8fd0bde0792e4"
+            ]
+          },
+          "selection": null,
+          "assignment": null,
+          "alreadyFilled": [],
+          "effect": "selection_test"
+        }
+      },
+      "channels": {
+        "Why": {
+          "legacy": "An earlier delivery linked this arrangement of internal marks to this type of frame. The candidate frame is at row 8, column 25.",
+          "previousComposed": "The earlier delivery connected the internal mark and the matching frame.",
+          "candidate": "The internal marks of the piece at pixel (44, 22) match the recorded pattern. The earlier delivery connected the internal marks to the type of the frame. The current orientation matches the earlier delivery. The matching frame is at pixel (25, 8). Click at pixel (44, 22) tests the selection of the piece at pixel (44, 22).",
+          "candidateSha256": "1b0653ddb736d157d901d7284917c4886a8c31d2c9310e10a68109a864e5afd7",
+          "disposition": "pending_native_same_action_review"
+        },
+        "Check": {
+          "legacy": "Check for a selection mark around this piece while the piece itself stays in place.",
+          "previousComposed": null,
+          "candidate": "Check whether a mark appears around the piece at pixel (44, 22). Check whether the internal marks of the piece at pixel (44, 22) stay in place. Check whether the piece at pixel (44, 22) stays at pixel (44, 22).",
+          "candidateSha256": "454889e119eae7e0853a4c7dec8457152ba4916a782cd725188d4850c974b136",
+          "disposition": "pending_native_same_action_review"
+        },
+        "Observed": {
+          "sourcePhysicalReturn": "The change was confined to the area around the selected piece. Its internal marks stayed in place.",
+          "producerChanged": false,
+          "disposition": "common_renderer_hold_preserved"
+        }
+      }
+    },
+    {
+      "id": "LIFE:L2:component-action:19",
+      "sequence": 19,
+      "level": 2,
+      "strategy": "deliver_produced_piece",
+      "sourceScope": "Current producer recomputed on retained public component frames. The 28 commands match F; only the A1/A2 public decision-frame hashes were separately checked against the F sample corpus. This is not a new native replay.",
+      "command": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 24,
+          "y": 7
+        }
+      },
+      "decisionRef": "typed-material-reference:epoch:2:revision:19:frame:c4d26cd223b4b73a",
+      "proof": {
+        "fixture": "tests/fixtures/sic-material-discovery-public.json.gz",
+        "packetIndex": 18,
+        "decisionFrame": "c4d26cd223b4b73a",
+        "afterFrame": "dd61abeb389388da"
+      },
+      "retainedEvidence": [
+        "typed-material-reference:epoch:2:revision:19:frame:c4d26cd223b4b73a",
+        "typed-material-reference:epoch:2:revision:16:frame:06a7719fa5f56ff2",
+        "typed-material-reference:epoch:2:revision:17:frame:9867cb552f5725d5",
+        "typed-material-reference:epoch:2:revision:18:frame:fbdb1aba2e8ab343",
+        "typed-material-reference:epoch:1:revision:11:frame:74c0c78d531d3b38",
+        "typed-material-reference:epoch:1:revision:12:frame:5c6e6f32b8c72a1c",
+        "typed-material-reference:epoch:1:revision:13:frame:5ea8fd0bde0792e4"
+      ],
+      "retainedFacts": {
+        "strategy": "deliver_produced_piece",
+        "marked": false,
+        "replacement": false,
+        "fringe": null,
+        "carriers": 2,
+        "recalled": true,
+        "reorient": false,
+        "measuredTurn": null,
+        "totalTurns": null,
+        "pieceTurns": null,
+        "source": false,
+        "targetColor": 2,
+        "openRequests": 4,
+        "marks": [
+          [
+            0,
+            0,
+            -1
+          ],
+          [
+            5,
+            0,
+            1
+          ]
+        ],
+        "material": {
+          "selectedPiece": {
+            "id": "ac4156cc03ad2d46e5d95cdb2b76d699e8d844660e309d7368f0f2d54ed04bbe",
+            "bbox": [
+              43,
+              20,
+              45,
+              22
+            ],
+            "center": [
+              44,
+              21
+            ],
+            "point": [
+              43,
+              21
+            ],
+            "marks": [
+              [
+                0,
+                0,
+                -1
+              ],
+              [
+                5,
+                0,
+                1
+              ]
+            ],
+            "core_signature": "34ec64398e4e1f52528cc7da1443d864d4c25fae5bfb7475563899906fb72955",
+            "body_palette": 2,
+            "source_ref": "typed-material-reference:epoch:2:revision:18:frame:fbdb1aba2e8ab343",
+            "source_occurrence": "ab42e8118be8a11e87bb3d44ca2eed1513b97fc1898f628019abc59b5c599b56",
+            "compatible_source_occurrences": [
+              "ab42e8118be8a11e87bb3d44ca2eed1513b97fc1898f628019abc59b5c599b56"
+            ],
+            "lineage_status": "unique_observed_match"
+          },
+          "matchingFrame": {
+            "id": "c3614d05b5de179ebf53c5e02283184a55fad86a6e2c69e618349dc57d26d8fd",
+            "bbox": [
+              20,
+              3,
+              28,
+              11
+            ],
+            "point": [
+              24,
+              7
+            ],
+            "descriptor": {
+              "palette": 6,
+              "width": 3,
+              "height": 3,
+              "mask": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  0
+                ]
+              ]
+            },
+            "source_ref": "typed-material-reference:epoch:2:revision:19:frame:c4d26cd223b4b73a"
+          },
+          "recipe": {
+            "core": "6ffbe12dad97c84ac5aed8311563af34647c92d6c8321580bd2ec71c737aeb59",
+            "destination": {
+              "palette": 6,
+              "width": 3,
+              "height": 3,
+              "mask": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  0
+                ]
+              ]
+            },
+            "evidence": [
+              "typed-material-reference:epoch:1:revision:11:frame:74c0c78d531d3b38",
+              "typed-material-reference:epoch:1:revision:12:frame:5c6e6f32b8c72a1c",
+              "typed-material-reference:epoch:1:revision:13:frame:5ea8fd0bde0792e4"
+            ]
+          },
+          "selection": {
+            "kind": "child",
+            "pieceId": "ac4156cc03ad2d46e5d95cdb2b76d699e8d844660e309d7368f0f2d54ed04bbe",
+            "box": [
+              43,
+              20,
+              45,
+              22
+            ],
+            "beforeRef": "typed-material-reference:epoch:2:revision:18:frame:fbdb1aba2e8ab343",
+            "afterRef": "typed-material-reference:epoch:2:revision:19:frame:c4d26cd223b4b73a"
+          },
+          "assignment": null,
+          "alreadyFilled": [],
+          "effect": "delivery_test"
+        }
+      },
+      "channels": {
+        "Why": {
+          "legacy": "An earlier delivery linked this arrangement of internal marks to this type of frame. The candidate frame is at row 8, column 25.",
+          "previousComposed": "The earlier delivery connected the internal mark and the matching frame.",
+          "candidate": "The internal marks of the piece at pixel (44, 22) match the recorded pattern. The earlier delivery connected the internal marks to the type of the frame. The current orientation matches the earlier delivery. The matching frame is at pixel (25, 8). Action 18 showed a mark around the piece at pixel (44, 22). Click at pixel (25, 8) tests the delivery of the piece at pixel (44, 22) to the matching frame at pixel (25, 8).",
+          "candidateSha256": "069f7acfe1651590897c7ee22f424be1a9e5861abe7497085eeb466884ffb8b2",
+          "disposition": "pending_native_same_action_review"
+        },
+        "Check": {
+          "legacy": "Check whether the piece’s marks leave its original position and appear inside the selected frame.",
+          "previousComposed": null,
+          "candidate": "Check whether the internal marks of the piece at pixel (44, 22) disappear. Check whether the same marks appear in the matching frame at pixel (25, 8).",
+          "candidateSha256": "91ebaf730113432eb065e282d6620cb43fef7aebbf0fc1389a9d7fd6ddbbd76f",
+          "disposition": "pending_native_same_action_review"
+        },
+        "Observed": {
+          "sourcePhysicalReturn": "The piece’s internal marks appear inside the targeted frame and disappear from their original position. SIC records this pairing for later pieces with the same marks.",
+          "producerChanged": false,
+          "disposition": "common_renderer_hold_preserved"
+        }
+      }
+    }
+  ],
+  "commonIssuesKept": [
+    "Actual selection, two-source replacement and mark transfer remain lost in generic pixel-count/official-completion Observed. See COMMON-INTEGRATION.md; no common correction or admission here."
+  ],
+  "admission": {
+    "registryEdited": false,
+    "admittedChannels": [],
+    "reason": "Candidate source has not yet been replayed natively from L1."
+  },
+  "nextAction": "Freeze the four LIFE source/test files and replay LIFE from L1 through all six levels. Require the F trace of 139 actions and level counts [14,14,18,27,33,33], same budgets and no untraceable/future proof. Read A1→A7 as the selection/combination/release chain, then the actual selection/turn sequence leading to A139. Compare Why and Check independently with inherited same-action text and keep Observed orange until the common physical-return integration."
+}

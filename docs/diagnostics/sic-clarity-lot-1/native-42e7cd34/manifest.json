@@ -1,0 +1,272 @@
+{
+  "schema": "sic.clarity-lot-1-manifest.v1",
+  "sourceSha": "42e7cd34789dd5807f255b8952930dd635c1bd3d",
+  "sourcePolicy": "Exact pushed commit measured before and after; one worker and serial games from L1",
+  "sourceDirty": false,
+  "checkoutDirty": false,
+  "request": {
+    "schema": "sic.clarity-lot-1-request.v1",
+    "requestId": "series-03-cd82-dc22-etag-preparation-and-contact",
+    "branch": "codex/sic-clarity-lot-1",
+    "baseSha": "966661d1a2537918c5bb9be20f980efafdabd2ef",
+    "baselineSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+    "games": [
+      "CD82",
+      "DC22",
+      "ETAG"
+    ],
+    "references": {
+      "path": "docs/architecture/sic-replay-reference-levels-20261126.json",
+      "sha256": "6e5332322bd7d46e8f25babc72eafd086059f65984931e6b3c3277303f482f56"
+    },
+    "unitTests": [
+      "tests/sic-choice-surface-copy-rationale.test.ts",
+      "tests/sic-choice-visual-rationales.test.ts",
+      "tests/sic-choice-surface-rationale.test.ts",
+      "tests/sic-choice-cavity-access-rationale.test.ts",
+      "tests/sic-choice-route-rationales.test.ts",
+      "tests/sic-choice-motion-rationales.test.ts",
+      "tests/v6-selected-rigid-native.test.ts"
+    ],
+    "scope": "Three lot-owned producer corrections. Read F receipts and sampled reviews before this replay. Capture all current fields, every public before/after frame and the unchanged L1-to-completion trajectory at F budgets. No automatic admission or rating; no full campaign or publication.",
+    "nextAction": "Verify TypeScript, the requested tests, all 18 F trajectory prefixes and full traces. Read CD82 A1-A111, DC22 A1-A630 and ETAG A1-A274 chronologically, comparing Why, Check and Observed separately to their retained inherited text.",
+    "printChronologicalReading": true,
+    "previousRun": {
+      "id": 48395000648,
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "nativeStarted": true,
+      "result": "Existing F receipts: CD82 6/6 and 111 actions; DC22 6/6 and 630 actions; ETAG 6/6 and 274 actions. The new lot-owned wording has no native receipt yet."
+    }
+  },
+  "requestSha256": "95e971ea66040572d22562b3ffb2d4a41f97304e7473b89ddecc7d8d0a380988",
+  "frozenSource": {
+    "sourceSha": "42e7cd34789dd5807f255b8952930dd635c1bd3d",
+    "sourceTreeFingerprint": "a7413bc2ed1fab0b2f8ad05599edf9a1da9f0f60bb08e464c2b4791d7b328abc",
+    "files": 1771,
+    "paths": [
+      "src",
+      "scripts",
+      "package.json",
+      "package-lock.json"
+    ]
+  },
+  "baselines": [
+    {
+      "code": "CD82",
+      "path": "docs/diagnostics/sic-choice-rationale-109/candidate-f-native-receipts/CD82.json",
+      "sha256": "b12f8065842ca7360681c6926b8a0e7babeeb1cfffb9ba565b0ff10cb5bf5219",
+      "levels": 6,
+      "actions": 111,
+      "trace": "c57275d5e07b7b408beed7eef9ad330ad6d1081e23dddb6022394c9c1d534380",
+      "levelStats": [
+        {
+          "level": 1,
+          "actions": 9,
+          "prefixHash": "10cfd4ca1bd7a8fbd1ef29cd82b4c79f7724ef3a742cf0e0a40666657de739cd",
+          "budget": {
+            "actions": 80,
+            "activeTimeMs": 90000,
+            "source": "no_level_reference"
+          }
+        },
+        {
+          "level": 2,
+          "actions": 12,
+          "prefixHash": "dc62d05f0dc9f5228a5b372b518fe129daa6921c480bcd27d8f2698ee6acf317",
+          "budget": {
+            "actions": 80,
+            "activeTimeMs": 90000,
+            "source": "no_level_reference"
+          }
+        },
+        {
+          "level": 3,
+          "actions": 22,
+          "prefixHash": "ef238726c6511bc5e849e438ec7ebc18b44c551989b4b8fe890e1a447ec3416f",
+          "budget": {
+            "actions": 80,
+            "activeTimeMs": 90000,
+            "source": "no_level_reference"
+          }
+        },
+        {
+          "level": 4,
+          "actions": 27,
+          "prefixHash": "2925ff4cba9006b6017c1b85fb914fb7ccc0b8c1c1388e3c673a4c5bdf312428",
+          "budget": {
+            "actions": 80,
+            "activeTimeMs": 90000,
+            "source": "no_level_reference"
+          }
+        },
+        {
+          "level": 5,
+          "actions": 19,
+          "prefixHash": "a4d5f4d9c5f21640f6c9cc5aa8978647e3db58f69b41bee64140cb0e3134eaad",
+          "budget": {
+            "actions": 80,
+            "activeTimeMs": 90000,
+            "source": "no_level_reference"
+          }
+        },
+        {
+          "level": 6,
+          "actions": 22,
+          "prefixHash": "c57275d5e07b7b408beed7eef9ad330ad6d1081e23dddb6022394c9c1d534380",
+          "budget": {
+            "actions": 80,
+            "activeTimeMs": 90000,
+            "source": "no_level_reference"
+          }
+        }
+      ]
+    },
+    {
+      "code": "DC22",
+      "path": "docs/diagnostics/sic-choice-rationale-109/candidate-f-native-receipts/DC22.json",
+      "sha256": "d78e59db1cf69a289caceafac4c83fb5a600594f59c36e66119b8ac01d9ba52b",
+      "levels": 6,
+      "actions": 630,
+      "trace": "854ad877ba896c78a9a63fb3e30bf49d1a8778c164861f1fb935abce3c706e36",
+      "levelStats": [
+        {
+          "level": 1,
+          "actions": 22,
+          "prefixHash": "b1b5c16f11a012560f0638c481b4b7d346e4fa119ef5fb943357f3185d5e0c8e",
+          "budget": {
+            "actions": 27,
+            "activeTimeMs": 18000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=DC22; level=1; won=true",
+            "timeBasis": "measured"
+          }
+        },
+        {
+          "level": 2,
+          "actions": 44,
+          "prefixHash": "8773b34b1edba0ca44544949307c9a563b9d9af493488a916c795912a161b910",
+          "budget": {
+            "actions": 53,
+            "activeTimeMs": 34000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=DC22; level=2; won=true",
+            "timeBasis": "measured"
+          }
+        },
+        {
+          "level": 3,
+          "actions": 45,
+          "prefixHash": "0750b95ce856e9bedf3cc4ec9662c081823559bdc232b23788eefe5bf677c11f",
+          "budget": {
+            "actions": 54,
+            "activeTimeMs": 27000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=DC22; level=3; won=true",
+            "timeBasis": "measured"
+          }
+        },
+        {
+          "level": 4,
+          "actions": 76,
+          "prefixHash": "87e1c51418d91b86058950faeac3bbb2dd173f92191a3def59b435a0d2d72cbe",
+          "budget": {
+            "actions": 92,
+            "activeTimeMs": 64000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=DC22; level=4; won=true",
+            "timeBasis": "measured"
+          }
+        },
+        {
+          "level": 5,
+          "actions": 185,
+          "prefixHash": "58c84f6d809d7558184d9a844e5a1058874644183e7f7bf25e5861ea07918509",
+          "budget": {
+            "actions": 215,
+            "activeTimeMs": 228000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=DC22; level=5; won=true",
+            "timeBasis": "measured"
+          }
+        },
+        {
+          "level": 6,
+          "actions": 258,
+          "prefixHash": "854ad877ba896c78a9a63fb3e30bf49d1a8778c164861f1fb935abce3c706e36",
+          "budget": {
+            "actions": 271,
+            "activeTimeMs": 455000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=DC22; level=6; won=true",
+            "timeBasis": "measured"
+          }
+        }
+      ]
+    },
+    {
+      "code": "ETAG",
+      "path": "docs/diagnostics/sic-choice-rationale-109/candidate-f-native-receipts/ETAG.json",
+      "sha256": "7ae15db3b8180e18c895b423aa4d2bd9624a3a9c5333ab94f86eed0d0e71b23f",
+      "levels": 6,
+      "actions": 274,
+      "trace": "07b73e6e24a00c5f06ad367675c145e59bac9681d2e1911becb12e7dfb537baa",
+      "levelStats": [
+        {
+          "level": 1,
+          "actions": 7,
+          "prefixHash": "fa59891322e73aeb1069b27230f36be95d4245bd53e3f195965b5f93c5ec4eaf",
+          "budget": {
+            "actions": 80,
+            "activeTimeMs": 90000,
+            "source": "no_level_reference"
+          }
+        },
+        {
+          "level": 2,
+          "actions": 35,
+          "prefixHash": "7d636c82ddaecf0375ab9e6b1222a1fc06021affc63a7b6fe3cfe54b4ecf6ca9",
+          "budget": {
+            "actions": 80,
+            "activeTimeMs": 90000,
+            "source": "no_level_reference"
+          }
+        },
+        {
+          "level": 3,
+          "actions": 40,
+          "prefixHash": "d07295768a0b2bc02f0e2f83b2a35981e9cb8a8a5fd398016f798aa39378fc47",
+          "budget": {
+            "actions": 80,
+            "activeTimeMs": 90000,
+            "source": "no_level_reference"
+          }
+        },
+        {
+          "level": 4,
+          "actions": 46,
+          "prefixHash": "31ae7fb7d1570f02c405624820c000e1bf22690a3a5d258df6fed4781a530b42",
+          "budget": {
+            "actions": 80,
+            "activeTimeMs": 90000,
+            "source": "no_level_reference"
+          }
+        },
+        {
+          "level": 5,
+          "actions": 66,
+          "prefixHash": "9a40397cfc463edf35081b0e9d464aaa51320605bd9e3696136a85558718b0b2",
+          "budget": {
+            "actions": 80,
+            "activeTimeMs": 90000,
+            "source": "no_level_reference"
+          }
+        },
+        {
+          "level": 6,
+          "actions": 80,
+          "prefixHash": "07b73e6e24a00c5f06ad367675c145e59bac9681d2e1911becb12e7dfb537baa",
+          "budget": {
+            "actions": 80,
+            "activeTimeMs": 90000,
+            "source": "no_level_reference"
+          }
+        }
+      ]
+    }
+  ],
+  "preparedAt": "2026-12-10T04:26:39.845Z"
+}
