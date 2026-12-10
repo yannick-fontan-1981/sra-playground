@@ -11,8 +11,9 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     env:
-      NATIVE: '48645959230'
-      SOURCE: '794863722c106153cb72ec2b82d3593aeeb1bf1a'
+      RENDER_RUN: '48658245285'
+      RENDERER: 'b4c06e03457ad2f24ccd7484181753aba12ed765'
+      SOURCE: 'acbce26b7dcfad396433fdc2c0a75d3d3e466837'
       GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
@@ -33,24 +34,35 @@ jobs:
           import assert from 'node:assert/strict';
           const old=JSON.parse(readFileSync(process.env.RUNNER_TEMP+'/native-registry.json'));
           const current=JSON.parse(readFileSync('src/sic/exact-field-reviews.json'));
-          const shared=JSON.parse(readFileSync('docs/diagnostics/sic-clarity-lot-3/series-17-combined.json')).observed;
-          for (const entry of shared) for(const [label,field] of Object.entries({Why:'reason',Check:'expectation',Observed:'result'})){
-            const i=entry.action-1;
-            if(entry.status[label]==='composed_qualified' && old[entry.game]?.[field]?.[i]===entry.signatures[label]){
-              assert.match(current[entry.game][field][i],/^[a-f0-9]{64}$/);
-              old[entry.game][field][i]=current[entry.game][field][i];
-            }
+          const delta=JSON.parse(readFileSync('docs/diagnostics/sic-clarity-lot-5/campagne-2-signatures.json'));
+          assert.equal(delta.source,process.env.SOURCE);
+          for (const {game,action,field,before,signature} of delta.changes) {
+            const i=action-1;
+            assert.equal(old[game]?.[field]?.[i]??null,before);
+            assert.match(signature,/^[a-f0-9]{64}$/);
+            assert.equal(current[game][field][i],signature);
+            const list=(old[game]??={})[field]??=[];
+            while(list.length<=i)list.push(null);
+            list[i]=signature;
           }
           assert.deepEqual(old,current);
           NODE
       - name: Rebuild reviewed signatures from the merged native source
         run: |
-          gh run download 48643419924 --pattern 'verified-*-1' -D before
-          for i in $(seq 1 72); do
-            [[ "$(gh run view "$NATIVE" --json status --jq .status)" == completed ]] && break
-            sleep 20
+          gh run download 48648455906 --pattern 'verified-*-1' -D before
+          # The previous audit is read only through its rendered snapshots.
+          find before -type f ! -name '*-browser.json' -delete
+          for i in $(seq 1 80); do
+            status=$(gh run view "$RENDER_RUN" --json status --jq .status)
+            [[ "$status" == completed ]] && break
+            sleep 15
           done
-          gh run download "$NATIVE" --pattern 'reader-*-1' -D native
+          test "$(gh run view "$RENDER_RUN" --json conclusion --jq .conclusion)" = success
+          gh run download "$RENDER_RUN" --pattern 'verified-*-1' -D native
+          for group in native/verified-*-1/*; do
+            test "$(cat "$group/renderer.sha")" = "$RENDERER"
+            mv "$group" native/
+          done
           node --max-old-space-size=6400 scripts/verify-sic-lot5-reprojection.mjs "$SOURCE" native before report
       - if: always()
         uses: actions/upload-artifact@v4
