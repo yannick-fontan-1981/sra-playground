@@ -1,5 +1,13 @@
 # Reprise — SIC explicabilité, lot 3
 
+## 10 décembre · Préparation de 16
+
+Tête contrôlée `809e5aad5b37dc0377da50eb9da756d7727a9401`. Le bilan vérifié de 03–15 reste 1 154 propositions et 1 090 hérités. La continuité de 15 est réconciliée. Les 21 notes et les limites de leur couverture sont dans [SCORES.md](SCORES.md).
+
+Les essais de recomposition sur les reçus précédents ont identifié 84 contrôles de réglage ou de démonstration, 236 contrôles du transport et 284 contrôles de marche, sélection, poussée ou transfert. Les 125 tests ciblés locaux passent. Le contrôle TypeScript global des deux premiers producteurs passe. Après ajout des contacts, le processus local de TypeScript a été interrompu par la limite mémoire. Le contrôle complet est requis sur le gel GitHub.
+
+**Suite immédiate** — figer et relire TN36, SS05 et SS01, soit 138, 393 et 444 gestes depuis L1. Vérifier à nouveau les 975 gestes sur leurs images, le reset et les budgets. Distinguer les propositions supplémentaires dues à la revue élargie du nombre de champs réellement modifiés. Le [raccord partagé](COMMON-INTEGRATION.md) reste expérimental.
+
 ## 10 décembre · Continuité du code 15
 
 Dernière tête de revue vérifiée `475307cd1cdfd8fe09fd87d6ae782d76541dbdd2`. Sur `aea79f56df23b8ebee47fa3c8ecae87effccc519`, le [run 48613893894](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48613893894) réussit 30 jobs sur 30. Seul le déclencheur en lecture sur la branche diffère du gel 15. Les jobs du workflow de continuité sont repris à l’identique. La campagne comprend 26 cohortes, 27 jeux, 175 niveaux, 8 551 actions et les contrôles des tickets et des effets physiques. SS08 et SS09 ont en plus terminé leurs 16 niveaux en 1 202 gestes.

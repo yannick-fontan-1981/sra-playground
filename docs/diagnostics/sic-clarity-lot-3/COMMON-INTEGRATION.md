@@ -267,3 +267,11 @@ Les nombres d’actions relues et de moments décisifs doivent rester séparés.
 ## 15 · L’état initial détermine le verbe
 
 Le [rejeu SU15](series-15-SU15-review.json) montre un carré déjà entièrement à l’intérieur de sa zone avant A107. Une attente d’entrée demande de vérifier l’état de départ. Une couverture partielle demande de préciser quelle partie reste dehors. Si deux objets de même couleur peuvent se déplacer, une référence au seul mobile ne permet pas de les distinguer. Le repère doit venir de l’objet choisi avant le geste.
+
+## 16 · Attentes avant le mouvement et pluriel anglais
+
+Le contrôle d’un déplacement vers une position de contact exige une preuve de contact déjà disponible. La destination du marcheur, celle de l’objet poussé et la case de la pièce qui reste immobile sont des repères distincts. Une sélection échange la marque et laisse les deux pièces en place. Le transport par la commande de transfert laisse l’acteur sur place.
+
+Le raccord de `choice-prepared-rationale.ts` est limité à deux appels de `preparedContactCheck` et un import. Il demande un précédent dans les preuves et écarte les expériences `test_contact`. Les deux états archivés de SC25 A152 restent hors du cas. La non-régression de CASC A67–68 repose sur le contrat de `shortest_contact` et un contre-exemple synthétique. Rapprocher ces appels avec les lots 4 et 5 et relire les reçus courants de CASC avant admission commune. Conserver les raccords existants de chaque branche.
+
+Pour le transport de SS05, l’identité des pièces vient de leur trajet. Deux pièces peuvent avancer en chaîne et n’occuper qu’une seule nouvelle case au total. Pour les instructions de TN36, compter les commutateurs depuis le haut de la colonne. La démonstration doit préserver la pièce principale. Ajouter au dictionnaire commun le pluriel irrégulier `switches` pour `switch`, notamment pour TN36 A128 et A129. Cette correction ne qualifie pas le motif du choix. Les ajouts propres à la grammaire des autres lots restent à conserver.

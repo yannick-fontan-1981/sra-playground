@@ -40,6 +40,74 @@ export function fieldCarryStepChoice(plan: FieldCarryPlan, index: number,
       action('compare', { object: noun('position', { plural: true, of: pieces(before.bodies) }),
         destination: { preposition: 'after', term: command }, instrument: noun('position', { article: 'their', plural: true, modifier: 'current' }) })) });
   }
+  // The expected return depends on this step, not on whether the route
+  // already demonstrates access to a linked crossing. Keep its own proof below.
+  if (fallback.criterion === 'carry.reuse_feasible_carry_route' && !bridge?.linked) {
+    const actor = noun('piece', { with: outline });
+    const mobile = noun('piece', { modifier: 'movable' });
+    const search = composition?.searches?.at(-1);
+    const placed = after.bodies.filter(cell => !before.bodies.includes(cell));
+    const distinct = (cells: string[]) => new Set(cells).size === cells.length;
+    if (!exit || before.actor === exit || plan.gateProbe || plan.testControl || plan.reflectionTrial
+      || composition && (composition.at === index || search?.kind !== 'access' || !search.found)
+      || details.addedSupport || details.movedSupport || details.onSupport
+      || phase.some(v => !Number.isSafeInteger(v) || v < 0 || v >= pitch)
+      || before.bodies.length !== after.bodies.length || !distinct([before.actor, ...before.bodies])
+      || !distinct([after.actor, ...after.bodies]) || placed.length !== details.placed.length
+      || placed.some((cell, i) => cell !== details.placed[i])) return fallback;
+    // Compare indexed bodies, not just newly occupied squares. A train of
+    // pieces can move into vacated positions with only one new square.
+    const shifts = (start: string[], end: string[]) => start.flatMap((from, i) =>
+      from === end[i] ? [] : [{ from, to: end[i]! }]);
+    const bodies = shifts(before.bodies, after.bodies);
+    const motion = (subject: ReturnType<typeof noun>, from: string, to: string) =>
+      action('move', { subject, origin: at(from), destination: { preposition: 'to', term: at(to) } });
+    const mirror = memory.mirror;
+    if (before.actor === after.actor) {
+      const [body] = bodies;
+      if (direction || !plan.reflectiveRoute || !mirror || mirror.action !== input.action_ref
+        || !evidence.includes(mirror.ref) || !body || bodies.length !== 1 || bridge) return fallback;
+      // This can be the first attempted reflection of a body. Only the
+      // predicted positions are in question, not a measured carrying effect.
+      const expected = check(relate('while', action('stay', { subject: actor, location: at(before.actor) }),
+        motion(mobile, body.from, body.to)));
+      return choiceRationale(fallback.criterion, fallback.clause, { ...fallback.facts, grid, reflectiveRoute: true },
+        evidence, { goal: fallback.goal, expected });
+    }
+    if (!direction || !evidence.includes(direction.ref) || direction.delta.length !== 2
+      || direction.delta.reduce((n, v) => n + Math.abs(v), 0) !== 1
+      || !Number.isSafeInteger(radius) || radius < 0) return fallback;
+    const follows = ({ from, to }: { from: string; to: string }) => point(from).every((v, i) =>
+      Math.abs(v - point(before.actor)[i]!) <= radius * pitch && v + pitch * direction.delta[i]! === point(to)[i]);
+    if (!follows({ from: before.actor, to: after.actor }) || !bodies.every(follows)
+      || bodies.length && (!memory.witness || !evidence.includes(memory.witness))) return fallback;
+    const hazards: { from: string; to: string }[] = [];
+    if (bridge) {
+      if (!('hazards' in before) || !Array.isArray(before.hazards) || !('hazards' in after)
+        || before.hazards.length !== after.hazards.length) return fallback;
+      hazards.push(...shifts(before.hazards, after.hazards));
+      if (hazards.some(h => !valid(h.from) || !valid(h.to) || !follows(h))) return fallback;
+    }
+    const landing = motion(actor, before.actor, after.actor);
+    let expected: Clause;
+    if (after.actor === exit) {
+      if (plan.target !== exit || index !== plan.steps.length - 1 || bodies.length || hazards.length) return fallback;
+      expected = check(relate('and', action('move', { subject: actor, origin: at(before.actor),
+        destination: { preposition: 'to', term: noun('exit', { location: at(exit) }) } }),
+      action('record', { subject: noun('game'), object: such('level completion') })));
+    } else {
+      const stationary = noun('piece', { modifier: 'movable', plural: before.bodies.length > 1 ? true : undefined,
+        location: termList(...before.bodies.map(at)) });
+      const first = bodies.length || !before.bodies.length ? check(landing)
+        : check(relate('while', landing, action('stay', { subject: stationary, manner: 'in place' })));
+      expected = sentences(first, ...bodies.map(b => check(action('reach', {
+        subject: noun('piece', { modifier: 'movable', location: at(b.from) }), object: at(b.to) }))),
+        ...hazards.map(h => check(motion(noun('pattern'), h.from, h.to))));
+    }
+    return choiceRationale(fallback.criterion, fallback.clause,
+      { ...fallback.facts, grid, direction, ...(bodies.length ? { witness: memory.witness } : {}) },
+      evidence, { goal: fallback.goal, expected });
+  }
   if (!direction || !evidence.includes(direction.ref) || direction.delta.reduce((n, v) => n + Math.abs(v), 0) !== 1
     || !point(before.actor).every((v, i) => v + pitch * direction.delta[i]! === point(after.actor)[i])
     || before.bodies.length !== after.bodies.length || details.movedSupport || details.onSupport) return fallback;

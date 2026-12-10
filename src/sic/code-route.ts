@@ -10,8 +10,8 @@ import { choosePreparedConfiguration, preparedConfigurationFacts, preparedConfig
 import { bindExamples, codeInstructionEffect, readDemonstration, type CodeExample } from './code-demonstration.ts';
 import { observeProgramHazard, type ProgramHazard } from './program-timing.ts';
 import { boardPixelLocation } from './public-command-label.ts';
-import { codeProgramRationale, type CodeProgramFacts } from './choice-program-rationales.ts';
-import { codeRouteStepChoice } from './choice-code-route-step.ts';
+import type { CodeProgramFacts } from './choice-program-rationales.ts';
+import { codeDemonstrationChoice, codeRouteStepChoice } from './choice-code-route-step.ts';
 
 export const codeRouteId = 'sic_code_route';
 export const verifyProgramConfigurationId = 'sic_verify_program_configuration';
@@ -138,7 +138,7 @@ function pendingDemonstratorEffect(local: State, example: CodeExample, rows: Nat
   return 'Check what this separate control actually runs.';
 }
 
-function programMeasurement(local: State, program: CodeWord[], evidence: string[],
+function programMeasurement(local: State, program: CodeWord[], evidence: string[], command: NativeCommand, start: Pose,
   demonstration?: DemonstratorTest) {
   if (demonstration) {
     const { example, index, rows, mainUntried } = demonstration;
@@ -156,9 +156,10 @@ function programMeasurement(local: State, program: CodeWord[], evidence: string[
       why: `Demonstrator ${index + 1} is the first untried example in the visible order. ${pendingDemonstratorEffect(local, example, rows)}`,
       expected: 'Compare the example piece before and after each highlighted instruction. Check that the main piece and its settings stay fixed.',
       evidence,
-      choice: codeProgramRationale({ phase: 'demonstrator', columns: example.columns.length, program: words,
+      choice: codeDemonstrationChoice({ phase: 'demonstrator', columns: example.columns.length, program: words,
         unknown: unknownEffects(local, words), exampleIndex: index, mainUntried,
-        untriedExamples: (local.scene.examples ?? []).flatMap((_, i) => local.examplesTried?.includes(i) ? [] : [i]) }, evidence),
+        untriedExamples: (local.scene.examples ?? []).flatMap((_, i) => local.examplesTried?.includes(i) ? [] : [i]) },
+        evidence, { command, scene: local.scene, start, rows }),
       ...(alternatives.length ? { alternatives } : {}),
     };
   }
@@ -184,7 +185,7 @@ function programMeasurement(local: State, program: CodeWord[], evidence: string[
 function programExplanation(local: State, wanted: CodeWord[] | null, restart: NativePoint | undefined,
   column: number, bit: number, program: CodeWord[], evidence: string[], command: NativeCommand, start: Pose,
   demonstration?: DemonstratorTest, projected = false, routeSelection?: CodeProgramFacts['routeSelection']) {
-  if (demonstration || !wanted) return programMeasurement(local, program, evidence, demonstration);
+  if (demonstration || !wanted) return programMeasurement(local, program, evidence, command, start, demonstration);
   const context = { scene: local.scene, start, command, wait: local.wait };
   const destination = restart ? 'the marked continuation tile' : local.scene.goalPose ? 'the receptacle with matching size, orientation and color' : 'the visible target';
   const timing = local.hazard ? ' The route also avoids the cells blocked at the measured stages.' : '';

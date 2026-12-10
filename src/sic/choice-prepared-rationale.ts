@@ -1,6 +1,7 @@
 import { cursorMarkTest, approachPush, relayFinish } from './choice-prepared-physical-step.ts';
 import { previewOutline } from './preview-outline.ts';
 import type { NativeRows } from '../logos-engine/v6-native-types.ts';
+import { preparedContactCheck } from './choice-contact-step-check.ts';
 import { choiceRationale } from './choice-rationale.ts';
 import { commandTerm } from './choice-input-rationale.ts';
 import { action, check, color, compareTerms, count, noun, pair, reference, relate, sentences, site, such, termList, type Clause, type Term } from './reasoning-english.ts';
@@ -105,7 +106,7 @@ export function preparedChoiceRationale(experiment: Experiment, offset: number, 
           ...(step.passenger.pushes.length ? [action('enable', { subject: noun('placement', { modifier: 'projected' }),
             object: count('push', step.passenger.pushes.length, undefined, 'reachable') })] : [])] : []),
         check(action('move', { subject: noun(step.passenger ? 'transfer' : 'contact'), object: noun('object'), destination: { preposition: 'to', term: atCell(step.placed, contact.width) } })),
-        ...comparison), facts, goal, refs);
+        ...comparison), facts, goal, refs, preparedContactCheck(facts, refs));
     if (step.op === contact.transform) return emit('test_aligned_transfer',
       relate('so', action('predict', { subject: noun('alignment', { modifier: 'current' }), object: landing }),
         action('require', { subject: noun('transfer'), object: noun('test', { article: 'a' }), purpose: action('verify', { object: noun('arrival') }) })), facts, goal, refs);
@@ -121,7 +122,7 @@ export function preparedChoiceRationale(experiment: Experiment, offset: number, 
         : requiredStance(atCell(next.from, contact.width),
           check(action(next.role ? 'move' : 'transfer', { subject: noun(next.role ? 'object' : 'actor'),
             destination: { preposition: 'to', term: atCell(next.role && next.placed !== undefined ? next.placed : next.to, contact.width) } }))),
-      ...comparison), facts, goal, refs);
+      ...comparison), facts, goal, refs, preparedContactCheck(facts, refs));
     const precedent = contact.scoringObservationRef || contact.previousEntry;
     return emit(precedent ? 'reuse_witnessed_access' : 'test_reachable_mark', sentences(
       precedent ? contact.scoringObservationRef ? relate('when', action('complete', { subject: such('SIC'), object: noun('level', { modifier: 'earlier', article: 'a' }), tense: 'past' }), action('reach', { subject: noun('actor'), object: noun('mark', { modifier: 'matching' }), tense: 'past' })) : action('support', { subject: noun('return', { modifier: 'earlier' }), object: noun('access'), tense: 'past' })
