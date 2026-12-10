@@ -4,9 +4,9 @@ import { createHash } from 'node:crypto';
 import { selectDecisiveMoments } from './sic-explainability-rating.mjs';
 import { explanationClauseShapeSha256 } from '../src/sic/resolution-explanation-migration.ts';
 import { resolutionSentence, resultClauses } from '../src/sic/resolution-language-en.ts';
-const root=process.argv[2], games=new Map();
-const runs=readFileSync(root+'/priority.jsonl','utf8').trim().split('\n').map(JSON.parse);
-for await (const line of createInterface({ input:createReadStream(root+'/priority.jsonl.audit.jsonl'), crlfDelay:Infinity })) {
+const root=process.argv[2], stem=process.argv[3]??'priority', games=new Map();
+const runs=readFileSync(root+'/'+stem+'.jsonl','utf8').trim().split('\n').map(JSON.parse);
+for await (const line of createInterface({ input:createReadStream(root+'/'+stem+'.jsonl.audit.jsonl'), crlfDelay:Infinity })) {
  const r=JSON.parse(line); if(r.kind!=='action'||!r.summary)continue;
  const s=r.summary,c=r.decision?.resolutionEvidence?.choice??s.choice;
  const render=cl=>cl?resolutionSentence(cl,r.publicBefore?.palette??[],c):null;

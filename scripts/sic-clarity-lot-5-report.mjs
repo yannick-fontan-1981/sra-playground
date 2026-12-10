@@ -8,6 +8,8 @@ import { renderSentence } from '../src/sic/reasoning-english.ts';
 import { readTurnPostReturn, composeTurnPostReturn } from '../src/sic/arrange-turn-posts-rationale.ts';
 import { readFieldIsolationReturn, composeFieldIsolationReturn } from '../src/sic/field-isolation-clarity.ts';
 import { readProgramOriginReturn, composeProgramOriginReturn } from '../src/sic/program-origin-explanation.ts';
+import { readCascadeReturn, composeCascadeReturn } from '../src/sic/gated-cascade-clarity.ts';
+import { readChartRouteReturn, composeChartRouteReturn } from '../src/sic/chart-route-explanation.ts';
 
 const path = process.argv[2];
 assert.ok(path, 'Expected chronological result JSONL');
@@ -53,7 +55,8 @@ for await (const line of createInterface({ input: createReadStream(path + '.audi
   const observedCandidates = [...new Set(resultClauses(step).map(render).filter(Boolean))];
   let candidateReturn = null, candidateSchema = null;
   for (const [read, compose] of [[readTurnPostReturn, composeTurnPostReturn],
-    [readFieldIsolationReturn, composeFieldIsolationReturn], [readProgramOriginReturn, composeProgramOriginReturn]]) {
+    [readFieldIsolationReturn, composeFieldIsolationReturn], [readProgramOriginReturn, composeProgramOriginReturn],
+    [readCascadeReturn, composeCascadeReturn], [readChartRouteReturn, composeChartRouteReturn]]) {
     const data = read(returned, beforeRef, afterRef);
     if (data) { candidateReturn = renderSentence(compose(data), palette); candidateSchema = data.schema; break; }
   }
