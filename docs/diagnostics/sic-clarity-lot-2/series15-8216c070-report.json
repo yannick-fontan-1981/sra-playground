@@ -1,0 +1,135 @@
+{
+  "schema": "sic.clarity-lot-2.v1",
+  "sourceSha": "8216c070312c77c6eb4ed8a8881638178767f7b7",
+  "baseSha": "966661d1a2537918c5bb9be20f980efafdabd2ef",
+  "baselineSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+  "runId": "48548855768",
+  "attempt": 1,
+  "series": "series-15-explain-the-crossing-change-after-waiting",
+  "startLevel": 1,
+  "parallelWorkers": 1,
+  "gamesInSerialOrder": [
+    "SNAR"
+  ],
+  "startedAt": "2026-12-10T12:47:16.587Z",
+  "admissionChanged": false,
+  "results": [
+    {
+      "code": "SNAR",
+      "sourceSha": "8216c070312c77c6eb4ed8a8881638178767f7b7",
+      "status": "verified",
+      "problems": [],
+      "nativeStatus": "stopped",
+      "nativeMessage": null,
+      "levels": 6,
+      "actions": 163,
+      "commandsByLevel": [
+        16,
+        24,
+        23,
+        36,
+        35,
+        29
+      ],
+      "trace": "40b06f85374db265048d2038dc306694100f2092255abc2059fea4e09f79169b",
+      "baselineTrace": "40b06f85374db265048d2038dc306694100f2092255abc2059fea4e09f79169b",
+      "sameFTrace": true,
+      "audit": {
+        "actions": 163,
+        "unavailable": 0,
+        "missingWhy": 0,
+        "restatedPlan": 0,
+        "missingChoice": 0,
+        "invalidChoice": 0,
+        "untraceableEvidence": 0,
+        "futureEvidence": 0,
+        "foreignEvidence": 0,
+        "unreviewed": 163,
+        "qualified": 0,
+        "gaps": 163,
+        "operations": 163,
+        "recoveryEvents": 0,
+        "recoveryGaps": 0,
+        "timelineActions": 163,
+        "coverageComplete": true,
+        "levelCoverage": [
+          {
+            "level": 1,
+            "actions": 16,
+            "timeline": 16,
+            "completedAt": 16
+          },
+          {
+            "level": 2,
+            "actions": 24,
+            "timeline": 24,
+            "completedAt": 40
+          },
+          {
+            "level": 3,
+            "actions": 23,
+            "timeline": 23,
+            "completedAt": 63
+          },
+          {
+            "level": 4,
+            "actions": 36,
+            "timeline": 36,
+            "completedAt": 99
+          },
+          {
+            "level": 5,
+            "actions": 35,
+            "timeline": 35,
+            "completedAt": 134
+          },
+          {
+            "level": 6,
+            "actions": 29,
+            "timeline": 29,
+            "completedAt": 163
+          }
+        ]
+      },
+      "wallMs": 70786,
+      "series": [
+        5,
+        3,
+        4,
+        3,
+        2,
+        5,
+        4,
+        2,
+        6,
+        3,
+        2,
+        4,
+        3,
+        8,
+        2,
+        2
+      ],
+      "baselineSeries": [
+        5,
+        3,
+        4,
+        3,
+        2,
+        5,
+        4,
+        2,
+        6,
+        3,
+        2,
+        4,
+        3,
+        8,
+        2,
+        2
+      ]
+    }
+  ],
+  "errors": [],
+  "finishedAt": "2026-12-10T12:48:39.683Z"
+}

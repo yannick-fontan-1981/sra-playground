@@ -12,7 +12,7 @@
 |---|---|---|---|---|
 | [R11L](r11l-proof-delta-046ec049.md) · L4 · A42 → A43 → A44 | Le motif attendu au centre (33, 56) manque à A42. A43 exclut le placement refusé (20, 59), change la sélection, puis A44 déplace la pièce liée. À A43, le cadre de 5×5 ne montrait que le motif immobile ; celui de 35×24 montre les deux marqueurs, la pièce et la destination. | O / B / O | B / B / B | O / O / O |
 | [UPST](upst-delta-046-review.md) · L3 · A28, L4 · A38–40 | À A28, l’hérité disait « reachable ». « reaches » promettait un contact. « can reach » retrouve la distinction et localise la pièce rouge (32, 35) : deux compagnons deviennent accessibles. À A38–39, « 1 other piece » remplace « 1 smaller piece » : 4 = 4 puis 5 = 5. À A40, fermer fait passer un tour, mais le résultat doit encore nommer la croissance de 9 à 13. | B pour les quatre | B pour les quatre | O pour les quatre |
-| [CATR](catr-review.md) · L5 · A111 | L’hérité commence par le panneau. Le nouveau Why explique pourquoi le plan vise sept cadres : six occupés sans progression, puis un autre visible en (38, 6). Le contrôle (11, 48) est entre le bleu et l’orange. Check vise cinq cadres sur sept après ce clic ; l’inversion effective des échantillons reste plus précise dans l’hérité. | B | B | O |
+| [CATR](catr-review.md) · L5 · A111 | L’hérité commence par le panneau. Le nouveau Why explique pourquoi le plan vise sept cadres : six occupés sans progression, puis un autre visible en (38, 6). Le contrôle (11, 48) est entre le bleu et l’orange. Check vise cinq cadres sur sept après ce clic ; les deux échantillons s’écartent de trois pixels chacun, le bleu reste à gauche et l’orange à droite. L’hérité conserve le changement de relation et les déplacements. | B | B | O |
 
 **B** = blanc proposé pour ce champ ; **O** = conserver l’hérité orange. Les verdicts sont distincts. R11L A43 reprend la raison déjà composée sur 5c et corrige sa preuve visuelle sur 046. À UPST, le dernier delta touche uniquement Check A28 et Why A38–39. Les dossiers distinguent la comparaison avec l’hérité de celle avec la version composée précédente.
 
@@ -64,7 +64,7 @@ Les mêmes tests peuvent être exécutés dans plusieurs runs ; les nombres ne s
 
 ## Priorités de l’intégration commune
 
-1. **Décrire l’effet physique acquis.** Le principal manque concerne Observed. À CONN A44, « SIC completed level 3 » perd la diagonale jaune de l’animation ; à CATR A111, le nombre de pixels modifiés ne décrit pas l’inversion. Tester les alternatives séparément, sans les concaténer ni utiliser l’image du niveau suivant.
+1. **Décrire l’effet physique acquis.** Le principal manque concerne Observed. À CONN A44, « SIC completed level 3 » perd la diagonale jaune de l’animation ; à CATR A111, le nombre de pixels modifiés ne décrit pas l’écartement des échantillons. Tester les alternatives séparément, sans les concaténer ni utiliser l’image du niveau suivant.
 2. **Restaurer les contrôles manquants.** [DNOI](dnoi-common-candidate.md) et [M0R0](m0r0-candidate.md) ont respectivement 59 et 210 Check absents. Leurs candidats isolés ne sont pas activés. À M0R0 A181, distinguer l’obstacle mobile de la plaque ; à DNOI A42/A59, conserver les deux transformations de couleur différentes.
 3. **Identifier qui agit et quand.** À [SS07 A41](ss07-common-candidate.md), la prochaine réflexion revient à une autre pièce. À SK48 A96→97, des pixels et des commandes identiques masquent deux essais différents. Les [17 groupes de tests et les 14 cas SS07](common-integration.md) détaillent les faits à conserver et les contre-exemples.
 

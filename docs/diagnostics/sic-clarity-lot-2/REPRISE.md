@@ -7,12 +7,13 @@ Parent publié `8216c070312c77c6eb4ed8a8881638178767f7b7`. RE86 sur 6e0047b4 con
 **Prochaine action**  Relever le run du dernier changement de replay-request.json. Vérifier les tests et les préfixes F depuis L1 pour RE86. Comparer chaque texte modifié au dernier reçu et à l’hérité avec les preuves avant et après. Les avis et les notes du bilan restent liés aux sources précédentes en attendant le contrôle.
 
 
-## Série 15 en vérification
+## Série 15 vérifiée sur 8216c070
 
-Parent publié `170e1c1844b428b1ef33c0727fc898b3ef061dea`. À SNAR L5 A105, le texte de 65c45cd3 ne donnait pas le lien entre l’attente et le nouveau passage. L’ancienne cible est toujours occupée. La case [6, 7], fermée à A104, est ouverte au retour d’Espace. Le nouveau texte doit nommer ce changement sans prétendre que SIC a essayé la commande du haut. À A114→115 la cible demeure la même. Comparer aussi A123 et A149. Le reçu de départ du run 48503388745 a été téléchargé et contrôlé.
+[Run 48548855768](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48548855768), job 149160137432, source `8216c070312c77c6eb4ed8a8881638178767f7b7`. Typage, 297 tests, 6 niveaux et 163 actions conformes à F. Un seul Why modifié à A105. Le passage à droite vient de s’ouvrir après Espace, tandis que l’autre passage reste occupé. A115, A123 et A149 restent identiques. [Rapport](series15-8216c070-report.json). Revue de note à consigner sur ce reçu uniquement.
 
-**Prochaine action**  Relever le run du dernier changement de replay-request.json. Vérifier les tests et les préfixes F depuis L1 pour SNAR. Comparer chaque texte modifié au dernier reçu et à l’hérité avec les preuves avant et après. Les avis et les notes du bilan restent liés aux sources précédentes en attendant le contrôle.
+## Reprise des retours physiques prioritaires
 
+[Les cinq témoins et neuf tests isolés](common-candidates/observed-priority/README.md) reproduisent les quinze variantes sur le reçu 046. CATR A111 montre l’écartement des deux échantillons sans permutation des couleurs. À UPST A28 un seul compartiment devient accessible, avec deux pièces. À R11L A43, le nouveau marqueur actif ne prouve pas encore le déplacement observé à A44.
 
 Branche `codex/sic-clarity-lot-2` · base main / PR #318 `966661d1a2537918c5bb9be20f980efafdabd2ef` · dernière source de code `24cb204382dd0c488c9b8b882632b2e168dcea8f`. Le SHA du commit d’assemblage se lit dans l’historique de ce fichier ; il ne se substitue pas aux SHA des reçus.
 
