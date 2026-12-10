@@ -93,7 +93,17 @@ export function inputChoiceRationale(choice: ObservedCommandChoice, depth: numbe
         action('compare',{object:noun('animation'),destination:{preposition:'with',term:noun('board',{modifier:'settled'})}}),
         check(action('change',{subject:noun('command',{plural:true,modifier:'available'})})))});
   }
-  const expected = depth === 0 ? sentences(
+  // A frontier may mix movement commands and clicks. A directional
+  // trial still examines shape identity, appearance and command access.
+  const mixed = !depth && probe.kind === 'input' && probe.command >= 1 && probe.command <= 4
+    && choice.criterion === 'encounter_order' && choice.otherInputs > 3
+    && choice.witnessedReturns === 0 && choice.alternativeReturns === 0 && !target?.shape
+    && choice.nearestAlternatives.some(item=>item.action.startsWith('ACTION6:'));
+  const expected = mixed ? sentences(
+    action('compare',{object:pair(noun('position',{plural:true}),noun('appearance',{of:noun('shape',{modifier:'visible',plural:true})})),
+      destination:{preposition:'after',term:probe}}),
+    action('compare',{object:noun('animation'),destination:{preposition:'with',term:noun('board',{modifier:'settled'})}}),
+    check(action('change',{subject:noun('command',{plural:true,modifier:'available'})}))) : depth === 0 ? sentences(
     target?.shape && probe.kind === 'input' && probe.point
       ? check(relate('or', action('change', { subject: shape(target, probe) }),
         action('change', { subject: noun('region', { article: 'a', modifier: 'different' }) })))

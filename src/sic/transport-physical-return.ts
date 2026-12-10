@@ -90,6 +90,43 @@ function rooted(r:DirectionalReturn,f:SupportFacts,before:Rows,after:Rows,won:bo
   return sentences(...report);
 }
 
+// A shaft can split the field into several components, preventing a fresh
+// fit of the full layout. A confirmed step still exposes the moving tip,
+// its reference order and the cells which acquired a new square.
+function confirmedLandings(f:SupportFacts,before:Rows,after:Rows){
+  const d=f.display,q=f.crossed!,i=d.activeBefore;
+  if(i===null||i!==d.activeAfter||q.select||!d.after||d.before.length!==2||d.after.length!==2
+    ||!d.landings.length||!same(d.before[1-i],d.after[1-i]))return;
+  const a=d.before[i]!,b=d.after[i]!,prior=q.progressBefore[i],progress=q.progressAfter[i];
+  if(a.axis!==b.axis||!same(a.referenceColors,b.referenceColors)||!same(a.reference,b.reference)
+    ||!a.reference||!prior||!progress||!same(q.progressBefore,q.progressAfter)
+    ||progress.total!==b.referenceColors.length||!progress.total||prior.matched>progress.total)return;
+  const dx=b.tip[0]-a.tip[0],dy=b.tip[1]-a.tip[1],step=Math.abs(dx)+Math.abs(dy);
+  if(dx*dy!==0||step<4||step>12||step%2||!same(a.root,b.root)&&(
+    b.root[0]-a.root[0]!==dx||b.root[1]-a.root[1]!==dy))return;
+  const square=(rows:Rows,[x,y]:Point,ink:number)=>{
+    const half=step/2;
+    for(let u=2-half;u<=half-1;u++)for(let v=2-half;v<=half-1;v++)
+      if(rows[y+v]?.[x+u]!==ink)return false;
+    return true;
+  };
+  const reference=a.reference;
+  if(!b.referenceColors.every((ink,k)=>{
+    const p:Point=[reference[0]+(k+1)*step,reference[1]];
+    // The central mark can occlude the reference. Require all four
+    // corners and identical pixels on both boards.
+    const low=2-step/2,high=step/2-1;
+    return [low,high].every(x=>[low,high].every(y=>
+      before[p[1]+y]?.[p[0]+x]===ink&&after[p[1]+y]?.[p[0]+x]===ink));
+  }))return;
+  if(new Set(d.landings.map(p=>p.point.join(','))).size!==d.landings.length
+    ||!d.landings.every(({point,ink})=>ink!==null&&square(after,point,ink)&&!square(before,point,ink)
+      &&square(before,[point[0]-dx,point[1]-dy],ink)))return;
+  return sentences(...movement(a,b),past('occupy',count('piece',d.landings.length),{
+    object:termList(...d.landings.map(p=>at(p.point)))}),
+    past('match',count('piece',progress.matched,progress.total),{object:noun('order',{modifier:'reference'}),destination:{preposition:'on',term:support(b)}}));
+}
+
 function crossed(r:DirectionalReturn,f:SupportFacts,before:Rows,after:Rows,won:boolean) {
   const d=f.display,c=r.nativeCheck!,q=f.crossed!;
   if(!won&&!['active_support_switched','crossed_support_projection_confirmed'].includes(c.reason??''))return;
@@ -132,6 +169,7 @@ function crossed(r:DirectionalReturn,f:SupportFacts,before:Rows,after:Rows,won:b
     }
     results.push(sentences(...out));
   }
+  if(!won&&!results.length&&c.reason==='crossed_support_projection_confirmed')return confirmedLandings(f,before,after);
   return results.length===1?results[0]:undefined;
 }
 type CargoFacts=CarryChoiceFacts & {display:{
@@ -148,7 +186,13 @@ function ferry(r:DirectionalReturn,f:CargoFacts,before:Rows,after:Rows){
   const parts=geometricComponents(before),next=geometricComponents(after);
   const carrierParts=parts.filter(p=>same(center(p.bbox),from)&&(!f.actor||same(p.bbox,f.actor))&&
     !d.cargo.some(item=>item.ink===p.color)&&next.some(n=>n.color===p.color&&same(center(n.bbox),to)&&same(n.mask,p.mask)));
-  if(carrierParts.length!==1)return;
+  // The hollow carrier and its one-pixel selection dot translate together.
+  // Resolve this ambiguity only if the dot lies strictly inside one body.
+  if(carrierParts.length!==1){
+    const body=carrierParts.find(p=>p.area>1),dot=carrierParts.find(p=>p.area===1);
+    if(carrierParts.length!==2||!body||!dot||body.color===dot.color||
+      from[0]<=body.bbox[0]||from[0]>=body.bbox[2]||from[1]<=body.bbox[1]||from[1]>=body.bbox[3])return;
+  }
   const countInk=(rows:Rows,box:Box,ink:number)=>{
     const [l,t,u,v]=box;
     if(l<0||t<0||u>=rows[0]!.length||v>=rows.length||l>u||t>v)return 0;
@@ -216,12 +260,17 @@ function ferry(r:DirectionalReturn,f:CargoFacts,before:Rows,after:Rows){
   // Guarded partners count only if the same two berths are visible within
   // the returned carrier square. This does not infer the cause of a reset.
   if(g.protectedPairs&&d.guardRadius===g.radius&&same(d.guardSquare,[to[0]-g.radius,to[1]-g.radius,to[0]+g.radius,to[1]+g.radius])){
+    const nearby=new Set<number>();
     for(const pairIndices of g.hazards){
       const [a,b]=pairIndices;
       if(a==null||b==null||a===b||[a,b].includes(g.afterHeld??-1)||![a,b].every(i=>g.afterBanks[i]===g.afterBank
         &&d.cargo[i]!.centers[g.afterBank]!.every((n,k)=>Math.abs(n-to[k]!)<=g.radius)))continue;
-      report.push(past('be',pair(noun('object',{ink:d.cargo[a]!.ink}),noun('object',{ink:d.cargo[b]!.ink})),
-        {destination:{preposition:'within',term:noun('square',{of:carrier})}}));
+      nearby.add(a); nearby.add(b);
+    }
+    if(nearby.size){
+      const objects=termList(...[...nearby].map(i=>noun('object',{ink:d.cargo[i]!.ink})));
+      report.push(past('be',objects,{destination:{preposition:'within',term:noun('square',{of:carrier})}}),
+        past('carry',carrier,{negative:true,object:such('them')}));
     }
   }
   return sentences(...report);

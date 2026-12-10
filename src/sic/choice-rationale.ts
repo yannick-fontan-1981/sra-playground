@@ -1,3 +1,4 @@
+import { continuityReason } from './clarity-continuity.ts';
 import { action, input, isReasoningClause, noun, reference, sentences, type Clause } from './reasoning-english.ts';
 
 /** A certificate emitted by the branch which selected the command. It is not
@@ -102,12 +103,13 @@ export function captureChoiceRationale(value: unknown, at: CapturedChoiceRationa
  * command's return cannot rewrite the reason why it was selected. */
 export function choiceReasonClause(choice: CapturedChoiceRationale): Clause {
   const prior = choice.continuation;
-  if (!prior) return choice.clause;
+  const reason = continuityReason(choice) ?? choice.clause;
+  if (!prior) return reason;
   const returned = noun('return', { of: reference('action', prior.action) });
   const allowed = prior.matched === true
     ? action('support', { subject: returned, object: noun('prediction'), tense: 'past' })
     : action('contradict', { subject: returned, object: noun('prediction'), tense: 'past', negative: true });
-  return sentences(allowed, choice.clause);
+  return sentences(allowed, reason);
 }
 
 export function choiceCommandGoal(command: number, point?: readonly [number, number]): Clause {

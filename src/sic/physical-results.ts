@@ -1,3 +1,7 @@
+import { sortedPoints } from '../logos-engine/v6-support-measurements.ts';
+import { decodeReflectedWorld, matchesReflectedWorld, measureReflectedLattice, reflectCoverPoints, reflectedFocus } from '../logos-engine/v6-reflected-cover.ts';
+import type { MarkerPlacementDisplay } from './choice-marker-placement-rationale.ts';
+import type { MarkerChoiceFacts } from './choice-structure-rationales.ts';
 import { sha256Bytes } from '../logos-engine/v6-hash.ts';
 import type { NativeBox as Box, NativePoint as Point, NativeRows as Rows } from '../logos-engine/v6-native-types.ts';
 import type { CapturedChoiceRationale as Decision } from './choice-rationale.ts';
@@ -77,7 +81,13 @@ function gridOutcome(r: Receipt, choice: Decision, before: Rows, after: Rows, ex
     || (Math.abs(q.from[0]-q.target[0])+Math.abs(q.from[1]-q.target[1])!==1
       && !(extended&&q.kind==='pulse'&&a.position===f.target))) return;
   const opened=a.closedDoors.filter(i=>!b.closedDoors.includes(i));
-  if (b.closedDoors.some(i=>!a.closedDoors.includes(i)) || opened.length>1) return;
+  const newClosures=b.closedDoors.filter(i=>!a.closedDoors.includes(i));
+  // A scan may expose a closed passage. Do not infer that the pulse
+  // closed it. Its state is measured only on the returned board.
+  const scanClosure = extended && q.kind==='pulse' && r.command===5 && f.revealed && check.matched===true
+    && check.reason==='check_revealed_cells' && !opened.length && b.position===a.position && b.charges===a.charges-1
+    && newClosures.length===1;
+  if ((newClosures.length && !scanClosure) || opened.length>1) return;
   const piece=noun('piece',{modifier:'controlled'}), start=cell(q.from), end=cell(q.target);
   if(q.kind==='move' && check.reason==='observed_grid_step' && check.matched===true
     && b.position===f.target && !opened.length && b.charges===a.charges && !q.uncertain)
@@ -137,7 +147,8 @@ function gridOutcome(r: Receipt, choice: Decision, before: Rows, after: Rows, ex
       ||!cells.every(({index:i,terrain:k})=>Number.isSafeInteger(i)&&i>=0&&i<size&&k!==undefined
         &&terrain(after,i)===k&&terrain(before,i)!==k))return;
     return sentences(past('reveal',input(r.command),{object:count('cell',cells.length,undefined,'new')}),
-      stayed,change(noun('reserve'),count('pulse',a.charges),count('pulse',b.charges)));
+      stayed,change(noun('reserve'),count('pulse',a.charges),count('pulse',b.charges)),
+      ...(scanClosure?[action('be',{subject:noun('passage',{location:cell(at(newClosures[0]!))}),state:'closed'})]:[]));
   }
   if(extended && q.kind==='pulse' && r.command===5 && check.matched===true && check.reason==='check_revealed_cells'
     && q.blocked && opened.length===1 && opened[0]===f.target && b.charges===a.charges-1){
@@ -223,8 +234,78 @@ function contributor(world: OrthogonalWorld, owner: unknown) {
   return {kind:'piece',color:world.direct,point:point(...first)};
 }
 
+// A single axis uses a different representation from orthogonal reflection.
+// Re-read both lattices, including the selection and the complete target set.
+function singleAxis(r:Receipt, choice:Decision, before:Rows, after:Rows) {
+  const f=choice.facts as unknown as ReflectionChoiceFacts & {display:ReflectionDisplayFacts};
+  const d=f.display, c=r.nativeCheck!;
+  if (f.orthogonal || f.input!=='ACTION'+r.command || c.matched!==true ||
+    c.reason!=='compare_reflected_placement_return' || !f.expected || !f.before ||
+    !['reflection_detail.move_named_contributor','reflection_detail.verify_named_transferred_control'].includes(choice.criterion) ||
+    !d.selected || !d.projected || !same(d.selected,d.requested) || f.desired!==f.focus) return;
+  const a=decodeReflectedWorld(f.before as Record<string,unknown>), b=decodeReflectedWorld(f.expected as Record<string,unknown>);
+  if(!Number.isInteger(a.pitch)||a.pitch<2||a.pitch>8||a.pitch!==b.pitch||!same(a.phase,b.phase)
+    ||!same([...a.targets],[...b.targets])||a.targets.size!==f.total||!f.total
+    ||a.focus!==f.focus||b.focus!==f.focus||a.dim!==b.dim||!same(a.direct,b.direct)||a.image!==b.image)return;
+  const read=(w:typeof a,frame:Rows,part:NonNullable<ReflectionDisplayFacts['selected']>)=>{
+    const scene=measureReflectedLattice(frame,w,true);
+    if(!scene||!matchesReflectedWorld(w,scene)||reflectedFocus(w,scene,true)!==w.focus)return;
+    const cell=w.focus==='axis' ? (w.dim===0?[w.axis,0]:[0,w.axis]) : sortedPoints(w.bodies[w.focus])[0];
+    if(!cell||part.kind!==(w.focus==='axis'?(w.dim===0?'vertical_axis':'horizontal_axis'):'piece')
+      ||part.color!==(w.focus==='axis'?w.axis_color:w.direct)
+      ||!same(cell.map((n:number,i:number)=>w.phase[i]+n*w.pitch+Math.floor(w.pitch/2)),part.point))return;
+    const direct=new Set<string>(w.bodies.flatMap((body:Set<string>)=>[...body]));
+    const reflected=reflectCoverPoints(direct,w.axis,w.dim);
+    return [...w.targets].filter(p=>direct.has(p)||reflected.has(p)).length;
+  };
+  const prior=read(a,before,d.selected), now=read(b,after,d.projected);
+  if(prior!==f.coveredBefore||now!==f.coveredAfter||now===undefined)return;
+  const from=d.selected.point,toPoint=d.projected.point;
+  const dx=toPoint[0]-from[0],dy=toPoint[1]-from[1];
+  if(Math.abs(dx)+Math.abs(dy)!==a.pitch||dx*dy!==0)return;
+  const actor=d.selected.kind==='piece'?noun('piece',{modifier:'selected'})
+    :noun('line',{modifier:d.selected.kind==='vertical_axis'?'vertical':'horizontal'});
+  const n=(v:number)=>count('cell',v,f.total,'marked');
+  return sentences(past('move',actor,{object:count('cell',1),manner:dx<0?'left':dx>0?'right':dy<0?'up':'down',origin:px(from),destination:to(px(toPoint))}),
+    now===prior?past('cover',pair(noun('piece',{plural:a.bodies.length>1?true:undefined}),noun('reflection',{plural:a.bodies.length>1?true:undefined})),{object:n(now)})
+      :change(noun('coverage'),n(prior),n(now)));
+}
+
+// The check compares the frozen joint placement. Independently locate the
+// unique cursor and require a measured control and a translated color sample.
+function trackedPlacement(r:Receipt, choice:Decision, before:Rows, after:Rows) {
+  const f=choice.facts as unknown as MarkerChoiceFacts & {display:MarkerPlacementDisplay};
+  const c=r.nativeCheck!, d=f.display, start=f.from, end=f.next;
+  if(choice.criterion!=='marker_placement.follow_assigned_fit'||c.matched!==true
+    ||c.reason!=='compare_frozen_joint_supports'||f.mode!=='move'||f.contact||!f.placement
+    ||f.command!=='ACTION'+r.command||!start||!end||!same(start,f.cursor)||same(start,end)
+    ||d.pieceInk===null||d.highlightInk===d.pieceInk||!Array.isArray(f.acquiredControls))return;
+  const dx=end[0]-start[0],dy=end[1]-start[1];
+  if(dx*dy!==0||!f.acquiredControls.some(row=>same(row,[f.command,[dx,dy]])))return;
+  const cursor=(frame:Rows,[x,y]:Point)=>frame[y]?.[x]===d.highlightInk
+    &&frame.reduce((n,row)=>n+row.filter(ink=>ink===d.highlightInk).length,0)===1;
+  if(!cursor(before,start)||!cursor(after,end))return;
+  let moved=0;
+  before.forEach((row,y)=>row.forEach((ink,x)=>{
+    if(ink===d.pieceInk&&after[y]?.[x]!==ink&&after[y+dy]?.[x+dx]===ink)moved++;
+  }));
+  if(!moved)return;
+  const subject=noun('piece',{ink:d.pieceInk,modifier:'selected'});
+  const placed:Clause[]=[];
+  if(same(end,f.placement.pose)){
+    const marks=(f.assignment as {sites:Point[]})?.sites;
+    if(!marks||!marks.length||marks.length!==f.placement.markers||f.placement.ink!==d.pieceInk
+      ||!marks.every(([x,y])=>after[y]?.[x]===d.pieceInk))return;
+    placed.push(past('cover',subject,{object:count('marker',marks.length,marks.length,'assigned')}));
+  }
+  return sentences(past('move',subject,{origin:px(start),destination:to(px(end)),
+    object:count('pixel',Math.abs(dx)+Math.abs(dy)),manner:dx<0?'left':dx>0?'right':dy<0?'up':'down'}),
+    past('stay',noun('piece',{modifier:'other',plural:true}),{manner:'in place'}),...placed);
+}
+
 function reflectedOutcome(r: Receipt, choice: Decision, before: Rows, after: Rows) {
   const check=r.nativeCheck!, q=choice.facts as unknown as ReflectionChoiceFacts & {display:ReflectionDisplayFacts};
+  if(q.orthogonal===false) return singleAxis(r,choice,before,after);
   const a=q.before as OrthogonalWorld,d=q.display;
   if(!q.orthogonal || !Number.isSafeInteger(a.pitch) || a.pitch<2 || a.pitch>8
     || !a.size.every(n=>Number.isSafeInteger(n)&&n>0&&n<=64) || !a.phase.every(n=>Number.isSafeInteger(n)&&n>=0)
@@ -370,6 +451,7 @@ function readPhysicalResult(extended:boolean,r: Receipt, choice: Decision, won: 
   try {
     const report=c.family==='sic_navigate_revealed_grid' ? gridOutcome(r,choice,before,after,extended)
       :c.family==='sic_reflected_placement' ? (extended?reflectedOutcome:reflection)(r,choice,before,after)
+      : extended && choice.criterion==='marker_placement.follow_assigned_fit' ? trackedPlacement(r,choice,before,after)
       : outline(r,choice,before,after,extended);
     return report && isReasoningClause(report) ? report : undefined;
   } catch (error) {

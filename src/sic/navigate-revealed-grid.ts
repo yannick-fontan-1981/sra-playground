@@ -1096,7 +1096,12 @@ export function createSicNavigateRevealedGrid(): NativeFamily<Proposal> {
       const seal = !matched || !!terrainContradicted || !!routeChanged || !!exitChanged || !!holdChanged || index + 1 >= proposal.actions.length;
       // The runtime defers record() until the prefix closes. Capture the
       // intermediate public return here without advancing the acquired state.
-      const intermediate = !seal && proposal.walk && choice.kind === 'move'
+      const intermediate = proposal.hold && matched && prior.obstacles.includes(choice.target)
+        ? { schema:'sic.crossing-wait.v1', beforeRef:before.observation_ref, afterRef:after.observation_ref,
+          from:coordinate(prior.position,local.grid), to:coordinate(next.position,local.grid),
+          crossing:coordinate(choice.target,local.grid), occupied:next.obstacles.includes(choice.target)
+            || !!next.sentries?.includes(choice.target), charges:next.charges, changed:before.frame_hash!==after.frame_hash }
+        : !seal && proposal.walk && choice.kind === 'move'
         ? gridRecord(local.grid, prior, next, choice.target, before.observation_ref, after.observation_ref)
         : undefined;
       return { matched, seal_prefix: seal, ...(intermediate ? { resolutionObservation: intermediate } : {}), reason: choice.kind === 'pulse' ? 'check_revealed_cells' : choice.kind === 'move'
@@ -1184,8 +1189,10 @@ export function createSicNavigateRevealedGrid(): NativeFamily<Proposal> {
               : 'The piece landed on a different tile. The next route uses the observed position.');
       const focus = navigationDetailFocus(local.grid, local.last.position, choice.entry ?? choice.target, navigationDestination(local));
       const resolutionAnimation = observedTrackedRegions(frames, second, focus) ?? observedSettledRegions(first, second, focus);
-      return { events: [], resolutionObservation: gridRecord(local.grid, local.last, returned, choice.target,
-        before.observation_ref, after.observation_ref), ...(reviewEvidence ? { reviewEvidence } : {}), ...(resolutionAnimation ? { resolutionAnimation } : {}) };
+      // Keep the immediate comparison of a stationary prefix. Its earlier
+      // patrol positions can differ from the ones seen when it was planned.
+      return { events: [], ...(proposal.hold ? {} : { resolutionObservation: gridRecord(local.grid, local.last, returned, choice.target,
+        before.observation_ref, after.observation_ref) }), ...(reviewEvidence ? { reviewEvidence } : {}), ...(resolutionAnimation ? { resolutionAnimation } : {}) };
     },
     state: () => ({ state }),
     restore(value: NativeRecord) { state = structuredClone(value.state as State | null); },

@@ -51,6 +51,17 @@ export function interactionFinding(r:DirectionalReturn,c:CapturedChoiceRationale
       won ? completed(r.fromLevel) : action('show',{subject:noun('board'),object:noun('sequence',{modifier:'next'})}));
   }
 
+  if (!won && m.schema === 'sic.crossing-wait.v1' && check.matched === true && check.reason === 'verify_stationary_control_return'
+    && c.criterion === 'grid_detail.hold_observed_period' && f.kind === 'wait' && f.command === 'ACTION'+r.command
+    && m.changed === true && point(m.from) && same(m.from,m.to) && same(m.from,f.from) && point(m.crossing)
+    && same(m.crossing,f.target) && index(m.charges) && m.charges === f.charges && typeof m.occupied === 'boolean') {
+    const crossing = noun('crossing',{location:cell(m.crossing)});
+    return sentences(action('stay',{subject:noun('piece',{modifier:'controlled'}),location:cell(m.from),tense:'past'}),
+      m.occupied ? action('remain',{subject:crossing,state:'occupied',tense:'past'})
+        : action('leave',{subject:noun('obstacle'),object:crossing,tense:'past'}),
+      action('remain',{subject:noun('reserve'),destination:{preposition:'at',term:count('pulse',m.charges)},tense:'past'}));
+  }
+
   if (m.schema === 'sic.marker-landing.v1' && !won && c.criterion.startsWith('grid_detail.')
     && check.experimentVerdict === 'supported' && f.command === 'ACTION'+r.command
     && index(m.frame) && index(m.entryFrame) && m.entryFrame < m.frame && frames[m.entryFrame] && frames[m.frame]

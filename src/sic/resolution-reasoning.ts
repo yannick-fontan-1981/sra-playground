@@ -1,3 +1,4 @@
+import { framedTrial } from './clarity-continuity-return.ts';
 import { interactionFinding } from './clarity-interactions.ts';
 import { routeObservation } from './route-observation.ts';
 import { observedDetailConfirmation } from './observed-detail-confirmations.ts';
@@ -356,7 +357,7 @@ export function projectResolutionReasoning(receipt: DirectionalReturn, plan: Nat
   const routeFinding = routeReturn ? observedRouteReturnClause(routeReturn) : undefined;
   const inputReturn = choice.criterion.startsWith('input.') && readInputReturn(receipt.nativeCheck?.observationFacts,
     choice.capturedAt.observationRef, receipt.nativeCheck?.observationRef ?? '');
-  const inputFinding = inputReturn ? composeInputReturn(inputReturn) : undefined;
+  const inputFinding = inputReturn ? composeInputReturn(inputReturn) : framedTrial(choice,receipt.nativeCheck?.observationFacts,receipt.nativeCheck?.observationRef);
   const fieldFinding = observedFieldReturn(plan, receipt, won, boards);
   const guard=receipt.nativeCheck ? {reason:receipt.nativeCheck.reason ?? null,matched:receipt.nativeCheck.matched ?? null} : undefined;
   const measured = (boards && plan?.family === receipt.nativeCheck?.family ? observedPair(choice,receipt,won,boards.frames?.length??0) : undefined) ?? observedDetailConfirmation(choice,guard,won) ?? observedRelayPose(choice,guard,won) ?? observedReception(choice,guard,won)
