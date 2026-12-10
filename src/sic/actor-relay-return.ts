@@ -2,7 +2,8 @@ import type { NativeRows, NativePoint } from '../logos-engine/v6-native-types.ts
 import type { ChoiceRationale, CapturedChoiceRationale } from './choice-rationale.ts';
 import type { DirectionalReturn } from './directional-return.ts';
 import type { ActorChoiceFacts } from './choice-actor-rationales.ts';
-import { action, count, noun, reference, sentences, site, such, type Clause } from './reasoning-english.ts';
+import type { ActorRouteForecast } from './choice-actor-expectation.ts';
+import { action, count, noun, pair, reference, sentences, site, such, type Clause } from './reasoning-english.ts';
 
 type Grid = { pitch: number; phase: NativePoint; mask: readonly number[]; floor: number };
 type Boards = { before: NativeRows; after: NativeRows; frames?: readonly NativeRows[] };
@@ -60,6 +61,55 @@ export function measureRelayReturn(choice: ChoiceRationale | undefined, grid: Gr
     positions, index, frames: boards.frames.length, won, mark, ...(other ? { other } : {}) };
 }
 
+/** A refused scene forecast may still contain a verified landing. Locate
+ * the extra change without assigning a role to the new mark or inferring
+ * the state of a support from a colour change. */
+function releaseMismatch(choice: CapturedChoiceRationale, boards: Boards, proof: NonNullable<ReturnType<typeof measureRelayReturn>>) {
+  const forecast = choice.facts.forecast as ActorRouteForecast | undefined;
+  if (choice.criterion !== 'actors.relay_release' || forecast?.kind !== 'pose' || forecast.guard !== 'relay_pose'
+    || !boards.frames || !Array.isArray(forecast.fields) || !Array.isArray(forecast.groups)
+    || !Array.isArray(forecast.actors) || forecast.actors.length !== proof.positions.length
+    || !proof.positions.every(p => forecast.actors.some(q => p.ink === q?.ink && cell(q.from) && cell(q.to)
+      && same(p.from, q.from) && same(p.to, q.to)))) return;
+  const moving = proof.positions.find(p => p.ink === choice.facts.actor);
+  if (!moving || same(moving.from, moving.to)) return;
+  const supports: NativePoint[] = forecast.fields.filter(f => f?.kind === 'platform' && f.before === true && f.after === false
+    && f.heldBefore === true && f.heldAfter === false && cell(f.control) && same(f.control, moving.from)).map(f => f.at);
+  const loads = forecast.groups.find(g => g?.kind === 'load');
+  if (!supports.length || !loads || !Array.isArray(loads.before) || !Array.isArray(loads.after)
+    || !loads.before.every(cell) || !loads.after.every(cell) || !supports.every(cell)
+    || new Set(supports.map(String)).size !== supports.length) return;
+  const { pitch, phase } = proof.grid;
+  const frames = boards.frames;
+  const tile = (rows: NativeRows, p: NativePoint) => {
+    const x = phase[0] + pitch * p[0], y = phase[1] + pitch * p[1];
+    const pixels = rows.slice(y, y + pitch).flatMap(row => Array.from(row.slice(x, x + pitch)));
+    return pixels.length === pitch * pitch && pixels.every(natural) ? pixels.join(',') : undefined;
+  };
+  const change = (p: NativePoint) => {
+    if (proof.positions.some(q => same(q.from, p) || same(q.to, p))) return;
+    const before = tile(boards.before, p), after = tile(boards.after, p);
+    if (!before || !after || before === after) return;
+    const path = frames.map(rows => tile(rows, p));
+    const first = path.findIndex(value => value !== before);
+    if (first <= proof.index || path.at(-1) !== after || path.slice(first).some(v => !v || v === before)) return;
+    return first;
+  };
+  const sites = loads.before.filter((p: NativePoint) => loads.after.some((q: NativePoint) => same(p, q)) && change(p) !== undefined
+    && !forecast.fields.some(f => f && cell(f.at) && same(f.at, p)));
+  if (sites.length !== 1) return;
+  const spot = sites[0]!, extra = change(spot)!, start = change(supports[0]!);
+  if (start === undefined || start <= extra || !supports.every(p => change(p) === start)) return;
+  const locations = supports.map(point).reduce((left, right) => pair(left, right));
+  return [
+    action('expect', { subject: such('SIC'), object: noun('object', { article: 'a', modifier: 'stationary', location: point(spot) }), tense: 'past' }),
+    action('show', { subject: reference('frame', extra + 1), content: action('change', { subject: noun('cell', { location: point(spot) }), tense: 'past' }) }),
+    action('show', { subject: reference('frame', start + 1), content: action('change', { subject: count('support', supports.length, supports.length, 'temporary'),
+      location: locations, tense: 'past' }) }),
+    action('match', { subject: noun('board', { modifier: 'final' }), object: noun('prediction'), negative: true, tense: 'past' }),
+  ];
+}
+
 export function actorRelayFinding(choice: CapturedChoiceRationale, receipt: DirectionalReturn, won: boolean, boards?: Boards): Clause | undefined {
   const raw = receipt.nativeCheck?.observationFacts as ReturnType<typeof measureRelayReturn>;
   if (receipt.nativeCheck?.family !== 'sic_observed_actor_composition' || !receipt.sessionId || receipt.gameOver || receipt.restart
@@ -71,7 +121,7 @@ export function actorRelayFinding(choice: CapturedChoiceRationale, receipt: Dire
   const later = /:revision:(\d+):frame:([a-f0-9]+)$/.exec(receipt.nativeCheck.observationRef);
   if (!earlier || !later || Number(earlier[1]) + 1 !== Number(later[1])
     || receipt.nativeCheck.boardFingerprint && receipt.nativeCheck.boardFingerprint !== later[2]) return;
-  if (!raw || !boards || raw.schema !== 'sic.actor-relay-return.v1' || receipt.nativeCheck?.matched !== true
+  if (!raw || !boards || raw.schema !== 'sic.actor-relay-return.v1'
     || raw.beforeRef !== choice.capturedAt.observationRef || raw.afterRef !== receipt.nativeCheck.observationRef
     || raw.command !== 'ACTION' + receipt.command || raw.won !== won) return;
   const proof = measureRelayReturn(choice, raw.grid, raw.beforeRef, raw.afterRef, boards, won, raw.index);
@@ -81,6 +131,9 @@ export function actorRelayFinding(choice: CapturedChoiceRationale, receipt: Dire
     || raw.positions.some((p, i) => !p || p.ink !== proof.positions[i]!.ink || !cell(p.from) || !cell(p.to)
       || !same(p.from, proof.positions[i]!.from) || !same(p.to, proof.positions[i]!.to))) return;
   const f = choice.facts as unknown as ActorChoiceFacts;
+  const mismatch = receipt.nativeCheck.matched === false && receipt.nativeCheck.reason === 'actor_outcome_contradicted' && !won
+    ? releaseMismatch(choice, boards, proof) : undefined;
+  if (receipt.nativeCheck.matched !== true && !mismatch) return;
   const frame = reference('frame', proof.index + 1);
   const clauses: Clause[] = [];
   if (f.select !== undefined) {
@@ -99,6 +152,7 @@ export function actorRelayFinding(choice: CapturedChoiceRationale, receipt: Dire
         : action('show', { subject: frame, content: action('move', { subject, origin: point(p.from),
           destination: { preposition: 'to', term: point(p.to) }, tense: 'past' }) }));
     }
+    if (mismatch) clauses.push(...mismatch);
     if (won) clauses.push(action('complete', { subject: such('SIC'), object: reference('level', receipt.fromLevel), tense: 'past' }));
   }
   return sentences(...clauses);

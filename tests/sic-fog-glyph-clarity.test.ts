@@ -112,3 +112,66 @@ test('an unexplored crossing cannot announce a landing or an exit before its ret
   assert.match(renderSentence(choice.expected!), /landing.*tiles.*motif/);
   assert.equal(observedFogGlyphReturn(choice, { before: board(1, 2, 3), after: board(2, 2, 2) }), undefined);
 });
+
+test('a detour names its immediate move without claiming it closes the gap to a station', () => {
+  const state = { ...local, units: 5, glyph: { ink: 2, mask: '0,1;1,0;1,1' } };
+  const route = { ...step, need: 'rotation', action: 'ACTION3', to: [0, 0], distance: 4, target: [3, 1] };
+  const plan = fogGlyphChoice(state, route, [ref(9)], false);
+  const why = renderSentence(plan.clause);
+  assert.match(why, /Left should move the piece from pixel \(2, 1\) to pixel \(1, 1\)/);
+  assert.match(why, /route to the predicted position of the moving station at pixel \(4, 2\)/);
+  assert.doesNotMatch(why, /approach|closer/);
+  assert.match(renderSentence(plan.expected!), /reaches pixel \(1, 1\)/);
+});
+
+test('a recorded crossing needs its original witness and a new, unambiguous entry before the landing', () => {
+  const state = { ...local, glyph: { ink: 2, mask: '0,1;1,0;1,1' },
+    landings: { '2,0': [4, 0] }, landingEvidence: { '2,0': ref(6) } };
+  const route = { ...step, need: 'rotation', effect: 'transport', transferEvidence: ref(6),
+    entry: [2, 0], to: [4, 0], distance: 3, target: [5, 1] };
+  const plan = fogGlyphChoice(state, route, [ref(9)], false);
+  assert.match(renderSentence(plan.clause), /earlier transfer.*from pixel \(3, 1\) to pixel \(5, 1\).*entry at pixel \(3, 1\)/);
+  assert.match(renderSentence(plan.expected!), /reaches pixel \(5, 1\)/);
+  const read = (x: number, units: number) => {
+    const rows = board(x, 2, units);
+    rows[2][0] = 0;
+    rows[3][1] = 2;
+    return rows;
+  };
+  const choice = captureChoiceRationale(plan, now)!;
+  const before = read(1, 3), after = read(4, 2), entry = read(2, 2);
+  const frames = [before, entry, after];
+  assert.match(renderSentence(observedFogGlyphReturn(choice, { before, after, frames })!), /transfer led from pixel \(3, 1\) to the expected landing/);
+  const ambiguous = read(2, 2);
+  ambiguous[0][3] = 3;
+  for (const images of [[], [ambiguous, after], [after, entry], [read(3, 2), entry]]) {
+    assert.equal(observedFogGlyphReturn(choice, { before, after, frames: images }), undefined);
+  }
+  assert.equal(observedFogGlyphReturn({ ...choice, evidence: choice.evidence.filter(r => r !== ref(6)) },
+    { before, after, frames }), undefined);
+  assert.equal(observedFogGlyphReturn(choice, { before, after: read(5, 2), frames }), undefined);
+  for (const change of [{ transferEvidence: ref(5) }, { to: [3, 0] }]) {
+    const invalid = fogGlyphChoice(state, { ...route, ...change }, [ref(9)], false);
+    assert.notEqual(invalid.criterion, plan.criterion);
+  }
+});
+
+test('a refill on the current step needs a live tile and an actual rise in the reserve', () => {
+  const state = { ...local, glyph: { ink: 2, mask: '0,1;1,0;1,1' }, units: 1, atlas: { '2,0': 'charge' }, spent: [] };
+  const route = { ...step, need: 'rotation', effect: 'charge', entry: [2, 0], distance: 3,
+    target: [4, 0], refills: [[2, 0]] };
+  const plan = fogGlyphChoice(state, route, [ref(9)], false);
+  assert.match(renderSentence(plan.clause), /refill at pixel \(3, 1\).*3 moves.*1 remaining move.*should restore/);
+  assert.match(renderSentence(plan.expected!), /reserve increases.*refill disappears/);
+  const choice = captureChoiceRationale(plan, now)!;
+  const read = (x: number, units: number) => {
+    const rows = board(x, 2, units);
+    rows[2][0] = 0;
+    rows[3][1] = 2;
+    return rows;
+  };
+  const before = read(1, 1);
+  assert.match(renderSentence(observedFogGlyphReturn(choice, { before, after: read(2, 3) })!), /1 move to 3 moves/);
+  assert.equal(observedFogGlyphReturn(choice, { before, after: read(2, 1) }), undefined);
+  assert.notEqual(fogGlyphChoice({ ...state, spent: ['2,0'] }, route, [ref(9)], false).criterion, plan.criterion);
+});

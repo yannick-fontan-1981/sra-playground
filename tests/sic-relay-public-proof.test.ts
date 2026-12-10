@@ -135,3 +135,48 @@ test('Unrelated route certificates retain their exact reviewed shape and evidenc
   assert.equal(original?.criterion, 'actors.follow_required_route');
   assert.equal(JSON.stringify(untouched), JSON.stringify(original));
 });
+
+test('A refused release identifies the extra cell after the landing, before the supports', () => {
+  const release = actorChoiceRationale({ ...facts, command:'ACTION4', select:undefined, to:c, reflection:undefined,
+    relay:{ ...facts.relay!, goals:[[3,1]], held:{ control:a, before:true, after:false }, future:undefined },
+    relayStep:{ pieces, remaining:{ moves:2, goal:[3,1] } } }, [beforeRef])!;
+  const object: ActorCell = [1, 1], platform: ActorCell = [2, 1];
+  const forecast = { kind:'pose', guard:'relay_pose', actors:pieces,
+    fields:[{ kind:'platform', at:platform, control:a, before:true, after:false, heldBefore:true, heldAfter:false }],
+    groups:[{ kind:'load', before:[object], after:[object] }] } as const;
+  const choice = { ...withActorRouteExpectation(release, forecast)!, capturedAt:captured.capturedAt };
+  const pad = (top:number[][]) => [...top, ...Array.from({ length:3 }, () => Array(9).fill(7))];
+  const before = pad(start), pose = pad(landed);
+  pose[0]![4] = 2;
+  pose[0]![7] = 0;
+  const changed = structuredClone(pose);
+  changed[3]![3] = 6;
+  const after = structuredClone(changed);
+  after[3]![6] = 5;
+  const sequence = { before, after, frames:[pose, changed, after] };
+  const raw = measureRelayReturn(choice, grid, beforeRef, afterRef, sequence, false);
+  assert.ok(raw);
+  const check = { ...receipt, command:4, clickPosition:undefined,
+    nativeCheck:{ ...receipt.nativeCheck!, observationFacts:raw, matched:false, reason:'actor_outcome_contradicted' } };
+  const result = actorRelayFinding(choice, check, false, sequence);
+  assert.ok(result);
+  assert.match(renderSentence(result), /Frame 1.*stationary object at row 2, column 2.*Frame 2.*Frame 3.*did not match/);
+  for (const frames of [[pose, pose, after], [pose, changed, changed], [changed, changed, after]])
+    assert.equal(actorRelayFinding(choice, check, false, { ...sequence, frames }), undefined);
+  assert.equal(actorRelayFinding(choice, { ...check, nativeCheck:{ ...check.nativeCheck, matched:null } }, false, sequence), undefined);
+  assert.equal(actorRelayFinding(choice, { ...check, nativeCheck:{ ...check.nativeCheck, reason:null } }, false, sequence), undefined);
+  assert.equal(actorRelayFinding({ ...choice, facts:{ ...choice.facts, forecast:{ ...forecast, groups:[] } } }, check, false, sequence), undefined);
+});
+
+test('A revised crossing identifies the returning holder only with a bound control and prior refutation', () => {
+  const choice = { ...choose, criterion:'actors.follow_required_route', expected:undefined,
+    facts:{ kind:'prepare_reserved_loads_and_hold_crossing', command:'ACTION4', actor:8, from:a, to:c,
+      revision:{ kind:'refuted_effect', evidence:[beforeRef] } } };
+  const forecast = { kind:'pose', guard:'relay_pose', actors:pieces,
+    fields:[{ kind:'platform', at:[2,2], control:c, before:false, after:true, heldBefore:false, heldAfter:true }],
+    groups:[{ kind:'load', before:[[2,1]], after:[[2,1]] }] } as const;
+  const revised = withActorRouteExpectation(choice, forecast)!;
+  assert.match(renderSentence(revised.clause), /board did not match.*Right should move.*onto the marked control at row 1, column 3.*crossing/);
+  assert.deepEqual(withActorRouteExpectation(choice, { ...forecast, fields:[] })?.clause, choice.clause);
+  assert.deepEqual(withActorRouteExpectation({ ...choice, evidence:[afterRef] }, forecast)?.clause, choice.clause);
+});

@@ -205,6 +205,20 @@ function visibleTarget(rows: NativeRows, local: FogGlyphRoute): Target | null {
   return peers.length === 1 ? peers[0]! : null;
 }
 
+/** Locate the first displacement in the public animation before citing an entry. */
+export function fogEntryFrame(frames: readonly NativeRows[], local: FogGlyphRoute, step: FogGlyphStep) {
+  const { memory } = local.carry;
+  const move = cycleMoves.find(([key]) => key === step.action);
+  if (!move || !step.entry || step.entry[0] !== local.at[0] + move[1] * memory.pitch
+    || step.entry[1] !== local.at[1] + move[2] * memory.pitch) return;
+  for (const [i, rows] of frames.entries()) {
+    const at = locateActor(rows, memory);
+    if (!at || same(at, local.at)) continue;
+    // The first unambiguous displacement must reach the selected entry.
+    return same(at, step.entry) ? i + 1 : undefined;
+  }
+}
+
 /** Re-read the map without issuing evidence or updating the route memory. */
 export function measureFogDiscovery(beforeRows: NativeRows, afterRows: NativeRows, local: FogGlyphRoute, step: FogGlyphStep) {
   if (!local?.carry?.memory?.reserve || !local.positions || !local.glyph || local.target || !step.band?.vector
@@ -218,9 +232,10 @@ export function measureFogDiscovery(beforeRows: NativeRows, afterRows: NativeRow
   if (x * dy !== y * dx || x * dx + y * dy <= 0) return;
   const { target, atlas } = scanFog(afterRows, { ...local, at: after.at });
   if (!target) return;
-  const tiles = local.positions.filter(at => !same(at, after.at) && !local.atlas[pointKey(at)] && atlas[pointKey(at)]
-    && !pixelsAt(afterRows, at, carry.memory.pitch).includes(hiddenInk)).length;
-  if (tiles) return { after, target, tiles };
+  const newlySeen = local.positions.filter(at => !same(at, after.at) && !local.atlas[pointKey(at)] && atlas[pointKey(at)]
+    && !pixelsAt(afterRows, at, carry.memory.pitch).includes(hiddenInk));
+  const open = newlySeen.find(at => atlas[pointKey(at)] === 'floor');
+  if (newlySeen.length) return { before, after, target, tiles: newlySeen.length, open };
 }
 
 function scanFog(rows: NativeRows, local: FogGlyphRoute, ref?: string, rotationContact = false): FogGlyphRoute {

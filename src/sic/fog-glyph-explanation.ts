@@ -6,7 +6,7 @@ import type { NativePoint, NativeRows } from '../logos-engine/v6-native-types.ts
 import { action, check, color, count, input, noun, pair, reference, relate, sentences, site, such, termList, type Clause } from './reasoning-english.ts';
 import { choiceRationale, type CapturedChoiceRationale } from './choice-rationale.ts';
 import { framedChoiceRationale, type FramedChoiceFacts } from './choice-route-rationales.ts';
-import { measureFogDiscovery, fogGlyphAlignmentContacts, measuredFogDisplay, type FogGlyphRoute, type FogGlyphStep } from './fog-glyph-route.ts';
+import { fogEntryFrame, measureFogDiscovery, fogGlyphAlignmentContacts, measuredFogDisplay, type FogGlyphRoute, type FogGlyphStep } from './fog-glyph-route.ts';
 
 const pixel = ([x, y]: NativePoint) => site(x + 1, y + 1, 'pixel');
 const same = (a: NativePoint, b: NativePoint) => a[0] === b[0] && a[1] === b[1];
@@ -78,6 +78,19 @@ function contactFinding(choice: CapturedChoiceRationale, before: NativeRows, aft
     action('stay', { subject: noun('motif', { modifier: 'other' }), state: 'unchanged', tense: 'past' }));
 }
 
+/** A planned crossing needs the same recorded entry, landing and observation.
+ * A planned refill must still be available on the step being described. */
+function routeStop(local: FogGlyphRoute, step: FogGlyphStep) {
+  if (step.band || step.wait || step.distance <= 1 || !step.entry || !step.to || step.need !== 'rotation') return;
+  const key = pointKey(step.entry);
+  const landing = local.landings?.[key];
+  if (step.effect === 'transport' && step.transferEvidence && local.landingEvidence?.[key] === step.transferEvidence
+    && landing && same(landing, step.to) && !same(step.entry, step.to)) return 'transfer';
+  if (step.effect === 'charge' && !step.transferEvidence && same(step.entry, step.to)
+    && local.atlas?.[key] === 'charge' && !local.spent?.includes(key)
+    && step.refills?.some(at => same(at, step.to))) return 'refill';
+}
+
 /** The route endpoint, next landing and current effect are distinct.
  * Cite the underlying exit and rotation measurements directly on the
  * certificate, without changing arbitration or the command's guard. */
@@ -102,15 +115,16 @@ export function fogGlyphChoice(local: FogGlyphRoute, step: FogGlyphStep, evidenc
       check(action('change', { subject: noun('motif', { modifier: 'displayed' }) })));
     return choiceRationale('frames.measure_unknown_transfer_landing', why, facts, refs, { expected });
   }
-  if (!target?.evidence || !carry.rotation.evidence || step.band || step.wait || step.transferEvidence
-    || !['rotation', 'color', 'exit'].includes(need) || effect !== null && effect !== need
+  const stop = routeStop(local, step);
+  if (!target?.evidence || !carry.rotation.evidence || step.band || step.wait || step.transferEvidence && !stop
+    || !['rotation', 'color', 'exit'].includes(need) || effect !== null && effect !== need && !stop
     || distance > units && !step.refills?.length) return framedChoiceRationale(facts, refs);
 
   const exit = noun('exit', { location: pixel(target.at) });
   const command = input(Number(step.action.replace(/^ACTION/, '')));
   const contact = !!effect && same(step.to, step.target) && distance === 1;
   const finish = need === 'exit' && distance === 1 && same(step.to, target.at);
-  if (effect && !contact) return framedChoiceRationale(facts, refs);
+  if (effect && !contact && !stop) return framedChoiceRationale(facts, refs);
   const piece = noun('piece');
   const motif = noun('motif', { ink: glyph.ink });
   const why: Clause[] = [];
@@ -128,10 +142,20 @@ export function fogGlyphChoice(local: FogGlyphRoute, step: FogGlyphStep, evidenc
   const destination = need === 'exit' ? noun('exit') : mobile
     ? noun('position', { modifier: 'predicted', of: noun('station', { modifier: 'moving' }), location: pixel(step.target) })
     : noun('station', { location: pixel(step.target) });
+  const gap = ([x, y]: NativePoint) => Math.abs(x - step.target[0]) + Math.abs(y - step.target[1]);
   if (contact || finish) {
     why.push(action('bring', { subject: command, object: piece, tense: 'should',
       destination: { preposition: 'to', term: destination },
       ...(need === 'color' ? { purpose: action('recolor', { object: motif }) } : {}) }));
+  } else if (stop || gap(step.to) >= gap(local.at)) {
+    if (stop === 'transfer') why.push(action('carry', { subject: noun('transfer', { modifier: 'earlier' }), object: piece,
+      origin: pixel(step.entry), destination: { preposition: 'to', term: pixel(step.to) }, tense: 'past' }));
+    const next = stop === 'transfer' ? noun('entry', { location: pixel(step.entry) })
+      : stop === 'refill' ? noun('refill', { location: pixel(step.to) }) : pixel(step.to);
+    why.push(action('move', { subject: command, object: piece, origin: pixel(local.at), tense: 'should',
+      destination: { preposition: 'to', term: next } }));
+    why.push(action('follow', { subject: noun('step', { article: 'this' }), object: noun('route'),
+      destination: { preposition: 'to', term: destination } }));
   } else {
     why.push(action('use', { subject: such('SIC'), object: command,
       purpose: action('approach', { object: destination }) }));
@@ -139,21 +163,25 @@ export function fogGlyphChoice(local: FogGlyphRoute, step: FogGlyphStep, evidenc
   const cost = action('require', { subject: noun('route'), object: count('move', distance) });
   const available = action('show', { subject: noun('gauge'), object: count('move', units, undefined, 'remaining') });
   why.push(relate(distance > units ? 'but' : 'and', cost, available, 'comma'));
-  if (step.refills?.length) {
+  if (step.refills?.length && (stop !== 'refill' || step.refills.length > 1)) {
     const refills = step.refills.map(point => noun('refill', { location: pixel(point) }));
     why.push(action('include', { subject: noun('route'), object: refills.length === 1 ? refills[0] : termList(...refills) }));
   }
+  if (stop === 'refill') why.push(action('restore', { subject: noun('refill'), object: noun('reserve'), tense: 'should' }));
   why.push(action('leave', { subject: noun('route'), object: count('move', step.units, undefined, 'available'), tense: 'should' }));
   const expected = [check(action('reach', { subject: piece, object: pixel(step.to) }))];
-  if (contact && need === 'color') expected.push(check(relate('while',
+  if (stop === 'refill') expected.push(check(action('increase', { subject: noun('reserve') })),
+    check(action('disappear', { subject: noun('refill') })));
+  else if (contact && need === 'color') expected.push(check(relate('while',
     action('change', { subject: noun('color'), destination: { preposition: 'to', term: color(target.glyph.ink) } }),
     action('stay', { subject: noun('outline'), state: 'unchanged' }))));
   else if (contact && need === 'rotation') expected.push(check(action('rotate', { subject: motif })));
   else expected.push(check(action('stay', { subject: motif, state: 'unchanged' })));
-  expected.push(action('verify', { object: pair(noun('map'), noun('reserve', { modifier: 'remaining' })) }));
+  if (stop !== 'refill') expected.push(action('verify', { object: pair(noun('map'), noun('reserve', { modifier: 'remaining' })) }));
   if (finish) expected.push(check(action('complete', { subject: such('SIC'), object: noun('level') })));
-  return choiceRationale('frames.' + (finish ? 'reach_matching_exit' : contact ? 'try_station_contact' : 'approach_' + need),
-    sentences(...why), facts, refs, { expected: sentences(...expected) });
+  const aim = stop === 'transfer' ? 'use_recorded_transfer' : stop === 'refill' ? 'reach_refill'
+    : finish ? 'reach_matching_exit' : contact ? 'try_station_contact' : 'approach_' + need;
+  return choiceRationale('frames.' + aim, sentences(...why), facts, refs, { expected: sentences(...expected) });
 }
 
 /** All three readings must come from one public return. A score change alone
@@ -169,11 +197,19 @@ export function observedFogGlyphReturn(choice: CapturedChoiceRationale,
     && choice.evidence.includes(choice.capturedAt.observationRef)) {
     const measured = measureFogDiscovery(boards.before, boards.after, local, step);
     if (!measured) return;
-    const { after, target, tiles } = measured;
-    return sentences(action('move', { subject: noun('piece'), origin: pixel(step.entry),
-      destination: { preposition: 'to', term: pixel(after.at) }, tense: 'past' }),
+    const entry = fogEntryFrame(boards.frames ?? [], local, step);
+    if (!entry) return;
+    const { before, after, target, tiles, open } = measured;
+    const exit = noun('exit', { modifier: 'candidate', location: pixel(target.at), ink: target.glyph.ink });
+    const approach = action('move', { subject: noun('piece'), origin: pixel(before.at),
+      destination: { preposition: 'to', term: noun('band', { location: pixel(step.entry) }) }, tense: 'past' });
+    return sentences(action('show', { subject: reference('frame', entry), content: approach, tense: 'past' }),
+      action('carry', { subject: noun('transfer'), object: noun('piece'),
+        destination: { preposition: 'to', term: pixel(after.at) }, tense: 'past' }),
+      action('use', { subject: such('SIC'), object: noun('connection', { article: 'this' }), tense: 'can',
+        destination: { preposition: 'on', term: noun('route', { article: 'a', modifier: 'later' }) } }),
       action('reveal', { subject: noun('transfer'), object: count('tile', tiles, undefined, 'new'), tense: 'past' }),
-      action('show', { subject: noun('map'), object: noun('exit', { modifier: 'candidate', location: pixel(target.at), ink: target.glyph.ink }), tense: 'past' }),
+      action('show', { subject: noun('map'), object: open ? pair(noun('floor', { modifier: 'open', location: pixel(open) }), exit) : exit, tense: 'past' }),
       action('stay', { subject: noun('motif', { modifier: 'displayed' }), state: 'unchanged', tense: 'past' }),
       action('change', { subject: noun('reserve'), origin: count('move', local.units),
         destination: { preposition: 'to', term: count('move', after.units) }, tense: 'past' }));
@@ -182,7 +218,10 @@ export function observedFogGlyphReturn(choice: CapturedChoiceRationale,
     || !local.carry.memory?.reserve || !Array.isArray(local.carry.memory.actor) || !Array.isArray(local.carry.display?.box)
     || !choice.evidence.includes(local.target.evidence) || !choice.evidence.includes(local.carry.rotation.evidence)
     || !choice.evidence.includes(choice.capturedAt.observationRef) || step.band || step.wait
-    || !['rotation', 'color', 'exit'].includes(step.need) || step.effect !== null && step.effect !== step.need) return;
+    || !['rotation', 'color', 'exit'].includes(step.need)) return;
+  const stop = routeStop(local, step);
+  if (step.effect !== null && step.effect !== step.need && !stop) return;
+  if (stop === 'transfer' && (!choice.evidence.includes(step.transferEvidence!) || !fogEntryFrame(boards.frames ?? [], local, step))) return;
   const { target, carry, hiddenInk, glyph } = local;
   const before = measuredFogDisplay(boards.before, carry, hiddenInk);
   if (!before || !same(before.at, local.at) || before.units !== local.units || !matches(before.glyph, glyph)) return;
@@ -194,6 +233,9 @@ export function observedFogGlyphReturn(choice: CapturedChoiceRationale,
     if (win && (step.need !== 'exit' || !same(after.at, target.at) || !matches(after.glyph, target.glyph))) continue;
     const arrival = action('reach', { subject: noun('piece'), object: pixel(after.at), tense: 'past' });
     const findings: Clause[] = [win ? action('show', { subject: reference('frame', index + 1), content: arrival, tense: 'past' }) : arrival];
+    if (stop === 'transfer') findings.push(action('lead', { subject: noun('transfer', { modifier: 'known' }),
+      origin: pixel(step.entry), destination: { preposition: 'to', term: noun('landing', { modifier: 'expected' }) }, tense: 'past' }));
+    if (stop === 'refill' && after.units <= before.units) return;
     if (matches(before.glyph, after.glyph)) {
       findings.push(action('stay', { subject: noun('motif', { ink: after.glyph.ink }), state: 'unchanged', tense: 'past' }));
     } else if (before.glyph.mask === after.glyph.mask && before.glyph.turn === after.glyph.turn) {

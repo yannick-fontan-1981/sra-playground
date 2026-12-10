@@ -1,5 +1,11 @@
 # SIC — lot 5 — reprise du 10 décembre 2026
 
+## Campagne 2 · décisions en cours de validation
+
+Les mesures de la campagne précédente restent la référence avant confrontation du nouveau rejeu au panneau. Les propositions sont séparées du registre actif.
+
+Série A — SS08, LS20, RSWP. Contrôler le retour complet après la pose, l’entrée du transfert et les stocks après sélection. Les tests de ces trois familles passent. Rejouer les producteurs sur le gel commun.
+
 ## Bilan final du lot 5 · main intégré, site inchangé
 
 **4 421 blancs, 7 246 orange, aucun absent** sur 11 667 champs. La campagne remplace 258 phrases préécrites, soit 63 Why, 66 Check et 129 Observed. Le blanc passe de 35,68 % à 37,89 %. Le registre confirme aussi 45 reconductions dans le lot et 23 Check de SS07. Les notes portent sur 226 décisions de 61 niveaux. Sur ces 678 champs, 580 sont blancs. La revue de l’ensemble des 3 889 gestes reste à poursuivre.

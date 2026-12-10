@@ -11,11 +11,12 @@ const panel = (i: number) => reference('panel', i + 1);
 const piece = (ink: number, n = 1): Term => ({ ...count('piece', n), ink });
 const pixel = (point: NativePoint) => site(point[0] + 1, point[1] + 1, 'pixel');
 type Edit = { panel: number; col: number; pause: boolean; point: NativePoint };
-type Setting = { input: number; kind: 'move' | 'burn' | 'rewrite' };
+type Setting = { input: number; target: number; kind: 'move' | 'burn' | 'rewrite' };
 function selectedSetting(edit: Edit, job: Setting | null | undefined, colors: Palette) {
   if (edit.pause) return noun('pause');
   if (job && edit.col === 0) return noun('material', { ink: colors.materials[job.input]! });
   if (job && edit.col === 1) return noun(job.kind === 'burn' ? 'receiver' : job.kind === 'move' ? 'transfer' : 'operation');
+  if (job?.kind === 'move' && edit.col >= 2) return room(colors, job.target);
   return noun('setting', { modifier: 'planned' });
 }
 type Palette = { rooms: number[]; materials: number[] };
@@ -28,6 +29,15 @@ const stockText = (colors: Palette, state: WorkshopState, forecast: boolean): Cl
     const inventory = contents.length ? action('contain', { subject: room(colors, r), object: termList(...contents), tense })
       : action('be', { subject: room(colors, r), state: 'empty', tense });
     const receiver = noun('receiver', { article: 'its' });
+    if (contents.length > 1) {
+      // Make the readiness test visible, separately from the list of materials.
+      const pattern = noun('pattern', { modifier: state.hot[r] ? 'changed' : 'initial', article: state.hot[r] ? 'a' : 'its' });
+      result.push(inventory, forecast
+        ? action('be', { subject: receiver, state: state.hot[r] ? 'cooling' : 'ready', tense,
+          destination: { preposition: 'with', term: pattern } })
+        : action('show', { subject: receiver, object: pattern, tense }));
+      continue;
+    }
     result.push(relate('and', inventory, forecast
       ? action('be', { subject: receiver, state: state.hot[r] ? 'cooling' : 'ready', tense })
       : action('show', { subject: receiver, object: noun('pattern', { modifier: state.hot[r] ? 'changed' : 'initial', article: state.hot[r] ? 'a' : 'its' }), tense })));
@@ -118,6 +128,28 @@ export function workshopTimeline(layout: WorkshopLayout, frames: readonly Native
   return { ...result, flashes: pulses, steadyFrom: proofIndex + finalFlash + 2, ...(!darker ? { darker: false as const } : {}) };
 }
 
+// The selected control is measured by observedWorkshop. Its purpose comes from
+// the pre-click assignment, never from a later Space command or a stock delta.
+function preparedOperation(choice: CapturedChoiceRationale, edit: Edit, job: Setting, colors: Palette, r: number) {
+  if (choice.criterion !== 'workshop.prepare_setting' || choice.clause.kind !== 'sentences') return;
+  const material = piece(colors.materials[job.input]!);
+  const actions = choice.clause.clauses.filter(c => c.kind === 'action' && c.tense === 'would');
+  const work = actions[0];
+  if (actions.length !== 1 || work?.kind !== 'action' || work.negative || !same(work.subject, panel(edit.panel))) return;
+  if (job.kind === 'burn') {
+    if (work.verb !== 'use' || work.object?.kind !== 'noun' || work.object.head !== 'receiver'
+      || work.object.modifier !== 'ready' || work.object.location?.kind !== 'site'
+      || !same(work.destination?.term, room(colors, r)) || !same(work.purpose, action('consume', { object: material }))) return;
+  } else if (job.kind === 'rewrite') {
+    const output = work.destination?.term;
+    if (work.verb !== 'convert' || !same(work.object, material) || output?.kind !== 'count' || output.head !== 'piece'
+      || output.count !== 1 || output.ink === undefined || !colors.materials.includes(output.ink)
+      || !same(work.location, noun('station', { of: room(colors, r) }))) return;
+  } else if (work.verb !== 'move' || !same(work.object, material) || !same(work.origin, room(colors, r))
+    || !same(work.destination?.term, room(colors, job.target))) return;
+  return relate('when', { ...work, tense: 'can' }, action('begin', { subject: input(5), object: noun('turn', { modifier: 'planned' }) }));
+}
+
 type Observation = {
   schema: 'sic.workshop-return.v1'; beforeRef: string; afterRef: string;
   measured: WorkshopState; completed: number | null; timeline?: Timeline;
@@ -160,11 +192,17 @@ export function observedServiceOrView(choice: CapturedChoiceRationale, facts: un
     const job = requirements.jobs?.[edit.panel];
     if (!edit.pause && (!job || !valid(job.input) || job.input >= colors.materials.length || !['burn','move','rewrite'].includes(job.kind))) return;
     const r = state.workers[edit.panel]!;
+    if (!valid(edit.col) || job && (!valid(job.target) || job.target >= colors.rooms.length
+      || (job.kind === 'move' ? job.target === r : job.target !== r))) return;
+    const operation = !edit.pause && job && edit.col > 0 ? preparedOperation(choice, edit, job, colors, r) : undefined;
+    if (!edit.pause && edit.col > 0 && (!operation || !job || !state.stock[r]![job.input]
+      || job.kind === 'burn' && state.hot[r])) return;
     const after = state.stock[r]!.flatMap((n, i) => n ? [piece(colors.materials[i]!, n)] : []);
     return sentences(action(edit.pause ? 'stop' : 'select', { subject: panel(edit.panel), tense: 'past',
       ...(edit.pause ? {} : { object: selectedSetting(edit, job, colors) }), location: pixel(click) }),
       action('remain', { subject: noun('stock'), state: 'unchanged', tense: 'past' }),
-      ...(after.length ? [action('contain', { subject: room(colors, r), object: termList(...after), tense: 'past' })] : []));
+      ...(after.length ? [action('contain', { subject: room(colors, r), object: termList(...after), tense: 'past' })] : []),
+      ...(operation ? [operation] : []));
   }
   if (command !== 5) return;
   if (!won) return sentences(...stockText(colors, state, false));

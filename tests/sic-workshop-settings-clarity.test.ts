@@ -1,0 +1,52 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { captureChoiceRationale } from '../src/sic/choice-rationale.ts';
+import { explainWorkshopChoice, observedServiceOrView } from '../src/sic/observed-service-or-view.ts';
+import { renderSentence } from '../src/sic/reasoning-english.ts';
+import type { WorkshopLayout, WorkshopTurn } from '../src/sic/stocked-service-turn.ts';
+
+const ref = (revision: number) => 'shop:epoch:2:revision:' + revision + ':frame:abc';
+const at = { observationRef: ref(8), sequence: 8, level: 2, stepIndex: 0 };
+const palette = ['#000000', '#ffffff', '#9e6bd9', '#ffa033', '#43d9eb', '#ffe14a', '#8b5a2b'];
+const layout = { rooms: [4,5].map((marker, i) => ({ marker, furnace: [i,0], output: 1 })),
+  materials: [2,3,6], unit: 1 } as WorkshopLayout;
+const stock = { workers: [0,1], hot: [false,false], stock: [[2,1,0],[0,1,2]] };
+const turn: WorkshopTurn = {
+  jobs: [{ kind:'rewrite', input:0, target:0 }, { kind:'burn', input:2, target:1 }],
+  expected: { workers: [0,1], hot: [false,true], stock: [[1,2,0],[0,1,1]] }
+};
+const point = [12,5] as const;
+const ret = { schema: 'sic.workshop-return.v1', beforeRef: ref(8), afterRef: ref(9), completed: null, measured: stock };
+const select = (panel: number, col: number, plan = turn) => captureChoiceRationale(explainWorkshopChoice(layout, stock, plan,
+  { panel, col, pause:false, point }, [ref(8)]), at)!;
+
+test('the confirmed control prepares a conversion or a ready receiver without spending stock', () => {
+  const a = select(0, 1), b = select(1, 1);
+  const result = observedServiceOrView(a, ret, ref(9), false, 6, point)!;
+  assert.match(renderSentence(result, palette),
+    /selected the operation at pixel \(13, 6\).*stock remained unchanged.*2 purple pieces.*can convert 1 purple piece into 1 orange piece.*when Space begins the planned turn/);
+  assert.match(renderSentence(observedServiceOrView(b, ret, ref(9), false, 6, point)!, palette),
+    /Panel 2 can use the ready receiver at pixel \(2, 1\).*consume 1 brown piece when Space begins/);
+  assert.equal(observedServiceOrView({ ...a, clause:b.clause }, ret, ref(9), false, 6, point), undefined);
+  assert.equal(observedServiceOrView({ ...a, clause:a.expected! }, ret, ref(9), false, 6, point), undefined);
+  assert.equal(observedServiceOrView(a, ret, ref(9), false, 6, [13,5]), undefined);
+  assert.equal(observedServiceOrView(a, { ...ret, measured:turn.expected }, ref(9), false, 6, point), undefined);
+});
+
+test('selecting the transfer symbol and selecting its destination have different checks', () => {
+  const plan: WorkshopTurn = { jobs: [{ kind:'move', input:0, target:1 }, null],
+    expected: { workers: [1,1], hot: [false,false], stock: [[1,1,0],[1,1,2]] } };
+  const symbol = select(0,1,plan), room = select(0,3,plan);
+  assert.match(renderSentence(symbol.expected!, palette), /selects the transfer at pixel/);
+  assert.match(renderSentence(room.expected!, palette), /selects the yellow room at pixel/);
+  assert.match(renderSentence(observedServiceOrView(room, ret, ref(9), false, 6, point)!, palette),
+    /selected the yellow room.*unchanged.*can move 1 purple piece from the cyan room to the yellow room when Space begins/);
+});
+
+test('a composite inventory is distinct from its receiver, in both forecast and measurement', () => {
+  const choice = captureChoiceRationale(explainWorkshopChoice(layout, stock, turn, null, [ref(8)]), at)!;
+  assert.match(renderSentence(choice.expected!, palette),
+    /2 orange pieces\. Its receiver should be ready with its initial pattern.*1 brown piece\. Its receiver should be cooling with a changed pattern/);
+  const result = observedServiceOrView(choice, { ...ret, measured:turn.expected }, ref(9), false, 5)!;
+  assert.match(renderSentence(result, palette), /2 orange pieces\. Its receiver showed its initial pattern.*1 brown piece\. Its receiver showed a changed pattern/);
+});
