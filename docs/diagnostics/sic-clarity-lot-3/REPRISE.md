@@ -2,6 +2,24 @@
 
 ## Point vérifié du 10 décembre 2026
 
+Branche `codex/sic-clarity-lot-3`. Dernière source exécutée **`b6a4e480fb7bc05af4a810be92c9eb00b77a67b4`**, [run 48551496193](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48551496193), série 04. La revue de la série 03 est conservée au commit `ee1c4f8b02b55107066cf71d14f6e0d6e4d83b6e`. Les commits documentaires ultérieurs ne sont pas des sources rejouées.
+
+### Série 04 depuis L1
+
+[Rapport](evidence-b6a4e4/report.json) et [manifeste](evidence-b6a4e4/manifest.json) de l’artefact `16407748890`, SHA-256 `f92ddb147b43a95559170196648bdf8e14937beb16d32cd9cf4663581f767d0c`. Les trois reçus confirment **20 niveaux, 348 actions**, les mêmes parcours et budgets que F, sans récupération. Les 1 044 champs exportés ont été vérifiés contre les données natives, les images et les résumés par empreinte et les textes par recomposition. Ce contrôle ne les qualifie pas pour le lecteur.
+
+| Jeu | Niveaux | Actions | Candidats Why / Check / Observed | Producteur relu avant le gel |
+| --- | ---: | ---: | ---: | --- |
+| LKEY | 6 | 119 | 119 / 36 / 119 | [Profils et récepteurs](lkey-source-review.json) |
+| LP85 | 8 | 189 | 189 / 189 / 189 | [Permutations de couleurs](lp85-source-review.json) |
+| POLA | 6 | 40 | 40 / 4 / 40 | [Orientation et occupation de la cible](pola-source-review.json) |
+
+TypeScript global et 130 tests CI réussis. Les 29 tests locaux ciblés ont également réussi sur le SHA gelé. Le contrôle local de continuité de LKEY passe sur les six niveaux et retrouve 78 commandes en continuation sur 119. [Manifeste local](validation-local-04-manifest.json). Le contrôle complet de continuité, le registre commun, main et la publication restent à l’intégration. Le dossier initial LF52/AMZE/KA59 reste inchangé avec 58 champs proposés et 74 hérités sur les 44 actions contrôlées.
+
+**Prochaine action exacte** — Finir la comparaison champ par champ des 44 paquets LKEY, 33 LP85 et 40 POLA dans `evidence-b6a4e4/`. Vérifier notamment LKEY A115–119, le retour contradictoire de LP85 A182 puis A183 et les occupations transitoires de POLA A23/A38 face à A40. Conserver séparément la revue et l’admission effective.
+
+## Série 03 et rapprochement de 02b
+
 Branche `codex/sic-clarity-lot-3`. La série 03 a été exécutée sur **`ff933315143588f9bc1b4aeaa82186ba5986479e`**, run [48476898139](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48476898139), tentative 1. Les commits de documentation qui suivent ne portent pas les résultats de ce rejeu.
 
 **CAVA 02b est déjà relu.** La [revue](cava-native-review-4ebc92.json) de `4ebc92f7b5eae6224257e79c839f13c9114fb75d` a été recoupée avec les cinq paquets A39, A41, A72, A74 et A76, les 15 paires de textes et les empreintes des images et résumés. Cinq Why et cinq Check sont proposés. Les cinq Observed restent hérités. A72 garde le risque de disparition du support. A74 vérifie la collecte encore incertaine, A76 réemploie le transfert observé. Les sauts ordinaires A73 et A75 restent à traiter dans le producteur commun. Note provisoire sur ces cinq transferts uniquement, **3,9/5**.
@@ -36,12 +54,6 @@ Les chronologies complètes et les paquets ciblés sont conservés sous `evidenc
 | LIFE | 45 | 19 | 15 | 0 | 101 |
 | PRTL | 18 | 8 | 12 | 0 | 34 |
 | Total | 87 | 31 | 50 | 0 | 180 |
-
-### Gel de la série 04
-
-Le bilan 03 est poussé en `ee1c4f8b02b55107066cf71d14f6e0d6e4d83b6e`. Les trois producteurs de la série 04 ont passé TypeScript et 29 tests locaux ciblés. Leurs prévisualisations ne valent pas un reçu de la source gelée. La demande de rejeu concerne uniquement ces trois jeux, en série depuis L1.
-
-**Prochaine action exacte** — Récupérer l’artefact du push qui modifie `replay-request.json` pour la série 04, contrôler son SHA, ses 20 niveaux et ses 348 actions de référence et relire en priorité LKEY A1–8/A15/A119, LP85 A1/A12/A61/A110/A185/A189 et POLA A1–2/A39–40. Les reçus et [les neuf comparaisons F](series-04-prereview.json) ont été lus. Ne modifier ni l’admission globale, ni la grammaire commune.
 
 ## Historique des paliers précédents
 

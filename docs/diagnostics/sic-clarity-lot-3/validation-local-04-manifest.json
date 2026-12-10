@@ -1,0 +1,102 @@
+{
+  "archive": "validation-local-04.zip",
+  "sha256": "1f77cf13477799c9ec687a4d341dec2d405cbca8c64b8ed7a907015845a14618",
+  "entries": [
+    {
+      "path": "pola-clarity.tap",
+      "bytes": 1927,
+      "sha256": "4f9c8e017dac34bfc446b7ebf736a0cbb85dd744c1913f328d322adf9d4f1a9d"
+    },
+    {
+      "path": "pola-related.tap",
+      "bytes": 10878,
+      "sha256": "ffcaac2d93291b4214dfe652b5c579785bf04ef394702ad90a82687615fdec55"
+    },
+    {
+      "path": "pola-tsc.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "lp85/replay.log",
+      "bytes": 186,
+      "sha256": "e78fba62f102e0e5943b6a9b1dd1eb02719ac407901b719c151fda7ae67de658"
+    },
+    {
+      "path": "lp85/tests.log",
+      "bytes": 2662,
+      "sha256": "33a095ea573f8b5254d5ed2cb3261169e9568f54b8ce0e260b7603d607f066a4"
+    },
+    {
+      "path": "lp85/tsc.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "local-LKEY.jsonl",
+      "bytes": 99547,
+      "sha256": "4cf2dbf9682712de90a754d362600596765cff0530c15b601ca00517ad9e32f0"
+    },
+    {
+      "path": "verify03.log",
+      "bytes": 223,
+      "sha256": "a009634efb448fa4834739e4a4f860d616003d57dd4bb4f3d435e5108a59e5f5"
+    },
+    {
+      "path": "series03-verify-review.log",
+      "bytes": 114,
+      "sha256": "93564189b197224db97e7b54c74a1cb923c793ae48b708968a53ccfe214989d1"
+    },
+    {
+      "path": "life-packet-verify.log",
+      "bytes": 155,
+      "sha256": "e6c7ad6775c50a57d021fed07b109977775126c615b6fcfb4f48e250da45eec5"
+    },
+    {
+      "path": "validation/continuity-LKEY.log",
+      "bytes": 115,
+      "sha256": "b6ae7c8b833bc806822370bf20fe24745555d4f866b799e67ebde3d9b742fb80"
+    },
+    {
+      "path": "validation/continuity-LKEY.json",
+      "bytes": 1118,
+      "sha256": "634ac830ff47a5fad62a4da9b44bc4b4bf6c404fcfe07cb6b51af39332af45e7"
+    },
+    {
+      "path": "validation/admissions04.json",
+      "bytes": 47929,
+      "sha256": "caca391b27ae4a1cbe98e2d26982dcb38467d81e3b0bfa787dd8f045da0f8561"
+    },
+    {
+      "path": "validation/admissions04.log",
+      "bytes": 87,
+      "sha256": "2c55898d1b5b94f2a25912158a3e751ef5665f35c61a77a438814cb082858cd8"
+    },
+    {
+      "path": "validation/targeted-frozen.tap",
+      "bytes": 3092,
+      "sha256": "f6d91dde773251717bccd51fa9ba8455e388d322a7bf7cc94488ec9e08904e90"
+    },
+    {
+      "path": "validation/typecheck04.log",
+      "bytes": 200,
+      "sha256": "fae6f2a6e6a58abce2d4697cfcc4af50796b7cc696ea816de0db1e68302d53f4"
+    },
+    {
+      "path": "validation/series04-tests.tap",
+      "bytes": 3090,
+      "sha256": "ff0a72c8a497147d3ba201f2198a6b7c46158b4fa9238644a1360fc9ae5acf4c"
+    },
+    {
+      "path": "validation/verification03.log",
+      "bytes": 89,
+      "sha256": "bde38b75dc28986c251a560840fd7871e0d215f54b48c18b2373fb5ab555de85"
+    }
+  ],
+  "frozenSource": "b6a4e480fb7bc05af4a810be92c9eb00b77a67b4",
+  "scope": {
+    "priorToFreeze": "Validation de source des trois producteurs, TypeScript global et 29 tests ciblés. Les trois revues source précisent les contrôles de prévisualisation. Les contrôles 03 correspondent à ff933315.",
+    "onFrozenSource": "validation/targeted-frozen.tap, validation/admissions04.*, local-LKEY.jsonl, validation/continuity-LKEY.*. Les journaux CI sont conservés séparément dans le run.",
+    "continuity": "Contrôle de LKEY uniquement par compare-source100 puis checkRun de verify-sic-continuity.mjs. Le contrat complet des autres jeux reste réservé à l’intégration."
+  }
+}
