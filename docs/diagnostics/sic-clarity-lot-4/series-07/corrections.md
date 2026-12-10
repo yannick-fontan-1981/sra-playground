@@ -5,7 +5,7 @@ Base avant correction : `61c664cc1248b981755469f9c9808ab1b8383882`. Exécution d
 ## Périmètre
 
 - TICT : `contrastControlsChoice` (3 décisions F) et `linePlacementRationale` (51). Nouveaux modules privés ; les anciens helpers et leurs éventuels clients sont inchangés. Grille localisée par son origine réellement mesurée, case et pixel du clic, couleurs de rôles issues du modèle, deux marques de la ligne issues de `lineThrough`.
-- WA30 : `deliveryChoiceRationale`, 611 décisions F. Coût initial moins indice courant, phases approche/attachement/transport/détachement, relais localisé, position et orientation prédites, mouvement de la pièce réservée et contrôle des récepteurs. Les comparaisons de coût du plan sont annoncées au premier geste du lot uniquement.
+- WA30 : `deliveryChoiceRationale`, 597 décisions F. Coût initial moins indice courant, phases approche/attachement/transport/détachement, relais localisé, position et orientation prédites, mouvement de la pièce réservée et contrôle des récepteurs. Les comparaisons de coût du plan sont annoncées au premier geste du lot uniquement.
 - ZIPP : `traceCoverageChoice`, 100 décisions F. Les contraintes restent conditionnelles au graphe observé. La visite unique et l’extrémité en dernier sont le test demandé, pas une loi acquise du jeu. Chaque alternative et chaque témoin de degré sont localisés. Les voisins encore possibles restent possibles.
 
 ## Vérification déjà faite

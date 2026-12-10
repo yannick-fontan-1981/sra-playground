@@ -31,63 +31,7 @@ export function channelChoiceRationale(f:ChannelChoiceFacts,evidence:readonly st
   return choiceRationale(criterion,sentences(...clauses),{...f},evidence);
 }
 
-export interface SupportChoiceFacts {
-  kind:'sequence'|'activation'|'simple';command:string;from:Point|null;target:Point;to:Point|null;stage:string;
-  remainingRequests?:number;receipts?:number;distance?:number;activeColor?:number;inactiveColor?:number;activationEvidence?:string;
-  outward?:Point;controls?:Readonly<Record<string,Point>>;tried?:readonly string[];nominal?:boolean;previousCommand?:string;
-  alternatives?:readonly {command:string;distance?:number}[];routeEnd?:Point;routeLength?:number;knownTarget?:boolean;
-  failure?:{evidence?:string;site:unknown;turn:number};
-}
-export function supportChoiceRationale(f:SupportChoiceFacts,evidence:readonly string[]){
-  const clauses:Clause[]=[];let criterion:string;const support=noun('support',{location:px(f.target)});
-  if(f.failure)clauses.push(action('restore',{subject:noun('crossing',{modifier:'earlier'}),object:noun('arrangement',{modifier:'initial'}),tense:'past'}));
-  if(f.kind==='sequence'){
-    criterion=f.stage==='hold'?'support.observe_outstanding_request':'support.shortest_unserved_receiver';
-    clauses.push(action('lack',{subject:count('request',f.remainingRequests!),object:noun('return',{modifier:'recorded'})}));
-    if(f.stage==='hold'){
-      clauses.push(action('occupy',{subject:noun('piece',{modifier:'controlled'}),object:support}));
-      clauses.push(check(action('change',{subject:noun('request'),destination:{preposition:'during',term:noun('occupancy',{of:support})}})));
-    }else{
-      clauses.push(action('lack',{subject:support,object:noun('receipt',{modifier:'recorded'})}));
-      clauses.push(action('minimize',{subject:noun('route',{of:count('command',f.distance!)}),object:noun('count',{of:noun('command',{plural:true})}),destination:{preposition:'among',term:noun('support',{modifier:'unserved',plural:true})}}));
-    }
-    if(f.receipts)clauses.push(action('preserve',{subject:noun('route',{modifier:'selected'}),object:count('receipt',f.receipts,undefined,'observed')}));
-  }else if(f.kind==='activation'){
-    criterion='support.'+f.stage+'_activation';
-    if(f.stage==='approach'||f.stage==='contact'){
-      clauses.push(action('differ',{subject:noun('color',{ink:f.inactiveColor,of:noun('support',{modifier:'candidate',plural:true})}),
-        destination:{preposition:'from',term:noun('color',{ink:f.activeColor,of:noun('support',{modifier:'successful'})})}}));
-      clauses.push(check(action('activate',{subject:noun('contact',{of:noun('mark',{modifier:'enclosed'})}),object:support})));
-      if(f.stage==='approach')clauses.push(action('require',{subject:noun('test'),object:noun('access',{of:noun('mark',{modifier:'enclosed'})})}));
-    }else{
-      clauses.push(action('match',{subject:noun('mark',{of:support}),object:noun('mark',{modifier:'earlier',of:noun('support',{modifier:'successful'})}),...(f.activationEvidence?{tense:'past' as const}:{})}));
-      if(f.stage==='hold')clauses.push(action('occupy',{subject:noun('piece',{modifier:'controlled'}),object:support}));
-      clauses.push(check(action('receive',{subject:support,object:noun('piece',{modifier:'moving'})})));
-    }
-  }else if(f.stage==='hold'){
-    criterion='support.hold_without_leaving_receiver';
-    clauses.push(action('occupy',{subject:noun('piece',{modifier:'controlled'}),object:support}));
-    clauses.push(action('point',{subject:noun('direction',{modifier:'measured',of:command(f.command)}),destination:{preposition:'outside',term:noun('field')}}));
-    clauses.push(check(action('change',{subject:noun('request'),destination:{preposition:'during',term:noun('occupancy',{of:support})}})));
-  }else if(f.stage==='recover'){
-    criterion='support.locate_after_ambiguous_return';
-    clauses.push(action('identify',{subject:noun('return',{modifier:'earlier'}),object:noun('piece',{modifier:'unique'}),negative:true,tense:'past'}));
-    if(f.previousCommand)clauses.push(action('reverse',{subject:noun('direction',{modifier:'nominal',of:command(f.command)}),object:noun('direction',{modifier:'nominal',of:command(f.previousCommand)})}));
-    clauses.push(check(action('restore',{subject:command(f.command),object:noun('identification')})));
-  }else if(f.stage==='route'){
-    criterion=f.knownTarget?'support.follow_complete_measured_route':'support.closest_measured_frontier';
-    clauses.push(action('support',{subject:noun('displacement',{modifier:'measured',plural:true}),object:noun('route',{of:count('move',f.routeLength!)})}));
-    clauses.push(action('require',{subject:noun('reception'),object:noun('occupancy',{of:support})}));
-    if(!f.knownTarget)clauses.push(action('minimize',{subject:noun('position',{modifier:'reachable',...(f.routeEnd?{location:px(f.routeEnd)}:{})}),object:noun('distance',{of:support})}));
-  }else{
-    criterion=f.from?'support.nominal_direction_toward_receiver':'support.first_unmeasured_direction';
-    clauses.push(action('lack',{subject:command(f.command),object:noun('displacement',{modifier:'measured'})}));
-    if(f.from)clauses.push(action('minimize',{subject:noun('direction',{modifier:'nominal',of:command(f.command)}),object:noun('distance',{of:support})}));
-    else clauses.push(action('rank',{subject:command(f.command),state:'first',destination:{preposition:'among',term:noun('direction',{modifier:'untried',plural:true})}}));
-    clauses.push(check(action('identify',{subject:noun('return'),object:noun('piece',{modifier:'controlled'})})));
-  }
-  return choiceRationale(criterion,sentences(...clauses),{...f},evidence);
-}
+export { supportChoiceRationale, type SupportChoiceFacts } from './choice-reception-access-rationale.ts';
 
 export interface CarryChoiceFacts {
   phase:string;command:string;actor:Box|null;object?:Box;frame?:Box;held:Box|null;movedTogether:boolean;

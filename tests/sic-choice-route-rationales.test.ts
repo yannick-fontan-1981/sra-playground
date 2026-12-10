@@ -48,10 +48,10 @@ test('cargo rotation explains a changed fit and walking identifies the interacti
     floor: ['1,1', '1,2', '1,3'], destinations: [['4,2', '4,3']], pivot: ['1,1'] };
   contrasts(cargoChoiceRationale, facts, { ...facts, fitsAfterTurn: false }, /current orientation does not match.*projected orientation matches/, /rotation preserves.*route/);
   const walk = { ...facts, intent: 'move' as const, input: 'ACTION4', nextInteraction: { intent: 'turn' as const, subject: 0, actor: point(3, 1), cargo: facts.next.cargo } };
-  contrasts(cargoChoiceRationale, walk, { ...walk, nextInteraction: { ...walk.nextInteraction, intent: 'drop' } }, /marked cell.*change.*orientation/, /can align.*receiver/);
+  contrasts(cargoChoiceRationale, walk, { ...walk, nextInteraction: { ...walk.nextInteraction, intent: 'drop' } }, /marked cell.*change.*orientation/, /can align.*receiving cells/);
   const unmeasuredApproach = rendered(cargoChoiceRationale({ ...walk, known: false }, evidence));
-  assert.match(unmeasuredApproach, /actor may reach.*marked cell/);
-  assert.doesNotMatch(unmeasuredApproach, /actor reaches/);
+  assert.match(unmeasuredApproach, /controlled piece.*may reach.*marked cell/);
+  assert.doesNotMatch(unmeasuredApproach, /controlled piece.*reaches/);
   rendered(cargoChoiceRationale({ ...facts, intent: 'attach', at: { ...at, held: -1 }, known: false }, evidence));
   rendered(cargoChoiceRationale({ ...facts, intent: 'drop', plan: { length: 8, method: 'compare_placements' } }, evidence));
   const frozen = cargoChoiceRationale(facts, evidence);

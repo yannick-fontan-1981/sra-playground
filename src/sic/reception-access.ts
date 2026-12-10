@@ -11,7 +11,7 @@ import { navigationPrimitives, resolveNavigationPrimitives } from './navigation-
 import { maximumCommittedActions } from './plan-step.ts';
 import { motionIntoFootprint } from './observed-translation.ts';
 import { observedPressureRecoveryGroup } from './public-input-exploration.ts';
-import { supportChoiceRationale } from './choice-navigation-rationales.ts';
+import { supportChoiceRationale } from './choice-reception-access-rationale.ts';
 import { chooseReceptionActivation, crossingRestoredStart, recordReceptionActivation, startReceptionActivation,
   type ReceptionActivation, type ReceptionActivationStep, type ReceptionMemory } from './reception-activation.ts';
 import { chooseReceptionSequence, receptionBadgesAtReturn, receptionSequenceReturn, recordReceptionSequence, startReceptionSequence,
@@ -172,6 +172,7 @@ export function createSicReceptionAccess(family = receptionAccessId): NativeFami
         resolutionExplanation: { ...explanation, ...(revision ? { revision } : {}),
           choice: supportChoiceRationale({ kind: 'sequence', command: step.input, from: local.at, target: step.support,
             to: step.to, stage: step.hold ? 'hold' : 'route', remainingRequests, receipts: local.receipts.length,
+            receiptRequests: local.receipts.map(receipt => local.badges[receipt.badge]!.box),
             ...(!step.hold ? { distance: step.distance } : {}),
             ...(reset ? { failure: { evidence: reset.ref, site: reset.excluded, turn: reset.turn } } : {}) }, evidence) } }],
       sicSituationCard: { strategy: selected.id, need: 'Serve the remaining reception requests', mode, triggerCard: card,
@@ -223,6 +224,11 @@ export function createSicReceptionAccess(family = receptionAccessId): NativeFami
     const activationSource = local.activation > 0 && local.activationWitness && equal(local.activationWitness.target, local.target)
       ? local.activationWitness.observationRef : undefined;
     const primaryEvidence = (!comingBack ? activationSource : undefined) ?? remembered.evidence.at(-1);
+    // Holding returns before the route search, so its earlier exclusions are
+    // not a reason for this command. Retain only constraints actually consulted.
+    const excluded = (step.stage === 'hold' ? [] : local.failures.filter(item => item.activation === local.activation)).map(item => ({
+      tick: item.tick, site: item.site.split(',').map(Number) as [number, number], ...(item.observationRef ? { evidence: item.observationRef } : {}),
+    }));
     const focus = [
       ...(local.visible ? [{ label: 'Controlled piece', box: box(local.at, pitch) }] : []),
       { label: comingBack ? 'Enclosed mark to contact' : `Landing site with the ${activeColor} marking`, box: box(step.target, pitch) },
@@ -254,10 +260,12 @@ export function createSicReceptionAccess(family = receptionAccessId): NativeFami
       steps: [{ action: command, expected_after: step.to, resolutionExplanation: { ...explanation,
         choice: supportChoiceRationale({ kind: 'activation', command: step.input, from: local.visible ? local.at : null,
           target: step.target, to: step.to, stage: step.stage, controls: remembered.controls,
+          controlledInk: local.carrierInk, timing: { tick: local.tick, activation: local.activation, excluded },
           activeColor: remembered.supportInk, inactiveColor: local.inactiveInk,
           ...(activationSource ? { activationEvidence: activationSource } : {}),
           ...(failure?.observationRef && comingBack ? { failure: { evidence: failure.observationRef, site: failure.site, turn: failure.tick } } : {}) },
-        [...new Set([...evidence, ...(activationSource ? [activationSource] : []), ...(primaryEvidence ? [primaryEvidence] : [])])]) } }],
+        [...new Set([...evidence, ...(activationSource ? [activationSource] : []), ...(primaryEvidence ? [primaryEvidence] : []),
+          ...excluded.flatMap(item => item.evidence ? [item.evidence] : [])])]) } }],
       binding: { observation_ref: ref, level_epoch: observation.level_epoch },
       sicSituationCard: { strategy: selected.id, need: local.requests ? 'Activate a support for each visible request'
         : 'Make a support available for the visible request', mode,
@@ -392,6 +400,9 @@ export function createSicReceptionAccess(family = receptionAccessId): NativeFami
               target, to: next, stage: strategy === 'P02' ? 'hold' : strategy === 'P07' ? 'route'
                 : !from && recover === choice.action ? 'recover' : 'trial',
               controls: local.controls, tried: local.trials, ...(local.last ? { previousCommand: local.last.action } : {}),
+               ...(from ? { controlledInk: rows[from[1]]![from[0]] } : {}),
+               requestMatch: { request: scene.counterparts[0]!.request_bbox, body: scene.counterparts[0]!.body_bbox,
+                 shape: scene.counterparts[0]!.request_shape },
               ...(outward ? { outward: outward[1] } : {}),
               alternatives: experiments.map(command => ({ command, ...(from ? { distance: distance(
                 [from[0] + hints[command]![0] * scene.pitch, from[1] + hints[command]![1] * scene.pitch], target) } : {}) })),

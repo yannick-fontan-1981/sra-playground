@@ -1,4 +1,4 @@
-import { cargoChoiceRationale } from './choice-route-rationales.ts';
+import { cargoChoiceRationale } from './choice-pivot-cargo-rationale.ts';
 import { withCargoExpectation } from './choice-cargo-expectation.ts';
 import { cargoOperationReceipt, linkedCargoOperation, retainCargoOperation, type CargoOperationEvidence, type CargoOperationReceipt } from './cargo-operation-evidence.ts';
 import { geometricComponents } from '../logos-engine/v6-native-observer.ts';
@@ -119,6 +119,7 @@ function compareCargoApproaches(layout: Layout, at: Position, selected: string, 
   }
   let shortestAlternative = Infinity;
   let otherStarts: string[] = [];
+  let otherInputs: string[] = [];
   const alternatives = directions.filter(([input]) => input !== selected).map(([input, dx, dy]) => {
     const id = publicActionLabels[input] ?? input;
     const landing = shift(at.actor, dx, dy);
@@ -130,8 +131,8 @@ function compareCargoApproaches(layout: Layout, at: Position, selected: string, 
     if (remaining === undefined) return { id, applicability: 'applicable', result: 'no_plan',
       reason: 'The move fits here. The mapped free cells give this arrangement no route to the planned position for the next interaction.' };
     const count = remaining + 1;
-    if (count < shortestAlternative) { shortestAlternative = count; otherStarts = [id]; }
-    else if (count === shortestAlternative) otherStarts.push(id);
+    if (count < shortestAlternative) { shortestAlternative = count; otherStarts = [id]; otherInputs = [input]; }
+    else if (count === shortestAlternative) { otherStarts.push(id); otherInputs.push(input); }
     return { id, applicability: 'applicable', result: 'lower_priority', reason: count === plannedMoves
       ? `This route reaches the same position in ${moveCount(count)} and leaves the same arrangement for the next action.`
       : `This route reaches the same place for the next action in ${moveCount(count)}. The current plan reaches it in ${moveCount(plannedMoves)}.` };
@@ -142,7 +143,7 @@ function compareCargoApproaches(layout: Layout, at: Position, selected: string, 
     : shortestAlternative === plannedMoves
       ? `Starting with ${start} can reach the same arrangement in the same number of moves.`
       : `The shortest route to the same position starting with ${start} takes ${moveCount(shortestAlternative)}.`;
-  return { alternatives, comparison };
+  return { alternatives, comparison, facts: { plannedMoves, stance, shortestAlternative: Number.isFinite(shortestAlternative) ? shortestAlternative : null, otherInputs } };
 }
 
 function explainDeliveryOrder({ steps, plan }: Memory, index: number): string {
@@ -237,10 +238,18 @@ function explainCargoChoice(local: Memory, move: Move, index: number, evidence: 
   const placement = subject >= 0 ? local.steps.find((step, i) => i >= index && step.intent === 'drop' && step.subject === subject)?.next.cargo[subject] : undefined;
   const rotated = move.intent === 'turn' ? move.next.cargo[move.subject] : undefined;
   const known = move.intent === 'move' ? local.moves : local.interactions.includes(move.intent);
+  const approach = nextIndex > index ? nextIndex - index : null;
+  const stance = next ? local.steps[nextIndex - 1]!.next.actor : undefined;
+  const comparison = move.intent === 'move' && index === 0 && stance && approach
+    ? compareCargoApproaches(local.layout, at, move.input, stance, approach)?.facts : undefined;
+  const deliveries = index === 0 && local.plan?.length === local.steps.length ? local.steps.filter(step => step.intent === 'drop') : [];
+  const firstDelivery = deliveries[0];
+  const remainingGroups = new Set(deliveries.slice(1).filter(step => step.subject !== firstDelivery?.subject).map(step => step.subject)).size;
   const choice = cargoChoiceRationale({ intent: move.intent, input: move.input, subject: move.subject,
     known, at, next: move.next,
     ...(next ? { nextInteraction: { intent: next.intent, subject: next.subject, actor: next.next.actor, cargo: next.next.cargo } } : {}),
-    approach: nextIndex > index ? nextIndex - index : null, placement,
+    approach, placement, ...(comparison ? { approachComparison: comparison } : {}),
+    ...(firstDelivery && remainingGroups ? { deliveryOrder: { firstPlacement: firstDelivery.next.cargo[firstDelivery.subject]!, remainingGroups } } : {}),
     fitsAfterTurn: !!(rotated && placement && cargoFootprint(placement) === cargoFootprint(rotated)
       && cargoFootprint(placement) !== cargoFootprint(at.cargo[move.subject]!)),
     turningCell: local.layout.pivot.includes(key(at.actor)), plan: local.plan, index, totalSteps: local.steps.length,

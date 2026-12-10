@@ -71,7 +71,7 @@ test('an unidentified carrier selects either a first trial or the reverse of its
 test('holding for a request and choosing an unserved support explain different preconditions',()=>{
   const hold=rendered(supportChoiceRationale({...support,kind:'sequence',stage:'hold',from:[9,4],to:[9,4],remainingRequests:2,receipts:1},evidence));
   const route=rendered(supportChoiceRationale({...support,kind:'sequence',stage:'route',remainingRequests:1,receipts:2,distance:3},evidence));
-  assert.match(hold.text,/2 requests lack.*piece occupies.*check whether.*request changes/i);
+  assert.match(hold.text,/2 requests lack.*piece at pixel \(9, 4\) occupies.*check whether.*request changes/i);
   assert.match(route.text,/1 request lacks.*support.*lacks the recorded receipt.*3 commands.*minimizes/);
   assert.match(route.text,/preserves 2 observed receipts/);
 });
@@ -79,7 +79,8 @@ test('holding for a request and choosing an unserved support explain different p
 test('activation reasons retain the color contrast before contact and the observed marking afterwards',()=>{
   for(const stage of ['approach','contact'] as const){
     const trial=rendered(supportChoiceRationale({...support,kind:'activation',stage,activeColor:9,inactiveColor:4},evidence));
-    assert.match(trial.text,/color.*differs from.*check whether the contact.*activates/i);
+    assert.match(trial.text,/color.*differs from.*check whether the enclosed mark at pixel \(9, 4\) moves or a candidate support changes/i);
+    assert.doesNotMatch(trial.text,/activates the support at pixel \(9, 4\)/);
     assert.doesNotMatch(trial.text,/matched|received/);
   }
   for(const stage of ['route','hold'] as const){
@@ -100,7 +101,7 @@ test('a failed crossing is attached to the replacement reception decision before
 test('holding reception uses the outward measured command and keeps the request change open',()=>{
   const hold=rendered(supportChoiceRationale({...support,stage:'hold',from:[9,4],to:[9,4],outward:[4,0],controls:{ACTION4:[4,0]}},evidence));
   const elsewhere=rendered(supportChoiceRationale(support,evidence));
-  assert.match(hold.text,/piece occupies.*measured direction.*points outside the field.*check whether/i);
+  assert.match(hold.text,/piece at pixel \(9, 4\) occupies.*measured direction.*points outside the field.*check whether/i);
   assert.doesNotMatch(elsewhere.text,/occupies|outside/);
 });
 

@@ -125,3 +125,14 @@ Source précédente : `e331b3a0f9923bc8ff1ec095373a72d1e0535d24`. PORT/S5I5/SC25
 Exemples à confirmer dans les reçus natifs : TICT A5 nomme le blocage de la ligne adverse avant le classement et A49 localise la nouvelle grille ; WA30 A586 annonce 17 commandes restantes, avec destination, contact et vérification de la prochaine position ; ZIPP A69 localise les deux alternatives et la cellule privée d’une connexion. Why et Check sont composés séparément ; Observed et les producteurs de gestes préparés restent des raccordements communs.
 
 **Prochaine action exacte :** ouvrir le run du présent commit, vérifier depuis L1 TICT 58 actions, WA30 613 et ZIPP 101 contre F, puis relire chronologiquement les 170 actions de référence et les moments décisifs nouveaux. Aucune note ni admission blanche anticipée.
+
+
+## Série 03 — producteurs FOGW, GABA, HANO sauvegardés
+
+Parent : `d6af95037f371627148990af41a02c7880a2aa41`. Trois producteurs privés sont isolés, avec leurs appelants et six fichiers de tests. 77 tests ciblés locaux réussis ; le Check final FOGW a aussi été vérifié. Les agrégateurs ne changent que le bloc privé remplacé par un réexport ; `framedChoiceRationale` de LS19/LS20 et les autres fonctions communes sont conservés octet pour octet.
+
+FOGW distingue la marque à toucher du support distant ; GABA localise la charge, le pivot et le dépôt ; HANO nomme le support de départ, le support d’arrivée et la cible, en séparant sélection et transfert. Les notes antérieures restent sur F tant que les reçus du nouveau SHA ne sont pas relus.
+
+Le dossier LS19 confirme un producteur partagé avec LS20, TR87 et quelques gestes WA30. À A315, stock actuel4, retour attendu3 et stock projeté19 à la station après six mouvements sont trois horizons distincts ; A317 effectue la recharge avant la rotation ultérieure. La correction et ses tests sont réservés à l’intégration commune.
+
+**Prochaine action exacte :** laisser démarrer le run `48474969792` de TICT/WA30/ZIPP, puis modifier `request.json` pour rejouer FOGW/GABA/HANO depuisL1 sur un SHA figé. Ne pas remplacer le run actuellement en attente dans le groupe GitHub.
