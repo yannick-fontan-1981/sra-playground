@@ -55,6 +55,7 @@ tests/sic-glyph-editing-clarity.test.ts
 tests/sic-gravity-clarity.test.ts
 tests/sic-guarded-carry-clarity.test.ts
 tests/sic-highlighted-transfer-clarity.test.ts
+tests/sic-integrated-returns.test.mjs
 tests/sic-invited-capture-clarity.test.ts
 tests/sic-labeled-rule-clarity.test.ts
 tests/sic-layered-fit-action-rationale.test.ts
