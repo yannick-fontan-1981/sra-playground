@@ -50,7 +50,7 @@ export function receptionClarityChoice(f: ReceptionChoiceFacts, evidence: readon
   if (f.exposure) {
     const e = f.exposure;
     why.push(action('contain', { subject: count('receiver', e.filledBefore, e.total),
-      object: noun('piece', { modifier: 'matching', plural: e.filledBefore !== 1 }) }));
+      object: noun('piece', { modifier: 'matching', ...(e.filledBefore !== 1 ? { plural: true as const } : {}) }) }));
     if (e.continuedFrom) why.push({ kind: 'link', relation: 'so',
       lead: action('confirm', { subject: noun('return', { modifier: 'earlier', evidenceActionRef: e.continuedFrom }),
         object: noun('arrangement', { modifier: 'projected' }), tense: 'past' }),
@@ -103,7 +103,7 @@ export function receptionClarityChoice(f: ReceptionChoiceFacts, evidence: readon
       object: noun('route', { modifier: 'remaining' }), tense: 'can', negative: true,
       destination: { preposition: 'without', term: command } }));
     expected.push(check(action('contain', { subject: count('receiver', e.filledAfter, e.total),
-      object: noun('piece', { modifier: 'matching', plural: e.filledAfter !== 1 }) })));
+      object: noun('piece', { modifier: 'matching', ...(e.filledAfter !== 1 ? { plural: true as const } : {}) }) })));
     if (e.filledAfter === e.total) expected.push(check(action('complete', { subject: noun('game'), object: noun('level', { article: 'this' }) })));
   } else {
     why.push(base.clause);

@@ -17,5 +17,11 @@
     "conclusion": "verified_26_levels_599_actions"
   },
   "notes": "COMB/CWSE own-family corrections after full review; RE86 and RECR first native replay. Preserve choices and budgets; shared producer candidates stay isolated.",
-  "revision": 1
+  "revision": 2,
+  "previousAttempt": {
+    "sourceSha": "34d8d42b9bde2754275a3bee7fe292e4da349b3f",
+    "runId": 48482189666,
+    "result": "typecheck_failed_before_replay",
+    "fix": "omit singular plural option instead of false"
+  }
 }

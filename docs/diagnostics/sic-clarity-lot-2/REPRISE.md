@@ -262,3 +262,7 @@ Source `98fad8daecf669d72878416491c0d373c90f23a1`, run `48480804182`, artefact `
 - RECR : neuf tests et typage ciblé réussis. Deux pièces restantes au prochain palier ne sont plus confondues avec une seule après le dernier duel. Référence F 6 niveaux/134 actions. Aucune note native avant lecture.
 
 La prochaine action exacte est le contrôle du run portant ce commit et des quatre fichiers `native.jsonl`, suivi des revues ci-dessus. Aucun changement au registre partagé, à main ou au site.
+
+## Contrôle CI de 34d8d42b — correction de type avant rejeu
+
+Le run `48482189666` (job `148932237155`) a été arrêté avant les jeux par deux erreurs de type dans le nouveau composeur CWSE : l’option grammaticale `plural` accepte `true` ou l’absence, pas `false`. Les tests Node locaux avaient réussi car ils n’effectuent pas ce contrôle statique. Le producteur omet maintenant cette option pour le singulier, sans changer le texte attendu. Aucun jeu n’a été rejoué sur 34d8d42b et aucun nouveau résultat natif n’est revendiqué. Prochaine action : contrôler le nouveau run portant cette correction pour COMB/RE86/RECR/CWSE, puis les comparer aux sources déjà citées.
